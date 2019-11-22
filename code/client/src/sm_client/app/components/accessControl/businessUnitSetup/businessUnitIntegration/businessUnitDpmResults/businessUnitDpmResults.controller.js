@@ -1,4 +1,4 @@
-// LINT_TAG DEC321A7A48613788B9453AF0A7549233A269C18A8DC804D6F0075BF9CFFE9C4
+// LINT_TAG 7A65FA6E66483E1F0F47618CFC5961BD063F7C1181A7362E43C7ACEC3BDCDF9
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -54,21 +54,15 @@ class businessUnitDpmResultsController extends ComponentController {
         if (this.businessSetupDomain) {
             //TODO: need to change the key to business Unit
             this.screenIsViewOnly = !this.userData.menuAccessMap.ACtsAcBumInterface487 || this.userData.menuAccessMap.ACtsAcBumInterface487.accessType != 'E';
-            this.activate();
+            this.getResults();
         } else {
             this.screenIsViewOnly = true;
         }
     }
 
-    activate() {
-        if (this.objectIsEmpty(this.domain.agentData)) {
-            this.getResults();
-        }
-    }
-
     getResults() {
         let params = {
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.businessSetupDomain.currentBuRecord.businessUnit,
             "serviceType":  SERVICE_TYPE,
             "agentType":    AGENT_TYPE,
         };
@@ -112,7 +106,7 @@ class businessUnitDpmResultsController extends ComponentController {
             "agentStatusPk":    agent.agentStatusPk,
             "scheduleInterval": agent.agentOptions['TDPMOptions.Data'].ScheduleInterval,
             "scheduleType":     agent.agentOptions['TDPMOptions.Data'].ScheduleType,
-            "businessUnit":     this.userData.businessUnit,
+            "businessUnit":     this.businessSetupUnit.currentBuRecord.businessUnit,
             "mrpType":          agent.mrpType,
             "status":           agent.agentStatus,
         };

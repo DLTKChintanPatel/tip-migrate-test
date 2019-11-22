@@ -1,4 +1,4 @@
-// LINT_TAG EC56A3F16328676197DBA8F9C1F4EE265EF904F9AB94154BDB6F4A350F2B695B
+// LINT_TAG F32FF8273587DD30AD30DDAC08EB03B0E68F31F49DCDC1BCEB148253CE27DBEE
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -17,6 +17,10 @@ class EmailIntegrationSmtpConfigController extends BusinessUnitEmailIntegrationC
         this.agentInfoListEmail = {};
         this.TEmailOptions = {};
         this.messageDialogBoxService = messageDialogBoxService;
+
+        $scope.$on('RECORD_CHANGED', (event, arg) => {
+            this.getAgentDetailForEmail();
+        });
 
         this.getAgentDetailForEmail();
         this.getAgentServerList();
@@ -38,7 +42,7 @@ class EmailIntegrationSmtpConfigController extends BusinessUnitEmailIntegrationC
         let agentOptionsString = JSON.stringify(agentOptionsJson);
         let params = {
             "agentStatusPk":  this.queryData.agentStatusPk,
-            "businessUnit":   this.userData.businessUnit,
+            "businessUnit":   this.domain.currentBuRecord.businessUnit,
             "agentOptions":   agentOptionsString,
             "updateSchedule": true,
             "updateOptions":  false,
@@ -81,7 +85,7 @@ class EmailIntegrationSmtpConfigController extends BusinessUnitEmailIntegrationC
 
     getAgentDetailForEmail() {
         let params = {
-            "businessUnit":  this.userData.businessUnit,
+            "businessUnit":  this.domain.currentBuRecord.businessUnit,
             "agentType":     "EMAIL",
             "interfaceType": "CRONS"
         };

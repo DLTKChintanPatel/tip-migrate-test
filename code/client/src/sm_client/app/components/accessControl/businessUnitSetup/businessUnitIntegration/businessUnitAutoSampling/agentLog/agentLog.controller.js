@@ -1,4 +1,4 @@
-// LINT_TAG 1FFA13A04FB7C7E8687E2DDF5E5C8404CFFDFF937EEC23DD4E05D0AF7FEB0ECC
+// LINT_TAG 9ADA622F32C9BEB2305FDAF35A3025E5C73799CB2B5F68424CA545E5DBBE826E
 'use strict';
 import $log from 'hlog';
 import businessUnitAutoSampling from '../businessUnitAutoSampling.controller';
@@ -42,7 +42,7 @@ class agentLogController extends businessUnitAutoSampling {
                     params.requireTotalCount = true;
                     params = {
                         ...params,
-                        "businessUnit": this.userData.businessUnit,
+                        "businessUnit": this.businessSetupDomain.currentBuRecord.businessUnit,
                         "serviceType":  SERVICE_TYPE,
                         "processType":  SERVICE_TYPE,
                         "agentType":    AGENT_TYPE
@@ -76,7 +76,7 @@ class agentLogController extends businessUnitAutoSampling {
         this.gridAgentLogConfig = this.getGridConfigs(this);
 
         $scope.$on('INITIALIZE_AUTO_SAMPLING_CRON', () => {
-            // this.refreshLogs();
+            this.refreshLogs();
         });
     }
 
@@ -116,7 +116,7 @@ class agentLogController extends businessUnitAutoSampling {
             "agentStatusPk":    agent.agentStatusPk,
             "scheduleInterval": agent.agentOptions['TAutoSampOptions.Data'].ScheduleInterval,
             "scheduleType":     agent.agentOptions['TAutoSampOptions.Data'].ScheduleType,
-            "businessUnit":     this.userData.businessUnit,
+            "businessUnit":     this.userData.businessUnit, // this.businessSetupDomain.currentBuRecord.businessUnit,
             "mrpType":          agent.mrpType,
             "status":           agent.agentStatus == AGENT_STATUS_OPTIONS.STOPPED ? AGENT_STATUS_OPTIONS.ACTIVE : AGENT_STATUS_OPTIONS.STOPPED
         };
@@ -161,7 +161,7 @@ class agentLogController extends businessUnitAutoSampling {
     refreshDataFields() {
         let params = {
             "agentStatusPk": this.domain.agentData.agentStatusPk,
-            "businessUnit":  this.userData.businessUnit
+            "businessUnit":  this.businessSetupDomain.currentBuRecord.businessUnit
         };
         this.dataService.getAgentInfo(params)
             .then(result => result.data)

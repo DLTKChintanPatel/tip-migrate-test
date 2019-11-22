@@ -1,4 +1,4 @@
-// LINT_TAG B0F4F58FD65BDE0920F47B6F2D3F0E614D2587CBC5F2EDE070CADED3F6889618
+// LINT_TAG A48FFAA935ADA4BF75A3979AA631101082F9ACB9078AFA380711D9AA5B3830C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -54,21 +54,15 @@ class businessUnitPoDetailController extends ComponentController {
         if (this.businessSetupDomain) {
             //TODO: need to change the key to business Unit
             this.screenIsViewOnly = !this.userData.menuAccessMap.ACtsAcBumInterface487 || this.userData.menuAccessMap.ACtsAcBumInterface487.accessType != 'E';
-            this.activate();
+            this.getResults();
         } else {
             this.screenIsViewOnly = true;
         }
     }
 
-    activate() {
-        if (this.objectIsEmpty(this.domain.agentData)) {
-            this.getResults();
-        }
-    }
-
     getResults() {
         let params = {
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.businessSetupDomain.currentBuRecord.businessUnit,
             "serviceType":  SERVICE_TYPE,
             "agentType":    AGENT_TYPE,
         };

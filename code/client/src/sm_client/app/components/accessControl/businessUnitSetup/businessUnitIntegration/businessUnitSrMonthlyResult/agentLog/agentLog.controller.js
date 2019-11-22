@@ -1,4 +1,4 @@
-// LINT_TAG 9FADAED6AB701079F59A93A173644F83323EFAFDA4ED0CB945A9F6B18FE83ACF
+// LINT_TAG 2AF859E4F14B15556DB82A99489C121E7C49DD472308D44DEDE0AC7B669AA28A
 'use strict';
 import $log from 'hlog';
 import businessUnitSrMonthlyResult from '../businessUnitSrMonthlyResult.controller';
@@ -19,6 +19,7 @@ class agentLogController extends businessUnitSrMonthlyResult {
         this.dataService = dataService;
         this.scope = $scope;
         this.domain = businessUnitSrMonthlyResultDomain;
+        this.businessSetupDomain = businessUnitSetupDomain;
         this.agentLogList = [];
         this.srMonthlyResultAgentLogService = srMonthlyResultAgentLogService;
         this.userData = this.dataService.getUser().getUserData();
@@ -44,7 +45,7 @@ class agentLogController extends businessUnitSrMonthlyResult {
                     params.requireTotalCount = true;
                     params = {
                         ...params,
-                        "businessUnit": this.userData.businessUnit,
+                        "businessUnit": this.businessSetupDomain.currentBuRecord.businessUnit,
                         "serviceType":  SERVICE_TYPE,
                         "processType":  SERVICE_TYPE,
                         "agentType":    AGENT_TYPE
@@ -78,7 +79,7 @@ class agentLogController extends businessUnitSrMonthlyResult {
         this.gridAgentLogConfig = this.getGridConfigs(this);
 
         $scope.$on('INITIALIZE_SR_MONTHLY_RESULT_CRON', () => {
-            // this.refreshLogs();
+            this.refreshLogs();
         });
     }
 
@@ -118,7 +119,7 @@ class agentLogController extends businessUnitSrMonthlyResult {
             "agentStatusPk":    agent.agentStatusPk,
             "scheduleInterval": agent.agentOptions.tSrMonthlyResultOptions.ScheduleInterval,
             "scheduleType":     agent.agentOptions.tSrMonthlyResultOptions.ScheduleType,
-            "businessUnit":     this.userData.businessUnit,
+            "businessUnit":     this.userData.businessUnit, // this.businessSetupDomain.currentBuRecord.businessUnit,
             "mrpType":          agent.mrpType,
             "status":           this.domain.agentData.agentStatus,
         };
@@ -146,7 +147,7 @@ class agentLogController extends businessUnitSrMonthlyResult {
             let params = {
                 "mrpType":       this.domain.agentData.mrpType,
                 "agentType":     this.domain.agentData.agentType,
-                "businessUnit":  this.domain.agentData.businessUnit,
+                "businessUnit":  this.businessSetupDomain.currentBuRecord.businessUnit,
                 "interfaceType": this.domain.agentData.interfaceType,
             };
             this.dataService.runOnceAgentBackgroundProcessHostToStg(params)
@@ -159,18 +160,19 @@ class agentLogController extends businessUnitSrMonthlyResult {
     }
 
     refreshLogs() {
-        $("#" + this.gridAgentLogContainer).dxDataGrid('instance').refresh();
         if (this.domain.agentData) {
-            this.refreshDataFields();
+            this.refreshDataFields().then(() => {
+                $("#" + this.gridAgentLogContainer).dxDataGrid('instance').refresh();
+            });
         }
     }
 
     refreshDataFields() {
         let params = {
             "agentStatusPk": this.domain.agentData.agentStatusPk,
-            "businessUnit":  this.userData.businessUnit
+            "businessUnit":  this.userData.businessUnit, // this.businessSetupDomain.currentBuRecord.businessUnit
         };
-        this.dataService.getAgentInfo(params)
+        return this.dataService.getAgentInfo(params)
             .then(result => result.data)
             .then(data => {
                 if (data.message) {
