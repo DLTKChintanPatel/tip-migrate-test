@@ -9395,3 +9395,4 @@ PLEASE_ENTER_SUPPLIER_NUMBER_OR_SUPPLIER_NANE_BEFORE_CONTINUING = Please enter S
 ALLOW_USERS_TO_DELETE_INSPECTION = Allow user to delete Inspection
 MANUFACTURING_PLAN_SETUP = Manufacturing Plan Setup
 ONE_OR_MORE_RECORDS_LOCKED= Following ULSN records currently locked and have not been updated.
+PLEASE_ENTER_A_VALID_SECURITY_GROUP_BEFORE_CONTINUING = Please enter a valid Security Group before continuing.

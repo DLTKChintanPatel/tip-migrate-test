@@ -1,4 +1,4 @@
-// LINT_TAG 50EF9A67F0EC0FDDA36B40B7B09B7CF6B9BA0F1E1B44F96352DB44490EB8B215
+// LINT_TAG 4FC7D898AAC1562FF6855C8FE95160BA6B7D4BDCD7CA74FDB3A32C37F6953DA5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -455,7 +455,7 @@ public class PurchasingDetailDAO extends BaseDAO {
     public List<PurchasingDetailClause> getPuchasingDetailClause(String poNumber, long poLineNumber, List<String> businessUnits, Long releaseNum) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("select RC.BUSINESS_UNIT, RC.CLAUSE_CODE, RC.ORIG_BUSINESS_UNIT, ");
-        sql.append("GC.CLAUSE_DESC, GC.CLAUSE_MTSN, GC.ATTACHMENT_GRP, RC.RI_PO_LINE_ITEM_CLAUSE_PK, RC.SHIPMENT_NUM ");
+        sql.append("GC.CLAUSE_DESC, GC.CLAUSE_MTSN, GC.ATTACHMENT_GRP, RC.RI_PO_LINE_ITEM_CLAUSE_PK, RC.SHIPMENT_NUM, RC.PO_LINE, RC.RELEASE_NUM ");
         sql.append("from RI_PO_LINE_ITEM_CLAUSE RC, G_CLAUSE_CODE GC ");
         sql.append("where RC.CLAUSE_CODE = GC.CLAUSE_CODE and GC.BUSINESS_UNIT IN :businessUnits ");
         sql.append("and RC.PO_NUMBER = :poNumber and RC.RELEASE_NUM = :releaseNum ");

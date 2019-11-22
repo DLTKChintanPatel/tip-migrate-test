@@ -1,13 +1,15 @@
-// LINT_TAG 3AE1DB2AC163B102E5452B5219C37C0886E51EB8DE52A63E8222D7FEABED883
+// LINT_TAG 392DDFEA25E2032E59BFB580AB95C5705D1959B96CC1D63E35DA452F8B19B9D
 package com.tiptech.tipqadatamodel.dto;
 
-import com.fasterxml.jackson.annotation.JsonProperty;
-import lombok.Getter;
-import lombok.Setter;
-
 public class TCMWORelationsRequestDTO extends BaseRequestDTO {
-    @Getter
-    @Setter
-    @JsonProperty("parentWorkOrder")
-    public String parentIdentifier;
+    
+    private String parentIdentifier;
+
+    public String getParentIdentifier() {
+        return parentIdentifier;
+    }
+
+    public void setParentIdentifier(String parentIdentifier) {
+        this.parentIdentifier = parentIdentifier;
+    }
 }

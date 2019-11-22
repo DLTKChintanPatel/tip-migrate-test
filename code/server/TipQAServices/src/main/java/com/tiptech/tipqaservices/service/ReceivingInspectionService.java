@@ -1,4 +1,4 @@
-// LINT_TAG 83D2ABDFCBFCA2AA6210AD57BF628FA3C6FDAA03B6F2C131F84E1B95B34DA2D3
+// LINT_TAG FD41ED3B905FBB9520C424F14B22160265EC9E252A72CD072BEEEBA8FF8FE1B9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1102,7 +1102,7 @@ public class ReceivingInspectionService {
         
         List<SrReceiver> deliveryDateDetail = srReceiverDAO.getSrReceiverList(riRecord.getReceiverNum(), buList);
         
-        List<RiTransactDTO> tlist = receivingDAO.getRiTransactList(riRecord.getReceiverNum(), buList);
+        List<RiTransactDTO> tlist = receivingDAO.getRiTransactList(riRecord.getReceiverNum(), riRecord.getLotNumber(), buList);
         if("F".equals(riRecord.getIsSerialized())) {
             List<LinkedNcDTO> linkedNcRecords = nonconformanceDAO.getLinkedNcRecords(req.getBusinessUnit(), "RI", riRecord.getRisn());
             response.setLinkedNcRecords(linkedNcRecords);

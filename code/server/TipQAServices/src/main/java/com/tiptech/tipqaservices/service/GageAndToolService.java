@@ -1,4 +1,4 @@
-// LINT_TAG 4B2CF9BE5689F5F30B2A811DFE38A5B72CE09B283C6310EC417A5F3E735E8475
+// LINT_TAG 700AC82F6FFFBDC27A172654AFA8F97E4294D322BB887D3D3BF8F61A3FDAD605
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4147,15 +4147,21 @@ public class GageAndToolService {
     
     public GtToolUsageSaveResponseDTO saveTool(GtToolUsageDTO req) throws Exception{
         GtToolUsageSaveResponseDTO resp = new GtToolUsageSaveResponseDTO();
-        GtResultToolUsage gtResultToolUsage = new GtResultToolUsage();
-        
-        BeanUtils.copyProperties(gtResultToolUsage, req);        
-        gtResultToolUsage.setReasonModified("I");
-        gtResultToolUsage.setRevision(1L);
-        gtResultToolUsage.setDateUsed(dateUtils.getCurrentDBDate());
-        gtResultToolUsage = gtResultToolUsageDAO.saveTool(gtResultToolUsage);        
-        BeanUtils.copyProperties(req, gtResultToolUsage);   //merge back modified values.     
-        resp.setGtToolUsage(req); //return new values to caller. 
+        if(!req.isIsDeleting()) {
+            GtResultToolUsage gtResultToolUsage = new GtResultToolUsage();
+            BeanUtils.copyProperties(req, gtResultToolUsage);        
+            gtResultToolUsage.setReasonModified("I");
+            gtResultToolUsage.setRevision(1L);
+            gtResultToolUsage.setDateUsed(dateUtils.getCurrentDBDate());
+            gtResultToolUsage = gtResultToolUsageDAO.saveTool(gtResultToolUsage);        
+            BeanUtils.copyProperties(gtResultToolUsage, req);   //merge back modified values.     
+            resp.setGtToolUsage(req); //return new values to caller.     
+        } else {
+            GtResultToolUsage gtResultToolUsage = gtResultToolUsageDAO.getGtResultToolUsage(req.getUsageSn(), req.getBusinessUnit());
+            if(gtResultToolUsage != null) {
+                gtResultToolUsageDAO.deleteObject(gtResultToolUsage);
+            }
+        }
         return resp;
     }
     

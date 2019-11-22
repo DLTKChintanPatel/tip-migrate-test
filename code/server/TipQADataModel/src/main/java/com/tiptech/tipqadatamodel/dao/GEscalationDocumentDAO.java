@@ -1,4 +1,4 @@
-// LINT_TAG 56E808F73C6D900E66D9252DF8310AC103568E992F17FE90A5A40947DAE7271E
+// LINT_TAG 1046CE990A68C27314B3AD7F1947237DE663878C6F47FF3733B9E48FD77789D9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,9 +9,9 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.DmAging;
 import com.tiptech.tipqadatamodel.domain.DmAppr;
 import com.tiptech.tipqadatamodel.domain.DmChildDocs;
+import com.tiptech.tipqadatamodel.domain.DmDocument;
+import com.tiptech.tipqadatamodel.domain.DmDocumentHist;
 import com.tiptech.tipqadatamodel.domain.DmPwadmin;
-import com.tiptech.tipqadatamodel.domain.GEscalationDocument;
-import com.tiptech.tipqadatamodel.domain.GEscalationDocumentHist;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.DMLowerLevelDocumentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GEscalationDocumentQueryRequestDTO;
@@ -125,15 +125,15 @@ public class GEscalationDocumentDAO extends BaseDAO {
     
     public GEscalationDocumentResultDTO getGEscalationDocument ( long dmsn, String businessUnit ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( GEscalationDocument.class );
+        Criteria cr = session.createCriteria( DmDocument.class );
         cr.add( Restrictions.eq( "dmsn", dmsn ) );
         cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
-        GEscalationDocument vendor = (GEscalationDocument) cr.uniqueResult();
+        DmDocument vendor = (DmDocument) cr.uniqueResult();
 
         GEscalationDocumentResultDTO result = new GEscalationDocumentResultDTO();
 
-        if ( (GEscalationDocument) vendor == null ) {
-            vendor = new GEscalationDocument();
+        if ( (DmDocument) vendor == null ) {
+            vendor = new DmDocument();
         }
         BeanUtils.copyProperties( vendor, result );
 
@@ -149,18 +149,18 @@ public class GEscalationDocumentDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
 
-        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass( GEscalationDocument.class );
+        DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass( DmDocument.class );
         Projection proj = Projections.max( "dmsn" );
         maxRevisionQuery.add( Restrictions.eq( "businessUnit", businessUnit ) );
         maxRevisionQuery.setProjection( proj );
 
-        Criteria cr = session.createCriteria( GEscalationDocument.class );
+        Criteria cr = session.createCriteria( DmDocument.class );
         cr.add( Restrictions.eq( "businessUnit", businessUnit ) );
         cr.add( Subqueries.propertyEq( "dmsn", maxRevisionQuery ) );
 
-        GEscalationDocument gEscalationDocument = (GEscalationDocument) cr.uniqueResult();
+        DmDocument dmDocument = (DmDocument) cr.uniqueResult();
         GEscalationDocumentResultDTO result = new GEscalationDocumentResultDTO();
-        BeanUtils.copyProperties( gEscalationDocument, result );
+        BeanUtils.copyProperties( dmDocument, result );
 
         return result;
     }
@@ -170,12 +170,12 @@ public class GEscalationDocumentDAO extends BaseDAO {
         return zNextIdDmDocument.getNextId();
     }
     
-    public Boolean saveGEscalationDocument ( GEscalationDocument doc, Session session ) throws Exception {
+    public Boolean saveGEscalationDocument ( DmDocument doc, Session session ) throws Exception {
         if ( doc.getDmsn() == 0 ) {
             doc.setDmsn( getNextDmsn( doc.getBusinessUnit() ) );
         }
         
-        GEscalationDocumentHist docHist = new GEscalationDocumentHist();
+        DmDocumentHist docHist = new DmDocumentHist();
         org.apache.commons.beanutils.BeanUtils.copyProperties( docHist, doc );
 
         session.saveOrUpdate( doc );
@@ -185,7 +185,7 @@ public class GEscalationDocumentDAO extends BaseDAO {
         return true;
     }
     
-    public Boolean saveGEscalationDocument ( GEscalationDocument doc ) throws Exception {
+    public Boolean saveGEscalationDocument ( DmDocument doc ) throws Exception {
         Transaction tx = null;
         
         Session session = sessionFactory.openSession();
@@ -552,7 +552,7 @@ public class GEscalationDocumentDAO extends BaseDAO {
 
     }
     
-    public GEscalationDocument getupperLevelDocument ( String businessUnit, Long dmsn ) {
+    public DmDocument getupperLevelDocument ( String businessUnit, Long dmsn ) {
 
         StringBuilder sb = new StringBuilder( 200 );
         sb.append( "SELECT DM_DOCUMENT.*, \n" );
@@ -572,11 +572,11 @@ public class GEscalationDocumentDAO extends BaseDAO {
 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery( sb.toString() );
-        query.addEntity( GEscalationDocument.class );
+        query.addEntity( DmDocument.class );
         query.setParameter( "BUSINESS_UNIT", businessUnit );
         query.setParameter( "DMSN", dmsn );
-        GEscalationDocument gEscalationDocument = (GEscalationDocument) query.uniqueResult();
-        return gEscalationDocument;
+        DmDocument dmDocument = (DmDocument) query.uniqueResult();
+        return dmDocument;
     }
     
     public DmChildDocs getDMChildUseGroup ( String businessUnit, Long dmsn, String docRev ) {

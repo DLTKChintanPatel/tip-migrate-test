@@ -11,7 +11,7 @@
       </generator>
     </id>
     <property name="skillLevel" type="string">
-      <column length="10" name="SKILL_LEVEL" not-null="true">
+      <column length="20" name="SKILL_LEVEL">
         <comment>Skill Level: User-defined levels of skill that can be associated with criteria to insure proper assignment of trained personnel.</comment>
       </column>
     </property>

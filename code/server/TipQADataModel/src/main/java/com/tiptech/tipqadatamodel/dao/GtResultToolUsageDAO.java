@@ -1,4 +1,4 @@
-// LINT_TAG 7A9CBBF1B2F284718713BAAF8929FCB02A4F0D75065D9E7E0DE1738897F3E62
+// LINT_TAG F29FE09CA98CE0F691469360C3F3C023D3E47EFC853F77C7DC2E22D39809C8CE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -39,7 +39,7 @@ public class GtResultToolUsageDAO extends BaseDAO{
     public GtResultToolUsage saveTool(GtResultToolUsage gtResultToolUsage) throws Exception {
         ZNextId nextId = null;
         GtResultToolUsageHist gtResultToolUsageHist = new GtResultToolUsageHist();
-        BeanUtils.copyProperties(gtResultToolUsageHist, gtResultToolUsage);
+        BeanUtils.copyProperties(gtResultToolUsage, gtResultToolUsageHist);
         
         if (gtResultToolUsage.getUsageSn()== 0) {
             nextId = getNext("GT_RESULT_TOOL_USAGE", gtResultToolUsage.getBusinessUnit(), "USAGE_SN");
