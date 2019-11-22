@@ -12,6 +12,7 @@ import { openLocationFindForm } from '../../common/locationFindForm/locationFind
 import { openManufacturerFindForm } from '../../common/manufacturerFindForm/manufacturerFindForm.controller';
 import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
+import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
 import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFindForm.controller';
 import { openProcessCodeFindForm } from '../../common/processCodeFindForm/processCodeFindForm.controller';
 import { openProductGroupFindForm } from '../../common/productGroupFindForm/productGroupFindForm.controller';
@@ -2335,13 +2336,15 @@ class NcIdentificationController extends NonconformanceController {
         },
         {
             "id":                      "workSupervisor",
-            "elementType":             "mixedcaseinput",
+            "elementType":             "searchableinput",
             "displayLabelID":          "WORK_SUPERVISOR",
             "isVisible":               true,
+            "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSourceName":          "ncRecord",
             "bindValue":               "workSupervisor",
             "ngChangeEventName":       "dataModified",
+            "ngClickEventName":        "openLoginIdFindForm",
             "isDrilldown":             true,
             "drilldownClickEventName": "drilldownSupervisor",
             "isLockIconVisible":       true,
@@ -4318,6 +4321,20 @@ class NcIdentificationController extends NonconformanceController {
             this.ncRecord.dueDate = (selectedRow.schCompleteDate ? this.frmtDateToDate(selectedRow.schCompleteDate) : null);
             this.workOrderModified();
         }
+    }
+
+    openLoginIdFindForm() {
+        this.findFormLoaded.workSupervisor = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#loginIdQuery').modal('show');
+            openLoginIdFindForm(this);
+        }, 0);
+    }
+
+    loginIdFindFormGridClickOK(rows) {
+        angular.element('#loginIdQuery').modal('hide');
+        this.ncRecord.workSupervisor = rows[0].loginId;
+        this.dataModified();
     }
 
     openLocationFindForm() {
