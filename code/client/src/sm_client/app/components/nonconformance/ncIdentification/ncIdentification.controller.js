@@ -1798,7 +1798,7 @@ class NcIdentificationController extends NonconformanceController {
 
     enableDisableFields() {
         let lotQtyReadonly = ((this.ncType.lockNcLotQty == 'T') ? 'T' : 'F');
-
+        let statusList = [ "WA", "WCL", "CLS" ];
         this.setElementState("binLocationCode", "F", this.ncType.binLocationValidate, "F");
         this.setElementState("customerNcnumber", "F", this.ncType.custNcNumberValidate, "F");
         this.setElementState("customerNumber", this.userData.restrictCustomer ? "T" : this.ncType.lockCustomerNumber, this.ncType.customerNumberValidate, "F");
@@ -1815,12 +1815,12 @@ class NcIdentificationController extends NonconformanceController {
         this.setElementState("ncDrawNum", "F", this.ncType.drawingNumValidate, this.ncType.forceDrawingNum, "F");
         this.setElementState("ncDrawRev", "F", this.ncType.drawingRevValidate, this.ncType.forceDrawingRev, "F");
         this.setElementState("ncEndItemSn", this.ncType.lockNcEndItemSn, this.ncType.enditemSnValidate, "F");
-        this.setElementState("ncFactoryCode", "F", this.ncType.factryCdValidate, "F", this.ncType.editFactoryWoReverse);
-        this.setElementState("ncLocation", this.ncType.lockLocationFld, this.ncType.locationValidate, "F", this.ncType.editLocationCodeWoReverse);
+        this.setElementState("ncFactoryCode", "F", this.ncType.factryCdValidate, "F", this.checkEditiableOnWaWclCls(this.ncType.editFactoryWoReverse, statusList));
+        this.setElementState("ncLocation", this.ncType.lockLocationFld, this.ncType.locationValidate, "F", this.checkEditiableOnWaWclCls(this.ncType.editLocationCodeWoReverse, statusList));
         this.setElementState("ncLotQty", lotQtyReadonly, "O", lotQtyReadonly == 'T' ? 'F' : 'T');
         this.setElementState("ncPartCriticality", this.ncType.lockPartCriticality, this.ncType.partCriticalityValidate, "F");
-        this.setElementState("ncPriority", this.ncType.lockPriorityFld, this.ncType.priorityValidate, "F", this.ncType.editNcPriorityWoReverse);
-        this.setElementState("ncProgramcode", this.ncType.lockProgramFld, this.ncType.programValidate, "F", this.ncType.editProgramCodeWoReverse);
+        this.setElementState("ncPriority", this.ncType.lockPriorityFld, this.ncType.priorityValidate, "F", this.checkEditiableOnWaWclCls(this.ncType.editNcPriorityWoReverse, statusList));
+        this.setElementState("ncProgramcode", this.ncType.lockProgramFld, this.ncType.programValidate, "F", this.checkEditiableOnWaWclCls(this.ncType.editProgramCodeWoReverse, statusList));
         this.setElementState("ncProject", this.ncType.lockProjectFld, this.ncType.projectValidate, "F");
         this.setElementState("ncQtyInsp", "F", "O", this.ncType.forceInspectQty);
         this.setElementState("ncQtyNc", "F", "O", "T");
@@ -1832,7 +1832,7 @@ class NcIdentificationController extends NonconformanceController {
         this.setElementState("operationCode", this.ncType.lockOperFld, this.ncType.operValidate, "F");
         this.setElementState("partFamily", this.ncType.lockPartFam, this.ncType.partFamilyValidate, "F");
         this.setElementState("planner", this.ncType.lockPlannerFld, this.ncType.plannerValidate, "F");
-        this.setElementState("processCode", this.ncType.lockProcessFld, this.ncType.processValidate, "F", this.ncType.editProcessCodeWoReverse);
+        this.setElementState("processCode", this.ncType.lockProcessFld, this.ncType.processValidate, "F", this.checkEditiableOnWaWclCls(this.ncType.editProcessCodeWoReverse, statusList));
         this.setElementState("productGroup", this.ncType.lockProdGroup, this.ncType.productGroupValidate, "F");
         this.setElementState("productSubgroup", this.ncType.lockProdSubgroup, this.ncType.productSubGroupValidate, "F");
         this.setElementState("salesOrderLineNumber", "F", this.ncType.salesOrdLineNumValidate, "F");
@@ -1901,6 +1901,14 @@ class NcIdentificationController extends NonconformanceController {
         this.setElementState("gtCommRefNum", "T", this.ncType.gtCommRefValidate, "F");
 
         this.disableNcQtyFldIfSerialized();
+    }
+
+    checkEditiableOnWaWclCls(editAccess, statusList) {
+        let access = "F";
+        if (editAccess == "T" && this.ncRecord && statusList.includes(this.ncRecord.ncStatus)) {
+            access = "T";
+        }
+        return access;
     }
 
     /**Prepare for Nc Type setup. This function will be called only if user is coming from NC Type setup */
