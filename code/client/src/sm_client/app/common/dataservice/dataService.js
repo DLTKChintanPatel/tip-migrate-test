@@ -2627,6 +2627,10 @@ class DataService {
         return this.doPut('ch/deleteChSerialProduct', params);
     }
 
+    getChSerialProduct(params) {
+        return this.doPut('ch/getSerialProduct', params);
+    }
+
     getNextStatusAssignToCh(params) {
         return this.doPut('ch/getNextStatusAssignTo', params);
     }
