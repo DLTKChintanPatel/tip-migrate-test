@@ -1045,7 +1045,9 @@ class NcApprovalsController extends NonconformanceController {
                     this.domain.previousState = null;
                 }
                 this.domain.lockedByOther = false;
-                this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                if (this.ncRecord) {
+                    this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                }
                 doLogout = false;
                 break;
             case "tip:download":
@@ -1060,7 +1062,9 @@ class NcApprovalsController extends NonconformanceController {
                 super.cleanup();
                 if ( this.ncRecord && this.ncRecord.ncsn > 0 ) {
                     super.unlockNc(this.ncRecord.ncsn, true);
-                    this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                    if (this.ncRecord) {
+                        this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                    }
                 }
                 doLogout = false;
                 break;

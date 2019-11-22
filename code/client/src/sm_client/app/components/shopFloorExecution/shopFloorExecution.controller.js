@@ -1,4 +1,4 @@
-// LINT_TAG 2DE5BD0A8E339E9E03C6211A82B1381282E5CE07B2931DFE1ADF3F1278DD8862
+// LINT_TAG B12741F6B7FBCCDB63D0D375F8EFECF11BEE1AB14D97946907420B3313F2E8DC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -113,6 +113,9 @@ class ShopFloorExecutionController extends ComponentController {
         this.canInitiateOp = true;
         this.canCompleteOp = true;
         this.woIsActive = true;
+
+        this.planNumber = '';
+        this.planRevision = '';
 
         this.allowQEPartFind = this.userData.consolidatedSecurityGroup.itarAllowFindPartForm == 'T';
         this.domain.sfeOperationsListGenericName = this.enums.SFE_OPERATIONS_LIST_GENERIC_NAME;
@@ -1124,6 +1127,8 @@ class ShopFloorExecutionController extends ComponentController {
             thisScope.headerWorkOrder = rowData.workOrder;
             thisScope.headerOrderQuantity = rowData.orderQty;
             thisScope.headerPartNumber = rowData.partNumber;
+            thisScope.planNumber = rowData.planNumber;
+            thisScope.planRevision = rowData.planRevision;
             if (this.sfePwadmin.allowViewWorkOrderNotes == "T") {
                 this.loadMemoText(rowData, thisScope);
             }

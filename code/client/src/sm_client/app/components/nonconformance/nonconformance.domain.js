@@ -27,6 +27,7 @@ class NonconformanceDomain {
         this.allSelectedListRows = [];
         this.currentSelectedLetter = "";
         this.currentSelectedLine = "";
+        this.ncTypeObject = null;
     }
 
     dumpToLog () {
@@ -53,6 +54,7 @@ class NonconformanceDomain {
         this.highestLetter = '';
         this.currentSelectedLetter = "";
         this.currentSelectedLine = "";
+        this.ncTypeObject = null;
         this.clearMemoText();
     }
 

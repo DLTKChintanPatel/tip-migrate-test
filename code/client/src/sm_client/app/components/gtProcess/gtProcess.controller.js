@@ -1,4 +1,4 @@
-// LINT_TAG EA80F30E41B7F62B204BA94141C915F5133BB75486BC9F857057D98C73F0C55D
+// LINT_TAG 4067B2FB2754A18EF8B65F730440493AE9645516E790B9529316DD0391C8CAC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -20,6 +20,7 @@ class GtProcessController extends ComponentController {
         this.$state = $state;
         this.messageDialogBoxService = messageDialogBoxService;
         this.notificationService = notificationService;
+        this.$q = $q;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
         $log.info("userData: ", this.userData);
