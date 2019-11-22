@@ -1,4 +1,4 @@
-// LINT_TAG 1E2DC71F6F0E8079A8E86121534404041859C805C319492F36788D1944D81731
+// LINT_TAG D8566B6CC0E7FD8202693C4AB43E67CBC20F9854BCA7A0A99E417DFC0704F0B6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -643,10 +643,10 @@ public class SupplierMasterService {
         }
     }
 
-    public SmCreateOrUpdateResponseDTO reactivateSupplier ( BaseSupplierRequestDTO request ) throws Exception {
+    public SmCreateOrUpdateResponseDTO toggleSupplier ( BaseSupplierRequestDTO request, String action ) throws Exception {
         SmCreateOrUpdateResponseDTO response = new SmCreateOrUpdateResponseDTO();
         GVendor smRecord = gVendorDAO.getGVendor( request.getSupplierNumber(), request.getBusinessUnit() );
-        smRecord.setRStatus( "A" );
+        smRecord.setRStatus( action );
         boolean isSuccess = gVendorDAO.updateSmRecord( smRecord );//
         response.setIsSuccess( isSuccess );
         return response;
