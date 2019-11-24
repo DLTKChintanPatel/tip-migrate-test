@@ -74,7 +74,7 @@
             </column>
         </property>
         <property name="serialNum" type="string">
-            <column length="40" name="SERIAL_NUM">
+            <column length="40001" name="SERIAL_NUM">
                 <comment>Registration Number: A unique number assigned to a specific customer by TIP Technologies when the product is purchased.</comment>
             </column>
         </property>
