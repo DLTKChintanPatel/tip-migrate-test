@@ -34,5 +34,14 @@
             <column name="NOTI_TEMPLT_REASSIGNED" length="100"/>
         </property>
     </class>
-</hibernate-mapping>
 
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "CH_TYPE_EXT_PK" ON "CH_TYPE_EXT" ("CH_TYPE_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+</hibernate-mapping>

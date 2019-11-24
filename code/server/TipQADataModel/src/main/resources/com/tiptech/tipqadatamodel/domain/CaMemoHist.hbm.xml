@@ -25,4 +25,46 @@
       </column>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "CA_MEMO_HIST_PK" ON "CA_MEMO_HIST" ("CA_MEMO_HIST_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "CA_MEMO_HIST001" ON "CA_MEMO_HIST" ("MTSN", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "CA_MEMO_HIST_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "CA_MEMO_HIST_TRG" 
+      BEFORE INSERT ON CA_MEMO_HIST
+      FOR EACH ROW 
+       WHEN ((NEW.CA_MEMO_HIST_PK IS NULL) OR (NEW.CA_MEMO_HIST_PK &lt; 1)) BEGIN
+        :NEW.CA_MEMO_HIST_PK := CA_MEMO_HIST_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "CA_MEMO_HIST_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

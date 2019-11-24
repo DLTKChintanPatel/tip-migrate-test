@@ -35,4 +35,46 @@
       <column name="PLAN_REVISION" precision="10" scale="0" not-null="true"/>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_OPERATION_TO_SN_DEFECT_PK" ON "G_OPERATION_TO_SN_DEFECT" ("G_OPERATION_TO_SN_DEFECT_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_OPERATION_TO_SN_DEFECT001" ON "G_OPERATION_TO_SN_DEFECT" ("OPERATION_CODE", "PLAN_NUMBER", "PLAN_REVISION", "DEFECTCODE", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "G_OPERATION_TO_SN_DEFECT_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "G_OPERATION_TO_SN_DEFECT_TRG" 
+      BEFORE INSERT ON G_OPERATION_TO_SN_DEFECT
+      FOR EACH ROW 
+       WHEN ((NEW.G_OPERATION_TO_SN_DEFECT_PK IS NULL) OR (NEW.G_OPERATION_TO_SN_DEFECT_PK &lt; 1)) BEGIN
+        :NEW.G_OPERATION_TO_SN_DEFECT_PK := G_OPERATION_TO_SN_DEFECT_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "G_OPERATION_TO_SN_DEFECT_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

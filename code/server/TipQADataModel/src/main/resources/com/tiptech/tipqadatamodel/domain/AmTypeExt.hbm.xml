@@ -53,4 +53,12 @@
 
 </class>
 
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "AM_TYPE_EXT_PK" ON "AM_TYPE_EXT" ("AM_TYPE_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
 </hibernate-mapping>

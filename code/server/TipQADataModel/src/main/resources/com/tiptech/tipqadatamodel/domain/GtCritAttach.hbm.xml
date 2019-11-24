@@ -66,4 +66,46 @@
       <column length="1" name="DOC_VIEWED" not-null="true"/>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "GT_CRIT_ATTACH_PK" ON "GT_CRIT_ATTACH" ("GT_CRIT_ATTACH_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "GT_CRIT_ATTACH001" ON "GT_CRIT_ATTACH" ("AT_SN", "AT_REV", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "GT_CRIT_ATTACH_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "GT_CRIT_ATTACH_TRG" 
+      BEFORE INSERT ON GT_CRIT_ATTACH
+      FOR EACH ROW 
+       WHEN ((NEW.GT_CRIT_ATTACH_PK IS NULL) OR (NEW.GT_CRIT_ATTACH_PK &lt; 1)) BEGIN
+        :NEW.GT_CRIT_ATTACH_PK := GT_CRIT_ATTACH_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "GT_CRIT_ATTACH_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

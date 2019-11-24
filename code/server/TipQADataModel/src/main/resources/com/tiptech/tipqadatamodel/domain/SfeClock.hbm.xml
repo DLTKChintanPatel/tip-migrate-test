@@ -55,4 +55,46 @@
             <column length="100" name="CLOCK_FROM_MACHINE"/>
         </property>
     </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SFE_CLOCK_PK" ON "SFE_CLOCK" ("SFE_CLOCK_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SFE_CLOCK001" ON "SFE_CLOCK" ("CLOCK_SN", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "SFE_CLOCK_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "SFE_CLOCK_TRG" 
+      BEFORE INSERT ON SFE_CLOCK
+      FOR EACH ROW 
+       WHEN ((NEW.SFE_CLOCK_PK IS NULL) OR (NEW.SFE_CLOCK_PK &lt; 1)) BEGIN
+        :NEW.SFE_CLOCK_PK := SFE_CLOCK_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "SFE_CLOCK_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

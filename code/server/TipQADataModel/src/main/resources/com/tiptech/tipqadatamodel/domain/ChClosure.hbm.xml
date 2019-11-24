@@ -97,4 +97,46 @@
       <column length="1" name="CUSTOMER_NOTIFIED" not-null="true"/>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "CH_CLOSURE_PK" ON "CH_CLOSURE" ("CH_CLOSURE_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "CH_CLOSURE001" ON "CH_CLOSURE" ("CHSN", "CH_LETTER", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "CH_CLOSURE_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "CH_CLOSURE_TRG" 
+      BEFORE INSERT ON CH_CLOSURE
+      FOR EACH ROW 
+       WHEN ((NEW.CH_CLOSURE_PK IS NULL) OR (NEW.CH_CLOSURE_PK &lt; 1)) BEGIN
+        :NEW.CH_CLOSURE_PK := CH_CLOSURE_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "CH_CLOSURE_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

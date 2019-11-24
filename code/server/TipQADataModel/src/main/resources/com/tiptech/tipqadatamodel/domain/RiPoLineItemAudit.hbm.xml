@@ -167,4 +167,46 @@
       <column name="RELEASE_NUM" not-null="true" precision="10" scale="0"/>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "RI_PO_LINE_ITEM_AUDIT_PK" ON "RI_PO_LINE_ITEM_AUDIT" ("RI_PO_LINE_ITEM_AUDIT_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "RI_PO_LINE_ITEM_AUDIT001" ON "RI_PO_LINE_ITEM_AUDIT" ("BUSINESS_UNIT", "PO_NUMBER", "RELEASE_NUM", "PO_LINE", "REVISION") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "RI_PO_LINE_ITEM_AUDIT_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "RI_PO_LINE_ITEM_AUDIT_TRG" 
+      BEFORE INSERT ON RI_PO_LINE_ITEM_AUDIT
+      FOR EACH ROW 
+       WHEN ((NEW.RI_PO_LINE_ITEM_AUDIT_PK IS NULL) OR (NEW.RI_PO_LINE_ITEM_AUDIT_PK &lt; 1)) BEGIN
+        :NEW.RI_PO_LINE_ITEM_AUDIT_PK := RI_PO_LINE_ITEM_AUDIT_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "RI_PO_LINE_ITEM_AUDIT_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

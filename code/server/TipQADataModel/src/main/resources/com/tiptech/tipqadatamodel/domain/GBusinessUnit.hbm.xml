@@ -667,4 +667,46 @@
             <column length="255" name="PORTAL_HELP_FILE"></column>
         </property>
     </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_BUSINESS_UNIT_PK" ON "G_BUSINESS_UNIT" ("G_BUSINESS_UNIT_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_BUSINESS_UNIT001" ON "G_BUSINESS_UNIT" ("BUSINESS_UNIT", "BUSINESS_UNIT_REV") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "G_BUSINESS_UNIT_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "G_BUSINESS_UNIT_TRG" 
+      BEFORE INSERT ON G_BUSINESS_UNIT
+      FOR EACH ROW 
+       WHEN ((NEW.G_BUSINESS_UNIT_PK IS NULL) OR (NEW.G_BUSINESS_UNIT_PK &lt; 1)) BEGIN
+        :NEW.G_BUSINESS_UNIT_PK := G_BUSINESS_UNIT_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "G_BUSINESS_UNIT_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

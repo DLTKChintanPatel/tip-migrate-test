@@ -29,5 +29,14 @@
             </column>
         </property>
     </class>
-</hibernate-mapping>
 
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "Q_TYPE_QUICKFIELD_IDX" ON "Q_TYPE_QUICKFIELD" ("Q_TYPE", "Q_FIELD_ID") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+</hibernate-mapping>

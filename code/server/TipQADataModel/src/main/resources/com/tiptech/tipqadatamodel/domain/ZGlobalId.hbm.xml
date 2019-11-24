@@ -53,4 +53,13 @@ Contributor(s):
             </column>
         </property>
     </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "Z_GLOBAL_ID_PK" ON "Z_GLOBAL_ID" ("NAME") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
 </hibernate-mapping>

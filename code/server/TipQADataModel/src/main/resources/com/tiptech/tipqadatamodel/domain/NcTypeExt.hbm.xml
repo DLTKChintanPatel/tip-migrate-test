@@ -89,4 +89,12 @@
             <column length="1" name="LOCK_PN_REV_FLD_GEN" not-null="true" />
         </property>
     </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "NC_TYPE_EXT_PRIMARY" ON "NC_TYPE_EXT" ("NC_TYPE_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
 </hibernate-mapping>

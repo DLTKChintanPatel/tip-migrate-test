@@ -40,4 +40,54 @@
       </column>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_MODEL_NUMBER_PK" ON "G_MODEL_NUMBER" ("G_MODEL_NUMBER_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "G_MODEL_NUMBER02" ON "G_MODEL_NUMBER" ("MODEL_NUMBER", "R_STATUS", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_MODEL_NUMBER01" ON "G_MODEL_NUMBER" ("MODEL_NUMBER", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "G_MODEL_NUMBER_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "G_MODEL_NUMBER_TRG" 
+      BEFORE INSERT ON G_MODEL_NUMBER
+      FOR EACH ROW 
+       WHEN ((NEW.G_MODEL_NUMBER_PK IS NULL) OR (NEW.G_MODEL_NUMBER_PK &lt; 1)) BEGIN
+        :NEW.G_MODEL_NUMBER_PK := G_MODEL_NUMBER_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "G_MODEL_NUMBER_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

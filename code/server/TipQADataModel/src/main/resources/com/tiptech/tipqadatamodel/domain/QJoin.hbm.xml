@@ -60,4 +60,13 @@ Contributor(s):
             <column name="JOIN_LEVEL" not-null="true" precision="2" scale="0"/>
         </property>
     </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "Q_JOIN_IDX" ON "Q_JOIN" ("JOIN_TABLE", "Q_TYPE", "JOIN_TEXT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
 </hibernate-mapping>

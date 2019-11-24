@@ -105,4 +105,62 @@
       </column>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE INDEX "G_REPAIR_ORDERS003" ON "G_REPAIR_ORDERS" ("BUSINESS_UNIT", "R_STATUS") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_REPAIR_ORDERS001" ON "G_REPAIR_ORDERS" ("REPAIR_NUMBER", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "G_REPAIR_ORDERS002" ON "G_REPAIR_ORDERS" ("PART_NUMBER") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_REPAIR_ORDERS_PK" ON "G_REPAIR_ORDERS" ("G_REPAIR_ORDERS_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "G_REPAIR_ORDERS_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "G_REPAIR_ORDERS_TRG" 
+      BEFORE INSERT ON G_REPAIR_ORDERS
+      FOR EACH ROW 
+       WHEN ((NEW.G_REPAIR_ORDERS_PK IS NULL) OR (NEW.G_REPAIR_ORDERS_PK &lt; 1)) BEGIN
+        :NEW.G_REPAIR_ORDERS_PK := G_REPAIR_ORDERS_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "G_REPAIR_ORDERS_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

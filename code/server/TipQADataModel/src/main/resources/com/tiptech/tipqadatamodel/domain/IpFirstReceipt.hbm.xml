@@ -195,4 +195,54 @@
       <column length="1" name="CUSTOMER_OVERSIGHT_REQ" not-null="true"/>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "IP_FIRST_RECEIPT_PK" ON "IP_FIRST_RECEIPT" ("IP_FIRST_RECEIPT_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "IP_FIRST_RECEIPT01" ON "IP_FIRST_RECEIPT" ("IP_FIRST_RECPT_ID", "REVISION", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "IP_FIRST_RECEIPT02" ON "IP_FIRST_RECEIPT" ("PART_NUMBER", "PART_REVISION", "OPERATION_CODE") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "IP_FIRST_RECEIPT_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "IP_FIRST_RECEIPT_TRG" 
+      BEFORE INSERT ON IP_FIRST_RECEIPT
+      FOR EACH ROW 
+       WHEN ((NEW.IP_FIRST_RECEIPT_PK IS NULL) OR (NEW.IP_FIRST_RECEIPT_PK &lt; 1)) BEGIN
+        :NEW.IP_FIRST_RECEIPT_PK := IP_FIRST_RECEIPT_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "IP_FIRST_RECEIPT_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

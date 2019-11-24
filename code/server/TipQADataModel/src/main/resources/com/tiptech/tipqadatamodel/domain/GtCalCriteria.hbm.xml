@@ -236,4 +236,62 @@
       </column>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "GT_CAL_CRITERIA_PK" ON "GT_CAL_CRITERIA" ("GT_CAL_CRITERIA_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "GT_CAL_CRITERIA001" ON "GT_CAL_CRITERIA" ("CRIT_SN", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "GT_CAL_CRITERIA002" ON "GT_CAL_CRITERIA" ("TOOL_NUM") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "GT_CAL_CRITERIA003" ON "GT_CAL_CRITERIA" ("CRIT_SN", "CRIT_REV") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "GT_CAL_CRITERIA_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "GT_CAL_CRITERIA_TRG" 
+      BEFORE INSERT ON GT_CAL_CRITERIA
+      FOR EACH ROW 
+       WHEN ((NEW.GT_CAL_CRITERIA_PK IS NULL) OR (NEW.GT_CAL_CRITERIA_PK &lt; 1)) BEGIN
+        :NEW.GT_CAL_CRITERIA_PK := GT_CAL_CRITERIA_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "GT_CAL_CRITERIA_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

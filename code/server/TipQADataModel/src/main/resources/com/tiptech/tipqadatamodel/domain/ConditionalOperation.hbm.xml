@@ -63,4 +63,13 @@ Contributor(s):
             <column name="VALUE_ALLOWED" length="1" not-null="true" />
         </property>
     </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "CONDITIONAL_OPERATION_IDX" ON "CONDITIONAL_OPERATION" ("ID", "OP_GROUP_NAME") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
 </hibernate-mapping>

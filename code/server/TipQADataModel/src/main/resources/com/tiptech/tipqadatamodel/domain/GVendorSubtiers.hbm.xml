@@ -53,4 +53,13 @@ Contributor(s):
     </composite-id>
     
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_VENDOR_SUBTIERS001" ON "G_VENDOR_SUBTIERS" ("G_VENDOR_SITES_PK", "G_VENDOR_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
 </hibernate-mapping>

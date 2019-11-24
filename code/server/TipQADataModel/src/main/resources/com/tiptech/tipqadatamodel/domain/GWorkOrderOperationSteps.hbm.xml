@@ -173,4 +173,62 @@
       <column length="8" name="PLAN_APPROVAL_STATUS"/>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_WORK_ORDER_OPER_STEPS_PK" ON "G_WORK_ORDER_OPERATION_STEPS" ("G_WORK_ORDER_OPER_STEPS_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_WORK_ORDER_OPERATION_STEPS1" ON "G_WORK_ORDER_OPERATION_STEPS" ("STEP_SN", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_WORK_ORDER_OPERATION_STEPS2" ON "G_WORK_ORDER_OPERATION_STEPS" ("WORK_ORDER", "STEP_ORDER", "STEP_ORDER_SUB", "ROUTE_REV", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "G_WORK_ORDER_OPERATION_STEPS3" ON "G_WORK_ORDER_OPERATION_STEPS" ("WORK_ORDER", "STEP_ORDER", "HOST_ITEMID", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "G_WORK_ORDER_OPER_STEPS_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "G_WORK_ORDER_OPER_STEPS_TRG" 
+      BEFORE INSERT ON G_WORK_ORDER_OPERATION_STEPS
+      FOR EACH ROW 
+       WHEN ((NEW.G_WORK_ORDER_OPER_STEPS_PK IS NULL) OR (NEW.G_WORK_ORDER_OPER_STEPS_PK &lt; 1)) BEGIN
+        :NEW.G_WORK_ORDER_OPER_STEPS_PK := G_WORK_ORDER_OPER_STEPS_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "G_WORK_ORDER_OPER_STEPS_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

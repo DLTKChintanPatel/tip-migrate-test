@@ -58,4 +58,13 @@
       </column>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_DM_CUSTOMER_REL001" ON "G_DM_CUSTOMER_REL" ("DM_DOCUMENT_PK", "G_CUSTOMER_PK", "SITE_ID") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
 </hibernate-mapping>

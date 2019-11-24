@@ -30,5 +30,41 @@
 </property>
 
     </class>
-</hibernate-mapping>
 
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "CONDTNL_FRMT_EMAIL_RCPNT_PK" ON "CONDTNL_FRMT_EMAIL_RCPNT" ("CONDTNL_FRMT_EMAIL_RCPNT_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "CONDTNL_FRMT_EMAIL_RCPNT_IDX" ON "CONDTNL_FRMT_EMAIL_RCPNT" ("OWNER_ID", "FORMAT_NAME", "MODULE_TYPE", "LOGIN_ID") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "CONDTNL_FRMT_EMAIL_RCPNT_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE OR REPLACE EDITIONABLE TRIGGER "CONDTNL_FRMT_EMAIL_RCPNT_TRG" BEFORE INSERT ON CONDTNL_FRMT_EMAIL_RCPNT FOR EACH ROW  WHEN ((NEW.CONDTNL_FRMT_EMAIL_RCPNT_PK IS NULL) OR (NEW.CONDTNL_FRMT_EMAIL_RCPNT_PK = 0)) BEGIN :NEW.CONDTNL_FRMT_EMAIL_RCPNT_PK := CONDTNL_FRMT_EMAIL_RCPNT_SEQ.NEXTVAL; END;
+      ALTER TRIGGER "CONDTNL_FRMT_EMAIL_RCPNT_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

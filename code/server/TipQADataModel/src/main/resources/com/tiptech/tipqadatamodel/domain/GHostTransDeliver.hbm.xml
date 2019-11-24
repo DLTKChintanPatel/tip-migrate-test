@@ -43,4 +43,46 @@
       <column length="50" name="HOST_ORDER_NUMBER"/>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_HOST_TRANS_DELIVER_PK" ON "G_HOST_TRANS_DELIVER" ("G_HOST_TRANS_DELIVER_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_HOST_TRANS_DELIVER001" ON "G_HOST_TRANS_DELIVER" ("INTERFACE_TRANSACTION_ID", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "G_HOST_TRANS_DELIVER_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "G_HOST_TRANS_DELIVER_TRG" 
+      BEFORE INSERT ON G_HOST_TRANS_DELIVER
+      FOR EACH ROW 
+       WHEN ((NEW.G_HOST_TRANS_DELIVER_PK IS NULL) OR (NEW.G_HOST_TRANS_DELIVER_PK &lt; 1)) BEGIN
+        :NEW.G_HOST_TRANS_DELIVER_PK := G_HOST_TRANS_DELIVER_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "G_HOST_TRANS_DELIVER_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

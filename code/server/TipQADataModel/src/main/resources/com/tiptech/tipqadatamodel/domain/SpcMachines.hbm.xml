@@ -30,4 +30,46 @@
       </column>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SPC_MACHINES_PK" ON "SPC_MACHINES" ("SPC_MACHINES_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SPC_MACHINES001" ON "SPC_MACHINES" ("MACHINE", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "SPC_MACHINES_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "SPC_MACHINES_TRG" 
+      BEFORE INSERT ON SPC_MACHINES
+      FOR EACH ROW 
+       WHEN ((NEW.SPC_MACHINES_PK IS NULL) OR (NEW.SPC_MACHINES_PK &lt; 1)) BEGIN
+        :NEW.SPC_MACHINES_PK := SPC_MACHINES_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "SPC_MACHINES_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

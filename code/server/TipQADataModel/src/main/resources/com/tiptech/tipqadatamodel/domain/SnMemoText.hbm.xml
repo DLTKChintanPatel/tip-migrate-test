@@ -28,4 +28,46 @@
       </column>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SN_MEMO_TEXT_PK" ON "SN_MEMO_TEXT" ("SN_MEMO_TEXT_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SN_MEMO_TEXT001" ON "SN_MEMO_TEXT" ("MTSN", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "SN_MEMO_TEXT_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "SN_MEMO_TEXT_TRG" 
+      BEFORE INSERT ON SN_MEMO_TEXT
+      FOR EACH ROW 
+       WHEN ((NEW.SN_MEMO_TEXT_PK IS NULL) OR (NEW.SN_MEMO_TEXT_PK &lt; 1)) BEGIN
+        :NEW.SN_MEMO_TEXT_PK := SN_MEMO_TEXT_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "SN_MEMO_TEXT_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

@@ -36,4 +36,46 @@
       </column>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_DASHBOARD_VALUE_PK" ON "G_DASHBOARD_VALUE" ("G_DASHBOARD_VALUE_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_DASHBOARD_VALUE001" ON "G_DASHBOARD_VALUE" ("ITEM_ID", "SNAPSHOT_DATETIME") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "G_DASHBOARD_VALUE_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "G_DASHBOARD_VALUE_TRG" 
+      BEFORE INSERT ON G_DASHBOARD_VALUE
+      FOR EACH ROW 
+       WHEN ((NEW.G_DASHBOARD_VALUE_PK IS NULL) OR (NEW.G_DASHBOARD_VALUE_PK &lt; 1)) BEGIN
+        :NEW.G_DASHBOARD_VALUE_PK := G_DASHBOARD_VALUE_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "G_DASHBOARD_VALUE_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

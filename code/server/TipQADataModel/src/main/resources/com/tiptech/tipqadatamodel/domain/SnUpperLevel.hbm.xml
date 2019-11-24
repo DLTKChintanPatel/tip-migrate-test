@@ -178,4 +178,62 @@
       <column length="12" name="UL_PART_PLANNER"/>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE INDEX "SNUPPERLEVEL002" ON "SN_UPPER_LEVEL" ("UL_SERIAL_NUMBER") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SN_UPPER_LEVEL_PK" ON "SN_UPPER_LEVEL" ("SN_UPPER_LEVEL_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SNUPPERLEVEL001" ON "SN_UPPER_LEVEL" ("ULSN", "UL_REV", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "SNUPPERLEVEL003" ON "SN_UPPER_LEVEL" ("UL_PART_NUMBER") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "SN_UPPER_LEVEL_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "SN_UPPER_LEVEL_TRG" 
+      BEFORE INSERT ON SN_UPPER_LEVEL
+      FOR EACH ROW 
+       WHEN ((NEW.SN_UPPER_LEVEL_PK IS NULL) OR (NEW.SN_UPPER_LEVEL_PK &lt; 1)) BEGIN
+        :NEW.SN_UPPER_LEVEL_PK := SN_UPPER_LEVEL_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "SN_UPPER_LEVEL_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

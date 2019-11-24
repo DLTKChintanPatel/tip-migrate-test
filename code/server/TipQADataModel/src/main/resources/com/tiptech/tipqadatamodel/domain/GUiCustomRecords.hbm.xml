@@ -35,4 +35,40 @@
             <column length="1" name="ENABLE_CUSTOM_DATA_CAPTURE" not-null="true" default="'F'"/>
         </property>
     </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_UI_CUSTOM_RECORDS_PK" ON "G_UI_CUSTOM_RECORDS" ("G_UI_CUSTOM_RECORDS_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_UI_CUSTOM_RECORDS001" ON "G_UI_CUSTOM_RECORDS" ("REVISION", "MODULE_NAME", "MODULE_FK", "MODULE_REV") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "G_UI_CUSTOM_RECORDS_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE OR REPLACE EDITIONABLE TRIGGER "G_UI_CUSTOM_RECORDS_TRG" BEFORE INSERT ON G_UI_CUSTOM_RECORDS FOR EACH ROW  WHEN ((NEW.G_UI_CUSTOM_RECORDS_PK IS NULL) OR (NEW.G_UI_CUSTOM_RECORDS_PK = 0)) BEGIN :NEW.G_UI_CUSTOM_RECORDS_PK := G_UI_CUSTOM_RECORDS_SEQ.NEXTVAL; END;
+      ALTER TRIGGER "G_UI_CUSTOM_RECORDS_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

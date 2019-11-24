@@ -154,4 +154,54 @@
       <column name="PO_LINE" precision="10" scale="0"/>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "RI_FIRST_ARTICLE_PK" ON "RI_FIRST_ARTICLE" ("RI_FIRST_ARTICLE_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "RI_FIRST_ARTICLE01" ON "RI_FIRST_ARTICLE" ("RI_FIRST_ARTICLE_ID", "BUSINESS_UNIT", "REVISION") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "RI_FIRST_ARTICLE02" ON "RI_FIRST_ARTICLE" ("PART_NUMBER", "PART_REVISION", "V_NUMBER", "SITE_CODE", "MANUFACTURER", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "RI_FIRST_ARTICLE_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "RI_FIRST_ARTICLE_TRG" 
+      BEFORE INSERT ON RI_FIRST_ARTICLE
+      FOR EACH ROW 
+       WHEN ((NEW.RI_FIRST_ARTICLE_PK IS NULL) OR (NEW.RI_FIRST_ARTICLE_PK &lt; 1)) BEGIN
+        :NEW.RI_FIRST_ARTICLE_PK := RI_FIRST_ARTICLE_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "RI_FIRST_ARTICLE_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

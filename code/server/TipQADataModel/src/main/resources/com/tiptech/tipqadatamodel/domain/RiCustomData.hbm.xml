@@ -56,4 +56,32 @@
             <column length="3" name="BUSINESS_UNIT" not-null="true"/>
         </property>
     </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "RI_CUSTOM_DATA_PK" ON "RI_CUSTOM_DATA" ("RI_CUSTOM_DATA_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "RI_CUSTOM_DATA_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE OR REPLACE EDITIONABLE TRIGGER "RI_CUSTOM_DATA_TRG" BEFORE INSERT ON RI_CUSTOM_DATA FOR EACH ROW  WHEN ((NEW.RI_CUSTOM_DATA_PK IS NULL) OR (NEW.RI_CUSTOM_DATA_PK = 0)) BEGIN :NEW.RI_CUSTOM_DATA_PK := RI_CUSTOM_DATA_SEQ.NEXTVAL; END;
+      ALTER TRIGGER "RI_CUSTOM_DATA_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

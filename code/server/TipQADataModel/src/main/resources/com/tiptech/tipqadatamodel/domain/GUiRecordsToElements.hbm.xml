@@ -30,4 +30,13 @@
             <column name="G_UI_ELEMENTS_REVISION" precision="10" scale="0"/>
         </property>
     </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_UI_RECORDS_TO_ELEMENTS001" ON "G_UI_RECORDS_TO_ELEMENTS" ("G_UI_CUSTOM_RECORDS_PK", "G_UI_ELEMENTS_PK", "SCREEN_NAME") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
 </hibernate-mapping>

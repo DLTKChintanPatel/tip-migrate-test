@@ -69,4 +69,54 @@
       <column length="1" name="DOC_VIEWED" not-null="true"/>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "AM_ATTACHMENTS_PK" ON "AM_ATTACHMENTS" ("AM_ATTACHMENTS_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "AM_ATTACHMENTS002" ON "AM_ATTACHMENTS" ("ATTACHMENT_GRP") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "AM_ATTACHMENTS001" ON "AM_ATTACHMENTS" ("AT_SN", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "AM_ATTACHMENTS_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "AM_ATTACHMENTS_TRG" 
+      BEFORE INSERT ON AM_ATTACHMENTS
+      FOR EACH ROW 
+       WHEN ((NEW.AM_ATTACHMENTS_PK IS NULL) OR (NEW.AM_ATTACHMENTS_PK &lt; 1)) BEGIN
+        :NEW.AM_ATTACHMENTS_PK := AM_ATTACHMENTS_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "AM_ATTACHMENTS_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

@@ -53,4 +53,46 @@
       <column length="1" name="R_STATUS" not-null="true"/>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_STANDARD_DISP_PK" ON "G_STANDARD_DISP" ("G_STANDARD_DISP_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_STANDARD_DISP001" ON "G_STANDARD_DISP" ("UNIQUESN", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "G_STANDARD_DISP_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "G_STANDARD_DISP_TRG" 
+      BEFORE INSERT ON G_STANDARD_DISP
+      FOR EACH ROW 
+       WHEN ((NEW.G_STANDARD_DISP_PK IS NULL) OR (NEW.G_STANDARD_DISP_PK &lt; 1)) BEGIN
+        :NEW.G_STANDARD_DISP_PK := G_STANDARD_DISP_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "G_STANDARD_DISP_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

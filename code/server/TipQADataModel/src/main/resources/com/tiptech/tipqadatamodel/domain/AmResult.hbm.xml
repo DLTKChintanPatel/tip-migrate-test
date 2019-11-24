@@ -124,4 +124,46 @@
       <column name="INST_ATTACHMENT_GRP" not-null="true" precision="10" scale="0"/>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "AM_RESULT_PK" ON "AM_RESULT" ("AM_RESULT_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "AM_RESULT001" ON "AM_RESULT" ("AMSN", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "AM_RESULT_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "AM_RESULT_TRG" 
+      BEFORE INSERT ON AM_RESULT
+      FOR EACH ROW 
+       WHEN ((NEW.AM_RESULT_PK IS NULL) OR (NEW.AM_RESULT_PK &lt; 1)) BEGIN
+       :NEW.AM_RESULT_PK := AM_RESULT_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "AM_RESULT_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

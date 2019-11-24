@@ -90,4 +90,46 @@
       </column>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SPR_PWADMIN_PK" ON "SPR_PWADMIN" ("SPR_PWADMIN_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SPR_PWADMIN001" ON "SPR_PWADMIN" ("SECURITY_GROUP", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "SPR_PWADMIN_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "SPR_PWADMIN_TRG" 
+      BEFORE INSERT ON SPR_PWADMIN
+      FOR EACH ROW 
+       WHEN ((NEW.SPR_PWADMIN_PK IS NULL) OR (NEW.SPR_PWADMIN_PK &lt; 1)) BEGIN
+        :NEW.SPR_PWADMIN_PK := SPR_PWADMIN_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "SPR_PWADMIN_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

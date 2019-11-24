@@ -48,4 +48,13 @@ Contributor(s):
             <column name="QUERY" length="999999" />
         </property>
     </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "CONDITIONAL_OP_GROUP_PK" ON "CONDITIONAL_OP_GROUP" ("NAME") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
 </hibernate-mapping>

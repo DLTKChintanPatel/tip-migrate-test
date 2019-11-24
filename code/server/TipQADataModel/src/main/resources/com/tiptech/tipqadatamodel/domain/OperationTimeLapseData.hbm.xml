@@ -32,4 +32,32 @@
         <column name="SUB_STEP_ORDER" precision="10" scale="0"  not-null="true"/>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "OPERATION_TIME_LAPSE_DATA_PK" ON "OPERATION_TIME_LAPSE_DATA" ("OPERATION_TIME_LAPSE_DATA_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "OPERATION_TIME_LAPSE_DATA_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE OR REPLACE EDITIONABLE TRIGGER "OPERATION_TIME_LAPSE_DATA_TRG" BEFORE INSERT ON OPERATION_TIME_LAPSE_DATA FOR EACH ROW  WHEN ((NEW.OPERATION_TIME_LAPSE_DATA_PK IS NULL) OR (NEW.OPERATION_TIME_LAPSE_DATA_PK = 0)) BEGIN :NEW.OPERATION_TIME_LAPSE_DATA_PK := OPERATION_TIME_LAPSE_DATA_SEQ.NEXTVAL; END;
+      ALTER TRIGGER "OPERATION_TIME_LAPSE_DATA_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

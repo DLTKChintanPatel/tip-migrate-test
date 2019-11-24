@@ -38,4 +38,13 @@
         <column length="8" name="WHO_MODIFIED" />
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "AM_AUDIT_TO_CRIT_HIST01" ON "AM_AUDIT_TO_CRIT_HIST" ("AUDIT_TYPE_CODE", "CRIT_CODE", "BUSINESS_UNIT", "DATE_MODIFIED") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
 </hibernate-mapping>

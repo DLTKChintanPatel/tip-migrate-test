@@ -165,4 +165,46 @@
       </column>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "GT_RR_DETAIL_PK" ON "GT_RR_DETAIL" ("GT_RR_DETAIL_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "GT_RR_DETAIL001" ON "GT_RR_DETAIL" ("GTRRSN", "SESSION_SN", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "GT_RR_DETAIL_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "GT_RR_DETAIL_TRG" 
+      BEFORE INSERT ON GT_RR_DETAIL
+      FOR EACH ROW 
+       WHEN ((NEW.GT_RR_DETAIL_PK IS NULL) OR (NEW.GT_RR_DETAIL_PK &lt; 1)) BEGIN
+        :NEW.GT_RR_DETAIL_PK := GT_RR_DETAIL_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "GT_RR_DETAIL_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

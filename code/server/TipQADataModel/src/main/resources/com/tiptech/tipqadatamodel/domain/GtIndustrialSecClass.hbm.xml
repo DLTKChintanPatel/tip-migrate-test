@@ -35,4 +35,46 @@
         </column>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "GT_INDUSTRIAL_SEC_CLASS_PK" ON "GT_INDUSTRIAL_SEC_CLASS" ("GT_INDUSTRIAL_SEC_CLASS_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "GT_INDUSTRIAL_SEC_CLASS01" ON "GT_INDUSTRIAL_SEC_CLASS" ("INDUSTRIAL_SEC_CLASS", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "GT_INDUSTRIAL_SEC_CLASS_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "GT_INDUSTRIAL_SEC_CLASS_TRG" 
+      BEFORE INSERT ON GT_INDUSTRIAL_SEC_CLASS
+      FOR EACH ROW 
+       WHEN ((NEW.GT_INDUSTRIAL_SEC_CLASS_PK IS NULL) OR (NEW.GT_INDUSTRIAL_SEC_CLASS_PK &lt; 1)) BEGIN
+        :NEW.GT_INDUSTRIAL_SEC_CLASS_PK := GT_INDUSTRIAL_SEC_CLASS_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "GT_INDUSTRIAL_SEC_CLASS_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

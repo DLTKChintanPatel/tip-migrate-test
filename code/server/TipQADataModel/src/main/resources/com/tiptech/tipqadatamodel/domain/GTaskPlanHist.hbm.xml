@@ -105,4 +105,21 @@ and open the template in the editor.
       <column length="1" name="IS_TASK_RESULT_TEXT_REVISED"/>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE INDEX "G_TASK_PLAN_HIST002" ON "G_TASK_PLAN_HIST" ("SN", "BUSINESS_UNIT", "REVISION") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "G_TASK_PLAN_HIST001" ON "G_TASK_PLAN_HIST" ("TPSN", "BUSINESS_UNIT", "REVISION") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
 </hibernate-mapping>

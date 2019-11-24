@@ -50,4 +50,13 @@ Contributor(s):
             </column>
         </property>
     </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "Q_OP_GROUP_PK" ON "Q_OP_GROUP" ("NAME") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
 </hibernate-mapping>

@@ -60,4 +60,13 @@ Contributor(s):
             <column length="50" name="DISPLAY_KEY"/>
         </property>
     </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "Q_CHOICE_IDX" ON "Q_CHOICE" ("OP_ID", "Q_VALUE") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
 </hibernate-mapping>

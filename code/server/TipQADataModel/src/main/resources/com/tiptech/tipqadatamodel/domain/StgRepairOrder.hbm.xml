@@ -92,5 +92,39 @@
             <column name="HOST_LAST_MODIFIED_DATE" length="8"/>
         </property>
     </class>
-</hibernate-mapping>
 
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "STG_REPAIR_ORDER_PK" ON "STG_REPAIR_ORDER" ("REPAIR_ORDER_ID") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "STG_REPAIR_ORDER_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "STG_REPAIR_ORDER_TRG" 
+      BEFORE INSERT ON STG_REPAIR_ORDER
+      FOR EACH ROW 
+       WHEN ((NEW.REPAIR_ORDER_ID IS NULL) OR (NEW.REPAIR_ORDER_ID &lt; 1)) BEGIN
+       :NEW.REPAIR_ORDER_ID := STG_REPAIR_ORDER_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "STG_REPAIR_ORDER_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

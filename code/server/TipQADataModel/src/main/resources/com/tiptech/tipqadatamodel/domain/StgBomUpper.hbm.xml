@@ -60,5 +60,39 @@
     </property>
 
   </class>
-</hibernate-mapping>
 
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "STG_BOM_UPPER_PK" ON "STG_BOM_UPPER" ("BOM_UPPER_ID") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "STG_BOM_UPPER_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "STG_BOM_UPPER_TRG" 
+      BEFORE INSERT ON STG_BOM_UPPER
+      FOR EACH ROW 
+       WHEN ((NEW.BOM_UPPER_ID IS NULL) OR (NEW.BOM_UPPER_ID &lt; 1)) BEGIN
+       :NEW.BOM_UPPER_ID := STG_BOM_UPPER_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "STG_BOM_UPPER_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

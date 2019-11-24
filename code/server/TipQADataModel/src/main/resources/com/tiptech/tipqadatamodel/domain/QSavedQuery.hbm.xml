@@ -73,4 +73,40 @@ Contributor(s):
       </column>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "Q_SAVED_QUERY_PK" ON "Q_SAVED_QUERY" ("ID") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "Q_SAVED_QUERY_IDX" ON "Q_SAVED_QUERY" ("OWNER_ID", "NAME", "Q_TYPE") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "Q_SAVED_QUERY_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE OR REPLACE EDITIONABLE TRIGGER "Q_SAVED_QUERY_TRG" BEFORE INSERT ON Q_SAVED_QUERY FOR EACH ROW  WHEN ((NEW.ID IS NULL) OR (NEW.ID = 0)) BEGIN :NEW.ID := Q_SAVED_QUERY_SEQ.NEXTVAL; END;
+      ALTER TRIGGER "Q_SAVED_QUERY_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

@@ -50,4 +50,40 @@
             </column>
         </property>
     </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "TCM_WO_RELATION_PK" ON "TCM_WO_RELATION" ("TCM_WO_RELATION_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "TCM_WO_RELATION001" ON "TCM_WO_RELATION" ("C_NAME", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "TCM_WO_RELATION_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE OR REPLACE EDITIONABLE TRIGGER "TCM_WO_RELATION_TRG" BEFORE INSERT ON TCM_WO_RELATION FOR EACH ROW  WHEN ((NEW.TCM_WO_RELATION_PK IS NULL) OR (NEW.TCM_WO_RELATION_PK = 0)) BEGIN :NEW.TCM_WO_RELATION_PK := TCM_WO_RELATION_SEQ.NEXTVAL; END;
+      ALTER TRIGGER "TCM_WO_RELATION_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

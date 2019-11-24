@@ -82,4 +82,13 @@ Contributor(s):
             </column>
         </property>
     </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "CONDITIONAL_FORMAT_IDX" ON "CONDITIONAL_FORMAT" ("OWNER_ID", "FORMAT_NAME", "MODULE_TYPE") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
 </hibernate-mapping>

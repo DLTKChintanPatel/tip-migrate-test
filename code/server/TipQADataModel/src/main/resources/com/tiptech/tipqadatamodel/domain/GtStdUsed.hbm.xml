@@ -34,4 +34,46 @@
       <column length="3" name="BUSINESS_UNIT" not-null="true"/>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "GT_STD_USED_PK" ON "GT_STD_USED" ("GT_STD_USED_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "GT_STD_USED001" ON "GT_STD_USED" ("TOOL_NUM", "STD_TOOL_NUM", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "GT_STD_USED_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "GT_STD_USED_TRG" 
+      BEFORE INSERT ON GT_STD_USED
+      FOR EACH ROW 
+       WHEN ((NEW.GT_STD_USED_PK IS NULL) OR (NEW.GT_STD_USED_PK &lt; 1)) BEGIN
+        :NEW.GT_STD_USED_PK := GT_STD_USED_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "GT_STD_USED_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

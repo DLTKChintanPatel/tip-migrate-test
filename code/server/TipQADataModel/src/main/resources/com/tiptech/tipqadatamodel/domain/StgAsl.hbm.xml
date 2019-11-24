@@ -75,4 +75,38 @@
         </property>
 
     </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "STG_ASL_PK" ON "STG_ASL" ("ASL_ID") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "STG_ASL_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "STG_ASL_TRG" 
+      BEFORE INSERT ON STG_ASL
+      FOR EACH ROW 
+       WHEN ((NEW.ASL_ID IS NULL) OR (NEW.ASL_ID &lt; 1)) BEGIN
+       :NEW.ASL_ID := STG_ASL_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "STG_ASL_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

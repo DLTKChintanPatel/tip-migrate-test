@@ -200,4 +200,46 @@
       <column length="20" name="RISK_ASSESSMENT_LEVEL"/>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "CALINE_D_PK" ON "CALINE_D" ("CALINE_D_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "CALINE_D001" ON "CALINE_D" ("CASN", "CA_LETTER", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "CALINE_D_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "CALINE_D_TRG" 
+      BEFORE INSERT ON CALINE_D
+      FOR EACH ROW 
+       WHEN ((NEW.CALINE_D_PK IS NULL) OR (NEW.CALINE_D_PK &lt; 1)) BEGIN
+        :NEW.CALINE_D_PK := CALINE_D_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "CALINE_D_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

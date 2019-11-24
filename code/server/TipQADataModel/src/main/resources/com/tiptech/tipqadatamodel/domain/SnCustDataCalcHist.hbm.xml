@@ -39,4 +39,32 @@
             <column length="10" name="MODULE_NAME"/>
         </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SN_CUST_DATA_CALC_HIST_PK" ON "SN_CUST_DATA_CALC_HIST" ("SN_CUST_DATA_CALC_HIST_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "SN_CUST_DATA_CALC_HIST_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE OR REPLACE EDITIONABLE TRIGGER "SN_CUST_DATA_CALC_HIST_TRG" BEFORE INSERT ON SN_CUST_DATA_CALC_HIST FOR EACH ROW  WHEN ((NEW.SN_CUST_DATA_CALC_HIST_PK IS NULL) OR (NEW.SN_CUST_DATA_CALC_HIST_PK = 0)) BEGIN :NEW.SN_CUST_DATA_CALC_HIST_PK := SN_CUST_DATA_CALC_HIST_SEQ.NEXTVAL; END;
+      ALTER TRIGGER "SN_CUST_DATA_CALC_HIST_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

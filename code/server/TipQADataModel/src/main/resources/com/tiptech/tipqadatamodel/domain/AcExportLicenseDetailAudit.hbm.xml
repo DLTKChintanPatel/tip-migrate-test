@@ -75,4 +75,46 @@
       <column name="AC_EXPORT_LICENSE_DETAIL_PK" precision="10" scale="0"/>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "AC_EXPORT_LIC_DETAIL_AUDIT_PK" ON "AC_EXPORT_LICENSE_DETAIL_AUDIT" ("AC_EXPORT_LIC_DETAIL_AUDIT_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "AC_EXPORT_LICENSE_DET_AUDIT001" ON "AC_EXPORT_LICENSE_DETAIL_AUDIT" ("DETAIL_ELSN", "REVISION", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "AC_EXPORT_LIC_DETAIL_AUDIT_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "AC_EXPORT_LIC_DETAIL_AUDIT_TRG" 
+      BEFORE INSERT ON AC_EXPORT_LICENSE_DETAIL_AUDIT
+      FOR EACH ROW 
+       WHEN ((NEW.AC_EXPORT_LIC_DETAIL_AUDIT_PK IS NULL) OR (NEW.AC_EXPORT_LIC_DETAIL_AUDIT_PK &lt; 1)) BEGIN
+        :NEW.AC_EXPORT_LIC_DETAIL_AUDIT_PK := AC_EXPORT_LIC_DETAIL_AUDIT_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "AC_EXPORT_LIC_DETAIL_AUDIT_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

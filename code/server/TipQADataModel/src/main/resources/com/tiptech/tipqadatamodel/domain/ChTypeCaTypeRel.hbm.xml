@@ -25,4 +25,46 @@
       </column>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "CH_TYPE_CA_TYPE_REL_PK" ON "CH_TYPE_CA_TYPE_REL" ("CH_TYPE_CA_TYPE_REL_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "CH_TYPE_CA_TYPE_REL1" ON "CH_TYPE_CA_TYPE_REL" ("CH_TYPE", "CA_TYPE", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "CH_TYPE_CA_TYPE_REL_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "CH_TYPE_CA_TYPE_REL_TRG" 
+      BEFORE INSERT ON CH_TYPE_CA_TYPE_REL
+      FOR EACH ROW 
+       WHEN ((NEW.CH_TYPE_CA_TYPE_REL_PK IS NULL) OR (NEW.CH_TYPE_CA_TYPE_REL_PK &lt; 1)) BEGIN
+        :NEW.CH_TYPE_CA_TYPE_REL_PK := CH_TYPE_CA_TYPE_REL_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "CH_TYPE_CA_TYPE_REL_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

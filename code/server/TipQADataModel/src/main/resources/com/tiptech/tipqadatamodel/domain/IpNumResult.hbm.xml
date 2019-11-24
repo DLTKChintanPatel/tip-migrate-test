@@ -89,4 +89,54 @@
       <column name="DISPLAY_NUMBER" precision="10" scale="0"/>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "IP_NUM_RESULT002" ON "IP_NUM_RESULT" ("NUM_RESULT_SN", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "IP_NUM_RESULT_PK" ON "IP_NUM_RESULT" ("IP_NUM_RESULT_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "IP_NUM_RESULT001" ON "IP_NUM_RESULT" ("IPSN") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "IP_NUM_RESULT_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "IP_NUM_RESULT_TRG" 
+      BEFORE INSERT ON IP_NUM_RESULT
+      FOR EACH ROW 
+       WHEN ((NEW.IP_NUM_RESULT_PK IS NULL) OR (NEW.IP_NUM_RESULT_PK &lt; 1)) BEGIN
+        :NEW.IP_NUM_RESULT_PK := IP_NUM_RESULT_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "IP_NUM_RESULT_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

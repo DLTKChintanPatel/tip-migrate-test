@@ -19,4 +19,12 @@
       <column name="SCALE_FACTOR" not-null="true" precision="6" scale="2"/>             
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SR_PO_SCALE_PK" ON "SR_PO_SCALE" ("BUSINESS_UNIT", "SR_CATEGORY", "DAYS_EARLY_LATE") 
+    </create>
+    <drop></drop>
+  </database-object>
+
 </hibernate-mapping>

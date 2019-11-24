@@ -86,4 +86,46 @@
       <column length="1" name="DOCUMENT_STORED_AS" not-null="true"/>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "DM_RELEASED_PK" ON "DM_RELEASED" ("DM_RELEASED_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "DM_RELEASED01" ON "DM_RELEASED" ("DMSN", "BUSINESS_UNIT", "DOC_REV") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "DM_RELEASED_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "DM_RELEASED_TRG" 
+      BEFORE INSERT ON DM_RELEASED
+      FOR EACH ROW 
+       WHEN ((NEW.DM_RELEASED_PK IS NULL) OR (NEW.DM_RELEASED_PK &lt; 1)) BEGIN
+        :NEW.DM_RELEASED_PK := DM_RELEASED_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "DM_RELEASED_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

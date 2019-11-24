@@ -72,4 +72,46 @@
       </column>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SN_DEFECT_POPUP_PK" ON "SN_DEFECT_POPUP" ("SN_DEFECT_POPUP_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SN_DEFECT_POPUP001" ON "SN_DEFECT_POPUP" ("SNSN", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "SN_DEFECT_POPUP_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "SN_DEFECT_POPUP_TRG" 
+      BEFORE INSERT ON SN_DEFECT_POPUP
+      FOR EACH ROW 
+       WHEN ((NEW.SN_DEFECT_POPUP_PK IS NULL) OR (NEW.SN_DEFECT_POPUP_PK &lt; 1)) BEGIN
+        :NEW.SN_DEFECT_POPUP_PK := SN_DEFECT_POPUP_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "SN_DEFECT_POPUP_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

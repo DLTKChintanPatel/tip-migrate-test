@@ -211,4 +211,54 @@
       <column name="TM_TRAINING_CLASS_PK" precision="10" scale="0"/>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "TM_TRAINING_CLASS_HIST_PK" ON "TM_TRAINING_CLASS_HIST" ("TM_TRAINING_CLASS_HIST_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "TM_TRAINING_CLASSHIST001" ON "TM_TRAINING_CLASS_HIST" ("TRAINING_CLASS_SN", "BUSINESS_UNIT", "REVISION") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "TM_TRAINING_CLASSHIST002" ON "TM_TRAINING_CLASS_HIST" ("TRAINING_CLASS_SN", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "TM_TRAINING_CLASS_HIST_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "TM_TRAINING_CLASS_HIST_TRG" 
+      BEFORE INSERT ON TM_TRAINING_CLASS_HIST
+      FOR EACH ROW 
+       WHEN ((NEW.TM_TRAINING_CLASS_HIST_PK IS NULL) OR (NEW.TM_TRAINING_CLASS_HIST_PK &lt; 1)) BEGIN
+        :NEW.TM_TRAINING_CLASS_HIST_PK := TM_TRAINING_CLASS_HIST_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "TM_TRAINING_CLASS_HIST_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

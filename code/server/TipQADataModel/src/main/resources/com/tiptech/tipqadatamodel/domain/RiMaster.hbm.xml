@@ -152,4 +152,54 @@
       <column length="15" name="SITE_CODE" not-null="true"/>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "RI_MASTER_PK" ON "RI_MASTER" ("RI_MASTER_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "RI_MASTER001" ON "RI_MASTER" ("PART_NUMBER", "PART_REVISION", "SUPPLIER", "SITE_CODE", "MANUFACTURER", "PART_FAMILY", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "RI_MASTER002" ON "RI_MASTER" ("BUSINESS_UNIT", "PART_NUMBER", "SUPPLIER", "SITE_CODE") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "RI_MASTER_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "RI_MASTER_TRG" 
+      BEFORE INSERT ON RI_MASTER
+      FOR EACH ROW 
+       WHEN ((NEW.RI_MASTER_PK IS NULL) OR (NEW.RI_MASTER_PK &lt; 1)) BEGIN
+        :NEW.RI_MASTER_PK := RI_MASTER_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "RI_MASTER_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

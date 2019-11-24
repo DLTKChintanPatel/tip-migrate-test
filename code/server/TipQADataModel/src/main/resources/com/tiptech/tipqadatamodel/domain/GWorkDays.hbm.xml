@@ -29,4 +29,46 @@
       </column>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_WORK_DAYS_PK" ON "G_WORK_DAYS" ("G_WORK_DAYS_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_WORK_DAYS001" ON "G_WORK_DAYS" ("CALENDAR_DATE", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "G_WORK_DAYS_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "G_WORK_DAYS_TRG" 
+      BEFORE INSERT ON G_WORK_DAYS
+      FOR EACH ROW 
+       WHEN ((NEW.G_WORK_DAYS_PK IS NULL) OR (NEW.G_WORK_DAYS_PK &lt; 1)) BEGIN
+        :NEW.G_WORK_DAYS_PK := G_WORK_DAYS_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "G_WORK_DAYS_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

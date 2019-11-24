@@ -552,4 +552,54 @@
       <column name="OPCODE_REVISION" precision="10" scale="0"/>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE INDEX "INTSNTRANSTMP001" ON "INT_SN_TRANS_TMP" ("SERIALNUM", "PART_NUMBER", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "INTSNTRANSTMP002" ON "INT_SN_TRANS_TMP" ("OPDATETIME") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "INT_SN_TRANS_TMP_PK" ON "INT_SN_TRANS_TMP" ("SN_TRANS_TMP_ID") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "INT_SN_TRANS_TMP_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "INT_SN_TRANS_TMP_TRG" 
+      BEFORE INSERT ON INT_SN_TRANS_TMP
+      FOR EACH ROW 
+       WHEN ((NEW.SN_TRANS_TMP_ID IS NULL) OR (NEW.SN_TRANS_TMP_ID &lt; 1)) BEGIN
+       :NEW.SN_TRANS_TMP_ID := INT_SN_TRANS_TMP_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "INT_SN_TRANS_TMP_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

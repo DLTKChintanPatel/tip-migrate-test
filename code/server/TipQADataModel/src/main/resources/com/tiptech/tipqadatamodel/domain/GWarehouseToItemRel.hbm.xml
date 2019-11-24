@@ -56,5 +56,14 @@
     </property>
 
   </class>
-</hibernate-mapping>
 
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_WAREHOUSE_TO_ITEM_REL_PK" ON "G_WAREHOUSE_TO_ITEM_REL" ("BUSINESS_UNIT", "WAREHOUSE", "PART_NUMBER") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+</hibernate-mapping>

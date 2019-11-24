@@ -105,4 +105,46 @@
       <column length="1" name="COSTPOINT_DISPOSITION" not-null="true"/>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_CAUSE_CODES_PK" ON "G_CAUSE_CODES" ("G_CAUSE_CODES_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_CAUSE_CODES001" ON "G_CAUSE_CODES" ("CAUSE_CODE", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "G_CAUSE_CODES_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "G_CAUSE_CODES_TRG" 
+      BEFORE INSERT ON G_CAUSE_CODES
+      FOR EACH ROW 
+       WHEN ((NEW.G_CAUSE_CODES_PK IS NULL) OR (NEW.G_CAUSE_CODES_PK &lt; 1)) BEGIN
+        :NEW.G_CAUSE_CODES_PK := G_CAUSE_CODES_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "G_CAUSE_CODES_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

@@ -252,4 +252,46 @@
             <column length="1" name="ENABLE_EXTERNAL_TRANS_LOGGING" />
         </property>
     </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_SETUP_PK" ON "G_SETUP" ("G_SETUP_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_SETUP001" ON "G_SETUP" ("GSETUP_SN") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "G_SETUP_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "G_SETUP_TRG" 
+      BEFORE INSERT ON G_SETUP
+      FOR EACH ROW 
+       WHEN ((NEW.G_SETUP_PK IS NULL) OR (NEW.G_SETUP_PK &lt; 1)) BEGIN
+        :NEW.G_SETUP_PK := G_SETUP_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "G_SETUP_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

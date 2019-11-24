@@ -34,4 +34,12 @@
             </column>
         </property>
     </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SN_SPEC_INSTRUCTIONS_EXT001" ON "SN_SPEC_INSTRUCTIONS_EXT" ("SPEC_INST_SN", "SPEC_INST_REV", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
 </hibernate-mapping>

@@ -542,4 +542,126 @@
             <column length="10" name="SPLIT_FROM_NC"/>
         </property>
     </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "NONCONFORM_PK" ON "NONCONFORM" ("NONCONFORM_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "NONCONFORM001" ON "NONCONFORM" ("NCSN", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "NONCONFORM002" ON "NONCONFORM" ("NC_DATE_DIS") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "NONCONFORM003" ON "NONCONFORM" ("NC_PN", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "NONCONFORM004" ON "NONCONFORM" ("NC_STATUS", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "NONCONFORM005" ON "NONCONFORM" ("NC_SUPPLIER") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "NONCONFORM006" ON "NONCONFORM" ("NC_TYPE") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "NONCONFORM007" ON "NONCONFORM" ("NCNUMBER") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "NONCONFORM008" ON "NONCONFORM" ("NC_DATE_APPR") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "NONCONFORM009" ON "NONCONFORM" ("NC_DATE_CLS") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "NONCONFORM010" ON "NONCONFORM" ("MOD_LINK_SN") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "NONCONFORM011" ON "NONCONFORM" ("NC_REC_NUM") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "NONCONFORM_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "NONCONFORM_TRG" 
+      BEFORE INSERT ON NONCONFORM
+      FOR EACH ROW 
+       WHEN ((NEW.NONCONFORM_PK IS NULL) OR (NEW.NONCONFORM_PK &lt; 1)) BEGIN
+        :NEW.NONCONFORM_PK := NONCONFORM_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "NONCONFORM_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

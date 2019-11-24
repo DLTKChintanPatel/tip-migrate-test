@@ -13,4 +13,13 @@
             <column name="UPDATED" not-null="true"/>
         </property>
     </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SERVICE_REG_PK" ON "SERVICE_REG" ("ID") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
 </hibernate-mapping>

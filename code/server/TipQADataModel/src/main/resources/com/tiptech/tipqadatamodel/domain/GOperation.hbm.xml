@@ -178,4 +178,54 @@
       <column name="PLAN_REVISION" precision="10" scale="0" not-null="true"/>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_OPERATION_PK" ON "G_OPERATION" ("G_OPERATION_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "GOPERATION002" ON "G_OPERATION" ("R_STATUS", "BUSINESS_UNIT", "OPERATION_CODE", "OPERATION_DESC", "APPLIES_TO_IP", "APPLIES_TO_ROUTING") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "GOPERATION001" ON "G_OPERATION" ("OPERATION_CODE", "PLAN_NUMBER", "PLAN_REVISION", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "G_OPERATION_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "G_OPERATION_TRG" 
+      BEFORE INSERT ON G_OPERATION
+      FOR EACH ROW 
+       WHEN ((NEW.G_OPERATION_PK IS NULL) OR (NEW.G_OPERATION_PK &lt; 1)) BEGIN
+        :NEW.G_OPERATION_PK := G_OPERATION_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "G_OPERATION_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

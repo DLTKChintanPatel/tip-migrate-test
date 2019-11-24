@@ -70,4 +70,13 @@ Contributor(s):
             </column>
         </property>
     </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "Q_FIELD_PK" ON "Q_FIELD" ("ID") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
 </hibernate-mapping>

@@ -65,5 +65,39 @@
   <column name="HOST_LAST_MODIFIED_DATE" length="8"/>
 </property>
     </class>
-</hibernate-mapping>
 
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "STG_PROJECT_PK" ON "STG_PROJECT" ("PROJECT_ID") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "STG_PROJECT_SEQ"  MINVALUE 1 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "STG_PROJECT_TRG" 
+      BEFORE INSERT ON STG_PROJECT
+      FOR EACH ROW 
+       WHEN ((NEW.PROJECT_ID IS NULL) OR (NEW.PROJECT_ID &lt; 1)) BEGIN
+       :NEW.PROJECT_ID := STG_PROJECT_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "STG_PROJECT_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

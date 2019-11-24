@@ -115,4 +115,46 @@
       <column length="1" name="DEFAULT_ITEM_TYPE"/>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_WAREHOUSE_PK" ON "G_WAREHOUSE" ("G_WAREHOUSE_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_WAREHOUSE01" ON "G_WAREHOUSE" ("WAREHOUSE", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "G_WAREHOUSE_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "G_WAREHOUSE_TRG" 
+      BEFORE INSERT ON G_WAREHOUSE
+      FOR EACH ROW 
+       WHEN ((NEW.G_WAREHOUSE_PK IS NULL) OR (NEW.G_WAREHOUSE_PK &lt; 1)) BEGIN
+        :NEW.G_WAREHOUSE_PK := G_WAREHOUSE_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "G_WAREHOUSE_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

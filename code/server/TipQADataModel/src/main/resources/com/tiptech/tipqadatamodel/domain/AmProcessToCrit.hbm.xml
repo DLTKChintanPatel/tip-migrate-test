@@ -44,4 +44,46 @@
       <column length="1" name="R_STATUS"/>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "AM_PROCESS_TO_CRIT_PK" ON "AM_PROCESS_TO_CRIT" ("AM_PROCESS_TO_CRIT_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "AM_PROCESS_TO_CRIT" ON "AM_PROCESS_TO_CRIT" ("PROCESS_CODE", "CRIT_CODE", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "AM_PROCESS_TO_CRIT_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "AM_PROCESS_TO_CRIT_TRG" 
+      BEFORE INSERT ON AM_PROCESS_TO_CRIT
+      FOR EACH ROW 
+       WHEN ((NEW.AM_PROCESS_TO_CRIT_PK IS NULL) OR (NEW.AM_PROCESS_TO_CRIT_PK &lt; 1)) BEGIN
+        :NEW.AM_PROCESS_TO_CRIT_PK := AM_PROCESS_TO_CRIT_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "AM_PROCESS_TO_CRIT_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

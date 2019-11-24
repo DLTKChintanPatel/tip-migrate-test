@@ -272,4 +272,46 @@
       <column length="40" name="MACHINE_DATA_DEVICE_ID"/>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "IP_COMM_CRIT_HIST_PK" ON "IP_COMM_CRIT_HIST" ("IP_COMM_CRIT_HIST_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "IPCOMMCRITHIST001" ON "IP_COMM_CRIT_HIST" ("CRIT_CODE", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "IP_COMM_CRIT_HIST_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "IP_COMM_CRIT_HIST_TRG" 
+      BEFORE INSERT ON IP_COMM_CRIT_HIST
+      FOR EACH ROW 
+       WHEN ((NEW.IP_COMM_CRIT_HIST_PK IS NULL) OR (NEW.IP_COMM_CRIT_HIST_PK &lt; 1)) BEGIN
+        :NEW.IP_COMM_CRIT_HIST_PK := IP_COMM_CRIT_HIST_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "IP_COMM_CRIT_HIST_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

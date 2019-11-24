@@ -139,4 +139,46 @@
       <column name="PM_LAST_INTERVAL_COMPLETED" precision="12"/>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "GT_PREVENT_MAINTENANCE001" ON "GT_PREVENT_MAINTENANCE" ("GT_PM_SN", "TOOL_NUM", "PM_TYPE", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "GT_PREVENT_MAINTENANCE_PK" ON "GT_PREVENT_MAINTENANCE" ("GT_PREVENT_MAINTENANCE_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "GT_PREVENT_MAINTENANCE_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "GT_PREVENT_MAINTENANCE_TRG" 
+      BEFORE INSERT ON GT_PREVENT_MAINTENANCE
+      FOR EACH ROW 
+       WHEN ((NEW.GT_PREVENT_MAINTENANCE_PK IS NULL) OR (NEW.GT_PREVENT_MAINTENANCE_PK &lt; 1)) BEGIN
+        :NEW.GT_PREVENT_MAINTENANCE_PK := GT_PREVENT_MAINTENANCE_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "GT_PREVENT_MAINTENANCE_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

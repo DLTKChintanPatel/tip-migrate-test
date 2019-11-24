@@ -62,5 +62,39 @@
             <column name="HOST_LAST_MODIFIED_DATE" length="7"/>
         </property>
     </class>
-</hibernate-mapping>
 
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "STG_VENDOR_PK" ON "STG_VENDOR" ("VENDOR_ID") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "STG_VENDOR_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "STG_VENDOR_TRG" 
+      BEFORE INSERT ON STG_VENDOR
+      FOR EACH ROW 
+       WHEN ((NEW.VENDOR_ID IS NULL) OR (NEW.VENDOR_ID &lt; 1)) BEGIN
+       :NEW.VENDOR_ID := STG_VENDOR_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "STG_VENDOR_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

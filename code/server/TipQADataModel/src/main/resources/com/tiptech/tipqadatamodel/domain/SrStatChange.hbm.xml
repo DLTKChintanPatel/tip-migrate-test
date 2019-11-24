@@ -51,4 +51,54 @@
       <column length="15" name="SITE_CODE" not-null="true"/>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE INDEX "SR_STAT_CHANGE002" ON "SR_STAT_CHANGE" ("C_DATETIME") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SR_STAT_CHANGE_PK" ON "SR_STAT_CHANGE" ("SR_STAT_CHANGE_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SR_STAT_CHANGE001" ON "SR_STAT_CHANGE" ("V_NUMBER", "C_DATETIME", "SITE_CODE", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "SR_STAT_CHANGE_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "SR_STAT_CHANGE_TRG" 
+      BEFORE INSERT ON SR_STAT_CHANGE
+      FOR EACH ROW 
+       WHEN ((NEW.SR_STAT_CHANGE_PK IS NULL) OR (NEW.SR_STAT_CHANGE_PK &lt; 1)) BEGIN
+        :NEW.SR_STAT_CHANGE_PK := SR_STAT_CHANGE_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "SR_STAT_CHANGE_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

@@ -14,5 +14,14 @@
             </key-property>
         </composite-id>
     </class>
-</hibernate-mapping>
 
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "GDASHBOARDVALUETODRILLDOWN01" ON "G_DASHBOARD_VALUE_TO_DRILLDOWN" ("G_DASHBOARD_VALUE_PK", "DRILLDOWN_TABLE_PK", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+</hibernate-mapping>

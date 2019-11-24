@@ -199,4 +199,46 @@
       </column>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SPR_PROCESS_REPORT_PK" ON "SPR_PROCESS_REPORT" ("SPR_PROCESS_REPORT_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SPR_PROCESS_REPORT1" ON "SPR_PROCESS_REPORT" ("SPR_RPT_TYPE", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "SPR_PROCESS_REPORT_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "SPR_PROCESS_REPORT_TRG" 
+      BEFORE INSERT ON SPR_PROCESS_REPORT
+      FOR EACH ROW 
+       WHEN ((NEW.SPR_PROCESS_REPORT_PK IS NULL) OR (NEW.SPR_PROCESS_REPORT_PK &lt; 1)) BEGIN
+        :NEW.SPR_PROCESS_REPORT_PK := SPR_PROCESS_REPORT_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "SPR_PROCESS_REPORT_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

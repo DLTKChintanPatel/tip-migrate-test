@@ -35,5 +35,14 @@
             <column name="NOTI_TEMPLT_ESCALATION" length="100"/>
         </property>
     </class>
-</hibernate-mapping>
 
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "DM_TYPE_EXT_HIST_PK" ON "DM_TYPE_EXT_HIST" ("DM_TYPE_HIST_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+</hibernate-mapping>

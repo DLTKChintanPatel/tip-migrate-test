@@ -76,4 +76,46 @@
       </column>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_SKILLS_TO_EMP_TEST_PK" ON "G_SKILLS_TO_EMP_TEST" ("G_SKILLS_TO_EMP_TEST_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_SKILLS_TO_EMP_TEST01" ON "G_SKILLS_TO_EMP_TEST" ("SKILL_LEVEL", "PISN", "BUSINESS_UNIT", "CLASS_SCHEDULE_SN") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "G_SKILLS_TO_EMP_TEST_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "G_SKILLS_TO_EMP_TEST_TRG" 
+      BEFORE INSERT ON G_SKILLS_TO_EMP_TEST
+      FOR EACH ROW 
+       WHEN ((NEW.G_SKILLS_TO_EMP_TEST_PK IS NULL) OR (NEW.G_SKILLS_TO_EMP_TEST_PK &lt; 1)) BEGIN
+        :NEW.G_SKILLS_TO_EMP_TEST_PK := G_SKILLS_TO_EMP_TEST_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "G_SKILLS_TO_EMP_TEST_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

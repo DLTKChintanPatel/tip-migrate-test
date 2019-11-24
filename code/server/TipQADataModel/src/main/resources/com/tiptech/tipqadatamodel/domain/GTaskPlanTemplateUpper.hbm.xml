@@ -47,4 +47,13 @@ and open the template in the editor.
       </column>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_TASK_PLAN_TEMPLATE_UPPER_PK" ON "G_TASK_PLAN_TEMPLATE_UPPER" ("TEMPLATE_ULSN", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
 </hibernate-mapping>

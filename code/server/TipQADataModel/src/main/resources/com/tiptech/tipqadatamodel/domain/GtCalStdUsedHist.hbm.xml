@@ -37,4 +37,46 @@
       <column name="GT_CAL_STD_USED_PK" precision="10" scale="0"/>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "GT_CAL_STD_USED_HIST_PK" ON "GT_CAL_STD_USED_HIST" ("GT_CAL_STD_USED_HIST_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "GT_CAL_STD_USEDHIST001" ON "GT_CAL_STD_USED_HIST" ("GTSN", "TOOL_NUM", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "GT_CAL_STD_USED_HIST_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "GT_CAL_STD_USED_HIST_TRG" 
+      BEFORE INSERT ON GT_CAL_STD_USED_HIST
+      FOR EACH ROW 
+       WHEN ((NEW.GT_CAL_STD_USED_HIST_PK IS NULL) OR (NEW.GT_CAL_STD_USED_HIST_PK &lt; 1)) BEGIN
+        :NEW.GT_CAL_STD_USED_HIST_PK := GT_CAL_STD_USED_HIST_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "GT_CAL_STD_USED_HIST_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

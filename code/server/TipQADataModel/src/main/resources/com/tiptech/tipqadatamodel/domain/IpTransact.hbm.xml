@@ -110,4 +110,54 @@
       </column>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "IP_TRANSACT_PK" ON "IP_TRANSACT" ("IP_TRANSACT_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "IP_TRANSACT001" ON "IP_TRANSACT" ("IP_TRANSACT_SN", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "IP_TRANSACT002" ON "IP_TRANSACT" ("IPSN") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "IP_TRANSACT_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "IP_TRANSACT_TRG" 
+      BEFORE INSERT ON IP_TRANSACT
+      FOR EACH ROW 
+       WHEN ((NEW.IP_TRANSACT_PK IS NULL) OR (NEW.IP_TRANSACT_PK &lt; 1)) BEGIN
+        :NEW.IP_TRANSACT_PK := IP_TRANSACT_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "IP_TRANSACT_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

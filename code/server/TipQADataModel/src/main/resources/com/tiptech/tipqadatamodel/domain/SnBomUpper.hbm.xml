@@ -98,4 +98,70 @@
       <column length="7" name="HOST_LAST_IMPORT_DATE"/>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SN_BOM_UPPER_PK" ON "SN_BOM_UPPER" ("SN_BOM_UPPER_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SN_BOM_UPPER001" ON "SN_BOM_UPPER" ("ULSN", "UL_REV", "WORK_ORDER", "UL_PART_NUMBER", "UL_PART_REV", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "SN_BOM_UPPER002" ON "SN_BOM_UPPER" ("WORK_ORDER", "UL_PART_NUMBER", "UL_PART_REV", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "SN_BOM_UPPER003" ON "SN_BOM_UPPER" ("UL_PART_NUMBER", "UL_PART_REV", "WORK_ORDER", "BOM_CONFIG_ID", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "SN_BOM_UPPER004" ON "SN_BOM_UPPER" ("R_STATUS", "BUSINESS_UNIT", "ULSN", "UL_REV") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "SN_BOM_UPPER_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "SN_BOM_UPPER_TRG" 
+      BEFORE INSERT ON SN_BOM_UPPER
+      FOR EACH ROW 
+       WHEN ((NEW.SN_BOM_UPPER_PK IS NULL) OR (NEW.SN_BOM_UPPER_PK &lt; 1)) BEGIN
+        :NEW.SN_BOM_UPPER_PK := SN_BOM_UPPER_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "SN_BOM_UPPER_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>
