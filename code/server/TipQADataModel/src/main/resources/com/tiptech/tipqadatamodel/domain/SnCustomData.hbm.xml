@@ -62,7 +62,7 @@
             <column length="40" name="SERIAL_NUM"/>
         </property>
         <property name="screenName" type="string">
-            <column name="SCREEN_NAME" precision="80" scale="0" not-null="true" />
+            <column name="SCREEN_NAME" length="80" not-null="true" />
         </property>
     </class>
 
