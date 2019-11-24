@@ -85,7 +85,7 @@ public class MainMenuActionListeners implements ActionListener {
                 Connection connection = DatabaseConnection.makeConnection(connectionSettings);
                 DatabaseConnection.runSql(connection,content);
                 connection.close();
-                Log.appendLog("License Applied");
+                Log.appendLog("License  file " + fd.getFile() +  " applied sucessfully");
             } catch (IOException ex) {
                 ex.printStackTrace();
             } catch (SQLException ex) {
