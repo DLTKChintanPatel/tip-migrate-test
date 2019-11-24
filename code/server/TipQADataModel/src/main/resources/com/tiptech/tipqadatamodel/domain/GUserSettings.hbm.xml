@@ -11,7 +11,7 @@
       
     </id>
     <version name="version" type="java.lang.Long">
-      <column name="VERSION" precision="10" scale="0"  not-null="true"/>
+      <column name="VERSION" precision="10" scale="0"/>
     </version>
     <property name="loginid" type="string">
       <column length="8" name="LOGINID">
