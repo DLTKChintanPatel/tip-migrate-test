@@ -24,4 +24,12 @@
             </column>
         </property>
     </class>
+    
+    <database-object>
+        <create>
+          CREATE UNIQUE INDEX "G_BIN_LOCATION_CODES_EXT_PK" ON "G_BIN_LOCATION_CODES_EXT" ("G_BIN_LOCATION_CODES_PK") 
+        </create>
+        <drop></drop>
+    </database-object>
+  
 </hibernate-mapping>
