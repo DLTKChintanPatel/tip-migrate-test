@@ -27,6 +27,7 @@
                 system.</comment>
       </column>
     </property>
+    <one-to-one name="gBinLocationCodesExt" cascade="all" />
   </class>
 
   <database-object>
