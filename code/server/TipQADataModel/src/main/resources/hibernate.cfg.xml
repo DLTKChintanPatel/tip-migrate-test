@@ -199,7 +199,6 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/GAudit.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GAutoLevel.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GBinLocationCodes.hbm.xml"/>
-        <mapping resource="com/tiptech/tipqadatamodel/domain/GBinLocationCodesExt.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GBusinessUnit.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GCaCode.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GCauseCodes.hbm.xml"/>
@@ -802,7 +801,5 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/GDashboardValueToDrilldown.hbm.xml"/>  
         <mapping resource="com/tiptech/tipqadatamodel/domain/RiDateCode.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GStandardDeviation.hbm.xml"/>
-        <mapping resource="com/tiptech/tipqadatamodel/domain/GInspSkillClassExt.hbm.xml"/>
-        <mapping resource="com/tiptech/tipqadatamodel/domain/TmSurveyFreqExt.hbm.xml"/>
     </session-factory>
 </hibernate-configuration>

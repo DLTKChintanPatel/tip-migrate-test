@@ -1,13 +1,8 @@
-// LINT_TAG 461B52717FED8E7960A60CD1B8D688A2D50545EE75F71B2063CD4BE7F91CF618
+// LINT_TAG C926CB43DF868BF0D14A99483D80232288881AF5C9D34FBAF15EADD2E652DA5B
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
-import java.util.Date;
 
 
 
@@ -24,15 +19,6 @@ public class GInspSkillClass  extends DomainBase {
      private String businessUnit;
      @JsonProperty("RStatus")
      private String RStatus;
-     
-    // nondb has extension table
-    private String revisedBy;
-    @JsonSerialize(using=JsonDateDetailedSerializer.class)
-    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
-    private Date dateRevised;
-
-    // one to one 
-    private GInspSkillClassExt gInspSkillClassExt;
 
     public GInspSkillClass() {
     }
@@ -88,27 +74,9 @@ public class GInspSkillClass  extends DomainBase {
         this.RStatus = RStatus;
     }
 
-    public String getRevisedBy() {
-        return revisedBy;
-    }
 
-    public void setRevisedBy(String revisedBy) {
-        this.revisedBy = revisedBy;
-    }
 
-    public Date getDateRevised() {
-        return dateRevised;
-    }
 
-    public void setDateRevised(Date dateRevised) {
-        this.dateRevised = dateRevised;
-    }
-    
-    public GInspSkillClassExt getgInspSkillClassExt() {
-        return gInspSkillClassExt;
-    }
-
-    public void setgInspSkillClassExt(GInspSkillClassExt gInspSkillClassExt) {
-        this.gInspSkillClassExt = gInspSkillClassExt;
-    }
 }
+
+

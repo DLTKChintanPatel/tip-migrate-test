@@ -1,8 +1,7 @@
-// LINT_TAG 143A8FB89890CB1B77552C929B95DFE2343EAF93174280225ADD4D59E2F7F654
+// LINT_TAG C7497DCBC915597C42D23E8B6E5D635D2831312DAD9CBFECC4D656D4ED6B0FE4
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GBinLocationCodes;
-import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.List;
 import org.hibernate.Criteria;
@@ -31,8 +30,7 @@ public class GBinLocationCodesDAO extends BaseDAO{
         cr.add(Restrictions.eq("binLocationCode", value));
         cr.add(Restrictions.in("businessUnit", businessUnitList));
 
-        GBinLocationCodes gBinLocationCodes = (GBinLocationCodes) cr.uniqueResult();
-        setExtPropertyForBinLocation(gBinLocationCodes);
+        GBinLocationCodes gBinLocationCodes = (GBinLocationCodes) cr.uniqueResult();   
         return gBinLocationCodes;        
     }
     
@@ -64,10 +62,6 @@ public class GBinLocationCodesDAO extends BaseDAO{
         }
      
         List<GBinLocationCodes> binCodes = cr.list();
-
-        binCodes.forEach((binCode) -> {
-            setExtPropertyForBinLocation(binCode);
-        });
         
         return binCodes;
     } 
@@ -97,10 +91,5 @@ public class GBinLocationCodesDAO extends BaseDAO{
             throw e;
         }
     }
-
-    private void setExtPropertyForBinLocation(GBinLocationCodes gBinLocationCode) {
-        if (gBinLocationCode != null && gBinLocationCode.getgBinLocationCodesExt() != null) {
-            PropertyHelper.copyProperties(gBinLocationCode.getgBinLocationCodesExt(), gBinLocationCode, PropertyHelper.getNullPropertyNames(gBinLocationCode.getgBinLocationCodesExt()));
-        }
-    }
+    
 }
