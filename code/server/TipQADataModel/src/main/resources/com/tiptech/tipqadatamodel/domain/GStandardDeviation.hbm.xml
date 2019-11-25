@@ -10,7 +10,7 @@
                 <column length="20" name="INSPECTION_LEVEL" />
             </key-property>
             <key-property name="businessUnit" type="string">
-                <column length="6" name="BUSINESS_UNIT" />
+                <column length="3" name="BUSINESS_UNIT" />
             </key-property>
         </composite-id>
         <property name="sampleSize" type="long">

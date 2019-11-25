@@ -152,7 +152,7 @@
         <property name="priorityRating" type="string">
             <column length="30" name="PRIORITY_RATING"/>
         </property>
-        <property name="manufactureDate" type="timestamp">
+        <property name="manufactureDate" type="date">
             <column length="8" name="MANUFACTURE_DATE">
                 <comment>Date of Manufacture</comment>
             </column>

@@ -38,7 +38,7 @@
                 <comment>Project: Project that the product is ordered for (from host system).</comment>
             </column>
         </property>
-        <property name="orderQty" type="float">
+        <property name="orderQty" type="big_decimal">
             <column name="ORDER_QTY">
                 <comment>Work Order Quantity: The number of items in the Work Order.</comment>
             </column>
