@@ -1,4 +1,4 @@
-// LINT_TAG DF382B710CB444EE9E93BF206B0EE20D9DB26070152C6B58FA68F37DDC3E6B7D
+// LINT_TAG D8B216130A5ECA881B76903DACF081EB47373D78B409F9DC4533D051F79E817C
 'use strict';
 import $log from 'hlog';
 
@@ -18,6 +18,60 @@ class AllocationStatusDomain {
         this.saveDataDisable = true;
         this.originalGridData = [];
         this.isDefaultNewCheckBoxReadOnly = false;
+        this.disableBtn = {
+            "First":    true,
+            "Prev":     true,
+            "Next":     false,
+            "Last":     false,
+            "New":      false,
+            "Delete":   false,
+            "Accept":   true,
+            "Cancel":   true,
+            "Reactive": true
+        };
+    }
+
+    setBrowseModeBtnState() {
+        let index = this.currentRecordIndex;
+        if (this.originalGridData.length > 1) {
+            this.disableBtn = {
+                "First":    index == 0,
+                "Prev":     index == 0,
+                "Next":     index == (this.originalGridData.length - 1),
+                "Last":     index == (this.originalGridData.length - 1),
+                "New":      false,
+                "Delete":   false,
+                "Accept":   true,
+                "Cancel":   true,
+                "Reactive": true
+            };
+        } else {
+            this.disableBtn = {
+                "First":    true,
+                "Prev":     true,
+                "Next":     true,
+                "Last":     true,
+                "New":      false,
+                "Delete":   this.originalGridData.length == 0,
+                "Accept":   true,
+                "Cancel":   true,
+                "Reactive": true
+            };
+        }
+    }
+
+    setEditModeBtnState() {
+        this.disableBtn = {
+            "First":    true,
+            "Prev":     true,
+            "Next":     true,
+            "Last":     true,
+            "New":      true,
+            "Delete":   true,
+            "Accept":   false,
+            "Cancel":   false,
+            "Reactive": true
+        };
     }
 
     dumpToLog () {
