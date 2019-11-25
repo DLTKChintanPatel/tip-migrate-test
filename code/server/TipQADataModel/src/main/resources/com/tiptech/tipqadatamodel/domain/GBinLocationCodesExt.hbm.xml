@@ -12,7 +12,7 @@
                 <param name="property">gBinLocationCodes</param>
             </generator>
         </id>
-        <one-to-one name="gBinLocationCodes" constrained="true"/>
+        <one-to-one name="gBinLocationCodes" class="com.tiptech.tipqadatamodel.domain.GBinLocationCodes" constrained="true"/>
         <property name="revisedBy" type="string">
             <column length="8" name="REVISED_BY" not-null="true">
                 <comment>Revised By</comment>

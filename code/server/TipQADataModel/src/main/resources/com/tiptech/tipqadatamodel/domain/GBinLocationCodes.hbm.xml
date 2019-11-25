@@ -27,7 +27,7 @@
                 system.</comment>
       </column>
     </property>
-    <one-to-one name="gBinLocationCodesExt" cascade="all" />
+    <one-to-one name="gBinLocationCodesExt" class="com.tiptech.tipqadatamodel.domain.GBinLocationCodesExt" cascade="all" />
   </class>
 
   <database-object>
