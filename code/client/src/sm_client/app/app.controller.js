@@ -3438,7 +3438,7 @@ class AppController extends ComponentController {
     getGageTool(lang, isFromFav = false) {
         //console.log("getGageTool "+JSON.stringify(lang));
         let menuItemArr = [];
-        if (this.userData.businessUnitObj.buIsMasterBu != 'T') {
+        if (this.userData.businessUnitObj.buIsMasterBu != 'T' && this.userData.gtData) {
             menuItemArr.push({
                 "menuName": lang.PROCESS,
                 "ul":       [

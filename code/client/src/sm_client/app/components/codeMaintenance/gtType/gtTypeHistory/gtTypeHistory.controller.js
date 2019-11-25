@@ -47,18 +47,20 @@ class gtTypeSetupHistoryController extends gtTypeSetupController {
 
     loadGtTypeHistory() {
         this.gttypelistGridConfig = this.getHistoryGridConfig();
-        let params = {
-            "businessUnit": this.domain.gtType.businessUnit,
-            "gtype":        this.domain.gtType.gtype
-        };
-        this.gtTypeHistoryService.gtTypeHistoryList(params).then(data =>{
-            if (data.message) {
-                this.warningMessage = data.message;
-                angular.element("#warningMess").modal("show");
-            } else {
-                this.gtTypeHistoryList = data.gtTypeHistList ? data.gtTypeHistList : [];
-            }
-        });
+        if (this.domain.gtType && this.domain.gtType.businessUnit && this.domain.gtType.gtype) {
+            let params = {
+                "businessUnit": this.domain.gtType.businessUnit,
+                "gtype":        this.domain.gtType.gtype
+            };
+            this.gtTypeHistoryService.gtTypeHistoryList(params).then(data =>{
+                if (data.message) {
+                    this.warningMessage = data.message;
+                    angular.element("#warningMess").modal("show");
+                } else {
+                    this.gtTypeHistoryList = data.gtTypeHistList ? data.gtTypeHistList : [];
+                }
+            });
+        }
     }
 
     initAttachmentBars () {
@@ -163,7 +165,7 @@ class gtTypeSetupHistoryController extends gtTypeSetupController {
         };
         return editorConfig;
     }
-    
+
     getEditorConfigReport() {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
