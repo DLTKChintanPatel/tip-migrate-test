@@ -1,4 +1,4 @@
-// LINT_TAG 700AC82F6FFFBDC27A172654AFA8F97E4294D322BB887D3D3BF8F61A3FDAD605
+// LINT_TAG A885266C8C09E171C1AB98CD9EA113D3657769F879B099F89AD9F57E460AB719
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -938,6 +938,9 @@ public class GageAndToolService {
                     response.setMessage("ENTER_ASSET_NUMBER_VALUE");
                     return response;
                 }
+                if(!isNullorEmpty(newGtMaster.getRecalcCalDue()) && "T".equals(newGtMaster.getRecalcCalDue()) && newGtMaster.getRecalcCalStatusDate() == null) {
+                   newGtMaster.setRecalcCalStatusDate(now);
+                }
                 this.updateMemoText(req, newGtMaster);
                 Transaction tx = null;
                 try(Session session = sessionFactory.openSession()) {
@@ -977,6 +980,9 @@ public class GageAndToolService {
                         gtMaster.setStatusCodeDate(now);
                     }
                     this.updateMemoText(req, gtMaster);
+                    if(!isNullorEmpty(gtMaster.getRecalcCalDue()) && "T".equals(gtMaster.getRecalcCalDue()) && gtMaster.getRecalcCalStatusDate() == null) {
+                        gtMaster.setRecalcCalStatusDate(now);
+                     }
                     gtMasterDAO.saveOrUpdateGtMaster(gtMaster, req.isIsNew());
                     gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), gtMaster.getToolNum());
                 }
@@ -1737,14 +1743,14 @@ public class GageAndToolService {
         GtStatus gtStatusCode = null;
         gtMaster.setToolNumRev(rev + 1L);
         if(trasnactionType.equals(ASSET_TRANSACTION_TYPE.CHECK_OUT_EMPLOYEE)){
+            gtStatusCode = gtStatusDAO.getAssetStatus(gtMaster.getGtStatusCode(), "A", businessUnits);
             gtMaster.setGtStatusCode("OE");  
+            gtMaster.setRecalcCalDue("F");
             gtMaster.setLocationCode(!isNullorEmpty(request.getEmployeeScreenInfo().getLocationCode()) ? request.getEmployeeScreenInfo().getLocationCode() : gtMaster.getLocationCode());
-            if(reCalcCalibDueDate){
-                gtStatusCode = gtStatusDAO.getAssetStatus("OE", "A", businessUnits);
-                if("T".equals(gtStatusCode.getRecalcCalDueChkOutEmp())){
-                    gtMaster.setCalDueDate(this.reCalculateCalibDueDate(currentDbDate, gtMaster));
-                }
+            if(reCalcCalibDueDate && "T".equals(gtStatusCode.getRecalcCalDueChkOutEmp())){
+                gtMaster.setCalDueDate(this.reCalculateCalibDueDate(currentDbDate, gtMaster)); 
             }
+            gtMaster.setRecalcCalStatusDate(null);
         }
         else if(trasnactionType.equals(ASSET_TRANSACTION_TYPE.CHECK_OUT_SUUPLIER)){
             gtMaster.setGtStatusCode("OS");  
