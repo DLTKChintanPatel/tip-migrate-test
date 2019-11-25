@@ -100,12 +100,12 @@ class BinLocationListController extends BinLocationController {
             {
                 "alignment": 'center',
                 "dataField": 'revisedBy',
-                "caption":   lang.BUSINESS_UNIT
+                "caption":   lang.REVISED_BY
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateRevised',
-                "caption":   lang.REVISED_BY
+                "caption":   lang.DATE_REVISED
             }
         ];
         return columns;
