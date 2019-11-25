@@ -9,6 +9,7 @@ import pages.AccessControl;
 import pages.Setup;
 import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.*;
+import iSAFE.GOR;
 
 
 public class SM_REQN_1631 extends ApplicationKeywords {
@@ -37,21 +38,22 @@ public class SM_REQN_1631 extends ApplicationKeywords {
 
         for (boolean enableDisableFlag : enableDisableFlagList) {
             clickOnSideTab("Nonconformance");
-            clickOnAccessControlTab(" NC Type Setup ");
-            nonConformance.clickOnExistingGridColumn("NC Type", "NC", "ncTypeListGridContainer");
+            clickOnAccessControlTab(GOR.ncTypeSubMenu);
+            nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
             clickOnTab("UI Configuration");
             clickOnTab("Discrepancy");
             ncSetup.enableDisableFieldByDragAndDrop("Defect Location",enableDisableFlag);
-            clickOnButton("Save Configuration");
+            clickOnConfigurationButton("Save","pageContent");
 
             clickOnSideTab("Nonconformance");
-            clickOnAccessControlTab(" Nonconformance ");
-            nonConformance.createNewNC("NC Type", "NC", "NcTypeSelect");
+            clickOnAccessControlTab("Nonconformance");
+            nonConformance.createNewNC("NC Type", "RI", "NcTypeSelect");
             ncSetup.typeInputLabel("Lot", "QuantityView", "2");
             nonConformance.setValueInSpecificField("Nonconforming", "2");
             clickOnConfigurationButton("Save", "ncPageContainer");
             nonConformance.clickOnPopupSave();
-            assertEquals(nonConformance.getNcStatus(), "NEW", "NC Status should be New");
+//            assertEquals(nonConformance.getNcStatus(), "NEW", "NC Status should be New");
+            nonConformance.verifyNcStatus("NEW");
             nonConformance.setValueInSpecificField("Quantity", "1");
             selectDropDownValue("Predisposition", "", true);
             isVisible = nonConformance.isSpecificInputFieldVisible("Defect Location", 5);
@@ -63,7 +65,8 @@ public class SM_REQN_1631 extends ApplicationKeywords {
             assertEquals(isVisible, enableDisableFlag, "Defect Location input field should be visible/invisible");
             clickOnConfigurationButton("Save", "ncPageContainer");
             clickOnButton("Process");
-            assertEquals(nonConformance.getNcStatus(), "SPR", "NC Status should be SPR");
+//            assertEquals(nonConformance.getNcStatus(), "SPR", "NC Status should be SPR");
+            nonConformance.verifyNcStatus("SPR");
             isVisible = nonConformance.isSpecificInputFieldVisible("Defect Location", 5);
             assertEquals(isVisible, enableDisableFlag, "Defect Location input field should be visible/invisible");
             clickOnButton("Process");

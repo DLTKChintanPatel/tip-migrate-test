@@ -47,7 +47,7 @@ public class SM_REQN_1603 extends ApplicationKeywords{
 			clickOnButton("Ok");
 			
 			clickOnSideTab("Nonconformance");
-			clickOnAccessControlTab(" Nonconformance ");
+			clickOnAccessControlTab("Nonconformance");
 			nonconformance.nCAddtionCheckWithLogin(headerName, expectedResult, id);
 
 			nonconformance.identification();

@@ -29,12 +29,10 @@ public class SM_REQ_480 extends ApplicationKeywords {
 		clickOnAccessControlTab("Login Id");
 		accessControl.enterQueryDetails("Login Id", getConfigProperty("UserName"));
 		clickOnButton("Ok");
-		selectFromSettingsDropDown("Change Business Unit");
-		administration.clickOnExistingBusinessUnitRow("Business Unit", "Submit", "submitBU");
 		clickOnSideTab("Supplier Management");
 		clickOnAccessControlTab("Supplier Master");
 		clickOnButton("Find");
-		supplierMaster.verifyCommentsTextbox("Commodity Status");
+//		supplierMaster.verifyCommentsTextbox("Commodity Status");
 
 		if (accessControl.testFailure || supplierMaster.testFailure) {
 			this.testFailure = true;

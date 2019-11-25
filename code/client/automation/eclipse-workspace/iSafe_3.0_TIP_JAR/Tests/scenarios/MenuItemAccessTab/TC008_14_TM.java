@@ -2,6 +2,7 @@ package scenarios.MenuItemAccessTab;
 
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
+import iSAFE.GOR;
 import pages.AccessControl;
 import pages.AccessControl_MenuItemAccess;
 import pages.Login_Logout;
@@ -47,13 +48,19 @@ public class TC008_14_TM extends ApplicationKeywords{
 		String checkbox5= retrieve("checkbox5");
 		String action1 = retrieve("action1");
 		String id = retrieve("id");
-		
-//		clickOnSideTab("Access Control");
-//		clickOnAccessControlTab("Login ID");
-//		accessControl.enterQueryDetails(loginIdFieldName, logInId);
-//		clickOnButton("Ok");
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Menu Item Access");	
+
+		String[] securityGroupList;
+		clickOnSideTab(GOR.accessControlMenu);
+		clickOnAccessControlTab(GOR.loginIDSubMenu);
+		accessControl.enterQueryDetails(AccessControl.loginIdFieldName, getConfigProperty("UserName"));
+		clickOnButton(AccessControl.loginIdOkButton);
+		clickOnTab(AccessControl.securityGroupListTab);
+		securityGroupList = getAllGridColumnValue(AccessControl.loginIdSecurityGroupListGridContainer, AccessControl.loginIdSecurityGroupColumn);
+
+		clickOnSideTab(GOR.accessControlMenu);
+		clickOnAccessControlTab(GOR.menuItemAccessSubMenu);
+		filterGridColumn(AccessControl_MenuItemAccess.securityGroupColumn, securityGroupList[0]);
+		clickOnGridRow(AccessControl.divIDSecurityGroupListGrid, securityGroupList[0], false);
 
 		//WR-V-35484-0025.01
 		testStepInfo("WR-V-35484-0025.01");

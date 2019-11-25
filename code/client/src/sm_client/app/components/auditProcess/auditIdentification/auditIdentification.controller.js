@@ -1,4 +1,4 @@
-// LINT_TAG 99DC550B0CD9B63BE9010122F008DC586BA699370951DC56BA3B94A53D6A069E
+// LINT_TAG 55D408C9C90E7B87C31CAA20B0589120D8C359F4ED6F80B1E8461ACB98EB624
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -1476,6 +1476,11 @@ class AuditIdentificationController extends AuditProcessController {
             if (this.userData.businessUnitObj.activateSupplierBySiteCode == "T" && this.lookUpUIElementById["4"].isRequired == true) {
                 this.lookUpUIElementById["5"].isRequired = true;
             }
+
+            this.lookUpUIElementById["6"].isRequired = false;
+            if (!this.lookUpUIElementById["6"].isReadOnly) {
+                this.lookUpUIElementById["6"].isRequired = true;
+            }
         }
     }
 
@@ -1636,6 +1641,13 @@ class AuditIdentificationController extends AuditProcessController {
             isValid = false;
         } else {
             this.lookUpUIElementById["5"].drawRedBorder = false;
+        }
+
+        if (this.lookUpUIElementById["6"].isRequired && this.isNullOrEmpty(this.auditIdentificationData.amRecord.scheduledDate)) {
+            this.lookUpUIElementById["6"].drawRedBorder = true;
+            isValid = false;
+        } else {
+            this.lookUpUIElementById["6"].drawRedBorder = false;
         }
 
         return isValid;

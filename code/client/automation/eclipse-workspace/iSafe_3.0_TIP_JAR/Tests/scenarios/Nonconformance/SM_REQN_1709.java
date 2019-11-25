@@ -9,6 +9,7 @@ import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.*;
+import iSAFE.GOR;
 
 
 public class SM_REQN_1709 extends ApplicationKeywords {
@@ -40,7 +41,7 @@ public class SM_REQN_1709 extends ApplicationKeywords {
         String Task1, Task2;
 
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         ncType = retrieve("NC_Type");
         filterGridColumn("NC Type", ncType);
         nonConformance.clickOnNCListGridRowItem(ncType, false);
@@ -138,7 +139,7 @@ public class SM_REQN_1709 extends ApplicationKeywords {
         // Revert back Activation settings in NC Type Setup
         reLogin();
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         filterGridColumn("NC Type", ncType);
         nonConformance.clickOnNCListGridRowItem(ncType, false);
         clickOnTab("Activation");

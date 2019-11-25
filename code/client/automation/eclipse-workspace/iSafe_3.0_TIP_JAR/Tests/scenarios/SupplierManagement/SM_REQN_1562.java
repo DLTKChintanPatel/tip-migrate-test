@@ -11,7 +11,7 @@ public class SM_REQN_1562  extends ApplicationKeywords {
 	BaseClass obj;
 	AccessControl accessControl;
 	SupplierManagement	supplierManagement;
-	Nonconformance nonconformance;
+	PartCertificationPage partCertificationPage;
 	SupplierMaster supplierMaster;
 
 	public SM_REQN_1562(BaseClass obj)
@@ -24,27 +24,36 @@ public class SM_REQN_1562  extends ApplicationKeywords {
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		supplierManagement = new SupplierManagement(obj);
-		nonconformance = new Nonconformance(obj);
 		supplierMaster = new SupplierMaster(obj);
+		partCertificationPage = new PartCertificationPage(obj);
 
-		String loginId = retrieve("LoginId");
-		String Value = retrieve("Organization Host");
 		String Comments = retrieve("Comments");
 		String Value2= retrieve("Rowdata");
+		
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("LogIn Id");
-		accessControl.enterQueryDetails("LogIn Id", loginId);
+		accessControl.enterQueryDetails("LogIn Id", getConfigProperty("UserName"));
 		clickOnButton("Ok");
 		clickOnSideTab("Supplier Management");
 		clickOnAccessControlTab("Supplier Master");
-		nonconformance.selectQueryConditionOption("Equals");
-		nonconformance.insertDataInSearchField(supplierMaster.supplier.toUpperCase());
 		clickOnButton("Find");
-		clickOnGridRow("smListGridContainer", "", true);
+		clickOnButton("Find");
+		clickOnGridRow("smListGridContainer", "5");
 		clickOnTab("Part Certification");
-		supplierManagement.addpart(Value, Value2, Comments);
+		partCertificationPage.clickAdditionButtonAboveGrid();
+		clickOnConfigurationButton("Query", "findPartQuery");
+		clickOnGridRow("findPartQueryResult", "1");
+        clickOnConfigurationButton("Ok", "partNumberFindForm");
+        selectDropDownValue("Certified", "T", true, true);
+        selectDropDownValue("Host Organization", "", true, true);
+        clickOnConfigurationButton("Ok", "massUpdate");
+		if(waitForElementToBeVisible(supplierMaster.warningMessageOkButtonXpath, 10)) {
+			clickOnConfigurationButton("Ok", "warningMess");
+		}
+		supplierManagement.addpart(Comments);
+		supplierMaster.insertOrDeleteButton("minus");
 
-		if ( accessControl.testFailure || supplierManagement.testFailure || nonconformance.testFailure || supplierMaster.testFailure || obj.testFailure) {
+		if ( accessControl.testFailure || supplierManagement.testFailure || partCertificationPage.testFailure || supplierMaster.testFailure || obj.testFailure) {
 			this.testFailure = true;
 		}
 	}

@@ -1,4 +1,4 @@
-// LINT_TAG A0978010B3951805F905E9DE225775A8EC53B6B96FC6353C629BD0E18405AA19
+// LINT_TAG A4F50C3D4F72CB34E362BADA5EA9750DC51C68263A40609D7B329805C8ECF448
 'use strict';
 import $log from 'hlog';
 import businessUnitAutoSampling from '../businessUnitAutoSampling.controller';
@@ -139,7 +139,7 @@ class scheduleController extends businessUnitAutoSampling {
         agentOptionsString = JSON.stringify(agentOptionsJson);
         let params = {
             "agentStatusPk":  this.queryData.agentStatusPk,
-            "businessUnit":   this.userData.businessUnit,
+            "businessUnit":   this.businessSetupDomain.currentBuRecord.businessUnit,
             "agentOptions":   agentOptionsString,
             "updateSchedule": true,
             "updateOptions":  false,
@@ -187,7 +187,7 @@ class scheduleController extends businessUnitAutoSampling {
     refreshDataFields() {
         let params = {
             "agentStatusPk": this.queryData.agentStatusPk,
-            "businessUnit":  this.userData.businessUnit
+            "businessUnit":  this.userData.businessUnit, // this.businessSetupDomain.currentBuRecord.businessUnit
         };
         this.dataService.getAgentInfo(params)
             .then(result => result.data)

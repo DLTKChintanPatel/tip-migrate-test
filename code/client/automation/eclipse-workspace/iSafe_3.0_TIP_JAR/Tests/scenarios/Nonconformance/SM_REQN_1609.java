@@ -6,6 +6,7 @@ import pages.AccessControl;
 import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.NC_Type_Setup;
 import pages.NonconformanceModule.Nonconformance.Nonconformance;
+import iSAFE.GOR;
 
 public class SM_REQN_1609 extends ApplicationKeywords {
 	
@@ -42,7 +43,7 @@ public class SM_REQN_1609 extends ApplicationKeywords {
 		accessControl.enterQueryDetails(loginIdFieldName, username);
 		clickOnButton("Ok");
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab("NC Type Setup");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		nonconformance.clickOnNonConformanceExistingRow(NC_Type, fieldvalue, id);		
 		clickOnTab("UI Configuration");
 		ncSetup.deSelectLabelUIConfigurationMIcons(labelName, iconName);
@@ -62,7 +63,7 @@ public class SM_REQN_1609 extends ApplicationKeywords {
 		logout();
 		login("presup1", "presup1");
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab("NC Type Setup");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		nonconformance.clickOnNonConformanceExistingRow(NC_Type, fieldvalue, id);		
 		clickOnTab("UI Configuration");
 		ncSetup.SelectLabelUIConfigurationMIcons(labelName, iconName);

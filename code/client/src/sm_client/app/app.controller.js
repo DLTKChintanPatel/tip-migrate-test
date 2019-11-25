@@ -1,4 +1,4 @@
-// LINT_TAG E8D26DA46C85FD0E7BCD50BB9C34A90ED2C4547D118452082A3A0BBBD1BDB58F
+// LINT_TAG DDB10AE73EE3EBF3D7E170F78048EDA70C1C8DC915113AA5559266719ACBA489
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1730,6 +1730,7 @@ class AppController extends ComponentController {
                 angular.element('#megaMenu').modal('show');
                 angular.element('#favoritesMenu').modal('hide');
                 angular.element('#selectFavoriteModal').modal('hide');
+                $(".dx-popup-normal").hide();   //38364 - Hide column chooser when mega menu opens
             }
         }
     }

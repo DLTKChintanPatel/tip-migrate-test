@@ -1,4 +1,4 @@
-// LINT_TAG A67D19A23FBB170B5F405C87D4480A781C21DF72BBA7B0AA3201020BA690270C
+// LINT_TAG A675504C8F68DEAF842572F9C2CD54C68FC0B495DF9ACA60547DE07BCCD19A0
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -303,6 +303,9 @@ class OfflineIpInspectController extends IpInspectController {
         }
 
         return this.offlineIpInspectService.ipInspectionSave( saveInspectionRowRequestDTO ).then( result =>{
+            this.domain.ipSelectRow = {
+                "ipRecordPk": this.inspectionData.ipRec.ipRecordPk
+            };
             this.$state.go( 'app.ipinspect.ipinspectinspect', {} );
         } );
     }
@@ -321,7 +324,12 @@ class OfflineIpInspectController extends IpInspectController {
     saveCreatedNc(nonconformanceDtoList, self) {
         return self.dataService.nonconformanceCreateMultipleFromLinked( nonconformanceDtoList ).then( data =>{
             if ( data.data.message ) {
-                self.messageDialogBoxService.show(message, data.data.message );
+                self.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (data.data.ncList && data.data.ncList.length > 0 ) {
+                let failedNc = data.data.ncList.filter(nc => nc.message);
+                if ( failedNc && failedNc.length > 0) {
+                    self.messageDialogBoxService.show(failedNc[0].message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
             }
         } );
     }

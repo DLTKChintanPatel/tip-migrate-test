@@ -9,80 +9,59 @@ import pages.NonconformanceModule.Nonconformance.*;
 public class SM_REQN_1593 extends ApplicationKeywords {
 	BaseClass obj;
 	AccessControl accessControl;
-	Login_Logout login_logout;
 	Nonconformance nonconformance;
 
 	public SM_REQN_1593(BaseClass obj) {
 		super(obj);
 		this.obj = obj;
 	}
-	private static final String checkBox = "Check Box#xpath=//div[@class='dx-datagrid-headers']//tr//td";
 
 	public void sM_REQN_1593() {
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		nonconformance = new Nonconformance(obj);
-		String loginIdFieldName = retrieve("LoginIdFieldName");
-		String loginId = retrieve("LoginId");
+		String[] securityGroupList;
+
 		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("LogIn Id");
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-		clickOnButton("Ok");
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Menu Item Access");
-		filterGridColumn("Security Group", "SUPERUSER");
-        accessControl.clickOnSecurityGroupListGridItem("SUPERUSER", false);
-		accessControl.selectDropdownMenuItemAccessValue("NC");
-		clickOnTab("Menu Item Access");
-		clickOnButton("Module Setup");
-		nonconformance.verifyCreateNCDisabled();
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Menu Item Access");
-		filterGridColumn("Security Group", "SUPERUSER");
-        accessControl.clickOnSecurityGroupListGridItem("SUPERUSER", false);
-		accessControl.selectDropdownMenuItemAccessValue("NC");
-		clickOnTab("Menu Item Access");
-		clickOnButton("Module Setup");
-		clickOn(checkBox);
-		
-		
-		
-		
-		
+		clickOnAccessControlTab("Login Id");
+		nonconformance.setValueInSpecificField("Login Id", getConfigProperty("UserName"));
+		nonconformance.clickOnAccessControlButton("Ok","reporting");
+		isSpecificColumnPresent("accessControlLoginIdListGridContainer","Login Id");
+		clickOnTab("Security Group List");
+		isSpecificColumnPresent("loginIdSecurityGroupListGridContainer","Security Group");
+		securityGroupList = getAllGridColumnValue("loginIdSecurityGroupListGridContainer", "Security Group");
+
+		for (String securityGroup : securityGroupList) {
+			clickOnSideTab("Access Control");
+			clickOnAccessControlTab("Menu Item Access");
+			filterGridColumn("Security Group", securityGroup);
+			accessControl.clickOnSecurityGroupListGridItem(securityGroup, false);
+			accessControl.selectDropdownMenuItemAccessValue("NC");
+			clickOnTab("Menu Item Access");
+			clickOnButton("Module Setup");
+			accessControl.deselectNCSetupModalCheckbox("Allow Creation of NC documents", true);
+		}
+
+		reLogin();
+		clickOnSideTab("Nonconformance");
+		clickOnAccessControlTab("Nonconformance");
+		nonconformance.verifyButtonisDisabled("New","ncPageContainer");
+
+		// Revert back Access Control settings
+		reLogin();
+		for (String securityGroup : securityGroupList) {
+			clickOnSideTab("Access Control");
+			clickOnAccessControlTab("Menu Item Access");
+			filterGridColumn("Security Group", securityGroup);
+			accessControl.clickOnSecurityGroupListGridItem(securityGroup, false);
+			accessControl.selectDropdownMenuItemAccessValue("NC");
+			clickOnTab("Menu Item Access");
+			clickOnButton("Module Setup");
+			accessControl.selectNCSetupModalCheckbox("Allow Creation of NC documents", true);
+		}
 
 		if (accessControl.testFailure || nonconformance.testFailure) {
 			this.testFailure = true;
 		}
-
 	}
-
-	public void login() {
-
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if (login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if (login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
 }

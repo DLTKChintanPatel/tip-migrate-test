@@ -1,16 +1,15 @@
-package scenarios.MenuItemAccessTab;
+ package scenarios.MenuItemAccessTab;
 
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
+import iSAFE.GOR;
 import pages.AccessControl;
-import pages.Login_Logout;
 import pages.AccessControl_MenuItemAccess;
 
 public class TC008_04_CA extends ApplicationKeywords{
 	
 	BaseClass obj;
 	AccessControl accessControl;
-	Login_Logout login_logout;
 	AccessControl_MenuItemAccess accessControl_MenuItemAccess;
 
 	public TC008_04_CA(BaseClass obj) 
@@ -18,8 +17,7 @@ public class TC008_04_CA extends ApplicationKeywords{
 		super(obj);
 		this.obj=obj;
 	}
-	
-	
+
 	public void menuItemAccess_CA()
 	{
 		obj.driver = driver;
@@ -37,12 +35,18 @@ public class TC008_04_CA extends ApplicationKeywords{
 		String id = retrieve("id");
 
 
-//		clickOnSideTab("Access Control");
-//		clickOnAccessControlTab("Login ID");
-//		accessControl.enterQueryDetails(loginIdFieldName, logInId);
-//		clickOnButton("Ok");
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Menu Item Access");	
+		String[] securityGroupList;
+		clickOnSideTab(GOR.accessControlMenu);
+		clickOnAccessControlTab(GOR.loginIDSubMenu);
+		accessControl.enterQueryDetails(AccessControl.loginIdFieldName, getConfigProperty("UserName"));
+		clickOnButton(AccessControl.loginIdOkButton);
+		clickOnTab(AccessControl.securityGroupListTab);
+		securityGroupList = getAllGridColumnValue(AccessControl.loginIdSecurityGroupListGridContainer, AccessControl.loginIdSecurityGroupColumn);
+
+		clickOnSideTab(GOR.accessControlMenu);
+		clickOnAccessControlTab(GOR.menuItemAccessSubMenu);
+		filterGridColumn(AccessControl_MenuItemAccess.securityGroupColumn, securityGroupList[0]);
+		clickOnGridRow(AccessControl.divIDSecurityGroupListGrid, securityGroupList[0], false);
 				
 		//WR-V-35484-0013.01
 		testStepInfo("WR-V-35484-0013.01");
@@ -240,7 +244,7 @@ public class TC008_04_CA extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-0013.46");
 		clickOnButton("Module Setup");
 		accessControl.verifyCheckboxDefaultValueisTrue("Corrective Action Setup","Maintain Module Specific Message of the Day");
-		accessControl.clickOnCheckbox("Corrective Action Setup","Maintain Module Specific Message of the Day","true");
+		accessControl.clickOnCheckbox("Corrective Action Setup","Maintain Module Specific Message of the Day","false");
 		accessControl.clickOnButton1("Ok","correctiveActionModule");
 		clickOnButton("Module Setup");
 		accessControl.verifyAccessControlSetupFormisDisplayed("Corrective Action Setup");
@@ -250,14 +254,14 @@ public class TC008_04_CA extends ApplicationKeywords{
 		// access control WR-V-35484-0013.47 12/03/2019
 		testStepInfo("WR-V-35484-0013.47");
 		accessControl.verifyCheckboxDefaultValueisFalse("Corrective Action Setup","Maintain Module Specific Message of the Day");
-		accessControl.clickOnCheckbox("Corrective Action Setup","Maintain Module Specific Message of the Day","false");
+		accessControl.clickOnCheckbox("Corrective Action Setup","Maintain Module Specific Message of the Day","true");
 		accessControl.clickOnButton1("Cancel","correctiveActionModule");
 		clickOnButton("Module Setup");
 		accessControl.verifyAccessControlSetupFormisDisplayed("Corrective Action Setup");
 		accessControl.verifyCheckboxDefaultValueisFalse("Corrective Action Setup","Maintain Module Specific Message of the Day");
 
 		testStepInfo("To stablize the application");
-		accessControl.clickOnCheckbox("Corrective Action Setup","Maintain Module Specific Message of the Day","false");
+		accessControl.clickOnCheckbox("Corrective Action Setup","Maintain Module Specific Message of the Day","true");
 		accessControl.clickOnButton1("Ok","correctiveActionModule");
 		clickOnButton("Module Setup");
 		accessControl.verifyAccessControlSetupFormisDisplayed("Corrective Action Setup");

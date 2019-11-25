@@ -1,4 +1,4 @@
-// LINT_TAG F46AAFF56A07389342825869B05F28D890EF5640242F47482CA69710DB26762D
+// LINT_TAG 2395D9C73CB04392C4EFEDA8EA3BC598648E53868596F87B83D935142FF9A5E2
 'use strict';
 import $log from 'hlog';
 import AllocationStatusController from '../allocationStatus.controller';
@@ -64,6 +64,7 @@ class AllocationStatusListController extends AllocationStatusController {
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.allocationStatusGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedRecord, false);
+        this.domain.setBrowseModeBtnState();
     }
 
     getListGridConfig(self) {
@@ -129,6 +130,7 @@ class AllocationStatusListController extends AllocationStatusController {
                         });
                 }
             }
+            this.domain.setBrowseModeBtnState();
         };
 
         gridConfig.stateStoring = initGridStateStoring(self, self.allocationStatusGridContainer, self.allocationStatusGridGenericName);

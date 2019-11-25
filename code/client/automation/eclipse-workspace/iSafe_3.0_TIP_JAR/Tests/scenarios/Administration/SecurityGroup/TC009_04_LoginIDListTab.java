@@ -4,20 +4,21 @@ import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Administration;
-import pages.Login_Logout;
+import pages.MasterData;
+import pages.NonconformanceModule.Nonconformance.Nonconformance;
 
 public class TC009_04_LoginIDListTab extends ApplicationKeywords{
 
 	BaseClass obj;
 	AccessControl accessControl;
-	Login_Logout login_logout;
 	Administration administration;
+	Nonconformance nonConformance;
+	MasterData masterData;
 
 	public TC009_04_LoginIDListTab(BaseClass obj) 
 	{
 		super(obj);
 		this.obj=obj;
-
 	}
 
 	public void loginIDListTab()
@@ -26,6 +27,9 @@ public class TC009_04_LoginIDListTab extends ApplicationKeywords{
 
 		accessControl = new AccessControl(obj);
 		administration = new Administration(obj);
+		nonConformance = new Nonconformance(obj);
+		masterData = new MasterData(obj);
+
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
 		String securityGroup = retrieve("SecurityGroup");
@@ -42,6 +46,23 @@ public class TC009_04_LoginIDListTab extends ApplicationKeywords{
 //		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 //		clickOnButton("Ok");
 
+
+		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("Login Id");
+		nonConformance.setValueInSpecificField("reporting", "Login Id", loginId1, false);
+		clickOnButton("Ok");
+		if (verifyGridIsEmpty("accessControlLoginIdListGridContainer")){
+			clickOnTab("Query");
+			nonConformance.setValueInSpecificField("reporting", "Login Id", loginId1, false);
+//			administration.clickOnActiveCheckboxtoMakeInactive("Active");
+			masterData.selectDeselectCheckboxInMasterData("reporting","Active", false);
+			clickOnButton("Ok");
+			if (!verifyGridIsEmpty("accessControlLoginIdListGridContainer")) {
+				clickOnButton("Reactivate");
+				accessControl.clickonPopupButton("This login id is currently inactive. Would you like to reactivate?", "Yes");
+				accessControl.clickonPopupButton("Successfully Done", "Ok");
+			}
+		}
 
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Security Group");

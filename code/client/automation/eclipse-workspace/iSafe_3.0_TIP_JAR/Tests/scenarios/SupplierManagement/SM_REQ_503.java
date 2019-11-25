@@ -37,12 +37,8 @@ public class SM_REQ_503 extends ApplicationKeywords{
 		clickOnButton("Ok");
 		clickOnSideTab("Supplier Management");
 		clickOnModalTab("Supplier Master");	
-		
-		queryPage.clickOnDropdownBox("-3");
 		queryPage.selectDropdownValueinSuppilerManagement("-3","Supplier Number");
-		queryPage.clickOnDropdownBox("-2");
 		queryPage.selectDropdownValueinSuppilerManagement("-2","Which is not blank");
-		
 		clickOnButton("Find");
 		waitForLoadingSpinner();
 		clickOnGridRow("smListGridContainer", "2");
@@ -50,10 +46,10 @@ public class SM_REQ_503 extends ApplicationKeywords{
 		navigatedTabCheck("Survey Results");
 		
 		surveyPage.enterValueFieldLabelsName("Survey By","Indium");
-		surveyPage.enterValueFieldLabelsName("Sequence Number","2");
-		surveyPage.enterValueFieldLabelsName("% of Max Weighted Score","40");
+//		surveyPage.enterValueFieldLabelsName("Sequence Number","2");
+//		surveyPage.enterValueFieldLabelsName("% of Max Weighted Score","40");
 		surveyPage.enterValueFieldLabelsName("Survey Type","High");
-		surveyPage.enterValueFieldLabelsName("% Quantity Passed","60");
+//		surveyPage.enterValueFieldLabelsName("% Quantity Passed","60");
 		surveyPage.enterValueFieldLabelsName("Survey Required","Y");
 		surveyPage.enterValueFieldLabelsName("Survey Approval Class","Major");
 		surveyPage.enterDateinInputBox("Date Last Surveyed", "08/02/2019");

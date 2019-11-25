@@ -124,6 +124,22 @@
                             <label>{{vm.vari[0].CLEAR_EXISTING}}</label>
                         </div>
                     </div>
+                    <div class="row">
+                        <div class="col-md-8">
+                            <div class="col-md-4 col-sm-4">
+                                <label class="pull-right">{{ vm.vari[0].ASSET_FAMILY }}</label>
+                            </div>
+                            <div class="col-md-8 col-sm-8 has-feedback">
+                                <input type="text" class="form-control" maxlength="42" ng-disabled="vm.assetFamilyClean == true" ng-model="vm.massUpdateAssetFamily" name="none" autocomplete="off"><span
+                                    ng-click="vm.openAssetFamilyFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div dx-check-box="{value: false}" ng-disabled="vm.domain.gtType.toolFamilyValidate" ng-model="vm.assetFamilyClean"></div>
+                            <label>{{vm.vari[0].CLEAR_EXISTING}}</label>
+                        </div>
+                    </div>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">
@@ -143,3 +159,4 @@
 <tipcontractfindform lang="vm.vari[0]" pagescope="vm"></tipcontractfindform>
 <tipcustomerfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipcustomerfindform>
 <tippartnumberfindform lang="vm.vari[0]" pagescope="vm" ></tippartnumberfindform>
+<tipassetfamilyfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipassetfamilyfindform>

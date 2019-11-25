@@ -37,7 +37,7 @@ public void sM_REQ_861(){
 		String id= retrieve("id");
 		String loginid= retrieve("loginid");
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" Nonconformance ");
+		clickOnAccessControlTab("Nonconformance");
 		nonconformance.nCAddtionCheckWithLogin(headerName, expectedResult, id);
 		nonconformance.poNumber(loginid);
 		

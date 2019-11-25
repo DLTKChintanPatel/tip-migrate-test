@@ -18,20 +18,20 @@
         </div>
         <div class="equal-margin" ng-hide="vm.userData.businessUnitObj.materialTransaction == 'F' ">
             <label>{{ vm.vari[0].HOST_TRANSACTION_TYPE_ID }}</label>
-            <input type="text" class="form-control input-sm" ng-disabled="" ng-model="vm.record.hostTransactionTypeId" ng-change="vm.valueChanged()" name="none" autocomplete="off">
+            <input type="text" class="form-control input-sm" ng-disabled="vm.isDifferentBusinessUnit" ng-model="vm.record.hostTransactionTypeId" ng-change="vm.valueChanged()" name="none" autocomplete="off">
         </div>
         <div class="equal-margin" ng-hide="vm.userData.businessUnitObj.materialTransaction == 'F' ">
             <label>{{ vm.vari[0].TRANSACTION_TYPE }}</label>
             <div class="col-md-12" style="border:2px solid #dddddd;">
                 <div class="col-md-6">
                     <label class="radio-inline">
-                        <input type="radio" ng-model="vm.record.transactionType" value="P"  ng-change="vm.valueChanged()"/>
+                        <input type="radio" ng-model="vm.record.transactionType" ng-disabled="vm.isDifferentBusinessUnit" value="P"  ng-change="vm.valueChanged()"/>
                         {{ vm.vari[0].POSITIVE_TRANSACTION }}
                     </label>
                 </div>
                 <div class="col-md-6">
                     <label class="radio-inline">
-                        <input type="radio" ng-model="vm.record.transactionType" value="N" ng-change="vm.valueChanged()"/>
+                        <input type="radio" ng-model="vm.record.transactionType" ng-disabled="vm.isDifferentBusinessUnit" value="N" ng-change="vm.valueChanged()"/>
                         {{ vm.vari[0].NEGATIVE_TRANSACTION }}
                     </label>
                 </div>

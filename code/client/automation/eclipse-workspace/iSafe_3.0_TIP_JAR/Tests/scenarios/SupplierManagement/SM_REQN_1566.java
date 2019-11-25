@@ -4,19 +4,18 @@ package scenarios.SupplierManagement;
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
-import pages.Setup;
+import pages.Administration;
 import pages.SupplierManagementModule.PartStatus;
 import pages.SupplierManagementModule.SupplierManagement;
-import pages.Login_Logout;
+import pages.SupplierManagementModule.SupplierMaster;
 
 public class SM_REQN_1566 extends ApplicationKeywords {
 
 	BaseClass obj;
 	AccessControl accessControl;
-	Login_Logout login_logout;
-	Setup setup;
 	SupplierManagement supplierManagement;
-	
+	Administration administration;
+	SupplierMaster supplierMaster;	
 	PartStatus partstatus;
 
 	public SM_REQN_1566(BaseClass obj) {
@@ -30,23 +29,20 @@ public class SM_REQN_1566 extends ApplicationKeywords {
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		supplierManagement =new SupplierManagement(obj);
-	
+		administration = new Administration(obj);
+		supplierMaster = new SupplierMaster(obj);	
 		partstatus = new PartStatus(obj);
-		String loginIdFieldName = retrieve("LoginIdFieldName");
-		String loginId = retrieve("LoginId");
 		String businessUnit;
 		
 //		clickOnSideTab("Access Control");
 //		clickOnAccessControlTab("LogIn Id");
-//		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+//		accessControl.enterQueryDetails("LogIn Id", getConfigProperty("UserName"));
 //		clickOnButton("Ok");
 		supplierManagement.selectFromSettingsDropDown("Change Business Unit");
-//		supplierManagement.clickOnExistingBusinessUnitRow("Business Unit", "Submit", "submitBU");
 		filterGridColumn("selectBU","Default BU ?","Yes");
 		businessUnit = getGridColumnValue("selectBU","Business Unit");
 		clickOnGridRow("selectBU",businessUnit,false);
-		clickOnConfigurationButton("Submit","selectBU");
-
+		administration.popupOkAndCancelButton("Select data to change the Business Unit", "Submit");
 		clickOnSideTab("Supplier Management");
 		clickOnAccessControlTab("Supplier Master");
 		clickOnButton("Find");
@@ -58,9 +54,12 @@ public class SM_REQN_1566 extends ApplicationKeywords {
 		supplierManagement.insertOrDeleteButton("plus", "SMPartStatusParentId");
 		clickOnButton("Query");
 		accessControl.clickOnOkButtonForFindProject("findPartNumberQueryResult", "Ok");
+		if(waitForElementToBeVisible(supplierMaster.warningMessageOkButtonXpath, 10)) {
+			clickOnConfigurationButton("Ok", "warningMess");
+		}
 		supplierManagement.headerValueChecksPartStatusSection("BU",businessUnit);
 		
-		if (accessControl.testFailure || obj.testFailure || supplierManagement.testFailure) {
+		if (obj.testFailure || accessControl.testFailure || supplierManagement.testFailure || administration.testFailure) {
 			this.testFailure = true;
 		}
 	}

@@ -10,6 +10,7 @@ import pages.AccessControl;
 import pages.Setup;
 import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.*;
+import iSAFE.GOR;
 
 
 public class SM_REQN_1595 extends ApplicationKeywords {
@@ -45,7 +46,7 @@ public class SM_REQN_1595 extends ApplicationKeywords {
 		clickOnButton("Ok");
 		clickOnSideTab("Nonconformance");
 		waitTime(3);
-		clickOnAccessControlTab(" NC Type Setup ");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		
 		nonConformance.retrieveColumnPositionInNonConformanceNCTypeSetup("NC Type");
 		nonConformance.retrieveColumnPositionInNonConformanceNCTypeSetup("Description");

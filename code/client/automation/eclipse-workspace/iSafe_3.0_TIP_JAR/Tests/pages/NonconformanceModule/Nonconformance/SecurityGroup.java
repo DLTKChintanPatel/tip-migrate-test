@@ -123,33 +123,24 @@ public void moduleSetUpSingleCheckBox(String values) {
 
 
 public void moduleSetUpSingleCheckBoxTasking(String values) {
-	try {
-		
-		
+	try {		
+		testStepInfo("[Start]: "+getMethodName());
 		WebElement checkbox =driver.findElement(By.xpath("//label[normalize-space()='"+values+"']/div"));
-		
-		
 		if (checkbox.isEnabled()) {
 			testStepInfo("Checkbox is already selected");
-		
-
-		} else {
-
-			
+		} else {			
 			checkbox.click();
-		}
-		
+		}		
 		JavascriptExecutor js = (JavascriptExecutor) driver;
 		WebElement scrollBar = driver
 				.findElement(By.xpath("//div[@id='nonConformanceModule']//button[@id='okButton']"));
 		js.executeScript("arguments[0].scrollIntoView(true);", scrollBar);
 		scrollBar.click();
-
-		
-		
 	} catch (Exception e) {
 		e.printStackTrace();
 		testStepFailed("moduleSetUpSingleCheckBoxTasking method failed");
+	}finally {
+		testStepInfo("[End]: "+getMethodName());
 	}
 }
 

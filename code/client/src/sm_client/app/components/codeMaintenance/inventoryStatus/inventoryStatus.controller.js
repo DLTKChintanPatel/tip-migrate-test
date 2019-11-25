@@ -1,4 +1,4 @@
-// LINT_TAG 414E0FD82658799A8E2A6B079E0D87EC1CA30E1F572A136000D73B37060E00EE
+// LINT_TAG 55CA459BBE30200D6FD7ADDE6F7157DF2E80A604930966371EF1011A99951D81
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -73,7 +73,12 @@ class InventoryStatusController extends ComponentController {
     removeFromGrid(response) {
         this.domain.originalGridData = this.domain.originalGridData.filter(item => !angular.equals(item.tcmInvStatPk, response.tcmInventoryStatus.tcmInvStatPk));
         this.domain.gridData = this.domain.originalGridData;
-
+        if (this.domain.originalGridData.length == 0) {
+            this.domain.currentRecordIndex = 0;
+            this.domain.currentSelectedRecord = null;
+        } else if (this.domain.currentRecordIndex == this.domain.originalGridData.length) {
+            this.domain.currentRecordIndex--;
+        }
         this.setRecord( this.domain.originalGridData[this.domain.currentRecordIndex]);
     }
 

@@ -2,7 +2,9 @@ package scenarios.MenuItemAccessTab;
 
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
+import iSAFE.GOR;
 import pages.AccessControl;
+import pages.AccessControl_MenuItemAccess;
 import pages.Login_Logout;
 
 public class TC008_15_MD extends ApplicationKeywords{
@@ -26,13 +28,19 @@ public class TC008_15_MD extends ApplicationKeywords{
 		String loginId = retrieve("LoginId");
 		String fieldValue = retrieve("FieldValue");
 		String tabelColumndata = retrieve("TabelColumndata");
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Login ID");	
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-		clickOnButton("Ok");
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Menu Item Access");	
 
+		String[] securityGroupList;
+		clickOnSideTab(GOR.accessControlMenu);
+		clickOnAccessControlTab(GOR.loginIDSubMenu);
+		accessControl.enterQueryDetails(AccessControl.loginIdFieldName, getConfigProperty("UserName"));
+		clickOnButton(AccessControl.loginIdOkButton);
+		clickOnTab(AccessControl.securityGroupListTab);
+		securityGroupList = getAllGridColumnValue(AccessControl.loginIdSecurityGroupListGridContainer, AccessControl.loginIdSecurityGroupColumn);
+
+		clickOnSideTab(GOR.accessControlMenu);
+		clickOnAccessControlTab(GOR.menuItemAccessSubMenu);
+		filterGridColumn(AccessControl_MenuItemAccess.securityGroupColumn, securityGroupList[0]);
+		clickOnGridRow(AccessControl.divIDSecurityGroupListGrid, securityGroupList[0], false);
 		//WR-V-35484-0026.01
 		testStepInfo("WR-V-35484-0026.01");
 		accessControl.validateDropdownFields(fieldValue);
@@ -49,35 +57,4 @@ public class TC008_15_MD extends ApplicationKeywords{
 		}
 
 	}
-
-	public void login() {
-
-
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
 }

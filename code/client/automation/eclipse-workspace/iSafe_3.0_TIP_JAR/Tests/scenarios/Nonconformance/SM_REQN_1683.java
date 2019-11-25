@@ -10,6 +10,7 @@ import pages.AccessControl;
 import pages.Setup;
 import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.*;
+import iSAFE.GOR;
 
 
 public class SM_REQN_1683 extends ApplicationKeywords {
@@ -58,7 +59,7 @@ public class SM_REQN_1683 extends ApplicationKeywords {
 		accessControl.selectNCSetupModalCheckbox("Allow Editing of Detail Task Planning Required Check Box");
 		
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" NC Type Setup ");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 
 		nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
 		clickOnTab("Activation");
@@ -67,12 +68,12 @@ public class SM_REQN_1683 extends ApplicationKeywords {
 		clickOnConfigurationButton("Save", "pageContent");
 		
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" Task Code ");
+		clickOnAccessControlTab("Task Code");
 		codeMaintain.findTaskCodeListIsEmpty();
 		taskCodeList = codeMaintain.getTaskCodeList();		
 		
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" Nonconformance ");
+		clickOnAccessControlTab("Nonconformance");
 		nonConformance.createNewNC("NC Type", "RI", "NcTypeSelect");
 		ncSetup.typeInputLabel("Lot", "QuantityView", "1");
 		clickOnConfigurationButton("Save","ncPageContainer");
@@ -109,7 +110,7 @@ public class SM_REQN_1683 extends ApplicationKeywords {
 		accessControl.deselectNCSetupModalCheckbox("Allow Editing of Detail Task Planning Required Check Box");
 		
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" NC Type Setup ");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 
 		nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
 		clickOnTab("Activation");

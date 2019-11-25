@@ -28,25 +28,21 @@ public class TC010_04_ApprovalGroup_CA extends ApplicationKeywords{
 		accessControl = new AccessControl(obj);
 		administration = new Administration(obj);
 		nonConformance = new Nonconformance(obj);
-		String currentDate, futureDateValue, gridValue;
-				
-		String approvalGroup = retrieve("ApprovalGroup");
-		String approvalGroupDescription = retrieve("Description");
+		String currentDate, futureDateValue, gridValue, approvalGroup, approvalGroupDescription, userName;
+
 		String currentBU = retrieve("CurrentBU");
 		String loginIdMissingEmail = retrieve("LoginIDMissingEmail");
 		String loginIdEmailNotConfigured = retrieve("LoginIDMissingEmail");
 		String testUser = retrieve("testUser");
 		String inactiveLoginId = retrieve("InactiveLoginID");
-				
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Login ID");	
-		accessControl.enterQueryDetails("Login Id", getConfigProperty("UserName"));
-		clickOnButton("Ok");
+		userName = getConfigProperty("UserName");
+
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Approval Group");
-		administration.enterDatainInputBox("Approval Group", approvalGroup,"reporting");
-		administration.enterDatainInputBox("Description", approvalGroupDescription,"reporting");
 		clickOnButton("Ok");
+		clickOnTab("List");
+		approvalGroup = getGridColumnValue(accessControl.arrovalGroupID, "Approval Group");
+		approvalGroupDescription = getGridColumnValue(accessControl.arrovalGroupID, "Description");
 		administration.clickOnApprovalGroupTab("Approval Group");
 		clickOnTab("CA Login ID Relation");
 
@@ -71,7 +67,7 @@ public class TC010_04_ApprovalGroup_CA extends ApplicationKeywords{
 		administration.clickonRightScopeIcon("Login Id");
 
 		administration.verifyFindFormPresent("loginIdQuery");
-		accessControl.enterQueryDetailsofProjectAccess("Login Id", getConfigProperty("UserName"));
+		accessControl.enterQueryDetailsofProjectAccess("Login Id", userName);
 		clickOnButton("Query");
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
 		clickOnConfigurationButton("Save","tab_secGrpToNcType");
@@ -79,13 +75,13 @@ public class TC010_04_ApprovalGroup_CA extends ApplicationKeywords{
 		//WR-V-35484-0340.26 
 		testStepInfo("WR-V-35484-0340.26");
 		administration.clickOnelipseIcon("Login Id", "right");
-		administration.verifyDataMayPresentinElipse("Login Id", getConfigProperty("UserName"));
+		administration.verifyDataMayPresentinElipse("Login Id", userName);
 		waitTime(2);
 		administration.clickonElipseOkButton("OK");
 
 		//WR-V-35484-0340.06
 		testStepInfo("WR-V-35484-0340.06");
-		administration.verifyApprovedGroupGridData("Revised By", getConfigProperty("UserName"));
+		administration.verifyApprovedGroupGridData("Revised By", userName);
 
 		//WR-V-35484-0340.07
 		testStepInfo("WR-V-35484-0340.07");
@@ -97,11 +93,10 @@ public class TC010_04_ApprovalGroup_CA extends ApplicationKeywords{
 			}else{
 				testStepFailed("Date Revised: " + gridValue + " is not same as expected date: '" + currentDate+"' or '"+ futureDateValue+"'");
 			}
-		//administration.validateDateRevisedWithTime("Date Revised", getConfigProperty("UserName"));
 
 		//WR-V-35484-0340.02
 		testStepInfo("WR-V-35484-0340.02");
-		administration.verifyApprovedGroupGridData("Login Id", getConfigProperty("UserName"));
+		administration.verifyApprovedGroupGridData("Login Id", userName);
 
 		//WR-V-35484-0340.03
 		testStepInfo("WR-V-35484-0340.03");
@@ -117,7 +112,7 @@ public class TC010_04_ApprovalGroup_CA extends ApplicationKeywords{
 		clickOnConfigurationButton("Cancel","tab_secGrpToNcType");
 		//WR-V-35484-0340.05
 		testStepInfo("WR-V-35484-0340.05");
-		administration.clickOnExistingRow("Revised By", getConfigProperty("UserName"), "tab_secGrpToNcType");
+		administration.clickOnExistingRow("Revised By", userName, "tab_secGrpToNcType");
 		administration.verifyGridContainingCheckboxDefaultValue("Applies To Approvals", "true");
 
 		//WR-V-35484-0340.08

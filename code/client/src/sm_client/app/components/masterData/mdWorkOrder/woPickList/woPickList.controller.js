@@ -105,8 +105,10 @@ class WOPickListController extends MasterDataController {
             'editing.allowDeleting': 'vm.gridcanedit',
             'editing.allowAdding':   'vm.gridcanedit',
         };
-        gridConfig.onContentReady = ( e ) => {
-
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+            superOnContentReady(e, true);
         };
         gridConfig.onSelectionChanged = ( e ) => {
  

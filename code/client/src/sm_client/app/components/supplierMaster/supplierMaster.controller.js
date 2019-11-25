@@ -1,4 +1,4 @@
-// LINT_TAG 370588225E97D509CF86E98A9E2AD133CACDEED8E17F19E5C5308FA32C024CBF
+// LINT_TAG 6CC44A678B6B42928032772CEB0876E35329982400D9CE0E19544C705F842094
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -332,6 +332,41 @@ class SupplierMasterController extends ComponentController {
         angular.element("#" + warningMess).modal('hide');
         this.$state.go('app.suppliermaster.smaddress');
     }
-}
+    
+    triggerDelete() {
+        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        angular.element('#smWarningDelete').modal('show');
+    }
 
+    deleteSegment() {
+        let params = {
+            "supplierNumber": this.domain.currentSupplier.supplier,
+            "businessUnit":   this.domain.currentSupplier.businessUnit
+        };
+        this.dataService.deleteSmRecord(params).then(data => {
+            $log.info('Received: ', data);
+            data = data.data;
+            if (data.message) {
+                this.segmentScope.$emit("SET_WARNING_MESS", data.message);
+                angular.element('#warningMess').modal('show');
+            } else {
+                this.domain.supplierList.splice(this.domain.currentRecordIndex, 1);
+                if (this.domain.supplierList.length > 0) {
+                    if (this.domain.currentRecordIndex == 0) {
+                        this.domain.currentSupplier = this.domain.supplierList[this.domain.currentRecordIndex];
+                        //this.domain.currentSelectedRecord = this.domain.supplierList[this.domain.currentRecordIndex];
+                    } else {
+                        this.domain.currentRecordIndex--;
+                        this.domain.currentSupplier = this.domain.supplierList[this.domain.currentRecordIndex];
+                    }
+                    this.domain.saveCancel();
+                    this.segmentScope.$broadcast('DELETE_DATA');
+                } else {
+                    this.domain.currentSupplier = null;
+                    this.domain.saveCancel();
+                }
+            }
+        });
+    }
+}
 export default SupplierMasterController;

@@ -1,4 +1,4 @@
-// LINT_TAG D26D3233865A89F12E3CE7E53F01B64F2D9A4CB0F93F09B54F807C08EB6E8A50
+// LINT_TAG 654839312F5DD09FD813BF18C1CC0252243ECB7519F2DB7A1E525E1DDCBECCC7
 'use strict';
 import $log from 'hlog';
 
@@ -326,6 +326,16 @@ class PurchasingDetailService {
 
     getClausesGridColumns(lang) {
         let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'releaseNumber',
+                "caption":   lang.RELEASE_NUM,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'poLine',
+                "caption":   lang.PO_LINE_NUMBER,
+            },
             {
                 "alignment": 'center',
                 "dataField": 'shipmentNumber',

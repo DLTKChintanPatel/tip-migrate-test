@@ -35,9 +35,6 @@ public class SM_REQN_1788 extends ApplicationKeywords {
 		clickOnButton("Ok");
 		clickOnSideTab("Supplier Management");
 		clickOnAccessControlTab("Supplier Master");
-		nonconformance.selectQueryOption("Supplier Number");
-		nonconformance.selectQueryConditionOption("Equals");
-		nonconformance.insertDataInSearchField(supplierMaster.supplier.toUpperCase());
 		clickOnButton("Find");
 		clickOnGridRow("smListGridContainer", "", true);
 		clickOnTab("Qualitative Analysis");

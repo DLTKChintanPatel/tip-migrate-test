@@ -9,6 +9,7 @@ import pages.AccessControl;
 import pages.Setup;
 import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.*;
+import iSAFE.GOR;
 
 
 public class SM_REQN_1688 extends ApplicationKeywords {
@@ -54,14 +55,14 @@ public class SM_REQN_1688 extends ApplicationKeywords {
         login();
 
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type","NC","ncTypeListGridContainer");
         clickOnTab("Activation");
         ncSetup.checkNCTypeActivationTabCheckbox("Task Planning", "Detail Task Planning Required");
         clickOnConfigurationButton("Save", "pageContent");
 
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" Nonconformance ");
+        clickOnAccessControlTab("Nonconformance");
         nonConformance.createNewNC("NC Type", "NC", "NcTypeSelect");
         ncSetup.typeInputLabel("Lot", "QuantityView", "1");
         clickOnConfigurationButton("Save","ncPageContainer");
@@ -79,7 +80,7 @@ public class SM_REQN_1688 extends ApplicationKeywords {
         /* Revert back Activation settings in NC Type Setup */
         reLogin();
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type","NC","ncTypeListGridContainer");
         clickOnTab("Activation");
         ncSetup.uncheckNCTypeActivationTabCheckbox("Task Planning", "Detail Task Planning Required");

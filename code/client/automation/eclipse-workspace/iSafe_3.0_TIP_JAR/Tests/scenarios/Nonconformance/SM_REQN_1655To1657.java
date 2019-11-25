@@ -9,6 +9,7 @@ import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.*;
+import iSAFE.GOR;
 
 
 public class SM_REQN_1655To1657 extends ApplicationKeywords {
@@ -33,7 +34,7 @@ public class SM_REQN_1655To1657 extends ApplicationKeywords {
 
         /* Enable required field and verify */
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnExistingGridColumn("NC Type", "NC", "ncTypeListGridContainer");
         clickOnTab("Code Usage");
         nonConformance.verifySelectDeselectCheckbox("Status WCA", "Cause Code", true);
@@ -41,7 +42,7 @@ public class SM_REQN_1655To1657 extends ApplicationKeywords {
         clickOnConfigurationButton("Save", "pageContent");
 
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" Nonconformance ");
+        clickOnAccessControlTab("Nonconformance");
         nonConformance.createNewNC("NC Type", "NC", "NcTypeSelect");
         ncSetup.typeInputLabel("Lot", "QuantityView", "1");
         clickOnConfigurationButton("Save", "ncPageContainer");
@@ -61,7 +62,7 @@ public class SM_REQN_1655To1657 extends ApplicationKeywords {
 
         /* Disable required field and verify */
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnExistingGridColumn("NC Type", "NC", "ncTypeListGridContainer");
         clickOnTab("Code Usage");
         nonConformance.verifySelectDeselectCheckbox("Status WCA", "Cause Code", false);
@@ -69,7 +70,7 @@ public class SM_REQN_1655To1657 extends ApplicationKeywords {
         clickOnConfigurationButton("Save", "pageContent");
 
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" Nonconformance ");
+        clickOnAccessControlTab("Nonconformance");
         nonConformance.createNewNC("NC Type", "NC", "NcTypeSelect");
         ncSetup.typeInputLabel("Lot", "QuantityView", "1");
         clickOnConfigurationButton("Save", "ncPageContainer");

@@ -1,4 +1,4 @@
-// LINT_TAG 70958618D2CCADB3D3AF7BB417D1B74BEDB08112CE3A1D629E68AD6DC7971CD6
+// LINT_TAG 69674DFA6F14FD977BA9BC1850757D20A1BFF82928483D14452AD5A913A2A7CF
 'use strict';
 import $log from 'hlog';
 import businessUnitPoDetail from '../businessUnitPoDetail.controller';
@@ -44,7 +44,7 @@ class agentLogController extends businessUnitPoDetail {
                     params.requireTotalCount = true;
                     params = {
                         ...params,
-                        "businessUnit": this.userData.businessUnit,
+                        "businessUnit": this.businessSetupDomain.currentBuRecord.businessUnit,
                         "serviceType":  SERVICE_TYPE,
                         "processType":  SERVICE_TYPE,
                         "agentType":    AGENT_TYPE
@@ -77,7 +77,7 @@ class agentLogController extends businessUnitPoDetail {
         });
         this.gridAgentLogConfig = this.getGridConfigs(this);
         $scope.$on('INITIALIZE_PO_DETAIL_CRON', () => {
-            // this.refreshLogs();
+            this.refreshLogs();
         });
     }
 

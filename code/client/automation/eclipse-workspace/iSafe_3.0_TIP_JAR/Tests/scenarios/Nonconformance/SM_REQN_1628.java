@@ -8,6 +8,7 @@ import pages.Setup;
 import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.*;
 import pages.SupplierManagementModule.SupplierManagement;
+import iSAFE.GOR;
 
 
 public class SM_REQN_1628 extends ApplicationKeywords {
@@ -42,7 +43,7 @@ public class SM_REQN_1628 extends ApplicationKeywords {
 		clickOnButton("Ok");
 		clickOnSideTab("Nonconformance");
 		waitTime(3);
-		clickOnAccessControlTab(" NC Type Setup ");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		nonConformance.clickOnNonconformanceExistingRow("NC Type","VR","ncTypeListGridContainer");
 		clickOnTab("Code Usage");
 		ncSetup.checkbeforeProcessingFollowingStatus("Status NEW", "Cause Code");
@@ -51,7 +52,7 @@ public class SM_REQN_1628 extends ApplicationKeywords {
 		ncSetup.checkbeforeProcessingFollowingStatus("Status NEW", "Predisposition");
 		clickOnConfigurationButton("Save", "pageContent");
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" Nonconformance ");
+		clickOnAccessControlTab("Nonconformance");
 		clickOnConfigurationButton("New", "ncPageContainer");
 		nonConformance.clickOnNonconformanceExistingRow("NC Type","VR","ncTypeListGridContainer");
 		ncSetup.clickOnNcTypeOkButton("Ok");
@@ -83,7 +84,7 @@ public class SM_REQN_1628 extends ApplicationKeywords {
 		//Reset the Configurations
 		clickOnSideTab("Nonconformance");	
 		waitTime(3);
-		clickOnAccessControlTab(" NC Type Setup ");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		nonConformance.clickOnNonconformanceExistingRow("NC Type","VR","ncTypeListGridContainer");
 		//ok needed
 		clickOnTab("Code Usage");

@@ -1,4 +1,4 @@
-// LINT_TAG 108E35A292CA172C798689B8596AF7876C005D525478C29ED6915411D9D73B11
+// LINT_TAG 87C263E7FCD3FDCA9D80DCA54E470F6B2D5AA107846FB204E41071DFA910B7E
 'use strict';
 
 import $log from 'hlog';
@@ -60,7 +60,12 @@ class tcmWorkOrderRelationListController extends tcmWorkOrderRelationController 
         this.tcmWorkOrderRelationListService.getTcmWorkOrderRelationList(params)
             .then(data => {
                 if (data.message === null) {
-                    if (data.data != null) {
+                    if (data.tcmWoRelationList != null) {
+                        for (let tcmWoRelation of data.tcmWoRelationList) {
+                            tcmWoRelation.dateScheduled = this.dateToFrmtDateDetailed(tcmWoRelation.dateScheduled);
+                            tcmWoRelation.dateReleased = this.dateToFrmtDateDetailed(tcmWoRelation.dateReleased);
+                            tcmWoRelation.revisedAt = this.dateToFrmtDateDetailed(tcmWoRelation.revisedAt);
+                        }
                         this.domain.originalGridData = data.tcmWoRelationList;
                     } else {
                         this.domain.originalGridData = [];
@@ -130,6 +135,7 @@ class tcmWorkOrderRelationListController extends tcmWorkOrderRelationController 
         {
             "alignment": 'center',
             "dataField": 'dateReleased',
+            "dataType":  'date',
             "caption":   self.vari[0].DATE_RELEASED
         },
         {

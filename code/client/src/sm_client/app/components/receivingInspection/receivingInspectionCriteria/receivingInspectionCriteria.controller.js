@@ -1,4 +1,4 @@
-// LINT_TAG 3E5639099610978B16565F29CC56DBF22ACB13853182D5D8529351D9D9F7ADB1
+// LINT_TAG 536178DD62B307D2ABAB78926C8965F975E0D6967C0AF597E64A8CAF0855C3C1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -55,8 +55,8 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         let self = this;
 
         $scope.$on('RECEIVING_INSPECTION_RECORD_CHANGED', (event, arg) => {
-            this.setEditingStatus();
-            this.loadData();
+            self.setEditingStatus();
+            self.loadData();
         });
 
         if (!this.domain.RICriteriaListData) {
@@ -98,16 +98,16 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             "name": this.vari[0].FULL
         } ];
 
-        $scope.$on('RELOAD_CRITERIA_TAB', function () {
-            this.setEditingStatus();
-            this.loadData();
+        $scope.$on('RELOAD_CRITERIA_TAB', () => {
+            self.setEditingStatus();
+            self.loadData();
         });
 
-        $scope.$on('RELOAD_PREVIEW_CRITERIA_TAB', function () {
+        $scope.$on('RELOAD_PREVIEW_CRITERIA_TAB', () => {
             self.loadCriteriaFromDomain();
         });
 
-        $scope.$on('SAVE_RECEIVING_INSPECTION_CHANGES', function () {
+        $scope.$on('SAVE_RECEIVING_INSPECTION_CHANGES', () => {
             let rows = [];
             for (let i = 0; i < self.domain.RICriteriaListData.length; i++) {
                 if (self.domain.RICriteriaListData[i].riResultPk == self.domain.currentSelectedRICriteria.riResultPk) {
@@ -624,7 +624,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                             self.dataModified();
                             self.calculatePassFailQty(e.row.data);
                             self.handleKeys(e, args);
-                        }
+                                        }
                     };
                 } else if (e.dataField == 'passQty' || e.dataField == 'failQty') {
                     e.editorOptions.onKeyDown = (args) => {
@@ -633,7 +633,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                             self.dataModified();
                             self.processRIResultFields(e.dataField, args.event.target.value, e);
                             self.handleKeys(e, args);
-                        }
+                                        }
                     };
                 }
                 e.editorOptions.onValueChanged = function (args) {

@@ -9,6 +9,7 @@ import pages.AccessControl;
 import pages.Setup;
 import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.*;
+import iSAFE.GOR;
 
 
 public class SM_REQN_1661 extends ApplicationKeywords {
@@ -35,7 +36,7 @@ public class SM_REQN_1661 extends ApplicationKeywords {
         accessControl = new AccessControl(obj);
 
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type", "NC", "ncTypeListGridContainer");
         clickOnTab("Activation");
         ncSetup.verifySelectDeselectCheckboxInNCSetup("Detail Task Planning Required", false);
@@ -66,7 +67,7 @@ public class SM_REQN_1661 extends ApplicationKeywords {
         login();
 
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" Nonconformance ");
+        clickOnAccessControlTab("Nonconformance");
         nonConformance.createNewNC("NC Type", "NC", "NcTypeSelect");
         ncSetup.typeInputLabel("Lot", "QuantityView", "1");
         clickOnConfigurationButton("Save","ncPageContainer");

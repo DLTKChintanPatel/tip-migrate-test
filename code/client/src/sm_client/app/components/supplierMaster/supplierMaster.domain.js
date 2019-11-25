@@ -1,4 +1,4 @@
-// LINT_TAG 9C4546CD22E5C9281C7ED395AD2AE7CFE0FE80E338A86511E2DF722E48858748
+// LINT_TAG 28AE52A0669BDC6B75EBB1F439259AD83C04C84AC1EEDD9380F13736A196B335
 'use strict';
 import $log from 'hlog';
 
@@ -173,6 +173,11 @@ class SupplierMasterDomain {
 
     getDmPwadmin () {
         return this.dmPwadmin;
+    }
+
+    saveCancel () {
+        this.dataEdited = false;
+        this.isCreating = false;
     }
 
     static factory () {

@@ -38,7 +38,7 @@ public class SM_REQ_936 extends ApplicationKeywords {
 		String expectedHighestLetter = "";
 		
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" Nonconformance ");
+		clickOnAccessControlTab("Nonconformance");
 		waitLoadingSpinExist();
 		nonConformance.createNewNC("NC Type", "RI", "NcTypeSelect");
 		waitLoadingSpinExist();

@@ -7,6 +7,7 @@ import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.*;
+import iSAFE.GOR;
 
 
 public class SM_REQN_1604 extends ApplicationKeywords {
@@ -33,15 +34,15 @@ public class SM_REQN_1604 extends ApplicationKeywords {
 
         /* Disable Supplier Part Number input field */
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnExistingGridColumn("NC Type", "NC", "ncTypeListGridContainer");
         clickOnTab("UI Configuration");
         ncSetup.enableDisableFieldByDragAndDrop("Supplier Part Number", false);
-        nonConformance.SaveConfigurationButton();
+        clickOnConfigurationButton("Save","pageContent");
 
         /* Verify Invisibility of Supplier Part Number input field */
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" Nonconformance ");
+        clickOnAccessControlTab("Nonconformance");
         nonConformance.createNewNC("NC Type", "NC", "NcTypeSelect");
         ncSetup.typeInputLabel("Lot", "QuantityView", "1");
         clickOnConfigurationButton("Save", "ncPageContainer");
@@ -53,15 +54,15 @@ public class SM_REQN_1604 extends ApplicationKeywords {
         /* Enable Supplier Part Number input field */
         reLogin();
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnExistingGridColumn("NC Type", "NC", "ncTypeListGridContainer");
         clickOnTab("UI Configuration");
         ncSetup.enableDisableFieldByDragAndDrop("Supplier Part Number", true);
-        nonConformance.SaveConfigurationButton();
+        clickOnConfigurationButton("Save","pageContent");
 
         /* Verify Visibility of Supplier Part Number input field */
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" Nonconformance ");
+        clickOnAccessControlTab("Nonconformance");
         nonConformance.createNewNC("NC Type", "NC", "NcTypeSelect");
         ncSetup.typeInputLabel("Lot", "QuantityView", "1");
         clickOnConfigurationButton("Save", "ncPageContainer");

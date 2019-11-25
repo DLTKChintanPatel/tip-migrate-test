@@ -12,6 +12,7 @@ import { openLocationFindForm } from '../../common/locationFindForm/locationFind
 import { openManufacturerFindForm } from '../../common/manufacturerFindForm/manufacturerFindForm.controller';
 import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
+import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
 import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFindForm.controller';
 import { openProcessCodeFindForm } from '../../common/processCodeFindForm/processCodeFindForm.controller';
 import { openProductGroupFindForm } from '../../common/productGroupFindForm/productGroupFindForm.controller';
@@ -105,6 +106,7 @@ class NcIdentificationController extends NonconformanceController {
             this.domain.clear();
             this.nctypesetupdomain = nctypesetupdomain;
             this.domain.setNcType(this.nctypesetupdomain.ncType);
+            this.domain.ncTypeObject = this.nctypesetupdomain.ncType;
         }
         this.isTraceBySerialDisabled = false;
         this.isTraceByLotDateHeatDisabled = false;
@@ -263,6 +265,7 @@ class NcIdentificationController extends NonconformanceController {
                         this.ncData = this.domain.getNcData();
                         this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
                         this.domain.setNcType(this.ncType);
+                        this.domain.ncTypeObject = this.ncType;
                         this.ncRecord = this.ncData.ncRecord;
                         this.setHoldRelData();
                         super.setHeaderInfo( this.ncRecord, this.parentScope );
@@ -1795,7 +1798,7 @@ class NcIdentificationController extends NonconformanceController {
 
     enableDisableFields() {
         let lotQtyReadonly = ((this.ncType.lockNcLotQty == 'T') ? 'T' : 'F');
-
+        let statusList = [ "WA", "WCL", "CLS" ];
         this.setElementState("binLocationCode", "F", this.ncType.binLocationValidate, "F");
         this.setElementState("customerNcnumber", "F", this.ncType.custNcNumberValidate, "F");
         this.setElementState("customerNumber", this.userData.restrictCustomer ? "T" : this.ncType.lockCustomerNumber, this.ncType.customerNumberValidate, "F");
@@ -1812,12 +1815,12 @@ class NcIdentificationController extends NonconformanceController {
         this.setElementState("ncDrawNum", "F", this.ncType.drawingNumValidate, this.ncType.forceDrawingNum, "F");
         this.setElementState("ncDrawRev", "F", this.ncType.drawingRevValidate, this.ncType.forceDrawingRev, "F");
         this.setElementState("ncEndItemSn", this.ncType.lockNcEndItemSn, this.ncType.enditemSnValidate, "F");
-        this.setElementState("ncFactoryCode", "F", this.ncType.factryCdValidate, "F", this.ncType.editFactoryWoReverse);
-        this.setElementState("ncLocation", this.ncType.lockLocationFld, this.ncType.locationValidate, "F", this.ncType.editLocationCodeWoReverse);
+        this.setElementState("ncFactoryCode", "F", this.ncType.factryCdValidate, "F", this.checkEditiableOnWaWclCls(this.ncType.editFactoryWoReverse, statusList));
+        this.setElementState("ncLocation", this.ncType.lockLocationFld, this.ncType.locationValidate, "F", this.checkEditiableOnWaWclCls(this.ncType.editLocationCodeWoReverse, statusList));
         this.setElementState("ncLotQty", lotQtyReadonly, "O", lotQtyReadonly == 'T' ? 'F' : 'T');
         this.setElementState("ncPartCriticality", this.ncType.lockPartCriticality, this.ncType.partCriticalityValidate, "F");
-        this.setElementState("ncPriority", this.ncType.lockPriorityFld, this.ncType.priorityValidate, "F", this.ncType.editNcPriorityWoReverse);
-        this.setElementState("ncProgramcode", this.ncType.lockProgramFld, this.ncType.programValidate, "F", this.ncType.editProgramCodeWoReverse);
+        this.setElementState("ncPriority", this.ncType.lockPriorityFld, this.ncType.priorityValidate, "F", this.checkEditiableOnWaWclCls(this.ncType.editNcPriorityWoReverse, statusList));
+        this.setElementState("ncProgramcode", this.ncType.lockProgramFld, this.ncType.programValidate, "F", this.checkEditiableOnWaWclCls(this.ncType.editProgramCodeWoReverse, statusList));
         this.setElementState("ncProject", this.ncType.lockProjectFld, this.ncType.projectValidate, "F");
         this.setElementState("ncQtyInsp", "F", "O", this.ncType.forceInspectQty);
         this.setElementState("ncQtyNc", "F", "O", "T");
@@ -1829,7 +1832,7 @@ class NcIdentificationController extends NonconformanceController {
         this.setElementState("operationCode", this.ncType.lockOperFld, this.ncType.operValidate, "F");
         this.setElementState("partFamily", this.ncType.lockPartFam, this.ncType.partFamilyValidate, "F");
         this.setElementState("planner", this.ncType.lockPlannerFld, this.ncType.plannerValidate, "F");
-        this.setElementState("processCode", this.ncType.lockProcessFld, this.ncType.processValidate, "F", this.ncType.editProcessCodeWoReverse);
+        this.setElementState("processCode", this.ncType.lockProcessFld, this.ncType.processValidate, "F", this.checkEditiableOnWaWclCls(this.ncType.editProcessCodeWoReverse, statusList));
         this.setElementState("productGroup", this.ncType.lockProdGroup, this.ncType.productGroupValidate, "F");
         this.setElementState("productSubgroup", this.ncType.lockProdSubgroup, this.ncType.productSubGroupValidate, "F");
         this.setElementState("salesOrderLineNumber", "F", this.ncType.salesOrdLineNumValidate, "F");
@@ -1898,6 +1901,14 @@ class NcIdentificationController extends NonconformanceController {
         this.setElementState("gtCommRefNum", "T", this.ncType.gtCommRefValidate, "F");
 
         this.disableNcQtyFldIfSerialized();
+    }
+
+    checkEditiableOnWaWclCls(editAccess, statusList) {
+        let access = "F";
+        if (editAccess == "T" && this.ncRecord && statusList.includes(this.ncRecord.ncStatus)) {
+            access = "T";
+        }
+        return access;
     }
 
     /**Prepare for Nc Type setup. This function will be called only if user is coming from NC Type setup */
@@ -2333,13 +2344,15 @@ class NcIdentificationController extends NonconformanceController {
         },
         {
             "id":                      "workSupervisor",
-            "elementType":             "mixedcaseinput",
+            "elementType":             "searchableinput",
             "displayLabelID":          "WORK_SUPERVISOR",
             "isVisible":               true,
+            "drawRedBorder":           false,
             "isReadOnly":              false,
             "dataSourceName":          "ncRecord",
             "bindValue":               "workSupervisor",
             "ngChangeEventName":       "dataModified",
+            "ngClickEventName":        "openLoginIdFindForm",
             "isDrilldown":             true,
             "drilldownClickEventName": "drilldownSupervisor",
             "isLockIconVisible":       true,
@@ -3477,6 +3490,7 @@ class NcIdentificationController extends NonconformanceController {
         // this.saveNcType().then(success => {
         // if (success) {
         this.domain.setNcType(this.nctypesetupdomain.ncType);
+        this.domain.ncTypeObject = this.nctypesetupdomain.ncType;
         this.ncType = this.domain.ncData.ncTypeObject ? this.domain.ncData.ncTypeObject : this.domain.getNcType();
         this.updateRecordsToElementsRelation();
         let ncType = this.ncType.typeCode;
@@ -4128,7 +4142,9 @@ class NcIdentificationController extends NonconformanceController {
                         this.domain.previousState = null;
                     }
                     this.domain.lockedByOther = false;
-                    this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                    if (this.ncRecord) {
+                        this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                    }
                     doLogout = false;
                     break;
                 case "tip:download":
@@ -4141,7 +4157,9 @@ class NcIdentificationController extends NonconformanceController {
                     if (this.ncRecord && this.ncRecord.ncsn > 0) {
                         this.saveNcDataToDb(true);
                         super.unlockNc(this.ncRecord.ncsn, true);
-                        this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                        if (this.ncRecord) {
+                            this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                        }
                     }
                     doLogout = false;
                     break;
@@ -4311,6 +4329,20 @@ class NcIdentificationController extends NonconformanceController {
             this.ncRecord.dueDate = (selectedRow.schCompleteDate ? this.frmtDateToDate(selectedRow.schCompleteDate) : null);
             this.workOrderModified();
         }
+    }
+
+    openLoginIdFindForm() {
+        this.findFormLoaded.workSupervisor = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#loginIdQuery').modal('show');
+            openLoginIdFindForm(this);
+        }, 0);
+    }
+
+    loginIdFindFormGridClickOK(rows) {
+        angular.element('#loginIdQuery').modal('hide');
+        this.ncRecord.workSupervisor = rows[0].loginId;
+        this.dataModified();
     }
 
     openLocationFindForm() {
@@ -5533,6 +5565,7 @@ class NcIdentificationController extends NonconformanceController {
             if ( selectedRows.length > 0 ) {
                 let ncType = selectedRows[0];
                 this.domain.setNcType( ncType );
+                this.domain.ncTypeObject = ncType;
                 // this.navigateToIdentification( null, true);
                 this.ncRecord.ncnumber = this.ncRecord.ncnumber.replace(this.ncRecord.ncType, ncType.typeCode);
                 this.ncRecord.ncType = ncType.typeCode;
@@ -5688,6 +5721,7 @@ class NcIdentificationController extends NonconformanceController {
         this.domain.setSelectedListRow(null);
         this.domain.clear();
         this.domain.setNcType(this.stateParams.ncType);
+        this.domain.ncTypeObject = this.stateParams.ncType;
     }
 
     assignDatafromOtherModToNc() {

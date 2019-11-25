@@ -35,12 +35,9 @@ public class SM_REQ_469 extends ApplicationKeywords{
 		
 		clickOnSideTab("Supplier Management");
 		clickOnModalTab("Supplier Master");	
-		supplierManagement.clickOnDropdownBox("-3");
 		supplierManagement.selectDropdownValueinSuppilerManagement("-3","Supplier Number");
-		supplierManagement.clickOnDropdownBox("-2");
 		supplierManagement.selectDropdownValueinSuppilerManagement("-2","Which is not blank");
 		clickOnButton("Find");
-		waitForLoadingSpinner();
 		clickOnTab("Process Capability");
 		
 		int columnPosi=supplierMaster.retrieveColumnPositionINTable("Process Code",id);

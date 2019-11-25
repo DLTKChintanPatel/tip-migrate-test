@@ -30,21 +30,14 @@ public class SM_REQ_529 extends ApplicationKeywords {
 
 	    String tableHeader = retrieve("tableHeader");
 	    String findForm = retrieve("findForm");
-	    String booleanValue = retrieve("booleanValue");
 	    String gridId = retrieve("Grid Id");
 	    String remove = retrieve("remove");
-	    
-	    
-	    clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Login Id");	
-		accessControl.enterQueryDetails("Login Id", getConfigProperty("UserName"));
-		clickOnButton("Ok");
+
 		clickOnSideTab("Supplier Management");
 		clickOnAccessControlTab("Supplier Master");
 		clickOnButton("Find");
-		waitForLoadingSpinner();
-		
-		clickOnGridRow("smListGridContainer", "4");
+		clickOnButton("Find");
+		accessControl.clickOnExistingGridColumn("Supplier","DEMO-SUPPLIER-1","smListGridContainer");
 		clickOnTab("Part Certification");
 		partCertificationPage.clickAdditionButtonAboveGrid();
 		clickOnConfigurationButton("Query", "findPartQuery");
@@ -53,10 +46,10 @@ public class SM_REQ_529 extends ApplicationKeywords {
 		accessControl.enterQueryDetailsofProjectAccess(tableHeader, txt_Value);
 		clickOnConfigurationButton("Query", "findPartQuery");
 		accessControl.selectProjectClickOK(findForm, "Ok",txt_Value);
-		clickOnFindFormOK();
-		
-		supplierMaster.verifyCertifiedColumnCheckbox(txt_Value, booleanValue);
-		
+		selectDropDownValue("Certified", "T", true, true);
+		selectDropDownValue("Host Organization", "", true, true);
+		clickOnConfigurationButton("Ok", "massUpdate");
+
 		supplierMaster.singleClickOnSuppilerMasterExistingRow(tableHeader, txt_Value, gridId);
 		supplierMaster.insertOrDeleteButton(remove);	
 	

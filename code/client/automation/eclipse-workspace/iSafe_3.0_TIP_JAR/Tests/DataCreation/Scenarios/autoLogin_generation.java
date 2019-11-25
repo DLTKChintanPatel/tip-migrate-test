@@ -15,7 +15,6 @@ public class autoLogin_generation extends ApplicationKeywords {
 	SupplierManagement sManagement;
 
 	public autoLogin_generation(BaseClass obj) {
-		// TODO Auto-generated constructor stub
 		super(obj);
 		this.obj = obj;
 	}
@@ -58,67 +57,8 @@ public class autoLogin_generation extends ApplicationKeywords {
 		return time;
 		*/
 		
-		if(ac.testFailure || obj.testFailure || loginTabs.testFailure || sManagement.testFailure) {
+		if(ac.testFailure || obj.testFailure) {
 			this.testFailure = true;
-		}
-		
-		
-	}
-
-	/*public void login() {
-
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.UpdatedLogin("admin", "admin", 4);//UpdatedwithoutemailLogin
-			login_logout.UpdatedwithoutemailLogin("admin", "admin", 1);
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}*/
-	public void login() {
-
-
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			for(int i = 0;i<=500;i++)
-			{
-			String e = "#xpath=//*[@id='gridListContainer']/div/div[6]/div/div/div[1]/div/table/tbody/tr[1]";
-			String minus = "#xpath=//*[@id='tab_secGrpToNcType']/div[1]/div[2]/div/button[2]/i";
-			String yes = "#xpath=//*[@id='yesNoApprovalGroupRelWarningModal']/div/div/div[2]/button[2]";
-			clickOn(e);
-			waitTime(1);
-			clickOn(minus);
-			waitTime(1);
-			clickOn(yes);
-			}
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
+		}	
 	}
 }

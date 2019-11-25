@@ -1,4 +1,4 @@
-// LINT_TAG 76CFF9D84BD1CA9957E620B9B34966CBFAE3E51B120A48DE7031B2B4B59F5CEE
+// LINT_TAG 591DB00E41A91C1AF5D00967BDE631DCAD61FA63B3181C3C7A6F15DC094F94E2
 'use strict';
 import $log from 'hlog';
 import AllocationStatusController from '../allocationStatus.controller';
@@ -35,6 +35,9 @@ class AllocationStatusFormViewController extends AllocationStatusController {
         if (this.domain.newRecord) {
             this.changeRecordTo(this.newAllocationStatusRecord);
         } else {
+            if (!this.domain.currentSelectedRecord) {
+                this.domain.currentSelectedRecord = {};
+            }
             this.changeRecordTo(this.domain.currentSelectedRecord);
         }
 
@@ -129,6 +132,7 @@ class AllocationStatusFormViewController extends AllocationStatusController {
                 });
                 this.clearDomainFlags();
             }
+            this.domain.setBrowseModeBtnState();
         });
     }
 

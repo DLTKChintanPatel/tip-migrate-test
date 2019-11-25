@@ -45,7 +45,7 @@ public class SM_REQ_863 extends ApplicationKeywords {
 			logout();
 			login("presup1", "presup1");	
 			clickOnSideTab("Nonconformance");
-			clickOnAccessControlTab(" Nonconformance ");
+			clickOnAccessControlTab("Nonconformance");
 			nonconformance.nCAddtionCheckWithLogin(headerName, expectedResult, id);
 			nonconformance.poNumber(loginid);
 

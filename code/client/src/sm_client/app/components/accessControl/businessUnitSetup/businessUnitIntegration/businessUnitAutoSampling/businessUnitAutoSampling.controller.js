@@ -1,4 +1,4 @@
-// LINT_TAG CD103316274402137E2921C6A7FEDEE8227198880BF32DFE27F04EA272C3CE3E
+// LINT_TAG C95EB42EEB0184E5F09C50AAC1AC5BD6B3B6AECAA33340C290812DAA45F5C115
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -54,21 +54,15 @@ class businessUnitAutoSamplingController extends ComponentController {
         if (this.businessSetupDomain) {
             //TODO: need to change the key to business Unit
             this.screenIsViewOnly = !this.userData.menuAccessMap.ACtsAcBumInterface487 || this.userData.menuAccessMap.ACtsAcBumInterface487.accessType != 'E';
-            this.activate();
+            this.getResults();
         } else {
             this.screenIsViewOnly = true;
         }
     }
 
-    activate() {
-        if (this.objectIsEmpty(this.domain.agentData)) {
-            this.getResults();
-        }
-    }
-
     getResults() {
         let params = {
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.businessSetupDomain.currentBuRecord.businessUnit,
             "serviceType":  SERVICE_TYPE,
             "agentType":    AGENT_TYPE,
         };
@@ -112,7 +106,7 @@ class businessUnitAutoSamplingController extends ComponentController {
             "agentStatusPk":    agent.agentStatusPk,
             "scheduleInterval": agent.agentOptions['TAutoSampOptions.Data'].ScheduleInterval,
             "scheduleType":     agent.agentOptions['TAutoSampOptions.Data'].ScheduleType,
-            "businessUnit":     this.userData.businessUnit,
+            "businessUnit":     this.userData.businessUnit, // this.businessSetupDomain.currentBuRecord.businessUnit,
             "mrpType":          agent.mrpType,
             "status":           agent.agentStatus,
         };

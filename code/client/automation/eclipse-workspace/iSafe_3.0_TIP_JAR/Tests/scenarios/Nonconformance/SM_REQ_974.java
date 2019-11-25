@@ -9,6 +9,7 @@ import pages.AccessControl;
 import pages.Setup;
 import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.*;
+import iSAFE.GOR;
 
 
 public class SM_REQ_974 extends ApplicationKeywords {
@@ -37,7 +38,7 @@ public class SM_REQ_974 extends ApplicationKeywords {
 		nonConformance =new Nonconformance(obj);
 		
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" NC Type Setup ");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		nonConformance.clickOnExistingGridColumn("NC Type", "AX","ncTypeListGridContainer");
 		clickOnTab("Integration");
 		clickOnTab("Type Integration");
@@ -54,7 +55,7 @@ public class SM_REQ_974 extends ApplicationKeywords {
 		logout();
 		login("ex12", "ex12");
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" NC Type Setup ");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		nonConformance.clickOnExistingGridColumn("NC Type", "AX","ncTypeListGridContainer");
 		clickOnTab("Integration");
 		clickOnTab("Type Integration");
@@ -69,7 +70,7 @@ public class SM_REQ_974 extends ApplicationKeywords {
 		logout();
 		login("ex12", "ex12");
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" NC Type Setup ");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		nonConformance.clickOnExistingGridColumn("NC Type", "AX","ncTypeListGridContainer");
 		clickOnTab("Integration");
 		clickOnTab("Type Integration");

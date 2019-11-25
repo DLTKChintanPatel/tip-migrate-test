@@ -29,6 +29,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.UlCompleteDefer = [];
         this.haveChangesBeenMade = false;
         this.lowerLevelPartNumberEditingStart = false;
+        this.defaultAllSelectedEdit = false;
         this.originalCurrentLowerRecord = {};
 
         this.tcLowerAuditGridContainer = this.enums.TC_LOWER_AUDIT_GRID_CONTAINER;
@@ -551,6 +552,8 @@ class TcDetailController extends TraceableConfigurationController {
                     row.qaConfirmed = 'F';
                     row.whoQaConfirmed = null;
                     row.dateQaConfirmed = null;
+                    row.isModified = true;
+                    this.defaultAllSelectedEdit = true;
                     this.updateModifiedRow( this.tcDetailService.convertRow( row, false, true, false ) );
                 }
             }
@@ -665,7 +668,7 @@ class TcDetailController extends TraceableConfigurationController {
         } else {
             if ( self.checkSnUpperLevelFilterChange() ) {
                 self.updateOldSnUpperLevelFilter();
-                self.getTcLowerLevelListForMassDataEntry().then( () => {
+                self.getTcLowerLevelList().then( () => {
                     let dataGrid = getGridInstance( self.tcLowerLevelGridContainer );
                     if ( dataGrid ) {
                         dataGrid.filter( comboFilter );
@@ -1129,7 +1132,7 @@ class TcDetailController extends TraceableConfigurationController {
 
     getTcLowerLevelList () {
         let deferred = this.$q.defer();
-        // if ( !this.massDataEntry ) {
+        if ( !this.massDataEntry ) {
             this.isApplyClicked = false;
             if ( this.stateParams && this.stateParams.serialNum && this.stateParams.partNumber ) {
                 let params = {
@@ -1173,9 +1176,9 @@ class TcDetailController extends TraceableConfigurationController {
             // let deferred = this.$q.defer();
             deferred.resolve( [] );
             return deferred.promise;
-        // } else {
-        //     return this.getTcLowerLevelListForMassDataEntry();
-        // }
+        } else {
+            return this.getTcLowerLevelListForMassDataEntry();
+        }
     }
 
     getTcLowerLevelListForMassDataEntry () {
@@ -1681,6 +1684,9 @@ class TcDetailController extends TraceableConfigurationController {
         gridInstance.columnOption( "traceCode", "caption", !activateMassUpdate ? this.vari[0].TRACE_CODE : this.vari[0].LOWER_LEVEL_TRACE_CODE );
         gridInstance.endUpdate();
         this.massDataEntry = true;
+        if( activateMassUpdate ) {
+            this.tcLowerLevelList =[];
+        }
     }
 
     getSnSetUp () {
@@ -1825,7 +1831,7 @@ class TcDetailController extends TraceableConfigurationController {
     hasEditData () {
         let dataGrid = getGridInstance( this.tcLowerLevelGridContainer );
         if (dataGrid) {
-            return (dataGrid.hasEditData() || this.lowerLevelPartNumberEditingStart === true);
+            return (dataGrid.hasEditData() || this.lowerLevelPartNumberEditingStart === true || this.defaultAllSelectedEdit === true);
         } else {
             return false;
         }
@@ -1845,6 +1851,7 @@ class TcDetailController extends TraceableConfigurationController {
             }
             this.originalCurrentLowerRecord = {};
         }
+        this.defaultAllSelectedEdit = false;
     }
 
     confirmRow () {
@@ -1950,16 +1957,28 @@ class TcDetailController extends TraceableConfigurationController {
                     }
                 }
             }
+            // if (this.snUpperLevel && this.snUpperLevel.ulsn > 0 && this.domain.lockedSn == this.snUpperLevel.ulsn) {
+            //     this.unlockRecord(this.snUpperLevel.ulsn);
+            // }
+            this.filterLockedUpperLevels = [];
             this.actuallyUpdateRows( filteredUpperLevels );
         }
     }
 
     actuallyUpdateRows ( upperLevels ) {
         if ( upperLevels.length > 0 ) {
-            this.tcDetailService.updateTcLowerLevel( upperLevels[0] ).then( data => {
-                upperLevels.splice( 0, 1 );
-                this.actuallyUpdateRows( upperLevels );
-            } );
+            this.checkRecordLockStatusMassUpdate(upperLevels[0].ulsn).then( data => {
+                if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                    this.filterLockedUpperLevels.push(upperLevels[0].ulsn);
+                    upperLevels.splice( 0, 1 );
+                    this.actuallyUpdateRows( upperLevels );
+                } else {
+                    this.tcDetailService.updateTcLowerLevel( upperLevels[0] ).then( data => {
+                        upperLevels.splice( 0, 1 );
+                        this.actuallyUpdateRows( upperLevels );
+                    } );
+                }
+            });
         } else {
             this.haveChangesBeenMade = false;
             this.getTcLowerLevelList();
@@ -1967,12 +1986,26 @@ class TcDetailController extends TraceableConfigurationController {
         this.lowerEditingStart = false;
         this.enableApplyChanges = false;
         this.isApplyClicked = false;
+        if( this.filterLockedUpperLevels.length>0 ) {
+            this.warningMessage =  this.vari[0].ONE_OR_MORE_RECORDS_LOCKED + "\n LL_ULSN :" + this.filterLockedUpperLevels;
+            angular.element( '#warningMessageTcDetail' ).modal( 'show' );
+        }
     }
 
     validateRows ( rows ) {
         let deferred = this.$q.defer();
         deferred.resolve( [] ); // Change this later;
         return deferred.promise;
+    }
+
+    checkRecordLockStatusMassUpdate(lockSn) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       lockSn,
+            "moduleCode":   "SN"
+        };
+        return this.dataService.recordLockStatus(params).then( result => result.data );
     }
 
     completeTc () {
@@ -2392,8 +2425,11 @@ class TcDetailController extends TraceableConfigurationController {
                 this.tcDetailService.commitRowChangesForValidate( this.tcLowerLevelGridContainer, this.skipDupRowValidation );
                 this.lowerEditingStart = false;
                 this.lowerLevelPartNumberEditingStart = false;
+                this.defaultAllSelectedEdit = false;
                 this.haveChangesBeenMade = true;
-                this.lockIfUnlocked();
+                if(!this.massDataEntry) {
+                    this.lockIfUnlocked();
+                }
                 this.originalCurrentLowerRecord = {};
             }
         });

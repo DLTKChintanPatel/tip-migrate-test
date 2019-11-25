@@ -60,19 +60,18 @@ public class SM_REQN_1563 extends ApplicationKeywords{
 		clickOnFindFormOK();
 
 		clickOnGridRow(supplierMaster.divIDsmPartCertificationGridContainer, txt_Value, false);
-		generalTab.uploadAttachment("Insert File", "Ok", "Yes","Automation Test.txt");
-		administration.verifyFileMayInsert("Automation Test.txt");	
-		administration.clickOnFileInsertToDownload("Automation Test.txt");
+		generalTab.uploadAttachment("Insert File", "Ok", "Yes","Automation_Test.txt");
+		administration.verifyFileMayInsert("Automation_Test.txt");	
+		administration.clickOnFileInsertToDownload("Automation_Test.txt");
 		
-		String filePath=windowsSaveDialogPopUpWindow("Automation Test.txt", true);
+		String filePath=windowsSaveDialogPopUpWindow("Automation_Test.txt", true);
 		deleteFile(filePath,true);
 		
 		generalTab.deleteAttachedFile("Remove Attachment", "Ok");
-		administration.verifyFileInsertIsDelete("Automation Test.txt");
+		administration.verifyFileInsertIsDelete("Automation_Test.txt");
 		
 		if(administration.testFailure || supplierManagement.testFailure || generalTab.testFailure || nonconformance.testFailure || supplierMaster.testFailure) {
 			this.testFailure = true;
 		}
 	}
-
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 2F706B014195D21C5D6EAF770EB02C7E28E352DE5CF1D685F011AFBC508D4162
+// LINT_TAG B44D5CD051D925DB16A097937F452F80FC17DB3EF39617BECC56A256C155D39A
 'use strict';
 import $log from 'hlog';
 import businessUnitDpmResults from '../businessUnitDpmResults.controller';
@@ -43,7 +43,7 @@ class agentLogController extends businessUnitDpmResults {
                     params.requireTotalCount = true;
                     params = {
                         ...params,
-                        "businessUnit": this.userData.businessUnit,
+                        "businessUnit": this.businessSetupDomain.currentBuRecord.businessUnit,
                         "serviceType":  SERVICE_TYPE,
                         "processType":  SERVICE_TYPE,
                         "agentType":    AGENT_TYPE
@@ -76,8 +76,8 @@ class agentLogController extends businessUnitDpmResults {
         });
         this.gridAgentLogConfig = this.getGridConfigs(this);
 
-        $scope.$on('INITIALIZE_RI_ROUTINGS_CRON', () => {
-            // this.refreshLogs();
+        $scope.$on('INITIALIZE_DPM_RESULTS_CRON', () => {
+            this.refreshLogs();
         });
     }
 
@@ -117,7 +117,7 @@ class agentLogController extends businessUnitDpmResults {
             "agentStatusPk":    agent.agentStatusPk,
             "scheduleInterval": agent.agentOptions['TDPMOptions.Data'].ScheduleInterval,
             "scheduleType":     agent.agentOptions['TDPMOptions.Data'].ScheduleType,
-            "businessUnit":     this.userData.businessUnit,
+            "businessUnit":     this.userData.businessUnit, // this.businessSetupDomain.currentBuRecord.businessUnit,
             "mrpType":          agent.mrpType,
             "status":           agent.agentStatus == AGENT_STATUS_OPTIONS.STOPPED ? AGENT_STATUS_OPTIONS.ACTIVE : AGENT_STATUS_OPTIONS.STOPPED
         };
@@ -160,7 +160,7 @@ class agentLogController extends businessUnitDpmResults {
     refreshDataFields() {
         let params = {
             "agentStatusPk": this.domain.agentData.agentStatusPk,
-            "businessUnit":  this.userData.businessUnit
+            "businessUnit":  this.userData.businessUnit, // this.businessSetupDomain.currentBuRecord.businessUnit
         };
         this.dataService.getAgentInfo(params)
             .then(result => result.data)

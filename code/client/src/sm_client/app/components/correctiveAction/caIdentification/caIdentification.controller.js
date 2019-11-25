@@ -14,6 +14,7 @@ import { openNonconformanceFindForm } from '../../common/nonconformanceFindForm/
 import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFindForm.controller';
+import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
 import { openProductGroupFindForm } from '../../common/productGroupFindForm/productGroupFindForm.controller';
 import { openProductSubGroupFindForm } from '../../common/productSubGroupFindForm/productSubGroupFindForm.controller';
 import { openProgramFindForm } from '../../common/programFindForm/programFindForm.controller';
@@ -508,13 +509,14 @@ class CaIdentificationController extends CorrectiveActionController {
             },
             {
                 "id":                      "workSupervisor",
-                "elementType":             "mixedcaseinput",
+                "elementType":             "searchableinput",
                 "displayLabelID":          "WORK_SUPERVISOR",
                 "isVisible":               true,
                 "isReadOnly":              false,
                 "dataSourceName":          "caRecord",
                 "bindValue":               "workSupervisor",
                 "ngChangeEventName":       "dataModified",
+                "ngClickEventName":        "openLoginIdFindForm",
                 "isDrilldown":             true,
                 "drilldownClickEventName": "drilldownSupervisor",
                 "isLockIconVisible":       true,
@@ -2340,7 +2342,9 @@ class CaIdentificationController extends CorrectiveActionController {
                     this.domain.setCaReturnState(null);
                 }
                 this.domain.lockedByOther = false;
-                this.notificationService.unsubscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
+                if (this.caRecord) {
+                    this.notificationService.unsubscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
+                }
                 doLogout = false;
                 break;
             case "tip:download":
@@ -2352,7 +2356,9 @@ class CaIdentificationController extends CorrectiveActionController {
                 if (this.caRecord && this.caRecord.casn > 0) {
                     this.saveData(true);
                     super.unlockCa(this.caRecord.casn);
-                    this.notificationService.unsubscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
+                    if (this.caRecord) {
+                        this.notificationService.unsubscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
+                    }
                 }
                 doLogout = false;
                 break;
@@ -2381,6 +2387,17 @@ class CaIdentificationController extends CorrectiveActionController {
         this.dataModified();
         this.focusId = "caPn";
         this.doFocus();
+    }
+
+    openLoginIdFindForm() {
+        angular.element('#loginIdQuery').modal('show');
+        openLoginIdFindForm(this);
+    }
+
+    loginIdFindFormGridClickOK(rows) {
+        angular.element('#loginIdQuery').modal('hide');
+        this.caRecord.workSupervisor = rows[0].loginId;
+        this.dataModified();
     }
 
     insertPoNumber() {

@@ -1,4 +1,4 @@
-// LINT_TAG 1963FBAB0B1F7E9B27C76103D77746932A9EB86D9C4B883CBC322EFA52C20435
+// LINT_TAG EB7ED2FD162785D75B0F698223F7FD267B864C6EC8CC15D653A75BAA23D90432
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../../../grid/grid.controller';
@@ -7,8 +7,8 @@ import { openLoginIdFindForm } from '../../../../../common/loginIdFindForm/login
 import BusinessUnitEmailIntegrationController from '../businessUnitEmailIntegration.controller';
 
 class EmailIntegrationEventViewerController extends BusinessUnitEmailIntegrationController {
-    constructor(dataService, businessUnitEmailIntegrationDomain, emailIntegrationEventViewerService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super('emailIntegrationEventViewer', dataService, businessUnitEmailIntegrationDomain, emailIntegrationEventViewerService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(dataService, businessUnitSetupDomain, emailIntegrationEventViewerService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('emailIntegrationEventViewer', dataService, businessUnitSetupDomain, emailIntegrationEventViewerService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.dataService = dataService;
         this.emailIntegrationEventViewerService = emailIntegrationEventViewerService;
 
@@ -23,6 +23,11 @@ class EmailIntegrationEventViewerController extends BusinessUnitEmailIntegration
         this.eventViewerEmailRecordGridContainer = this.enums.EVENT_VIEWER_EMAIL_RECORD_GRID_CONTAINER;
         this.eventViewerEmailRecordGridConfig = this.getEventViewerEmailRecordGridConfig(this);
         this.messageDialogBoxService = messageDialogBoxService;
+
+        $scope.$on('RECORD_CHANGED', (event, arg) => {
+            this.getAgentDetailForEmail();
+            this.getEmailMsg();
+        });
 
         this.getAgentDetailForEmail();
         this.getAgentServerList();
@@ -39,7 +44,7 @@ class EmailIntegrationEventViewerController extends BusinessUnitEmailIntegration
         let agentOptionsString = JSON.stringify(agentOptionsJson);
         let params = {
             "agentStatusPk":  this.queryData.agentStatusPk,
-            "businessUnit":   this.userData.businessUnit,
+            "businessUnit":   this.domain.currentBuRecord.businessUnit,
             "agentOptions":   agentOptionsString,
             "updateSchedule": true,
             "updateOptions":  false
@@ -77,7 +82,7 @@ class EmailIntegrationEventViewerController extends BusinessUnitEmailIntegration
 
     getEmailMsg() {
         let params = {
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.domain.currentBuRecord.businessUnit,
         };
 
         this.dataService.getEmailMsg(params).then(data => {
@@ -87,7 +92,7 @@ class EmailIntegrationEventViewerController extends BusinessUnitEmailIntegration
 
     getAgentDetailForEmail() {
         let params = {
-            "businessUnit":  this.userData.businessUnit,
+            "businessUnit":  this.domain.currentBuRecord.businessUnit,
             "agentType":     "EMAIL",
             "interfaceType": "CRONS"
         };

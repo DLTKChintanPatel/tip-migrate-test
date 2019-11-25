@@ -2,6 +2,7 @@ package scenarios.MenuItemAccessTab;
 
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
+import iSAFE.GOR;
 import pages.AccessControl;
 import pages.AccessControl_MenuItemAccess;
 import pages.Login_Logout;
@@ -31,12 +32,19 @@ public class TC008_13_SR extends ApplicationKeywords{
 		String tabelColumndata = retrieve("TabelColumndata");
 		String title="Supplier Rating Setup";
 		String checkBox1="Maintain Module Specific Message of the Day";
-//		clickOnSideTab("Access Control");
-//		clickOnAccessControlTab("Login ID");
-//		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-//		clickOnButton("Ok");
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Menu Item Access");	
+
+		String[] securityGroupList;
+		clickOnSideTab(GOR.accessControlMenu);
+		clickOnAccessControlTab(GOR.loginIDSubMenu);
+		accessControl.enterQueryDetails(AccessControl.loginIdFieldName, getConfigProperty("UserName"));
+		clickOnButton(AccessControl.loginIdOkButton);
+		clickOnTab(AccessControl.securityGroupListTab);
+		securityGroupList = getAllGridColumnValue(AccessControl.loginIdSecurityGroupListGridContainer, AccessControl.loginIdSecurityGroupColumn);
+
+		clickOnSideTab(GOR.accessControlMenu);
+		clickOnAccessControlTab(GOR.menuItemAccessSubMenu);
+		filterGridColumn(AccessControl_MenuItemAccess.securityGroupColumn, securityGroupList[0]);
+		clickOnGridRow(AccessControl.divIDSecurityGroupListGrid, securityGroupList[0], false);
 		
 		//WR-V-35484-0024.01
 		testStepInfo("WR-V-35484-0024.01");

@@ -1,14 +1,13 @@
-// LINT_TAG 4FD624F7104C6C406DA48E3E41AE16231B1240515425FAEB8737B34A2A7B8800
+// LINT_TAG 9715D6C4DCD410A3AFA636C2E8451D3B487D9ADF1C9543CE1888AF449987D7ED
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
-import GtProcessController from '../gtProcess.controller';
-import GridController from '../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
-import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
-import { openCommonCriteriaFindForm } from '../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller';
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
+import { openCommonCriteriaFindForm } from '../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller';
+import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
 import { checkSkillValidation } from '../../common/skillValidation/skillValidation.controller';
+import GridController, { getGridInstance } from '../../grid/grid.controller';
+import GtProcessController from '../gtProcess.controller';
 
 class GtProcessToolCriteriaController extends GtProcessController {
     constructor ( gtProcessToolCriteriaService, dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService, $compile, notificationService) {
@@ -868,7 +867,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
 
     gtRecordToolsClick () {
         this.getGtRecordToolsGridSettings();
-        this.gtToolCriteriaGridConfig = this.getGridCriteriaModalConfig(this.vari[0]);
+        this.gtToolCriteriaGridConfigForTool = this.getGridCriteriaModalConfig(this.vari[0]);
         this.gtRequiredToolListingGridConfiguration = this.getRequiredGtToolListingGridConfig(this);
         getGridInstance(this.gtCriteriaGridContainer).refresh();
         getGridInstance(this.gtToolUsageGridContainer).refresh();
@@ -910,7 +909,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
         for (let item of this.criteriaToolUsageData) {
             let flag = false;
             for (let item2 of this.reqToolListingData) {
-                if (item.toolNum == item2.assetName && item2.assetType === 'N' && item2.req_satisfied == false) {
+                if (item.toolNum == item2.assetName && (!item2.assetType || item2.assetType === 'N') && item2.req_satisfied == false) {
                     item2.req_satisfied = true;
                     flag = true;
                     break;
@@ -982,18 +981,11 @@ class GtProcessToolCriteriaController extends GtProcessController {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.gtProcessToolCriteriaService.getGtCriteriaColumns( lang );
         gridConfig.columnAutoWidth = true;
-        gridConfig.editing = {
-            "mode": 'cell',
-        };
+        gridConfig.columnAutoWidth = true;
         gridConfig.paging = {
             "pageSize": 10
         };
-        gridConfig.selection = {
-            "mode": 'multiple'
-        };
-        gridConfig.onRowPrepared = ( e ) => {
-            $log.info( 'onRowPrepared', e );
-        };
+        gridConfig.height = 300,
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             this.gridInstance = getGridInstance( this.gtToolCriteriaGridContainer );
@@ -1021,12 +1013,6 @@ class GtProcessToolCriteriaController extends GtProcessController {
             this.selectedGtToolCriteria = e.data;
             this.selectedGtToolRowIndex = e.dataIndex;
             this.getGtCritToolData();
-        };
-        gridConfig.onEditorPreparing = ( e ) => {
-            $log.info( 'onEditorPreparing', e );
-        };
-        gridConfig.onEditingStart = ( e ) => {
-            $log.info( 'onEditingStart', e );
         };
         return gridConfig;
     }
@@ -1068,40 +1054,43 @@ class GtProcessToolCriteriaController extends GtProcessController {
         if ( this.toolNumEntry.toolNum && !this.toolNumEntry.toolBeingValidated ) {
             this.toolNumEntry.toolNum = angular.uppercase( this.toolNumEntry.toolNum );
             this.validateAndSaveToolNumberEntry();
-
-            if ( this.failedValidation ) {
-                this.toolNumEntry.toolBeingValidated = false;
-                this.warningMessage = this.failedValidation.message;
-                if ( this.failedValidation.askToContinue ) {
-                    this.modalYesEvent = this.saveToolNumEntered;
-                    if ( this.failedValidation.message == "YES_NO_VARIABLE" ) {
-                        this.warningMessage = this.vari[0].ENTER_VALID_TOOL_SOFT_WARN;
-                    }
-                    angular.element( '#warningMessYesNo' ).modal( 'show' );
-                } else {
-                    angular.element( '#ipInspectInspectWarn' ).modal( 'show' );
-                    this.toolNumEntry.toolNum = "";
-                    this.toolNumEntry.toolNumDesc = "";
-                }
-            } else {
-                this.saveToolNumEntered();
-            }
         }
     }
 
     validateAndSaveToolNumberEntry () {
-        this.failedValidation = null;
         //Check for duplicate entry for this criteria.
         this.toolNumEntry.toolBeingValidated = true;
         // let rows = angular.element('#gridContainer').dxDataGrid('instance').getSelectedRowsData();
         // this.currentCriteriaRow = rows[0];
         for (let criteria of this.selectedGtCrits) {
-            this.gtProcessToolCriteriaService.validateToolNumber( this.toolNumEntry.toolNum, criteria, this.gtCritToolData, null, this.domain.gtType.gageValidate ).then( validation => {
+            this.gtProcessToolCriteriaService.validateToolNumber( this.$q, this.toolNumEntry.toolNum, criteria, this.gtCritToolData, null, this.domain.gtType.gageValidate ).then( validation => {
                 this.toolNumEntry.toolNumDesc = validation.toolNumDesc;
                 $( '#txtToolNumber' ).focus();
                 this.focusId = "txtToolNumber";
                 if ( !validation.validated ) {
-                    this.failedValidation = validation;
+                    this.toolNumEntry.toolBeingValidated = false;
+                    // this.warningMessage = validation.message;
+                    this.warningMessage = this.getVariMessage(validation.message).replace('%1%', this.vari[0].TOOL_NUMBER);
+                    if ( validation.askToContinue ) {
+                        this.modalYesEvent = this.saveToolNumEntered;
+                        if ( validation.message == "YES_NO_VARIABLE" ) {
+                            this.warningMessage = this.vari[0].ENTER_VALID_TOOL_SOFT_WARN;
+                        }
+                        // angular.element( '#warningMessYesNo' ).modal( 'show' );
+                        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(clickedButton => {
+                            if (clickedButton == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.saveToolNumEntered();
+                            }
+                            $( '#txtToolNumber' ).focus();
+                        });
+                    } else {
+                        this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        // angular.element( '#ipInspectInspectWarn' ).modal( 'show' );
+                        this.toolNumEntry.toolNum = "";
+                        this.toolNumEntry.toolNumDesc = "";
+                    }
+                } else {
+                    this.saveToolNumEntered();
                 }
             } );
         }
@@ -1110,16 +1099,41 @@ class GtProcessToolCriteriaController extends GtProcessController {
     saveToolNumEntered () {
         for (let criteria of this.selectedGtCrits) {
             this.gtProcessToolCriteriaService.saveToolNumEntered( this.toolNumEntry, criteria, this.selectedGtToolCriteria.gtsn, this.selectedGtToolCriteria.businessUnit, this.userData.loginId, this.gtCritToolData, this.criteriaToolUsageData ).then( res  => {
-                this.gtCritToolData.push( res );
-                this.criteriaToolUsageData.push(res);
+                // this.gtCritToolData.push( res );
+                // this.criteriaToolUsageData.push(res);
+                this.domain.gtToolUsageData = angular.copy(this.gtCritToolData);
                 let dataGrid = getGridInstance( this.gtToolUsageGridContainer );
                 dataGrid.refresh();
                 this.toolNumEntry.toolBeingValidated = false;
                 $( '#txtToolNumber' ).focus();
+                this.reqToolSatisfied();
             } );
         }
         this.toolNumEntry.toolNum = ""; //clear tool entered so the user can scan another tool.
         this.toolNumEntry.toolNumDesc = "";
+    }
+
+    deleteToolNumEntered () {
+        let dataGrid = getGridInstance( this.gtToolUsageGridContainer );
+        let rows = dataGrid.getSelectedRowsData();
+        let toolRow = rows[0];
+        if (toolRow) {
+            for (let criteria of this.selectedGtCrits) {
+                this.gtProcessToolCriteriaService.saveToolNumEntered( this.toolNumEntry, criteria, this.selectedGtToolCriteria.gtsn, this.selectedGtToolCriteria.businessUnit, this.userData.loginId, this.gtCritToolData, this.criteriaToolUsageData, true, toolRow.usageSn ).then( res  => {
+                    let deletedRow = this.criteriaToolUsageData.filter(row => row.toolNum == toolRow.toolNum);
+                    if (deletedRow.length > 0) {
+                        this.criteriaToolUsageData.splice(this.criteriaToolUsageData.indexOf(deletedRow[0]), 1);
+                        dataGrid.refresh();
+                    }
+                    let deletedRowInCritToolData = this.gtCritToolData.filter(row => row.toolNum == toolRow.toolNum);
+                    if (deletedRowInCritToolData.length > 0) {
+                        this.gtCritToolData.splice(this.gtCritToolData.indexOf(deletedRowInCritToolData[0]), 1);
+                    }
+                    this.domain.gtToolUsageData = angular.copy(this.gtCritToolData);
+                    this.reqToolSatisfied();
+                } );
+            }
+        }
     }
 
     clickHideWarningYesNo () {

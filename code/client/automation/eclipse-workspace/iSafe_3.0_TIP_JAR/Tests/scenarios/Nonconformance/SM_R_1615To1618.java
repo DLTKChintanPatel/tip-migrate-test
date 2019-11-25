@@ -58,7 +58,7 @@ public class SM_R_1615To1618 extends ApplicationKeywords {
 
 
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" Nonconformance ");
+		clickOnAccessControlTab("Nonconformance");
 		nonConformance.createNewNC("NC Type", "RI", "NcTypeSelect");
 		ncSetup.typeInputLabel("Lot", "QuantityView", "5");
 		ncSetup.typeInputLabel("Nonconforming", "QuantityView", "5");
@@ -85,7 +85,7 @@ public class SM_R_1615To1618 extends ApplicationKeywords {
 		
 		
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" Nonconformance ");
+		clickOnAccessControlTab("Nonconformance");
 		nonConformance.createNewNC("NC Type", "RI", "NcTypeSelect");
 		ncSetup.typeInputLabel("Lot", "QuantityView", "2");
 		ncSetup.typeInputLabel("Nonconforming", "QuantityView", "2");
@@ -128,7 +128,7 @@ public class SM_R_1615To1618 extends ApplicationKeywords {
 		
 		
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" Nonconformance ");
+		clickOnAccessControlTab("Nonconformance");
 		nonConformance.createNewNC("NC Type", "RI", "NcTypeSelect");
 		ncSetup.typeInputLabel("Lot", "QuantityView", "1");
 		ncSetup.typeInputLabel("Part Number", "PartView", "TESTING001");

@@ -13,6 +13,7 @@ import pages.MasterData;
 import pages.Setup;
 import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.*;
+import iSAFE.GOR;
 
 
 public class SM_REQN_1622To1624 extends ApplicationKeywords {
@@ -45,7 +46,7 @@ public class SM_REQN_1622To1624 extends ApplicationKeywords {
 		
 		//[SM_REQ_1622] Application shall filter the predisposition list based on the NC Type disposition relation
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab("NC Type Setup");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		ncType = retrieve("NC_Type");
 		filterGridColumn("NC Type", ncType);
 		nonConformance.clickOnNCListGridRowItem(ncType, false);
@@ -68,7 +69,7 @@ public class SM_REQN_1622To1624 extends ApplicationKeywords {
 
 		
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" Nonconformance ");
+		clickOnAccessControlTab("Nonconformance");
 		nonConformance.createNewNC("NC Type", ncType, "NcTypeSelect");
 		ncSetup.typeInputLabel("Lot", "QuantityView", "1");
 		clickOnConfigurationButton("Save","ncPageContainer");
@@ -91,7 +92,7 @@ public class SM_REQN_1622To1624 extends ApplicationKeywords {
 		assertEquals(getSelectedTextFromDropDown("Predisposition"), predispositionValue, "Given disposition value is not on the dropdown.");
 				
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab("NC Type Setup");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		filterGridColumn("NC Type", ncType);
 		nonConformance.clickOnNCListGridRowItem(ncType, false);
 		clickOnTab("Code Usage");
@@ -109,7 +110,7 @@ public class SM_REQN_1622To1624 extends ApplicationKeywords {
 		{accessControl.insertDispositionCodeNCType("ENO");}
 		
 		clickOnSideTab("Access Control");
-		clickOnAccessControlTab(" Security Group ");
+		clickOnAccessControlTab("Security Group");
 		accessControl.enterQueryDetails("Security Group", "ENGINEER");
 		accessControl.clickOnOK_Btn();
 		
@@ -118,7 +119,7 @@ public class SM_REQN_1622To1624 extends ApplicationKeywords {
 		accessControl.insertDispositionCodeNCType("RR");}
 		
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" Nonconformance ");
+		clickOnAccessControlTab("Nonconformance");
 		nonConformance.createNewNC("NC Type", ncType, "NcTypeSelect");
 		ncSetup.typeInputLabel("Lot", "QuantityView", "1");
 		clickOnConfigurationButton("Save","ncPageContainer");
@@ -142,7 +143,7 @@ public class SM_REQN_1622To1624 extends ApplicationKeywords {
 		//[SM_REQ_1624] Application shall require a Predisposition Code based on NC Type parameter to require a Predisposition Code 
 		//at Status = NEW, SPR, or WPD
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab("NC Type Setup");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		filterGridColumn("NC Type", ncType);
 		nonConformance.clickOnNCListGridRowItem(ncType, false);
 		clickOnTab("Code Usage");
@@ -152,7 +153,7 @@ public class SM_REQN_1622To1624 extends ApplicationKeywords {
 		clickOnConfigurationButton("Save","pageContent");
 		
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" Nonconformance ");
+		clickOnAccessControlTab("Nonconformance");
 		nonConformance.createNewNC("NC Type", "RI", "NcTypeSelect");
 		ncSetup.typeInputLabel("Lot", "QuantityView", "1");
 		clickOnConfigurationButton("Save","ncPageContainer");
@@ -176,7 +177,7 @@ public class SM_REQN_1622To1624 extends ApplicationKeywords {
 		// Revert Back
 		reLogin();
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab("NC Type Setup");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		filterGridColumn("NC Type", ncType);
 		nonConformance.clickOnNCListGridRowItem(ncType, false);
 		clickOnTab("Code Usage");

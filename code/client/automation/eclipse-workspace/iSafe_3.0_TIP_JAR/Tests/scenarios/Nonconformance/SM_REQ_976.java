@@ -8,6 +8,7 @@ import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.*;
+import iSAFE.GOR;
 
 
 public class SM_REQ_976 extends ApplicationKeywords {
@@ -32,7 +33,7 @@ public class SM_REQ_976 extends ApplicationKeywords {
         nonConformance = new Nonconformance(obj);
 
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnExistingGridColumn("NC Type", "NC", "ncTypeListGridContainer");
         clickOnTab("Code Usage");
         nonConformance.verifySelectDeselectCheckbox("Status NEW", "Defect Code", true);
@@ -58,7 +59,7 @@ public class SM_REQ_976 extends ApplicationKeywords {
         ncSetup.verifySelectDeselectCheckboxInNCSetup( "Use Process Code to Defect Code Relation", false);
 
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" Nonconformance ");
+        clickOnAccessControlTab("Nonconformance");
         nonConformance.createNewNC("NC Type", "NC", "NcTypeSelect");
         ncSetup.typeInputLabel("Lot", "QuantityView", "1");
         clickOnConfigurationButton("Save", "ncPageContainer");
@@ -94,7 +95,7 @@ public class SM_REQ_976 extends ApplicationKeywords {
         /* Revert back code usage settings */
         reLogin();
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnExistingGridColumn("NC Type", "NC", "ncTypeListGridContainer");
         clickOnTab("Code Usage");
         nonConformance.verifySelectDeselectCheckbox("Status NEW", "Defect Code", false);

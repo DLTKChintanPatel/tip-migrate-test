@@ -1,4 +1,4 @@
-// LINT_TAG F99385A6AEDC85B29837E1C83AFB6CC1DF5540C904833DEE922215304F7B5224
+// LINT_TAG 520F284F9957547B1CF0BBF3046A0EDF4C8901B47628ADA961E8292C14F1CA69
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -9,20 +9,21 @@ import queryBuilder from "../../../common/queryBuilder/queryBuilder";
 import ContractFindForm from '../../../common/contractFindForm/contractFindForm';
 import CustomerFindForm from '../../../common/customerFindForm/customerFindForm';
 import partNumberFindForm from '../../../common/partNumberFindForm/partNumberFindForm';
+import assetFamilyFindForm from '../../../common/assetFamilyFindForm/assetFamilyFindForm';
 
 let gtMasterGridView = angular.module('gtMasterGridView', [
-	'ui.router','dx','ngSanitize','app.common', 'grid', queryBuilder.name, ContractFindForm.name, CustomerFindForm.name, partNumberFindForm.name
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', queryBuilder.name, ContractFindForm.name, CustomerFindForm.name, partNumberFindForm.name, assetFamilyFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.gtmaster.gtmastergridview', {
-                url: '/gtmastergridview',
-                template: '<gtmastergridview></gtmastergridview>'
+                "url":      '/gtmastergridview',
+                "template": '<gtmastergridview></gtmastergridview>'
             });
     })
-.directive('gtmastergridview', gtMasterGridViewComponent)
-.factory('gtMasterGridViewService', gtMasterGridViewService.factory);
+    .directive('gtmastergridview', gtMasterGridViewComponent)
+    .factory('gtMasterGridViewService', gtMasterGridViewService.factory);
 
 export default gtMasterGridView;

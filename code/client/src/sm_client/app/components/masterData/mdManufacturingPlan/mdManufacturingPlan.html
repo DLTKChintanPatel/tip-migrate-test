@@ -23,22 +23,22 @@
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}"
-                    ng-disabled="vm.domain.recordEdited || !(vm.userData.menuAccessMap.SFEfrmManufacturingPlan822 && vm.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType == 'E')"
+                    ng-disabled="vm.isRecordChanged() || !(vm.userData.menuAccessMap.SFEfrmManufacturingPlan822 && vm.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType == 'E')"
                     ng-hide="vm.domain.currentSelectedRecord.rStatus == 'I'" ng-click="vm.addNewRecord()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}"
-                    ng-disabled="vm.domain.recordEdited || vm.domain.isScreenReadOnly"
+                    ng-disabled="vm.isRecordChanged() || vm.domain.isScreenReadOnly"
                     ng-hide="vm.domain.currentSelectedRecord.rStatus == 'I'" ng-click="vm.openDeleteConfirmModal()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}"
-                    ng-disabled="!vm.domain.recordEdited || vm.domain.isScreenReadOnly"
+                    ng-disabled="!vm.isRecordChanged() || vm.domain.isScreenReadOnly"
                     ng-hide="vm.domain.currentSelectedRecord.rStatus == 'I'" ng-click="vm.saveChanges()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}"
-                    ng-disabled="!vm.domain.recordEdited || vm.domain.isScreenReadOnly"
+                    ng-disabled="!vm.isRecordChanged() || vm.domain.isScreenReadOnly"
                     ng-hide="vm.domain.currentSelectedRecord.rStatus == 'I'" ng-click="vm.cancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>

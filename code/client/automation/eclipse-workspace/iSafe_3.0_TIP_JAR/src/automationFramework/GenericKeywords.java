@@ -7,6 +7,7 @@ import io.appium.java_client.ios.IOSDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import utilities.DataDriver;
+import utilities.HtmlReport;
 import utilities.PropertiesFile;
 import utilities.TransferFiles;
 import utilities.XMLReport;
@@ -55,6 +56,7 @@ import org.openqa.selenium.remote.UnreachableBrowserException;
 import org.openqa.selenium.support.ui.Select;
 import org.openqa.selenium.Proxy;
 
+import org.testng.*;
 import baseClass.BaseClass;
 
 public class GenericKeywords extends DataDriver
@@ -68,7 +70,7 @@ public class GenericKeywords extends DataDriver
 	public String currentBrowser = "";
 	public static Logger logger;
 	public boolean testCaseExecutionStatus = false;
-	public static int currentTestCaseNumber, currentExcel, currentStep, failureNo, screenshotNo;
+	public static int currentTestCaseNumber, currentExcel, currentStep, failureNo, screenshotNo, skippedNo;
 	public static int rowCount, colCount;
 	public static identifierType idType;
 	public WebElement webElement;
@@ -2541,6 +2543,28 @@ public class GenericKeywords extends DataDriver
 		XmlReport(testCaseDescription, currentExecutionMachineName, currentTestCaseName);
 
 	}
+	
+	public void testStepSkipped(String userMessage) {
+		loadFailure = true;
+		GenericKeywords.skippedNo++;
+		String scrPath = "../../Screenshots";
+
+		if (!GenericKeywords.windowreadyStateStatus) {
+			screenShot("TestSkipped" + GenericKeywords.skippedNo);
+			GenericKeywords.windowreadyStateStatus = true;
+		} else {
+			captureScreenShot("TestSkipped" + GenericKeywords.skippedNo);
+		}
+
+		writeToLogFile("ERROR", userMessage);
+		XmlReport("Skip", userMessage, currentExecutionMachineName, currentTestCaseName,
+				scrPath + "/TestSkipped" + GenericKeywords.skippedNo, null);
+		HtmlReport htmlReport = new HtmlReport();
+		htmlReport.totalTCSkip++;
+		htmlReport.skipFailFlag = true;
+		Assert.fail();
+	}
+	
 	/***
 	 * assertEquals with string for pass fail
 	 *
@@ -2551,9 +2575,9 @@ public class GenericKeywords extends DataDriver
 	public void assertEquals(String actualValue, String expectedValue, String message) {
 		testStepInfo("[Start]: "+getMethodName());
 		if (!actualValue.equals(expectedValue)){
-			testStepFailed(message+". Actual value: "+ actualValue + " is not same as expected value: " + expectedValue);
+			testStepFailed(message+". Actual value: '"+ actualValue + "' is not same as expected value: '" + expectedValue +"'");
 		}else {
-			testStepPassed( "Actual value: "+ actualValue + " is same as expected value: " + expectedValue);
+			testStepPassed( "Actual value: '"+ actualValue + "' is same as expected value: '" + expectedValue+"'");
 		}
 		testStepInfo("[End]: "+getMethodName());
 	}
@@ -2739,9 +2763,9 @@ public class GenericKeywords extends DataDriver
 	public void assertNotEquals(String actualValue, String expectedValue, String message) {
 		testStepInfo("[Start]: "+getMethodName());
 		if (!actualValue.equals(expectedValue)){
-			testStepPassed( "Actual value: "+ actualValue + " is not same as expected value: " + expectedValue);
+			testStepPassed( "Actual value: '"+ actualValue + "' is not same as expected value: '" + expectedValue+"'");
 		}else {
-			testStepFailed(message+". Actual value: "+ actualValue + " is same as expected value: " + expectedValue);
+			testStepFailed(message+". Actual value: '"+ actualValue + "' is same as expected value: '" + expectedValue+"'");
 		}
 		testStepInfo("[End]: "+getMethodName());
 	}

@@ -32,10 +32,11 @@ public void approvalGroup_DM()
 		String loginIdEmailNotConfigured = retrieve("LoginIDEmailNotConfigured");
 		String loginId3 = retrieve("LoginID3");
 		String inactiveLoginId = retrieve("InactiveLoginID");
+		String userName = getConfigProperty("UserName");
 		
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Login ID");	
-		accessControl.enterQueryDetails("Login Id", getConfigProperty("UserName"));
+		accessControl.enterQueryDetails("Login Id", userName);
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Approval Group");
@@ -65,7 +66,7 @@ public void approvalGroup_DM()
 		administration.clickonRightScopeIcon("Login Id");
 
 		administration.verifyFindFormPresent("loginIdQuery");
-		accessControl.enterQueryDetailsofProjectAccess("Login Id", getConfigProperty("UserName"));
+		accessControl.enterQueryDetailsofProjectAccess("Login Id", userName);
 		clickOnButton("Query");
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
 		clickOnConfigurationButton("Save","tab_secGrpToNcType");
@@ -73,21 +74,21 @@ public void approvalGroup_DM()
 		//WR-V-35484-0360.04
 		testStepInfo("WR-V-35484-0360.04");
 		administration.clickOnelipseIcon("Login Id", "right");
-		administration.verifyDataMayPresentinElipse("Login Id", getConfigProperty("UserName"));
+		administration.verifyDataMayPresentinElipse("Login Id", userName);
 		waitTime(2);
 		administration.clickonElipseOkButton("OK");
 					
 		//WR-V-35484-0360.07
 		testStepInfo("WR-V-35484-0360.07");
-		administration.verifyApprovalRevisedByField("Revised By", getConfigProperty("UserName"));
+		administration.verifyApprovalRevisedByField("Revised By", userName);
 		
 		//WR-V-35484-0360.08
 		testStepInfo("WR-V-35484-0360.08");
-		administration.validateDateRevisedWithTime("Date Revised", getConfigProperty("UserName"));
+		administration.validateDateRevisedWithTime("Date Revised", userName);
 		
 		//WR-V-35484-0360.02
 		testStepInfo("WR-V-35484-0360.02");
-		administration.verifyApprovedGroupGridData("Login Id", getConfigProperty("UserName"));
+		administration.verifyApprovedGroupGridData("Login Id", userName);
 		
 		//WR-V-35484-0360.05
 		testStepInfo("WR-V-35484-0360.05");
@@ -97,7 +98,7 @@ public void approvalGroup_DM()
 		clickOnConfigurationButton("Cancel","tab_secGrpToNcType");
 		//WR-V-35484-0360.14
 		testStepInfo("WR-V-35484-0360.14");
-		administration.clickOnExistingRow("Revised By", getConfigProperty("UserName"), "tab_secGrpToNcType");
+		administration.clickOnExistingRow("Revised By", userName, "tab_secGrpToNcType");
 		administration.verifyUserMaytoChangeGridCheckboxValue("Primary DM Email Recipient");
 		//WR-V-35484-0360.13
 		testStepInfo("WR-V-35484-0360.13");

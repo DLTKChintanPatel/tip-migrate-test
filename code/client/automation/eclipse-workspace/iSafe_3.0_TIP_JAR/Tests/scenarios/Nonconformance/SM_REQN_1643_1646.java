@@ -57,7 +57,7 @@ public class SM_REQN_1643_1646 extends ApplicationKeywords {
 		clickOnAccessControlButton("Save","tab_identification");		
 		
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" Nonconformance ");
+		clickOnAccessControlTab("Nonconformance");
 		nonConformance.createNewNC("NC Type", "RI", "NcTypeSelect");
 		ncSetup.typeInputLabel("Lot", "QuantityView", "1");
 		clickOnConfigurationButton("Save","ncPageContainer");

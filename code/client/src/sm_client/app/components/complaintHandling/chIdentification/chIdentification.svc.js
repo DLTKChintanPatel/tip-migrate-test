@@ -283,7 +283,7 @@ class chIdentificationService {
             {
                 "alignment":    'center',
                 "dataField":    'serialNumber',
-                "dataType":     'string',
+                // "dataType":     'string',
                 "caption":      lang.SERIAL_NUMBER,
                 "allowEditing": false
             }

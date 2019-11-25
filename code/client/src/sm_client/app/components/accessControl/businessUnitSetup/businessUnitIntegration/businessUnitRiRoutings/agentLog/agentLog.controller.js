@@ -1,4 +1,4 @@
-// LINT_TAG D4379B584EB1C6D685FE256F3E30198D20A6DD29028B766E78DD86E3DE36567B
+// LINT_TAG B3C00EB0CD54772298EAA60C82706EC1B7F62211CD9F1AD20B5DF49BEED8F52B
 'use strict';
 import $log from 'hlog';
 import businessUnitRiRoutings from '../businessUnitRiRoutings.controller';
@@ -43,7 +43,7 @@ class agentLogController extends businessUnitRiRoutings {
                     params.requireTotalCount = true;
                     params = {
                         ...params,
-                        "businessUnit": this.userData.businessUnit,
+                        "businessUnit": this.businessSetupDomain.currentBuRecord.businessUnit,
                         "serviceType":  SERVICE_TYPE,
                         "processType":  SERVICE_TYPE,
                         "agentType":    AGENT_TYPE
@@ -77,7 +77,7 @@ class agentLogController extends businessUnitRiRoutings {
         this.gridAgentLogConfig = this.getGridConfigs(this);
 
         $scope.$on('INITIALIZE_RI_ROUTINGS_CRON', () => {
-            // this.refreshLogs();
+            this.refreshLogs();
         });
     }
 

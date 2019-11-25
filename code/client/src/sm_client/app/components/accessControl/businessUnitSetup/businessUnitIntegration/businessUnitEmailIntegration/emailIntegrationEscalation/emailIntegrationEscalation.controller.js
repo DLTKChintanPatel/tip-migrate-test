@@ -1,4 +1,4 @@
-// LINT_TAG AF3A71917E0727BF807B3B87077FA6898F6CA8C1D55DABA4568DAA46865C5B94
+// LINT_TAG 3CFC7DD18BAC3E24F5E703C2ACC91E192AAF47AE7873FC2016C04A13B835A842
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -26,6 +26,10 @@ class EmailIntegrationEscalationController extends BusinessUnitEmailIntegrationC
         this.monthList = [ 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28 ];
         this.loggingLevel = [ "Errors", "Warnings", "Detailed", "Debugging" ];
 
+        $scope.$on('RECORD_CHANGED', (event, arg) => {
+            this.getAgentDetailForEscalation();
+        });
+
         this.getAgentDetailForEscalation();
         this.getAgentServerList();
     }
@@ -33,7 +37,6 @@ class EmailIntegrationEscalationController extends BusinessUnitEmailIntegrationC
     valueChanged() {
         this.recordEdited = true;
     }
-
     convertScheduleTimeToString() {
         if (this.OriginalTEscalationOptions.ScheduleType == 'Daily' && this.ScheduleTime) {
             return this.convertTimeToString();
@@ -128,7 +131,7 @@ class EmailIntegrationEscalationController extends BusinessUnitEmailIntegrationC
         let agentOptionsString = JSON.stringify(agentOptionsJson);
         let params = {
             "agentStatusPk":  this.queryData.agentStatusPk,
-            "businessUnit":   this.userData.businessUnit,
+            "businessUnit":   this.domain.currentBuRecord.businessUnit,
             "agentOptions":   agentOptionsString,
             "updateSchedule": true,
             "updateOptions":  false,
@@ -171,7 +174,7 @@ class EmailIntegrationEscalationController extends BusinessUnitEmailIntegrationC
 
     getAgentDetailForEscalation() {
         let params = {
-            "businessUnit":  this.userData.businessUnit,
+            "businessUnit":  this.domain.currentBuRecord.businessUnit,
             "agentType":     "ESCALATION",
             "interfaceType": "CRONS"
         };

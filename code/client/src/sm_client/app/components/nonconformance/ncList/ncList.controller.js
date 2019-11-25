@@ -585,6 +585,7 @@ class NcListController extends NonconformanceController {
             self.domain.setSelectedListRow(rowData);
             self.changeSelectedRow();
             self.domain.setNcType({});
+            this.domain.ncTypeObject = null;
             setTimeout(function () {
                 let request = {
                     "loginId":        self.userData.loginId,
@@ -624,6 +625,7 @@ class NcListController extends NonconformanceController {
                     this.$state.go( 'error', { "data": data.data.message } );
                 } else {
                     this.domain.setNcType(data.data.ncType);
+                    this.domain.ncTypeObject = data.data.ncType;
                     this.domain.ncTypeExt = data.data.ncTypeExt;
                     if (navigateToPage && rowData) {
                         self.navigateToIdentificationTab(rowData);

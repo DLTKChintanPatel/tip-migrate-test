@@ -6,6 +6,7 @@ import pages.AccessControl;
 import pages.Administration;
 import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.Nonconformance;
+import iSAFE.GOR;
 
 
 public class SM_REQ_969 extends ApplicationKeywords{
@@ -42,19 +43,19 @@ public void sM_REQ_969(){
 			clickOnButton("Ok");
 			
 			clickOnSideTab("Nonconformance");
-			clickOnAccessControlTab(" NC Type Setup ");
+			clickOnAccessControlTab(GOR.ncTypeSubMenu);
 			clickOnTab("Integration");
 			nonconformance.prompt_Check();
 			clickOnSideTab("Nonconformance");
-			clickOnAccessControlTab(" Nonconformance ");
+			clickOnAccessControlTab("Nonconformance");
 			nonconformance.nCAddtionCheckWithLogin(headerName, expectedResult, id);
 			nonconformance.identification();
 			clickOnSideTab("Nonconformance");
-			clickOnAccessControlTab(" NC Type Setup ");
+			clickOnAccessControlTab(GOR.ncTypeSubMenu);
 			clickOnTab("Integration");
 			nonconformance.promptdisable_Check();
 			clickOnSideTab("Nonconformance");
-			clickOnAccessControlTab(" Nonconformance ");
+			clickOnAccessControlTab("Nonconformance");
 			nonconformance.nCAddtionCheckWithLogin(headerName, expectedResult, id);
 			nonconformance.nc_Creation();
 

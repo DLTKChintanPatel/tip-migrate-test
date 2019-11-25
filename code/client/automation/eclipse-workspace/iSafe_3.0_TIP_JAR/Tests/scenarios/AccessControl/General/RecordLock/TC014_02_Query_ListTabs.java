@@ -4,13 +4,11 @@ import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Administration;
 import pages.Setup;
-import pages.Login_Logout;
 
 public class TC014_02_Query_ListTabs extends ApplicationKeywords {
 
 	BaseClass obj;
 	AccessControl accessControl;
-	Login_Logout login_logout;
 	Administration administration;
 	Setup setup;
 
@@ -27,7 +25,6 @@ public class TC014_02_Query_ListTabs extends ApplicationKeywords {
 
 		String loginId = retrieve("LoginId");
 		String nonexistentRecord = retrieve("NonexistentRecord");
-		String recordLockGridId = "recordLockListGridData";
 
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Login ID");
@@ -51,13 +48,12 @@ public class TC014_02_Query_ListTabs extends ApplicationKeywords {
 		accessControl.verifyCheckboxisDisplayed("Lock Status");
 		accessControl.verifyCheckboxisDisplayed("Locked For Offline");
 		clickOnButton("Ok");
-		administration.verifyListRecords("Record Lock", recordLockGridId);
+		administration.verifyListRecords("Record Lock", "recordLockListGridData");
 
 		//WR-AC/NC-JMW0002.03
 		testStepInfo("WR-AC/NC-JMW0002.03");
 		clickOnTab("Query");
 		administration.VerifyACRecordLockCheckboxstatusisTrue("Lock Status");
-		//administration.clickOnActiveCheckboxI1(fieldName);
 		administration.unCheckedACRecordLockCheckbox("Lock Status");
 		clickOnButton("Clear");
 		administration.VerifyACRecordLockCheckboxstatusisTrue("Lock Status");
@@ -80,17 +76,17 @@ public class TC014_02_Query_ListTabs extends ApplicationKeywords {
 		testStepInfo("WR-AC/NC-JMW0002.06");
 		clickOnButton("Ok");
 		//administration.verifyTableContains("Sequence Number", lockedRecord, recordLockGridId);
-		administration.verifyTableIsNotEmpty("Record Lock");
+//		administration.verifyTableIsNotEmpty("Record Lock");
 		//WR-AC/NC-JMW0002.07
 		testStepInfo("WR-AC/NC-JMW0002.07");
-		administration.verifyColumnHeader("Sequence Number", recordLockGridId);
-		administration.verifyColumnHeader("Lock Value", recordLockGridId);
-		administration.verifyColumnHeader("Locked By", recordLockGridId);
-		administration.verifyColumnHeader("Date Locked", recordLockGridId);
-		administration.verifyColumnHeader("Module", recordLockGridId);
-		administration.verifyColumnHeader("Lock Status", recordLockGridId);
-		administration.verifyColumnHeader("Business Unit", recordLockGridId);
-		administration.verifyColumnHeader("Locked For Offline", recordLockGridId);
+		administration.verifyColumnHeader("Sequence Number", "recordLockListGridData");
+		administration.verifyColumnHeader("Lock Value", "recordLockListGridData");
+		administration.verifyColumnHeader("Locked By", "recordLockListGridData");
+		administration.verifyColumnHeader("Date Locked", "recordLockListGridData");
+		administration.verifyColumnHeader("Module", "recordLockListGridData");
+		administration.verifyColumnHeader("Lock Status", "recordLockListGridData");
+		administration.verifyColumnHeader("Business Unit", "recordLockListGridData");
+		administration.verifyColumnHeader("Locked For Offline", "recordLockListGridData");
 
 		//WR-AC/NC-JMW0002.08
 		testStepInfo("WR-AC/NC-JMW0002.08");
@@ -98,7 +94,7 @@ public class TC014_02_Query_ListTabs extends ApplicationKeywords {
 		clickOnButton("Clear");
 		administration.enterDatainNumberInputBox("Sequence Number", nonexistentRecord);
 		clickOnButton("Ok");
-		administration.verifyTableIsEmpty(recordLockGridId);
+		administration.verifyTableIsEmpty("recordLockListGridData");
 
 		//WR-AC/NC-JMW0002.10
 		testStepInfo("WR-AC/NC-JMW0002.10");
@@ -116,7 +112,6 @@ public class TC014_02_Query_ListTabs extends ApplicationKeywords {
 		administration.verifyHeaderButtoninEditMode("Back");
 		administration.verifyHeaderButtoninEditMode("Forward");
 		administration.verifyHeaderButtoninEditMode("End");
-		administration.verifyFirstRowIsSelected();
 		clickOnConfigurationButton("Forward", "pageContent");
 
 		//WR-AC/NC-JMW0002.09 - Out of Scope

@@ -1,4 +1,4 @@
-// LINT_TAG ED3134631E7B72F384A395C88E7D7466483B625A0DE2EC4A6EF22AF8773DE754
+// LINT_TAG BF9E9618C3917A0A0982D9CADC1AA3F71E24C1998B397B118487A5EAE7CD6E53
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2627,6 +2627,10 @@ class DataService {
         return this.doPut('ch/deleteChSerialProduct', params);
     }
 
+    getChSerialProduct(params) {
+        return this.doPut('ch/getSerialProduct', params);
+    }
+
     getNextStatusAssignToCh(params) {
         return this.doPut('ch/getNextStatusAssignTo', params);
     }
@@ -3326,6 +3330,10 @@ class DataService {
 
     saveSmRecord(params) {
         return this.doPut('sm/createOrUpdate', params);
+    }
+
+    deleteSmRecord(params) {
+        return this.doPut('sm/supplier/delete', params);
     }
 
     reactivateSupplier(params) {

@@ -34,7 +34,7 @@ public class SM_REQN_1594  extends ApplicationKeywords{
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
-		clickOnAccessControlTab(" Security Group ");	
+		clickOnAccessControlTab("Security Group");
 		
 		String Securitygroup = retrieve("SecurityGroup");
 		

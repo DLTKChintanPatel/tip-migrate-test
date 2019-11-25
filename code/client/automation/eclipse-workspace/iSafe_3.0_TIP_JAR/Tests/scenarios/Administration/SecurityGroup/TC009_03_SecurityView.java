@@ -2,16 +2,15 @@ package scenarios.Administration.SecurityGroup;
 
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
+import iSAFE.GOR;
 import pages.AccessControl;
 import pages.Administration;
-import pages.Login_Logout;
 import pages.Setup;
 
 public class TC009_03_SecurityView extends ApplicationKeywords{
 
 	BaseClass obj;
 	AccessControl accessControl;
-	Login_Logout login_logout;
 	Administration administration;
 	Setup setup;
 
@@ -30,21 +29,23 @@ public class TC009_03_SecurityView extends ApplicationKeywords{
 		accessControl = new AccessControl(obj);
 		administration = new Administration(obj);
 		setup = new Setup(obj);
-		String loginIdFieldName = retrieve("LoginIdFieldName");
-		String loginId = retrieve("LoginId");
-		String securityGroup = retrieve("SecurityGroup");
-		String securityGroupDescription = retrieve("Description");
+
 		String masterBusinessUnit = retrieve("MasterBusinessUnit");
-//		clickOnSideTab("Access Control");
-//		clickOnAccessControlTab("Login ID");
 		String val=retrieve("value");
 		String val1=retrieve("value1");
-//		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-//		clickOnButton("Ok");
+		String securityGroup, securityGroupDescription;
+
+		clickOnSideTab(GOR.accessControlMenu);
+		clickOnAccessControlTab(GOR.loginIDSubMenu);
+		accessControl.enterQueryDetails(AccessControl.loginIdFieldName, getConfigProperty("UserName"));
+		clickOnButton(AccessControl.loginIdOkButton);
+		clickOnTab(AccessControl.securityGroupListTab);
+		securityGroup = getGridColumnValue(AccessControl.loginIdSecurityGroupListGridContainer, AccessControl.loginIdSecurityGroupColumn);
+		securityGroupDescription = getGridColumnValue(AccessControl.loginIdSecurityGroupListGridContainer, AccessControl.loginIdSecurityGroupDescriptionColumn);
+
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Security Group");
 		administration.enterDatainInputBox("Security Group",securityGroup);
-		//administration.enterDatainInputBox("Description",securityGroupDescription);
 		clickOnButton("Ok");
 		//WR-V-35484-0110.01
 		testStepInfo("WR-V-35484-0110.01");
@@ -155,9 +156,9 @@ public class TC009_03_SecurityView extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-0110.36");
 		administration.verifyUserMayAllowtoChangeCheckboxOption("Enable Part Number Control(View Only)");
 		//WR-V-35484-0110.35
-//		testStepInfo("WR-V-35484-0110.54");
-//		administration.verifyCheckboxDefaultingtoFalse("Allow Security Group user to Hold / Release Part Numbers");
-//		//WR-V-35484-0110.36
+		testStepInfo("WR-V-35484-0110.54");
+		administration.verifyCheckboxDefaultingtoFalse("Allow Security Group user to Hold / Release Part Numbers");
+		//WR-V-35484-0110.36
 		testStepInfo("WR-V-35484-0110.55");
 		administration.verifyUserMayAllowtoChangeCheckboxOption("Allow Security Group user to Hold / Release Part Numbers");
 		//WR-V-35484-0110.37
@@ -189,6 +190,8 @@ public class TC009_03_SecurityView extends ApplicationKeywords{
 		administration.verifyCheckboxHeaderLabel("Process/Inspections");
 		//WR-V-35484-0110.46
 		testStepInfo("WR-V-35484-0110.45");
+		administration.verifyUserMayAllowtoChangeCheckboxOptionProcess("AM",false);
+		accessControl.clickOnConfigurationButton("Save","pageContent");
 		administration.verifyCheckboxDefaultingtoFalseProcess("AM");
 		//WR-V-35484-0110.47
 		testStepInfo("WR-V-35484-0110.46");
@@ -198,17 +201,17 @@ public class TC009_03_SecurityView extends ApplicationKeywords{
 		administration.verifyCheckboxLocatedBelow("RI");
 		//WR-V-35484-0110.48
 		testStepInfo("WR-V-35484-0110.47");
-		administration.verifyUserMayAllowtoChangeCheckboxOptionProcess("AM");
+		administration.verifyUserMayAllowtoChangeCheckboxOptionProcess("AM",true);
 		//WR-V-35484-0110.49
 		testStepInfo("WR-V-35484-0110.51");
-		administration.verifyUserMayAllowtoChangeCheckboxOptionProcess("AM");
+		administration.verifyUserMayAllowtoChangeCheckboxOptionProcess("AM",false);
 		//WR-V-35484-0110.50
 		testStepInfo("WR-V-35484-0110.48");
-		administration.verifyUserMayAllowtoChangeCheckboxOptionProcess("GT");
+		administration.verifyUserMayAllowtoChangeCheckboxOptionProcess("GT",true);
 		//administration.verifyCheckboxDefaultingtoFalseProcess("GT");
 
 		testStepInfo("WR-V-35484-0110.52");
-		administration.verifyUserMayAllowtoChangeCheckboxOptionProcess("GT");
+		administration.verifyUserMayAllowtoChangeCheckboxOptionProcess("GT",false);
 		//WR-V-35484-0110.54
 		//testStepInfo("WR-V-35484-0110.49");
 		//administration.verifyCheckboxDefaultingtoFalseProcess("IP");
@@ -217,10 +220,10 @@ public class TC009_03_SecurityView extends ApplicationKeywords{
 
 		//WR-V-35484-0110.56
 		testStepInfo("WR-V-35484-0110.49");
-		administration.verifyUserMayAllowtoChangeCheckboxOptionProcess("IP");
+		administration.verifyUserMayAllowtoChangeCheckboxOptionProcess("IP",true);
 		//WR-V-35484-0110.57
 		testStepInfo("WR-V-35484-0110.53");
-		administration.verifyUserMayAllowtoChangeCheckboxOptionProcess("IP");
+		administration.verifyUserMayAllowtoChangeCheckboxOptionProcess("IP",false);
 		//WR-V-35484-0110.58
 		//testStepInfo("WR-V-35484-0110.50");
 		//administration.verifyCheckboxDefaultingtoFalseProcess("RI");
@@ -229,10 +232,10 @@ public class TC009_03_SecurityView extends ApplicationKeywords{
 
 		//WR-V-35484-0110.60
 		testStepInfo("WR-V-35484-0110.50");
-		administration.verifyUserMayAllowtoChangeCheckboxOptionProcess("RI");
+		administration.verifyUserMayAllowtoChangeCheckboxOptionProcess("RI",true);
 		//WR-V-35484-0110.61
 		testStepInfo("WR-V-35484-0110.54");
-		administration.verifyUserMayAllowtoChangeCheckboxOptionProcess("RI");
+		administration.verifyUserMayAllowtoChangeCheckboxOptionProcess("RI",false);
 		//WR-V-35484-0110.55
 		testStepInfo("WR-V-35484-0110.55");
 		administration.verifyCheckboxHeaderLabel("Routing Control");

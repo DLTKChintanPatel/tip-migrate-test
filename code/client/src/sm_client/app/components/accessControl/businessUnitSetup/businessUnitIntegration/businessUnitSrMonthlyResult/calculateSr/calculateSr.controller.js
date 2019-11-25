@@ -1,4 +1,4 @@
-// LINT_TAG CA0BEE7887361829425B7CB401D46D9B56A818E6D80E5224FD62DE0B798B4FD1
+// LINT_TAG 8CE1D9616645D301F4549904A4E48424FA2E1D2D36D8B5197A62C9505CE07AD2
 'use strict';
 import businessUnitSrMonthlyResult from '../businessUnitSrMonthlyResult.controller';
 import lodash from 'lodash';
@@ -27,7 +27,7 @@ class calculateSrController extends businessUnitSrMonthlyResult {
         $scope.$on('INITIALIZE_SR_MONTHLY_RESULT_CRON', () => {
             this.activate();
         });
-        this.activate();
+        // this.activate();
     }
 
     activate() {
@@ -99,7 +99,7 @@ class calculateSrController extends businessUnitSrMonthlyResult {
 
         let params = {
             "agentStatusPk":  this.queryData.agentStatusPk,
-            "businessUnit":   this.userData.businessUnit,
+            "businessUnit":   this.userData.businessUnit, // this.businessSetupDomain.currentBuRecord.businessUnit,
             "agentOptions":   agentOptionsString,
             "updateSchedule": true,
             "updateOptions":  false

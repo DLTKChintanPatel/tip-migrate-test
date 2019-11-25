@@ -42,6 +42,7 @@ import pages.AccessControl;
 import pages.Administration;
 import pages.NonconformanceModule.Nonconformance.*;
 import pages.Setup;
+import iSAFE.GOR;
 
 public class Nonconformances extends ApplicationKeywords {
 
@@ -68,7 +69,7 @@ public class Nonconformances extends ApplicationKeywords {
 
         //TEST1: Filter the NC Task Plan rows using a NC Letter Filter field
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
         clickOnTab("Activation");
         ncTypeSetup.verifySelectDeselectCheckboxInNCSetup("Detail Task Planning Required", true);
@@ -94,18 +95,18 @@ public class Nonconformances extends ApplicationKeywords {
         selectDropDownValue("Predisposition", "", true);
         nonConformance.setValueInSpecificField("Quantity", "1");
         clickOnConfigurationButton("Save","ncPageContainer");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("SPR");
         nonConformance.addATaskPlan("NCDiscrepancyParentId", "Task Planning");
         nonConformance.clickOnNextLetterButton();
         nonConformance.addATaskPlan("NCDiscrepancyParentId", "Task Planning");
         nonConformance.clickOnLastLetterButton();
         nonConformance.addATaskPlan("NCDiscrepancyParentId", "Task Planning");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WCA");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WPD");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WD");
         nonConformance.clickOnAddLetterButton();
         nonConformance.selectLetterFromSelectDropdown("A", false);
@@ -116,13 +117,13 @@ public class Nonconformances extends ApplicationKeywords {
         nonConformance.clickOnAddLetterButton();
         nonConformance.selectLetterFromSelectDropdown("C", false);
         clickOnConfigurationButton("Ok","letterSelect");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WA");
 
         //Revert back "Detail Task Planning Required" checkbox
         reLogin();
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
         clickOnTab("Activation");
         ncTypeSetup.verifySelectDeselectCheckboxInNCSetup("Detail Task Planning Required", false);
@@ -172,7 +173,7 @@ public class Nonconformances extends ApplicationKeywords {
         accessControl.selectNCSetupModalCheckbox("Allow to Unmark Task / Inspection Complete");
 
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type", "RI", "ncTypeListGridContainer");
         clickOnTab("Activation");
         ncTypeSetup.verifySelectDeselectCheckboxInNCSetup("Detail Task Planning Required", true);
@@ -202,10 +203,10 @@ public class Nonconformances extends ApplicationKeywords {
         nonConformance.clickOnPopupSave();
         selectDropDownValue("Predisposition", "", true);
         clickOnConfigurationButton("Save", "ncPageContainer");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.addATaskPlan("NCDiscrepancyParentId", "Task Planning");
-        clickOnButton("Process");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WPD");
         nonConformance.verifySelectDeselectCheckbox("Detail Task Planning Required for this line item", true);
         clickOnTab("Discrepancy");
@@ -223,23 +224,26 @@ public class Nonconformances extends ApplicationKeywords {
         nonConformance.selectDeselectTaskPlanningGridFirstRowCheckbox("Inspection Complete", true);
         nonConformance.clickOnAccessControlButton("Ok", "NCTaskPlanParentId");
         nonConformance.addATaskPlan("NCDiscrepancyParentId", "Task Planning");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WD");
         nonConformance.clickOnAddLetterButton();
         clickOnConfigurationButton("Save", "ncPageContainer");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
+        nonConformance.setValueInSpecificField("Login ID", userName, true);
+        clickOnConfigurationButton("Query","findAssigneeQuery");
+        clickOnConfigurationButton("Ok", "findAssigneeQueryResult");
         nonConformance.verifyNcStatus("WA");
         clickOnButton("Mark As Approved");
         clickOnConfigurationButton("Yes", "markAsApproval");
         nonConformance.verifyNcStatus("WCL");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.iSSpecificPopUpMessageVisible("Can not Close NC. Please complete available task plans first.");
         nonConformance.clickInWarningMessageButton("Ok", "warningMessNcClose");
 
         //Revert back "Detail Task Planning Required" checkbox
         reLogin();
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type", "RI", "ncTypeListGridContainer");
         clickOnTab("Activation");
         ncTypeSetup.verifySelectDeselectCheckboxInNCSetup("Detail Task Planning Required", false);
@@ -264,7 +268,7 @@ public class Nonconformances extends ApplicationKeywords {
         //TEST1: Verify edit of a NC if the NC is assigned to the currently logged in portal user
         //TEST1: Verify enter comment on reassign
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         filterGridColumn("NC Type", retrieve("NC_Type"));
         nonConformance.clickOnNCListGridRowItem(retrieve("NC_Type"), false);
         clickOnTab("Void / Revision / Reassignment");
@@ -291,6 +295,9 @@ public class Nonconformances extends ApplicationKeywords {
         nonConformance.setValueInSpecificField("Assignee LoginID/Approval Group", secondUsername, true);
         nonConformance.enterDataincommentField("reassignCmntTextArea","This NC have been reassigned for automation testing purpose.");
         nonConformance.clickOnConfigurationButton("Ok", "reassignModel");
+        if (waitForElementToBePresent(Nonconformance.warningMessNcOkButtonXpath, 5)) {
+            nonConformance.clickOnConfigurationButton("Ok", "warningMessNc");
+        }
         logout();
         login(secondUsername, secondUserpassword);
 
@@ -304,7 +311,7 @@ public class Nonconformances extends ApplicationKeywords {
         nonConformance.enterLOT_QTY("2");
         clickOnConfigurationButton("Save", "ncPageContainer");
 
-        if (nonConformance.testFailure || obj.testFailure) {
+        if (nonConformance.testFailure || obj.testFailure || ncTypeSetup.testFailure) {
             this.testFailure = true;
         }
     }
@@ -366,7 +373,7 @@ public class Nonconformances extends ApplicationKeywords {
         ncTypeSetup = new NC_Type_Setup(obj);
         
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
         clickOnTab("Activation");
         ncTypeSetup.verifySelectDeselectCheckboxInNCSetup("Bypass Waiting Approval Status if Disposition Code has no related Approvals", false);
@@ -404,7 +411,7 @@ public class Nonconformances extends ApplicationKeywords {
         assertEquals(nonConformance.getNcStatus(), "WA", "Status has not been processed to WA.");
         
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
         clickOnTab("Activation");
         ncTypeSetup.verifySelectDeselectCheckboxInNCSetup("WA - Waiting Approval", false);
@@ -431,7 +438,7 @@ public class Nonconformances extends ApplicationKeywords {
         /* Revert back Activation settings in NC Type Setup */
         reLogin();
         clickOnSideTab("Nonconformance"); 
-		clickOnAccessControlTab(" NC Type Setup ");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
 		clickOnTab("Activation");
 		ncTypeSetup.verifySelectDeselectCheckboxInNCSetup("WA - Waiting Approval", true);
@@ -452,7 +459,7 @@ public class Nonconformances extends ApplicationKeywords {
         ncTypeSetup = new NC_Type_Setup(obj);
         
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         filterGridColumn("ncTypeListGridContainer", "NC Type", "RI");
         clickOnGridRow("ncTypeListGridContainer", "RI", false);
         clickOnTab("Activation");
@@ -485,7 +492,7 @@ public class Nonconformances extends ApplicationKeywords {
         assertEquals(nonConformance.getNcStatus(), "WCL", "Status has not been processed to WCL.");
         
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         filterGridColumn("ncTypeListGridContainer", "NC Type", "RI");
         clickOnGridRow("ncTypeListGridContainer", "RI", false);
         clickOnTab("Activation");
@@ -529,7 +536,7 @@ public class Nonconformances extends ApplicationKeywords {
 
         // Verify NC status from 'WA' to 'WCA' is not changing if the WCA status is activated in the NC type and the NC type parameter 'Move Cause / Corrective Action Status Between Approvals and Closure' is disabled
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         ncType = retrieve("NC_Type");
         nonConformance.clickOnNonconformanceExistingRow("NC Type",ncType,"ncTypeListGridContainer");
         clickOnTab("Activation");
@@ -586,9 +593,9 @@ public class Nonconformances extends ApplicationKeywords {
         nonConformance =new Nonconformance(obj);
 
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
-        filterGridColumn("ncTypeListGridContainer", "NC Type", "NC");
-        clickOnGridRow("ncTypeListGridContainer", "NC", false);
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
+        filterGridColumn("ncTypeListGridContainer", "NC Type", "RI");
+        clickOnGridRow("ncTypeListGridContainer", "RI", false);
         clickOnTab("Approval Group");
         ncTypeSetup.verifySelectDeselectCheckboxWithHandlingPopUpMessage("Activate Additional NC Type to Approval Relation by Location Code", true, "No", "activateApprovalRelationCheckedModal");
         ncTypeSetup.verifySelectDeselectCheckboxWithHandlingPopUpMessage("Activate Additional NC Type to Approval Relation by Location Code", true, "Yes", "activateApprovalRelationCheckedModal");
@@ -603,8 +610,8 @@ public class Nonconformances extends ApplicationKeywords {
         ncTypeSetup.verifySelectDeselectCheckboxInNCSetup("WA - Waiting Approval", true);
         
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" Nonconformance ");
-        nonConformance.createNewNC("NC Type", "NC", "NcTypeSelect");
+        clickOnAccessControlTab("Nonconformance");
+        nonConformance.createNewNC("NC Type", "RI", "NcTypeSelect");
         ncTypeSetup.typeInputLabel("Lot", "QuantityView", "1");
         ncTypeSetup.typeInputLabel("Location Code", "StandardView", "INDIUM");
         clickOnConfigurationButton("Save","ncPageContainer");
@@ -622,17 +629,17 @@ public class Nonconformances extends ApplicationKeywords {
         assertEquals(nonConformance.getGridColumnValue("ncApprovalsGridContainer", "Responsible for Approval"), "INDIUM", "Responsible for Approval column value should be Visible");
 
 	    clickOnSideTab("Nonconformance");
-	    clickOnAccessControlTab(" NC Type Setup ");
-	    filterGridColumn("ncTypeListGridContainer", "NC Type", "NC");
-	    clickOnGridRow("ncTypeListGridContainer", "NC", false);
+	    clickOnAccessControlTab(GOR.ncTypeSubMenu);
+	    filterGridColumn("ncTypeListGridContainer", "NC Type", "RI");
+	    clickOnGridRow("ncTypeListGridContainer", "RI", false);
 	    clickOnTab("Approval Group");
         ncTypeSetup.verifySelectDeselectCheckboxWithHandlingPopUpMessage("Activate Additional NC Type to Approval Relation by Location Code", false, "No", "activateApprovalRelationUncheckedModal");
         ncTypeSetup.verifySelectDeselectCheckboxWithHandlingPopUpMessage("Activate Additional NC Type to Approval Relation by Location Code", false, "Yes", "activateApprovalRelationUncheckedModal");
 	    clickOnConfigurationButton("Save","pageContent");
 	    
 	    clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" Nonconformance ");
-        nonConformance.createNewNC("NC Type", "NC", "NcTypeSelect");
+        clickOnAccessControlTab("Nonconformance");
+        nonConformance.createNewNC("NC Type", "RI", "NcTypeSelect");
         ncTypeSetup.typeInputLabel("Lot", "QuantityView", "1");
         ncTypeSetup.typeInputLabel("Location Code", "StandardView", "INDIUM");
         clickOnConfigurationButton("Save","ncPageContainer");
@@ -650,7 +657,7 @@ public class Nonconformances extends ApplicationKeywords {
         clickOnConfigurationButton("Query","findAssigneeQuery");
         waitForLoadingSpinner();
         clickOnConfigurationButton("Ok", "findAssigneeQueryResult");
-        assertEquals(nonConformance.getNcStatus(), "WA", "Status has not been processed to WA.");
+        nonConformance.verifyNcStatus("WA");
     }
 
     /***
@@ -664,7 +671,7 @@ public class Nonconformances extends ApplicationKeywords {
         String ncType = retrieve("NC_Type");
 
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         filterGridColumn("NC Type", ncType);
         nonConformance.clickOnNCListGridRowItem(ncType, false);
         clickOnTab("Activation");
@@ -684,17 +691,17 @@ public class Nonconformances extends ApplicationKeywords {
         nonConformance.clickOnPopupSave();
         selectDropDownValue("Predisposition", "", true);
         clickOnConfigurationButton("Save","ncPageContainer");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("SPR");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WCA");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WPD");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WD");
         nonConformance.clickOnAddLetterButton();
         clickOnConfigurationButton("Save","ncPageContainer");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.setValueInSpecificField("Login ID", getConfigProperty("UserName"), true);
         clickOnConfigurationButton("Query","findAssigneeQuery");
         clickOnConfigurationButton("Ok", "findAssigneeQueryResult");
@@ -703,6 +710,9 @@ public class Nonconformances extends ApplicationKeywords {
         nonConformance.setValueInSpecificField("Assignee LoginID/Approval Group", getConfigProperty("UserName"), true);
         nonConformance.enterDataincommentField("reassignCmntTextArea","This NC have been reassigned for automation testing purpose.");
         nonConformance.clickOnConfigurationButton("Ok", "reassignModel");
+        if (waitForElementToBePresent(Nonconformance.warningMessNcOkButtonXpath, 5)) {
+            nonConformance.clickOnConfigurationButton("Ok", "warningMessNc");
+        }
         clickOnTab("Action History");
         /*Start: [TQ-406][SQM_35371_0469]*/
         assertEquals(getGridColumnValue("ncActionHistoryGridContainer", "Status After"),"WA","Action History grid Status After column value should be WA");
@@ -742,7 +752,7 @@ public class Nonconformances extends ApplicationKeywords {
         // Start: [TQ-432][SQM_35371_0519]
         // Start: [TQ-430][SQM_35371_0517]
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         ncType = retrieve("NC_Type");
         filterGridColumn("NC Type", ncType);
         nonConformance.clickOnNCListGridRowItem(ncType, false);
@@ -788,7 +798,7 @@ public class Nonconformances extends ApplicationKeywords {
         //Revert back WCL Assginee
         reLogin();
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         ncType = retrieve("NC_Type");
         filterGridColumn("NC Type", ncType);
         nonConformance.clickOnNCListGridRowItem(ncType, false);
@@ -894,7 +904,7 @@ public class Nonconformances extends ApplicationKeywords {
         ncTypeSetup = new NC_Type_Setup(obj);
 
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         filterGridColumn("ncTypeListGridContainer", "NC Type", "RI");
         clickOnGridRow("ncTypeListGridContainer", "RI", false);
         clickOnTab("Activation");
@@ -1044,7 +1054,7 @@ public class Nonconformances extends ApplicationKeywords {
         clickOnAccessControlButton("Ok","addRange");
 
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         filterGridColumn("NC Type", ncType);
         nonConformance.clickOnNCListGridRowItem(ncType, false);
         clickOnTab("Activation");
@@ -1070,7 +1080,7 @@ public class Nonconformances extends ApplicationKeywords {
         nonConformance.clickOnPopupSave();
         selectDropDownValue("Predisposition", "", true);
         clickOnConfigurationButton("Save","ncPageContainer");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("SPR");
         ncNumber = nonConformance.GetStatus("NC Number");
 
@@ -1086,7 +1096,7 @@ public class Nonconformances extends ApplicationKeywords {
         /* Revert back NC Type Setup settings */
         reLogin();
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type",ncType,"ncTypeListGridContainer");
 		clickOnTab("Notifications");
         ncTypeSetup.subTabCodeUsage("Escalation");
@@ -1125,7 +1135,7 @@ public class Nonconformances extends ApplicationKeywords {
         accessControl.deleteExistingCalendars();
 
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         filterGridColumn("NC Type", ncType);
         nonConformance.clickOnNCListGridRowItem(ncType, false);
         clickOnTab("Activation");
@@ -1151,7 +1161,7 @@ public class Nonconformances extends ApplicationKeywords {
         nonConformance.clickOnPopupSave();
         selectDropDownValue("Predisposition", "", true);
         clickOnConfigurationButton("Save","ncPageContainer");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("SPR");
         ncNumber = nonConformance.GetStatus("NC Number");
 
@@ -1167,7 +1177,7 @@ public class Nonconformances extends ApplicationKeywords {
         /* Revert back NC Type Setup settings */
         reLogin();
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type",ncType,"ncTypeListGridContainer");
 		clickOnTab("Notifications");
         ncTypeSetup.subTabCodeUsage("Escalation");
@@ -1193,7 +1203,7 @@ public class Nonconformances extends ApplicationKeywords {
         String userName;
 
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         filterGridColumn("NC Type", ncType);
         nonConformance.clickOnNCListGridRowItem(ncType, false);
         clickOnTab("Activation");
@@ -1234,17 +1244,17 @@ public class Nonconformances extends ApplicationKeywords {
         nonConformance.clickOnPopupSave();
         selectDropDownValue("Predisposition", "", true);
         clickOnConfigurationButton("Save","ncPageContainer");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("SPR");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WCA");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WPD");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WD");
         nonConformance.clickOnAddLetterButton();
         clickOnConfigurationButton("Save", "ncPageContainer");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         userName = getConfigProperty("UserName");
         nonConformance.setValueInSpecificField("Login ID", userName, true);
         clickOnConfigurationButton("Query","findAssigneeQuery");
@@ -1270,7 +1280,7 @@ public class Nonconformances extends ApplicationKeywords {
         ncTypeSetup = new NC_Type_Setup(obj);
 
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         filterGridColumn("ncTypeListGridContainer", "NC Type", "RI");
         clickOnGridRow("ncTypeListGridContainer", "RI", false);
         clickOnTab("Activation");
@@ -1299,7 +1309,7 @@ public class Nonconformances extends ApplicationKeywords {
         assertEquals(nonConformance.getNcStatus(), "CLS", "Status has not been processed to CLS.");
         
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         filterGridColumn("ncTypeListGridContainer", "NC Type", "RI");
         clickOnGridRow("ncTypeListGridContainer", "RI", false);
         clickOnTab("Activation");
@@ -1333,7 +1343,7 @@ public class Nonconformances extends ApplicationKeywords {
         //Revert back
         reLogin();
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         filterGridColumn("ncTypeListGridContainer", "NC Type", "RI");
         clickOnGridRow("ncTypeListGridContainer", "RI", false);
         clickOnTab("Activation");
@@ -1378,7 +1388,7 @@ public class Nonconformances extends ApplicationKeywords {
         clickOnAccessControlButton("Ok","addRange");
 
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         filterGridColumn("NC Type", ncType);
         nonConformance.clickOnNCListGridRowItem(ncType, false);
         clickOnTab("Activation");
@@ -1403,7 +1413,7 @@ public class Nonconformances extends ApplicationKeywords {
         nonConformance.clickOnPopupSave();
         selectDropDownValue("Predisposition", "", true);
         clickOnConfigurationButton("Save","ncPageContainer");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("SPR");
         nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WCA");
@@ -1432,7 +1442,7 @@ public class Nonconformances extends ApplicationKeywords {
         /* Revert back NC Type Setup settings */
         reLogin();
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type",ncType,"ncTypeListGridContainer");
 		clickOnTab("Notifications");
         ncTypeSetup.subTabCodeUsage("Escalation");
@@ -1470,7 +1480,7 @@ public class Nonconformances extends ApplicationKeywords {
         accessControl.deleteExistingCalendars();
 
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         filterGridColumn("NC Type", ncType);
         nonConformance.clickOnNCListGridRowItem(ncType, false);
         clickOnTab("Activation");
@@ -1495,8 +1505,21 @@ public class Nonconformances extends ApplicationKeywords {
         nonConformance.clickOnPopupSave();
         selectDropDownValue("Predisposition", "", true);
         clickOnConfigurationButton("Save","ncPageContainer");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("SPR");
+        nonConformance.ChangeStatus();
+        nonConformance.verifyNcStatus("WCA");
+        nonConformance.ChangeStatus();
+        nonConformance.verifyNcStatus("WPD");
+        nonConformance.ChangeStatus();
+        nonConformance.verifyNcStatus("WD");
+        nonConformance.clickOnAddLetterButton();
+        clickOnConfigurationButton("Save","ncPageContainer");
+        nonConformance.ChangeStatus();
+        nonConformance.setValueInSpecificField("Login ID", getConfigProperty("UserName"), true);
+        clickOnConfigurationButton("Query","findAssigneeQuery");
+        clickOnConfigurationButton("Ok", "findAssigneeQueryResult");
+        nonConformance.verifyNcStatus("WA");
         ncNumber = nonConformance.GetStatus("NC Number");
 
         clickOnSideTab("Nonconformance");
@@ -1511,7 +1534,7 @@ public class Nonconformances extends ApplicationKeywords {
         /* Revert back NC Type Setup settings */
         reLogin();
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type", ncType,"ncTypeListGridContainer");
 		clickOnTab("Notifications");
         ncTypeSetup.subTabCodeUsage("Escalation");
@@ -1550,8 +1573,7 @@ public class Nonconformances extends ApplicationKeywords {
         clickOnButton("Module Setup");
         accessControl.deselectNCSetupModalCheckbox("Allow Requirements to be Added");
 
-        logout();
-        login();
+        reLogin();
 
         clickOnSideTab("Nonconformance");
         clickOnAccessControlTab("Nonconformance");
@@ -1572,7 +1594,6 @@ public class Nonconformances extends ApplicationKeywords {
         clickOnConfigurationButton("Query","findAssigneeQuery");
         clickOnConfigurationButton("Ok", "findAssigneeQueryResult");
         nonConformance.verifyNcStatus("WA");
-        nonConformance.isButtonDisabled("Add Requirement");
         clickOnSideTab("Access Control");
         clickOnAccessControlTab("Menu Item Access");
         selectDropDownValue("Module", "NC", false, true);
@@ -1587,8 +1608,7 @@ public class Nonconformances extends ApplicationKeywords {
         clickOnButton("Module Setup");
         accessControl.selectNCSetupModalCheckbox("Allow Requirements to be Added");
 
-        logout();
-        login();
+        reLogin();
 
         clickOnSideTab("Nonconformance");
         clickOnAccessControlTab("Nonconformance");
@@ -1634,7 +1654,7 @@ public class Nonconformances extends ApplicationKeywords {
         ncTypeSetup = new NC_Type_Setup(obj);
 
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         filterGridColumn("ncTypeListGridContainer", "NC Type", "RI");
         clickOnGridRow("ncTypeListGridContainer", "RI", false);
         clickOnTab("Activation");
@@ -1670,7 +1690,7 @@ public class Nonconformances extends ApplicationKeywords {
         assertEquals(nonConformance.getTextFromInputField("Physical Quantity"), "7","Serial Numbers are not auto allocated on WCL Status");
         
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         filterGridColumn("ncTypeListGridContainer", "NC Type", "RI");
         clickOnGridRow("ncTypeListGridContainer", "RI", false);
         clickOnTab("Activation");
@@ -1713,7 +1733,7 @@ public class Nonconformances extends ApplicationKeywords {
         //Revert back
         reLogin();
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         filterGridColumn("ncTypeListGridContainer", "NC Type", "RI");
         clickOnGridRow("ncTypeListGridContainer", "RI", false);
         clickOnTab("Activation");
@@ -1748,7 +1768,7 @@ public class Nonconformances extends ApplicationKeywords {
         // Start: [TQ-437][SQM_35371_0524]
         // Start: [TQ-431][SQM_35371_0518]
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         ncType = retrieve("NC_Type");
         filterGridColumn("NC Type", ncType);
         nonConformance.clickOnNCListGridRowItem(ncType, false);
@@ -1795,7 +1815,7 @@ public class Nonconformances extends ApplicationKeywords {
         assertEquals(userName, assignedTo, "Actual value and expected value are not equal");
 
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         ncType = retrieve("NC_Type");
         filterGridColumn("NC Type", ncType);
         nonConformance.clickOnNCListGridRowItem(ncType, false);
@@ -1833,7 +1853,7 @@ public class Nonconformances extends ApplicationKeywords {
         assertEquals(userName, assignedTo, "Actual value and expected value are not equal");
 
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         ncType = retrieve("NC_Type");
         filterGridColumn("NC Type", ncType);
         nonConformance.clickOnNCListGridRowItem(ncType, false);
@@ -1875,7 +1895,7 @@ public class Nonconformances extends ApplicationKeywords {
         assertEquals(userName, assignedTo, "Actual value and expected value are not equal");
 
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         ncType = retrieve("NC_Type");
         filterGridColumn("NC Type", ncType);
         nonConformance.clickOnNCListGridRowItem(ncType, false);
@@ -1921,7 +1941,7 @@ public class Nonconformances extends ApplicationKeywords {
         //Revert back part
         reLogin();
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         ncType = retrieve("NC_Type");
         filterGridColumn("NC Type", ncType);
         nonConformance.clickOnNCListGridRowItem(ncType, false);
@@ -1968,7 +1988,7 @@ public class Nonconformances extends ApplicationKeywords {
 
         //TEST1: 'Next Escalation Date' when the required Task and Inspection check boxes are satisficed on the currently selected Task Plan Row
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         ncType = retrieve("NC_Type");
         filterGridColumn("NC Type", ncType);
         nonConformance.clickOnNCListGridRowItem(ncType, false);
@@ -2044,7 +2064,7 @@ public class Nonconformances extends ApplicationKeywords {
 
         //TEST1: Verify all approval rows are satisifed with a 'Date/Time Approved value to move the NC status to the next activated status
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         ncType = retrieve("NC_Type");
         filterGridColumn("NC Type", ncType);
         nonConformance.clickOnNCListGridRowItem(ncType, false);

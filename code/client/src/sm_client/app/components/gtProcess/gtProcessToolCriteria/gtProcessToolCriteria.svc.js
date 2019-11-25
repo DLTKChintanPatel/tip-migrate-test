@@ -1,4 +1,4 @@
-// LINT_TAG F390521DC367E054D7168D76DD996CFAB59B74830C503CA9AA3DF31C0F97EA4B
+// LINT_TAG 29F67E042D70E1A4FA3961AC46BACFA0AA0B8702220AEF7321699F590F1D8CED
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -335,8 +335,8 @@ class GtProcessToolCriteriaService {
         ];
     }
 
-    validateToolNumber(toolNum, criteriaRow, toolUsage, skillsToEmpList, gageValidate) {
-        var deferred = this.$q.defer();
+    validateToolNumber($q, toolNum, criteriaRow, toolUsage, skillsToEmpList, gageValidate) {
+        var deferred = $q.defer();
         let validation = {};
         const dupExits = toolUsage.some(row => {
             return (row.toolNum === toolNum) && (row.critCode === criteriaRow.critCode) && (row.critSn === criteriaRow.critSN) && (row.critType === criteriaRow.critType);
@@ -363,13 +363,13 @@ class GtProcessToolCriteriaService {
         });
     }
 
-    saveToolNumEntered(toolNum, currentCriteriaRow, gtsn, businessUnit, loginId, gtCritToolData, criteriaToolUsageData) {
-        criteriaToolUsageData = gtCritToolData.filter(row => {
-            return (row.critCode === currentCriteriaRow.critCode) && (row.critSn === currentCriteriaRow.critSN) && (row.critType === currentCriteriaRow.critType);
-        });
+    saveToolNumEntered(toolNum, currentCriteriaRow, gtsn, businessUnit, loginId, gtCritToolData, criteriaToolUsageData, isDeleting, usageSn) {
+        // criteriaToolUsageData = gtCritToolData.filter(row => {
+        //     return (row.critCode === currentCriteriaRow.critCode) && (row.critSn === currentCriteriaRow.critSN) && (row.critType === currentCriteriaRow.critType);
+        // });
         //add tool to grid.
         let newTool = {
-            "usageSn":             0,
+            "usageSn":             isDeleting ? usageSn : 0,
             "gtsn":                gtsn,
             "toolNum":             toolNum.toolNum,
             "toolNumDesc":         toolNum.toolNumDesc,
@@ -381,12 +381,13 @@ class GtProcessToolCriteriaService {
             "businessUnit":        businessUnit,
             "revision":            1,
             "reasonModified":      "I",
-            "gtResultToolUsagePk": 0
+            "gtResultToolUsagePk": 0,
+            "isDeleting":          isDeleting
         };
         $log.info('New Tool entered. ', newTool);
         //Save to database
         return this.saveTool(newTool).then(result => {
-            if (result.gtToolUsage) {
+            if (result.gtToolUsage && !isDeleting) {
                 gtCritToolData.push(result.gtToolUsage);
                 criteriaToolUsageData.push(result.gtToolUsage);
             }
