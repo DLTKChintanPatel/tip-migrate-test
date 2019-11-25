@@ -1,4 +1,4 @@
-// LINT_TAG 7EA3685E71BD536150027DB3E4D6835E8567F28B3F1A710EDEB9D9C10E05B747
+// LINT_TAG F0748213A6CFB71F83A10EDA64F308D27EDBA1DD8BCAB2F079F94834E43203FE
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -745,4 +745,5 @@ class SupplierQueryController extends SupplierMasterController {
         dataGrid.selectRows(this.smRowData, false);
     }
 }
+
 export default SupplierQueryController;

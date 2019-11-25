@@ -1,4 +1,4 @@
-// LINT_TAG 877D57C07361D9F9714719A84A1089C5D178599956D04885223FD278C6C913F9
+// LINT_TAG DA1E446C6E42FE6360213F4CAB7B3CFF2892765D3122245456C4C900EE2EFCA3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -54,21 +54,17 @@ class businessUnitSrMonthlyResultController extends ComponentController {
         if (this.businessSetupDomain) {
             //TODO: need to change the key to business Unit
             this.screenIsViewOnly = !this.userData.menuAccessMap.ACtsAcBumInterface487 || this.userData.menuAccessMap.ACtsAcBumInterface487.accessType != 'E';
-            this.activate();
+            // if (this.objectIsEmpty(this.domain.agentData)) {
+            this.getResults();
+            // }
         } else {
             this.screenIsViewOnly = true;
         }
     }
 
-    activate() {
-        if (this.objectIsEmpty(this.domain.agentData)) {
-            this.getResults();
-        }
-    }
-
     getResults() {
         let params = {
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.businessSetupDomain.currentBuRecord.businessUnit,
             "serviceType":  SERVICE_TYPE,
             "agentType":    AGENT_TYPE,
         };
@@ -123,7 +119,6 @@ class businessUnitSrMonthlyResultController extends ComponentController {
 
                 break;
             default:
-                super.cleanup();
                 break;
         }
         return doLogout;

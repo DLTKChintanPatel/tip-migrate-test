@@ -1,4 +1,4 @@
-// LINT_TAG 5C17256F59E1B0C1C6DD96D40C0C8194E8A6F8610C9EB175261B969D66AB9929
+// LINT_TAG 9715D6C4DCD410A3AFA636C2E8451D3B487D9ADF1C9543CE1888AF449987D7ED
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -1101,6 +1101,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
             this.gtProcessToolCriteriaService.saveToolNumEntered( this.toolNumEntry, criteria, this.selectedGtToolCriteria.gtsn, this.selectedGtToolCriteria.businessUnit, this.userData.loginId, this.gtCritToolData, this.criteriaToolUsageData ).then( res  => {
                 // this.gtCritToolData.push( res );
                 // this.criteriaToolUsageData.push(res);
+                this.domain.gtToolUsageData = angular.copy(this.gtCritToolData);
                 let dataGrid = getGridInstance( this.gtToolUsageGridContainer );
                 dataGrid.refresh();
                 this.toolNumEntry.toolBeingValidated = false;
@@ -1128,12 +1129,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
                     if (deletedRowInCritToolData.length > 0) {
                         this.gtCritToolData.splice(this.gtCritToolData.indexOf(deletedRowInCritToolData[0]), 1);
                     }
-                    if (this.domain.gtToolUsageData) {
-                        let deletedRowDomain = this.domain.gtToolUsageData.filter(row => row.toolNum == toolRow.toolNum);
-                        if (deletedRowDomain.length > 0) {
-                            this.domain.gtToolUsageData.splice(this.domain.gtToolUsageData.indexOf(deletedRowDomain[0]), 1);
-                        }
-                    }
+                    this.domain.gtToolUsageData = angular.copy(this.gtCritToolData);
                     this.reqToolSatisfied();
                 } );
             }

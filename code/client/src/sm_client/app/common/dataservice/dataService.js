@@ -1,4 +1,4 @@
-// LINT_TAG B68287AC84B3F5D2F921042F4246DBC08E5604D679BBA4A30CBD72461E52E3C8
+// LINT_TAG BF9E9618C3917A0A0982D9CADC1AA3F71E24C1998B397B118487A5EAE7CD6E53
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3330,6 +3330,10 @@ class DataService {
 
     saveSmRecord(params) {
         return this.doPut('sm/createOrUpdate', params);
+    }
+
+    deleteSmRecord(params) {
+        return this.doPut('sm/supplier/delete', params);
     }
 
     reactivateSupplier(params) {

@@ -1,4 +1,4 @@
-// LINT_TAG A2D13825D4C7DD3FC863FC44E7EA42D028EF74ABC91677FAD08837522EB137
+// LINT_TAG ED6D4B7F60BCE56675A3BB3C9B4C3B9EB2175DBDA3F812E0F1D832C17EB6BD3D
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -142,6 +142,11 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             this.assignUILayoutDataSources(this.revisionView);
             let combinedArrayOfAllSection = [ this.RIDrawerView, this.criticalView, this.revisionView ];
             this.domain.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+            //38336 - Need to make whoResp read only for RI and editable for SI
+            if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord.inspOrigin === "R" && this.domain.lookUpUIElementById && !this.domain.lookUpUIElementById.whoResp.isReadOnly) {
+                this.domain.lookUpUIElementById.whoResp.isReadOnly = true;
+            }
+            //
             this.loadCustomElementsData();
             if (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.risn > 0) {
                 if (!this.isFieldsReadOnly) {
@@ -1702,7 +1707,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "elementType":             "searchableinput",
                 "displayLabelID":          "ASSIGNED_TO",
                 "isVisible":               true,
-                "isReadOnly":              this.isFieldsReadOnly ? true : this.domain.modifiedRiIdentRec.riRecord.inspOrigin === "R" ? true : false,
+                "isReadOnly":              this.isFieldsReadOnly,
                 "isRequired":              false,
                 "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
                 "maxlength":               255,

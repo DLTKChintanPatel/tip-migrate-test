@@ -1,4 +1,4 @@
-// LINT_TAG 15D441460BDF21156259909D5B39DCF123CD1D176A4B9DAB8BB6E38AADA4D09E
+// LINT_TAG 5E5BF5C7672BD85A3E52A07A3434E946A661CE30EC7BA69096C6778AD348CB9A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -82,11 +82,12 @@ class AllocationStatusController extends ComponentController {
     setRecord(record) {
         this.checkDifferentBusinessUnit(record);
         this.domain.currentSelectedRecord = record;
+        this.domain.setBrowseModeBtnState();
         this.Scope.$broadcast('ALLOCATION_STATUS_RECORD_CHANGED');
     }
 
     checkDifferentBusinessUnit(row) {
-        this.domain.isDifferentBusinessUnit = (row.businessUnit != this.userData.businessUnit) ? true : false;
+        this.domain.isDifferentBusinessUnit = row ? (row.businessUnit != this.userData.businessUnit) ? true : false : false;
     }
 
     clearDomainFlags() {
@@ -102,6 +103,7 @@ class AllocationStatusController extends ComponentController {
     recordIsEdited() {
         this.domain.recordEdited = true;
         this.domain.saveDataDisable = false;
+        this.domain.setEditModeBtnState();
     }
 
     checkNavigationValidity() {
@@ -168,23 +170,26 @@ class AllocationStatusController extends ComponentController {
         this.domain.originalGridData = this.domain.originalGridData.filter(item => !angular.equals(item, this.domain.currentSelectedRecord));
         if (this.domain.currentAllocationStatusGridResults.length == 0) {
             this.domain.currentRecordIndex = 0;
-            this.domain.currentSelectedRecord = null;
+            this.domain.currentSelectedRecord = {};
+            this.setRecord(this.domain.currentSelectedRecord);
         } else if (this.domain.currentRecordIndex == this.domain.currentAllocationStatusGridResults.length) {
             this.domain.currentRecordIndex--;
+            this.setRecord(this.domain.currentAllocationStatusGridResults[this.domain.currentRecordIndex]);
         }
-        this.setRecord(this.domain.currentAllocationStatusGridResults[this.domain.currentRecordIndex]);
     }
 
     createNewAllocationStatus() {
         this.domain.recordEdited = true;
         this.domain.newRecord = true;
         this.domain.saveDataDisable = false;
+        this.domain.setEditModeBtnState();
         this.$state.go('app.codemaintenance.allocationstatus.allocationstatusformview');
         this.Scope.$broadcast('CREATE_ALLOCATION_STATUS_RECORD');
     }
 
     cancelChanges() {
         this.clearDomainFlags();
+        this.domain.setBrowseModeBtnState();
         this.Scope.$broadcast('CANCEL_ALLOCATION_STATUS_CHANGES');
     }
 }

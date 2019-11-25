@@ -227,7 +227,7 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
                     this.selectedRowData = this.gaRowData;
                 }
             }
-            if ((this.sfeSetup.alwAddRequirement == "T") && (!this.isViewOnly())) {
+            if ((this.sfeSetup && this.sfeSetup.alwAddRequirement == "T") && (!this.isViewOnly())) {
                 this.initDragging(e.element, this);
             }
         };
@@ -568,7 +568,7 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
     }
 
     isReadyForApprovalDisabled() {
-        if ( this.sfeSetup.alwAssocMfgPlan != 'T' || this.isViewOnly() || this.planApprovalStatus != 'NEW' ) {
+        if ((this.sfeSetup && this.sfeSetup.alwAssocMfgPlan != 'T') || this.isViewOnly() || this.planApprovalStatus != 'NEW' ) {
             return true;
         } else {
             this.dateCompleted = '';
