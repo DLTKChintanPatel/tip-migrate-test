@@ -1053,6 +1053,7 @@ class CopyMultiNcFormController {
         angular.element('#contractQuery').modal('hide');
         if (this.newNc.ncContract != rows[0].contract) {
             this.newNc.ncContract = rows[0].contract;
+            this.newNc.ncProject = rows[0].project;
             this.setChanged();
         }
         angular.element('#copy_Entry').trigger('click');
@@ -1075,6 +1076,7 @@ class CopyMultiNcFormController {
         angular.element('#projectQuery').modal('hide');
         if (this.newNc.ncProject != rows[0].project) {
             this.newNc.ncProject = rows[0].project;
+            this.newNc.ncContract = rows[0].contract;
             this.setChanged();
         }
         angular.element('#copy_Entry').trigger('click');
