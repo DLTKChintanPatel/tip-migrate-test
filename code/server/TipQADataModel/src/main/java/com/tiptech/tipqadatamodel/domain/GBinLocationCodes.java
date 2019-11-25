@@ -1,4 +1,4 @@
-// LINT_TAG 1BFA11582318686DBC7DDE138B628D1A1A947127E77395EE0C3B478F1CE5B3D4
+// LINT_TAG 64B125343ECBF7ADA02ADFC48A3FBB62F3A74BC43799478CCFF7CBF5D56DF5F2
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -17,6 +17,7 @@ public class GBinLocationCodes extends DomainBase {
     private String RStatus;
     private String businessUnit;
     private String fieldName;
+    
     // nondb has extension table
     private String revisedBy;
     @JsonSerialize(using= JsonDateSerializer.class)
