@@ -1,4 +1,4 @@
-// LINT_TAG 536178DD62B307D2ABAB78926C8965F975E0D6967C0AF597E64A8CAF0855C3C1
+// LINT_TAG 51CEB1CFEAE54A7F19E477E89C3FC8035582B0CECD5C29008D327802B879FA8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -515,7 +515,12 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     col.lookup = {
                         "dataSource":  defectCodes,
                         "valueExpr":   'defectCode',
-                        "displayExpr": 'defectCode'
+                        "displayExpr": (item) => {
+                            if (item) {
+                                let niraj = item.defectCode + (item.defLongDesc ? " - " + item.defLongDesc : "");
+                                return item.defectCode + (item.defLongDesc ? " - " + item.defLongDesc : "");
+                            }
+                        }
                     };
                 }
                 if (col.dataField === 'serialNum') {
@@ -617,6 +622,11 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                             }
                         }
                     };
+                    if (e.dataField == "defectCode") {
+                        e.editorOptions.onOpened = (f) => {
+                            f.component._popup.option('width', 250);
+                        };
+                    }
                 } else if (e.dataField == "measure") {
                     e.editorOptions.onKeyDown = (args) => {
                         if (args.event.keyCode == 38 || args.event.keyCode == 40 || args.event.keyCode == 13) {
@@ -624,7 +634,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                             self.dataModified();
                             self.calculatePassFailQty(e.row.data);
                             self.handleKeys(e, args);
-                                        }
+                        }
                     };
                 } else if (e.dataField == 'passQty' || e.dataField == 'failQty') {
                     e.editorOptions.onKeyDown = (args) => {
@@ -633,7 +643,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                             self.dataModified();
                             self.processRIResultFields(e.dataField, args.event.target.value, e);
                             self.handleKeys(e, args);
-                                        }
+                        }
                     };
                 }
                 e.editorOptions.onValueChanged = function (args) {
@@ -1801,7 +1811,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     }
 
     loadMemoTexts() {
-        if (!this.domain.currentSelectedRICriteria.isTextRevised) {
+        if (this.domain.currentSelectedRICriteria && !this.domain.currentSelectedRICriteria.isTextRevised) {
             this.getMemoText(this.domain.currentSelectedRICriteria.resultMtsn).then(data => {
                 this.timeout(() => {
                     this.domain.currentSelectedRICriteria.resultText = data;
@@ -1818,7 +1828,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             }).catch(err => {
                 this.messageDialogBoxService.show(err, this.enums.MESSAGE_DIALOG_BOX.OK);
             });
-        } else {
+        } else if (this.domain.currentSelectedRICriteria) {
             $('#resultRemarks').html(this.domain.currentSelectedRICriteria.resultText);
             $('#instructions').html(this.domain.currentSelectedRICriteria.instructionsText);
         }
