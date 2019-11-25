@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.GInspSkillClassExt" optimistic-lock="version" table="G_INSP_SKILL_CLASS_EXT">
+        <comment>This is a comment</comment>
+        <id name="GInspSkillClassPk" type="long">
+            <column name="G_INSP_SKILL_CLASS_PK" precision="10" scale="0"/>
+            <generator class="foreign">
+                <param name="property">gInspSkillClass</param>
+            </generator>
+        </id>
+        <one-to-one name="gInspSkillClass" class="com.tiptech.tipqadatamodel.domain.GInspSkillClass" constrained="true"/>
+        <property name="revisedBy" type="string">
+             <column length="8" name="REVISED_BY" not-null="true">
+                <comment>Revised By</comment>
+             </column>
+         </property>
+        <property name="dateRevised" type="timestamp">
+            <column length="7" name="DATE_REVISED" not-null="true">
+                <comment>Date Revised</comment>
+            </column>
+        </property>
+    </class>
+    
+    <database-object>
+        <create>
+          CREATE UNIQUE INDEX "G_INSP_SKILL_CLASS_EXT_PK" ON "G_INSP_SKILL_CLASS_EXT" ("G_INSP_SKILL_CLASS_PK") 
+        </create>
+        <drop></drop>
+    </database-object>
+    
+</hibernate-mapping>

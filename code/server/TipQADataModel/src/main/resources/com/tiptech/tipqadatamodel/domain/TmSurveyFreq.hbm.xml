@@ -6,9 +6,9 @@
     <comment>TM Survey Frequency Master Table.</comment>
     <id name="tmSurveyFreqPk" type="long">
       <column name="TM_SURVEY_FREQ_PK" precision="10" scale="0"/>
-		<generator class="native">
-			<param name="sequence">TM_SURVEY_FREQ_SEQ</param>
-		</generator>
+      <generator class="native">
+        <param name="sequence">TM_SURVEY_FREQ_SEQ</param>
+      </generator>
     </id>
     <property name="surveyFreq" type="string">
       <column length="30" name="SURVEY_FREQ" not-null="true">
@@ -29,34 +29,27 @@
     <property name="RStatus" type="string">
       <column length="1" name="R_STATUS" not-null="true"/>
     </property>
+    <one-to-one cascade="all" class="com.tiptech.tipqadatamodel.domain.TmSurveyFreqExt" name="tmSurveyFreqExt"/>
   </class>
-
   <database-object>
     <create>
       CREATE UNIQUE INDEX "TM_SURVEY_FREQ_PK" ON "TM_SURVEY_FREQ" ("TM_SURVEY_FREQ_PK") 
     </create>
-    <drop></drop>
+    <drop/>
   </database-object>
-
-
   <database-object>
     <create>
       CREATE UNIQUE INDEX "TM_SURVEY_FREQ001" ON "TM_SURVEY_FREQ" ("SURVEY_FREQ", "BUSINESS_UNIT") 
     </create>
-    <drop></drop>
+    <drop/>
   </database-object>
-
-
-
   <database-object>
     <create>
       CREATE SEQUENCE  "TM_SURVEY_FREQ_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
     </create>
-    <drop></drop>
-    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    <drop/>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"/>
   </database-object>
-
-
   <database-object>
     <create>
       
@@ -68,8 +61,7 @@
       END;
       ALTER TRIGGER "TM_SURVEY_FREQ_TRG" ENABLE
     </create>
-    <drop></drop>
-    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    <drop/>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"/>
   </database-object>
-
 </hibernate-mapping>
