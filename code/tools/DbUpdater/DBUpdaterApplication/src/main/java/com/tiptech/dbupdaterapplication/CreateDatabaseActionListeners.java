@@ -142,7 +142,7 @@ public class CreateDatabaseActionListeners implements ActionListener {
 
 
         Log.appendLog("\n");
-        Log.appendLog("Creating new Database "+ databaseName+"\n");
+        Log.appendLog("Creating new Database "+ databaseName+".\n");
 
         String userSql = null;
         if(isNewUser) {
@@ -185,20 +185,24 @@ public class CreateDatabaseActionListeners implements ActionListener {
                 connection = DatabaseConnection.makeConnection(connectionSettings);
             }
 
-            Log.appendLog("Database Created");
+            Log.appendLog("The database " + databaseName + " has been created successfully.\n");
 
             createDatabaseTablesFromHibernateFiles(connectionSettings);
 
             if("default".equalsIgnoreCase(schemaType)) {
+                Log.appendLog("Executing scripts from default schema type.\n");
                 DatabaseConnection.runSQLScripts(connectionSettings,databaseType,"Default");
             }
             else if("demo".equalsIgnoreCase(schemaType)) {
+                Log.appendLog("Executing scripts from default and demo schema type.\n");
                 DatabaseConnection.runSQLScripts(connectionSettings,databaseType,"Default");
                 DatabaseConnection.runSQLScripts(connectionSettings,databaseType,"Demo");
             } else {
                 showError("Schema Type "+ schemaType + " Not Implemented");
                 return;
             }
+
+            Log.appendLog("\n Script executing has been completed successfully.\n");
 
             getDatabaseCreateSummary(connectionSettings);
 
@@ -261,9 +265,10 @@ public class CreateDatabaseActionListeners implements ActionListener {
 
     private void createDatabaseTablesFromHibernateFiles(ConnectionSettings connectionSettings) {
         try {
+            Log.appendLog("Creating database tables from hibernate file...\n");
             SessionFactory sessionFactory = DatabaseConnection.getSessionFactoryForConfiguration(connectionSettings);
             sessionFactory.close();
-            Log.appendLog("Database tables created successfully");
+            Log.appendLog("The tables from hibernate files have been created successfully.\n");
         } catch (Exception e) {
             Log.appendLog("Error to creating database tables for hibernate file : "+ e.getMessage());
         }
@@ -271,18 +276,22 @@ public class CreateDatabaseActionListeners implements ActionListener {
 
     private void getDatabaseCreateSummary(ConnectionSettings connectionSettings){
         try {
-            Log.appendLog("\n\nGenerating table create summary from hibernet file... \n");
+            Log.appendLog("\n\n Generating table creation summary from hibernate file. It will take few minutes. \n");
+
+            Log.appendLog("Reading newly created table's name from the database "+connectionSettings.getDatabaseName()+".\n");
             List<String> databaseTableNameList = getDatabaseTableList(connectionSettings);
+
+            Log.appendLog("Reading table's name from hibernate files.\n");
             List<String> hibernetTableNameList = getDatabaseTablesFromHibernetFiles();
 
-            Log.appendLog("Table create summary from hibernet file: \n");
-            Log.appendLog("Total hibernet file to create database table: "+hibernetTableNameList.size()+" \n");
-            Log.appendLog("Total created table from hibernet file: "+databaseTableNameList.size()+" \n");
+            Log.appendLog("Table creation summary from hibernate file: \n");
+            Log.appendLog("Total hibernate file : "+hibernetTableNameList.size()+" \n");
+            Log.appendLog("Total successfully created table from hibernate file: "+databaseTableNameList.size()+" \n");
             Log.appendLog("----------------------------------------------------------------------------------------- \n");
-            Log.appendLog("The following tables are created successfully from hibernet files:");
+            Log.appendLog("The following tables are created successfully from hibernate files:");
             printList(databaseTableNameList);
 
-            Log.appendLog("\n\n\nThe following tables are failed to create from hibernet files:");
+            Log.appendLog("\n\n\nThe following tables are failed to create from hibernate files:");
             hibernetTableNameList.removeAll( databaseTableNameList );
             printList(hibernetTableNameList);
 
