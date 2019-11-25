@@ -42,7 +42,7 @@
         <property name="author" type="string">
             <column length="20" name="AUTHOR"/>
         </property>
-        <property name="authoredAt" type="date">
+        <property name="authoredAt" type="timestamp">
             <column name="AUTHORED_AT"/>
         </property>
         <property name="active" type="string">

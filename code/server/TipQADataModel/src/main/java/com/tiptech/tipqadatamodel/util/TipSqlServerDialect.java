@@ -44,7 +44,6 @@ public class TipSqlServerDialect extends SQLServer2012Dialect {
         registerColumnType(Types.VARCHAR, NVARCHAR_MAX_LENGTH, "nvarchar($l)");
         registerColumnType(Types.VARCHAR, 1, "nvarchar($l)");
         registerColumnType(Types.VARCHAR, 255, "nvarchar($l)");
-        registerColumnType(Types.DATE, "datetime");
         registerColumnType(Types.TIMESTAMP, "datetime");
         registerColumnType(Types.TIME, "datetime");
     }

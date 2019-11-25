@@ -155,12 +155,12 @@
                 <comment>A value of (T)rue indicates that the UID is stored in a scanned format in the database.</comment>
             </column>
         </property>
-        <property name="llQuantity" type="float">
+        <property name="llQuantity" type="big_decimal">
             <column name="LL_QUANTITY">
                 <comment>The quantity of Items for the specified BOM/Configuration row.</comment>
             </column>
         </property>
-        <property name="totalQuantity" type="float">
+        <property name="totalQuantity" type="big_decimal">
             <column name="TOTAL_QUANTITY">
                 <comment>The total quantity of Items for the specified BOM/Configuration row.</comment>
             </column>
