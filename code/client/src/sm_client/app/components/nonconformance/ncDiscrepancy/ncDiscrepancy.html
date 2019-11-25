@@ -87,7 +87,7 @@
                 <button class="btn" title="Cancel" ng-disabled="vm.saveCancelQtyDisable" ng-click="vm.cancelQtyEditChanges()" ><i class="glyphicon glyphicon-remove noMargin"></i></button>    
                 <tipgrid gridcontainer="vm.serialAssignGridContainer" gridconfig="vm.serialAssignGridConfig" results="vm.serialAssignGridData"></tipgrid>
             </div>
-            <div ng-class="{'form-group  col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" ng-repeat="element in vm.standardView">
+            <div ng-class="{'form-group  col-xs-12 col-sm-6 col-md-6 col-lg-6': element.isVisible}" ng-repeat="element in vm.standardView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>
             <div style="clear: both;"></div>
