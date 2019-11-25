@@ -1,4 +1,4 @@
-// LINT_TAG 9D5A4ECBE8D64FB36B28FDD93A73FF261452F0CB4DDF5BDE4507722DBE906303
+// LINT_TAG 41D3DF61BB4AA7C8D51D142F64CA32550FA66453C6A7BE5EFC6D6E6F3FD906A0
 'use strict';
 import $log from 'hlog';
 import TmSkillClassificationController from '../tmSkillClassification.controller';
@@ -97,6 +97,16 @@ class TmSkillClassificationListController extends TmSkillClassificationControlle
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang.BUSINESS_UNIT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption":   lang.REVISED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateRevised',
+                "caption":   lang.DATE_REVISED
             }
         ];
         return columns;
