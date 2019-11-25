@@ -1,4 +1,4 @@
-// LINT_TAG 370B60EA2F6FA7413D07001CA693B9D9F1F2A07D7B218C465397B8641BCC9E2D
+// LINT_TAG B92F4F168B02F5FAC7523247556ED945EDCA46F3C4EE8301B7423322C602A176
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,12 +8,14 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.TmCodeMaintDAO;
 import com.tiptech.tipqadatamodel.domain.GInspSkillClass;
+import com.tiptech.tipqadatamodel.domain.GInspSkillClassExt;
 import com.tiptech.tipqadatamodel.domain.TmJobCode;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelClass;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelType;
 import com.tiptech.tipqadatamodel.domain.TmRoomSetup;
 import com.tiptech.tipqadatamodel.domain.TmSetup;
 import com.tiptech.tipqadatamodel.domain.TmSurveyFreq;
+import com.tiptech.tipqadatamodel.domain.TmSurveyFreqExt;
 import com.tiptech.tipqadatamodel.domain.TmTrainingMethod;
 import com.tiptech.tipqadatamodel.domain.TmTrainingType;
 import com.tiptech.tipqadatamodel.dto.JobTypeListRequestDTO;
@@ -170,10 +172,20 @@ public class TmCodeMaintService {
         if (skillClass != null && request.isIsNew()== true) {
             response.setMessage("DUPLICATE_SKILL_CLASSIFICATION");
         } else {
-            if(request.isIsNew()== true){
-                request.getSkillClassificationRecord().setRStatus("A");
+            GInspSkillClass requestSkillClass = request.getSkillClassificationRecord();
+            requestSkillClass.setDateRevised(dateUtils.getCurrentDBDate());
+            requestSkillClass.setRevisedBy(userInfo.getLoginId());
+            if (request.isIsNew() == true) {
+                requestSkillClass.setRStatus("A");
             }
-            tmCodeMaintDAO.saveOrUpdate(request.getSkillClassificationRecord());
+            GInspSkillClassExt ext = new GInspSkillClassExt();
+            PropertyHelper.copyProperties(requestSkillClass, ext);
+            ext.setgInspSkillClass(requestSkillClass);
+            requestSkillClass.setgInspSkillClassExt(ext);
+            if (skillClass != null && skillClass.getgInspSkillClassExt() == null) {
+                requestSkillClass.getgInspSkillClassExt().setGInspSkillClassPk(0);
+            }
+            tmCodeMaintDAO.saveOrUpdate(requestSkillClass);
             response.setSkillClassificationRecord(tmCodeMaintDAO.getSkillClassification(request.getSkillClassificationRecord().getSkillClass(), businessUnits));
         }
 
@@ -194,10 +206,20 @@ public class TmCodeMaintService {
         if (surveyFollowUp != null && request.isIsNew()== true) {
             response.setMessage("DUPLICATE_FOLLOW_UP_FREQUENCY");
         } else {
-            if(request.isIsNew()== true){
-                request.getSurveyFollowUpRecord().setRStatus("A");
+            TmSurveyFreq requestSurveyFollowUp = request.getSurveyFollowUpRecord();
+            requestSurveyFollowUp.setDateRevised(dateUtils.getCurrentDBDate());
+            requestSurveyFollowUp.setRevisedBy(userInfo.getLoginId());
+            if (request.isIsNew() == true) {
+                requestSurveyFollowUp.setRStatus("A");
             }
-            tmCodeMaintDAO.saveOrUpdate(request.getSurveyFollowUpRecord());
+            TmSurveyFreqExt ext = new TmSurveyFreqExt();
+            PropertyHelper.copyProperties(requestSurveyFollowUp, ext);
+            requestSurveyFollowUp.setTmSurveyFreqExt(ext);
+            ext.setTmSurveyFreq(requestSurveyFollowUp);
+            if (surveyFollowUp != null && surveyFollowUp.getTmSurveyFreqExt() == null) {
+                requestSurveyFollowUp.getTmSurveyFreqExt().setTmSurveyFreqPk(0);
+            }
+            tmCodeMaintDAO.saveOrUpdate(requestSurveyFollowUp);
             response.setSurveyFollowUpRecord(tmCodeMaintDAO.getSurveyFollowUp(request.getSurveyFollowUpRecord().getSurveyFreq(), businessUnits));
         }
 
