@@ -517,7 +517,6 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                         "valueExpr":   'defectCode',
                         "displayExpr": (item) => {
                             if (item) {
-                                let niraj = item.defectCode + (item.defLongDesc ? " - " + item.defLongDesc : "");
                                 return item.defectCode + (item.defLongDesc ? " - " + item.defLongDesc : "");
                             }
                         }
