@@ -234,4 +234,46 @@
       <column length="8" name="CURRENT_LEVEL"/>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE INDEX "RI_SRC_RESULT001" ON "RI_SRC_RESULT" ("SRCSN", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "RI_SRC_RESULT_PK" ON "RI_SRC_RESULT" ("RI_SRC_RESULT_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "RI_SRC_RESULT_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "RI_SRC_RESULT_TRG" 
+      BEFORE INSERT ON RI_SRC_RESULT
+      FOR EACH ROW 
+       WHEN ((NEW.RI_SRC_RESULT_PK IS NULL) OR (NEW.RI_SRC_RESULT_PK &lt; 1)) BEGIN
+        :NEW.RI_SRC_RESULT_PK := RI_SRC_RESULT_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "RI_SRC_RESULT_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

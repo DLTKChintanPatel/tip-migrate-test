@@ -245,4 +245,41 @@
             <column name="PLANNING_APPROVAL_TYPE" length="50"/>
         </property>
     </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_WORK_ORDERS_AUDIT_PK" ON "G_WORK_ORDERS_AUDIT" ("G_WORK_ORDERS_AUDIT_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_WORK_ORDERS_AUDIT001" ON "G_WORK_ORDERS_AUDIT" ("WORK_ORDER", "BUSINESS_UNIT", "ROUTE_REV") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "G_WORK_ORDERS_AUDIT_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "G_WORK_ORDERS_AUDIT_TRG" BEFORE INSERT ON G_WORK_ORDERS_AUDIT FOR EACH ROW  WHEN ((NEW.G_WORK_ORDERS_AUDIT_PK IS NULL) OR (NEW.G_WORK_ORDERS_AUDIT_PK = 0)) BEGIN :NEW.G_WORK_ORDERS_AUDIT_PK := G_WORK_ORDERS_AUDIT_SEQ.NEXTVAL; END;
+      ALTER TRIGGER "G_WORK_ORDERS_AUDIT_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

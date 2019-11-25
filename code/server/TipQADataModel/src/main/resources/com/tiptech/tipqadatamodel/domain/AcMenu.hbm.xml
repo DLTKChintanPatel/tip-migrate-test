@@ -82,4 +82,54 @@
       </column>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "AC_MENU_PK" ON "AC_MENU" ("AC_MENU_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "AC_MENU001" ON "AC_MENU" ("MENU_ID") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "AC_MENU002" ON "AC_MENU" ("MODULE_TYPE", "MODULE_SEQ") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "AC_MENU_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "AC_MENU_TRG" 
+      BEFORE INSERT ON AC_MENU
+      FOR EACH ROW 
+       WHEN ((NEW.AC_MENU_PK IS NULL) OR (NEW.AC_MENU_PK &lt; 1)) BEGIN
+        :NEW.AC_MENU_PK := AC_MENU_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "AC_MENU_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

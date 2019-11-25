@@ -22,4 +22,46 @@
       <column length="3" name="BUSINESS_UNIT" not-null="true"/>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SFE_WORK_ORDER_PRIORITY_PK" ON "SFE_WORK_ORDER_PRIORITY" ("SFE_WORK_ORDER_PRIORITY_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SFE_WORK_ORDER_PRIORITY001" ON "SFE_WORK_ORDER_PRIORITY" ("PRIORITY", "PRIORITY_SEQUENCE", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "SFE_WORK_ORDER_PRIORITY_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "SFE_WORK_ORDER_PRIORITY_TRG" 
+      BEFORE INSERT ON SFE_WORK_ORDER_PRIORITY
+      FOR EACH ROW 
+       WHEN ((NEW.SFE_WORK_ORDER_PRIORITY_PK IS NULL) OR (NEW.SFE_WORK_ORDER_PRIORITY_PK &lt; 1)) BEGIN
+        :NEW.SFE_WORK_ORDER_PRIORITY_PK := SFE_WORK_ORDER_PRIORITY_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "SFE_WORK_ORDER_PRIORITY_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

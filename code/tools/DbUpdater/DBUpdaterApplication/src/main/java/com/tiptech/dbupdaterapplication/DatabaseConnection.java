@@ -174,7 +174,7 @@ public class DatabaseConnection {
                     }
 
                     while ((s = stdError.readLine()) != null) {
-                        if(s.contains("error")) {
+                        if(!s.isEmpty()) {
                             Log.appendLog(file.getName() + " : Error");
                             return;
                         }

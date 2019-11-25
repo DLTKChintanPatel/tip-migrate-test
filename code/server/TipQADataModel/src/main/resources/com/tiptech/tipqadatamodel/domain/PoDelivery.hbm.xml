@@ -56,4 +56,13 @@
       </column>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "PO_DELIVERY_PK" ON "PO_DELIVERY" ("BUSINESS_UNIT", "PO_NUMBER", "RELEASE_NUM", "PO_LINE", "SHIPMENT_NUM", "SITE_CODE") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
 </hibernate-mapping>

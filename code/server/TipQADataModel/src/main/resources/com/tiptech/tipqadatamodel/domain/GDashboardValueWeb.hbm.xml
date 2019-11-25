@@ -25,4 +25,31 @@
       <column name="FIELDNAME" length="64"/>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_DASHBOARD_VALUE_WEB_PK" ON "G_DASHBOARD_VALUE_WEB" ("G_DASHBOARD_VALUE_WEB_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "G_DASHBOARD_VALUE_WEB_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE OR REPLACE EDITIONABLE TRIGGER "G_DASHBOARD_VALUE_WEB_TRG" BEFORE INSERT ON G_DASHBOARD_VALUE_WEB FOR EACH ROW  WHEN ((NEW.G_DASHBOARD_VALUE_WEB_PK IS NULL) OR (NEW.G_DASHBOARD_VALUE_WEB_PK = 0)) BEGIN :NEW.G_DASHBOARD_VALUE_WEB_PK := G_DASHBOARD_VALUE_WEB_SEQ.NEXTVAL; END;
+      ALTER TRIGGER "G_DASHBOARD_VALUE_WEB_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

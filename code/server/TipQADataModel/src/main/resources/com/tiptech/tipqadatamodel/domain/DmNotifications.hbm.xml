@@ -56,4 +56,46 @@
             <column length="1" name="DOC_VIEWED" not-null="true"/>
         </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "DM_NOTIFICATIONS_PK" ON "DM_NOTIFICATIONS" ("DM_NOTIFICATIONS_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "DM_NOTIFICATIONS01" ON "DM_NOTIFICATIONS" ("DMSN", "APPROVAL_GROUP", "DOC_REV", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "DM_NOTIFICATIONS_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "DM_NOTIFICATIONS_TRG" 
+      BEFORE INSERT ON DM_NOTIFICATIONS
+      FOR EACH ROW 
+       WHEN ((NEW.DM_NOTIFICATIONS_PK IS NULL) OR (NEW.DM_NOTIFICATIONS_PK &lt; 1)) BEGIN
+        :NEW.DM_NOTIFICATIONS_PK := DM_NOTIFICATIONS_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "DM_NOTIFICATIONS_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

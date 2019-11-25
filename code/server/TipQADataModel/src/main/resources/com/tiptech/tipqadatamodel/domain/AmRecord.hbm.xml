@@ -250,4 +250,78 @@
       </column>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "AM_RECORD_PK" ON "AM_RECORD" ("AM_RECORD_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "AM_RECORD001" ON "AM_RECORD" ("AMSN", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "AM_RECORD002" ON "AM_RECORD" ("SCHEDULED_DATE") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "AM_RECORD003" ON "AM_RECORD" ("DATE_STARTED") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "AM_RECORD004" ON "AM_RECORD" ("DATE_COMPLETED") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "AM_RECORD005" ON "AM_RECORD" ("AUDIT_STATUS") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "AM_RECORD_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "AM_RECORD_TRG" 
+      BEFORE INSERT ON AM_RECORD
+      FOR EACH ROW 
+       WHEN ((NEW.AM_RECORD_PK IS NULL) OR (NEW.AM_RECORD_PK &lt; 1)) BEGIN
+        :NEW.AM_RECORD_PK := AM_RECORD_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "AM_RECORD_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

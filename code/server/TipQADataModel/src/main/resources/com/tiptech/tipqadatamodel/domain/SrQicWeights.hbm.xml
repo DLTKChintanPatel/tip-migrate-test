@@ -18,4 +18,13 @@
             <column name="QIC_WEIGHT" not-null="true" precision="10" scale="0"/>
         </property>
     </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SR_QIC_WEIGHTS_PK" ON "SR_QIC_WEIGHTS" ("BUSINESS_UNIT", "SR_CATEGORY", "QIC_CODE") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
 </hibernate-mapping>

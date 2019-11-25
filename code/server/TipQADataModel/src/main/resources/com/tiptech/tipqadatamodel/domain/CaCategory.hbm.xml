@@ -30,4 +30,46 @@
       </column>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "CA_CATEGORY_PK" ON "CA_CATEGORY" ("CA_CATEGORY_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "CA_CATEGORY01" ON "CA_CATEGORY" ("CA_CATEGORY", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "CA_CATEGORY_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "CA_CATEGORY_TRG" 
+      BEFORE INSERT ON CA_CATEGORY
+      FOR EACH ROW 
+       WHEN ((NEW.CA_CATEGORY_PK IS NULL) OR (NEW.CA_CATEGORY_PK &lt; 1)) BEGIN
+        :NEW.CA_CATEGORY_PK := CA_CATEGORY_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "CA_CATEGORY_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

@@ -35,4 +35,62 @@
       </column>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "AM_GRP_TO_ATTACH_PK" ON "AM_GRP_TO_ATTACH" ("AM_GRP_TO_ATTACH_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "AM_GRP_TO_ATTACH01" ON "AM_GRP_TO_ATTACH" ("AT_SN", "ATTACHMENT_GRP", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "AM_GRP_TO_ATTACH02" ON "AM_GRP_TO_ATTACH" ("AT_SN", "AT_REV", "ATTACHMENT_GRP") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "AM_GRP_TO_ATTACH03" ON "AM_GRP_TO_ATTACH" ("ATTACHMENT_GRP") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "AM_GRP_TO_ATTACH_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "AM_GRP_TO_ATTACH_TRG" 
+      BEFORE INSERT ON AM_GRP_TO_ATTACH
+      FOR EACH ROW 
+       WHEN ((NEW.AM_GRP_TO_ATTACH_PK IS NULL) OR (NEW.AM_GRP_TO_ATTACH_PK &lt; 1)) BEGIN
+        :NEW.AM_GRP_TO_ATTACH_PK := AM_GRP_TO_ATTACH_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "AM_GRP_TO_ATTACH_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

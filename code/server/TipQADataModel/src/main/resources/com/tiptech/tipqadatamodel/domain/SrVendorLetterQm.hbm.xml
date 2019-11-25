@@ -33,4 +33,20 @@
             <column name="SR_VENDOR_LETTER_PK" not-null="true" precision="10" scale="0"/>
         </property>
     </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SR_VENDOR_LETTER_QM_PK" ON "SR_VENDOR_LETTER_QM" ("CONFIG_NAME", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SRVENDORLETTERQM001" ON "SR_VENDOR_LETTER_QM" ("SR_VENDOR_LETTER_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
 </hibernate-mapping>

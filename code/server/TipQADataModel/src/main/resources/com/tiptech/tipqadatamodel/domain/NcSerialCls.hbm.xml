@@ -44,4 +44,46 @@
       </column>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "NCSERIALCLS001" ON "NC_SERIAL_CLS" ("NCSN", "NC_TRANSACT_SN", "NC_LETTER", "LINE_NUMBER", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "NC_SERIAL_CLS_PK" ON "NC_SERIAL_CLS" ("NC_SERIAL_CLS_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "NC_SERIAL_CLS_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "NC_SERIAL_CLS_TRG" 
+      BEFORE INSERT ON NC_SERIAL_CLS
+      FOR EACH ROW 
+       WHEN ((NEW.NC_SERIAL_CLS_PK IS NULL) OR (NEW.NC_SERIAL_CLS_PK &lt; 1)) BEGIN
+        :NEW.NC_SERIAL_CLS_PK := NC_SERIAL_CLS_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "NC_SERIAL_CLS_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

@@ -167,4 +167,62 @@
       </column>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "GT_TRANS_USE_PK" ON "GT_TRANS_USE" ("GT_TRANS_USE_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "GT_TRANS_USE001" ON "GT_TRANS_USE" ("TRANS_USE_SN", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "GT_TRANS_USE002" ON "GT_TRANS_USE" ("TOOL_NUM", "GTYPE", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "GT_TRANS_USE003" ON "GT_TRANS_USE" ("GTYPE", "OUT_STOCK_ROOM", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "GT_TRANS_USE_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "GT_TRANS_USE_TRG" 
+      BEFORE INSERT ON GT_TRANS_USE
+      FOR EACH ROW 
+       WHEN ((NEW.GT_TRANS_USE_PK IS NULL) OR (NEW.GT_TRANS_USE_PK &lt; 1)) BEGIN
+        :NEW.GT_TRANS_USE_PK := GT_TRANS_USE_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "GT_TRANS_USE_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

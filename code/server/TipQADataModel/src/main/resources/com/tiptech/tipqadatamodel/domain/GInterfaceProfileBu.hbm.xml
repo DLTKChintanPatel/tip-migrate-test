@@ -22,4 +22,13 @@
             </column>
         </property>
     </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_INTERFACE_PROFILE_BU_PK" ON "G_INTERFACE_PROFILE_BU" ("PROFILE_NAME", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
 </hibernate-mapping>

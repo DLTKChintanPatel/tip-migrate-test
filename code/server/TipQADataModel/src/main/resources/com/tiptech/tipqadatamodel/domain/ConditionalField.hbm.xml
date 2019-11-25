@@ -63,4 +63,13 @@ Contributor(s):
             <column name="OP_GROUP_NAME" length="20" not-null="true" />
         </property>
     </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "CONDITIONAL_FIELD_IDX" ON "CONDITIONAL_FIELD" ("ID", "MODULE_TYPE") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
 </hibernate-mapping>

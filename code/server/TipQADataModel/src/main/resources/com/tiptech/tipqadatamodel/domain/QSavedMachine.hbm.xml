@@ -72,4 +72,13 @@ Contributor(s):
             </column>
         </property>
     </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "Q_SAVED_MACHINE_PK" ON "Q_SAVED_MACHINE" ("OWNER_ID", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
 </hibernate-mapping>

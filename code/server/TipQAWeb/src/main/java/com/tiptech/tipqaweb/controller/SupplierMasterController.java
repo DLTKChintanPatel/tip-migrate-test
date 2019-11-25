@@ -1,4 +1,4 @@
-// LINT_TAG E0D0CB169EDC4E692497146544D215EAF566BFAB2FA798FD8663A3421C0200F3
+// LINT_TAG C721FD976AE262742FF069186D327F5069442E0BDA66C8ED790D9722D8F294E3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -264,7 +264,23 @@ public class SupplierMasterController {
         SmCreateOrUpdateResponseDTO response = null;
         try {
             if ( req != null && req.validate() ) {
-                response = supplierMasterService.reactivateSupplier( req );
+                response = supplierMasterService.toggleSupplier( req, "A" );
+            }
+        } catch ( Exception e ) {
+            response = new SmCreateOrUpdateResponseDTO();
+            logger.error( e.getMessage(), e );
+            response.setMessage( e.getMessage() );
+        }
+        return response;
+    }
+
+    @RequestMapping( value = "/sm/supplier/delete", method = RequestMethod.PUT )
+    public @ResponseBody
+    SmCreateOrUpdateResponseDTO deleteSupplier ( @RequestBody BaseSupplierRequestDTO req ) {
+        SmCreateOrUpdateResponseDTO response = null;
+        try {
+            if ( req != null && req.validate() ) {
+                response = supplierMasterService.toggleSupplier( req, "I" );
             }
         } catch ( Exception e ) {
             response = new SmCreateOrUpdateResponseDTO();

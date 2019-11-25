@@ -60,4 +60,12 @@
       </column>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SR_VENDOR_RATE_ACTIVITY001" ON "SR_VENDOR_RATE_ACTIVITY" ("RATING_TYPE", "V_NUMBER", "SITE_CODE", "PART_NUMBER", "COMM_REF", "R_YR", "R_MNT", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
 </hibernate-mapping>

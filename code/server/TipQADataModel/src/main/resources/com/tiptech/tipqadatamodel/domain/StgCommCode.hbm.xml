@@ -38,7 +38,7 @@
     <property name="hostLastModifiedDate" type="timestamp">
       <column length="7" name="HOST_LAST_MODIFIED_DATE"/>
     </property>
-    <property name="hostLastImportDate" type="timestamp">
+    <property name="hostLastImportDate" type="date">
       <column length="7" name="HOST_LAST_IMPORT_DATE" not-null="true"/>
     </property>
     <property name="hostMrpType" type="string">
@@ -54,4 +54,38 @@
       <column name="ERROR_MSG"/>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "STG_COMM_CODE_PK" ON "STG_COMM_CODE" ("COMM_CODE_ID") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "STG_COMM_CODE_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "STG_COMM_CODE_TRG" 
+      BEFORE INSERT ON STG_COMM_CODE
+      FOR EACH ROW 
+       WHEN ((NEW.COMM_CODE_ID IS NULL) OR (NEW.COMM_CODE_ID &lt; 1)) BEGIN
+       :NEW.COMM_CODE_ID := STG_COMM_CODE_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "STG_COMM_CODE_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

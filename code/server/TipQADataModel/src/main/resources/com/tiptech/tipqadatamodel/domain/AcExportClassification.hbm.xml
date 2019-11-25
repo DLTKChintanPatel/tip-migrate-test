@@ -23,4 +23,13 @@ and open the template in the editor.
       <column length="1" name="R_STATUS" not-null="true"/>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "AC_EXPORT_CLASSIFICATION_PK" ON "AC_EXPORT_CLASSIFICATION" ("EXPORT_CLASSIFICATION", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
 </hibernate-mapping>

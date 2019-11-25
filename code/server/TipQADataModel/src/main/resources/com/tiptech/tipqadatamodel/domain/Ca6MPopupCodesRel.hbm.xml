@@ -16,5 +16,30 @@ and open the template in the editor.
         </key-property>
     </composite-id>
   </class>
-</hibernate-mapping>
 
+  <database-object>
+    <create>
+      CREATE INDEX "CA_6M_POPUP_CODES_REL001" ON "CA_6M_POPUP_CODES_REL" ("CA_6M_POPUP_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "CA_6M_POPUP_CODES_REL002" ON "CA_6M_POPUP_CODES_REL" ("G_DLL_CODES_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "CA_6M_POPUP_CODES_REL_PK" ON "CA_6M_POPUP_CODES_REL" ("CA_6M_POPUP_PK", "G_DLL_CODES_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+</hibernate-mapping>

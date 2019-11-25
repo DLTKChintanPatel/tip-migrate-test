@@ -36,4 +36,13 @@
             <column name="QIC_RANK" not-null="true" precision="10" scale="0"/>
         </property>
     </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SR_VENDOR_RATE_QIC_PK" ON "SR_VENDOR_RATE_QIC" ("SUPPLIER_NUMBER", "SITE_CODE", "R_YR", "R_MNT", "BUSINESS_UNIT", "QIC_CODE") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
 </hibernate-mapping>

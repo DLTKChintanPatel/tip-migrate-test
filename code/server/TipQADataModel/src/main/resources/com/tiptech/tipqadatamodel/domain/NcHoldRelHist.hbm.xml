@@ -35,4 +35,13 @@
       </column>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "NC_HOLD_REL_HIST_PK" ON "NC_HOLD_REL_HIST" ("NCSN", "REVISION", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
 </hibernate-mapping>

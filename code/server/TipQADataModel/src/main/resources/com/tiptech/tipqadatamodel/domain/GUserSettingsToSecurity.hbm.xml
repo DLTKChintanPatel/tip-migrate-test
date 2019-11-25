@@ -12,5 +12,14 @@
             </key-many-to-one>
         </composite-id>
     </class>
-</hibernate-mapping>
 
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_USER_SETTINGS_TO_SECURITY001" ON "G_USER_SETTINGS_TO_SECURITY" ("G_USER_SETTINGS_PK", "AC_SECURITY_GROUP_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+</hibernate-mapping>

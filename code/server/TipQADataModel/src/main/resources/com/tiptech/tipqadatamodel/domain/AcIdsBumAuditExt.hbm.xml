@@ -37,4 +37,13 @@
       </column>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "AC_IDS_BUM_EXT_AUDIT_PK" ON "AC_IDS_BUM_AUDIT_EXT" ("LOGINID", "REVISION", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
 </hibernate-mapping>

@@ -100,5 +100,39 @@
             <column name="HOST_MRP_TYPE" length="24"/>
         </property>
     </class>
-</hibernate-mapping>
 
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "STG_SN_TRANSACTIONS_PK" ON "STG_SN_TRANSACTIONS" ("STG_SN_TRANSACTIONS_ID") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "STG_SN_TRANSACTIONS_SEQ"  MINVALUE 1 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "STG_SN_TRANSACTIONS_SEQ_TR" 
+      BEFORE INSERT ON STG_SN_TRANSACTIONS
+      FOR EACH ROW 
+       WHEN ((NEW.STG_SN_TRANSACTIONS_ID IS NULL) OR (NEW.STG_SN_TRANSACTIONS_ID &lt; 1)) BEGIN
+        :NEW.STG_SN_TRANSACTIONS_ID := STG_SN_TRANSACTIONS_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "STG_SN_TRANSACTIONS_SEQ_TR" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

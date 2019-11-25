@@ -32,4 +32,13 @@
       </column>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "AC_IDS_BUM_EXT_PK" ON "AC_IDS_BUM_EXT" ("LOGINID", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
 </hibernate-mapping>

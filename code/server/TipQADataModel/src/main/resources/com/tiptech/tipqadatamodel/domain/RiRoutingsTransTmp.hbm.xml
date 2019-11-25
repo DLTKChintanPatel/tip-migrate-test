@@ -71,4 +71,70 @@
       <column name="RELEASE_NUM" precision="10" scale="0"/>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "RI_ROUTINGS_TRANS_TMP_PK" ON "RI_ROUTINGS_TRANS_TMP" ("RI_ROUTINGS_TRANS_TMP_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "RI_ROUTINGS_TRANS_TMP004" ON "RI_ROUTINGS_TRANS_TMP" ("COMM_REF_NUM", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "RI_ROUTINGS_TRANS_TMP003" ON "RI_ROUTINGS_TRANS_TMP" ("TRANS_TYPE", "BUSINESS_UNIT", "R_STATUS", "PO_NUMBER", "PO_LINE") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "RI_ROUTINGS_TRANS_TMP002" ON "RI_ROUTINGS_TRANS_TMP" ("TRANS_TYPE", "BUSINESS_UNIT", "R_STATUS", "PART_NUMBER") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "RI_ROUTINGS_TRANS_TMP001" ON "RI_ROUTINGS_TRANS_TMP" ("TRANS_ID", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "RI_ROUTINGS_TRANS_TMP_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "RI_ROUTINGS_TRANS_TMP_TRG" 
+      BEFORE INSERT ON RI_ROUTINGS_TRANS_TMP
+      FOR EACH ROW 
+       WHEN ((NEW.RI_ROUTINGS_TRANS_TMP_PK IS NULL) OR (NEW.RI_ROUTINGS_TRANS_TMP_PK &lt; 1)) BEGIN
+        :NEW.RI_ROUTINGS_TRANS_TMP_PK := RI_ROUTINGS_TRANS_TMP_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "RI_ROUTINGS_TRANS_TMP_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

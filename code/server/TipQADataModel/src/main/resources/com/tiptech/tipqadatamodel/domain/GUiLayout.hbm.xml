@@ -21,4 +21,13 @@
       <column name="LAYOUT" not-null="true"/>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_UI_LAYOUT_PK" ON "G_UI_LAYOUT" ("SCREEN_NAME", "TYPE_CODE", "TYPE_REV", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
 </hibernate-mapping>

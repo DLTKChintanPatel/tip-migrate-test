@@ -4,13 +4,13 @@
     <class mutable="true" name="com.tiptech.tipqadatamodel.domain.GStandardDeviation" optimistic-lock="version" table="G_STANDARD_DEVIATION">
         <composite-id>
             <key-property name="sampleCode" type="string">
-                <column length="2" name="SAMPLE_CODE" />
+                <column length="1" name="SAMPLE_CODE" />
             </key-property>
             <key-property name="inspectionLevel" type="string">
-                <column length="40" name="INSPECTION_LEVEL" />
+                <column length="20" name="INSPECTION_LEVEL" />
             </key-property>
             <key-property name="businessUnit" type="string">
-                <column length="6" name="BUSINESS_UNIT" />
+                <column length="3" name="BUSINESS_UNIT" />
             </key-property>
         </composite-id>
         <property name="sampleSize" type="long">

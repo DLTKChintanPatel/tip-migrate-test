@@ -188,4 +188,46 @@
       <column length="1" name="WEB_ADMINISTRATOR" not-null="true"/>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "AC_IDS_BUM_AUDIT_PK" ON "AC_IDS_BUM_AUDIT" ("AC_IDS_BUM_AUDIT_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "AC_IDS_BUM_AUDIT001" ON "AC_IDS_BUM_AUDIT" ("LOGINID", "REVISION", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "AC_IDS_BUM_AUDIT_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "AC_IDS_BUM_AUDIT_TRG" 
+      BEFORE INSERT ON AC_IDS_BUM_AUDIT
+      FOR EACH ROW 
+       WHEN ((NEW.AC_IDS_BUM_AUDIT_PK IS NULL) OR (NEW.AC_IDS_BUM_AUDIT_PK &lt; 1)) BEGIN
+        :NEW.AC_IDS_BUM_AUDIT_PK := AC_IDS_BUM_AUDIT_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "AC_IDS_BUM_AUDIT_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

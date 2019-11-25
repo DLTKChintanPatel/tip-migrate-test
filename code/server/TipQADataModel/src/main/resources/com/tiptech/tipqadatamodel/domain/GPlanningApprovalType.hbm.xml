@@ -31,5 +31,41 @@
       <column name="DATE_MODIFIED" length="8"/>
     </property>
   </class>
-</hibernate-mapping>
 
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_PLANNING_APPROVAL_TYPE_PK" ON "G_PLANNING_APPROVAL_TYPE" ("G_PLANNING_APPROVAL_TYPE_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_PLANNING_APPROVAL_TYPE001" ON "G_PLANNING_APPROVAL_TYPE" ("PLANNING_APPROVAL_TYPE", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "G_PLANNING_APPROVAL_TYPE_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE OR REPLACE EDITIONABLE TRIGGER "G_PLANNING_APPROVAL_TYPE_TRG" BEFORE INSERT ON G_PLANNING_APPROVAL_TYPE FOR EACH ROW  WHEN ((NEW.G_PLANNING_APPROVAL_TYPE_PK IS NULL) OR (NEW.G_PLANNING_APPROVAL_TYPE_PK = 0)) BEGIN :NEW.G_PLANNING_APPROVAL_TYPE_PK := G_PLANNING_APPROVAL_TYPE_SEQ.NEXTVAL; END;
+      ALTER TRIGGER "G_PLANNING_APPROVAL_TYPE_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

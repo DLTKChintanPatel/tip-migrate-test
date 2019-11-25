@@ -67,4 +67,12 @@
           </column>
         </property>
     </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SFE_WITNESS_TRANS001" ON "SFE_WITNESS_TRANS" ("WORK_ORDER", "BUSINESS_UNIT", "OPERATION_CODE", "STEP_ORDER", "STEP_ORDER_SUB", "SERIALNUM", "WHO_WITNESSED", "DATE_WITNESSED") 
+    </create>
+    <drop></drop>
+  </database-object>
+
 </hibernate-mapping>

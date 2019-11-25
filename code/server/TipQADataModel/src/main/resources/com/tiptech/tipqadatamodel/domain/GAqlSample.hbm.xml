@@ -57,4 +57,62 @@
             <column length="1" name="SAMPLE_PLAN_TYPE" />
         </property>
     </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_AQL_SAMPLE_PK" ON "G_AQL_SAMPLE" ("G_AQL_SAMPLE_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "G_AQL_SAMPLE001" ON "G_AQL_SAMPLE" ("AQL") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "G_AQL_SAMPLE002" ON "G_AQL_SAMPLE" ("SAMPLE_CODE") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "G_AQL_SAMPLE003" ON "G_AQL_SAMPLE" ("AQL", "SAMPLE_CODE", "PLAN_CODE") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "G_AQL_SAMPLE_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "G_AQL_SAMPLE_TRG" 
+      BEFORE INSERT ON G_AQL_SAMPLE
+      FOR EACH ROW 
+       WHEN ((NEW.G_AQL_SAMPLE_PK IS NULL) OR (NEW.G_AQL_SAMPLE_PK &lt; 1)) BEGIN
+        :NEW.G_AQL_SAMPLE_PK := G_AQL_SAMPLE_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "G_AQL_SAMPLE_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

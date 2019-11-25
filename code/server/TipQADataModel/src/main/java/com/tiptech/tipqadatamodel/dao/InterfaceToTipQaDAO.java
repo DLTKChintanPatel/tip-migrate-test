@@ -1,4 +1,4 @@
-// LINT_TAG 3B5A2FE59F9390EC59624F45D6FEE808E805E8A072651722B55982579FCF75EF
+// LINT_TAG D4B48DDCBADF2C76B06663C8CEF7D8B2FD16F43F4D402145F9B8F521554AA5F6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1850,15 +1850,8 @@ public class InterfaceToTipQaDAO {
 
                         gWorkOrder.setRoutingFromHost("T");
                         gWorkOrder.setRouteReleased("T");
-                        //need not to populate this fields
-                        //gWorkOrder.setTemplateRouteCodeUsed(stgWorkOrderRouteHeader.getTemplateRouteCodeUsed());
-                        //gWorkOrder.setTemplateRoutingSeqIdUsed();
-                        //gWorkOrder.setTemplateRouteRevUsed(stgWorkOrderRouteHeader.getTemplateRouteRevUsed());
-                        //gWorkOrder.setTemplateRouteNumberUsed(stgWorkOrderRouteHeader.getTemplateRouteNumberUsed());
-                        //gWorkOrder.setMrpRouteRev(stgWorkOrderRouteHeader.getMrpRouteRev()); //todo need to populate this field
-                        //gWorkOrder.setWhoModifiedRouting(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-                        //gWorkOrder.setDateModifiedRouting(dateUtils.getCurrentDBDate());
-
+                        String mrpRouteRev = gRouteCodeDAO.getMaxMrpRouteRev(gWorkOrder.getWorkOrder(), gWorkOrder.getBusinessUnit());
+                        gWorkOrder.setMrpRouteRev(mrpRouteRev);
                         Long routeRev =  gWorkOrder.getRouteRev();
                         gWorkOrder.setRouteRev( routeRev == null ? 1L : routeRev +1L);
                         try {

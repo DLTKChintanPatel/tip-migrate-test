@@ -25,4 +25,12 @@
       </column>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SR_CONFIGURATION_PK" ON "SR_CONFIGURATION" ("BUSINESS_UNIT", "SR_CATEGORY", "SR_CATEGORY_REV") 
+    </create>
+    <drop></drop>
+  </database-object>
+
 </hibernate-mapping>

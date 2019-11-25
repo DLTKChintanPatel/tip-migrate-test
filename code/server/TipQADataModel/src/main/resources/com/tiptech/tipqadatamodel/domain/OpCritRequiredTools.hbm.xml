@@ -24,4 +24,31 @@
       <column length="1" name="ASSET_TYPE" not-null="true"/>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "OP_CRIT_REQ_TOOLS_PK" ON "OP_CRIT_REQ_TOOLS" ("OP_CRIT_REQ_TOOLS_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "OP_CRIT_REQ_TOOLS_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE OR REPLACE EDITIONABLE TRIGGER "OP_CRIT_REQ_TOOLS_TRG" BEFORE INSERT ON OP_CRIT_REQ_TOOLS FOR EACH ROW  WHEN ((NEW.OP_CRIT_REQ_TOOLS_PK IS NULL) OR (NEW.OP_CRIT_REQ_TOOLS_PK = 0)) BEGIN :NEW.OP_CRIT_REQ_TOOLS_PK := OP_CRIT_REQ_TOOLS_SEQ.NEXTVAL; END;
+      ALTER TRIGGER "OP_CRIT_REQ_TOOLS_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

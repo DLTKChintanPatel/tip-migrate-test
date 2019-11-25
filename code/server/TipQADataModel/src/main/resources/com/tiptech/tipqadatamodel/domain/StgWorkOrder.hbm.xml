@@ -121,22 +121,39 @@
         </property>
         
     </class>
-    <database-object>
-        <create>
-            CREATE SEQUENCE STG_WORK_ORDER_SEQ START WITH 1 INCREMENT BY 1 CACHE 20;
-        </create>
-        <drop></drop>
-        <dialect-scope name="org.hibernate.dialect.Oracle9Dialect"/>
-        <dialect-scope name="org.hibernate.dialect.OracleDialect"/>
-    </database-object>
 
-    <database-object>
-        <create>
-            CREATE OR REPLACE TRIGGER STG_WORK_ORDER_SEQ_TR BEFORE INSERT ON STG_WORK_ORDER FOR EACH ROW WHEN ((NEW.WORK_ORDER_ID IS NULL) OR (NEW.WORK_ORDER_ID = 0)) BEGIN :NEW.WORK_ORDER_ID := STG_WORK_ORDER_SEQ.NEXTVAL; END;
-        </create>
-        <drop></drop>
-        <dialect-scope name="org.hibernate.dialect.Oracle9Dialect"/>
-        <dialect-scope name="org.hibernate.dialect.OracleDialect"/>
-    </database-object>
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "STG_WORK_ORDER_PK" ON "STG_WORK_ORDER" ("WORK_ORDER_ID") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "STG_WORK_ORDER_SEQ"  MINVALUE 1 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "STG_WORK_ORDER_SEQ_TR" 
+      BEFORE INSERT ON STG_WORK_ORDER
+      FOR EACH ROW 
+       WHEN ((NEW.WORK_ORDER_ID IS NULL) OR (NEW.WORK_ORDER_ID &lt; 1)) BEGIN
+       :NEW.WORK_ORDER_ID := STG_WORK_ORDER_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "STG_WORK_ORDER_SEQ_TR" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>
-

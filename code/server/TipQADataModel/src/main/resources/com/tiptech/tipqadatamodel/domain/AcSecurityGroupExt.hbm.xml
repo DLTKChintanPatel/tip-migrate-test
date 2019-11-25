@@ -20,4 +20,13 @@
             </column>
         </property>
     </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "AC_SECURITY_GROUP_EXT_PK" ON "AC_SECURITY_GROUP_EXT" ("AC_SECURITY_GROUP_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
 </hibernate-mapping>

@@ -44,4 +44,46 @@
       </column>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "CA_SUBSCRIPTION_RELATION_PK" ON "CA_SUBSCRIPTION_RELATION" ("CA_SUBSCRIPTION_RELATION_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "CA_SUBSCRIPTION_RELATION001" ON "CA_SUBSCRIPTION_RELATION" ("CASN", "LOGINID", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "CA_SUBSCRIPTION_RELATION_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "CA_SUBSCRIPTION_RELATION_TRG" 
+      BEFORE INSERT ON CA_SUBSCRIPTION_RELATION
+      FOR EACH ROW 
+       WHEN ((NEW.CA_SUBSCRIPTION_RELATION_PK IS NULL) OR (NEW.CA_SUBSCRIPTION_RELATION_PK &lt; 1)) BEGIN
+        :NEW.CA_SUBSCRIPTION_RELATION_PK := CA_SUBSCRIPTION_RELATION_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "CA_SUBSCRIPTION_RELATION_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

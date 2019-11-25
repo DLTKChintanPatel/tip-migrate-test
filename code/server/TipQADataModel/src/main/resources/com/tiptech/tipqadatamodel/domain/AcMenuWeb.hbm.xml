@@ -40,5 +40,22 @@
       </column>
     </property>
   </class>
-</hibernate-mapping>
 
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "AC_MENU_WEB_PK" ON "AC_MENU_WEB" ("MENU_ID") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "AC_MENU_WEB001" ON "AC_MENU_WEB" ("MODULE_TYPE", "MODULE_SEQ") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+</hibernate-mapping>

@@ -1,4 +1,4 @@
-// LINT_TAG 96FA225FD7A9DE76350C7C590CD8A2B59CA654E4BCD4E80CBD37B5357A1B0B99
+// LINT_TAG 2EB268552A79ECDAF90C2F0007C7A98DB7E3004EA14CBFDD6A7FF49E1CB1FD73
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,7 +31,6 @@ public class TipSqlServerDialect extends SQLServer2012Dialect {
         registerColumnType(Types.BIGINT, "numeric($p,$s)");
         registerColumnType(Types.DECIMAL, "numeric($p,$s)");
         registerColumnType(Types.DOUBLE, "numeric($p,$s)");
-        registerColumnType(Types.FLOAT, "numeric($p,$s)");
         registerColumnType(Types.NUMERIC, "numeric($p,$s)");
         registerColumnType(Types.BOOLEAN, "numeric($p,$s)");
         registerColumnType(Types.REAL, "numeric($p,$s)");
@@ -45,7 +44,6 @@ public class TipSqlServerDialect extends SQLServer2012Dialect {
         registerColumnType(Types.VARCHAR, NVARCHAR_MAX_LENGTH, "nvarchar($l)");
         registerColumnType(Types.VARCHAR, 1, "nvarchar($l)");
         registerColumnType(Types.VARCHAR, 255, "nvarchar($l)");
-        registerColumnType(Types.DATE, "datetime");
         registerColumnType(Types.TIMESTAMP, "datetime");
         registerColumnType(Types.TIME, "datetime");
     }

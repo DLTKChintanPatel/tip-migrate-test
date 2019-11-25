@@ -69,4 +69,46 @@
       <column length="15" name="SITE_CODE"/>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "RI_FIRST_RCPT_HIST_PK" ON "RI_FIRST_RCPT_HIST" ("RI_FIRST_RCPT_HIST_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "RI_FIRST_RCPT_HST1" ON "RI_FIRST_RCPT_HIST" ("PART_NUMBER", "PART_REVISION", "SUPPLIER", "SITE_CODE", "MANUFACTURER", "BUSINESS_UNIT", "REVISION") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "RI_FIRST_RCPT_HIST_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "RI_FIRST_RCPT_HIST_TRG" 
+      BEFORE INSERT ON RI_FIRST_RCPT_HIST
+      FOR EACH ROW 
+       WHEN ((NEW.RI_FIRST_RCPT_HIST_PK IS NULL) OR (NEW.RI_FIRST_RCPT_HIST_PK &lt; 1)) BEGIN
+        :NEW.RI_FIRST_RCPT_HIST_PK := RI_FIRST_RCPT_HIST_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "RI_FIRST_RCPT_HIST_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

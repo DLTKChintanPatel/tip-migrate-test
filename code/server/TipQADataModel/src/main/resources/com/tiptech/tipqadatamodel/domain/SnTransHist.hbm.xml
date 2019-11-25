@@ -357,4 +357,86 @@
       <column name="COMMENTS_MTSN" precision="10" scale="0"/>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SN_TRANS_HIST_PK" ON "SN_TRANS_HIST" ("SN_TRANS_HIST_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "SNTRANSHIST001" ON "SN_TRANS_HIST" ("SERIALNUM", "PART_NUMBER", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "SNTRANSHIST002" ON "SN_TRANS_HIST" ("DEFECTNUM") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "SNTRANSHIST003" ON "SN_TRANS_HIST" ("OPDATETIME") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SNTRANSHIST004" ON "SN_TRANS_HIST" ("SNSN", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "SNTRANSHIST005" ON "SN_TRANS_HIST" ("ESS_SESSION_SN") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "SNTRANSHIST006" ON "SN_TRANS_HIST" ("WORK_ORDER", "STEP_ORDER", "STEP_ORDER_SUB", "OPERATION", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "SN_TRANS_HIST_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "SN_TRANS_HIST_TRG" 
+      BEFORE INSERT ON SN_TRANS_HIST
+      FOR EACH ROW 
+       WHEN ((NEW.SN_TRANS_HIST_PK IS NULL) OR (NEW.SN_TRANS_HIST_PK &lt; 1)) BEGIN
+        :NEW.SN_TRANS_HIST_PK := SN_TRANS_HIST_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "SN_TRANS_HIST_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

@@ -57,5 +57,55 @@
         </property>
 
     </class>
-</hibernate-mapping>
 
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_PROJECT_PK" ON "G_PROJECT" ("G_PROJECT_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_PROJECT001" ON "G_PROJECT" ("BUSINESS_UNIT", "PROJECT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "G_PROJECT002" ON "G_PROJECT" ("BUSINESS_UNIT", "CONTRACT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "G_PROJECT_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "G_PROJECT_TRG" 
+      BEFORE INSERT ON G_PROJECT
+      FOR EACH ROW 
+       WHEN ((NEW.G_PROJECT_PK IS NULL) OR (NEW.G_PROJECT_PK &lt; 1)) BEGIN
+       :NEW.G_PROJECT_PK := G_PROJECT_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "G_PROJECT_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

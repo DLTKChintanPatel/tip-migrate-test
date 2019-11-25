@@ -52,4 +52,46 @@
       </column>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_SAMPLE_PLANS_PK" ON "G_SAMPLE_PLANS" ("G_SAMPLE_PLANS_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_SAMPLE_PLANS001" ON "G_SAMPLE_PLANS" ("PLAN_CODE", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "G_SAMPLE_PLANS_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "G_SAMPLE_PLANS_TRG" 
+      BEFORE INSERT ON G_SAMPLE_PLANS
+      FOR EACH ROW 
+       WHEN ((NEW.G_SAMPLE_PLANS_PK IS NULL) OR (NEW.G_SAMPLE_PLANS_PK &lt; 1)) BEGIN
+        :NEW.G_SAMPLE_PLANS_PK := G_SAMPLE_PLANS_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "G_SAMPLE_PLANS_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

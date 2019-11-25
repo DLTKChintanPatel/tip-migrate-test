@@ -380,4 +380,102 @@
       <column length="40" name="MACHINE_DATA_DEVICE_ID"/>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "RI_CRITERIA_PK" ON "RI_CRITERIA" ("RI_CRITERIA_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "RI_CRITERIA001" ON "RI_CRITERIA" ("CRIT_SN", "CRIT_REV", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "RI_CRITERIA002" ON "RI_CRITERIA" ("MANUFACTURER") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "RI_CRITERIA003" ON "RI_CRITERIA" ("PART_NUMBER") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "RI_CRITERIA004" ON "RI_CRITERIA" ("PART_REVISION") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "RI_CRITERIA005" ON "RI_CRITERIA" ("PO_LINE") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "RI_CRITERIA006" ON "RI_CRITERIA" ("PO_NUMBER") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "RI_CRITERIA007" ON "RI_CRITERIA" ("SUPPLIER") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "RI_CRITERIA008" ON "RI_CRITERIA" ("PART_NUMBER", "PART_REVISION", "SUPPLIER", "MANUFACTURER", "PO_NUMBER", "PO_LINE") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "RI_CRITERIA_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "RI_CRITERIA_TRG" 
+      BEFORE INSERT ON RI_CRITERIA
+      FOR EACH ROW 
+       WHEN ((NEW.RI_CRITERIA_PK IS NULL) OR (NEW.RI_CRITERIA_PK &lt; 1)) BEGIN
+        :NEW.RI_CRITERIA_PK := RI_CRITERIA_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "RI_CRITERIA_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

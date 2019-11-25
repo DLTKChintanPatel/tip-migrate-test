@@ -176,4 +176,70 @@
       </column>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SPC_CRITERIA_PK" ON "SPC_CRITERIA" ("SPC_CRITERIA_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SPC_CRITERIA001" ON "SPC_CRITERIA" ("CRIT_SN", "CRIT_REV", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "SPC_CRITERIA002" ON "SPC_CRITERIA" ("OPERATION_CODE") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "SPC_CRITERIA003" ON "SPC_CRITERIA" ("PART_NUMBER") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "SPC_CRITERIA004" ON "SPC_CRITERIA" ("PART_REVISION") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "SPC_CRITERIA_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "SPC_CRITERIA_TRG" 
+      BEFORE INSERT ON SPC_CRITERIA
+      FOR EACH ROW 
+       WHEN ((NEW.SPC_CRITERIA_PK IS NULL) OR (NEW.SPC_CRITERIA_PK &lt; 1)) BEGIN
+        :NEW.SPC_CRITERIA_PK := SPC_CRITERIA_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "SPC_CRITERIA_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

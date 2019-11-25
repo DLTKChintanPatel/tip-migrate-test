@@ -34,5 +34,14 @@
         </property>
 
     </class>
-</hibernate-mapping>
 
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "CA_TYPE_EXT_PK" ON "CA_TYPE_EXT" ("CA_TYPE_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+</hibernate-mapping>

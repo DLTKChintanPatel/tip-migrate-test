@@ -107,5 +107,39 @@
             <column name="TRANSACTION_ID" precision="10" scale="0"/>
         </property>
     </class>
-</hibernate-mapping>
 
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "STG_WO_PICK_LIST_PK" ON "STG_WO_PICK_LIST" ("WO_PICK_LIST_ID") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "STG_WO_PICK_LIST_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "STG_WO_PICK_LIST_TRG" 
+      BEFORE INSERT ON STG_WO_PICK_LIST
+      FOR EACH ROW 
+       WHEN ((NEW.WO_PICK_LIST_ID IS NULL) OR (NEW.WO_PICK_LIST_ID &lt; 1)) BEGIN
+       :NEW.WO_PICK_LIST_ID := STG_WO_PICK_LIST_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "STG_WO_PICK_LIST_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

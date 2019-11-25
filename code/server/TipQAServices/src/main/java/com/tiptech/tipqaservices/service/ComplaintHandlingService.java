@@ -83,6 +83,7 @@ import com.tiptech.tipqadatamodel.dto.ChPersonListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChProcessReportFullDTO;
 import com.tiptech.tipqadatamodel.dto.ChPwadminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChSerialProductDTO;
+import com.tiptech.tipqadatamodel.dto.ChSerialProductListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ChTypeCaTypeDTO;
 import com.tiptech.tipqadatamodel.dto.ChTypeToApprovalGroupDTO;
 import com.tiptech.tipqadatamodel.dto.ChTypeToCauseDTO;
@@ -104,6 +105,8 @@ import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.booleanToSimpleString;
@@ -367,8 +370,9 @@ public class ComplaintHandlingService {
             String previousStatus ="";
             long chPkTemp = 0;
 //            BigDecimal previousChQtyCh = BigDecimal.ZERO;
-
-            if(req.isIsChUpdating()){
+            if(req.isIsChCreating()){
+                chRecord = new ChIdentification();
+            } else if (req.isIsChUpdating()){
                 chRecord = complaintHandlingDAO.getChRecord(req.getChsn(),req.getBusinessUnit());
                 if(chRecord == null){
                     req.setMessage("CH_RECORD_NOT_FOUND");
@@ -381,8 +385,6 @@ public class ComplaintHandlingService {
 //                    previousChQtyCh = chRecord.getChQtyCh();
                     request.setRevision(chRecord.getRevision()+1);
                 }
-            }else if(req.isIsChCreating()){
-                chRecord = new ChIdentification();
             }
             if(chRecord != null){
                 ChType chType;
@@ -408,7 +410,7 @@ public class ComplaintHandlingService {
                 if(req.isIsChCreating()){
                     chRecord.setChDateCreat(now);
                     complaintHandlingDAO.saveChRecord(chRecord);
-                    saveChSerialMaster(req.getSerialMaster(), chRecord.getChsn());
+                    saveChSerialMaster(req.getSerialMaster(), chRecord.getChsn(),req.getBusinessUnit());
                     agingService.saveAgingInfo("CH", chRecord.getChsn(), "-", chRecord.getChStatus(),
                             chRecord.getChWhoResp(), chRecord.getChDeptResp(), chRecord.getChRev(),
                             null, userInfo.getLoginId(), userInfo.getBusinessUnit());
@@ -416,6 +418,7 @@ public class ComplaintHandlingService {
                 }
                 else if(req.isIsChUpdating()) {
                     complaintHandlingDAO.updateChRecord(chRecord);
+                    saveChSerialMaster(req.getSerialMaster(), chRecord.getChsn(),req.getBusinessUnit());
                     if (!previousStatus.equals(chRecord.getChStatus()) || !previousResp.equals(chRecord.getChWhoResp())) {
                         agingService.saveAgingInfo("CH", chRecord.getChsn(), previousStatus, chRecord.getChStatus(),
                             chRecord.getChWhoResp(), chRecord.getChDeptResp(), chRecord.getChRev(),
@@ -482,12 +485,28 @@ public class ComplaintHandlingService {
         chRecord.setChDeptResp(userInfo.getDeptResp());
     }
     
-    private void saveChSerialMaster(List<ChSerialMaster> serials, long chsn) throws IllegalAccessException, InvocationTargetException{
+    private void saveChSerialMaster(List<ChSerialMaster> serials, long chsn, String businessUnit ) throws IllegalAccessException, InvocationTargetException{
+        if (serials != null && serials.size() > 0) {
+            List<ChSerialMaster> chSerialMasters = complaintHandlingDAO.getChSerialMaster(chsn, businessUnit);
+            for (ChSerialMaster serialMaster : chSerialMasters) {
+                boolean serialIsExits = false;
+                for (int i = 0; i < serials.size(); i++) {
+                    if (serialMaster.getSn().equals(serials.get(i).getSn())) {
+                        serialIsExits = true;
+                        break;
+                    }
+                }
+                //If serial is not exits then delete from Master table before Update
+                if (!serialIsExits) {
+                    complaintHandlingDAO.deleteObject(serialMaster);
+                }
+            }
+        }
         for (ChSerialMaster serialRecord: serials) {
             if(!isNull(serialRecord.getSn())){
                 boolean isNew = false;
                 ChSerialMaster chSerialMaster = complaintHandlingDAO.getChSerialMaster(chsn, serialRecord.getSn(), serialRecord.getBusinessUnit());
-
+        
                 if (isNull(chSerialMaster)) {
                     chSerialMaster = new ChSerialMaster();
                     isNew = true;
@@ -500,7 +519,7 @@ public class ComplaintHandlingService {
                 if (isNew) {
                     complaintHandlingDAO.saveChSerialMaster(chSerialMaster);
                 } else {
-                    complaintHandlingDAO.saveChSerialMaster(chSerialMaster);
+                    complaintHandlingDAO.updateChSerialMaster(chSerialMaster);
                 }
                 BeanUtils.copyProperties(chSerialMaster, serialRecord, PropertyHelper.getNullPropertyNames(serialRecord));
             }
@@ -2179,6 +2198,29 @@ public class ComplaintHandlingService {
         }
         response.setChSerialEvaluationList(chSerialEvaluationList);
         return response;
+    }
+    
+    public ChSerialProductListResponseDTO getChSerialProduct(ChSerialProductDTO req) {
+        ChSerialProductListResponseDTO chSerialProductListResponse = new ChSerialProductListResponseDTO();
+        List<ChSerialProductDTO> serialCreates = getChSerialProduct(req.getChsn(), req.getBusinessUnit());
+        List<ChSerialMaster> chSerialMasterList = complaintHandlingDAO.getChSerialMaster(req.getChsn(), req.getBusinessUnit());
+        
+        chSerialProductListResponse.setChSerialMasterList(chSerialMasterList);
+        chSerialProductListResponse.setChSerialProductList(serialCreates);
+        return chSerialProductListResponse;
+    }
+    
+    private List<ChSerialProductDTO> getChSerialProduct(long chsn, String businessUnit) {
+        List<ChSerialProduct> chSerialCreates = complaintHandlingDAO.getChSerialProduct(chsn, businessUnit);
+        List<ChSerialProductDTO> traceableElements = new ArrayList();
+        for (ChSerialProduct master : chSerialCreates) {
+            ChSerialProductDTO element = new ChSerialProductDTO();
+            copyProperties(master, element, getNullPropertyNames(master));
+
+            traceableElements.add(element);
+        }
+        
+        return traceableElements;
     }
     
     public BaseDTO deleteChSerialProductPerLetterPerTracebility(ChSerialProductListDTO req){

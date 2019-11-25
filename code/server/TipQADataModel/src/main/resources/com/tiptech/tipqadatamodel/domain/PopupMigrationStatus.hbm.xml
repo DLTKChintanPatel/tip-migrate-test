@@ -19,4 +19,12 @@
             <column name="DATE_COMPLETED" length="7"/>
         </property>
     </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "POPUP_MIGRATION_STATUS001" ON "POPUP_MIGRATION_STATUS" ("FORM_ID", "MODULE", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
 </hibernate-mapping>

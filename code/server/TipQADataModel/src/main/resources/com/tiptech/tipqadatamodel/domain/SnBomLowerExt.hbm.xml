@@ -14,4 +14,12 @@
             <column length="1" name="TRACE_BY_INVENTORY_ITEM_NUMBER" not-null="true" default="'F'"/>
         </property>
     </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SN_BOM_LOWER_EXT_PK" ON "SN_BOM_LOWER_EXT" ("SN_BOM_LOWER_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
 </hibernate-mapping>

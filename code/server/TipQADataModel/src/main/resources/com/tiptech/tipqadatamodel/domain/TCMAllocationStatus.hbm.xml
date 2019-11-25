@@ -24,7 +24,7 @@
         <property name="author" type="string">
             <column length="20" name="AUTHOR"/>
         </property>
-        <property name="authoredAt" type="date">
+        <property name="authoredAt" type="timestamp">
             <column name="AUTHORED_AT"/>
         </property>
         <property name="preventMaterialUsage" type="string">
@@ -43,4 +43,49 @@
             <column name="TRANSACTION_TYPE" length="1"/>
         </property>
     </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "TCM_ALLOC_STAT_PK" ON "TCM_ALLOC_STAT" ("TCM_ALLOC_STAT_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "TCM_ALLOC_STAT001" ON "TCM_ALLOC_STAT" ("BUSINESS_UNIT", "ALLOCATION_STATUS") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "TCM_ALLOC_STAT_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "TCM_INV_STAT_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE OR REPLACE EDITIONABLE TRIGGER "TCM_INV_STAT_TRG" BEFORE INSERT ON TCM_ALLOC_STAT FOR EACH ROW  WHEN ((NEW.TCM_ALLOC_STAT_PK IS NULL) OR (NEW.TCM_ALLOC_STAT_PK = 0)) BEGIN :NEW.TCM_ALLOC_STAT_PK := TCM_INV_STAT_SEQ.NEXTVAL; END;
+      ALTER TRIGGER "TCM_INV_STAT_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

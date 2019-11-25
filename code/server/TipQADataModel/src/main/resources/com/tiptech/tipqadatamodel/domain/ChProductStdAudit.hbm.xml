@@ -81,4 +81,46 @@
       <column name="CH_PRODUCT_STD_PK" precision="10" scale="0"/>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "CH_PRODUCT_STD_AUDIT_PK" ON "CH_PRODUCT_STD_AUDIT" ("CH_PRODUCT_STD_AUDIT_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "CH_PRODUCT_STD_AUDIT001" ON "CH_PRODUCT_STD_AUDIT" ("CHSN", "CH_LETTER", "BUSINESS_UNIT", "REVISION") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "CH_PRODUCT_STD_AUDIT_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "CH_PRODUCT_STD_AUDIT_TRG" 
+      BEFORE INSERT ON CH_PRODUCT_STD_AUDIT
+      FOR EACH ROW 
+       WHEN ((NEW.CH_PRODUCT_STD_AUDIT_PK IS NULL) OR (NEW.CH_PRODUCT_STD_AUDIT_PK &lt; 1)) BEGIN
+        :NEW.CH_PRODUCT_STD_AUDIT_PK := CH_PRODUCT_STD_AUDIT_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "CH_PRODUCT_STD_AUDIT_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

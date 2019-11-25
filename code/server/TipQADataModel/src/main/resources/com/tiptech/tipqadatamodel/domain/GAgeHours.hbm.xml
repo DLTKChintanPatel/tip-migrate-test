@@ -195,4 +195,46 @@
       </column>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_AGE_HOURS_PK" ON "G_AGE_HOURS" ("G_AGE_HOURS_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_AGE_HOURS001" ON "G_AGE_HOURS" ("DOW", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "G_AGE_HOURS_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "G_AGE_HOURS_TRG" 
+      BEFORE INSERT ON G_AGE_HOURS
+      FOR EACH ROW 
+       WHEN ((NEW.G_AGE_HOURS_PK IS NULL) OR (NEW.G_AGE_HOURS_PK &lt; 1)) BEGIN
+        :NEW.G_AGE_HOURS_PK := G_AGE_HOURS_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "G_AGE_HOURS_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

@@ -164,4 +164,94 @@
       <column name="INVENTORY_ITEM_NUMBER" length="60"/>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE INDEX "RI_TRANSACT001" ON "RI_TRANSACT" ("RECEIVER_NUM") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "RI_TRANSACT002" ON "RI_TRANSACT" ("PART_NUMBER") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "RI_TRANSACT_PK" ON "RI_TRANSACT" ("RI_TRANSACT_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "RI_TRANSACT003" ON "RI_TRANSACT" ("RI_TRANSACT_SN", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "RI_TRANSACT004" ON "RI_TRANSACT" ("LOT_CODE") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "RI_TRANSACT005" ON "RI_TRANSACT" ("DATE_CODE") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "RI_TRANSACT006" ON "RI_TRANSACT" ("HEAT_CODE") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "RI_TRANSACT007" ON "RI_TRANSACT" ("TRACE_CODE") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "RI_TRANSACT_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "RI_TRANSACT_TRG" 
+      BEFORE INSERT ON RI_TRANSACT
+      FOR EACH ROW 
+       WHEN ((NEW.RI_TRANSACT_PK IS NULL) OR (NEW.RI_TRANSACT_PK &lt; 1)) BEGIN
+        :NEW.RI_TRANSACT_PK := RI_TRANSACT_SEQ.NEXTVAL;  
+      END;
+      ALTER TRIGGER "RI_TRANSACT_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

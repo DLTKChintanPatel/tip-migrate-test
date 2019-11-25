@@ -44,4 +44,46 @@
             </column>
         </property>
     </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_SAMPLE_LETTERS_PK" ON "G_SAMPLE_LETTERS" ("G_SAMPLE_LETTERS_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "G_SAMPLELETTERS001" ON "G_SAMPLE_LETTERS" ("INSPECTION_LEVEL", "CODE_LETTER", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "G_SAMPLE_LETTERS_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "G_SAMPLE_LETTERS_TRG" 
+      BEFORE INSERT ON G_SAMPLE_LETTERS
+      FOR EACH ROW 
+       WHEN ((NEW.G_SAMPLE_LETTERS_PK IS NULL) OR (NEW.G_SAMPLE_LETTERS_PK &lt; 1)) BEGIN
+        :NEW.G_SAMPLE_LETTERS_PK := G_SAMPLE_LETTERS_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "G_SAMPLE_LETTERS_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

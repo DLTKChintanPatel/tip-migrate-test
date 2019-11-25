@@ -1111,4 +1111,46 @@
       <column length="1" name="ENABLE_RI_CRITERIA_IMPORT"/>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "RI_SETUP_PK" ON "RI_SETUP" ("RI_SETUP_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "RI_SETUP001" ON "RI_SETUP" ("RISETUP_SN", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "RI_SETUP_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "RI_SETUP_TRG" 
+      BEFORE INSERT ON RI_SETUP
+      FOR EACH ROW 
+       WHEN ((NEW.RI_SETUP_PK IS NULL) OR (NEW.RI_SETUP_PK &lt; 1)) BEGIN
+        :NEW.RI_SETUP_PK := RI_SETUP_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "RI_SETUP_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

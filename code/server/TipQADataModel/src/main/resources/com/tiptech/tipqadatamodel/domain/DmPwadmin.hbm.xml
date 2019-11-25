@@ -111,4 +111,46 @@
       <column length="1" name="ALW_SUPERSEDED_DOC_PRINT" not-null="true"/>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "DM_PWADMIN_01" ON "DM_PWADMIN" ("SECURITY_GROUP", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "DM_PWADMIN_PK" ON "DM_PWADMIN" ("DM_PWADMIN_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "DM_PWADMIN_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "DM_PWADMIN_TRG" 
+      BEFORE INSERT ON DM_PWADMIN
+      FOR EACH ROW 
+       WHEN ((NEW.DM_PWADMIN_PK IS NULL) OR (NEW.DM_PWADMIN_PK &lt; 1)) BEGIN
+        :NEW.DM_PWADMIN_PK := DM_PWADMIN_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "DM_PWADMIN_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

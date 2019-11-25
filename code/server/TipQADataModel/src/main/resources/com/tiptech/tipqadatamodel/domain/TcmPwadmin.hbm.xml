@@ -43,5 +43,41 @@
             <column name="ALLOW_ENTRY_REM_ROOM_MINS" length="1" not-null="true" default="'F'"/>
         </property>
     </class>
-</hibernate-mapping>
 
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "TCM_PWADMIN_PK" ON "TCM_PWADMIN" ("TCM_PWADMIN_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "TCM_PWADMIN0001" ON "TCM_PWADMIN" ("SECURITY_GROUP", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "TCM_PWADMIN_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE OR REPLACE EDITIONABLE TRIGGER "TCM_PWADMIN_TRG" BEFORE INSERT ON TCM_PWADMIN FOR EACH ROW  WHEN ((NEW.TCM_PWADMIN_PK IS NULL) OR (NEW.TCM_PWADMIN_PK = 0)) BEGIN :NEW.TCM_PWADMIN_PK := TCM_PWADMIN_SEQ.NEXTVAL; END;
+      ALTER TRIGGER "TCM_PWADMIN_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

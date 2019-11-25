@@ -592,4 +592,78 @@
       <column length="10" name="SALES_ORDER_LINE_NUMBER"/>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "CORRECT_PK" ON "CORRECT" ("CORRECT_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "CORRECT001" ON "CORRECT" ("CASN", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "CORRECT002" ON "CORRECT" ("CA_STATUS") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "CORRECT003" ON "CORRECT" ("CA_PN") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "CORRECT004" ON "CORRECT" ("CA_SUPPLIER") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "CORRECT005" ON "CORRECT" ("MOD_LINK_SN") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "CORRECT_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "CORRECT_TRG" 
+      BEFORE INSERT ON CORRECT
+      FOR EACH ROW 
+       WHEN ((NEW.CORRECT_PK IS NULL) OR (NEW.CORRECT_PK &lt; 1)) BEGIN
+        :NEW.CORRECT_PK := CORRECT_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "CORRECT_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

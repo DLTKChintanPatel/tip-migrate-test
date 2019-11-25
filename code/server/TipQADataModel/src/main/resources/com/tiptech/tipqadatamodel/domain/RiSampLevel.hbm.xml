@@ -96,4 +96,21 @@ Contributor(s):
             <column name="USE_AS_SAMP" not-null="true" length="1" />
         </property>
     </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "RI_SAMP_LEVEL001" ON "RI_SAMP_LEVEL" ("PLAN_CODE", "RI_MASTER_PK", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "RI_SAMP_LEVEL002" ON "RI_SAMP_LEVEL" ("RI_MASTER_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
 </hibernate-mapping>

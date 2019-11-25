@@ -63,5 +63,14 @@
             <column name="WARN_DAYS_PAST_MANUFACTURE" precision="10" scale="0"/>
         </property>
     </class>
-</hibernate-mapping>
 
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_ITEM_MASTER_EXT0001" ON "G_ITEM_MASTER_EXT" ("PART_NUMBER", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+</hibernate-mapping>

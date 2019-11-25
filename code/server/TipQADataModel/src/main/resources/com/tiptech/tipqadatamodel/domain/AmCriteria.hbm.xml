@@ -125,4 +125,86 @@
       <column length="15" name="SITE_CODE"/>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "AM_CRITERIA_PK" ON "AM_CRITERIA" ("AM_CRITERIA_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "AM_CRITERIA001" ON "AM_CRITERIA" ("CRIT_SN", "CRIT_REV", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "AM_CRITERIA002" ON "AM_CRITERIA" ("AUDIT_TYPE") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "AM_CRITERIA003" ON "AM_CRITERIA" ("SUPPLIER") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "AM_CRITERIA004" ON "AM_CRITERIA" ("PROCESS_CODE") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "AM_CRITERIA005" ON "AM_CRITERIA" ("LOCATION") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "AM_CRITERIA006" ON "AM_CRITERIA" ("PART_NUMBER") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "AM_CRITERIA_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "AM_CRITERIA_TRG" 
+      BEFORE INSERT ON AM_CRITERIA
+      FOR EACH ROW 
+       WHEN ((NEW.AM_CRITERIA_PK IS NULL) OR (NEW.AM_CRITERIA_PK &lt; 1)) BEGIN
+        :NEW.AM_CRITERIA_PK := AM_CRITERIA_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "AM_CRITERIA_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

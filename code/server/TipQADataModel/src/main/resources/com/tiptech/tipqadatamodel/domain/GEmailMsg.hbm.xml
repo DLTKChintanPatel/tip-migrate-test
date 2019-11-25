@@ -112,4 +112,54 @@
       <column length="15" name="SITE_CODE"/>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_EMAIL_MSG_PK" ON "G_EMAIL_MSG" ("G_EMAIL_MSG_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_EMAIL_MSG001" ON "G_EMAIL_MSG" ("MSG_ID", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "G_EMAIL_MSG002" ON "G_EMAIL_MSG" ("BUSINESS_UNIT", "R_STATUS", "COMMENTS") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "G_EMAIL_MSG_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "G_EMAIL_MSG_TRG" 
+      BEFORE INSERT ON G_EMAIL_MSG
+      FOR EACH ROW 
+       WHEN ((NEW.G_EMAIL_MSG_PK IS NULL) OR (NEW.G_EMAIL_MSG_PK &lt; 1)) BEGIN
+        :NEW.G_EMAIL_MSG_PK := G_EMAIL_MSG_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "G_EMAIL_MSG_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

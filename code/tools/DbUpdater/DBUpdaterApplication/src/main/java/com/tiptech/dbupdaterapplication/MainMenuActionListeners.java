@@ -85,7 +85,7 @@ public class MainMenuActionListeners implements ActionListener {
                 Connection connection = DatabaseConnection.makeConnection(connectionSettings);
                 DatabaseConnection.runSql(connection,content);
                 connection.close();
-                Log.appendLog("License Applied");
+                Log.appendLog("License  file " + fd.getFile() +  " applied sucessfully");
             } catch (IOException ex) {
                 ex.printStackTrace();
             } catch (SQLException ex) {
@@ -104,7 +104,7 @@ public class MainMenuActionListeners implements ActionListener {
 
     private void compareDatabase() throws Throwable {
         Log.appendLog("\n");
-        Log.appendLog("Reading Database Properties\n\n");
+        Log.appendLog("Reading database properties for comparing database and hibernate files...\n\n");
         List<File> list = new ArrayList<>();
 
         String folderPath =  Settings.directory+ "\\WEB-INF\\lib";
@@ -124,7 +124,9 @@ public class MainMenuActionListeners implements ActionListener {
 
         String xmlFolderPath = null;
         final String domainPath = "com/tiptech/tipqadatamodel/domain";
-        
+
+        Log.appendLog("Reading hibernate files. It will take few minutes.\n");
+
         for(File file : listOfFiles) {
             if(file.getName().toLowerCase().contains("tipqadatamodel")) {
                 xmlFolderPath = Settings.directory+ "\\WEB-INF\\domainXmlFiles";
@@ -188,12 +190,13 @@ public class MainMenuActionListeners implements ActionListener {
             }
         }
 
+        Log.appendLog("Reading database properties.\n");
         HashMap<String, HashMap<String, DatabaseColumnProperties> >  sourceDatabase =  getSourceDatabaseProperties ();
         List<String> tableMismatch = new ArrayList<>();
-        
+
         ConnectionSettings connectionSettings = DatabaseConnection.generateConnection();
         String databaseType = connectionSettings.getDatabaseType();
-        Log.appendLog("Comparing Database");
+        Log.appendLog("Comparing database properties for the database "+connectionSettings.getDatabaseName()+" and hibernates files.\n");
 
         list.forEach((file) -> {
             try {

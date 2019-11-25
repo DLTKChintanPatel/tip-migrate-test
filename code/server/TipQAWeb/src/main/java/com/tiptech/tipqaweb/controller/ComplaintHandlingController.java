@@ -107,6 +107,7 @@ import com.tiptech.tipqaservices.service.ComplaintHandlingService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
 import com.tiptech.tipqadatamodel.aspect.LoggableProcessScreen;
+import com.tiptech.tipqadatamodel.dto.ChSerialProductListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProductGroupListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProductSubgroupListRequestDTO;
 import com.tiptech.tipqaservices.dto.ComplaintCleanupRequestDTO;
@@ -389,6 +390,22 @@ public class ComplaintHandlingController {
             }
         } catch (Exception e) {
             response = new ChSerialEvaluationListResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+     @RequestMapping(value = "/ch/getSerialProduct", method = RequestMethod.PUT)
+    public @ResponseBody
+    ChSerialProductListResponseDTO getSerialProduct(@RequestBody ChSerialProductDTO req) {
+        ChSerialProductListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = complaintHandlingService.getChSerialProduct(req);
+            }
+        } catch (Exception e) {
+            response = new ChSerialProductListResponseDTO();
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }

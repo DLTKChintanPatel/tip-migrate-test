@@ -87,4 +87,62 @@
       </column>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_HOST_VENDOR_PROCESS_PK" ON "G_HOST_VENDOR_PROCESS" ("G_HOST_VENDOR_PROCESS_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "GHOSTVENDORPROCESS001" ON "G_HOST_VENDOR_PROCESS" ("TRANS_ID", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "GHOSTVENDORPROCESS002" ON "G_HOST_VENDOR_PROCESS" ("TRANSTAT", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "GHOSTVENDORPROCESS003" ON "G_HOST_VENDOR_PROCESS" ("V_NUMBER") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "G_HOST_VENDOR_PROCESS_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "G_HOST_VENDOR_PROCESS_TRG" 
+      BEFORE INSERT ON G_HOST_VENDOR_PROCESS
+      FOR EACH ROW 
+       WHEN ((NEW.G_HOST_VENDOR_PROCESS_PK IS NULL) OR (NEW.G_HOST_VENDOR_PROCESS_PK &lt; 1)) BEGIN
+        :NEW.G_HOST_VENDOR_PROCESS_PK := G_HOST_VENDOR_PROCESS_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "G_HOST_VENDOR_PROCESS_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

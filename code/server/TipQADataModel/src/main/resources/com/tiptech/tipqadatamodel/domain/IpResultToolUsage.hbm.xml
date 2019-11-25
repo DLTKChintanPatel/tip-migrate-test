@@ -63,4 +63,54 @@
       </column>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE INDEX "IP_RESULT_TOOL_USAGE002" ON "IP_RESULT_TOOL_USAGE" ("IPSN", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "IP_RESULT_TOOL_USAGE_PK" ON "IP_RESULT_TOOL_USAGE" ("IP_RESULT_TOOL_USAGE_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "IP_RESULT_TOOL_USAGE001" ON "IP_RESULT_TOOL_USAGE" ("USAGE_SN", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "IP_RESULT_TOOL_USAGE_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "IP_RESULT_TOOL_USAGE_TRG" 
+      BEFORE INSERT ON IP_RESULT_TOOL_USAGE
+      FOR EACH ROW 
+       WHEN ((NEW.IP_RESULT_TOOL_USAGE_PK IS NULL) OR (NEW.IP_RESULT_TOOL_USAGE_PK &lt; 1)) BEGIN
+        :NEW.IP_RESULT_TOOL_USAGE_PK := IP_RESULT_TOOL_USAGE_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "IP_RESULT_TOOL_USAGE_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

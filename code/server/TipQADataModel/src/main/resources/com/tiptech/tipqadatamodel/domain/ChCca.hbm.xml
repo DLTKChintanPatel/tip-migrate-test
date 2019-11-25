@@ -133,4 +133,46 @@
       </column>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "CH_CCA_PK" ON "CH_CCA" ("CH_CCA_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "CH_CCA001" ON "CH_CCA" ("CHSN", "CH_LETTER", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "CH_CCA_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "CH_CCA_TRG" 
+      BEFORE INSERT ON CH_CCA
+      FOR EACH ROW 
+       WHEN ((NEW.CH_CCA_PK IS NULL) OR (NEW.CH_CCA_PK &lt; 1)) BEGIN
+        :NEW.CH_CCA_PK := CH_CCA_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "CH_CCA_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

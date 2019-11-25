@@ -42,4 +42,46 @@
       </column>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SPC_RESULT_ID_PK" ON "SPC_RESULT_ID" ("SPC_RESULT_ID_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SPC_RESULT_ID001" ON "SPC_RESULT_ID" ("CRIT_SN", "OPERATION_CODE", "PART_NUMBER", "MACHINE", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "SPC_RESULT_ID_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "SPC_RESULT_ID_TRG" 
+      BEFORE INSERT ON SPC_RESULT_ID
+      FOR EACH ROW 
+       WHEN ((NEW.SPC_RESULT_ID_PK IS NULL) OR (NEW.SPC_RESULT_ID_PK &lt; 1)) BEGIN
+        :NEW.SPC_RESULT_ID_PK := SPC_RESULT_ID_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "SPC_RESULT_ID_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

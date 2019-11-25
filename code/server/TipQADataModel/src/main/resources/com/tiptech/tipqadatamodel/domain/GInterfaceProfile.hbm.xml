@@ -54,4 +54,13 @@
             </column>
         </property>
     </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_INTERFACE_PROFILE_PK" ON "G_INTERFACE_PROFILE" ("PROFILE_NAME") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
 </hibernate-mapping>

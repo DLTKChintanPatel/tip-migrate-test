@@ -40,4 +40,46 @@
       </column>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_SEC_TOAPPRGRP001" ON "G_SEC_TO_APPR_GRP" ("SECURITY_GROUP", "APPROVAL_GROUP", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_SEC_TO_APPR_GRP_PK" ON "G_SEC_TO_APPR_GRP" ("G_SEC_TO_APPR_GRP_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "G_SEC_TO_APPR_GRP_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "G_SEC_TO_APPR_GRP_TRG" 
+      BEFORE INSERT ON G_SEC_TO_APPR_GRP
+      FOR EACH ROW 
+       WHEN ((NEW.G_SEC_TO_APPR_GRP_PK IS NULL) OR (NEW.G_SEC_TO_APPR_GRP_PK &lt; 1)) BEGIN
+        :NEW.G_SEC_TO_APPR_GRP_PK := G_SEC_TO_APPR_GRP_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "G_SEC_TO_APPR_GRP_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

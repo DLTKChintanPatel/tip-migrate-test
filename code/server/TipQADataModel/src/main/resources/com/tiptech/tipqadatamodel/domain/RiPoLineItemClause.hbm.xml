@@ -46,4 +46,54 @@
       </column>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "RI_PO_LINE_ITEM_CLAUSE_PK" ON "RI_PO_LINE_ITEM_CLAUSE" ("RI_PO_LINE_ITEM_CLAUSE_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "RI_PO_LINE_ITEM_CLAUSE002" ON "RI_PO_LINE_ITEM_CLAUSE" ("BUSINESS_UNIT", "PO_NUMBER", "RELEASE_NUM", "PO_LINE", "SHIPMENT_NUM", "CLAUSE_CODE") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "RI_PO_LINE_ITEM_CLAUSE001" ON "RI_PO_LINE_ITEM_CLAUSE" ("BUSINESS_UNIT", "PO_NUMBER", "PO_LINE", "CLAUSE_CODE") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "RI_PO_LINE_ITEM_CLAUSE_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "RI_PO_LINE_ITEM_CLAUSE_TRG" 
+      BEFORE INSERT ON RI_PO_LINE_ITEM_CLAUSE
+      FOR EACH ROW 
+       WHEN ((NEW.RI_PO_LINE_ITEM_CLAUSE_PK IS NULL) OR (NEW.RI_PO_LINE_ITEM_CLAUSE_PK &lt; 1)) BEGIN
+        :NEW.RI_PO_LINE_ITEM_CLAUSE_PK := RI_PO_LINE_ITEM_CLAUSE_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "RI_PO_LINE_ITEM_CLAUSE_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

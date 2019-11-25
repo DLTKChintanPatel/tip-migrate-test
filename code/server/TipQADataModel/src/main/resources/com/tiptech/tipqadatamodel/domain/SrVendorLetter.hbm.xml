@@ -346,4 +346,46 @@
       <column length="1" name="USE_AS_PORTAL_DEFAULT" not-null="true"/>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SR_VENDOR_LETTER_PK" ON "SR_VENDOR_LETTER" ("SR_VENDOR_LETTER_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SRVENDORLETTER001" ON "SR_VENDOR_LETTER" ("CONFIG_NAME", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "SR_VENDOR_LETTER_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "SR_VENDOR_LETTER_TRG" 
+      BEFORE INSERT ON SR_VENDOR_LETTER
+      FOR EACH ROW 
+       WHEN ((NEW.SR_VENDOR_LETTER_PK IS NULL) OR (NEW.SR_VENDOR_LETTER_PK &lt; 1)) BEGIN
+        :NEW.SR_VENDOR_LETTER_PK := SR_VENDOR_LETTER_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "SR_VENDOR_LETTER_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

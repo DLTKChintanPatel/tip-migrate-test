@@ -191,4 +191,62 @@
       <column name="R_BAR" precision="13" scale="6"/>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SPC_RESULT_PK" ON "SPC_RESULT" ("SPC_RESULT_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SPC_RESULT001" ON "SPC_RESULT" ("SESSION_SN", "CRIT_SN", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "SPC_RESULT002" ON "SPC_RESULT" ("WORK_ORDER") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "SPC_RESULT003" ON "SPC_RESULT" ("PART_NUMBER") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "SPC_RESULT_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "SPC_RESULT_TRG" 
+      BEFORE INSERT ON SPC_RESULT
+      FOR EACH ROW 
+       WHEN ((NEW.SPC_RESULT_PK IS NULL) OR (NEW.SPC_RESULT_PK &lt; 1)) BEGIN
+        :NEW.SPC_RESULT_PK := SPC_RESULT_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "SPC_RESULT_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

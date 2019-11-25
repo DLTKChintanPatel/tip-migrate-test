@@ -32,4 +32,46 @@
       </column>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE INDEX "G_AGENT_LOG_DETAIL001" ON "G_AGENT_LOG_DETAIL" ("LOG_ID", "LOG_DATE") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_AGENT_LOG_DETAIL_PK" ON "G_AGENT_LOG_DETAIL" ("AGENT_LOG_DETAIL_ID") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "G_AGENT_LOG_DETAIL_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "G_AGENT_LOG_DETAIL_TRG" 
+      BEFORE INSERT ON G_AGENT_LOG_DETAIL
+      FOR EACH ROW 
+       WHEN ((NEW.AGENT_LOG_DETAIL_ID IS NULL) OR (NEW.AGENT_LOG_DETAIL_ID &lt; 1)) BEGIN
+       :NEW.AGENT_LOG_DETAIL_ID := G_AGENT_LOG_DETAIL_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "G_AGENT_LOG_DETAIL_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

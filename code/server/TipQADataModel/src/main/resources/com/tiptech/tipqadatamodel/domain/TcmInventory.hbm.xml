@@ -155,7 +155,7 @@ and open the template in the editor.
         <property name="priorityRating" type="string">
             <column length="30" name="PRIORITY_RATING"/>
         </property>
-        <property name="manufactureDate" type="timestamp">
+        <property name="manufactureDate" type="date">
             <column length="8" name="MANUFACTURE_DATE">
                 <comment>Date of Manufacture</comment>
             </column>
@@ -164,4 +164,40 @@ and open the template in the editor.
             <column length="30" name="SUPPLIER"/>
         </property>
     </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "TCM_INVENTORY_PK" ON "TCM_INVENTORY" ("TCM_INVENTORY_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "TCM_INVENTORY0001" ON "TCM_INVENTORY" ("INVENTORY_ITEM_NUMBER", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "TCM_INVENTORY_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE OR REPLACE EDITIONABLE TRIGGER "TCM_INVENTORY_TRG" BEFORE INSERT ON TCM_INVENTORY FOR EACH ROW  WHEN ((NEW.TCM_INVENTORY_PK IS NULL) OR (NEW.TCM_INVENTORY_PK = 0)) BEGIN :NEW.TCM_INVENTORY_PK := TCM_INVENTORY_SEQ.NEXTVAL; END;
+      ALTER TRIGGER "TCM_INVENTORY_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

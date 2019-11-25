@@ -79,4 +79,54 @@
       <column length="1" name="DOC_VIEWED" not-null="true"/>
     </property>
   </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "AM_ATTACH_HIST_PK" ON "AM_ATTACH_HIST" ("AM_ATTACH_HIST_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "AM_ATTACH_HIST002" ON "AM_ATTACH_HIST" ("AT_SN", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "AM_ATTACH_HIST001" ON "AM_ATTACH_HIST" ("ATTACHMENT_GRP") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "AM_ATTACH_HIST_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "AM_ATTACH_HIST_TRG" 
+      BEFORE INSERT ON AM_ATTACH_HIST
+      FOR EACH ROW 
+       WHEN ((NEW.AM_ATTACH_HIST_PK IS NULL) OR (NEW.AM_ATTACH_HIST_PK &lt; 1)) BEGIN
+        :NEW.AM_ATTACH_HIST_PK := AM_ATTACH_HIST_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "AM_ATTACH_HIST_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>

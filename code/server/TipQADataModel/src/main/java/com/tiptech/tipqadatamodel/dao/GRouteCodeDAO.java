@@ -1,4 +1,4 @@
-// LINT_TAG 29FD67C0C8B841CACEE28241A83E2E0F18663EF874C14787A8C70B7BAE448C91
+// LINT_TAG 79C195981CF4B03A1C0C13BD54B5DE92618443EE44FC0D6CDCC70F250C6E7DE2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1164,4 +1164,20 @@ public class GRouteCodeDAO extends BaseDAO{
 
         return response;
     }
+
+    public String getMaxMrpRouteRev(String workOrder, String businessUnit) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT MAX(MRP_ROUTE_REV) from G_ROUTE_CODE ");
+        sql.append(" WHERE WORK_ORDER = :workOrder ");
+        sql.append(" AND BUSINESS_UNIT = :businessUnit ");
+        sql.append(" AND R_STATUS = :rStatus ");
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("rStatus", "A");
+        String maxRouteRev = (String) query.uniqueResult();
+        return maxRouteRev;
+    }
+
 }

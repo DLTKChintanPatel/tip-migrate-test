@@ -26,4 +26,13 @@
             <column length="7" name="SHELF_LIFE_WIP_EXPIRATION" />
         </property>
     </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "SN_LOWER_LEVEL_EXT_PK" ON "SN_LOWER_LEVEL_EXT" ("SN_LOWER_LEVEL_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
 </hibernate-mapping>

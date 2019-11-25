@@ -37,4 +37,12 @@
           </key-property>
         </composite-id>
     </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "G_UI_ELEMENTS_REVISIONS001" ON "G_UI_ELEMENTS_REVISIONS" ("MODULE_NAME", "MODULE_SN", "ELEMENT_ID", "ELEMENT_PK", "ELEMENT_REVISION", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
 </hibernate-mapping>

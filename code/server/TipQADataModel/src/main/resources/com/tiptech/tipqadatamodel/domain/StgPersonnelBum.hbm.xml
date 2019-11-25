@@ -176,4 +176,33 @@
             <column length="1" name="SFE_TRACE" not-null="true"/>
         </property>
     </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "STG_PERSONNEL_BUM_PK" ON "STG_PERSONNEL_BUM" ("PERSONNEL_BUM_ID") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "STG_PERSONNEL_BUM_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "STG_PERSONNEL_BUM_SEQ_TR" BEFORE INSERT ON STG_PERSONNEL_BUM FOR EACH ROW  WHEN ((NEW.PERSONNEL_BUM_ID IS NULL) OR (NEW.PERSONNEL_BUM_ID = 0)) BEGIN :NEW.PERSONNEL_BUM_ID := STG_PERSONNEL_BUM_SEQ.NEXTVAL; END;
+      ALTER TRIGGER "STG_PERSONNEL_BUM_SEQ_TR" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
 </hibernate-mapping>
