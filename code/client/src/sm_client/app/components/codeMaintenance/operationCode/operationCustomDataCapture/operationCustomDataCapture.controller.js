@@ -1,4 +1,4 @@
-// LINT_TAG 453316A9C2F1508E9E7CD39DBB32D0A0E9C33D55AB17FB2CE84E0735F8EB0C45
+// LINT_TAG 24A8F698683A41B9AB5FB7B51C1AA6DA14A58CDF7C744F75DDC93BC565DDB024
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -262,7 +262,11 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         this.pieceLevelElementsGridData = [];
         this.pieceLevelElementsGridCanEdit = false;
         this.pieceLevelElementsConfigGenericName = 'pieceLevelDataCapture' + this.operationRecord.operationCode;
-        this.pieceLevelElementsGridConfig = this.getPieceLevelElementsGridConfig(this);
+        if (!this.pieceLevelElementsGridConfig) {
+            this.pieceLevelElementsGridConfig = this.getPieceLevelElementsGridConfig(this);
+        } else {
+            getGridInstance(this.pieceLevelDataCaptureGridContainer).option('columns', this.generateColumnsFromElements());
+        }
     }
 
     getPieceLevelElementsGridConfig(self) {
@@ -299,7 +303,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                         "alignment":          'center',
                         "dataField":          customDataCaptureView[i].elementId,
                         "caption":            customDataCaptureView[i].label,
-                        "dataType":           'boolean',
+                        "dataType":           this.getColumnDataTypeByElement(customDataCaptureView[i].elementType),
                         "headerCellTemplate": (columnHeader, headerInfo) => {
                             columnHeader.append(self.$compile(`<br/><a href="#" ng-click="vm.openModalForPieceLevelElements(${headerInfo.column.dataField})">${customDataCaptureView[i].label}</a> <i class="glyphicon glyphicon-remove show-pointer" ng-click="vm.deleteElementGridClick(${headerInfo.column.dataField})"></i>`)(self.scope));
                         }
@@ -1099,7 +1103,8 @@ class OperationCustomDataCaptureController extends OperationCodeController {
             {
                 "alignment": 'center',
                 "dataField": 'formula',
-                "caption":   lang.FORMULA
+                "caption":   lang.FORMULA,
+                "minWidth":  300
             }
         ];
         return columns;

@@ -1,4 +1,4 @@
-// LINT_TAG B12741F6B7FBCCDB63D0D375F8EFECF11BEE1AB14D97946907420B3313F2E8DC
+// LINT_TAG D88180C674C8B77E81A6B4DB5E0237D8867E1EE5807B11AA48C88BA0F8735B1E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -7503,7 +7503,8 @@ class ShopFloorExecutionController extends ComponentController {
                 "dataField":    'formula',
                 "cssClass":     'readonly',
                 "allowEditing": false,
-                "caption":      lang.FORMULA
+                "caption":      lang.FORMULA,
+                "minWidth":     300
             }
         ];
         return columns;
