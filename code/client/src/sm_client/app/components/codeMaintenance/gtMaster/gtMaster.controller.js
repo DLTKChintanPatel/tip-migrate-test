@@ -1,4 +1,4 @@
-// LINT_TAG 9792DEE19641D07BA03D0D02AE794ED4DDAA13EBE8463B6EAD5D5900AB02BB7F
+// LINT_TAG E12917415FB2B97060C25F00CD385FED2B1C07A119A4BE2C1C5C82A531D2EF11
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -489,6 +489,33 @@ class GTMasterController extends CodeMaintenanceController {
 
     gtStatusCodeUpdated() {
         this.domain.gtMaster.gtStatusCodeUpdated = true;
+        var result = this.domain.gtMaster.assetStatusList.filter(obj => {
+            return obj.gtStatusCode === this.domain.gtMaster.gtStatusCode;
+        });
+        let gtPwadmin = this.userData.gtData.gtPwadmin || {};
+        if (result.length > 0 && (result[0].recalcCalDueChkOutEmp === "T" || result[0].recalcCalDueChkOutSup === "T" || result[0].recalcCalDueTransOut === "T")) {
+            this.domain.gtMaster.recalcCalDue = "T";
+            if (gtPwadmin && gtPwadmin.allowEditRecalcDueDate == 'F') {
+                this.dataService.getCurrentDBTime()
+                    .then(data => {
+                        $log.info('Received: ', data);
+                        let message = data.data.message;
+                        if (message) {
+                            this.handleValidationErrors(message);
+                        } else {
+                            this.domain.gtMaster.recalcCalStatusDate = this.frmtDateToDate(data.data.currentDate);
+                        }
+                    });
+            } else {
+                this.domain.gtMaster.recalcCalStatusDate = null;
+            }
+        } else {
+            this.domain.gtMaster.recalcCalDue = "F";
+            this.domain.gtMaster.recalcCalStatusDate = null;
+        }
+        // this.domain.gtMaster.recalcCalStatusDate
+        //just default record to date no need to force user to put in date
+        //this.setElementState("recalcCalStatusDate", gtPwadmin.allowEditRecalcDueDate == 'T' ? 'F' : 'T', "O", this.domain.gtMaster.recalcCalDue);
         this.dataModified();
     }
 
