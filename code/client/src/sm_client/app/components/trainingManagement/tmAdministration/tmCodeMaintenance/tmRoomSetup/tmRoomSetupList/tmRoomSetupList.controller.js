@@ -1,4 +1,4 @@
-// LINT_TAG 88B3C61250698D7A8963730D365A1B2D410838462ED78AC335C5A08FCF7EAA1E
+// LINT_TAG 3CF243293DB89BC101958D0366AEFCA5D7FE5F4A01676A91881EF6A31A71D80A
 'use strict';
 import $log from 'hlog';
 import TmRoomSetupController from '../tmRoomSetup.controller';
@@ -97,6 +97,18 @@ class TmRoomSetupListController extends TmRoomSetupController {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang.BUSINESS_UNIT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption":   lang.REVISED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataType":  'date',
+                "dataField": 'dateRevised',
+                "format":    'MM/dd/yyyy HH:mm:ss',
+                "caption":   lang.DATE_REVISED
             }
         ];
         return columns;

@@ -1,4 +1,4 @@
-// LINT_TAG EB7F309DC7BC4309ED60E3A6EC0C5ACC45E96BD0DAC00082FE6623A48A08F413
+// LINT_TAG 3963BDEE4E2F87B6AD9E1BC75018C196A5391B9965A90311C00479331C62ABB1
 'use strict';
 import $log from 'hlog';
 import TmTrainingTypeController from '../tmTrainingType.controller';
@@ -23,6 +23,7 @@ class TmTrainingTypeFormViewController extends TmTrainingTypeController {
 
         if (this.domain.recordEdited) {
             this.record.businessUnit = this.userData.businessUnit;
+            this.record.revisedBy = this.userData.loginId;
         }
 
         let self = this;
@@ -45,6 +46,7 @@ class TmTrainingTypeFormViewController extends TmTrainingTypeController {
             self.record = [];
             self.record = {
                 "businessUnit": self.userData.businessUnit,
+                "revisedBy":    self.userData.loginId
             };
         } );
         $scope.$on( 'DELETE_DATA', function ( event, arg ) {

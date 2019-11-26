@@ -1,4 +1,4 @@
-// LINT_TAG A5A193F412605961559D9A7EAFD7CF3ECF7296AF0F06CF6155CE8B01BD125A02
+// LINT_TAG 6C4D5E9C6EA99A1E9DF8615E15E27EECF4E79A23830C32D3E035E7377A0661C4
 'use strict';
 import $log from 'hlog';
 import TmSkillClassificationController from '../tmSkillClassification.controller';
@@ -23,6 +23,7 @@ class TmSkillClassificationFormViewController extends TmSkillClassificationContr
 
         if (this.domain.recordEdited) {
             this.record.businessUnit = this.userData.businessUnit;
+            this.record.revisedBy = this.userData.loginId;
         }
 
         let self = this;

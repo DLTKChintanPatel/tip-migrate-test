@@ -1,4 +1,4 @@
-// LINT_TAG 8C063E05E34E40CFC470651EB0B63DC4801A8933384CB3DB879C9322BB4CEBB4
+// LINT_TAG 1613225F4BFF543E0E5DF0E548507F73640B11A47433B7E18AF9B57FB709F651
 'use strict';
 import $log from 'hlog';
 import TmTrainingMethodController from '../tmTrainingMethod.controller';
@@ -97,6 +97,18 @@ class TmTrainingMethodListController extends TmTrainingMethodController {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang.BUSINESS_UNIT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption":   lang.REVISED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataType":  'date',
+                "dataField": 'dateRevised',
+                "format":    'MM/dd/yyyy HH:mm:ss',
+                "caption":   lang.DATE_REVISED
             }
         ];
         return columns;

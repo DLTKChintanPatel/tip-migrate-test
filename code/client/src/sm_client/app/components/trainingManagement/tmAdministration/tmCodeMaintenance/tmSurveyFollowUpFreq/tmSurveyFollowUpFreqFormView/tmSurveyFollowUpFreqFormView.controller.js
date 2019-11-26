@@ -1,4 +1,4 @@
-// LINT_TAG EF6FD0F6591F3810C8F4A74846C5EE4B1C50FFFF9D965C0C24D43365F5E3E713
+// LINT_TAG 433849C1D688B64E74961551525EC208C5A9202DA7E97EA62791F020F3006257
 'use strict';
 import $log from 'hlog';
 import TmSurveyFollowUpFreqController from '../tmSurveyFollowUpFreq.controller';
@@ -23,6 +23,7 @@ class TmSurveyFollowUpFreqFormViewController extends TmSurveyFollowUpFreqControl
 
         if (this.domain.recordEdited) {
             this.record.businessUnit = this.userData.businessUnit;
+            this.record.revisedBy = this.userData.loginId;
         }
 
         let self = this;

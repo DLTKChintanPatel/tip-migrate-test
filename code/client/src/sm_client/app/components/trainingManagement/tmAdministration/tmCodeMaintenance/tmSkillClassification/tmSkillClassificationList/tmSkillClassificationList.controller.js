@@ -1,4 +1,4 @@
-// LINT_TAG 41D3DF61BB4AA7C8D51D142F64CA32550FA66453C6A7BE5EFC6D6E6F3FD906A0
+// LINT_TAG 39682EC85CF076BF55CA9250D582B3FDC08EDD17284F42FE9A0A2F83BFECF54
 'use strict';
 import $log from 'hlog';
 import TmSkillClassificationController from '../tmSkillClassification.controller';
@@ -105,7 +105,9 @@ class TmSkillClassificationListController extends TmSkillClassificationControlle
             },
             {
                 "alignment": 'center',
+                "dataType":  'date',
                 "dataField": 'dateRevised',
+                "format":    'MM/dd/yyyy HH:mm:ss',
                 "caption":   lang.DATE_REVISED
             }
         ];
