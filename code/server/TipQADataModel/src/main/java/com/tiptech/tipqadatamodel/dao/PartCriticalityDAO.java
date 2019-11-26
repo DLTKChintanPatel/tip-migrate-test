@@ -1,4 +1,4 @@
-// LINT_TAG EF54C0321F2F18E95A8A4E8C91F149AAAAAC69DF5BD9671DA456DC5560B6BE8C
+// LINT_TAG 6E4A7F7439B3EB26E542E9BCE0D6969BDDBD83E6749D921BE1395228D79B6325
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -170,6 +170,8 @@ public class PartCriticalityDAO extends BaseDAO {
             } else {
                 record.setRStatus("A");
             }
+            record.setRevisedBy(request.getLoginId());
+            record.setDateRevised(request.getCurrentDate());
             session.update(record);
         } else {
             response.setMessage("PART_CRITICALITY_CODE_NOT_FOUND");
