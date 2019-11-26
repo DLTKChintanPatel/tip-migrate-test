@@ -436,8 +436,8 @@ public class MainMenuActionListeners implements ActionListener {
             Connection connection = DatabaseConnection.makeConnection(connectionSettings);
             DatabaseMetaData metadata = connection.getMetaData();
             String[] types = {"TABLE"};
-            String schemaName = null;//connection.getSchema();
-            String catalogName = null;//connection.getCatalog();
+            String schemaName = connection.getSchema();
+            String catalogName = connection.getCatalog();
             ResultSet tableResults = metadata.getTables(catalogName, schemaName, null, types);
 
 
