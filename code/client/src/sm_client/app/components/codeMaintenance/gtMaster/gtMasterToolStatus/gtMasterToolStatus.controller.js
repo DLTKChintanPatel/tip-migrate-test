@@ -1,4 +1,4 @@
-// LINT_TAG 587653DAE4826ADD8F55F357CA45D1413AEB9F1709C4D54437BF0687F085D09F
+// LINT_TAG 90DD76FD4FC84AC255C85112C3495719B3F459890CFE31CE958B3FA3E53769E1
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -399,7 +399,7 @@ class GTMasterToolStatusController extends GTMasterController {
             }
             $('#toolLimitationComments').attr('contenteditable', !this.lookUpUIElementById["toolLimitationComments"].isReadOnly);
             $('#transOutDisplayMessage').attr('contenteditable', !this.lookUpUIElementById["transOutDisplayMessage"].isReadOnly);
-            
+
             if (this.isFromGtMasterUIConfig) {
                 this.uiConfigSetup(); //Only for GtType maintenance
             }
@@ -469,7 +469,8 @@ class GTMasterToolStatusController extends GTMasterController {
         let gtPwadmin = this.userData.gtData.gtPwadmin || {};
         this.setElementState("gtStatusCode", "F", this.gtType.statusValidate, "F");
         this.setElementState("dueDate", gtPwadmin.allowEditDueDate == 'T' ? 'F' : 'T', "O", "F");
-        this.setElementState("recalcCalDue", gtPwadmin.allowMaintainRecalcStatus == 'T' ? 'F' : 'T', "O", "F");
+        //according to Jim and req on issue 37808 recalcCaldue should always be read only
+        //this.setElementState("recalcCalDue", gtPwadmin.allowMaintainRecalcStatus == 'T' ? 'F' : 'T', "O", "F");
         this.setElementState("recalcCalStatusDate", gtPwadmin.allowEditRecalcDueDate == 'T' ? 'F' : 'T', "O", "F");
     }
 

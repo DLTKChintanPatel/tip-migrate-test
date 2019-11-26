@@ -1,4 +1,4 @@
-// LINT_TAG 3DE0497A1EABF2648C84D0A223C80E640BE1F94F4883E19223583A044C358B45
+// LINT_TAG 4FFD4D268E7C4B278566CABA28EF5AF735510ACB1D8979F229D0E2CABE2B64CD
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -1276,7 +1276,8 @@ class DataSegmentDetailController extends DataSegmentController {
             {
                 "alignment": 'center',
                 "dataField": 'formula',
-                "caption":   lang.FORMULA
+                "caption":   lang.FORMULA,
+                "minWidth":  300
             }
         ];
         return columns;

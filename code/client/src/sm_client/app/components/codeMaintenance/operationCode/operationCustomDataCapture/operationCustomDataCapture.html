@@ -195,7 +195,7 @@
 
         <label class="wrap-lablel" style="font-size: large;" ng-attr-title="{{vm.vari[0].PIECE_LEVEL_DATA}}">{{vm.vari[0].PIECE_LEVEL_DATA}}</label>
         <hr style="margin-top: 0px;"/>
-        <div ng-if="vm.viewPieceGrid">
+        <div ng-show="vm.viewPieceGrid">
             <tipgrid 
                 gridcontainer= "vm.pieceLevelDataCaptureGridContainer"
                 gridconfig= "vm.pieceLevelElementsGridConfig" 

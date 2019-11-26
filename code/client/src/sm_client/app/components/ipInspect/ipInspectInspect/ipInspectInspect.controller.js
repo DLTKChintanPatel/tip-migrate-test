@@ -1,4 +1,4 @@
-// LINT_TAG 95871735E7D935D5FB9F4163BCD9CC5E1E3C57989E4152ACB578B37187B76251
+// LINT_TAG 12111C0CB31D803BFEC92B6A00F2BA38B6D18F63883A200A8B10BEA3B2EEE65C
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -220,7 +220,7 @@ class IpInspectInspectController extends IpInspectController {
                 if (this.inspectionData && this.inspectionData.ipRec && this.inspectionData.ipRec.ipsn > 0) {
                     this.unlockIP();
                     this.domain.lockedByOther = false;
-                    this.notificationService.unsubscribe("IP" + this.inspectionData.ipRec.ipsn + this.userData.businessUnit, this);  
+                    this.notificationService.unsubscribe("IP" + this.inspectionData.ipRec.ipsn + this.userData.businessUnit, this);
                 }
                 doLogout = false;
                 break;
@@ -236,7 +236,7 @@ class IpInspectInspectController extends IpInspectController {
                 super.cleanup();
                 this.unlockIP( true );
                 if (this.inspectionData && this.inspectionData.ipRec && this.inspectionData.ipRec.ipsn > 0) {
-                    this.notificationService.unsubscribe("IP" + this.inspectionData.ipRec.ipsn + this.userData.businessUnit, this);  
+                    this.notificationService.unsubscribe("IP" + this.inspectionData.ipRec.ipsn + this.userData.businessUnit, this);
                 }
                 doLogout = false;
                 break;
@@ -2511,7 +2511,8 @@ class IpInspectInspectController extends IpInspectController {
                 "dataField":    'formula',
                 "caption":      lang.FORMULA,
                 "cssClass":     'readonly',
-                "allowEditing": false
+                "allowEditing": false,
+                "minWidth":     300
             }
         ];
         return columns;

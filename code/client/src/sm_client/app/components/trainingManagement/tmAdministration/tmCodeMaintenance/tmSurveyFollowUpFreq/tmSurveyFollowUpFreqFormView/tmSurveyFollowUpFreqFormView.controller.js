@@ -1,4 +1,4 @@
-// LINT_TAG EF6FD0F6591F3810C8F4A74846C5EE4B1C50FFFF9D965C0C24D43365F5E3E713
+// LINT_TAG 3F72BDAF45CAB85E02E5BD9E29A27429B1FEDB8697F3A0E94B98E3EC37C29F73
 'use strict';
 import $log from 'hlog';
 import TmSurveyFollowUpFreqController from '../tmSurveyFollowUpFreq.controller';
@@ -45,7 +45,6 @@ class TmSurveyFollowUpFreqFormViewController extends TmSurveyFollowUpFreqControl
             self.record = [];
             self.record = {
                 "businessUnit": self.userData.businessUnit,
-                "revisedBy":    self.userData.loginId
             };
         } );
         $scope.$on( 'DELETE_DATA', function ( event, arg ) {

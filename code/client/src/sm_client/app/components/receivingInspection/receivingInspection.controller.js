@@ -1,4 +1,4 @@
-// LINT_TAG 3855C1824163C79EBA09BDAE159696F48DC50512DDCE945EF716ED4A5466248F
+// LINT_TAG 3DDB38D7CFC94D4CC8FDF2367C8CC97D817D21272202681D12EE980DD5DC550E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -586,7 +586,9 @@ class ReceivingInspectionController extends ComponentController {
                     if (this.name != 'receivingInspection') {
                         this.unlockRecord(this.domain.currentSelectedRI.risn);
                         this.domain.lockedByOther = false;
-                        this.notificationService.unsubscribe("RI" + this.domain.currentSelectedRI.risn + this.userData.businessUnit, this);    
+                        if (this.notificationService) { //This is being called from RiInspectionModals so we need to skip the execution if it's not defined
+                            this.notificationService.unsubscribe("RI" + this.domain.currentSelectedRI.risn + this.userData.businessUnit, this);    
+                        }
                     }
                 }
                 doLogout = false;

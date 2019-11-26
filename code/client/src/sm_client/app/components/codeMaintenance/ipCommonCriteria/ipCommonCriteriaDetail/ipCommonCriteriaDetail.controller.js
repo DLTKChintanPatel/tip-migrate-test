@@ -1,4 +1,4 @@
-// LINT_TAG 5A27182C583D8CCF651ECA3C15830CC24D313F613624AF895B828B48D79FFB4C
+// LINT_TAG FEAD7835BCA045CD94CA835D51F0AA2B9E159D16F8CB8C08003F1EECB6F1069E
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -1380,7 +1380,8 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             {
                 "alignment": 'center',
                 "dataField": 'formula',
-                "caption":   lang.FORMULA
+                "caption":   lang.FORMULA,
+                "minWidth":  300
             }
         ];
         return columns;
