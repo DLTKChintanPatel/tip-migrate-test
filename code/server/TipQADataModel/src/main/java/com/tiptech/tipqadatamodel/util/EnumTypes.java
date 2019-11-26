@@ -1,7 +1,9 @@
 // LINT_TAG 12D473689C6ADCAB2695F9A5D296A416F99C657F2110C8C5F7A5941ED6C20F4F
 package com.tiptech.tipqadatamodel.util;
 
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -292,6 +294,24 @@ public final class EnumTypes {
         public static MRP_TYPE getType(String value) {
             return ENUM_MAP.get(value);
         }
+        
+        public static List<String> getNamedMRPTypes() {
+            List<String> namedMRPTypes = new ArrayList<String> ();
+            for(MRP_TYPE mrpType : MRP_TYPE.values()) {
+                if(!mrpType.equals(MRP_TYPE.TIPQA)) {
+                    namedMRPTypes.add(mrpType.getValue());
+                }
+            }
+            return namedMRPTypes;
+        }
+        
+        public static List<String> getAllMRPTypes() {
+            List<String> namedMRPTypes = new ArrayList<String>();
+            for (MRP_TYPE mrpType : MRP_TYPE.values()) {
+                namedMRPTypes.add(mrpType.getValue());
+            }
+            return namedMRPTypes;
+        }
     };
     
     public static enum INTERFACE_TYPE {
@@ -323,6 +343,47 @@ public final class EnumTypes {
         //    return this;
         //}
     };
+    
+    public static enum MRP_VERSION {
+        V70(MRP_TYPE.DELTEK, "V7.0"),
+        V71(MRP_TYPE.DELTEK, "V7.1"),
+        V71142(MRP_TYPE.DELTEK, "V7.1.1.42"),
+        BAAN22b(MRP_TYPE.INFOR, "BAAN 2.2b"),
+        BAAN71c(MRP_TYPE.INFOR, "BAAN 7.1c"),
+        ERPLNFP3(MRP_TYPE.INFOR, "ERP LN FP3"),
+        ERPLNFP5(MRP_TYPE.INFOR, "ERP LN FP5"),
+        ERPLN104(MRP_TYPE.INFOR, "ERPLN 10.4"),
+        ERPLN104DIR(MRP_TYPE.INFOR, "ERPLN 10.4 DIR"),
+        ECC50(MRP_TYPE.SAP, "ECC5.0"),
+        ECC60(MRP_TYPE.SAP, "ECC6.0"),
+        ECC60EHP6(MRP_TYPE.SAP, "ECC6.0-EhP6"),
+        ECC60EHP7(MRP_TYPE.SAP, "ECC6.0-EhP7"),
+        V11 (MRP_TYPE.ORACLE, "V11.5.10"),
+        R12 (MRP_TYPE.ORACLE, "R12"),
+        R1225 (MRP_TYPE.ORACLE, "R12.2.5"),
+        CCV22 (MRP_TYPE.MANUGISTICS, "CC V2.2"),
+        CCV5X (MRP_TYPE.MANUGISTICS, "CC V5.X"),
+        CCV6X (MRP_TYPE.MANUGISTICS, "CC V6.X"),
+        CCV7X (MRP_TYPE.MANUGISTICS, "CC V7.X"),
+        MTOV7X (MRP_TYPE.MANUGISTICS, "MTO V7.X"),
+        GENERIC(MRP_TYPE.TIPQA, "N/A");
+        
+        private final String versionText;
+        private final MRP_TYPE mrpType;
+        
+        private MRP_VERSION(MRP_TYPE mrpType, String versionText) {
+            this.mrpType = mrpType;
+            this.versionText = versionText;
+        }
+        
+        public String getValue() {
+            return this.versionText;
+        }
+        
+        public MRP_TYPE getType() {
+            return this.mrpType;
+        }
+    }
     
     public static enum MRP_ORACLE_VERSION {
         V11 ("V11.0"),

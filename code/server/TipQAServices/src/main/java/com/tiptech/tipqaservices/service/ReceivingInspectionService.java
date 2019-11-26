@@ -100,6 +100,7 @@ import com.tiptech.tipqadatamodel.dto.ExportItemDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormNCRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionPlanDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionPlanRequestDTO;
+import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.dto.ItemMasterDTO;
 import com.tiptech.tipqadatamodel.dto.LinkedNcDTO;
 import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationDTO;
@@ -216,6 +217,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import com.tiptech.tipqadatamodel.interfaces.MasterKeySelectIF;
+import com.tiptech.tipqadatamodel.util.EnumTypes.MRP_TYPE;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataRequestDTO;
@@ -412,6 +414,9 @@ public class ReceivingInspectionService {
     
     @Autowired
     private GVendorSubtiersDAO gVendorSubtiersDAO;
+    
+    @Autowired
+    private InterfaceDAO interfaceDAO;
     
     private void transactMinInfo(RiTransact rt, RiRecord riRecord) throws Exception {
         if(StringUtils.isEmpty(rt.getReceiverNum())) {
@@ -5393,7 +5398,10 @@ public class ReceivingInspectionService {
         List<String> buList = new ArrayList<String>();
         buList.add(riRecord.getBusinessUnit());
         long gHostTransPk = 0;
-        if(isNullorEmpty(bu.getInterfaceType()) || "F".equals(riRecord.getFromHost()) || !"T".equals(riRecord.getInspRequired()) ||
+        
+        List<InterfaceProfileToBuDTO> webInterfaceProfiles = interfaceDAO.getInterfaceProfilesForList(MRP_TYPE.getAllMRPTypes());
+        
+        if((webInterfaceProfiles.isEmpty() && isNullorEmpty(bu.getInterfaceType())) || "F".equals(riRecord.getFromHost()) || !"T".equals(riRecord.getInspRequired()) ||
                 "W".equals(riRecord.getInspStatus())) {
             return;
         }
@@ -5457,23 +5465,8 @@ public class ReceivingInspectionService {
         } else {
             gHostTrans.setDateCompleted( null );
         }
-//        gHostTrans.setInspBy( riRecord.getInspBy() );
-//        gHostTrans.setLocation( riRecord.getLocation());
-//        gHostTrans.setPartRevision( riRecord.getPartRevision() );
-//        gHostTrans.setHostOrganization( riRecord.getHostOrganization());
-//        gHostTrans.setHostPoKey( riRecord.getHostPoKey());
-//        gHostTrans.setLineNumber(riRecord.getLineNumber());
-//        gHostTrans.setUseInvtAbbrv(riRecord.getUseInvtAbbrv());
-//        gHostTrans.setWarehouse(riRecord.getWarehouse());
-//        gHostTrans.setArdNumber(riRecord.getArdNumber());
-//        gHostTrans.setHostInspId(riRecord.getHostInspId());
-//        gHostTrans.setOrigLotQty(riRecord.getOrigLotQty());
-//        gHostTrans.setStepOrder(riRecord.getStepOrder());
-//        gHostTrans.setPartNumber(riRecord.getPartNumber());
-//        gHostTrans.setDateModified(riRecord.getDateModified());
-//        gHostTrans.setInspOrigin(riRecord.getInspOrigin());
-//        gHostTrans.setMfgCageCode(riRecord.getMfgCageCode());
-        if ("DELTEK".equals(bu.getInterfaceType())) {
+
+        if (isInterfaceBeingUsed(MRP_TYPE.DELTEK, webInterfaceProfiles, bu)) {
             List<GWarehouse> warehouses = warehouseDAO.getWarehouseList(buList, riRecord.getWarehouse(), null, null, null, null);
             if (warehouses.size() == 1) {
                 GWarehouse warehouse = warehouses.get(0);
@@ -5525,7 +5518,7 @@ public class ReceivingInspectionService {
                 gHostTransactStatus.setBusinessUnit(gHostTrans.getBusinessUnit());
                 inspectionDAO.saveGHostTransactStatus(gHostTransactStatus);
             }
-        } else if ("ORACLE".equals(bu.getInterfaceType())) {
+        } else if (isInterfaceBeingUsed(MRP_TYPE.ORACLE, webInterfaceProfiles, bu)) {
             if(!"C".equals(riRecord.getInspStatus()) && "T".equals(bu.getSendOnlyCompletedReceiver())) {
                 return;
             }
@@ -5551,8 +5544,12 @@ public class ReceivingInspectionService {
         }
         
         GItemMaster gItemMaster = itemDAO.getItemMaster(riRecord.getPartNumber(), riRecord.getBusinessUnit());
-        
-        if(!isNullorEmpty(riRecord.getTraceFromHost()) && !("DELTEK".equals(bu.getInterfaceType()) && "Receipt".equals(bu.getSerialLotAssignmentAt()) && "F".equals(riRecord.getTraceFromHost()))) {
+        boolean isDeltekInterface = isInterfaceBeingUsed(MRP_TYPE.DELTEK, webInterfaceProfiles, bu);
+        if(!isNullorEmpty(riRecord.getTraceFromHost()) && 
+                !(isDeltekInterface && 
+                "Receipt".equals(bu.getSerialLotAssignmentAt()) &&
+                "F".equals(riRecord.getTraceFromHost()))) {
+            boolean isOracleInterface = isInterfaceBeingUsed(MRP_TYPE.ORACLE, webInterfaceProfiles, bu);
             for (RiTransact riTransact : transactList) {
                 GHostTransDisp gHostTransDisp = null;
                 //gHostTransDisp = inspectionDAO.getGHostTransDisp(gHostTrans.getBusinessUnit(), gHostTrans.getTransId(), serialDTO.getSerialNum());
@@ -5560,7 +5557,7 @@ public class ReceivingInspectionService {
                 gHostTransDisp = new GHostTransDisp();
                 //}
                 logger.log(Level.DEBUG, "set gHostTransDisp data");
-                if("ORACLE".equals(bu.getInterfaceType())) {
+                if(isOracleInterface) {
                     if("T".equals(bu.getOraMaterialLotTransaction())) {
                         if(!(!isNullorEmpty(riTransact.getLotCode()) && !isNull(gItemMaster) && "T".equals(gItemMaster.getTraceByLotCode())) &&
                                 !(!isNullorEmpty(riTransact.getBeginningSn()) && !isNull(gItemMaster) && "T".equals(gItemMaster.getTraceBySerialNumber()))) {
@@ -5570,7 +5567,7 @@ public class ReceivingInspectionService {
                         continue;
                     }
                 }
-                if(!"DELTEK".equals(bu.getInterfaceType()) || "Receipt".equals(bu.getSerialLotAssignmentAt()) || ("Accept".equals(bu.getSerialLotAssignmentAt()) && !"F".equals(riRecord.getTraceFromHost()))) {
+                if(!isDeltekInterface || "Receipt".equals(bu.getSerialLotAssignmentAt()) || ("Accept".equals(bu.getSerialLotAssignmentAt()) && !"F".equals(riRecord.getTraceFromHost()))) {
                     if(riRecord.getTraceFromHost().contains("SERIAL")) {
                         gHostTransDisp.setSerialNum(riTransact.getBeginningSn());
                     }
@@ -6130,6 +6127,21 @@ public class ReceivingInspectionService {
             }
         }
         return response;
+    }
+    
+    private boolean isInterfaceBeingUsed(MRP_TYPE mrpType, List<InterfaceProfileToBuDTO> webInterfaceProfiles, GBusinessUnit businessUnit) {
+        boolean result = false;
+        String mrpTypeValue = mrpType.getValue();
+        for(InterfaceProfileToBuDTO webInterfaceProfile : webInterfaceProfiles) {
+            if(mrpTypeValue.equals(webInterfaceProfile.getMrpType()) && businessUnit.getBusinessUnit().equals(webInterfaceProfile.getBusinessUnit())){
+                result = true;
+                break;
+            }
+        }
+        if(!result) {
+            result = (mrpTypeValue.equals(businessUnit.getInterfaceType()) || mrpTypeValue.equals(businessUnit.getSecInterfaceType()));
+        }
+        return result;
     }
         
 }
