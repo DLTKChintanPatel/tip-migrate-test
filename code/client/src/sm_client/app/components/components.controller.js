@@ -1060,8 +1060,10 @@ class ComponentController {
             let hours = pad.substring(0, pad.length - str.length) + str;
             str = "" + date.getMinutes();
             let minutes = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getSeconds();
+            let seconds = pad.substring(0, pad.length - str.length) + str;
 
-            let frmtDate = (month + '/' + day + '/' + year + " " + hours + ":" + minutes );
+            let frmtDate = (month + '/' + day + '/' + year + " " + hours + ":" + minutes + ":" + seconds );
             return frmtDate;
         } else {
             return null;
