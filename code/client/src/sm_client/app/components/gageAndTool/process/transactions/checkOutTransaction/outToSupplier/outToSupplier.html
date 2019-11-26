@@ -53,6 +53,7 @@
                     </div>
                     <div class="col-sm-8 has-feedback">
                         <input type="text" class="form-control" capitalize="true" ng-model="vm.domain.outToSupplierInfo.supplier" ng-blur="vm.updateSiteCode()">
+                        <span ng-click="vm.showInfoDrilldownFrom(vm.domain.outToSupplierInfo.supplier, vm.vari[0].SUPPLIER, vm.enums.INFO_DRILLDOWN_TYPE.SUPPLIER, vm.domain.outToSupplierInfo.siteCode)" ng-disabled="!vm.domain.outToSupplierInfo.supplier" style="pointer-events: auto;cursor:pointer;left: calc(100% - 70px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign" /></span>
                         <span ng-click="vm.openSupplierFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                         </span>
@@ -137,6 +138,8 @@
 
 <tipsupplierfindform pagescope="vm" lang="vm.vari[0]"></tipsupplierfindform>
 <tipponumberfindform pagescope="vm" lang="vm.vari[0]"></tipponumberfindform>
+<tipinfodrilldownform ng-if="vm.findFormLoaded.infoDrillDown" lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipinfodrilldownform>
+
 <!-- <tipprojectfindform pagescope="vm" lang="vm.vari[0]"></tipprojectfindform>
 <tipcontractfindform pagescope="vm" lang="vm.vari[0]"></tipcontractfindform>
 <tipworkorderfindform pagescope="vm" lang="vm.vari[0]"></tipworkorderfindform>
