@@ -1,4 +1,4 @@
-// LINT_TAG 7ED5401938C22EC57CA8A95790F65D62C54AFEE9482732D4CFC031D803CCD391
+// LINT_TAG 44E44F5AE724EF6DF88857562F7C743A2AE346C2BEC004E47665080A0662E55A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GNotificationTemplate;
@@ -322,6 +322,7 @@ public class NotificationTemplateDAO extends BaseDAO {
         insertDefaultNotificationTemplate(session, businessUnit, "CA", "Notification", "'Corrective Action Default Notification CA Document &lt;CA Number&gt; at Status &lt;CA Status&gt; in Business Unit &lt;CORRECT.BUSINESS_UNIT&gt; was assigned to &lt;CORRECT.CA_WHO_RESP&gt; (&lt;AC_IDS.FIRSTNAME, LASTNAME, EMAIL&gt;) on &lt;CORRECT.DATE_MODIFIED&gt;.'");
         insertDefaultNotificationTemplate(session, businessUnit, "CA", "Escalation", "'Corrective &lt;CA Number&gt; Part Number &lt;Part Number&gt; in Business Unit &lt;CORRECT.BUSINESS_UNIT&gt; is assigned to &lt;CORRECT.CA_WHO_RESP&gt; (&lt;AC_IDS.FIRSTNAME, LASTNAME, EMAIL&gt;) with action overdue and has been escelated.'");
         insertDefaultNotificationTemplate(session, businessUnit, "AM", "Notification", "'Audit &lt;Sequence Number&gt; was assigned to &lt;Assigned To&gt; for completion on &lt;Audit Due Date&gt;. Status of audit is &lt;Audit Status&gt;.'");
+        insertDefaultNotificationTemplate(session, businessUnit, "SN", "Notification", "'<p>The Following Configuration has been changed:</p><p>&lt;Upper Level&gt;</p><p><br></p><p>Lower level Part Numbers Added:</p><p>&lt;Added Data&gt;</p><p><br></p><p>Lower level Part Numbers Removed:</p><p>&lt;Removed Data&gt;</p><p><br></p><p>On: &lt;Sysdate&gt;</p><p>By: &lt;Current User&gt;</p>.'");
         insertCHDefaultNotificationTemplate(session, businessUnit);
         insertCHDefaultEscalationTemplate(session, businessUnit);
     }

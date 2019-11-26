@@ -1,12 +1,14 @@
-// LINT_TAG D80C388B47D170020CC35FB16B0C148A2FE29E9E503F4D4A635BB273C41D7E90
+// LINT_TAG 663332F77BD5E650626EFE9ECDFC9968746C3C2D7FBA64240A744EEE8FF67495
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InvAndInStatusResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ValidateResponseDTO;
 import com.tiptech.tipqaservices.dto.AvailableMaterialResponseDTO;
 import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutRequestDTO;
 import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutResponseDTO;
+import com.tiptech.tipqaservices.dto.GtToolNumRequestDTO;
 import com.tiptech.tipqaservices.dto.ImSetupListResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveImSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveTcmTransactionInRecordRequestDTO;
@@ -207,6 +209,20 @@ public class TemperatureControlledMaterialController {
             }
         } catch(Exception e){
             response = new InvAndInStatusResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "tcm/warningOverdueFreezerOrCoolerCalibrations", method = RequestMethod.PUT)
+    public ValidateResponseDTO warningOverdueFreezerOrCoolerCalibrations(@RequestBody GtToolNumRequestDTO request){
+        ValidateResponseDTO response = new ValidateResponseDTO();
+        try{
+            if(request != null && request.validate()){
+                response = temperatureControlledMaterialService.warningOverdueFreezerOrCoolerCalibrations(request);
+            }
+        } catch(Exception e){
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
         }
