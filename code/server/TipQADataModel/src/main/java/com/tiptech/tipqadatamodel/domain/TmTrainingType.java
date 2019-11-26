@@ -1,8 +1,13 @@
-// LINT_TAG 6A7F4CA2B7F7955B7D3C7AC13DD9B5B1C537D9EDE835E6FB3D0148B0A14C9E69
+// LINT_TAG 874CB3A2C455BE8E7747786CD137A31FDD4B5392D960ACDC10F67AD1CE420410
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import java.util.Date;
 
 
 
@@ -12,13 +17,16 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  */
 public class TmTrainingType  extends DomainBase {
 
-
-     private long tmTrainingTypePk;
-     private String trainingType;
-     private String businessUnit;
-     private String trainingTypeDesc;
-     @JsonProperty("RStatus")
-     private String RStatus;
+    private long tmTrainingTypePk;
+    private String trainingType;
+    private String businessUnit;
+    private String trainingTypeDesc;
+    @JsonProperty("RStatus")
+    private String RStatus;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    private Date dateRevised;
+    private String revisedBy;
 
     public TmTrainingType() {
     }
@@ -74,9 +82,21 @@ public class TmTrainingType  extends DomainBase {
         this.RStatus = RStatus;
     }
 
+    public Date getDateRevised() {
+        return dateRevised;
+    }
 
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
+    }
 
+    public String getRevisedBy() {
+        return revisedBy;
+    }
 
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
 }
 
 

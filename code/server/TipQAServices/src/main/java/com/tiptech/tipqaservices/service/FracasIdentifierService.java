@@ -1,4 +1,4 @@
-// LINT_TAG 3FD35CC7C0D4563506AC3DD54CFE54DECA30CDF07ADB640656BB1D753EFBDD3A
+// LINT_TAG C7EB4390A0B6461DCD5647AADE89B9A13FCE5A16C5E3E65465CEE654DE399F55
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,10 +11,12 @@ import com.tiptech.tipqadatamodel.dao.FracasIdentifierDAO;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GFracasIdentifier;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.FracasIdentifierListRequestDTO;
 import com.tiptech.tipqaservices.dto.FracasIdentifierListResponseDTO;
 import com.tiptech.tipqaservices.dto.FracasIdentifierRequestDTO;
 import com.tiptech.tipqaservices.dto.FracasIdentifierResponseDTO;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Collectors;
@@ -45,6 +47,12 @@ public class FracasIdentifierService {
     
     @Autowired
     private FracasIdentifierDAO fracasIdentifierDAO;
+    
+    @Autowired
+    private DateUtils dateUtils;
+    
+    @Autowired
+    private UserInfo userInfo;
     
     @Autowired
     private SessionFactory sessionFactory;
@@ -78,7 +86,7 @@ public class FracasIdentifierService {
     }
     
     @Transactional
-    public FracasIdentifierResponseDTO saveFracasIdentifier(FracasIdentifierRequestDTO req) {
+    public FracasIdentifierResponseDTO saveFracasIdentifier(FracasIdentifierRequestDTO req) throws SQLException {
         FracasIdentifierResponseDTO response = new FracasIdentifierResponseDTO();
         
         Session session = sessionFactory.getCurrentSession();
@@ -122,6 +130,9 @@ public class FracasIdentifierService {
             ident.setDescription(req.getDescription());
             ident.setRStatus(req.getrStatus());
         }
+        
+        ident.setDateRevised(dateUtils.getCurrentDBDate());
+        ident.setRevisedBy(userInfo.getLoginId());
         
         session.saveOrUpdate(ident);
         
