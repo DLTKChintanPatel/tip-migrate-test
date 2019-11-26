@@ -1,4 +1,4 @@
-// LINT_TAG EE260C2F90E2199CE00A138B4671A446564CF93B0F3B5065F84B3D2C15D215BD
+// LINT_TAG D94DAB90CBFE1C86B82C8E71B53CB13AAF3BB7F1EDA52CCC44E22D3EA49E6C83
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -127,7 +127,6 @@ import com.tiptech.tipqadatamodel.domain.GAqlSample;
 import com.tiptech.tipqadatamodel.domain.GAqlSampleExt;
 import com.tiptech.tipqadatamodel.domain.GAutoLevel;
 import com.tiptech.tipqadatamodel.domain.GBinLocationCodes;
-import com.tiptech.tipqadatamodel.domain.GBinLocationCodesExt;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GClassCode;
@@ -966,19 +965,7 @@ public class CommonCodeMaintService {
         if(binCode != null && request.getIsNew() == true) {
             response.setMessage("DUPLICATE_BIN_LOCATION");
         } else {
-            GBinLocationCodes requestBinCode = request.getBinRecord();
-            requestBinCode.setDateRevised(dateUtils.getCurrentDBDate());
-            requestBinCode.setRevisedBy(userInfo.getLoginId());
-            GBinLocationCodesExt ext = new GBinLocationCodesExt();
-            PropertyHelper.copyProperties(requestBinCode, ext);
-            ext.setgBinLocationCodes(requestBinCode);
-            requestBinCode.setgBinLocationCodesExt(ext);
-
-            if (binCode != null && binCode.getgBinLocationCodesExt() == null) {
-                requestBinCode.getgBinLocationCodesExt().setgBinLocationCodesPk(0);
-            }
-
-            gBinLocationCodesDAO.updateSaveBinLocation(requestBinCode, request.getIsNew());
+            gBinLocationCodesDAO.updateSaveBinLocation(request.getBinRecord(), request.getIsNew());
             response.setBinRecord(gBinLocationCodesDAO.getBinLocationCode(request.getBinRecord().getBinLocationCode(), businessUnits));
         }
 

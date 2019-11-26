@@ -21,7 +21,6 @@
     <property name="RStatus" type="string">
       <column length="1" name="R_STATUS" not-null="true"/>
     </property>
-    <one-to-one name="gInspSkillClassExt" class="com.tiptech.tipqadatamodel.domain.GInspSkillClassExt" cascade="all" />
   </class>
 
   <database-object>

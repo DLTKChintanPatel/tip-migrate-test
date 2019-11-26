@@ -1,4 +1,4 @@
-// LINT_TAG C027A42CDF41355119D50D33B9749FE8B6F4F01E77A4C606534561CB424D2F4A
+// LINT_TAG B4ACE4D53500FACA29E53C5884984AC7D60BF84CEB8F2D4294C78E5EC394D3A9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,7 +16,6 @@ import com.tiptech.tipqadatamodel.domain.TmSetup;
 import com.tiptech.tipqadatamodel.domain.TmSurveyFreq;
 import com.tiptech.tipqadatamodel.domain.TmTrainingMethod;
 import com.tiptech.tipqadatamodel.domain.TmTrainingType;
-import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.Date;
 import java.util.List;
@@ -174,7 +173,6 @@ public class TmCodeMaintDAO extends BaseDAO{
         cr.add(Restrictions.eq("skillClass", value));
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         GInspSkillClass inspSkill = (GInspSkillClass) cr.uniqueResult();   
-        setExtPropertyForSkillClassification(inspSkill);
         return inspSkill;        
     }
     
@@ -207,26 +205,15 @@ public class TmCodeMaintDAO extends BaseDAO{
      
         List<GInspSkillClass> list = cr.list();
         
-        for(GInspSkillClass gInspSkillClass : list) {
-            setExtPropertyForSkillClassification(gInspSkillClass);
-        }
-        
         return list;
     } 
-    
-    public void setExtPropertyForSkillClassification(GInspSkillClass gInspSkillClass) {
-       if (gInspSkillClass != null && gInspSkillClass.getgInspSkillClassExt()!= null) {
-            PropertyHelper.copyProperties(gInspSkillClass.getgInspSkillClassExt(), gInspSkillClass, PropertyHelper.getNullPropertyNames(gInspSkillClass.getgInspSkillClassExt()));
-        }
-    }
     
     public TmSurveyFreq getSurveyFollowUp (String value, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(TmSurveyFreq.class);
         cr.add(Restrictions.eq("surveyFreq", value));
         cr.add(Restrictions.in("businessUnit", businessUnitList));
-        TmSurveyFreq followUp = (TmSurveyFreq) cr.uniqueResult();
-        setExtPropertyForSurveyFollowUp(followUp);
+        TmSurveyFreq followUp = (TmSurveyFreq) cr.uniqueResult();   
         return followUp;        
     }
     
@@ -259,18 +246,8 @@ public class TmCodeMaintDAO extends BaseDAO{
      
         List<TmSurveyFreq> list = cr.list();
         
-        for(TmSurveyFreq tmSurveyFreq : list) {
-            setExtPropertyForSurveyFollowUp(tmSurveyFreq);
-        }
-        
         return list;
-    }
-    
-    public void setExtPropertyForSurveyFollowUp(TmSurveyFreq tmSurveyFreq) {
-        if (tmSurveyFreq != null && tmSurveyFreq.getTmSurveyFreqExt()!= null) {
-            PropertyHelper.copyProperties(tmSurveyFreq.getTmSurveyFreqExt(), tmSurveyFreq, PropertyHelper.getNullPropertyNames(tmSurveyFreq.getTmSurveyFreqExt()));
-        }
-    }
+    } 
     
     public TmTrainingMethod getTrainingMethod (String value, List<String> businessUnitList){
         Session session = sessionFactory.getCurrentSession();
