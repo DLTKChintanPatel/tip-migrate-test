@@ -79,7 +79,7 @@ public class NotificationService {
     final static Logger logger = LogManager.getLogger(NotificationService.class);
     private static final TimeFormatter TIME_FORMATTER = new AbsoluteTimeFormatter();
     
-    private static final String defaultFrom = "no-reply@nowhere.com";
+    private static final String defaultFrom = "donotreply@tipqa.com";
     
     @Autowired
     private GNotificationDAO gNotificationDao;
