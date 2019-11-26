@@ -1,4 +1,4 @@
-// LINT_TAG ECDE8F3A899D5B6B77438851343F512764909D0784CBC8507984614B51216DEE
+// LINT_TAG 56AB6D1864913418139390696F16083CB2162211AD3D36DB15D1839E905083F4
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -1133,6 +1133,9 @@ class dmProcessController extends ComponentController {
                         angular.element('#warningMessYesNoDm').modal('hide');
                     };
                     angular.element("#warningMessYesNoDm").modal("show");
+                } else if (data.data.message == "MUST_UPDATE_DM_TO_FOLLOWING_STATE") {
+                    this.warningMessage = this.vari[0].MUST_UPDATE_DM_TO_FOLLOWING_STATE;
+                    angular.element("#warningMessDm").modal("show");
                 } else {
                     this.warningMessage = data.data.message;
                     angular.element("#warningMessDm").modal("show");

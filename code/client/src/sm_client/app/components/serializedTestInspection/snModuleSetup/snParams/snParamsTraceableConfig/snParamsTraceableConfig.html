@@ -167,17 +167,17 @@
                                 <label style="float:right">{{vm.vari[0].ENABLE_EMAIL_NOTIFICATION_FOR_LOWER_LEVEL_CONFIGURATION_DELETION_OR_ADDITION}}</label>
                             </div>
                             <div class="col-md-1 col-sm-1 col-xs-1">
-                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.enableLowerTraceConfEmail"/>
+                                <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setTraceableConfigurationScreenAccess()" ng-model="vm.domain.selectedListRow.enableLowerTraceConfEmail"/>
                             </div>
                         </div>
-                        <div class="row">
+                        <div class="row" >
                             <div class="col-sm-6">
                                 <label style="float:right">{{vm.vari[0].EMAIL_TEMPLATE}}</label>
                             </div>
                             <div class="col-sm-6">
-                                <input type="text" class="form-control"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.notifyTemplate"/>
+                                <input type="text" class="form-control"  ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.notifyTemplate" ng-disabled="vm.domain.selectedListRow.enableLowerTraceConfEmail == 'F'"/>
                                 <span ng-click="vm.openNotificationTemplateFind()"
-                                    ng-hide="!vm.domain.setScreenAccess()"
+                                    ng-hide="vm.domain.selectedListRow.enableLowerTraceConfEmail == 'F'"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>

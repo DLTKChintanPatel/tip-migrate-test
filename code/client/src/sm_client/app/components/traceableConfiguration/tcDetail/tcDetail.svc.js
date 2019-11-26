@@ -1,4 +1,4 @@
-// LINT_TAG B67346F3E09F485573690BFC635EB001C9FBEAEAECCDE14A80259698E5F78EBA
+// LINT_TAG 3718D00178893E470643948618B0F91B1D29EDBB361330BE62B44C9F0B86B0E4
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -242,6 +242,13 @@ class tcDetailService {
                 "allowEditing": false,
                 "visible":      !massDataEntryActivation,
                 "caption":      lang.TOTAL_QUANTITY
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'issuedQuantity',
+                "allowEditing": false,
+                "visible":      !massDataEntryActivation,
+                "caption":      lang.ISSUED_QUANTITY
             },
             {
                 "alignment":    'center',
@@ -1287,6 +1294,12 @@ class tcDetailService {
                 "dataField":    'totalQuantity',
                 "allowEditing": false,
                 "caption":      lang.TOTAL_QUANTITY
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'issuedQuantity',
+                "allowEditing": false,
+                "caption":      lang.ISSUED_QUANTITY
             },
             {
                 "alignment":    'center',
