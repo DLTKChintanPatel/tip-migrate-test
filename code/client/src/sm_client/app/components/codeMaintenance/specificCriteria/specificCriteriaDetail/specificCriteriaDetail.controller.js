@@ -1,4 +1,4 @@
-// LINT_TAG 2FB1E760A2C5918E903ECB78AE004384A73F6546015599FF490C5EFFEB98629
+// LINT_TAG 692B5DF674933961F65F7F5C507210F44FC2744E41F6E1E1A43ECCF129F0E345
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -1548,7 +1548,8 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             {
                 "alignment": 'center',
                 "dataField": 'formula',
-                "caption":   lang.FORMULA
+                "caption":   lang.FORMULA,
+                "minWidth":  300
             }
         ];
         return columns;

@@ -1,4 +1,4 @@
-// LINT_TAG 833A3F1B6786423BC705FDEDA24C56ACED9B4916537A2B81111644747F9B6668
+// LINT_TAG FEBB4DCAC3C2515CB416100ACAE5B2FB6DD049E64C965EC2BF13486E920ECC28
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -1287,7 +1287,8 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             {
                 "alignment": 'center',
                 "dataField": 'formula',
-                "caption":   lang.FORMULA
+                "caption":   lang.FORMULA,
+                "minWidth":  300
             }
         ];
         return columns;

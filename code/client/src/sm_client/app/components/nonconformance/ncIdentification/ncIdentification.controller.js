@@ -1427,8 +1427,8 @@ class NcIdentificationController extends NonconformanceController {
             this.assigned = angular.copy(this.assignedTemp);
             this.unassigned = angular.copy(this.unassignedTemp);
         }
-        if (this.assigned.length > this.ncRecord.ncLotQty) {
-            this.warningMessForSerial = this.vari[0].SERIAL_NUMS_CANNOT_BE_GREATER_THAN_LOT_QTY;
+        if (this.assigned.length > this.ncRecord.ncQtyNc) {
+            this.warningMessForSerial = this.vari[0].SERIAL_NUMS_CANNOT_BE_GREATER_THAN_NC_QTY;
             angular.element('#warningMessForSerial').modal('show');
         } else {
             this.traceBySerialGridData = [];
@@ -1557,13 +1557,13 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     validateTraceBySerial() {
-        if (this.traceBySerialGridData.length < this.ncRecord.ncLotQty) {
-            this.warningMessForSerial = this.vari[0].SERIAL_NUMS_LESS_THAN_LOT;
+        if (this.traceBySerialGridData.length < this.ncRecord.ncQtyNc) {
+            this.warningMessForSerial = this.vari[0].SERIAL_NUMS_LESS_THAN_NC_QTY;
             angular.element('#traceBySerial').modal('hide');
             angular.element('#warningMessForSerial').modal('show');
             return false;
-        } else if (this.traceBySerialGridData.length > this.ncRecord.ncLotQty) {
-            this.warningMessForSerial = this.vari[0].SERIAL_NUMS_CANNOT_BE_GREATER_THAN_LOT_QTY;
+        } else if (this.traceBySerialGridData.length > this.ncRecord.ncQtyNc) {
+            this.warningMessForSerial = this.vari[0].SERIAL_NUMS_CANNOT_BE_GREATER_THAN_NC_QTY;
             angular.element('#traceBySerial').modal('hide');
             angular.element('#warningMessForSerial').modal('show');
             return false;
@@ -1625,10 +1625,10 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     warningMessForSerialClickOk() {
-        if (this.traceBySerialGridData.length > this.ncRecord.ncLotQty) {
+        if (this.traceBySerialGridData.length > this.ncRecord.ncQtyNc) {
             angular.element('#warningMessForSerial').modal('hide');
             angular.element('#traceBySerial').modal('show');
-        } else if (this.traceBySerialGridData.length < this.ncRecord.ncLotQty) {
+        } else if (this.traceBySerialGridData.length < this.ncRecord.ncQtyNc) {
             angular.element('#warningMessForSerial').modal('hide');
             if (this.traceBySerialGridData.length == 0) {
                 this.warningMessForSerialRequired = this.vari[0].SERIAL_REQUIRED;

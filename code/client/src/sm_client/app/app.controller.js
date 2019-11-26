@@ -3556,7 +3556,7 @@ class AppController extends ComponentController {
             });
         }
         let gtAdmin = [];
-        if (this.userData.businessUnitObj.buIsMasterBu != 'T') {
+        if (this.userData.businessUnitObj.buIsMasterBu != 'T' && this.userData.gtData) {
             gtAdmin.push({
                 "name": lang.GENERAL,
                 "li":   [

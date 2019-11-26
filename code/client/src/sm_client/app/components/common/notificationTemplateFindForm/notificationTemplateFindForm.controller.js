@@ -1,4 +1,4 @@
-// LINT_TAG A18A4F5030789E1674C730844B5BCD9490DA89C78B84433AC17443D9EF103DAE
+// LINT_TAG 6C64177A6964EC092F132D2A76A7A38A16A7CE6A41F8F6992EF2CCB8A234231A
 'use strict';
 import {
     cloneDeep,
@@ -390,6 +390,15 @@ class NotificationTemplateFindFormController {
                 'Sequence Number',
                 'Audit Due Date',
                 'Audit Status'
+            ];
+        }
+        if (moduleType == 'SN') {
+            return [
+                'Upper Level',
+                'Added Data',
+                'Removed Data',
+                'Sysdate',
+                'Current User'
             ];
         }
 

@@ -1,4 +1,4 @@
-// LINT_TAG C606ABF9C3F652A2570B4BFF257238570A0DAF98835BF8F9EC0AB47798401E56
+// LINT_TAG AC268F4207A67E4A6FB7E69E3577C2F3AAD35759FAC7C9FCEA22D200F7A3D3C5
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -188,9 +188,15 @@ class ChEvaluationController extends ComplaintHandlingController {
         if ( this.userData.restrictSupplier ) {
             this.getDefaultContacts();
         }
-        if ( ( self.chRecord && self.chRecord.chsn ) || self.isFromChUIConfig ) {
+        if ( ( self.chRecord && self.chRecord.chsn ) || self.domain.getIsStateFromChUIConfig() == true ) {
             self.activate();
         }
+        // else {
+        //     if (this.domain.isChUpdating || this.domain.isChCreating) {
+        //         self.warningMessage = self.vari[0].SAVE_IDENTIFICATION_FIRST;
+        //         angular.element( '#warningMessChDiscrep' ).modal( 'show' );
+        //     }
+        // }
         setTimeout( function () {
             self.dataLoading = false;
         }, 250 );
@@ -202,15 +208,11 @@ class ChEvaluationController extends ComplaintHandlingController {
         this.loadCHEvaluationData();
     }
 
-    warningClickOk () {
-        this.doFocus();
-    }
-
     clickOkWarnModal () {
         angular.element( '#warningMessChDiscrep' ).modal( 'hide' );
         if ( this.warningMessage == this.vari[0].SAVE_IDENTIFICATION_FIRST ) {
             // this.$state.go('app.complainthandling.chidentification');
-            super.navigateToPage( 'chidentification' );
+            // super.navigateToPage( 'chidentification' );
         } else {
             this.doFocus();
         }

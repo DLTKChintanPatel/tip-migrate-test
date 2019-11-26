@@ -1,4 +1,4 @@
-// LINT_TAG 7016CD8C9A6D07BC042F06A618FB53ADCAC9F67DE49F44E24B3312DB28B572A8
+// LINT_TAG A3257E82B6F693B8F778FF305D8901640663DA4ADAD13C7DA2642A4FD7336253
 'use strict';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
 import { openSecurityGroupFindForm } from '../../../../common/securityGroupFindForm/securityGroupFindForm.controller';
@@ -22,6 +22,9 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         ) {
             this.getGSetup();
         }
+        $scope.$on('RECORD_CHANGED', () => {
+            this.activate();
+        });
         this.activate();
     }
 
@@ -72,7 +75,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
     getInterfaceProfile() {
         this.interfaceProfiles = [];
         let params = {
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.domain.currentBuRecord.businessUnit
         };
         this.dataService.getInterFaceProfile(params).then(data => {
             if (data.data.message) {
@@ -145,7 +148,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
             //params.dbConnUrl = 'string';
             params.revisedBy = this.userData.loginId;
             params.dateRevised = new Date();
-            params.businessUnit = this.userData.businessUnit;
+            params.businessUnit = this.domain.currentBuRecord.businessUnit;
             if (params.mrpType == 'TIPQA') {
                 params.dbConnUrl = "N/A";
                 params.interfaceDbType = "N/A";
@@ -241,12 +244,12 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
     getSrCategoryList() {
         let params = {
             "loginId":      this.userData.loginId,
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.domain.currentBuRecord.businessUnit
         };
         this.dataService.getSupplierList(params).then(data => {
             if (data.data.srCategoryList) {
-                this.srCategoryResults = [];
                 this.srCategoryResults = data.data.srCategoryList;
+                this.srCategoryList = [];
                 for (var i = 0; i < this.srCategoryResults.length; i++) {
                     this.srCategoryList.push(this.srCategoryResults[i].srCategory);
                 }
@@ -259,7 +262,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
     getIpTypeCodeList() {
         this.dataService.getIPTypeList().then(data => {
             if (data.data.types) {
-                this.ipTypeCodeResults = [];
+                this.ipTypeCodeList = [];
                 this.ipTypeCodeResults = data.data.types;
                 for (var i = 0; i < this.ipTypeCodeResults.length; i++) {
                     this.ipTypeCodeList.push(this.ipTypeCodeResults[i].typeCode);
@@ -330,7 +333,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
     getDeltekAgents() {
         let params = {
             "serviceType":  "DELTEK",
-            "businessUnit": this.userData.businessUnit
+            "businessUnit": this.domain.currentBuRecord.businessUnit
         };
         return this.dataService
             .getAgentsInfo(params)
@@ -386,7 +389,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
 
         let params = {
             "agentList":    paramList,
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.domain.currentBuRecord.businessUnit,
             "serviceType":  "DELTEK"
         };
         return this.dataService

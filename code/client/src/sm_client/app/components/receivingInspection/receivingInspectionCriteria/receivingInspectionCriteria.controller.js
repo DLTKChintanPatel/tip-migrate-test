@@ -1,4 +1,4 @@
-// LINT_TAG 51CEB1CFEAE54A7F19E477E89C3FC8035582B0CECD5C29008D327802B879FA8
+// LINT_TAG 2B485FFE765E42483121328D13355A26D10F551922082156F8BE27E4B57965CD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2697,7 +2697,8 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 "alignment":    'center',
                 "dataField":    'formula',
                 "allowEditing": false,
-                "caption":      lang.FORMULA
+                "caption":      lang.FORMULA,
+                "minWidth":     300
             }
         ];
         return columns;
