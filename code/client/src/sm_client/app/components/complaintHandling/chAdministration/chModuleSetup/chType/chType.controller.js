@@ -1,4 +1,4 @@
-// LINT_TAG FC3189C807EE3E16FA25FDC577C59365E8A7B44357842A8C6BD0BCF42D7563CF
+// LINT_TAG 4EAE4E3AB4365169ECFDFDA6B2430E8F023A8A5A84F568A3F674F938EA0B9450
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -409,7 +409,7 @@ class ChTypeController extends ComponentController {
                 "useEmailForCh":        'T',
                 "notiTempltWarnUser":   'Default CH Escalation Template',
                 "notiTempltEscalation": 'Default CH Escalation Template',
-                "notiTempltReassigned": 'Default NC Notification Template',
+                "notiTempltReassigned": 'Default CH Notification Template',
             }
         };
     }

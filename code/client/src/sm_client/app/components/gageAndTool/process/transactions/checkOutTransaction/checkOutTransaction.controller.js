@@ -1,4 +1,4 @@
-// LINT_TAG BA3F2ED4EB49CC4A89E4DA6A7F55EEF3BF6B3058D4D1598FAC2FA7B6624413D0
+// LINT_TAG 66CD7723E8C32A3E724E3A05F2A9B229DB173917B85F44A61C8CCE35A88559B7
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -857,6 +857,7 @@ class CheckOutTransactionController extends ComponentController {
     validateCheckOutServerSide(fails) {
         let mapFieldToTools = [];
         let preventList = [];
+        this.recalcList = "";
         let preventToolList = [];
         this.fieldLabels = {
             "locationCode":        this.vari[0].LOCATION_CODE,
@@ -870,6 +871,7 @@ class CheckOutTransactionController extends ComponentController {
             "supplierToolManf":    this.vari[0].SUPPLIER_LIMITED_TO_TOOL_MANF,
             "customer":            this.vari[0].CUSTOMER,
             "owningContract":      this.vari[0].OWNING_CONTRACT,
+            "recalculate":         this.vari[0].GT_MASTER_NEXT_CALIBRATION_WILL_BE_RECALCULATED,
         };
         // for (let tool in failsList) {
         //     let fails = failsList[tool];
@@ -887,6 +889,9 @@ class CheckOutTransactionController extends ComponentController {
             //     mapFieldToTools[field] = [];
             // }
             mapFieldToTools.push(field);
+            if (field == "recalculate") {
+                this.recalcList = fails[field];
+            }
         }
         // }
         if (preventList.length) {
@@ -908,6 +913,9 @@ class CheckOutTransactionController extends ComponentController {
         let field = failList[index];
         let message = this.getVariMessage('YES_NO_VARIABLE');
         message = message.replace('%1%', this.fieldLabels[field]);
+        if (field == "recalculate") {
+            message = message.replace('%1%', this.recalcList);
+        }
         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
             if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 acceptedWarnings.push(field);
