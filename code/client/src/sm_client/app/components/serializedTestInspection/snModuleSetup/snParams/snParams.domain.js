@@ -1,4 +1,4 @@
-// LINT_TAG 89A67A1D8E0BCBF6523D2795183EE2559ECB9C88AC8EC15B2DCBEA4FBEE9B047
+// LINT_TAG 96347C319F52DB8027860DD436E0D68F19ED376906453E4FE62FD57959E05D57
 'use strict';
 import $log from 'hlog';
 
@@ -13,7 +13,7 @@ class SnParamsDomain {
         // this.isAqlListDataLoaded = false
         // this.showSnHistory = false;
 
-        this.mapSource = [];  
+        this.mapSource = [];
         this.snParamsGridData = [];
         this.selectedListRow = null;
         this.originalRecord = null;
@@ -25,42 +25,46 @@ class SnParamsDomain {
     }
 
     clear () {
-        this.mapSource = [];  
-        this.snParamsGridData = []
+        this.mapSource = [];
+        this.snParamsGridData = [];
         this.selectedListRow = null;
         this.originalRecord = null;
-        this.currentSnParamsRecordIndex = 0
-        this.currentRecordIndex = 0
-        this.currentGridResults = []
+        this.currentSnParamsRecordIndex = 0;
+        this.currentRecordIndex = 0;
+        this.currentGridResults = [];
     }
 
-    getSelectedListRow(){
+    getSelectedListRow() {
         return this.selectedListRow;
     }
 
-    setSelectedListRow(selectedListRow){
+    setSelectedListRow(selectedListRow) {
         this.originalRecord = angular.copy(selectedListRow);
-        this.selectedListRow = selectedListRow
+        this.selectedListRow = selectedListRow;
     }
 
-    getCurrentGridResults(){
+    getCurrentGridResults() {
         return this.currentGridResults;
     }
 
-    setCurrentGridResults(data){
-        this.currentGridResults = data
+    setCurrentGridResults(data) {
+        this.currentGridResults = data;
     }
 
     dumpToLog () {
         $log.info( 'ipTypeParamsDomain ', SC.get( this ) );
     }
 
-    setScreenAccess(){
+    setScreenAccess() {
         let isEditable = true;
-        if(!this.selectedListRow || this.accessType != 'E' || this.recordNotEditing){
+        if (!this.selectedListRow || this.accessType != 'E' || this.recordNotEditing) {
             isEditable = false;
         }
         return isEditable;
+    }
+
+    setTraceableConfigurationScreenAccess() {
+        return this.accessType == 'E';
     }
 
     removeHeadAndBodyTagsFromHTML ( memoText ) {
@@ -79,16 +83,16 @@ class SnParamsDomain {
         this.selectedListRow.reportHeaderCommentsText = this.removeHeadAndBodyTagsFromHTML( this.selectedListRow.reportHeaderCommentsText );
         this.selectedListRow.reportFooterCommentsText = this.removeHeadAndBodyTagsFromHTML( this.selectedListRow.reportFooterCommentsText );
         let params = {
-            "ipTypeRecord":          this.selectedListRow,
-            "businessUnit":          this.selectedListRow.businessUnit,
-            "isCreating":           ( this.selectedListRow.ipTypePk != 0 && this.selectedListRow.ipTypePk > 0 ) ? false : true,
-            "isUpdating":             this.selectedListRow.ipTypePk > 0 ? true : false,
-            "isDeleting":             false,
-            "isReactivating":         false
+            "ipTypeRecord":   this.selectedListRow,
+            "businessUnit":   this.selectedListRow.businessUnit,
+            "isCreating":     ( this.selectedListRow.ipTypePk != 0 && this.selectedListRow.ipTypePk > 0 ) ? false : true,
+            "isUpdating":     this.selectedListRow.ipTypePk > 0 ? true : false,
+            "isDeleting":     false,
+            "isReactivating": false
         };
         return params;
     }
-    
+
     saveSnCallback( savedSn, newSn ) {
         this.ipType = savedSn;
         if ( !newSn ) {
@@ -99,7 +103,7 @@ class SnParamsDomain {
         }
         this.selectedListRow = savedSn;
         this.originalRecord = angular.copy(this.selectedListRow);
-        this.dataChanged = false
+        this.dataChanged = false;
         this.saveDataDisable = true;
         this.isReactivating  = false;
         this.deleteDisable  = false;
