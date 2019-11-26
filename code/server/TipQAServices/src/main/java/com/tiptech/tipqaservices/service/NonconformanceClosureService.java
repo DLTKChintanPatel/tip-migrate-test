@@ -5,6 +5,7 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ContractDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
+import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceClosureDAO;
@@ -18,6 +19,7 @@ import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
+import com.tiptech.tipqadatamodel.domain.GInterfaceProfile;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
@@ -122,6 +124,9 @@ public class NonconformanceClosureService {
 
     @Autowired
     private SnProcDAO snProcDAO;
+    
+    @Autowired
+    private InterfaceDAO interfaceDAO;
 
     @Autowired
     InspectionUtilService inspectionUtilService;
@@ -615,7 +620,10 @@ public class NonconformanceClosureService {
         if ("F".equals(gBusinessUnit.getActivateOutboundTestInsp())){
             return;
         }
-        if ("TIPQA".equals(gBusinessUnit.getInterfaceType()) || "TIPQA".equals(gBusinessUnit.getSecInterfaceType())){
+        GInterfaceProfile gInterfaceProfile = interfaceDAO.getInterfaceProfileByMrp(
+                masterBusinessUnit, EnumTypes.MRP_TYPE.TIPQA, EnumTypes.MRP_VERSION.GENERIC);
+        
+        if (gInterfaceProfile != null){
             SnTransHist snTransHist = snProcDAO.getSnTransHistWithoutFailChain(nonconform.getModLinkSn(), nonconform.getBusinessUnit());
             if (!isNull(snTransHist) && !"".equals(snTransHist.getWorkOrder())){
                 if (isNull(snTransHist.getSerialnum()) || "".equals(snTransHist.getSerialnum())) {
