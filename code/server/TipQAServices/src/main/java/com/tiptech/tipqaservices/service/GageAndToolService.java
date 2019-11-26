@@ -1,4 +1,4 @@
-// LINT_TAG A885266C8C09E171C1AB98CD9EA113D3657769F879B099F89AD9F57E460AB719
+// LINT_TAG 28DA18337E419EEC37BBC3B690EB061FCCFBBBC29A13B368F82E2C5F46493EE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1187,7 +1187,7 @@ public class GageAndToolService {
     }
     
     private Map<String, String> validateTransactionOutByEmployee(GtType gtType, List<String> warningAccepted,
-        List<String> businessUnitList, CheckOutByEmpScreenInfoObj commonData, String businessUnit) {
+        List<String> businessUnitList, CheckOutByEmpScreenInfoObj commonData, String businessUnit, List<String> transactionToolList) {
         Map<String, String> fails = new HashMap();
         ResultAndMessage resultPair;
         ValidationType validation;
@@ -1222,7 +1222,7 @@ public class GageAndToolService {
                 fails.put("contract", validation.getText());
             }
         }
-        
+            
 //        if (warningAccepted.contains("programCode") == false) {
 //            validation = ValidationType.fromString(gtType.getPro);
 //            resultPair = validationService.validateContract(commonData.getContract(), businessUnitList, validation);
@@ -1230,6 +1230,18 @@ public class GageAndToolService {
 //                fails.put("programCode", validation.getText());
 //            }
 //        }
+        if(warningAccepted.contains("recalculate") == false) {
+            List<String> recalcTransactionsList = new ArrayList<>();
+            for(String transactionTool : transactionToolList){
+                GtMaster gtMaster = toolDAO.getGtMaster(transactionTool, businessUnit, null, null);
+                if("T".equals(gtMaster.getRecalcCalDue())){
+                    recalcTransactionsList.add(transactionTool);
+                }
+            }
+            if(recalcTransactionsList.size() > 0){
+                fails.put("recalculate", recalcTransactionsList.stream().collect(Collectors.joining(",")));
+            }
+        }
         return fails;
     }
     
@@ -1556,8 +1568,8 @@ public class GageAndToolService {
         GtType gtTypeMain = gtTypeDao.getGtType(request.getGtType(), businessUnitList);
 //        AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(request.getEmployee(), request.getBusinessUnit());
 //        request.setEmpSupervisor(acIdsBum.getSupervisor());
-        Map<String, String> fails = validateTransactionOutByEmployee(gtTypeMain, request.getWarningAccepted(), businessUnitList, request.getEmployeeScreenInfo(), request.getBusinessUnit());
-       
+        Map<String, String> fails = validateTransactionOutByEmployee(gtTypeMain, request.getWarningAccepted(), businessUnitList, request.getEmployeeScreenInfo(), request.getBusinessUnit(), transactionToolList);
+
         if(fails.isEmpty()){
             List<GtCheckoutPreventValidInfo> failedToolInfo = new ArrayList<>();
             List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
@@ -1837,10 +1849,11 @@ public class GageAndToolService {
     
     public Date reCalculateCalibDueDate(Date currentDB, GtMaster gtMaster){
         Date newCalibDueDate = null;
-        long difference1  = gtMaster.getRecalcCalStatusDate() != null ?  dateUtils.differenceInDays(currentDB, gtMaster.getRecalcCalStatusDate()) : 0;
-        Date newBaseDate = dateUtils.addDay(currentDB, (int)difference1);
-        long difference2  = gtMaster.getRecalcCalStatusDate() != null ?  dateUtils.differenceInDays(newBaseDate, gtMaster.getCalDueDate()) : 0;
-        newCalibDueDate = dateUtils.addDay(newBaseDate, (int)difference2);
+        long difference1  = gtMaster.getRecalcCalStatusDate() != null ?  dateUtils.differenceInDays(gtMaster.getRecalcCalStatusDate(), currentDB) : 0;
+//        Date newBaseDate = dateUtils.addDay(currentDB, (int)difference1);
+//        long difference2  = gtMaster.getRecalcCalStatusDate() != null ?  dateUtils.differenceInDays(newBaseDate, gtMaster.getCalDueDate()) : 0;
+//        newCalibDueDate = dateUtils.addDay(newBaseDate, (int)difference2);
+        newCalibDueDate = dateUtils.addDay(gtMaster.getCalDueDate(), (int)difference1);
         return newCalibDueDate;
     }
     
