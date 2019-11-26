@@ -1,4 +1,4 @@
-// LINT_TAG 63EA7584AA32AD9A2F5B193DB595151088B860B5714BC57FEC23382A1E598D5E
+// LINT_TAG 1A6C0B2CC961CFD3149ABE1239E7F7A9313056B67AAEFFA103C4F356BEBBF103
 'use strict';
 import $log from 'hlog';
 import FactoryCodeController from '../factoryCode.controller';
@@ -157,17 +157,17 @@ class FactoryCodeListController extends FactoryCodeController {
                 "dataField": 'businessUnit',
                 "caption":   lang.BUSINESS_UNIT
             },
-            {            
-                alignment: 'center',
-                dataField: 'revisedBy',
-                caption: lang.REVISED_BY
+            {
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption":   lang.REVISED_BY
             },
-            {            
-                alignment: 'center',
-                dataType: 'date',
-                dataField: 'dateRevised',
-                format: 'MM/dd/yyyy HH:mm:ss',
-                caption: lang.DATE_REVISED
+            {
+                "alignment": 'center',
+                "dataType":  'date',
+                "dataField": 'dateRevised',
+                "format":    'MM/dd/yyyy HH:mm:ss',
+                "caption":   lang.DATE_REVISED
             }
         ];
         return columns;
