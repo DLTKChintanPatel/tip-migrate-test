@@ -1,6 +1,13 @@
-// LINT_TAG 8A0442FA115C7B87BF4DB016A2DE0A4A78FA836AFF5FDF736723A686820F9CD1
+// LINT_TAG 3500666D0A6021BED09317B089E862005785C74C36448983E4EAE96D5754C8B1
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import java.util.Date;
+
 
 
 
@@ -15,6 +22,10 @@ public class GFracasIdentifier  extends DomainBase {
      private String description;
      private String RStatus;
      private String businessUnit;
+     private String revisedBy;
+    @JsonSerialize(using = JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
+    private Date dateRevised;
 
     public GFracasIdentifier() {
     }
@@ -68,6 +79,22 @@ public class GFracasIdentifier  extends DomainBase {
     
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public String getRevisedBy() {
+        return revisedBy;
+    }
+
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
+
+    public Date getDateRevised() {
+        return dateRevised;
+    }
+
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
     }
 
     @Override

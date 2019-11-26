@@ -1,8 +1,13 @@
-// LINT_TAG E4585C68D8F900B4421FC7F7C7BC61F018B2FAC80CDB9C1219DB545926B22C13
+// LINT_TAG D3AC11DC4E372F984E02460C3A8B38BA5B67F4262F82E6CFCF2637262DE0406E
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import java.util.Date;
 
 
 
@@ -12,13 +17,16 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  */
 public class TmSurveyFreq  extends DomainBase {
 
-
-     private long tmSurveyFreqPk;
-     private String surveyFreq;
-     private String surveyFreqDesc;
-     private String businessUnit;
-     @JsonProperty("RStatus")
-     private String RStatus;
+    private long tmSurveyFreqPk;
+    private String surveyFreq;
+    private String surveyFreqDesc;
+    private String businessUnit;
+    @JsonProperty("RStatus")
+    private String RStatus;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    private Date dateRevised;
+    private String revisedBy;
 
     public TmSurveyFreq() {
     }
@@ -74,9 +82,21 @@ public class TmSurveyFreq  extends DomainBase {
         this.RStatus = RStatus;
     }
 
+    public Date getDateRevised() {
+        return dateRevised;
+    }
 
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
+    }
 
+    public String getRevisedBy() {
+        return revisedBy;
+    }
 
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
 }
 
 

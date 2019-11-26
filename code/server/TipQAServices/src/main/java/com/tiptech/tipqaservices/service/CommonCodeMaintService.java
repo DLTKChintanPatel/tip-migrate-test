@@ -1,4 +1,4 @@
-// LINT_TAG D94DAB90CBFE1C86B82C8E71B53CB13AAF3BB7F1EDA52CCC44E22D3EA49E6C83
+// LINT_TAG 173A2443B0C0C1D168EBE3615C7666C3DE5D1084D22F352B2700F803F9C265D4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1028,6 +1028,10 @@ public class CommonCodeMaintService {
         if(designAuthority != null && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_DESIGN_AUTHORITY");
         } else {
+            if(request.getDesignRecord() != null) {
+                request.getDesignRecord().setDateRevised(dateUtils.getCurrentDBDate());
+                request.getDesignRecord().setRevisedBy(userInfo.getLoginId());
+            }
             designAuthorityDAO.updateSaveDesignAuthority(request.getDesignRecord(), request.isIsNew());
             response.setDesignRecord(designAuthorityDAO.getDesignAuthorityCode(request.getDesignRecord().getDesignAuthority(), businessUnits));
         }
@@ -1070,6 +1074,10 @@ public class CommonCodeMaintService {
         if(defectLocation != null && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_DEFECT_LOCATION");
         } else {
+            if(request.getDefectRecord() != null) {
+                request.getDefectRecord().setDateRevised(dateUtils.getCurrentDBDate());
+                request.getDefectRecord().setRevisedBy(userInfo.getLoginId());
+            }
             defectLocationDAO.updateSaveDefectLocation(request.getDefectRecord(), request.isIsNew());
             response.setDefectRecord(defectLocationDAO.getDefectLocation(businessUnits, request.getDefectRecord().getDefectLocation()));
         }
@@ -1226,6 +1234,10 @@ public class CommonCodeMaintService {
         if(factoryCode != null && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_FACTORY_CODE");
         } else {
+            if(request.getFactoryRecord() != null) {
+                request.getFactoryRecord().setDateRevised(dateUtils.getCurrentDBDate());
+                request.getFactoryRecord().setRevisedBy(userInfo.getLoginId());
+            }
             factoryDAO.updateSaveFactoryCode(request.getFactoryRecord(), request.isIsNew());
             response.setFactoryRecord(factoryDAO.getFactory(request.getFactoryRecord().getFactoryCode(), businessUnits));
         }
@@ -1528,6 +1540,10 @@ public class CommonCodeMaintService {
                 if(!partCriticalities.isEmpty() && !request.isIsNew()) {
                     request.getPartCriticality().setGPartCriticalityPk(partCriticalities.get(0).getGPartCriticalityPk());
                 }
+                if(request.getPartCriticality() != null) {
+                    request.getPartCriticality().setDateRevised(dateUtils.getCurrentDBDate());
+                    request.getPartCriticality().setRevisedBy(userInfo.getLoginId());
+                }
                 partCriticalityDAO.updateSavePartCriticality(request.getPartCriticality(), request.isIsNew());
                 listRequest = new PartCriticalityListRequestDTO();
                 listRequest.setBusinessUnit(request.getPartCriticality().getBusinessUnit());
@@ -1543,7 +1559,9 @@ public class CommonCodeMaintService {
         return response;
     }
 
-    public BaseDTO deleteOrReactivatePartCriticality(PartCriticalityDeleteOrReactivateRequestDTO request) {
+    public BaseDTO deleteOrReactivatePartCriticality(PartCriticalityDeleteOrReactivateRequestDTO request) throws SQLException {
+        request.setLoginId(userInfo.getLoginId());
+        request.setCurrentDate(dateUtils.getCurrentDBDate());
         return partCriticalityDAO.deleteOrReactivatePartCriticality(request);
     }
 
