@@ -30,7 +30,7 @@
             </div>
             <div class="col-md-3 has-feedback">
                 <input type="text" class="form-control " ng-disabled="vm.screenIsViewOnly"
-                    ng-model="vm.TEmailOptions.AdminLoginId" name="none" autocomplete="off"><span
+                    ng-model="vm.TEmailOptions.AdminLoginId" name="none" autocomplete="off" ng-change="vm.valueChanged()"><span
                     ng-hide="vm.screenIsViewOnly" ng-click="vm.lookupAssignedTo()"
                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px);" class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>

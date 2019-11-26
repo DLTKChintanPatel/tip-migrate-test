@@ -23,8 +23,8 @@ class dmListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'revision',
-                "dataType":  'number',
+                "dataField": 'docRev',
+                "dataType":  'string',
                 "caption":   lang.DM_REVISION
             },
             {
