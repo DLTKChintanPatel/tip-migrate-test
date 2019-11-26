@@ -1,4 +1,4 @@
-// LINT_TAG D4B48DDCBADF2C76B06663C8CEF7D8B2FD16F43F4D402145F9B8F521554AA5F6
+// LINT_TAG 154F24CF324B1DFFC3A4748536B7EBF704E4297222AB3EC6DB1C603801E2E5BE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4434,8 +4434,8 @@ public class InterfaceToTipQaDAO {
                     totalLot = totalLot.add(lotQty);
                 }
                 riRecord.setLotQty(totalLot);
-                BigDecimal qtyOpen = Objects.isNull(lotQty) ? null :
-                        lotQty.subtract(Objects.isNull(riRecord.getQtyAccepted()) ? BigDecimal.ZERO : riRecord.getQtyAccepted())
+                BigDecimal qtyOpen = Objects.isNull(totalLot) ? null :
+                        totalLot.subtract(Objects.isNull(riRecord.getQtyAccepted()) ? BigDecimal.ZERO : riRecord.getQtyAccepted())
                         .subtract(Objects.isNull(riRecord.getQtyRejected()) ? BigDecimal.ZERO : riRecord.getQtyRejected())
                         .subtract(Objects.isNull(riRecord.getQtyScrap())? BigDecimal.ZERO : riRecord.getQtyScrap())
                         .subtract(Objects.isNull(riRecord.getQtyMrb())? BigDecimal.ZERO : riRecord.getQtyMrb())
