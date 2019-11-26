@@ -4,11 +4,12 @@ import $log from 'hlog';
 import ComponentController from '../../../components.controller';
 
 class NcProcessReportTypeController extends ComponentController {
-    constructor(name, dataService, ncprocessreporttypedomain, ncprocessreporttypeservice, $state, $stateParams, $q, $scope, $timeout) {
+    constructor(name, dataService, ncprocessreporttypedomain, ncprocessreporttypeservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope);
         this.domain = ncprocessreporttypedomain;
         this.ncprocessreporttypeservice = ncprocessreporttypeservice;
         this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.segmentScope = $scope;
 
@@ -148,8 +149,57 @@ class NcProcessReportTypeController extends ComponentController {
 
     createNewSegment(){
         this.domain.createRecord();
+        this.domain.currentSelectedRecord = this.getNewNcProcessReportType();
         this.navToGeneralTab();
         this.segmentScope.$broadcast('CREATE_DATA');
+    }
+
+    getNewNcProcessReportType() {
+        return {
+            businessUnit: this.userData.businessUnit,
+            addPageHeader: "F",
+            addPageFooter: "F",
+            allowReportNew: "T",
+            allowReportSpr: "T",
+            allowReportWpd: "T",
+            allowReportWca: "T",
+            allowReportWd: "T",
+            allowReportWa: "T",
+            allowReportWcl: "T",
+            allowReportCls: "T",
+            allowReportVd: "T",
+            defaultPopupCheckbox: "F",
+            excludeProcessingDates: "F",
+            groupReportBy: "S",
+            ncRptIntExt: "I",
+            ncEnableSupEmailDest: "F",
+            printTaskPlanEnd: "F",
+            reportIdType: "F",
+            showActionHist: "F",
+            showApprovals: "F",
+            showAttention: "F",
+            showAuthor: "F",
+            showAuthTile: "F",
+            showBlankWcl: "F",
+            showBlankWa: "F",
+            showBlankWd: "F",
+            showBlankWca: "F",
+            showCloseMtsn: "F",
+            showCauseCa: "F",
+            showClosure: "F",
+            showCreatePre: "F",
+            showDisposition: "F",
+            showIdentification: "F",
+            showIntroMtsn: "F",
+            showInvestigationText: "F",
+            showPartCost: "F",
+            showReportTitle: "F",
+            suppressSubassy: "F",
+            pageHeaderMtsn: 0,
+            pageFooterMtsn: 0,
+            introMtsn: 0,
+            closeMtsn: 0,
+        }
     }
 
     prevRecord() {
@@ -207,6 +257,44 @@ class NcProcessReportTypeController extends ComponentController {
 
     navToIntroductionTab(){
         this.$state.go('app.ncprocessreporttype.ncprocessreporttypeinstruction');
+    }
+
+    checkShouldPreventStateChange() {
+        let shouldPreventStateChange = false;
+        let goingToState = super.getGoingToState();
+        let caProcessReportTabList = [
+            'ncProcessReportTypeIntroduction',
+            'ncProcessReportTypeGeneral',
+            'ncProcessReportTypeBody'
+        ];
+        if(caProcessReportTabList.indexOf(this.name) != -1) {
+            let allowedState = [
+                'app.ncprocessreporttype.ncprocessreporttypeintroduction',
+                'app.ncprocessreporttype.ncprocessreporttypegeneral',
+                'app.ncprocessreporttype.ncprocessreporttypebody'
+            ];
+            shouldPreventStateChange = this.domain.recordEdited && !allowedState.includes(goingToState);
+        }
+        return shouldPreventStateChange;
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                let shouldPreventStateChange = this.checkShouldPreventStateChange();
+                if (shouldPreventStateChange) {
+                    event.preventDefault();
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 
 }

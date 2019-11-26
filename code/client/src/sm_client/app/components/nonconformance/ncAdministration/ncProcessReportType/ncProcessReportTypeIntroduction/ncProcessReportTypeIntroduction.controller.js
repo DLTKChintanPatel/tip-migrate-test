@@ -4,20 +4,20 @@ import $log from 'hlog';
 import ncProcessReportTypeController from '../ncProcessReportType.controller';
 
 class ncProcessReportTypeIntroductionController extends ncProcessReportTypeController {
-    constructor(ncProcessReportTypeIntroductionService, dataService, $state, ncprocessreporttypedomain, $stateParams, $q, $scope, $timeout) {
-        super('ncProcessReportTypeIntroduction', dataService, ncprocessreporttypedomain, ncProcessReportTypeIntroductionService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(ncProcessReportTypeIntroductionService, dataService, $state, ncprocessreporttypedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('ncProcessReportTypeIntroduction', dataService, ncprocessreporttypedomain, ncProcessReportTypeIntroductionService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.dataService = dataService;
         this.scope = $scope;
         this.domain = ncprocessreporttypedomain;
         this.ncProcessReportTypeIntroductionService = ncProcessReportTypeIntroductionService;
 
-        this.record = {};
+        // this.record = {};
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.recordChange();
         }
 
-        this.reportMemoText = "";
-        this.introductionMemoText = "";
+        // this.reportMemoText = "";
+        // this.introductionMemoText = "";
 
         var self = this;
 
@@ -26,18 +26,19 @@ class ncProcessReportTypeIntroductionController extends ncProcessReportTypeContr
         } );
 
         $scope.$on( 'SAVE_DATA', function ( ) {
-            self.saveData(self.record, self.reportMemoText, self.headerEdited, self.introductionMemoText, self.introductionEdited, "", false, "", false);
+            // self.saveData(self.domain.currentSelectedRecord, self.domain.currentSelectedRecord.reportMemoText, self.domain.currentSelectedRecord.headerEdited, self.domain.currentSelectedRecord.introductionMemoText, self.domain.currentSelectedRecord.introductionEdited, "", false, "", false);
+            self.saveData(self.domain.currentSelectedRecord,self.domain.currentSelectedRecord.reportMemoText, self.domain.currentSelectedRecord.headerEdited, self.domain.currentSelectedRecord.introductionMemoText, self.domain.currentSelectedRecord.introductionEdited, self.domain.currentSelectedRecord.closingMemoText, self.domain.currentSelectedRecord.closingEdited, self.domain.currentSelectedRecord.reportFooterMemoText, self.domain.currentSelectedRecord.footerEdited );
         } );
 
-        $scope.$on( '$stateChangeStart', function ( event ) {
-            if ( self.domain.recordEdited && !self.domain.newRecord) {
-                event.preventDefault();
-                self.scope.$emit("SET_WARNING_MESS", self.vari[0].SAVE_DATA_WARNING);
-                angular.element('#warningMess').modal('show');
-            }
-            // transitionTo() promise will be rejected with
-            // a 'transition prevented' error
-        } );
+        // $scope.$on( '$stateChangeStart', function ( event ) {
+        //     if ( self.domain.recordEdited && !self.domain.newRecord) {
+        //         event.preventDefault();
+        //         self.scope.$emit("SET_WARNING_MESS", self.vari[0].SAVE_DATA_WARNING);
+        //         angular.element('#warningMess').modal('show');
+        //     }
+        //     // transitionTo() promise will be rejected with
+        //     // a 'transition prevented' error
+        // } );
 
         $scope.$on('tip:logout', () => {
             $log.info("ncProcessReportTypeIntroduction tip:logout");
@@ -55,14 +56,14 @@ class ncProcessReportTypeIntroductionController extends ncProcessReportTypeContr
     }
 
     recordChange() {
-        this.record = angular.copy(this.domain.currentSelectedRecord);
-        this.headerEdited = false;
-        this.introductionEdited = false;
+        this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecord);
+        this.domain.currentSelectedRecord.headerEdited = false;
+        this.domain.currentSelectedRecord.introductionEdited = false;
 
-        if (this.record.pageHeaderMtsn && this.record.pageHeaderMtsn > 0) {
+        if (this.domain.currentSelectedRecord.pageHeaderMtsn && this.domain.currentSelectedRecord.pageHeaderMtsn > 0) {
             let params = {
                 "rStatus":      "A",
-                "mtsn":         this.record.pageHeaderMtsn,
+                "mtsn":         this.domain.currentSelectedRecord.pageHeaderMtsn,
                 "moduleType":   "NC",
                 "businessUnit": this.userData.businessUnit
             };
@@ -73,17 +74,17 @@ class ncProcessReportTypeIntroductionController extends ncProcessReportTypeContr
                         this.scope.$emit("SET_WARNING_MESS", data.data.message);
                         angular.element('#warningMess').modal('show');
                     } else {
-                        this.reportMemoText = data.data.memoHtml;
+                        this.domain.currentSelectedRecord.reportMemoText = data.data.memoHtml;
                     }
                 } );
         } else{
-            this.reportMemoText = "";
+            this.domain.currentSelectedRecord.reportMemoText = "";
         }
 
-        if (this.record.introMtsn && this.record.introMtsn > 0) {
+        if (this.domain.currentSelectedRecord.introMtsn && this.domain.currentSelectedRecord.introMtsn > 0) {
             let params = {
                 "rStatus":      "A",
-                "mtsn":         this.record.introMtsn,
+                "mtsn":         this.domain.currentSelectedRecord.introMtsn,
                 "moduleType":   "NC",
                 "businessUnit": this.userData.businessUnit
             };
@@ -94,22 +95,41 @@ class ncProcessReportTypeIntroductionController extends ncProcessReportTypeContr
                         this.scope.$emit("SET_WARNING_MESS", data.data.message);
                         angular.element('#warningMess').modal('show');
                     } else {
-                        this.introductionMemoText = data.data.memoHtml;
+                        this.domain.currentSelectedRecord.introductionMemoText = data.data.memoHtml;
                     }
                 } );
         } else{
-            this.introductionMemoText = "";
+            this.domain.currentSelectedRecord.introductionMemoText = "";
         }
     }
 
     reportMemoEdit() {
-        this.headerEdited = true;
+        this.domain.currentSelectedRecord.headerEdited = true;
         this.domain.recordIsEdited();
     }
 
     introductionMemoEdit() {
-        this.introductionEdited = true;
+        this.domain.currentSelectedRecord.introductionEdited = true;
         this.domain.recordIsEdited();
+    }
+
+    cleanup ( eventType, event ) {
+        $log.info( "cleanup eventType =" + eventType );
+        var doLogout = true;
+        switch ( eventType ) {
+            case "stateChange":
+                super.cleanup();
+                $log.info( "goingtostate=", super.getGoingToState() );
+                let goingToState = super.getGoingToState();
+                if (this.domain.recordEdited && goingToState.includes("app.ncprocessreporttype.ncprocessreporttypelist")) {
+                    event.preventDefault();
+                    let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                doLogout = false;
+                break;
+        }
+        return doLogout;
     }
 
     getEditorConfigMemo() {
@@ -128,7 +148,7 @@ class ncProcessReportTypeIntroductionController extends ncProcessReportTypeContr
         };
         editorConfig.readOnly = 'vm.isMemoesReadOnly()';
         editorConfig.bindingOptions = {
-            "value":    'vm.reportMemoText',
+            "value":    'vm.domain.currentSelectedRecord.reportMemoText',
             "readOnly": 'vm.isMemoesReadOnly()',
             "disabled": 'false'
         };
@@ -151,7 +171,7 @@ class ncProcessReportTypeIntroductionController extends ncProcessReportTypeContr
         };
         editorConfig.readOnly = 'vm.isMemoesReadOnly()';
         editorConfig.bindingOptions = {
-            "value":    'vm.introductionMemoText',
+            "value":    'vm.domain.currentSelectedRecord.introductionMemoText',
             "readOnly": 'vm.isMemoesReadOnly()',
             "disabled": 'false'
         };
@@ -159,7 +179,7 @@ class ncProcessReportTypeIntroductionController extends ncProcessReportTypeContr
     }
 
     isMemoesReadOnly() {
-        return this.domain.viewOnly || this.record.businessUnit != this.userData.businessUnit;
+        return this.domain.viewOnly || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
     }
 }
 
