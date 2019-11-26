@@ -9404,3 +9404,4 @@ TRACEABILITY_ALLOCATED_TO_SERIAL_CH=One or more selected Serial Number is assign
 MANUFACTURING_PLAN_ROUTING_FIELDS = Routing Header
 MANUFACTURING_PLAN_ROUTING_OP_FIELDS = Routing Operations
 THE_ASSET_NUMBER_ENTERED_IS_OVERDUE_FOR_CALIBRATION_AND_OR_PREVENTIVE_MAINTENANCE = The Asset Number entered is overdue for Calibration and/or Preventive Maintenance. Do you wish to continue?
+MUST_UPDATE_DM_TO_FOLLOWING_STATE = Update function must be used to reverse released document past waiting released status

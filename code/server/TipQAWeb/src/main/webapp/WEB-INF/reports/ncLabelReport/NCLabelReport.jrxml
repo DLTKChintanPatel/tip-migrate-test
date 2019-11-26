@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.4.3.final using JasperReports Library version 6.4.3  -->
+<!-- Created with Jaspersoft Studio version 6.3.1.final using JasperReports Library version 6.3.1  -->
+<!-- 2019-11-26T09:05:37 -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="NCLabelReport" pageWidth="216" pageHeight="360" orientation="Landscape" columnWidth="216" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="4bce79e6-f8d1-4770-828f-475b51cc8992">
 	<property name="ireport.zoom" value="1.0"/>
 	<property name="ireport.x" value="0"/>
@@ -41,7 +42,7 @@
 				</textElement>
 				<text><![CDATA[NC Number:]]></text>
 			</staticText>
-			<textField isStretchWithOverflow="true">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement style="Detail" x="60" y="29" width="138" height="15" uuid="2ce88534-0d19-489f-a532-0dfc4564f1b0"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="SansSerif" size="9"/>
@@ -55,7 +56,7 @@
 				</textElement>
 				<text><![CDATA[WO Number:]]></text>
 			</staticText>
-			<textField isStretchWithOverflow="true">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement style="Detail" x="60" y="72" width="138" height="15" uuid="dfe3af7e-bda9-41e8-8c51-7ab9370540aa"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="SansSerif" size="9"/>
@@ -71,7 +72,7 @@
 				</textElement>
 				<text><![CDATA[NC Qty:]]></text>
 			</staticText>
-			<textField isStretchWithOverflow="true">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement style="Detail" x="46" y="91" width="28" height="15" uuid="76679f6e-d241-49e7-ad36-46b71b99996f"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="SansSerif" size="9"/>
@@ -85,7 +86,7 @@
 				</textElement>
 				<text><![CDATA[Date Created:]]></text>
 			</staticText>
-			<textField isStretchWithOverflow="true">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement style="Detail" x="157" y="91" width="58" height="15" uuid="f0866330-349e-4874-9bf0-48af1f2130b1"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="SansSerif" size="9"/>
@@ -99,7 +100,7 @@
 				</textElement>
 				<text><![CDATA[Defect Location:]]></text>
 			</staticText>
-			<textField isStretchWithOverflow="true">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement style="Detail" x="78" y="111" width="137" height="15" uuid="76679f6e-d241-49e7-ad36-46b71b99996f"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="SansSerif" size="9"/>
@@ -131,7 +132,7 @@
 					<jr:codeExpression><![CDATA[$F{partNumber}]]></jr:codeExpression>
 				</jr:barbecue>
 			</componentElement>
-			<textField isStretchWithOverflow="true">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement style="Detail" x="47" y="155" width="78" height="13" uuid="64c8c1fb-cf1b-4e1c-af90-55fc4ac1a6b7"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="SansSerif" size="9"/>
@@ -145,7 +146,7 @@
 				</textElement>
 				<text><![CDATA[Part Rev:]]></text>
 			</staticText>
-			<textField isStretchWithOverflow="true">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement style="Detail" x="190" y="155" width="24" height="14" uuid="76679f6e-d241-49e7-ad36-46b71b99996f"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="SansSerif" size="9"/>
@@ -174,14 +175,14 @@
 				</textElement>
 				<text><![CDATA[Author:]]></text>
 			</staticText>
-			<textField isStretchWithOverflow="true">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement style="Detail" x="46" y="6" width="147" height="15" uuid="797f1448-341a-4a87-8c6e-fc4baccd1199"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="SansSerif" size="9"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{author}]]></textFieldExpression>
 			</textField>
-			<textField isStretchWithOverflow="true">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement style="Detail" x="5" y="41" width="193" height="98" uuid="797f1448-341a-4a87-8c6e-fc4baccd1199"/>
 				<textElement verticalAlignment="Top">
 					<font fontName="SansSerif" size="9"/>

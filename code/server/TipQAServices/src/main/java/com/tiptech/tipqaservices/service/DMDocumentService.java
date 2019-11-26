@@ -1,5 +1,5 @@
-// LINT_TAG 4735D15AD6CDAF0433C442ADACFE7BD2A70ABC04F00EDEF405626C97E68815F6
-// LINT_TAG B8EB3B93EA01DD123D8209775C3A84FC5CAA297F2D2A74D6634933CB1DBD452E
+// LINT_TAG AEDC7BD809024349703EEF4EF43CF535F5FBAC156CFE5007F9BB50ECF00AD37C
+// LINT_TAG 3A9360EACBA3547B4EFBE6C1DB85420B2DB7C95AF091E51ACA76D1C7A01B83E4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2300,6 +2300,10 @@ public class DMDocumentService {
                     return valid;
                 }
             }           
+        }
+        if(dmDocument.getDateReleased() != null && ("WE".equals(req.getToState()) || "WA".equals(req.getToState()))) {
+            valid = "MUST_UPDATE_DM_TO_FOLLOWING_STATE";
+            return valid;
         }
         return valid;
     }
