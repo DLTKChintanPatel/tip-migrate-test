@@ -1,4 +1,4 @@
-// LINT_TAG 2A3110C0647CEEF3203EAAE8C452FF3CE498BB6F8478CA59F2B01DDEA67652DB
+// LINT_TAG 125728E17FDC47E45470CB896251FF7E1F3F4E43CD912F2DD015A79A2A51DF92
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -874,7 +874,7 @@ public class TemperatureControlledMaterialService {
             Calendar currentDate = Calendar.getInstance();
             currentDate.setTime(dateUtils.getCurrentDBDate());
             List<TcmValidateToolNumberDTO> tcmValidateToolNumberList = new ArrayList<>();
-            tcmValidateToolNumberList = gtMasterDAO.getGtMasterWithGtPreventMaintenance(request.getToolNum(), request.getBusinessUnit());
+            tcmValidateToolNumberList = gtMasterDAO.getGtMasterWithGtPreventMaintenance(request.getToolNum(), businessUnitList);
             for(TcmValidateToolNumberDTO record : tcmValidateToolNumberList){
                 if ( ( record.getCalDueDate() != null && record.getCalDueDate().compareTo(currentDate.getTime()) == -1 ) ||
                      ( record.getPmDueDate() != null && record.getPmDueDate().compareTo(currentDate.getTime()) == -1 ) ) {

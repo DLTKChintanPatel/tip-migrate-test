@@ -1,4 +1,4 @@
-// LINT_TAG 23E47D96AFD66D12227FAC53E820BAAB85C8DC9885DDDECC501A96611B420475
+// LINT_TAG 4DA4E3CAE5FC2C054668D786A56601B549032303EF5F658AC0BC3E650B73EA9E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1546,7 +1546,7 @@ public class GtMasterDAO extends BaseDAO {
         return response;
     }
     
-    public List<TcmValidateToolNumberDTO> getGtMasterWithGtPreventMaintenance(String toolNum, String businessUnit){
+    public List<TcmValidateToolNumberDTO> getGtMasterWithGtPreventMaintenance(String toolNum, List<String> businessUnitList){
         StringBuilder sql = new StringBuilder(3000);
         sql.append(" SELECT GT_MASTER.TOOL_NUM,  ");
         sql.append(" GT_MASTER.BUSINESS_UNIT,  ");
@@ -1555,14 +1555,14 @@ public class GtMasterDAO extends BaseDAO {
         sql.append(" FROM GT_MASTER  ");
         sql.append(" LEFT JOIN GT_PREVENT_MAINTENANCE  ");
         sql.append(" ON GT_MASTER.TOOL_NUM = GT_PREVENT_MAINTENANCE.TOOL_NUM ");
-        sql.append(" AND GT_MASTER.BUSINESS_UNIT = GT_PREVENT_MAINTENANCE.BUSINESS_UNIT ");
-        sql.append(" WHERE GT_MASTER.BUSINESS_UNIT = :businessUnit  ");
+        sql.append(" AND GT_MASTER.BUSINESS_UNIT IN ( :businessUnitList ) ");
+        sql.append(" WHERE GT_MASTER.BUSINESS_UNIT IN ( :businessUnitList ) ");
         sql.append(" AND GT_MASTER.TOOL_NUM = :toolNum ");
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("toolNum", toolNum);
-        query.setParameter("businessUnit", businessUnit);
+        query.setParameterList("businessUnitList", businessUnitList);
         
         List<TcmValidateToolNumberDTO> response = new ArrayList<>();
         List<Object[]> queryResponse = query.list();
