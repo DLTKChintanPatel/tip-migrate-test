@@ -1,4 +1,4 @@
-// LINT_TAG FD41ED3B905FBB9520C424F14B22160265EC9E252A72CD072BEEEBA8FF8FE1B9
+// LINT_TAG C3B62AA8190C51985497AAA1FE549790E1A601A1FE7456DEFCA47E48CF537ACF
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5407,11 +5407,11 @@ public class ReceivingInspectionService {
             return;
         }
         if(riRecord.getInspStatus().equals(oldRecord.getInspStatus()) &&
-                riRecord.getQtyAccepted().equals(oldRecord.getQtyAccepted()) &&
-                riRecord.getQtyRejected().equals(oldRecord.getQtyRejected()) &&
-                riRecord.getQtyMrb().equals(oldRecord.getQtyMrb()) &&
-                riRecord.getQtyScrap().equals(oldRecord.getQtyScrap()) &&
-                riRecord.getQtyDestroyed().equals(oldRecord.getQtyDestroyed())) {
+            ((oldRecord.getQtyAccepted() == null) ? (riRecord.getQtyAccepted() == null || riRecord.getQtyAccepted().compareTo(BigDecimal.ZERO) == 0) : (oldRecord.getQtyAccepted().compareTo(riRecord.getQtyAccepted()) == 0)) &&
+            ((oldRecord.getQtyRejected() == null) ? (riRecord.getQtyRejected() == null  || riRecord.getQtyRejected().compareTo(BigDecimal.ZERO) == 0) : (oldRecord.getQtyRejected().compareTo(riRecord.getQtyRejected()) == 0)) &&
+            ((oldRecord.getQtyMrb() == null) ? (riRecord.getQtyMrb() == null || riRecord.getQtyMrb().compareTo(BigDecimal.ZERO) == 0) : (oldRecord.getQtyMrb().compareTo(riRecord.getQtyMrb()) == 0)) &&
+            ((oldRecord.getQtyScrap() == null) ? (riRecord.getQtyScrap() == null || riRecord.getQtyScrap().compareTo(BigDecimal.ZERO) == 0) : (oldRecord.getQtyScrap().compareTo(riRecord.getQtyScrap()) == 0)) &&
+            ((oldRecord.getQtyDestroyed() == null) ? (riRecord.getQtyDestroyed() == null || riRecord.getQtyDestroyed().compareTo(BigDecimal.ZERO) == 0) : (oldRecord.getQtyDestroyed().compareTo(riRecord.getQtyDestroyed()) == 0) )) {
             return;
         }
         GHostTrans gHostTrans = null;
