@@ -221,6 +221,7 @@ public class MainMenuActionListeners implements ActionListener {
                     Element id = (Element) idList.item(0);
                     DatabaseColumnProperties idProperty = getPropertiesFromElement(id);
                     if(idProperty != null) {
+                        idProperty.setIdColumn(true);
                         columnsList.add(idProperty);
                     }
                 }
@@ -232,10 +233,33 @@ public class MainMenuActionListeners implements ActionListener {
                         Element keyPropertyElement = (Element) keyPropertyList.item(i);
                         DatabaseColumnProperties keyProperty = getKeyPropertiesFromElement(keyPropertyElement);
                         if(keyProperty != null) {
+                            keyProperty.setIdColumn(true);
                             columnsList.add(keyProperty);
                         } else {
                             keyProperty = getPropertiesFromElement(keyPropertyElement);
                             if(keyProperty != null) {
+                                keyProperty.setIdColumn(true);
+                                columnsList.add(keyProperty);
+                            }
+                        }
+                    }
+                    
+                    //When the key column is foreign key
+                    NodeList manyToOnekeyPropertyList = 
+                            compositeId.getElementsByTagName("key-many-to-one");
+                    for(int i = 0; i < manyToOnekeyPropertyList.getLength(); i++) {
+                        Element element = 
+                                (Element) manyToOnekeyPropertyList.item(i);
+                        DatabaseColumnProperties keyProperty = 
+                                getKeyPropertiesFromElement(element);
+                        if(keyProperty != null) {
+                            keyProperty.setForeignKey(true);
+                            columnsList.add(keyProperty);
+                        } 
+                        else{
+                            keyProperty = getPropertiesFromElement(element);
+                            if(keyProperty != null) {
+                                keyProperty.setForeignKey(true);
                                 columnsList.add(keyProperty);
                             }
                         }
@@ -243,10 +267,14 @@ public class MainMenuActionListeners implements ActionListener {
                 }
                 
                 if(manyToOneList.getLength() > 0) {
-                    Element manyToOneRecord = (Element) manyToOneList.item(0);
-                    DatabaseColumnProperties manyToOneProperty = getPropertiesFromElement(manyToOneRecord);
-                    if(manyToOneProperty != null) {
-                        columnsList.add(manyToOneProperty);
+                    for(int k=0;k<manyToOneList.getLength();k++){
+                        Element manyToOneRecord = (Element) manyToOneList.item(k);
+                        DatabaseColumnProperties manyToOneProperty = 
+                                getPropertiesFromElement(manyToOneRecord);
+                        if(manyToOneProperty != null) {
+                            manyToOneProperty.setForeignKey(true);
+                            columnsList.add(manyToOneProperty);
+                        }
                     }
                 }
                 
@@ -278,8 +306,17 @@ public class MainMenuActionListeners implements ActionListener {
                             misMatchList.add(columnCount + ") Column Name: " + properties.getColumnName());
                             misMatchList.add( "\t\tOnly Exist In Source Database");
                             columnCount++;
-                        } else {
-
+                        }                       
+                        else {
+                            
+                            if(properties.isForeignKey()){
+                                sourceColumnProperty
+                                        .remove(tableName 
+                                                + ":" 
+                                                + properties.getColumnName());
+                                continue;
+                            }
+                            
                             if (properties.getColumnSize() != sourceProperty.getColumnSize() && 
                                     !sourceProperty.getColmunType().toLowerCase().contains("date") && 
                                     !sourceProperty.getColmunType().toLowerCase().contains("blob") &&
@@ -291,7 +328,8 @@ public class MainMenuActionListeners implements ActionListener {
                                 misMatchList.add("\tLength Mismatch\n\t\t\tSource Column Length: " + sourceProperty.getColumnSize() + "\n\t\t\tTarget Column Length: "+ properties.getColumnSize());
 
                             }
-                            if (properties.getNullable() != sourceProperty.getNullable()  && !properties.getColumnName().toLowerCase().contains("pk") )  {
+                            if (properties.getNullable() != sourceProperty.getNullable()  
+                                    && !properties.isIdColumn())  {
                                 if(!alReadyErrorFound) {
                                     misMatchList.add( columnCount + ") Column Name" + properties.getColumnName());
                                 }
@@ -398,8 +436,8 @@ public class MainMenuActionListeners implements ActionListener {
             Connection connection = DatabaseConnection.makeConnection(connectionSettings);
             DatabaseMetaData metadata = connection.getMetaData();
             String[] types = {"TABLE"};
-            String schemaName = connection.getSchema();
-            String catalogName = connection.getCatalog();
+            String schemaName = null;//connection.getSchema();
+            String catalogName = null;//connection.getCatalog();
             ResultSet tableResults = metadata.getTables(catalogName, schemaName, null, types);
 
 
