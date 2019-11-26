@@ -1,4 +1,4 @@
-// LINT_TAG EE257E6D9777289C1453F1060AA4952FA08671FA6B2800F1745851A6DAC7532B
+// LINT_TAG C38AC04CA26E52E00B8F394EE175F0E56A9EE7A909C18AFA7AA4D0C4B4DB849C
 'use strict';
 import $log from 'hlog';
 import BinLocationController from '../binLocation.controller';
@@ -96,6 +96,16 @@ class BinLocationListController extends BinLocationController {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang.BUSINESS_UNIT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption":   lang.REVISED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateRevised',
+                "caption":   lang.DATE_REVISED
             }
         ];
         return columns;
