@@ -1,12 +1,12 @@
 <div class=" white-bk" style="padding:20px">
-    <fieldset ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.rstatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit">
+    <fieldset ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.rstatus == 'I' || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit">
         <div class="row">
             <div class="col-md-12">
                 <div class="tipitem margin-betn-divs">
                     <p>{{vm.vari[0].REPORT_HEADER}}</p>
                     <div class="row">
                         <div class="col-md-2">
-                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.addPageHeader"/>
+                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.addPageHeader"/>
                             <label>{{vm.vari[0].SHOW_HEADER}}</label>
                         </div>
                         <div class="col-md-10">
@@ -23,12 +23,12 @@
                     <p>{{vm.vari[0].TITLE}}</p>
                     <div class="row">
                         <div class="col-md-2">
-                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.showReportTitle"/>
+                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.showReportTitle"/>
                             <label>{{vm.vari[0].SHOW_REPORT_TITLE_APP}}</label>
                         </div>
                         <div class="col-md-10">
                             <label>{{vm.vari[0].TITLE}}</label>
-                            <input type="text" maxlength="255" class="form-control" ng-model="vm.record.reportTitle" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off">
+                            <input type="text" maxlength="255" class="form-control" ng-model="vm.domain.currentSelectedRecord.reportTitle" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off">
                         </div>
                     </div>
                 </div>
@@ -40,12 +40,12 @@
                     <p>{{vm.vari[0].ATTENTION}}</p>
                     <div class="row">
                         <div class="col-md-2">
-                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.showAttention"/>
+                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.showAttention"/>
                             <label>{{vm.vari[0].SHOW_ATTENTION_LINE}}</label>
                         </div>
                         <div class="col-md-10">
                             <label>{{vm.vari[0].ATTENTION_LINE}}</label>
-                            <input type="text" maxlength="255" class="form-control" ng-model="vm.record.attention" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off">
+                            <input type="text" maxlength="255" class="form-control" ng-model="vm.domain.currentSelectedRecord.attention" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off">
                         </div>
                     </div>
                 </div>
@@ -57,7 +57,7 @@
                     <p>{{vm.vari[0].INTRODUCTION}}</p>
                     <div class="row">
                         <div class="col-md-2">
-                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.showIntroMtsn"/>
+                            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.showIntroMtsn"/>
                             <label>{{vm.vari[0].SHOW_INTRODUCTION_APP}}</label>
                         </div>
                         <div class="col-md-10">
