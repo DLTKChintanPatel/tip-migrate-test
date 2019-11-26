@@ -1,4 +1,4 @@
-// LINT_TAG 58FB6CC9AFF03DE73D7EA0E696BED17CA454906F8EA17D311BD5E5569E00F48C
+// LINT_TAG 42D4F5F7205AF0F944885408775184B57FFA277D6EEA59C601BFBDDBFF665A8D
 'use strict';
 import $log from 'hlog';
 import SnParamsController from '../snParams.controller';
@@ -17,8 +17,6 @@ class SnParamsTraceableConfigController extends SnParamsController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
         this.dataService = dataService;
-        this.domain.selectedListRow.notifyTemplate = 'Default SN Notification Template';
-        this.domain.selectedListRow.enableLowerTraceConfEmail = 'F';
         var self = this;
 
         $scope.$on( 'tip:logout', () => {
