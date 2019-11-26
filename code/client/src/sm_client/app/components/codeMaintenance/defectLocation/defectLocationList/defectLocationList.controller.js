@@ -1,13 +1,13 @@
-// LINT_TAG 171EA7296B6E1847602502E088B08B8BB7FEB9CCC509DE98198AB4BE72812A47
+// LINT_TAG 5520FCA57F974387ACE1F914CD62B4BCC27E3D51D8D5C51093019F18546F7ECB
 'use strict';
 import $log from 'hlog';
-import DefectLocationController from '../defectLocation.controller'
+import DefectLocationController from '../defectLocation.controller';
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class DefectLocationListController extends DefectLocationController {
     constructor(defectLocationListService, dataService, $state, defectlocationdomain, $stateParams, $q, $scope, $location, $timeout, defectlocationservice) {
-        super(defectLocationListService, dataService, $state, defectlocationdomain, $stateParams, $q, $scope)
+        super(defectLocationListService, dataService, $state, defectlocationdomain, $stateParams, $q, $scope);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -22,8 +22,8 @@ class DefectLocationListController extends DefectLocationController {
 
         let self = this;
 
-        this.routingListGridData = []
-        if(this.domain.originalGridData){
+        this.routingListGridData = [];
+        if (this.domain.originalGridData) {
             this.routingListGridData = this.domain.originalGridData;
         }
 
@@ -33,10 +33,9 @@ class DefectLocationListController extends DefectLocationController {
         $scope.$on( 'DELETE_DATA', function ( event, arg ) {
             self.updateGridRow();
         } );
+    }
 
-    } 
-
-    updateGridRow(){
+    updateGridRow() {
         let dataGrid = getGridInstance( this.gridListContainer );
         dataGrid.selectRows(this.domain.currentSelectedRecord, false );
     }
@@ -50,14 +49,14 @@ class DefectLocationListController extends DefectLocationController {
             "mode": 'row'
         };
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e ); 
+            $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
-            if(self.domain.originalGridData.length > 0){
+            if (self.domain.originalGridData.length > 0) {
                 if ( keys.length == 0 &&  self.domain.currentSelectedRecord == null) {
                     e.component.selectRowsByIndexes( 0 );
                     self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0]: {};
-                }else{
+                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0] : {};
+                } else {
                     e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
                     self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
                     self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
@@ -65,14 +64,14 @@ class DefectLocationListController extends DefectLocationController {
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );  
+            $log.info( 'onSelectionChanged', e );
             self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];           
+            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             if (gridDoubleClick(e)) {
-                self.navToFormViewTab(); 
+                self.navToFormViewTab();
             } else {
                 self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
                 self.domain.currentSelectedRecord = e.data;
@@ -81,72 +80,83 @@ class DefectLocationListController extends DefectLocationController {
         return gridConfig;
     }
 
-    getListGridColumns(lang){
+    getListGridColumns(lang) {
         let columns = [
-           {            
-               alignment: 'center',
-               dataField: 'defectLocation',
-               caption: lang.DEFECT_LOCATION
-           }, 
-           {            
-                alignment: 'center',
-                dataField: 'defectLocDesc',
-                caption: lang.DESCRIPTION
+            {
+                "alignment": 'center',
+                "dataField": 'defectLocation',
+                "caption":   lang.DEFECT_LOCATION
             },
-            {            
-                alignment: 'center',
-                dataField: 'appliesToCa',
-                caption: lang.APPLIES_TO_CA,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.appliesToCa == 'T' || data.appliesToCa == true)? true: false;
+            {
+                "alignment": 'center',
+                "dataField": 'defectLocDesc',
+                "caption":   lang.DESCRIPTION
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'appliesToCa',
+                "caption":            lang.APPLIES_TO_CA,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToCa == 'T' || data.appliesToCa == true) ? true : false;
                     return cellvalue;
                 },
             },
-            {            
-                alignment: 'center',
-                dataField: 'appliesToIp',
-                caption: lang.APPLIES_TO_IP,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.appliesToIp == 'T' || data.appliesToIp == true)? true: false;
+            {
+                "alignment":          'center',
+                "dataField":          'appliesToIp',
+                "caption":            lang.APPLIES_TO_IP,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToIp == 'T' || data.appliesToIp == true) ? true : false;
                     return cellvalue;
                 },
             },
-            {            
-                alignment: 'center',
-                dataField: 'appliesToNc',
-                caption: lang.APPLIES_TO_NC,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.appliesToNc == 'T' || data.appliesToNc == true)? true: false;
+            {
+                "alignment":          'center',
+                "dataField":          'appliesToNc',
+                "caption":            lang.APPLIES_TO_NC,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToNc == 'T' || data.appliesToNc == true) ? true : false;
                     return cellvalue;
                 },
             },
-            {            
-                alignment: 'center',
-                dataField: 'appliesToRi',
-                caption: lang.APPLIES_TO_RI,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.appliesToRi == 'T' || data.appliesToRi == true)? true: false;
+            {
+                "alignment":          'center',
+                "dataField":          'appliesToRi',
+                "caption":            lang.APPLIES_TO_RI,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToRi == 'T' || data.appliesToRi == true) ? true : false;
                     return cellvalue;
                 },
             },
-            {            
-                alignment: 'center',
-                dataField: 'appliesToSfe',
-                caption: lang.APPLIES_TO_SFE,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.appliesToSfe == 'T' || data.appliesToSfe == true)? true: false;
+            {
+                "alignment":          'center',
+                "dataField":          'appliesToSfe',
+                "caption":            lang.APPLIES_TO_SFE,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToSfe == 'T' || data.appliesToSfe == true) ? true : false;
                     return cellvalue;
                 },
             },
-            {            
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption":   lang.REVISED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataType":  'date',
+                "dataField": 'dateRevised',
+                "format":    'MM/dd/yyyy HH:mm:ss',
+                "caption":   lang.DATE_REVISED
             }
-        ]
+        ];
         return columns;
     }
-  
 }
 
 export default DefectLocationListController;

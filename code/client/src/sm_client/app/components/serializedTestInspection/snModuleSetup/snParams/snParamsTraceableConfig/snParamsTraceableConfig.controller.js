@@ -1,4 +1,4 @@
-// LINT_TAG A22D0F3E8C94997AB83CE4B62D5AC2F0A16EF40A1F8728042E11CA898D1738D0
+// LINT_TAG 42D4F5F7205AF0F944885408775184B57FFA277D6EEA59C601BFBDDBFF665A8D
 'use strict';
 import $log from 'hlog';
 import SnParamsController from '../snParams.controller';
@@ -17,7 +17,6 @@ class SnParamsTraceableConfigController extends SnParamsController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
         this.dataService = dataService;
-
         var self = this;
 
         $scope.$on( 'tip:logout', () => {

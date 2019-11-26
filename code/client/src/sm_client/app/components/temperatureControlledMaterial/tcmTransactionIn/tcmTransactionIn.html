@@ -88,7 +88,7 @@
             <div class="equal-margin">
                 <label>{{vm.vari[0].STORAGE_LOCATION_ASSET_NUMBER}}</label>
                 <div class="input-group">
-                    <input type="text" class="form-control" ng-model="vm.currentRecord.toolNum"
+                    <input type="text" class="form-control" ng-model="vm.currentRecord.toolNum" id="assetNumberFld"
                         ng-change="vm.valueChanged($event,'toolNum')" ng-disabled="vm.screenReadOnly"  name="none" autocomplete="off"/>
                     <span class="input-group-btn">
                         <button type="button" ng-click="vm.openAssetNumberFindForm()"

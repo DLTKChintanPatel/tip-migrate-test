@@ -1,4 +1,4 @@
-// LINT_TAG EE257E6D9777289C1453F1060AA4952FA08671FA6B2800F1745851A6DAC7532B
+// LINT_TAG 795F3C8107E12C785C4A8650BF0C592046C7D540965A55541860C891899C0349
 'use strict';
 import $log from 'hlog';
 import FracasController from '../fracas.controller';
@@ -96,6 +96,18 @@ class FracasListController extends FracasController {
                 "alignment": "center",
                 "dataField": 'businessUnit',
                 "caption":   lang.BUSINESS_UNIT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption":   lang.REVISED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataType":  'date',
+                "dataField": 'dateRevised',
+                "format":    'MM/dd/yyyy HH:mm:ss',
+                "caption":   lang.DATE_REVISED
             }
         ];
         return columns;

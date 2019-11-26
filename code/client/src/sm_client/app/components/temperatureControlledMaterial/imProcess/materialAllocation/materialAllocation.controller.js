@@ -210,8 +210,8 @@ class MaterialAllocationController extends ComponentController {
                 this.showWarningMessage(result.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.allocationStatusList = [];
-                if (result.allocationStatusRecords) {
-                    result.allocationStatusRecords.forEach(element => {
+                if (result.allocationStatusList) {
+                    result.allocationStatusList.forEach(element => {
                         this.allocationStatusList.push(element);
                         if (element.defaultForNewAlloc === 'T') {
                             this.submitData.allocationStatus = element.allocStatus;
@@ -388,7 +388,7 @@ class MaterialAllocationController extends ComponentController {
                         }
                     } else {
                         this.lowerGridDataListByInvItemNumber = result;
-                        this.issuedQuantityFromModal = result.snBomLower.llQuantity;
+                        //this.issuedQuantityFromModal = result.snBomLower.llQuantity;
                         this.openAllocationQuantityModal();
                     }
                     this.clearInventoryItemNumber();

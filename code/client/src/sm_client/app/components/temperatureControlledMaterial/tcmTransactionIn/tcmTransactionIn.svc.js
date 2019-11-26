@@ -1,4 +1,4 @@
-// LINT_TAG 9EB4890E5CC9F4DFA785E75E7C7E96B17D3235BE470261B71EFF4C404ADED0F9
+// LINT_TAG B9FF5F5925F5CEDAD23E77905CEC9745A14D4EED0374B437027FB910029871E0
 'use strict';
 
 class TcmTransactionInService {
@@ -29,6 +29,11 @@ class TcmTransactionInService {
     getPnListByInventoryNumber(params) {
         return this.dataService.getPnListByInventoryNumber(params).then(result => result.data);
     }
+
+    warningOverdueFreezerOrCoolerCalibrations(params) {
+        return this.dataService.tcmWarningOverdueFreezerOrCoolerCalibrations(params).then(result => result.data);
+    }
+
     static factory(dataService) {
         return new TcmTransactionInService(dataService);
     }

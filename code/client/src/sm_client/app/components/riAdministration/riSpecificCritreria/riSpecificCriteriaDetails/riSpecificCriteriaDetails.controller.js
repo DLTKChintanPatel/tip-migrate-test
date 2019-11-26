@@ -1,4 +1,4 @@
-// LINT_TAG 51D568700994904D82B526664D0CF78E7C4A72295F6D5DD4514EFB0957EAC275
+// LINT_TAG AFB12E26AF1045AD48702DA67B75B48ECB2D1D626A6E14546B49382056380033
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -1415,7 +1415,8 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             {
                 "alignment": 'center',
                 "dataField": 'formula',
-                "caption":   lang.FORMULA
+                "caption":   lang.FORMULA,
+                "minWidth":  300
             }
         ];
         return columns;

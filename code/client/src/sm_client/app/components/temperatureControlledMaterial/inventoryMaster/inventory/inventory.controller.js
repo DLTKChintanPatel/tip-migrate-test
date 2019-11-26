@@ -1,4 +1,4 @@
-// LINT_TAG 7D210661083B1FFC7192B2990D291E937ADC4B7DF2B531EDA87DFEF23F0FC7E9
+// LINT_TAG 959B68AD792BB90662E2F0C14E3A52EC860B437D84127965F7CBF8B8B8B63A45
 'use strict';
 import $log from 'hlog';
 import InventoryMasterController from './../inventoryMaster.controller';
@@ -482,7 +482,14 @@ class inventoryController extends InventoryMasterController {
                                         });
                                 }
                             } else {
-                                resolve({ "data": true });
+                                return this.warningOverdueFreezerOrCoolerCalibrations(inventory).then(res => {
+                                    if (res === true) {
+                                        resolve({ "data": true });
+                                    } else {
+                                        resolve({ "data": false, "focusElement": '#toolNumInput' });
+                                    }
+                                });
+                                // resolve({ "data": true });
                             }
                         });
                 } else {
@@ -508,11 +515,45 @@ class inventoryController extends InventoryMasterController {
                                     });
                             }
                         } else {
-                            resolve({ "data": true });
+                            return this.warningOverdueFreezerOrCoolerCalibrations(inventory).then(res => {
+                                if (res === true) {
+                                    resolve({ "data": true });
+                                } else {
+                                    resolve({ "data": false, "focusElement": '#toolNumInput' });
+                                }
+                            });
+                            // resolve({ "data": true });
                         }
                     });
                     // resolve({ "data": true });
                 }
+            }
+        });
+    }
+
+    warningOverdueFreezerOrCoolerCalibrations(inventory) {
+        let params = {
+            "toolNum":      inventory.toolNum,
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.dataService.tcmWarningOverdueFreezerOrCoolerCalibrations(params).then(data => {
+            if (data.data.message === "THE_ASSET_NUMBER_ENTERED_IS_OVERDUE_FOR_CALIBRATION_AND_OR_PREVENTIVE_MAINTENANCE") {
+                let warningMessage = this.vari[0].THE_ASSET_NUMBER_ENTERED_IS_OVERDUE_FOR_CALIBRATION_AND_OR_PREVENTIVE_MAINTENANCE;
+                return this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+                    if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        return true;
+                    } else {
+                        return false;
+                    }
+                });
+            } else if (data.data.message) {
+                return this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then(res => {
+                    if (res == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                        return false;
+                    }
+                });
+            } else if (data.data.valid === true) {
+                return true;
             }
         });
     }

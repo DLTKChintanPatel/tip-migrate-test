@@ -1,4 +1,4 @@
-// LINT_TAG 738C9B2C53D8A681C6BE068D6521782685B3E4D507A20636DB89DD860FFD7706
+// LINT_TAG 6C4D5E9C6EA99A1E9DF8615E15E27EECF4E79A23830C32D3E035E7377A0661C4
 'use strict';
 import $log from 'hlog';
 import TmSkillClassificationController from '../tmSkillClassification.controller';
@@ -23,6 +23,7 @@ class TmSkillClassificationFormViewController extends TmSkillClassificationContr
 
         if (this.domain.recordEdited) {
             this.record.businessUnit = this.userData.businessUnit;
+            this.record.revisedBy = this.userData.loginId;
         }
 
         let self = this;
@@ -45,6 +46,7 @@ class TmSkillClassificationFormViewController extends TmSkillClassificationContr
             self.record = [];
             self.record = {
                 "businessUnit": self.userData.businessUnit,
+                "revisedBy":    self.userData.loginId
             };
         } );
         $scope.$on( 'DELETE_DATA', function ( event, arg ) {

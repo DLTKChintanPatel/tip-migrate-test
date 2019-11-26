@@ -1,4 +1,4 @@
-// LINT_TAG D97E74C3EEF0CF688E09144E13863E00C0C2F23742A67ABB2948A04B3FE7126A
+// LINT_TAG C1F3143C5CFE39C4B7ED69EFFB980341119C2EC26DC40F24FB67D7AC9C47F52B
 /**
  * Base controller class
  */
@@ -1060,8 +1060,10 @@ class ComponentController {
             let hours = pad.substring(0, pad.length - str.length) + str;
             str = "" + date.getMinutes();
             let minutes = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getSeconds();
+            let seconds = pad.substring(0, pad.length - str.length) + str;
 
-            let frmtDate = (month + '/' + day + '/' + year + " " + hours + ":" + minutes );
+            let frmtDate = (month + '/' + day + '/' + year + " " + hours + ":" + minutes + ":" + seconds );
             return frmtDate;
         } else {
             return null;

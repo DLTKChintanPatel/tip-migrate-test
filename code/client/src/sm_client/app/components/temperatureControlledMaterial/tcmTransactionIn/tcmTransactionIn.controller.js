@@ -1,4 +1,4 @@
-// LINT_TAG 9BDB29020B292784A0B0C4B1551A49F0AF3F8E61F1692959AC71C8BFAEE0BCD0
+// LINT_TAG 1DEABE3B366172C3F6AC4D21986C99F545F21931907B97884809C80662EBAE0D
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -268,29 +268,67 @@ class TcmTransactionInController extends ComponentController {
 
     //@API Calls
 
+    warningOverdueFreezerOrCoolerCalibrations() {
+        if (this.currentRecord && this.isNullOrEmpty(this.currentRecord.toolNum)) {
+            return new Promise((resolve, reject) => {
+                resolve(true);
+            });
+        }
+
+        let params = {
+            "toolNum":      this.currentRecord.toolNum,
+            "businessUnit": this.userData.businessUnit
+        };
+        return this.tcmTransactionInService.warningOverdueFreezerOrCoolerCalibrations(params).then(data => {
+            if (data.message === "THE_ASSET_NUMBER_ENTERED_IS_OVERDUE_FOR_CALIBRATION_AND_OR_PREVENTIVE_MAINTENANCE") {
+                let warningMessage = this.vari[0].THE_ASSET_NUMBER_ENTERED_IS_OVERDUE_FOR_CALIBRATION_AND_OR_PREVENTIVE_MAINTENANCE;
+                return this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+                    if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        return true;
+                    } else {
+                        this.setFocus('assetNumberFld');
+                        return false;
+                    }
+                });
+            } else if (data.message) {
+                return this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK).then(res => {
+                    if (res == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                        return false;
+                    }
+                });
+            } else if (data.valid === true) {
+                return true;
+            }
+        });
+    }
+
     submitTransactions() {
         if (this.currentRecord.inventoryStatus && (
             this.currentRecord.transactionType != 'WorkOrder' ||
                 this.currentRecord.allocationStatus
         )) {
-            let params = {
-                "inventoryList":             this.transactionGridData,
-                "inventoryStatus":           this.currentRecord.inventoryStatus,
-                "allocationStatus":          this.currentRecord.allocationStatus,
-                "toolNum":                   this.currentRecord.toolNum,
-                "businessUnit":              this.userData.businessUnit,
-                "transactionType":           this.currentRecord.transactionType,
-                "storageType":               this.currentRecord.storageType,
-                "materialExpirSupOverrides": this.materialExpirSupOverrides
-            };
-            this.tcmTransactionInService.saveTcmTransactionInRecord(params).then(data => {
-                if (data.message) {
-                    this.showWarningMessage(data.message);
-                } else {
-                    if (data.transactionPkList) {
-                        this.printSheet(data.transactionPkList);
-                    }
-                    this.resetScreen();
+            this.warningOverdueFreezerOrCoolerCalibrations().then(res => {
+                if (res === true) {
+                    let params = {
+                        "inventoryList":             this.transactionGridData,
+                        "inventoryStatus":           this.currentRecord.inventoryStatus,
+                        "allocationStatus":          this.currentRecord.allocationStatus,
+                        "toolNum":                   this.currentRecord.toolNum,
+                        "businessUnit":              this.userData.businessUnit,
+                        "transactionType":           this.currentRecord.transactionType,
+                        "storageType":               this.currentRecord.storageType,
+                        "materialExpirSupOverrides": this.materialExpirSupOverrides
+                    };
+                    this.tcmTransactionInService.saveTcmTransactionInRecord(params).then(data => {
+                        if (data.message) {
+                            this.showWarningMessage(data.message);
+                        } else {
+                            if (data.transactionPkList) {
+                                this.printSheet(data.transactionPkList);
+                            }
+                            this.resetScreen();
+                        }
+                    });
                 }
             });
         }
