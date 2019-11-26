@@ -1,4 +1,4 @@
-// LINT_TAG BF9E9618C3917A0A0982D9CADC1AA3F71E24C1998B397B118487A5EAE7CD6E53
+// LINT_TAG 77007B719EC64B4CBFEB90B0C003D86ADB3750C1A7DABB58B0A775337537B86D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8404,6 +8404,10 @@ class DataService {
 
     nonconformanceCreateMultipleFromLinked(request) {
         return this.doPut('Nonconformances/CreateMultipleFromLinked', request);
+    }
+
+    tcmWarningOverdueFreezerOrCoolerCalibrations(params) {
+        return this.doPut('tcm/warningOverdueFreezerOrCoolerCalibrations', params);
     }
 
     static factory($q, $http, restService) {
