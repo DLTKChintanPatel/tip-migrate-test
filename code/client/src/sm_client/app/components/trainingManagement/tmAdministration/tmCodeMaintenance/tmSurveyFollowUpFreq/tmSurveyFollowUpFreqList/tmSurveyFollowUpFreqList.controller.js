@@ -1,4 +1,4 @@
-// LINT_TAG 1C1CC6185E7080BD4F0DBFF13565894D2785DD25695F5BE8654998616D338D05
+// LINT_TAG 8E4797000E79F88E80D9D43C87F81FF4E2D1A62515241C7D553BBA7F74046F57
 'use strict';
 import $log from 'hlog';
 import TmSurveyFollowUpFreqController from '../tmSurveyFollowUpFreq.controller';
@@ -97,6 +97,18 @@ class TmSurveyFollowUpFreqListController extends TmSurveyFollowUpFreqController 
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang.BUSINESS_UNIT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption":   lang.REVISED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataType":  'date',
+                "dataField": 'dateRevised',
+                "format":    'MM/dd/yyyy HH:mm:ss',
+                "caption":   lang.DATE_REVISED
             }
         ];
         return columns;

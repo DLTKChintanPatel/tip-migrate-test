@@ -1,13 +1,13 @@
-// LINT_TAG 7DD9EBA704F735C060877D1E6554CE4C592BA5FA847CEE162C0DA501A98730E8
+// LINT_TAG 80C2C82D95D17B9D260C9E847EEB6ED97238A94F36130C0F02F284A5E2F900AD
 'use strict';
 import $log from 'hlog';
-import DesignAuthorityController from '../designAuthority.controller'
+import DesignAuthorityController from '../designAuthority.controller';
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class DesignAuthorityListController extends DesignAuthorityController {
     constructor(designAuthorityListService, dataService, $state, designauthoritydomain, $stateParams, $q, $scope, $location, $timeout, designauthorityservice) {
-        super(designAuthorityListService, dataService, $state, designauthoritydomain, $stateParams, $q, $scope)
+        super(designAuthorityListService, dataService, $state, designauthoritydomain, $stateParams, $q, $scope);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -22,8 +22,8 @@ class DesignAuthorityListController extends DesignAuthorityController {
 
         let self = this;
 
-        this.routingListGridData = []
-        if(this.domain.originalGridData){
+        this.routingListGridData = [];
+        if (this.domain.originalGridData) {
             this.routingListGridData = this.domain.originalGridData;
         }
 
@@ -33,10 +33,9 @@ class DesignAuthorityListController extends DesignAuthorityController {
         $scope.$on( 'DELETE_DATA', function ( event, arg ) {
             self.updateGridRow();
         } );
+    }
 
-    } 
-
-    updateGridRow(){
+    updateGridRow() {
         let dataGrid = getGridInstance( this.gridListContainer );
         dataGrid.selectRows(this.domain.currentSelectedRecord, false );
     }
@@ -50,14 +49,14 @@ class DesignAuthorityListController extends DesignAuthorityController {
             "mode": 'row'
         };
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e ); 
+            $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
-            if(self.domain.originalGridData.length > 0){
+            if (self.domain.originalGridData.length > 0) {
                 if ( keys.length == 0 &&  self.domain.currentSelectedRecord == null) {
                     e.component.selectRowsByIndexes( 0 );
                     self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0]: {};
-                }else{
+                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0] : {};
+                } else {
                     e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
                     self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
                     self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
@@ -65,14 +64,14 @@ class DesignAuthorityListController extends DesignAuthorityController {
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );  
+            $log.info( 'onSelectionChanged', e );
             self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];           
+            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             if (gridDoubleClick(e)) {
-                self.navToFormViewTab(); 
+                self.navToFormViewTab();
             } else {
                 self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
                 self.domain.currentSelectedRecord = e.data;
@@ -81,27 +80,38 @@ class DesignAuthorityListController extends DesignAuthorityController {
         return gridConfig;
     }
 
-    getListGridColumns(lang){
+    getListGridColumns(lang) {
         let columns = [
-           {            
-               alignment: 'center',
-               dataField: 'designAuthority',
-               caption: lang.DESIGN_AUTHORITY
-           }, 
-           {            
-                alignment: 'center',
-                dataField: 'description',
-                caption: lang.DESCRIPTION
+            {
+                "alignment": 'center',
+                "dataField": 'designAuthority',
+                "caption":   lang.DESIGN_AUTHORITY
             },
-            {            
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+            {
+                "alignment": 'center',
+                "dataField": 'description',
+                "caption":   lang.DESCRIPTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption":   lang.REVISED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataType":  'date',
+                "dataField": 'dateRevised',
+                "format":    'MM/dd/yyyy HH:mm:ss',
+                "caption":   lang.DATE_REVISED
             }
-        ]
+        ];
         return columns;
     }
-  
 }
 
 export default DesignAuthorityListController;

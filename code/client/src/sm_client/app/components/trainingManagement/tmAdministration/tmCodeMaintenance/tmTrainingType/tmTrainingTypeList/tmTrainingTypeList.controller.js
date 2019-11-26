@@ -1,4 +1,4 @@
-// LINT_TAG 82FEE81DEC2248531ECF47083D05641A7BDBC8B8A8B7384FD920B31C91476797
+// LINT_TAG 9963C5B9E1B0C6EB677DA2A8F28947E9959109CA26D9A946EF14EBF6DAE60D38
 'use strict';
 import $log from 'hlog';
 import TmTrainingTypeController from '../tmTrainingType.controller';
@@ -97,6 +97,18 @@ class TmTrainingTypeListController extends TmTrainingTypeController {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang.BUSINESS_UNIT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption":   lang.REVISED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataType":  'date',
+                "dataField": 'dateRevised',
+                "format":    'MM/dd/yyyy HH:mm:ss',
+                "caption":   lang.DATE_REVISED
             }
         ];
         return columns;
