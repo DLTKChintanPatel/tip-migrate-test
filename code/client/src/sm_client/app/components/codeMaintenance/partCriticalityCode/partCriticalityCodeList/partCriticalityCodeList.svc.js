@@ -1,4 +1,4 @@
-// LINT_TAG 95E4EA2A26D9322AF35DFE897C941ABA3E405FBFA58F00C33BEB959B9767F06A
+// LINT_TAG 7E72AB5E87C6D95EB4BBBB2832F2490F868C4B0A95C859B6230E3318F12A5188
 'use strict';
 
 class PartCriticalityCodeListService {
@@ -9,33 +9,33 @@ class PartCriticalityCodeListService {
     getListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'partCriticalityCode',
-                caption: lang.PART_CRITICALITY
+                "alignment": 'center',
+                "dataField": 'partCriticalityCode',
+                "caption":   lang.PART_CRITICALITY
             },
             {
-                alignment: 'center',
-                dataField: 'partCriticalityDesc',
-                caption: lang.DESCRIPTION
+                "alignment": 'center',
+                "dataField": 'partCriticalityDesc',
+                "caption":   lang.DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             },
-            {            
-                alignment: 'center',
-                dataField: 'revisedBy',
-                caption: lang.REVISED_BY
+            {
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption":   lang.REVISED_BY
             },
-            {            
-                alignment: 'center',
-                dataType: 'date',
-                dataField: 'dateRevised',
-                format: 'MM/dd/yyyy HH:mm:ss',
-                caption: lang.DATE_REVISED
+            {
+                "alignment": 'center',
+                "dataType":  'date',
+                "dataField": 'dateRevised',
+                "format":    'MM/dd/yyyy HH:mm:ss',
+                "caption":   lang.DATE_REVISED
             }
-        ]
+        ];
         return columns;
     }
 
@@ -44,5 +44,5 @@ class PartCriticalityCodeListService {
     }
 }
 
-PartCriticalityCodeListService.factory.$inject = ['dataService'];
+PartCriticalityCodeListService.factory.$inject = [ 'dataService' ];
 export default PartCriticalityCodeListService;
