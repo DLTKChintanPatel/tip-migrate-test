@@ -1028,6 +1028,10 @@ public class CommonCodeMaintService {
         if(designAuthority != null && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_DESIGN_AUTHORITY");
         } else {
+            if(request.getDesignRecord() != null) {
+                request.getDesignRecord().setDateRevised(dateUtils.getCurrentDBDate());
+                request.getDesignRecord().setRevisedBy(userInfo.getLoginId());
+            }
             designAuthorityDAO.updateSaveDesignAuthority(request.getDesignRecord(), request.isIsNew());
             response.setDesignRecord(designAuthorityDAO.getDesignAuthorityCode(request.getDesignRecord().getDesignAuthority(), businessUnits));
         }
@@ -1070,6 +1074,10 @@ public class CommonCodeMaintService {
         if(defectLocation != null && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_DEFECT_LOCATION");
         } else {
+            if(request.getDefectRecord() != null) {
+                request.getDefectRecord().setDateRevised(dateUtils.getCurrentDBDate());
+                request.getDefectRecord().setRevisedBy(userInfo.getLoginId());
+            }
             defectLocationDAO.updateSaveDefectLocation(request.getDefectRecord(), request.isIsNew());
             response.setDefectRecord(defectLocationDAO.getDefectLocation(businessUnits, request.getDefectRecord().getDefectLocation()));
         }
@@ -1226,6 +1234,10 @@ public class CommonCodeMaintService {
         if(factoryCode != null && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_FACTORY_CODE");
         } else {
+            if(request.getFactoryRecord() != null) {
+                request.getFactoryRecord().setDateRevised(dateUtils.getCurrentDBDate());
+                request.getFactoryRecord().setRevisedBy(userInfo.getLoginId());
+            }
             factoryDAO.updateSaveFactoryCode(request.getFactoryRecord(), request.isIsNew());
             response.setFactoryRecord(factoryDAO.getFactory(request.getFactoryRecord().getFactoryCode(), businessUnits));
         }

@@ -1,8 +1,13 @@
-// LINT_TAG 4E5EEFEA4B7F3DAC2DA5AB74A3D562D5DA65E5DF1F82378F6414EBDBD39DF3FF
+// LINT_TAG C893BDAFF114007B9B6C6E019C3E980CBC48CF3805677B2E0790C8AC01D8FD66
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import java.util.Date;
 
 
 
@@ -19,6 +24,10 @@ public class GDesignAuthority  extends DomainBase {
      @JsonProperty("RStatus")
      private String RStatus;
      private String businessUnit;
+    private String revisedBy;
+    @JsonSerialize(using = JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
+    private Date dateRevised;
 
     public GDesignAuthority() {
     }
@@ -72,6 +81,22 @@ public class GDesignAuthority  extends DomainBase {
     
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public String getRevisedBy() {
+        return revisedBy;
+    }
+
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
+
+    public Date getDateRevised() {
+        return dateRevised;
+    }
+
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
     }
 
 
