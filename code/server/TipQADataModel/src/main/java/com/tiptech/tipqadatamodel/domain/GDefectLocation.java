@@ -1,8 +1,13 @@
-// LINT_TAG 6DE1E6E0801784BBC0444696B7666EDC01B5F44D73857505C505A366CFFA541B
+// LINT_TAG B52A429A37D2D18D0B8F55BE9673494D1A3BCDDB30F796F620279B68D57C258E
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import java.util.Date;
 
 
 
@@ -24,6 +29,10 @@ public class GDefectLocation  extends DomainBase {
      private String appliesToNc;
      private String appliesToRi;
      private String appliesToSfe;
+     private String revisedBy;
+    @JsonSerialize(using = JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
+    private Date dateRevised;
 
     public GDefectLocation() {
     }
@@ -122,6 +131,22 @@ public class GDefectLocation  extends DomainBase {
     
     public void setAppliesToSfe(String appliesToSfe) {
         this.appliesToSfe = appliesToSfe;
+    }
+
+    public String getRevisedBy() {
+        return revisedBy;
+    }
+
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
+
+    public Date getDateRevised() {
+        return dateRevised;
+    }
+
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
     }
 
     @Override

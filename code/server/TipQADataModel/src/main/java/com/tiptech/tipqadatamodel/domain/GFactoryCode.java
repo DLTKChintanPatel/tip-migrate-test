@@ -1,8 +1,13 @@
-// LINT_TAG E991E7056CCDB1D3C7E71C1FE91869FB7C96232E50E6D1DCB4EE5835FC981978
+// LINT_TAG A2353125F5E020731ED31256D06BE167AFBA2B0CE2EB2AEBFC7E31AB7B18ABAD
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import java.util.Date;
 
 
 
@@ -25,6 +30,10 @@ public class GFactoryCode  extends DomainBase {
      private String appliesToCa;
      private String businessUnit;
      private String appliesToDm;
+     private String revisedBy;
+    @JsonSerialize(using = JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
+    private Date dateRevised;
 
     public GFactoryCode() {
     }
@@ -132,6 +141,22 @@ public class GFactoryCode  extends DomainBase {
     
     public void setAppliesToDm(String appliesToDm) {
         this.appliesToDm = appliesToDm;
+    }
+
+    public String getRevisedBy() {
+        return revisedBy;
+    }
+
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
+
+    public Date getDateRevised() {
+        return dateRevised;
+    }
+
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
     }
 
 
