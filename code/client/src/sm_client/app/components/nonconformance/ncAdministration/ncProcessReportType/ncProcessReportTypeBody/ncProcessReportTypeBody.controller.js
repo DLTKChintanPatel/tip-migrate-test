@@ -10,14 +10,15 @@ class ncProcessReportTypeBodyController extends ncProcessReportTypeController {
         this.scope = $scope;
         this.domain = ncprocessreporttypedomain;
         this.ncProcessReportTypeBodyService = ncProcessReportTypeBodyService;
+        this.recordChange();
 
         $( "#closingMemo" ).prop('contenteditable', false );
         $( "#reportMemo" ).prop('contenteditable', false );
 
-        this.record = {};
-        if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
-            this.recordChange();
-        }
+        // this.record = {};
+        // if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
+        //     this.recordChange();
+        // }
 
         // this.domain.currentSelectedRecord.closingMemoText = "";
         // this.domain.currentSelectedRecord.reportFooterMemoText = "";
@@ -69,49 +70,55 @@ class ncProcessReportTypeBodyController extends ncProcessReportTypeController {
             $( "#reportMemo" ).prop('contenteditable', true );
         }
 
-        this.domain.currentSelectedRecord.closingEdited = false;
-        this.domain.currentSelectedRecord.footerEdited = false;
+        // this.domain.currentSelectedRecord.closingEdited = false;
+        // this.domain.currentSelectedRecord.footerEdited = false;
 
-        if(this.domain.currentSelectedRecord.closeMtsn && this.domain.currentSelectedRecord.closeMtsn > 0){
+        if(this.domain.currentSelectedRecord && !this.domain.currentSelectedRecord.closingEdited){
             let params = {
                 rStatus: "A",
                 mtsn: this.domain.currentSelectedRecord.closeMtsn,
                 moduleType: "NC",
                 businessUnit: this.userData.businessUnit
             };
-            this.dataService.getMemo( params )
+            if(this.domain.currentSelectedRecord.closeMtsn && this.domain.currentSelectedRecord.closeMtsn > 0){
+                this.dataService.getMemo( params )
                 .then( data => {
                     $log.info( 'getMemo: ', data );
                     if ( data.data.message ) {
                         this.scope.$emit("SET_WARNING_MESS",data.data.message);
                         angular.element('#warningMess').modal('show');
                     } else {
+                        this.domain.currentSelectedRecord.closingEdited = false;
                         this.domain.currentSelectedRecord.closingMemoText = data.data.memoHtml;
                     }
                 } );
-        }else{
-            this.domain.currentSelectedRecord.closingMemoText = "";
+            } else {
+                this.domain.currentSelectedRecord.closingMemoText = "";
+            }
         }
 
-        if(this.domain.currentSelectedRecord.pageFooterMtsn && this.domain.currentSelectedRecord.pageFooterMtsn > 0){
+        if(this.domain.currentSelectedRecord.pageFooterMtsn && !this.domain.currentSelectedRecord.footerEdited){
             let params = {
                 rStatus: "A",
                 mtsn: this.domain.currentSelectedRecord.pageFooterMtsn,
                 moduleType: "NC",
                 businessUnit: this.userData.businessUnit
             };
-            this.dataService.getMemo( params )
+            if(this.domain.currentSelectedRecord.pageFooterMtsn && this.domain.currentSelectedRecord.pageFooterMtsn > 0){
+                this.dataService.getMemo( params )
                 .then( data => {
                     $log.info( 'getMemo: ', data );
                     if ( data.data.message ) {
                         this.scope.$emit("SET_WARNING_MESS",data.data.message);
                         angular.element('#warningMess').modal('show');
                     } else {
+                        this.domain.currentSelectedRecord.footerEdited = false;
                         this.domain.currentSelectedRecord.reportFooterMemoText = data.data.memoHtml;
                     }
                 } );
-        }else{
-            this.domain.currentSelectedRecord.reportFooterMemoText = "";
+            } else {
+                this.domain.currentSelectedRecord.reportFooterMemoText = "";
+            }
         }
     }
 
@@ -161,7 +168,7 @@ class ncProcessReportTypeBodyController extends ncProcessReportTypeController {
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
                 let goingToState = super.getGoingToState();
-                if (this.domain.recordEdited && goingToState.includes("app.ncprocessreporttype.ncprocessreporttypelist")) {
+                if (this.domain.recordEdited &&  (goingToState.includes("app.ncprocessreporttype.ncprocessreporttypelist") || !goingToState.includes("app.ncprocessreporttype"))) {
                     event.preventDefault();
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
