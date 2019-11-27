@@ -4,7 +4,7 @@
     mods by: Enosis
        date: 11/27/2019
    versions: WEB
-      issue: 
+      issue: TQ-1532
        desc: Add Revised by and Date Revised columns into Cause Code, Complaint Code, Correctve Action Code tables
  New Fields: REVISED_BY, DATE_REVISED
 */

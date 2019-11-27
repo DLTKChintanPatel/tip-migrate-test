@@ -2,9 +2,9 @@
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2019
     mods by: Enosis
-       date: 11/26/2019
+       date: 11/27/2019
    versions: WEB
-      issue: 
+      issue: TQ-1532
        desc: Add Revised by and Date Revised columns into Part Criticality code, Department, Job Code, Export Classification, Bin Location Code, Defect Codes, Part Group, Action Codes table
  New Fields: REVISED_BY, DATE_REVISED
 */
