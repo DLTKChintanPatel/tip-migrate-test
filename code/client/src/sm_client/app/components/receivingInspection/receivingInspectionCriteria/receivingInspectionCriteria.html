@@ -18,6 +18,7 @@
     </div>
     <div style="display: flex; justify-content: center;">
         <div>
+            <button class="btn" title="{{vm.vari[0].VIEW_OVERRIDE}}" ng-click="vm.openSkillLevelOverride()">{{vm.vari[0].VIEW_OVERRIDE}}</button>
             <button class="btn" title="{{vm.vari[0].EXPAND}}" ng-click="vm.shrinkCriteriaGrid()"><span class="glyphicon glyphicon-arrow-up"></span></button>
             <button class="btn" title="{{vm.vari[0].SHOW_ALL}}" ng-click="vm.expandCriteriaGrid()"><span class="glyphicon glyphicon-arrow-down"></span></button>
         </div>
@@ -547,3 +548,5 @@
         </div>
     </div>
 </div>
+
+<tipskillleveloverridemodal lang='vm.vari[0]' pagescope='vm'></tipskillleveloverridemodal>
