@@ -9407,3 +9407,5 @@ THE_ASSET_NUMBER_ENTERED_IS_OVERDUE_FOR_CALIBRATION_AND_OR_PREVENTIVE_MAINTENANC
 MUST_UPDATE_DM_TO_FOLLOWING_STATE = Update function must be used to reverse released document past waiting released status
 GT_MASTER_NEXT_CALIBRATION_WILL_BE_RECALCULATED = The following assets %1% will have the Date Next Calibration Due Date Recalculated based on the GT Master and current Asset Status. Do you wish to continue?
 DATE_NEXT_DUE_NEEDED_FOR_ASSET_STATUS = A Date Next Calibration Due is required when a Recalculate Asset Status is used
+OVERRIDE_BY=Override By
+OVERRIDE_DATE=Override Date
