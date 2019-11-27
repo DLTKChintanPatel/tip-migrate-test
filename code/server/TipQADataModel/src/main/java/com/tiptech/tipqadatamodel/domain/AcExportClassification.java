@@ -1,4 +1,4 @@
-// LINT_TAG A29A1D203688732908449FF22D5FEF3FC3D0E8E275CE59625D784DCD9F7C280A
+// LINT_TAG C6D6773665948F20D759D8A722FDF35FE117CDB804F4D4E5A67CA3457F6853DF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,13 @@
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+
+
+import java.util.Date;
 
 /**
  *
@@ -19,6 +26,10 @@ public class AcExportClassification extends DomainBase{
     private String exportClassificationDesc;
     @JsonProperty("RStatus")
     private String RStatus;
+    private String revisedBy;
+    @JsonSerialize(using= JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+    private Date dateRevised;
 
     public AcExportClassification() {
     }
@@ -54,5 +65,20 @@ public class AcExportClassification extends DomainBase{
     public void setRStatus(String RStatus) {
         this.RStatus = RStatus;
     }
-    
+
+    public String getRevisedBy() {
+        return revisedBy;
+    }
+
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
+
+    public Date getDateRevised() {
+        return dateRevised;
+    }
+
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
+    }
 }

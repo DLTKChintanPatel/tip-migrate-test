@@ -1,4 +1,4 @@
-// LINT_TAG F6272C5DD0601A3DBEE49DB241FFECF2CD62FE8AF4AFE497D5848587268ED947
+// LINT_TAG 30136277A9289F65E583BAE661C7F1B6CAD06C8486166B23687127FCF8328013
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -117,7 +117,6 @@ import com.tiptech.tipqadatamodel.domain.ChEnvironment;
 import com.tiptech.tipqadatamodel.domain.ChEventLocation;
 import com.tiptech.tipqadatamodel.domain.ChManufacturerSite;
 import com.tiptech.tipqadatamodel.domain.ChSource;
-import com.tiptech.tipqadatamodel.domain.SfeWorkOrderPriority;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceDepartmentListResponseDTO;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceSubscriptionIdentifierRequestDTO;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceSubscriptionIdentifierResponseDTO;
@@ -150,7 +149,6 @@ import com.tiptech.tipqadatamodel.domain.GFactoryCode;
 import com.tiptech.tipqadatamodel.domain.GFindingCodes;
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
-import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.GLocToBinLocRel;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GManufacturer;
@@ -221,12 +219,14 @@ import com.tiptech.tipqadatamodel.domain.GtTypeHist;
 import com.tiptech.tipqadatamodel.domain.GtVendUse;
 import com.tiptech.tipqadatamodel.domain.IpType;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
+import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceDepartmentListRequestDTO;
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceDepartmentListResponseDTO;
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceSubscriptionIdentRequestDTO;
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceSubscriptionIdentResponseDTO;
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceWorkShiftRequestDTO;
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceWorkShiftResponseDTO;
+import com.tiptech.tipqadatamodel.domain.SfeWorkOrderPriority;
 import com.tiptech.tipqadatamodel.domain.TmWorkShift;
 import com.tiptech.tipqadatamodel.dto.ActionCodeDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ActionCodeListRequestDTO;
@@ -971,7 +971,10 @@ public class CommonCodeMaintService {
         if(binCode != null && request.getIsNew() == true) {
             response.setMessage("DUPLICATE_BIN_LOCATION");
         } else {
-            gBinLocationCodesDAO.updateSaveBinLocation(request.getBinRecord(), request.getIsNew());
+            GBinLocationCodes requestBinCode = request.getBinRecord();
+            requestBinCode.setDateRevised(dateUtils.getCurrentDBDate());
+            requestBinCode.setRevisedBy(userInfo.getLoginId());
+            gBinLocationCodesDAO.updateSaveBinLocation(requestBinCode, request.getIsNew());
             response.setBinRecord(gBinLocationCodesDAO.getBinLocationCode(request.getBinRecord().getBinLocationCode(), businessUnits));
         }
 
@@ -1054,6 +1057,8 @@ public class CommonCodeMaintService {
         } else if (!request.isIsNew() && !"A".equals(request.getDefectRecord().getRStatus()) && "0".equals(request.getDefectRecord().getDefectCode())) {
             response.setMessage("DELETING_DEFECT_CODE_ZERO_IS_NOT_ALLOWED");
         } else {
+            request.getDefectRecord().setDateRevised(dateUtils.getCurrentDBDate());
+            request.getDefectRecord().setRevisedBy(userInfo.getLoginId());
             defectCodesDAO.updateSaveDefectCode(request.getDefectRecord(), request.isIsNew());
             response.setDefectRecord(defectCodesDAO.getDefectCode(request.getDefectRecord().getDefectCode(), businessUnits));
         }
@@ -1283,6 +1288,8 @@ public class CommonCodeMaintService {
             updatedGPartGroup.setPartGroupDesc(request.getPartGroupRecord().getPartGroupDesc());
             updatedGPartGroup.setRStatus(request.getPartGroupRecord().getRStatus());
             updatedGPartGroup.setBusinessUnit(request.getPartGroupRecord().getBusinessUnit());
+            updatedGPartGroup.setRevisedBy(userInfo.getLoginId());
+            updatedGPartGroup.setDateRevised(dateUtils.getCurrentDBDate());
             gPartGroupDAO.updateSaveGPartGroup(updatedGPartGroup, request.isIsNew());
             response.setPartGroup(gPartGroupDAO.getPartGroupAsDTO(request.getPartGroupRecord().getPartGroup(), businessUnits));
         }
@@ -1466,6 +1473,8 @@ public class CommonCodeMaintService {
                 if(!clauseCodes.isEmpty() && !request.isIsNew()) {
                     request.getActionCode().setGActionCodesPk(clauseCodes.get(0).getGActionCodesPk());
                 }
+                request.getActionCode().setDateRevised(dateUtils.getCurrentDBDate());
+                request.getActionCode().setRevisedBy(userInfo.getLoginId());
                 gActionCodeDAO.updateSaveActionCode(request.getActionCode(), request.isIsNew());
                 listRequest = new ActionCodeListRequestDTO();
                 listRequest.setBusinessUnit(request.getActionCode().getBusinessUnit());
@@ -1666,6 +1675,8 @@ public class CommonCodeMaintService {
                 response.setMessage("DUPLICATE_RECORD");
             }
         } else {
+            request.getDepartmentRecord().setRevisedBy(userInfo.getLoginId());
+            request.getDepartmentRecord().setDateRevised(dateUtils.getCurrentDBDate());
             GDepartments departmentRecord = departmentDAO.saveOrUpdateDepartmentRecord(request.getDepartmentRecord(), request.isIsNew());
 //            if(request.isIsNew()) {
 //                departmentRecord.setGdepartmentsPk(departmentRecord.getGdepartmentsPk() );
@@ -5545,6 +5556,8 @@ public class CommonCodeMaintService {
                 response.setMessage("DUPLICATE_RECORD");
             }
         } else {
+            request.getExportClassificationRecord().setRevisedBy(userInfo.getLoginId());
+            request.getExportClassificationRecord().setDateRevised(dateUtils.getCurrentDBDate());
             AcExportClassification exportClassificationRecord = accessControlDAO.saveOrUpdateExportClassificationRecord(request.getExportClassificationRecord(), request.isIsNew());
             response.setExportClassificationRecord(exportClassificationRecord);
         }

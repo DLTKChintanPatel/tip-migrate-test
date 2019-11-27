@@ -1,11 +1,16 @@
-// LINT_TAG 157EEBA96EC4C61A722E3BC4ADDA3D5CF960EC5960EC2343E2182A41F9649AA
+// LINT_TAG 7811A1EBECE54A685A695C03C8C8BCCD0635DE23DEDE96E2DAD947EB8C5304E2
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+
+
 import java.math.BigDecimal;
-
-
+import java.util.Date;
 
 
 /**
@@ -35,6 +40,10 @@ public class GDefectCodes  extends DomainBase {
      private String appliesToIp;
      private String forceCompDetails;
      private String appliesToCh;
+    private String revisedBy;
+    @JsonSerialize(using= JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+    private Date dateRevised;
 
     public GDefectCodes() {
     }
@@ -255,9 +264,21 @@ public class GDefectCodes  extends DomainBase {
         return "GDefectCodes{" + "GDefectCodesPk=" + GDefectCodesPk + ", defectCode=" + defectCode + ", defLongDesc=" + defLongDesc + ", RStatus=" + RStatus + ", excludeFromDpm=" + excludeFromDpm + ", businessUnit=" + businessUnit + ", appliesToFracas=" + appliesToFracas + ", appliesToNc=" + appliesToNc + ", appliesToSn=" + appliesToSn + ", forceFailChain=" + forceFailChain + ", componentDefect=" + componentDefect + ", assembly=" + assembly + ", operErrorDefect=" + operErrorDefect + ", forceNcCreation=" + forceNcCreation + ", appliesToSpr=" + appliesToSpr + ", useForExcessiveRework=" + useForExcessiveRework + ", useForExcessiveDelidding=" + useForExcessiveDelidding + ", appliesToIp=" + appliesToIp + ", forceCompDetails=" + forceCompDetails + ", appliesToCh=" + appliesToCh + '}';
     }
 
+    public String getRevisedBy() {
+        return revisedBy;
+    }
 
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
 
+    public Date getDateRevised() {
+        return dateRevised;
+    }
 
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
+    }
 }
 
 

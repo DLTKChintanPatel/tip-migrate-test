@@ -1,4 +1,4 @@
-// LINT_TAG 9AA81D723735F37D7A20D2D867A399402A67579931F47CF4BCCE0C87ACFA7386
+// LINT_TAG CA0520D4146DB26E4EA7748287D77E3BC18E0AD66397EE77EB8CAA7018E02A1A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -101,6 +101,8 @@ public class TmCodeMaintService {
             if(request.getIsNew() == true){
                 request.getJobTypeRecord().setRStatus("A");
             }
+            request.getJobTypeRecord().setDateRevised(dateUtils.getCurrentDBDate());
+            request.getJobTypeRecord().setRevisedBy(userInfo.getLoginId());
             tmCodeMaintDAO.saveOrUpdate(request.getJobTypeRecord());
             response.setJobTypeRecord(tmCodeMaintDAO.getJobTypeCode(request.getJobTypeRecord().getJobCode(), businessUnits));
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 98AD48D1678A0E731B0DBE7DF0BDAE3AB175779129A4D4F326FEDD86FE8D90F8
+// LINT_TAG 7BB96DE8E63E6881FB1F850BEBF6C5FDF542F5A3359B16EAFDEBD18B0600F1DF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,12 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+
+import java.util.Date;
 
 /**
  *
@@ -19,6 +25,10 @@ public class PartGroupDTO {
     @JsonProperty("RStatus")
     private String RStatus;
     private String businessUnit;
+    private String revisedBy;
+    @JsonSerialize(using= JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+    private Date dateRevised;
 
     public long getGPartGroupPk() {
         return GPartGroupPk;
@@ -58,6 +68,22 @@ public class PartGroupDTO {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public String getRevisedBy() {
+        return revisedBy;
+    }
+
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
+
+    public Date getDateRevised() {
+        return dateRevised;
+    }
+
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
     }
 
     @Override

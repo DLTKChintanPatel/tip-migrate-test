@@ -1,4 +1,4 @@
-// LINT_TAG 154F24CF324B1DFFC3A4748536B7EBF704E4297222AB3EC6DB1C603801E2E5BE
+// LINT_TAG C41FE07B4E34A6835AEDAE4EA2802E4ED4C1E2C7B838A5A346D9A29AF0FB838A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4804,6 +4804,9 @@ public class InterfaceToTipQaDAO {
                     if (newRecord) {
                         gDepartment.setAppliesToDmViewer("F");
                     }
+
+                    gDepartment.setDateRevised(dateUtils.getCurrentDBDate());
+                    gDepartment.setRevisedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
 
                     Boolean saveResult = true;
                     try {

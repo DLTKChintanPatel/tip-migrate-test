@@ -1,7 +1,14 @@
-// LINT_TAG F057D4E5C7167937D0FD3F0FBD2DEC0660426BB55EFF4C21AA06FF4A9C18BBD4
+// LINT_TAG 4AC04107D74754B55B48AB094F3FF79A47520750F43F91A05ECFD4E314066D8B
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+
+
+import java.util.Date;
 
 public class GBinLocationCodes extends DomainBase {
     private long gBinLocationCodesPk;
@@ -11,7 +18,11 @@ public class GBinLocationCodes extends DomainBase {
     private String RStatus;
     private String businessUnit;
     private String fieldName;
-    
+    private String revisedBy;
+    @JsonSerialize(using= JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+    private Date dateRevised;
+
     public GBinLocationCodes() {
         
     }
@@ -64,4 +75,19 @@ public class GBinLocationCodes extends DomainBase {
         this.fieldName = fieldName;
     }
 
+    public String getRevisedBy() {
+        return revisedBy;
+    }
+
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
+
+    public Date getDateRevised() {
+        return dateRevised;
+    }
+
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
+    }
 }
