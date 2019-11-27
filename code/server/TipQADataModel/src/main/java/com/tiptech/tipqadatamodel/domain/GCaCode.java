@@ -1,8 +1,13 @@
-// LINT_TAG 9ED3741DD4A4CA7BD2B2AC1C895ABAD92DD9A23A04BFE7F12E9D5AB7D019C131
+// LINT_TAG 1AC89A31F3A04A7D650C562C69E23B3E93C1582D684B5AFBE9E9CCE6C98CB5EC
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import java.util.Date;
 
 
 
@@ -24,6 +29,10 @@ public class GCaCode  extends DomainBase {
      private String chTrace;
      private String appliesToFracas;
      private String appliesToSpr;
+     private String revisedBy;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+     private Date dateRevised;
 
     public GCaCode() {
     }
@@ -124,6 +133,22 @@ public class GCaCode  extends DomainBase {
         this.appliesToSpr = appliesToSpr;
     }
 
+    public String getRevisedBy() {
+        return revisedBy;
+    }
+
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
+
+    public Date getDateRevised() {
+        return dateRevised;
+    }
+
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
+    }
+    
     @Override
     public String toString() {
         return "GCaCode{" + "GCaCodePk=" + GCaCodePk + ", correctCode=" + correctCode + ", correctLongDesc=" + correctLongDesc + ", ncTrace=" + ncTrace + ", caTrace=" + caTrace + ", RStatus=" + RStatus + ", businessUnit=" + businessUnit + ", chTrace=" + chTrace + ", appliesToFracas=" + appliesToFracas + ", appliesToSpr=" + appliesToSpr + '}';

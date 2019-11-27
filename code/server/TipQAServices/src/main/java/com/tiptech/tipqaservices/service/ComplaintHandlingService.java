@@ -604,7 +604,7 @@ public class ComplaintHandlingService {
     }
 
     @Transactional
-    public ProductGroupUpdateResponseDTO saveUpdateProductGroup(ProductGroupUpdateRequestDTO req) {
+    public ProductGroupUpdateResponseDTO saveUpdateProductGroup(ProductGroupUpdateRequestDTO req) throws SQLException {
         Session session = sessionFactory.getCurrentSession();
         ProductGroupUpdateResponseDTO response = new ProductGroupUpdateResponseDTO();
         List<String> businessUnitList = new ArrayList<>();
@@ -627,6 +627,10 @@ public class ComplaintHandlingService {
                 productGroup = new ChProductGroup();
             }
             PropertyHelper.copyProperties(req.getProductGroupRecord(), productGroup);
+            if(productGroup != null) {
+                productGroup.setDateRevised(dateUtils.getCurrentDBDate());
+                productGroup.setRevisedBy(userInfo.getLoginId());
+            }
             productGroupDAO.saveUpdateProductGroup(session, productGroup);
             productGroupList = productGroupDAO.getProductGroupList(session, req.getProductGroupRecord().getProductGroup(), null, null, businessUnitList);
             if (!isNull(productGroupList) && !productGroupList.isEmpty()) {
@@ -646,7 +650,7 @@ public class ComplaintHandlingService {
     }
 
     @Transactional
-    public ProductSubgroupUpdateResponseDTO saveUpdateProductSubgroup(ProductSubgroupUpdateRequestDTO req) {
+    public ProductSubgroupUpdateResponseDTO saveUpdateProductSubgroup(ProductSubgroupUpdateRequestDTO req) throws SQLException {
         Session session = sessionFactory.getCurrentSession();
         ProductSubgroupUpdateResponseDTO response = new ProductSubgroupUpdateResponseDTO();
         List<String> businessUnitList = new ArrayList<>();
@@ -669,6 +673,10 @@ public class ComplaintHandlingService {
                 productSubgroup = new ChProductSubgroup();
             }
             PropertyHelper.copyProperties(req.getProductSubgroupRecord(), productSubgroup);
+            if(productSubgroup != null) {
+                productSubgroup.setDateRevised(dateUtils.getCurrentDBDate());
+                productSubgroup.setRevisedBy(userInfo.getLoginId());
+            }
             productGroupDAO.saveUpdateProductSubgroup(session, productSubgroup);
             productSubgroupList = productGroupDAO.getProductSubgroupList(session, req.getProductSubgroupRecord().getProductSubgroup(), null, null, businessUnitList);
             if (!isNull(productSubgroupList) && !productSubgroupList.isEmpty()) {

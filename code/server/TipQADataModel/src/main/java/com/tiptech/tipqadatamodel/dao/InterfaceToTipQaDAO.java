@@ -1,4 +1,4 @@
-// LINT_TAG 154F24CF324B1DFFC3A4748536B7EBF704E4297222AB3EC6DB1C603801E2E5BE
+// LINT_TAG 8DE111D2A8749951A51AD70B677222150080E0E182EF2AC364005E2DA37DFF59
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1382,6 +1382,8 @@ public class InterfaceToTipQaDAO {
                     commodity.setHostLastImportDate(stgCommodity.getHostLastImportDate());
                     commodity.setHostMrpType(stgCommodity.getHostMrpType());
                     commodity.setHostOrganization(stgCommodity.getHostOrganization());
+                    commodity.setDateRevised(dateUtils.getCurrentDBDate());
+                    commodity.setRevisedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                     applyOverwriteSettings(logId, agentInfo, stgCommodity, commodity, newRecord,
                             new HashMap<>(), null);
                     Boolean saveResult = false;
@@ -3566,6 +3568,8 @@ public class InterfaceToTipQaDAO {
                         }
 
                         copyProperties(stgClauseCode, gClauseCode, getNullPropertyNames(stgClauseCode));
+                        gClauseCode.setDateRevised(dateUtils.getCurrentDBDate());
+                        gClauseCode.setRevisedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                         Boolean saveResult = true;
                         try {
                             gClauseCodeDAO.saveOrUpdateClauseCode(gClauseCode, newRecord);
@@ -4159,6 +4163,8 @@ public class InterfaceToTipQaDAO {
                 }
                 copyProperties(stgLocationCode, gLocationCodes, propertiesToSkip);
                 gLocationCodes.setLocateCode(stgLocationCode.getLocationCode());
+                gLocationCodes.setDateRevised(dateUtils.getCurrentDBDate());
+                gLocationCodes.setRevisedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                 if(!Objects.isNull(stgLocationCode.getLocationCodeDesc())) {
                     gLocationCodes.setLocateCodeDesc(stgLocationCode.getLocationCodeDesc());
                 }
@@ -4804,6 +4810,9 @@ public class InterfaceToTipQaDAO {
                     if (newRecord) {
                         gDepartment.setAppliesToDmViewer("F");
                     }
+
+                    gDepartment.setDateRevised(dateUtils.getCurrentDBDate());
+                    gDepartment.setRevisedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
 
                     Boolean saveResult = true;
                     try {

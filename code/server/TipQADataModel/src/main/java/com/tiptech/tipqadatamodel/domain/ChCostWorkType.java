@@ -1,6 +1,13 @@
-// LINT_TAG 7D7F5D55E16C465623EA9E4A47D68B10CADBA0B29CBEC2425F33CD64BEF01CA7
+// LINT_TAG 75FC4955F20E0A4001A8194BC08D2628608F7E0972DE93F1ECC6A2B83ADB149E
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import java.util.Date;
+
 
 
 
@@ -9,12 +16,15 @@ package com.tiptech.tipqadatamodel.domain;
  */
 public class ChCostWorkType  extends DomainBase {
 
-
-     private long chCostWorkTypePk;
-     private String costWorkType;
-     private String businessUnit;
-     private String costWorkTypeDesc;
-     private String RStatus;
+    private long chCostWorkTypePk;
+    private String costWorkType;
+    private String businessUnit;
+    private String costWorkTypeDesc;
+    private String RStatus;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    private Date dateRevised;
+    private String revisedBy;
 
     public ChCostWorkType() {
     }
@@ -70,9 +80,19 @@ public class ChCostWorkType  extends DomainBase {
         this.RStatus = RStatus;
     }
 
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
+    }
 
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
 
+    public Date getDateRevised() {
+        return dateRevised;
+    }
 
+    public String getRevisedBy() {
+        return revisedBy;
+    }
 }
-
-

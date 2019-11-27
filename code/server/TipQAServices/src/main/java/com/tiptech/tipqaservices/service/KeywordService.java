@@ -1,4 +1,4 @@
-// LINT_TAG 5CB65553E45D54E2B712FC37C9A435FFE57A40378F77DCA0897DDF323175B59D
+// LINT_TAG D0C9C8DF099067153E7651CF2C23B065D033A18202A7A6F64BBAF45D3BA40760
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -59,7 +59,7 @@ public class KeywordService {
     public KeywordResponseDTO deleteGKeywordRecord(KeywordRequestDTO request) throws Exception {
         KeywordResponseDTO response = new KeywordResponseDTO();
         GKeyword keyword = request.getGKeyword();
-        keywordDAO.deleteOrReactivateGKeyword(keyword.getGKeywordPk());
+        keywordDAO.deleteOrReactivateGKeyword(keyword.getGKeywordPk(), userInfo.getLoginId(), dateUtils.getCurrentDBDate());
         return response;
     }
 

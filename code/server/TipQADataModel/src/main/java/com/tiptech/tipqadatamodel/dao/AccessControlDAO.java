@@ -1,4 +1,4 @@
-// LINT_TAG DC0B4457734FBB2964ECAD599F34F0BEB16106C33074587E991A9AF20F7228A3
+// LINT_TAG 39EA53E357C1752C0F78D940074CC72F9573A01530D2D5FCD3824E1E71BE9265
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -1482,7 +1482,9 @@ public class AccessControlDAO extends BaseDAO {
             String personnelTitle,
             String personnelTitleDesc,
             String rStatus,
-            String businessUnit) throws Exception {
+            String businessUnit,
+            String revisedBy,
+            Date dateRevised) throws Exception {
         AcPersonnelTitle acPersonnelTitle = new AcPersonnelTitle();
 
         if (acPersonnelTitlePk != null && acPersonnelTitlePk > 0) {
@@ -1492,6 +1494,8 @@ public class AccessControlDAO extends BaseDAO {
         acPersonnelTitle.setPersonnelTitleDesc(personnelTitleDesc);
         acPersonnelTitle.setRStatus(rStatus);
         acPersonnelTitle.setBusinessUnit(businessUnit);
+        acPersonnelTitle.setRevisedBy(revisedBy);
+        acPersonnelTitle.setDateRevised(dateRevised);
 
         Transaction tx = null;
         Session session = sessionFactory.openSession();

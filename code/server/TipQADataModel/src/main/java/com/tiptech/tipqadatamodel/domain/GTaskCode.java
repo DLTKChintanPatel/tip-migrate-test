@@ -1,4 +1,4 @@
-// LINT_TAG 4AA8A26024DFAB13D49292C8F905915B4D0780AFFF77863C2D6D25B36084A9F0
+// LINT_TAG 66484AA4BE87AD0CE10F52AACA3894ECD2CA545E0592007C5ECA376AAB13C5D0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,8 +8,8 @@ package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.util.Date;
 
 /**
@@ -18,19 +18,19 @@ import java.util.Date;
  */
 public class GTaskCode extends DomainBase {
 
-     private String taskCode;
-     private String taskDesc;
-     private Long taskPlanMtsn;
-     private long attachGrpTaskPlan;
-     private String RStatus;
-     private String businessUnit;
-     private String appliesToDM;
-     private String taskPlanCompletion;
-     private String stringTaskPlanMtsn;
+    private String taskCode;
+    private String taskDesc;
+    private Long taskPlanMtsn;
+    private long attachGrpTaskPlan;
+    private String RStatus;
+    private String businessUnit;
+    private String appliesToDM;
+    private String taskPlanCompletion;
+    private String stringTaskPlanMtsn;
     private String whoModified;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
-     private Date dateModified;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    private Date dateModified;
 
     public GTaskCode() {
     }
