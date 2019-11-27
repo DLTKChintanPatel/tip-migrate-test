@@ -1,4 +1,4 @@
-// LINT_TAG CF6825380CE857D431BBEC374E0B40210903277CE59714E4DC8687C78096DC4F
+// LINT_TAG 416E62E895FF541DDBD848641D29113B74C40FE051CF0CE30AC4841BE28BCB0A
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -147,7 +147,7 @@ class IpInspectResultController extends IpInspectController {
                 if (this.inspectionData && this.inspectionData.ipRec && this.inspectionData.ipRec.ipsn > 0) {
                     this.unlockIP( false );
                     this.domain.lockedByOther = false;
-                    this.notificationService.unsubscribe("IP" + this.inspectionData.ipRec.ipsn + this.userData.businessUnit, this);  
+                    this.notificationService.unsubscribe("IP" + this.inspectionData.ipRec.ipsn + this.userData.businessUnit, this);
                 }
                 doLogout = false;
                 break;
@@ -163,7 +163,7 @@ class IpInspectResultController extends IpInspectController {
                 super.cleanup();
                 this.unlockIP( true );
                 if (this.inspectionData && this.inspectionData.ipRec && this.inspectionData.ipRec.ipsn > 0) {
-                    this.notificationService.unsubscribe("IP" + this.inspectionData.ipRec.ipsn + this.userData.businessUnit, this);  
+                    this.notificationService.unsubscribe("IP" + this.inspectionData.ipRec.ipsn + this.userData.businessUnit, this);
                 }
                 doLogout = false;
                 break;
@@ -2324,19 +2324,20 @@ class IpInspectResultController extends IpInspectController {
             var critHeader = "";
             if ( row.measurementType === 'V' ) {
                 //                serials = row.serials;
-                critHeader = "Criteria Code: ".concat( row.critCode ).concat( " | Criteria Description: " )
+                critHeader = "<p>Criteria Code: ".concat( row.critCode ).concat( " | Criteria Description: " )
                     .concat( row.critDesc ).concat( " | Min: " ).concat( row.specMin ).concat( " | Target: " ).concat( row.target )
-                    .concat( " | Max: " ).concat( row.specMax ).concat( "\n" );
+                    .concat( " | Max: " ).concat( row.specMax ).concat( "\r\n" );
                 let measurements = this.domain.inspectDetails.specificCriteriaDTOList.filter( c => {
                     return c.critCode === row.critCode && c.critSN === row.critSN && c.critType === row.critType;
                 } );
                 measurements.forEach( m =>{
                     if ( m.serialNumber ) {
-                        critHeader = critHeader.concat( "SN: " ).concat( m.serialNumber ).concat( " | " );
+                        critHeader = critHeader.concat( "SN: " ).concat(m.serialNumber && m.serialNumber != "" ? m.serialNumber : "<blank>").concat( " | " );
                     }
                     critHeader = critHeader.concat( "Piece: " ).concat( m.piece )
-                        .concat( " |  Variable: " ).concat( m.measure ).concat( "\n" );
+                        .concat( " |  Variable: " ).concat( m.measure ).concat( "\r\n" );
                 } );
+                critHeader = critHeader.concat("</p>\r\n");
             }
             defects.push( {
                 "critCode":        row.critCode,
