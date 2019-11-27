@@ -1,4 +1,4 @@
-// LINT_TAG E4FDCA5ECB75C38E25963DEC936BC0FF7F4242892305085B78A3A8491008BF52
+// LINT_TAG F5B9810B6011A5301464751F0966A9A1B40AA99A2A47CD4A7E829B21D236C682
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -9,6 +9,7 @@ import commonCriteriaFindForm from "../../common/commonCriteriaFindForm/commonCr
 import memoTextFindForm from "../../common/memoTextFindForm/memoTextFindForm";
 import infoDrilldownForm from "../../common/infoDrilldownForm/infoDrilldownForm";
 import skillValidation from "../../common/skillValidation/skillValidation";
+import skillLevelOverride from "../../common/skillLevelOverride/skillLevelOverride";
 import assetNumberFindForm  from '../../common/assetNumberFindForm/assetNumberFindForm';
 import messageDialogBox from '../../messageDialogBox/messageDialogBox';
 
@@ -18,6 +19,7 @@ let receivingInspectionCriteria = angular.module('receivingInspectionCriteria', 
     memoTextFindForm.name,
     infoDrilldownForm.name,
     skillValidation.name,
+    skillLevelOverride.name,
     assetNumberFindForm.name,
     messageDialogBox.name
 ])

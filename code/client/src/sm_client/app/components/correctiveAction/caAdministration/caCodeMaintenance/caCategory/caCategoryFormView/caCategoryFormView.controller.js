@@ -1,4 +1,4 @@
-// LINT_TAG FD1D8B42CA2FC663DE1454F408E4707BB7D52757F351008D7EEC2AB1E005CFD2
+// LINT_TAG BB882A1B7BCF2CDFBADB5DA05D7CE6A1D2A2558F1D0EDBF57CDD5CF689A621AE
 'use strict';
 import $log from 'hlog';
 import CACategoryController from './../caCategory.controller';
@@ -128,6 +128,9 @@ class CACategoryFormViewController extends CACategoryController {
                         angular.copy(record, this.domain.currentSelectedRecord);
                         this.domain.currentRecordIndex = idx;
                     }
+                    this.domain.currentSelectedRecord.caCategoryPk = data.data.pkValue;
+                    this.domain.currentSelectedRecord.dateRevised = data.data.dateRevised;
+                    this.domain.currentSelectedRecord.revisedBy = data.data.revisedBy;
                     deferred.resolve();
                 } else {
                     deferred.reject();
@@ -153,6 +156,7 @@ class CACategoryFormViewController extends CACategoryController {
         this.segmentRecord = {};
         this.segmentRecord.businessUnit = this.userData.businessUnit;
         this.segmentRecord.rstatus = "A";
+        this.segmentRecord.revisedBy = this.userData.loginId;
         this.isNew = true;
         this.setUserAccess();
     }

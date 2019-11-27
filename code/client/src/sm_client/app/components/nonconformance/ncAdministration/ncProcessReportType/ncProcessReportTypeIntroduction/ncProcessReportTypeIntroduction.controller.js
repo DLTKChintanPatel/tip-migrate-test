@@ -10,11 +10,11 @@ class ncProcessReportTypeIntroductionController extends ncProcessReportTypeContr
         this.scope = $scope;
         this.domain = ncprocessreporttypedomain;
         this.ncProcessReportTypeIntroductionService = ncProcessReportTypeIntroductionService;
-
+        this.recordChange();
         // this.record = {};
-        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
-            this.recordChange();
-        }
+        // if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
+            
+        // }
 
         // this.reportMemoText = "";
         // this.introductionMemoText = "";
@@ -57,49 +57,55 @@ class ncProcessReportTypeIntroductionController extends ncProcessReportTypeContr
 
     recordChange() {
         this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecord);
-        this.domain.currentSelectedRecord.headerEdited = false;
-        this.domain.currentSelectedRecord.introductionEdited = false;
+        // this.domain.currentSelectedRecord.headerEdited = false;
+        // this.domain.currentSelectedRecord.introductionEdited = false;
 
-        if (this.domain.currentSelectedRecord.pageHeaderMtsn && this.domain.currentSelectedRecord.pageHeaderMtsn > 0) {
+        if (this.domain.currentSelectedRecord && !this.domain.currentSelectedRecord.headerEdited) {
             let params = {
                 "rStatus":      "A",
                 "mtsn":         this.domain.currentSelectedRecord.pageHeaderMtsn,
                 "moduleType":   "NC",
                 "businessUnit": this.userData.businessUnit
             };
-            this.dataService.getMemo( params )
+            if (this.domain.currentSelectedRecord.pageHeaderMtsn && this.domain.currentSelectedRecord.pageHeaderMtsn > 0) {
+                this.dataService.getMemo( params )
                 .then( data => {
                     $log.info( 'getMemo: ', data );
                     if ( data.data.message ) {
                         this.scope.$emit("SET_WARNING_MESS", data.data.message);
                         angular.element('#warningMess').modal('show');
                     } else {
+                        this.domain.currentSelectedRecord.headerEdited = false;
                         this.domain.currentSelectedRecord.reportMemoText = data.data.memoHtml;
                     }
                 } );
-        } else{
-            this.domain.currentSelectedRecord.reportMemoText = "";
+            } else {
+                this.domain.currentSelectedRecord.reportMemoText = "";
+            }
         }
 
-        if (this.domain.currentSelectedRecord.introMtsn && this.domain.currentSelectedRecord.introMtsn > 0) {
+        if (this.domain.currentSelectedRecord && !this.domain.currentSelectedRecord.introductionEdited) {
             let params = {
                 "rStatus":      "A",
                 "mtsn":         this.domain.currentSelectedRecord.introMtsn,
                 "moduleType":   "NC",
                 "businessUnit": this.userData.businessUnit
             };
-            this.dataService.getMemo( params )
+            if (this.domain.currentSelectedRecord.introMtsn && this.domain.currentSelectedRecord.introMtsn > 0) {
+                this.dataService.getMemo( params )
                 .then( data => {
                     $log.info( 'getMemo: ', data );
                     if ( data.data.message ) {
                         this.scope.$emit("SET_WARNING_MESS", data.data.message);
                         angular.element('#warningMess').modal('show');
                     } else {
+                        this.domain.currentSelectedRecord.introductionEdited = false;
                         this.domain.currentSelectedRecord.introductionMemoText = data.data.memoHtml;
                     }
                 } );
-        } else{
-            this.domain.currentSelectedRecord.introductionMemoText = "";
+            } else {
+                this.domain.currentSelectedRecord.introductionMemoText = "";
+            }
         }
     }
 
@@ -121,7 +127,7 @@ class ncProcessReportTypeIntroductionController extends ncProcessReportTypeContr
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
                 let goingToState = super.getGoingToState();
-                if (this.domain.recordEdited && goingToState.includes("app.ncprocessreporttype.ncprocessreporttypelist")) {
+                if (this.domain.recordEdited &&  (goingToState.includes("app.ncprocessreporttype.ncprocessreporttypelist") || !goingToState.includes("app.ncprocessreporttype"))) {
                     event.preventDefault();
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

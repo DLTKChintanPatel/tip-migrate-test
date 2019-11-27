@@ -1,45 +1,46 @@
-// LINT_TAG 323AA3B03627E55F8662D79C0B7E454C450ECF2F29E350353D8619CC61F9BE79
+// LINT_TAG CA46846C6DE167BC23007A82CA16B58292683279319BE47731748634930B05B
 'use strict';
 import $log from 'hlog';
-import CostWorkTypeController from '../costWorkType.controller'
+import CostWorkTypeController from '../costWorkType.controller';
 
 class CostWorkTypeFormViewController extends CostWorkTypeController {
     constructor(costWorkTypeFormViewService, dataService, $state, costWorkTypeDomain, $stateParams, $q, $scope, $location, $timeout, costWorkTypeService, messageDialogBoxService) {
-        super("costWorkTypeFormView", costWorkTypeService, dataService, $state, costWorkTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("costWorkTypeFormView", costWorkTypeService, dataService, $state, costWorkTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.costWorkTypeFormViewService = costWorkTypeFormViewService;
         let self = this;
 
         if (this.domain.newRecord) {
-            this.changeRecordTo(this.getNewCostWorkTypeRecord())
+            this.changeRecordTo(this.getNewCostWorkTypeRecord());
         } else {
             this.changeRecordTo(this.domain.currentSelectedRecord);
         }
 
         $scope.$on('COST_WORK_TYPE_RECORD_CHANGED', function (event, arg) {
             if (self.domain.newRecord) {
-                self.changeRecordTo(self.getNewCostWorkTypeRecord())
+                self.changeRecordTo(self.getNewCostWorkTypeRecord());
             } else {
                 self.changeRecordTo(self.domain.currentSelectedRecord);
             }
         });
-        
+
         $scope.$on('SAVE_COST_WORK_TYPE_CHANGES', (event) => {
             this.saveData();
         });
     }
-        
+
     getNewCostWorkTypeRecord() {
         return {
-            businessUnit: this.userData.businessUnit
-        }
+            "businessUnit": this.userData.businessUnit,
+            "revisedBy":    this.userData.loginId
+        };
     }
 
     changeRecordTo(record) {
         this.timeout(() => {
             this.record = angular.copy(record);
-            if(this.userData.menuAccessMap.CHfrmChCostWorkType509 && this.userData.menuAccessMap.CHfrmChCostWorkType509.accessType == 'E' && this.userData.businessUnit == this.record.businessUnit) {
+            if (this.userData.menuAccessMap.CHfrmChCostWorkType509 && this.userData.menuAccessMap.CHfrmChCostWorkType509.accessType == 'E' && this.userData.businessUnit == this.record.businessUnit) {
                 this.domain.isScreenReadOnly = false;
             } else {
                 this.domain.isScreenReadOnly = true;
@@ -47,9 +48,9 @@ class CostWorkTypeFormViewController extends CostWorkTypeController {
         }, 0);
     }
 
-    validationCheck(){
+    validationCheck() {
         let validate = true;
-        if(!this.record.costWorkType) {
+        if (!this.record.costWorkType) {
             let warningMessage = this.vari[0].PLEASE_ENTER_A_CRITERIA_STATUS_BEFORE_CONTINUING ? this.vari[0].PLEASE_ENTER_A_MACHINE_CODE_BEFORE_CONTINUING : 'PLEASE_ENTER_A_CRITERIA_STATUS_BEFORE_CONTINUING';
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             validate = false;
@@ -57,34 +58,34 @@ class CostWorkTypeFormViewController extends CostWorkTypeController {
         return validate;
     }
 
-    saveData(){
+    saveData() {
         if (!this.validationCheck()) {
             return;
         }
         let params = {
-            costWorkType: {
+            "costWorkType": {
                 ...this.record,
-               rstatus: this.domain.newRecord ? 'A' : this.record.rstatus
+                "rstatus": this.domain.newRecord ? 'A' : this.record.rstatus
             },
-            businessUnit: this.userData.businessUnit,
-            isNew: this.domain.newRecord
+            "businessUnit": this.userData.businessUnit,
+            "isNew":        this.domain.newRecord
         };
 
         this.costWorkTypeService.updateSaveCostWorkType(params).then(data => {
-            if(data.message){
+            if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else if (data.costWorkType){
+            } else if (data.costWorkType) {
                 this.domain.currentSelectedRecord = data.costWorkType;
                 let index = this.domain.originalGridData.findIndex(item => item.costWorkType == this.domain.currentSelectedRecord.costWorkType);
-                if(index != -1) {
+                if (index != -1) {
                     this.domain.originalGridData[index] = this.domain.currentSelectedRecord;
                 } else {
                     this.domain.originalGridData.push(this.domain.currentSelectedRecord);
                 }
 
                 index = this.domain.originalGridDataResults.findIndex(item => item.costWorkType == this.domain.currentSelectedRecord.costWorkType);
-                if(index != -1) {
+                if (index != -1) {
                     this.domain.originalGridDataResults[index] = this.domain.currentSelectedRecord;
                 } else {
                     this.domain.originalGridDataResults.push(this.domain.currentSelectedRecord);
@@ -93,7 +94,7 @@ class CostWorkTypeFormViewController extends CostWorkTypeController {
                 this.changeRecordTo(this.domain.currentSelectedRecord);
                 this.clearFlags();
             }
-        })
+        });
     }
 
     cleanup ( eventType, event ) {
@@ -103,7 +104,7 @@ class CostWorkTypeFormViewController extends CostWorkTypeController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                 if (this.domain.recordEdited) {
+                if (this.domain.recordEdited) {
                     event.preventDefault();
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

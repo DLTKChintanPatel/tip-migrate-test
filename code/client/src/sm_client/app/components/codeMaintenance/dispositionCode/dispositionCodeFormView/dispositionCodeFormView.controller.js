@@ -1,11 +1,11 @@
-// LINT_TAG 93FFFF97FEB224310BBE15402BFF2F6E4231AE4321CD00B5373EFCB33F3A4480
+// LINT_TAG F8BFBA105E9EE2D886525F26D6B53EC807B89D7A208E41FD19568963867F0691
 'use strict';
 import $log from 'hlog';
-import DispositionCodeController from '../dispositionCode.controller'
+import DispositionCodeController from '../dispositionCode.controller';
 
 class DispositionCodeFormViewController extends DispositionCodeController {
     constructor(dispositionCodeFormViewService, dataService, $state, dispositioncodedomain, $stateParams, $q, $scope, $location, $timeout, dispositioncodeservice) {
-        super(dispositionCodeFormViewService, dataService, $state, dispositioncodedomain, $stateParams, $q, $scope)
+        super(dispositionCodeFormViewService, dataService, $state, dispositioncodedomain, $stateParams, $q, $scope);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -16,21 +16,21 @@ class DispositionCodeFormViewController extends DispositionCodeController {
         this.domain = dispositioncodedomain;
 
         this.record = {};
-        if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
+        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.record = angular.copy(this.domain.currentSelectedRecord);
         }
 
-        if(this.domain.recordEdited){
+        if (this.domain.recordEdited) {
             this.record = {
-                businessUnit: this.userData.businessUnit,
-                mrpDisCode: "",
-                forceFailChain: "F",
-                forcePopupComplete: "F",
-                promptForConfigUpdate: "F",
-                deviceHistoryCheck: "F",
-                useForRework: "F",
-                markNoNaAppr: "F",
-            }
+                "businessUnit":          this.userData.businessUnit,
+                "mrpDisCode":            "",
+                "forceFailChain":        "F",
+                "forcePopupComplete":    "F",
+                "promptForConfigUpdate": "F",
+                "deviceHistoryCheck":    "F",
+                "useForRework":          "F",
+                "markNoNaAppr":          "F",
+            };
         }
 
         let self = this;
@@ -39,15 +39,15 @@ class DispositionCodeFormViewController extends DispositionCodeController {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
-            if(self.record.disCode && self.record.disCode != ""){
-                if(self.record.mrpDisCode && self.record.mrpDisCode != ""){
+            if (self.record.disCode && self.record.disCode != "") {
+                if (self.record.mrpDisCode && self.record.mrpDisCode != "") {
                     self.saveData(self.record);
-                }else{
-                    self.scope.$emit("SET_WARNING_MESS",self.vari[0].ENTER_MRP_DISPOSITION_CODE);
+                } else {
+                    self.scope.$emit("SET_WARNING_MESS", self.vari[0].ENTER_MRP_DISPOSITION_CODE);
                     angular.element('#warningMess').modal('show');
-                }  
-            }else{
-                self.scope.$emit("SET_WARNING_MESS",self.vari[0].ENTER_DISPOSITION_CODE);
+                }
+            } else {
+                self.scope.$emit("SET_WARNING_MESS", self.vari[0].ENTER_DISPOSITION_CODE);
                 angular.element('#warningMess').modal('show');
             }
         } );
@@ -57,30 +57,31 @@ class DispositionCodeFormViewController extends DispositionCodeController {
         $scope.$on( 'CREATE_DATA', function ( event, arg ) {
             self.record = [];
             self.record = {
-                businessUnit: self.userData.businessUnit,
-                mrpDisCode: "",
-                forceFailChain: "F",
-                forcePopupComplete: "F",
-                promptForConfigUpdate: "F",
-                deviceHistoryCheck: "F",
-                useForRework: "F",
-                markNoNaAppr: "F",
-            }
+                "businessUnit":          self.userData.businessUnit,
+                "revisedBy":             self.userData.loginId,
+                "mrpDisCode":            "",
+                "forceFailChain":        "F",
+                "forcePopupComplete":    "F",
+                "promptForConfigUpdate": "F",
+                "deviceHistoryCheck":    "F",
+                "useForRework":          "F",
+                "markNoNaAppr":          "F",
+            };
         } );
         $scope.$on( 'DELETE_DATA', function ( event, arg ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
-        
+
         $scope.$on( '$stateChangeStart', function ( event, toState, toParams, fromState, fromParams ) {
             if ( self.domain.recordEdited ) {
                 event.preventDefault();
-                self.scope.$emit("SET_WARNING_MESS",self.vari[0].SAVE_DATA_WARNING);
+                self.scope.$emit("SET_WARNING_MESS", self.vari[0].SAVE_DATA_WARNING);
                 angular.element('#warningMess').modal('show');
             }
             // transitionTo() promise will be rejected with
             // a 'transition prevented' error
         } );
-    }   
+    }
 }
 
 export default DispositionCodeFormViewController;

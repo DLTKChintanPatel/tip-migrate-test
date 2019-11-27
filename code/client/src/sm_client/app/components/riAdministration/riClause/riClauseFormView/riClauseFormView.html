@@ -18,6 +18,18 @@
         </div>
     </div>
     <div class="row equal-margin">
+        <div class="col-md-6 col-sm-12">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
+            <input type="text" class="form-control" ng-model="vm.record.revisedBy" readonly name="none"/>
+        </div>
+    </div>
+    <div class="row equal-margin">
+        <div class="col-md-6 col-sm-12">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
+            <input type="text" class="form-control" ng-model="vm.dateToFrmtDateDetailedWithoutAmPm(vm.record.dateRevised)" readonly name="none"/>
+        </div>
+    </div>
+    <div class="row equal-margin">
         <div class="col-sm-12">
             <div id="clauseMemoContainer" dx-html-editor="vm.getEditorConfig()"></div>
             <attachmentbar class="dropup" settings="vm.clauseAttachmentSettings" save-parent="vm.saveClauseAttachment(attachmentGrp)"></attachmentbar>

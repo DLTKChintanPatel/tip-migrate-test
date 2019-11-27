@@ -1,4 +1,4 @@
-// LINT_TAG A4E3527098BE35448758EC5592966E511F0A7DE2A0F94F4AEE72016D7B028CB7
+// LINT_TAG 7BD9390375496C1BEAA11F269EF611C46FD0F1483FAAD4EAF613A88D65BEBBB2
 'use strict';
 
 class CriteriaClassificationListService {
@@ -43,6 +43,18 @@ class CriteriaClassificationListService {
                 "alignment": 'center',
                 "dataField": 'RStatus',
                 "caption":   lang.CRITERIA_STATUS
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption":   lang.REVISED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataType":  'date',
+                "dataField": 'dateRevised',
+                "format":    'MM/dd/yyyy HH:mm:ss',
+                "caption":   lang.DATE_REVISED
             }
         ];
         return columns;
