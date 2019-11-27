@@ -1,4 +1,4 @@
-// LINT_TAG 619BA446661D0ECB9148AAF3068E8CEFBF9F56C4CB2C470B8512564197769611
+// LINT_TAG F6272C5DD0601A3DBEE49DB241FFECF2CD62FE8AF4AFE497D5848587268ED947
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1173,6 +1173,8 @@ public class CommonCodeMaintService {
                 if(request.isTextUpdated() == true) {
                     request.getTaskRecord().setTaskPlanMtsn(memoService.saveMemoHtml("NC", request.getTaskRecord().getBusinessUnit(), request.getMemoText(), request.getTaskRecord().getTaskPlanMtsn()));
                 }
+                request.getTaskRecord().setRevisedBy(userInfo.getLoginId());
+                request.getTaskRecord().setDateRevised(dateUtils.getCurrentDBDate());
                 nonconformanceTaskDAO.updateSaveTaskCode(request.getTaskRecord(), request.isIsNew());
                 response.setTaskRecord(nonconformanceTaskDAO.getTaskCode(businessUnits, request.getTaskRecord().getTaskCode()));
             }
@@ -1419,6 +1421,8 @@ public class CommonCodeMaintService {
                 if(request.isTextUpdated()) {
                     request.getClauseCode().setClauseMtsn(memoService.saveMemoHtml("RI", request.getClauseCode().getBusinessUnit(), request.getMemoText(), request.getClauseCode().getClauseMtsn()));
                 }
+                request.getClauseCode().setRevisedBy(userInfo.getLoginId());
+                request.getClauseCode().setDateRevised(dateUtils.getCurrentDBDate());
                 gClauseCodeDAO.updateSaveClauseCode(request.getClauseCode(), request.isIsNew());
                 listRequest = new ClauseCodeListRequestDTO();
                 listRequest.setBusinessUnit(request.getClauseCode().getBusinessUnit());
@@ -4846,6 +4850,8 @@ public class CommonCodeMaintService {
         if(costWorkType != null && request.isIsNew()) {
             response.setMessage("DUPLICATE_COST_WORK_TYPE");
         } else {
+            request.getCostWorkType().setRevisedBy(userInfo.getLoginId());
+            request.getCostWorkType().setDateRevised(dateUtils.getCurrentDBDate());
             chCostWorkTypeDAO.saveOrUpdate(request.getCostWorkType());
             response.setCostWorkType(chCostWorkTypeDAO.getCostWorkType(request.getCostWorkType().getCostWorkType(), businessUnits));
         }
