@@ -151,7 +151,8 @@
                             <label class="wrap-lablel" style="width:95px">{{vm.vari[0].CONTENT}}</label>
                             <label ng-click="vm.openZoomMemoForm(vm.stdTextElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                             </span>
-                            <textarea class="form-control form-control-static" resize="none" rows="4" readonly ng-model="vm.standardTextModalValue"></textarea>
+                            <div id="stdTextContainer" dx-html-editor="vm.getEditorConfigContent()"></div>
+                            <!-- <textarea class="form-control form-control-static" resize="none" rows="4" readonly ng-model="vm.standardTextModalValue"></textarea> -->
                         </div>
                     </div>
                 </div>

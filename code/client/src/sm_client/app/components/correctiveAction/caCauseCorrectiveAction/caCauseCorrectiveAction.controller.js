@@ -2030,6 +2030,18 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         }
     }
     */
+
+   getEditorConfigContent() {
+    let editorConfig = this.getDefaultHtmlEditorConfig();
+    editorConfig.height = 350;
+    editorConfig.readOnly = 'true';
+    editorConfig.bindingOptions = {
+        "value":    'vm.standardTextModalValue',
+        "readOnly": 'true',
+        "disabled": 'false'
+    };
+    return editorConfig;
+}
 }
 
 export default caCauseCorrectiveActionController;
