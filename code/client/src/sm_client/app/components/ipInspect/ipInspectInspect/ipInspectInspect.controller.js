@@ -1,4 +1,4 @@
-// LINT_TAG 12111C0CB31D803BFEC92B6A00F2BA38B6D18F63883A200A8B10BEA3B2EEE65C
+// LINT_TAG CE670A9106C741F7B1ACBB8C49537436B2893373A084B7F1F1CBD2B2D974DDB5
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -10,6 +10,7 @@ import { openCommonCriteriaFindForm } from '../../common/commonCriteriaFindForm/
 import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { checkSkillValidation } from '../../common/skillValidation/skillValidation.controller';
+import { openSkillLevelOverride } from '../../common/skillLevelOverride/skillLevelOverride.controller';
 
 var inputElem = null;
 
@@ -717,9 +718,14 @@ class IpInspectInspectController extends IpInspectController {
             getGridInstance(this.ipInspectInspectionGridContainer).selectRows([ this.validationData ], false);
             this.validationData.hasBeenOverridden = this.validationData.skillLevel ? (whoApproved ? true : false) : false;   //Set to true only if criteria require skill level
             if (this.validationData.hasBeenOverridden) {
-                this.validationData.overrideComments = overrideComments;
-                this.validationData.overrideAttachmentGrp = attachmentGrp;
-                this.validationData.whoApprovedOverride =  whoApproved;
+                for (let i = 0; i < this.ipInspectInspectionGridData.length; i++) {
+                    if (this.ipInspectInspectionGridData[i].pk == this.validationData.pk) {
+                        this.ipInspectInspectionGridData[i].hasBeenOverridden = true;
+                        this.ipInspectInspectionGridData[i].overrideComments = overrideComments;
+                        this.ipInspectInspectionGridData[i].overrideAttachmentGrp = attachmentGrp;
+                        this.ipInspectInspectionGridData[i].whoApprovedOverride =  whoApproved;
+                    }
+                }
             }
         }
         this.attachmentBarSetup();
@@ -3058,6 +3064,12 @@ class IpInspectInspectController extends IpInspectController {
         this.faiAttachSettings.isViewOnly = true;
         this.resultRemarksAttachSettings.isViewOnly = true;
         this.instructionEditAttachSettings.isViewOnly = true;
+    }
+
+    openSkillLevelOverride() {
+        if (this.selectedCriteria) {
+            openSkillLevelOverride(this, 'IP_RESULT', 'IP', this.selectedCriteria.pk);
+        }
     }
 }
 

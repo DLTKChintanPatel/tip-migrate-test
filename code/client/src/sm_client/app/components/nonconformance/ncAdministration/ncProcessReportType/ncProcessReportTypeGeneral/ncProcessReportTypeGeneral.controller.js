@@ -80,7 +80,7 @@ class ncProcessReportTypeGeneralController extends ncProcessReportTypeController
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
                 let goingToState = super.getGoingToState();
-                if (this.domain.recordEdited && goingToState.includes("app.ncprocessreporttype.ncprocessreporttypelist")) {
+                if (this.domain.recordEdited && (goingToState.includes("app.ncprocessreporttype.ncprocessreporttypelist") || !goingToState.includes("app.ncprocessreporttype"))) {
                     event.preventDefault();
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

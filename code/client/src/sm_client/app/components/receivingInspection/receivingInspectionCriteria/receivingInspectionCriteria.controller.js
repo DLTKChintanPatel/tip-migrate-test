@@ -1,4 +1,4 @@
-// LINT_TAG B14870BEE5E494DED950091CE5902BCA9ECC8FD0D4EB59FB53A52782BF502E37
+// LINT_TAG 32E1107D8789AE5CA5AD7928EE35C49D2BA09A13C97CA768D9936C915F495623
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3283,7 +3283,10 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
     openSkillLevelOverride() {
         if (this.domain.currentSelectedRICriteria) {
-            openSkillLevelOverride(this, 'RI_RESULT', 'RI', this.domain.currentSelectedRICriteria.riResultPk);
+            this.findFormLoaded.tipskillleveloverridemodal = true;
+            this.timeout(() => {
+                openSkillLevelOverride(this, 'RI_RESULT', 'RI', this.domain.currentSelectedRICriteria.riResultPk);
+            }, 0);
         }
     }
 }

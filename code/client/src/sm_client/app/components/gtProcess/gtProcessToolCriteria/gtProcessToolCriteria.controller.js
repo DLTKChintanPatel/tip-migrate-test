@@ -1,4 +1,4 @@
-// LINT_TAG 9715D6C4DCD410A3AFA636C2E8451D3B487D9ADF1C9543CE1888AF449987D7ED
+// LINT_TAG 47AE0458E3F8F40155C7E7E8AE47DCA77771A1359A2B6BE7D8B6A1F97FF0910
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -6,6 +6,7 @@ import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetN
 import { openCommonCriteriaFindForm } from '../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller';
 import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
 import { checkSkillValidation } from '../../common/skillValidation/skillValidation.controller';
+import { openSkillLevelOverride } from '../../common/skillLevelOverride/skillLevelOverride.controller';
 import GridController, { getGridInstance } from '../../grid/grid.controller';
 import GtProcessController from '../gtProcess.controller';
 
@@ -1513,6 +1514,12 @@ class GtProcessToolCriteriaController extends GtProcessController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    openSkillLevelOverride() {
+        if (this.selectedCriteria) {
+            openSkillLevelOverride(this, 'GT_CAL_RESULT', 'GT', this.selectedCriteria.gtCalResultPk);
+        }
     }
 }
 

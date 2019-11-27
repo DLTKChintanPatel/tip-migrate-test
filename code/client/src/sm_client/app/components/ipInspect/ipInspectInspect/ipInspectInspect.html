@@ -12,6 +12,7 @@
                <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canEditIP() || vm.disableCustomButton()" ng-click="vm.customDataCalc()"> {{ vm.vari[0].CUSTOM }}</button>
                <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.canEditIP() || vm.disableMachineButton('inspCriteria')" ng-click="vm.machine('inspCriteria')" ng-hide = !vm.hideAcceptForMachine()> {{ vm.vari[0].MACHINE }}</button>
                <button class="btn btn-md btn-sm btn-primary" ng-hide = "vm.hideAcceptForMachine()" ng-click="vm.acceptPolingValueForMachineFunction()"> {{ vm.vari[0].ACCEPT }}</button>
+               <button class="btn btn-md btn-sm btn-primary" ng-attr-title="{{vm.vari[0].VIEW_OVERRIDE}}" ng-click="vm.openSkillLevelOverride()" ng-disabled="!vm.selectedCriteria">{{vm.vari[0].VIEW_OVERRIDE}}</button>
             </div>
         </div>
         <div class="row">
@@ -413,3 +414,4 @@
 <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
 <tipskillvalidation lang='vm.vari[0]' pagescope='vm'></tipskillvalidation>
 <tipassetnumberfindform lang="vm.vari[0]" pagescope="vm"></tipassetnumberfindform>
+<tipskillleveloverridemodal lang='vm.vari[0]' pagescope='vm'></tipskillleveloverridemodal>

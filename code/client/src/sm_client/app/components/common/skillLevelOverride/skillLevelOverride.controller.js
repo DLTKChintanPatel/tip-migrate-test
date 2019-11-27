@@ -1,4 +1,4 @@
-// LINT_TAG C5A21883371618803A5F73B234AE20AC97FD6CA9613089A77F9FE6345722E9AD
+// LINT_TAG 4DBD8B17984F96916AE4AA137DEF513B0F0144FF2BFA6F9832D42E72EE9F903
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -50,12 +50,27 @@ class SkillLevelOverrideController {
             "businessUnit": this.userData.businessUnit
         };
 
-        this.dataService.getGSkillLevelOverrideList(params).then(data =>{
+        this.dataService.getGSkillLevelOverrideList(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = data.data.message;
                 this.messageDialogBoxService.show(this.vari[0][this.warningMessage] ? this.vari[0][this.warningMessage] : this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.skillLevelOverrideListGridData = data.data.gSkillLevelOverrideList;
+                for (let item of this.skillLevelOverrideListGridData) {
+                    if (item.overrideMtsn) {
+                        let params1 = {
+                            "moduleType":   this.moduleType2,
+                            "rStatus":      "A",
+                            "mtsn":         item.overrideMtsn,
+                            "businessUnit": item.businessUnit
+                        };
+                        this.dataService.getMemoText(params1).then(data => {
+                            item.overrideText = data.data.text;
+                        });
+                    } else {
+                        item.overrideText = '';
+                    }
+                }
             }
         });
     }
@@ -84,21 +99,8 @@ class SkillLevelOverrideController {
         };
         gridConfig['onSelectionChanged'] = (e) => {
             let row = e.selectedRowsData[0];
-            this.skillLevelOverrideAttachSettings.attachmentGrp = row.overrideAttachmentGrp;
-            if (row.overrideMtsn) {
-                let params = {
-                    "moduleType":   this.moduleType2,
-                    "rStatus":      "A",
-                    "mtsn":         row.overrideMtsn,
-                    "businessUnit": row.businessUnit
-                };
-
-                this.dataService.getMemoText(params)
-                    .then(data => {
-                        this.skillLevelOverrideComment = data.data.memoHtml;
-                    });
-            } else {
-                this.skillLevelOverrideComment = "";
+            if (row) {
+                this.skillLevelOverrideAttachSettings.attachmentGrp = row.overrideAttachmentGrp;
             }
         };
         return gridConfig;
@@ -124,13 +126,19 @@ class SkillLevelOverrideController {
                 "alignment": 'center',
                 "dataField": 'whoApproved',
                 "dataType":  'string',
-                "caption":   lang.APPROVED_BY
+                "caption":   lang.OVERRIDE_BY
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateApproved',
                 "dataType":  'datetime',
-                "caption":   lang.DATE_APPROVED
+                "caption":   lang.OVERRIDE_DATE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'overrideText',
+                "dataType":  'string',
+                "caption":   lang.OVERRIDE_COMMENTS
             },
         ];
 
