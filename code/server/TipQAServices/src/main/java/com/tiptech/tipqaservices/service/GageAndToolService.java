@@ -1778,7 +1778,6 @@ public class GageAndToolService {
             gtMaster.setRecalcCalStatusDate(null);
         }
         else if(trasnactionType.equals(ASSET_TRANSACTION_TYPE.CHECK_OUT_SUUPLIER)){
-            gtMaster.setGtStatusCode("OS");  
             if(reCalcCalibDueDate){
                 gtStatusCode = gtStatusDAO.getAssetStatus(gtMaster.getGtStatusCode(), "A", businessUnits);
                 //gtStatusCode = gtStatusDAO.getAssetStatus("OS", "A", businessUnits);
@@ -1786,6 +1785,9 @@ public class GageAndToolService {
                     gtMaster.setCalDueDate(this.reCalculateCalibDueDate(currentDbDate, gtMaster));
                 }
             }
+            gtMaster.setGtStatusCode("OS");  
+            gtMaster.setRecalcCalDue("F");
+            gtMaster.setRecalcCalStatusDate(null);
         }
         else if(trasnactionType.equals(ASSET_TRANSACTION_TYPE.CHECK_OUT_CUSTOMER)){
             gtMaster.setGtStatusCode("OC");  
@@ -1794,7 +1796,7 @@ public class GageAndToolService {
             gtMaster.setContractPostDate(!isNullorEmpty(request.getCustomerScreenInfo().getContract()) ? currentDbDate : gtMaster.getContractPostDate());
         }
         else if(trasnactionType.equals(ASSET_TRANSACTION_TYPE.CHECK_OUT_TRANSFER)){
-            gtMaster.setGtStatusCode("TO");  
+              
             if(reCalcCalibDueDate){
                 gtStatusCode = gtStatusDAO.getAssetStatus(gtMaster.getGtStatusCode(), "A", businessUnits);
                 //gtStatusCode = gtStatusDAO.getAssetStatus("TO", "A", businessUnits);
@@ -1802,6 +1804,9 @@ public class GageAndToolService {
                     gtMaster.setCalDueDate(this.reCalculateCalibDueDate(currentDbDate, gtMaster));
                 }
             }
+            gtMaster.setGtStatusCode("TO");
+            gtMaster.setRecalcCalDue("F");
+            gtMaster.setRecalcCalStatusDate(null);
         }
         gtMaster.setStatusCodeDate(currentDbDate);
         gtMaster.setDateModified(currentDbDate);
