@@ -1,4 +1,4 @@
-// LINT_TAG C9E66D7B81FD42A6AD865199E0A7F6D8D5DDFE118CAFC05A9F9BB88004BA43A
+// LINT_TAG 1D689A85F090931973B92258B3F809CC84F8FAF4883187F226D591FA902148B1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1272,6 +1272,8 @@ public class CommonCodeMaintService {
         if(commCode != null && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_COMM_CODE");
         } else {
+            request.getCommRecord().setRevisedBy(userInfo.getLoginId());
+            request.getCommRecord().setDateRevised(dateUtils.getCurrentDBDate());
             gCommCodeDAO.updateSaveCommodityCode(request.getCommRecord(), request.isIsNew());
             response.setCommRecord(gCommCodeDAO.getCommodityCode(request.getCommRecord().getCommRefNum(), businessUnits));
         }
@@ -1910,6 +1912,8 @@ public class CommonCodeMaintService {
         if(locationCode != null && req.isIsNew()) {
             response.setMessage("DUPLICATE_LOCATION_CODE");
         } else {
+            req.getLocCode().setDateRevised(dateUtils.getCurrentDBDate());
+            req.getLocCode().setRevisedBy(userInfo.getLoginId());
             gLocationCodeDAO.updateSaveLocationCode(req.getLocCode(), req.isIsNew());
             response.setLocCode(gLocationCodeDAO.getLocationCode(req.getLocCode().getLocateCode(), businessUnits));
         }
@@ -5104,13 +5108,15 @@ public class CommonCodeMaintService {
         return response;
     }
 
-    public CustomerTypeUpdateResponseDTO updateSaveCustomerType(CustomerTypeUpdateRequestDTO request) {
+    public CustomerTypeUpdateResponseDTO updateSaveCustomerType(CustomerTypeUpdateRequestDTO request) throws Exception {
         CustomerTypeUpdateResponseDTO response = new CustomerTypeUpdateResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         ChCustomerType customerType = customerTypeDAO.getCustomerType(request.getCustomerType().getCustomerType(), businessUnitList);
         if(customerType != null && request.isIsNew()) {
             response.setMessage("DUPLICATE_CUSTOMER_TYPE");
         } else {
+            request.getCustomerType().setDateRevised(dateUtils.getCurrentDBDate());
+            request.getCustomerType().setRevisedBy(userInfo.getLoginId());
             customerTypeDAO.saveOrUpdate(request.getCustomerType());
             response.setCustomerType(customerTypeDAO.getCustomerType(request.getCustomerType().getCustomerType(), businessUnitList));
         }
@@ -5124,13 +5130,15 @@ public class CommonCodeMaintService {
         return response;
     }
 
-    public EnvironmentUpdateResponseDTO updateSaveEnvironment(EnvironmentUpdateRequestDTO request) {
+    public EnvironmentUpdateResponseDTO updateSaveEnvironment(EnvironmentUpdateRequestDTO request) throws Exception {
         EnvironmentUpdateResponseDTO response = new EnvironmentUpdateResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         ChEnvironment environment = chEnvironmentDAO.getEnvironment(request.getEnvironment().getEnvironment(), businessUnitList);
         if(environment != null && request.isIsNew()) {
             response.setMessage("DUPLICATE_ENVIRONMENT");
         } else {
+            request.getEnvironment().setRevisedBy(userInfo.getLoginId());
+            request.getEnvironment().setDateRevised(dateUtils.getCurrentDBDate());
             chEnvironmentDAO.saveOrUpdate(request.getEnvironment());
             response.setEnvironment(chEnvironmentDAO.getEnvironment(request.getEnvironment().getEnvironment(), businessUnitList));
         }
@@ -5144,13 +5152,15 @@ public class CommonCodeMaintService {
         return response;
     }
 
-    public EventLocationUpdateResponseDTO updateSaveEventLocation(EventLocationUpdateRequestDTO request) {
+    public EventLocationUpdateResponseDTO updateSaveEventLocation(EventLocationUpdateRequestDTO request) throws Exception {
         EventLocationUpdateResponseDTO response = new EventLocationUpdateResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         ChEventLocation eventLocation = chEventLocationDAO.getEventLocation(request.getEventLocation().getEventLocation(), businessUnitList);
         if(eventLocation != null && request.isIsNew()) {
             response.setMessage("DUPLICATE_EVENT_LOCATION");
         } else {
+            request.getEventLocation().setDateRevised(dateUtils.getCurrentDBDate());
+            request.getEventLocation().setRevisedBy(userInfo.getLoginId());
             chEventLocationDAO.saveOrUpdate(request.getEventLocation());
             response.setEventLocation(chEventLocationDAO.getEventLocation(request.getEventLocation().getEventLocation(), businessUnitList));
         }

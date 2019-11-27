@@ -1,9 +1,14 @@
-// LINT_TAG 53E68C3A3530533E466975A0FE22E3103ED19F7BADE9516A6FD12C70ABF62AE6
+// LINT_TAG BA8D569C14B18E066DEA9FD67B89EC44FBD1D76BD9F9B44B2A1ECCD6C207F570
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+
 import java.util.Date;
 
 /**
@@ -37,6 +42,10 @@ public class GLocationCodes  extends DomainBase {
      private String secondaryLocationContact;
      private String alternateLocationContact;
      private String useLocToBinLocRel;
+     private String revisedBy;
+     @JsonSerialize(using= JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+     private Date dateRevised;
 
     public GLocationCodes(long GLocationCodesPk, String locateCode, String RStatus, String locateCodeDesc, String businessUnit, String appliesToAm, String appliesToCa, String appliesToCh, String appliesToGt, String appliesToIp, String appliesToNc, String appliesToRi, String appliesToTm, String appliesToDm, String appliesToSn, String fromHost, String hostMrpType, String hostOrganization, Date hostLastImportDate, String primaryLocationContact, String secondaryLocationContact, String alternateLocationContact, String useLocToBinLocRel) {
         this.GLocationCodesPk = GLocationCodesPk;
@@ -281,9 +290,25 @@ public class GLocationCodes  extends DomainBase {
         this.appliesToIm = appliesToIm;
     }
 
+    public String getRevisedBy() {
+        return revisedBy;
+    }
+
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
+
+    public Date getDateRevised() {
+        return dateRevised;
+    }
+
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
+    }
+
     @Override
     public String toString() {
-        return "GLocationCodes{" + "GLocationCodesPk=" + GLocationCodesPk + ", locateCode=" + locateCode + ", RStatus=" + RStatus + ", locateCodeDesc=" + locateCodeDesc + ", businessUnit=" + businessUnit + ", appliesToAm=" + appliesToAm + ", appliesToCa=" + appliesToCa + ", appliesToCh=" + appliesToCh + ", appliesToGt=" + appliesToGt + ", appliesToIp=" + appliesToIp + ", appliesToNc=" + appliesToNc + ", appliesToRi=" + appliesToRi + ", appliesToTm=" + appliesToTm + ", appliesToDm=" + appliesToDm + ", appliesToSn=" + appliesToSn + ", fromHost=" + fromHost + ", hostMrpType=" + hostMrpType + ", hostOrganization=" + hostOrganization + ", hostLastImportDate=" + hostLastImportDate + ", primaryLocationContact=" + primaryLocationContact + ", secondaryLocationContact=" + secondaryLocationContact + ", alternateLocationContact=" + alternateLocationContact + ", useLocToBinLocRel=" + useLocToBinLocRel + '}';
+        return "GLocationCodes{" + "GLocationCodesPk=" + GLocationCodesPk + ", locateCode=" + locateCode + ", RStatus=" + RStatus + ", locateCodeDesc=" + locateCodeDesc + ", businessUnit=" + businessUnit + ", appliesToAm=" + appliesToAm + ", appliesToCa=" + appliesToCa + ", appliesToCh=" + appliesToCh + ", appliesToGt=" + appliesToGt + ", appliesToIp=" + appliesToIp + ", appliesToNc=" + appliesToNc + ", appliesToRi=" + appliesToRi + ", appliesToTm=" + appliesToTm + ", appliesToDm=" + appliesToDm + ", appliesToSn=" + appliesToSn + ", fromHost=" + fromHost + ", hostMrpType=" + hostMrpType + ", hostOrganization=" + hostOrganization + ", hostLastImportDate=" + hostLastImportDate + ", primaryLocationContact=" + primaryLocationContact + ", secondaryLocationContact=" + secondaryLocationContact + ", alternateLocationContact=" + alternateLocationContact + ", useLocToBinLocRel=" + useLocToBinLocRel + ", dateRevised=" + dateRevised + ", revisedBy=" + revisedBy +'}';
     }
     
 }
