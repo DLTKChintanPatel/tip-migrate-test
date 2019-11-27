@@ -1,4 +1,4 @@
-// LINT_TAG 1B78E22CD19990F7065F81945DEA1066C0ED9634F1BDCD18A77A3A00268E4BDC
+// LINT_TAG BF5B9F0FA000F41E41C327E8C41BBB7C11E7F2156C2783B003262D71E1DDFE9B
 'use strict';
 
 class ExportClassificationListService {
@@ -7,21 +7,35 @@ class ExportClassificationListService {
     }
 
     getListGridColumns(lang) {
-        let columns = [ {
-            "alignment": 'center',
-            "dataField": 'exportClassification',
-            "caption":   lang.EXPORT_CLASSIFICATION
-        },
-        {
-            "alignment": 'center',
-            "dataField": 'exportClassificationDesc',
-            "caption":   lang.DESCRIPTION
-        },
-        {
-            "alignment": 'center',
-            "dataField": 'businessUnit',
-            "caption":   lang.BUSINESS_UNIT
-        }
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'exportClassification',
+                "caption":   lang.EXPORT_CLASSIFICATION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'exportClassificationDesc',
+                "caption":   lang.DESCRIPTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption":   lang.REVISED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataType":  'date',
+                "dataField": 'dateRevised',
+                "format":    'MM/dd/yyyy HH:mm:ss',
+                "caption":   lang.DATE_REVISED
+            }
+
         ];
         return columns;
     }

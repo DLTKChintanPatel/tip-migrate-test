@@ -1,4 +1,4 @@
-// LINT_TAG C38AC04CA26E52E00B8F394EE175F0E56A9EE7A909C18AFA7AA4D0C4B4DB849C
+// LINT_TAG 87DD9046FCF00139F5D43B9B965751A9035B85BAEA809338EB078B07AB68B213
 'use strict';
 import $log from 'hlog';
 import BinLocationController from '../binLocation.controller';
@@ -104,7 +104,9 @@ class BinLocationListController extends BinLocationController {
             },
             {
                 "alignment": 'center',
+                "dataType":  'date',
                 "dataField": 'dateRevised',
+                "format":    'MM/dd/yyyy HH:mm:ss',
                 "caption":   lang.DATE_REVISED
             }
         ];
