@@ -1,4 +1,4 @@
-// LINT_TAG BA404CF2AE71B679886842AA214CCC5102054801ED3ABDB4821505A4513DF235
+// LINT_TAG 19341CDEC17F2084FCCB0B1BB45535FAC831A5E016911076E2B427490F08BD0F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -265,6 +265,8 @@ import com.tiptech.tipqaservices.dto.EventLocationUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.FactoryCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.FindingCodeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.FindingCodeUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.GSkillLevelOverrideListRequestDTO;
+import com.tiptech.tipqaservices.dto.GSkillLevelOverrideListResponseDTO;
 import com.tiptech.tipqaservices.dto.GTransactLogResponseListDTO;
 import com.tiptech.tipqaservices.dto.GetPersonnelTitleDTO;
 import com.tiptech.tipqaservices.dto.GtCalCriteriaSpecificCalibrationResponseDTO;
@@ -3745,6 +3747,20 @@ public class CommonCodeMaintController {
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             response = new SfeWorkOrderPriorityUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/getGSkillLevelOverrideList", method = RequestMethod.PUT) 
+    public GSkillLevelOverrideListResponseDTO getGSkillLevelOverrideList(@RequestBody GSkillLevelOverrideListRequestDTO request) {
+        GSkillLevelOverrideListResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.getGSkillLevelOverrideList(request);
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new GSkillLevelOverrideListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

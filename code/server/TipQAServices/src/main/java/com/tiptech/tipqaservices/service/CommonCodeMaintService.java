@@ -1,4 +1,4 @@
-// LINT_TAG 173A2443B0C0C1D168EBE3615C7666C3DE5D1084D22F352B2700F803F9C265D4
+// LINT_TAG 619BA446661D0ECB9148AAF3068E8CEFBF9F56C4CB2C470B8512564197769611
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -94,6 +94,7 @@ import com.tiptech.tipqadatamodel.dao.PartCriticalityDAO;
 import com.tiptech.tipqadatamodel.dao.ProgramDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SfeWorkOrderPriorityDAO;
+import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
 import com.tiptech.tipqadatamodel.dao.StandardClosureDAO;
 import com.tiptech.tipqadatamodel.dao.StandardDispDAO;
 import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
@@ -490,6 +491,8 @@ import com.tiptech.tipqaservices.dto.EventLocationUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.EventLocationUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.FindingCodeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.FindingCodeUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.GSkillLevelOverrideListRequestDTO;
+import com.tiptech.tipqaservices.dto.GSkillLevelOverrideListResponseDTO;
 import com.tiptech.tipqaservices.dto.GTransactLogResponseDTO;
 import com.tiptech.tipqaservices.dto.GTransactLogResponseListDTO;
 import com.tiptech.tipqaservices.dto.GetGAutoLevelListResponseDTO;
@@ -941,6 +944,9 @@ public class CommonCodeMaintService {
     
     @Autowired
     private SfeWorkOrderPriorityDAO sfeWorkOrderPriorityDAO;
+    
+    @Autowired
+    private ShopFloorDAO shopFloorDAO;
     
     @Transactional
     public GtPwadminResponseDTO getGtPwadmin(GtPwadminRequestDTO req) throws Exception {
@@ -5362,6 +5368,13 @@ public class CommonCodeMaintService {
                 }
             } 
         }.run();
+    }
+    
+    @Transactional
+    public GSkillLevelOverrideListResponseDTO getGSkillLevelOverrideList(GSkillLevelOverrideListRequestDTO req) {
+        GSkillLevelOverrideListResponseDTO response = new GSkillLevelOverrideListResponseDTO();
+        response.setgSkillLevelOverrideList(shopFloorDAO.getOverriddedSkill(req.getBusinessUnit(), req.getModuleType(), req.getSn(), null));
+        return response;
     }
 
     @Transactional
