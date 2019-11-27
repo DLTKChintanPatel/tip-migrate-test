@@ -34,6 +34,16 @@
                 system.</comment>
       </column>
     </property>
+    <property name="revisedBy" type="string">
+      <column length="8" name="REVISED_BY">
+        <comment>Revised By</comment>
+      </column>
+    </property>
+    <property name="dateRevised" type="timestamp">
+      <column length="7" name="DATE_REVISED">
+        <comment>Date Revised</comment>
+      </column>
+    </property>
   </class>
 
   <database-object>

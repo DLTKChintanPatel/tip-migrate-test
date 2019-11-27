@@ -1,8 +1,13 @@
-// LINT_TAG 8F43006319405F10A2E06F8BE9429769E563D2B120554219E301A68E57089FF
+// LINT_TAG 1F04902420A818B8936C734F905BCF5F9199B56CD20FAEAF99D5CC92E1043813
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import java.util.Date;
 
 
 
@@ -22,6 +27,10 @@ public class GProgramCode  extends DomainBase {
      private String appliesToFracas;
      private String useAutogenTraceInRi;
      private String useProgramMrbAppr;
+     private String revisedBy;
+    @JsonSerialize(using = JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
+    private Date dateRevised;
 
     public GProgramCode() {
     }
@@ -102,6 +111,22 @@ public class GProgramCode  extends DomainBase {
     
     public void setUseProgramMrbAppr(String useProgramMrbAppr) {
         this.useProgramMrbAppr = useProgramMrbAppr;
+    }
+
+    public String getRevisedBy() {
+        return revisedBy;
+    }
+
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
+
+    public Date getDateRevised() {
+        return dateRevised;
+    }
+
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
     }
 
 

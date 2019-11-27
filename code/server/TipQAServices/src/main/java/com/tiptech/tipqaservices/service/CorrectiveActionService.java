@@ -1,4 +1,4 @@
-// LINT_TAG A6E09C8290A640B150A814815DFB06E0FC1E3A1E09B56C5689A143FC94489619
+// LINT_TAG 5B25D15C4C98DA66C2ED487B5AB08C3688D2F3C5C2C1BBFDB733551CBF1C9D01
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2768,10 +2768,9 @@ public class CorrectiveActionService extends BaseDAO {
 
     public ResultDTO saveUpdateCaCategoryData(CACategorySaveUpdateRequestDTO request) throws Exception {
         ResultDTO response = new ResultDTO();
-
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         //Save or Update
         if (request.getCaCategoryPk() == 0) {
-            List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
             CaCategory caCategory = caCategoryDAO.getcaCategory(request.getCaCategory(), businessUnitList);
             if (caCategory != null) {
                 response.setMessage(PropertyUtil.getString("DUPLICATE_CATEGORY_EXISTS"));
@@ -2781,9 +2780,17 @@ public class CorrectiveActionService extends BaseDAO {
         }
         CaCategory caCategory = new CaCategory();
         copyProperties(request, caCategory);
+        caCategory.setDateRevised(dateUtils.getCurrentDBDate());
+        caCategory.setRevisedBy(userInfo.getLoginId());
         boolean isSuccess = caCategoryDAO.updateCategoryRecord(caCategory);
 
         response.setSuccess(isSuccess);
+        if (isSuccess) {
+            caCategory = caCategoryDAO.getcaCategory(request.getCaCategory(), businessUnitList);
+            response.setPkValue(new Long(caCategory.getCaCategoryPk()));
+            response.setDateRevised(caCategory.getDateRevised());
+            response.setRevisedBy(caCategory.getRevisedBy());
+        }
         return response;
     }
 
@@ -2797,10 +2804,9 @@ public class CorrectiveActionService extends BaseDAO {
 
     public ResultDTO saveUpdateCaHumanFactoryCategoryData(CAHumanFactoryCategorySaveUpdateRequestDTO request) throws Exception {
         ResultDTO response = new ResultDTO();
-
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         //Save or Update
         if (request.getCaHumanFactorCategoryPk() == 0) {
-            List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
             CaHumanFactorCategory caHumanFactorCategory = caHumanFactorCategoryDAO.getCaHumanFactorCategory(request.getHumanFactorCategory(), businessUnitList);
             if (caHumanFactorCategory != null) {
                 response.setMessage(PropertyUtil.getString("DUPLICATE_HUMAN_FACTORY_CATEGORY_EXISTS"));
@@ -2810,10 +2816,17 @@ public class CorrectiveActionService extends BaseDAO {
         }
         CaHumanFactorCategory caHumanFactorCategory = new CaHumanFactorCategory();
         copyProperties(request, caHumanFactorCategory);
+        caHumanFactorCategory.setDateRevised(dateUtils.getCurrentDBDate());
+        caHumanFactorCategory.setRevisedBy(userInfo.getLoginId());
         boolean isSuccess = caHumanFactorCategoryDAO.updateHumanFactoryCategoryRecord(caHumanFactorCategory);
         
         response.setSuccess(isSuccess);
-        response.setPkValue(caHumanFactorCategory.getCaHumanFactorCategoryPk());
+        if (isSuccess) {
+            caHumanFactorCategory = caHumanFactorCategoryDAO.getCaHumanFactorCategory(request.getHumanFactorCategory(), businessUnitList);
+            response.setPkValue(new Long(caHumanFactorCategory.getCaHumanFactorCategoryPk()));
+            response.setDateRevised(caHumanFactorCategory.getDateRevised());
+            response.setRevisedBy(caHumanFactorCategory.getRevisedBy());
+        }       
         return response;
     }
 
@@ -2840,12 +2853,14 @@ public class CorrectiveActionService extends BaseDAO {
         }
         GRiskAssessmentLevel riskAssessmentLevel = new GRiskAssessmentLevel();
         copyProperties(request, riskAssessmentLevel);
+        riskAssessmentLevel.setDateRevised(dateUtils.getCurrentDBDate());
+        riskAssessmentLevel.setRevisedBy(userInfo.getLoginId());
         boolean isSuccess = gRiskAssessmentLevelDAO.updateRiskAssessmentLevelRecord(riskAssessmentLevel);
         if(!isSuccess) {
             response.setMessage("SAVING_UPDATING_RISK_ASSESSMENT_LEVEL_FAILED");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        return response;
-    }
+            return response;
+        }
         riskAssessmentLevel = gRiskAssessmentLevelDAO.getRiskAssessmentLevel(request.getRiskAssessmentLevel(), businessUnitList);
         if(riskAssessmentLevel == null) {
             response.setMessage("SAVING_UPDATING_RISK_ASSESSMENT_LEVEL_FAILED");

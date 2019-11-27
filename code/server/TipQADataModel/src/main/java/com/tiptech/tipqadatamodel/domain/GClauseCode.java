@@ -1,8 +1,12 @@
-// LINT_TAG 91BC915F857171AF4FDA78D7887B8F3EBF44D3AF20F47C7E92AA0E70D595665A
+// LINT_TAG 28E91933174865DC4355DE85C5F27411F90BDA5775BDEAD193752B4265574231
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 
 import java.util.Date;
 
@@ -12,19 +16,21 @@ import java.util.Date;
  */
 public class GClauseCode  extends DomainBase {
 
-
-     private long GClauseCodePk;
-     private String clauseCode;
-     private String clauseDesc;
-     @JsonProperty("RStatus")
-     private String RStatus;
-     private String businessUnit;
-     private Long clauseMtsn;
-     private long attachmentGrp;
-
+    private long GClauseCodePk;
+    private String clauseCode;
+    private String clauseDesc;
+    @JsonProperty("RStatus")
+    private String RStatus;
+    private String businessUnit;
+    private Long clauseMtsn;
+    private long attachmentGrp;
     private Date hostLastImportDate;
     private String hostMrpType;
     private String hostOrganization;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    private Date dateRevised;
+    private String revisedBy;
 
     public Date getHostLastImportDate() {
         return hostLastImportDate;
@@ -121,14 +127,24 @@ public class GClauseCode  extends DomainBase {
         this.attachmentGrp = attachmentGrp;
     }
 
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
+    }
+
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
+
+    public Date getDateRevised() {
+        return dateRevised;
+    }
+
+    public String getRevisedBy() {
+        return revisedBy;
+    }
+
     @Override
     public String toString() {
         return "GClauseCode{" + "GClauseCodePk=" + GClauseCodePk + ", clauseCode=" + clauseCode + ", clauseDesc=" + clauseDesc + ", RStatus=" + RStatus + ", businessUnit=" + businessUnit + ", clauseMtsn=" + clauseMtsn + ", attachmentGrp=" + attachmentGrp + '}';
     }
-
-
-
-
 }
-
-

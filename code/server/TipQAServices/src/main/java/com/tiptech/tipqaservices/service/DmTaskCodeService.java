@@ -1,4 +1,4 @@
-// LINT_TAG 9D9ED531733EF695F8939455DC8BF7404219EAE560CF9B9C89FCF9C831B6683F
+// LINT_TAG 9D27E2003CE005826B4B3BF67B1FB5C1B558891238DFFB43AECA3DACD69268D3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.dao.DmTaskCodeDAO;
 //import com.tiptech.tipqadatamodel.dao.GSetupDAO;
 //import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.GTaskCode;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 //import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqaservices.dto.DmTaskCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.DmTaskCodeResponseDTO;
@@ -48,8 +49,14 @@ public class DmTaskCodeService {
     
     @Autowired
     private MemoService memoService;
+    
+    @Autowired
+    private UserInfo userInfo;
+    
+    @Autowired
+    private DateUtils dateUtils;
 
-    public SaveOrUpdateDmTaskCodeResponseDTO updateDmTaskCode(SaveOrUpdateDmTaskCodeRequestDTO request) {
+    public SaveOrUpdateDmTaskCodeResponseDTO updateDmTaskCode(SaveOrUpdateDmTaskCodeRequestDTO request) throws Exception {
         SaveOrUpdateDmTaskCodeResponseDTO response = new SaveOrUpdateDmTaskCodeResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         //List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
@@ -66,6 +73,8 @@ public class DmTaskCodeService {
                 gTaskCode.setTaskPlanMtsn(memoService.saveMemo("G", request.getBusinessUnit(), request.getTaskPlanText(), request.getGTaskCode().getTaskPlanMtsn()));
             }
             
+            gTaskCode.setDateModified(dateUtils.getCurrentDBDate());
+            gTaskCode.setWhoModified(userInfo.getLoginId());
             dmTaskCodeDAO.saveOrUpdate(gTaskCode);
             response.setGTaskCode(dmTaskCodeDAO.getDMTaskCode(businessUnitList, gTaskCode.getTaskCode(), gTaskCode.getRStatus()));
         }

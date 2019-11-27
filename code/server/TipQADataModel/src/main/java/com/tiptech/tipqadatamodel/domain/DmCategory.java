@@ -1,11 +1,11 @@
-// LINT_TAG 24CBD9B71702899A380DB1A81DCCE996EF73CD7FB4E0343A089D2238CDB72EED
+// LINT_TAG A5006466447320EBAEA426855396EC6137FAEB8F4EB53DD89CA3231B59E2559C
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.util.Date;
 import java.util.List;
 
@@ -27,8 +27,8 @@ public class DmCategory  extends DomainBase {
      private List<DmCatToAprovals> dmCatToAprovalsList;
      
     private String revisedBy;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
     private Date dateRevised;
 
     public String getRevisedBy() {

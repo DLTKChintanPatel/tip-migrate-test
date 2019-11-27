@@ -1,8 +1,13 @@
-// LINT_TAG 21CA13F0EB152445A7A9FFE4B3BB12512E24830D3C2CF6FB97C006A65E694BC
+// LINT_TAG D817B8EFF4C0A67EE75AE17EB184AAB40D2594E7201C42BD2B18A75472C925C7
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+
 import java.util.Date;
 
 
@@ -24,6 +29,10 @@ public class GCommCode  extends DomainBase {
      private Date hostLastImportDate;
      private String hostMrpType;
      private String hostOrganization;
+     private String revisedBy;
+     @JsonSerialize(using= JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+     private Date dateRevised;
 
     public GCommCode() {
     }
@@ -111,9 +120,25 @@ public class GCommCode  extends DomainBase {
         this.hostOrganization = hostOrganization;
     }
 
+    public String getRevisedBy() {
+        return revisedBy;
+    }
+
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
+
+    public Date getDateRevised() {
+        return dateRevised;
+    }
+
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
+    }
+
     @Override
     public String toString() {
-        return "GCommCode{" + "GCommCodePk=" + GCommCodePk + ", commRefNum=" + commRefNum + ", commDesc=" + commDesc + ", RStatus=" + RStatus + ", businessUnit=" + businessUnit + ", opportunityCount=" + opportunityCount + ", hostLastImportDate=" + hostLastImportDate + ", hostMrpType=" + hostMrpType + ", hostOrganization=" + hostOrganization + '}';
+        return "GCommCode{" + "GCommCodePk=" + GCommCodePk + ", commRefNum=" + commRefNum + ", commDesc=" + commDesc + ", RStatus=" + RStatus + ", businessUnit=" + businessUnit + ", opportunityCount=" + opportunityCount + ", hostLastImportDate=" + hostLastImportDate + ", hostMrpType=" + hostMrpType + ", hostOrganization=" + hostOrganization + ", dateRevised=" + dateRevised + ", revisedBy=" + revisedBy + '}';
     }
 
 }

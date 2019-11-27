@@ -1,4 +1,4 @@
-// LINT_TAG A9F634CB779D8669D4CFFA9B192D2B24DC7718DDA70329A39825AF32034D1B6C
+// LINT_TAG 25B4119A63E9762739BC5FC92CDFCE424357B2F142D40CFE3417A8F5C0F50C78
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,10 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.util.Date;
 
 /**
@@ -20,6 +24,8 @@ public class GSkillLevelOverride extends DomainBase{
     private Long overrideAttachmentGrp;
     private String whoApproved;
     private String overriddenFor;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date dateApproved;
     private String businessUnit;
 
