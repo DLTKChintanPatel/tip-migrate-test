@@ -2,6 +2,13 @@
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import java.util.Date;
+
+
 
 
 /**
@@ -15,6 +22,10 @@ public class ChProductSubgroup  extends DomainBase {
      private String businessUnit;
      private String productSubgroupDesc;
      private String RStatus;
+     private String revisedBy;
+    @JsonSerialize(using = JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
+    private Date dateRevised;
 
     public ChProductSubgroup() {
     }
@@ -68,6 +79,22 @@ public class ChProductSubgroup  extends DomainBase {
     
     public void setRStatus(String RStatus) {
         this.RStatus = RStatus;
+    }
+
+    public String getRevisedBy() {
+        return revisedBy;
+    }
+
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
+
+    public Date getDateRevised() {
+        return dateRevised;
+    }
+
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
     }
 
 

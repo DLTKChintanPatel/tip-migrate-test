@@ -103,6 +103,12 @@
         <comment>Special Process Supplier Code. The customer given Supplier Code of the organization performing a special process or supplying material.</comment>
       </column>
     </property>
+    <property name="revisedBy" type="string">
+      <column length="8" name="REVISED_BY"/>
+    </property>
+    <property name="dateRevised" type="timestamp">
+      <column length="7" name="DATE_REVISED"/>
+    </property>
   </class>
 
   <database-object>

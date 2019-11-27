@@ -1616,6 +1616,10 @@ public class CommonCodeMaintService {
         if(programCode != null && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_PROGRAM_CODE");
         } else {
+            if(request.getProgramRecord() != null) {
+                request.getProgramRecord().setDateRevised(dateUtils.getCurrentDBDate());
+                request.getProgramRecord().setRevisedBy(userInfo.getLoginId());
+            }
             programDAO.updateSaveProgramCode(request.getProgramRecord(), request.isIsNew());
             response.setProgramRecord(programDAO.getProgram(request.getProgramRecord().getProgramCode(), businessUnits));
         }
@@ -1653,6 +1657,10 @@ public class CommonCodeMaintService {
         if(processCode != null && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_PROCESS_CODE");
         } else {
+            if(request.getProcessRecord() != null) {
+                request.getProcessRecord().setDateRevised(dateUtils.getCurrentDBDate());
+                request.getProcessRecord().setRevisedBy(userInfo.getLoginId());
+            }
             processDAO.updateSaveProcessCode(request.getProcessRecord(), request.isIsNew());
             response.setProcessRecord(processDAO.getProcess(request.getProcessRecord().getProcessCode(), businessUnits));
         }
@@ -5194,13 +5202,17 @@ public class CommonCodeMaintService {
         return response;
     }
 
-    public ManufacturerSiteUpdateResponseDTO updateSaveManufacturerSite(ManufacturerSiteUpdateRequestDTO request) {
+    public ManufacturerSiteUpdateResponseDTO updateSaveManufacturerSite(ManufacturerSiteUpdateRequestDTO request) throws SQLException {
         ManufacturerSiteUpdateResponseDTO response = new ManufacturerSiteUpdateResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         ChManufacturerSite manufacturerSite = chManufacturerSiteDAO.getManufacturerSite(request.getManufacturerSite().getManufactureSite(), businessUnitList);
         if(manufacturerSite != null && request.isIsNew()) {
             response.setMessage("DUPLICATE_MANUFACTURER_SITE");
         } else {
+            if(request.getManufacturerSite() != null) {
+                request.getManufacturerSite().setDateRevised(dateUtils.getCurrentDBDate());
+                request.getManufacturerSite().setRevisedBy(userInfo.getLoginId());
+            }
             chManufacturerSiteDAO.saveOrUpdate(request.getManufacturerSite());
             response.setManufacturerSite(chManufacturerSiteDAO.getManufacturerSite(request.getManufacturerSite().getManufactureSite(), businessUnitList));
         }

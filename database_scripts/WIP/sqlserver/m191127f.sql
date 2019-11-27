@@ -1,0 +1,26 @@
+/*
+   Quality Database Modification SQL Script
+   Copyright (C) TIP Technologies, Inc. 1989-2019
+    mods by: Enosis
+       date: 11/27/2019
+   versions: WEB
+      issue: 
+       desc: Add Revised by and Date Revised columns into CH_MANUFACTURER_SITE, CH_PRODUCT_SUBGROUP, CH_PRODUCT_GROUP, G_PROGRAM_CODE and G_PROCESS_CODES tables
+ New Fields: REVISED_BY, DATE_REVISED
+*/
+
+ALTER TABLE CH_MANUFACTURER_SITE ADD REVISED_BY nvarchar(8) null;
+ALTER TABLE CH_MANUFACTURER_SITE ADD DATE_REVISED datetime null;
+
+ALTER TABLE CH_PRODUCT_SUBGROUP ADD REVISED_BY nvarchar(8) null;
+ALTER TABLE CH_PRODUCT_SUBGROUP ADD DATE_REVISED datetime null;
+
+ALTER TABLE CH_PRODUCT_GROUP ADD REVISED_BY nvarchar(8) null;
+ALTER TABLE CH_PRODUCT_GROUP ADD DATE_REVISED datetime null;
+
+ALTER TABLE G_PROGRAM_CODE ADD REVISED_BY nvarchar(8) null;
+ALTER TABLE G_PROGRAM_CODE ADD DATE_REVISED datetime null;
+
+ALTER TABLE G_PROCESS_CODES ADD REVISED_BY nvarchar(8) null;
+ALTER TABLE G_PROCESS_CODES ADD DATE_REVISED datetime null;
+

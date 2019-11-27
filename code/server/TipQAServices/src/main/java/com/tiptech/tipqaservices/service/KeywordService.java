@@ -59,7 +59,7 @@ public class KeywordService {
     public KeywordResponseDTO deleteGKeywordRecord(KeywordRequestDTO request) throws Exception {
         KeywordResponseDTO response = new KeywordResponseDTO();
         GKeyword keyword = request.getGKeyword();
-        keywordDAO.deleteOrReactivateGKeyword(keyword.getGKeywordPk());
+        keywordDAO.deleteOrReactivateGKeyword(keyword.getGKeywordPk(), userInfo.getLoginId(), dateUtils.getCurrentDBDate());
         return response;
     }
 
