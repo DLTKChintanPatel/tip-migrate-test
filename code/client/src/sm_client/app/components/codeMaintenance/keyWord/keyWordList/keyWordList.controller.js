@@ -1,6 +1,6 @@
-// LINT_TAG FF1AD094C65B7BD014E4A586FB5EACAA2427F2FF4DD6FE67CD026EADBC7ABD33
+// LINT_TAG EEC42990A8ED44AB520092CA61D1C58ADFF522360BEFD925754989D4BB739122
 'use strict';
-import KeywordController from '../keyword.controller'
+import KeywordController from '../keyword.controller';
 import GridController from './../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -10,12 +10,11 @@ import {
 } from './../../../grid/grid.controller';
 
 class KeywordListController extends KeywordController {
-    constructor(dataService, $state, $q, $scope,//For Component
+    constructor(dataService, $state, $q, $scope, //For Component
         keywordDomain, keywordService, $timeout, messageDialogBoxService, //For Base
         keywordListService) {
-
         super('keywordList', dataService, $state, $q, $scope, //For component
-        keywordDomain, keywordService, $timeout, messageDialogBoxService/*For Base*/);
+            keywordDomain, keywordService, $timeout, messageDialogBoxService/*For Base*/);
         super.activate();
 
         //Default Params
@@ -28,16 +27,16 @@ class KeywordListController extends KeywordController {
         this.dataService = dataService;
 
         this.gridParameters = {
-            containerName: this.enums.KEYWORD_LIST_GRID_CONTAINER,
-            stateGenericName: this.enums.KEYWORD_LIST_GENERIC_NAME,
-            lang: this.vari[0],
-            securityGroups: this.securityGroups,
-            savestate: this.saveGridConfigOkClick,
-            deletestate: this.onGridConfigDeleteClick,
-            selectedgridlayoutconfig:
+            "containerName":            this.enums.KEYWORD_LIST_GRID_CONTAINER,
+            "stateGenericName":         this.enums.KEYWORD_LIST_GENERIC_NAME,
+            "lang":                     this.vari[0],
+            "securityGroups":           this.securityGroups,
+            "savestate":                this.saveGridConfigOkClick,
+            "deletestate":              this.onGridConfigDeleteClick,
+            "selectedgridlayoutconfig":
                 this.selectedGridLayoutConfig[
-                this.enums.KEYWORD_LIST_GRID_CONTAINER]
-        }
+                    this.enums.KEYWORD_LIST_GRID_CONTAINER]
+        };
 
         this.gridParameters.gridConfig = this.getListGridConfig(this);
 
@@ -67,41 +66,41 @@ class KeywordListController extends KeywordController {
     }
 
     getListGridColumns(lang) {
-        let columns = [{
-            alignment: 'center',
-            dataField: 'keyword',
-            caption: lang.KEYWORD_CODE
+        let columns = [ {
+            "alignment": 'center',
+            "dataField": 'keyword',
+            "caption":   lang.KEYWORD_CODE
         },
-        
+
         {
-            alignment: 'center',
-            dataField: 'appliesToDmViewer',
-            caption: lang.ALLOW_KEYWOTD_TO_BE_AVAILABLE_ON_THE_DM_VIEWER_QUERY_DROPDOWN_SELECTIONS
-        },
-        {
-            alignment: 'center',
-            dataField: 'appliesToDm',
-            caption: lang.APPLIES_TO_DM
+            "alignment": 'center',
+            "dataField": 'appliesToDmViewer',
+            "caption":   lang.ALLOW_KEYWOTD_TO_BE_AVAILABLE_ON_THE_DM_VIEWER_QUERY_DROPDOWN_SELECTIONS
         },
         {
-            alignment: 'center',
-            dataField: 'whoModified',
-            caption: lang.REVISED_BY,
-            allowEditing: false,
+            "alignment": 'center',
+            "dataField": 'appliesToDm',
+            "caption":   lang.APPLIES_TO_DM
         },
         {
-            alignment: 'center',
-            dataField: 'dateModified',
-            caption: lang.DATE_REVISED,
-            allowEditing: false,
-            format:'MM/dd/yyyy HH:mm:ss',
-            dataType:'date'
+            "alignment":    'center',
+            "dataField":    'whoModified',
+            "caption":      lang.REVISED_BY,
+            "allowEditing": false,
         },
         {
-            alignment: 'center',
-            dataField: 'businessUnit',
-            caption: lang.BUSINESS_UNIT
-        }]
+            "alignment":    'center',
+            "dataField":    'dateModified',
+            "caption":      lang.DATE_REVISED,
+            "allowEditing": false,
+            "format":       'MM/dd/yyyy HH:mm:ss',
+            "dataType":     'date'
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'businessUnit',
+            "caption":   lang.BUSINESS_UNIT
+        } ];
         return columns;
     }
 
@@ -111,38 +110,36 @@ class KeywordListController extends KeywordController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 450;
 
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
 
         gridConfig.stateStoring = initGridStateStoring(self,
             self.gridParameters.containerName,
             self.gridParameters.stateGenericName);
 
-
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self,
                 self.gridParameters.containerName,
                 self.gridParameters.stateGenericName,
                 self.gridConfigList,
-                self.vari[0])
+                self.vari[0]);
         };
 
         gridConfig.onRowClick = (e) => {
-
             self.updateFocusedRow(e.data);
 
             if (gridDoubleClick(e)) {
                 this.$state.go('app.keyword.keywordformview');
             }
-        }
+        };
 
         //Focus row in the grid, when visiting the tab
         let superOnContentReady = gridConfig.onContentReady;
@@ -156,22 +153,19 @@ class KeywordListController extends KeywordController {
             if (visibleItems.length > 0) {
                 if (self.domain.currentRecordIndex == -1) {
                     self.updateFocusedRow(grid.getKeyByRowIndex(0));
-                }
-                else {
+                } else {
                     //There is already some data
                     let row = self.domain.currentSelectedRecord;
 
                     if (visibleItems.indexOf(row) == -1) {
                         //Selected row not in visible list
                         self.updateFocusedRow(grid.getKeyByRowIndex(0));
-                    }
-                    else {
+                    } else {
                         //Found the selected row
                         self.updateFocusedRow(row);
                     }
                 }
-            }
-            else {
+            } else {
                 self.domain.currentSelectedRecord = {};
                 self.domain.currentRecordIndex = -1;
             }
