@@ -1,4 +1,4 @@
-// LINT_TAG 30136277A9289F65E583BAE661C7F1B6CAD06C8486166B23687127FCF8328013
+// LINT_TAG 2B78822A940F2A9FDCF447C28963449FFAC9C075E0E1CE841A258EC08B9F43E2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -995,6 +995,8 @@ public class CommonCodeMaintService {
         if(causeCode != null && request.getIsNew() == true) {
             response.setMessage("DUPLICATE_CAUSE_CODE");
         } else {
+            request.getCauseRecord().setDateRevised(dateUtils.getCurrentDBDate());
+            request.getCauseRecord().setRevisedBy(userInfo.getLoginId());
             gCauseCodesDAO.updateSaveCauseCode(request.getCauseRecord(), request.getIsNew());
             response.setCauseRecord(gCauseCodesDAO.getCauseCode(request.getCauseRecord().getCauseCode(), businessUnits));
         }
@@ -1016,6 +1018,8 @@ public class CommonCodeMaintService {
         if(correctiveActionCode != null && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_CORRECTIVE_ACTION_CODE");
         } else {
+            request.getCorrectiveRecord().setDateRevised(dateUtils.getCurrentDBDate());
+            request.getCorrectiveRecord().setRevisedBy(userInfo.getLoginId());
             correctiveActionDAO.updateSaveCorrectiveActionCode(request.getCorrectiveRecord(), request.isIsNew());
             response.setCorrectiveRecord(correctiveActionDAO.getCorrectiveActionCode(request.getCorrectiveRecord().getCorrectCode(), businessUnits));
         }
@@ -1201,6 +1205,8 @@ public class CommonCodeMaintService {
         if(complaintCode != null && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_COMPLAINT_CODE");
         } else {
+            request.getComplaintRecord().setDateRevised(dateUtils.getCurrentDBDate());
+            request.getComplaintRecord().setRevisedBy(userInfo.getLoginId());
             gComplaintCodeDAO.updateSaveComplaintCode(request.getComplaintRecord(), request.isIsNew());
             response.setComplaintRecord(gComplaintCodeDAO.getComplaintCode(request.getComplaintRecord().getComplaintCode(), businessUnits));
         }

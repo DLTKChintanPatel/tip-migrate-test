@@ -1,8 +1,13 @@
-// LINT_TAG 40C3D177A20BDB443BB6CE8A151279F8B18BC0401FCB7B02FDA51736D1B31036
+// LINT_TAG F3F7E741360DAAF1F6EE36C8850074F2FED7A3D27C8586B152AAAB557A4A020E
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import java.util.Date;
 
 
 
@@ -34,6 +39,10 @@ public class GCauseCodes  extends DomainBase {
      private String updateSkipLotWcl;
      private String updateSkipLotCls;
      private String costpointDisposition;
+     private String revisedBy;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+     private Date dateRevised;
 
     public GCauseCodes() {
     }
@@ -221,6 +230,22 @@ public class GCauseCodes  extends DomainBase {
     
     public void setCostpointDisposition(String costpointDisposition) {
         this.costpointDisposition = costpointDisposition;
+    }
+
+    public String getRevisedBy() {
+        return revisedBy;
+    }
+
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
+
+    public Date getDateRevised() {
+        return dateRevised;
+    }
+
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
     }
 
     @Override
