@@ -1,4 +1,4 @@
-// LINT_TAG F32FF8273587DD30AD30DDAC08EB03B0E68F31F49DCDC1BCEB148253CE27DBEE
+// LINT_TAG 9F51A8429914B5E0E869B819F225470ABD08D11FAB8210542194FCBBD1737EAD
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -34,35 +34,37 @@ class EmailIntegrationSmtpConfigController extends BusinessUnitEmailIntegrationC
         return this.messageDialogBoxService.show(this.getVariMessage(msg), this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
-    saveScheduleData() {
-        let agentOptionsJson = {};
-        this.TEmailOptions.SMTPUseTLS = this.TFtoBoolean(this.TEmailOptions.SMTPUseTLS);
-        this.TEmailOptions.SMTPUserAuth = this.TFtoBoolean(this.TEmailOptions.SMTPUserAuth);
-        agentOptionsJson["TEmailOptions.Data"] = angular.copy(this.TEmailOptions);
-        let agentOptionsString = JSON.stringify(agentOptionsJson);
-        let params = {
-            "agentStatusPk":  this.queryData.agentStatusPk,
-            "businessUnit":   this.domain.currentBuRecord.businessUnit,
-            "agentOptions":   agentOptionsString,
-            "updateSchedule": true,
-            "updateOptions":  false,
-            "agentServer":    this.agentInfoListEmail.agentServer
-        };
-        this.dataService.saveAgentsInfo(params)
-            .then(result => result.data)
-            .then(data => {
-                if (data.message) {
-                    this.showWarningMessage(data.message);
-                } else {
-                    this.recordEdited = false;
-                    this.queryData = angular.copy(data.agentInfo);
-                    this.agentInfoListEmail = angular.copy(data.agentInfo);
-                    this.TEmailOptions = angular.copy(data.agentInfo.agentOptions['TEmailOptions.Data']);
-                    this.OriginalTEmailOptions = angular.copy(data.agentInfo.agentOptions['TEmailOptions.Data']);
-                    this.TEmailOptions.SMTPUseTLS = this.booleanToTF(this.TEmailOptions.SMTPUseTLS);
-                    this.TEmailOptions.SMTPUserAuth = this.booleanToTF(this.TEmailOptions.SMTPUserAuth);
-                }
-            });
+    async saveScheduleData() {
+        if (await this.validateLoginId()) {
+            let agentOptionsJson = {};
+            this.TEmailOptions.SMTPUseTLS = this.TFtoBoolean(this.TEmailOptions.SMTPUseTLS);
+            this.TEmailOptions.SMTPUserAuth = this.TFtoBoolean(this.TEmailOptions.SMTPUserAuth);
+            agentOptionsJson["TEmailOptions.Data"] = angular.copy(this.TEmailOptions);
+            let agentOptionsString = JSON.stringify(agentOptionsJson);
+            let params = {
+                "agentStatusPk":  this.queryData.agentStatusPk,
+                "businessUnit":   this.domain.currentBuRecord.businessUnit,
+                "agentOptions":   agentOptionsString,
+                "updateSchedule": true,
+                "updateOptions":  false,
+                "agentServer":    this.agentInfoListEmail.agentServer
+            };
+            this.dataService.saveAgentsInfo(params)
+                .then(result => result.data)
+                .then(data => {
+                    if (data.message) {
+                        this.showWarningMessage(data.message);
+                    } else {
+                        this.recordEdited = false;
+                        this.queryData = angular.copy(data.agentInfo);
+                        this.agentInfoListEmail = angular.copy(data.agentInfo);
+                        this.TEmailOptions = angular.copy(data.agentInfo.agentOptions['TEmailOptions.Data']);
+                        this.OriginalTEmailOptions = angular.copy(data.agentInfo.agentOptions['TEmailOptions.Data']);
+                        this.TEmailOptions.SMTPUseTLS = this.booleanToTF(this.TEmailOptions.SMTPUseTLS);
+                        this.TEmailOptions.SMTPUserAuth = this.booleanToTF(this.TEmailOptions.SMTPUserAuth);
+                    }
+                });
+        }
     }
 
     cancelSaving() {
@@ -89,7 +91,6 @@ class EmailIntegrationSmtpConfigController extends BusinessUnitEmailIntegrationC
             "agentType":     "EMAIL",
             "interfaceType": "CRONS"
         };
-
         this.dataService.getAgentDetail(params).then(data => {
             let p = 1;
             if (data.data.agentInfoList && data.data.agentInfoList.length > 0) {
@@ -116,6 +117,26 @@ class EmailIntegrationSmtpConfigController extends BusinessUnitEmailIntegrationC
         this.adminLoginId = rows[0].loginId;
         this.TEmailOptions.AdminLoginId = rows[0].loginId;
         this.valueChanged();
+    }
+
+    async validateLoginId() {
+        if (this.TEmailOptions.AdminLoginId) {
+            let params = {
+                "loginId": this.TEmailOptions.AdminLoginId,
+            };
+            let result = await this.dataService.validateAssignToData(params, true);
+            if (result) {
+                if (result.data.message) {
+                    let warningMessage = this.getVariMessage(result.data.message);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                } else {
+                    return true;
+                }
+            }
+        } else {
+            return true;
+        }
     }
 
     testConnection() {

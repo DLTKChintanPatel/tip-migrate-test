@@ -7,11 +7,13 @@ import outToSupplierComponent from './outToSupplier.component';
 import outToSupplierService from './outToSupplier.svc';
 import supplierFindForm from '../../../../../common/supplierFindForm/supplierFindForm';
 import poNumberFindForm from '../../../../../common/poNumberFindForm/poNumberFindForm';
+import infoDrilldownForm from '../../../../../common/infoDrilldownForm/infoDrilldownForm';
 
 let outToSupplier = angular.module('outtosupplier', [
     'ui.router', 'dx', 'ngSanitize', 'app.common',
     supplierFindForm.name,
-    poNumberFindForm.name
+    poNumberFindForm.name,
+    'infodrilldownform'
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
