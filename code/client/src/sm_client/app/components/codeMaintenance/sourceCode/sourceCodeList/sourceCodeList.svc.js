@@ -1,4 +1,4 @@
-// LINT_TAG 1234DD8B9DEAD9A2648FB83E81D6086AB79A77CBD6ECEFA81427F0AADE31EEF5
+// LINT_TAG 8354F9D69591C80A4BFCC97A6ED9D2AE860603030390F8D0913BA492F93B6FAB
 'use strict';
 
 class SourceCodeListService {
@@ -9,19 +9,19 @@ class SourceCodeListService {
     getListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'sourceCode',
-                caption: lang.SOURCE_CODE
+                "alignment": 'center',
+                "dataField": 'sourceCode',
+                "caption":   lang.SOURCE_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'sourceDesc',
-                caption: lang.DESCRIPTION
+                "alignment": 'center',
+                "dataField": 'sourceDesc',
+                "caption":   lang.DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             },
             {
                 "alignment": 'center',
@@ -35,7 +35,7 @@ class SourceCodeListService {
                 "format":    'MM/dd/yyyy HH:mm:ss',
                 "caption":   lang.DATE_REVISED
             }
-        ]
+        ];
         return columns;
     }
 
@@ -44,5 +44,5 @@ class SourceCodeListService {
     }
 }
 
-SourceCodeListService.factory.$inject = ['dataService'];
+SourceCodeListService.factory.$inject = [ 'dataService' ];
 export default SourceCodeListService;

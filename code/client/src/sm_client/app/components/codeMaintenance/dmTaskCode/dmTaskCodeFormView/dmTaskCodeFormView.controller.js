@@ -1,4 +1,4 @@
-// LINT_TAG 617232E0113B0D0408B8C323DFC3E1170E156A3AA157DC760CC1BC0164CED892
+// LINT_TAG D525C7C1CB9E0F633AE77649DC707412D5EDA1AEEC345FA48C3FB5E6CE1FEBA0
 'use strict';
 import $log from 'hlog';
 import DMTaskCodeController from '../dmTaskCode.controller';
@@ -58,7 +58,7 @@ class DMTaskCodeFormViewController extends DMTaskCodeController {
             "businessUnit":       this.userData.businessUnit,
             "appliesToDM":        'T',
             "taskPlanCompletion": "P",
-            "revisedBy": this.userData.loginId
+            "revisedBy":          this.userData.loginId
             // whoModified: this.userData.loginId,
             // dateModifiedValue: have to add
         };
