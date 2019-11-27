@@ -1,32 +1,32 @@
-// LINT_TAG F6E75D0AB81B4F98F18F8758427E35CCB41FE3CAEB3E336790F666B7592C246A
+// LINT_TAG 660F0AFB686824F2904D1AA206D00B16F8881041C594DEA182470B33F317BB90
 'use strict';
 import $log from 'hlog';
-import CriteriaClassificationController from '../criteriaClassification.controller'
+import CriteriaClassificationController from '../criteriaClassification.controller';
 
 class CriteriaClassificationQueryController extends CriteriaClassificationController {
     constructor(criteriaClassificationQueryService, dataService, $state, criteriaClassificationDomain, $stateParams, $q, $scope, $location, $timeout, criteriaClassificationService, messageDialogBoxService) {
-        super("criteriaClassificationQuery", criteriaClassificationService, dataService, $state, criteriaClassificationDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("criteriaClassificationQuery", criteriaClassificationService, dataService, $state, criteriaClassificationDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.criteriaClassificationQueryService = criteriaClassificationQueryService;
         this.parentScope = $scope.$parent.$parent;
-    } 
+    }
 
-    clearQuery(){
+    clearQuery() {
         $log.info('clearQuery');
         this.domain.queryData = {
-            active: true
+            "active": true
         };
     }
 
-    queryData(){
+    queryData() {
         $log.info('queryData');
         let params = {
-            classification: this.domain.queryData.classification,
-            description: this.domain.queryData.description,
-            classCriticalityCode: this.domain.queryData.classCriticalityCode,
-            rStatus: this.domain.queryData.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit,
+            "classification":       this.domain.queryData.classification,
+            "description":          this.domain.queryData.description,
+            "classCriticalityCode": this.domain.queryData.classCriticalityCode,
+            "rStatus":              this.domain.queryData.active == true ? "A" : "I",
+            "businessUnit":         this.userData.businessUnit,
         };
         this.criteriaClassificationQueryService.getClassCodeList(params)
             .then( data => {
@@ -35,12 +35,8 @@ class CriteriaClassificationQueryController extends CriteriaClassificationContro
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    if(data.classCodeList != null) {
-                        let modifiedData = data.classCodeList.map(row => {
-                            row.dateRevised = this.dateToFrmtDateDetailed(row.dateRevised);
-                            return row;
-                        });
-                        this.domain.originalGridData = modifiedData;
+                    if (data.classCodeList != null) {
+                        this.domain.originalGridData =  data.classCodeList;
                     } else {
                         this.domain.originalGridData = [];
                     }

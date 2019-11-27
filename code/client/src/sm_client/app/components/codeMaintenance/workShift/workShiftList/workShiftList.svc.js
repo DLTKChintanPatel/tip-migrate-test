@@ -1,4 +1,4 @@
-// LINT_TAG 86FF96062325DCCA52CBB3AD4A3B4F116A65821D9848A42DA81330CF89A0AE67
+// LINT_TAG 14FD16625A212C7E27BB6F738664FED5A93217E15F2C37D7B3343C9E847E9C63
 'use strict';
 
 class WorkShiftListService {
@@ -7,22 +7,34 @@ class WorkShiftListService {
     }
 
     getListGridColumns(lang) {
-        let columns = [{
-                alignment: 'center',
-                dataField: 'workShift',
-                caption: lang.WORK_SHIFT
-            },
-            {
-                alignment: 'center',
-                dataField: 'workShiftDesc',
-                caption: lang.DESCRIPTION
-            },
-            {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
-            },
-        ]
+        let columns = [ {
+            "alignment": 'center',
+            "dataField": 'workShift',
+            "caption":   lang.WORK_SHIFT
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'workShiftDesc',
+            "caption":   lang.DESCRIPTION
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'businessUnit',
+            "caption":   lang.BUSINESS_UNIT
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'revisedBy',
+            "caption":   lang.REVISED_BY
+        },
+        {
+            "alignment": 'center',
+            "dataType":  'date',
+            "dataField": 'dateRevised',
+            "format":    'MM/dd/yyyy HH:mm:ss',
+            "caption":   lang.DATE_REVISED
+        }
+        ];
         return columns;
     }
 
@@ -31,5 +43,5 @@ class WorkShiftListService {
     }
 }
 
-WorkShiftListService.factory.$inject = ['dataService'];
+WorkShiftListService.factory.$inject = [ 'dataService' ];
 export default WorkShiftListService;

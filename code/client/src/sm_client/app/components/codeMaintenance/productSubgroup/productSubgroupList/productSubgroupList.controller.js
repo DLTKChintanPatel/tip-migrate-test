@@ -1,4 +1,4 @@
-// LINT_TAG 7A658BC079F7853B929A0BDECAC1F2A22566ED2A96FAE5A934A04F65E61AE5AC
+// LINT_TAG 11FCD88C52A0DD2F3CD7F9949A2E67C9C06A0DFECE3715D6A25DC4DB0F2EF833
 'use strict';
 import $log from 'hlog';
 import ProductSubgroupController from '../productSubgroup.controller';
@@ -96,6 +96,18 @@ class ProductSubgroupListController extends ProductSubgroupController {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang.BUSINESS_UNIT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption":   lang.REVISED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataType":  'date',
+                "dataField": 'dateRevised',
+                "format":    'MM/dd/yyyy HH:mm:ss',
+                "caption":   lang.DATE_REVISED
             }
         ];
         return columns;

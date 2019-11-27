@@ -1,4 +1,4 @@
-// LINT_TAG D10EFC6B17689BF2B1A0AD91B06B0E973DB5B6AAA2367DB559E3044744E37B33
+// LINT_TAG FF7285F7E0B72699D5BC3218C06DC537860E40E3642B36E336BB0AA51250BDF3
 'use strict';
 
 class SubscriptionIdentifierListService {
@@ -27,6 +27,18 @@ class SubscriptionIdentifierListService {
                 dataField: 'businessUnit',
                 caption: lang.BUSINESS_UNIT
             },
+            {
+                alignment: 'center',
+                dataField: 'revisedBy',
+                caption:   lang.REVISED_BY
+            },
+            {
+                alignment: 'center',
+                dataType:  'date',
+                caption:   lang.DATE_REVISED,
+                dataField: 'dateRevised',
+                format:    'MM/dd/yyyy HH:mm:ss',
+            }
 
         ]
         return columns;

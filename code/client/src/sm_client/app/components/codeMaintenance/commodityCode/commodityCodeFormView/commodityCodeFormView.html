@@ -32,6 +32,20 @@
                 </div>
             </div>
         </div>
+        <div class="row">
+            <div class="col-md-3 col-sm-6">
+                <div class="equal-margin has-feedback form-group">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
+                    <input type="text" class="form-control" ng-model="vm.record.revisedBy" readonly name="none">
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="equal-margin has-feedback form-group">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
+                    <input type="text" class="form-control" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.record.dateRevised)" readonly name="none" >
+                </div>
+            </div>
+        </div>
     </fieldset>
 </div>
 

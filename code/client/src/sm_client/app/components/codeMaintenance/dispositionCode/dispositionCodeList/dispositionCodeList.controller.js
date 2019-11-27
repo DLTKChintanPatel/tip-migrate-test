@@ -1,13 +1,13 @@
-// LINT_TAG BE98C605F1D1AA0EB72C6851EC579056D627B739EC064F0EBA572E4E58DC4FB2
+// LINT_TAG 554E10AAD4BD4FA70AB9C8B9DEACD547827D9270A9C09C9CC236C66CDBCFAE26
 'use strict';
 import $log from 'hlog';
-import DispositionCodeController from '../dispositionCode.controller'
+import DispositionCodeController from '../dispositionCode.controller';
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class DispositionCodeListController extends DispositionCodeController {
     constructor(dispositionCodeListService, dataService, $state, dispositioncodedomain, $stateParams, $q, $scope, $location, $timeout, dispositioncodeservice) {
-        super(dispositionCodeListService, dataService, $state, dispositioncodedomain, $stateParams, $q, $scope)
+        super(dispositionCodeListService, dataService, $state, dispositioncodedomain, $stateParams, $q, $scope);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -22,8 +22,8 @@ class DispositionCodeListController extends DispositionCodeController {
 
         let self = this;
 
-        this.routingListGridData = []
-        if(this.domain.originalGridData){
+        this.routingListGridData = [];
+        if (this.domain.originalGridData) {
             this.routingListGridData = this.domain.originalGridData;
         }
 
@@ -33,10 +33,9 @@ class DispositionCodeListController extends DispositionCodeController {
         $scope.$on( 'DELETE_DATA', function ( event, arg ) {
             self.updateGridRow();
         } );
+    }
 
-    } 
-
-    updateGridRow(){
+    updateGridRow() {
         let dataGrid = getGridInstance( this.gridListContainer );
         dataGrid.selectRows(this.domain.currentSelectedRecord, false );
     }
@@ -50,14 +49,14 @@ class DispositionCodeListController extends DispositionCodeController {
             "mode": 'row'
         };
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e ); 
+            $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
-            if(self.domain.originalGridData.length > 0){
+            if (self.domain.originalGridData.length > 0) {
                 if ( keys.length == 0 &&  self.domain.currentSelectedRecord == null) {
                     e.component.selectRowsByIndexes( 0 );
                     self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0]: {};
-                }else{
+                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0] : {};
+                } else {
                     e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
                     self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
                     self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
@@ -65,14 +64,14 @@ class DispositionCodeListController extends DispositionCodeController {
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );  
+            $log.info( 'onSelectionChanged', e );
             self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];           
+            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             if (gridDoubleClick(e)) {
-                self.navToFormViewTab(); 
+                self.navToFormViewTab();
             } else {
                 self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
                 self.domain.currentSelectedRecord = e.data;
@@ -81,87 +80,98 @@ class DispositionCodeListController extends DispositionCodeController {
         return gridConfig;
     }
 
-    getListGridColumns(lang){
+    getListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'disCode',
-                caption: lang.DISPOSITION_CODE,
+                "alignment": 'center',
+                "dataField": 'disCode',
+                "caption":   lang.DISPOSITION_CODE,
             },
             {
-                alignment: 'center',
-                dataField: 'disLongDesc',
-                caption: lang.DESCRIPTION,
+                "alignment": 'center',
+                "dataField": 'disLongDesc',
+                "caption":   lang.DESCRIPTION,
             },
             {
-                alignment: 'center',
-                dataField: 'mrpDisCode',
-                caption: lang.MRP_DISPOSITION_CODE,
+                "alignment": 'center',
+                "dataField": 'mrpDisCode',
+                "caption":   lang.MRP_DISPOSITION_CODE,
             },
             {
-                alignment: 'center',
-                dataField: 'forceFailChain',
-                caption: lang.FORCE_FAILURE_CHAIN,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.forceFailChain == 'T' || data.forceFailChain == true)? true: false;
+                "alignment":          'center',
+                "dataField":          'forceFailChain',
+                "caption":            lang.FORCE_FAILURE_CHAIN,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.forceFailChain == 'T' || data.forceFailChain == true) ? true : false;
                     return cellvalue;
                 },
             },
             {
-                alignment: 'center',
-                dataField: 'forcePopupComplete',
-                caption: lang.FORCE_POPUP_COMPLETE,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.forcePopupComplete == 'T' || data.forcePopupComplete == true)? true: false;
+                "alignment":          'center',
+                "dataField":          'forcePopupComplete',
+                "caption":            lang.FORCE_POPUP_COMPLETE,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.forcePopupComplete == 'T' || data.forcePopupComplete == true) ? true : false;
                     return cellvalue;
                 },
             },
             {
-                alignment: 'center',
-                dataField: 'promptForConfigUpdate',
-                caption: lang.PROMPT_USER_FOR_TRACEABLE_CONFIGURATION_UPDATE,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.promptForConfigUpdate == 'T' || data.promptForConfigUpdate == true)? true: false;
+                "alignment":          'center',
+                "dataField":          'promptForConfigUpdate',
+                "caption":            lang.PROMPT_USER_FOR_TRACEABLE_CONFIGURATION_UPDATE,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.promptForConfigUpdate == 'T' || data.promptForConfigUpdate == true) ? true : false;
                     return cellvalue;
                 },
-                dataType : 'date'
+                "dataType": 'date'
             },
             {
-                alignment: 'center',
-                dataField: 'deviceHistoryCheck',
-                caption: lang.DEVICE_HISTORY_EXCEPTION_CHECKING,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.deviceHistoryCheck == 'T' || data.deviceHistoryCheck == true)? true: false;
-                    return cellvalue;
-                },
-            },
-            {
-                alignment: 'center',
-                dataField: 'useForRework',
-                caption: lang.USED_FOR_QUALIFYING_EXCESSIVE_REWORK,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.useForRework == 'T' || data.useForRework == true)? true: false;
+                "alignment":          'center',
+                "dataField":          'deviceHistoryCheck',
+                "caption":            lang.DEVICE_HISTORY_EXCEPTION_CHECKING,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.deviceHistoryCheck == 'T' || data.deviceHistoryCheck == true) ? true : false;
                     return cellvalue;
                 },
             },
             {
-                alignment: 'center',
-                dataField: 'markNoNaAppr',
-                caption: lang.DO_NOT_ALLOW_NC_APPROVAL_TO_BE_MARKED_NA,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.markNoNaAppr == 'T' || data.markNoNaAppr == true)? true: false;
+                "alignment":          'center',
+                "dataField":          'useForRework',
+                "caption":            lang.USED_FOR_QUALIFYING_EXCESSIVE_REWORK,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.useForRework == 'T' || data.useForRework == true) ? true : false;
                     return cellvalue;
                 },
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT,
+                "alignment":          'center',
+                "dataField":          'markNoNaAppr',
+                "caption":            lang.DO_NOT_ALLOW_NC_APPROVAL_TO_BE_MARKED_NA,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.markNoNaAppr == 'T' || data.markNoNaAppr == true) ? true : false;
+                    return cellvalue;
+                },
             },
-        ]
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption":   lang.REVISED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataType":  'date',
+                "dataField": 'dateRevised',
+                "format":    'MM/dd/yyyy HH:mm:ss',
+                "caption":   lang.DATE_REVISED
+            }
+        ];
         return columns;
     }
-  
 }
 
 export default DispositionCodeListController;

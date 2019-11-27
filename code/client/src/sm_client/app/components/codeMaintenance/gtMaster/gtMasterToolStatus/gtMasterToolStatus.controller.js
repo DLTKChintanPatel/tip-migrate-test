@@ -323,6 +323,11 @@ class GTMasterToolStatusController extends GTMasterController {
             angular.element('#warningMessGTMasterIdentification').modal('show');
             return false;
         }
+        if (this.domain.gtMaster.recalcCalDue === "T" && this.domain.gtMaster.calDueDate == null) {
+            this.warningMessage = this.vari[0].DATE_NEXT_DUE_NEEDED_FOR_ASSET_STATUS;
+            angular.element('#warningMessGTMasterIdentification').modal('show');
+            return false;
+        }
 
         return true;
     }
