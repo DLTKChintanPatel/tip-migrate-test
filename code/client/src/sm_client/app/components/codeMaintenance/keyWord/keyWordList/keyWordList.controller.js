@@ -85,16 +85,16 @@ class KeywordListController extends KeywordController {
         },
         {
             alignment: 'center',
-            dataField: 'whoModified' ? 'whoModified' : null,
+            dataField: 'whoModified',
             caption: lang.REVISED_BY,
             allowEditing: false,
         },
         {
             alignment: 'center',
-            dataField: 'dateModified' ? 'dateModified' : null,
+            dataField: 'dateModified',
             caption: lang.DATE_REVISED,
             allowEditing: false,
-            format:'MM/dd/yyyy hh:mm',
+            format:'MM/dd/yyyy HH:mm:ss',
             dataType:'date'
         },
         {
