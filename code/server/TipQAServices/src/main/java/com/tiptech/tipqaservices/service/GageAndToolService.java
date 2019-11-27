@@ -1234,7 +1234,8 @@ public class GageAndToolService {
             List<String> recalcTransactionsList = new ArrayList<>();
             for(String transactionTool : transactionToolList){
                 GtMaster gtMaster = toolDAO.getGtMaster(transactionTool, businessUnit, null, null);
-                if("T".equals(gtMaster.getRecalcCalDue())){
+                GtStatus gtStatusCode = gtStatusDAO.getAssetStatus(gtMaster.getGtStatusCode(), "A", businessUnitList);
+                if("T".equals(gtMaster.getRecalcCalDue()) && "T".equals(gtStatusCode.getRecalcCalDueChkOutEmp())){
                     recalcTransactionsList.add(transactionTool);
                 }
             }
@@ -1245,7 +1246,7 @@ public class GageAndToolService {
         return fails;
     }
     
-    private Map<String, String> validateTransactionOutToSupplier(GtType gtType, List<String> warningAccepted, CheckOutToSupScreenInfoObj commonData, String businessUnit, List<String> transactionToolList) {
+    private Map<String, String> validateTransactionOutToSupplier(GtType gtType, List<String> warningAccepted, CheckOutToSupScreenInfoObj commonData, String businessUnit, List<String> businessUnitList, List<String> transactionToolList) {
         Map<String, String> fails = new HashMap();
         ResultAndMessage resultPair;
         ValidationType validation;
@@ -1285,7 +1286,8 @@ public class GageAndToolService {
             List<String> recalcTransactionsList = new ArrayList<>();
             for(String transactionTool : transactionToolList){
                 GtMaster gtMaster = toolDAO.getGtMaster(transactionTool, businessUnit, null, null);
-                if("T".equals(gtMaster.getRecalcCalDue())){
+                GtStatus gtStatusCode = gtStatusDAO.getAssetStatus(gtMaster.getGtStatusCode(), "A", businessUnitList);
+                if("T".equals(gtMaster.getRecalcCalDue()) && "T".equals(gtStatusCode.getRecalcCalDueChkOutSup())){
                     recalcTransactionsList.add(transactionTool);
                 }
             }
@@ -1888,7 +1890,7 @@ public class GageAndToolService {
         Date currentDbDate = dateUtils.getCurrentDBDate();
         List<String> transactionToolList = request.getTransactionToolList();
         GtType gtTypeMain = gtTypeDao.getGtType(request.getGtType(), businessUnitList);
-        Map<String, String> fails = validateTransactionOutToSupplier(gtTypeMain, request.getWarningAccepted(), request.getSupplierScreenInfo(), request.getBusinessUnit(), transactionToolList);
+        Map<String, String> fails = validateTransactionOutToSupplier(gtTypeMain, request.getWarningAccepted(), request.getSupplierScreenInfo(), request.getBusinessUnit(), businessUnitList, transactionToolList);
 
         if(fails.isEmpty()){
             List<GtCheckoutPreventValidInfo> failedToolInfo = new ArrayList<>();
@@ -1967,7 +1969,7 @@ public class GageAndToolService {
         Date currentDbDate = dateUtils.getCurrentDBDate();
         List<String> transactionToolList = request.getTransactionToolList();
         GtType gtTypeMain = gtTypeDao.getGtType(request.getGtType(), businessUnitList);
-        Map<String, String> fails = validateTransactionOutToTransfer(request.getWarningAccepted(), request.getBusinessUnit(), transactionToolList);
+        Map<String, String> fails = validateTransactionOutToTransfer(request.getWarningAccepted(), request.getBusinessUnit(), businessUnitList, transactionToolList);
         if(fails.isEmpty()){
             if(!transactionToolList.isEmpty()){
                 List<GtCheckoutPreventValidInfo> failedToolInfo = new ArrayList<>();
@@ -1999,13 +2001,14 @@ public class GageAndToolService {
         return response;
     }
     
-     private Map<String, String> validateTransactionOutToTransfer(List<String> warningAccepted, String businessUnit, List<String> transactionToolList) {
+     private Map<String, String> validateTransactionOutToTransfer(List<String> warningAccepted, String businessUnit, List<String> businessUnitList, List<String> transactionToolList) {
         Map<String, String> fails = new HashMap();
         if(warningAccepted.contains("recalculate") == false) {
             List<String> recalcTransactionsList = new ArrayList<>();
             for(String transactionTool : transactionToolList){
                 GtMaster gtMaster = toolDAO.getGtMaster(transactionTool, businessUnit, null, null);
-                if("T".equals(gtMaster.getRecalcCalDue())){
+                GtStatus gtStatusCode = gtStatusDAO.getAssetStatus(gtMaster.getGtStatusCode(), "A", businessUnitList);
+                if("T".equals(gtMaster.getRecalcCalDue()) && "T".equals(gtStatusCode.getRecalcCalDueTransOut())){
                     recalcTransactionsList.add(transactionTool);
                 }
             }
