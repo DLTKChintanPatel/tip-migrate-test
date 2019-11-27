@@ -1,4 +1,4 @@
-// LINT_TAG FB30C185E2F3806A46A15E10E52E07CF3733588F670DB4469F3B569C1C1E3976
+// LINT_TAG AE4CC50D191B934A0D0FF3BD81B4F109B7A0337FD454487858986160E2DBDFB0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1730,6 +1730,8 @@ public class CommonCodeMaintService {
                 response.setMessage("DUPLICATE_RECORD");
             }
         } else {
+            request.getSubscriptionIdentifierRecord().setDateRevised(dateUtils.getCurrentDBDate());
+            request.getSubscriptionIdentifierRecord().setRevisedBy(userInfo.getLoginId());
             GSubscriptionIdent subscriptionIdentifierRecord = subscriptionDAO.saveOrUpdateSubscriptionIdentRecord(request.getSubscriptionIdentifierRecord(), request.isIsNew());
             if(request.isIsNew()) {
                 subscriptionIdentifierRecord.setGSubscriptionIdentPk(subscriptionIdentifierRecord.getGSubscriptionIdentPk());
@@ -1815,7 +1817,7 @@ public class CommonCodeMaintService {
         }
 
         AcPersonnelTitle personalTitleRecord = accessControlDAO.saveOrUpdateTitleOccupationData(
-                acPersonnelTitlePk, personnelTitle, personnelTitleDesc, rStatus, businessUnit);
+                acPersonnelTitlePk, personnelTitle, personnelTitleDesc, rStatus, businessUnit, userInfo.getLoginId(), dateUtils.getCurrentDBDate());
         response.setAcPersonnelTitle(personalTitleRecord);
         return response;
     }

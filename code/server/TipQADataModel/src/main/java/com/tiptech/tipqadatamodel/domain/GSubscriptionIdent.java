@@ -1,6 +1,13 @@
-// LINT_TAG D8763BA9989CE19814E8A4F55C57BB94CB53DE545FB77847356198409C35B301
+// LINT_TAG 16029D019C9FD1346F5B1B15A6319B26DA47FC0102360315D81C470A8168C347
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import java.util.Date;
+
 
 
 
@@ -16,6 +23,10 @@ public class GSubscriptionIdent  extends DomainBase {
      private String RStatus;
      private String businessUnit;
      private String tipDefault;
+     private String revisedBy;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+     private Date dateRevised;
 
     public GSubscriptionIdent() {
     }
@@ -80,9 +91,21 @@ public class GSubscriptionIdent  extends DomainBase {
         this.tipDefault = tipDefault;
     }
 
+    public String getRevisedBy() {
+        return revisedBy;
+    }
 
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
 
+    public Date getDateRevised() {
+        return dateRevised;
+    }
 
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
+    }
 }
 
 

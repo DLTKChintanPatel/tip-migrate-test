@@ -1,4 +1,4 @@
-// LINT_TAG CA0520D4146DB26E4EA7748287D77E3BC18E0AD66397EE77EB8CAA7018E02A1A
+// LINT_TAG 53ADCFCDEFE84A8F86A7CE093D11EE44EBEE5A1DFFBED8B213B3E345441F0F54
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -127,6 +127,8 @@ public class TmCodeMaintService {
             if(request.getIsNew() == true){
                 request.getPersonnelClassRecord().setRStatus("A");
             }
+            request.getPersonnelClassRecord().setRevisedBy(userInfo.getLoginId());
+            request.getPersonnelClassRecord().setDateRevised(dateUtils.getCurrentDBDate());
             tmCodeMaintDAO.saveOrUpdate(request.getPersonnelClassRecord());
             response.setPersonnelClassRecord(tmCodeMaintDAO.getPersonnelClass(request.getPersonnelClassRecord().getPersonnelClass(), businessUnits));
         }
@@ -151,6 +153,8 @@ public class TmCodeMaintService {
             if(request.isIsNew() == true){
                 request.getPersonnelType().setRStatus("A");
             }
+            request.getPersonnelType().setRevisedBy(userInfo.getLoginId());
+            request.getPersonnelType().setDateRevised(dateUtils.getCurrentDBDate());
             tmCodeMaintDAO.saveOrUpdate(request.getPersonnelType());
             response.setPersonnelType(tmCodeMaintDAO.getPersonnelType(request.getPersonnelType().getPersonnelType(), businessUnits));
         }
