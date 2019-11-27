@@ -1,0 +1,146 @@
+// LINT_TAG C5A21883371618803A5F73B234AE20AC97FD6CA9613089A77F9FE6345722E9AD
+'use strict';
+import $log from 'hlog';
+import GridController from '../../grid/grid.controller';
+import Enums from '../enums';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
+var parentScope = {};
+var childScope = {};
+
+class SkillLevelOverrideController {
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService, messageDialogBoxService) {
+        this.name = 'SkillLevelOverride';
+        this.timeout = $timeout;
+        this.dataService = dataService;
+        this.skillLevelOverrideListGridContainer = 'skillLevelOverrideListGridContainer';
+        this.userData = this.dataService.getUser().getUserData();
+        this.vari = this.dataService.returnLanguage();
+        this.enums = new Enums();
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.initialize();
+        childScope = this;
+    }
+
+    initialize() {
+        this.skillLevelOverrideListGridConfig = this.getSkillLevelOverrideListGridConfig();
+        this.skillLevelOverrideListGridData = [];
+    }
+
+    isNullOrEmpty(field) {
+        if (field == '' || field == null || field == 0) {
+            return true;
+        }
+        return false;
+    }
+
+    setup (moduleType, moduleType2, sn) {
+        this.moduleType = moduleType;
+        this.moduleType2 = moduleType2;
+        this.sn = sn;
+        this.initAttachmentBars();
+        this.loadData();
+        angular.element('#skillLevelOverrideModal').modal('show');
+    }
+
+    loadData() {
+        this.skillLevelOverrideListGridData = [];
+        let params = {
+            "moduleType":   this.moduleType,
+            "sn":           this.sn,
+            "businessUnit": this.userData.businessUnit
+        };
+
+        this.dataService.getGSkillLevelOverrideList(params).then(data =>{
+            if (data.data.message) {
+                this.warningMessage = data.data.message;
+                this.messageDialogBoxService.show(this.vari[0][this.warningMessage] ? this.vari[0][this.warningMessage] : this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.skillLevelOverrideListGridData = data.data.gSkillLevelOverrideList;
+            }
+        });
+    }
+
+    getSkillLevelOverrideListGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
+        gridConfig['columns'] = this.getSkillLevelOverrideListGridColumns(this.vari[0]);
+        gridConfig['columnAutoWidth'] = true;
+        gridConfig['wordWrapEnabled'] = true;
+        gridConfig['bindingOptions'] =  {
+            "dataSource": 'vm.results'
+        };
+        gridConfig['selection'] = {
+            "mode": 'single'
+        };
+        gridConfig['height'] = 320;
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            var dataGrid = getGridInstance(this.skillLevelOverrideListGridContainer);
+            var keys = dataGrid.getSelectedRowKeys();
+            if (keys.length == 0) {
+                e.component.selectRowsByIndexes(0);
+            }
+        };
+        gridConfig['onSelectionChanged'] = (e) => {
+            let row = e.selectedRowsData[0];
+            this.skillLevelOverrideAttachSettings.attachmentGrp = row.overrideAttachmentGrp;
+            if (row.overrideMtsn) {
+                let params = {
+                    "moduleType":   this.moduleType2,
+                    "rStatus":      "A",
+                    "mtsn":         row.overrideMtsn,
+                    "businessUnit": row.businessUnit
+                };
+
+                this.dataService.getMemoText(params)
+                    .then(data => {
+                        this.skillLevelOverrideComment = data.data.memoHtml;
+                    });
+            } else {
+                this.skillLevelOverrideComment = "";
+            }
+        };
+        return gridConfig;
+    }
+
+    initAttachmentBars () {
+        this.skillLevelOverrideAttachSettings = {
+            "isViewOnly":          true,
+            "moduleType":          this.moduleType2,
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+    }
+
+    getSkillLevelOverrideListGridColumns(lang) {
+        this.columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'whoApproved',
+                "dataType":  'string',
+                "caption":   lang.APPROVED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateApproved',
+                "dataType":  'datetime',
+                "caption":   lang.DATE_APPROVED
+            },
+        ];
+
+        return this.columns;
+    }
+}
+
+export function openSkillLevelOverride(pageScope, moduleType, moduleType2, sn) {
+    parentScope = pageScope;
+    childScope.setup(moduleType, moduleType2, sn);
+}
+
+export default SkillLevelOverrideController;

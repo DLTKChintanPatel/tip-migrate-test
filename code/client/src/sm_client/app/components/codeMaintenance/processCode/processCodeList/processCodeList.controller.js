@@ -1,13 +1,13 @@
-// LINT_TAG B1EB347C1108C45906A26AE836C20DE210E040E97EBE19D581D95319FA34968D
+// LINT_TAG 6479CE881C2DD7186C677E0A1305F6A7E43904BDC50E415AC81EA0FF1D66D767
 'use strict';
 import $log from 'hlog';
-import ProcessCodeController from '../processCode.controller'
+import ProcessCodeController from '../processCode.controller';
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, gridDoubleClick } from './../../../grid/grid.controller';
 
 class ProcessCodeListController extends ProcessCodeController {
     constructor(processCodeListService, dataService, $state, processcodedomain, $stateParams, $q, $scope, $location, $timeout, processcodeservice) {
-        super(processCodeListService, dataService, $state, processcodedomain, $stateParams, $q, $scope)
+        super(processCodeListService, dataService, $state, processcodedomain, $stateParams, $q, $scope);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -22,8 +22,8 @@ class ProcessCodeListController extends ProcessCodeController {
 
         let self = this;
 
-        this.processCodeListGridData = []
-        if(this.domain.originalGridData){
+        this.processCodeListGridData = [];
+        if (this.domain.originalGridData) {
             this.processCodeListGridData = this.domain.originalGridData;
         }
 
@@ -33,10 +33,9 @@ class ProcessCodeListController extends ProcessCodeController {
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.updateGridRow();
         } );
+    }
 
-    } 
-
-    updateGridRow(){
+    updateGridRow() {
         let dataGrid = getGridInstance( this.gridListContainer );
         dataGrid.selectRows(this.domain.currentSelectedRecord, false );
     }
@@ -50,14 +49,14 @@ class ProcessCodeListController extends ProcessCodeController {
             "mode": 'row'
         };
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e ); 
+            $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
-            if(self.domain.originalGridData.length > 0){
+            if (self.domain.originalGridData.length > 0) {
                 if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
                     e.component.selectRowsByIndexes( 0 );
                     self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0]: {};
-                }else{
+                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0] : {};
+                } else {
                     e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
                     self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
                     self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
@@ -65,14 +64,14 @@ class ProcessCodeListController extends ProcessCodeController {
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );  
+            $log.info( 'onSelectionChanged', e );
             self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];           
+            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             if (gridDoubleClick(e)) {
-                self.navToFormViewTab(); 
+                self.navToFormViewTab();
             } else {
                 self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
                 self.domain.currentSelectedRecord = e.data;
@@ -81,116 +80,127 @@ class ProcessCodeListController extends ProcessCodeController {
         return gridConfig;
     }
 
-    getListGridColumns(lang){
+    getListGridColumns(lang) {
         let columns = [
-           {            
-               alignment: 'center',
-               dataField: 'processCode',
-               caption: lang.PROCESS_CODE
-           }, 
-           {            
-                alignment: 'center',
-                dataField: 'processDesc',
-                caption: lang.DESCRIPTION
+            {
+                "alignment": 'center',
+                "dataField": 'processCode',
+                "caption":   lang.PROCESS_CODE
             },
-            {            
-                alignment: 'center',
-                dataField: 'processSpec',
-                caption: lang.PROCESS_SPEC
-            }, 
-            {            
-                 alignment: 'center',
-                 dataField: 'processSRev',
-                 caption: lang.PROCESS_SREV
-             },
-             {            
-                alignment: 'center',
-                dataField: 'processCategory',
-                caption: lang.PROCESS_CATEGORY
-            }, 
-            {            
-                 alignment: 'center',
-                 dataField: 'processIntS',
-                 caption: lang.PROCESS_INT_S
-             },
-             {            
-                 alignment: 'center',
-                 dataField: 'processIntSRev',
-                 caption: lang.PROCESS_INT_S_REV
-             }, 
-             {            
-                  alignment: 'center',
-                  dataField: 'customerApproval',
-                  caption: lang.CUSTOMER_APPROVAL_VERIFICATION
-              },
-              {            
-                alignment: 'center',
-                dataField: 'specialProcess',
-                caption: lang.SPECIAL_PROCESS_SUPPLIER_CODE
+            {
+                "alignment": 'center',
+                "dataField": 'processDesc',
+                "caption":   lang.DESCRIPTION
             },
-            {            
-                alignment: 'center',
-                dataField: 'appliesToAm',
-                caption: lang.APPLIES_TO_AM,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.appliesToAm == 'T' || data.appliesToAm == true)? true: false;
+            {
+                "alignment": 'center',
+                "dataField": 'processSpec',
+                "caption":   lang.PROCESS_SPEC
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'processSRev',
+                "caption":   lang.PROCESS_SREV
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'processCategory',
+                "caption":   lang.PROCESS_CATEGORY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'processIntS',
+                "caption":   lang.PROCESS_INT_S
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'processIntSRev',
+                "caption":   lang.PROCESS_INT_S_REV
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'customerApproval',
+                "caption":   lang.CUSTOMER_APPROVAL_VERIFICATION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'specialProcess',
+                "caption":   lang.SPECIAL_PROCESS_SUPPLIER_CODE
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'appliesToAm',
+                "caption":            lang.APPLIES_TO_AM,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToAm == 'T' || data.appliesToAm == true) ? true : false;
                     return cellvalue;
                 },
             },
-            {            
-                alignment: 'center',
-                dataField: 'appliesToCa',
-                caption: lang.APPLIES_TO_CA,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.appliesToCa == 'T' || data.appliesToCa == true)? true: false;
+            {
+                "alignment":          'center',
+                "dataField":          'appliesToCa',
+                "caption":            lang.APPLIES_TO_CA,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToCa == 'T' || data.appliesToCa == true) ? true : false;
                     return cellvalue;
                 },
             },
-            {            
-                alignment: 'center',
-                dataField: 'appliesToIp',
-                caption: lang.APPLIES_TO_IP,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.appliesToIp == 'T' || data.appliesToIp == true)? true: false;
+            {
+                "alignment":          'center',
+                "dataField":          'appliesToIp',
+                "caption":            lang.APPLIES_TO_IP,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToIp == 'T' || data.appliesToIp == true) ? true : false;
                     return cellvalue;
                 },
             },
-            {            
-                alignment: 'center',
-                dataField: 'appliesToNcCreate',
-                caption: lang.APPLIES_TO_NC_CREATE,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.appliesToNcCreate == 'T' || data.appliesToNcCreate == true)? true: false;
+            {
+                "alignment":          'center',
+                "dataField":          'appliesToNcCreate',
+                "caption":            lang.APPLIES_TO_NC_CREATE,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToNcCreate == 'T' || data.appliesToNcCreate == true) ? true : false;
                     return cellvalue;
                 },
             },
-            {            
-                alignment: 'center',
-                dataField: 'appliesToNcIdent',
-                caption: lang.APPLIES_TO_NC_IDENTIFICATION,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.appliesToNcIdent == 'T' || data.appliesToNcIdent == true)? true: false;
+            {
+                "alignment":          'center',
+                "dataField":          'appliesToNcIdent',
+                "caption":            lang.APPLIES_TO_NC_IDENTIFICATION,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToNcIdent == 'T' || data.appliesToNcIdent == true) ? true : false;
                     return cellvalue;
                 },
             },
-            {            
-                alignment: 'center',
-                dataField: 'appliesToSr',
-                caption: lang.APPLIES_TO_SR,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.appliesToSr == 'T' || data.appliesToSr == true)? true: false;
+            {
+                "alignment":          'center',
+                "dataField":          'appliesToSr',
+                "caption":            lang.APPLIES_TO_SR,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToSr == 'T' || data.appliesToSr == true) ? true : false;
                     return cellvalue;
                 },
             },
-            {            
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption":   lang.REVISED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataType":  'date',
+                "dataField": 'dateRevised',
+                "format":    'MM/dd/yyyy HH:mm:ss',
+                "caption":   lang.DATE_REVISED
             }
-        ]
+        ];
         return columns;
     }
-  
 }
 
 export default ProcessCodeListController;

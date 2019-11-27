@@ -1,4 +1,4 @@
-// LINT_TAG 77007B719EC64B4CBFEB90B0C003D86ADB3750C1A7DABB58B0A775337537B86D
+// LINT_TAG B4E274281E40D49AFB531FED82D14E5227687C2B0F2878E6C4F60A25A6FB440F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8408,6 +8408,10 @@ class DataService {
 
     tcmWarningOverdueFreezerOrCoolerCalibrations(params) {
         return this.doPut('tcm/warningOverdueFreezerOrCoolerCalibrations', params);
+    }
+
+    getGSkillLevelOverrideList(params) {
+        return this.doPut('cm/getGSkillLevelOverrideList', params);
     }
 
     static factory($q, $http, restService) {

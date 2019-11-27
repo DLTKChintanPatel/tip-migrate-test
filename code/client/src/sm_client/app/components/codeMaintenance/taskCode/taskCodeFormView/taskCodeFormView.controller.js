@@ -1,4 +1,4 @@
-// LINT_TAG 52FBEF065085249EDA6A4A8C781451A69D42C45CB428C0CEAD2BE650974479C7
+// LINT_TAG AE096BEE5F908AA876AB067D83B1B50D4436F26F5DCD52FE9940AC099E67CB00
 'use strict';
 import $log from 'hlog';
 import TaskCodeController from '../taskCode.controller';
@@ -93,6 +93,7 @@ class TaskCodeFormViewController extends TaskCodeController {
             "attachGrpTaskPlan":       0,
             "taskPlanType":            "B",
             "preventPriorTaskEditSeq": "N",
+            "revisedBy":               this.userData.loginId
         };
         this.memoTextEdited = false;
         this.memoText = "";

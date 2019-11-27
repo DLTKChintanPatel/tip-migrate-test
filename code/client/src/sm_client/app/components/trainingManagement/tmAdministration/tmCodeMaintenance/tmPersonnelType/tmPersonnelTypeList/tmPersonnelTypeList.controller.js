@@ -1,4 +1,4 @@
-// LINT_TAG 3DFA2FC3DA97C044F759E59F5B0A9D0256E12918D65454CC26350011EB1851C3
+// LINT_TAG FD6CA7D5B310DA15AAF6EA02724F34A56AB135DA8582DDE42FA190C761AB4EC2
 'use strict';
 import $log from 'hlog';
 import TmPersonnelTypeController from '../tmPersonnelType.controller';
@@ -97,6 +97,18 @@ class TmPersonnelTypeListController extends TmPersonnelTypeController {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang.BUSINESS_UNIT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption":   lang.REVISED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataType":  'date',
+                "caption":   lang.DATE_REVISED,
+                "dataField": 'dateRevised',
+                "format":    'MM/dd/yyyy HH:mm:ss',
             }
         ];
         return columns;

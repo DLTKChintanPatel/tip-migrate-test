@@ -1,4 +1,4 @@
-// LINT_TAG 8CE19E4E5041C4833C33987291C2CE425688E539967E7E645509C8A942281044
+// LINT_TAG 3305D24F819DC6164D9CB9C8B03347D221C0F1C972EC00FEB00ED94B7CC8052B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -99,15 +99,14 @@ class AmPassFailCodeController extends ComponentController {
 
     createNewPfCode() {
         this.domain.currentAmPfRecord = {};
-        this.domain.currentAmPfRecord.whoModified = this.userData.loginId;
-        this.domain.currentAmPfRecord.dateModified = new Date();
+        this.domain.currentAmPfRecord.revisedBy = this.userData.loginId;
         this.domain.currentAmPfRecord.businessUnit = this.userData.businessUnit;
         this.domain.setNotCurBU(this.domain.currentAmPfRecord, this.userData.businessUnit);
         this.domain.markChanged(false);
     }
 
     addAmPassFailCode() {
-        let params = {}
+        let params = {};
         params.isNew = true;
         this.$state.go('app.ampassfailcode.ampassfailcodeform', params, { "reload": 'app.ampassfailcode.ampassfailcodeform' });
         this.relationScope.$broadcast('AMPF_RECORD_CREATE');

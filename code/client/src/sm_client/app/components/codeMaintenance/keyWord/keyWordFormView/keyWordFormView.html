@@ -25,7 +25,24 @@
             </div>
         </div>
     </div>
-    <div class="row">
+    <div class="row margin-btn-rows">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
+                <input type="text" class="form-control" ng-model="vm.record.whoModified" readonly name="none" autocomplete="off">
+            </div>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
+                <input type="text" class="form-control" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.record.dateModified)" readonly name="none"
+                    autocomplete="off">
+            </div>
+        </div>
+    </div>
+    <div class="row margin-btn-rows">
         <div class="col-md-12">
             <div class="flex-box">
                 <div dx-check-box="{value: false, bindingOptions: {disabled: 'vm.disabledState.appliesToDmViewer'}}"

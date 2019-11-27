@@ -1,4 +1,4 @@
-// LINT_TAG 9A877CCF8ABBE475D6261AF611DB51B85C93C52E9BB68662CC8AA92FFFFC5C76
+// LINT_TAG 2229C4465555A6E71B29D911A84086B3BB94D98D537D935F45E54A7CDF3BDC3
 'use strict';
 import $log from 'hlog';
 import RiClauseController from '../riClause.controller';
@@ -90,7 +90,8 @@ class RiClauseFormViewController extends RiClauseController {
     getNewRiClauseRecord() {
         return {
             "businessUnit": this.userData.businessUnit,
-            "RStatus":      'A'
+            "RStatus":      'A',
+            "revisedBy":    this.userData.loginId
         };
     }
 

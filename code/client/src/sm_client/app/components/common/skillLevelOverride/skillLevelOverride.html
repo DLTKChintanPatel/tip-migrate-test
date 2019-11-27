@@ -1,0 +1,34 @@
+<div class="modal" id="skillLevelOverrideModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header text-center">
+                <div class="center-text">
+                    <h5 class="modal-title " ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}">
+                        {{vm.vari[0].VIEW_OVERRIDE}}
+                    </h5>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-md-12">
+                        <tipgrid gridcontainer="vm.skillLevelOverrideListGridContainer" gridconfig="vm.skillLevelOverrideListGridConfig" results="vm.skillLevelOverrideListGridData"
+                            lang="vm.vari[0]" pagescope="vm"></tipgrid>
+                    </div>
+                </div>
+                <div class="row" ng-show="vm.skillLevelOverrideListGridData.length">
+                    <div class="col-md-12">
+                        <div id="commentsTextContainer" style="overflow: auto; height: 100px;" contenteditable="false" ng-model="vm.skillLevelOverrideComment"></div>
+                        <attachmentbar class="dropdown" settings="vm.skillLevelOverrideAttachSettings"></attachmentbar>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <div class="pull-right">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}">
+                        {{ vm.vari[0].OK }}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

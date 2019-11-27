@@ -4,6 +4,8 @@ import CheckOutTransactionController from '../checkOutTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
 import { openSupplierFindForm } from '../../../../../common/supplierFindForm/supplierFindForm.controller';
 import { openPoNumberFindForm } from '../../../../../common/poNumberFindForm/poNumberFindForm.controller';
+import { showInfoDrilldown } from '../../../../../common/infoDrilldownForm/infoDrilldownForm.controller';
+
 
 class OutToSupplierController extends CheckOutTransactionController {
     constructor(checkOutTransactionService, dataService, $state, checkOutTransactionDomain,
@@ -22,10 +24,12 @@ class OutToSupplierController extends CheckOutTransactionController {
         this.treeNodesByToolNum = {};
         this.childList = {};
         this.visited = {};
+        this.timeout = $timeout;
         this.domain.header = {};
         this.domain.header.loginId = this.userData.loginId;
         this.domain.requestingEmployee = {};
         this.currentSelectedRecord = {};
+        this.findFormLoaded = {};
         this.currentCustomerFindFormField = '';
         this.domain.screenName = "OutToSupplier";
         this.domain.outToSupplierInfo = {};
@@ -140,6 +144,21 @@ class OutToSupplierController extends CheckOutTransactionController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    showInfoDrilldownFrom(fieldData, caption, type, fieldData2) {
+        if (!this.isNullOrEmpty(fieldData) && type != null) {
+            let params = {
+                "drilldownValue":  fieldData,
+                "drilldownValue2": fieldData2,
+                "businessUnit":    this.userData.businessUnit,
+                "drilldownType":   type
+            };
+            this.findFormLoaded.infoDrillDown = true;
+            this.timeout(() => {
+                showInfoDrilldown(this, caption, params);
+            }, 0);
+        }
     }
 }
 
