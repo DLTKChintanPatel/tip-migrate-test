@@ -1,4 +1,4 @@
-// LINT_TAG BC8F24E947721F7971C1C086F7C176E0E408D2D409CB1FBF0369F119CA82EB6
+// LINT_TAG 6412D1E13935D3E6CC4E8D302917A739F82F385671582D35F9E88992C519EBDD
 'use strict';
 import $log from 'hlog';
 import CARiskAssessmentLevelController from '../caRiskAssessmentLevel.controller';
@@ -148,6 +148,7 @@ class CARiskAssessmentLevelFormViewController extends CARiskAssessmentLevelContr
         this.segmentRecord.businessUnit = this.userData.businessUnit;
         this.segmentRecord.rstatus = "A";
         this.segmentRecord.displayOrder = 1;
+        this.segmentRecord.revisedBy = this.userData.loginId;
         this.isNew = true;
         this.setUserAccess();
     }

@@ -1,13 +1,13 @@
-// LINT_TAG 997AE80289C220034E4D04B51D382C0611E403BF43C7D87E9050042A24FE1211
+// LINT_TAG 99C21A30BD9A300C9E47AE293CE8FD163993CA8944D793D7CF63BC69E94A5955
 'use strict';
 import $log from 'hlog';
-import PartGroupController from '../partGroup.controller'
+import PartGroupController from '../partGroup.controller';
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class PartGroupListController extends PartGroupController {
     constructor(partGroupListService, dataService, $state, partgroupdomain, $stateParams, $q, $scope, $compile, $location, $timeout, partgroupservice) {
-        super(partGroupListService, dataService, $state, partgroupdomain, $stateParams, $q, $scope, $compile)
+        super(partGroupListService, dataService, $state, partgroupdomain, $stateParams, $q, $scope, $compile);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -23,8 +23,8 @@ class PartGroupListController extends PartGroupController {
 
         let self = this;
 
-        this.routingListGridData = []
-        if(this.domain.originalGridData){
+        this.routingListGridData = [];
+        if (this.domain.originalGridData) {
             this.routingListGridData = this.domain.originalGridData;
         }
 
@@ -34,10 +34,9 @@ class PartGroupListController extends PartGroupController {
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.updateGridRow();
         } );
+    }
 
-    } 
-
-    updateGridRow(){
+    updateGridRow() {
         let dataGrid = getGridInstance( this.gridListContainer );
         dataGrid.selectRows(this.domain.currentSelectedRecord, false );
     }
@@ -51,14 +50,14 @@ class PartGroupListController extends PartGroupController {
             "mode": 'row'
         };
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e ); 
+            $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
-            if(self.domain.originalGridData.length > 0){
+            if (self.domain.originalGridData.length > 0) {
                 if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
                     e.component.selectRowsByIndexes( 0 );
                     self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0]: {};
-                }else{
+                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0] : {};
+                } else {
                     e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
                     self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
                     self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
@@ -66,9 +65,9 @@ class PartGroupListController extends PartGroupController {
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );  
+            $log.info( 'onSelectionChanged', e );
             self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];           
+            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
@@ -86,22 +85,33 @@ class PartGroupListController extends PartGroupController {
         return gridConfig;
     }
 
-    getListGridColumns(lang){
+    getListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'partGroup',
-                caption: lang.PART_GROUP
+                "alignment": 'center',
+                "dataField": 'partGroup',
+                "caption":   lang.PART_GROUP
             },
             {
-                alignment: 'center',
-                dataField: 'partGroupDesc',
-                caption: lang.DESCRIPTION
+                "alignment": 'center',
+                "dataField": 'partGroupDesc',
+                "caption":   lang.DESCRIPTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption":   lang.REVISED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataType":  'date',
+                "dataField": 'dateRevised',
+                "format":    'MM/dd/yyyy HH:mm:ss',
+                "caption":   lang.DATE_REVISED
             }
-        ]
+        ];
         return columns;
     }
-  
 }
 
 export default PartGroupListController;

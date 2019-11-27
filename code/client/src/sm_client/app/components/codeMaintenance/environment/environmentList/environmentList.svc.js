@@ -1,4 +1,4 @@
-// LINT_TAG FEDF0D0B94014E07BEA5A1ED4DFDB0FBD14CB82AF4C49926311BE2BFA482C486
+// LINT_TAG 6B5310E5A726A9846DC34F8571B0E1A9F6A9600934EC6DB81246FD63DCA2B2C0
 'use strict';
 
 class EnvironmentListService {
@@ -7,22 +7,35 @@ class EnvironmentListService {
     }
 
     getListGridColumns(lang) {
-        let columns = [{
-                alignment: 'center',
-                dataField: 'environment',
-                caption: lang.ENVIRONMENT
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'environment',
+                "caption":   lang.ENVIRONMENT
             },
             {
-                alignment: 'center',
-                dataField: 'environmentDesc',
-                caption: lang.DESCRIPTION
+                "alignment": 'center',
+                "dataField": 'environmentDesc',
+                "caption":   lang.DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             },
-        ]
+            {
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption":   lang.REVISED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataType":  'date',
+                "dataField": 'dateRevised',
+                "format":    'MM/dd/yyyy HH:mm:ss',
+                "caption":   lang.DATE_REVISED
+            }
+        ];
         return columns;
     }
 
@@ -31,5 +44,5 @@ class EnvironmentListService {
     }
 }
 
-EnvironmentListService.factory.$inject = ['dataService'];
+EnvironmentListService.factory.$inject = [ 'dataService' ];
 export default EnvironmentListService;

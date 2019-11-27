@@ -1,4 +1,4 @@
-// LINT_TAG 786CC869F83B681A3CE83C84CDED319A01BF14DEABC2507DB2A65DD87DFA6B66
+// LINT_TAG 6103F71D932CC65CD4B7EC5D2811132EC4114956455FC3AC60AAFA70DB754395
 'use strict';
 import $log from 'hlog';
 import ProductGroupController from '../productGroup.controller';
@@ -96,6 +96,18 @@ class ProductGroupListController extends ProductGroupController {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang.BUSINESS_UNIT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption":   lang.REVISED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataType":  'date',
+                "dataField": 'dateRevised',
+                "format":    'MM/dd/yyyy HH:mm:ss',
+                "caption":   lang.DATE_REVISED
             }
         ];
         return columns;

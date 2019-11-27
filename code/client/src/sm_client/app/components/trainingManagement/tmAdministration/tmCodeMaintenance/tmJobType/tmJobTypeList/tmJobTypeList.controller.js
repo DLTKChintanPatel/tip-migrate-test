@@ -1,4 +1,4 @@
-// LINT_TAG 346AA47928582FC372E88E1E95AA634769154C061A2C64E956BB6DC841B8B320
+// LINT_TAG 4EE41A5E13F0CBE0C7890E9CF4B21514B8525D2EFE4416546076EE4E5DFCDBEB
 'use strict';
 import $log from 'hlog';
 import TmJobTypeController from '../tmJobType.controller';
@@ -97,6 +97,18 @@ class TmJobTypeListController extends TmJobTypeController {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang.BUSINESS_UNIT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption":   lang.REVISED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataType":  'date',
+                "dataField": 'dateRevised',
+                "format":    'MM/dd/yyyy HH:mm:ss',
+                "caption":   lang.DATE_REVISED
             }
         ];
         return columns;
