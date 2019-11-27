@@ -1,4 +1,4 @@
-// LINT_TAG AE4CC50D191B934A0D0FF3BD81B4F109B7A0337FD454487858986160E2DBDFB0
+// LINT_TAG 3BBEFB6EEBAF8B4F8548F535217B93B1114DCA07713C675CD93AEA8A89134F45
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5184,13 +5184,15 @@ public class CommonCodeMaintService {
         return response;
     }
 
-    public SourceCodeUpdateResponseDTO updateSaveSourceCode(SourceCodeUpdateRequestDTO request) {
+    public SourceCodeUpdateResponseDTO updateSaveSourceCode(SourceCodeUpdateRequestDTO request) throws Exception {
         SourceCodeUpdateResponseDTO response = new SourceCodeUpdateResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         ChSource chSource = chSourceDAO.getSourceCode(request.getSource().getSourceCode(), businessUnitList);
         if(chSource != null && request.isIsNew()) {
             response.setMessage("DUPLICATE_SOURCE_CODE");
         } else {
+            request.getSource().setDateRevised(dateUtils.getCurrentDBDate());
+            request.getSource().setRevisedBy(userInfo.getLoginId());
             chSourceDAO.saveOrUpdate(request.getSource());
             response.setSource(chSourceDAO.getSourceCode(request.getSource().getSourceCode(), businessUnitList));
         }
