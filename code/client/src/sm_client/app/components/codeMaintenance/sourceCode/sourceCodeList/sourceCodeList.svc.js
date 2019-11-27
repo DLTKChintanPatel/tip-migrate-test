@@ -1,4 +1,4 @@
-// LINT_TAG 68A8E90146BFB0C1F0A89C1AD3FF9E8EAF7CF8453BC9712AA9F05EE8B24D02AD
+// LINT_TAG 1234DD8B9DEAD9A2648FB83E81D6086AB79A77CBD6ECEFA81427F0AADE31EEF5
 'use strict';
 
 class SourceCodeListService {
@@ -22,6 +22,18 @@ class SourceCodeListService {
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang.BUSINESS_UNIT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption":   lang.REVISED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataType":  'date',
+                "dataField": 'dateRevised',
+                "format":    'MM/dd/yyyy HH:mm:ss',
+                "caption":   lang.DATE_REVISED
             }
         ]
         return columns;

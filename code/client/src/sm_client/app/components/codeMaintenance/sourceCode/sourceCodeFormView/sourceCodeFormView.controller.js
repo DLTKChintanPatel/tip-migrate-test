@@ -1,4 +1,4 @@
-// LINT_TAG ED514CB88706051D0B718D247DC41B8C4FB0DF2CA063DFE08375554E83A42EAD
+// LINT_TAG 4F7C4CE87045BCD69F7D3D761055C9A970121F15BA6D92B8190BD971176EA01E
 'use strict';
 import $log from 'hlog';
 import SourceCodeController from '../sourceCode.controller'
@@ -32,7 +32,8 @@ class SourceCodeFormViewController extends SourceCodeController {
         
     getNewSourceCodeRecord() {
         return {
-            businessUnit: this.userData.businessUnit
+            businessUnit: this.userData.businessUnit,
+            revisedBy: this.userData.loginId
         }
     }
 
