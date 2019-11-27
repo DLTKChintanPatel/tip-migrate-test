@@ -18,7 +18,6 @@
     </div>
     <div style="display: flex; justify-content: center;">
         <div>
-            <button class="btn" title="{{vm.vari[0].VIEW_OVERRIDE}}" ng-click="vm.openSkillLevelOverride()">{{vm.vari[0].VIEW_OVERRIDE}}</button>
             <button class="btn" title="{{vm.vari[0].EXPAND}}" ng-click="vm.shrinkCriteriaGrid()"><span class="glyphicon glyphicon-arrow-up"></span></button>
             <button class="btn" title="{{vm.vari[0].SHOW_ALL}}" ng-click="vm.expandCriteriaGrid()"><span class="glyphicon glyphicon-arrow-down"></span></button>
         </div>
@@ -80,7 +79,7 @@
                         <input ng-disabled="vm.fieldReadOnly" class="form-control" id="resultTraceability" ng-model="vm.domain.currentSelectedRICriteria.faiResultTrace"></input>
                     </div>
                 </div>
-            </div>    
+            </div>
         </div>
     </div>
 </div>
@@ -102,6 +101,7 @@
             <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.fieldReadOnly || vm.disableMachineButton('inspCriteria')" 
                     ng-click="vm.machine('inspCriteria')" ng-hide = !vm.hideAcceptForMachine()> {{ vm.vari[0].MACHINE }}</button>
             <button class="btn btn-md btn-sm btn-primary" ng-hide = "vm.hideAcceptForMachine()" ng-click="vm.acceptPolingValueForMachineFunction()"> {{ vm.vari[0].ACCEPT }}</button>
+            <button class="btn btn-md btn-sm btn-primary" ng-attr-title="{{vm.vari[0].VIEW_OVERRIDE}}" ng-click="vm.openSkillLevelOverride()" ng-disabled="!vm.domain.currentSelectedRICriteria">{{vm.vari[0].VIEW_OVERRIDE}}</button>
         </div>
     </div>
 </div>
@@ -442,6 +442,7 @@
 <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.tipinfodrilldownform"></tipinfodrilldownform>
 <tipskillvalidation lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.tipskillvalidation"></tipskillvalidation>
 <tipassetnumberfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipassetnumberfindform"></tipassetnumberfindform>
+<tipskillleveloverridemodal lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.tipskillleveloverridemodal"></tipskillleveloverridemodal>
 
 <!-- Custom Modal -->
 <div class="modal" id="riCustomModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
@@ -548,5 +549,3 @@
         </div>
     </div>
 </div>
-
-<tipskillleveloverridemodal lang='vm.vari[0]' pagescope='vm'></tipskillleveloverridemodal>
