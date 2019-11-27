@@ -1,4 +1,4 @@
-// LINT_TAG 49D8E3B69914E188B70FF8F8DD504B2958E5E955415B32286A409EF3938F84B4
+// LINT_TAG 57236D8972C7633C759A5E49CF3FEB8420259D75AF2374026B5623F3795C6E1B
 'use strict';
 import $log from 'hlog';
 import ComplaintCodeController from '../complaintCode.controller'
@@ -97,6 +97,18 @@ class ComplaintCodeListController extends ComplaintCodeController {
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang.BUSINESS_UNIT
+            },
+            {
+                alignment: 'center',
+                dataField: 'revisedBy',
+                caption:   lang.REVISED_BY
+            },
+            {
+                alignment: 'center',
+                dataType:  'date',
+                caption:   lang.DATE_REVISED,
+                dataField: 'dateRevised',
+                format:    'MM/dd/yyyy HH:mm:ss',
             }
         ]
         return columns;

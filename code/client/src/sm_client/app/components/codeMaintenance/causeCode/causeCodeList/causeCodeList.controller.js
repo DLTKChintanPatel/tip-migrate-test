@@ -1,4 +1,4 @@
-// LINT_TAG 2D40BFA71E2DFF1FC298C73C063CD00F671255A593C9B7F90227BE9D003BF009
+// LINT_TAG C3B501A997653839B57D044E4513E501EC82497E29F5D2FAD00A5C02704A24FA
 'use strict';
 import $log from 'hlog';
 import CauseCodeController from '../causeCode.controller'
@@ -222,6 +222,18 @@ class CauseCodeListController extends CauseCodeController {
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang.BUSINESS_UNIT
+            },
+            {
+                alignment: 'center',
+                dataField: 'revisedBy',
+                caption:   lang.REVISED_BY
+            },
+            {
+                alignment: 'center',
+                dataType:  'date',
+                caption:   lang.DATE_REVISED,
+                dataField: 'dateRevised',
+                format:    'MM/dd/yyyy HH:mm:ss',
             }
         ]
         return columns;

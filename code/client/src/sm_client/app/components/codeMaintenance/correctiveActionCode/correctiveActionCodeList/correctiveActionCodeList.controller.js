@@ -1,4 +1,4 @@
-// LINT_TAG FF6DC6BE66B38B04368D457B41AC06B247E37976F9C31AEDE08DA03E0B9C1580
+// LINT_TAG 54AA3308657082C18C3429A54A66DAC91E3292C62446B216670A94050A85B674
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionCodeController from '../correctiveActionCode.controller'
@@ -142,6 +142,18 @@ class CorrectiveActionCodeListController extends CorrectiveActionCodeController 
                 alignment: 'center',
                 dataField: 'businessUnit',
                 caption: lang.BUSINESS_UNIT
+            },
+            {
+                alignment: 'center',
+                dataField: 'revisedBy',
+                caption:   lang.REVISED_BY
+            },
+            {
+                alignment: 'center',
+                dataType:  'date',
+                caption:   lang.DATE_REVISED,
+                dataField: 'dateRevised',
+                format:    'MM/dd/yyyy HH:mm:ss',
             }
         ]
         return columns;
