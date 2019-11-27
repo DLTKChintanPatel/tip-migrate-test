@@ -1,8 +1,13 @@
-// LINT_TAG 9257E610F9EEC391C6E0A680097776E0D244C58A7FB9D01819C3B2F7731C010D
+// LINT_TAG 3B7E4C3347FD6C60172225ED91DB1532B4C0778F45A0AF63B2B5B756D638E623
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import java.util.Date;
 
 
 
@@ -12,18 +17,21 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  */
 public class NcTaskCode  extends DomainBase {
 
-
-     private long ncTaskCodePk;
-     private String taskCode;
-     private String taskDesc;
-     private Long taskPlanMtsn;
-     private long attachGrpTaskPlan;
-     @JsonProperty("RStatus")
-     private String RStatus;
-     private String businessUnit;
-     private String skillLevel;
-     private String preventPriorTaskEditSeq;
-     private String taskPlanType;
+    private long ncTaskCodePk;
+    private String taskCode;
+    private String taskDesc;
+    private Long taskPlanMtsn;
+    private long attachGrpTaskPlan;
+    @JsonProperty("RStatus")
+    private String RStatus;
+    private String businessUnit;
+    private String skillLevel;
+    private String preventPriorTaskEditSeq;
+    private String taskPlanType;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    private Date dateRevised;
+    private String revisedBy;
 
     public NcTaskCode() {
     }
@@ -122,9 +130,19 @@ public class NcTaskCode  extends DomainBase {
         this.taskPlanType = taskPlanType;
     }
 
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
+    }
 
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
 
+    public Date getDateRevised() {
+        return dateRevised;
+    }
 
+    public String getRevisedBy() {
+        return revisedBy;
+    }
 }
-
-

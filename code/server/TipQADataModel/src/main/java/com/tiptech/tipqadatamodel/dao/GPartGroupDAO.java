@@ -1,4 +1,4 @@
-// LINT_TAG 2C786BC5A08F165945D5AB3377B3533A187175F23433F5BCD2623650B20F66C5
+// LINT_TAG 1EAB81ABA6670B953011359B41C5B6B2A72FD1872A212A18624AE712FAF512C1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -260,6 +260,8 @@ public class GPartGroupDAO {
             partGroupDTO.setPartGroupDesc(partGroupData.getPartGroupDesc());
             partGroupDTO.setRStatus(partGroupData.getRStatus());
             partGroupDTO.setBusinessUnit(partGroupData.getBusinessUnit());
+            partGroupDTO.setRevisedBy(partGroupData.getRevisedBy());
+            partGroupDTO.setDateRevised(partGroupData.getDateRevised());
         }
         return partGroupDTO;
     }
@@ -307,6 +309,8 @@ public class GPartGroupDAO {
                 partGroupDTO.setPartGroupDesc(partGroup.getPartGroupDesc());
                 partGroupDTO.setRStatus(partGroup.getRStatus());
                 partGroupDTO.setBusinessUnit(partGroup.getBusinessUnit());
+                partGroupDTO.setDateRevised(partGroup.getDateRevised());
+                partGroupDTO.setRevisedBy(partGroup.getRevisedBy());
                 partGroupDTOs.add(partGroupDTO);
             }
         }

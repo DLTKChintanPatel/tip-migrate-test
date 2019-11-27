@@ -1,10 +1,14 @@
-// LINT_TAG 547A5FB967B790982740C23B6B85D79824EEE218DF6DE99E4796C4AD8E38B80E
+// LINT_TAG 85174F786C2FC3193F2DFF8636E99410A9C5AB2981B0EAAE6F60FBF4397F5335
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 
-
+import java.util.Date;
 
 
 /**
@@ -20,6 +24,10 @@ public class GPartGroup  extends DomainBase {
      private String RStatus;
      private String printGroup;
      private String businessUnit;
+    private String revisedBy;
+    @JsonSerialize(using= JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+    private Date dateRevised;
 
     public GPartGroup() {
     }
@@ -83,9 +91,21 @@ public class GPartGroup  extends DomainBase {
         this.businessUnit = businessUnit;
     }
 
+    public String getRevisedBy() {
+        return revisedBy;
+    }
 
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
 
+    public Date getDateRevised() {
+        return dateRevised;
+    }
 
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
+    }
 }
 
 
