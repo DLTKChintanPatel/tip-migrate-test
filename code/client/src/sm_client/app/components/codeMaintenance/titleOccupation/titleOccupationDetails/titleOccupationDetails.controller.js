@@ -1,4 +1,4 @@
-// LINT_TAG D4EAE9897A24046F59A2A33B6FEE0A27AFB33CDCF23BCEF25EEF7772921AF810
+// LINT_TAG 7A99D73455D7CE9F123281355C5DFB11B4C43BF13B5B97A0BF7ED905DA331E39
 'use strict';
 import $log from 'hlog';
 import TitleOccupationController from '../titleOccupation.controller';
@@ -154,8 +154,7 @@ class TitleOccupationDetailsController extends TitleOccupationController {
                 else if (data.message) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.domain.isCreatingNewTitleOccupation = false;
+                } else {                    
                     this.domain.isDataModified = false;
                     this.domain.saveDataDisable = true;
                     this.domain.createNewDisable = false;
@@ -228,6 +227,8 @@ class TitleOccupationDetailsController extends TitleOccupationController {
         //         this.domain.currentTitleOccupationGridResults.push(this.titleOccupationRecord);
         //     }
         // }
+
+        this.domain.isCreatingNewTitleOccupation = false;
     }
 
     onRecordChange() {

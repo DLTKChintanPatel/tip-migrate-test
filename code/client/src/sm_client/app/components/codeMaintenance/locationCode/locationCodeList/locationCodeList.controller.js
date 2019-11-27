@@ -1,13 +1,13 @@
-// LINT_TAG BA0A563F40626786F7C8AA1FD67CBB570155DFB3D3ACCB0A31BBCF0F6BE95DC3
+// LINT_TAG 390AC3189575BB1A3F717AE7ABA9F4D497EAEC380D189BD66F31B50670B2C3FE
 'use strict';
 import $log from 'hlog';
-import LocationCodeController from '../locationCode.controller'
+import LocationCodeController from '../locationCode.controller';
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class LocationCodeListController extends LocationCodeController {
     constructor(locationCodeListService, dataService, $state, locationcodedomain, $stateParams, $q, $scope, $location, $timeout, locationcodeservice) {
-        super(locationCodeListService, dataService, $state, locationcodedomain, $stateParams, $q, $scope)
+        super(locationCodeListService, dataService, $state, locationcodedomain, $stateParams, $q, $scope);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -23,8 +23,8 @@ class LocationCodeListController extends LocationCodeController {
 
         let self = this;
 
-        this.routingListGridData = []
-        if(this.domain.originalGridData){
+        this.routingListGridData = [];
+        if (this.domain.originalGridData) {
             this.routingListGridData = this.domain.originalGridData;
         }
 
@@ -34,10 +34,9 @@ class LocationCodeListController extends LocationCodeController {
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.updateGridRow();
         } );
+    }
 
-    } 
-
-    updateGridRow(){
+    updateGridRow() {
         let dataGrid = getGridInstance( this.gridListContainer );
         dataGrid.selectRows(this.domain.currentSelectedRecord, false );
     }
@@ -51,14 +50,14 @@ class LocationCodeListController extends LocationCodeController {
             "mode": 'row'
         };
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e ); 
+            $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
-            if(self.domain.originalGridData.length > 0){
+            if (self.domain.originalGridData.length > 0) {
                 if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {
                     e.component.selectRowsByIndexes( 0 );
                     self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0]: {};
-                }else{
+                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0] : {};
+                } else {
                     e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
                     self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
                     self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
@@ -66,14 +65,14 @@ class LocationCodeListController extends LocationCodeController {
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );  
+            $log.info( 'onSelectionChanged', e );
             self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];           
+            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             if (gridDoubleClick(e)) {
-                self.navToFormViewTab(); 
+                self.navToFormViewTab();
             } else {
                 this.domain.currentSelectedRecord = e.data;
                 this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
@@ -86,102 +85,113 @@ class LocationCodeListController extends LocationCodeController {
         return gridConfig;
     }
 
-    getListGridColumns(lang){
+    getListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'locateCode',
-                caption: lang.LOCATION_CODE
+                "alignment": 'center',
+                "dataField": 'locateCode',
+                "caption":   lang.LOCATION_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'locateCodeDesc',
-                caption: lang.DESCRIPTION
+                "alignment": 'center',
+                "dataField": 'locateCodeDesc',
+                "caption":   lang.DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToAm',
-                caption: lang.APPLIES_TO_AM
+                "alignment": 'center',
+                "dataField": 'appliesToAm',
+                "caption":   lang.APPLIES_TO_AM
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToCa',
-                caption: lang.APPLIES_TO_CA
+                "alignment": 'center',
+                "dataField": 'appliesToCa',
+                "caption":   lang.APPLIES_TO_CA
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToCh',
-                caption: lang.APPLIES_TO_CH
+                "alignment": 'center',
+                "dataField": 'appliesToCh',
+                "caption":   lang.APPLIES_TO_CH
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToDm',
-                caption: lang.APPLIES_TO_DM
+                "alignment": 'center',
+                "dataField": 'appliesToDm',
+                "caption":   lang.APPLIES_TO_DM
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToGt',
-                caption: lang.APPLIES_TO_GT
+                "alignment": 'center',
+                "dataField": 'appliesToGt',
+                "caption":   lang.APPLIES_TO_GT
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToIp',
-                caption: lang.APPLIES_TO_IP
+                "alignment": 'center',
+                "dataField": 'appliesToIp',
+                "caption":   lang.APPLIES_TO_IP
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToNc',
-                caption: lang.APPLIES_TO_NC
+                "alignment": 'center',
+                "dataField": 'appliesToNc',
+                "caption":   lang.APPLIES_TO_NC
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToRi',
-                caption: lang.APPLIES_TO_RI
+                "alignment": 'center',
+                "dataField": 'appliesToRi',
+                "caption":   lang.APPLIES_TO_RI
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToSn',
-                caption: lang.APPLIES_TO_SN
+                "alignment": 'center',
+                "dataField": 'appliesToSn',
+                "caption":   lang.APPLIES_TO_SN
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToTm',
-                caption: lang.APPLIES_TO_TM
+                "alignment": 'center',
+                "dataField": 'appliesToTm',
+                "caption":   lang.APPLIES_TO_TM
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToIm',
-                caption: lang.APPLIES_TO_IM
+                "alignment": 'center',
+                "dataField": 'appliesToIm',
+                "caption":   lang.APPLIES_TO_IM
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             },
             {
-                alignment: 'center',
-                dataField: 'useLocToBinLocRel',
-                caption: lang.USE_LOCATION_TO_BIN_LOCATION
+                "alignment": 'center',
+                "dataField": 'useLocToBinLocRel',
+                "caption":   lang.USE_LOCATION_TO_BIN_LOCATION
             },
             {
-                alignment: 'center',
-                dataField: 'primaryLocationContact',
-                caption: lang.PRIMARY_LOCATION
+                "alignment": 'center',
+                "dataField": 'primaryLocationContact',
+                "caption":   lang.PRIMARY_LOCATION
             },
             {
-                alignment: 'center',
-                dataField: 'secondaryLocationContact',
-                caption: lang.SECONDARY_LOCATION
+                "alignment": 'center',
+                "dataField": 'secondaryLocationContact',
+                "caption":   lang.SECONDARY_LOCATION
             },
             {
-                alignment: 'center',
-                dataField: 'alternateLocationContact',
-                caption: lang.ALTERNATE_CONTRACT
+                "alignment": 'center',
+                "dataField": 'alternateLocationContact',
+                "caption":   lang.ALTERNATE_CONTRACT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption":   lang.REVISED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataType":  'date',
+                "dataField": 'dateRevised',
+                "format":    'MM/dd/yyyy HH:mm:ss',
+                "caption":   lang.DATE_REVISED
             }
-        ]
+        ];
         return columns;
     }
-  
 }
 
 export default LocationCodeListController;

@@ -1,11 +1,11 @@
-// LINT_TAG 31031AF047EEFEF5FD54127E5BC6E6069B2631201B3447DCFFE23202A6463F2B
+// LINT_TAG 573031B56193495643B7048E444E8EE178A430347DCE03617312FEF9072B3EEE
 'use strict';
 import $log from 'hlog';
-import WorkShiftController from '../workShift.controller'
+import WorkShiftController from '../workShift.controller';
 
 class WorkShiftFormViewController extends WorkShiftController {
     constructor(workShiftFormViewService, dataService, $state, workShiftDomain, $stateParams, $q, $scope, $location, $timeout, workShiftService, messageDialogBoxService) {
-        super("workShiftFormView", workShiftFormViewService, dataService, $state, workShiftDomain, $stateParams, $q, $scope, messageDialogBoxService)
+        super("workShiftFormView", workShiftFormViewService, dataService, $state, workShiftDomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -14,15 +14,16 @@ class WorkShiftFormViewController extends WorkShiftController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.workShiftService = workShiftService;
         this.timeout = $timeout;
-        this.record ={};
+        this.record = {};
         let newWorkShiftRecord = {
-            businessUnit: this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit,
+            "revisedBy":    this.userData.loginId
         };
 
         if (this.domain.newRecord) {
             this.domain.recordEdited = true;
             this.domain.saveDataDisable = false;
-            this.changeRecordTo(newWorkShiftRecord)
+            this.changeRecordTo(newWorkShiftRecord);
         } else {
             this.changeRecordTo(this.domain.currentSelectedRecord);
         }
@@ -62,10 +63,10 @@ class WorkShiftFormViewController extends WorkShiftController {
     }
 
     validationCheck() {
-        if( !this.record.workShift ) {
+        if ( !this.record.workShift ) {
             let warningMessage = this.vari[0].ENTER_WORK_SHIFT;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            return true
+            return true;
         }
         return false;
     }
@@ -75,19 +76,19 @@ class WorkShiftFormViewController extends WorkShiftController {
             return;
         }
         let params = {
-            workShiftRecord: {
+            "workShiftRecord": {
                 ...this.record,
-                workShift: this.record.workShift,
-                workShiftDesc: this.record.workShiftDesc,
-                rstatus: this.domain.newRecord ? 'A' : this.record.rstatus
+                "workShift":     this.record.workShift,
+                "workShiftDesc": this.record.workShiftDesc,
+                "rstatus":       this.domain.newRecord ? 'A' : this.record.rstatus
             },
-            isNew: this.domain.newRecord
+            "isNew": this.domain.newRecord
         };
 
         if (this.domain.newRecord) {
             params.workShiftRecord = {
                 ...params.workShiftRecord,
-                workShift: this.record.workShift
+                "workShift": this.record.workShift
             };
         }
 
@@ -117,7 +118,7 @@ class WorkShiftFormViewController extends WorkShiftController {
                 }
                 this.clearDomainFlags();
             }
-        })
+        });
     }
 
     cleanup(eventType, event) {

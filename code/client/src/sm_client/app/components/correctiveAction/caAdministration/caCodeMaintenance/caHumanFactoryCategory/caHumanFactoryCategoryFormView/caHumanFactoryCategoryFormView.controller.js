@@ -1,4 +1,4 @@
-// LINT_TAG 990ECA881E0340FD0617F535F06D538318FE1FEFEF67FE620F80C8D275DD94DA
+// LINT_TAG 589661C91944EFB1EDA32F717E448E04CA472EEEEE69A701A4084CC8E81CEA27
 'use strict';
 import $log from 'hlog';
 import CAHumanFactoryCategoryController from './../caHumanFactoryCategory.controller';
@@ -109,7 +109,6 @@ class CAHumanFactoryCategoryFormViewController extends CAHumanFactoryCategoryCon
                     angular.element("#warningModal").modal("show");
                     reject([]);
                 } else {
-                    
                     done = data.data.success;
                     if (done) {
                         let pkValue = data.data.pkValue;
@@ -124,6 +123,8 @@ class CAHumanFactoryCategoryFormViewController extends CAHumanFactoryCategoryCon
                             angular.copy(record, this.domain.currentSelectedRecord);
                             this.domain.currentRecordIndex = idx;
                         }
+                        this.domain.currentSelectedRecord.dateRevised = data.data.dateRevised;
+                        this.domain.currentSelectedRecord.revisedBy = data.data.revisedBy;
                         resolve([]);
                     } else {
                         reject([]);
@@ -151,6 +152,7 @@ class CAHumanFactoryCategoryFormViewController extends CAHumanFactoryCategoryCon
         this.setUserAccess();
         this.segmentRecord.businessUnit = this.userData.businessUnit;
         this.segmentRecord.rstatus = "A";
+        this.segmentRecord.revisedBy = this.userData.loginId;
         this.dataModified();
     }
 

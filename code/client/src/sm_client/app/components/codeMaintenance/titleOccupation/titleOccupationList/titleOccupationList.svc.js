@@ -1,4 +1,4 @@
-// LINT_TAG 9F0FA3B7A50C99123B0687E55EAAE6235912C766E99D970E9607BB0C320021E6
+// LINT_TAG 2EDF9C11E2A4571CB1AEF7B8204CD251C4C1A1CF1C24F1BE54137844252373A7
 'use strict';
 import $log from 'hlog';
 
@@ -24,6 +24,18 @@ class TitleOccupationListService {
                 dataField: 'businessUnit',
                 caption: lang.BUSINESS_UNIT
             },
+            {
+                alignment: 'center',
+                dataField: 'revisedBy',
+                caption:   lang.REVISED_BY
+            },
+            {
+                alignment: 'center',
+                dataType:  'date',
+                caption:   lang.DATE_REVISED,
+                dataField: 'dateRevised',
+                format:    'MM/dd/yyyy HH:mm:ss'
+            }
         ];
         return columns;
     }

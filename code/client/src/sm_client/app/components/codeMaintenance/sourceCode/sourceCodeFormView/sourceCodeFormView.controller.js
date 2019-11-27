@@ -1,45 +1,46 @@
-// LINT_TAG ED514CB88706051D0B718D247DC41B8C4FB0DF2CA063DFE08375554E83A42EAD
+// LINT_TAG 96EC4BB87667D15CEB1DFBFF6223544EC813D0E0DC94CABE0F4CB0CB49AFBF1F
 'use strict';
 import $log from 'hlog';
-import SourceCodeController from '../sourceCode.controller'
+import SourceCodeController from '../sourceCode.controller';
 
 class SourceCodeFormViewController extends SourceCodeController {
     constructor(sourceCodeFormViewService, dataService, $state, sourceCodeDomain, $stateParams, $q, $scope, $location, $timeout, sourceCodeService, messageDialogBoxService) {
-        super("sourceCodeFormView", sourceCodeService, dataService, $state, sourceCodeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("sourceCodeFormView", sourceCodeService, dataService, $state, sourceCodeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.sourceCodeFormViewService = sourceCodeFormViewService;
         let self = this;
 
         if (this.domain.newRecord) {
-            this.changeRecordTo(this.getNewSourceCodeRecord())
+            this.changeRecordTo(this.getNewSourceCodeRecord());
         } else {
             this.changeRecordTo(this.domain.currentSelectedRecord);
         }
 
         $scope.$on('SOURCE_CODE_RECORD_CHANGED', function (event, arg) {
             if (self.domain.newRecord) {
-                self.changeRecordTo(self.getNewSourceCodeRecord())
+                self.changeRecordTo(self.getNewSourceCodeRecord());
             } else {
                 self.changeRecordTo(self.domain.currentSelectedRecord);
             }
         });
-        
+
         $scope.$on('SAVE_SOURCE_CODE_CHANGES', (event) => {
             this.saveData();
         });
     }
-        
+
     getNewSourceCodeRecord() {
         return {
-            businessUnit: this.userData.businessUnit
-        }
+            "businessUnit": this.userData.businessUnit,
+            "revisedBy":    this.userData.loginId
+        };
     }
 
     changeRecordTo(record) {
         this.timeout(() => {
             this.record = angular.copy(record);
-            if(this.userData.menuAccessMap.CHfrmChSourceCode509 && this.userData.menuAccessMap.CHfrmChSourceCode509.accessType == 'E' && this.userData.businessUnit == this.record.businessUnit) {
+            if (this.userData.menuAccessMap.CHfrmChSourceCode509 && this.userData.menuAccessMap.CHfrmChSourceCode509.accessType == 'E' && this.userData.businessUnit == this.record.businessUnit) {
                 this.domain.isScreenReadOnly = false;
             } else {
                 this.domain.isScreenReadOnly = true;
@@ -47,9 +48,9 @@ class SourceCodeFormViewController extends SourceCodeController {
         }, 0);
     }
 
-    validationCheck(){
+    validationCheck() {
         let validate = true;
-        if(!this.record.sourceCode) {
+        if (!this.record.sourceCode) {
             let warningMessage = this.vari[0].PLEASE_ENTER_A_SOURCE_CODE_BEFORE_CONTINUING ? this.vari[0].PLEASE_ENTER_A_SOURCE_CODE_BEFORE_CONTINUING : 'PLEASE_ENTER_A_SOURCE_CODE_BEFORE_CONTINUING';
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             validate = false;
@@ -57,34 +58,34 @@ class SourceCodeFormViewController extends SourceCodeController {
         return validate;
     }
 
-    saveData(){
+    saveData() {
         if (!this.validationCheck()) {
             return;
         }
         let params = {
-            source: {
+            "source": {
                 ...this.record,
-               rstatus: this.domain.newRecord ? 'A' : this.record.rstatus
+                "rstatus": this.domain.newRecord ? 'A' : this.record.rstatus
             },
-            businessUnit: this.userData.businessUnit,
-            isNew: this.domain.newRecord
+            "businessUnit": this.userData.businessUnit,
+            "isNew":        this.domain.newRecord
         };
 
         this.sourceCodeService.updateSaveSourceCode(params).then(data => {
-            if(data.message){
+            if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else if (data.source){
+            } else if (data.source) {
                 this.domain.currentSelectedRecord = data.source;
                 let index = this.domain.originalGridData.findIndex(item => item.sourceCode == this.domain.currentSelectedRecord.sourceCode);
-                if(index != -1) {
+                if (index != -1) {
                     this.domain.originalGridData[index] = this.domain.currentSelectedRecord;
                 } else {
                     this.domain.originalGridData.push(this.domain.currentSelectedRecord);
                 }
 
                 index = this.domain.originalGridDataResults.findIndex(item => item.sourceCode == this.domain.currentSelectedRecord.sourceCode);
-                if(index != -1) {
+                if (index != -1) {
                     this.domain.originalGridDataResults[index] = this.domain.currentSelectedRecord;
                 } else {
                     this.domain.originalGridDataResults.push(this.domain.currentSelectedRecord);
@@ -93,7 +94,7 @@ class SourceCodeFormViewController extends SourceCodeController {
                 this.changeRecordTo(this.domain.currentSelectedRecord);
                 this.clearFlags();
             }
-        })
+        });
     }
 
     cleanup ( eventType, event ) {
@@ -103,7 +104,7 @@ class SourceCodeFormViewController extends SourceCodeController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                 if (this.domain.recordEdited) {
+                if (this.domain.recordEdited) {
                     event.preventDefault();
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);

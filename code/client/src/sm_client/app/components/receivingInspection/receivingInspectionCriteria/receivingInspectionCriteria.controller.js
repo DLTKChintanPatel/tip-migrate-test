@@ -1,4 +1,4 @@
-// LINT_TAG 2B485FFE765E42483121328D13355A26D10F551922082156F8BE27E4B57965CD
+// LINT_TAG 32E1107D8789AE5CA5AD7928EE35C49D2BA09A13C97CA768D9936C915F495623
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7,6 +7,7 @@ import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetN
 import { openCommonCriteriaFindForm } from "../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller";
 import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
 import { checkSkillValidation } from '../../common/skillValidation/skillValidation.controller';
+import { openSkillLevelOverride } from '../../common/skillLevelOverride/skillLevelOverride.controller';
 import GridController, { getGridInstance, getToolBarConfig, gridGetSelectedRowsDataAll, initGridStateStoring } from '../../grid/grid.controller';
 import ReceivingInspectionController from '../receivingInspection.controller';
 
@@ -931,9 +932,14 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             getGridInstance(this.RICriteriaGridContainer).selectRows([ this.validationData ], false);
             this.validationData.hasBeenOverridden = this.validationData.skillLevel ? (whoApproved ? true : false) : false;   //Set to true only if criteria require skill level
             if (this.validationData.hasBeenOverridden) {
-                this.validationData.overrideComments = overrideComments;
-                this.validationData.overrideAttachmentGrp = attachmentGrp;
-                this.validationData.whoApprovedOverride =  whoApproved;
+                for (let i = 0; i < this.domain.RICriteriaListData.length; i++) {
+                    if (this.domain.RICriteriaListData[i].riResultPk == this.validationData.riResultPk) {
+                        this.domain.RICriteriaListData[i].hasBeenOverridden = true;
+                        this.domain.RICriteriaListData[i].overrideComments = overrideComments;
+                        this.domain.RICriteriaListData[i].overrideAttachmentGrp = attachmentGrp;
+                        this.domain.RICriteriaListData[i].whoApprovedOverride =  whoApproved;
+                    }
+                }
             }
             // $('#resultRemarks').attr('contenteditable', (this.getInspStatus() != 'C') && !this.fieldReadOnly);
             // $('#instructions').attr('contenteditable', (this.domain.currentSelectedRICriteria && this.domain.currentSelectedRICriteria.critType == 'X') && !this.fieldReadOnly);
@@ -3273,6 +3279,15 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         $('#resultRemarksContainer').attr('contenteditable', false);
         this.resultAttachSettings.isViewOnly = true;
         this.instructionEditAttachSettings.isViewOnly = true;
+    }
+
+    openSkillLevelOverride() {
+        if (this.domain.currentSelectedRICriteria) {
+            this.findFormLoaded.tipskillleveloverridemodal = true;
+            this.timeout(() => {
+                openSkillLevelOverride(this, 'RI_RESULT', 'RI', this.domain.currentSelectedRICriteria.riResultPk);
+            }, 0);
+        }
     }
 }
 
