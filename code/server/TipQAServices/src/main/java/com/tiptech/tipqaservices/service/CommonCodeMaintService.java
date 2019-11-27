@@ -1,4 +1,4 @@
-// LINT_TAG 2B78822A940F2A9FDCF447C28963449FFAC9C075E0E1CE841A258EC08B9F43E2
+// LINT_TAG C9E66D7B81FD42A6AD865199E0A7F6D8D5DDFE118CAFC05A9F9BB88004BA43A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1076,6 +1076,8 @@ public class CommonCodeMaintService {
         if(dispositionCode != null && request.isIsNew() == true) {
             response.setMessage("DUPLICATE_DISPOSITION_CODE");
         } else {
+            request.getDispositionRecord().setDateRevised(dateUtils.getCurrentDBDate());
+            request.getDispositionRecord().setRevisedBy(userInfo.getLoginId());
             dispositionCodesDAO.updateSaveDispositionCode(request.getDispositionRecord(), request.isIsNew());
             response.setDispositionRecord(dispositionCodesDAO.getDisposition(request.getDispositionRecord().getDisCode(), businessUnits));
         }
@@ -1753,6 +1755,8 @@ public class CommonCodeMaintService {
                 response.setMessage("DUPLICATE_RECORD");
             }
         } else {
+            request.getWorkShiftRecord().setDateRevised(dateUtils.getCurrentDBDate());
+            request.getWorkShiftRecord().setRevisedBy(userInfo.getLoginId());
             TmWorkShift workShiftRecord = accessControlDAO.saveOrUpdateWorkShiftRecord(request.getWorkShiftRecord(), request.isIsNew());
             if(request.isIsNew()) {
                 workShiftRecord.setTmWorkShiftPk(workShiftRecord.getTmWorkShiftPk() + 1);

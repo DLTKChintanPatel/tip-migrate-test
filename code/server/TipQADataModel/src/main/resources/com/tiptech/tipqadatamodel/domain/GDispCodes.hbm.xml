@@ -69,6 +69,16 @@
         <comment>Flag to denote whether row can be marked as 'Not Applicable' or not.</comment>
       </column>
     </property>
+     <property name="dateRevised" type="timestamp">
+      <column length="7" name="DATE_REVISED">
+        <comment>Date Revised: The date the revision was posted to the system.</comment>
+      </column>
+    </property>
+    <property name="revisedBy" type="string">
+      <column length="8" name="REVISED_BY">
+        <comment>Revised By: The Login ID of the person who made the revision.</comment>
+      </column>
+    </property>
   </class>
 
   <database-object>

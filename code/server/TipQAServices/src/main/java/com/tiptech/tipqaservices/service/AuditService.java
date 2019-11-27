@@ -1,4 +1,4 @@
-// LINT_TAG 607197E2231645533C17D75C1C7061F977F9971B549E4969363CE19F68D9D59B
+// LINT_TAG CA1D692E97CB635F6686D3290675CD593EE90A6AA06308A576967513208F3339
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2305,7 +2305,7 @@ public class AuditService {
     }
     
     @Transactional
-    public AmPassFailCodeSaveResponseDTO saveAmPassFailCode(AmPassFailCodeSaveRequestDTO req) {
+    public AmPassFailCodeSaveResponseDTO saveAmPassFailCode(AmPassFailCodeSaveRequestDTO req) throws SQLException {
         AmPassFailCodeSaveResponseDTO response = new AmPassFailCodeSaveResponseDTO();
         
         Session session = sessionFactory.getCurrentSession();
@@ -2345,7 +2345,8 @@ public class AuditService {
         rec.setPfCode(req.getPfCode());
         rec.setPfCodeDesc(req.getPfCodeDesc());
         rec.setPfCodeStatus(req.getPfCodeStatus());
-        
+        rec.setDateRevised(dateUtils.getCurrentDBDate());
+        rec.setRevisedBy(userInfo.getLoginId());
         auditDAO.saveAmPfCode(session, rec, isNew);
 
         response.setAmPfCodesRec(rec);
