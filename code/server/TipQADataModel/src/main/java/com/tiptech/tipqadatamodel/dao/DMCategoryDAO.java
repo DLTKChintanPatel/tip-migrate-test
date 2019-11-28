@@ -1,4 +1,4 @@
-// LINT_TAG CE7D6A1BF390A3F4E34A162EB70FB4EF9CF71E163EC7022B5CF8895228C3BE1D
+// LINT_TAG A52E147932F21F6CEC25639BDF60BE113D1317C0A1CA9A0EC3836C05AD82FF1B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqadatamodel.dao;
 import static com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO.logger;
 import com.tiptech.tipqadatamodel.domain.DmCatToAprovals;
 import com.tiptech.tipqadatamodel.domain.DmCategory;
+import com.tiptech.tipqadatamodel.domain.DmCategoryExt;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import java.math.BigDecimal;
@@ -121,7 +122,7 @@ public class DMCategoryDAO extends BaseDAO {
         return response;
     }
 
-    public BaseDTO deleteOrReactivateDmCategory(long dmCategoryPk) {
+    public BaseDTO deleteOrReactivateDmCategory(long dmCategoryPk, Date dateRevised, String revisedBy){
         BaseDTO response = new BaseDTO();
         Session session = sessionFactory.getCurrentSession();
 
@@ -142,6 +143,15 @@ public class DMCategoryDAO extends BaseDAO {
                 record.setRStatus("A");
             }
             session.update(record);
+                   
+            DmCategoryExt ext = new DmCategoryExt(
+                    record.getDmCategoryPk(),
+                    revisedBy,
+                    dateRevised,
+                    record.getBusinessUnit());
+
+            session.saveOrUpdate(ext);
+
         } else {
             response.setMessage("DM_CATEGORY_NOT_FOUND");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
