@@ -1,11 +1,11 @@
-// LINT_TAG FC2F62CAA5131237877BF811C0B39500359E2D2D247783C6B1E36FDE9E74BF91
+// LINT_TAG 2FB559D20264BF15F92DE4FA6A23CA42100660705AFB5FA4F636F1E9A46509D5
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.util.Date;
 
 
@@ -25,8 +25,8 @@ public class GtCommCode  extends DomainBase {
      private String appliesToPm;
      private String RStatus;
      private String revisedBy;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
      private Date dateRevised;
 
     public GtCommCode() {

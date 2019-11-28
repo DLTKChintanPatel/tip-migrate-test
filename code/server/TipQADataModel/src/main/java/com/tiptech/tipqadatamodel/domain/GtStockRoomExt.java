@@ -1,4 +1,4 @@
-// LINT_TAG 8F6D0047ACEEABCA21C23C6D8397A7D864CAC1199EB5718733772C9E86AD50BF
+// LINT_TAG 48A89CD71E220F7FC4310D287097A9EE888304A4FCE166720CB6E1949B41FFCA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,10 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.util.Date;
 
 /**
@@ -15,6 +19,8 @@ import java.util.Date;
 public class GtStockRoomExt extends DomainBase {
     private String stockRoom;
     private String revisedBy;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date dateRevised;
     private String businessUnit;
 
