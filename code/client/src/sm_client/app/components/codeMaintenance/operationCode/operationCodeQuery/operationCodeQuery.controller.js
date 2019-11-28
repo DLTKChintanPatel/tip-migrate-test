@@ -1,4 +1,4 @@
-// LINT_TAG D8428DB4DD5E3F2EC00CE9F07FA1C9796207FA909BCB5EC99819266E9992C1FE
+// LINT_TAG 21F72E17495A8BE22A2CAAC45D38BCFA3DD6DC794322B28A20E904F91451AC1A
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -64,33 +64,35 @@ class OperationCodeQueryController extends OperationCodeController {
         this.segmentName = "";
         this.domain.deleteDisable = true;
         this.domain.createNewDisable = false;
+        this.allowProcessPreReleaseTcm = undefined;
     }
 
     performQuery() {
         let params = {
-            "operationCode":            this.operationCode ? this.operationCode.toUpperCase() : "",
-            "operationDesc":            this.operationDesc,
-            "rStatus":                  this.activeRecords == true ? 'A' : (this.activeRecords == false ? 'I' : this.activeRecords),
-            "appliesToIp":              this.appliesToIp == true ? 'T' : (this.appliesToIp == false ? 'F' : this.appliesToIp),
-            "appliesToRouting":         this.appliesToRouting == true ? 'T' : (this.appliesToRouting == false ? 'F' : this.appliesToRouting),
-            "customDataCaptureEnabled": this.customDataCaptureEnabled == true ? 'T' : (this.customDataCaptureEnabled == false ? 'F' : this.customDataCaptureEnabled),
-            "segmentType":              this.segmentType ? this.segmentType.id : "",
-            "segmentName":              this.segmentName,
-            "appliesToNc":              this.appliesToNc == true ? 'T' : (this.appliesToNc == false ? 'F' : this.appliesToNc),
-            "appliesToSpc":             this.appliesToSpc == true ? 'T' : (this.appliesToSpc == false ? 'F' : this.appliesToSpc),
-            "businessUnit":             this.userData.businessUnit,
-            "useAsDevhistRec":          this.useAsDevhistRec == true ? 'T' : (this.useAsDevhistRec == false ? 'F' : this.useAsDevhistRec),
-            "routeCode":                this.routeCode,
-            "launchExternalType":       this.launchExternalType,
-            "opControlFromHost":        this.opControlFromHost == true ? 'T' : (this.opControlFromHost == false ? 'F' : this.opControlFromHost),
-            "opControlInspection":      this.opControlInspection == true ? 'T' : (this.opControlInspection == false ? 'F' : this.opControlInspection),
-            "opControlManufacturing":   this.opControlManufacturing == true ? 'T' : (this.opControlManufacturing == false ? 'F' : this.opControlManufacturing),
-            "opControlOsp":             this.opControlOsp == true ? 'T' : (this.opControlOsp == false ? 'F' : this.opControlOsp),
-            "reworkStep":               this.reworkStep == true ? 'T' : (this.reworkStep == false ? 'F' : this.reworkStep),
-            "useForFaiProcessing":      this.useForFaiProcessing == true ? 'T' : (this.useForFaiProcessing == false ? 'F' : this.useForFaiProcessing),
-            "reqSfeWitness":            this.reqSfeWitness,
-            "planNumber":               this.planNumber,
-            "commonOperation":          this.commonOperation === true ? 'T' : (this.commonOperation === false ? 'F' : this.commonOperation)
+            "operationCode":             this.operationCode ? this.operationCode.toUpperCase() : "",
+            "operationDesc":             this.operationDesc,
+            "rStatus":                   this.activeRecords == true ? 'A' : (this.activeRecords == false ? 'I' : this.activeRecords),
+            "appliesToIp":               this.appliesToIp == true ? 'T' : (this.appliesToIp == false ? 'F' : this.appliesToIp),
+            "appliesToRouting":          this.appliesToRouting == true ? 'T' : (this.appliesToRouting == false ? 'F' : this.appliesToRouting),
+            "customDataCaptureEnabled":  this.customDataCaptureEnabled == true ? 'T' : (this.customDataCaptureEnabled == false ? 'F' : this.customDataCaptureEnabled),
+            "segmentType":               this.segmentType ? this.segmentType.id : "",
+            "segmentName":               this.segmentName,
+            "appliesToNc":               this.appliesToNc == true ? 'T' : (this.appliesToNc == false ? 'F' : this.appliesToNc),
+            "appliesToSpc":              this.appliesToSpc == true ? 'T' : (this.appliesToSpc == false ? 'F' : this.appliesToSpc),
+            "businessUnit":              this.userData.businessUnit,
+            "useAsDevhistRec":           this.useAsDevhistRec == true ? 'T' : (this.useAsDevhistRec == false ? 'F' : this.useAsDevhistRec),
+            "routeCode":                 this.routeCode,
+            "launchExternalType":        this.launchExternalType,
+            "opControlFromHost":         this.opControlFromHost == true ? 'T' : (this.opControlFromHost == false ? 'F' : this.opControlFromHost),
+            "opControlInspection":       this.opControlInspection == true ? 'T' : (this.opControlInspection == false ? 'F' : this.opControlInspection),
+            "opControlManufacturing":    this.opControlManufacturing == true ? 'T' : (this.opControlManufacturing == false ? 'F' : this.opControlManufacturing),
+            "opControlOsp":              this.opControlOsp == true ? 'T' : (this.opControlOsp == false ? 'F' : this.opControlOsp),
+            "reworkStep":                this.reworkStep == true ? 'T' : (this.reworkStep == false ? 'F' : this.reworkStep),
+            "useForFaiProcessing":       this.useForFaiProcessing == true ? 'T' : (this.useForFaiProcessing == false ? 'F' : this.useForFaiProcessing),
+            "reqSfeWitness":             this.reqSfeWitness,
+            "planNumber":                this.planNumber,
+            "commonOperation":           this.commonOperation === true ? 'T' : (this.commonOperation === false ? 'F' : this.commonOperation),
+            "allowProcessPreReleaseTcm": this.allowProcessPreReleaseTcm === true ? 'T' : (this.allowProcessPreReleaseTcm === false ? 'F' : this.allowProcessPreReleaseTcm)
         };
         this.operationCodeQueryService.getOperationCodeQueryResult(params).then(data =>{
             if (data.message) {
