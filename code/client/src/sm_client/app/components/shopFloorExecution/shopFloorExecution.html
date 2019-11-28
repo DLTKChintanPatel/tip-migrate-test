@@ -38,7 +38,7 @@
                 </div>
             </div>
             <div class="col-sm-4 pull-right">
-                <button class="btn btn-md bg-primary" type="button" ng-click="vm.printTraveler()" ng-disabled="!vm.isRecordSelected()">
+                <button class="btn btn-md bg-primary" type="button" ng-click="vm.printTraveler()" ng-disabled="!vm.isRecordSelected() || vm.isPrintDisabled">
                     {{vm.vari[0].PRINT}}
                 </button>
                 <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()">
@@ -230,7 +230,7 @@
         <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.shopDataDisabled" ng-click="vm.shopData()"> {{ vm.vari[0].SHOP_DATA }}</button>
         <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.serialNumbersDisabled" ng-click="vm.openSerialNumbersModal()"> {{ vm.vari[0].SERIAL_NUMBERS }}</button>
         <!-- for witness, remove operationStatus== 'S' if not needed-->
-        <button class="btn btn-md btn-sm btn-primary" ng-disabled="!vm.domain.selectedWorkOrderData || !vm.domain.selectedWorkOrderData.workOrder || vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness =='N' || vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == 'null'" ng-click="vm.addWitness()"> {{ vm.vari[0].WITNESS }}</button>
+        <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.isWitnessDisabled || !vm.domain.selectedWorkOrderData || !vm.domain.selectedWorkOrderData.workOrder || vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness =='N' || vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == 'null'" ng-click="vm.addWitness()"> {{ vm.vari[0].WITNESS }}</button>
         <div class="pull-right" style="display: -webkit-inline-box">
             <button class="btn btn-md btn-sm btn-default " ng-disabled="vm.domain.originalOperationGridData.length < 1" ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F' || vm.userData.businessUnitObj.allowMultiTime != 'T'"  ng-if="!vm.domain.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_ON}}" ng-click="vm.performMultiClock()"> <span class="glyphicon glyphicon-time"></button>
             <button class="btn btn-md btn-sm btn-primary " ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'|| vm.userData.businessUnitObj.allowMultiTime == 'T' || !vm.domain.sfeClockState || vm.domain.sfeClockState.transactType == 'O'" ng-if="!vm.domain.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_OFF}}" ng-click="vm.clockOff()"> <span class="glyphicon glyphicon-time"></button>

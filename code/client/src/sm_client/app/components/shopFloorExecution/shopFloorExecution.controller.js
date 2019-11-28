@@ -1,4 +1,4 @@
-// LINT_TAG F4A9B68194E9CBF439AA56F3F1FAE41E680F036A7ACE7A298FF2AD19DEC4FEF4
+// LINT_TAG C07AE44C2864B490DBA3C904509B4792898994A2714B2197D930ED4FD4482AFD
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -113,6 +113,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.canInitiateOp = true;
         this.canCompleteOp = true;
         this.woIsActive = true;
+        this.woIsEdited = false;
 
         this.planNumber = '';
         this.planRevision = '';
@@ -1192,7 +1193,12 @@ class ShopFloorExecutionController extends ComponentController {
                         message = message.replace('%loginid%', data.data.operationListModifiedNotApproved[0].loginId);
                         message = message.replace('%fname%', data.data.operationListModifiedNotApproved[0].firstName);
                         message = message.replace('%lname%', data.data.operationListModifiedNotApproved[0].lastName);
+                        this.woIsEdited = true;
+                        self.woIsEdited = true;
                         this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        self.woIsEdited = false;
+                        this.woIsEdited = false;
                     }
                 }
                 deferred.resolve();
@@ -1290,9 +1296,12 @@ class ShopFloorExecutionController extends ComponentController {
             let isNotAlt = (selectedRow.launchExternalType == "N");
             let isNotCls = (selectedRow.operationStatus != "C");
 
-            self.enableCompletion(self, isNotAlt && isNotCls && self.canInitiateOp && self.canCompleteOp && self.woIsActive);
+            self.enableCompletion(self, isNotAlt && isNotCls && self.canInitiateOp && self.canCompleteOp
+                && self.woIsActive && !self.woIsEdited);
             self.enableClockOn(self, isNotAlt && isNotCls && self.canInitiateOp && self.woIsActive);
-            self.enableShopData(self, self.canInitiateOp && self.woIsActive);
+            self.enableShopData(self, self.canInitiateOp && self.woIsActive && !self.woIsEdited);
+            self.enablePrintButton(self, !self.woIsEdited);
+            self.enableWitness(self, !self.woIsEdited);
             self.enableSerialNumbers(self, self.woIsActive);
             self.enableViewTime(self, isNotAlt);
         }
@@ -1363,9 +1372,15 @@ class ShopFloorExecutionController extends ComponentController {
                 thisScope.woNotes = data.data.text;
             });
     }
+    enableWitness(thisScope, isEnabled) {
+        thisScope.isWitnessDisabled = !isEnabled;
+    }
 
     enableCompletion(thisScope, isEnabled) {
         thisScope.completionDisabled = !isEnabled;
+    }
+    enablePrintButton(thisScope, isEnabled) {
+        thisScope.isPrintDisabled = !isEnabled;
     }
 
     enableShopData(thisScope, isEnabled) {
@@ -2013,6 +2028,10 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     shopData() {
+        this.loadWoOperationsList(this.domain.selectedWorkOrderData, this);
+        if (this.woIsEdited) {
+            return ;
+        }
         //Load Tool Usage Entry Data
         if (this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder) {
             this.loadShopRecordToolsData(true);
@@ -3078,6 +3097,10 @@ class ShopFloorExecutionController extends ComponentController {
         //     return;
         // }
 
+        this.loadWoOperationsList(this.domain.selectedWorkOrderData, this);
+        if (this.woIsEdited) {
+            return;
+        }
         if (!ignoreReqToolValidation) {
             this.validateRequiredTools(completeAll);
             return;
@@ -3756,6 +3779,10 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     addWitness() {
+        this.loadWoOperationsList(this.domain.selectedWorkOrderData, this);
+        if (this.woIsEdited) {
+            return;
+        }
         this.witnessQuantity = 0;
         this.witnessLoginId = "";
         this.witnessCommentAttachSettings.attachmentGrp = 0;
@@ -6416,6 +6443,10 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     printTraveler() {
+        this.loadWoOperationsList(this.domain.selectedWorkOrderData, this);
+        if (this.woIsEdited) {
+            return ;
+        }
         this.domain.opGridContainer = 'sfeOperationsGridContainer';
         this.domain.sfeOperationsGenericName = this.enums.SFE_OPERATIONS_LIST_GENERIC_NAME;
         this.loadOperationsList();
