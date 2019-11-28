@@ -1,4 +1,4 @@
-// LINT_TAG 416E62E895FF541DDBD848641D29113B74C40FE051CF0CE30AC4841BE28BCB0A
+// LINT_TAG 542F73DDF2A5472C30DD51F65A829ED6854E18950297FE977AD7514A86306EB3
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -2322,22 +2322,23 @@ class IpInspectResultController extends IpInspectController {
             let serials_ = null;
             serials_ = row.serials; //Pass serials for A or V measurementType.
             var critHeader = "";
-            if ( row.measurementType === 'V' ) {
+            if ( row.measurementType === 'V' && row.measurementRequired) {
                 //                serials = row.serials;
-                critHeader = "<p>Criteria Code: ".concat( row.critCode ).concat( " | Criteria Description: " )
+                critHeader = "<p>Criteria Measurements: \n</p>";
+                critHeader = critHeader.concat("<p>Criteria Code: ").concat( row.critCode ).concat( " | Criteria Description: " )
                     .concat( row.critDesc ).concat( " | Min: " ).concat( row.specMin ).concat( " | Target: " ).concat( row.target )
-                    .concat( " | Max: " ).concat( row.specMax ).concat( "\r\n" );
+                    .concat( " | Max: " ).concat( row.specMax ).concat( "</p>\n" );
                 let measurements = this.domain.inspectDetails.specificCriteriaDTOList.filter( c => {
                     return c.critCode === row.critCode && c.critSN === row.critSN && c.critType === row.critType;
                 } );
                 measurements.forEach( m =>{
                     if ( m.serialNumber ) {
-                        critHeader = critHeader.concat( "SN: " ).concat(m.serialNumber && m.serialNumber != "" ? m.serialNumber : "<blank>").concat( " | " );
+                        critHeader = critHeader.concat( "<p>SN: " ).concat(m.serialNumber && m.serialNumber != "" ? m.serialNumber : "<blank>").concat( " | " );
                     }
                     critHeader = critHeader.concat( "Piece: " ).concat( m.piece )
-                        .concat( " |  Variable: " ).concat( m.measure ).concat( "\r\n" );
+                        .concat( " |  Variable: " ).concat( m.measure ).concat( "</p>\n" );
                 } );
-                critHeader = critHeader.concat("</p>\r\n");
+                critHeader = critHeader.concat("\n");
             }
             defects.push( {
                 "critCode":        row.critCode,
