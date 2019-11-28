@@ -9414,3 +9414,4 @@ THE_MATERIAL_ALLOCATED_IS_IN_PRERELEASE_STATE_DO_YOU_WISH_TO_CONTINUE=The Materi
 OPERATION_CANNOT_BE_COMPLETED_WITH_PRERELEASE_MATERIAL_ALLOCATED=Operation cannot be completed with "Pre-Release" material allocated %1%
 CRITERIA_MEASUREMENTS = Criteria Measurements
 VARIABLE_SLASH_ACTUAL = Variable/Actual
+ENTER_PROCESS_CODE=Please enter a Process Code before continuing
