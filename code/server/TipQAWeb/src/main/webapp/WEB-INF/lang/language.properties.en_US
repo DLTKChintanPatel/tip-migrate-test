@@ -9409,3 +9409,6 @@ GT_MASTER_NEXT_CALIBRATION_WILL_BE_RECALCULATED = The following assets %1% will 
 DATE_NEXT_DUE_NEEDED_FOR_ASSET_STATUS = A Date Next Calibration Due is required when a Recalculate Asset Status is used
 OVERRIDE_BY=Override By
 OVERRIDE_DATE=Override Date
+ALLOW_PROCESS_WITH_PRERELEASE_TCM_MATERIAL_ALLOCATION=Allow Process with 'Pre-Release' TCM Material Allocated
+THE_MATERIAL_ALLOCATED_IS_IN_PRERELEASE_STATE_DO_YOU_WISH_TO_CONTINUE=The Material Allocated is in a 'Pre-Release' state. Do you wish to continue? %1%
+OPERATION_CANNOT_BE_COMPLETED_WITH_PRERELEASE_MATERIAL_ALLOCATED=Operation cannot be completed with "Pre-Release" material allocated %1%

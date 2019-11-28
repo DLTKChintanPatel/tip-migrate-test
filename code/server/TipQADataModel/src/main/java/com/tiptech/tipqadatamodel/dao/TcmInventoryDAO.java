@@ -1,4 +1,4 @@
-// LINT_TAG ED0C56A116B7851739B1E98CB1286D7ED3879744080E351EC0D71843EAA134CE
+// LINT_TAG FA3A222EA6520FC52D28D72317C100D4C9A4D56B53F9BED405201D84016C882
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -763,7 +763,9 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("       IM_MATERIAL_ALLOCATION.WHO_MODIFIED, ");
         sql.append("       IM_MATERIAL_ALLOCATION.DATE_MODIFIED, ");
         sql.append("       TCM_INVENTORY.SHELF_LIFE_WIP_EXPIRATION_DATE, ");
-        sql.append("       TCM_TRANSACTION.ROOM_TEMP_EXPIRATION ");
+        sql.append("       TCM_TRANSACTION.ROOM_TEMP_EXPIRATION, ");
+        sql.append("       TCM_INVENTORY.INVENTORY_STATUS, ");
+        sql.append("       TCM_INV_STAT.PRE_RELEASE ");
         sql.append("       FROM   IM_MATERIAL_ALLOCATION IM_MATERIAL_ALLOCATION ");
         sql.append("       LEFT JOIN TCM_INVENTORY TCM_INVENTORY ");
         sql.append("       ON ( IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER ");
@@ -777,6 +779,9 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("       LEFT JOIN G_ITEM_MASTER G_ITEM_MASTER ");
         sql.append("       ON ( G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ");
         sql.append("       AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :businessUnitList ) ) ");
+        sql.append("       LEFT JOIN TCM_INV_STAT TCM_INV_STAT ");
+        sql.append("       ON ( TCM_INVENTORY.INVENTORY_STATUS = TCM_INV_STAT.INVENTORY_STATUS ");
+        sql.append("       AND TCM_INVENTORY.BUSINESS_UNIT IN ( :businessUnitList ) ) ");
         sql.append("       WHERE IM_MATERIAL_ALLOCATION.WORK_ORDER = :workOrder AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = :businessUnit ");
         if(elementId == null) {
             sql.append("       AND IM_MATERIAL_ALLOCATION.ELEMENT_ID IS NULL");
@@ -815,6 +820,8 @@ public class TcmInventoryDAO extends BaseDAO{
             newRecord.setDateModified((Date) element[i++]);
             newRecord.setShelfLifeWipExpirationDate((Date) element[i++]);
             newRecord.setRoomTemperatureExpirationDate((Date) element[i++]);
+            newRecord.setInventoryStatus((String) element[i++]);
+            newRecord.setPreReleaseState((String) element[i++]);
             response.add(newRecord);
         };
         
