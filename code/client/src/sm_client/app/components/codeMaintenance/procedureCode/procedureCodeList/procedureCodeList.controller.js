@@ -1,4 +1,4 @@
-// LINT_TAG CC616A733D27997760C1DDD65B40B022A01904E26DED4EA25A5FA70F7A04C6D0
+// LINT_TAG 5E3B4533E92469A2CC2FE8847D69D378A69C8F71A2E3363ACC2D5CCE401F8B3
 'use strict';
 import $log from 'hlog';
 import ProcedureCodeController from '../procedureCode.controller';
@@ -125,8 +125,10 @@ class ProcedureCodeListController extends ProcedureCodeController {
             },
             {
                 "alignment": 'center',
+                "dataType":  'date',
+                "caption":   lang.DATE_REVISED,
                 "dataField": 'dateRevised',
-                "caption":   lang.DATE_REVISED
+                "format":    'MM/dd/yyyy HH:mm:ss',
             },
             {
                 "alignment": 'center',

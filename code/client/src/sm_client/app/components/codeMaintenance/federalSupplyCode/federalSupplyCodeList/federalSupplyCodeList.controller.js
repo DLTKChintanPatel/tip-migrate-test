@@ -1,4 +1,4 @@
-// LINT_TAG 263B70049032E9D29CE1CC0B207D6368BB0474BCA46A1E07CC0D3AD3081F8CDD
+// LINT_TAG 184D7752169761DE866ACF58874CE919A301984EC393F8D0ACFF9CC7ACA488BA
 'use strict';
 import $log from 'hlog';
 import FederalSupplyCodeController from '../federalSupplyCode.controller';
@@ -106,9 +106,10 @@ class FederalSupplyCodeListController extends FederalSupplyCodeController {
             },
             {
                 "alignment": 'center',
+                "dataType":  'date',
+                "caption":   lang.DATE_REVISED,
                 "dataField": 'dateRevised',
-                "caption":   lang.DATE_REVISED
-
+                "format":    'MM/dd/yyyy HH:mm:ss',
             },
             {
                 "alignment": 'center',

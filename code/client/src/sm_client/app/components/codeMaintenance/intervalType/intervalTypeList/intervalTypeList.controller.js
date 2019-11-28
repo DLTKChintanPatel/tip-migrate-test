@@ -1,4 +1,4 @@
-// LINT_TAG 5E5E4C3C6C4AA58933F44D2C3C09152EA06C09D30B240EBBCD9FAC45511E6076
+// LINT_TAG 613EC2FC87430DDF4F0140D00A2FA8DDBECFADB273CECDE2350483C4373FD0C2
 'use strict';
 import $log from 'hlog';
 import IntervalTypeController from '../intervalType.controller';
@@ -127,9 +127,10 @@ class IntervalTypeListController extends IntervalTypeController {
             },
             {
                 "alignment": 'center',
+                "dataType":  'date',
+                "caption":   lang.DATE_REVISED,
                 "dataField": 'dateRevised',
-                "caption":   lang.DATE_REVISED
-
+                "format":    'MM/dd/yyyy HH:mm:ss',
             },
             {
                 "alignment": 'center',

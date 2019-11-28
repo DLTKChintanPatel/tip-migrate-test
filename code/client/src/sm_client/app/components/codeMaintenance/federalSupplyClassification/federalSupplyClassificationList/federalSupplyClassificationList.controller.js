@@ -1,4 +1,4 @@
-// LINT_TAG C8E18FA2AFAD315CB9B3A1B801AEBF6286E10CD8D8E8979214E87DB09AFB2E96
+// LINT_TAG 1946E96866B2BFDBC13EB5114AADC505CB7F89AE9F35F1A02FA8F632CF394690
 'use strict';
 import $log from 'hlog';
 import FederalSupplyClassificationController from '../federalSupplyClassification.controller';
@@ -107,9 +107,10 @@ class FederalSupplyClassificationListController extends FederalSupplyClassificat
             },
             {
                 "alignment": 'center',
+                "dataType":  'date',
+                "caption":   lang.DATE_REVISED,
                 "dataField": 'dateRevised',
-                "caption":   lang.DATE_REVISED
-
+                "format":    'MM/dd/yyyy HH:mm:ss',
             },
             {
                 "alignment": 'center',

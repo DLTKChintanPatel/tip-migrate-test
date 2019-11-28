@@ -1,4 +1,4 @@
-// LINT_TAG 38D1415159A8181CE329B5E9AB786A5AE8F6F31CAD3110972EC995B3229395BF
+// LINT_TAG 8254568A2048CB40A081DA84B0D99BBB2FB03A916BFB1B65D0DDA662AB3A7822
 'use strict';
 import $log from 'hlog';
 import RepairController from '../repair.controller';
@@ -106,9 +106,10 @@ class RepairListController extends RepairController {
             },
             {
                 "alignment": 'center',
+                "dataType":  'date',
+                "caption":   lang.DATE_REVISED,
                 "dataField": 'dateRevised',
-                "caption":   lang.DATE_REVISED
-
+                "format":    'MM/dd/yyyy HH:mm:ss',
             },
             {
                 "alignment": 'center',

@@ -1,4 +1,4 @@
-// LINT_TAG E33316C4039D3F55F70551784D59ADEC51DE683E3F2CE2C0172F6DA262929593
+// LINT_TAG B89B07A74E5B41823758877DDE30D95C19D3007F6221D1B6C01007A21A625248
 'use strict';
 import $log from 'hlog';
 import IndustrialSecurityClassificationController from '../industrialSecurityClassification.controller';
@@ -106,9 +106,10 @@ class IndustrialSecurityClassificationListController extends IndustrialSecurityC
             },
             {
                 "alignment": 'center',
+                "dataType":  'date',
+                "caption":   lang.DATE_REVISED,
                 "dataField": 'dateRevised',
-                "caption":   lang.DATE_REVISED
-
+                "format":    'MM/dd/yyyy HH:mm:ss',
             },
             {
                 "alignment": 'center',

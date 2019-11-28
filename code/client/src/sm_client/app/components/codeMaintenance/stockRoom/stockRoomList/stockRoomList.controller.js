@@ -1,4 +1,4 @@
-// LINT_TAG 1D529F89CE2F4603308403879B03F4326CB57CB600E6B4CA408C60B94238B20C
+// LINT_TAG EA86B295E0BAA377E9138C705A2D69FD7CB568C904921D6FF2F7ED1CFFBF7A46
 'use strict';
 import $log from 'hlog';
 import StockRoomController from '../stockRoom.controller';
@@ -104,8 +104,10 @@ class StockRoomListController extends StockRoomController {
             },
             {
                 "alignment": 'center',
+                "dataType":  'date',
+                "caption":   lang.DATE_REVISED,
                 "dataField": 'dateRevised',
-                "caption":   lang.DATE_REVISED
+                "format":    'MM/dd/yyyy HH:mm:ss',
             },
             {
                 "alignment": 'center',

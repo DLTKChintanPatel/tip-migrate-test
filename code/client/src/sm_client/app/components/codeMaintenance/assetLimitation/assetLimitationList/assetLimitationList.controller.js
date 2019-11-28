@@ -1,4 +1,4 @@
-// LINT_TAG 604FCBEF5D8D42A6BF967BD651C52526D694B621EC1E5719F09C3DA0DEA50AA4
+// LINT_TAG 6FEC7F794B3DC6A503DB7836D04FB0ABDF612A05EFF652D6691EB3E53CC98242
 'use strict';
 import $log from 'hlog';
 import AssetLimitationController from '../assetLimitation.controller';
@@ -106,9 +106,10 @@ class AssetLimitationListController extends AssetLimitationController {
             },
             {
                 "alignment": 'center',
+                "dataType":  'date',
+                "caption":   lang.DATE_REVISED,
                 "dataField": 'dateRevised',
-                "caption":   lang.DATE_REVISED
-
+                "format":    'MM/dd/yyyy HH:mm:ss',
             },
             {
                 "alignment": 'center',

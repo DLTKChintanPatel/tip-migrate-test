@@ -58,7 +58,7 @@
                 <div class="col-md-3 col-sm-6">
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.dateRevised" readonly name="none" autocomplete="off">
+                        <input type="text" class="form-control" ng-value="vm.dateToFrmtDateDetailedWithoutAmPm(vm.record.dateRevised)" readonly name="none" autocomplete="off">
                     </div>
                 </div>
             </div>

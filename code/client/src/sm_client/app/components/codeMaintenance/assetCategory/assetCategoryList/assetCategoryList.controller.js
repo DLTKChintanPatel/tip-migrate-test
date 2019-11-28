@@ -1,4 +1,4 @@
-// LINT_TAG B1ED44AE274FCFC907B414ACDDDB927A8DCEC460E989BBCF1F7120248F631906
+// LINT_TAG 3B3671AEBEAF7A4500DFD7A712A30E2C1824F77F29CE89765E5A66F3E1C9CBD0
 'use strict';
 import $log from 'hlog';
 import AssetCategoryController from '../assetCategory.controller';
@@ -106,9 +106,10 @@ class AssetCategoryListController extends AssetCategoryController {
             },
             {
                 "alignment": 'center',
+                "dataType":  'date',
+                "caption":   lang.DATE_REVISED,
                 "dataField": 'dateRevised',
-                "caption":   lang.DATE_REVISED
-
+                "format":    'MM/dd/yyyy HH:mm:ss',
             },
             {
                 "alignment": 'center',

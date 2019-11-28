@@ -1,4 +1,4 @@
-// LINT_TAG 4F055AD99E5AF6133A7AE4C09145C4EA77EA30BF5A636C45A08976FA463C7947
+// LINT_TAG 75EBE793801F8A752AA7572A971110AC5AE26D877A29F66BD7136C5935C1415
 'use strict';
 import $log from 'hlog';
 import AssetClassificationController from '../AssetClassification.controller';
@@ -105,8 +105,10 @@ class AssetClassificationListController extends AssetClassificationController {
             },
             {
                 "alignment": 'center',
+                "dataType":  'date',
+                "caption":   lang.DATE_REVISED,
                 "dataField": 'dateRevised',
-                "caption":   lang.DATE_REVISED
+                "format":    'MM/dd/yyyy HH:mm:ss',
             },
             {
                 "alignment": 'center',

@@ -1,4 +1,4 @@
-// LINT_TAG 3B896C6AEFBA8A1E138D1103A8C186483E098FD2EAC5F936080F04DBE6623191
+// LINT_TAG 3C4D15F158BC1828951EE0C3152F07DF92E6756F3105288C5375897507FE43D7
 'use strict';
 import $log from 'hlog';
 import AssetCriticalitycodeController from '../AssetCriticalitycode.controller';
@@ -121,9 +121,10 @@ class AssetCriticalitycodeListController extends AssetCriticalitycodeController 
             },
             {
                 "alignment": 'center',
+                "dataType":  'date',
+                "caption":   lang.DATE_REVISED,
                 "dataField": 'dateRevised',
-                "caption":   lang.DATE_REVISED
-
+                "format":    'MM/dd/yyyy HH:mm:ss',
             },
             {
                 "alignment": 'center',
