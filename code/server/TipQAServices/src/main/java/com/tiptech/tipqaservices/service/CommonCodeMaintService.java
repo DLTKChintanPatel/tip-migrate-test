@@ -1,4 +1,4 @@
-// LINT_TAG 3BBEFB6EEBAF8B4F8548F535217B93B1114DCA07713C675CD93AEA8A89134F45
+// LINT_TAG 9DC088C779F879C73CB5F11CF376A939F8DC7FD5F9077A3ED9B039F36718EADD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1500,7 +1500,9 @@ public class CommonCodeMaintService {
         return response;
     }
 
-    public BaseDTO deleteOrReactivateActionCode(ActionCodeDeleteOrReactivateRequestDTO request) {
+    public BaseDTO deleteOrReactivateActionCode(ActionCodeDeleteOrReactivateRequestDTO request) throws SQLException {
+        request.setDateRevised(dateUtils.getCurrentDBDate());
+        request.setRevisedBy(userInfo.getLoginId());
         return gActionCodeDAO.deleteOrReactivateActionCode(request);
     }
 
