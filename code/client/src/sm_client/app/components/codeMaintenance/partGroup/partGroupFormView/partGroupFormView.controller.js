@@ -22,8 +22,7 @@ class PartGroupFormViewController extends PartGroupController {
 
         if(this.domain.recordEdited){
             this.record = {
-                businessUnit: this.userData.businessUnit,
-                opportunityCount: 1
+                businessUnit: this.userData.businessUnit
             }
         }
 
@@ -33,20 +32,12 @@ class PartGroupFormViewController extends PartGroupController {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
-            if (self.record.opportunityCount !== undefined && self.record.opportunityCount !== null) {
-                if (self.record.partGroup && self.record.partGroup != "") {
-                    self.saveData(self.record);
-                } else {
-                    self.warningMessage = self.vari[0].ENTER_PART_GROUP;
-                    self.warningMessOkClickAction = () => {
-                        setTimeout(() => { $('#partGroup').focus(); }, 500);
-                    };
-                    angular.element('#warningMessPartGroupFormView').modal('show');
-                }
+            if (self.record.partGroup && self.record.partGroup != "") {
+                self.saveData(self.record);
             } else {
-                self.warningMessage = self.vari[0].OPPORTUNITY_COUNT_MUST_BE_A_NUMBER;
+                self.warningMessage = self.vari[0].ENTER_PART_GROUP;
                 self.warningMessOkClickAction = () => {
-                    setTimeout(() => { $('#opportunityCount').focus(); }, 500);
+                    setTimeout(() => { $('#partGroup').focus(); }, 500);
                 };
                 angular.element('#warningMessPartGroupFormView').modal('show');
             }
@@ -57,8 +48,7 @@ class PartGroupFormViewController extends PartGroupController {
         $scope.$on( 'CREATE_DATA', function ( ) {
             self.record = [];
             self.record = {
-                businessUnit: self.userData.businessUnit,
-                opportunityCount: 1
+                businessUnit: self.userData.businessUnit
             }
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
@@ -81,12 +71,6 @@ class PartGroupFormViewController extends PartGroupController {
         this.warningMessOkClickAction = null;
         if(action) {
             action();
-        }
-    }
-
-    opportunityCountIsBlurred () {
-        if(this.record.opportunityCount === null) {
-            this.record.opportunityCount = 1;
         }
     }
 }
