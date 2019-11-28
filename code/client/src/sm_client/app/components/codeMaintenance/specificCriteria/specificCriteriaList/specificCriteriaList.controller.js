@@ -1,4 +1,4 @@
-// LINT_TAG A07D04A6FE4C8BDF341377ED34E9275CA7E44E83C01230C9648350FAACC1E5C4
+// LINT_TAG F35E8C8A953F367DA52C337660A7D92990484F2D869C9278EF215619B90DFE63
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -97,6 +97,7 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
         }
 
         $scope.$on('OP_STEP_CHANGED', function(event, arg) {
+            self.specificcriteriadomain.headerData = {};
             self.performQueryForWorkInsSpecCrit().then(() =>{
                 self.loadListData();
             });
