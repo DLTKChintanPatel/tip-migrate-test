@@ -1,4 +1,4 @@
-// LINT_TAG E3AE2BFED5C6D9E4604553C7A9F651854126F8A2A28A0482860EA0BC3F05A970
+// LINT_TAG 2F27FE2E248B5BD14DF5AAB185C8DFCC25C00BDF279BA09754BC122E10DD24B8
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -121,7 +121,19 @@ class WorkInstructionController extends ComponentController {
     }
 
     navigateToSpecificInstructionTab () {
-        this.$state.go( 'app.workinstruction.workinstructionspecificinstructions.workinstructionspecificinstructionslist' );
+        if (this.$state.current.name.includes("app.workinstruction.workinstructionsteprelation")) {
+            this.$state.go( 'app.workinstruction.workinstructionsteprelation.workinstructionstepspecificinstructions.workinstructionstepspecificinstructionslist' );
+        } else if (this.$state.current.name.includes("app.workinstruction.workordersteprelation")) {
+            this.$state.go('app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderstepspecificinstructionslist');
+        }
+    }
+
+    navigationToIpSpecificCriteriaTab() {
+        if (this.$state.current.name.includes("app.workinstruction.workinstructionsteprelation")) {
+            this.$state.go( 'app.workinstruction.workinstructionsteprelation.workinstructionstepspecificcriteria.workinstructionstepspeccritlist' );
+        } else if (this.$state.current.name.includes("app.workinstruction.workordersteprelation")) {
+            this.$state.go('app.workinstruction.workordersteprelation.workorderstepspecificcriteria.workorderstepspeccritlist');
+        }
     }
 
     getRoutingStepRelation ( req ) {
@@ -219,9 +231,13 @@ class WorkInstructionController extends ComponentController {
                                 .then(data2 => {
                                     this.domain.workInstructions.specificInstructionList = data2.specInstructionList;
                                     this.scope.$broadcast('OP_STEP_CHANGED');
-                                    if (navigate) {
+                                    if (this.$state.current.name.includes("speccrit")) {
+                                        this.navigationToIpSpecificCriteriaTab();
+                                    } else {
                                         this.navigateToSpecificInstructionTab();
                                     }
+                                    // if (navigate) {
+                                    // }
                                 });
                         } else {
                             params.workOrder = selectedRecord ? selectedRecord.workOrder : null;
@@ -231,16 +247,24 @@ class WorkInstructionController extends ComponentController {
                                 .then(data2 => {
                                     this.domain.workInstructions.specificInstructionList = data2.specInstructionList;
                                     this.scope.$broadcast('OP_STEP_CHANGED');
-                                    if (navigate) {
+                                    if (this.$state.current.name.includes("speccrit")) {
+                                        this.navigationToIpSpecificCriteriaTab();
+                                    } else {
                                         this.navigateToSpecificInstructionTab();
                                     }
+                                    // if (navigate) {
+                                    // }
                                 });
                         }
                     } else {
                         this.scope.$broadcast( 'OP_STEP_CHANGED' );
-                        if (navigate) {
+                        if (this.$state.current.name.includes("speccrit")) {
+                            this.navigationToIpSpecificCriteriaTab();
+                        } else {
                             this.navigateToSpecificInstructionTab();
                         }
+                        // if (navigate) {
+                        // }
                     }
                 }
             } );

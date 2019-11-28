@@ -1,4 +1,4 @@
-// LINT_TAG 13FB85EB301B39598B3EF256496B930E0F4453F7EB90406ECDAAFAEB7ECBF5BD
+// LINT_TAG A07D04A6FE4C8BDF341377ED34E9275CA7E44E83C01230C9648350FAACC1E5C4
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -96,6 +96,11 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
             this.loadListData()
         }
 
+        $scope.$on('OP_STEP_CHANGED', function(event, arg) {
+            self.performQueryForWorkInsSpecCrit().then(() =>{
+                self.loadListData();
+            });
+        });
     }
 
     loadListData(){
@@ -277,16 +282,27 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
         }
         return deferred.promise;
     }
-    
-    navigateToDetailPage(){
-        if(this.$state.current.name.includes("app.shopfloorexecution.sfeworkinstruction.sfeworkinstructionspecificcriteria")){
-            this.$state.go( 'app.shopfloorexecution.sfeworkinstruction.sfeworkinstructionspecificcriteria.sfeworkinstructionspeccritdetail' ); 
-        }
-        else if(this.$state.current.name == "app.specificcriteria.specificcriterialist"){
-            this.$state.go( 'app.specificcriteria.specificcriteriadetail' ); 
+
+    // navigateToDetailPage(){
+    //     if(this.$state.current.name.includes("app.shopfloorexecution.sfeworkinstruction.sfeworkinstructionspecificcriteria")){
+    //         this.$state.go( 'app.shopfloorexecution.sfeworkinstruction.sfeworkinstructionspecificcriteria.sfeworkinstructionspeccritdetail' );
+    //     }
+    //     else if(this.$state.current.name == "app.specificcriteria.specificcriterialist"){
+    //         this.$state.go( 'app.specificcriteria.specificcriteriadetail' );
+    //     }
+    // }
+
+    navigateToDetailPage() {
+        if (this.$state.current.name == "app.specificcriteria.specificcriterialist") {
+            this.$state.go( 'app.specificcriteria.specificcriteriadetail' );
+        } else {
+            if (this.$state.current.name.includes("app.workinstruction.workinstructionsteprelation.workinstructionstepspecificcriteria")) {
+                this.$state.go('app.workinstruction.workinstructionsteprelation.workinstructionstepspecificcriteria.workinstructionstepspeccritdetail');
+            } else if (this.$state.current.name.includes("app.workinstruction.workordersteprelation.workorderstepspecificcriteria")) {
+                this.$state.go('app.workinstruction.workordersteprelation.workorderstepspecificcriteria.workorderstepspeccritdetail');
+            }
         }
     }
-  
 }
 
 export default SpecificCriteriaListController;

@@ -1,4 +1,4 @@
-// LINT_TAG 265A232C4CB28D0A3EF0865F51B2DA985E17643CED3560EDD292D6601CA69992
+// LINT_TAG E143A6D84512619380B3BC775339BF0FB7E1184724057E4586AD39B9496FDB57
 'use strict';
 
 import splitterComponent from './splitter.component';
@@ -108,6 +108,116 @@ export function showFirstPane(splitterGenericName) {
                 if (vm.refreshLeftPane) {
                     vm.refreshLeftPane();
                 }
+            }
+        });
+}
+
+export function hideSecondPane(splitterGenericName) {
+    let splitter = document.getElementById(splitterGenericName) && angular.element(document.getElementById(splitterGenericName));
+    let firstPane = document.getElementById(splitterGenericName + "_pane_0") && angular.element(document.getElementById(splitterGenericName + "_pane_0"));
+    let secondPane = document.getElementById(splitterGenericName + "_pane_1") && angular.element(document.getElementById(splitterGenericName + "_pane_1"));
+    let splitHandler = document.getElementById(splitterGenericName + "_split_handler") && angular.element(document.getElementById(splitterGenericName + "_split_handler"));
+    if (firstPane && secondPane && splitHandler) {
+        if (splitter[0].getAttribute("orientation") == "vertical") {
+            let firstPaneSize = Number(firstPane[0].getBoundingClientRect().height) + Number(secondPane[0].getBoundingClientRect().height);
+            // secondPane.css("height", "0");
+            secondPane.css("display", "none");
+            let splitHandlerheight = splitHandler[0].getBoundingClientRect().height;
+            if (splitHandlerheight > 0) {
+                splitHandler[0].setAttribute("height", splitHandlerheight);
+            }
+            splitHandler.css("height", "0");
+            splitHandler.css("display", "none");
+            firstPane.css("height", firstPaneSize);
+            firstPane.css("bottom", "0");
+        } else {
+            let firstPaneSize = Number(firstPane[0].getBoundingClientRect().width) + Number(secondPane[0].getBoundingClientRect().width);
+            // secondPane.css("width", "0");
+            secondPane.css("display", "none");
+            let splitHandlerWidth = splitHandler[0].getBoundingClientRect().width;
+            if (splitHandlerWidth > 0) {
+                splitHandler[0].setAttribute("width", splitHandlerWidth);
+            }
+            splitHandler.css("width", "0");
+            splitHandler.css("display", "none");
+            firstPane.css("width", firstPaneSize);
+            firstPane.css("right", "0");
+            splitter.css("height", Math.max(firstPane[0].getBoundingClientRect().height, secondPane[0].getBoundingClientRect().height));
+        }
+        let splitterDom = document.getElementById(splitterGenericName);
+        if (splitterDom) {
+            splitterDom.setAttribute("secondPaneHidden", "true");
+        }
+    } else {
+        let splitter = document.getElementById(splitterGenericName);
+        if (splitter) {
+            splitter.setAttribute("hideSecondPane", "true");
+        }
+    }
+}
+
+export function showSecondPane(splitterGenericName) {
+    let splitter = angular.element(document.getElementById(splitterGenericName));
+    let firstPane = angular.element(document.getElementById(splitterGenericName + "_pane_0"));
+    let secondPane = angular.element(document.getElementById(splitterGenericName + "_pane_1"));
+    let splitHandler = angular.element(document.getElementById(splitterGenericName + "_split_handler"));
+    let vm = splitter.scope().vm;
+    vm.getSplitterSettings(splitterGenericName)
+        .then(data => {
+            let size = "80%";
+            let firstPaneSize = "20%";
+            if (data.message) {
+                console.log(data);
+            } else {
+                let ldata = JSON.parse(data.ldata);
+                if (ldata) {
+                    if (ldata.secondPaneSize) {
+                        size = ldata.secondPaneSize;
+                    }
+                    if (ldata.size) {
+                        firstPaneSize = ldata.size;
+                    }
+                }
+            }
+            if (splitter[0].getAttribute("orientation") == "vertical") {
+                // secondPane.css("height", size);
+                secondPane.css("display", "");
+                size = secondPane[0].getBoundingClientRect().height;
+                let handlerHeight = splitHandler[0].getAttribute("height");
+                handlerHeight = Number(handlerHeight);
+                if (isNaN(handlerHeight) || handlerHeight == 0) {
+                    handlerHeight = 10;
+                }
+                splitHandler.css("bottom", size);
+                splitHandler.css("display", "");
+                splitHandler.css("height", handlerHeight);
+                size += handlerHeight;
+                firstPane.css("height", firstPaneSize);
+                firstPane.css("bottom", size);
+            } else {
+                // secondPane.css("width", size+firstPaneSize);
+                secondPane.css("display", "");
+                size = secondPane[0].getBoundingClientRect().width;
+                let handlerWidth = splitHandler[0].getAttribute("width");
+                handlerWidth = Number(handlerWidth);
+                if (isNaN(handlerWidth) || handlerWidth == 0) {
+                    handlerWidth = 10;
+                }
+                splitHandler.css("right", size);
+                splitHandler.css("display", "");
+                splitHandler.css("width", handlerWidth);
+                size += handlerWidth;
+                firstPane.css("width", firstPaneSize);
+                firstPane.css("right", size);
+
+                splitter.css("height", Math.max(firstPane[0].getBoundingClientRect().height, secondPane[0].getBoundingClientRect().height));
+
+                observeSizeChange(splitter, firstPane, secondPane, splitterGenericName);
+
+                //Refresh the grid in left/right pane using this function to adjut autowidth
+                // if (vm.refreshLeftPane) {
+                //     vm.refreshLeftPane();
+                // }
             }
         });
 }

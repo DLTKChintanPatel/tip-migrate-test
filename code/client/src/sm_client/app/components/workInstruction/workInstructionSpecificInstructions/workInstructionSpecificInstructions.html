@@ -97,13 +97,13 @@
         <div class="col-md-12">  
             <ul class="nav nav-tabs" role="tablist">
                 <li id="query" role="presentation" ui-sref-active="active" style="max-width:18em">
-                    <a id="tab_0" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.workinstruction.workinstructionspecificinstructions.workinstructionspecificinstructionslist"
+                    <a id="tab_0" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="{{vm.listState}}"
                         aria-controls="" role="tab">
                             {{vm.vari[0].LIST}}
                         </a>
                 </li>
                 <li id="list" role="presentation" ui-sref-active="active" style="max-width:18em">
-                    <a id="tab_1" ng-attr-title="{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}" class="inner_tab wrap-lablel" ui-sref="app.workinstruction.workinstructionspecificinstructions.workinstructionspecificinstructionsdata"
+                    <a id="tab_1" ng-attr-title="{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}" class="inner_tab wrap-lablel" ui-sref="{{vm.detailsState}}"
                         aria-controls="" role="tab">
                             {{vm.vari[0].SPECIFIC_INSTRUCTIONS}}
                         </a>

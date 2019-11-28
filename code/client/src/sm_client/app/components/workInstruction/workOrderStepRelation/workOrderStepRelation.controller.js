@@ -1,4 +1,4 @@
-// LINT_TAG D456A2AF0FAE355EEFADAE583A5224526E8CEF6FC3B9C46631EDF63A3E877C02
+// LINT_TAG 77281C301EA80862FEF0CF5E14B370A524F09617AD02B4BB70024160771F20D
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -8,6 +8,7 @@ import { getGridInstance, gridDoubleClick, getToolBarConfig, initGridStateStorin
 import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
 import { openWorkCenterFindForm } from '../../common/workCenterFindForm/workCenterFindForm.controller';
 import { openDepartmentFindForm } from '../../common/departmentFindForm/departmentFindForm.controller';
+import { hideFirstPane, showFirstPane, hideSecondPane, showSecondPane } from '../../splitter/splitter';
 
 class WOOpStepRelController extends WorkInstructionController {
     constructor(dataService, workinstructiondomain, workOrderStepRelationService, $state, $stateParams, $q, $scope, $timeout, $compile) {
@@ -81,6 +82,10 @@ class WOOpStepRelController extends WorkInstructionController {
         });
 
         this.activate();
+        if (!this.$state.previousState.name.includes("app.workinstruction.workordersteprelation")) {
+            this.firstPaneVisible = true;
+            this.secondPaneVisible = true;
+        }
     }
 
     getListGridColumns(lang) {
@@ -375,7 +380,8 @@ class WOOpStepRelController extends WorkInstructionController {
         this.newRec = this.selectedStepIndex;
         let dataGrid = getGridInstance(this.workOrderStepGridContainer);
         dataGrid.selectRowsByIndexes(this.selectedStepIndex);
-
+        this.domain.workInstructions.selectedOperationStepIndex = this.selectedStepIndex;
+        this.domain.workInstructions.selectedOperationStep = this.selectedStep;
         // this.domain.workInstructions.header.approvalStatus = 'NEW';
     }
 
@@ -467,10 +473,14 @@ class WOOpStepRelController extends WorkInstructionController {
             if (this.opStepListGridData.length > 0) {
                 if (this.selectedStepIndex == 0) {
                     this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
+                    this.domain.workInstructions.selectedOperationStepIndex = this.selectedStepIndex;
+                    this.domain.workInstructions.selectedOperationStep = this.selectedStep;
                 } else {
                     this.selectedStepIndex--;
                     this.newRec = this.selectedStepIndex;
                     this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
+                    this.domain.workInstructions.selectedOperationStepIndex = this.selectedStepIndex;
+                    this.domain.workInstructions.selectedOperationStep = this.selectedStep;
                 }
                 let dataGrid = getGridInstance(this.workOrderStepGridContainer);
                 dataGrid.selectRows(this.selectedStep, false);
@@ -478,6 +488,8 @@ class WOOpStepRelController extends WorkInstructionController {
         } else {
             this.selectedStep = this.selectedStepCopy;
             this.opStepListGridData[this.selectedStepIndex] = this.selectedStepCopy;
+            this.domain.workInstructions.selectedOperationStepIndex = this.selectedStepIndex;
+            this.domain.workInstructions.selectedOperationStep = this.selectedStep;
             this.getOperationNotesData(this.selectedStep);
         }
 
@@ -494,10 +506,14 @@ class WOOpStepRelController extends WorkInstructionController {
         if (this.opStepListGridData.length > 0) {
             if (this.selectedStepIndex == 0) {
                 this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
+                this.domain.workInstructions.selectedOperationStepIndex = this.selectedStepIndex;
+                this.domain.workInstructions.selectedOperationStep = this.selectedStep;
             } else {
                 this.selectedStepIndex--;
                 this.newRec = this.selectedStepIndex;
                 this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
+                this.domain.workInstructions.selectedOperationStepIndex = this.selectedStepIndex;
+                this.domain.workInstructions.selectedOperationStep = this.selectedStep;
             }
             let dataGrid = getGridInstance(this.workOrderStepGridContainer);
             dataGrid.selectRows(this.selectedStep, false);
@@ -556,6 +572,8 @@ class WOOpStepRelController extends WorkInstructionController {
                         }
 
                         this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
+                        this.domain.workInstructions.selectedOperationStepIndex = this.selectedStepIndex;
+                        this.domain.workInstructions.selectedOperationStep = this.selectedStep;
                         this.newRec = this.selectedStepIndex;
                         this.updatedOpSteps = [];
 
@@ -611,7 +629,9 @@ class WOOpStepRelController extends WorkInstructionController {
                 e.component.selectRowsByIndexes(0);
                 self.selectedStepIndex = 0;
                 self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
-                this.getSpecificInstructionList(this.selectedStep);
+                self.domain.workInstructions.selectedOperationStepIndex = self.selectedStepIndex;
+                self.domain.workInstructions.selectedOperationStep = self.selectedStep;
+                self.getSpecificInstructionList(this.selectedStep);
             } else {
                 e.component.selectRowsByIndexes(self.newRec);
             }
@@ -621,9 +641,11 @@ class WOOpStepRelController extends WorkInstructionController {
             if (self.opRecordedEdited == false) {
                 self.selectedStepIndex = self.opStepListGridData.indexOf(e.selectedRowsData[0]);
                 self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
+                self.domain.workInstructions.selectedOperationStepIndex = self.selectedStepIndex;
+                self.domain.workInstructions.selectedOperationStep = self.selectedStep;
                 if (!self.objectIsEmpty(self.opStepListGridData)) {
                     self.getOperationNotesData(self.opStepListGridData[self.selectedStepIndex]);
-                    this.getSpecificInstructionList(self.selectedStep, false);
+                    self.getSpecificInstructionList(self.selectedStep, false);
                 }
             } else {
                 e.component.selectRowsByIndexes(self.selectedStepIndex);
@@ -857,6 +879,8 @@ class WOOpStepRelController extends WorkInstructionController {
         }
         this.selectedStepIndex = this.opStepListGridData.indexOf(this.gridKey);
         this.selectedStep = this.gridKey;
+        this.domain.workInstructions.selectedOperationStepIndex = this.selectedStepIndex;
+        this.domain.workInstructions.selectedOperationStep = this.selectedStep;
         datagrid.selectRows(this.selectedStep, false);
         this.findFormLoaded.operationFindForm = true;
         this.timeout(() => {
@@ -927,6 +951,10 @@ class WOOpStepRelController extends WorkInstructionController {
                         angular.element('#generalRoutingOpWarningModal').modal('show');
                     } else {
                         this.opStepListGridData = data.data.woOpStepList;
+                        if (this.opStepListGridData && this.opStepListGridData.length > 0) {
+                            this.domain.workInstructions.selectedOperationStepIndex = 0;
+                            this.domain.workInstructions.selectedOperationStep = this.opStepListGridData[0];
+                        }
                     }
                 });
         }
@@ -1046,6 +1074,8 @@ class WOOpStepRelController extends WorkInstructionController {
         }
         this.selectedStepIndex = this.opStepListGridData.indexOf(this.gridKey);
         this.selectedStep = this.gridKey;
+        this.domain.workInstructions.selectedOperationStepIndex = this.selectedStepIndex;
+        this.domain.workInstructions.selectedOperationStep = this.selectedStep;
         datagrid.selectRows(this.selectedStep, false);
         this.findFormLoaded.workCenterFindForm = true;
         this.timeout(() => {
@@ -1074,6 +1104,8 @@ class WOOpStepRelController extends WorkInstructionController {
         }
         this.selectedStepIndex = this.opStepListGridData.indexOf(this.gridKey);
         this.selectedStep = this.gridKey;
+        this.domain.workInstructions.selectedOperationStepIndex = this.selectedStepIndex;
+        this.domain.workInstructions.selectedOperationStep = this.selectedStep;
         datagrid.selectRows(this.selectedStep, false);
         this.findFormLoaded.departmentFindForm = true;
         this.timeout(() => {
@@ -1090,6 +1122,34 @@ class WOOpStepRelController extends WorkInstructionController {
             this.opRecordedEdited = true;
             this.domain.recordEdited = true;
         }
+    }
+
+    hideFirstPane() {
+        if (!this.secondPaneVisible) {
+            showSecondPane("workOrderStepSplitter");
+            this.secondPaneVisible = true;
+        }
+        hideFirstPane("workOrderStepSplitter");
+        this.firstPaneVisible = false;
+    }
+
+    showBothPane() {
+        if (!this.firstPaneVisible) {
+            showFirstPane("workOrderStepSplitter");
+            this.firstPaneVisible = true;
+        } else if (!this.secondPaneVisible) {
+            showSecondPane("workOrderStepSplitter");
+            this.secondPaneVisible = true;
+        }
+    }
+
+    hideSecondPane() {
+        if (!this.firstPaneVisible) {
+            showFirstPane("workOrderStepSplitter");
+            this.firstPaneVisible = true;
+        }
+        hideSecondPane("workOrderStepSplitter");
+        this.secondPaneVisible = false;
     }
 }
 

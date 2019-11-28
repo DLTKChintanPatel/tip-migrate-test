@@ -1,67 +1,118 @@
-<div class="white-bk" style="margin-bottom: 100px">
-    <div class="row">
-        <div class="col-sm-12 col-md-4 col-lg-4">
-            <label for="mdRoutingNum">{{vm.vari[0].CURR_ROUTING_HEADER_REV}}</label>
-            <input class="form-control   input-sm" ng-model="vm.domain.workInstructions.selectedWo.routeRev" readonly capitalize="true"> 
-        </div>
-        <div class="col-sm-12 col-md-4 col-lg-4">
-            <label for="mdRoutingNum">{{vm.vari[0].AUDIT_TRAIL_ROUTING_HEADER_REV}}</label>
-            <input type="number" class="form-control input-sm" ng-model="vm.auditTrailRouteRev" ng-change="vm.getRouteCodeData()" min="1" max="{{vm.maxRouteRev}}">
-        </div>  
-        <div class="col-sm-12 col-md-4 col-lg-4">
-            <div style="padding-bottom: 10px" class="pull-right">
-                <button class="btn btn-md btn-primary" ng-disabled="!vm.domain.recordEdited == true || vm.domain.active == false || vm.domain.screenIsViewOnly == true" ng-click="vm.cancelRequest()">{{vm.vari[0].CANCEL}}</button>
-                <button class="btn btn-md btn-primary" ng-disabled="!vm.domain.recordEdited == true || vm.domain.active == false || vm.domain.screenIsViewOnly == true" ng-click="vm.applyRequest()">{{vm.vari[0].APPLY}}</button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.opRecordedEdited == true || vm.domain.active == false || vm.domain.screenIsViewOnly == true"
-                    ng-click="vm.addStepRelation()">
-                    <i class="glyphicon glyphicon-plus noMargin"></i>
-                </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.opRecordedEdited == true || vm.domain.active == false || vm.domain.screenIsViewOnly == true"
-                    ng-click="vm.deleteStepRelation()">
-                    <i class="glyphicon glyphicon-minus noMargin"></i>
-                </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.opRecordedEdited == false || vm.domain.active == false || vm.domain.screenIsViewOnly == true"
-                    ng-click="vm.saveStepRelation()">
-                    <i class="glyphicon glyphicon-ok noMargin"></i>
-                </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.opRecordedEdited == false || vm.domain.active == false || vm.domain.screenIsViewOnly == true"
-                    ng-click="vm.rowCancelChanges()">
-                    <i class="glyphicon glyphicon-remove noMargin"></i>
-                </button>
-            </div>
-        </div>
+<div class = "row">
+    <div class = "col-md-2">
     </div>
-    <div class="row">
-        <div class="col-xs-12">
-            <tipgrid gridcontainer="vm.workOrderStepGridContainer" 
-                gridconfig="vm.gridListConfig" 
-                results="vm.opStepListGridData" 
-                stategenericname= "vm.workOrderStepGridGenericName"
-                selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.workOrderStepGridContainer]" 
-                lang= "vm.vari[0]"
-                securitygroups= "vm.securityGroups"
-                savestate= "vm.saveGridConfigOkClick"
-                deletestate= "vm.onGridConfigDeleteClick"
-                pagescope= "vm">
-            </tipgrid>
-        </div>
-    </div>
-    <div class="row">
-            <div class="col-xs-12">
-                <label>{{vm.vari[0].STEP_ORDER_NOTES}}</label>
-            </div>
-    </div>
-    <div class="row">
-        <div class="col-sm-12 col-md-12 col-lg-12" id="approvalsContainer">
-            <textarea ng-change="vm.updateText()" ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly == true" id="instructionsMemo" class="form-control textarea-smaller" rows="7" ng-model="vm.operationNotes" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea>
-        </div>
-    </div>
-    <div class="row">
-        <div class="col-sm-12 col-md-12 col-lg-12">
-            <attachmentbar settings="vm.stepOrderAttachSettings" save-parent="vm.saveAttachments(attachmentGrp)"></attachmentbar>
-        </div>
+    <div class= "col-md-3">
+        <button class="btn" ng-attr-title="" ng-disabled = "!(vm.firstPaneVisible && vm.secondPaneVisible)" ng-click="vm.hideFirstPane()">
+            <i class="glyphicon glyphicon-arrow-left noMargin"></i>
+        </button>
+        <button class="btn" ng-attr-title="" ng-disabled = "(vm.firstPaneVisible && vm.secondPaneVisible)" ng-click="vm.showBothPane()">
+            <i class="glyphicon glyphicon-arrow-up noMargin"></i>
+        </button>
+        <button class="btn" ng-attr-title="" ng-disabled = "!(vm.firstPaneVisible && vm.secondPaneVisible)"  ng-click="vm.hideSecondPane()">
+            <i class="glyphicon glyphicon-arrow-right noMargin"></i>
+        </button>
     </div>
 </div>
+
+<tip-splitter orientation="horizontal" pagescope="vm" id="workOrderStepSplitter" after-drag="vm.afterSplitterDrag()">
+    <tip-pane min-size="0">
+        <div id="operationStepsView" style="height:100%;z-index: 1;overflow-x: hidden;transition: 0.5s;">
+            <div class="white-bk" style="margin-bottom: 100px">
+                <div class="row">
+                    <div class="col-sm-12 col-md-4 col-lg-4">
+                        <label for="mdRoutingNum">{{vm.vari[0].CURR_ROUTING_HEADER_REV}}</label>
+                        <input class="form-control   input-sm" ng-model="vm.domain.workInstructions.selectedWo.routeRev" readonly capitalize="true"> 
+                    </div>
+                    <div class="col-sm-12 col-md-4 col-lg-4">
+                        <label for="mdRoutingNum">{{vm.vari[0].AUDIT_TRAIL_ROUTING_HEADER_REV}}</label>
+                        <input type="number" class="form-control input-sm" ng-model="vm.auditTrailRouteRev" ng-change="vm.getRouteCodeData()" min="1" max="{{vm.maxRouteRev}}">
+                    </div>  
+                    <div class="col-sm-12 col-md-4 col-lg-4">
+                        <div style="padding-bottom: 10px" class="pull-right">
+                            <button class="btn btn-md btn-primary" ng-disabled="!vm.domain.recordEdited == true || vm.domain.active == false || vm.domain.screenIsViewOnly == true" ng-click="vm.cancelRequest()">{{vm.vari[0].CANCEL}}</button>
+                            <button class="btn btn-md btn-primary" ng-disabled="!vm.domain.recordEdited == true || vm.domain.active == false || vm.domain.screenIsViewOnly == true" ng-click="vm.applyRequest()">{{vm.vari[0].APPLY}}</button>
+                            <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.opRecordedEdited == true || vm.domain.active == false || vm.domain.screenIsViewOnly == true"
+                                ng-click="vm.addStepRelation()">
+                                <i class="glyphicon glyphicon-plus noMargin"></i>
+                            </button>
+                            <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.opRecordedEdited == true || vm.domain.active == false || vm.domain.screenIsViewOnly == true"
+                                ng-click="vm.deleteStepRelation()">
+                                <i class="glyphicon glyphicon-minus noMargin"></i>
+                            </button>
+                            <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.opRecordedEdited == false || vm.domain.active == false || vm.domain.screenIsViewOnly == true"
+                                ng-click="vm.saveStepRelation()">
+                                <i class="glyphicon glyphicon-ok noMargin"></i>
+                            </button>
+                            <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.opRecordedEdited == false || vm.domain.active == false || vm.domain.screenIsViewOnly == true"
+                                ng-click="vm.rowCancelChanges()">
+                                <i class="glyphicon glyphicon-remove noMargin"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-xs-12">
+                        <tipgrid gridcontainer="vm.workOrderStepGridContainer" 
+                            gridconfig="vm.gridListConfig" 
+                            results="vm.opStepListGridData" 
+                            stategenericname= "vm.workOrderStepGridGenericName"
+                            selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.workOrderStepGridContainer]" 
+                            lang= "vm.vari[0]"
+                            securitygroups= "vm.securityGroups"
+                            savestate= "vm.saveGridConfigOkClick"
+                            deletestate= "vm.onGridConfigDeleteClick"
+                            pagescope= "vm">
+                        </tipgrid>
+                    </div>
+                </div>
+                <div class="row">
+                        <div class="col-xs-12">
+                            <label>{{vm.vari[0].STEP_ORDER_NOTES}}</label>
+                        </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 col-md-12 col-lg-12" id="approvalsContainer">
+                        <textarea ng-change="vm.updateText()" ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly == true" id="instructionsMemo" class="form-control textarea-smaller" rows="7" ng-model="vm.operationNotes" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12 col-md-12 col-lg-12">
+                        <attachmentbar settings="vm.stepOrderAttachSettings" save-parent="vm.saveAttachments(attachmentGrp)"></attachmentbar>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </tip-pane>
+    <tip-pane min-size="10">
+        <div class="Header-drawable-wrapper">
+            <ul class="nav nav-tabs" role="tablist">
+                <li id="workInstructionSpecificInstructions" role="presentation" ui-sref-active="active" style="max-width:18em">
+                    <a id="sfe_workinstruction_specificinstructions" ng-attr-title="{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}" class="inner_tab wrap-lablel" ui-sref="app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderstepspecificinstructionslist"
+                        aria-controls="tab_disposition"
+                        role="tab">
+                        {{vm.vari[0].SPECIFIC_INSTRUCTIONS}}
+                    </a>
+                </li>
+                <li id="workInstructionIpSpecificCriteria" role="presentation" ui-sref-active="active" style="max-width:18em">
+                    <a id="sfe_workinstruction_ipspecificcriteria" ng-attr-title="{{vm.vari[0].IP_SPECIFIC_CRITERIA}}" class="inner_tab wrap-lablel" ui-sref="app.workinstruction.workordersteprelation.workorderstepspecificcriteria.workorderstepspeccritlist({ accessType: vm.domain.accessType })"
+                        aria-controls="tab_disposition"                                                                                                         
+                        role="tab">
+                        {{vm.vari[0].IP_SPECIFIC_CRITERIA}}
+                    </a>
+                </li>
+                <li ng-if="vm.allowApprovalTab()" id="workOrderApproval" role="presentation" ui-sref-active="active" style="max-width:18em">
+                    <a id="sfe_workinstruction_workorderapproval" ng-attr-title="{{vm.vari[0].WORK_ORDER_APPROVAL}}" class="inner_tab wrap-lablel" ui-sref="app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderworkorderapproval"
+                       aria-controls="tab_disposition"
+                       role="tab">
+                        {{vm.vari[0].WORK_ORDER_APPROVAL}}
+                    </a>
+                </li>
+            </ul>
+            <ui-view></ui-view>
+        </div>
+    </tip-pane>
+</tip-splitter>
+
 
 <!-- General routing Warning -->
 <div class="modal" id="generalRoutingOpWarningModal" tabindex="-1" role="dialog" data-backdrop="static">

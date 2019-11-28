@@ -1,0 +1,43 @@
+// LINT_TAG F9CBF345F189DC3CCD333B4053467F04CF4FE096AAD4EFE8B48B95BBA7C653EC
+'use strict';
+import angular from 'angular';
+import 'angular-ui';
+import 'angular-ui-router';
+import workInstructionSpecificInstructionsComponent from './../../workInstructionSpecificInstructions/workInstructionSpecificInstructions.component';
+import 'angular-sanitize';
+import * as jQuery from 'jquery';
+import * as Globalize from 'jquery/globalize';
+import * as dx from 'DevExpress';
+import workInstructionSpecificInstructionsService from './../../workInstructionSpecificInstructions/workInstructionSpecificInstructions.svc';
+import workOrderSpecificInstructionsList from './workOrderStepSpecificInstructionsList/workOrderStepSpecificInstructionsList';
+import workOrderSpecificInstructionsData from './workOrderStepSpecificInstructionsData/workOrderStepSpecificInstructionsData';
+
+import partNumberFindForm from '../../../common/partNumberFindForm/partNumberFindForm';
+import operationFindForm from '../../../common/operationFindForm/operationFindForm';
+import workOrderFindForm from '../../../common/workOrderFindForm/workOrderFindForm';
+import routeCodeFindForm from '../../../common/routeCodeFindForm/routeCodeFindForm';
+import 'angular-ui-sortable';
+
+let workInstructionSpecificInstructions = angular.module('workorderstepspecificinstructions', [
+    'ui.router',
+    'ui.bootstrap',
+    workOrderSpecificInstructionsList.name,
+    workOrderSpecificInstructionsData.name,
+    partNumberFindForm.name,
+    operationFindForm.name,
+    workOrderFindForm.name,
+    routeCodeFindForm.name,
+])
+    .config(($stateProvider, $urlRouterProvider)=>{
+        $urlRouterProvider.otherwise('/');
+
+        $stateProvider
+            .state('app.workinstruction.workordersteprelation.workorderstepspecificinstructions', {
+                //abstract: true,
+                "url":      '/workorderstepspecificinstructions',
+                "template": '<workorderstepspecificinstructions></workorderstepspecificinstructions>'
+            });
+    })
+    .directive('workorderstepspecificinstructions', workInstructionSpecificInstructionsComponent)
+    .factory('workinstructionspecificinstructionsservice', workInstructionSpecificInstructionsService.factory);
+export default workInstructionSpecificInstructions;

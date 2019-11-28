@@ -1,4 +1,4 @@
-// LINT_TAG 5D73D2859F2C8F6C179AC993E115CD853183EA660BE67E5560ACA2AEE770B1F0
+// LINT_TAG 9DA3F492042C000E11A6661A21A0BCD5DBA2C0B20E59AEBDA96192A570C71F4B
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -12,6 +12,9 @@ import workOrderStepRelationService from './workOrderStepRelation.svc';
 import operationFindForm from '../../common/operationFindForm/operationFindForm';
 import workCenterFindForm from '../../common/workCenterFindForm/workCenterFindForm';
 import departmentFindForm from '../../common/departmentFindForm/departmentFindForm';
+import workOrderStepSpecificCriteria from './workOrderStepSpecificCriteria/workOrderStepSpecificCriteria';
+import workOrderStepSpecificInstructions from './workOrderStepSpecificInstructions/workOrderStepSpecificInstructions';
+import workOrdeStepWorkOrderApproval from './workOrderStepWorkOrderApproval/workOrderStepWorkOrderApproval';
 
 let workOrderStepRelation = angular.module('workOrderStepRelation', [
     'ui.router',
@@ -21,7 +24,10 @@ let workOrderStepRelation = angular.module('workOrderStepRelation', [
     'grid',
     operationFindForm.name,
     workCenterFindForm.name,
-    departmentFindForm.name
+    departmentFindForm.name,
+    workOrderStepSpecificCriteria.name,
+    workOrderStepSpecificInstructions.name,
+    workOrdeStepWorkOrderApproval.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

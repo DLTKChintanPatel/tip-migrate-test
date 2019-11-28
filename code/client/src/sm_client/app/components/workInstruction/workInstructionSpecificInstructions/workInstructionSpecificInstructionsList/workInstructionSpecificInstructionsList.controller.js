@@ -1,4 +1,4 @@
-// LINT_TAG 23A938366DD8EAD9E596052F5620F65276F63BA20D00B93B8E82025D97F808D5
+// LINT_TAG 6CB953C51EA277D785F994EAD39144E8D9BEA64079EF4FBCE4ED1C35E887AF05
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../WorkInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -29,6 +29,12 @@ class WorkInstructionSpecificInstructionsListController extends WorkInstructionS
 
         $scope.$on('SPECIFIC_INSTRUCTION_CHANGED', function(event, arg) {
             self.changeSeletedRow();
+        });
+
+        $scope.$on('OP_STEP_CHANGED', function(event, arg) {
+            if (self.domain.workInstructions.specificInstructionList) {
+                self.specificListGridData = self.domain.workInstructions.specificInstructionList;
+            }
         });
 
         $scope.$on( 'tip:logout', () => {
