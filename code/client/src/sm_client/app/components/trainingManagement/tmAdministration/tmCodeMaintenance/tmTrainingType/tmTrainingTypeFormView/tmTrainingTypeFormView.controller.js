@@ -1,11 +1,11 @@
-// LINT_TAG 3963BDEE4E2F87B6AD9E1BC75018C196A5391B9965A90311C00479331C62ABB1
+// LINT_TAG 8123909AD2CC2CD93CDBD4DE41EC4A75DC1118FE199F00ADD3FBE1CC416CC41
 'use strict';
 import $log from 'hlog';
 import TmTrainingTypeController from '../tmTrainingType.controller';
 
 class TmTrainingTypeFormViewController extends TmTrainingTypeController {
-    constructor(tmTrainingTypeFormViewService, dataService, $state, tmtrainingtypedomain, $stateParams, $q, $scope, $location, $timeout, tmtrainingtypeservice) {
-        super(tmTrainingTypeFormViewService, dataService, $state, tmtrainingtypedomain, $stateParams, $q, $scope);
+    constructor(tmTrainingTypeFormViewService, dataService, $state, tmtrainingtypedomain, $stateParams, $q, $scope, $location, $timeout, tmtrainingtypeservice, messageDialogBoxService) {
+        super(tmTrainingTypeFormViewService, dataService, $state, tmtrainingtypedomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

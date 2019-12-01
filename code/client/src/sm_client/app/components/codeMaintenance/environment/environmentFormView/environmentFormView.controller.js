@@ -1,11 +1,11 @@
-// LINT_TAG 92BE748E05FD4347A965CCE3A19C224BF24F0B337B3E35B7FDA6F51E5F6078A2
+// LINT_TAG 72DD25E514A66FFD4E1AF57CDC66EC165A87C23420DBCF15DD6708F31F33BD19
 'use strict';
 import $log from 'hlog';
-import EnvironmentController from '../environment.controller'
+import EnvironmentController from '../environment.controller';
 
 class EnvironmentFormViewController extends EnvironmentController {
-    constructor(environmentFormViewService, dataService, $state, environmentDomain, $stateParams, $q, $scope, $location, $timeout, environmentService) {
-        super("environmentFormView", environmentService, dataService, $state, environmentDomain, $stateParams, $q, $scope, $timeout)
+    constructor(environmentFormViewService, dataService, $state, environmentDomain, $stateParams, $q, $scope, $location, $timeout, environmentService, messageDialogBoxService) {
+        super("environmentFormView", environmentService, dataService, $state, environmentDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -16,13 +16,13 @@ class EnvironmentFormViewController extends EnvironmentController {
         this.timeout = $timeout;
 
         let newEnvironmentRecord = {
-            businessUnit: this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit,
         };
 
         if (this.domain.newRecord) {
             this.domain.recordEdited = true;
             this.domain.saveDataDisable = false;
-            this.changeRecordTo(newEnvironmentRecord)
+            this.changeRecordTo(newEnvironmentRecord);
         } else {
             this.changeRecordTo(this.domain.currentSelectedRecord);
         }
@@ -86,12 +86,12 @@ class EnvironmentFormViewController extends EnvironmentController {
             return;
         }
         let params = {
-            environment: {
+            "environment": {
                 ...this.record,
-                rstatus: this.domain.newRecord ? 'A' : this.record.rstatus
+                "rstatus": this.domain.newRecord ? 'A' : this.record.rstatus
             },
-            isNew: this.domain.newRecord,
-            businessUnit: this.userData.businessUnit,
+            "isNew":        this.domain.newRecord,
+            "businessUnit": this.userData.businessUnit,
         };
 
         this.environmentService.saveOrUpdateRecord(params).then(data => {
@@ -122,9 +122,9 @@ class EnvironmentFormViewController extends EnvironmentController {
                     this.clearDomainFlags();
                 }, 0);
             }
-        })
+        });
     }
-    
+
     warningModalClickOK() {
         if (this.focusId) {
             $('#' + this.focusId).focus();

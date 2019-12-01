@@ -1,11 +1,11 @@
-// LINT_TAG 35B8BCE15D8E9B8BAE0F5D3BE022250F58B2067B5F956692B7CC68C98A88E688
+// LINT_TAG 1F343C41C53D1728739F8491EA7CAD547BB6A073874CC75E4D1ACB8187F14382
 'use strict';
 import $log from 'hlog';
-import EventLocationController from '../eventLocation.controller'
+import EventLocationController from '../eventLocation.controller';
 
 class EventLocationFormViewController extends EventLocationController {
-    constructor(eventLocationFormViewService, dataService, $state, eventLocationDomain, $stateParams, $q, $scope, $location, $timeout, eventLocationService) {
-        super("eventLocationFormView", eventLocationService, dataService, $state, eventLocationDomain, $stateParams, $q, $scope, $timeout)
+    constructor(eventLocationFormViewService, dataService, $state, eventLocationDomain, $stateParams, $q, $scope, $location, $timeout, eventLocationService, messageDialogBoxService) {
+        super("eventLocationFormView", eventLocationService, dataService, $state, eventLocationDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -16,13 +16,13 @@ class EventLocationFormViewController extends EventLocationController {
         this.timeout = $timeout;
 
         let newEventLocationRecord = {
-            businessUnit: this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit,
         };
 
         if (this.domain.newRecord) {
             this.domain.recordEdited = true;
             this.domain.saveDataDisable = false;
-            this.changeRecordTo(newEventLocationRecord)
+            this.changeRecordTo(newEventLocationRecord);
         } else {
             this.changeRecordTo(this.domain.currentSelectedRecord);
         }
@@ -86,12 +86,12 @@ class EventLocationFormViewController extends EventLocationController {
             return;
         }
         let params = {
-            eventLocation: {
+            "eventLocation": {
                 ...this.record,
-                rstatus: this.domain.newRecord ? 'A' : this.record.rstatus
+                "rstatus": this.domain.newRecord ? 'A' : this.record.rstatus
             },
-            isNew: this.domain.newRecord,
-            businessUnit: this.userData.businessUnit,
+            "isNew":        this.domain.newRecord,
+            "businessUnit": this.userData.businessUnit,
         };
 
         this.eventLocationService.saveOrUpdateRecord(params).then(data => {

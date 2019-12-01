@@ -1,11 +1,11 @@
-// LINT_TAG CC7525DE2C3FCAE6C7726923942D0A7BCA100F0B30803980260E14E16F4741CF
+// LINT_TAG 1EF3782B3302C23AD5D16CA3278C669E13B8FDF2AB38682524287A7822E662D2
 'use strict';
 import $log from 'hlog';
-import FactoryCodeController from '../factoryCode.controller'
+import FactoryCodeController from '../factoryCode.controller';
 
 class FactoryCodeQueryController extends FactoryCodeController {
-    constructor(factoryCodeQueryService, dataService, $state, factorycodedomain, $stateParams, $q, $scope, $location, $timeout, factorycodeservice) {
-        super(factoryCodeQueryService, dataService, $state, factorycodedomain, $stateParams, $q, $scope);
+    constructor(factoryCodeQueryService, dataService, $state, factorycodedomain, $stateParams, $q, $scope, $location, $timeout, factorycodeservice, messageDialogBoxService) {
+        super(factoryCodeQueryService, dataService, $state, factorycodedomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -26,16 +26,16 @@ class FactoryCodeQueryController extends FactoryCodeController {
     queryData() {
         $log.info('queryData');
         let params = {
-            factoryCode: this.domain.queryData.factoryCode,
-            factoryDesc: this.domain.queryData.factoryDesc,
-            RStatus: this.domain.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit,
-            appliesToAm: this.convertCheckbox(this.domain.queryData.appliesToAm),
-            appliesToIp: this.convertCheckbox(this.domain.queryData.appliesToIp),
-            appliesToRi: this.convertCheckbox(this.domain.queryData.appliesToRi),
-            appliesToNc: this.convertCheckbox(this.domain.queryData.appliesToNc),
-            appliesToCa: this.convertCheckbox(this.domain.queryData.appliesToCa),
-            appliesToDm: this.convertCheckbox(this.domain.queryData.appliesToDm)
+            "factoryCode":  this.domain.queryData.factoryCode,
+            "factoryDesc":  this.domain.queryData.factoryDesc,
+            "RStatus":      this.domain.active == true ? "A" : "I",
+            "businessUnit": this.userData.businessUnit,
+            "appliesToAm":  this.convertCheckbox(this.domain.queryData.appliesToAm),
+            "appliesToIp":  this.convertCheckbox(this.domain.queryData.appliesToIp),
+            "appliesToRi":  this.convertCheckbox(this.domain.queryData.appliesToRi),
+            "appliesToNc":  this.convertCheckbox(this.domain.queryData.appliesToNc),
+            "appliesToCa":  this.convertCheckbox(this.domain.queryData.appliesToCa),
+            "appliesToDm":  this.convertCheckbox(this.domain.queryData.appliesToDm)
         };
         this.listFactoryCodes(params)
             .then(data => {

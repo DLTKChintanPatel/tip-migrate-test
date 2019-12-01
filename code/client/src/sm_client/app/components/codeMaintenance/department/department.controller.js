@@ -1,4 +1,4 @@
-// LINT_TAG F34AF5EC9F41D6D3AC613C18B5CAC01BA3358437C8142EA3907517C4811CA4AA
+// LINT_TAG 6260BF5990E96C50922B5593C51D4ED400DC267E0AF5B40D13D2280ED438E52D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -36,7 +36,7 @@ class DepartmentController extends ComponentController {
             }
         });
         let accessType = this.userData.menuAccessMap.ACfrmGDepartments330.accessType;
-        if(accessType == 'E') {
+        if (accessType == 'E') {
             this.readOnly = false;
         } else {
             this.readOnly = true;
@@ -45,7 +45,7 @@ class DepartmentController extends ComponentController {
 
     prevRecord() {
         if (this.checkNavigationValidity()) return;
-        
+
         if (this.domain.currentDepartmentGridResults && this.domain.currentDepartmentGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
             this.setRecord(this.domain.currentDepartmentGridResults[this.domain.currentRecordIndex]);
@@ -54,7 +54,7 @@ class DepartmentController extends ComponentController {
 
     nextRecord() {
         if (this.checkNavigationValidity()) return;
-        
+
         if (this.domain.currentDepartmentGridResults && this.domain.currentDepartmentGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentDepartmentGridResults.length - 1) {
             this.domain.currentRecordIndex++;
             this.setRecord(this.domain.currentDepartmentGridResults[this.domain.currentRecordIndex]);
@@ -63,7 +63,7 @@ class DepartmentController extends ComponentController {
 
     firstRecord() {
         if (this.checkNavigationValidity()) return;
-        
+
         if (this.domain.currentDepartmentGridResults && this.domain.currentDepartmentGridResults.length > 1) {
             this.domain.currentRecordIndex = 0;
             this.setRecord(this.domain.currentDepartmentGridResults[this.domain.currentRecordIndex]);
@@ -72,7 +72,7 @@ class DepartmentController extends ComponentController {
 
     lastRecord() {
         if (this.checkNavigationValidity()) return;
-        
+
         if (this.domain.currentDepartmentGridResults && this.domain.currentDepartmentGridResults.length > 1) {
             this.domain.currentRecordIndex = this.domain.currentDepartmentGridResults.length - 1;
             this.setRecord(this.domain.currentDepartmentGridResults[this.domain.currentRecordIndex]);
@@ -88,41 +88,48 @@ class DepartmentController extends ComponentController {
         let warningMessage = this.vari[0].DELETE_REC_YES_NO;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSelectedRecord();
                 }
             });
     }
 
     reactivateSelectedRecord() {
-        let params = {
-            departmentRecord: {
-                ...this.domain.currentSelectedRecord,
-                appliesToDmViewer: this.domain.currentSelectedRecord.appliesToDmViewer ? 'T' : 'F',
-                rstatus: 'A'
-            },
-            isNew: false
-        };
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].DEPARTMENT);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    let params = {
+                        "departmentRecord": {
+                            ...this.domain.currentSelectedRecord,
+                            "appliesToDmViewer": this.domain.currentSelectedRecord.appliesToDmViewer ? 'T' : 'F',
+                            "rstatus":           'A'
+                        },
+                        "isNew": false
+                    };
 
-        this.departmentService.deleteOrReactivateDepartmentRecord(params).then(data => {
-            if (data.message) {
-                let message = data.message;
-                let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.removeFromGrid();
-            }
-        });
+                    this.departmentService.deleteOrReactivateDepartmentRecord(params).then(data => {
+                        if (data.message) {
+                            let message = data.message;
+                            let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            this.removeFromGrid();
+                        }
+                    });
+                }
+            });
     }
 
     deleteSelectedRecord() {
         let params = {
-            departmentRecord: {
+            "departmentRecord": {
                 ...this.domain.currentSelectedRecord,
-                appliesToDmViewer: this.domain.currentSelectedRecord.appliesToDmViewer ? 'T' : 'F',
-                rstatus: 'I'
+                "appliesToDmViewer": this.domain.currentSelectedRecord.appliesToDmViewer ? 'T' : 'F',
+                "rstatus":           'I'
             },
-            isNew: false
+            "isNew": false
         };
 
         this.departmentService.deleteOrReactivateDepartmentRecord(params).then(data => {
@@ -138,7 +145,7 @@ class DepartmentController extends ComponentController {
 
     removeFromGrid() {
         this.domain.currentDepartmentGridResults.splice(this.domain.currentRecordIndex, 1);
-        this.domain.originalGridData = this.domain.originalGridData.filter(departmentRecord => !angular.equals(departmentRecord,this.domain.currentSelectedRecord));
+        this.domain.originalGridData = this.domain.originalGridData.filter(departmentRecord => !angular.equals(departmentRecord, this.domain.currentSelectedRecord));
         if (this.domain.currentDepartmentGridResults.length == 0) {
             this.domain.currentRecordIndex = 0;
             this.domain.currentSelectedRecord = null;
@@ -178,7 +185,7 @@ class DepartmentController extends ComponentController {
     }
 
     checkNavigationValidity() {
-        if( this.domain.recordEdited ) {
+        if ( this.domain.recordEdited ) {
             this.openSaveCancelWarningModal();
             return true;
         }

@@ -1,10 +1,10 @@
-// LINT_TAG 101EB5A3468D29932DDBB3853A3F714721F2E4D2C7C9AC72ADBF526CA95E6D87
+// LINT_TAG E6C3BD5BDC0E86185FC1BA1B8523F3A95146A8A6D188F512B0A3206CCB3D16FD
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 
 class ManufacturerSiteController extends ComponentController {
-    constructor(name, manufacturerSiteService, dataService, $state, manufacturerSiteDomain, $stateParams, $q, $scope, $timeout) {
+    constructor(name, manufacturerSiteService, dataService, $state, manufacturerSiteDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope);
         this.domain = manufacturerSiteDomain;
         this.Scope = $scope.vm;
@@ -13,6 +13,8 @@ class ManufacturerSiteController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.manufacturerSiteService = manufacturerSiteService;
         this.vari = this.dataService.returnLanguage();
+        this.messageDialogBoxService = messageDialogBoxService;
+
         if (!this.vari) {
             this.initLanguage($timeout);
         }
@@ -112,7 +114,14 @@ class ManufacturerSiteController extends ComponentController {
     }
 
     reactivateSelectedRecord() {
-        this.deleteSelectedRecord(true);
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].MANUFACTURER_SITE);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteSelectedRecord(true);
+                }
+            });
     }
 
     deleteSelectedRecord(reactivate) {

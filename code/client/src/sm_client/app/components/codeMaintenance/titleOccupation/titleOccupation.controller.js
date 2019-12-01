@@ -1,12 +1,12 @@
-// LINT_TAG 8D24EB876FD4FC390DF050D384086AA1DCF7F981B055E715EF47829DB23D0849
+// LINT_TAG 844DAC207BD6E89E8A22F7D284B8BBE49F0F60ADFC89562F0428A2906D9C2CE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
-import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller'
+import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 
-class TitleOccupationController extends ComponentController{
+class TitleOccupationController extends ComponentController {
     constructor(name, dataService, titleOccupationDomain, titleOccupationService, $state, $stateParams, $q, $scope, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope);
         this.dataService = dataService;
@@ -25,7 +25,7 @@ class TitleOccupationController extends ComponentController{
         }
     }
 
-    setRecord(record){
+    setRecord(record) {
         this.domain.currentSelectedTitleOccupationRecord = record;
         this.titleOccupationScope.$broadcast('TITLE_OCCUPATION_RECORD_CHANGED');
     }
@@ -47,7 +47,6 @@ class TitleOccupationController extends ComponentController{
             this.domain.currentRecordIndex++;
             this.setRecord(this.domain.titleOccupationGridData[this.domain.currentRecordIndex], this.Scope);
         }
-
     }
 
     firstRecord() {
@@ -55,7 +54,6 @@ class TitleOccupationController extends ComponentController{
             this.domain.currentRecordIndex = 0;
             this.setRecord(this.domain.titleOccupationGridData[this.domain.currentRecordIndex], this.Scope);
         }
-
     }
 
     lastRecord() {
@@ -73,13 +71,13 @@ class TitleOccupationController extends ComponentController{
         let warningMessage = this.vari[0].DELETE_RECORD_QUESTION;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRecord();
                 }
             });
     }
 
-    deleteRecord(){
+    deleteRecord() {
         this.titleOccupationScope.$broadcast('DELETE_TITLE_OCCUPATION');
     }
 
@@ -92,8 +90,15 @@ class TitleOccupationController extends ComponentController{
     }
 
     reactivateTitleOccupation() {
-        // this.titleOccupationScope.$broadcast('REACTIVATE_TITLE_OCCUPATION');
-        this.reactivateRecord(this.domain.currentSelectedTitleOccupationRecord,"A");
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].REPORTED_BY_OCCUPATION);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    // this.titleOccupationScope.$broadcast('REACTIVATE_TITLE_OCCUPATION');
+                    this.reactivateRecord(this.domain.currentSelectedTitleOccupationRecord, "A");
+                }
+            });
     }
 
     openPartNumber() {
@@ -102,7 +107,7 @@ class TitleOccupationController extends ComponentController{
 
     partNumberFindFormGridClickOK(partNumberSelectedRows) {
         angular.element("#partNumberQuery").modal("hide");
-        if(partNumberSelectedRows.length > 0) {
+        if (partNumberSelectedRows.length > 0) {
             this.domain.currentSelectedTitleOccupationRecord.partNumber = partNumberSelectedRows[0].partNumber;
         }
     }
@@ -154,11 +159,11 @@ class TitleOccupationController extends ComponentController{
 
     reactivateRecord(record, rStatus) {
         let params = {
-            acPersonnelTitlePk: record.acPersonnelTitlePk,
-            personnelTitle: record.personnelTitle,
-            personnelTitleDesc: record.personnelTitleDesc,
-            rStatus: rStatus,
-            reactivate: rStatus == "A"
+            "acPersonnelTitlePk": record.acPersonnelTitlePk,
+            "personnelTitle":     record.personnelTitle,
+            "personnelTitleDesc": record.personnelTitleDesc,
+            "rStatus":            rStatus,
+            "reactivate":         rStatus == "A"
         };
         this.dataService.saveOrUpdateTitleOccupationData(params).then(data => {
             if (data.data.message) {
@@ -176,7 +181,6 @@ class TitleOccupationController extends ComponentController{
             }
         });
     }
-
 }
 
 export default TitleOccupationController;

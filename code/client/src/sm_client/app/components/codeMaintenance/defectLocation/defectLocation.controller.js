@@ -1,10 +1,10 @@
-// LINT_TAG D622841C3613148794560A3B7ECAE0151343AFAD1739A3316ADA1DE6E0D59F22
+// LINT_TAG D63356D65E371DB92DEF6DE275D3AED05B9A0DF7452E86C0D091167771FD1801
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 
 class DefectLocationController extends CodeMaintenanceController {
-    constructor(defectlocationservice, dataService, $state, defectlocationdomain, $stateParams, $q, $scope) {
+    constructor(defectlocationservice, dataService, $state, defectlocationdomain, $stateParams, $q, $scope, messageDialogBoxService) {
         super('defectLocation', dataService, defectlocationdomain, $state, $stateParams, $q, $scope);
         this.domain = defectlocationdomain;
         this.Scope = $scope.vm;
@@ -13,17 +13,18 @@ class DefectLocationController extends CodeMaintenanceController {
         this.userData = this.dataService.getUser().getUserData();
         this.defectLocationService = defectlocationservice;
         this.vari = this.dataService.returnLanguage();
+        this.messageDialogBoxService = messageDialogBoxService;
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
 
-        if($stateParams && $stateParams.accessType && $stateParams.accessType == "E"){
+        if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
             this.domain.viewOnly = false;
-        }else{
+        } else {
             this.domain.viewOnly = true;
         }
-        
+
         let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
@@ -41,30 +42,28 @@ class DefectLocationController extends CodeMaintenanceController {
                 this.springlogout();
             }
         });
-
     }
 
-    triggerSave(){
+    triggerSave() {
         this.segmentScope.$broadcast('SAVE_DATA');
     }
 
-    saveData(record){
-
+    saveData(record) {
         let params = {
-            isNew: this.domain.newRecord,
-            defectRecord: record,
-            businessUnit: this.userData.businessUnit
-        }
+            "isNew":        this.domain.newRecord,
+            "defectRecord": record,
+            "businessUnit": this.userData.businessUnit
+        };
 
         this.dataService.saveUpdateDefectLocation( params )
             .then( data => {
                 $log.info( 'saveUpdateDefectLocation: ', data );
                 if ( data.data.message ) {
                     if ( data.data.message == "DUPLICATE_DEFECT_LOCATION" ) {
-                        this.segmentScope.$emit("SET_WARNING_MESS",this.vari[0].DUPLICATE_DEFECT_LOCATION);
+                        this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].DUPLICATE_DEFECT_LOCATION);
                         angular.element('#warningMess').modal('show');
-                    }else{
-                        this.segmentScope.$emit("SET_WARNING_MESS",data.data.message);
+                    } else {
+                        this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
                         angular.element('#warningMess').modal('show');
                     }
                 } else {
@@ -79,63 +78,60 @@ class DefectLocationController extends CodeMaintenanceController {
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
             } );
-        
     }
 
-    cancelData(){
-        if(this.domain.newRecord){
-            if(this.domain.currentSelectedRecord){
+    cancelData() {
+        if (this.domain.newRecord) {
+            if (this.domain.currentSelectedRecord) {
                 this.domain.saveCancel();
                 this.segmentScope.$broadcast('CANCEL_DATA');
-            }else{
+            } else {
                 this.domain.saveCancel();
                 this.navToQueryTab();
             }
-        }else{
+        } else {
             this.domain.saveCancel();
             this.segmentScope.$broadcast('CANCEL_DATA');
         }
-        
     }
 
-    createNewSegment(){
+    createNewSegment() {
         this.domain.createRecord();
         this.navToFormViewTab();
         this.segmentScope.$broadcast('CREATE_DATA');
     }
 
-    triggerDelete(){
+    triggerDelete() {
         this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element('#cmWarningDelete').modal('show');
     }
 
-    deleteSegment(){
-
+    deleteSegment() {
         let params = {
-            isNew: false,
-            defectRecord: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
-        }
+            "isNew":        false,
+            "defectRecord": this.domain.currentSelectedRecord,
+            "businessUnit": this.userData.businessUnit
+        };
         params.defectRecord.RStatus = "I";
 
         this.dataService.saveUpdateDefectLocation( params )
             .then( data => {
                 $log.info( 'saveUpdateDefectLocation: ', data );
                 if ( data.data.message ) {
-                    this.segmentScope.$emit("SET_WARNING_MESS",data.data.message);
+                    this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
                     angular.element('#warningMess').modal('show');
                 } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
-                    if(this.domain.originalGridData.length > 0){
-                        if(this.domain.currentRecordIndex == 0){
+                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                    if (this.domain.originalGridData.length > 0) {
+                        if (this.domain.currentRecordIndex == 0) {
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }else{
+                        } else {
                             this.domain.currentRecordIndex--;
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
                         }
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('DELETE_DATA');
-                    }else{
+                    } else {
                         this.domain.currentSelectedRecord = null;
                         this.domain.saveCancel();
                         this.navToQueryTab();
@@ -144,39 +140,45 @@ class DefectLocationController extends CodeMaintenanceController {
             } );
     }
 
-    reactivateSegment(){
+    reactivateSegment() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].DEFECT_LOCATION);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    let params = {
+                        "isNew":        false,
+                        "defectRecord": this.domain.currentSelectedRecord,
+                        "businessUnit": this.userData.businessUnit
+                    };
+                    params.defectRecord.RStatus = "A";
 
-        let params = {
-            isNew: false,
-            defectRecord: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
-        }
-        params.defectRecord.RStatus = "A";
-
-        this.dataService.saveUpdateDefectLocation( params )
-            .then( data => {
-                $log.info( 'saveUpdateDefectLocation: ', data );
-                if ( data.data.message ) {
-                    this.segmentScope.$emit("SET_WARNING_MESS",data.data.message);
-                    angular.element('#warningMess').modal('show');
-                } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
-                    if(this.domain.originalGridData.length > 0){
-                        if(this.domain.currentRecordIndex == 0){
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }else{
-                            this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }
-                        this.domain.saveCancel();
-                        this.segmentScope.$broadcast('DELETE_DATA');
-                    }else{
-                        this.domain.currentSelectedRecord = null;
-                        this.domain.saveCancel();
-                        this.navToQueryTab();
-                    }
+                    this.dataService.saveUpdateDefectLocation( params )
+                        .then( data => {
+                            $log.info( 'saveUpdateDefectLocation: ', data );
+                            if ( data.data.message ) {
+                                this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
+                                angular.element('#warningMess').modal('show');
+                            } else {
+                                this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                                if (this.domain.originalGridData.length > 0) {
+                                    if (this.domain.currentRecordIndex == 0) {
+                                        this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                                    } else {
+                                        this.domain.currentRecordIndex--;
+                                        this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                                    }
+                                    this.domain.saveCancel();
+                                    this.segmentScope.$broadcast('DELETE_DATA');
+                                } else {
+                                    this.domain.currentSelectedRecord = null;
+                                    this.domain.saveCancel();
+                                    this.navToQueryTab();
+                                }
+                            }
+                        } );
                 }
-            } );
+            });
     }
 
     prevRecord() {
@@ -220,19 +222,17 @@ class DefectLocationController extends CodeMaintenanceController {
         return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
     }
 
-    navToListTab(){
+    navToListTab() {
         this.$state.go('app.codemaintenance.defectlocation.defectlocationlist');
     }
 
-    navToQueryTab(){
+    navToQueryTab() {
         this.$state.go('app.codemaintenance.defectlocation.defectlocationquery');
     }
 
-    navToFormViewTab(){
+    navToFormViewTab() {
         this.$state.go('app.codemaintenance.defectlocation.defectlocationformview');
     }
-
-
 }
 
 export default DefectLocationController;

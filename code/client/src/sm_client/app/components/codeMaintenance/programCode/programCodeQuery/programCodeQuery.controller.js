@@ -1,11 +1,11 @@
-// LINT_TAG A9A62C79991393777C5EF6AC31794E44C5EF9CD8CC9147162CE0B67C657EA985
+// LINT_TAG B608D3ED8A5C358537E7D7BBFBFD34A6E6F21A0AEC28AA74ECBDE3D3FF01DC1E
 'use strict';
 import $log from 'hlog';
 import ProgramCodeController from '../programCode.controller';
 
 class ProgramCodeQueryController extends ProgramCodeController {
-    constructor(programCodeQueryService, dataService, $state, programcodedomain, $stateParams, $q, $scope, $location, $timeout, programcodeservice) {
-        super(programCodeQueryService, dataService, $state, programcodedomain, $stateParams, $q, $scope);
+    constructor(programCodeQueryService, dataService, $state, programcodedomain, $stateParams, $q, $scope, $location, $timeout, programcodeservice, messageDialogBoxService) {
+        super(programCodeQueryService, dataService, $state, programcodedomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

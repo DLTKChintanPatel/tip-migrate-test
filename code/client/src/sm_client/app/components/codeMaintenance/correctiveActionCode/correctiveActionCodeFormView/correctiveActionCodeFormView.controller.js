@@ -1,11 +1,11 @@
-// LINT_TAG 3F58867DA579508351C925FE545E679C9E1DD326C2F2DFE3EFE5844F5FA20CBA
+// LINT_TAG 80E23BD711FD4680075327AFAA0E4D948B7CE9F4C8F598E4FBFD633EE42EF4DB
 'use strict';
 import $log from 'hlog';
-import CorrectiveActionCodeController from '../correctiveActionCode.controller'
+import CorrectiveActionCodeController from '../correctiveActionCode.controller';
 
 class CorrectiveActionCodeFormViewController extends CorrectiveActionCodeController {
-    constructor(correctiveActionCodeFormViewService, dataService, $state, correctiveactioncodedomain, $stateParams, $q, $scope, $location, $timeout, correctiveactioncodeservice) {
-        super(correctiveActionCodeFormViewService, dataService, $state, correctiveactioncodedomain, $stateParams, $q, $scope)
+    constructor(correctiveActionCodeFormViewService, dataService, $state, correctiveactioncodedomain, $stateParams, $q, $scope, $location, $timeout, correctiveactioncodeservice, messageDialogBoxService) {
+        super(correctiveActionCodeFormViewService, dataService, $state, correctiveactioncodedomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -16,19 +16,19 @@ class CorrectiveActionCodeFormViewController extends CorrectiveActionCodeControl
         this.domain = correctiveactioncodedomain;
 
         this.record = {};
-        if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
+        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.record = angular.copy(this.domain.currentSelectedRecord);
         }
 
-        if(this.domain.recordEdited){
+        if (this.domain.recordEdited) {
             this.record = {
-                businessUnit: this.userData.businessUnit,
-                ncTrace: "F",
-                caTrace:"F",
-                chTrace: "F",
-                appliesToFracas: "F",
-                appliesToSpr: "F",
-            }
+                "businessUnit":    this.userData.businessUnit,
+                "ncTrace":         "F",
+                "caTrace":         "F",
+                "chTrace":         "F",
+                "appliesToFracas": "F",
+                "appliesToSpr":    "F",
+            };
         }
 
         let self = this;
@@ -37,10 +37,10 @@ class CorrectiveActionCodeFormViewController extends CorrectiveActionCodeControl
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
-            if(self.record.correctCode && self.record.correctCode != ""){
+            if (self.record.correctCode && self.record.correctCode != "") {
                 self.saveData(self.record);
-            }else{
-                self.scope.$emit("SET_WARNING_MESS",self.vari[0].ENTER_CORRECTIVE_CATION_CODE);
+            } else {
+                self.scope.$emit("SET_WARNING_MESS", self.vari[0].ENTER_CORRECTIVE_CATION_CODE);
                 angular.element('#warningMess').modal('show');
             }
         } );
@@ -50,28 +50,28 @@ class CorrectiveActionCodeFormViewController extends CorrectiveActionCodeControl
         $scope.$on( 'CREATE_DATA', function ( event, arg ) {
             self.record = [];
             self.record = {
-                businessUnit: self.userData.businessUnit,
-                ncTrace: "F",
-                caTrace:"F",
-                chTrace: "F",
-                appliesToFracas: "F",
-                appliesToSpr: "F",
-            }
+                "businessUnit":    self.userData.businessUnit,
+                "ncTrace":         "F",
+                "caTrace":         "F",
+                "chTrace":         "F",
+                "appliesToFracas": "F",
+                "appliesToSpr":    "F",
+            };
         } );
         $scope.$on( 'DELETE_DATA', function ( event, arg ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
-        
+
         $scope.$on( '$stateChangeStart', function ( event, toState, toParams, fromState, fromParams ) {
             if ( self.domain.recordEdited ) {
                 event.preventDefault();
-                self.scope.$emit("SET_WARNING_MESS",self.vari[0].SAVE_DATA_WARNING);
+                self.scope.$emit("SET_WARNING_MESS", self.vari[0].SAVE_DATA_WARNING);
                 angular.element('#warningMess').modal('show');
             }
             // transitionTo() promise will be rejected with
             // a 'transition prevented' error
         } );
-    }   
+    }
 }
 
 export default CorrectiveActionCodeFormViewController;

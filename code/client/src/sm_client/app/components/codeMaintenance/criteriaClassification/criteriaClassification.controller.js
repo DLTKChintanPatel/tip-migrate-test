@@ -1,4 +1,4 @@
-// LINT_TAG 4AEF5E7C30AD02773D7F8F2C66CCAC6720366130751C50D71793573DC24CA555
+// LINT_TAG 43BEFB10B88C27CA4F5699B3FD070C7B8F24E57FC65B373528DB193CEBABD938
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -93,6 +93,17 @@ class CriteriaClassificationController extends ComponentController {
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord('I');
+                }
+            });
+    }
+
+    openReactiveConfirmModal() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].CRITERIA_CLASSIFICATION);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteOrReactivateSelectedRecord('A');
                 }
             });
     }

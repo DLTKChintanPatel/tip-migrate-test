@@ -1,10 +1,10 @@
-// LINT_TAG E53866B14D69659A3A7BD54CCC0C0DEEF8E8BFCE55F7C7E9076188F675FE2F8E
+// LINT_TAG 34B8D520AB2FA48E46C7C4C10AEE942B297682562A2173982E36594DD698E719
 'use strict';
 import PartGroupController from '../partGroup.controller';
 
 class PartGroupFormViewController extends PartGroupController {
-    constructor(partGroupFormViewService, dataService, $state, partgroupdomain, $stateParams, $q, $scope, $compile, $location, $timeout, partgroupservice) {
-        super(partGroupFormViewService, dataService, $state, partgroupdomain, $stateParams, $q, $scope, $compile);
+    constructor(partGroupFormViewService, dataService, $state, partgroupdomain, $stateParams, $q, $scope, $compile, $location, $timeout, partgroupservice, messageDialogBoxService) {
+        super(partGroupFormViewService, dataService, $state, partgroupdomain, $stateParams, $q, $scope, $compile, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

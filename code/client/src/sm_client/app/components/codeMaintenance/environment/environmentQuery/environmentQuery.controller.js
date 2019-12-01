@@ -1,11 +1,11 @@
-// LINT_TAG 1E704A631B1E97863799E38D5D280196DF6DDAD76DC87D9BBD8C68FC7B053098
+// LINT_TAG D4C0509CB62A47CAA8D911FCD6D3192F931ACAD1D3A49DC70C015595B132E0DA
 'use strict';
 import $log from 'hlog';
-import EnvironmentController from '../environment.controller'
+import EnvironmentController from '../environment.controller';
 
 class EnvironmentQueryController extends EnvironmentController {
-    constructor(environmentQueryService, dataService, $state, environmentDomain, $stateParams, $q, $scope, $location, $timeout, environmentService) {
-        super("environmentQuery", environmentService, dataService, $state, environmentDomain, $stateParams, $q, $scope, $timeout)
+    constructor(environmentQueryService, dataService, $state, environmentDomain, $stateParams, $q, $scope, $location, $timeout, environmentService, messageDialogBoxService) {
+        super("environmentQuery", environmentService, dataService, $state, environmentDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -26,10 +26,10 @@ class EnvironmentQueryController extends EnvironmentController {
     queryData() {
         $log.info('queryData');
         let params = {
-            environment: this.domain.queryData.environment,
-            environmentDesc: this.domain.queryData.environmentDesc,
-            rStatus: this.domain.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit,
+            "environment":     this.domain.queryData.environment,
+            "environmentDesc": this.domain.queryData.environmentDesc,
+            "rStatus":         this.domain.active == true ? "A" : "I",
+            "businessUnit":    this.userData.businessUnit,
         };
         this.environmentQueryService.getEnvironmentList(params)
             .then(data => {
@@ -48,7 +48,6 @@ class EnvironmentQueryController extends EnvironmentController {
                 }
             });
     }
-
 }
 
 export default EnvironmentQueryController;

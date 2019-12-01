@@ -1,13 +1,13 @@
-// LINT_TAG 54AA3308657082C18C3429A54A66DAC91E3292C62446B216670A94050A85B674
+// LINT_TAG DD7F13EDDF8E7772772E8C9FEB810870DA3481547DA7B0C5AA5000B73FFFF7C3
 'use strict';
 import $log from 'hlog';
-import CorrectiveActionCodeController from '../correctiveActionCode.controller'
+import CorrectiveActionCodeController from '../correctiveActionCode.controller';
 import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from '../../../grid/grid.controller';
 
 class CorrectiveActionCodeListController extends CorrectiveActionCodeController {
-    constructor(correctiveActionCodeListService, dataService, $state, correctiveactioncodedomain, $stateParams, $q, $scope, $location, $timeout, correctiveactioncodeservice) {
-        super(correctiveActionCodeListService, dataService, $state, correctiveactioncodedomain, $stateParams, $q, $scope)
+    constructor(correctiveActionCodeListService, dataService, $state, correctiveactioncodedomain, $stateParams, $q, $scope, $location, $timeout, correctiveactioncodeservice, messageDialogBoxService) {
+        super(correctiveActionCodeListService, dataService, $state, correctiveactioncodedomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -22,8 +22,8 @@ class CorrectiveActionCodeListController extends CorrectiveActionCodeController 
 
         let self = this;
 
-        this.routingListGridData = []
-        if(this.domain.originalGridData){
+        this.routingListGridData = [];
+        if (this.domain.originalGridData) {
             this.routingListGridData = this.domain.originalGridData;
         }
 
@@ -33,10 +33,9 @@ class CorrectiveActionCodeListController extends CorrectiveActionCodeController 
         $scope.$on( 'DELETE_DATA', function ( event, arg ) {
             self.updateGridRow();
         } );
+    }
 
-    } 
-
-    updateGridRow(){
+    updateGridRow() {
         let dataGrid = getGridInstance( this.gridListContainer );
         dataGrid.selectRows(this.domain.currentSelectedRecord, false );
     }
@@ -50,14 +49,14 @@ class CorrectiveActionCodeListController extends CorrectiveActionCodeController 
             "mode": 'row'
         };
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e ); 
+            $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
-            if(self.domain.originalGridData.length > 0){
+            if (self.domain.originalGridData.length > 0) {
                 if ( keys.length == 0 &&  self.domain.currentSelectedRecord == null) {
                     e.component.selectRowsByIndexes( 0 );
                     self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0]: {};
-                }else{
+                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0] : {};
+                } else {
                     e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
                     self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
                     self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
@@ -65,14 +64,14 @@ class CorrectiveActionCodeListController extends CorrectiveActionCodeController 
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );  
+            $log.info( 'onSelectionChanged', e );
             self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];           
+            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             if (gridDoubleClick(e)) {
-                self.navToFormViewTab(); 
+                self.navToFormViewTab();
             } else {
                 self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
                 self.domain.currentSelectedRecord = e.data;
@@ -81,84 +80,83 @@ class CorrectiveActionCodeListController extends CorrectiveActionCodeController 
         return gridConfig;
     }
 
-    getListGridColumns(lang){
+    getListGridColumns(lang) {
         let columns = [
-           {            
-               alignment: 'center',
-               dataField: 'correctCode',
-               caption: lang.CORRECTIVE_ACTION_CODE
-           }, 
-           {            
-                alignment: 'center',
-                dataField: 'correctLongDesc',
-                caption: lang.DESCRIPTION
-            },
-            {            
-                alignment: 'center',
-                dataField: 'appliesToFracas',
-                caption: lang.APPLIES_TO_FRACAS,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.appliesToFracas == 'T' || data.appliesToFracas == true)? true: false;
-                    return cellvalue;
-                },
-            },
-            {            
-                alignment: 'center',
-                dataField: 'caTrace',
-                caption: lang.APPLIES_TO_CA,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.caTrace == 'T' || data.caTrace == true)? true: false;
-                    return cellvalue;
-                },
-            },
-            {            
-                alignment: 'center',
-                dataField: 'chTrace',
-                caption: lang.APPLIES_TO_CH,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.chTrace == 'T' || data.chTrace == true)? true: false;
-                    return cellvalue;
-                },
-            },
-            {            
-                alignment: 'center',
-                dataField: 'ncTrace',
-                caption: lang.APPLIES_TO_NC,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.ncTrace == 'T' || data.ncTrace == true)? true: false;
-                    return cellvalue;
-                },
-            },
-            {            
-                alignment: 'center',
-                dataField: 'appliesToSpr',
-                caption: lang.APPLIES_TO_SPR,
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.appliesToSpr == 'T' || data.appliesToSpr == true)? true: false;
-                    return cellvalue;
-                },
-            },
-            {            
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+            {
+                "alignment": 'center',
+                "dataField": 'correctCode',
+                "caption":   lang.CORRECTIVE_ACTION_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'revisedBy',
-                caption:   lang.REVISED_BY
+                "alignment": 'center',
+                "dataField": 'correctLongDesc',
+                "caption":   lang.DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataType:  'date',
-                caption:   lang.DATE_REVISED,
-                dataField: 'dateRevised',
-                format:    'MM/dd/yyyy HH:mm:ss',
+                "alignment":          'center',
+                "dataField":          'appliesToFracas',
+                "caption":            lang.APPLIES_TO_FRACAS,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToFracas == 'T' || data.appliesToFracas == true) ? true : false;
+                    return cellvalue;
+                },
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'caTrace',
+                "caption":            lang.APPLIES_TO_CA,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.caTrace == 'T' || data.caTrace == true) ? true : false;
+                    return cellvalue;
+                },
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'chTrace',
+                "caption":            lang.APPLIES_TO_CH,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.chTrace == 'T' || data.chTrace == true) ? true : false;
+                    return cellvalue;
+                },
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'ncTrace',
+                "caption":            lang.APPLIES_TO_NC,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.ncTrace == 'T' || data.ncTrace == true) ? true : false;
+                    return cellvalue;
+                },
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'appliesToSpr',
+                "caption":            lang.APPLIES_TO_SPR,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToSpr == 'T' || data.appliesToSpr == true) ? true : false;
+                    return cellvalue;
+                },
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption":   lang.REVISED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataType":  'date',
+                "caption":   lang.DATE_REVISED,
+                "dataField": 'dateRevised',
+                "format":    'MM/dd/yyyy HH:mm:ss',
             }
-        ]
+        ];
         return columns;
     }
-  
 }
 
 export default CorrectiveActionCodeListController;

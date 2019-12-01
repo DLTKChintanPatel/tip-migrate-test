@@ -1,4 +1,4 @@
-// LINT_TAG 4D59A262B613B41166FE733AEF8A9B8E1171754CAB74CA06FC0711E1C3C3B20E
+// LINT_TAG 86FEF2D15998486AEB518DDC5909C299C852815DCEB8A27714D861ED82715354
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -38,7 +38,7 @@ class SourceCodeController extends ComponentController {
             }
         });
 
-        if(!this.$state.previousState.name.includes("app.codemaintenance.sourcecode")){
+        if (!this.$state.previousState.name.includes("app.codemaintenance.sourcecode")) {
             this.domain.clear();
         }
 
@@ -46,7 +46,7 @@ class SourceCodeController extends ComponentController {
     }
 
     setAccess() {
-        if(this.userData.menuAccessMap.CHfrmChSourceCode509 && this.userData.menuAccessMap.CHfrmChSourceCode509.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+        if (this.userData.menuAccessMap.CHfrmChSourceCode509 && this.userData.menuAccessMap.CHfrmChSourceCode509.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
             this.domain.isScreenReadOnly = false;
         } else {
             this.domain.isScreenReadOnly = true;
@@ -115,20 +115,31 @@ class SourceCodeController extends ComponentController {
         let warningMessage = this.vari[0].DELETE_REC_YES_NO;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord('I');
+                }
+            });
+    }
+
+    openReactiveConfirmModal() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].SOURCE_CODE);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteOrReactivateSelectedRecord('A');
                 }
             });
     }
 
     deleteOrReactivateSelectedRecord(rStatus) {
         let params = {
-            source: {
+            "source": {
                 ...this.domain.currentSelectedRecord,
-                rstatus: rStatus
+                "rstatus": rStatus
             },
-            businessUnit: this.userData.businessUnit,
-            isNew: false
+            "businessUnit": this.userData.businessUnit,
+            "isNew":        false
         };
 
         this.sourceCodeService.updateSaveSourceCode(params).then(data => {

@@ -1,4 +1,4 @@
-// LINT_TAG EC3048386BFF7C9E67B258B8B2BD9FE1DB9EE2C7D3D430EFCD137C8B67BCF00B
+// LINT_TAG B3272D77332B5FCD1708585CDE071346996101243A42F941DFF97C13A6AB1DED
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -124,8 +124,15 @@ class CACategoryController extends ComponentController {
     }
 
     reactivate() {
-        this.updateRecord(this.domain.currentSelectedRecord, "A");
-        // this.scope.$broadcast('REACTIVATE_RECORD');
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].CA_CATEGORY);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    // this.scope.$broadcast('REACTIVATE_RECORD');
+                    this.updateRecord(this.domain.currentSelectedRecord, "A");
+                }
+            });
     }
 
     prevRecord() {

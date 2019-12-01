@@ -1,4 +1,4 @@
-// LINT_TAG B217A31D825A971B4E015F92094C459E64C77754E49B4C1FEE115489CE9AD486
+// LINT_TAG 52F0C7BCEFD73BC1C45FE0C594F3DA69A9DCE068D0AF1CF7861BDD20BF149D9C
 'use strict';
 import $log from 'hlog';
 import CommodityCodeController from '../commodityCode.controller';
@@ -8,8 +8,8 @@ import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfi
 import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
 
 class CommodityCodeLoginIdRelationController extends CommodityCodeController {
-    constructor(commodityCodeLoginIdRelationService, dataService, $state, commoditycodedomain, $stateParams, $q, $scope, $compile, $location, $timeout, commoditycodeservice) {
-        super(commodityCodeLoginIdRelationService, dataService, $state, commoditycodedomain, $stateParams, $q, $scope, $compile);
+    constructor(commodityCodeLoginIdRelationService, dataService, $state, commoditycodedomain, $stateParams, $q, $scope, $compile, $location, $timeout, commoditycodeservice, messageDialogBoxService) {
+        super(commodityCodeLoginIdRelationService, dataService, $state, commoditycodedomain, $stateParams, $q, $scope, $compile, messageDialogBoxService);
         super.activate();
         this.commodityCodeLoginIdRelationService = commodityCodeLoginIdRelationService;
         this.domain = commoditycodedomain;

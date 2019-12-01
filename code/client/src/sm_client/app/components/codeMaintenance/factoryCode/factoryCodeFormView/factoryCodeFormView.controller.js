@@ -1,10 +1,10 @@
-// LINT_TAG 4F8D6AC6F676435997D6E8826DF6659DAA43C00890857EE177CE551793F07AC7
+// LINT_TAG 9BFB8D576963C1ADEE6C77296F9041EB9F0F09F6F35877112D4D9003D3C99F26
 'use strict';
-import FactoryCodeController from '../factoryCode.controller'
+import FactoryCodeController from '../factoryCode.controller';
 
 class FactoryCodeFormViewController extends FactoryCodeController {
-    constructor(factoryCodeFormViewService, dataService, $state, factorycodedomain, $stateParams, $q, $scope, $location, $timeout, factorycodeservice) {
-        super(factoryCodeFormViewService, dataService, $state, factorycodedomain, $stateParams, $q, $scope)
+    constructor(factoryCodeFormViewService, dataService, $state, factorycodedomain, $stateParams, $q, $scope, $location, $timeout, factorycodeservice, messageDialogBoxService) {
+        super(factoryCodeFormViewService, dataService, $state, factorycodedomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -16,20 +16,20 @@ class FactoryCodeFormViewController extends FactoryCodeController {
         this.warningMessOkClickAction = null;
 
         this.record = {};
-        if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
+        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.record = angular.copy(this.domain.currentSelectedRecord);
         }
 
-        if(this.domain.recordEdited){
+        if (this.domain.recordEdited) {
             this.record = {
-                businessUnit: this.userData.businessUnit,
-                appliesToAm: 'T',
-                appliesToIp: 'T',
-                appliesToRi: 'T',
-                appliesToNc: 'T',
-                appliesToCa: 'T',
-                appliesToDm: 'T'
-            }
+                "businessUnit": this.userData.businessUnit,
+                "appliesToAm":  'T',
+                "appliesToIp":  'T',
+                "appliesToRi":  'T',
+                "appliesToNc":  'T',
+                "appliesToCa":  'T',
+                "appliesToDm":  'T'
+            };
         }
         let self = this;
 
@@ -37,13 +37,15 @@ class FactoryCodeFormViewController extends FactoryCodeController {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
-            if(self.record.factoryCode && self.record.factoryCode != ""){
+            if (self.record.factoryCode && self.record.factoryCode != "") {
                 self.saveData(self.record);
-            }else{
+            } else {
                 self.warningMessage = self.vari[0].ENTER_FACTORY_CODE;
                 this.warningMessOkClickAction = () => {
-                    setTimeout(() => { $('#factoryCode').focus(); }, 500);
-                }
+                    setTimeout(() => {
+                        $('#factoryCode').focus();
+                    }, 500);
+                };
                 angular.element('#warningMessFactoryCodeFormView').modal('show');
             }
         } );
@@ -53,19 +55,19 @@ class FactoryCodeFormViewController extends FactoryCodeController {
         $scope.$on( 'CREATE_DATA', function ( ) {
             self.record = [];
             self.record = {
-                businessUnit: self.userData.businessUnit,
-                appliesToAm: 'T',
-                appliesToIp: 'T',
-                appliesToRi: 'T',
-                appliesToNc: 'T',
-                appliesToCa: 'T',
-                appliesToDm: 'T'
-            }
+                "businessUnit": self.userData.businessUnit,
+                "appliesToAm":  'T',
+                "appliesToIp":  'T',
+                "appliesToRi":  'T',
+                "appliesToNc":  'T',
+                "appliesToCa":  'T',
+                "appliesToDm":  'T'
+            };
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
-        
+
         $scope.$on( '$stateChangeStart', function ( event ) {
             if ( self.domain.recordEdited ) {
                 event.preventDefault();
@@ -80,7 +82,7 @@ class FactoryCodeFormViewController extends FactoryCodeController {
     warningMessOkClick() {
         let action = this.warningMessOkClickAction;
         this.warningMessOkClickAction = null;
-        if(action) {
+        if (action) {
             action();
         }
     }

@@ -1,10 +1,10 @@
-// LINT_TAG A310CBAD2F270DE34AA76A09857EA0C16B9533A0B8FF4440B4F58E99149D50AE
+// LINT_TAG 78CEBBD1F156AF9C0B76BD87A4FE6FF86465C99D0FCE4EE27A187F2E57A7DF9F
 'use strict';
 import ProcessCodeController from '../processCode.controller';
 
 class ProcessCodeFormViewController extends ProcessCodeController {
-    constructor(processCodeFormViewService, dataService, $state, processcodedomain, $stateParams, $q, $scope, $location, $timeout, processcodeservice) {
-        super(processCodeFormViewService, dataService, $state, processcodedomain, $stateParams, $q, $scope);
+    constructor(processCodeFormViewService, dataService, $state, processcodedomain, $stateParams, $q, $scope, $location, $timeout, processcodeservice, messageDialogBoxService) {
+        super(processCodeFormViewService, dataService, $state, processcodedomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

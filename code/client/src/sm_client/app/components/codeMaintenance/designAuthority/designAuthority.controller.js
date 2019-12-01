@@ -1,10 +1,10 @@
-// LINT_TAG CD49CAD5CE66A789964C4EFB5288BD64D8E9DCEB89A396B91650DEC6D253024C
+// LINT_TAG 8D3122D73C25A97C412CFB2413A11939014297D7A34E98B3370EBDD6CC933F03
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 
 class DesignAuthorityController extends CodeMaintenanceController {
-    constructor(designauthorityservice, dataService, $state, designauthoritydomain, $stateParams, $q, $scope) {
+    constructor(designauthorityservice, dataService, $state, designauthoritydomain, $stateParams, $q, $scope, messageDialogBoxService) {
         super('designAuthority', dataService, designauthoritydomain, $state, $stateParams, $q, $scope);
         this.domain = designauthoritydomain;
         this.Scope = $scope.vm;
@@ -13,17 +13,18 @@ class DesignAuthorityController extends CodeMaintenanceController {
         this.userData = this.dataService.getUser().getUserData();
         this.designAuthorityService = designauthorityservice;
         this.vari = this.dataService.returnLanguage();
+        this.messageDialogBoxService = messageDialogBoxService;
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
 
-        if($stateParams && $stateParams.accessType && $stateParams.accessType == "E"){
+        if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
             this.domain.viewOnly = false;
-        }else{
+        } else {
             this.domain.viewOnly = true;
         }
-        
+
         let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
@@ -41,30 +42,28 @@ class DesignAuthorityController extends CodeMaintenanceController {
                 this.springlogout();
             }
         });
-
     }
 
-    triggerSave(){
+    triggerSave() {
         this.segmentScope.$broadcast('SAVE_DATA');
     }
 
-    saveData(record){
-
+    saveData(record) {
         let params = {
-            isNew: this.domain.newRecord,
-            designRecord: record,
-            businessUnit: this.userData.businessUnit
-        }
+            "isNew":        this.domain.newRecord,
+            "designRecord": record,
+            "businessUnit": this.userData.businessUnit
+        };
 
         this.dataService.saveUpdateDesignAuthority( params )
             .then( data => {
                 $log.info( 'saveUpdateDesignAuthority: ', data );
                 if ( data.data.message ) {
                     if ( data.data.message == "DUPLICATE_DESIGN_AUTHORITY" ) {
-                        this.segmentScope.$emit("SET_WARNING_MESS",this.vari[0].DUPLICATE_DESIGN_AUTHORITY);
+                        this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].DUPLICATE_DESIGN_AUTHORITY);
                         angular.element('#warningMess').modal('show');
-                    }else{
-                        this.segmentScope.$emit("SET_WARNING_MESS",data.data.message);
+                    } else {
+                        this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
                         angular.element('#warningMess').modal('show');
                     }
                 } else {
@@ -79,63 +78,60 @@ class DesignAuthorityController extends CodeMaintenanceController {
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
             } );
-        
     }
 
-    cancelData(){
-        if(this.domain.newRecord){
-            if(this.domain.currentSelectedRecord){
+    cancelData() {
+        if (this.domain.newRecord) {
+            if (this.domain.currentSelectedRecord) {
                 this.domain.saveCancel();
                 this.segmentScope.$broadcast('CANCEL_DATA');
-            }else{
+            } else {
                 this.domain.saveCancel();
                 this.navToQueryTab();
             }
-        }else{
+        } else {
             this.domain.saveCancel();
             this.segmentScope.$broadcast('CANCEL_DATA');
         }
-        
     }
 
-    createNewSegment(){
+    createNewSegment() {
         this.domain.createRecord();
         this.navToFormViewTab();
         this.segmentScope.$broadcast('CREATE_DATA');
     }
 
-    triggerDelete(){
+    triggerDelete() {
         this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element('#cmWarningDelete').modal('show');
     }
 
-    deleteSegment(){
-
+    deleteSegment() {
         let params = {
-            isNew: false,
-            designRecord: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
-        }
+            "isNew":        false,
+            "designRecord": this.domain.currentSelectedRecord,
+            "businessUnit": this.userData.businessUnit
+        };
         params.designRecord.RStatus = "I";
 
         this.dataService.saveUpdateDesignAuthority( params )
             .then( data => {
                 $log.info( 'saveUpdateDesignAuthority: ', data );
                 if ( data.data.message ) {
-                    this.segmentScope.$emit("SET_WARNING_MESS",data.data.message);
+                    this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
                     angular.element('#warningMess').modal('show');
                 } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
-                    if(this.domain.originalGridData.length > 0){
-                        if(this.domain.currentRecordIndex == 0){
+                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                    if (this.domain.originalGridData.length > 0) {
+                        if (this.domain.currentRecordIndex == 0) {
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }else{
+                        } else {
                             this.domain.currentRecordIndex--;
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
                         }
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('DELETE_DATA');
-                    }else{
+                    } else {
                         this.domain.currentSelectedRecord = null;
                         this.domain.saveCancel();
                         this.navToQueryTab();
@@ -144,39 +140,45 @@ class DesignAuthorityController extends CodeMaintenanceController {
             } );
     }
 
-    reactivateSegment(){
+    reactivateSegment() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].DESIGN_AUTHORITY);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    let params = {
+                        "isNew":        false,
+                        "designRecord": this.domain.currentSelectedRecord,
+                        "businessUnit": this.userData.businessUnit
+                    };
+                    params.designRecord.RStatus = "A";
 
-        let params = {
-            isNew: false,
-            designRecord: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
-        }
-        params.designRecord.RStatus = "A";
-
-        this.dataService.saveUpdateDesignAuthority( params )
-            .then( data => {
-                $log.info( 'saveUpdateDesignAuthority: ', data );
-                if ( data.data.message ) {
-                    this.segmentScope.$emit("SET_WARNING_MESS",data.data.message);
-                    angular.element('#warningMess').modal('show');
-                } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
-                    if(this.domain.originalGridData.length > 0){
-                        if(this.domain.currentRecordIndex == 0){
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }else{
-                            this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }
-                        this.domain.saveCancel();
-                        this.segmentScope.$broadcast('DELETE_DATA');
-                    }else{
-                        this.domain.currentSelectedRecord = null;
-                        this.domain.saveCancel();
-                        this.navToQueryTab();
-                    }
+                    this.dataService.saveUpdateDesignAuthority( params )
+                        .then( data => {
+                            $log.info( 'saveUpdateDesignAuthority: ', data );
+                            if ( data.data.message ) {
+                                this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
+                                angular.element('#warningMess').modal('show');
+                            } else {
+                                this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                                if (this.domain.originalGridData.length > 0) {
+                                    if (this.domain.currentRecordIndex == 0) {
+                                        this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                                    } else {
+                                        this.domain.currentRecordIndex--;
+                                        this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                                    }
+                                    this.domain.saveCancel();
+                                    this.segmentScope.$broadcast('DELETE_DATA');
+                                } else {
+                                    this.domain.currentSelectedRecord = null;
+                                    this.domain.saveCancel();
+                                    this.navToQueryTab();
+                                }
+                            }
+                        } );
                 }
-            } );
+            });
     }
 
     prevRecord() {
@@ -220,19 +222,17 @@ class DesignAuthorityController extends CodeMaintenanceController {
         return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
     }
 
-    navToListTab(){
+    navToListTab() {
         this.$state.go('app.codemaintenance.designauthority.designauthoritylist');
     }
 
-    navToQueryTab(){
+    navToQueryTab() {
         this.$state.go('app.codemaintenance.designauthority.designauthorityquery');
     }
 
-    navToFormViewTab(){
+    navToFormViewTab() {
         this.$state.go('app.codemaintenance.designauthority.designauthorityformview');
     }
-
-
 }
 
 export default DesignAuthorityController;

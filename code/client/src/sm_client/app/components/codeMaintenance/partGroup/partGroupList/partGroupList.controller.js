@@ -1,4 +1,4 @@
-// LINT_TAG 99C21A30BD9A300C9E47AE293CE8FD163993CA8944D793D7CF63BC69E94A5955
+// LINT_TAG 6DCE3FA7AFF860EE00833ADAB9F81CC5A2DAF3B89B50D222408C5E1C0A9A4131
 'use strict';
 import $log from 'hlog';
 import PartGroupController from '../partGroup.controller';
@@ -6,8 +6,8 @@ import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class PartGroupListController extends PartGroupController {
-    constructor(partGroupListService, dataService, $state, partgroupdomain, $stateParams, $q, $scope, $compile, $location, $timeout, partgroupservice) {
-        super(partGroupListService, dataService, $state, partgroupdomain, $stateParams, $q, $scope, $compile);
+    constructor(partGroupListService, dataService, $state, partgroupdomain, $stateParams, $q, $scope, $compile, $location, $timeout, partgroupservice, messageDialogBoxService) {
+        super(partGroupListService, dataService, $state, partgroupdomain, $stateParams, $q, $scope, $compile, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

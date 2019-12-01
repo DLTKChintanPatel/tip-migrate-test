@@ -1,4 +1,4 @@
-// LINT_TAG B43214891EC8E984E1B0492114EC01D510BDA6686FC40C25FE2E4276DA074BE4
+// LINT_TAG E8AF6A00745094D3FF20F43F4CFA516C6C82F80AC29BBE20E53F27082441D2EF
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -8,8 +8,8 @@ import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldo
 import { openExportClassificationFindForm } from '../../../common/exportClassificationFindForm/exportClassificationFindForm.controller';
 
 class ExportLicenseFormViewController extends ExportLicenseController {
-    constructor(exportLicenseFormViewService, dataService, $state, exportlicensedomain, $stateParams, $q, $scope, $location, $timeout, exportlicenseservice) {
-        super('exportLicenseFormView', dataService, exportlicensedomain, exportLicenseFormViewService, $state, $stateParams, $q, $scope, $timeout, $location);
+    constructor(exportLicenseFormViewService, dataService, $state, exportlicensedomain, $stateParams, $q, $scope, $location, $timeout, exportlicenseservice, messageDialogBoxService) {
+        super('exportLicenseFormView', dataService, exportlicensedomain, exportLicenseFormViewService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         // this.redirectToState = $stateParams.redirectToState;

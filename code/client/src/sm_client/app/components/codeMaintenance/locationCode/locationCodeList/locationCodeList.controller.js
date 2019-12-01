@@ -1,4 +1,4 @@
-// LINT_TAG 390AC3189575BB1A3F717AE7ABA9F4D497EAEC380D189BD66F31B50670B2C3FE
+// LINT_TAG D9F49E0BFF0A3157A29F2FB7303929CD2FB174B03F95BCF134FC828AE1EEB635
 'use strict';
 import $log from 'hlog';
 import LocationCodeController from '../locationCode.controller';
@@ -6,8 +6,8 @@ import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class LocationCodeListController extends LocationCodeController {
-    constructor(locationCodeListService, dataService, $state, locationcodedomain, $stateParams, $q, $scope, $location, $timeout, locationcodeservice) {
-        super(locationCodeListService, dataService, $state, locationcodedomain, $stateParams, $q, $scope);
+    constructor(locationCodeListService, dataService, $state, locationcodedomain, $stateParams, $q, $scope, $compile, $location, $timeout, locationcodeservice, messageDialogBoxService) {
+        super(locationCodeListService, dataService, $state, locationcodedomain, $stateParams, $q, $scope, $compile, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

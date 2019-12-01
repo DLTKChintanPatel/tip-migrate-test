@@ -1,10 +1,10 @@
-// LINT_TAG E198DFF574077B1D6ADEE82A41DBB7C97B56D1BB0FB10E684DB487B873E342F8
+// LINT_TAG D2BE7BE6F3971958307150AA3F7D678776494FBFDF8B40FED6B1510994AB8A66
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 
 class EnvironmentController extends ComponentController {
-    constructor(name, environmentService, dataService, $state, environmentDomain, $stateParams, $q, $scope, $timeout) {
+    constructor(name, environmentService, dataService, $state, environmentDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope);
         this.domain = environmentDomain;
         this.Scope = $scope.vm;
@@ -16,6 +16,7 @@ class EnvironmentController extends ComponentController {
         if (!this.vari) {
             this.initLanguage($timeout);
         }
+        this.messageDialogBoxService = messageDialogBoxService;
 
         let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {
@@ -39,7 +40,6 @@ class EnvironmentController extends ComponentController {
         if (this.userData.menuAccessMap["CHfrmChEnvironment509"].accessType == 'E') {
             this.domain.screenReadOnly = false;
         }
-
     }
 
     prevRecord() {
@@ -107,24 +107,30 @@ class EnvironmentController extends ComponentController {
         return this.domain.saveDataDisable && this.domain.currentEnvironmentGridResults.length && this.domain.currentRecordIndex;
     }
 
-
     openDeleteConfirmModal() {
         this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
         angular.element("#cmWarningDelete").modal('show');
     }
 
     reactivateSelectedRecord() {
-        this.deleteSelectedRecord(true);
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].ENVIRONMENT);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteSelectedRecord(true);
+                }
+            });
     }
 
     deleteSelectedRecord(reactivate) {
         let params = {
-            environment: {
+            "environment": {
                 ...this.domain.currentSelectedRecord,
-                rstatus: reactivate ? 'A' : 'I',
+                "rstatus": reactivate ? 'A' : 'I',
             },
-            isNew: false,
-            businessUnit: this.userData.businessUnit,
+            "isNew":        false,
+            "businessUnit": this.userData.businessUnit,
         };
 
         this.environmentService.saveOrUpdateRecord(params).then(data => {
@@ -217,7 +223,6 @@ class EnvironmentController extends ComponentController {
         }
         return doLogout;
     }
-
 }
 
 export default EnvironmentController;

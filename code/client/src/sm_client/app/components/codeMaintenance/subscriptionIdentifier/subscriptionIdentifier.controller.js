@@ -1,4 +1,4 @@
-// LINT_TAG 16F5EC57FC22DA1AA8BB78B76F965ED692EFD544E3AAB0B5A4596DEA17FA548D
+// LINT_TAG 256FC626CE35E5369A7B2F212655EB830D356832D29DE25C679F25DEDE6D35B2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -45,7 +45,6 @@ class SubscriptionIdentifierController extends ComponentController {
         } else {
             this.readOnly = true;
         }
-
     }
 
     prevRecord() {
@@ -93,41 +92,48 @@ class SubscriptionIdentifierController extends ComponentController {
         let warningMessage = this.vari[0].DELETE_REC_YES_NO;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSelectedRecord();
                 }
             });
     }
 
     reactivateSelectedRecord() {
-        let params = {
-            subscriptionIdentifierRecord: {
-                ...this.domain.currentSelectedRecord,
-                tipDefault: this.domain.currentSelectedRecord.tipDefault_ ? 'T' : 'F',
-                rstatus: 'A'
-            },
-            isNew: false
-        };
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].SUBSCRIPTION_IDENTIFIER);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    let params = {
+                        "subscriptionIdentifierRecord": {
+                            ...this.domain.currentSelectedRecord,
+                            "tipDefault": this.domain.currentSelectedRecord.tipDefault_ ? 'T' : 'F',
+                            "rstatus":    'A'
+                        },
+                        "isNew": false
+                    };
 
-        this.subscriptionIdentifierService.deleteOrReactivateSubscriptionIdentifierRecord(params).then(data => {
-            if (data.message) {
-                let message = data.message;
-                let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.removeFromGrid();
-            }
-        });
+                    this.subscriptionIdentifierService.deleteOrReactivateSubscriptionIdentifierRecord(params).then(data => {
+                        if (data.message) {
+                            let message = data.message;
+                            let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            this.removeFromGrid();
+                        }
+                    });
+                }
+            });
     }
 
     deleteSelectedRecord() {
         let params = {
-            subscriptionIdentifierRecord: {
+            "subscriptionIdentifierRecord": {
                 ...this.domain.currentSelectedRecord,
-                tipDefault: this.domain.currentSelectedRecord.tipDefault_ ? 'T' : 'F',
-                rstatus: 'I'
+                "tipDefault": this.domain.currentSelectedRecord.tipDefault_ ? 'T' : 'F',
+                "rstatus":    'I'
             },
-            isNew: false
+            "isNew": false
         };
 
         this.subscriptionIdentifierService.deleteOrReactivateSubscriptionIdentifierRecord(params).then(data => {
@@ -181,7 +187,7 @@ class SubscriptionIdentifierController extends ComponentController {
         this.domain.recordEdited = true;
         this.domain.saveDataDisable = false;
     }
-    
+
     checkNavigationValidity() {
         if (this.domain.recordEdited) {
             return true;

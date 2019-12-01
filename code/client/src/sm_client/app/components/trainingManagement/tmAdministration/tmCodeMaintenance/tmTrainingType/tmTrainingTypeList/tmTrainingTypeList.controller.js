@@ -1,4 +1,4 @@
-// LINT_TAG 9963C5B9E1B0C6EB677DA2A8F28947E9959109CA26D9A946EF14EBF6DAE60D38
+// LINT_TAG BCCD167A8EC067429A482969A8B58132D0AD0E69C84128C576A3D026226D53B
 'use strict';
 import $log from 'hlog';
 import TmTrainingTypeController from '../tmTrainingType.controller';
@@ -6,8 +6,8 @@ import GridController from './../../../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from './../../../../../grid/grid.controller';
 
 class TmTrainingTypeListController extends TmTrainingTypeController {
-    constructor(tmTrainingTypeListService, dataService, $state, tmtrainingtypedomain, $stateParams, $q, $scope, $location, $timeout, tmtrainingtypeservice) {
-        super(tmTrainingTypeListService, dataService, $state, tmtrainingtypedomain, $stateParams, $q, $scope);
+    constructor(tmTrainingTypeListService, dataService, $state, tmtrainingtypedomain, $stateParams, $q, $scope, $location, $timeout, tmtrainingtypeservice, messageDialogBoxService) {
+        super(tmTrainingTypeListService, dataService, $state, tmtrainingtypedomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

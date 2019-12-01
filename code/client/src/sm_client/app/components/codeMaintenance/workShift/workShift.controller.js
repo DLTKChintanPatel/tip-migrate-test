@@ -1,4 +1,4 @@
-// LINT_TAG DE0D97F49C2611102A8342914923042F78A2617A8805B6552B1D509F45F116A1
+// LINT_TAG 894A0DA69D0B9D6B9B8FF055B45C9AEC6B27212ECE9E536F02B687DA0EA5C8EC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -89,39 +89,46 @@ class WorkShiftController extends ComponentController {
         let warningMessage = this.vari[0].DELETE_REC_YES_NO;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSelectedRecord();
                 }
             });
     }
 
     reactivateSelectedRecord() {
-        let params = {
-            workShiftRecord: {
-                ...this.domain.currentSelectedRecord,
-                rstatus: 'A'
-            },
-            isNew: false
-        };
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].WORK_SHIFT);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    let params = {
+                        "workShiftRecord": {
+                            ...this.domain.currentSelectedRecord,
+                            "rstatus": 'A'
+                        },
+                        "isNew": false
+                    };
 
-        this.workShiftService.deleteOrReactivateWorkShiftRecord(params).then(data => {
-            if (data.message) {
-                let message = data.message;
-                let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.removeFromGrid();
-            }
-        });
+                    this.workShiftService.deleteOrReactivateWorkShiftRecord(params).then(data => {
+                        if (data.message) {
+                            let message = data.message;
+                            let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            this.removeFromGrid();
+                        }
+                    });
+                }
+            });
     }
 
     deleteSelectedRecord() {
         let params = {
-            workShiftRecord: {
+            "workShiftRecord": {
                 ...this.domain.currentSelectedRecord,
-                rstatus: 'I'
+                "rstatus": 'I'
             },
-            isNew: false
+            "isNew": false
         };
 
         this.workShiftService.deleteOrReactivateWorkShiftRecord(params).then(data => {

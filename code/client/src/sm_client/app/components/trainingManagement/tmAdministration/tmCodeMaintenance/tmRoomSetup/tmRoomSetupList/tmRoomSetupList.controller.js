@@ -1,4 +1,4 @@
-// LINT_TAG 3CF243293DB89BC101958D0366AEFCA5D7FE5F4A01676A91881EF6A31A71D80A
+// LINT_TAG 56F30F36F6F3032A9A03905592FCC977CD2ECEFFC0C2F18EDFEDBA2F7704DEBA
 'use strict';
 import $log from 'hlog';
 import TmRoomSetupController from '../tmRoomSetup.controller';
@@ -6,8 +6,8 @@ import GridController from './../../../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from './../../../../../grid/grid.controller';
 
 class TmRoomSetupListController extends TmRoomSetupController {
-    constructor(tmRoomSetupListService, dataService, $state, tmroomsetupdomain, $stateParams, $q, $scope, $location, $timeout, tmroomsetupservice) {
-        super(tmRoomSetupListService, dataService, $state, tmroomsetupdomain, $stateParams, $q, $scope);
+    constructor(tmRoomSetupListService, dataService, $state, tmroomsetupdomain, $stateParams, $q, $scope, $location, $timeout, tmroomsetupservice, messageDialogBoxService) {
+        super(tmRoomSetupListService, dataService, $state, tmroomsetupdomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

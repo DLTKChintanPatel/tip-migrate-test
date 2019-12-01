@@ -1,7 +1,7 @@
-// LINT_TAG 4A4A3D31AD8E700218134F4AFC74A23FF9EF860B9EA5CD1910CB685D2C501856
+// LINT_TAG F671FA3157342D4DB156F7BFA344BB7B0A0BFEA9A47D2F9C1C4F047C7229B204
 'use strict';
 import $log from 'hlog';
-import EnvironmentController from '../environment.controller'
+import EnvironmentController from '../environment.controller';
 import GridController from './../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -13,8 +13,8 @@ import {
 } from './../../../grid/grid.controller';
 
 class EnvironmentListController extends EnvironmentController {
-    constructor(environmentListService, dataService, $state, environmentDomain, $stateParams, $q, $scope, $location, $timeout, environmentService) {
-        super("environmentList", environmentService, dataService, $state, environmentDomain, $stateParams, $q, $scope, $timeout)
+    constructor(environmentListService, dataService, $state, environmentDomain, $stateParams, $q, $scope, $location, $timeout, environmentService, messageDialogBoxService) {
+        super("environmentList", environmentService, dataService, $state, environmentDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -47,8 +47,8 @@ class EnvironmentListController extends EnvironmentController {
             this.environmentListData = [];
         }
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.environmentListData.slice(),
-            paginate: false
+            "store":    this.environmentListData.slice(),
+            "paginate": false
         });
         this.environmentGridConfig = this.getListGridConfig(this);
     }
@@ -64,14 +64,14 @@ class EnvironmentListController extends EnvironmentController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -90,7 +90,7 @@ class EnvironmentListController extends EnvironmentController {
                     e.component.selectRowsByIndexes(0);
                     self.environmentRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.environmentRowData) {
-                        this.domain.currentSelectedRecord = self.environmentRowData
+                        this.domain.currentSelectedRecord = self.environmentRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -125,7 +125,7 @@ class EnvironmentListController extends EnvironmentController {
             if (gridDoubleClick(e)) {
                 this.$state.go('app.codemaintenance.environment.environmentformview');
             }
-            this.domain.currentSelectedRecord = e.data
+            this.domain.currentSelectedRecord = e.data;
             this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
             this.changeSelectedRow();
         };

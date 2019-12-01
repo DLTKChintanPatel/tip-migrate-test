@@ -1,4 +1,4 @@
-// LINT_TAG EF459700152DCB8E37C8B52D9329B6AF29496184D73ADBCA9047F65EB6510275
+// LINT_TAG 73C72917C476B2C67D8E0813F6D856A4E306D6C9BCB94ACBA5A1BA62A1D5D62E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -147,44 +147,51 @@ class OperationCodeController extends ComponentController {
     }
 
     reactiveOperationCode() {
-        this.domain.currentSelectedOperationRecord.rstatus = "A";
-        let params = {
-            "isOperationCodeDetailUpdated":   true,
-            "isOpCodeToSkillLevelRelUpdated": false,
-            "isOpCodeToDefectCodeRelUpdated": false,
-            "operationRecord":                this.domain.currentSelectedOperationRecord,
-            "opeartionCodeToSkillLevelList":  [],
-            "operationCodeToDefectCodeList":  []
-        };
-        this.dataService.saveOrUpdateOperationCodeData(params).then(data =>{
-            if (data.data.message == "DUPLICATE_OPERATION_CODE") {
-                this.warningMessage = this.vari[0][data.data.message];
-                angular.element("#operationCodeDetailsWarningModal").modal("show");
-            } else if (data.data.message ) {
-                this.warningMessage = data.data.message;
-                angular.element("#operationCodeDetailsWarningModal").modal("show");
-            } else {
-                if (this.domain.operationCodeGridData && this.domain.operationCodeGridData.length > 0) {
-                    let rowIndex = this.domain.operationCodeGridData.indexOf(this.domain.currentSelectedOperationRecord);
-                    if (rowIndex > -1) {
-                        this.domain.operationCodeGridData.splice(rowIndex, 1);
-                    }
-                }
-                if (this.domain.currentOperationCodeGridResults && this.domain.currentOperationCodeGridResults.length > 0) {
-                    let rowIndex = this.domain.currentOperationCodeGridResults.indexOf(this.domain.currentSelectedOperationRecord);
-                    if (rowIndex > -1) {
-                        this.domain.currentOperationCodeGridResults.splice(rowIndex, 1);
-                    }
-                }
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].OPERATION_CODE);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.domain.currentSelectedOperationRecord.rstatus = "A";
+                    let params = {
+                        "isOperationCodeDetailUpdated":   true,
+                        "isOpCodeToSkillLevelRelUpdated": false,
+                        "isOpCodeToDefectCodeRelUpdated": false,
+                        "operationRecord":                this.domain.currentSelectedOperationRecord,
+                        "opeartionCodeToSkillLevelList":  [],
+                        "operationCodeToDefectCodeList":  []
+                    };
+                    this.dataService.saveOrUpdateOperationCodeData(params).then(data =>{
+                        if (data.data.message == "DUPLICATE_OPERATION_CODE") {
+                            this.warningMessage = this.vari[0][data.data.message];
+                            angular.element("#operationCodeDetailsWarningModal").modal("show");
+                        } else if (data.data.message ) {
+                            this.warningMessage = data.data.message;
+                            angular.element("#operationCodeDetailsWarningModal").modal("show");
+                        } else {
+                            if (this.domain.operationCodeGridData && this.domain.operationCodeGridData.length > 0) {
+                                let rowIndex = this.domain.operationCodeGridData.indexOf(this.domain.currentSelectedOperationRecord);
+                                if (rowIndex > -1) {
+                                    this.domain.operationCodeGridData.splice(rowIndex, 1);
+                                }
+                            }
+                            if (this.domain.currentOperationCodeGridResults && this.domain.currentOperationCodeGridResults.length > 0) {
+                                let rowIndex = this.domain.currentOperationCodeGridResults.indexOf(this.domain.currentSelectedOperationRecord);
+                                if (rowIndex > -1) {
+                                    this.domain.currentOperationCodeGridResults.splice(rowIndex, 1);
+                                }
+                            }
 
-                this.domain.currentSelectedOperationRecord = {};
-                if (this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
-                    this.$state.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodelist");
-                } else {
-                    this.$state.go("app.operationcode.operationcodelist");
+                            this.domain.currentSelectedOperationRecord = {};
+                            if (this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
+                                this.$state.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodelist");
+                            } else {
+                                this.$state.go("app.operationcode.operationcodelist");
+                            }
+                        }
+                    });
                 }
-            }
-        });
+            });
     }
 
     openCopyOperationModal() {

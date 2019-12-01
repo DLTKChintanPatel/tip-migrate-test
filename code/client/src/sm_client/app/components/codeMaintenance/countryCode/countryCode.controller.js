@@ -1,4 +1,4 @@
-// LINT_TAG 52FF132C870980B40EE9D2377A4897FDB1E6FD4E5411695BB66AF58F6523D212
+// LINT_TAG DB097ED37EDF051790B01D1794BD8726F6AEC16C0EDE9634ED5F3E443D37F09
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -35,7 +35,7 @@ class CountryCodeController extends ComponentController {
                 this.springlogout();
             }
         });
-        if(!this.$state.previousState.name.includes("app.codemaintenance.countrycode")){
+        if (!this.$state.previousState.name.includes("app.codemaintenance.countrycode")) {
             this.domain.clear();
         }
 
@@ -44,7 +44,7 @@ class CountryCodeController extends ComponentController {
 
     prevRecord() {
         if (this.checkNavigationValidity()) return;
-        
+
         if (this.domain.currentCountryCodeGridResults && this.domain.currentCountryCodeGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
             this.setRecord(this.domain.currentCountryCodeGridResults[this.domain.currentRecordIndex]);
@@ -53,7 +53,7 @@ class CountryCodeController extends ComponentController {
 
     nextRecord() {
         if (this.checkNavigationValidity()) return;
-        
+
         if (this.domain.currentCountryCodeGridResults && this.domain.currentCountryCodeGridResults.length > 1 && this.domain.currentRecordIndex < this.domain.currentCountryCodeGridResults.length - 1) {
             this.domain.currentRecordIndex++;
             this.setRecord(this.domain.currentCountryCodeGridResults[this.domain.currentRecordIndex]);
@@ -62,7 +62,7 @@ class CountryCodeController extends ComponentController {
 
     firstRecord() {
         if (this.checkNavigationValidity()) return;
-        
+
         if (this.domain.currentCountryCodeGridResults && this.domain.currentCountryCodeGridResults.length > 1) {
             this.domain.currentRecordIndex = 0;
             this.setRecord(this.domain.currentCountryCodeGridResults[this.domain.currentRecordIndex]);
@@ -71,7 +71,7 @@ class CountryCodeController extends ComponentController {
 
     lastRecord() {
         if (this.checkNavigationValidity()) return;
-        
+
         if (this.domain.currentCountryCodeGridResults && this.domain.currentCountryCodeGridResults.length > 1) {
             this.domain.currentRecordIndex = this.domain.currentCountryCodeGridResults.length - 1;
             this.setRecord(this.domain.currentCountryCodeGridResults[this.domain.currentRecordIndex]);
@@ -87,35 +87,41 @@ class CountryCodeController extends ComponentController {
         let warningMessage = this.vari[0].DELETE_REC_YES_NO;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSelectedRecord();
                 }
             });
     }
 
     reactivateSelectedRecord() {
-        let params = {
-            gCountryCode: {
-                ...this.domain.currentSelectedRecord,
-                rstatus: 'A'
-            }
-        };
-
-        this.countryCodeService.deleteOrReactivateCountryCodeRecord(params).then(data => {
-            if (!data.success) {
-                let warningMessage = data.message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.removeFromGrid();
-            }
-        });
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].COUNTRY_CODE);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    let params = {
+                        "gCountryCode": {
+                            ...this.domain.currentSelectedRecord,
+                            "rstatus": 'A'
+                        }
+                    };
+                    this.countryCodeService.deleteOrReactivateCountryCodeRecord(params).then(data => {
+                        if (!data.success) {
+                            let warningMessage = data.message;
+                            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            this.removeFromGrid();
+                        }
+                    });
+                }
+            });
     }
 
     deleteSelectedRecord() {
         let params = {
-            gCountryCode: {
+            "gCountryCode": {
                 ...this.domain.currentSelectedRecord,
-                rstatus: 'I'
+                "rstatus": 'I'
             }
         };
 
@@ -131,7 +137,7 @@ class CountryCodeController extends ComponentController {
 
     removeFromGrid() {
         this.domain.currentCountryCodeGridResults.splice(this.domain.currentRecordIndex, 1);
-        this.domain.originalGridData = this.domain.originalGridData.filter(item => !angular.equals(item,this.domain.currentSelectedRecord));
+        this.domain.originalGridData = this.domain.originalGridData.filter(item => !angular.equals(item, this.domain.currentSelectedRecord));
         if (this.domain.currentCountryCodeGridResults.length == 0) {
             this.domain.currentRecordIndex = 0;
             this.domain.currentSelectedRecord = null;

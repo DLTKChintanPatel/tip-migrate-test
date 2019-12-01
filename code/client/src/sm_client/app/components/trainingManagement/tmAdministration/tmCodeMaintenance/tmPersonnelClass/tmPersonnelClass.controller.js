@@ -1,10 +1,10 @@
-// LINT_TAG 4A978FF92DEE22E962E2D6B7DB46D162D690AB741EA432BB06C32AE402132FAB
+// LINT_TAG E5B4CBF23374DC0324F36AFDC5A4D18FC77B421301D41C9AB951AE9B13EFD7E4
 'use strict';
 import $log from 'hlog';
 import TrainingManagementController from '../../../trainingManagement.controller';
 
 class TmPersonnelClassController extends TrainingManagementController {
-    constructor(tmpersonnelclassservice, dataService, $state, tmpersonnelclassdomain, $stateParams, $q, $scope) {
+    constructor(tmpersonnelclassservice, dataService, $state, tmpersonnelclassdomain, $stateParams, $q, $scope, messageDialogBoxService) {
         super('tmPersonnelClass', dataService, tmpersonnelclassdomain, tmpersonnelclassservice, $state, $stateParams, $q, $scope);
         this.domain = tmpersonnelclassdomain;
         this.Scope = $scope.vm;
@@ -13,17 +13,18 @@ class TmPersonnelClassController extends TrainingManagementController {
         this.userData = this.dataService.getUser().getUserData();
         this.tmPersonnelClassService = tmpersonnelclassservice;
         this.vari = this.dataService.returnLanguage();
+        this.messageDialogBoxService = messageDialogBoxService;
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
 
-        if($stateParams && $stateParams.accessType && $stateParams.accessType == "E"){
+        if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
             this.domain.viewOnly = false;
-        }else{
+        } else {
             this.domain.viewOnly = true;
         }
-        
+
         let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
@@ -41,30 +42,28 @@ class TmPersonnelClassController extends TrainingManagementController {
                 this.springlogout();
             }
         });
-
     }
 
-    triggerSave(){
+    triggerSave() {
         this.segmentScope.$broadcast('SAVE_DATA');
     }
 
-    saveData(record){
-
+    saveData(record) {
         let params = {
-            isNew: this.domain.newRecord,
-            personnelClassRecord: record,
-            businessUnit: this.userData.businessUnit
-        }
+            "isNew":                this.domain.newRecord,
+            "personnelClassRecord": record,
+            "businessUnit":         this.userData.businessUnit
+        };
 
         this.dataService.saveUpdateTmPersonnelClass( params )
             .then( data => {
                 $log.info( 'saveUpdateTmPersonnelClass: ', data );
                 if ( data.data.message ) {
                     if ( data.data.message == "DUPLICATE_PERSONNEL_CLASS" ) {
-                        this.segmentScope.$emit("SET_WARNING_MESS",this.vari[0].DUPLICATE_PERSONNEL_CLASS);
+                        this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].DUPLICATE_PERSONNEL_CLASS);
                         angular.element('#warningMess').modal('show');
-                    }else{
-                        this.segmentScope.$emit("SET_WARNING_MESS",data.data.message);
+                    } else {
+                        this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
                         angular.element('#warningMess').modal('show');
                     }
                 } else {
@@ -79,63 +78,60 @@ class TmPersonnelClassController extends TrainingManagementController {
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
             } );
-        
     }
 
-    cancelData(){
-        if(this.domain.newRecord){
-            if(this.domain.currentSelectedRecord){
+    cancelData() {
+        if (this.domain.newRecord) {
+            if (this.domain.currentSelectedRecord) {
                 this.domain.saveCancel();
                 this.segmentScope.$broadcast('CANCEL_DATA');
-            }else{
+            } else {
                 this.domain.saveCancel();
                 this.navToQueryTab();
             }
-        }else{
+        } else {
             this.domain.saveCancel();
             this.segmentScope.$broadcast('CANCEL_DATA');
         }
-        
     }
 
-    createNewSegment(){
+    createNewSegment() {
         this.domain.createRecord();
         this.navToFormViewTab();
         this.segmentScope.$broadcast('CREATE_DATA');
     }
 
-    triggerDelete(){
+    triggerDelete() {
         this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element('#cmWarningDelete').modal('show');
     }
 
-    deleteSegment(){
-
+    deleteSegment() {
         let params = {
-            isNew: false,
-            personnelClassRecord: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
-        }
+            "isNew":                false,
+            "personnelClassRecord": this.domain.currentSelectedRecord,
+            "businessUnit":         this.userData.businessUnit
+        };
         params.personnelClassRecord.RStatus = "I";
 
         this.dataService.saveUpdateTmPersonnelClass( params )
             .then( data => {
                 $log.info( 'saveUpdateTmPersonnelClass: ', data );
                 if ( data.data.message ) {
-                    this.segmentScope.$emit("SET_WARNING_MESS",data.data.message);
+                    this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
                     angular.element('#warningMess').modal('show');
                 } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
-                    if(this.domain.originalGridData.length > 0){
-                        if(this.domain.currentRecordIndex == 0){
+                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                    if (this.domain.originalGridData.length > 0) {
+                        if (this.domain.currentRecordIndex == 0) {
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }else{
+                        } else {
                             this.domain.currentRecordIndex--;
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
                         }
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('DELETE_DATA');
-                    }else{
+                    } else {
                         this.domain.currentSelectedRecord = null;
                         this.domain.saveCancel();
                         this.navToQueryTab();
@@ -144,39 +140,45 @@ class TmPersonnelClassController extends TrainingManagementController {
             } );
     }
 
-    reactivateSegment(){
+    reactivateSegment() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].PERSONNEL_CLASS);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    let params = {
+                        "isNew":                false,
+                        "personnelClassRecord": this.domain.currentSelectedRecord,
+                        "businessUnit":         this.userData.businessUnit
+                    };
+                    params.personnelClassRecord.RStatus = "A";
 
-        let params = {
-            isNew: false,
-            personnelClassRecord: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
-        }
-        params.personnelClassRecord.RStatus = "A";
-
-        this.dataService.saveUpdateTmPersonnelClass( params )
-            .then( data => {
-                $log.info( 'saveUpdateTmPersonnelClass: ', data );
-                if ( data.data.message ) {
-                    this.segmentScope.$emit("SET_WARNING_MESS",data.data.message);
-                    angular.element('#warningMess').modal('show');
-                } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
-                    if(this.domain.originalGridData.length > 0){
-                        if(this.domain.currentRecordIndex == 0){
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }else{
-                            this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }
-                        this.domain.saveCancel();
-                        this.segmentScope.$broadcast('DELETE_DATA');
-                    }else{
-                        this.domain.currentSelectedRecord = null;
-                        this.domain.saveCancel();
-                        this.navToQueryTab();
-                    }
+                    this.dataService.saveUpdateTmPersonnelClass( params )
+                        .then( data => {
+                            $log.info( 'saveUpdateTmPersonnelClass: ', data );
+                            if ( data.data.message ) {
+                                this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
+                                angular.element('#warningMess').modal('show');
+                            } else {
+                                this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                                if (this.domain.originalGridData.length > 0) {
+                                    if (this.domain.currentRecordIndex == 0) {
+                                        this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                                    } else {
+                                        this.domain.currentRecordIndex--;
+                                        this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                                    }
+                                    this.domain.saveCancel();
+                                    this.segmentScope.$broadcast('DELETE_DATA');
+                                } else {
+                                    this.domain.currentSelectedRecord = null;
+                                    this.domain.saveCancel();
+                                    this.navToQueryTab();
+                                }
+                            }
+                        } );
                 }
-            } );
+            });
     }
 
     prevRecord() {
@@ -220,19 +222,17 @@ class TmPersonnelClassController extends TrainingManagementController {
         return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
     }
 
-    navToListTab(){     
+    navToListTab() {
         this.$state.go('app.trainingmanagement.tmpersonnelclass.tmpersonnelclasslist');
     }
 
-    navToQueryTab(){
+    navToQueryTab() {
         this.$state.go('app.trainingmanagement.tmpersonnelclass.tmpersonnelclassquery');
     }
 
-    navToFormViewTab(){
+    navToFormViewTab() {
         this.$state.go('app.trainingmanagement.tmpersonnelclass.tmpersonnelclassformview');
     }
-
-
 }
 
 export default TmPersonnelClassController;

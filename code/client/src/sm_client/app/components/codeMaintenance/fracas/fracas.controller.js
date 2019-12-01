@@ -1,10 +1,10 @@
-// LINT_TAG AB73AB3D2DE492A5090F1BED4861003D3A407FB672533D3C1EB9A7A0542A1AB7
+// LINT_TAG CF63587B869E8C59296D79E39EC3E1C69F1814BB525F231DD278A5A660574448
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 
 class FracasController extends CodeMaintenanceController {
-    constructor(fracasservice, dataService, $state, fracasdomain, $stateParams, $q, $scope) {
+    constructor(fracasservice, dataService, $state, fracasdomain, $stateParams, $q, $scope, messageDialogBoxService) {
         super('fracas', dataService, fracasdomain, $state, $stateParams, $q, $scope);
         this.domain = fracasdomain;
         this.Scope = $scope.vm;
@@ -13,6 +13,7 @@ class FracasController extends CodeMaintenanceController {
         this.userData = this.dataService.getUser().getUserData();
         this.fracasService = fracasservice;
         this.vari = this.dataService.returnLanguage();
+        this.messageDialogBoxService = messageDialogBoxService;
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -146,40 +147,47 @@ class FracasController extends CodeMaintenanceController {
     }
 
     reactivateSegment() {
-        let params = {
-            //           "isNew":        false,
-            "gFracasIdentifierPk": this.domain.currentSelectedRecord.gfracasIdentifierPk,
-            "fracasIdentifier":    this.domain.currentSelectedRecord.fracasIdentifier,
-            "businessUnit":        this.userData.businessUnit,
-            //"rStatus":             this.domain.currentSelectedRecord.rStatus,
-            "description":         this.domain.currentSelectedRecord.description,
-        };
-        params.rStatus = "A";
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].FRACAS_IDENTIFIER);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    let params = {
+                        //           "isNew":        false,
+                        "gFracasIdentifierPk": this.domain.currentSelectedRecord.gfracasIdentifierPk,
+                        "fracasIdentifier":    this.domain.currentSelectedRecord.fracasIdentifier,
+                        "businessUnit":        this.userData.businessUnit,
+                        //"rStatus":             this.domain.currentSelectedRecord.rStatus,
+                        "description":         this.domain.currentSelectedRecord.description,
+                    };
+                    params.rStatus = "A";
 
-        this.dataService.saveFracasIdentifier( params )
-            .then( data => {
-                $log.info( 'saveFracasIdentifier: ', data );
-                if ( data.data.message ) {
-                    this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
-                    angular.element('#warningMess').modal('show');
-                } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
-                    if (this.domain.originalGridData.length > 0) {
-                        if (this.domain.currentRecordIndex == 0) {
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        } else {
-                            this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }
-                        this.domain.saveCancel();
-                        this.segmentScope.$broadcast('DELETE_DATA');
-                    } else {
-                        this.domain.currentSelectedRecord = null;
-                        this.domain.saveCancel();
-                        this.navToQueryTab();
-                    }
+                    this.dataService.saveFracasIdentifier( params )
+                        .then( data => {
+                            $log.info( 'saveFracasIdentifier: ', data );
+                            if ( data.data.message ) {
+                                this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
+                                angular.element('#warningMess').modal('show');
+                            } else {
+                                this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                                if (this.domain.originalGridData.length > 0) {
+                                    if (this.domain.currentRecordIndex == 0) {
+                                        this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                                    } else {
+                                        this.domain.currentRecordIndex--;
+                                        this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                                    }
+                                    this.domain.saveCancel();
+                                    this.segmentScope.$broadcast('DELETE_DATA');
+                                } else {
+                                    this.domain.currentSelectedRecord = null;
+                                    this.domain.saveCancel();
+                                    this.navToQueryTab();
+                                }
+                            }
+                        } );
                 }
-            } );
+            });
     }
 
     prevRecord() {

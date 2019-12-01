@@ -1,4 +1,4 @@
-// LINT_TAG 795F3C8107E12C785C4A8650BF0C592046C7D540965A55541860C891899C0349
+// LINT_TAG 9EBA63259704C199D96D332C9F342A5069987A3FD68806A4393C8B708CB1C805
 'use strict';
 import $log from 'hlog';
 import FracasController from '../fracas.controller';
@@ -6,8 +6,8 @@ import GridController from './../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class FracasListController extends FracasController {
-    constructor(fracasListService, dataService, $state, fracasdomain, $stateParams, $q, $scope, $location, $timeout, fracasservice) {
-        super(fracasListService, dataService, $state, fracasdomain, $stateParams, $q, $scope);
+    constructor(fracasListService, dataService, $state, fracasdomain, $stateParams, $q, $scope, $location, $timeout, fracasservice, messageDialogBoxService) {
+        super(fracasListService, dataService, $state, fracasdomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

@@ -1,11 +1,11 @@
-// LINT_TAG 88058A7ADB50FE95D51FBD1623D2F91C627E152BEB384B7A607EF6ACBFF4DF28
+// LINT_TAG 575D188F318B9E97EA8A8B14B2A776F55D8A15E360D7F3D7683CDA3F69694C63
 'use strict';
 import $log from 'hlog';
-import EventLocationController from '../eventLocation.controller'
+import EventLocationController from '../eventLocation.controller';
 
 class EventLocationQueryController extends EventLocationController {
-    constructor(eventLocationQueryService, dataService, $state, eventLocationDomain, $stateParams, $q, $scope, $location, $timeout, eventLocationService) {
-        super("eventLocationQuery", eventLocationService, dataService, $state, eventLocationDomain, $stateParams, $q, $scope, $timeout)
+    constructor(eventLocationQueryService, dataService, $state, eventLocationDomain, $stateParams, $q, $scope, $location, $timeout, eventLocationService, messageDialogBoxService) {
+        super("eventLocationQuery", eventLocationService, dataService, $state, eventLocationDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -26,10 +26,10 @@ class EventLocationQueryController extends EventLocationController {
     queryData() {
         $log.info('queryData');
         let params = {
-            eventLocation: this.domain.queryData.eventLocation,
-            eventLocDesc: this.domain.queryData.eventLocDesc,
-            rStatus: this.domain.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit,
+            "eventLocation": this.domain.queryData.eventLocation,
+            "eventLocDesc":  this.domain.queryData.eventLocDesc,
+            "rStatus":       this.domain.active == true ? "A" : "I",
+            "businessUnit":  this.userData.businessUnit,
         };
         this.eventLocationQueryService.getEventLocationList(params)
             .then(data => {
@@ -48,7 +48,6 @@ class EventLocationQueryController extends EventLocationController {
                 }
             });
     }
-
 }
 
 export default EventLocationQueryController;

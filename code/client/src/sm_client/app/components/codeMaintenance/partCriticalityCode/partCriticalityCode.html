@@ -16,7 +16,7 @@
                 <button class="btn" title="Save" ng-disabled="!vm.domain.recordEdited || vm.domain.isScreenReadOnly" ng-hide="vm.domain.currentSelectedRecord.RStatus == 'I'" ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button class="btn" title="Cancel" ng-disabled="!vm.domain.recordEdited || vm.domain.isScreenReadOnly" ng-hide="vm.domain.currentSelectedRecord.RStatus == 'I'" ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
                 
-                <button class="btn btn-primary" title="{{vm.vari[0].REACTIVATE}}" ng-disabled="!(vm.userData.menuAccessMap.MDfrmPartCriticalityCode953 && vm.userData.menuAccessMap.MDfrmPartCriticalityCode953.accessType == 'E') || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-hide="!vm.domain.currentSelectedRecord.RStatus || vm.domain.currentSelectedRecord.RStatus != 'I'" ng-click="vm.deleteOrReactivatePartCriticality()">{{ vm.vari[0].REACTIVATE }}</i></button>               
+                <button class="btn btn-primary" title="{{vm.vari[0].REACTIVATE}}" ng-disabled="!(vm.userData.menuAccessMap.MDfrmPartCriticalityCode953 && vm.userData.menuAccessMap.MDfrmPartCriticalityCode953.accessType == 'E') || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-hide="!vm.domain.currentSelectedRecord.RStatus || vm.domain.currentSelectedRecord.RStatus != 'I'" ng-click="vm.reactivatePartCriticality()">{{ vm.vari[0].REACTIVATE }}</i></button>               
             </div>
         </div>
     </div>

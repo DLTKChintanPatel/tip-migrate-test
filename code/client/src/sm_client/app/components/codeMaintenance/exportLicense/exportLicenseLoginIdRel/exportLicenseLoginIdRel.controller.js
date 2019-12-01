@@ -1,4 +1,4 @@
-// LINT_TAG A02D210602D1313FE140E4C8F6F334BEB076B9AF7482EC1F2F0A28E302142AB0
+// LINT_TAG AF1ACDAD1ABE4827472AE03B8EB661C4ADA379A30B3A5B926640CFA43FB43DDD
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -7,8 +7,8 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotG
 import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
 
 class ExportLicenseLoginIdRelController extends ExportLicenseController {
-    constructor(exportLicenseLoginIdRelService, dataService, $state, exportlicensedomain, $stateParams, $q, $scope, $location, $timeout, exportlicenseservice, $compile) {
-        super('exportLicenseLoginIdRel', dataService, exportlicensedomain, exportLicenseLoginIdRelService, $state, $stateParams, $q, $scope, $timeout, $location);
+    constructor(exportLicenseLoginIdRelService, dataService, $state, exportlicensedomain, $stateParams, $q, $scope, $location, $timeout, exportlicenseservice, $compile, messageDialogBoxService) {
+        super('exportLicenseLoginIdRel', dataService, exportlicensedomain, exportLicenseLoginIdRelService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.exportLicenseLoginIdRelService = exportLicenseLoginIdRelService;

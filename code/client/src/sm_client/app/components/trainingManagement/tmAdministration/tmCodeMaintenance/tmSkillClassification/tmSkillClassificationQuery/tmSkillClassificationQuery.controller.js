@@ -1,11 +1,11 @@
-// LINT_TAG 36FF949D29CB8A873A51BCB1E455032D2DE63CA2017A5DCF282F922DEAF806C0
+// LINT_TAG DA2772ABBCF3E0B353E0FA9B1F6767F06198A5C23C9EF4A7CD919A76B4FC4184
 'use strict';
 import $log from 'hlog';
 import TmSkillClassificationController from '../tmSkillClassification.controller';
 
 class TmSkillClassificationQueryController extends TmSkillClassificationController {
-    constructor(tmSkillClassificationQueryService, dataService, $state, tmskillclassificationdomain, $stateParams, $q, $scope, $location, $timeout, tmskillclassificationservice) {
-        super(tmSkillClassificationQueryService, dataService, $state, tmskillclassificationdomain, $stateParams, $q, $scope);
+    constructor(tmSkillClassificationQueryService, dataService, $state, tmskillclassificationdomain, $stateParams, $q, $scope, $location, $timeout, tmskillclassificationservice, messageDialogBoxService) {
+        super(tmSkillClassificationQueryService, dataService, $state, tmskillclassificationdomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

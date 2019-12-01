@@ -1,4 +1,4 @@
-// LINT_TAG 3305D24F819DC6164D9CB9C8B03347D221C0F1C972EC00FEB00ED94B7CC8052B
+// LINT_TAG 517F14D93938D7B835E7D93FFAEF156F986D5347D2D65DB6BE67B578D59FDBE5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -162,18 +162,25 @@ class AmPassFailCodeController extends ComponentController {
     }
 
     reactivateAmPfCode() {
-        let params = angular.copy(this.domain.currentAmPfRecord);
-        params.rStatus = 'A';
-        var self = this;
-        this.saveAmPfCode(params).then(data => {
-            $log.info("Reactivate result: ", data);
-            if (data.message) {
-                let warningMessage = self.getVariMessage(data.message);
-                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                self.deleteCurrentRow(self);
-            }
-        });
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].PASS_OR_FAIL_CODE);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    let params = angular.copy(this.domain.currentAmPfRecord);
+                    params.rStatus = 'A';
+                    var self = this;
+                    this.saveAmPfCode(params).then(data => {
+                        $log.info("Reactivate result: ", data);
+                        if (data.message) {
+                            let warningMessage = self.getVariMessage(data.message);
+                            self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            self.deleteCurrentRow(self);
+                        }
+                    });
+                }
+            });
     }
 }
 

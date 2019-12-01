@@ -1,11 +1,11 @@
-// LINT_TAG C35B473BB22592018CCE0444D67C4A7CF923FD52848FDE4C2C7D00777A2D188F
+// LINT_TAG 3642876F35A93FC868BF136C662F8985AF22FD558855DB9DC0DBBAAC7CCFAFE1
 'use strict';
 import $log from 'hlog';
 import BinLocationController from '../binLocation.controller';
 
 class BinLocationQueryController extends BinLocationController {
-    constructor(binLocationQueryService, dataService, $state, binlocationdomain, $stateParams, $q, $scope, $location, $timeout, binlocationservice) {
-        super(binLocationQueryService, dataService, $state, binlocationdomain, $stateParams, $q, $scope);
+    constructor(binLocationQueryService, dataService, $state, binlocationdomain, $stateParams, $q, $scope, $location, $timeout, binlocationservice, messageDialogBoxService) {
+        super(binLocationQueryService, dataService, $state, binlocationdomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

@@ -1,4 +1,4 @@
-// LINT_TAG FD2802A69B8525C7442717D1F67511890388654170BEE295ECEB9B66374D8ADB
+// LINT_TAG B4FBBC163A3A517FF3AD1DAB39333E6482BBACFC895CCB9AA77C415EFBAB5FCF
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -137,36 +137,43 @@ class ProductGroupController extends CodeMaintenanceController {
     }
 
     reactivateSegment() {
-        let params = {
-            "isNew":              false,
-            "productGroupRecord": this.domain.currentSelectedRecord,
-            "businessUnit":       this.userData.businessUnit
-        };
-        params.productGroupRecord.rstatus = "A";
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].PRODUCT_GROUP);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    let params = {
+                        "isNew":              false,
+                        "productGroupRecord": this.domain.currentSelectedRecord,
+                        "businessUnit":       this.userData.businessUnit
+                    };
+                    params.productGroupRecord.rstatus = "A";
 
-        this.dataService.saveUpdateProductGroup( params )
-            .then( data => {
-                $log.info( 'productGroup: ', data );
-                if ( data.data.message ) {
-                    this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
-                    if (this.domain.originalGridData.length > 0) {
-                        if (this.domain.currentRecordIndex == 0) {
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        } else {
-                            this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }
-                        this.domain.saveCancel();
-                        this.segmentScope.$broadcast('DELETE_DATA');
-                    } else {
-                        this.domain.currentSelectedRecord = null;
-                        this.domain.saveCancel();
-                        this.navToQueryTab();
-                    }
+                    this.dataService.saveUpdateProductGroup( params )
+                        .then( data => {
+                            $log.info( 'productGroup: ', data );
+                            if ( data.data.message ) {
+                                this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+                            } else {
+                                this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                                if (this.domain.originalGridData.length > 0) {
+                                    if (this.domain.currentRecordIndex == 0) {
+                                        this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                                    } else {
+                                        this.domain.currentRecordIndex--;
+                                        this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                                    }
+                                    this.domain.saveCancel();
+                                    this.segmentScope.$broadcast('DELETE_DATA');
+                                } else {
+                                    this.domain.currentSelectedRecord = null;
+                                    this.domain.saveCancel();
+                                    this.navToQueryTab();
+                                }
+                            }
+                        } );
                 }
-            } );
+            });
     }
 
     prevRecord() {

@@ -1,4 +1,4 @@
-// LINT_TAG 6479CE881C2DD7186C677E0A1305F6A7E43904BDC50E415AC81EA0FF1D66D767
+// LINT_TAG AB9E084562761D9B53D72D38A5CE09C905BEDB707C86E77749998434F26AE24
 'use strict';
 import $log from 'hlog';
 import ProcessCodeController from '../processCode.controller';
@@ -6,8 +6,8 @@ import GridController from './../../../grid/grid.controller';
 import { getGridInstance, gridDoubleClick } from './../../../grid/grid.controller';
 
 class ProcessCodeListController extends ProcessCodeController {
-    constructor(processCodeListService, dataService, $state, processcodedomain, $stateParams, $q, $scope, $location, $timeout, processcodeservice) {
-        super(processCodeListService, dataService, $state, processcodedomain, $stateParams, $q, $scope);
+    constructor(processCodeListService, dataService, $state, processcodedomain, $stateParams, $q, $scope, $location, $timeout, processcodeservice, messageDialogBoxService) {
+        super(processCodeListService, dataService, $state, processcodedomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

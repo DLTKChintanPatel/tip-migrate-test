@@ -1,11 +1,11 @@
-// LINT_TAG 698A68302E76A9865CD6A37655830A578A4FC4441F28C844A6EB864C6D81361E
+// LINT_TAG 77137BA07C1335F29BAD611CC37BC02EDE8E82A11653D34B49639A07B8D8BFB6
 'use strict';
 import $log from 'hlog';
 import BinLocationController from '../binLocation.controller';
 
 class BinLocationFormViewController extends BinLocationController {
-    constructor(binLocationFormViewService, dataService, $state, binlocationdomain, $stateParams, $q, $scope, $location, $timeout, binlocationservice) {
-        super(binLocationFormViewService, dataService, $state, binlocationdomain, $stateParams, $q, $scope);
+    constructor(binLocationFormViewService, dataService, $state, binlocationdomain, $stateParams, $q, $scope, $location, $timeout, binlocationservice, messageDialogBoxService) {
+        super(binLocationFormViewService, dataService, $state, binlocationdomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

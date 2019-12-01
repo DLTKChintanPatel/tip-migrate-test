@@ -1,11 +1,11 @@
-// LINT_TAG 39E77927031692D0911BB8EBAAF379DE2A415461B9762EBA2A026FAC4917FD1A
+// LINT_TAG 6B8595E28D15EA91DEEA40B47E50218429082A974BC61DF6DE760F44A49AF53B
 'use strict';
 import $log from 'hlog';
-import ManufacturerSiteController from '../manufacturerSite.controller'
+import ManufacturerSiteController from '../manufacturerSite.controller';
 
 class ManufacturerSiteFormViewController extends ManufacturerSiteController {
-    constructor(manufacturerSiteFormViewService, dataService, $state, manufacturerSiteDomain, $stateParams, $q, $scope, $location, $timeout, manufacturerSiteService) {
-        super("manufacturerSiteFormView", manufacturerSiteService, dataService, $state, manufacturerSiteDomain, $stateParams, $q, $scope, $timeout)
+    constructor(manufacturerSiteFormViewService, dataService, $state, manufacturerSiteDomain, $stateParams, $q, $scope, $location, $timeout, manufacturerSiteService, messageDialogBoxService) {
+        super("manufacturerSiteFormView", manufacturerSiteService, dataService, $state, manufacturerSiteDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -16,13 +16,13 @@ class ManufacturerSiteFormViewController extends ManufacturerSiteController {
         this.timeout = $timeout;
 
         let newManufacturerSiteRecord = {
-            businessUnit: this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit,
         };
 
         if (this.domain.newRecord) {
             this.domain.recordEdited = true;
             this.domain.saveDataDisable = false;
-            this.changeRecordTo(newManufacturerSiteRecord)
+            this.changeRecordTo(newManufacturerSiteRecord);
         } else {
             this.changeRecordTo(this.domain.currentSelectedRecord);
         }
@@ -92,12 +92,12 @@ class ManufacturerSiteFormViewController extends ManufacturerSiteController {
             return;
         }
         let params = {
-            manufacturerSite: {
+            "manufacturerSite": {
                 ...this.record,
-                rstatus: this.domain.newRecord ? 'A' : this.record.rstatus
+                "rstatus": this.domain.newRecord ? 'A' : this.record.rstatus
             },
-            isNew: this.domain.newRecord,
-            businessUnit: this.userData.businessUnit,
+            "isNew":        this.domain.newRecord,
+            "businessUnit": this.userData.businessUnit,
         };
 
         this.manufacturerSiteService.saveOrUpdateRecord(params).then(data => {
@@ -106,7 +106,6 @@ class ManufacturerSiteFormViewController extends ManufacturerSiteController {
                 this.warningMessage = this.getVariMessage(message);
                 angular.element('#warningManufacturerSiteForm').modal('show');
             } else if (data.manufacturerSite) {
-
                 if (!params.isNew) {
                     let manufacturerSite = angular.copy(data.manufacturerSite);
                     let index = this.domain.originalGridData.findIndex(row => angular.equals(row, this.domain.currentSelectedRecord));
@@ -129,7 +128,7 @@ class ManufacturerSiteFormViewController extends ManufacturerSiteController {
                     this.clearDomainFlags();
                 }, 0);
             }
-        })
+        });
     }
 
     warningModalClickOK() {

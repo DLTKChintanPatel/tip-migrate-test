@@ -1,11 +1,11 @@
-// LINT_TAG 570AC3B3365D1B9E187E08E4F7B32764D58165A0D72B9CB74F25808CDEFE5722
+// LINT_TAG A6B673804B6DF4E5AD23E7DC4718E0EADB09452D52B555E54B308FD650E28034
 'use strict';
 import $log from 'hlog';
 import DefectLocationController from '../defectLocation.controller';
 
 class DefectLocationQueryController extends DefectLocationController {
-    constructor(defectLocationQueryService, dataService, $state, defectlocationdomain, $stateParams, $q, $scope, $location, $timeout, defectlocationservice) {
-        super(defectLocationQueryService, dataService, $state, defectlocationdomain, $stateParams, $q, $scope);
+    constructor(defectLocationQueryService, dataService, $state, defectlocationdomain, $stateParams, $q, $scope, $location, $timeout, defectlocationservice, messageDialogBoxService) {
+        super(defectLocationQueryService, dataService, $state, defectlocationdomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

@@ -1,4 +1,4 @@
-// LINT_TAG 6DFBFB444173AC55E321CADCEBF685E9B3B0D3706C82A0527DEB5B2217BD5094
+// LINT_TAG B6F683F3B292180FFF7D38443CBB5C4C08ABEE3CC71822056B1ECF929CD4FA9
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -96,23 +96,30 @@ class ExportClassificationController extends ComponentController {
     }
 
     reactivateSelectedRecord() {
-        let params = {
-            "exportClassificationRecord": {
-                ...this.domain.currentSelectedRecord,
-                "RStatus": 'A'
-            },
-            "isNew": false
-        };
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].EXPORT_CLASSIFICATION);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    let params = {
+                        "exportClassificationRecord": {
+                            ...this.domain.currentSelectedRecord,
+                            "RStatus": 'A'
+                        },
+                        "isNew": false
+                    };
 
-        this.exportClassificationService.deleteOrReactivateExportClassificationRecord(params).then(data => {
-            if (data.message) {
-                let message = data.message;
-                let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.removeFromGrid();
-            }
-        });
+                    this.exportClassificationService.deleteOrReactivateExportClassificationRecord(params).then(data => {
+                        if (data.message) {
+                            let message = data.message;
+                            let warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            this.removeFromGrid();
+                        }
+                    });
+                }
+            });
     }
 
     deleteSelectedRecord() {

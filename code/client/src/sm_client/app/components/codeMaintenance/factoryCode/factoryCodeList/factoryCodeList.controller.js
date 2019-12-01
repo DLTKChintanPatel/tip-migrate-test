@@ -1,4 +1,4 @@
-// LINT_TAG 1A6C0B2CC961CFD3149ABE1239E7F7A9313056B67AAEFFA103C4F356BEBBF103
+// LINT_TAG 920FD99DEAF4B8B79C6950CF8F015741FCB76FCD32C8B9A2326426FF8DF1AE69
 'use strict';
 import $log from 'hlog';
 import FactoryCodeController from '../factoryCode.controller';
@@ -6,8 +6,8 @@ import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class FactoryCodeListController extends FactoryCodeController {
-    constructor(factoryCodeListService, dataService, $state, factorycodedomain, $stateParams, $q, $scope, $location, $timeout, factorycodeservice) {
-        super(factoryCodeListService, dataService, $state, factorycodedomain, $stateParams, $q, $scope);
+    constructor(factoryCodeListService, dataService, $state, factorycodedomain, $stateParams, $q, $scope, $location, $timeout, factorycodeservice, messageDialogBoxService) {
+        super(factoryCodeListService, dataService, $state, factorycodedomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

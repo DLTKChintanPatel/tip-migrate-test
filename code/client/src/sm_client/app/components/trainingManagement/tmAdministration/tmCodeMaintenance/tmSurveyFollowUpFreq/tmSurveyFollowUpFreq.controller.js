@@ -1,10 +1,10 @@
-// LINT_TAG E12A2B389D7B5B28E93249DDAE6EF1B7D6263D5969C6F69234B55403F6E493B
+// LINT_TAG D2BB162AF0F913C6204BE3C87860E508F5AF83F4F61B3DCD95DE51447C2EF558
 'use strict';
 import $log from 'hlog';
 import TrainingManagementController from '../../../trainingManagement.controller';
 
 class TmSurveyFollowUpFreqController extends TrainingManagementController {
-    constructor(tmsurveyfollowupfreqservice, dataService, $state, tmsurveyfollowupfreqdomain, $stateParams, $q, $scope) {
+    constructor(tmsurveyfollowupfreqservice, dataService, $state, tmsurveyfollowupfreqdomain, $stateParams, $q, $scope, messageDialogBoxService) {
         super('tmSurveyFollowUpFreq', dataService, tmsurveyfollowupfreqdomain, tmsurveyfollowupfreqservice, $state, $stateParams, $q, $scope);
         this.domain = tmsurveyfollowupfreqdomain;
         this.Scope = $scope.vm;
@@ -13,17 +13,18 @@ class TmSurveyFollowUpFreqController extends TrainingManagementController {
         this.userData = this.dataService.getUser().getUserData();
         this.tmSurveyFollowUpFreqService = tmsurveyfollowupfreqservice;
         this.vari = this.dataService.returnLanguage();
+        this.messageDialogBoxService = messageDialogBoxService;
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
 
-        if($stateParams && $stateParams.accessType && $stateParams.accessType == "E"){
+        if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
             this.domain.viewOnly = false;
-        }else{
+        } else {
             this.domain.viewOnly = true;
         }
-        
+
         let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
@@ -41,30 +42,28 @@ class TmSurveyFollowUpFreqController extends TrainingManagementController {
                 this.springlogout();
             }
         });
-
     }
 
-    triggerSave(){
+    triggerSave() {
         this.segmentScope.$broadcast('SAVE_DATA');
     }
 
-    saveData(record){
-
+    saveData(record) {
         let params = {
-            isNew: this.domain.newRecord,
-            surveyFollowUpRecord: record,
-            businessUnit: this.userData.businessUnit
-        }
+            "isNew":                this.domain.newRecord,
+            "surveyFollowUpRecord": record,
+            "businessUnit":         this.userData.businessUnit
+        };
 
         this.dataService.saveUpdateTmSurveyFollowUpFreq( params )
             .then( data => {
                 $log.info( 'saveUpdateTmSurveyFollowUpFreq: ', data );
                 if ( data.data.message ) {
                     if ( data.data.message == "DUPLICATE_FOLLOW_UP_FREQUENCY" ) {
-                        this.segmentScope.$emit("SET_WARNING_MESS",this.vari[0].DUPLICATE_FOLLOW_UP_FREQUENCY);
+                        this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].DUPLICATE_FOLLOW_UP_FREQUENCY);
                         angular.element('#warningMess').modal('show');
-                    }else{
-                        this.segmentScope.$emit("SET_WARNING_MESS",data.data.message);
+                    } else {
+                        this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
                         angular.element('#warningMess').modal('show');
                     }
                 } else {
@@ -79,63 +78,60 @@ class TmSurveyFollowUpFreqController extends TrainingManagementController {
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
             } );
-        
     }
 
-    cancelData(){
-        if(this.domain.newRecord){
-            if(this.domain.currentSelectedRecord){
+    cancelData() {
+        if (this.domain.newRecord) {
+            if (this.domain.currentSelectedRecord) {
                 this.domain.saveCancel();
                 this.segmentScope.$broadcast('CANCEL_DATA');
-            }else{
+            } else {
                 this.domain.saveCancel();
                 this.navToQueryTab();
             }
-        }else{
+        } else {
             this.domain.saveCancel();
             this.segmentScope.$broadcast('CANCEL_DATA');
         }
-        
     }
 
-    createNewSegment(){
+    createNewSegment() {
         this.domain.createRecord();
         this.navToFormViewTab();
         this.segmentScope.$broadcast('CREATE_DATA');
     }
 
-    triggerDelete(){
+    triggerDelete() {
         this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element('#cmWarningDelete').modal('show');
     }
 
-    deleteSegment(){
-
+    deleteSegment() {
         let params = {
-            isNew: false,
-            surveyFollowUpRecord: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
-        }
+            "isNew":                false,
+            "surveyFollowUpRecord": this.domain.currentSelectedRecord,
+            "businessUnit":         this.userData.businessUnit
+        };
         params.surveyFollowUpRecord.RStatus = "I";
 
         this.dataService.saveUpdateTmSurveyFollowUpFreq( params )
             .then( data => {
                 $log.info( 'saveUpdateTmSurveyFollowUpFreq: ', data );
                 if ( data.data.message ) {
-                    this.segmentScope.$emit("SET_WARNING_MESS",data.data.message);
+                    this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
                     angular.element('#warningMess').modal('show');
                 } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
-                    if(this.domain.originalGridData.length > 0){
-                        if(this.domain.currentRecordIndex == 0){
+                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                    if (this.domain.originalGridData.length > 0) {
+                        if (this.domain.currentRecordIndex == 0) {
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }else{
+                        } else {
                             this.domain.currentRecordIndex--;
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
                         }
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('DELETE_DATA');
-                    }else{
+                    } else {
                         this.domain.currentSelectedRecord = null;
                         this.domain.saveCancel();
                         this.navToQueryTab();
@@ -144,39 +140,45 @@ class TmSurveyFollowUpFreqController extends TrainingManagementController {
             } );
     }
 
-    reactivateSegment(){
+    reactivateSegment() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].SURVEY_FOLLOWUP_FREQUENCY);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    let params = {
+                        "isNew":                false,
+                        "surveyFollowUpRecord": this.domain.currentSelectedRecord,
+                        "businessUnit":         this.userData.businessUnit
+                    };
+                    params.surveyFollowUpRecord.RStatus = "A";
 
-        let params = {
-            isNew: false,
-            surveyFollowUpRecord: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
-        }
-        params.surveyFollowUpRecord.RStatus = "A";
-
-        this.dataService.saveUpdateTmSurveyFollowUpFreq( params )
-            .then( data => {
-                $log.info( 'saveUpdateTmSurveyFollowUpFreq: ', data );
-                if ( data.data.message ) {
-                    this.segmentScope.$emit("SET_WARNING_MESS",data.data.message);
-                    angular.element('#warningMess').modal('show');
-                } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
-                    if(this.domain.originalGridData.length > 0){
-                        if(this.domain.currentRecordIndex == 0){
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }else{
-                            this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }
-                        this.domain.saveCancel();
-                        this.segmentScope.$broadcast('DELETE_DATA');
-                    }else{
-                        this.domain.currentSelectedRecord = null;
-                        this.domain.saveCancel();
-                        this.navToQueryTab();
-                    }
+                    this.dataService.saveUpdateTmSurveyFollowUpFreq( params )
+                        .then( data => {
+                            $log.info( 'saveUpdateTmSurveyFollowUpFreq: ', data );
+                            if ( data.data.message ) {
+                                this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
+                                angular.element('#warningMess').modal('show');
+                            } else {
+                                this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                                if (this.domain.originalGridData.length > 0) {
+                                    if (this.domain.currentRecordIndex == 0) {
+                                        this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                                    } else {
+                                        this.domain.currentRecordIndex--;
+                                        this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                                    }
+                                    this.domain.saveCancel();
+                                    this.segmentScope.$broadcast('DELETE_DATA');
+                                } else {
+                                    this.domain.currentSelectedRecord = null;
+                                    this.domain.saveCancel();
+                                    this.navToQueryTab();
+                                }
+                            }
+                        } );
                 }
-            } );
+            });
     }
 
     prevRecord() {
@@ -220,19 +222,17 @@ class TmSurveyFollowUpFreqController extends TrainingManagementController {
         return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
     }
 
-    navToListTab(){     
+    navToListTab() {
         this.$state.go('app.trainingmanagement.tmsurveyfollowupfreq.tmsurveyfollowupfreqlist');
     }
 
-    navToQueryTab(){
+    navToQueryTab() {
         this.$state.go('app.trainingmanagement.tmsurveyfollowupfreq.tmsurveyfollowupfreqquery');
     }
 
-    navToFormViewTab(){
+    navToFormViewTab() {
         this.$state.go('app.trainingmanagement.tmsurveyfollowupfreq.tmsurveyfollowupfreqformview');
     }
-
-
 }
 
 export default TmSurveyFollowUpFreqController;
