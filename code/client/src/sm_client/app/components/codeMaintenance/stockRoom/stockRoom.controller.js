@@ -1,4 +1,4 @@
-// LINT_TAG F08CF07115FF3118E2B148F64DFD4911D750A632A6AE6FD60E64963E907000EC
+// LINT_TAG 1F0638F17ECB16469888A327DA2ACC5A5B7152C71F59E4F05BFDC34509ECAB01
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -66,9 +66,9 @@ class StockRoomController extends CodeMaintenanceController {
                 } else {
                     if ( this.domain.newRecord == true ) {
                         //this.domain.originalGridData.push(data.assetRecord);
-                        this.domain.originalGridData.push(data.stockRoom);
-                        this.domain.originalGridData.push(data.stockRoomDesc);
+                        this.domain.originalGridData.push(data);
                         this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
+                        this.domain.currentSelectedRecord = data;
                     } else {
                         this.domain.originalGridData[this.domain.currentRecordIndex].stockRoom   = data.stockRoom;
                         this.domain.originalGridData[this.domain.currentRecordIndex].stockRoomDesc   = data.stockRoomDesc;
