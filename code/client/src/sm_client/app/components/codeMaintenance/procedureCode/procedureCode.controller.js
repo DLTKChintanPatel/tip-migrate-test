@@ -1,15 +1,16 @@
-// LINT_TAG 5D426F190B638F5FAF0342DE88D2BC5A0A38D8435E9C3641D2747C6746998A08
+// LINT_TAG BD894C0E61CDD81BA0A01CA80364837F0638B95129B46BB950305E570680F210
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 
 class ProcedureCodeController extends CodeMaintenanceController {
-    constructor(procedurecodeservice, dataService, $state, procedurecodedomain, $stateParams, $q, $scope) {
+    constructor(procedurecodeservice, dataService, $state, procedurecodedomain, $stateParams, $q, $scope, messageDialogBoxService) {
         super('procedureCode', dataService, procedurecodedomain, $state, $stateParams, $q, $scope);
         this.domain = procedurecodedomain;
         this.Scope = $scope.vm;
         this.segmentScope = $scope;
         this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.procedureCodeService = procedurecodeservice;
         this.vari = this.dataService.returnLanguage();
@@ -258,6 +259,17 @@ class ProcedureCodeController extends CodeMaintenanceController {
     }
     deleteProcedureCode(params) {
         return this.dataService.deleteProcedureCode(params).then(result => result.data);
+    }
+
+    openReactivateConfirmModal() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].PROCEDURE_CODE);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.reactivateSegment();
+                }
+            });
     }
 }
 

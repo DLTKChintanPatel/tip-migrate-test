@@ -1,15 +1,16 @@
-// LINT_TAG 842BF31A8E804D2097A8CCDFF628C4BB745A12F7EF5C0DA4E071EC92EDA49CC3
+// LINT_TAG 6900581FB7715209C24C4DD9F1228D6590052DC52386CA44BB9A976B02DFC4F
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 
 class StandardDispositionController extends CodeMaintenanceController {
-    constructor(standarddispositionservice, dataService, $state, standarddispositiondomain, $stateParams, $q, $scope) {
+    constructor(standarddispositionservice, dataService, $state, standarddispositiondomain, $stateParams, $q, $scope, messageDialogBoxService) {
         super('standardDisposition', dataService, standarddispositiondomain, $state, $stateParams, $q, $scope);
         this.domain = standarddispositiondomain;
         this.Scope = $scope.vm;
         this.segmentScope = $scope;
         this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.standardDispositionService = standarddispositionservice;
         this.vari = this.dataService.returnLanguage();
@@ -235,6 +236,17 @@ class StandardDispositionController extends CodeMaintenanceController {
         } else {
             return memoText;
         }
+    }
+
+    openReactivateConfirmModal() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].STANDARD_DISPOSITION);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.reactivateSegment();
+                }
+            });
     }
 }
 

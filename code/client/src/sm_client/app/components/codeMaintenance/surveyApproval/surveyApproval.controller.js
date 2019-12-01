@@ -1,15 +1,16 @@
-// LINT_TAG 99F6EF4CF72BD314914A7320A0A9CEEEE3A5FDD547D4CC8AE2B7BC3C2201B04E
+// LINT_TAG 6903AC821EDA4C18CC30639ECFFDF4ACEC37DA76EED627DBD51D91D293723AE0
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 
 class SurveyApprovalController extends CodeMaintenanceController {
-    constructor(surveyapprovalservice, dataService, $state, surveyapprovaldomain, $stateParams, $q, $scope) {
+    constructor(surveyapprovalservice, dataService, $state, surveyapprovaldomain, $stateParams, $q, $scope, messageDialogBoxService) {
         super('surveyApproval', dataService, surveyapprovaldomain, $state, $stateParams, $q, $scope);
         this.domain = surveyapprovaldomain;
         this.Scope = $scope.vm;
         this.segmentScope = $scope;
         this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.surveyApprovalService = surveyapprovalservice;
         this.vari = this.dataService.returnLanguage();
@@ -257,6 +258,17 @@ class SurveyApprovalController extends CodeMaintenanceController {
 
     navToFormViewTab() {
         this.$state.go('app.codemaintenance.surveyapproval.surveyapprovalformview');
+    }
+
+    openReactivateConfirmModal() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].SURVEY_APPROVAL_CLASS);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.reactivateSegment();
+                }
+            });
     }
 }
 

@@ -1,15 +1,16 @@
-// LINT_TAG 4F8D208BD2B67013F8BE07F7F3EFF762806BE7A624A89385530B6181D5AB9E9F
+// LINT_TAG CED7E60D13FDAE83C55D33351989C48F1E227908D40DBECC534FEF38A5BF2DF
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 
 class IntervalTypeController extends CodeMaintenanceController {
-    constructor(intervaltypeservice, dataService, $state, intervaltypedomain, $stateParams, $q, $scope) {
+    constructor(intervaltypeservice, dataService, $state, intervaltypedomain, $stateParams, $q, $scope, messageDialogBoxService) {
         super('intervalType', dataService, intervaltypedomain, $state, $stateParams, $q, $scope);
         this.domain = intervaltypedomain;
         this.Scope = $scope.vm;
         this.segmentScope = $scope;
         this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.intervalTypeService = intervaltypeservice;
         this.vari = this.dataService.returnLanguage();
@@ -253,6 +254,17 @@ class IntervalTypeController extends CodeMaintenanceController {
 
     deleteIntervalType(params) {
         return this.dataService.deleteIntervalType(params).then(result => result.data);
+    }
+
+    openReactivateConfirmModal() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].INTERVAL_TYPE);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.reactivateSegment();
+                }
+            });
     }
 }
 

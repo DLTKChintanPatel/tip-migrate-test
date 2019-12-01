@@ -1,4 +1,4 @@
-// LINT_TAG BA6549D4C0A001E3AC98D7100B53EBEF033735785FF0194117418BB779CC51F7
+// LINT_TAG 9EBB18A8886DC0B1DD85B02B1650F6623CF13FD4C0AF529C1F88A6E09A62FED
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -42,7 +42,7 @@ class RiClauseController extends ComponentController {
     }
 
     setAccess() {
-        if(this.userData.menuAccessMap.RIfrmGClauseCode92 && this.userData.menuAccessMap.RIfrmGClauseCode92.accessType == 'E' && this.domain.currentSelectedRecord && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+        if (this.userData.menuAccessMap.RIfrmGClauseCode92 && this.userData.menuAccessMap.RIfrmGClauseCode92.accessType == 'E' && this.domain.currentSelectedRecord && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
             this.domain.isScreenReadOnly = false;
         } else {
             this.domain.isScreenReadOnly = true;
@@ -87,7 +87,7 @@ class RiClauseController extends ComponentController {
         let warningMessage = this.vari[0].DELETE_REC_YES_NO;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSelectedRecord();
                 }
             });
@@ -95,8 +95,8 @@ class RiClauseController extends ComponentController {
 
     reactivateSelectedRecord() {
         let params = {
-            businessUnit: this.domain.currentSelectedRecord.businessUnit,
-            clauseCode: this.domain.currentSelectedRecord.clauseCode
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+            "clauseCode":   this.domain.currentSelectedRecord.clauseCode
         };
 
         this.riClauseService.deleteOrReactivateClauseCode(params).then(data => {
@@ -111,8 +111,8 @@ class RiClauseController extends ComponentController {
 
     deleteSelectedRecord() {
         let params = {
-            businessUnit: this.domain.currentSelectedRecord.businessUnit,
-            clauseCode: this.domain.currentSelectedRecord.clauseCode
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+            "clauseCode":   this.domain.currentSelectedRecord.clauseCode
         };
 
         this.riClauseService.deleteOrReactivateClauseCode(params).then(data => {
@@ -165,6 +165,17 @@ class RiClauseController extends ComponentController {
 
     dataModified() {
         this.domain.recordEdited = true;
+    }
+
+    openReactivateConfirmModal() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].CLAUSE);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.reactivateSelectedRecord();
+                }
+            });
     }
 }
 

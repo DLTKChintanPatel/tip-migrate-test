@@ -1,15 +1,16 @@
-// LINT_TAG 35F21B61D0D46FA71259C506A35E86138D510C00EF83F220B41C6D55A5E20BC8
+// LINT_TAG 5451164165C00BDC903F9FA2ACBACCCB71195915EF421356F05209877D960587
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 
 class FederalSupplyCodeController extends CodeMaintenanceController {
-    constructor(federalsupplycodeservice, dataService, $state, federalsupplycodedomain, $stateParams, $q, $scope) {
+    constructor(federalsupplycodeservice, dataService, $state, federalsupplycodedomain, $stateParams, $q, $scope, messageDialogBoxService) {
         super('federalSupplyCode', dataService, federalsupplycodedomain, $state, $stateParams, $q, $scope);
         this.domain = federalsupplycodedomain;
         this.Scope = $scope.vm;
         this.segmentScope = $scope;
         this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.federalSupplyCodeService = federalsupplycodeservice;
         this.vari = this.dataService.returnLanguage();
@@ -247,6 +248,17 @@ class FederalSupplyCodeController extends CodeMaintenanceController {
     }
     deleteFederalSupplyCode(params) {
         return this.dataService.deleteFederalSupplyCode(params).then(result => result.data);
+    }
+
+    openReactivateConfirmModal() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].FEDERAL_SUPPLY_CODE);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.reactivateSegment();
+                }
+            });
     }
 }
 

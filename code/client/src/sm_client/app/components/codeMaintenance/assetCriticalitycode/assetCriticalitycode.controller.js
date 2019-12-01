@@ -1,14 +1,15 @@
-// LINT_TAG B7DC4076DDD0836535E1548BC899056A6BDF6D40ECEEE7DCE62C093A98568C66
+// LINT_TAG 9833C547DCDE8A65979F9A5FB116749251BF156F08EB286F4F58E00530665CBB
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 class AssetCriticalitycodeController extends CodeMaintenanceController {
-    constructor(assetcriticalitycodeservice, dataService, $state, assetcriticalitycodedomain, $stateParams, $q, $scope) {
+    constructor(assetcriticalitycodeservice, dataService, $state, assetcriticalitycodedomain, $stateParams, $q, $scope, messageDialogBoxService) {
         super('assetCriticalitycode', dataService, assetcriticalitycodedomain, $state, $stateParams, $q, $scope);
         this.domain = assetcriticalitycodedomain;
         this.Scope = $scope.vm;
         this.segmentScope = $scope;
         this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.assetCriticalitycodeService = assetcriticalitycodeservice;
         this.vari = this.dataService.returnLanguage();
@@ -258,6 +259,17 @@ class AssetCriticalitycodeController extends CodeMaintenanceController {
 
     deleteAssetCriticality(params) {
         return this.dataService.deleteAssetCriticality(params).then(result => result.data);
+    }
+
+    openReactivateConfirmModal() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].ASSET_CRITICALITY_CODE);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.reactivateSegment();
+                }
+            });
     }
 }
 
