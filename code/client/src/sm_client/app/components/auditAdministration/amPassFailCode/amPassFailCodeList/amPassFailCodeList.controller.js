@@ -1,4 +1,4 @@
-// LINT_TAG F7FA4C551609E3FD3173C6C6B276E9D10F3A3312680F8C275D6C94012D60005D
+// LINT_TAG EB5AA94E92F53E0BF80E1DAF85D2F79130FF7A1E0051A81FC0B26F04FC493638
 'use strict';
 import $log from 'hlog';
 import AmPassFailCodeController from '../amPassFailCode.controller';
@@ -86,7 +86,11 @@ class AmPassFailCodeListController extends AmPassFailCodeController {
             $log.info('onRowClick', e);
             self.domain.currentRecordIndex = e.rowIndex;
             if (gridDoubleClick(e)) {
-                self.domain.setCurrentAmPf(self.domain.amPfListGridData[self.domain.currentRecordIndex], self.userData.businessUnit);
+                if (this.domain.amPfMapList != null && this.domain.amPfMapList.length > 0) {
+                    self.domain.setCurrentAmPf(self.domain.amPfMapList[self.domain.currentRecordIndex], self.userData.businessUnit);
+                } else {
+                    self.domain.setCurrentAmPf(self.domain.amPfListGridData[self.domain.currentRecordIndex], self.userData.businessUnit);
+                }
                 self.$state.go('app.ampassfailcode.ampassfailcodeform', {}, { "reload": 'app.ampassfailcode.ampassfailcodeform' });
             }
         };
