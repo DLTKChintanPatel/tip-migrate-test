@@ -1,4 +1,4 @@
-// LINT_TAG 3BBEFB6EEBAF8B4F8548F535217B93B1114DCA07713C675CD93AEA8A89134F45
+// LINT_TAG FC8F7F91BEFCC49A8CED681AF9BD26925360375062EA2F5CD88F6996C8919742
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2575,6 +2575,7 @@ public class CommonCodeMaintService {
             response.setRepairDesc(gtRepairCd.getRepairDesc());
             response.setDateRevised(gtRepairCd.getDateRevised());
             response.setRevisedBy(gtRepairCd.getRevisedBy());
+            response.setBusinessUnit(gtRepairCd.getBusinessUnit());
         }
         return response;
     }
@@ -2868,8 +2869,8 @@ public class CommonCodeMaintService {
             response.setRevisedBy(ext.getRevisedBy());
             response.setFedSupplyCode(gtFedSupplyCode.getFedSupplyCode());
             response.setFedSupplyCodeDesc(gtFedSupplyCode.getFedSupplyCodeDesc());
-            /* response.setBusinessUnit(gtFedSupplyClass.getBusinessUnit());
-             * response.setRStatus(gtFedSupplyClass.getRStatus()); */
+            response.setBusinessUnit(gtFedSupplyCode.getBusinessUnit());
+             /* response.setRStatus(gtFedSupplyClass.getRStatus()); */
 
         }
         return response;
