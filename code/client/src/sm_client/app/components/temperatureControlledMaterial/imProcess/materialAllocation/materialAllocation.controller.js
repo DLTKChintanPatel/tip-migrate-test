@@ -388,7 +388,7 @@ class MaterialAllocationController extends ComponentController {
                         }
                     } else {
                         this.lowerGridDataListByInvItemNumber = result;
-                        //this.issuedQuantityFromModal = result.snBomLower.llQuantity;
+                        this.issuedQuantityFromModal = result.snBomLower.llQuantity;
                         this.openAllocationQuantityModal();
                     }
                     this.clearInventoryItemNumber();
