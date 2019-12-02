@@ -30,14 +30,14 @@ class ReceivingInspectionDateDetailService {
                 allowEditing: true,
                 alignment: 'center',
                 dataField: 'scheduleDate',
-                dataType: 'datetime',
+                dataType: 'date',
                 caption: lang.DATE_SCHEDULED
             },
             {
                 allowEditing: true,
                 alignment: 'center',
                 dataField: 'dateOrgPromised',
-                dataType: 'datetime',
+                dataType: 'date',
                 caption: lang.DATE_ORIGINALLY_PROMISED
             },
             {
