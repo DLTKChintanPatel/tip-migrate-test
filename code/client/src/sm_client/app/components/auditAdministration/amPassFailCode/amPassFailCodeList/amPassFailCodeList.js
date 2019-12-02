@@ -1,4 +1,4 @@
-// LINT_TAG 6584A4594BC11CB36F1A0347D0FFF80BFC94DD2BC4327F65247D67BDAD22167C
+// LINT_TAG 9936CA199A3B28C7BEDEB48D309D6797A5C4C24FB00331270FB75F502641CA39
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -20,7 +20,7 @@ let amPassFailCodeList = angular.module('ampassfailcodelist', [
 
         $stateProvider
             .state('app.ampassfailcode.ampassfailcodelist', {
-                "url": '/ampassfailcodelist',
+                "url":      '/ampassfailcodelist',
                 "template": '<ampassfailcodelist></ampassfailcodelist>'
             });
     })

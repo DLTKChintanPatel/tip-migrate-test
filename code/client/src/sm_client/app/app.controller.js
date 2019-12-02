@@ -1,4 +1,4 @@
-// LINT_TAG DDB10AE73EE3EBF3D7E170F78048EDA70C1C8DC915113AA5559266719ACBA489
+// LINT_TAG 88C128BC1CD0F50E83E771EE6F370D5F105EB530A4FFC09A6668B7DAF8DF7952
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -4205,14 +4205,14 @@ class AppController extends ComponentController {
                                     {
                                         "isVisible":  this.userCanViewPage('AMfrmAmObjectiveComments398'),
                                         "name":       lang.AUDIT_OBJECTIVE_COMMENTS,
-                                        "url":        "app.auditobjectivecomments.auditobjectivecommentslist",
+                                        "url":        "app.auditobjectivecomments.auditobjectivecommentsquery",
                                         "parentName": "app.auditobjectivecomments",
                                         "accessType": this.userData && this.userData.menuAccessMap.AMfrmAmObjectiveComments398 ? this.userData.menuAccessMap.AMfrmAmObjectiveComments398.accessType : "N"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('AMfrmAmPassFailCodes398'),
                                         "name":       lang.PASS_OR_FAIL_CODE,
-                                        "url":        "app.ampassfailcode.ampassfailcodelist",
+                                        "url":        "app.ampassfailcode.ampassfailcodequery",
                                         "parentName": "app.ampassfailcode",
                                         "accessType": this.userData && this.userData.menuAccessMap.AMfrmAmPassFailCodes398 ? this.userData.menuAccessMap.AMfrmAmPassFailCodes398.accessType : "N"
                                     }
