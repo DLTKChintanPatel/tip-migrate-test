@@ -371,15 +371,26 @@
                 </div>
             </div>
             <div class="row">
-                <div class="col-md-4 col-md-12">
+                <div class="col-md-4">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STORED_UID}}">{{vm.vari[0].STORED_UID}}</label>
                     <input type="text"  class="form-control" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-model="vm.record.storedUid" ng-change="vm.dataModified()" name="none" autocomplete="off">
                 </div>
-            </div>
-            <div class="row">
-                <div class="col-md-4 col-md-12">
+                <div class="col-md-4">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CONCATENATED_UID}}">{{vm.vari[0].CONCATENATED_UID}}</label>
                     <input type="text"  class="form-control" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()" ng-model="vm.record.concatenatedUid" ng-change="vm.dataModified()" name="none" autocomplete="off">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-4">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OVERRIDE_BY}}">{{vm.vari[0].OVERRIDE_BY}}</label>
+                    <input type="text" class="form-control" readonly ng-model="vm.record.overrideBy" name="none" autocomplete="off">
+                </div>
+                <div class="col-md-4">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].OVERRIDE_COMMENTS}}">{{vm.vari[0].OVERRIDE_COMMENTS}}</label>
+                    <input type="text"class="form-control" readonly ng-model="vm.record.overrideText" name="none" autocomplete="off">
+                </div>
+                <div class="col-md-4">
+                    <attachmentbar class="dropup" settings="vm.overrideAttachSettings"></attachmentbar>
                 </div>
             </div>
         </fieldset>

@@ -1,4 +1,4 @@
-// LINT_TAG EC83744C34AB591760361F109A65FCF1FA819C7964F4F52E3F4280B83047F617
+// LINT_TAG 35942EC410BF982F6C7B550C5710F86C2B0471A94C93180E735A90FC3790D9ED
 'use strict';
 import $log from 'hlog';
 import traceableElementTransactionsController from '../traceableElementTransactions.controller';
@@ -93,10 +93,23 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
             "insertFileOnly":      true
         };
 
+        this.overrideAttachSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "SN",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+
         this.setupAttachBars(self.commentsAttachSettings);
         this.setupAttachBars(self.snSpecInstAttachSettings);
         this.setupAttachBars(self.visibleAttachmentSettings);
         this.setupAttachBars(self.commentsHistAttachSettings);
+        this.setupAttachBars(self.overrideAttachSettings);
 
         $scope.checkBoxToggled = function (e) {
             $log.info(e);
@@ -158,7 +171,13 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
             this.isSfeReadOnly = true;
         }
         this.commentsAttachSettings.isViewOnly = this.isSfeReadOnly || this.isTraceElemTransactionsViewOnly();
+        if (this.record.overrideBy) {
+            this.overrideAttachSettings.attachmentGrp = this.record.overrideAttachmentGrp;
+        } else {
+            this.overrideAttachSettings.attachmentGrp = 0;
+        }
         this.loadCommentsData();
+        this.loadOverrideTextData();
         this.loadSpecInsData();
     }
 
@@ -192,6 +211,32 @@ class traceableElementTransactionsFormViewController extends traceableElementTra
             }
         } else {
             this.snComments = "";
+        }
+    }
+
+    loadOverrideTextData() {
+        if (this.record && this.record.overrideBy) {
+            let memoTextReqDto = {
+                "moduleType":   "SN",
+                "rStatus":      "A",
+                "mtsn":         this.record.overrideMtsn,
+                "businessUnit": this.record.businessUnit
+            };
+
+            if (this.record.businessUnit && memoTextReqDto.mtsn != null && memoTextReqDto.mtsn != 0) {
+                return this.traceableElementTransactionsFormViewService.getMemoText(memoTextReqDto)
+                    .then(data => {
+                        if (data && data.memoHtml !== null && data.memoHtml !== "") {
+                            this.record.overrideText = data.text;
+                        } else {
+                            this.record.overrideText = "";
+                        }
+                    });
+            } else {
+                this.record.overrideText = "";
+            }
+        } else {
+            this.record.overrideText = "";
         }
     }
 
