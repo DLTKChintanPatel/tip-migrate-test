@@ -88,6 +88,15 @@ Commit;
 -- a SQL error happens in this function.
 --
 -- --------------------------------------------------------------------------
+begin
+   execute immediate 'drop function update_end_step';
+exception when others then
+   if sqlcode != -4043 then
+      raise;
+   end if;
+end;
+/
+Commit;
 
 CREATE OR REPLACE procedure update_end_step (p_update_filename IN VARCHAR2)
 AS
