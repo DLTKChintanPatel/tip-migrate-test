@@ -1,0 +1,36 @@
+<div class="white-bk" style="padding:20px">
+    <div class="row">
+        <div class="col-md-12">
+            <div class="pull-right">
+                <div dx-check-box='{value: true}' ng-model="vm.domain.activeQuery"></div>                
+                <label> {{vm.vari[0].ACTIVE}}</label>
+                <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
+                <!-- <button class="btn btn-md btn-primary" ng-click="alert();">{{vm.vari[0].OK}}</button> -->
+                <button class="btn btn-md btn-primary" ng-click="vm.runQuery()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback form-group">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PASS_OR_FAIL_CODE}}">{{vm.vari[0].PASS_OR_FAIL_CODE}}</label>
+                <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.pfCodeQuery"
+                    capitalize="true" name="none" autocomplete="off">
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback form-group">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                <input type="text" maxlength="50" class="form-control" ng-model="vm.domain.pfCodeDescQuery"  autocomplete="off" name="none"/>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <label>{{vm.vari[0].STATUS}}</label>
+            <select class="form-control input-sm" ng-model="vm.domain.pfCodeStatQuery" ng-options="x for x in ['','P','F','N']" style="width:80px; display:inline-block"></select>
+        </div>
+    </div>
+</div>

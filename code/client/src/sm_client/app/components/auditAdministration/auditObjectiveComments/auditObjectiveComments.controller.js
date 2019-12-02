@@ -1,4 +1,4 @@
-// LINT_TAG 6420E661E73C11631967DFBE7DE6619DB81DDBD50C9D32D59B6D07584149E3B7
+// LINT_TAG FE1791A17182A9E01C7FD2DFA62F38EAA0499A5216ECD481D6BD2F62E096E38F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -164,6 +164,10 @@ class AuditObjectiveCommentsController extends ComponentController {
 
     cancelChanges() {
         this.relationScope.$broadcast('AOC_RECORD_CANCEL');
+    }
+
+    navToListTab() {
+        this.$state.go('app.auditobjectivecomments.auditobjectivecommentslist');
     }
 
     reactivateComment() {

@@ -50,30 +50,38 @@
 
         </div>
     </div>
-    <div class="Header-drawable-wrapper">
-        <ul class="nav nav-tabs" role="tablist">
-            <li id="auditObjCommList" role="presentation" ui-sref-active="active" style="max-width:12em">
-                <a id="obj_comments_list" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel"
-                    ui-sref="app.auditobjectivecomments.auditobjectivecommentslist" aria-controls="tab_disposition"
-                    role="tab">
-                    {{vm.vari[0].LIST}}
-                </a>
-            </li>
-            <li id="auditObjCommForm" role="presentation" ui-sref-active="active" style="max-width:15em">
-                <a id="obj_comments_form" ng-attr-title="{{vm.vari[0].FORM}}" class="inner_tab wrap-lablel"
-                    ui-sref="app.auditobjectivecomments.auditobjectivecommentsform" aria-controls="tab_disposition"
-                    role="tab" ng-if="vm.domain.currentAOCRecord && vm.domain.currentAOCRecord.businessUnit">
-                    {{vm.vari[0].FORM}}
-                </a>
-                <a id="obj_comments_form" ng-attr-title="{{vm.vari[0].FORM}}" class="inner_tab wrap-lablel"
-                    aria-controls="tab_disposition" role="tab"
-                    ng-if="!vm.domain.currentAOCRecord || !vm.domain.currentAOCRecord.businessUnit">
-                    {{vm.vari[0].FORM}}
-                </a>
-            </li>
-        </ul>
-    </div>
 </div>
+<div class="Header-drawable-wrapper">
+    <ul class="nav nav-tabs" role="tabquery">
+        <li id="auditObjCommQuery" role="presentation" ui-sref-active="active" style="max-width:12em">
+            <a id="obj_comments_query" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel"
+                ui-sref="app.auditobjectivecomments.auditobjectivecommentsquery" aria-controls="tab_disposition"
+                role="tab">
+                {{vm.vari[0].QUERY}}
+            </a>
+        </li>
+        <li id="auditObjCommList" role="presentation" ui-sref-active="active" style="max-width:12em">
+            <a id="obj_comments_list" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel"
+                ui-sref="app.auditobjectivecomments.auditobjectivecommentslist" aria-controls="tab_disposition"
+                role="tab">
+                {{vm.vari[0].LIST}}
+            </a>
+        </li>
+        <li id="auditObjCommForm" role="presentation" ui-sref-active="active" style="max-width:15em">
+            <a id="obj_comments_form" ng-attr-title="{{vm.vari[0].FORM}}" class="inner_tab wrap-lablel"
+                ui-sref="app.auditobjectivecomments.auditobjectivecommentsform" aria-controls="tab_disposition"
+                role="tab" ng-if="vm.domain.currentAOCRecord && vm.domain.currentAOCRecord.businessUnit">
+                {{vm.vari[0].FORM}}
+            </a>
+            <a id="obj_comments_form" ng-attr-title="{{vm.vari[0].FORM}}" class="inner_tab wrap-lablel"
+                aria-controls="tab_disposition" role="tab"
+                ng-if="!vm.domain.currentAOCRecord || !vm.domain.currentAOCRecord.businessUnit">
+                {{vm.vari[0].FORM}}
+            </a>
+        </li>
+    </ul>
+</div>
+
 <ui-view></ui-view>
 <!-- General warning model -->
 <div class="modal" id="aocSaveWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">

@@ -1,4 +1,4 @@
-// LINT_TAG 517F14D93938D7B835E7D93FFAEF156F986D5347D2D65DB6BE67B578D59FDBE5
+// LINT_TAG F303F21AE842DDA5D37C2A5C3087A950F674334BA448771EBAA9A7C6052DEF35
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -159,6 +159,10 @@ class AmPassFailCodeController extends ComponentController {
 
     cancelChanges() {
         this.relationScope.$broadcast('AMPF_RECORD_CANCEL');
+    }
+
+    navToListTab() {
+        this.$state.go('app.ampassfailcode.ampassfailcodelist');
     }
 
     reactivateAmPfCode() {

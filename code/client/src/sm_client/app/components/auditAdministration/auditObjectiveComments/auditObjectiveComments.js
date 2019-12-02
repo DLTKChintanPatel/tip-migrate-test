@@ -1,4 +1,4 @@
-// LINT_TAG 875D667CD7F318ED7EB4D42158DC3D16B76BA219C4479726D441C34A96AF8295
+// LINT_TAG B592AF6FFBB1AC6F7B730E2F5F917D1306E01C3953237148577DE75C6E772BE6
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -12,6 +12,7 @@ import * as dx from 'DevExpress';
 import auditObjectiveCommentsDomain from './auditObjectiveComments.domain';
 import auditObjectiveCommentsService from './auditObjectiveComments.svc';
 import auditObjectiveCommentsList from './auditObjectiveCommentsList/auditObjectiveCommentsList';
+import auditObjectiveCommentsQuery from './auditObjectiveCommentsQuery/auditObjectiveCommentsQuery';
 import auditObjectiveCommentsForm from './auditObjectiveCommentsForm/auditObjectiveCommentsForm';
 
 import 'angular-ui-sortable';
@@ -20,7 +21,8 @@ let auditObjectiveComments = angular.module( 'app.auditobjectivecomments', [
     'ui.router',
     'ui.bootstrap',
     auditObjectiveCommentsList.name,
-    auditObjectiveCommentsForm.name
+    auditObjectiveCommentsForm.name,
+    auditObjectiveCommentsQuery.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
