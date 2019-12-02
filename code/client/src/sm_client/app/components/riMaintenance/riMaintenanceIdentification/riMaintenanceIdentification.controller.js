@@ -21,6 +21,7 @@ import { openWarehouseFindForm } from '../../common/warehouseFindForm/warehouseF
 import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
 import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
 import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
+import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFindForm.controller';
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openCommodityFindForm } from '../../common/commodityFindForm/commodityFindForm.controller';
 import { openPartFamilyFindForm } from '../../common/partFamilyFindForm/partFamilyFindForm.controller';
@@ -720,7 +721,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
 
             {
                 "id":                      "poNumber",
-                "elementType":             "input",
+                "elementType":             "searchableinput",
                 "displayLabelID":          "PO_NUMBER",
                 "isVisible":               true,
                 "isReadOnly":              this.domain.isFieldsReadOnly, // || this.domain.riSetup.lockPoFld == 'T',
@@ -729,6 +730,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
                 "maxlength":               255,
                 "bindValue":               "poNumber",
+                "ngClickEventName":        "insertPoNumber",
                 "ngChangeEventName":       "valueChanged",
                 "isLockIconVisible":       true,
                 "isRequiredIconVisible":   false,
@@ -1939,7 +1941,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 } else if (this.domain.modifiedRiIdentRec.riRecord.siteCodeList && this.domain.modifiedRiIdentRec.riRecord.siteCode && this.domain.modifiedRiIdentRec.riRecord.siteCodeList.indexOf(this.domain.modifiedRiIdentRec.riRecord.siteCode) < 0) {
                     this.domain.modifiedRiIdentRec.riRecord.siteCode = "";
                 }
-                this.domain.modifiedRiIdentRec.riRecord.vname = data.data.supplierName;
+                this.domain.modifiedRiIdentRec.vname = data.data.supplierName;
             });
         }
     }
@@ -1958,8 +1960,29 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
         //To differentiate incase of mutiple supplier fields, set a flag anf then assign the value
         if (supplierRowData && supplierRowData.supplierNumber) {
             this.domain.modifiedRiIdentRec.riRecord.supplier = supplierRowData.supplierNumber;
+            this.domain.modifiedRiIdentRec.vname = supplierRowData.vName;
             this.valueChanged();
         }
+    }
+
+    insertPoNumber() {
+        this.findFormLoaded.poNumber = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#poNumberQuery').modal('show');
+            openPoNumberFindForm(this, true);
+        }, 0);
+    }
+
+    poNumberFindFormGridClickOK(selectedRow) {
+        angular.element('#poNumberQuery').modal('hide');
+        this.domain.modifiedRiIdentRec.riRecord.poNumber = selectedRow[0].poNumber;
+        this.domain.modifiedRiIdentRec.riRecord.lineNumber = selectedRow[0].poLine;
+        this.domain.modifiedRiIdentRec.riRecord.releaseNum = selectedRow[0].releaseNum;
+        this.domain.modifiedRiIdentRec.riRecord.partNumber = selectedRow[0].partNumber;
+        this.domain.modifiedRiIdentRec.riRecord.supplier = selectedRow[0].supplier;
+        this.domain.modifiedRiIdentRec.vname = selectedRow[0].vName;
+        this.updateSiteCode();
+        this.valueChanged();
     }
 
     handlePartNumberUpdate () {
