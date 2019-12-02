@@ -1,4 +1,4 @@
-// LINT_TAG 3692CD2861983D3A7F1433A9608D73C7F686BD4C4617D1C141DE2ABEEDE1AC4A
+// LINT_TAG 48EDFC26332A4C1B3A55AA8A52A4B9589AA1EF1AC514AF91CE3CE63589732B09
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -123,14 +123,11 @@ public class DMCategoryService {
         //Prevent duplicate on new
         if (request.isIsNew()) {
             //Check for duplicate
-            List<DmCategory> dmCategoryList = dmCategoryDAO.getDMCategoryList(
+            DmCategory dmCategoryRecored = dmCategoryDAO.getDMCategory(
                     businessUnits,
-                    dmCategory.getDmCategory(),
-                    dmCategory.getDmCategoryDesc(),
-                    null,
-                    rstat);
+                    dmCategory.getDmCategory());
 
-            if (!dmCategoryList.isEmpty() && request.isIsNew()) {
+            if (dmCategoryRecored != null && request.isIsNew()) {
                 response.setMessage("DUPLICATE_RECORD_EXIST");
                 return response;
             }
