@@ -15,12 +15,7 @@ class ncProcessReportTypeGeneralController extends ncProcessReportTypeController
         if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
             this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecord);
         }
-
-        // if(this.domain.recordEdited){
-        //     this.record = {};
-        //     this.createRecord();
-        // }
-
+        
         var self = this;
 
         $scope.$on( 'RECORD_CHANGED', function ( ) {

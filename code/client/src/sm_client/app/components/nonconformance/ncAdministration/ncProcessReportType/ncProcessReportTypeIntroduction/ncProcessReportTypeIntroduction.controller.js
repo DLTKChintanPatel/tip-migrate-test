@@ -11,10 +11,6 @@ class ncProcessReportTypeIntroductionController extends ncProcessReportTypeContr
         this.domain = ncprocessreporttypedomain;
         this.ncProcessReportTypeIntroductionService = ncProcessReportTypeIntroductionService;
         this.recordChange();
-        // this.record = {};
-        // if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
-            
-        // }
 
         // this.reportMemoText = "";
         // this.introductionMemoText = "";
