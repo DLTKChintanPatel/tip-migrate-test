@@ -1,4 +1,4 @@
-// LINT_TAG 8DE111D2A8749951A51AD70B677222150080E0E182EF2AC364005E2DA37DFF59
+// LINT_TAG 7CEEA4D6144B9818E6080E8719EDB49FC8D6956D4074DAC068AA5CFD254182B2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1591,6 +1591,19 @@ public class InterfaceToTipQaDAO {
         return response;
     }
 
+    private GItemMasterExt getDefaultItemMasterExt() {
+        GItemMasterExt gItemMasterExt = new GItemMasterExt();
+        gItemMasterExt.setRequalificationLimit(0L);
+        gItemMasterExt.setCureType("N/A");
+        gItemMasterExt.setManufacturingPlanRequired("F");
+        gItemMasterExt.setTraceByInventoryItemNumber("F");
+        gItemMasterExt.setTcmOverConsumptionVld("N");
+        gItemMasterExt.setSendBuyerMatOverConsNotif("F");
+        gItemMasterExt.setRequireManufactureDate("F");
+        gItemMasterExt.setWarnDaysPastManufacture(0L);
+        return gItemMasterExt;
+    }
+
     public Boolean processAgentItemMaster(String businessUnit, AgentInfoDTO agentInfo, long logId)
             throws Exception {
         Boolean response = false;
@@ -1652,18 +1665,25 @@ public class InterfaceToTipQaDAO {
                         applyOverwriteSettings(logId, agentInfo, stgItemMaster, itemMaster, newRecord,
                                 new HashMap<>(), propertiesToSkip);
 
-                        itemMaster.setWhoModified("SYSTEM");
-                        itemMaster.setDateModified(stgItemMaster.getHostLastModifiedDate());
+                        itemMaster.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                        itemMaster.setDateModified(dateUtils.getCurrentDBDate());
                         itemMaster.setDesignAuthority("F");
                         itemMaster.setReceivingOpportunityCount(1L);
 
                         try {
                             itemDAO.saveOrUpdateItemMaster(itemMaster, newRecord);
+                            GItemMasterExt gItemMasterExt = itemDAO.getItemMasterExtByPk(itemMaster.getGItemMasterPk());
+                            if(gItemMasterExt == null) {
+                                gItemMasterExt = getDefaultItemMasterExt();
+                                gItemMasterExt.setPartNumber(itemMaster.getPartNumber());
+                                gItemMasterExt.setBusinessUnit(businessUnit);
+                                gItemMasterExt.setgItemMasterPk(itemMaster.getGItemMasterPk());
+                                itemDAO.saveOrUpdate(gItemMasterExt);
+                            }
                         } catch (Exception e) {
                             saveResult = false;
                             errorMessage = e.getMessage();
                         }
-
                     }
                 } else {
                     GWarehouseToItemRel warehouseToItemRel = warehouseToItemRelDAO.getWarehouseToItemRel(businessUnit, stgItemMaster.getPartNumber(), stgItemMaster.getWarehouse());

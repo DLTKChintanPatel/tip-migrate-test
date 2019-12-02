@@ -1,4 +1,4 @@
-// LINT_TAG 284D04C1750CA2FDF53F6DD1A43952DB3F8D7B83879BBB843103BD8FFC3EE37F
+// LINT_TAG 28CEB5ED16D2D9BA5912D8866F0345B201B58604FA6C6550B29622AAB5F27CF2
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -3516,5 +3516,13 @@ public class ItemDAO extends BaseDAO {
         List<SnBomLower> snBomLowerList = cr.list();
 
         return snBomLowerList;
+    }
+
+    @Transactional
+    public GItemMasterExt getItemMasterExtByPk(long itemMasterPk) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GItemMasterExt.class);
+        cr.add(Restrictions.eq("gItemMasterPk", itemMasterPk));
+        return  (GItemMasterExt) cr.uniqueResult();
     }
 }
