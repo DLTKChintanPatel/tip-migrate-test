@@ -1,13 +1,13 @@
-// LINT_TAG 57236D8972C7633C759A5E49CF3FEB8420259D75AF2374026B5623F3795C6E1B
+// LINT_TAG 76AB64E784392E017BD7C37EB0F91692AFC8CDBF5CA9FD29AA061120733AAEF0
 'use strict';
 import $log from 'hlog';
-import ComplaintCodeController from '../complaintCode.controller'
+import ComplaintCodeController from '../complaintCode.controller';
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class ComplaintCodeListController extends ComplaintCodeController {
-    constructor(complaintCodeListService, dataService, $state, complaintcodedomain, $stateParams, $q, $scope, $location, $timeout, complaintcodeservice) {
-        super(complaintCodeListService, dataService, $state, complaintcodedomain, $stateParams, $q, $scope)
+    constructor(complaintCodeListService, dataService, $state, complaintcodedomain, $stateParams, $q, $scope, $location, $timeout, complaintcodeservice, messageDialogBoxService) {
+        super(complaintCodeListService, dataService, $state, complaintcodedomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -22,8 +22,8 @@ class ComplaintCodeListController extends ComplaintCodeController {
 
         let self = this;
 
-        this.routingListGridData = []
-        if(this.domain.originalGridData){
+        this.routingListGridData = [];
+        if (this.domain.originalGridData) {
             this.routingListGridData = this.domain.originalGridData;
         }
 
@@ -33,10 +33,9 @@ class ComplaintCodeListController extends ComplaintCodeController {
         $scope.$on( 'DELETE_DATA', function ( event, arg ) {
             self.updateGridRow();
         } );
+    }
 
-    } 
-
-    updateGridRow(){
+    updateGridRow() {
         let dataGrid = getGridInstance( this.gridListContainer );
         dataGrid.selectRows(this.domain.currentSelectedRecord, false );
     }
@@ -50,14 +49,14 @@ class ComplaintCodeListController extends ComplaintCodeController {
             "mode": 'row'
         };
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e ); 
+            $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
-            if(self.domain.originalGridData.length > 0){
+            if (self.domain.originalGridData.length > 0) {
                 if ( keys.length == 0 &&  self.domain.currentSelectedRecord == null) {
                     e.component.selectRowsByIndexes( 0 );
                     self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0]: {};
-                }else{
+                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0] : {};
+                } else {
                     e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
                     self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
                     self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
@@ -65,14 +64,14 @@ class ComplaintCodeListController extends ComplaintCodeController {
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );  
+            $log.info( 'onSelectionChanged', e );
             self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];           
+            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             if (gridDoubleClick(e)) {
-                self.navToFormViewTab(); 
+                self.navToFormViewTab();
             } else {
                 self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
                 self.domain.currentSelectedRecord = e.data;
@@ -81,39 +80,38 @@ class ComplaintCodeListController extends ComplaintCodeController {
         return gridConfig;
     }
 
-    getListGridColumns(lang){
+    getListGridColumns(lang) {
         let columns = [
-           {            
-               alignment: 'center',
-               dataField: 'complaintCode',
-               caption: lang.COMPLAINT_CODE
-           }, 
-           {            
-                alignment: 'center',
-                dataField: 'complaintDesc',
-                caption: lang.DESCRIPTION
-            },
-            {            
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+            {
+                "alignment": 'center',
+                "dataField": 'complaintCode',
+                "caption":   lang.COMPLAINT_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'revisedBy',
-                caption:   lang.REVISED_BY
+                "alignment": 'center',
+                "dataField": 'complaintDesc',
+                "caption":   lang.DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataType:  'date',
-                caption:   lang.DATE_REVISED,
-                dataField: 'dateRevised',
-                format:    'MM/dd/yyyy HH:mm:ss',
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption":   lang.REVISED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataType":  'date',
+                "caption":   lang.DATE_REVISED,
+                "dataField": 'dateRevised',
+                "format":    'MM/dd/yyyy HH:mm:ss',
             }
-        ]
+        ];
         return columns;
     }
-  
 }
 
 export default ComplaintCodeListController;

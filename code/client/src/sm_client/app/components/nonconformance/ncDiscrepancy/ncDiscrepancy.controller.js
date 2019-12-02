@@ -1,4 +1,4 @@
-// LINT_TAG 3CFFCF96DF4F4B90BE5329720DE4DB6F3BEDBD4F13AA3C439CC0BFB6DE0F3044
+// LINT_TAG 772246C9BDFDA31A937AE2E9AC74AFF1D45E3C9D89533EBBFE7F9D08F828FC5F
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1556,6 +1556,7 @@ class ncDiscrepancyController extends NonconformanceController {
                     ncLineList[i].ndate = this.dateToFrmtDate(ncLineList[i].ndate);
                     // ncLineList[i].ncDesc = this.removeHeadAndBodyTagsFromHTML(ncLineList[i].ncDesc);
                     // ncLineList[i].ncInvestigation = this.removeHeadAndBodyTagsFromHTML(ncLineList[i].ncInvestigation);
+                    ncLineList[i].ncDesc = ncLineList[i].ncDesc.replace(new RegExp("&lt;blank&gt;", 'g'), "<blank>");
                 }
                 let params = {
                     "ncLineList":   ncLineList,
@@ -2349,6 +2350,7 @@ class ncDiscrepancyController extends NonconformanceController {
                     return this.ncDiscrepancyService.getMemoText( memoTextReqDto )
                         .then( data => {
                             if ( data && data.text !== null && data.text !== "" ) {
+                                data.memoHtml =  data.memoHtml.replace(new RegExp("<blank>", 'g'), "&lt;blank&gt;");
                                 this.ncData.nclines[lineIndex].ncDesc = data.memoHtml;
                                 this.domain.setMemoText( memoTextReqDto.mtsn, data.memoHtml );
                             }

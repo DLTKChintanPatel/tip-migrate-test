@@ -1,4 +1,4 @@
-// LINT_TAG 6B33F31C305DE2540480E6E608950A0434FA09FFEFD2D8C66F6E1A5084E7405E
+// LINT_TAG 19642C8E03F75861F8641B29BE2A69DAA79811149443AF0EACDB7A17BF66B0F0
 'use strict';
 import $log from 'hlog';
 import AssetStatusController from '../assetStatus.controller';
@@ -166,9 +166,10 @@ class AssetStatusListController extends AssetStatusController {
             },
             {
                 "alignment": 'center',
+                "dataType":  'date',
+                "caption":   lang.DATE_REVISED,
                 "dataField": 'dateRevised',
-                "caption":   lang.DATE_REVISED
-
+                "format":    'MM/dd/yyyy HH:mm:ss',
             },
             {
                 "alignment": 'center',

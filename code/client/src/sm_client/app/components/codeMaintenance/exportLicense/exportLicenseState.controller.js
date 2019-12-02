@@ -1,17 +1,17 @@
-// LINT_TAG 15AD9C8A64EE9ADF3508EF256B6A6EEBCC3DACB626E277C51B7F7FFEDAC9B4DE
+// LINT_TAG 58FFBEF021623B3A19B60F9F7D51B6022A33D912BCC1208A1E576F08F1235FC2
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './ExportLicense.controller';
 
-class ExportLicenseStateController extends ExportLicenseController{
-      constructor(dataService, exportlicensedomain, exportlicenseservice, $state, $stateParams, $q, $scope, $timeout){
-        super('exportlicense', dataService, exportlicensedomain, exportlicenseservice, $state, $stateParams, $q, $scope, $timeout);
+class ExportLicenseStateController extends ExportLicenseController {
+    constructor(dataService, exportlicensedomain, exportlicenseservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('exportlicense', dataService, exportlicensedomain, exportlicenseservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.activate();
-    }   
-    activate() {      
-        super.activate();        
-    }    
+    }
+    activate() {
+        super.activate();
+    }
 }
 
 export default ExportLicenseStateController;

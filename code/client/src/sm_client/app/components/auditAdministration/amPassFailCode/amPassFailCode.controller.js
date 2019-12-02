@@ -1,4 +1,4 @@
-// LINT_TAG 3305D24F819DC6164D9CB9C8B03347D221C0F1C972EC00FEB00ED94B7CC8052B
+// LINT_TAG E362B4626016B916553284A506E04EC604E4F3AC32925B39C8260CF5AFA55598
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -161,19 +161,30 @@ class AmPassFailCodeController extends ComponentController {
         this.relationScope.$broadcast('AMPF_RECORD_CANCEL');
     }
 
+    navToListTab() {
+        this.$state.go('app.ampassfailcode.ampassfailcodelist');
+    }
+
     reactivateAmPfCode() {
-        let params = angular.copy(this.domain.currentAmPfRecord);
-        params.rStatus = 'A';
-        var self = this;
-        this.saveAmPfCode(params).then(data => {
-            $log.info("Reactivate result: ", data);
-            if (data.message) {
-                let warningMessage = self.getVariMessage(data.message);
-                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                self.deleteCurrentRow(self);
-            }
-        });
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].PASS_OR_FAIL_CODE);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    let params = angular.copy(this.domain.currentAmPfRecord);
+                    params.rStatus = 'A';
+                    var self = this;
+                    this.saveAmPfCode(params).then(data => {
+                        $log.info("Reactivate result: ", data);
+                        if (data.message) {
+                            let warningMessage = self.getVariMessage(data.message);
+                            self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            self.deleteCurrentRow(self);
+                        }
+                    });
+                }
+            });
     }
 }
 

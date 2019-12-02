@@ -1,4 +1,4 @@
-// LINT_TAG 13FB85EB301B39598B3EF256496B930E0F4453F7EB90406ECDAAFAEB7ECBF5BD
+// LINT_TAG 87D061B2FB5965135CDD0DEC4F846C9D316B0BB000896127EFEFFBD2D15E6D12
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -7,7 +7,7 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotG
 
 class SpecificCriteriaListController extends SpecificCriteriaController {
     constructor(specificCriteriaListService, dataService, $state, specificcriteriadomain, $stateParams, $q, $scope, $location, $timeout, workinstructiondomain, messageDialogBoxService) {
-        super('specificCriteriaList', dataService, specificcriteriadomain,specificCriteriaListService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService);
+        super('specificCriteriaList', dataService, specificcriteriadomain, specificCriteriaListService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
@@ -17,11 +17,11 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
         this.specificCriteriaListService = specificCriteriaListService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
-        this.dataService = dataService
+        this.dataService = dataService;
 
-        this.specificCriteriaListGridContainer = this.enums.SPECIFIC_CRITERIA_LIST_GRID_CONTAINER
-        this.specificCriteriaListGenericName = this.enums.SPECIFIC_CRITERIA_LIST_GENERIC_NAME
-        this.specificCriteriaList = []
+        this.specificCriteriaListGridContainer = this.enums.SPECIFIC_CRITERIA_LIST_GRID_CONTAINER;
+        this.specificCriteriaListGenericName = this.enums.SPECIFIC_CRITERIA_LIST_GENERIC_NAME;
+        this.specificCriteriaList = [];
         this.gridCanEdit = false;
         this.qyeryButton = false;
         this.repaintGrid = false;
@@ -52,11 +52,11 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
             } );
         }
 
-        $scope.$on('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
+        $scope.$on('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event, arg) {
             self.changeSelectedRow();
-         });
+        });
 
-         $scope.$on('WORK_INSTRUCTIONS_CLEARED', function(event,arg){
+        $scope.$on('WORK_INSTRUCTIONS_CLEARED', function(event, arg) {
             self.specificcriteriadomain.criteriaGridData = [];
             self.specificcriteriadomain.selectedListRow = {};
             self.specificcriteriadomain.modifiedCritRecord = null;
@@ -65,19 +65,19 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
             self.specificcriteriadomain.saveDataDisable = true;
             self.specificcriteriadomain.headerData = {};
             self.loadListData();
-         });
+        });
 
-         $scope.$on('WORK_INSTRUCTIONS_REFRESHED', function(event,arg){
+        $scope.$on('WORK_INSTRUCTIONS_REFRESHED', function(event, arg) {
             self.specificcriteriadomain.selectedListRow = {};
             self.specificcriteriadomain.modifiedCritRecord = null;
             self.updateHeaderInfo();
-         });
+        });
 
-        if(this.$state.previousState.name.includes("workinstruction")){
-            if($stateParams && $stateParams.accessType){
-                this.specificcriteriadomain.accessType = $stateParams.accessType
+        if (this.$state.previousState.name.includes("workinstruction")) {
+            if ($stateParams && $stateParams.accessType) {
+                this.specificcriteriadomain.accessType = $stateParams.accessType;
             }
-            if(!this.$state.previousState.name.includes("workinstructionspecificcriteria")){
+            if (!this.$state.previousState.name.includes("workinstructionspecificcriteria")) {
                 self.specificcriteriadomain.selectedListRow = {};
                 self.specificcriteriadomain.modifiedCritRecord = null;
             }
@@ -87,32 +87,36 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
             this.updateHeaderInfo();
             $("#workInstructionIpSpecificCriteria").addClass("active");
             this.performQueryForWorkInsSpecCrit().then(() =>{
-                this.loadListData()
+                this.loadListData();
             });
-        }
-        else{
+        } else {
             this.domain.createNewDisable = true;
             this.domain.deleteDisable = true;
-            this.loadListData()
+            this.loadListData();
         }
 
+        $scope.$on('OP_STEP_CHANGED', function(event, arg) {
+            self.specificcriteriadomain.headerData = {};
+            self.performQueryForWorkInsSpecCrit().then(() =>{
+                self.loadListData();
+            });
+        });
     }
 
-    loadListData(){
-        this.specificCriteriaList = this.specificcriteriadomain.criteriaGridData? this.specificcriteriadomain.criteriaGridData: [];
+    loadListData() {
+        this.specificCriteriaList = this.specificcriteriadomain.criteriaGridData ? this.specificcriteriadomain.criteriaGridData : [];
         this.pivotGridConfig = updatePivotGridConfig( this.specificCriteriaList );
-        let self_ = this
+        let self_ = this;
         this.mapSource = new DevExpress.data.DataSource( {
             "store":    self_.specificCriteriaList,
             "paginate": false
         } );
-        if(this.specificcriteriadomain.newQueryExecuted){
+        if (this.specificcriteriadomain.newQueryExecuted) {
             this.firstLoad = true;
             this.repaintGrid = true;
-            this.specificcriteriadomain.newQueryExecuted = false
+            this.specificcriteriadomain.newQueryExecuted = false;
             this.specificcriteriadomain.currentRecordIndex = 0;
         }
-        
     }
 
     listGetGridConfig ( self ) {
@@ -140,7 +144,7 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
 
             if ( this.specificcriteriadomain.criteriaGridData && this.specificcriteriadomain.criteriaGridData.length > 0 && this.firstLoad ) {
                 this.firstLoad = false;
@@ -176,7 +180,7 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
                                 self_.specificcriteriadomain.currentRecordIndex = 0;
                                 self_.setRecord( ( self.specificcriteriadomain.getCurrentGridResults()[self_.specificcriteriadomain.currentRecordIndex] ), self.parentScope );
                                 self_.changeSelectedRow();
-                                self_.specificcriteriadomain.createNewDisable = true
+                                self_.specificcriteriadomain.createNewDisable = true;
                             // } else {
                             //     self_.firstLoad = false;
                             }
@@ -205,9 +209,8 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
             } else {
                 this.specificcriteriadomain.currentCritRecordIndex = this.specificcriteriadomain.currentGridResults.indexOf( e.data );
                 this.specificcriteriadomain.selectedListRow = this.specificcriteriadomain.currentGridResults[this.specificcriteriadomain.currentCritRecordIndex];
-                this.changeSelectedRow()
+                this.changeSelectedRow();
             }
-
         };
         gridConfig.onRowRemoving = ( e ) => {
             $log.info( 'onRowRemoving', e );
@@ -242,51 +245,60 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
         }
     }
 
-
     // Below Code is related to IP Spec Crit in SFE Work Instruction
 
-    performQueryForWorkInsSpecCrit(){
+    performQueryForWorkInsSpecCrit() {
         let deferred = this.$q.defer();
-        if(this.workinstructiondomain.workInstructions.selectedOperationStep){
+        if (this.workinstructiondomain.workInstructions.selectedOperationStep) {
             let currentRecord = this.workinstructiondomain.workInstructions.queryType == "routing" ? this.workinstructiondomain.workInstructions.selectedRouting  : this.workinstructiondomain.workInstructions.selectedWo;
             let selectedOperationStep = this.workinstructiondomain.workInstructions.selectedOperationStep;
-            let params ={
-                operationCode: selectedOperationStep.operationCode,
-                stepOrderSub: selectedOperationStep.stepOrderSub,
-                stepOrder: selectedOperationStep.stepOrder,
-                businessUnit: selectedOperationStep.businessUnit,
-                partNumber: currentRecord ? currentRecord.partNumber :"",
+            let params = {
+                "operationCode": selectedOperationStep.operationCode,
+                "stepOrderSub":  selectedOperationStep.stepOrderSub,
+                "stepOrder":     selectedOperationStep.stepOrder,
+                "businessUnit":  selectedOperationStep.businessUnit,
+                "partNumber":    currentRecord ? currentRecord.partNumber : "",
                 // partRevision: currentRecord ? currentRecord.partRevision : ""
-            }
+            };
             this.dataService.getSpecificCriteriaList(params).then(data =>{
-                if(data.data.message){
+                if (data.data.message) {
                     this.warningMessage = data.data.message;
-                    angular.element("#specCriteriaListWarningModal").modal("show")
+                    angular.element("#specCriteriaListWarningModal").modal("show");
                     deferred.reject();
-                }
-                else{
+                } else {
                     this.specificcriteriadomain.clear();
                     this.specificcriteriadomain.criteriaGridData = data.data.ipCriteriaList;
-                    this.specificcriteriadomain.newQueryExecuted = true
+                    this.specificcriteriadomain.newQueryExecuted = true;
                     this.specificcriteriadomain.modifiedCritRecord = null;
                     deferred.resolve();
                     // this.specificcriteriadomain.clear();
                     // this.$state.go( 'app.specificcriteria.specificcriterialist' );
                 }
-            })
+            });
         }
         return deferred.promise;
     }
-    
-    navigateToDetailPage(){
-        if(this.$state.current.name.includes("app.shopfloorexecution.sfeworkinstruction.sfeworkinstructionspecificcriteria")){
-            this.$state.go( 'app.shopfloorexecution.sfeworkinstruction.sfeworkinstructionspecificcriteria.sfeworkinstructionspeccritdetail' ); 
-        }
-        else if(this.$state.current.name == "app.specificcriteria.specificcriterialist"){
-            this.$state.go( 'app.specificcriteria.specificcriteriadetail' ); 
+
+    // navigateToDetailPage(){
+    //     if(this.$state.current.name.includes("app.shopfloorexecution.sfeworkinstruction.sfeworkinstructionspecificcriteria")){
+    //         this.$state.go( 'app.shopfloorexecution.sfeworkinstruction.sfeworkinstructionspecificcriteria.sfeworkinstructionspeccritdetail' );
+    //     }
+    //     else if(this.$state.current.name == "app.specificcriteria.specificcriterialist"){
+    //         this.$state.go( 'app.specificcriteria.specificcriteriadetail' );
+    //     }
+    // }
+
+    navigateToDetailPage() {
+        if (this.$state.current.name == "app.specificcriteria.specificcriterialist") {
+            this.$state.go( 'app.specificcriteria.specificcriteriadetail' );
+        } else {
+            if (this.$state.current.name.includes("app.workinstruction.workinstructionsteprelation.workinstructionstepspecificcriteria")) {
+                this.$state.go('app.workinstruction.workinstructionsteprelation.workinstructionstepspecificcriteria.workinstructionstepspeccritdetail');
+            } else if (this.$state.current.name.includes("app.workinstruction.workordersteprelation.workorderstepspecificcriteria")) {
+                this.$state.go('app.workinstruction.workordersteprelation.workorderstepspecificcriteria.workorderstepspeccritdetail');
+            }
         }
     }
-  
 }
 
 export default SpecificCriteriaListController;

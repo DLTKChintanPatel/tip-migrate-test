@@ -1,10 +1,10 @@
-// LINT_TAG 779C2667F282ADEE48AB4AEF1E70F4BD2E2CB59D282DF974C1DB50F7E84A4A2E
+// LINT_TAG 8B6DBA8CC51FC3635CB108ECB24F62DD9DB0DE163678E24C4FD1977E9BB6BDC0
 'use strict';
-import EnvironmentController from './environment.controller'
+import EnvironmentController from './environment.controller';
 
 class EnvironmentStateController extends EnvironmentController {
-    constructor(dataService, environmentDomain, environmentService, $state, $stateParams, $q, $scope, $timeout) {
-        super('environment', environmentService, dataService, $state, environmentDomain, $stateParams, $q, $scope, $timeout);
+    constructor(dataService, environmentDomain, environmentService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('environment', environmentService, dataService, $state, environmentDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.activate();
     }

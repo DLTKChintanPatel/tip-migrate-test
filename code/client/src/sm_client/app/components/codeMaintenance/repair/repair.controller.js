@@ -1,15 +1,16 @@
-// LINT_TAG 9A6026D5F0F5B5DACAE6BD9F35684AAE9D24F2AABA10BF67BA8331DE38624B28
+// LINT_TAG A04D8372B07A759523516F6315B51C4B5E9DF71645CFA0EF5C93D02BB668D000
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 
 class RepairController extends CodeMaintenanceController {
-    constructor(repairservice, dataService, $state, repairdomain, $stateParams, $q, $scope) {
+    constructor(repairservice, dataService, $state, repairdomain, $stateParams, $q, $scope, messageDialogBoxService) {
         super('repair', dataService, repairdomain, $state, $stateParams, $q, $scope);
         this.domain = repairdomain;
         this.Scope = $scope.vm;
         this.segmentScope = $scope;
         this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.repairService = repairservice;
         this.vari = this.dataService.returnLanguage();
@@ -248,6 +249,17 @@ class RepairController extends CodeMaintenanceController {
     }
     deleteRepair(params) {
         return this.dataService.deleteRepair(params).then(result => result.data);
+    }
+
+    openReactivateConfirmModal() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].REPAIR);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.reactivateSegment();
+                }
+            });
     }
 }
 

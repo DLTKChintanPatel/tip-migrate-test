@@ -1,10 +1,11 @@
+// LINT_TAG 6D07B2555D426FBB39489590563A341D12A476FE07B501A2975CB448C44B1CF
 'use strict';
 import $log from 'hlog';
 import FracasController from '../fracas.controller';
 
 class FracasQueryController extends FracasController {
-    constructor(fracasQueryService, dataService, $state, fracasdomain, $stateParams, $q, $scope, $location, $timeout, fracasservice) {
-        super(fracasQueryService, dataService, $state, fracasdomain, $stateParams, $q, $scope);
+    constructor(fracasQueryService, dataService, $state, fracasdomain, $stateParams, $q, $scope, $location, $timeout, fracasservice, messageDialogBoxService) {
+        super(fracasQueryService, dataService, $state, fracasdomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

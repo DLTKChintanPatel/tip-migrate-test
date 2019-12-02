@@ -1,0 +1,66 @@
+// LINT_TAG 802DEF39802E7535EAE3E9439E9F19EE26325A730C8B41999C44C88AB3FE901F
+'use strict';
+import $log from 'hlog';
+import AmPassFailCodeController from '../amPassFailCode.controller';
+
+class AmPassFailCodeQueryController extends AmPassFailCodeController {
+    constructor(amPassFailCodeQueryService, dataService, $state, ampassfailcodedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('amPassFailCodeQuery', dataService, ampassfailcodedomain, amPassFailCodeQueryService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+        this.dataService = dataService;
+        this.amPassFailCodeQueryService = amPassFailCodeQueryService;
+    }
+
+    isEmpty(obj) {
+        for (var key in obj) {
+            if (obj.hasOwnProperty(key)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    runQuery() {
+        if (this.domain.recordChanged) {
+            let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
+        let params = {};
+        params.businessUnit = this.userData.businessUnit;
+        params.pfCode = this.domain.pfCodeQuery;
+        params.rStatus = this.domain.activeQuery ? 'A' : 'I';
+        params.pfCodeDesc = this.domain.pfCodeDescQuery;
+        params.pfCodeStatus = this.domain.pfCodeStatQuery;
+
+        var self = this;
+        this.amPassFailCodeQueryService.getAmPassFailCodes(params).then(data => {
+            $log.info("getAmPassFailCodes results: ", data);
+            if (data.message) {
+                let warningMessage = self.getVariMessage(data.message);
+                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                self.domain.amPfListGridData = data.amPfCodes;
+                if (self.domain.amPfListGridData && self.domain.amPfListGridData.length) {
+                    self.domain.currentRecordIndex = 0;
+                    self.domain.setCurrentAmPf(self.domain.amPfListGridData[self.domain.currentRecordIndex], this.userData.businessUnit);
+                } else {
+                    self.domain.currentRecordIndex = -1;
+                    self.domain.clearCurrent();
+                }
+                if (data.maxExceeded) {
+                    let warningMessage = self.vari[0].RESULT_EXCEEDED_MAX_RECORD_COUNT;
+                    self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+                self.navToListTab();
+            }
+        });
+    }
+
+    clearQuery() {
+        this.domain.pfCodeQuery = '';
+        this.domain.pfCodeDescQuery = '';
+        this.domain.pfCodeStatQuery = '';
+    }
+}
+
+export default AmPassFailCodeQueryController;

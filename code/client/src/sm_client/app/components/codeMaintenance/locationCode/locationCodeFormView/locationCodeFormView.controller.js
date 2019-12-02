@@ -1,11 +1,11 @@
-// LINT_TAG B0D999FB09D05435E8FEFE7DF1E9C918570F6955C96BEBC012A5291D5DBEA46B
+// LINT_TAG 72880D30E7D6F52196F5468302507F4899946A9303D9DCA6BB187870FEAB156D
 'use strict';
-import LocationCodeController from '../locationCode.controller'
+import LocationCodeController from '../locationCode.controller';
 import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
 
 class LocationCodeFormViewController extends LocationCodeController {
-    constructor(locationCodeFormViewService, dataService, $state, locationcodedomain, $stateParams, $q, $scope, $location, $timeout, locationcodeservice) {
-        super(locationCodeFormViewService, dataService, $state, locationcodedomain, $stateParams, $q, $scope)
+    constructor(locationCodeFormViewService, dataService, $state, locationcodedomain, $stateParams, $q, $scope, $compile, $location, $timeout, locationcodeservice, messageDialogBoxService) {
+        super(locationCodeFormViewService, dataService, $state, locationcodedomain, $stateParams, $q, $scope, $compile, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -17,28 +17,28 @@ class LocationCodeFormViewController extends LocationCodeController {
         this.warningMessOkClickAction = null;
 
         this.record = {};
-        if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
+        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.record = angular.copy(this.domain.currentSelectedRecord);
         }
 
-        if(this.domain.recordEdited){
+        if (this.domain.recordEdited) {
             this.record = {
-                businessUnit: this.userData.businessUnit,
-                appliesToAm: "F",
-                appliesToCa: "F",
-                appliesToCh: "F",
-                appliesToGt: "F",
-                appliesToIp: "F",
-                appliesToNc: "F",
-                appliesToRi: "F",
-                appliesToTm: "F",
-                appliesToDm: "F",
-                appliesToSn: "F",
-                appliesToIm: "F",
-                fromHost: "F",
-                useLocToBinLocRel: "F",
-                locateCode: "",
-            }
+                "businessUnit":      this.userData.businessUnit,
+                "appliesToAm":       "F",
+                "appliesToCa":       "F",
+                "appliesToCh":       "F",
+                "appliesToGt":       "F",
+                "appliesToIp":       "F",
+                "appliesToNc":       "F",
+                "appliesToRi":       "F",
+                "appliesToTm":       "F",
+                "appliesToDm":       "F",
+                "appliesToSn":       "F",
+                "appliesToIm":       "F",
+                "fromHost":          "F",
+                "useLocToBinLocRel": "F",
+                "locateCode":        "",
+            };
         }
 
         let self = this;
@@ -51,13 +51,12 @@ class LocationCodeFormViewController extends LocationCodeController {
                 self.saveData(self.record);
             } else {
                 self.showWarning();
-            } 
+            }
         } );
 
         $scope.$on( 'ERROR_ON_SAVE', function ( event, arg ) {
             self.warningMessage = self.vari[0][arg];
-         } );
-
+        } );
 
         $scope.$on( 'CANCEL_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
@@ -65,27 +64,27 @@ class LocationCodeFormViewController extends LocationCodeController {
         $scope.$on( 'CREATE_DATA', function ( ) {
             self.record = [];
             self.record = {
-                businessUnit: self.userData.businessUnit,
-                appliesToAm: "F",
-                appliesToCa: "F",
-                appliesToCh: "F",
-                appliesToGt: "F",
-                appliesToIp: "F",
-                appliesToNc: "F",
-                appliesToRi: "F",
-                appliesToTm: "F",
-                appliesToDm: "F",
-                appliesToSn: "F",
-                appliesToIm: "F",
-                fromHost: "F",
-                useLocToBinLocRel: "F",
-                locateCode: "",
-            }
+                "businessUnit":      self.userData.businessUnit,
+                "appliesToAm":       "F",
+                "appliesToCa":       "F",
+                "appliesToCh":       "F",
+                "appliesToGt":       "F",
+                "appliesToIp":       "F",
+                "appliesToNc":       "F",
+                "appliesToRi":       "F",
+                "appliesToTm":       "F",
+                "appliesToDm":       "F",
+                "appliesToSn":       "F",
+                "appliesToIm":       "F",
+                "fromHost":          "F",
+                "useLocToBinLocRel": "F",
+                "locateCode":        "",
+            };
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
-        
+
         $scope.$on( '$stateChangeStart', function ( event ) {
             if ( self.domain.recordEdited ) {
                 event.preventDefault();
@@ -97,39 +96,37 @@ class LocationCodeFormViewController extends LocationCodeController {
         } );
     }
 
-    openLoginIdForm(contact){
+    openLoginIdForm(contact) {
         this.contactLoginFind = contact;
-        angular.element("#loginIdQuery").modal("show")
+        angular.element("#loginIdQuery").modal("show");
         openLoginIdFindForm(this);
     }
 
-    loginIdFindFormGridClickOK(selectedRow){
+    loginIdFindFormGridClickOK(selectedRow) {
         angular.element('#loginIdQuery').modal('hide');
-        if(selectedRow && selectedRow[0].loginId){
-            if(this.contactLoginFind == "primary"){
+        if (selectedRow && selectedRow[0].loginId) {
+            if (this.contactLoginFind == "primary") {
                 this.record.primaryLocationContact = selectedRow[0].loginId;
             }
-            if(this.contactLoginFind == "secondary"){
+            if (this.contactLoginFind == "secondary") {
                 this.record.secondaryLocationContact = selectedRow[0].loginId;
             }
-            if(this.contactLoginFind == "alternate"){
+            if (this.contactLoginFind == "alternate") {
                 this.record.alternateLocationContact = selectedRow[0].loginId;
             }
-            
         }
     }
-    
-    showWarning(){
+
+    showWarning() {
         this.warningMessage = this.vari[0].ENTER_LOCATION_CODE;
-        this.warningMessOkClickAction = function(){
-            setTimeout(() => { $('#locateCode').focus(); }, 500);
+        this.warningMessOkClickAction = function() {
+            setTimeout(() => {
+                $('#locateCode').focus();
+            }, 500);
         };
         this.warningMessOkClick = this.warningMessOkClickAction;
         angular.element('#warningMessLocationCodeFormView').modal('show');
     }
-
-
-
 }
 
 export default LocationCodeFormViewController;

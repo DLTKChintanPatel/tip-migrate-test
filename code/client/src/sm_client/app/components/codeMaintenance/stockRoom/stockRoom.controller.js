@@ -1,15 +1,16 @@
-// LINT_TAG 5D843FBCFE8F015C2D9D1275A8A5001BAA68881D3BE2E30BC0B4A6181A942A73
+// LINT_TAG 3E447BFE31967350A783A8780A0FC05223C07CED592A81DB667DA86A7292C140
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 
 class StockRoomController extends CodeMaintenanceController {
-    constructor(stockroomservice, dataService, $state, stockroomdomain, $stateParams, $q, $scope) {
+    constructor(stockroomservice, dataService, $state, stockroomdomain, $stateParams, $q, $scope, messageDialogBoxService) {
         super('stockRoom', dataService, stockroomdomain, $state, $stateParams, $q, $scope);
         this.domain = stockroomdomain;
         this.Scope = $scope.vm;
         this.segmentScope = $scope;
         this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.stockRoomService = stockroomservice;
         this.vari = this.dataService.returnLanguage();
@@ -65,9 +66,9 @@ class StockRoomController extends CodeMaintenanceController {
                 } else {
                     if ( this.domain.newRecord == true ) {
                         //this.domain.originalGridData.push(data.assetRecord);
-                        this.domain.originalGridData.push(data.stockRoom);
-                        this.domain.originalGridData.push(data.stockRoomDesc);
+                        this.domain.originalGridData.push(data);
                         this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
+                        this.domain.currentSelectedRecord = data;
                     } else {
                         this.domain.originalGridData[this.domain.currentRecordIndex].stockRoom   = data.stockRoom;
                         this.domain.originalGridData[this.domain.currentRecordIndex].stockRoomDesc   = data.stockRoomDesc;
@@ -251,6 +252,17 @@ class StockRoomController extends CodeMaintenanceController {
 
     deleteStockRoom(params) {
         return this.dataService.deleteStockRoom(params).then(result => result.data);
+    }
+
+    openReactivateConfirmModal() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].STOCK_ROOM);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.reactivateSegment();
+                }
+            });
     }
 }
 

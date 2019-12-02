@@ -1,4 +1,4 @@
-// LINT_TAG AE9B7FE7460943FDDB33F6244E8B287A0916AF46B5CC2DE2A7A79EFD10C451DF
+// LINT_TAG 19079C473C9DE0B270316A47E96D4E5E2D86148210AE2C0B8B37A5FAC2793059
 'use strict';
 
 import $log from 'hlog';
@@ -97,16 +97,23 @@ class SfeWorkOrderPriorityController extends ComponentController {
     }
 
     reactivateSelectedRecord() {
-        let params = {
-            "sfeWorkOrderPriority": {
-                ...this.domain.currentSelectedRecord,
-                "rstatus": 'A'
-            }
-        };
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].SFE_WORK_ORDER_PRIORITY);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    let params = {
+                        "sfeWorkOrderPriority": {
+                            ...this.domain.currentSelectedRecord,
+                            "rstatus": 'A'
+                        }
+                    };
 
-        this.sfeWorkOrderPriorityService.saveOrUpdateSfeWorkOrderPriority(params).then(data => {
-            this.removeFromGrid();
-        });
+                    this.sfeWorkOrderPriorityService.saveOrUpdateSfeWorkOrderPriority(params).then(data => {
+                        this.removeFromGrid();
+                    });
+                }
+            });
     }
 
     deleteSelectedRecord() {

@@ -50,28 +50,35 @@
 
         </div>
     </div>
-    <div class="Header-drawable-wrapper">
-        <ul class="nav nav-tabs" role="tablist">
-            <li id="amPfCodeList" role="presentation" ui-sref-active="active" style="max-width:12em">
-                <a id="am_pf_list" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel"
-                    ui-sref="app.ampassfailcode.ampassfailcodelist" aria-controls="tab_disposition"
-                    role="tab">
-                    {{vm.vari[0].LIST}}
-                </a>
-            </li>
-            <li id="amPfCodeForm" role="presentation" ui-sref-active="active" style="max-width:15em">
-                <a id="am_pf_form" ng-attr-title="{{vm.vari[0].FORM}}" class="inner_tab wrap-lablel"
-                    ui-sref="app.ampassfailcode.ampassfailcodeform" aria-controls="tab_disposition"
-                    role="tab" ng-if="vm.domain.currentAmPfRecord && vm.domain.currentAmPfRecord.businessUnit">
-                    {{vm.vari[0].FORM}}
-                </a>
-                <a id="am_pf_form" ng-attr-title="{{vm.vari[0].FORM}}" class="inner_tab wrap-lablel"
-                    aria-controls="tab_disposition" role="tab"
-                    ng-if="!vm.domain.currentAmPfRecord || !vm.domain.currentAmPfRecord.businessUnit">
-                    {{vm.vari[0].FORM}}
-                </a>
-            </li>
-        </ul>
-    </div>
+</div>
+<div class="Header-drawable-wrapper">
+    <ul class="nav nav-tabs" role="tabquery">
+        <li id="amPfCodeQuery" role="presentation" ui-sref-active="active" style="max-width:12em">
+            <a id="am_pf_query" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel"
+                ui-sref="app.ampassfailcode.ampassfailcodequery" aria-controls="tab_disposition"
+                role="tab">
+                {{vm.vari[0].QUERY}}
+            </a>
+        </li>
+        <li id="amPfCodeList" role="presentation" ui-sref-active="active" style="max-width:12em">
+            <a id="am_pf_list" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel"
+                ui-sref="app.ampassfailcode.ampassfailcodelist" aria-controls="tab_disposition"
+                role="tab">
+                {{vm.vari[0].LIST}}
+            </a>
+        </li>
+        <li id="amPfCodeForm" role="presentation" ui-sref-active="active" style="max-width:15em">
+            <a id="am_pf_form" ng-attr-title="{{vm.vari[0].FORM}}" class="inner_tab wrap-lablel"
+                ui-sref="app.ampassfailcode.ampassfailcodeform" aria-controls="tab_disposition"
+                role="tab" ng-if="vm.domain.currentAmPfRecord && vm.domain.currentAmPfRecord.businessUnit">
+                {{vm.vari[0].FORM}}
+            </a>
+            <a id="am_pf_form" ng-attr-title="{{vm.vari[0].FORM}}" class="inner_tab wrap-lablel"
+                aria-controls="tab_disposition" role="tab"
+                ng-if="!vm.domain.currentAmPfRecord || !vm.domain.currentAmPfRecord.businessUnit">
+                {{vm.vari[0].FORM}}
+            </a>
+        </li>
+    </ul>
 </div>
 <ui-view></ui-view>

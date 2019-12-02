@@ -1,4 +1,4 @@
-// LINT_TAG 6F37E1A775980A0358F4E43542ED36D12A8E8AAE1C5B2BCB6A3CF65607AF8ED3
+// LINT_TAG 77389DB1B59B2821127038C9F884CF31A62F2FE0AC7CFE168AA9A66BA8243E5E
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from '../exportLicense.controller';
@@ -8,8 +8,8 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotG
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
 
 class ExportLicensePartNumberRelController extends ExportLicenseController {
-    constructor(exportLicensePartNumberRelService, dataService, $state, exportlicensedomain, $stateParams, $q, $scope, $location, $timeout, exportlicenseservice, $compile) {
-        super('exportLicensePartNumberRel', dataService, exportlicensedomain, exportLicensePartNumberRelService, $state, $stateParams, $q, $scope, $timeout, $location);
+    constructor(exportLicensePartNumberRelService, dataService, $state, exportlicensedomain, $stateParams, $q, $scope, $location, $timeout, exportlicenseservice, $compile, messageDialogBoxService) {
+        super('exportLicensePartNumberRel', dataService, exportlicensedomain, exportLicensePartNumberRelService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.redirectToState = $stateParams.redirectToState;

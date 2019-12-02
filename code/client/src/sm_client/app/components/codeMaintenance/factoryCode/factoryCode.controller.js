@@ -1,10 +1,10 @@
-// LINT_TAG 5B1BF23AC3F201E639897F83D7015718CBEBCB9585AA7B426C6D9E39E39D9B8A
+// LINT_TAG 8DC52E79D6CF07483C41438AB68DF44E0F38FC8ADA39003C0D697DD989EEE749
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 
 class FactoryCodeController extends CodeMaintenanceController {
-    constructor(factorycodeservice, dataService, $state, factorycodedomain, $stateParams, $q, $scope) {
+    constructor(factorycodeservice, dataService, $state, factorycodedomain, $stateParams, $q, $scope, messageDialogBoxService) {
         super('factoryCode', dataService, factorycodedomain, $state, $stateParams, $q, $scope);
         this.domain = factorycodedomain;
         this.Scope = $scope.vm;
@@ -13,17 +13,18 @@ class FactoryCodeController extends CodeMaintenanceController {
         this.userData = this.dataService.getUser().getUserData();
         this.factoryCodeService = factorycodeservice;
         this.vari = this.dataService.returnLanguage();
+        this.messageDialogBoxService = messageDialogBoxService;
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
 
-        if($stateParams && $stateParams.accessType && $stateParams.accessType == "E"){
+        if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
             this.domain.viewOnly = false;
-        }else{
+        } else {
             this.domain.viewOnly = true;
         }
-        
+
         let self = this;
         $scope.$on('UPDATE_LANG', function ( ) {
             self.vari = self.dataService.returnLanguage();
@@ -41,20 +42,18 @@ class FactoryCodeController extends CodeMaintenanceController {
                 this.springlogout();
             }
         });
-
     }
 
-    triggerSave(){
+    triggerSave() {
         this.segmentScope.$broadcast('SAVE_DATA');
     }
 
-    saveData(record){
-
+    saveData(record) {
         let params = {
-            isNew: this.domain.newRecord,
-            factoryRecord: record,
-            businessUnit: this.userData.businessUnit
-        }
+            "isNew":         this.domain.newRecord,
+            "factoryRecord": record,
+            "businessUnit":  this.userData.businessUnit
+        };
 
         this.saveUpdateFactoryCode( params )
             .then( data => {
@@ -75,44 +74,40 @@ class FactoryCodeController extends CodeMaintenanceController {
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
             } );
-        
     }
 
-    cancelData(){
-        if(this.domain.newRecord){
-            if(this.domain.currentSelectedRecord){
+    cancelData() {
+        if (this.domain.newRecord) {
+            if (this.domain.currentSelectedRecord) {
                 this.domain.saveCancel();
                 this.segmentScope.$broadcast('CANCEL_DATA');
-            }else{
+            } else {
                 this.domain.saveCancel();
                 this.navToQueryTab();
             }
-        }else{
+        } else {
             this.domain.saveCancel();
             this.segmentScope.$broadcast('CANCEL_DATA');
         }
-        
     }
 
-    createNewSegment(){
+    createNewSegment() {
         this.domain.createRecord();
         this.navToFormViewTab();
         this.segmentScope.$broadcast('CREATE_DATA');
     }
 
-    triggerDelete(){
+    triggerDelete() {
         this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element('#cmWarningDelete').modal('show');
     }
 
-    deleteSegment(){
-
-        
+    deleteSegment() {
         let params = {
-            isNew: false,
-            factoryRecord: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
-        }
+            "isNew":         false,
+            "factoryRecord": this.domain.currentSelectedRecord,
+            "businessUnit":  this.userData.businessUnit
+        };
         params.factoryRecord.RStatus = "I";
 
         this.saveUpdateFactoryCode( params )
@@ -122,17 +117,17 @@ class FactoryCodeController extends CodeMaintenanceController {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessFactoryCode').modal('show');
                 } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
-                    if(this.domain.originalGridData.length > 0){
-                        if(this.domain.currentRecordIndex == 0){
+                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                    if (this.domain.originalGridData.length > 0) {
+                        if (this.domain.currentRecordIndex == 0) {
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }else{
+                        } else {
                             this.domain.currentRecordIndex--;
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
                         }
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('DELETE_DATA');
-                    }else{
+                    } else {
                         this.domain.currentSelectedRecord = null;
                         this.domain.saveCancel();
                         this.navToQueryTab();
@@ -141,39 +136,45 @@ class FactoryCodeController extends CodeMaintenanceController {
             } );
     }
 
-    reactivateSegment(){
+    reactivateSegment() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].FACTORY_CODE);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    let params = {
+                        "isNew":         false,
+                        "factoryRecord": this.domain.currentSelectedRecord,
+                        "businessUnit":  this.userData.businessUnit
+                    };
+                    params.factoryRecord.RStatus = "A";
 
-        let params = {
-            isNew: false,
-            factoryRecord: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
-        }
-        params.factoryRecord.RStatus = "A";
-
-        this.saveUpdateFactoryCode( params )
-            .then( data => {
-                $log.info( 'saveUpdateFactoryCode: ', data );
-                if ( data.message ) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessFactoryCode').modal('show');
-                } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
-                    if(this.domain.originalGridData.length > 0){
-                        if(this.domain.currentRecordIndex == 0){
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }else{
-                            this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }
-                        this.domain.saveCancel();
-                        this.segmentScope.$broadcast('DELETE_DATA');
-                    }else{
-                        this.domain.currentSelectedRecord = null;
-                        this.domain.saveCancel();
-                        this.navToQueryTab();
-                    }
+                    this.saveUpdateFactoryCode( params )
+                        .then( data => {
+                            $log.info( 'saveUpdateFactoryCode: ', data );
+                            if ( data.message ) {
+                                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                                angular.element('#warningMessFactoryCode').modal('show');
+                            } else {
+                                this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                                if (this.domain.originalGridData.length > 0) {
+                                    if (this.domain.currentRecordIndex == 0) {
+                                        this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                                    } else {
+                                        this.domain.currentRecordIndex--;
+                                        this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                                    }
+                                    this.domain.saveCancel();
+                                    this.segmentScope.$broadcast('DELETE_DATA');
+                                } else {
+                                    this.domain.currentSelectedRecord = null;
+                                    this.domain.saveCancel();
+                                    this.navToQueryTab();
+                                }
+                            }
+                        } );
                 }
-            } );
+            });
     }
 
     prevRecord() {
@@ -217,15 +218,15 @@ class FactoryCodeController extends CodeMaintenanceController {
         return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
     }
 
-    navToListTab(){
+    navToListTab() {
         this.$state.go('app.codemaintenance.factorycode.factorycodelist');
     }
 
-    navToQueryTab(){
+    navToQueryTab() {
         this.$state.go('app.codemaintenance.factorycode.factorycodequery');
     }
 
-    navToFormViewTab(){
+    navToFormViewTab() {
         this.$state.go('app.codemaintenance.factorycode.factorycodeformview');
     }
 

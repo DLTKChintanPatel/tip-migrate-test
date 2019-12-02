@@ -1,10 +1,10 @@
-// LINT_TAG 5B6972E30CC23F6BF277C464F1A5F4F3FFBBB7749839AFD74A6E79DFD7CFEAB0
+// LINT_TAG 89A354C152B18E3B80DCB20F40D3D4C44923AD8293B2A6896B7FB932E56D3662
 'use strict';
-import EventLocationController from './eventLocation.controller'
+import EventLocationController from './eventLocation.controller';
 
 class EventLocationStateController extends EventLocationController {
-    constructor(dataService, eventLocationDomain, eventLocationService, $state, $stateParams, $q, $scope, $timeout) {
-        super('eventLocation', eventLocationService, dataService, $state, eventLocationDomain, $stateParams, $q, $scope, $timeout);
+    constructor(dataService, eventLocationDomain, eventLocationService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('eventLocation', eventLocationService, dataService, $state, eventLocationDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.activate();
     }

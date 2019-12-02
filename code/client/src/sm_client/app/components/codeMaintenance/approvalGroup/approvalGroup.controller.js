@@ -1,4 +1,4 @@
-// LINT_TAG 58A1CF839BF8C9330779F2A7F693F533093A9311244C54D66DAE01F1AD163474
+// LINT_TAG 91806C7B5926EE94BDB29D9F8BB8C357EBFB3C242673EF3A0E83BFB3B9BAC484
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -147,8 +147,15 @@ class ApprovalGroupController extends ComponentController {
     }
 
     reactivate() {
-        this.updateRecord(this.domain.currentSelectedRecord, "A");
-        this.scope.$broadcast('REACTIVATE_RECORD');
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].APPROVAL_GROUP);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.updateRecord(this.domain.currentSelectedRecord, "A");
+                    this.scope.$broadcast('REACTIVATE_RECORD');
+                }
+            });
     }
 
     prevRecord() {

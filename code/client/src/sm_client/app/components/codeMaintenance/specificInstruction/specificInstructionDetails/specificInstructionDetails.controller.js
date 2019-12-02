@@ -1,4 +1,4 @@
-// LINT_TAG 50C3C0F65683312176C9B98509B9E7C6A97E233620ED5E7467DD661EC51E1EE
+// LINT_TAG 3C473A028EA9410688CF2E9E1DE23B8E28628A7D7077E7AAA1648DC1EBA90839
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -70,7 +70,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             self.deleteSpecificInstruction();
         } );
         $scope.$on( 'REACTIVATE_SPECIFIC_INSTRUCTION', function ( event, args ) {
-            self.reactivateSpecificInstruction();
+            self.openReactivateConfirmModal();
         } );
         $scope.$on( 'CANCEL_CHANGES', function ( event, args ) {
             self.cancelChanges();
@@ -171,6 +171,17 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         } else {
             this.htmlEditor.option('height', '350px');
         }
+    }
+
+    openReactivateConfirmModal() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].SPECIFIC_INSTRUCTION);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.reactivateSpecificInstruction();
+                }
+            });
     }
 
     reactivateSpecificInstruction () {

@@ -1,4 +1,4 @@
-// LINT_TAG FD20506DFF61A5882FB0735DD54AF969EE0B007E681B748B1D494592BDE143EC
+// LINT_TAG 428A202EF8BFEE1D97CA4C06DBD0EA1391B322733EE618C4316CC151EEF05DE8
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -96,7 +96,18 @@ class PlanningTypeController extends ComponentController {
     }
 
     openDeleteConfirmModal() {
-        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].PLANNING_TYPE);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteOrReactivatePlanningType();
+                }
+            });
+    }
+
+    reactivatePlanningType() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

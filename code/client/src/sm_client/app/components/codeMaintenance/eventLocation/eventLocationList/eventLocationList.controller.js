@@ -1,7 +1,7 @@
-// LINT_TAG 76EA4931A98866BEEDD7DB86CA9E79293995CABAF6FE744BF9A121D155123783
+// LINT_TAG 3846B5FB0908C722275F78BBC2A7399F58F7A56681F32D12563A59E7B27FC1C5
 'use strict';
 import $log from 'hlog';
-import EventLocationController from '../eventLocation.controller'
+import EventLocationController from '../eventLocation.controller';
 import GridController from './../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -13,8 +13,8 @@ import {
 } from './../../../grid/grid.controller';
 
 class EventLocationListController extends EventLocationController {
-    constructor(eventLocationListService, dataService, $state, eventLocationDomain, $stateParams, $q, $scope, $location, $timeout, eventLocationService) {
-        super("eventLocationList", eventLocationService, dataService, $state, eventLocationDomain, $stateParams, $q, $scope, $timeout)
+    constructor(eventLocationListService, dataService, $state, eventLocationDomain, $stateParams, $q, $scope, $location, $timeout, eventLocationService, messageDialogBoxService) {
+        super("eventLocationList", eventLocationService, dataService, $state, eventLocationDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -47,8 +47,8 @@ class EventLocationListController extends EventLocationController {
             this.eventLocationListData = [];
         }
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.eventLocationListData.slice(),
-            paginate: false
+            "store":    this.eventLocationListData.slice(),
+            "paginate": false
         });
         this.eventLocationGridConfig = this.getListGridConfig(this);
     }
@@ -64,14 +64,14 @@ class EventLocationListController extends EventLocationController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -90,7 +90,7 @@ class EventLocationListController extends EventLocationController {
                     e.component.selectRowsByIndexes(0);
                     self.eventLocationRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.eventLocationRowData) {
-                        this.domain.currentSelectedRecord = self.eventLocationRowData
+                        this.domain.currentSelectedRecord = self.eventLocationRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -125,7 +125,7 @@ class EventLocationListController extends EventLocationController {
             if (gridDoubleClick(e)) {
                 this.$state.go('app.codemaintenance.eventlocation.eventlocationformview');
             }
-            this.domain.currentSelectedRecord = e.data
+            this.domain.currentSelectedRecord = e.data;
             this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
             this.changeSelectedRow();
         };

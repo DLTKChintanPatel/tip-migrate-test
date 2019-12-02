@@ -1,4 +1,4 @@
-// LINT_TAG 3AFA5665D4B0D8272848E2EFB50B7E2B35C184626B745C7A44EA33D2F30A2E7D
+// LINT_TAG 25F30EFED0C4636686EA96ECA82D52BCDA02C4C5C3C8811A1B22E4DE440C4DF
 'use strict';
 import $log from 'hlog';
 import CommodityCodeController from '../commodityCode.controller';
@@ -6,8 +6,8 @@ import GridController from '../../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring, gridGetRowIndexByKey, gridDeleteRow } from '../../../grid/grid.controller';
 
 class CommodityCodeClauseCodeRelationController extends CommodityCodeController {
-    constructor(commodityCodeClauseCodeRelationService, dataService, $state, commoditycodedomain, $stateParams, $q, $scope, $compile, $location, $timeout, commoditycodeservice) {
-        super(commodityCodeClauseCodeRelationService, dataService, $state, commoditycodedomain, $stateParams, $q, $scope, $compile);
+    constructor(commodityCodeClauseCodeRelationService, dataService, $state, commoditycodedomain, $stateParams, $q, $scope, $compile, $location, $timeout, commoditycodeservice, messageDialogBoxService) {
+        super(commodityCodeClauseCodeRelationService, dataService, $state, commoditycodedomain, $stateParams, $q, $scope, $compile, messageDialogBoxService);
         super.activate();
         this.commodityCodeClauseCodeRelationService = commodityCodeClauseCodeRelationService;
         this.domain = commoditycodedomain;

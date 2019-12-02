@@ -1,4 +1,4 @@
-// LINT_TAG D3E908E6C75470F81566A4365189207C2EF3AB49129E6CC9340ECBF15B095886
+// LINT_TAG 79A0E6D9FD5234E94408D6CB05A2D1735E8076CD193C27BB758115A2EA1C9D27
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -39,16 +39,15 @@ class DMTaskCodeController extends CodeMaintenanceController {
             }
         });
 
-        if(!this.$state.previousState.name.includes("app.dmtaskcode")){
+        if (!this.$state.previousState.name.includes("app.dmtaskcode")) {
             this.domain.clear();
         }
 
         this.setAccess();
-
     }
 
     setAccess() {
-        if(this.userData.menuAccessMap.DMfrmGTaskCodes649 && this.userData.menuAccessMap.DMfrmGTaskCodes649.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+        if (this.userData.menuAccessMap.DMfrmGTaskCodes649 && this.userData.menuAccessMap.DMfrmGTaskCodes649.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
             this.domain.isScreenReadOnly = false;
         } else {
             this.domain.isScreenReadOnly = true;
@@ -117,20 +116,31 @@ class DMTaskCodeController extends CodeMaintenanceController {
         let warningMessage = this.vari[0].DELETE_REC_YES_NO;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord('I');
+                }
+            });
+    }
+
+    openReactivateConfirmModal() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].TASK_CODE);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteOrReactivateSelectedRecord('A');
                 }
             });
     }
 
     deleteOrReactivateSelectedRecord(rStatus) {
         let params = {
-            gtaskCode: {
+            "gtaskCode": {
                 ...this.domain.currentSelectedRecord,
-                rstatus: rStatus
+                "rstatus": rStatus
             },
-            businessUnit: this.userData.businessUnit,
-            isNew: false
+            "businessUnit": this.userData.businessUnit,
+            "isNew":        false
         };
 
         this.dmTaskCodeService.updateSaveDmTaskCode(params).then(data => {

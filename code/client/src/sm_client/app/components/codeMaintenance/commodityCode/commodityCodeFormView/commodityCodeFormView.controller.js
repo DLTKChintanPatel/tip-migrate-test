@@ -1,10 +1,10 @@
-// LINT_TAG A09C671BA2E97A134F047105F36AC3BACFAE8440FFA444183E8DB1483205DCC9
+// LINT_TAG 7BA102E26CFB5A36D62A547A35100A4C919DE9809F04BCA4884DCA94C192428F
 'use strict';
-import CommodityCodeController from '../commodityCode.controller'
+import CommodityCodeController from '../commodityCode.controller';
 
 class CommodityCodeFormViewController extends CommodityCodeController {
-    constructor(commodityCodeFormViewService, dataService, $state, commoditycodedomain, $stateParams, $q, $scope, $compile, $location, $timeout, commoditycodeservice) {
-        super(commodityCodeFormViewService, dataService, $state, commoditycodedomain, $stateParams, $q, $scope, $compile)
+    constructor(commodityCodeFormViewService, dataService, $state, commoditycodedomain, $stateParams, $q, $scope, $compile, $location, $timeout, commoditycodeservice, messageDialogBoxService) {
+        super(commodityCodeFormViewService, dataService, $state, commoditycodedomain, $stateParams, $q, $scope, $compile, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -16,15 +16,15 @@ class CommodityCodeFormViewController extends CommodityCodeController {
         this.warningMessOkClickAction = null;
 
         this.record = {};
-        if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
+        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.record = angular.copy(this.domain.currentSelectedRecord);
         }
 
-        if(this.domain.recordEdited){
+        if (this.domain.recordEdited) {
             this.record = {
-                businessUnit: this.userData.businessUnit,
-                opportunityCount: 1
-            }
+                "businessUnit":     this.userData.businessUnit,
+                "opportunityCount": 1
+            };
         }
 
         let self = this;
@@ -39,14 +39,18 @@ class CommodityCodeFormViewController extends CommodityCodeController {
                 } else {
                     self.warningMessage = self.vari[0].ENTER_COMMODITY_CODE;
                     self.warningMessOkClickAction = () => {
-                        setTimeout(() => { $('#commRefNum').focus(); }, 500);
+                        setTimeout(() => {
+                            $('#commRefNum').focus();
+                        }, 500);
                     };
                     angular.element('#warningMessCommodityCodeFormView').modal('show');
                 }
             } else {
                 self.warningMessage = self.vari[0].OPPORTUNITY_COUNT_MUST_BE_A_NUMBER;
                 self.warningMessOkClickAction = () => {
-                    setTimeout(() => { $('#opportunityCount').focus(); }, 500);
+                    setTimeout(() => {
+                        $('#opportunityCount').focus();
+                    }, 500);
                 };
                 angular.element('#warningMessCommodityCodeFormView').modal('show');
             }
@@ -57,14 +61,14 @@ class CommodityCodeFormViewController extends CommodityCodeController {
         $scope.$on( 'CREATE_DATA', function ( ) {
             self.record = [];
             self.record = {
-                businessUnit: self.userData.businessUnit,
-                opportunityCount: 1
-            }
+                "businessUnit":     self.userData.businessUnit,
+                "opportunityCount": 1
+            };
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
-        
+
         $scope.$on( '$stateChangeStart', function ( event ) {
             if ( self.domain.recordEdited ) {
                 event.preventDefault();
@@ -79,13 +83,13 @@ class CommodityCodeFormViewController extends CommodityCodeController {
     warningMessOkClick() {
         let action = this.warningMessOkClickAction;
         this.warningMessOkClickAction = null;
-        if(action) {
+        if (action) {
             action();
         }
     }
 
     opportunityCountIsBlurred () {
-        if(this.record.opportunityCount === null) {
+        if (this.record.opportunityCount === null) {
             this.record.opportunityCount = 1;
         }
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 14576FFEBD6CDA290C96DB92D03C83D47269B5745186DE6CB43812F3D2D369A8
+// LINT_TAG EC01D960321C8C87DD68CB0DF715590A0A0BA1DB531A90C9C0530AE388934763
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -38,7 +38,7 @@ class CriteriaStatusController extends ComponentController {
             }
         });
 
-        if(!this.$state.previousState.name.includes("app.codemaintenance.criteriastatus")){
+        if (!this.$state.previousState.name.includes("app.codemaintenance.criteriastatus")) {
             this.domain.clear();
         }
 
@@ -46,7 +46,7 @@ class CriteriaStatusController extends ComponentController {
     }
 
     setAccess() {
-        if(this.userData.menuAccessMap.MDfrmCriteriaStatus953 && this.userData.menuAccessMap.MDfrmCriteriaStatus953.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+        if (this.userData.menuAccessMap.MDfrmCriteriaStatus953 && this.userData.menuAccessMap.MDfrmCriteriaStatus953.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
             this.domain.isScreenReadOnly = false;
         } else {
             this.domain.isScreenReadOnly = true;
@@ -91,18 +91,29 @@ class CriteriaStatusController extends ComponentController {
         let warningMessage = this.vari[0].DELETE_REC_YES_NO;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord('I');
+                }
+            });
+    }
+
+    openReactiveConfirmModal() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].CRITERIA_STATUS);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteOrReactivateSelectedRecord('A');
                 }
             });
     }
 
     deleteOrReactivateSelectedRecord(rStatus) {
         let params = {
-            criteriaStatus: {
+            "criteriaStatus": {
                 ...this.domain.currentSelectedRecord
             },
-            businessUnit: this.domain.currentSelectedRecord.businessUnit
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
 
         delete params.criteriaStatus.dateModified;

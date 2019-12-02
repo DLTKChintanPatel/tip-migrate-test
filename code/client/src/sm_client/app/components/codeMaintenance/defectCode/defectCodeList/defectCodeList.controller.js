@@ -1,4 +1,4 @@
-// LINT_TAG 45249AAA2D45F489D3C5EC28EB8C8C4F8500E3C270CA50C17037587AF207EE5D
+// LINT_TAG 5BE8E5160ED154C494044E0899B06F99173F23B81FCBE201ECC8A703469FE595
 'use strict';
 import $log from 'hlog';
 import DefectCodeController from '../defectCode.controller';
@@ -6,8 +6,8 @@ import GridController from './../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class DefectCodeListController extends DefectCodeController {
-    constructor(defectCodeListService, dataService, $state, defectcodedomain, $stateParams, $q, $scope, $location, $timeout, defectcodeservice) {
-        super(defectCodeListService, dataService, $state, defectcodedomain, $stateParams, $q, $scope);
+    constructor(defectCodeListService, dataService, $state, defectcodedomain, $stateParams, $q, $scope, $location, $timeout, defectcodeservice, messageDialogBoxService) {
+        super(defectCodeListService, dataService, $state, defectcodedomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

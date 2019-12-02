@@ -1,4 +1,4 @@
-// LINT_TAG 82A0EF0AA45AD7C78F8E86A9534D4EE6727C7FD87DC71A7A8348533F662EF20B
+// LINT_TAG B3B7176C3E81760775DDE097371404EFF28A3AA6430803426198F4F563ED8A8E
 'use strict';
 import $log from 'hlog';
 import AmPassFailCodeController from '../amPassFailCode.controller';
@@ -16,12 +16,12 @@ class AmPassFailCodeListController extends AmPassFailCodeController {
         this.ampfListGridConfig = this.getGridConfig();
 
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.domain.amPfListGridData,
-            paginate: false
+            "store":    this.domain.amPfListGridData,
+            "paginate": false
         });
         this.gridcanedit = false;
 
-        var self = this
+        var self = this;
 
         $scope.$on('AMPF_RECORD_CHANGED', function (event, arg) {
             self.changeSelectedRow();
@@ -43,10 +43,10 @@ class AmPassFailCodeListController extends AmPassFailCodeController {
         gridConfig.scrolling = {
             "mode": "virtual"
         };
-        gridConfig.height = 500
+        gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results',
-        }
+            "dataSource": 'vm.results',
+        };
 
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -56,13 +56,13 @@ class AmPassFailCodeListController extends AmPassFailCodeController {
             let filter = dataGrid.getCombinedFilter();
             let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
             if (filter) {
-                self.domain.currentAmPfRecord = {}
+                self.domain.currentAmPfRecord = {};
             }
             if (!self.isEmpty(self.domain.currentAmPfRecord)) {
                 self.changeSelectedRow();
             } else {
                 e.component.selectRowsByIndexes(0);
-                self.domain.setCurrentAmPf(e.component.getSelectedRowsData()[0], self.userData.businessUnit)
+                self.domain.setCurrentAmPf(e.component.getSelectedRowsData()[0], self.userData.businessUnit);
             }
             self.mapSource.filter(filter ? filter : null);
             self.mapSource.sort(sortOptions ? sortOptions : null);
@@ -76,21 +76,24 @@ class AmPassFailCodeListController extends AmPassFailCodeController {
                         self.domain.amPfMapList = items;
                     });
             }
-
-        }
+        };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             self.domain.setCurrentAmPf(e.selectedRowsData[0], self.userData.businessUnit);
             self.changeSelectedRow();
-        }
+        };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             self.domain.currentRecordIndex = e.rowIndex;
             if (gridDoubleClick(e)) {
-                self.domain.setCurrentAmPf(self.domain.amPfListGridData[self.domain.currentRecordIndex], self.userData.businessUnit);
+                if (this.domain.amPfMapList != null && this.domain.amPfMapList.length > 0) {
+                    self.domain.setCurrentAmPf(self.domain.amPfMapList[self.domain.currentRecordIndex], self.userData.businessUnit);
+                } else {
+                    self.domain.setCurrentAmPf(self.domain.amPfListGridData[self.domain.currentRecordIndex], self.userData.businessUnit);
+                }
                 self.$state.go('app.ampassfailcode.ampassfailcodeform', {}, { "reload": 'app.ampassfailcode.ampassfailcodeform' });
             }
-        }
+        };
         return gridConfig;
     }
 
@@ -131,10 +134,10 @@ class AmPassFailCodeListController extends AmPassFailCodeController {
                 self.domain.amPfListGridData = data.amPfCodes;
                 if (self.domain.amPfListGridData && self.domain.amPfListGridData.length) {
                     self.domain.currentRecordIndex = 0;
-                    self.domain.setCurrentAmPf(self.domain.amPfListGridData[self.domain.currentRecordIndex]);
+                    self.domain.setCurrentAmPf(self.domain.amPfListGridData[self.domain.currentRecordIndex], this.userData.businessUnit);
                 } else {
                     self.domain.currentRecordIndex = -1;
-                    self.domain.clearCurrent()
+                    self.domain.clearCurrent();
                 }
                 if (data.maxExceeded) {
                     let warningMessage = self.vari[0].RESULT_EXCEEDED_MAX_RECORD_COUNT;
@@ -149,7 +152,6 @@ class AmPassFailCodeListController extends AmPassFailCodeController {
         this.domain.pfCodeDescQuery = '';
         this.domain.pfCodeStatQuery = '';
     }
-
 }
 
 export default AmPassFailCodeListController;

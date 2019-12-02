@@ -1,15 +1,15 @@
-// LINT_TAG D0BF1463CCE8EBBD449C8B17D4D74A91F06CB074B6F181E9F3CD9781611CDA10
+// LINT_TAG DFAD297C069D90CD1883F544EBF86C8B8371246FE23793C2030BC40045F4557A
 'use strict';
-import ManufacturerSiteController from './manufacturerSite.controller'
+import ManufacturerSiteController from './manufacturerSite.controller';
 
 class ManufacturerSiteStateController extends ManufacturerSiteController {
-    constructor(dataService, manufacturerSiteDomain, manufacturerSiteService, $state, $stateParams, $q, $scope, $timeout){
-        super('manufacturerSite', manufacturerSiteService, dataService, $state, manufacturerSiteDomain, $stateParams, $q, $scope,$timeout);
+    constructor(dataService, manufacturerSiteDomain, manufacturerSiteService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('manufacturerSite', manufacturerSiteService, dataService, $state, manufacturerSiteDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.activate();
     }
 
-    activate(){
+    activate() {
         super.activate();
     }
 }

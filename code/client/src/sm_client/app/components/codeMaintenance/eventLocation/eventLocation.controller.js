@@ -1,10 +1,10 @@
-// LINT_TAG AA2751452926F1B18B7FB4FC62AC61E4A29FCBD1128842338B775AA365154813
+// LINT_TAG F3AA2D17E8128E11B0BBE153E9322061D78D67260E4C0E94DA4684B5FFE7AC1A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 
 class EventLocationController extends ComponentController {
-    constructor(name, eventLocationService, dataService, $state, eventLocationDomain, $stateParams, $q, $scope, $timeout) {
+    constructor(name, eventLocationService, dataService, $state, eventLocationDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope);
         this.domain = eventLocationDomain;
         this.Scope = $scope.vm;
@@ -16,6 +16,7 @@ class EventLocationController extends ComponentController {
         if (!this.vari) {
             this.initLanguage($timeout);
         }
+        this.messageDialogBoxService = messageDialogBoxService;
 
         let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {
@@ -39,7 +40,6 @@ class EventLocationController extends ComponentController {
         if (this.userData.menuAccessMap["CHfrmChEventLocation509"].accessType == 'E') {
             this.domain.screenReadOnly = false;
         }
-
     }
 
     prevRecord() {
@@ -107,24 +107,30 @@ class EventLocationController extends ComponentController {
         return this.domain.saveDataDisable && this.domain.currentEventLocationGridResults.length && this.domain.currentRecordIndex;
     }
 
-
     openDeleteConfirmModal() {
         this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
         angular.element("#cmWarningDelete").modal('show');
     }
 
     reactivateSelectedRecord() {
-        this.deleteSelectedRecord(true);
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].EVENT_LOCATION);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteSelectedRecord(true);
+                }
+            });
     }
 
     deleteSelectedRecord(reactivate) {
         let params = {
-            eventLocation: {
+            "eventLocation": {
                 ...this.domain.currentSelectedRecord,
-                rstatus: reactivate ? 'A' : 'I',
+                "rstatus": reactivate ? 'A' : 'I',
             },
-            isNew: false,
-            businessUnit: this.userData.businessUnit,
+            "isNew":        false,
+            "businessUnit": this.userData.businessUnit,
         };
 
         this.eventLocationService.saveOrUpdateRecord(params).then(data => {
@@ -217,7 +223,6 @@ class EventLocationController extends ComponentController {
         }
         return doLogout;
     }
-
 }
 
 export default EventLocationController;

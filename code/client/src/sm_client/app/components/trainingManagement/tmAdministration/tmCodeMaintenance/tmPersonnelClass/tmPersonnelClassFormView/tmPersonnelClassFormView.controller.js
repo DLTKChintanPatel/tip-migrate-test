@@ -1,11 +1,11 @@
-// LINT_TAG C06EA814077A442E21D4056CA80E9537D9BD76AC9B1C5486E12041609F2450AA
+// LINT_TAG D9654274E40177285C6B02E897F56097514008B4D166E4D71B4701F63DB3323
 'use strict';
 import $log from 'hlog';
 import TmPersonnelClassController from '../tmPersonnelClass.controller';
 
 class TmPersonnelClassFormViewController extends TmPersonnelClassController {
-    constructor(tmPersonnelClassFormViewService, dataService, $state, tmpersonnelclassdomain, $stateParams, $q, $scope, $location, $timeout, tmpersonnelclassservice) {
-        super(tmPersonnelClassFormViewService, dataService, $state, tmpersonnelclassdomain, $stateParams, $q, $scope);
+    constructor(tmPersonnelClassFormViewService, dataService, $state, tmpersonnelclassdomain, $stateParams, $q, $scope, $location, $timeout, tmpersonnelclassservice, messageDialogBoxService) {
+        super(tmPersonnelClassFormViewService, dataService, $state, tmpersonnelclassdomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

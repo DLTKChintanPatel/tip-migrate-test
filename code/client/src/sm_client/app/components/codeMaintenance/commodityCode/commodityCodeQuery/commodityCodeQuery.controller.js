@@ -1,12 +1,12 @@
-// LINT_TAG 9FA4A6803AAB0876C5BD69D9941078656AE7EE54BFDF87E2655A91941D1CD59D
+// LINT_TAG 7D2746C321BB0DC0988EF502397A4AD203B6A922EC196F20A483801F5CC6F36D
 'use strict';
 import $log from 'hlog';
 import CommodityCodeController from '../commodityCode.controller';
 import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
 
 class CommodityCodeQueryController extends CommodityCodeController {
-    constructor(commodityCodeQueryService, dataService, $state, commoditycodedomain, $stateParams, $q, $scope, $compile, $location, $timeout, commoditycodeservice) {
-        super(commodityCodeQueryService, dataService, $state, commoditycodedomain, $stateParams, $q, $scope, $compile);
+    constructor(commodityCodeQueryService, dataService, $state, commoditycodedomain, $stateParams, $q, $scope, $compile, $location, $timeout, commoditycodeservice, messageDialogBoxService) {
+        super(commodityCodeQueryService, dataService, $state, commoditycodedomain, $stateParams, $q, $scope, $compile, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -19,24 +19,23 @@ class CommodityCodeQueryController extends CommodityCodeController {
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );
         } );
+    }
 
-    } 
-
-    clearQuery(){
+    clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
     }
 
-    queryData(){
+    queryData() {
         $log.info( 'queryData' );
         let params = {
-            commRefNum: this.domain.queryData.commRefNum ? this.domain.queryData.commRefNum : null,
-            commDesc: this.domain.queryData.commDesc ? this.domain.queryData.commDesc : null,
-            loginId: this.domain.queryData.loginId ? this.domain.queryData.loginId : null,
-            clauseCode: this.domain.queryData.clauseCode ? this.domain.queryData.clauseCode : null,
-            opportunityCount: this.domain.queryData.opportunityCount,
-            RStatus: this.domain.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit,
+            "commRefNum":       this.domain.queryData.commRefNum ? this.domain.queryData.commRefNum : null,
+            "commDesc":         this.domain.queryData.commDesc ? this.domain.queryData.commDesc : null,
+            "loginId":          this.domain.queryData.loginId ? this.domain.queryData.loginId : null,
+            "clauseCode":       this.domain.queryData.clauseCode ? this.domain.queryData.clauseCode : null,
+            "opportunityCount": this.domain.queryData.opportunityCount,
+            "RStatus":          this.domain.active == true ? "A" : "I",
+            "businessUnit":     this.userData.businessUnit,
         };
         this.listCommodityCodes( params )
             .then( data => {
@@ -57,14 +56,14 @@ class CommodityCodeQueryController extends CommodityCodeController {
         return this.dataService.listCommodityCodes(params).then(result => result.data);
     }
 
-    openLoginIdForm(){
-        angular.element("#loginIdQuery").modal("show")
+    openLoginIdForm() {
+        angular.element("#loginIdQuery").modal("show");
         openLoginIdFindForm(this);
     }
 
-    loginIdFindFormGridClickOK(selectedRow){
+    loginIdFindFormGridClickOK(selectedRow) {
         angular.element('#loginIdQuery').modal('hide');
-        if(selectedRow && selectedRow[0].loginId){
+        if (selectedRow && selectedRow[0].loginId) {
             this.domain.queryData.loginId = selectedRow[0].loginId;
         }
     }

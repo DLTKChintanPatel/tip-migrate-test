@@ -1,14 +1,15 @@
-// LINT_TAG B7DC4076DDD0836535E1548BC899056A6BDF6D40ECEEE7DCE62C093A98568C66
+// LINT_TAG A139036C0DE903CA55A892B524DDA35276297EFABEBDA8029585A9F2776D2E67
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 class AssetCriticalitycodeController extends CodeMaintenanceController {
-    constructor(assetcriticalitycodeservice, dataService, $state, assetcriticalitycodedomain, $stateParams, $q, $scope) {
+    constructor(assetcriticalitycodeservice, dataService, $state, assetcriticalitycodedomain, $stateParams, $q, $scope, messageDialogBoxService) {
         super('assetCriticalitycode', dataService, assetcriticalitycodedomain, $state, $stateParams, $q, $scope);
         this.domain = assetcriticalitycodedomain;
         this.Scope = $scope.vm;
         this.segmentScope = $scope;
         this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.assetCriticalitycodeService = assetcriticalitycodeservice;
         this.vari = this.dataService.returnLanguage();
@@ -64,14 +65,14 @@ class AssetCriticalitycodeController extends CodeMaintenanceController {
                     angular.element('#warningMessAssetCriticalityFormView').modal('show');
                 } else {
                     if (this.domain.newRecord == true) {
-                        this.domain.originalGridData.push( params );
+                        this.domain.originalGridData.push( data );
                         this.domain.currentRecordIndex = (this.domain.originalGridData.length - 1);
                     } else {
                         this.domain.originalGridData[this.domain.currentRecordIndex].toolCriticalityDesc = data.toolCriticalityDesc;
                         this.domain.originalGridData[this.domain.currentRecordIndex].revisedBy = data.revisedBy;
                         this.domain.originalGridData[this.domain.currentRecordIndex].dateRevised = data.dateRevised;
                     }
-                    this.domain.currentSelectedRecord = this.domain.currentSelectedRecord ? this.domain.currentSelectedRecord : {};
+                    this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
                     this.domain.currentSelectedRecord.toolCriticalityCode = data.toolCriticalityCode;
                     this.domain.currentSelectedRecord.toolCriticalityDesc = data.toolCriticalityDesc;
                     this.domain.currentSelectedRecord.revisedBy = data.revisedBy;
@@ -258,6 +259,17 @@ class AssetCriticalitycodeController extends CodeMaintenanceController {
 
     deleteAssetCriticality(params) {
         return this.dataService.deleteAssetCriticality(params).then(result => result.data);
+    }
+
+    openReactivateConfirmModal() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].ASSET_CRITICALITY_CODE);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.reactivateSegment();
+                }
+            });
     }
 }
 

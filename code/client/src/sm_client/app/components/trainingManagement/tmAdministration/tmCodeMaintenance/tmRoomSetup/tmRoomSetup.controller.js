@@ -1,10 +1,10 @@
-// LINT_TAG C2487D53228EEC2C6CCC0E48D880857BD1C4195D87B1EF79F6C9EC18F969F59A
+// LINT_TAG 7432BC34B24FF226944FDDF3935E4CFE4D39F92F4C38B4D0F7D43BF67404E021
 'use strict';
 import $log from 'hlog';
 import TrainingManagementController from '../../../trainingManagement.controller';
 
 class TmRoomSetupController extends TrainingManagementController {
-    constructor(tmroomsetupservice, dataService, $state, tmroomsetupdomain, $stateParams, $q, $scope) {
+    constructor(tmroomsetupservice, dataService, $state, tmroomsetupdomain, $stateParams, $q, $scope, messageDialogBoxService) {
         super('tmRoomSetup', dataService, tmroomsetupdomain, tmroomsetupservice, $state, $stateParams, $q, $scope);
         this.domain = tmroomsetupdomain;
         this.Scope = $scope.vm;
@@ -13,17 +13,18 @@ class TmRoomSetupController extends TrainingManagementController {
         this.userData = this.dataService.getUser().getUserData();
         this.tmRoomSetupService = tmroomsetupservice;
         this.vari = this.dataService.returnLanguage();
+        this.messageDialogBoxService = messageDialogBoxService;
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
 
-        if($stateParams && $stateParams.accessType && $stateParams.accessType == "E"){
+        if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
             this.domain.viewOnly = false;
-        }else{
+        } else {
             this.domain.viewOnly = true;
         }
-        
+
         let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
@@ -41,30 +42,28 @@ class TmRoomSetupController extends TrainingManagementController {
                 this.springlogout();
             }
         });
-
     }
 
-    triggerSave(){
+    triggerSave() {
         this.segmentScope.$broadcast('SAVE_DATA');
     }
 
-    saveData(record){
-
+    saveData(record) {
         let params = {
-            isNew: this.domain.newRecord,
-            roomSetupRecord: record,
-            businessUnit: this.userData.businessUnit
-        }
+            "isNew":           this.domain.newRecord,
+            "roomSetupRecord": record,
+            "businessUnit":    this.userData.businessUnit
+        };
 
         this.dataService.saveUpdateTmRoomSetup( params )
             .then( data => {
                 $log.info( 'saveUpdateTmRoomSetup: ', data );
                 if ( data.data.message ) {
                     if ( data.data.message == "DUPLICATE_ROOM_SETUP" ) {
-                        this.segmentScope.$emit("SET_WARNING_MESS",this.vari[0].DUPLICATE_ROOM_SETUP);
+                        this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].DUPLICATE_ROOM_SETUP);
                         angular.element('#warningMess').modal('show');
-                    }else{
-                        this.segmentScope.$emit("SET_WARNING_MESS",data.data.message);
+                    } else {
+                        this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
                         angular.element('#warningMess').modal('show');
                     }
                 } else {
@@ -79,63 +78,60 @@ class TmRoomSetupController extends TrainingManagementController {
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
             } );
-        
     }
 
-    cancelData(){
-        if(this.domain.newRecord){
-            if(this.domain.currentSelectedRecord){
+    cancelData() {
+        if (this.domain.newRecord) {
+            if (this.domain.currentSelectedRecord) {
                 this.domain.saveCancel();
                 this.segmentScope.$broadcast('CANCEL_DATA');
-            }else{
+            } else {
                 this.domain.saveCancel();
                 this.navToQueryTab();
             }
-        }else{
+        } else {
             this.domain.saveCancel();
             this.segmentScope.$broadcast('CANCEL_DATA');
         }
-        
     }
 
-    createNewSegment(){
+    createNewSegment() {
         this.domain.createRecord();
         this.navToFormViewTab();
         this.segmentScope.$broadcast('CREATE_DATA');
     }
 
-    triggerDelete(){
+    triggerDelete() {
         this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element('#cmWarningDelete').modal('show');
     }
 
-    deleteSegment(){
-
+    deleteSegment() {
         let params = {
-            isNew: false,
-            roomSetupRecord: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
-        }
+            "isNew":           false,
+            "roomSetupRecord": this.domain.currentSelectedRecord,
+            "businessUnit":    this.userData.businessUnit
+        };
         params.roomSetupRecord.RStatus = "I";
 
         this.dataService.saveUpdateTmRoomSetup( params )
             .then( data => {
                 $log.info( 'saveUpdateTmRoomSetup: ', data );
                 if ( data.data.message ) {
-                    this.segmentScope.$emit("SET_WARNING_MESS",data.data.message);
+                    this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
                     angular.element('#warningMess').modal('show');
                 } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
-                    if(this.domain.originalGridData.length > 0){
-                        if(this.domain.currentRecordIndex == 0){
+                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                    if (this.domain.originalGridData.length > 0) {
+                        if (this.domain.currentRecordIndex == 0) {
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }else{
+                        } else {
                             this.domain.currentRecordIndex--;
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
                         }
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('DELETE_DATA');
-                    }else{
+                    } else {
                         this.domain.currentSelectedRecord = null;
                         this.domain.saveCancel();
                         this.navToQueryTab();
@@ -144,39 +140,45 @@ class TmRoomSetupController extends TrainingManagementController {
             } );
     }
 
-    reactivateSegment(){
+    reactivateSegment() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].TRAINING_ROOM_SETUP);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    let params = {
+                        "isNew":           false,
+                        "roomSetupRecord": this.domain.currentSelectedRecord,
+                        "businessUnit":    this.userData.businessUnit
+                    };
+                    params.roomSetupRecord.RStatus = "A";
 
-        let params = {
-            isNew: false,
-            roomSetupRecord: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
-        }
-        params.roomSetupRecord.RStatus = "A";
-
-        this.dataService.saveUpdateTmRoomSetup( params )
-            .then( data => {
-                $log.info( 'saveUpdateTmRoomSetup: ', data );
-                if ( data.data.message ) {
-                    this.segmentScope.$emit("SET_WARNING_MESS",data.data.message);
-                    angular.element('#warningMess').modal('show');
-                } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
-                    if(this.domain.originalGridData.length > 0){
-                        if(this.domain.currentRecordIndex == 0){
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }else{
-                            this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }
-                        this.domain.saveCancel();
-                        this.segmentScope.$broadcast('DELETE_DATA');
-                    }else{
-                        this.domain.currentSelectedRecord = null;
-                        this.domain.saveCancel();
-                        this.navToQueryTab();
-                    }
+                    this.dataService.saveUpdateTmRoomSetup( params )
+                        .then( data => {
+                            $log.info( 'saveUpdateTmRoomSetup: ', data );
+                            if ( data.data.message ) {
+                                this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
+                                angular.element('#warningMess').modal('show');
+                            } else {
+                                this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                                if (this.domain.originalGridData.length > 0) {
+                                    if (this.domain.currentRecordIndex == 0) {
+                                        this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                                    } else {
+                                        this.domain.currentRecordIndex--;
+                                        this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                                    }
+                                    this.domain.saveCancel();
+                                    this.segmentScope.$broadcast('DELETE_DATA');
+                                } else {
+                                    this.domain.currentSelectedRecord = null;
+                                    this.domain.saveCancel();
+                                    this.navToQueryTab();
+                                }
+                            }
+                        } );
                 }
-            } );
+            });
     }
 
     prevRecord() {
@@ -220,19 +222,17 @@ class TmRoomSetupController extends TrainingManagementController {
         return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
     }
 
-    navToListTab(){     
+    navToListTab() {
         this.$state.go('app.trainingmanagement.tmroomsetup.tmroomsetuplist');
     }
 
-    navToQueryTab(){
+    navToQueryTab() {
         this.$state.go('app.trainingmanagement.tmroomsetup.tmroomsetupquery');
     }
 
-    navToFormViewTab(){
+    navToFormViewTab() {
         this.$state.go('app.trainingmanagement.tmroomsetup.tmroomsetupformview');
     }
-
-
 }
 
 export default TmRoomSetupController;

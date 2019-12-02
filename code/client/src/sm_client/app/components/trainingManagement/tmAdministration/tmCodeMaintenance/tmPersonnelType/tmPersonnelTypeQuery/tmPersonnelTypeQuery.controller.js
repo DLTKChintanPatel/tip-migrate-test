@@ -1,11 +1,11 @@
-// LINT_TAG 34C9ECB530C46BBE5785DEA7925FD0B8D6CCB0285A07C6998B6B56AB11C87E32
+// LINT_TAG 440CFC6D7FEE5DC4910B3ED1EDDFDE4E1CF316FB28F4FD7F1A913FF3F1866833
 'use strict';
 import $log from 'hlog';
 import TmPersonnelTypeController from '../tmPersonnelType.controller';
 
 class TmPersonnelTypeQueryController extends TmPersonnelTypeController {
-    constructor(tmPersonnelTypeQueryService, dataService, $state, tmpersonneltypedomain, $stateParams, $q, $scope, $location, $timeout, tmpersonneltypeservice) {
-        super(tmPersonnelTypeQueryService, dataService, $state, tmpersonneltypedomain, $stateParams, $q, $scope);
+    constructor(tmPersonnelTypeQueryService, dataService, $state, tmpersonneltypedomain, $stateParams, $q, $scope, $location, $timeout, tmpersonneltypeservice, messageDialogBoxService) {
+        super(tmPersonnelTypeQueryService, dataService, $state, tmpersonneltypedomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

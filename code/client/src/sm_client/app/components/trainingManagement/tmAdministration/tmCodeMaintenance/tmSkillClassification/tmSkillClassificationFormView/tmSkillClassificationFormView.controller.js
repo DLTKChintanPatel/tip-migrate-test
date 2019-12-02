@@ -1,11 +1,11 @@
-// LINT_TAG 6C4D5E9C6EA99A1E9DF8615E15E27EECF4E79A23830C32D3E035E7377A0661C4
+// LINT_TAG 8462B91958134131178039A6E7452A1B282D175226A629ED99F00215A7FAAF9A
 'use strict';
 import $log from 'hlog';
 import TmSkillClassificationController from '../tmSkillClassification.controller';
 
 class TmSkillClassificationFormViewController extends TmSkillClassificationController {
-    constructor(tmSkillClassificationFormViewService, dataService, $state, tmskillclassificationdomain, $stateParams, $q, $scope, $location, $timeout, tmskillclassificationservice) {
-        super(tmSkillClassificationFormViewService, dataService, $state, tmskillclassificationdomain, $stateParams, $q, $scope);
+    constructor(tmSkillClassificationFormViewService, dataService, $state, tmskillclassificationdomain, $stateParams, $q, $scope, $location, $timeout, tmskillclassificationservice, messageDialogBoxService) {
+        super(tmSkillClassificationFormViewService, dataService, $state, tmskillclassificationdomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

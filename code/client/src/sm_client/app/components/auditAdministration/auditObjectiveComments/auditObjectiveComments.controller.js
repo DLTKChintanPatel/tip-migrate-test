@@ -1,4 +1,4 @@
-// LINT_TAG 8AFCA8CCEA06F0419459D3239180E37B1C099D281985CF309E68BA5698E618A
+// LINT_TAG 47DC1CA9DA75A27EA9DC13A274617F0F1041BB76B77EEE8EF7F3111B0637DCE2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -166,19 +166,30 @@ class AuditObjectiveCommentsController extends ComponentController {
         this.relationScope.$broadcast('AOC_RECORD_CANCEL');
     }
 
+    navToListTab() {
+        this.$state.go('app.auditobjectivecomments.auditobjectivecommentslist');
+    }
+
     reactivateComment() {
-        let params = angular.copy(this.domain.currentAOCRecord);
-        params.rStatus = 'A';
-        var self = this;
-        this.saveObjComment(params).then(data => {
-            $log.info("saveObjComment result: ", data);
-            if (data.message) {
-                let warningMessage = self.getVariMessage(data.message);
-                self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                self.deleteCurrentRow(self);
-            }
-        });
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].AUDIT_OBJECTIVE_COMMENTS);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    let params = angular.copy(this.domain.currentAOCRecord);
+                    params.rStatus = 'A';
+                    var self = this;
+                    this.saveObjComment(params).then(data => {
+                        $log.info("saveObjComment result: ", data);
+                        if (data.message) {
+                            let warningMessage = self.getVariMessage(data.message);
+                            self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            self.deleteCurrentRow(self);
+                        }
+                    });
+                }
+            });
     }
 }
 

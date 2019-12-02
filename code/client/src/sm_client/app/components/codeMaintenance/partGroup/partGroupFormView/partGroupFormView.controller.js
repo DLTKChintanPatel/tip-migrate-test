@@ -1,10 +1,10 @@
-// LINT_TAG 9750CD0ED58A3520E55ECA83E358DF01560F45FB1B3B62453DCD8C6830EAFF8E
+// LINT_TAG A14C2A715A4D5BAA02703DFE38C7A5A2489782059372A9B86F4F6D8A1CED09C9
 'use strict';
-import PartGroupController from '../partGroup.controller'
+import PartGroupController from '../partGroup.controller';
 
 class PartGroupFormViewController extends PartGroupController {
-    constructor(partGroupFormViewService, dataService, $state, partgroupdomain, $stateParams, $q, $scope, $compile, $location, $timeout, partgroupservice) {
-        super(partGroupFormViewService, dataService, $state, partgroupdomain, $stateParams, $q, $scope, $compile)
+    constructor(partGroupFormViewService, dataService, $state, partgroupdomain, $stateParams, $q, $scope, $compile, $location, $timeout, partgroupservice, messageDialogBoxService) {
+        super(partGroupFormViewService, dataService, $state, partgroupdomain, $stateParams, $q, $scope, $compile, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -16,15 +16,14 @@ class PartGroupFormViewController extends PartGroupController {
         this.warningMessOkClickAction = null;
 
         this.record = {};
-        if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
+        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.record = angular.copy(this.domain.currentSelectedRecord);
         }
 
-        if(this.domain.recordEdited){
+        if (this.domain.recordEdited) {
             this.record = {
-                businessUnit: this.userData.businessUnit,
-                opportunityCount: 1
-            }
+                "businessUnit": this.userData.businessUnit
+            };
         }
 
         let self = this;
@@ -33,20 +32,14 @@ class PartGroupFormViewController extends PartGroupController {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
-            if (self.record.opportunityCount !== undefined && self.record.opportunityCount !== null) {
-                if (self.record.partGroup && self.record.partGroup != "") {
-                    self.saveData(self.record);
-                } else {
-                    self.warningMessage = self.vari[0].ENTER_PART_GROUP;
-                    self.warningMessOkClickAction = () => {
-                        setTimeout(() => { $('#partGroup').focus(); }, 500);
-                    };
-                    angular.element('#warningMessPartGroupFormView').modal('show');
-                }
+            if (self.record.partGroup && self.record.partGroup != "") {
+                self.saveData(self.record);
             } else {
-                self.warningMessage = self.vari[0].OPPORTUNITY_COUNT_MUST_BE_A_NUMBER;
+                self.warningMessage = self.vari[0].ENTER_PART_GROUP;
                 self.warningMessOkClickAction = () => {
-                    setTimeout(() => { $('#opportunityCount').focus(); }, 500);
+                    setTimeout(() => {
+                        $('#partGroup').focus();
+                    }, 500);
                 };
                 angular.element('#warningMessPartGroupFormView').modal('show');
             }
@@ -57,14 +50,13 @@ class PartGroupFormViewController extends PartGroupController {
         $scope.$on( 'CREATE_DATA', function ( ) {
             self.record = [];
             self.record = {
-                businessUnit: self.userData.businessUnit,
-                opportunityCount: 1
-            }
+                "businessUnit": self.userData.businessUnit
+            };
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
-        
+
         $scope.$on( '$stateChangeStart', function ( event ) {
             if ( self.domain.recordEdited ) {
                 event.preventDefault();
@@ -79,14 +71,8 @@ class PartGroupFormViewController extends PartGroupController {
     warningMessOkClick() {
         let action = this.warningMessOkClickAction;
         this.warningMessOkClickAction = null;
-        if(action) {
+        if (action) {
             action();
-        }
-    }
-
-    opportunityCountIsBlurred () {
-        if(this.record.opportunityCount === null) {
-            this.record.opportunityCount = 1;
         }
     }
 }

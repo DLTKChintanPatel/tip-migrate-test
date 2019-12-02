@@ -1,11 +1,11 @@
-// LINT_TAG 433849C1D688B64E74961551525EC208C5A9202DA7E97EA62791F020F3006257
+// LINT_TAG 85EE659DCCF96A1016D60D78C796E88ACBD5571DCC411616E6680D94522EB426
 'use strict';
 import $log from 'hlog';
 import TmSurveyFollowUpFreqController from '../tmSurveyFollowUpFreq.controller';
 
 class TmSurveyFollowUpFreqFormViewController extends TmSurveyFollowUpFreqController {
-    constructor(tmSurveyFollowUpFreqFormViewService, dataService, $state, tmsurveyfollowupfreqdomain, $stateParams, $q, $scope, $location, $timeout, tmsurveyfollowupfreqservice) {
-        super(tmSurveyFollowUpFreqFormViewService, dataService, $state, tmsurveyfollowupfreqdomain, $stateParams, $q, $scope);
+    constructor(tmSurveyFollowUpFreqFormViewService, dataService, $state, tmsurveyfollowupfreqdomain, $stateParams, $q, $scope, $location, $timeout, tmsurveyfollowupfreqservice, messageDialogBoxService) {
+        super(tmSurveyFollowUpFreqFormViewService, dataService, $state, tmsurveyfollowupfreqdomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

@@ -1,4 +1,4 @@
-// LINT_TAG 93CF9E681022A4FBA34C9C19AFC5F62040AC2B07507760A8EC6F0528296A9D22
+// LINT_TAG 7B96D25F9E80AF51818DD64DE9AEB4BDB2CFF784BFDB03B59B9862B37D3F2BFD
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -122,6 +122,17 @@ class CustomerTypeController extends ComponentController {
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord('I');
+                }
+            });
+    }
+
+    openReactiveConfirmModal() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].CUSTOMER_TYPE);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteOrReactivateSelectedRecord('A');
                 }
             });
     }

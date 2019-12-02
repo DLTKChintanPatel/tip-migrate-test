@@ -1,11 +1,11 @@
-// LINT_TAG 7379E77994B02274365FAFEC960D10CD61905F07CEE23308A778989B7A1ACBB4
+// LINT_TAG AE7C8CD9806BCE0CA0149A0257D2124A05877932F44B3409D763CBD938370176
 'use strict';
 import $log from 'hlog';
-import ProcessCodeController from '../processCode.controller'
+import ProcessCodeController from '../processCode.controller';
 
 class ProcessCodeQueryController extends ProcessCodeController {
-    constructor(processCodeQueryService, dataService, $state, processcodedomain, $stateParams, $q, $scope, $location, $timeout, processcodeservice) {
-        super(processCodeQueryService, dataService, $state, processcodedomain, $stateParams, $q, $scope)
+    constructor(processCodeQueryService, dataService, $state, processcodedomain, $stateParams, $q, $scope, $location, $timeout, processcodeservice, messageDialogBoxService) {
+        super(processCodeQueryService, dataService, $state, processcodedomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -13,45 +13,44 @@ class ProcessCodeQueryController extends ProcessCodeController {
         this.processCodeQueryService = processCodeQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.processCodeService = processcodeservice;
-        this.domain = processcodedomain;     
+        this.domain = processcodedomain;
 
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );
         } );
+    }
 
-    } 
-
-    clearQuery(){
+    clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
     }
 
-    queryData(){
+    queryData() {
         $log.info('queryData');
         let params = {
-            processCode: this.domain.queryData.processCode,
-            processDesc: this.domain.queryData.processDesc,
-            appliesToAm: this.domain.queryData.appliesToAm == true ? "T" : this.domain.queryData.appliesToAm == false ? "F" : null,
-            appliesToCa: this.domain.queryData.appliesToCa == true ? "T" : this.domain.queryData.appliesToCa == false ? "F" : null,
-            appliesToIp: this.domain.queryData.appliesToIp == true ? "T" : this.domain.queryData.appliesToIp == false ? "F" : null,
-            appliesToNcCreate: this.domain.queryData.appliesToNcCreate == true ? "T" : this.domain.queryData.appliesToNcCreate == false ? "F" : null,
-            appliesToNcIdent: this.domain.queryData.appliesToNcIdent == true ? "T" : this.domain.queryData.appliesToNcIdent == false ? "F" : null,
-            appliesToSr: this.domain.queryData.appliesToSr == true ? "T" : this.domain.queryData.appliesToSr == false ? "F" : null,
-            customerApproval: this.domain.queryData.customerApproval,
-            processCategory: this.domain.queryData.processCategory,
-            processIntS: this.domain.queryData.processIntS,
-            processIntSRev: this.domain.queryData.processIntSRev,
-            processSRev: this.domain.queryData.processSRev,
-            processSpec: this.domain.queryData.processSpec,
-            specialProcess: this.domain.queryData.specialProcess,
-            rStatus: this.domain.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit
+            "processCode":       this.domain.queryData.processCode,
+            "processDesc":       this.domain.queryData.processDesc,
+            "appliesToAm":       this.domain.queryData.appliesToAm == true ? "T" : this.domain.queryData.appliesToAm == false ? "F" : null,
+            "appliesToCa":       this.domain.queryData.appliesToCa == true ? "T" : this.domain.queryData.appliesToCa == false ? "F" : null,
+            "appliesToIp":       this.domain.queryData.appliesToIp == true ? "T" : this.domain.queryData.appliesToIp == false ? "F" : null,
+            "appliesToNcCreate": this.domain.queryData.appliesToNcCreate == true ? "T" : this.domain.queryData.appliesToNcCreate == false ? "F" : null,
+            "appliesToNcIdent":  this.domain.queryData.appliesToNcIdent == true ? "T" : this.domain.queryData.appliesToNcIdent == false ? "F" : null,
+            "appliesToSr":       this.domain.queryData.appliesToSr == true ? "T" : this.domain.queryData.appliesToSr == false ? "F" : null,
+            "customerApproval":  this.domain.queryData.customerApproval,
+            "processCategory":   this.domain.queryData.processCategory,
+            "processIntS":       this.domain.queryData.processIntS,
+            "processIntSRev":    this.domain.queryData.processIntSRev,
+            "processSRev":       this.domain.queryData.processSRev,
+            "processSpec":       this.domain.queryData.processSpec,
+            "specialProcess":    this.domain.queryData.specialProcess,
+            "rStatus":           this.domain.active == true ? "A" : "I",
+            "businessUnit":      this.userData.businessUnit
         };
         this.dataService.getProcessCodeList( params )
             .then( data => {
                 $log.info( 'getProcessCodeList: ', data );
                 if ( data.data.message ) {
-                    this.scope.$emit("SET_WARNING_MESS",data.data.message);
+                    this.scope.$emit("SET_WARNING_MESS", data.data.message);
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.domain.originalGridData = data.data.processCodeList;
@@ -61,7 +60,6 @@ class ProcessCodeQueryController extends ProcessCodeController {
                 }
             } );
     }
-  
 }
 
 export default ProcessCodeQueryController;

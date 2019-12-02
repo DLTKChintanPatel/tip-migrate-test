@@ -52,6 +52,11 @@
             </div>
         </div>
         <div class="col-md-4 col-sm-4">  
+            <label class="sr-cat-header-fontsize wrap-lablel" style="width:270px;" ng-attr-title="{{vm.vari[0].OPERATION_CONTROL}}">{{vm.vari[0].OPERATION_CONTROL}}</label>
+            <hr class="sqm-hr">
+            <div >
+                <div id="allowProcessPreReleaseTcmChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.allowProcessPreReleaseTcm" ></div><label>{{vm.vari[0].ALLOW_PROCESS_WITH_PRERELEASE_TCM_MATERIAL_ALLOCATION}}</label>
+            </div>
             <label class="sr-cat-header-fontsize wrap-lablel" style="width:270px;" ng-attr-title="{{vm.vari[0].APPLIES_TO_MODULE_OR_SCREEN}}">{{vm.vari[0].APPLIES_TO_MODULE_OR_SCREEN}}</label>
             <hr class="sqm-hr">
             <div >

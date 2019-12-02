@@ -1,4 +1,4 @@
-// LINT_TAG 7A6C63B01F2C5612BC2E3BB6DF99313382354C635BA9F965342AB02EDF1A67D
+// LINT_TAG 6A273A538D44E52A219D3EC1933D1E69610D39B5321C710F1CFE1427ED377F12
 'use strict';
 import $log from 'hlog';
 import PartGroupController from '../partGroup.controller';
@@ -6,8 +6,8 @@ import GridController from '../../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring, gridGetRowIndexByKey, gridDeleteRow } from '../../../grid/grid.controller';
 
 class PartGroupClauseCodeRelationController extends PartGroupController {
-    constructor(partGroupClauseCodeRelationService, dataService, $state, partgroupdomain, $stateParams, $q, $scope, $compile, $location, $timeout, partgroupservice) {
-        super(partGroupClauseCodeRelationService, dataService, $state, partgroupdomain, $stateParams, $q, $scope, $compile);
+    constructor(partGroupClauseCodeRelationService, dataService, $state, partgroupdomain, $stateParams, $q, $scope, $compile, $location, $timeout, partgroupservice, messageDialogBoxService) {
+        super(partGroupClauseCodeRelationService, dataService, $state, partgroupdomain, $stateParams, $q, $scope, $compile, messageDialogBoxService);
         super.activate();
         this.partGroupClauseCodeRelationService = partGroupClauseCodeRelationService;
         this.domain = partgroupdomain;

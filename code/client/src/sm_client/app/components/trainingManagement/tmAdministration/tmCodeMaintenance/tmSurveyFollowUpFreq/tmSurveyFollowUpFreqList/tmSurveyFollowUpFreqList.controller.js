@@ -1,4 +1,4 @@
-// LINT_TAG 8E4797000E79F88E80D9D43C87F81FF4E2D1A62515241C7D553BBA7F74046F57
+// LINT_TAG 75A27035ADCCDB09351D6F83B34F64ECA41652E9558031483862166FEF3AE8AE
 'use strict';
 import $log from 'hlog';
 import TmSurveyFollowUpFreqController from '../tmSurveyFollowUpFreq.controller';
@@ -6,8 +6,8 @@ import GridController from './../../../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from './../../../../../grid/grid.controller';
 
 class TmSurveyFollowUpFreqListController extends TmSurveyFollowUpFreqController {
-    constructor(tmSurveyFollowUpFreqListService, dataService, $state, tmsurveyfollowupfreqdomain, $stateParams, $q, $scope, $location, $timeout, tmsurveyfollowupfreqservice) {
-        super(tmSurveyFollowUpFreqListService, dataService, $state, tmsurveyfollowupfreqdomain, $stateParams, $q, $scope);
+    constructor(tmSurveyFollowUpFreqListService, dataService, $state, tmsurveyfollowupfreqdomain, $stateParams, $q, $scope, $location, $timeout, tmsurveyfollowupfreqservice, messageDialogBoxService) {
+        super(tmSurveyFollowUpFreqListService, dataService, $state, tmsurveyfollowupfreqdomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

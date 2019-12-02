@@ -1,4 +1,4 @@
-// LINT_TAG 80C2C82D95D17B9D260C9E847EEB6ED97238A94F36130C0F02F284A5E2F900AD
+// LINT_TAG F15B55692C3631F1C1BFBA6CC7CCB39D05293EE79F870F9EF6D8F4FA3A520068
 'use strict';
 import $log from 'hlog';
 import DesignAuthorityController from '../designAuthority.controller';
@@ -6,8 +6,8 @@ import GridController from './../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class DesignAuthorityListController extends DesignAuthorityController {
-    constructor(designAuthorityListService, dataService, $state, designauthoritydomain, $stateParams, $q, $scope, $location, $timeout, designauthorityservice) {
-        super(designAuthorityListService, dataService, $state, designauthoritydomain, $stateParams, $q, $scope);
+    constructor(designAuthorityListService, dataService, $state, designauthoritydomain, $stateParams, $q, $scope, $location, $timeout, designauthorityservice, messageDialogBoxService) {
+        super(designAuthorityListService, dataService, $state, designauthoritydomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

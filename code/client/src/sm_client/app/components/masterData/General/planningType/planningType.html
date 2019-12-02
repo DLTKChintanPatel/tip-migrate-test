@@ -16,7 +16,7 @@
               <button class="btn" title="Save" ng-disabled="!vm.domain.recordEdited || vm.domain.isScreenReadOnly" ng-hide="vm.domain.currentSelectedRecord.rStatus == 'I'" ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
               <button class="btn" title="Cancel" ng-disabled="!vm.domain.recordEdited || vm.domain.isScreenReadOnly" ng-hide="vm.domain.currentSelectedRecord.rStatus == 'I'" ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>     
               
-              <button class="btn btn-primary" title="{{vm.vari[0].REACTIVATE}}" ng-disabled="!(vm.userData.menuAccessMap.MDfrmPlanningType953 && vm.userData.menuAccessMap.MDfrmPlanningType953.accessType == 'E') || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-hide="!vm.domain.currentSelectedRecord.rStatus || vm.domain.currentSelectedRecord.rStatus != 'I'" ng-click="vm.deleteOrReactivatePlanningType()">{{ vm.vari[0].REACTIVATE }}</i></button>               
+              <button class="btn btn-primary" title="{{vm.vari[0].REACTIVATE}}" ng-disabled="!(vm.userData.menuAccessMap.MDfrmPlanningType953 && vm.userData.menuAccessMap.MDfrmPlanningType953.accessType == 'E') || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-hide="!vm.domain.currentSelectedRecord.rStatus || vm.domain.currentSelectedRecord.rStatus != 'I'" ng-click="vm.reactivatePlanningType()">{{ vm.vari[0].REACTIVATE }}</i></button>               
           </div>
       </div>
   </div>

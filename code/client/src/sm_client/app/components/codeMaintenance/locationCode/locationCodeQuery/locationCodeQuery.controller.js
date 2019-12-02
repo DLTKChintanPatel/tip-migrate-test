@@ -1,12 +1,12 @@
-// LINT_TAG 564DFEE1C6FA26DF6AFCACA0209AEB78A39F90A2E87AE5A06BC392A41BE2B837
+// LINT_TAG 3AB311D7E32DBEC788036D90281E66A7DEF1E1C27FD82E46E4EA7A0C1230841C
 'use strict';
 import $log from 'hlog';
 import LocationCodeController from '../locationCode.controller';
 import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
 
 class LocationCodeQueryController extends LocationCodeController {
-    constructor(locationCodeQueryService, dataService, $state, locationcodedomain, $stateParams, $q, $scope, $location, $timeout, locationcodeservice) {
-        super(locationCodeQueryService, dataService, $state, locationcodedomain, $stateParams, $q, $scope);
+    constructor(locationCodeQueryService, dataService, $state, locationcodedomain, $stateParams, $q, $scope, $compile, $location, $timeout, locationcodeservice, messageDialogBoxService) {
+        super(locationCodeQueryService, dataService, $state, locationcodedomain, $stateParams, $q, $scope, $compile, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -19,24 +19,23 @@ class LocationCodeQueryController extends LocationCodeController {
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );
         } );
+    }
 
-    } 
-
-    clearQuery(){
+    clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
     }
 
-    queryData(){
+    queryData() {
         $log.info( 'queryData' );
         let params = {
-            locateCode: this.domain.queryData.locateCode,
-            locateCodeDesc: this.domain.queryData.locateCodeDesc,
-            primaryLocationContact: this.domain.queryData.primaryLocationContact,
-            secondaryLocationContact: this.domain.queryData.secondaryLocationContact,
-            alternateLocationContact: this.domain.queryData.alternateLocationContact,
-            rStatus: this.domain.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit,
+            "locateCode":               this.domain.queryData.locateCode,
+            "locateCodeDesc":           this.domain.queryData.locateCodeDesc,
+            "primaryLocationContact":   this.domain.queryData.primaryLocationContact,
+            "secondaryLocationContact": this.domain.queryData.secondaryLocationContact,
+            "alternateLocationContact": this.domain.queryData.alternateLocationContact,
+            "rStatus":                  this.domain.active == true ? "A" : "I",
+            "businessUnit":             this.userData.businessUnit,
         };
 
         if (this.domain.queryData.appliesToIm === true) {
@@ -64,25 +63,24 @@ class LocationCodeQueryController extends LocationCodeController {
         return this.dataService.listLocationCodes(params).then(result => result.data);
     }
 
-    openLoginIdForm(contact){
+    openLoginIdForm(contact) {
         this.contactLoginFind = contact;
-        angular.element("#loginIdQuery").modal("show")
+        angular.element("#loginIdQuery").modal("show");
         openLoginIdFindForm(this);
     }
 
-    loginIdFindFormGridClickOK(selectedRow){
+    loginIdFindFormGridClickOK(selectedRow) {
         angular.element('#loginIdQuery').modal('hide');
-        if(selectedRow && selectedRow[0].loginId){
-            if(this.contactLoginFind == "primary"){
+        if (selectedRow && selectedRow[0].loginId) {
+            if (this.contactLoginFind == "primary") {
                 this.domain.queryData.primaryLocationContact = selectedRow[0].loginId;
             }
-            if(this.contactLoginFind == "secondary"){
+            if (this.contactLoginFind == "secondary") {
                 this.domain.queryData.secondaryLocationContact = selectedRow[0].loginId;
             }
-            if(this.contactLoginFind == "alternate"){
+            if (this.contactLoginFind == "alternate") {
                 this.domain.queryData.alternateLocationContact = selectedRow[0].loginId;
             }
-            
         }
     }
 }

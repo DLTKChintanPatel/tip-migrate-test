@@ -1,31 +1,96 @@
-<div class="white-bk">
-    <div style="padding-bottom: 10px" class="row">
-        <div class="col-md-12">
-            <div class="pull-right">
-                <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowFirst()" ng-click="vm.firstRecord()">
-                    <i class="glyphicon glyphicon-step-backward noMargin"></i>
-                </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()">
-                    <i class="glyphicon glyphicon-backward noMargin"></i>
-                </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()">
-                    <i class="glyphicon glyphicon-forward noMargin"></i>
-                </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowLast()" ng-click="vm.lastRecord()">
-                    <i class="glyphicon glyphicon-step-forward noMargin"></i>
-                </button>
-            </div>
+<div class = "row">
+    <div class = "col-md-2">
+        <div class="pull-left">
+            <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowFirst()" ng-click="vm.firstRecord()">
+                <i class="glyphicon glyphicon-step-backward noMargin"></i>
+            </button>
+            <button class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()">
+                <i class="glyphicon glyphicon-backward noMargin"></i>
+            </button>
+            <button class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()">
+                <i class="glyphicon glyphicon-forward noMargin"></i>
+            </button>
+            <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowLast()" ng-click="vm.lastRecord()">
+                <i class="glyphicon glyphicon-step-forward noMargin"></i>
+            </button>
         </div>
     </div>
-    <div class="row">
-        <div class='col-xs-12'>
-            <tipgrid 
-                gridcontainer="vm.opListGridContainer" 
-                gridconfig="vm.opListGridConfig" 
-                results="vm.opListGridData"
-                lang= "vm.vari[0]"
-                pagescope= "vm">
-            </tipgrid>     
-        </div>
+    <div class= "col-md-3">
+        <button class="btn" ng-attr-title="" ng-disabled = "!(vm.firstPaneVisible && vm.secondPaneVisible)" ng-click="vm.hideFirstPane()">
+            <i class="glyphicon glyphicon-arrow-left noMargin"></i>
+        </button>
+        <button class="btn" ng-attr-title="" ng-disabled = "(vm.firstPaneVisible && vm.secondPaneVisible)" ng-click="vm.showBothPane()">
+            <i class="glyphicon glyphicon-arrow-up noMargin"></i>
+        </button>
+        <button class="btn" ng-attr-title="" ng-disabled = "!(vm.firstPaneVisible && vm.secondPaneVisible)"  ng-click="vm.hideSecondPane()">
+            <i class="glyphicon glyphicon-arrow-right noMargin"></i>
+        </button>
     </div>
 </div>
+
+
+<tip-splitter orientation="horizontal" pagescope="vm" id="workInstructionStepSplitter" after-drag="vm.afterSplitterDrag()">
+    <tip-pane min-size="0">
+        <div id="operationStepsView" style="height:100%;z-index: 1;overflow-x: hidden;transition: 0.5s;">
+            <div class="white-bk">
+                <!-- <div style="padding-bottom: 10px" class="row">
+                    <div class="col-md-12">
+                        <div class="pull-right">
+                            <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowFirst()" ng-click="vm.firstRecord()">
+                                <i class="glyphicon glyphicon-step-backward noMargin"></i>
+                            </button>
+                            <button class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()">
+                                <i class="glyphicon glyphicon-backward noMargin"></i>
+                            </button>
+                            <button class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()">
+                                <i class="glyphicon glyphicon-forward noMargin"></i>
+                            </button>
+                            <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowLast()" ng-click="vm.lastRecord()">
+                                <i class="glyphicon glyphicon-step-forward noMargin"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div> -->
+                <div class="row">
+                    <div class='col-xs-12'>
+                        <tipgrid 
+                            gridcontainer="vm.opListGridContainer" 
+                            gridconfig="vm.opListGridConfig" 
+                            results="vm.opListGridData"
+                            lang= "vm.vari[0]"
+                            pagescope= "vm">
+                        </tipgrid>     
+                    </div>
+                </div>
+            </div>
+        </div>
+    </tip-pane>
+    <tip-pane min-size="10">
+        <div class="Header-drawable-wrapper">
+            <ul class="nav nav-tabs" role="tablist">
+                <li id="workInstructionSpecificInstructions" role="presentation" ui-sref-active="active" style="max-width:18em">
+                    <a id="sfe_workinstruction_specificinstructions" ng-attr-title="{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}" class="inner_tab wrap-lablel" ui-sref="app.workinstruction.workinstructionsteprelation.workinstructionstepspecificinstructions.workinstructionstepspecificinstructionslist"
+                        aria-controls="tab_disposition"
+                        role="tab">
+                        {{vm.vari[0].SPECIFIC_INSTRUCTIONS}}
+                    </a>
+                </li>
+                <li id="workInstructionIpSpecificCriteria" role="presentation" ui-sref-active="active" style="max-width:18em">
+                    <a id="sfe_workinstruction_ipspecificcriteria" ng-attr-title="{{vm.vari[0].IP_SPECIFIC_CRITERIA}}" class="inner_tab wrap-lablel" ui-sref="app.workinstruction.workinstructionsteprelation.workinstructionstepspecificcriteria.workinstructionstepspeccritlist({ accessType: vm.domain.accessType })"
+                        aria-controls="tab_disposition"                                                                                                         
+                        role="tab">
+                        {{vm.vari[0].IP_SPECIFIC_CRITERIA}}
+                    </a>
+                </li>
+                <li ng-if="vm.allowApprovalTab()" id="workOrderApproval" role="presentation" ui-sref-active="active" style="max-width:18em">
+                    <a id="sfe_workinstruction_workorderapproval" ng-attr-title="{{vm.vari[0].WORK_ORDER_APPROVAL}}" class="inner_tab wrap-lablel" ui-sref="app.workinstruction.workinstructionsteprelation.workinstructionworkorderapproval"
+                       aria-controls="tab_disposition"
+                       role="tab">
+                        {{vm.vari[0].WORK_ORDER_APPROVAL}}
+                    </a>
+                </li>
+            </ul>
+            <ui-view></ui-view>
+        </div>
+    </tip-pane>
+</tip-splitter>

@@ -1,4 +1,4 @@
-// LINT_TAG 7769FB7E95649C54D87355FF4C3D70B589AC9495E7946B22A13E938EA6C5E8DA
+// LINT_TAG 2A5BAC3F3F7ACEAAA8330180505A104CF5285C44CD4B1EDF1A175C435DE0A220
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -118,8 +118,15 @@ class CARiskAssessmentLevelController extends ComponentController {
     }
 
     reactivate() {
-        this.updateRecord(this.domain.currentSelectedRecord, "A");
-        // this.scope.$broadcast('REACTIVATE_RECORD');
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].RISK_ASSESSMENT_LEVEL);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.updateRecord(this.domain.currentSelectedRecord, "A");
+                    // this.scope.$broadcast('REACTIVATE_RECORD');
+                }
+            });
     }
 
     prevRecord() {

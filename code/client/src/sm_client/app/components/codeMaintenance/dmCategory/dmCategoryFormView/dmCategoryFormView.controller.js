@@ -1,4 +1,4 @@
-// LINT_TAG A62BDC3BBDF63BAF5B2EEE2E13EB738C560CC0BCFD98DB5BA82817AC965F6EA9
+// LINT_TAG E4A76BC946CB07245FC7680B5AF3033186EB4714BBF257567F06EB7DAC8E5640
 'use strict';
 import $log from 'hlog';
 import DMCategoryController from './../dmCategory.controller';
@@ -92,6 +92,14 @@ class DMCategoryFormViewController extends DMCategoryController {
         });
 
         this.setupApprovalGrid();
+
+        $scope.$on('$stateChangeStart', function (event) {
+            if (self.valueChangedEnabled()) {
+                event.preventDefault();
+                self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
+                angular.element('#warningMessAssetCriticalityFormView').modal('show');
+            }
+        });
     }
 
     cleanup(eventType, event) {
@@ -122,6 +130,15 @@ class DMCategoryFormViewController extends DMCategoryController {
 
         } else if (this.domain.formMode == this.enums.FROM_MODE_NEW) {
             //Not doing anyting
+        }
+    }
+
+    valueChangedEnabled() {
+        if (this.domain.formMode == this.enums.FROM_MODE_EDIT ||
+            this.domain.formMode == this.enums.FROM_MODE_NEW) {
+            return true;
+        } else {
+            return false;
         }
     }
 

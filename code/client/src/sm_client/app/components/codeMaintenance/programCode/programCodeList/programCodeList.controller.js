@@ -1,4 +1,4 @@
-// LINT_TAG 5B717D4E8923D4C9B91EDE6D395557899F8AB49241D31A10B3CADCAAE40F439A
+// LINT_TAG 9EBC998D39CCD8A35398BADBD0FA859DD926D2CA760DBD532D1B20E866449D25
 'use strict';
 import $log from 'hlog';
 import ProgramCodeController from '../programCode.controller';
@@ -6,8 +6,8 @@ import GridController from './../../../grid/grid.controller';
 import { getGridInstance, gridDoubleClick } from './../../../grid/grid.controller';
 
 class ProgramCodeListController extends ProgramCodeController {
-    constructor(programCodeListService, dataService, $state, programcodedomain, $stateParams, $q, $scope, $location, $timeout, programcodeservice) {
-        super(programCodeListService, dataService, $state, programcodedomain, $stateParams, $q, $scope);
+    constructor(programCodeListService, dataService, $state, programcodedomain, $stateParams, $q, $scope, $location, $timeout, programcodeservice, messageDialogBoxService) {
+        super(programCodeListService, dataService, $state, programcodedomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

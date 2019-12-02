@@ -1,4 +1,4 @@
-// LINT_TAG 5F9F70717F77908215E226D834340E1D7E5FCC1F4C4F18E838E06C5FEE648F6C
+// LINT_TAG AD51AED307AFC0801F9C54580BB42FBDEB9C9EAFE03FC64FC4EAE13834800E29
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -34,7 +34,7 @@ class CAHumanFactoryCategoryController extends ComponentController {
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
-        
+
         let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
@@ -52,19 +52,16 @@ class CAHumanFactoryCategoryController extends ComponentController {
                 this.springlogout();
             }
         });
-
     }
 
     getLoginIdRelationByModule( allRelations, module ) {
         let relationForModule = allRelations.filter( relation => {
             return relation.appliesToModule == module;
-        })
+        });
         return relationForModule;
     }
 
-
     updateRecord(record, newStatus) {
-
         let idx = this.domain.caHumanFactoryCategoryGridData.indexOf(record);
 
         let done = false;
@@ -95,28 +92,27 @@ class CAHumanFactoryCategoryController extends ComponentController {
                 }
             }
         });
-        
     }
 
     // save data
-    saveData(){
+    saveData() {
         this.scope.$broadcast('SAVE_DATA');
     }
 
-    cancelData(){
+    cancelData() {
         this.scope.$broadcast('CANCEL_DATA');
     }
 
-    createRecord(){
+    createRecord() {
         $log.info("createRecord");
         if (this.$state.current.name != 'app.cahumanfactorycategory.cahumanfactorycategoryformview') {
-            this.$state.go('app.cahumanfactorycategory.cahumanfactorycategoryformview', {redirectToState: 'new'});
+            this.$state.go('app.cahumanfactorycategory.cahumanfactorycategoryformview', { "redirectToState": 'new' });
         } else {
             this.scope.$broadcast('CREATE_RECORD');
         }
     }
 
-    deleteRecord(){
+    deleteRecord() {
         let warningMessage = this.vari[0].DELETE_REC_YES_NO;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
@@ -126,9 +122,16 @@ class CAHumanFactoryCategoryController extends ComponentController {
             });
     }
 
-    reactivate(){
-        this.updateRecord(this.domain.currentSelectedRecord, "A");
-        // this.scope.$broadcast('REACTIVATE_RECORD');
+    reactivate() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].HUMAN_FACTORY_CATEGORY);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.updateRecord(this.domain.currentSelectedRecord, "A");
+                    // this.scope.$broadcast('REACTIVATE_RECORD');
+                }
+            });
     }
 
     prevRecord() {
@@ -171,8 +174,6 @@ class CAHumanFactoryCategoryController extends ComponentController {
     allowNext () {
         return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
     }
-
-
 }
 
 export default CAHumanFactoryCategoryController;

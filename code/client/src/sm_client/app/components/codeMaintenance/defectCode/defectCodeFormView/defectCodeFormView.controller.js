@@ -1,11 +1,11 @@
-// LINT_TAG C5AD78AA8A83BD08FA6A9EE737603B97215DD678A253DA2F1B820C9F840BFD1F
+// LINT_TAG 42856F33BAA0A61F3ACEECC60A64BA45D839873B91E1B2CD8377212155431D7E
 'use strict';
 import $log from 'hlog';
-import DefectCodeController from '../defectCode.controller'
+import DefectCodeController from '../defectCode.controller';
 
 class DefectCodeFormViewController extends DefectCodeController {
-    constructor(defectCodeFormViewService, dataService, $state, defectcodedomain, $stateParams, $q, $scope, $location, $timeout, defectcodeservice) {
-        super(defectCodeFormViewService, dataService, $state, defectcodedomain, $stateParams, $q, $scope)
+    constructor(defectCodeFormViewService, dataService, $state, defectcodedomain, $stateParams, $q, $scope, $location, $timeout, defectcodeservice, messageDialogBoxService) {
+        super(defectCodeFormViewService, dataService, $state, defectcodedomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -16,29 +16,29 @@ class DefectCodeFormViewController extends DefectCodeController {
         this.domain = defectcodedomain;
 
         this.record = {};
-        if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
+        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.record = angular.copy(this.domain.currentSelectedRecord);
         }
 
-        if(this.domain.recordEdited){
+        if (this.domain.recordEdited) {
             this.record = {
-                businessUnit: this.userData.businessUnit,
-                appliesToSpr: "F",
-                appliesToIp: "F",
-                appliesToCh: "F",
-                appliesToNc: "F",
-                appliesToFracas: "F",
-                excludeFromDpm: "F",
-                appliesToSn: "F",
-                forceFailChain: "F",
-                forceNcCreation: "F",
-                useForExcessiveRework: "F",
-                useForExcessiveDelidding: "F",
-                forceCompDetails: "F",
-                componentDefect: "F",
-                assembly: "F",
-                operErrorDefect: "F",
-            }
+                "businessUnit":             this.userData.businessUnit,
+                "appliesToSpr":             "F",
+                "appliesToIp":              "F",
+                "appliesToCh":              "F",
+                "appliesToNc":              "F",
+                "appliesToFracas":          "F",
+                "excludeFromDpm":           "F",
+                "appliesToSn":              "F",
+                "forceFailChain":           "F",
+                "forceNcCreation":          "F",
+                "useForExcessiveRework":    "F",
+                "useForExcessiveDelidding": "F",
+                "forceCompDetails":         "F",
+                "componentDefect":          "F",
+                "assembly":                 "F",
+                "operErrorDefect":          "F",
+            };
         }
 
         let self = this;
@@ -47,10 +47,10 @@ class DefectCodeFormViewController extends DefectCodeController {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
-            if(self.record.defectCode && self.record.defectCode != ""){
+            if (self.record.defectCode && self.record.defectCode != "") {
                 self.saveData(self.record);
-            }else{
-                self.scope.$emit("SET_WARNING_MESS",self.vari[0].ENTER_DEFECT_CODE);
+            } else {
+                self.scope.$emit("SET_WARNING_MESS", self.vari[0].ENTER_DEFECT_CODE);
                 angular.element('#warningMess').modal('show');
             }
         } );
@@ -60,38 +60,38 @@ class DefectCodeFormViewController extends DefectCodeController {
         $scope.$on( 'CREATE_DATA', function ( event, arg ) {
             self.record = [];
             self.record = {
-                businessUnit: self.userData.businessUnit,
-                appliesToSpr: "F",
-                appliesToIp: "F",
-                appliesToCh: "F",
-                appliesToNc: "F",
-                appliesToFracas: "F",
-                excludeFromDpm: "F",
-                appliesToSn: "F",
-                forceFailChain: "F",
-                forceNcCreation: "F",
-                useForExcessiveRework: "F",
-                useForExcessiveDelidding: "F",
-                forceCompDetails: "F",
-                componentDefect: "F",
-                assembly: "F",
-                operErrorDefect: "F",
-            }
+                "businessUnit":             self.userData.businessUnit,
+                "appliesToSpr":             "F",
+                "appliesToIp":              "F",
+                "appliesToCh":              "F",
+                "appliesToNc":              "F",
+                "appliesToFracas":          "F",
+                "excludeFromDpm":           "F",
+                "appliesToSn":              "F",
+                "forceFailChain":           "F",
+                "forceNcCreation":          "F",
+                "useForExcessiveRework":    "F",
+                "useForExcessiveDelidding": "F",
+                "forceCompDetails":         "F",
+                "componentDefect":          "F",
+                "assembly":                 "F",
+                "operErrorDefect":          "F",
+            };
         } );
         $scope.$on( 'DELETE_DATA', function ( event, arg ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
         } );
-        
+
         $scope.$on( '$stateChangeStart', function ( event, toState, toParams, fromState, fromParams ) {
             if ( self.domain.recordEdited ) {
                 event.preventDefault();
-                self.scope.$emit("SET_WARNING_MESS",self.vari[0].SAVE_DATA_WARNING);
+                self.scope.$emit("SET_WARNING_MESS", self.vari[0].SAVE_DATA_WARNING);
                 angular.element('#warningMess').modal('show');
             }
             // transitionTo() promise will be rejected with
             // a 'transition prevented' error
         } );
-    }   
+    }
 }
 
 export default DefectCodeFormViewController;

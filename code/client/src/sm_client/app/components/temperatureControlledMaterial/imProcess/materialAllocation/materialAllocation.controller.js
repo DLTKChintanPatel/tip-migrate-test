@@ -1,4 +1,4 @@
-// LINT_TAG 2525FED53B75B5F3B398006CB508FB063CE8CD0725DDE507114B46EA4BA8D272
+// LINT_TAG 7F10B2256575EF82C6658AB2B13D85763D9E3FAD1FFE83B0A978F64575A9C5FF
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -388,7 +388,7 @@ class MaterialAllocationController extends ComponentController {
                         }
                     } else {
                         this.lowerGridDataListByInvItemNumber = result;
-                        //this.issuedQuantityFromModal = result.snBomLower.llQuantity;
+                        this.issuedQuantityFromModal = result.snBomLower.llQuantity;
                         this.openAllocationQuantityModal();
                     }
                     this.clearInventoryItemNumber();

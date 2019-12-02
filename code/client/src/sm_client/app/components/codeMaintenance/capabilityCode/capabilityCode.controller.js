@@ -1,15 +1,16 @@
-// LINT_TAG 71A1A7950F4E463ABEA07E70761AC62D1904A89CBFF8C7833F6EF92F7DBE97A5
+// LINT_TAG 413D5943E9F1E75B966210E2B5735078DA387D9B099745CBB0C4B9BA19CFA890
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 
 class CapabilityCodeController extends CodeMaintenanceController {
-    constructor(capabilitycodeservice, dataService, $state, capabilitycodedomain, $stateParams, $q, $scope) {
+    constructor(capabilitycodeservice, dataService, $state, capabilitycodedomain, $stateParams, $q, $scope, messageDialogBoxService) {
         super('capabilityCode', dataService, capabilitycodedomain, $state, $stateParams, $q, $scope);
         this.domain = capabilitycodedomain;
         this.Scope = $scope.vm;
         this.segmentScope = $scope;
         this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.capabilityCodeService = capabilitycodeservice;
         this.vari = this.dataService.returnLanguage();
@@ -258,6 +259,17 @@ class CapabilityCodeController extends CodeMaintenanceController {
 
     navToFormViewTab() {
         this.$state.go('app.codemaintenance.capabilitycode.capabilitycodeformview');
+    }
+
+    openReactivateConfirmModal() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].CAPABILITY_CODE);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.reactivateSegment();
+                }
+            });
     }
 }
 

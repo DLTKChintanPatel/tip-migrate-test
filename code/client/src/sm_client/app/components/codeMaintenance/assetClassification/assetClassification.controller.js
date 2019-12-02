@@ -1,15 +1,16 @@
-// LINT_TAG 96CEACB82332D32A90A322C0F8858CB12CF990FA8548A091F7C1083A537E5BDB
+// LINT_TAG 4DAE5391DE768A5AF6676330D40644C58A285FBA4D99841070A8B4C38320075F
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 
 class AssetClassificationController extends CodeMaintenanceController {
-    constructor(assetclassificationservice, dataService, $state, assetclassificationdomain, $stateParams, $q, $scope) {
+    constructor(assetclassificationservice, dataService, $state, assetclassificationdomain, $stateParams, $q, $scope, messageDialogBoxService) {
         super('assetsStatus', dataService, assetclassificationdomain, $state, $stateParams, $q, $scope);
         this.domain = assetclassificationdomain;
         this.Scope = $scope.vm;
         this.segmentScope = $scope;
         this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.assetClassificationService = assetclassificationservice;
         this.vari = this.dataService.returnLanguage();
@@ -250,6 +251,17 @@ class AssetClassificationController extends CodeMaintenanceController {
 
     deleteAssetClassification(params) {
         return this.dataService.deleteAssetClassification(params).then(result => result.data);
+    }
+
+    openReactivateConfirmModal() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].ASSET_CLASSIFICATION);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.reactivateSegment();
+                }
+            });
     }
 }
 

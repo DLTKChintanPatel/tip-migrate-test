@@ -85,6 +85,9 @@
                 <div >
                     <input type="checkbox" ng-model="vm.operationRecord.preventIfPriorIncomplete"  ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label>{{vm.vari[0].PREVENT_PROCESSING_IF_PRIOR_OPERATIONS_ARE_INCOMPLETE}}</label>
                 </div>
+                <div >
+                    <input type="checkbox" ng-model="vm.operationRecord.allowProcessPreReleaseTcm"  ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"/><label>{{vm.vari[0].ALLOW_PROCESS_WITH_PRERELEASE_TCM_MATERIAL_ALLOCATION}}</label>
+                </div>
             </div>
             <!-- <div>
                 <div class="equal-margin">

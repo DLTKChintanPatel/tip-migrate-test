@@ -1,11 +1,11 @@
-// LINT_TAG 59F1CE223ACDF152B090C17829FA2D7A87BF8376DF9A7AF97DEE15881C8F8C95
+// LINT_TAG ACCA4D500F9DD7606BE6953588A0182EDFA336C50679B46A24D145D2CCF8BB52
 'use strict';
 import $log from 'hlog';
-import DesignAuthorityController from '../designAuthority.controller'
+import DesignAuthorityController from '../designAuthority.controller';
 
 class DesignAuthorityQueryController extends DesignAuthorityController {
-    constructor(designAuthorityQueryService, dataService, $state, designauthoritydomain, $stateParams, $q, $scope, $location, $timeout, designauthorityservice) {
-        super(designAuthorityQueryService, dataService, $state, designauthoritydomain, $stateParams, $q, $scope)
+    constructor(designAuthorityQueryService, dataService, $state, designauthoritydomain, $stateParams, $q, $scope, $location, $timeout, designauthorityservice, messageDialogBoxService) {
+        super(designAuthorityQueryService, dataService, $state, designauthoritydomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -13,34 +13,33 @@ class DesignAuthorityQueryController extends DesignAuthorityController {
         this.designAuthorityQueryService = designAuthorityQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.designAuthorityService = designauthorityservice;
-        this.domain = designauthoritydomain;     
+        this.domain = designauthoritydomain;
 
         let self = this;
 
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
             $log.info( 'recordChanged' );
         } );
+    }
 
-    } 
-
-    clearQuery(){
+    clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
     }
 
-    queryData(){
+    queryData() {
         $log.info( 'queryData' );
         let params = {
-            designAuthority: this.domain.queryData.designAuthority,
-            description: this.domain.queryData.description,
-            rStatus: this.domain.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit
+            "designAuthority": this.domain.queryData.designAuthority,
+            "description":     this.domain.queryData.description,
+            "rStatus":         this.domain.active == true ? "A" : "I",
+            "businessUnit":    this.userData.businessUnit
         };
         this.dataService.getDesignAuthorityList( params )
             .then( data => {
                 $log.info( 'getDesignAuthorityList: ', data );
                 if ( data.data.message ) {
-                    this.scope.$emit("SET_WARNING_MESS",data.data.message);
+                    this.scope.$emit("SET_WARNING_MESS", data.data.message);
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.domain.originalGridData = data.data.designAuthorityList;
@@ -50,7 +49,6 @@ class DesignAuthorityQueryController extends DesignAuthorityController {
                 }
             } );
     }
-  
 }
 
 export default DesignAuthorityQueryController;

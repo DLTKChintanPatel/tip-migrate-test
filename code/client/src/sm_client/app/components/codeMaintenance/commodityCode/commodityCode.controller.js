@@ -1,10 +1,10 @@
-// LINT_TAG 9CFC723266F373803E15C5A906EB95D16BAEF6B2591B1487B8221884D6F9A54C
+// LINT_TAG 960EF5F5352A0228ED7AF4748609D863FF1C02998A5F5D926D6BFB8B9782DDEB
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 
 class CommodityCodeController extends CodeMaintenanceController {
-    constructor(commoditycodeservice, dataService, $state, commoditycodedomain, $stateParams, $q, $scope, $compile) {
+    constructor(commoditycodeservice, dataService, $state, commoditycodedomain, $stateParams, $q, $scope, $compile, messageDialogBoxService) {
         super('commodityCode', dataService, commoditycodedomain, $state, $stateParams, $q, $scope, $compile);
         this.domain = commoditycodedomain;
         this.Scope = $scope.vm;
@@ -15,6 +15,7 @@ class CommodityCodeController extends CodeMaintenanceController {
         this.userData = this.dataService.getUser().getUserData();
         this.commodityCodeService = commoditycodeservice;
         this.vari = this.dataService.returnLanguage();
+        this.messageDialogBoxService = messageDialogBoxService;
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
@@ -137,37 +138,44 @@ class CommodityCodeController extends CodeMaintenanceController {
     }
 
     reactivateSegment() {
-        let params = {
-            "isNew":        false,
-            "commRecord":   this.domain.currentSelectedRecord,
-            "businessUnit": this.userData.businessUnit
-        };
-        params.commRecord.RStatus = "A";
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].COMMODITY_CODE);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    let params = {
+                        "isNew":        false,
+                        "commRecord":   this.domain.currentSelectedRecord,
+                        "businessUnit": this.userData.businessUnit
+                    };
+                    params.commRecord.RStatus = "A";
 
-        this.saveUpdateCommodityCode( params )
-            .then( data => {
-                $log.info( 'saveUpdateCommodityCode: ', data );
-                if ( data.message ) {
-                    this.warningMessageParent = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessCommodityCodeParent').modal('show');
-                } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
-                    if (this.domain.originalGridData.length > 0) {
-                        if (this.domain.currentRecordIndex == 0) {
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        } else {
-                            this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }
-                        this.domain.saveCancel();
-                        this.segmentScope.$broadcast('DELETE_DATA');
-                    } else {
-                        this.domain.currentSelectedRecord = null;
-                        this.domain.saveCancel();
-                        this.navToQueryTab();
-                    }
+                    this.saveUpdateCommodityCode( params )
+                        .then( data => {
+                            $log.info( 'saveUpdateCommodityCode: ', data );
+                            if ( data.message ) {
+                                this.warningMessageParent = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                                angular.element('#warningMessCommodityCodeParent').modal('show');
+                            } else {
+                                this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                                if (this.domain.originalGridData.length > 0) {
+                                    if (this.domain.currentRecordIndex == 0) {
+                                        this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                                    } else {
+                                        this.domain.currentRecordIndex--;
+                                        this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                                    }
+                                    this.domain.saveCancel();
+                                    this.segmentScope.$broadcast('DELETE_DATA');
+                                } else {
+                                    this.domain.currentSelectedRecord = null;
+                                    this.domain.saveCancel();
+                                    this.navToQueryTab();
+                                }
+                            }
+                        } );
                 }
-            } );
+            });
     }
 
     prevRecord() {

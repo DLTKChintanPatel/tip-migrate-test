@@ -1,4 +1,4 @@
-// LINT_TAG 128B4E38A0B073D76536C46D1DB1A294952A17928581CA0329D235F02E8D2633
+// LINT_TAG 21916704B221A94136C02F3E49D9422BDBF451218342FDB6B29ABDCE42FFE57A
 'use strict';
 import $log from 'hlog';
 
@@ -244,6 +244,16 @@ class OperationCodeListService {
                     return cellvalue;
                 },
             },
+            {
+                "alignment":          'center',
+                "dataField":          'allowProcessPreReleaseTcm',
+                "caption":            lang.ALLOW_PROCESS_WITH_PRERELEASE_TCM_MATERIAL_ALLOCATION,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.allowProcessPreReleaseTcm == 'T' || data.allowProcessPreReleaseTcm == true) ? true : false;
+                    return cellvalue;
+                },
+            }
         ];
         return columns;
     }

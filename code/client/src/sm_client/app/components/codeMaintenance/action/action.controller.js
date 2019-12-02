@@ -1,4 +1,4 @@
-// LINT_TAG 5ED3E4C1C4F6F25A08FE6CA3A76442C36F7BDD1BDA424C0C69D91A66BFBBE571
+// LINT_TAG 707D08CEF08DD6D6354DB412C547BF635ABE021B78499AC9924A849F89FC8A8D
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -94,19 +94,26 @@ class ActionController extends CodeMaintenanceController {
     }
 
     reactivateSelectedRecord() {
-        let params = {
-            "businessUnit": this.domain.currentSelectedRecord.businessUnit,
-            "actionCode":   this.domain.currentSelectedRecord.actionCode
-        };
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].ACTION);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    let params = {
+                        "businessUnit": this.domain.currentSelectedRecord.businessUnit,
+                        "actionCode":   this.domain.currentSelectedRecord.actionCode
+                    };
 
-        this.actionService.deleteOrReactivateActionCode(params).then(data => {
-            if (data.message) {
-                let warningMessage = data.message;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.removeFromGrid();
-            }
-        });
+                    this.actionService.deleteOrReactivateActionCode(params).then(data => {
+                        if (data.message) {
+                            let warningMessage = data.message;
+                            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            this.removeFromGrid();
+                        }
+                    });
+                }
+            });
     }
 
     deleteSelectedRecord() {

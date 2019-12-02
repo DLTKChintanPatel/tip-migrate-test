@@ -1,4 +1,4 @@
-// LINT_TAG E40F7AF42F86C0E5B35958F5299CDDD4B22BC5555C73E75BBF156868E6EC4F6C
+// LINT_TAG 5229304F3FF00D7900EBB95AF927D2C44A4C6B5BCE26A89C79B01023CF34B9C8
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -15,7 +15,7 @@ class FindingCodeController extends CodeMaintenanceController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-        if(!this.$state.previousState.name.includes("app.codemaintenance.findingcode")){
+        if (!this.$state.previousState.name.includes("app.codemaintenance.findingcode")) {
             this.domain.clear();
         }
         console.log("FindingCode:", this);
@@ -45,7 +45,7 @@ class FindingCodeController extends CodeMaintenanceController {
     }
 
     setAccess() {
-        if(this.userData.menuAccessMap.MDfrmFinding953 && this.userData.menuAccessMap.MDfrmFinding953.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit && this.domain.currentSelectedRecord.RStatus != "I") {
+        if (this.userData.menuAccessMap.MDfrmFinding953 && this.userData.menuAccessMap.MDfrmFinding953.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit && this.domain.currentSelectedRecord.RStatus != "I") {
             this.domain.isScreenReadOnly = false;
         } else {
             this.domain.isScreenReadOnly = true;
@@ -90,7 +90,18 @@ class FindingCodeController extends CodeMaintenanceController {
         let warningMessage = this.vari[0].DELETE_REC_YES_NO;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteorReactivateSelectedRecord();
+                }
+            });
+    }
+
+    openReactiveConfirmModal() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].FINDING_CODE);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteorReactivateSelectedRecord();
                 }
             });
@@ -98,8 +109,8 @@ class FindingCodeController extends CodeMaintenanceController {
 
     deleteorReactivateSelectedRecord() {
         let params = {
-            findingCode: this.domain.currentSelectedRecord.findingCode,
-            businessUnit: this.domain.currentSelectedRecord.businessUnit
+            "findingCode":  this.domain.currentSelectedRecord.findingCode,
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
 
         this.findingCodeService.deleteOrReactivateFindingCode(params).then(data => {

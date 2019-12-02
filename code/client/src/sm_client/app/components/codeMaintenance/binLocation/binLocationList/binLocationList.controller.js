@@ -1,4 +1,4 @@
-// LINT_TAG 87DD9046FCF00139F5D43B9B965751A9035B85BAEA809338EB078B07AB68B213
+// LINT_TAG BB5332E3C512996D4C8569330BF598ADF63790B8CC483A3E429159C5E0FEDF8D
 'use strict';
 import $log from 'hlog';
 import BinLocationController from '../binLocation.controller';
@@ -6,8 +6,8 @@ import GridController from './../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from './../../../grid/grid.controller';
 
 class BinLocationListController extends BinLocationController {
-    constructor(binLocationListService, dataService, $state, binlocationdomain, $stateParams, $q, $scope, $location, $timeout, binlocationservice) {
-        super(binLocationListService, dataService, $state, binlocationdomain, $stateParams, $q, $scope);
+    constructor(binLocationListService, dataService, $state, binlocationdomain, $stateParams, $q, $scope, $location, $timeout, binlocationservice, messageDialogBoxService) {
+        super(binLocationListService, dataService, $state, binlocationdomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

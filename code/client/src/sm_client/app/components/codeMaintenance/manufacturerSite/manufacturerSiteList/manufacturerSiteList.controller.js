@@ -1,7 +1,7 @@
-// LINT_TAG 569C7BCCF304A7327D3774A833227CCB8143FCFE2208B195008EC2390864C053
+// LINT_TAG 23E66A03272A546D8706C1057987031113AC53381D793DFBA9A1B0D5F07BB60A
 'use strict';
 import $log from 'hlog';
-import ManufacturerSiteController from '../manufacturerSite.controller'
+import ManufacturerSiteController from '../manufacturerSite.controller';
 import GridController from './../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -13,8 +13,8 @@ import {
 } from './../../../grid/grid.controller';
 
 class ManufacturerSiteListController extends ManufacturerSiteController {
-    constructor(manufacturerSiteListService, dataService, $state, manufacturerSiteDomain, $stateParams, $q, $scope, $location, $timeout, manufacturerSiteService) {
-        super("manufacturerSiteList", manufacturerSiteService, dataService, $state, manufacturerSiteDomain, $stateParams, $q, $scope, $timeout)
+    constructor(manufacturerSiteListService, dataService, $state, manufacturerSiteDomain, $stateParams, $q, $scope, $location, $timeout, manufacturerSiteService, messageDialogBoxService) {
+        super("manufacturerSiteList", manufacturerSiteService, dataService, $state, manufacturerSiteDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -47,8 +47,8 @@ class ManufacturerSiteListController extends ManufacturerSiteController {
             this.manufacturerSiteListData = [];
         }
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.manufacturerSiteListData.slice(),
-            paginate: false
+            "store":    this.manufacturerSiteListData.slice(),
+            "paginate": false
         });
         this.manufacturerSiteGridConfig = this.getListGridConfig(this);
     }
@@ -64,14 +64,14 @@ class ManufacturerSiteListController extends ManufacturerSiteController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -90,7 +90,7 @@ class ManufacturerSiteListController extends ManufacturerSiteController {
                     e.component.selectRowsByIndexes(0);
                     self.manufacturerSiteRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.manufacturerSiteRowData) {
-                        this.domain.currentSelectedRecord = self.manufacturerSiteRowData
+                        this.domain.currentSelectedRecord = self.manufacturerSiteRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -125,7 +125,7 @@ class ManufacturerSiteListController extends ManufacturerSiteController {
             if (gridDoubleClick(e)) {
                 this.$state.go('app.codemaintenance.manufacturersite.manufacturersiteformview');
             }
-            this.domain.currentSelectedRecord = e.data
+            this.domain.currentSelectedRecord = e.data;
             this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
             this.changeSelectedRow();
         };

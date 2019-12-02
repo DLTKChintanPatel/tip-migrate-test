@@ -1,15 +1,16 @@
-// LINT_TAG C8ED78E0BF0953CCE63C49AD9D1FACA0C5F9B01AB88CB4EAFB2F229A1630A48F
+// LINT_TAG C8E69568AEBEB4469053EC892946DE8CF275369AB6CC8FC2534A7752CE644B10
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 
 class StockRoomLocationController extends CodeMaintenanceController {
-    constructor(stockroomlocationservice, dataService, $state, stockroomlocationdomain, $stateParams, $q, $scope) {
+    constructor(stockroomlocationservice, dataService, $state, stockroomlocationdomain, $stateParams, $q, $scope, messageDialogBoxService) {
         super('stockRoomLocation', dataService, stockroomlocationdomain, $state, $stateParams, $q, $scope);
         this.domain = stockroomlocationdomain;
         this.Scope = $scope.vm;
         this.segmentScope = $scope;
         this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.stockRoomLocationService = stockroomlocationservice;
         this.vari = this.dataService.returnLanguage();
@@ -253,6 +254,17 @@ class StockRoomLocationController extends CodeMaintenanceController {
     }
     deleteStockRoomLocation(params) {
         return this.dataService.deleteStockRoomLocation(params).then(result => result.data);
+    }
+
+    openReactivateConfirmModal() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].STOCK_ROOM_LOCATION);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.reactivateSegment();
+                }
+            });
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 39682EC85CF076BF55CA9250D582B3FDC08EDD17284F42FE9A0A2F83BFECF54
+// LINT_TAG 34D5EF25B6AF6718083B7560CEB0A5AA4931B67FE68FA1647AE7D50F9E40C024
 'use strict';
 import $log from 'hlog';
 import TmSkillClassificationController from '../tmSkillClassification.controller';
@@ -6,8 +6,8 @@ import GridController from './../../../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from './../../../../../grid/grid.controller';
 
 class TmSkillClassificationListController extends TmSkillClassificationController {
-    constructor(tmSkillClassificationListService, dataService, $state, tmskillclassificationdomain, $stateParams, $q, $scope, $location, $timeout, tmskillclassificationservice) {
-        super(tmSkillClassificationListService, dataService, $state, tmskillclassificationdomain, $stateParams, $q, $scope);
+    constructor(tmSkillClassificationListService, dataService, $state, tmskillclassificationdomain, $stateParams, $q, $scope, $location, $timeout, tmskillclassificationservice, messageDialogBoxService) {
+        super(tmSkillClassificationListService, dataService, $state, tmskillclassificationdomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

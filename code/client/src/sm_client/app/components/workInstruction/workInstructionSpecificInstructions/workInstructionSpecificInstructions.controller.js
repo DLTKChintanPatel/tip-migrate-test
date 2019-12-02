@@ -1,4 +1,4 @@
-// LINT_TAG D6B2FF28E4AB7CA0CA58C4F1A64A362A709385141C82F01688BFA90425D67EE5
+// LINT_TAG DF7AF02DADC6B5CDC4E8BF132CCB18F00EFD094D415E5B1C03C9315EA22961AF
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -21,10 +21,12 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
         if (!this.domain.workInstructions.specificInstructionsHeader) {
             this.domain.workInstructions.specificInstructionsHeader = null;
         }
+
+        this.initializeStateVariables();
     }
 
     navToSpecificInstructions() {
-        this.$state.go('app.workinstruction.workinstructionspecificinstructions.workinstructionspecificinstructionsdata');
+        this.$state.go(this.detailsState);
     }
 
     //navigation
@@ -376,6 +378,16 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
         angular.element('#routeCodeQuery').modal('hide');
         this.domain.workInstructions.specificInstructionsHeader.routeCode = selectedRow.routeCode;
         this.domain.workInstructions.specificInstructionsHeader.routeNumber = selectedRow.routeNumber;
+    }
+
+    initializeStateVariables() {
+        if (this.$state.current.name.includes("app.workinstruction.workinstructionsteprelation")) {
+            this.listState = "app.workinstruction.workinstructionsteprelation.workinstructionstepspecificinstructions.workinstructionstepspecificinstructionslist";
+            this.detailsState = "app.workinstruction.workinstructionsteprelation.workinstructionstepspecificinstructions.workinstructionstepspecificinstructionsdata";
+        } else {
+            this.listState = "app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderstepspecificinstructionslist";
+            this.detailsState = "app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderstepspecificinstructionsdata";
+        }
     }
 }
 

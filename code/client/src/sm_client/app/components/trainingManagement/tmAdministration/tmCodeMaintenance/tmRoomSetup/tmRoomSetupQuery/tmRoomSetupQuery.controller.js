@@ -1,11 +1,11 @@
-// LINT_TAG 6B48B4FA69780A8DF01A785CCA531967D73EA42E16BC16B9F093091D97C2DA8
+// LINT_TAG 2B72616B362D21E20C1CBE937EA79112986BDAF485D18D3F0D9C5865FCC6FD6C
 'use strict';
 import $log from 'hlog';
 import TmRoomSetupController from '../tmRoomSetup.controller';
 
 class TmRoomSetupQueryController extends TmRoomSetupController {
-    constructor(tmRoomSetupQueryService, dataService, $state, tmroomsetupdomain, $stateParams, $q, $scope, $location, $timeout, tmroomsetupservice) {
-        super(tmRoomSetupQueryService, dataService, $state, tmroomsetupdomain, $stateParams, $q, $scope);
+    constructor(tmRoomSetupQueryService, dataService, $state, tmroomsetupdomain, $stateParams, $q, $scope, $location, $timeout, tmroomsetupservice, messageDialogBoxService) {
+        super(tmRoomSetupQueryService, dataService, $state, tmroomsetupdomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

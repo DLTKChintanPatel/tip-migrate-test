@@ -1,11 +1,11 @@
-// LINT_TAG EE86783BBC2D0A702F705D724B7F119F07892FD1677D9EF43108B1E0AC8CE1C
+// LINT_TAG 9228BBB1F949CB6A2C0043988B000FDA8B3187F956DF7135C1A67A7BBA848532
 'use strict';
 import $log from 'hlog';
 import TmJobTypeController from '../tmJobType.controller';
 
 class TmJobTypeFormViewController extends TmJobTypeController {
-    constructor(tmJobTypeFormViewService, dataService, $state, tmjobtypedomain, $stateParams, $q, $scope, $location, $timeout, tmjobtypeservice) {
-        super(tmJobTypeFormViewService, dataService, $state, tmjobtypedomain, $stateParams, $q, $scope);
+    constructor(tmJobTypeFormViewService, dataService, $state, tmjobtypedomain, $stateParams, $q, $scope, $location, $timeout, tmjobtypeservice, messageDialogBoxService) {
+        super(tmJobTypeFormViewService, dataService, $state, tmjobtypedomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

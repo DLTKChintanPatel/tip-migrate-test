@@ -1,4 +1,4 @@
-// LINT_TAG 748927DFF94ECC76B361C790076195A38B051B2BA049794255611359CA0BD77A
+// LINT_TAG 81C2122D4EBBAE73815C99722556FFAF484EA90A2DFEB2EBB6B0143F523B4391
 'use strict';
 import $log from 'hlog';
 import ncProcessReportTypeController from '../ncProcessReportType.controller';
@@ -11,10 +11,6 @@ class ncProcessReportTypeIntroductionController extends ncProcessReportTypeContr
         this.domain = ncprocessreporttypedomain;
         this.ncProcessReportTypeIntroductionService = ncProcessReportTypeIntroductionService;
         this.recordChange();
-        // this.record = {};
-        // if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
-            
-        // }
 
         // this.reportMemoText = "";
         // this.introductionMemoText = "";
@@ -27,7 +23,7 @@ class ncProcessReportTypeIntroductionController extends ncProcessReportTypeContr
 
         $scope.$on( 'SAVE_DATA', function ( ) {
             // self.saveData(self.domain.currentSelectedRecord, self.domain.currentSelectedRecord.reportMemoText, self.domain.currentSelectedRecord.headerEdited, self.domain.currentSelectedRecord.introductionMemoText, self.domain.currentSelectedRecord.introductionEdited, "", false, "", false);
-            self.saveData(self.domain.currentSelectedRecord,self.domain.currentSelectedRecord.reportMemoText, self.domain.currentSelectedRecord.headerEdited, self.domain.currentSelectedRecord.introductionMemoText, self.domain.currentSelectedRecord.introductionEdited, self.domain.currentSelectedRecord.closingMemoText, self.domain.currentSelectedRecord.closingEdited, self.domain.currentSelectedRecord.reportFooterMemoText, self.domain.currentSelectedRecord.footerEdited );
+            self.saveData(self.domain.currentSelectedRecord, self.domain.currentSelectedRecord.reportMemoText, self.domain.currentSelectedRecord.headerEdited, self.domain.currentSelectedRecord.introductionMemoText, self.domain.currentSelectedRecord.introductionEdited, self.domain.currentSelectedRecord.closingMemoText, self.domain.currentSelectedRecord.closingEdited, self.domain.currentSelectedRecord.reportFooterMemoText, self.domain.currentSelectedRecord.footerEdited );
         } );
 
         // $scope.$on( '$stateChangeStart', function ( event ) {
@@ -69,16 +65,16 @@ class ncProcessReportTypeIntroductionController extends ncProcessReportTypeContr
             };
             if (this.domain.currentSelectedRecord.pageHeaderMtsn && this.domain.currentSelectedRecord.pageHeaderMtsn > 0) {
                 this.dataService.getMemo( params )
-                .then( data => {
-                    $log.info( 'getMemo: ', data );
-                    if ( data.data.message ) {
-                        this.scope.$emit("SET_WARNING_MESS", data.data.message);
-                        angular.element('#warningMess').modal('show');
-                    } else {
-                        this.domain.currentSelectedRecord.headerEdited = false;
-                        this.domain.currentSelectedRecord.reportMemoText = data.data.memoHtml;
-                    }
-                } );
+                    .then( data => {
+                        $log.info( 'getMemo: ', data );
+                        if ( data.data.message ) {
+                            this.scope.$emit("SET_WARNING_MESS", data.data.message);
+                            angular.element('#warningMess').modal('show');
+                        } else {
+                            this.domain.currentSelectedRecord.headerEdited = false;
+                            this.domain.currentSelectedRecord.reportMemoText = data.data.memoHtml;
+                        }
+                    } );
             } else {
                 this.domain.currentSelectedRecord.reportMemoText = "";
             }
@@ -93,16 +89,16 @@ class ncProcessReportTypeIntroductionController extends ncProcessReportTypeContr
             };
             if (this.domain.currentSelectedRecord.introMtsn && this.domain.currentSelectedRecord.introMtsn > 0) {
                 this.dataService.getMemo( params )
-                .then( data => {
-                    $log.info( 'getMemo: ', data );
-                    if ( data.data.message ) {
-                        this.scope.$emit("SET_WARNING_MESS", data.data.message);
-                        angular.element('#warningMess').modal('show');
-                    } else {
-                        this.domain.currentSelectedRecord.introductionEdited = false;
-                        this.domain.currentSelectedRecord.introductionMemoText = data.data.memoHtml;
-                    }
-                } );
+                    .then( data => {
+                        $log.info( 'getMemo: ', data );
+                        if ( data.data.message ) {
+                            this.scope.$emit("SET_WARNING_MESS", data.data.message);
+                            angular.element('#warningMess').modal('show');
+                        } else {
+                            this.domain.currentSelectedRecord.introductionEdited = false;
+                            this.domain.currentSelectedRecord.introductionMemoText = data.data.memoHtml;
+                        }
+                    } );
             } else {
                 this.domain.currentSelectedRecord.introductionMemoText = "";
             }
@@ -123,7 +119,7 @@ class ncProcessReportTypeIntroductionController extends ncProcessReportTypeContr
         $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
-            case "stateChange":
+            case "stateChange": {
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
                 let goingToState = super.getGoingToState();
@@ -134,6 +130,7 @@ class ncProcessReportTypeIntroductionController extends ncProcessReportTypeContr
                 }
                 doLogout = false;
                 break;
+            }
         }
         return doLogout;
     }

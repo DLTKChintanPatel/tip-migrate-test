@@ -1,4 +1,4 @@
-// LINT_TAG 585AC567EF2B960D738D173C8F313F5B4583026FCAFD624CFE592E2A2E0B5375
+// LINT_TAG 53F0C7D5E93A415EE7CB2964A7BA3AED962A68C4C006D5E997D2CB283FBAE9A7
 'use strict';
 import $log from 'hlog';
 import LocationCodeController from '../locationCode.controller';
@@ -7,8 +7,8 @@ import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfi
 import { openBinLocationFindForm } from '../../../common/binLocationFindForm/binLocationFindForm.controller';
 
 class LocationCodeBinLocationController extends LocationCodeController {
-    constructor(locationCodeBinLocationService, dataService, $state, locationcodedomain, $stateParams, $q, $scope, $compile, $location, $timeout, locationcodeservice) {
-        super(locationCodeBinLocationService, dataService, $state, locationcodedomain, $stateParams, $q, $scope, $compile);
+    constructor(locationCodeBinLocationService, dataService, $state, locationcodedomain, $stateParams, $q, $scope, $compile, $location, $timeout, locationcodeservice, messageDialogBoxService) {
+        super(locationCodeBinLocationService, dataService, $state, locationcodedomain, $stateParams, $q, $scope, $compile, messageDialogBoxService);
         super.activate();
         this.locationCodeBinLocationService = locationCodeBinLocationService;
         this.domain = locationcodedomain;

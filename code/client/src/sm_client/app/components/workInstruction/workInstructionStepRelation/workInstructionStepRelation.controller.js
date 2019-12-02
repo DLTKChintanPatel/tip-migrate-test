@@ -1,9 +1,10 @@
-// LINT_TAG B2F80BA45BCA46570AA4FA0B1E1399F68C38036588C58426CE4514ECF79432C8
+// LINT_TAG B0A633E6363316A249FCF7E6863E1656C8D4DA90FA86E8D8A2746C412C3917BD
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import GridController, { gridDoubleClick } from '../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring } from '../../grid/grid.controller';
 import $log from 'hlog';
+import { hideFirstPane, showFirstPane, hideSecondPane, showSecondPane } from '../../splitter/splitter';
 
 class WorkInstructionStepRelationController extends WorkInstructionController {
     constructor ( dataService, workinstructiondomain, workInstructionStepRelationservice, $state, $stateParams, $q, $scope, $timeout, $compile ) {
@@ -45,6 +46,10 @@ class WorkInstructionStepRelationController extends WorkInstructionController {
             }
         } );
         this.$timeout = $timeout;
+        if (!this.$state.previousState.name.includes("app.workinstruction.workinstructionsteprelation")) {
+            this.firstPaneVisible = true;
+            this.secondPaneVisible = true;
+        }
     }
 
     opListGridConfig (self) {
@@ -307,6 +312,34 @@ class WorkInstructionStepRelationController extends WorkInstructionController {
             result =  (this.domain.workInstructions.selectedOperationStepIndex < (this.domain.workInstructions.opListGridData.length - 1) ? true : false);
         }
         return result;
+    }
+
+    hideFirstPane() {
+        if (!this.secondPaneVisible) {
+            showSecondPane("workInstructionStepSplitter");
+            this.secondPaneVisible = true;
+        }
+        hideFirstPane("workInstructionStepSplitter");
+        this.firstPaneVisible = false;
+    }
+
+    showBothPane() {
+        if (!this.firstPaneVisible) {
+            showFirstPane("workInstructionStepSplitter");
+            this.firstPaneVisible = true;
+        } else if (!this.secondPaneVisible) {
+            showSecondPane("workInstructionStepSplitter");
+            this.secondPaneVisible = true;
+        }
+    }
+
+    hideSecondPane() {
+        if (!this.firstPaneVisible) {
+            showFirstPane("workInstructionStepSplitter");
+            this.firstPaneVisible = true;
+        }
+        hideSecondPane("workInstructionStepSplitter");
+        this.secondPaneVisible = false;
     }
 }
 

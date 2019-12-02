@@ -1,4 +1,4 @@
-// LINT_TAG EF0034201768231449E0D626D67D66D5151DE902F1A3FD82F32DA297871BB73F
+// LINT_TAG DB5C2925B97680ED982DCC7ECE318B8E2855D983C69EC50A1A45C32627E9065E
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -277,6 +277,17 @@ class AssetStatusController extends CodeMaintenanceController {
 
     deleteAssetStatusQueryScreen(params) {
         return this.dataService.deleteAssetStatus(params).then(result => result.data);
+    }
+
+    openReactivateConfirmModal() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].ASSET_STATUS);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.reactivateSegment();
+                }
+            });
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 47C3CA6D8F22F4C433F97D4FD192E09F197CD9C50B697F93BD893E62B6B8F194
+// LINT_TAG A0038C2D6ACE385401D3CF501DBD4A9123C674EB5232F093EA99EEBE5EF14F7B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -38,7 +38,7 @@ class CostWorkTypeController extends ComponentController {
             }
         });
 
-        if(!this.$state.previousState.name.includes("app.codemaintenance.costworktype")){
+        if (!this.$state.previousState.name.includes("app.codemaintenance.costworktype")) {
             this.domain.clear();
         }
 
@@ -46,7 +46,7 @@ class CostWorkTypeController extends ComponentController {
     }
 
     setAccess() {
-        if(this.userData.menuAccessMap.CHfrmChCostWorkType509 && this.userData.menuAccessMap.CHfrmChCostWorkType509.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+        if (this.userData.menuAccessMap.CHfrmChCostWorkType509 && this.userData.menuAccessMap.CHfrmChCostWorkType509.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
             this.domain.isScreenReadOnly = false;
         } else {
             this.domain.isScreenReadOnly = true;
@@ -111,20 +111,31 @@ class CostWorkTypeController extends ComponentController {
         let warningMessage = this.vari[0].DELETE_REC_YES_NO;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord('I');
+                }
+            });
+    }
+
+    openReactivateConfirmModal() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].COST_WORK_TYPE);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteOrReactivateSelectedRecord('A');
                 }
             });
     }
 
     deleteOrReactivateSelectedRecord(rStatus) {
         let params = {
-            costWorkType: {
+            "costWorkType": {
                 ...this.domain.currentSelectedRecord,
-                rstatus: rStatus
+                "rstatus": rStatus
             },
-            businessUnit: this.userData.businessUnit,
-            isNew: false
+            "businessUnit": this.userData.businessUnit,
+            "isNew":        false
         };
 
         this.costWorkTypeService.updateSaveCostWorkType(params).then(data => {

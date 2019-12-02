@@ -1,4 +1,4 @@
-// LINT_TAG 3866E3CC1B1999612E8680B8CBB09765F382683327345E5629FA2A25742E97F4
+// LINT_TAG 2D2CC7976C652DE34BE477CF92247430C6C8366D06D7EEB7E0F21ACF8A0712E6
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -88,6 +88,17 @@ class PartCriticalityCodeController extends CodeMaintenanceController {
 
     openDeleteConfirmModal() {
         let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteOrReactivatePartCriticality();
+                }
+            });
+    }
+
+    reactivatePartCriticality() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].PART_CRITICALITY_CODE);
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

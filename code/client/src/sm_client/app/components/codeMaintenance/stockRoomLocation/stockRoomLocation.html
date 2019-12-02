@@ -18,7 +18,7 @@
                 <button class="btn" title="Cancel" ng-disabled="vm.domain.saveDataDisable || vm.domain.viewOnly"
                     ng-hide="vm.domain.currentSelectedRecord.status == 'I'" ng-click="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                 <button class="btn btn-primary" title="Reactivate" ng-disabled="vm.domain.viewOnly"
-                    ng-hide="vm.domain.currentSelectedRecord.status != 'I'" ng-click="vm.reactivateSegment()"> {{
+                    ng-hide="vm.domain.currentSelectedRecord.status != 'I'" ng-click="vm.openReactivateConfirmModal()"> {{
                     vm.vari[0].REACTIVATE }} </i></button>
             </div>
         </div>

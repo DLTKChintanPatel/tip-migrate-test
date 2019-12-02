@@ -1,4 +1,4 @@
-// LINT_TAG F142D8C6286E490E58E51E21BD44741F9742FA5CB08B47FB93E7D6F05F1477DF
+// LINT_TAG AC5526FD35D5B8A068AC20B8F39B96232DB8716F5EAB3882D603D617EBAEE25A
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -85,6 +85,17 @@ class MachineCodeController extends CodeMaintenanceController {
 
     openDeleteConfirmModal() {
         let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteOrReactivateSpcMachine();
+                }
+            });
+    }
+
+    openReactiveConfirmModal() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].MACHINE_CODE);
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

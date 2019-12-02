@@ -1,11 +1,11 @@
-// LINT_TAG 283EEE6EFCFCFC55C58B215687AA8A20565A1AA574225F3D93E2E03265BA2B57
+// LINT_TAG 310A588939368F9A978E75E739177D6DE3534F754B863C66CEE47267886F41C0
 'use strict';
 import $log from 'hlog';
 import TmTrainingMethodController from '../tmTrainingMethod.controller';
 
 class TmTrainingMethodQueryController extends TmTrainingMethodController {
-    constructor(tmTrainingMethodQueryService, dataService, $state, tmtrainingmethoddomain, $stateParams, $q, $scope, $location, $timeout, tmtrainingmethodservice) {
-        super(tmTrainingMethodQueryService, dataService, $state, tmtrainingmethoddomain, $stateParams, $q, $scope);
+    constructor(tmTrainingMethodQueryService, dataService, $state, tmtrainingmethoddomain, $stateParams, $q, $scope, $location, $timeout, tmtrainingmethodservice, messageDialogBoxService) {
+        super(tmTrainingMethodQueryService, dataService, $state, tmtrainingmethoddomain, $stateParams, $q, $scope, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

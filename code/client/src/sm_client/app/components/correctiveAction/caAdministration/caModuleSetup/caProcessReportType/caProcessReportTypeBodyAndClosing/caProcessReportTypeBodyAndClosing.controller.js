@@ -1,4 +1,4 @@
-// LINT_TAG 8458392C84B45666AC17EDBB60CC36D5162C893E8BDFFA549D60EF0A741C69D
+// LINT_TAG 6122155A6EBCF90BD3F630BD77FC5EAFEC57271136F3F3A7CB21BD9B9241224B
 'use strict';
 import $log from 'hlog';
 import CaProcessReportTypeController from '../caProcessReportType.controller';
@@ -85,17 +85,18 @@ class CaProcessReportTypeBodyAndClosingController extends CaProcessReportTypeCon
         $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
-            case "stateChange":
+            case "stateChange": {
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
                 let goingToState = super.getGoingToState();
-                if (this.domain.recordEdited && goingToState.includes("app.caprocessreporttype.caprocessreporttypelist")) {
+                if (this.domain.recordEdited && (goingToState.includes("app.caprocessreporttype.caprocessreporttypelist") || !goingToState.includes("app.caprocessreporttype"))) {
                     event.preventDefault();
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
                 doLogout = false;
                 break;
+            }
         }
         return doLogout;
     }

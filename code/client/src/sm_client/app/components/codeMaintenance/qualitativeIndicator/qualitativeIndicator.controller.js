@@ -1,15 +1,16 @@
-// LINT_TAG 94697FA808533E7660BCA0A7EC00E750E36057244304970BE4487F9788BF6EA9
+// LINT_TAG E8D9B6B8AF9787021AA3AD24A0172AB5CC536B15D77B1F7D740FF28F5B0A06C3
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 
 class QualitativeIndicatorController extends CodeMaintenanceController {
-    constructor(qualitativeindicatorservice, dataService, $state, qualitativeindicatordomain, $stateParams, $q, $scope) {
+    constructor(qualitativeindicatorservice, dataService, $state, qualitativeindicatordomain, $stateParams, $q, $scope, messageDialogBoxService) {
         super('qualitativeIndicator', dataService, qualitativeindicatordomain, $state, $stateParams, $q, $scope);
         this.domain = qualitativeindicatordomain;
         this.Scope = $scope.vm;
         this.segmentScope = $scope;
         this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.qualitativeIndicatorService = qualitativeindicatorservice;
         this.vari = this.dataService.returnLanguage();
@@ -274,6 +275,17 @@ class QualitativeIndicatorController extends CodeMaintenanceController {
 
     navToFormViewTab() {
         this.$state.go('app.codemaintenance.qualitativeindicator.qualitativeindicatorformview');
+    }
+
+    openReactivateConfirmModal() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].QUALITATIVE_CODE);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.reactivateSegment();
+                }
+            });
     }
 }
 

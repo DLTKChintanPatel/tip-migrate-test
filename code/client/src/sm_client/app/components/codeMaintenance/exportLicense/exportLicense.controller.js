@@ -1,4 +1,4 @@
-// LINT_TAG F65937F0CBA99D61B911DF1B5B3EFE998F0F05CD0CA60315569931F6D76E5109
+// LINT_TAG 5FDBC7212D13AD8C1830B5FBE288E0C8DE38F8102787CAF46678A3D4A6BE2FA1
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -6,7 +6,7 @@ import GridController from './../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from './../../grid/grid.controller';
 
 class ExportLicenseController extends ComponentController {
-    constructor(name, dataService, exportlicensedomain, exportlicenseservice, $state, $stateParams, $q, $scope, $timeout) {
+    constructor(name, dataService, exportlicensedomain, exportlicenseservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope);
         this.domain = exportlicensedomain;
         this.Scope = $scope.vm;
@@ -18,6 +18,7 @@ class ExportLicenseController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.exportLicenseService = exportlicenseservice;
         this.vari = this.dataService.returnLanguage();
+        this.messageDialogBoxService = messageDialogBoxService;
 
         if (!this.vari) {
             this.initLanguage($timeout);
@@ -206,10 +207,17 @@ class ExportLicenseController extends ComponentController {
     }
 
     reactivate() {
-        this.domain.currentSelectedRecord.RStatus =  "A";
-        this.domain.reactivationInProgress = true;
-        // this.scope.$broadcast('REACTIVATE_RECORD');
-        this.saveData();
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].EXPORT_LICENSE);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.domain.currentSelectedRecord.RStatus =  "A";
+                    this.domain.reactivationInProgress = true;
+                    // this.scope.$broadcast('REACTIVATE_RECORD');
+                    this.saveData();
+                }
+            });
     }
 
     getLoginRecordsFromDomain(element) {
