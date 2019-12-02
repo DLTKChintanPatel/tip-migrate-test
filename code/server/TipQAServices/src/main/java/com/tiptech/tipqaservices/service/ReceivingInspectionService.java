@@ -6139,7 +6139,7 @@ public class ReceivingInspectionService {
                 break;
             }
         }
-        if(!result) {
+        if(webInterfaceProfiles.isEmpty()) {
             result = (mrpTypeValue.equals(businessUnit.getInterfaceType()) || mrpTypeValue.equals(businessUnit.getSecInterfaceType()));
         }
         return result;
