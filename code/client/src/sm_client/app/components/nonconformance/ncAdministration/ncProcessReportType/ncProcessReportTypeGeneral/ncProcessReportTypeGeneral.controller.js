@@ -1,4 +1,4 @@
-// LINT_TAG 2BC5DEF3A6049F534970CE3EC621A69B9AD6560A3E6CEB486C9AB2592B9D614
+// LINT_TAG 352230395D890296BCBE191F8DD8E9C64C1A3CD60FCF561469EB6BEC14E94F4C
 'use strict';
 import $log from 'hlog';
 import ncProcessReportTypeController from '../ncProcessReportType.controller';
@@ -12,10 +12,10 @@ class ncProcessReportTypeGeneralController extends ncProcessReportTypeController
         this.ncProcessReportTypeGeneralService = ncProcessReportTypeGeneralService;
 
         this.record = {};
-        if(this.domain.currentSelectedRecord && this.domain.recordEdited == false){
+        if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecord);
         }
-        
+
         var self = this;
 
         $scope.$on( 'RECORD_CHANGED', function ( ) {
@@ -28,16 +28,16 @@ class ncProcessReportTypeGeneralController extends ncProcessReportTypeController
         } );
 
         $scope.$on( 'SAVE_DATA', function ( ) {
-            if(self.domain.currentSelectedRecord.ncRptType && self.domain.currentSelectedRecord.ncRptType != ""){          
-                if(self.domain.currentSelectedRecord.ncRptTypeOrder && self.domain.currentSelectedRecord.ncRptTypeOrder != ""){
+            if (self.domain.currentSelectedRecord.ncRptType && self.domain.currentSelectedRecord.ncRptType != "") {
+                if (self.domain.currentSelectedRecord.ncRptTypeOrder && self.domain.currentSelectedRecord.ncRptTypeOrder != "") {
                     // self.saveData(self.domain.currentSelectedRecord, "", false, "", false, "", false, "", false);
-                    self.saveData(self.domain.currentSelectedRecord,self.domain.currentSelectedRecord.reportMemoText, self.domain.currentSelectedRecord.headerEdited, self.domain.currentSelectedRecord.introductionMemoText, self.domain.currentSelectedRecord.introductionEdited, self.domain.currentSelectedRecord.closingMemoText, self.domain.currentSelectedRecord.closingEdited, self.domain.currentSelectedRecord.reportFooterMemoText, self.domain.currentSelectedRecord.footerEdited );
-                }else{
-                    self.scope.$emit("SET_WARNING_MESS",self.vari[0].ENTER_REPORT_SETUP_ORDER);
+                    self.saveData(self.domain.currentSelectedRecord, self.domain.currentSelectedRecord.reportMemoText, self.domain.currentSelectedRecord.headerEdited, self.domain.currentSelectedRecord.introductionMemoText, self.domain.currentSelectedRecord.introductionEdited, self.domain.currentSelectedRecord.closingMemoText, self.domain.currentSelectedRecord.closingEdited, self.domain.currentSelectedRecord.reportFooterMemoText, self.domain.currentSelectedRecord.footerEdited );
+                } else {
+                    self.scope.$emit("SET_WARNING_MESS", self.vari[0].ENTER_REPORT_SETUP_ORDER);
                     angular.element('#warningMess').modal('show');
                 }
-            }else{
-                self.scope.$emit("SET_WARNING_MESS",self.vari[0].ENTER_REPORT_SETUP_TYPE);
+            } else {
+                self.scope.$emit("SET_WARNING_MESS", self.vari[0].ENTER_REPORT_SETUP_TYPE);
                 angular.element('#warningMess').modal('show');
             }
         } );
@@ -71,7 +71,7 @@ class ncProcessReportTypeGeneralController extends ncProcessReportTypeController
         $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
-            case "stateChange":
+            case "stateChange": {
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
                 let goingToState = super.getGoingToState();
@@ -82,6 +82,7 @@ class ncProcessReportTypeGeneralController extends ncProcessReportTypeController
                 }
                 doLogout = false;
                 break;
+            }
         }
         return doLogout;
     }
@@ -133,7 +134,6 @@ class ncProcessReportTypeGeneralController extends ncProcessReportTypeController
     //         closeMtsn: 0,
     //     }
     // }
-    
 }
 
 export default ncProcessReportTypeGeneralController;

@@ -1,4 +1,4 @@
-// LINT_TAG 88C128BC1CD0F50E83E771EE6F370D5F105EB530A4FFC09A6668B7DAF8DF7952
+// LINT_TAG 9F80EDFBAE6A81C8ED690DE69319F70AD03728A3B61447AE2EB11BEE08274922
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1084,7 +1084,11 @@ class AppController extends ComponentController {
         };
         this.dataService.saveClockOnClockOffData(params).then(data => {
             if (data.data.message) {
-                this.warningMessage = data.data.message;
+                if (data.data.message == 'WARN_COMPLETE_PRIOR_OPERATION') {
+                    this.warningMessage = this.vari[0][data.data.message].replace('%1%', this.clock.operationCode);
+                } else {
+                    this.warningMessage = data.data.message;
+                }
                 angular.element("#warningMess").modal("show");
             } else {
                 this.$scope.$parent.$broadcast("tip:logout", "logout");
