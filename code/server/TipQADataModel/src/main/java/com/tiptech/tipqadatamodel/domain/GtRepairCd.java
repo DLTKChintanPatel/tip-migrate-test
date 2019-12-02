@@ -1,11 +1,11 @@
-// LINT_TAG 1AB98DD7A6AB86A4B836A4509E37D8FCFAF8A77860CE88C1DBF34EDBE177B001
+// LINT_TAG 54882E31BC9561F2F3E2910510E0C0914B6E6D3DDE54B192DCA0EB75224C2E05
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.util.Date;
 
 
@@ -23,8 +23,8 @@ public class GtRepairCd  extends DomainBase {
      private String businessUnit;
      private String RStatus;
      private String revisedBy;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
      private Date dateRevised;
 
     public GtRepairCd() {

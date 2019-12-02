@@ -1,4 +1,4 @@
-// LINT_TAG C8DFC62A99439D665E4D3019D9B9C6814C3F6EE377F8464B616F9846E414ED93
+// LINT_TAG 48EDFC26332A4C1B3A55AA8A52A4B9589AA1EF1AC514AF91CE3CE63589732B09
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -97,9 +97,9 @@ public class DMCategoryService {
         return response;
     }
 
-    public BaseDTO deleteOrReactivateDmCategory(DmCategoryDeleteOrReactivateRequestDTO request) {
+    public BaseDTO deleteOrReactivateDmCategory(DmCategoryDeleteOrReactivateRequestDTO request) throws Exception{
 
-        return dmCategoryDAO.deleteOrReactivateDmCategory(request.getDmCategoryPk());
+        return dmCategoryDAO.deleteOrReactivateDmCategory(request.getDmCategoryPk(), dateUtils.getCurrentDBDate(), userInfo.getLoginId());
     }
 
     public DmCategoryUpdateResponseDTO updateDMCategory(DMCategoryUpdateRequestDTO request) throws Throwable {
@@ -123,14 +123,11 @@ public class DMCategoryService {
         //Prevent duplicate on new
         if (request.isIsNew()) {
             //Check for duplicate
-            List<DmCategory> dmCategoryList = dmCategoryDAO.getDMCategoryList(
+            DmCategory dmCategoryRecored = dmCategoryDAO.getDMCategory(
                     businessUnits,
-                    dmCategory.getDmCategory(),
-                    dmCategory.getDmCategoryDesc(),
-                    null,
-                    rstat);
+                    dmCategory.getDmCategory());
 
-            if (!dmCategoryList.isEmpty() && request.isIsNew()) {
+            if (dmCategoryRecored != null && request.isIsNew()) {
                 response.setMessage("DUPLICATE_RECORD_EXIST");
                 return response;
             }

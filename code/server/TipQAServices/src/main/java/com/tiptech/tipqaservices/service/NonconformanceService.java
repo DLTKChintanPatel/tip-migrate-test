@@ -1,4 +1,4 @@
-// LINT_TAG 9526CD7A44FF831CEE4353F52B99939E62F6D4545EF9AC817154E233969E7CDC
+// LINT_TAG 662665B0DA4F071F788D67B5A91DFA13763CF85BFB35BB92C53B1E44A2528DC9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4288,6 +4288,9 @@ public class NonconformanceService {
 //                        else{
 //                            reassignNc(aNonconformance, aNonconformance.getBusinessUnit(), ncTypeHistObj, null);
 //                        }
+                }
+                if(aNonconformance.getNcDateCreat() != null && ncTypeHistObj.getEscNotifyWa()!= null){
+                    aNonconformance.setNextEscDate(nextDateInRange.calculateNextDate(aNonconformance.getNcDateCreat(), ncTypeHistObj.getEscNotifyWa(), aNonconformance.getBusinessUnit()));
                 }
             }
         } else {

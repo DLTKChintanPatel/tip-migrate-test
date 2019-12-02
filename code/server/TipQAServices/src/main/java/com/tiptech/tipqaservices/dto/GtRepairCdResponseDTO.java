@@ -1,4 +1,4 @@
-// LINT_TAG 44482F321F5C66F3BFE1F8C478E09A2F7D7BE25CF116BB53410658549172180A
+// LINT_TAG 5F30DF6A22E71D0C0E90C4F1EF1E52A246EA9F67DFB8EA6948AC4D9EA07B6B14
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,8 +9,8 @@ package com.tiptech.tipqaservices.dto;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.util.Date;
 
 /**
@@ -24,8 +24,8 @@ public class GtRepairCdResponseDTO extends BaseDTO{
      private String businessUnit;
      private String status;
      private String revisedBy;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
      private Date dateRevised;
 
     public String getRevisedBy() {

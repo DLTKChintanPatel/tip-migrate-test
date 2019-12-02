@@ -1,4 +1,4 @@
-// LINT_TAG 3BBEFB6EEBAF8B4F8548F535217B93B1114DCA07713C675CD93AEA8A89134F45
+// LINT_TAG FC8F7F91BEFCC49A8CED681AF9BD26925360375062EA2F5CD88F6996C8919742
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1455,8 +1455,8 @@ public class CommonCodeMaintService {
         return response;
     }
 
-    public BaseDTO deleteOrReactivateClauseCode(ClauseCodeDeleteOrReactivateRequestDTO request) {
-        return gClauseCodeDAO.deleteOrReactivateClauseCode(request);
+    public BaseDTO deleteOrReactivateClauseCode(ClauseCodeDeleteOrReactivateRequestDTO request) throws Exception{
+        return gClauseCodeDAO.deleteOrReactivateClauseCode(request, dateUtils.getCurrentDBDate(), userInfo.getLoginId());
     }
    
 
@@ -1500,7 +1500,9 @@ public class CommonCodeMaintService {
         return response;
     }
 
-    public BaseDTO deleteOrReactivateActionCode(ActionCodeDeleteOrReactivateRequestDTO request) {
+    public BaseDTO deleteOrReactivateActionCode(ActionCodeDeleteOrReactivateRequestDTO request) throws SQLException {
+        request.setDateRevised(dateUtils.getCurrentDBDate());
+        request.setRevisedBy(userInfo.getLoginId());
         return gActionCodeDAO.deleteOrReactivateActionCode(request);
     }
 
@@ -2059,6 +2061,8 @@ public class CommonCodeMaintService {
         }
 
         if(gtStatus != null) {
+            gtStatus.setDateRevised(dateUtils.getCurrentDBDate());
+            gtStatus.setRevisedBy(userInfo.getLoginId());
             gtStatus.setRStatus(req.getStatus());
             gtStatusDAO.saveOrUpdateAssetStatus(gtStatus, req.isIsNew());
         } else {
@@ -2136,6 +2140,8 @@ public class CommonCodeMaintService {
         }
 
         if(gtToolLimitations != null) {
+            gtToolLimitations.setDateRevised(dateUtils.getCurrentDBDate());
+            gtToolLimitations.setRevisedBy(userInfo.getLoginId());
             gtToolLimitations.setRStatus(req.getStatus());
             gtToolLimitationsDAO.saveOrUpdateAssetLimitation(gtToolLimitations, req.isIsNew());
         } else {
@@ -2219,6 +2225,8 @@ public class CommonCodeMaintService {
         }
 
         if(gtToolCriticality != null) {
+            gtToolCriticality.setDateRevised(dateUtils.getCurrentDBDate());
+            gtToolCriticality.setRevisedBy(userInfo.getLoginId());
             gtToolCriticality.setRStatus(req.getStatus());
             gtToolCriticalityDAO.saveOrUpdateAssetCriticalityCode(gtToolCriticality, req.isIsNew());
 
@@ -2289,6 +2297,8 @@ public class CommonCodeMaintService {
         }
 
         if(gtCategory != null) {
+            gtCategory.setDateRevised(dateUtils.getCurrentDBDate());
+            gtCategory.setRevisedBy(userInfo.getLoginId());
             gtCategory.setRStatus(req.getStatus());
             gtCategoryDAO.saveOrUpdateAssetCategory(gtCategory, false);
         } else {
@@ -2357,7 +2367,9 @@ public class CommonCodeMaintService {
         if(gtStockRoom != null) {
             gtStockRoom.setRStatus(req.getStatus());
             gtStockRoomDAO.saveOrUpdateStockRoom(gtStockRoom, req.isIsNew());
-
+            
+            GtStockRoomExt ext = new GtStockRoomExt(gtStockRoom.getStockRoom(), userInfo.getLoginId(), dateUtils.getCurrentDBDate(), gtStockRoom.getBusinessUnit());
+            gtStockRoomDAO.saveOrUpdate(ext);
         }
         return response;
     }
@@ -2436,6 +2448,8 @@ public class CommonCodeMaintService {
         }
 
         if(gtLocation != null) {
+            gtLocation.setDateRevised(dateUtils.getCurrentDBDate());
+            gtLocation.setRevisedBy(userInfo.getLoginId());
             gtLocation.setRStatus(req.getStatus());
             gtLocationDAO.saveOrUpdateStockRoomLocation(gtLocation, req.isIsNew());
         }
@@ -2505,6 +2519,8 @@ public class CommonCodeMaintService {
         }
 
         if(gtToolClass != null) {
+            gtToolClass.setDateRevised(dateUtils.getCurrentDBDate());
+            gtToolClass.setRevisedBy(userInfo.getLoginId());
             gtToolClass.setRStatus(req.getStatus());
             gtToolClassDAO.saveOrUpdateAssetClassification(gtToolClass, req.isIsNew());
 
@@ -2559,6 +2575,7 @@ public class CommonCodeMaintService {
             response.setRepairDesc(gtRepairCd.getRepairDesc());
             response.setDateRevised(gtRepairCd.getDateRevised());
             response.setRevisedBy(gtRepairCd.getRevisedBy());
+            response.setBusinessUnit(gtRepairCd.getBusinessUnit());
         }
         return response;
     }
@@ -2574,6 +2591,8 @@ public class CommonCodeMaintService {
         }
 
         if(gtRepairCd != null) {
+            gtRepairCd.setDateRevised(dateUtils.getCurrentDBDate());
+            gtRepairCd.setRevisedBy(userInfo.getLoginId());
             gtRepairCd.setRStatus(req.getStatus());
             gtRepairCdDAO.saveOrUpdateRepair(gtRepairCd, req.isIsNew());
         }
@@ -2646,6 +2665,8 @@ public class CommonCodeMaintService {
             gtCommCode = gtCommCodeDAO.getProcedureCode(req.getCommRefNum(), "I", businessUnits);
         }
         if(gtCommCode != null) {
+            gtCommCode.setDateRevised(dateUtils.getCurrentDBDate());
+            gtCommCode.setRevisedBy(userInfo.getLoginId());
             gtCommCode.setRStatus(req.getStatus());
             gtCommCodeDAO.saveOrUpdateProcedureCode(gtCommCode, req.isIsNew());
         }
@@ -2723,6 +2744,9 @@ public class CommonCodeMaintService {
             gtInterval = gtIntervalDAO.getIntervalType(req.getIntervalType(), "I", businessUnits);
         }
         if(gtInterval != null) {
+            
+            gtInterval.setRevisedBy(userInfo.getLoginId());
+            gtInterval.setDateRevised(dateUtils.getCurrentDBDate());
             gtInterval.setRStatus(req.getStatus());
             gtIntervalDAO.saveOrUpdateIntervalType(gtInterval, false);
         }
@@ -2790,6 +2814,8 @@ public class CommonCodeMaintService {
         }
 
         if(gtFedSupplyClass != null) {
+            gtFedSupplyClass.setDateRevised(dateUtils.getCurrentDBDate());
+            gtFedSupplyClass.setRevisedBy(userInfo.getLoginId());
             gtFedSupplyClass.setRStatus(req.getStatus());
             gtFedSupplyClassDAO.saveOrUpdateFederalSupplyClassification(gtFedSupplyClass, req.isIsNew());
         }
@@ -2843,8 +2869,8 @@ public class CommonCodeMaintService {
             response.setRevisedBy(ext.getRevisedBy());
             response.setFedSupplyCode(gtFedSupplyCode.getFedSupplyCode());
             response.setFedSupplyCodeDesc(gtFedSupplyCode.getFedSupplyCodeDesc());
-            /* response.setBusinessUnit(gtFedSupplyClass.getBusinessUnit());
-             * response.setRStatus(gtFedSupplyClass.getRStatus()); */
+            response.setBusinessUnit(gtFedSupplyCode.getBusinessUnit());
+             /* response.setRStatus(gtFedSupplyClass.getRStatus()); */
 
         }
         return response;
@@ -2863,6 +2889,9 @@ public class CommonCodeMaintService {
         if(gtFedSupplyCode != null) {
             gtFedSupplyCode.setRStatus(req.getStatus());
             gtFedSupplyCodeDAO.saveOrUpdateFederalSupplyCode(gtFedSupplyCode, req.isIsNew());
+            
+            GtFedSupplyCodeExt ext = new GtFedSupplyCodeExt(gtFedSupplyCode.getFedSupplyCode(), userInfo.getLoginId(), dateUtils.getCurrentDBDate(), gtFedSupplyCode.getBusinessUnit());
+            gtFedSupplyCodeDAO.saveOrUpdate(ext);
         }
         return response;
     }
@@ -2928,6 +2957,8 @@ public class CommonCodeMaintService {
         }
 
         if(gtIndustrialSecClass != null) {
+            gtIndustrialSecClass.setDateRevised(dateUtils.getCurrentDBDate());
+            gtIndustrialSecClass.setRevisedBy(userInfo.getLoginId());
             gtIndustrialSecClass.setRStatus(req.getStatus());
             gtIndustrialSecClassDAO.saveOrUpdateIndustrialSecurityClassification(gtIndustrialSecClass, req.isIsNew());
 

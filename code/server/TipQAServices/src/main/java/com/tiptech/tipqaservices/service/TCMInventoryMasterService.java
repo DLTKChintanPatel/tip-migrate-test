@@ -1,4 +1,4 @@
-// LINT_TAG B8841895DDD3FC875BD6D008501BEC56F0EED97E92F161766E55A447FAA2EE97
+// LINT_TAG BC363FA7D677B28717E06826D12896B47DC0D442C8FAF4694EC2EF3D5B52625D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -593,7 +593,7 @@ public class TCMInventoryMasterService {
                 GItemMaster gItemMasterRecord = itemDAO.getItemMaster(snLowerLevel.getLlPartNumber(), businessUnitList);
                 GItemMasterExt gItemMasterExtRecord = itemDAO.getItemMasterExt(gItemMasterRecord.getPartNumber(), gItemMasterRecord.getBusinessUnit());
                 String tcmOverConsumptionVld = gItemMasterExtRecord == null ? "N" : gItemMasterExtRecord.getTcmOverConsumptionVld();
-                if(snLowerLevel.getTotalQuantity() == null || (snLowerLevel.getTotalQuantity().compareTo(new BigDecimal(transactionQuantity)) < 1)) {
+                if(snLowerLevel.getTotalQuantity() == null || (snLowerLevel.getTotalQuantity().compareTo(new BigDecimal(transactionQuantity)) < 0)) {
                     if("M".equals(tcmOverConsumptionVld) && !continueClicked) {
                         StringBuilder sb = new StringBuilder("The Required Quantity for this item is ");
                         sb.append(snLowerLevel.getTotalQuantity());
@@ -676,6 +676,9 @@ public class TCMInventoryMasterService {
                     } else {
                         insertSnLowerLevel.setSnLowerLevelExt(new SnLowerLevelExt());
                         insertSnLowerLevel.getSnLowerLevelExt().setSnLowerLevel(insertSnLowerLevel);
+                        GItemMasterExt itemMasterExt = itemDAO.getItemMasterExt(insertSnLowerLevel.getLlPartNumber(), businessUnitList);
+                        insertSnLowerLevel.getSnLowerLevelExt().setTraceByInventoryItemNumber(
+                                itemMasterExt != null ? itemMasterExt.getTraceByInventoryItemNumber() : "F");
                     }
                     insertSnLowerLevel.setIssuedQuantity(transactionQuantity);
                     insertSnLowerLevel.setLotCode(inventory.getLotCode());
