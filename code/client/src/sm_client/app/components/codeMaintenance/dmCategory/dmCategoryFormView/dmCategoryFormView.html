@@ -104,3 +104,16 @@
 <span ng-click="vm.openReassignFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
 <tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>
+
+<div class="modal" id="warningMessAssetCriticalityFormView" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,4 +1,4 @@
-// LINT_TAG 9833C547DCDE8A65979F9A5FB116749251BF156F08EB286F4F58E00530665CBB
+// LINT_TAG 46C53E624637409441C06837F76D33EED75C74A6E20A9EC51FBE11E232A29033
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -65,14 +65,14 @@ class AssetCriticalitycodeController extends CodeMaintenanceController {
                     angular.element('#warningMessAssetCriticalityFormView').modal('show');
                 } else {
                     if (this.domain.newRecord == true) {
-                        this.domain.originalGridData.push( params );
+                        this.domain.originalGridData.push( data );
                         this.domain.currentRecordIndex = (this.domain.originalGridData.length - 1);
                     } else {
                         this.domain.originalGridData[this.domain.currentRecordIndex].toolCriticalityDesc = data.toolCriticalityDesc;
                         this.domain.originalGridData[this.domain.currentRecordIndex].revisedBy = data.revisedBy;
                         this.domain.originalGridData[this.domain.currentRecordIndex].dateRevised = data.dateRevised;
                     }
-                    this.domain.currentSelectedRecord = this.domain.currentSelectedRecord ? this.domain.currentSelectedRecord : {};
+                    this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
                     this.domain.currentSelectedRecord.toolCriticalityCode = data.toolCriticalityCode;
                     this.domain.currentSelectedRecord.toolCriticalityDesc = data.toolCriticalityDesc;
                     this.domain.currentSelectedRecord.revisedBy = data.revisedBy;
