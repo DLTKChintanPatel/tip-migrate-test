@@ -128,7 +128,7 @@ public class GSerialAssignDAO {
         sql.append( "       INT_SN_TRANS_TMP.ASSET_ID,\n" );
         sql.append( "       INT_SN_TRANS_TMP.CUSTOMER_NUMBER,\n" );
         sql.append( "       INT_SN_TRANS_TMP.LOCATE_CODE,\n " );
-        sql.append( "       (SELECT CASE WHEN COUNT (*) > 0 THEN 'F'\n" );
+        sql.append( "       (SELECT CASE WHEN COUNT (*) = 0 THEN 'F'\n" );
         sql.append( "             ELSE 'T'\n" );
         sql.append( "             END\n" );
         sql.append( "          FROM SN_UPPER_LEVEL\n" );
