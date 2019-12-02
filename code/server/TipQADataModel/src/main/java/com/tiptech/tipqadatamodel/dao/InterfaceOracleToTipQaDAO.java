@@ -1,4 +1,4 @@
-// LINT_TAG 2B023920164DAE6E5461FAC62C46A542F0D43D6FEAE0DC3AE78B4863FC58CA78
+// LINT_TAG 9A287F346DFF209F4087A2AEFA496413AE312B6DC170CDA902A2427B0CDFFFCE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -501,43 +501,51 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
             StringBuilder sql = new StringBuilder(1024);
             String mainViewName = "TIPQA_ITEM_MASTER_V";
-            sql.append("SELECT ORGANIZATION_ID, ");
-            sql.append(" WAREHOUSE, ");
-            sql.append(" INVENTORY_ITEM_ID, ");
-            sql.append(" LAST_UPDATE_DATE, ");
-            sql.append(" PART_NUMBER, ");
-            sql.append(" PART_PLANNER, ");
-            sql.append(" CLASS_CODE, ");
-            sql.append(" PART_REVISION, ");
-            sql.append(" PART_DESC, ");
-            sql.append(" PART_BUYER, ");
-            sql.append(" PROD_GROUP, ");
-            sql.append(" COMM_REF_NUM, ");
-            sql.append(" INV_CODE, ");
-            sql.append(" FACTORY_CODE, ");
-            sql.append(" SHELF_LIFE, ");
-            sql.append(" SERIAL_NUMBER_CONTROL_CODE, ");
-            sql.append(" TRACE_BY_SERIAL_NUMBER, ");
-            sql.append(" TRACE_BY_LOT_CODE, ");
-            sql.append(" TRACE_BY_DATE_CODE, ");
-            sql.append(" TRACE_BY_SHELF_LIFE, ");
-            sql.append(" TRACE_BY_RECEIVER_NUMBER, ");
-            sql.append(" UNIT_OF_MEASURE, ");
-            sql.append(" MODEL_NUMBER, ");
-            sql.append(" ITEM_MAKE, ");
-            sql.append(" ITEM_BUY, ");
-            sql.append(" INSP_REQUIRED, ");
-            sql.append(" RI_PLANNING_REQUIRED, ");
-            sql.append(" TRANS_TYPE FROM TIPQA_ITEM_MASTER_V ");
-            sql.append("WHERE 1=1 ");
+            sql.append("SELECT IM.ORGANIZATION_ID, ");
+            sql.append(" IM.WAREHOUSE, ");
+            sql.append(" IM.INVENTORY_ITEM_ID, ");
+            sql.append(" IM.LAST_UPDATE_DATE, ");
+            sql.append(" IM.PART_NUMBER, ");
+            sql.append(" IM.PART_PLANNER, ");
+            sql.append(" IM.CLASS_CODE, ");
+            sql.append(" IM.PART_REVISION, ");
+            sql.append(" IM.PART_DESC, ");
+            sql.append(" IM.PART_BUYER, ");
+            sql.append(" IM.PROD_GROUP, ");
+            sql.append(" IM.COMM_REF_NUM, ");
+            sql.append(" IM.INV_CODE, ");
+            sql.append(" IM.FACTORY_CODE, ");
+            sql.append(" IM.SHELF_LIFE, ");
+            sql.append(" IM.SERIAL_NUMBER_CONTROL_CODE, ");
+            sql.append(" IM.TRACE_BY_SERIAL_NUMBER, ");
+            sql.append(" IM.TRACE_BY_LOT_CODE, ");
+            sql.append(" IM.TRACE_BY_DATE_CODE, ");
+            sql.append(" IM.TRACE_BY_SHELF_LIFE, ");
+            sql.append(" IM.TRACE_BY_RECEIVER_NUMBER, ");
+            sql.append(" IM.UNIT_OF_MEASURE, ");
+            sql.append(" IM.MODEL_NUMBER, ");
+            sql.append(" IM.ITEM_MAKE, ");
+            sql.append(" IM.ITEM_BUY, ");
+            sql.append(" IM.INSP_REQUIRED, ");
+            sql.append(" IM.RI_PLANNING_REQUIRED, ");
+            sql.append(" IM.TRANS_TYPE, ");
+            sql.append(" ( SELECT DISTINCT  A.CATEGORY  FROM TIPQA_CATEGORIES_V A " +
+                    " LEFT JOIN TIPQA_ITEM_CATEGORY_V B ON A.CATEGORY_ID = B.CATEGORY_ID " +
+                    " WHERE IM.INVENTORY_ITEM_ID = B.INVENTORY_ITEM_ID " +
+                    " AND IM.ORGANIZATION_ID = B.ORGANIZATION_ID " +
+                    " AND ROWNUM <= 1 "+
+                    ") AS CATEGORY ");
+            sql.append(" FROM ");
+            sql.append(mainViewName + " IM ");
+            sql.append(" WHERE 1=1 ");
 
             if (!agentOptions.organizationID.isEmpty()) {
-                sql.append(" AND WAREHOUSE IN :warehouseFilters ");
+                sql.append(" AND IM.WAREHOUSE IN :warehouseFilters ");
             }
 
 
             if (!isNull(lastRan)) {
-                sql.append("AND (LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
+                sql.append("AND ( IM.LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
             }
 
             Date hostRecordDate = null;
@@ -569,21 +577,6 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     }
 
                     currentDate = lastRan;
-                    
-                    StringBuilder sqlStr = new StringBuilder();
-                    sqlStr.append(" SELECT DISTINCT A.CATEGORY, B.INVENTORY_ITEM_ID, B.ORGANIZATION_ID FROM TIPQA_CATEGORIES_V A \n");
-                    sqlStr.append(" LEFT JOIN TIPQA_ITEM_CATEGORY_V B ON A.CATEGORY_ID = B.CATEGORY_ID \n");
-                    if(!StringHelper.isNullorEmpty(organizationID)) {
-                        sqlStr.append("WHERE B.ORGANIZATION_ID IN (");
-                        sqlStr.append("SELECT C.ORGANIZATION_ID FROM  INV.MTL_PARAMETERS C WHERE C.ORGANIZATION_ID = B.ORGANIZATION_ID AND C.ORGANIZATION_CODE IN (:orgIds))");
-                    }
-                    
-                    SQLQuery queryCategory = session.createSQLQuery(sqlStr.toString());
-                    if(!StringHelper.isNullorEmpty(organizationID)) {
-                        String[] orgCodes = organizationID.split(";");
-                        queryCategory.setParameterList("orgIds", orgCodes);
-                    }
-                    List<Object[]> categoryList = queryCategory.list();
 
                     List<Object[]> hostItemMasters = query.list();
                     for (Object[] queryResult : hostItemMasters) {
@@ -592,9 +585,6 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "ItemMaster record: " + partNumber, logs);
 
                         StgItemMaster stgItemMaster = new StgItemMaster();
-                        String currentOrganizationId = queryResult[0].toString();
-                        String currentInventoryItemId = queryResult[2].toString();
-                        // as the organizationCodes are used as warehouseFilters filters.
                         stgItemMaster.setHostOrganization((String) queryResult[1]);
                         stgItemMaster.setWarehouse((String) queryResult[1]);
                         stgItemMaster.setPartNumber(partNumber);
@@ -612,17 +602,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         fieldNo++;
 
                         stgItemMaster.setPartGroup((String) queryResult[fieldNo++]);
-                        
-                        // set commodity code as commRefNum
-                        String category = null;
-                        for(Object[] item : categoryList) {
-                            if(item[1].toString().equals(currentInventoryItemId) && item[2].toString().equals(currentOrganizationId)) {
-                                category = (String) item[0];
-                                break;
-                            }
-                        }
-                        
-                        stgItemMaster.setCommRefNum(category);
+
+                        stgItemMaster.setCommRefNum( (String) queryResult[28]);
                         fieldNo++;
                         
                         

@@ -1,4 +1,4 @@
-// LINT_TAG 28A5BEE4D6191A6DBABBE9E63A680F384765789A64CA7A3DC7AB44CB60E90046
+// LINT_TAG D4EFD97370EDC16AC6DFE69F47A865C5D0164C246FC772767B5E9391D3041EA9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,9 +6,13 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import java.util.Date;
+
 public class ActionCodeDeleteOrReactivateRequestDTO extends BaseRequestDTO {
 
     private String actionCode;
+    private String revisedBy;
+    private Date dateRevised;
 
     public String getActionCode() {
         return actionCode;
@@ -16,5 +20,21 @@ public class ActionCodeDeleteOrReactivateRequestDTO extends BaseRequestDTO {
 
     public void setActionCode(String actionCode) {
         this.actionCode = actionCode;
+    }
+
+    public String getRevisedBy() {
+        return revisedBy;
+    }
+
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
+
+    public Date getDateRevised() {
+        return dateRevised;
+    }
+
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
     }
 }

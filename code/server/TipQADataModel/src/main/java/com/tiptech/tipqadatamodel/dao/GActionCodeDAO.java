@@ -1,4 +1,4 @@
-// LINT_TAG D6A9E4D350450DBDC2627CAEA88FE0906132FA06F6155138AEC1C2316108D0C1
+// LINT_TAG 924C114728686D35862DA739C0265338DFF1013691ED878ABDA625DD4796A104
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -107,6 +107,8 @@ public class GActionCodeDAO {
             } else {
                 record.setRStatus("A");
             }
+            record.setDateRevised(request.getDateRevised());
+            record.setRevisedBy(request.getRevisedBy());
             session.update(record);
         } else {
             response.setMessage("ACTION_CODE_NOT_FOUND");

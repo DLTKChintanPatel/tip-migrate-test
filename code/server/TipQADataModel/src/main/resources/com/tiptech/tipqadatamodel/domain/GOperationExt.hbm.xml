@@ -55,6 +55,9 @@
             <column name="ATTACH_GRP_APPR" precision="10" scale="0">
             </column>
         </property> 
+        <property name="allowProcessPreReleaseTcm" type="string">
+            <column length="1" name="ALLOW_PROCESS_PRERELEASE_TCM"/>
+        </property>
     </class>
 
   <database-object>

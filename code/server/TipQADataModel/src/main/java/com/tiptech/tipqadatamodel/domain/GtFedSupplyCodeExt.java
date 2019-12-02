@@ -1,4 +1,4 @@
-// LINT_TAG FC80E95FFC1F1B0131A7D08028CDECFAD0F92B7A346FC4F1EBECC69B5AC6D293
+// LINT_TAG BD01651319FF57C51E4A572D029F75D6F51DCE14AE3FA489D66FD6119CE0025
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,8 +8,8 @@ package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.util.Date;
 
 /**
@@ -19,8 +19,8 @@ import java.util.Date;
 public class GtFedSupplyCodeExt extends DomainBase {
     private String fedSupplyCode;
     private String revisedBy;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date dateRevised;
     private String businessUnit;
 

@@ -1,4 +1,4 @@
-// LINT_TAG 1CC96DD6740D401FF03F44FDF4A7E018939C0F1D8EB845769BF607F4F0AAFBB1
+// LINT_TAG 14D9F0B2261510821E13A1CC0E98C45B6244FCA6507ED21D2C76EFD6CA86942E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -556,7 +556,8 @@ public class OperationDAO extends BaseDAO {
                 + " A.PLAN_REVISION, \n"
                 + " A.G_OPERATION_PK, \n"
                 + " A.APPROVAL_MTSN, \n"
-                + " A.ATTACH_GRP_APPR "
+                + " A.ATTACH_GRP_APPR, "
+                + " A.ALLOW_PROCESS_PRERELEASE_TCM "
                 + " FROM G_OPERATION_EXT A\n"
                 + " INNER JOIN(\n"
                     + "SELECT OPERATION_CODE\n"
@@ -592,6 +593,7 @@ public class OperationDAO extends BaseDAO {
             ext.setGOperationPk( element[i] == null ? null : ((Number) element[i]).longValue()); i++;
             ext.setApprovalMtsn(element[i] == null ? null : ((Number) element[i]).longValue()); i++;
             ext.setAttachGrpAppr(element[i] == null ? null : ((Number) element[i]).longValue()); i++;
+            ext.setAllowProcessPreReleaseTcm((String )element[i++]);
             extensionList.add(ext);
         }
         return extensionList;
@@ -622,6 +624,7 @@ public class OperationDAO extends BaseDAO {
                    gOp.setCommonOperation(ext.getCommonOperation());
                    gOp.setApprovalMtsn(ext.getApprovalMtsn());
                    gOp.setAttachGrpAppr(ext.getAttachGrpAppr());
+                   gOp.setAllowProcessPreReleaseTcm(ext.getAllowProcessPreReleaseTcm());
                    break;
                 }
             }
@@ -654,6 +657,12 @@ public class OperationDAO extends BaseDAO {
                         return item.getCommonOperation().equals(request.getCommonOperation());
                     }
                 })
+                .collect(Collectors.toList());
+        }
+        
+        if(request.getAllowProcessPreReleaseTcm()!= null){
+            operations = operations.stream()
+                .filter(item -> { return request.getAllowProcessPreReleaseTcm().equals(item.getAllowProcessPreReleaseTcm()); })
                 .collect(Collectors.toList());
         }
         

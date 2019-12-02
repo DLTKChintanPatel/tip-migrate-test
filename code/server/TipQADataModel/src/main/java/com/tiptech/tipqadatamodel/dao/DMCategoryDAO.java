@@ -1,4 +1,4 @@
-// LINT_TAG CE7D6A1BF390A3F4E34A162EB70FB4EF9CF71E163EC7022B5CF8895228C3BE1D
+// LINT_TAG 3D49FCD10D8AFC74F184319F6378CC0AD72A961101C00F0E586816EF29996B69
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqadatamodel.dao;
 import static com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO.logger;
 import com.tiptech.tipqadatamodel.domain.DmCatToAprovals;
 import com.tiptech.tipqadatamodel.domain.DmCategory;
+import com.tiptech.tipqadatamodel.domain.DmCategoryExt;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import java.math.BigDecimal;
@@ -120,8 +121,18 @@ public class DMCategoryDAO extends BaseDAO {
         }
         return response;
     }
+    
+    public DmCategory getDMCategory(List<String> businessUnitList, String dmCategory) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(DmCategory.class);
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("dmCategory", dmCategory));
+        DmCategory dmCategoryRecord = (DmCategory) cr.uniqueResult();
+        
+        return dmCategoryRecord;
+    }
 
-    public BaseDTO deleteOrReactivateDmCategory(long dmCategoryPk) {
+    public BaseDTO deleteOrReactivateDmCategory(long dmCategoryPk, Date dateRevised, String revisedBy){
         BaseDTO response = new BaseDTO();
         Session session = sessionFactory.getCurrentSession();
 
@@ -142,6 +153,15 @@ public class DMCategoryDAO extends BaseDAO {
                 record.setRStatus("A");
             }
             session.update(record);
+                   
+            DmCategoryExt ext = new DmCategoryExt(
+                    record.getDmCategoryPk(),
+                    revisedBy,
+                    dateRevised,
+                    record.getBusinessUnit());
+
+            session.saveOrUpdate(ext);
+
         } else {
             response.setMessage("DM_CATEGORY_NOT_FOUND");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);

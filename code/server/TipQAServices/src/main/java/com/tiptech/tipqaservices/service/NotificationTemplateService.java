@@ -1,5 +1,5 @@
 
-// LINT_TAG B115A2714EA8E020CF851CECE4714DFB5C280CB82A91E4A1F7C51A8CA13F400B
+// LINT_TAG 3CDE9D54395956A44AD3824EB3F0205D95973554DEE133FD82CF570DAFE34C92
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -876,7 +876,6 @@ public class NotificationTemplateService {
     }
 
     public String populateFieldsForCA(String text, Correct caRecord, boolean forSubject, TEmailOptions emailOptions, String formattedWhoResp) {
-//         TODO: Record link Need to add when Shakil vhaia says
 
         if (text.contains(generateKeyForFields("Record Link"))) {
             if (emailOptions.smtpHttpEmailOverrideServer != null && !emailOptions.smtpHttpEmailOverrideServer.isEmpty()) {
@@ -977,7 +976,6 @@ public class NotificationTemplateService {
     }
     
     public String populateFieldsForCH(String text, ChIdentification chRecord, boolean forSubject, TEmailOptions emailOptions) {
-//         TODO: Record link Need to add when Shakil vhaia says
         if(text.contains(generateKeyForFields("Record Link"))) {
             if (emailOptions.smtpHttpEmailOverrideServer != null && !emailOptions.smtpHttpEmailOverrideServer.isEmpty()){
                 String recordLink = " <baseUrl>?state=app.complainthandling.chidentification&chsn=<chsn>&businessUnit=<businessUnit> ";

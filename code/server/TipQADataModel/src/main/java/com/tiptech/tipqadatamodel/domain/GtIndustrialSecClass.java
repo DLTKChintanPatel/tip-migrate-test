@@ -1,11 +1,11 @@
-// LINT_TAG C78E1343B24AA3485FAA5AB4B901F0D779DB33FAAEE5F869031601D98A80D5EA
+// LINT_TAG D8B9001A6E29DFBB008CB765C08549CF3F21AE2132474F452920AE111510FBE
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.util.Date;
 
 
@@ -23,8 +23,8 @@ public class GtIndustrialSecClass  extends DomainBase {
      private String businessUnit;
      private String RStatus;
     private String revisedBy;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
      private Date dateRevised;
 
     public GtIndustrialSecClass() {

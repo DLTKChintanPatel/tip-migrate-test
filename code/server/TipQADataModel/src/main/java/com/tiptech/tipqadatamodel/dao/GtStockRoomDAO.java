@@ -1,4 +1,4 @@
-// LINT_TAG 74E24121E59768407E8EB5FE454BD68478A3E570BF05875F12472207A3CE6FED
+// LINT_TAG A679632D06D10771A0404CEF3ECB99A470C0D92179C748055D5C5EFDAD02D6AE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -137,6 +137,27 @@ public class GtStockRoomDAO extends BaseDAO {
         cr.add(Restrictions.in("businessUnit", businessUnits));
         GtStockRoom response = (GtStockRoom) cr.uniqueResult();
         return response;
+    }
+    
+    public Boolean saveOrUpdate(Object object){
+        Transaction tx = null;
+        Boolean isSuccess = false;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction(); 
+            tx.setTimeout(1000); 
+            session.saveOrUpdate(object); 
+            tx.commit(); 
+            isSuccess = true;
+        } catch (Exception e) { 
+            if (tx != null) { 
+                tx.rollback(); 
+            }
+            throw e; 
+        } finally {
+            session.close();
+        }
+        return isSuccess;
     }
 
     public void saveOrUpdateStockRoom(GtStockRoom stockRoom, Boolean isNewRecord) throws Exception {
