@@ -9417,3 +9417,4 @@ VARIABLE_SLASH_ACTUAL = Variable/Actual
 ENTER_PROCESS_CODE=Please enter a Process Code before continuing
 REACTIVATE_CONFIRMATION_MESSAGE = This %1% is currently inactive. Would you like to reactivate?
 SPECIFIC_INSTRUCTION = Specific Instruction
+ADD_SERIALS_FROM_FILE = Add Serials From File
