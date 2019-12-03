@@ -116,24 +116,32 @@ public class InterfaceDAO {
         return response;
     }
 
-    public GInterfaceProfile getInterfaceProfileByMrp(String businessUnit, EnumTypes.MRP_TYPE mrpType, EnumTypes.MRP_ORACLE_VERSION mrpVersion) {
+    public GInterfaceProfile getInterfaceProfileByMrp(String businessUnit, EnumTypes.MRP_TYPE mrpType, EnumTypes.MRP_VERSION mrpVersion) {
         StringBuilder sql = new StringBuilder(1024);
 		sql.append("select B.BUSINESS_UNIT, P.* ");
 		sql.append("from G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU B ");
 		sql.append("where P.PROFILE_NAME = B.PROFILE_NAME ");
 		sql.append("  and B.BUSINESS_UNIT = :businessUnit");
 		sql.append("  and P.MRP_TYPE = :mrpType");
-		sql.append("  and P.MRP_VERSION = :mrpVersion");
+                if(mrpVersion != null) {
+                    sql.append("  and P.MRP_VERSION = :mrpVersion");
+                }
 		
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("mrpType", mrpType.getValue());
-        query.setParameter("mrpVersion", mrpVersion.getValue());
-        Object queryResult = query.uniqueResult();
+        if(mrpVersion != null) {
+            query.setParameter("mrpVersion", mrpVersion.getValue());
+        }
+        List<Object> resultList = query.list();
         InterfaceProfileToBuDTO response = null;
-        if (!Objects.isNull(queryResult)) {
-            response = new InterfaceProfileToBuDTO((Object[]) queryResult);
+        if (resultList != null && !resultList.isEmpty()) {
+            Object queryResult = resultList.get(0);
+
+            if (!Objects.isNull(queryResult)) {
+                response = new InterfaceProfileToBuDTO((Object[]) queryResult);
+            }
         }
         return response;
     }
@@ -197,6 +205,28 @@ public class InterfaceDAO {
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("mrpType", mrpType.getValue());
+
+        List<Object[]> profiles = query.list();
+        for (Object[] queryResult : profiles) {
+            InterfaceProfileToBuDTO dto = new InterfaceProfileToBuDTO(queryResult);
+            response.add(dto);
+        }
+
+        return response;
+    }
+    
+    public List<InterfaceProfileToBuDTO> getInterfaceProfilesForList(List<String> mrpTypes) {
+        List<InterfaceProfileToBuDTO> response = new ArrayList();
+
+        StringBuilder sql = new StringBuilder(1024);
+		sql.append("select PB.BUSINESS_UNIT, P.* ");
+		sql.append("from G_INTERFACE_PROFILE P, G_INTERFACE_PROFILE_BU PB ");
+		sql.append("where P.PROFILE_NAME = PB.PROFILE_NAME ");
+		sql.append("  and P.MRP_TYPE IN (:mrpTypes)");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameterList("mrpTypes", mrpTypes);
 
         List<Object[]> profiles = query.list();
         for (Object[] queryResult : profiles) {

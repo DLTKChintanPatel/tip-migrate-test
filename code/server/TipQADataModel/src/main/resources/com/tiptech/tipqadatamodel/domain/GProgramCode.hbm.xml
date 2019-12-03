@@ -41,6 +41,12 @@
     <property name="useProgramMrbAppr" type="string">
       <column length="1" name="USE_PROGRAM_MRB_APPR" not-null="true"/>
     </property>
+    <property name="revisedBy" type="string">
+      <column length="8" name="REVISED_BY"/>
+    </property>
+    <property name="dateRevised" type="timestamp">
+      <column length="7" name="DATE_REVISED"/>
+    </property>
   </class>
 
   <database-object>

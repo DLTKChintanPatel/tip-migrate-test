@@ -1,4 +1,4 @@
-// LINT_TAG 37281087DF27C8AF70F64D5B10F175026FA2FC7C6E5F02201BD0CC43A8E28AE5
+// LINT_TAG 34B2EFF1EFED48344CE3CEE55541B3484BC6069BA8A08030BB23829DAF37265A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import static java.util.Objects.isNull;
 import javax.persistence.criteria.CriteriaBuilder;
@@ -141,7 +142,7 @@ public class KeywordDAO extends BaseDAO{
 //        return gKeywordList;
 //    }
 //    
-    public BaseDTO deleteOrReactivateGKeyword(long gKeywordPk) throws Exception {
+    public BaseDTO deleteOrReactivateGKeyword(long gKeywordPk, String revisedBy, Date dateRevised) throws Exception {
         BaseDTO response = new BaseDTO();
             Session session = sessionFactory.getCurrentSession();
     
@@ -161,6 +162,8 @@ public class KeywordDAO extends BaseDAO{
             } else {
                 record.setRStatus("A");
             }
+            record.setDateModified(dateRevised);
+            record.setWhoModified(revisedBy);
             session.update(record);
         } else {
             response.setMessage("G_KEYWORD_NOT_FOUND");

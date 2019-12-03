@@ -1,4 +1,4 @@
-// LINT_TAG 8366FDB470EDDAE46287758D1CEF98BBBAE69708620A3F69012E922F4A615A15
+// LINT_TAG 5B7772FB94B970F30A93F229E91D4DA882ACE53DC9E09BF35FB2FAB15D71C063
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -83,6 +83,7 @@ public class WorkOrderOperationsResponseDTO {
     private String reqToolUsage;
     private Long minToolsRequired;
     private String planApprovalStatus;
+    private String allowProcessPreReleaseTcm;
     
     public WorkOrderOperationsResponseDTO () {
 
@@ -144,6 +145,7 @@ public class WorkOrderOperationsResponseDTO {
         this.preventIfPriorIncomplete = ((element[52] != null) ? ((String)element[52]) : "F");
         this.reqToolUsage = ((element[53] != null) ? ((String)element[53]) : "F");
         this.minToolsRequired = ( element[54] != null ) ? ( (BigDecimal) element[54] ).longValue() : 0;
+        this.allowProcessPreReleaseTcm = (String) element[55];
     }
 
     public long getGWorkOrderOperStepsPk () {
@@ -616,5 +618,13 @@ public class WorkOrderOperationsResponseDTO {
 
     public void setPlanApprovalStatus(String planApprovalStatus) {
         this.planApprovalStatus = planApprovalStatus;
+    }
+
+    public String getAllowProcessPreReleaseTcm() {
+        return allowProcessPreReleaseTcm;
+    }
+
+    public void setAllowProcessPreReleaseTcm(String allowProcessPreReleaseTcm) {
+        this.allowProcessPreReleaseTcm = allowProcessPreReleaseTcm;
     }
 }

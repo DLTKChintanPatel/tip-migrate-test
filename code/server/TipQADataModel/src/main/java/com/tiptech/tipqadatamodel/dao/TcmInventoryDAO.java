@@ -1,4 +1,4 @@
-// LINT_TAG ED0C56A116B7851739B1E98CB1286D7ED3879744080E351EC0D71843EAA134CE
+// LINT_TAG 3D3AF31381CC25F60BA72D5A3CB9626D8C26FABE961AF98469A8C0A6DFDC751D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -763,7 +763,9 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("       IM_MATERIAL_ALLOCATION.WHO_MODIFIED, ");
         sql.append("       IM_MATERIAL_ALLOCATION.DATE_MODIFIED, ");
         sql.append("       TCM_INVENTORY.SHELF_LIFE_WIP_EXPIRATION_DATE, ");
-        sql.append("       TCM_TRANSACTION.ROOM_TEMP_EXPIRATION ");
+        sql.append("       TCM_TRANSACTION.ROOM_TEMP_EXPIRATION, ");
+        sql.append("       TCM_INVENTORY.INVENTORY_STATUS, ");
+        sql.append("       TCM_INV_STAT.PRE_RELEASE ");
         sql.append("       FROM   IM_MATERIAL_ALLOCATION IM_MATERIAL_ALLOCATION ");
         sql.append("       LEFT JOIN TCM_INVENTORY TCM_INVENTORY ");
         sql.append("       ON ( IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER ");
@@ -777,6 +779,9 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("       LEFT JOIN G_ITEM_MASTER G_ITEM_MASTER ");
         sql.append("       ON ( G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ");
         sql.append("       AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :businessUnitList ) ) ");
+        sql.append("       LEFT JOIN TCM_INV_STAT TCM_INV_STAT ");
+        sql.append("       ON ( TCM_INVENTORY.INVENTORY_STATUS = TCM_INV_STAT.INVENTORY_STATUS ");
+        sql.append("       AND TCM_INVENTORY.BUSINESS_UNIT IN ( :businessUnitList ) ) ");
         sql.append("       WHERE IM_MATERIAL_ALLOCATION.WORK_ORDER = :workOrder AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT = :businessUnit ");
         if(elementId == null) {
             sql.append("       AND IM_MATERIAL_ALLOCATION.ELEMENT_ID IS NULL");
@@ -815,6 +820,8 @@ public class TcmInventoryDAO extends BaseDAO{
             newRecord.setDateModified((Date) element[i++]);
             newRecord.setShelfLifeWipExpirationDate((Date) element[i++]);
             newRecord.setRoomTemperatureExpirationDate((Date) element[i++]);
+            newRecord.setInventoryStatus((String) element[i++]);
+            newRecord.setPreReleaseState((String) element[i++]);
             response.add(newRecord);
         };
         
@@ -1212,6 +1219,7 @@ public class TcmInventoryDAO extends BaseDAO{
         Date dateOfInventory = req.getDateOfInventory();
         String workOrder = req.getWorkOrder();
         String receiverNumber = req.getReceiverNumber();
+        String partNumber = req.getPartNumber();
 
         if (!isNullOrEmpty(inventoryItemNumber)) {
             predicates.add(builder.like(root.get("inventoryItemNumber"), inventoryItemNumber));
@@ -1240,6 +1248,9 @@ public class TcmInventoryDAO extends BaseDAO{
         if (!isNullOrEmpty(receiverNumber)) {
             predicates.add(builder.like(root.get("receiverNumber"), receiverNumber));
         }
+        if (!isNullOrEmpty(partNumber)) {
+            predicates.add(builder.like(root.get("partNumber"), partNumber));
+        }
 
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<TcmInventory> queryResult = null;
@@ -1256,6 +1267,7 @@ public class TcmInventoryDAO extends BaseDAO{
             row.setToolNum(item.getToolNum());
             row.setWorkOrder(item.getWorkOrder());
             row.setReceiverNumber(item.getReceiverNumber());
+            row.setPartNumber(item.getPartNumber());
             response.add(row);
         }
         return response;

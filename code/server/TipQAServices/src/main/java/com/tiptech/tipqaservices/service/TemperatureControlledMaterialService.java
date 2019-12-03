@@ -1,7 +1,8 @@
-// LINT_TAG 921D2E369DC724B0BCB4CC5CA8A946B31CAC8F6C31A3E9D93D4CF0120CBB6471
+// LINT_TAG 125728E17FDC47E45470CB896251FF7E1F3F4E43CD912F2DD015A79A2A51DF92
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.TCMInventoryStatusDAO;
 import com.tiptech.tipqadatamodel.dao.TcmInventoryDAO;
@@ -28,11 +29,14 @@ import com.tiptech.tipqadatamodel.dto.TCMInventoryListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryRecordDTO;
 import com.tiptech.tipqadatamodel.dto.TcmBondingMaterialLabelDTO;
 import com.tiptech.tipqadatamodel.dto.ImMaterialAllocationTransactionInDTO;
+import com.tiptech.tipqadatamodel.dto.TcmValidateToolNumberDTO;
+import com.tiptech.tipqadatamodel.dto.ValidateResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.AvailableMaterialResponseDTO;
 import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutRequestDTO;
 import com.tiptech.tipqaservices.dto.GetInventoryRecordForTransactionOutResponseDTO;
+import com.tiptech.tipqaservices.dto.GtToolNumRequestDTO;
 import com.tiptech.tipqaservices.dto.ImSetupListResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveImSetupRequestDTO;
@@ -44,6 +48,7 @@ import com.tiptech.tipqaservices.dto.TcmFilteredWorkOrderBomResponseDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryStatusByStatusTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryStatusByStatusTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.TcmTransactionSnListResponseDTO;
+import com.tiptech.tipqaservices.enums.ValidationType;
 import java.io.File;
 import java.io.IOException;
 import java.security.InvalidParameterException;
@@ -118,6 +123,9 @@ public class TemperatureControlledMaterialService {
 
     @Autowired
     private ItemDAO itemDAO;
+
+    @Autowired
+    private GtMasterDAO gtMasterDAO;
 
     public ImSetupListResponseDTO getImSetupRevisionList(BaseRequestDTO req) {
         ImSetupListResponseDTO response = new ImSetupListResponseDTO();
@@ -854,6 +862,28 @@ public class TemperatureControlledMaterialService {
         ReportResponseDTO response = new ReportResponseDTO();
         String split[] = bondingMaterialInfo.getInventoryItemNumber().split("/");
         reportService.exportToPdf(jasperPrint, response,  split[0] + "_" + split[1] + ".pdf");
+        return response;
+    }
+    
+    public ValidateResponseDTO warningOverdueFreezerOrCoolerCalibrations(GtToolNumRequestDTO request) throws SQLException{
+        ValidateResponseDTO response = new ValidateResponseDTO();
+        response.setValid(true);
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        ImSetup imSetup = temperatureControlledMaterialDAO.getImSetupByRevision(temperatureControlledMaterialDAO.getMaxImSetupRevision(request.getBusinessUnit()), businessUnitList);
+        if(!ValidationType.Off.getText().equals(imSetup.getToolNumValidate())){
+            Calendar currentDate = Calendar.getInstance();
+            currentDate.setTime(dateUtils.getCurrentDBDate());
+            List<TcmValidateToolNumberDTO> tcmValidateToolNumberList = new ArrayList<>();
+            tcmValidateToolNumberList = gtMasterDAO.getGtMasterWithGtPreventMaintenance(request.getToolNum(), businessUnitList);
+            for(TcmValidateToolNumberDTO record : tcmValidateToolNumberList){
+                if ( ( record.getCalDueDate() != null && record.getCalDueDate().compareTo(currentDate.getTime()) == -1 ) ||
+                     ( record.getPmDueDate() != null && record.getPmDueDate().compareTo(currentDate.getTime()) == -1 ) ) {
+                    response.setValid(false);
+                    response.setMessage("THE_ASSET_NUMBER_ENTERED_IS_OVERDUE_FOR_CALIBRATION_AND_OR_PREVENTIVE_MAINTENANCE");
+                    break;
+                }
+            }
+        }
         return response;
     }
 }

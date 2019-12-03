@@ -1,6 +1,11 @@
-// LINT_TAG 5D70342A531836DA8C0A78C69EEFEFFA6D87C5F4E4FE1929D8C5E2144A3BFA13
+// LINT_TAG D92E1D92278AEB8356052153B394D3AF7263284B6B5B1913E9E712D92F0BEDB0
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 
 import java.util.ArrayList;
 import java.util.Date;
@@ -27,6 +32,10 @@ public class GDepartments  extends DomainBase {
      private String hostOrganization;
 
      private List<GDepartmentToAprovals> gDepartmentToAprovalsList = new ArrayList<GDepartmentToAprovals>();
+    private String revisedBy;
+    @JsonSerialize(using= JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
+    private Date dateRevised;
      
      
      
@@ -129,6 +138,22 @@ public class GDepartments  extends DomainBase {
 
     public void setHostOrganization(String hostOrganization) {
         this.hostOrganization = hostOrganization;
+    }
+
+    public String getRevisedBy() {
+        return revisedBy;
+    }
+
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
+
+    public Date getDateRevised() {
+        return dateRevised;
+    }
+
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
     }
 }
 

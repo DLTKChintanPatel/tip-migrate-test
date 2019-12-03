@@ -1,4 +1,4 @@
-// LINT_TAG B7C791131628B7704C4B8E5C748666934CD843C645682A1BB7E5865F7248C816
+// LINT_TAG FC8A8D0534E47F9A91CE25432640CC0804E8B1AEB4D90733640F4FAF196A5796
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.dto.ClauseCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MESSAGE_TYPE;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.List;
 import static java.util.Objects.isNull;
 import javax.persistence.criteria.CriteriaBuilder;
@@ -103,7 +104,7 @@ public class GClauseCodeDAO {
         }
     }
     
-    public BaseDTO deleteOrReactivateClauseCode(ClauseCodeDeleteOrReactivateRequestDTO request) {
+    public BaseDTO deleteOrReactivateClauseCode(ClauseCodeDeleteOrReactivateRequestDTO request, Date revisedDate, String revisedBy) {
         BaseDTO response = new BaseDTO();
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
@@ -116,6 +117,8 @@ public class GClauseCodeDAO {
         List<GClauseCode> recordList = session.createQuery(criteria).getResultList();
         if(!isNull(recordList) && !recordList.isEmpty()) {
             GClauseCode record = recordList.get(0);
+            record.setRevisedBy(revisedBy);
+            record.setDateRevised(revisedDate);
             if("A".equals(record.getRStatus())) {
                 record.setRStatus("I");
             } else {

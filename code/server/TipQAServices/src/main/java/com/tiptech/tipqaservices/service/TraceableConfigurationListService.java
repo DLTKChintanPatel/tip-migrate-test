@@ -1,9 +1,8 @@
-// LINT_TAG EBDE433F1C4B2DAF5ADFB610EDDFF99782D182B43AD1B88C9D622EF42ADC164
+// LINT_TAG EBE093FA81CA8FA6CFE958987B0314097B9714AA1FAE3A1DC0144A5C471558FB
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
-import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GSerialAssignDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
@@ -20,8 +19,6 @@ import com.tiptech.tipqadatamodel.dao.SnUpperLevelDAO;
 import com.tiptech.tipqadatamodel.dao.TestInspectListDAO;
 import com.tiptech.tipqadatamodel.dao.TraceableConfigurationListDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
-import com.tiptech.tipqadatamodel.domain.AcIds;
-import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
@@ -44,7 +41,6 @@ import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionRecordRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SendNotificationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.SnUpperLevelDTO;
 import com.tiptech.tipqadatamodel.dto.TcBOMRequestDTO;
@@ -146,7 +142,6 @@ import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.io.FileUtils;
-import org.apache.commons.lang.text.StrSubstitutor;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
@@ -242,10 +237,7 @@ public class TraceableConfigurationListService {
     private WorkOrderDAO workOrderDAO;
     
     @Autowired
-    private NotificationService notificationService;
-    
-    @Autowired
-    private AccessControlDAO accessControlDAO;
+    private NotificationTemplateService notificationTemplateService;
     
     @Autowired
     private ServletContext context;
@@ -987,18 +979,15 @@ public class TraceableConfigurationListService {
         newSnUpperLevel.setDateModified(now);  //JPC 7/24/16 ID#33126
         newSnUpperLevel.setSnUpperLevelPk(0);  //For insert of new row.                    
         itemDAO.saveSnUpperLevel(newSnUpperLevel);
-        if(requestDTO.getLowerConfigurationList().size() != lowerLevelConfigurations.size()) {
-            List<Long> newLlSnList = requestDTO.getLowerConfigurationList()
-                    .stream()
-                    .map(LowerConfigurationDTO::getLlsn)
-                    .collect(Collectors.toList());
-            
-            deletedLowerLevelConfigurations = lowerLevelConfigurations
-                    .stream()
-                    .filter(item -> !newLlSnList.contains(item.getLlsn()))
-                    .collect(Collectors.toList());
-        }
+        List<Long> newLlSnList = requestDTO.getLowerConfigurationList()
+                .stream()
+                .map(LowerConfigurationDTO::getLlsn)
+                .collect(Collectors.toList());
 
+        deletedLowerLevelConfigurations = lowerLevelConfigurations
+                .stream()
+                .filter(item -> !newLlSnList.contains(item.getLlsn()))
+                .collect(Collectors.toList());
         if(requestDTO.getLowerConfigurationList() != null) {
             List<LowerConfigurationDTO> responseConfigList = new ArrayList();
             for(LowerConfigurationDTO lowerConfigurationDTO : requestDTO.getLowerConfigurationList()) {
@@ -1110,84 +1099,18 @@ public class TraceableConfigurationListService {
             response.setUlRev(UlRev);
             response.setLowerConfigurationList(responseConfigList);
             if(snSetup.getEnableLowerTraceConfEmail().equals("T") && (addedLowerLevelConfigurations.size() > 0 || deletedLowerLevelConfigurations.size() > 0)) {
-                sendEmailWhileAddedOrRemovedLowerLevelData(oldSnUpperLevel, deletedLowerLevelConfigurations, addedLowerLevelConfigurations, businessUnits);
+                try{
+                    notificationTemplateService.sendEmailWhileAddedOrRemovedLowerLevelData(oldSnUpperLevel, deletedLowerLevelConfigurations, addedLowerLevelConfigurations, businessUnits , 
+        snSetUpDAO.getSnSetup(requestDTO.getBusinessUnit()));
+                }
+                catch(Exception e){
+                    logger.error("Email sending failed due to " + e.getCause().getMessage());
+                }
             }
         } else {
             response.setSuccess("F");
         }
-
         return response;
-    }
-    
-    private void sendEmailWhileAddedOrRemovedLowerLevelData(SnUpperLevel oldSnUpperLevel, List<LowerLevelResponseDTO> deletedLowerLevelConfigurations,
-            List<LowerConfigurationDTO> addedLowerLevelConfigurations, List<String> businessUnits) throws SQLException {
-        StringBuilder emailTemplate = new StringBuilder("The Following Configuration has been changed:\n${upperLevel}\n\n");
-        emailTemplate.append("Lower level Part Numbers Added:\n${addedData}\n\n");
-        emailTemplate.append("Lower level Part Numbers Removed:\n${removedData}\n\n");
-        emailTemplate.append("On: ${sysdate}\n");
-        emailTemplate.append("By: ${modifiedBy}\n");
-
-        Map<String, String> valuesMap = new HashMap<String, String>();
-        String upperLevelData = oldSnUpperLevel.getUlPartNumber();
-        GItemMaster upperLevelItemMaster = itemDAO.getItemMaster(oldSnUpperLevel.getUlPartNumber(), businessUnits);
-        if(upperLevelItemMaster != null && !isNullorEmpty(upperLevelItemMaster.getPartDesc())) {
-            upperLevelData += " - " + upperLevelItemMaster.getPartDesc() + "\n";
-        } else {
-            upperLevelData += "\n";
-        }
-        upperLevelData += oldSnUpperLevel.getUlsn();
-        if(!isNullorEmpty(oldSnUpperLevel.getUlLotCode())) {
-            upperLevelData +=  " - " + oldSnUpperLevel.getUlLotCode() + "\n";
-        } else {
-            upperLevelData += "\n";
-        }
-        upperLevelData += oldSnUpperLevel.getWorkOrder() + "\n";
-
-        valuesMap.put("upperLevel", upperLevelData);
-        String addedDataPartNumbers = "";
-        String deletedDataPartNumbers = "";
-        for(LowerConfigurationDTO item : addedLowerLevelConfigurations) {
-            GItemMaster itemMaster = itemDAO.getItemMaster(item.getLlPartNumber(), businessUnits);
-            addedDataPartNumbers += item.getLlPartNumber();
-            if(itemMaster != null && !isNullorEmpty(item.getPartDesc())) {
-                addedDataPartNumbers += " - " + itemMaster.getPartDesc() + "\n";
-            } else {
-                addedDataPartNumbers += "\n";
-            }
-        }
-        valuesMap.put("addedData", addedDataPartNumbers);
-        for(LowerLevelResponseDTO item : deletedLowerLevelConfigurations) {
-            GItemMaster itemMaster = itemDAO.getItemMaster(item.getLlPartNumber(), businessUnits);
-            deletedDataPartNumbers += item.getLlPartNumber();
-            if(itemMaster != null && !isNullorEmpty(item.getPartDesc())) {
-                deletedDataPartNumbers += " - " + itemMaster.getPartDesc() + "\n";
-            } else {
-                deletedDataPartNumbers += "\n";
-            }
-        }
-        valuesMap.put("removedData", deletedDataPartNumbers);
-        valuesMap.put("sysdate", dateUtils.getCurrentDBDate().toString());
-        valuesMap.put("modifiedBy", userInfo.getLoginId());
-        StrSubstitutor strSubstitutor = new StrSubstitutor(valuesMap);
-        AcIdsBum currentUser = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(userInfo.getLoginId(), userInfo.getBusinessUnit());
-        if(!isNullorEmpty(currentUser.getSupervisor())) {
-            SendNotificationRequestDTO emailDTO = new SendNotificationRequestDTO();
-            emailDTO.setMessageText(strSubstitutor.replace(emailTemplate.toString()));
-            emailDTO.setRecipientTo(currentUser.getSupervisor());
-            notificationService.sendEmailNotification(emailDTO);
-        }
-
-        if(!isNullorEmpty(upperLevelItemMaster.getPartPlanner())) {
-            List<AcIds> acIds = accessControlDAO.getAcIdsByPartPlanner(upperLevelItemMaster.getPartPlanner());
-            if(acIds != null && acIds.size() > 0) {
-                for(AcIds item : acIds) {
-                    SendNotificationRequestDTO emailDTO = new SendNotificationRequestDTO();
-                    emailDTO.setMessageText(strSubstitutor.replace(emailTemplate.toString()));
-                    emailDTO.setRecipientTo(item.getLoginid());
-                    notificationService.sendEmailNotification(emailDTO);
-                }
-            }
-        }
     }
 
     private void resetSerialLotAndHeatCodeInformationOnDuplicatePartSerialRecords(String businessUnit, List<LowerConfigurationDTO> lowerConfigDTOList) {

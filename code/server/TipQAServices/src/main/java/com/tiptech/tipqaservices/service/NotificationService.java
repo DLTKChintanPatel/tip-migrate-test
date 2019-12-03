@@ -79,7 +79,7 @@ public class NotificationService {
     final static Logger logger = LogManager.getLogger(NotificationService.class);
     private static final TimeFormatter TIME_FORMATTER = new AbsoluteTimeFormatter();
     
-    private static final String defaultFrom = "no-reply@nowhere.com";
+    private static final String defaultFrom = "donotreply@tipqa.com";
     
     @Autowired
     private GNotificationDAO gNotificationDao;
@@ -456,6 +456,7 @@ public class NotificationService {
             if(session == null) {
                 session = getDefaultEmailSession();
             }
+            session.getProperties().put("mail.smtp.starttls.enable", "true");
             MimeMessage msg = new MimeMessage(session);
             msg.addHeader("format", "flowed");
 //            msg.addHeader("Content-Transfer-Encoding", "8bit");

@@ -1,4 +1,4 @@
-// LINT_TAG 9526CD7A44FF831CEE4353F52B99939E62F6D4545EF9AC817154E233969E7CDC
+// LINT_TAG BDBE4DF9DB58C76A5B946BA16EC179D517E35B91DFA1C9009E1064632C28E370
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2374,7 +2374,7 @@ public class NonconformanceService {
                         req.getNonconformance().setNcStatus("NEW");
                     }
                     //Set next escalation date
-                    if(ncType.getEscNotifyNew() != null && ncType.getEscNotifyNew() > 0){
+                    if(ncType.getEscNotifyNew() != null){
                         ncRecord.setNextEscDate(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), ncType.getEscNotifyNew(), req.getBusinessUnit()));
                         ncRecord.setLastEscLoginid("");
                     }
@@ -2418,7 +2418,10 @@ public class NonconformanceService {
                     }
                     
                     ncRecord.setNcDateCreat(dateUtils.getCurrentDBDate());
-
+                    if(ncType.getEscNotifyNew() != null){
+                        ncRecord.setNextEscDate(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), ncType.getEscNotifyNew(), req.getBusinessUnit()));
+                        ncRecord.setLastEscLoginid("");
+                    }
                     long newNcsn = nonconformanceDAO.saveNonconformance(ncRecord);
                     req.setNonconformance(nonconformanceDAO.getNonconformance(newNcsn, req.getBusinessUnit()));
                     doMrbUploadCreate(ncRecord); // rjw 4/30/18: WR-II-35481-0169.04
@@ -2492,7 +2495,7 @@ public class NonconformanceService {
                                 ncRecord.setLastEscLoginid("");
                             }else{
                                 //Set next escalation date
-                                if(ncType.getEscNotifyNew() != null && ncType.getEscNotifyNew() > 0){
+                                if(ncType.getEscNotifyNew() != null){
                                     ncRecord.setNextEscDate(nextDateInRange.calculateNextDate(dateUtils.getCurrentDBDate(), ncType.getEscNotifyNew(), req.getBusinessUnit()));
                                 }
                             }
@@ -4288,6 +4291,9 @@ public class NonconformanceService {
 //                        else{
 //                            reassignNc(aNonconformance, aNonconformance.getBusinessUnit(), ncTypeHistObj, null);
 //                        }
+                }
+                if(aNonconformance.getNcDateCreat() != null && ncTypeHistObj.getEscNotifyWa()!= null){
+                    aNonconformance.setNextEscDate(nextDateInRange.calculateNextDate(aNonconformance.getNcDateCreat(), ncTypeHistObj.getEscNotifyWa(), aNonconformance.getBusinessUnit()));
                 }
             }
         } else {

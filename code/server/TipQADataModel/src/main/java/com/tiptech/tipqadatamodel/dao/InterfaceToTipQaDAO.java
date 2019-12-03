@@ -1,4 +1,4 @@
-// LINT_TAG D4B48DDCBADF2C76B06663C8CEF7D8B2FD16F43F4D402145F9B8F521554AA5F6
+// LINT_TAG 7CEEA4D6144B9818E6080E8719EDB49FC8D6956D4074DAC068AA5CFD254182B2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1382,6 +1382,8 @@ public class InterfaceToTipQaDAO {
                     commodity.setHostLastImportDate(stgCommodity.getHostLastImportDate());
                     commodity.setHostMrpType(stgCommodity.getHostMrpType());
                     commodity.setHostOrganization(stgCommodity.getHostOrganization());
+                    commodity.setDateRevised(dateUtils.getCurrentDBDate());
+                    commodity.setRevisedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                     applyOverwriteSettings(logId, agentInfo, stgCommodity, commodity, newRecord,
                             new HashMap<>(), null);
                     Boolean saveResult = false;
@@ -1589,6 +1591,19 @@ public class InterfaceToTipQaDAO {
         return response;
     }
 
+    private GItemMasterExt getDefaultItemMasterExt() {
+        GItemMasterExt gItemMasterExt = new GItemMasterExt();
+        gItemMasterExt.setRequalificationLimit(0L);
+        gItemMasterExt.setCureType("N/A");
+        gItemMasterExt.setManufacturingPlanRequired("F");
+        gItemMasterExt.setTraceByInventoryItemNumber("F");
+        gItemMasterExt.setTcmOverConsumptionVld("N");
+        gItemMasterExt.setSendBuyerMatOverConsNotif("F");
+        gItemMasterExt.setRequireManufactureDate("F");
+        gItemMasterExt.setWarnDaysPastManufacture(0L);
+        return gItemMasterExt;
+    }
+
     public Boolean processAgentItemMaster(String businessUnit, AgentInfoDTO agentInfo, long logId)
             throws Exception {
         Boolean response = false;
@@ -1650,18 +1665,25 @@ public class InterfaceToTipQaDAO {
                         applyOverwriteSettings(logId, agentInfo, stgItemMaster, itemMaster, newRecord,
                                 new HashMap<>(), propertiesToSkip);
 
-                        itemMaster.setWhoModified("SYSTEM");
-                        itemMaster.setDateModified(stgItemMaster.getHostLastModifiedDate());
+                        itemMaster.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                        itemMaster.setDateModified(dateUtils.getCurrentDBDate());
                         itemMaster.setDesignAuthority("F");
                         itemMaster.setReceivingOpportunityCount(1L);
 
                         try {
                             itemDAO.saveOrUpdateItemMaster(itemMaster, newRecord);
+                            GItemMasterExt gItemMasterExt = itemDAO.getItemMasterExtByPk(itemMaster.getGItemMasterPk());
+                            if(gItemMasterExt == null) {
+                                gItemMasterExt = getDefaultItemMasterExt();
+                                gItemMasterExt.setPartNumber(itemMaster.getPartNumber());
+                                gItemMasterExt.setBusinessUnit(businessUnit);
+                                gItemMasterExt.setgItemMasterPk(itemMaster.getGItemMasterPk());
+                                itemDAO.saveOrUpdate(gItemMasterExt);
+                            }
                         } catch (Exception e) {
                             saveResult = false;
                             errorMessage = e.getMessage();
                         }
-
                     }
                 } else {
                     GWarehouseToItemRel warehouseToItemRel = warehouseToItemRelDAO.getWarehouseToItemRel(businessUnit, stgItemMaster.getPartNumber(), stgItemMaster.getWarehouse());
@@ -3566,6 +3588,8 @@ public class InterfaceToTipQaDAO {
                         }
 
                         copyProperties(stgClauseCode, gClauseCode, getNullPropertyNames(stgClauseCode));
+                        gClauseCode.setDateRevised(dateUtils.getCurrentDBDate());
+                        gClauseCode.setRevisedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                         Boolean saveResult = true;
                         try {
                             gClauseCodeDAO.saveOrUpdateClauseCode(gClauseCode, newRecord);
@@ -4159,6 +4183,8 @@ public class InterfaceToTipQaDAO {
                 }
                 copyProperties(stgLocationCode, gLocationCodes, propertiesToSkip);
                 gLocationCodes.setLocateCode(stgLocationCode.getLocationCode());
+                gLocationCodes.setDateRevised(dateUtils.getCurrentDBDate());
+                gLocationCodes.setRevisedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                 if(!Objects.isNull(stgLocationCode.getLocationCodeDesc())) {
                     gLocationCodes.setLocateCodeDesc(stgLocationCode.getLocationCodeDesc());
                 }
@@ -4434,8 +4460,8 @@ public class InterfaceToTipQaDAO {
                     totalLot = totalLot.add(lotQty);
                 }
                 riRecord.setLotQty(totalLot);
-                BigDecimal qtyOpen = Objects.isNull(lotQty) ? null :
-                        lotQty.subtract(Objects.isNull(riRecord.getQtyAccepted()) ? BigDecimal.ZERO : riRecord.getQtyAccepted())
+                BigDecimal qtyOpen = Objects.isNull(totalLot) ? null :
+                        totalLot.subtract(Objects.isNull(riRecord.getQtyAccepted()) ? BigDecimal.ZERO : riRecord.getQtyAccepted())
                         .subtract(Objects.isNull(riRecord.getQtyRejected()) ? BigDecimal.ZERO : riRecord.getQtyRejected())
                         .subtract(Objects.isNull(riRecord.getQtyScrap())? BigDecimal.ZERO : riRecord.getQtyScrap())
                         .subtract(Objects.isNull(riRecord.getQtyMrb())? BigDecimal.ZERO : riRecord.getQtyMrb())
@@ -4804,6 +4830,9 @@ public class InterfaceToTipQaDAO {
                     if (newRecord) {
                         gDepartment.setAppliesToDmViewer("F");
                     }
+
+                    gDepartment.setDateRevised(dateUtils.getCurrentDBDate());
+                    gDepartment.setRevisedBy(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
 
                     Boolean saveResult = true;
                     try {

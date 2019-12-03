@@ -1,4 +1,4 @@
-// LINT_TAG DF36490600A4807F72B8AB1DC7365CCBEF1186DB1BD8CEA4D645AE05B470DD1E
+// LINT_TAG 923CEB580C9B9B0C5EBE2A3D302E148810236332B4B6A8228D4A6DF5548FE9B8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -48,7 +48,7 @@ import java.util.Comparator;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
+import static java.util.Objects.isNull;
 import java.util.Optional;
 import java.util.stream.Collectors;
 import javax.persistence.criteria.CriteriaBuilder;
@@ -306,8 +306,8 @@ public class ShopFloorDAO extends BaseDAO {
             }
             dto.setWarehouse( (String) item[48] );
             dto.setFactoryCode( (String) item[49] );
-            dto.setPlanNumber(Objects.isNull(item[50]) ? null : ((BigDecimal) item[50]).longValue());
-            dto.setPlanRevision(Objects.isNull(item[51]) ? null : ((BigDecimal) item[51]).longValue());
+            dto.setPlanNumber(isNull(item[50]) ? null : ((BigDecimal) item[50]).longValue());
+            dto.setPlanRevision(isNull(item[51]) ? null : ((BigDecimal) item[51]).longValue());
             dto.setAttachmentGrp(( (BigDecimal) item[52] ).longValue());
             
             if(item[53]!=null){
@@ -856,13 +856,13 @@ public class ShopFloorDAO extends BaseDAO {
                 + " AND SIEXT.BUSINESS_UNIT = SREL.BUSINESS_UNIT) \n"
                 + " WHERE SREL.SNSN = :snSn AND SREL.REVISION = :rev AND SREL.BUSINESS_UNIT = :businessUnit \n");
         
-        if (Objects.isNull(planNumber)) {
+        if (isNull(planNumber)) {
             sql.append(" AND SIEXT.PLAN_NUMBER = 0 \n" );
         }
         else {
             sql.append(" AND SIEXT.PLAN_NUMBER = :planNumber \n");
         }
-        if (Objects.isNull(planRevision)) {
+        if (isNull(planRevision)) {
             sql.append(" AND SIEXT.PLAN_REVISION = 0 \n" );
         }
         else {
@@ -875,10 +875,10 @@ public class ShopFloorDAO extends BaseDAO {
         query.setParameter( "snSn", req.getSnsn() );
         query.setParameter( "businessUnit", businessUnit );
         query.setParameter( "rev", req.getRevision() );
-        if (!Objects.isNull(planNumber)) { 
+        if (!isNull(planNumber)) { 
             query.setParameter("planNumber", planNumber);
         }
-        if (!Objects.isNull(planRevision)) {
+        if (!isNull(planRevision)) {
             query.setParameter("planRevision", planRevision);
         }
         List<Object[]> result = query.list();
@@ -1349,13 +1349,54 @@ public class ShopFloorDAO extends BaseDAO {
     
     public List<GSkillLevelOverride> getOverriddedSkill( String businessUnitList, String modLinkFrom, long modLinkPk, String overriddenFor ) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria( GSkillLevelOverride.class );
-        cr.add( Restrictions.eq( "businessUnit", businessUnitList ) );
-        cr.add( Restrictions.eq( "modLinkPk", modLinkPk ) );
-        cr.add( Restrictions.eq( "modLinkFrom", modLinkFrom ) );
-        cr.add( Restrictions.eq( "overriddenFor", overriddenFor ) );
-        List<GSkillLevelOverride> snList = cr.list();
-        return snList;
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT\n"
+                + "     MOD_LINK_FROM,\n"
+                + "     MOD_LINK_PK,\n"
+                + "     MOD_LINK_REV,\n"
+                + "     OVERRIDE_MTSN,\n"
+                + "     OVERRIDE_ATTACHMENT_GRP,\n"
+                + "     WHO_APPROVED,\n"
+                + "     OVERRIDDEN_FOR,\n"
+                + "     DATE_APPROVED,\n"
+                + "     BUSINESS_UNIT\n"
+                + " FROM G_SKILL_LEVEL_OVERRIDE\n"
+                + " WHERE  \n"
+                + "     BUSINESS_UNIT = :businessUnit\n"
+                + " AND MOD_LINK_PK = :modLinkPk\n"
+                + " AND MOD_LINK_FROM = :modLinkFrom\n");
+        if (!isNullorEmpty(overriddenFor)) {
+            sql.append(" AND OVERRIDDEN_FOR = :overriddenFor\n");
+        }
+        sql.append(" ORDER BY DATE_APPROVED DESC\n");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnitList);
+        query.setParameter("modLinkPk", modLinkPk);
+        query.setParameter("modLinkFrom", modLinkFrom);
+
+        if (!isNullorEmpty(overriddenFor)) {
+            query.setParameter("overriddenFor", overriddenFor);
+        }
+        
+        List<Object[]> objects = query.list();
+        List<GSkillLevelOverride> results = new ArrayList<>();
+        
+        for(Object[] object : objects) {
+            GSkillLevelOverride result = new GSkillLevelOverride();
+            result.setModLinkFrom((String)object[0]);
+            result.setModLinkPk(!isNull(object[1]) ? ((Number)object[1]).longValue() : 0);
+            result.setModLinkRev(!isNull(object[2]) ? ((Number)object[2]).longValue() : 0);
+            result.setOverrideMtsn(!isNull(object[3]) ? ((Number)object[3]).longValue() : 0);
+            result.setOverrideAttachmentGrp(!isNull(object[4]) ? ((Number)object[4]).longValue() : 0);
+            result.setWhoApproved((String)object[5]);
+            result.setOverriddenFor((String)object[6]);
+            result.setDateApproved((Date)object[7]);
+            result.setBusinessUnit((String)object[8]);
+            results.add(result);
+        }
+
+        return results;
     }
 
     public List<SfeWitnessTrans> getWitnessOpStepTransListForWitness ( String workOrder, String businessUnit, String operationCode, Long stepOrder, Long stepOrderSub, List<String> serialNums, String whoWitnessed ) {
@@ -1574,7 +1615,7 @@ public class ShopFloorDAO extends BaseDAO {
     }
 
     public void mrbUpload(UpdateWorkOrderOperationStepsRequestDTO operationStep, String masterBusinessUnit, List<String> serialNums) throws Exception {
-        if(Objects.isNull(operationStep.getWorkOrder()) || operationStep.getWorkOrder().isEmpty()) {
+        if(isNull(operationStep.getWorkOrder()) || operationStep.getWorkOrder().isEmpty()) {
             return;
 }
         this.updateGHostTrans(operationStep, serialNums);
@@ -1611,7 +1652,7 @@ public class ShopFloorDAO extends BaseDAO {
         String opControlManufacturing = "F";
         String opControlOsp = "F";
 
-        if(!Objects.isNull(steps)) {
+        if(!isNull(steps)) {
             if(!isNullorEmpty(workOrder.getHostOrganization())) {
                 hostOrg = workOrder.getHostOrganization();
             }
@@ -1891,7 +1932,7 @@ public class ShopFloorDAO extends BaseDAO {
         cr.add(Restrictions.eq("component", request.getPartNumber()));
             cr.add(Restrictions.eq("workOrder", request.getWorkOrder()));
         cr.add(Restrictions.eq("llComponentBomConfigId", request.getLlComponentBomConfigId()));
-//        if(!Objects.isNull(request.getHostOrganization())) {
+//        if(!isNull(request.getHostOrganization())) {
 //            cr.add(Restrictions.eq("hostOrganization", request.getHostOrganization()));
 //        } else {
 //            cr.add(Restrictions.isNull("hostOrganization"));

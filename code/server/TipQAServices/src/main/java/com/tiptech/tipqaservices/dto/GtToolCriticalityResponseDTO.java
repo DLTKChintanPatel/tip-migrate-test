@@ -1,4 +1,4 @@
-// LINT_TAG 3CE4A94A31B297C6A16BBE1498F3D0C0969B0C75237C83ADBFBF7239380A7A2C
+// LINT_TAG 2F42F58F2AE4A54E90A14E233F52B1B846D4B8B1B36BF11CA86F53815B44832D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,8 +10,8 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.util.Date;
 /**
  *
@@ -26,8 +26,8 @@ public class GtToolCriticalityResponseDTO extends BaseDTO {
     private String businessUnit;
     private String status;
     private String revisedBy;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date dateRevised;
 
     public String getRevisedBy() {

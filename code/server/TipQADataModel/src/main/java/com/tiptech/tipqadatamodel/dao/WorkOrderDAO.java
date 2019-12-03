@@ -1,4 +1,4 @@
-// LINT_TAG 7EB762F0F41D25D0DCB49C10E896455112C0A2E25AC9637B48A2603B04C26886
+// LINT_TAG AF0BE30A90CE5798D93DC6847436E4167EFE4B5A863A870C77762A9982B62666
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.WorkOrderManufacturingDTO;
@@ -798,7 +798,8 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("          G_OPERATION_HIST.G_OPERATION_PK, \n" );            // 51
         sb.append("          G_OPERATION_HIST.PREVENT_IF_PRIOR_INCOMPLETE, \n" );
         sb.append("          G_OPERATION_HIST.REQ_TOOL_USAGE, \n" );
-        sb.append("          G_OPERATION_HIST.MIN_TOOLS_REQUIRED \n" );         // 54
+        sb.append("          G_OPERATION_HIST.MIN_TOOLS_REQUIRED, \n" );         // 54
+        sb.append("          G_OPERATION_EXT.ALLOW_PROCESS_PRERELEASE_TCM \n" ); 
         sb.append("FROM G_WORK_ORDER_OPERATION_STEPS G_WORK_ORDER_OPERATION_STEPS \n");
         sb.append(" LEFT JOIN G_WORK_ORDERS WO ON G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = WO.WORK_ORDER AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = WO.BUSINESS_UNIT ");
         sb.append("LEFT JOIN G_OPERATION_HIST G_OPERATION_HIST ON (G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE = G_OPERATION_HIST.OPERATION_CODE \n");
@@ -1065,6 +1066,7 @@ public class WorkOrderDAO extends BaseDAO {
             tx.commit();
             session.close();
         } catch (Exception e) {
+            System.err.println(gWoAud);
             if (tx != null) {
                 tx.rollback();
             }

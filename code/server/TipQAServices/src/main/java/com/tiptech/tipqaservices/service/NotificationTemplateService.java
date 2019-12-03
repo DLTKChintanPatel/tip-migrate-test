@@ -1,13 +1,15 @@
 
-// LINT_TAG 36C766958A2D35A57DFD7C9A33932B88BCB46A7814C1EEF728CE94225917DB1D
+// LINT_TAG 3CDE9D54395956A44AD3824EB3F0205D95973554DEE133FD82CF570DAFE34C92
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ComplaintHandlingDAO;
 import com.tiptech.tipqadatamodel.dao.EmailMsgWebDAO;
 import com.tiptech.tipqadatamodel.dao.FindPersonOrApprGrpDAO;
 import com.tiptech.tipqadatamodel.dao.GApprGroupsToLoginRelDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
+import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.NotificationTemplateDAO;
 import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierDAO;
@@ -27,11 +29,14 @@ import com.tiptech.tipqadatamodel.domain.ChProductStd;
 import com.tiptech.tipqadatamodel.domain.ChProduct;
 import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.ApprovalGroupToLoginDTO;
 import com.tiptech.tipqadatamodel.dto.EmailResponseDTO;
+import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionInfoDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateLotTransactionRecordRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateSnTransactionRecordRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -41,11 +46,14 @@ import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.EmailNotificationSuccessOrErrorMessageDTO;
 import com.tiptech.tipqaservices.dto.GetNotificationTemplateRequestDTO;
 import com.tiptech.tipqaservices.dto.GetNotificationTemplateResponseDTO;
+import com.tiptech.tipqaservices.dto.LowerConfigurationDTO;
+import com.tiptech.tipqaservices.dto.SNLowerLevelUpdateEmailDTO;
 import com.tiptech.tipqaservices.dto.SaveNotificationTemplateDTO;
 import java.io.IOException;
 import java.security.InvalidParameterException;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -116,6 +124,12 @@ public class NotificationTemplateService {
     
     @Autowired
     private SessionFactory sessionFactory;
+
+    @Autowired
+    private ItemDAO itemDAO;
+    
+    @Autowired
+    private AccessControlDAO accessControlDAO;
     
     public GetNotificationTemplateResponseDTO getNotificationTemplates(GetNotificationTemplateRequestDTO request) {
         GetNotificationTemplateResponseDTO response = new GetNotificationTemplateResponseDTO();
@@ -862,7 +876,6 @@ public class NotificationTemplateService {
     }
 
     public String populateFieldsForCA(String text, Correct caRecord, boolean forSubject, TEmailOptions emailOptions, String formattedWhoResp) {
-//         TODO: Record link Need to add when Shakil vhaia says
 
         if (text.contains(generateKeyForFields("Record Link"))) {
             if (emailOptions.smtpHttpEmailOverrideServer != null && !emailOptions.smtpHttpEmailOverrideServer.isEmpty()) {
@@ -963,7 +976,6 @@ public class NotificationTemplateService {
     }
     
     public String populateFieldsForCH(String text, ChIdentification chRecord, boolean forSubject, TEmailOptions emailOptions) {
-//         TODO: Record link Need to add when Shakil vhaia says
         if(text.contains(generateKeyForFields("Record Link"))) {
             if (emailOptions.smtpHttpEmailOverrideServer != null && !emailOptions.smtpHttpEmailOverrideServer.isEmpty()){
                 String recordLink = " <baseUrl>?state=app.complainthandling.chidentification&chsn=<chsn>&businessUnit=<businessUnit> ";
@@ -1683,5 +1695,184 @@ public class NotificationTemplateService {
         text = text.replace(generateKeyForFields("Summary"), sanitizeString(amRecord.getSummary()));
         return text;
     }
+
+    @Transactional
+    public EmailResponseDTO sendEmailWhileAddedOrRemovedLowerLevelData(SnUpperLevel oldSnUpperLevel, List<LowerLevelResponseDTO> deletedLowerLevelConfigurations,
+            List<LowerConfigurationDTO> addedLowerLevelConfigurations, List<String> businessUnits, SnSetupDTO snSetup) throws Exception {
+        org.hibernate.Session session = sessionFactory.getCurrentSession();
+        Boolean emailSendSuccess = false;
+        AcIds lastSuccessfulEmailReceiver = null;
+        EmailResponseDTO emailResponse = new EmailResponseDTO();
+        String templateDescription = snSetup.getNotifyTemplate() == null ? "Default" : snSetup.getNotifyTemplate();
+        
+        TEmailOptions emailOptions = getEmailOptions(session, oldSnUpperLevel);
+        
+        GNotificationTemplate notificationTemplateDb = notificationTemplateDAO.getNotificationTemplate(session, templateDescription, "SN", businessUnits);
+        GNotificationTemplate notificationTemplate = new GNotificationTemplate();
+        if (notificationTemplateDb != null) {
+            BeanUtils.copyProperties(notificationTemplateDb, notificationTemplate);
+        } else {
+            notificationTemplate = null;
+        }
+        
+        Map<String, String> emailByLogin = new HashMap<>();
+        Map<String, String> nameByLogin = new HashMap<>();
+        Set<String> primaryLogins = new HashSet<>();
+        AcIdsBum currentUser = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(userInfo.getLoginId(), userInfo.getBusinessUnit());
+        lastSuccessfulEmailReceiver = getEmailReeceiver(oldSnUpperLevel, businessUnits, emailByLogin, nameByLogin, primaryLogins, currentUser);
+        String rtype = "U";
+        
+        if(!primaryLogins.isEmpty()){
+            SNLowerLevelUpdateEmailDTO record = new SNLowerLevelUpdateEmailDTO(oldSnUpperLevel, deletedLowerLevelConfigurations, addedLowerLevelConfigurations, emailOptions, businessUnits);
+            populateTemplateFieldsForSNLowerLevelUpdateEmail(notificationTemplate, record, "");
+            
+            String sep = System.lineSeparator();
+            String primlog = StringHelper.getConcatenatedString(new ArrayList<>(primaryLogins), sep);
+            if (primlog.length() > 200) {
+                primlog = primlog.substring(0, 197) + "...";
+            }
+
+            List<String> toEmails = primaryLogins.stream().map(e -> emailByLogin.get(e)).collect(Collectors.toList());
+            final int limit = 255;
+            StringBuilder sb1 = new StringBuilder(limit);
+            boolean allFit = buildEmailStrings(toEmails, sb1, sb1, limit);
+
+            String toEmails1 = sb1.toString();
+            String toEmails2 = sb1.toString();
+            Date today = dateUtils.getCurrentDBDate();
+            GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, currentUser.getSupervisor(), rtype, primlog, "", toEmails1, toEmails2, "", "", today, false);
+
+            sendEmailAndInsertLogEmail(session, emailMsg,
+                    today,
+                    getEmailErrorTextHeader(templateDescription, "Traceable Configuration Lower Level Update", Long.toString(oldSnUpperLevel.getUlsn()), currentUser.getSupervisor()),
+                    getEmailSuccessfulMessage(templateDescription, "Traceable Configuration Lower Level Update", Long.toString(oldSnUpperLevel.getUlsn()), currentUser.getSupervisor()),
+                    emailOptions);
+            
+            emailSendSuccess = allFit;
+
+        }
+        emailResponse.setLastSuccessfulSentId(lastSuccessfulEmailReceiver);
+        emailResponse.setSentSuccess(emailSendSuccess);
+        return emailResponse;
+    }
     
+    private void populateTemplateFieldsForSNLowerLevelUpdateEmail(GNotificationTemplate template, SNLowerLevelUpdateEmailDTO llUpdateRecord, String comments) {
+        template.setContentText(populateTemplateFieldsForSNLowerLevelUpdateEmail(template.getContentText(), llUpdateRecord, false, comments));
+        if ("SMTP_USERNAME".equals(template.getFromEmail())) {
+            template.setFromEmail(llUpdateRecord.getEmailOptions().smtpUserName);
+        }
+    }
+
+    private String populateTemplateFieldsForSNLowerLevelUpdateEmail(String text, SNLowerLevelUpdateEmailDTO llUpdateRecord, boolean forSubject, String comments) {
+        comments = sanitizeString(comments);
+        if (!forSubject) {
+            text = text.replace(generateKeyForFields("Upper Level"), formatUpperLevelSerialnumberData(llUpdateRecord));
+            text = text.replace(generateKeyForFields("Added Data"), sanitizeString(formatLowerConfigurationList(llUpdateRecord.getAddedLowerLevelConfigurations(), llUpdateRecord.getBusinessUnits())));
+            text = text.replace(generateKeyForFields("Removed Data"), sanitizeString(formatLowerLevelResponseList(llUpdateRecord.getDeletedLowerLevelConfigurations(), llUpdateRecord.getBusinessUnits())));
+            text = text.replace(generateKeyForFields("Sysdate"), LocalDateTime.now().toString());
+            text = text.replace(generateKeyForFields("Current User"), userInfo.getLoginId());
+        }
+        return text;
+    }
+    
+    public String formatUpperLevelSerialnumberData(SNLowerLevelUpdateEmailDTO llUpdateRecord){
+        String upperLevelData = llUpdateRecord.getCurrentSnUpperLevel().getUlPartNumber();
+        GItemMaster upperLevelItemMaster = itemDAO.getItemMaster(llUpdateRecord.getCurrentSnUpperLevel().getUlPartNumber(), llUpdateRecord.getBusinessUnits());
+        if (upperLevelItemMaster != null && !StringHelper.isNullorEmpty(upperLevelItemMaster.getPartDesc())) {
+            upperLevelData += " - " + upperLevelItemMaster.getPartDesc() + " (Part and P-Desc)<br>";
+        } else {
+            upperLevelData += "<br>";
+        }
+        if (llUpdateRecord.getCurrentSnUpperLevel().getUlsn() > 0L) {
+            upperLevelData += llUpdateRecord.getCurrentSnUpperLevel().getUlsn();
+        }
+        if (!StringHelper.isNullorEmpty(llUpdateRecord.getCurrentSnUpperLevel().getUlLotCode())) {
+            if (llUpdateRecord.getCurrentSnUpperLevel().getUlsn() > 0L) {
+                upperLevelData += " - ";
+            }
+            upperLevelData += llUpdateRecord.getCurrentSnUpperLevel().getUlLotCode() + " (Traceability: SN, Lot Code or both)<br>";
+        } else {
+            upperLevelData += " (Traceability: SN, Lot Code or both)<br>";
+        }
+        if (!StringHelper.isNullorEmpty(llUpdateRecord.getCurrentSnUpperLevel().getWorkOrder())) {
+            upperLevelData += llUpdateRecord.getCurrentSnUpperLevel().getWorkOrder() + "  (Work order)<br>";
+        } else {
+            upperLevelData += "<br>";
+        }
+        
+        return upperLevelData;
+    }
+    
+    public String formatLowerLevelResponseList(List<LowerLevelResponseDTO> lowerLevelReesponseList, List<String> businessUnits){
+        String lowerLevelReesponseListStringified = "";
+        if (lowerLevelReesponseList.size() > 0) {
+            for (LowerLevelResponseDTO item : lowerLevelReesponseList) {
+                GItemMaster itemMaster = itemDAO.getItemMaster(item.getLlPartNumber(), businessUnits);
+                lowerLevelReesponseListStringified += item.getLlPartNumber();
+                if (itemMaster != null && !StringHelper.isNullorEmpty(item.getPartDesc())) {
+                    lowerLevelReesponseListStringified += " - " + itemMaster.getPartDesc() + "<br>";
+                } else {
+                    lowerLevelReesponseListStringified += "<br>";
+                }
+            }
+        } else {
+            lowerLevelReesponseListStringified = "None";
+        }
+        return lowerLevelReesponseListStringified;
+    }
+    
+    public String formatLowerConfigurationList(List<LowerConfigurationDTO> lowerConfigurationList, List<String> businessUnits){
+        String lowerConfigurationStringified = "";
+        if (lowerConfigurationList.size() > 0) {
+            for (LowerConfigurationDTO item : lowerConfigurationList) {
+                GItemMaster itemMaster = itemDAO.getItemMaster(item.getLlPartNumber(), businessUnits);
+                lowerConfigurationStringified += item.getLlPartNumber();
+                if (itemMaster != null && !StringHelper.isNullorEmpty(item.getPartDesc())) {
+                    lowerConfigurationStringified += " - " + itemMaster.getPartDesc() + "<br>";
+                } else {
+                    lowerConfigurationStringified += "<br>";
+                }
+            }
+        } else {
+            lowerConfigurationStringified = "None";
+        }
+        return lowerConfigurationStringified;
+    }
+    
+    public TEmailOptions getEmailOptions(org.hibernate.Session session, SnUpperLevel oldSnUpperLevel) throws Exception{
+        AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(session, oldSnUpperLevel.getBusinessUnit(), "CRONS", "EMAIL", "CRONS");
+        TEmailOptions emailOptions = new TEmailOptions();
+        if (agentInfo != null && agentInfo.getAgentOptions() != null && agentInfo.getAgentOptions().tEmailOptions != null) {
+            emailOptions = agentInfo.getAgentOptions().tEmailOptions;
+        }   
+        return emailOptions;
+    }
+    
+    public AcIds getEmailReeceiver(SnUpperLevel oldSnUpperLevel, List<String> businessUnits, Map<String, String> emailByLogin, Map<String, String> nameByLogin,
+            Set<String> primaryLogins, AcIdsBum currentUser){
+        GItemMaster upperLevelItemMaster = itemDAO.getItemMaster(oldSnUpperLevel.getUlPartNumber(), businessUnits);
+        AcIds lastSuccessfulEmailReceiver = null;
+        if(!StringHelper.isNullorEmpty(currentUser.getSupervisor())) {
+            AcIds supervisor = accessControlDAO.getLoginId(currentUser.getSupervisor());
+            primaryLogins.add(supervisor.getLoginid());
+            String fullName = StringHelper.getConcatenatedString(supervisor.getFirstname(), supervisor.getLastname());
+            nameByLogin.put(supervisor.getLoginid(), fullName);
+            emailByLogin.put(supervisor.getLoginid(), supervisor.getEmail());
+            lastSuccessfulEmailReceiver = supervisor;
+        }
+
+        if(!StringHelper.isNullorEmpty(upperLevelItemMaster.getPartPlanner())) {
+            List<AcIds> acIds = accessControlDAO.getAcIdsByPartPlanner(upperLevelItemMaster.getPartPlanner());
+            if(acIds != null && acIds.size() > 0) {
+                for(AcIds item : acIds) {
+                    primaryLogins.add(item.getLoginid());
+                    String fullName = StringHelper.getConcatenatedString(item.getFirstname(), item.getLastname());
+                    nameByLogin.put(item.getLoginid(), fullName);
+                    emailByLogin.put(item.getLoginid(), item.getEmail());
+                    lastSuccessfulEmailReceiver = item;
+                }
+            }
+        }
+        return lastSuccessfulEmailReceiver;
+    }
 }

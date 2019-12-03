@@ -1,8 +1,13 @@
-// LINT_TAG E39D989F5D23B5AE647B9D5DD96C22F7C90721DCEC79CBEABB116F8B7B169830
+// LINT_TAG 15A03D41B89BB6F6939915F27138EE1B45CAF85276EBFA0562BD3B3FE47E6AD2
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import java.util.Date;
 
 
 
@@ -19,6 +24,10 @@ public class GComplaintCode  extends DomainBase {
      private String complaintDesc;
      @JsonProperty("RStatus")
      private String RStatus;
+     private String revisedBy;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+     private Date dateRevised;
 
     public GComplaintCode() {
     }
@@ -74,9 +83,21 @@ public class GComplaintCode  extends DomainBase {
         this.RStatus = RStatus;
     }
 
+    public String getRevisedBy() {
+        return revisedBy;
+    }
 
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
 
+    public Date getDateRevised() {
+        return dateRevised;
+    }
 
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
+    }
 }
 
 

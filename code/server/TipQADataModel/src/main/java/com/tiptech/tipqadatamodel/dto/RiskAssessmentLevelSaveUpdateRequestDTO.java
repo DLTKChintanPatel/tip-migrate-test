@@ -1,8 +1,13 @@
-// LINT_TAG 2D7CE14AAB68D6042D7F2ED49BDFB02C82178D9BD60E13CF991C894C9D93FA1B
+// LINT_TAG 6BC117AF0272BD28740924B1D87F9F7A020F8545D5601111E0577F6E70C68435
 
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import java.util.Date;
 
 /**
  *
@@ -10,13 +15,17 @@ import com.fasterxml.jackson.annotation.JsonProperty;
  */
 public class RiskAssessmentLevelSaveUpdateRequestDTO extends BaseRequestDTO{
     
-     private long GRiskAssessmentLevelPk;
-     private String riskAssessmentLevel;
-     private String riskAssessmentDescription;
-     private Long displayOrder;
-     @JsonProperty("RStatus")
-     private String RStatus;
-     private String businessUnit;
+    private long GRiskAssessmentLevelPk;
+    private String riskAssessmentLevel;
+    private String riskAssessmentDescription;
+    private Long displayOrder;
+    @JsonProperty("RStatus")
+    private String RStatus;
+    private String businessUnit;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    private Date dateRevised;
+    private String revisedBy;
 
     public RiskAssessmentLevelSaveUpdateRequestDTO() {
     }
@@ -78,5 +87,21 @@ public class RiskAssessmentLevelSaveUpdateRequestDTO extends BaseRequestDTO{
     
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public Date getDateRevised() {
+        return dateRevised;
+    }
+
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
+    }
+
+    public String getRevisedBy() {
+        return revisedBy;
+    }
+
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
     }
 }

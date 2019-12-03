@@ -26,34 +26,9 @@ public class SrCritAttach  extends DomainBase {
      private String docViewed;
 
     public SrCritAttach() {
+        super();
     }
 
-	
-    public SrCritAttach(long srCritAttachPk, long atSn, long atRev, String storeFile, String businessUnit, String storeDoc, String proprietary, String docViewed) {
-        this.srCritAttachPk = srCritAttachPk;
-        this.atSn = atSn;
-        this.atRev = atRev;
-        this.storeFile = storeFile;
-        this.businessUnit = businessUnit;
-        this.storeDoc = storeDoc;
-        this.proprietary = proprietary;
-        this.docViewed = docViewed;
-    }
-    public SrCritAttach(long srCritAttachPk, long atSn, long atRev, String filename, String storeFile, Blob attachment, String businessUnit, String storeDoc, Long dmsn, String proprietary, String dmsnBusinessUnit, String docRev, String docViewed) {
-       this.srCritAttachPk = srCritAttachPk;
-       this.atSn = atSn;
-       this.atRev = atRev;
-       this.filename = filename;
-       this.storeFile = storeFile;
-       this.attachment = attachment;
-       this.businessUnit = businessUnit;
-       this.storeDoc = storeDoc;
-       this.dmsn = dmsn;
-       this.proprietary = proprietary;
-       this.dmsnBusinessUnit = dmsnBusinessUnit;
-       this.docRev = docRev;
-       this.docViewed = docViewed;
-    }
    
     public long getSrCritAttachPk() {
         return this.srCritAttachPk;

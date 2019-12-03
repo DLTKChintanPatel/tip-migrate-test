@@ -1,4 +1,4 @@
-// LINT_TAG BDFE6BB2D7936921710DE1A013207D1515DC1B7DDBB8C90BAF95D19A0A15F1AF
+// LINT_TAG BE49735E7E6477B40AF903DF4D8D871FFD8DEE8ECD8D4D76E2E04D7DDF116A63
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1952,7 +1952,9 @@ public class AuditDAO extends BaseDAO{
         sql.append("AM_PF_CODES.PF_CODE, \n");
         sql.append("AM_PF_CODES.PF_CODE_DESC, \n");
         sql.append("AM_PF_CODES.PF_CODE_STATUS, \n");
-        sql.append("AM_PF_CODES.R_STATUS \n");
+        sql.append("AM_PF_CODES.R_STATUS, \n");
+        sql.append("AM_PF_CODES.DATE_REVISED, \n");
+        sql.append("AM_PF_CODES.REVISED_BY \n");
         sql.append("FROM AM_PF_CODES \n");
         sql.append("WHERE AM_PF_CODES.BUSINESS_UNIT IN ( :buList ) \n");
         if(StringUtils.isNotEmpty(rStatus)) {
@@ -2002,6 +2004,8 @@ public class AuditDAO extends BaseDAO{
             temp.setPfCodeDesc((String)item[3]);
             temp.setPfCodeStatus((String)item[4]);
             temp.setrStatus((String)item[5]);
+            temp.setDateRevised((Date)item[6]);
+            temp.setRevisedBy((String)item[7]);
             response.add(temp);
         }
 

@@ -1,12 +1,13 @@
-// LINT_TAG 614EEFDD6E888944D2DABC3436474CE7CC16DE4721AC4BD94F9F538741ED3B8C
+// LINT_TAG 12D618DEA8CCC8E3EB78EF165397A003972880D94F7F5427C1DF499720F3AFF5
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+
 import java.util.Date;
 
 
@@ -24,8 +25,8 @@ public class GClassCode extends DomainBase {
     private String classCriticalityCode;
     // nondb has extension table
     private String revisedBy;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using= JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using= JsonDateDetailedDeserializer.class)
     private Date dateRevised;
 
     public String getRevisedBy() {

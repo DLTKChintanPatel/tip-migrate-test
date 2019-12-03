@@ -1,4 +1,4 @@
-// LINT_TAG AD60B55FA7CFD76FCAB2D4B6B2B36C316D89E47C8C992E4A195CEF708AD81C0B
+// LINT_TAG DD3128CCDA9A690639B3C33BF587C301BBCDD9EDD86853FDD4B64598260E1EBA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,8 +11,8 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.util.Date;
 /**
  *
@@ -32,8 +32,8 @@ public class AssetStatusResponseDTO extends BaseDTO {
     private String preventToolsFromReport;
     private boolean isNew;
     private String revisedBy;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date dateRevised;
 
     public String getRevisedBy() {

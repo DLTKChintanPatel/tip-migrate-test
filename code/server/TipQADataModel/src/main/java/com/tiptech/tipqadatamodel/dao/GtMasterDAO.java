@@ -1,4 +1,4 @@
-// LINT_TAG 88807FFD4599C05A9EA7DA9AC716A666795366E69CED98D4C1655BE19AA7F403
+// LINT_TAG 4DA4E3CAE5FC2C054668D786A56601B549032303EF5F658AC0BC3E650B73EA9E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.dto.GtTransactionInFromSupplierDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionInFromTransferDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
+import com.tiptech.tipqadatamodel.dto.TcmValidateToolNumberDTO;
 import com.tiptech.tipqadatamodel.interfaces.GtMasterIF;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -1542,6 +1543,33 @@ public class GtMasterDAO extends BaseDAO {
         
         Object queryResponse = query.getSingleResult();
         long response = queryResponse != null ? ((Number)queryResponse).longValue() : 0;
+        return response;
+    }
+    
+    public List<TcmValidateToolNumberDTO> getGtMasterWithGtPreventMaintenance(String toolNum, List<String> businessUnitList){
+        StringBuilder sql = new StringBuilder(3000);
+        sql.append(" SELECT GT_MASTER.TOOL_NUM,  ");
+        sql.append(" GT_MASTER.BUSINESS_UNIT,  ");
+        sql.append(" GT_MASTER.CAL_DUE_DATE, ");
+        sql.append(" GT_PREVENT_MAINTENANCE.PM_DUE_DATE ");
+        sql.append(" FROM GT_MASTER  ");
+        sql.append(" LEFT JOIN GT_PREVENT_MAINTENANCE  ");
+        sql.append(" ON GT_MASTER.TOOL_NUM = GT_PREVENT_MAINTENANCE.TOOL_NUM ");
+        sql.append(" AND GT_MASTER.BUSINESS_UNIT IN ( :businessUnitList ) ");
+        sql.append(" WHERE GT_MASTER.BUSINESS_UNIT IN ( :businessUnitList ) ");
+        sql.append(" AND GT_MASTER.TOOL_NUM = :toolNum ");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("toolNum", toolNum);
+        query.setParameterList("businessUnitList", businessUnitList);
+        
+        List<TcmValidateToolNumberDTO> response = new ArrayList<>();
+        List<Object[]> queryResponse = query.list();
+        for(Object[] item : queryResponse) {
+            TcmValidateToolNumberDTO newRec = new TcmValidateToolNumberDTO(item);
+            response.add(newRec);
+        }
         return response;
     }
 }

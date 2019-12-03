@@ -1,4 +1,4 @@
-// LINT_TAG EC3E6E39E8D2962FFBB5460275622D87D95825A47EECFB23F6236FB6554B527C
+// LINT_TAG 373E94DD42208858A33A994DC2282FDF4D980CD53F9902EECC99ECC50DBDA588
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -124,8 +124,9 @@ import com.tiptech.tipqadatamodel.dto.UpdateSnTransactionRecordRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
 import com.tiptech.tipqadatamodel.dto.WorkInstructionListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderRequestDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.dto.sfePwAdminResponseDTO;
@@ -1148,10 +1149,24 @@ public class ShopFloorService {
             }
             
             AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(loginId, busUnit);
+            UpdateWorkOrderOperationStepsRequestDTO stepRec = request.getgWorkOrderStep();
+            if(request.getSfeClock().getTransactType().equals("I")
+                    && !isNull(stepRec)
+                    && "W".equals(stepRec.getOperationStatus())
+                    && !isNull(priorStepOrdersIncomplete(
+                            stepRec.getWorkOrder(),
+                            stepRec.getBusinessUnit(),
+                            stepRec.getStepOrder(),
+                            stepRec.getStepOrderSub(),
+                            stepRec.getRouteRev()))) {
+                response.setMessage("WARN_COMPLETE_PRIOR_OPERATION");
+                response.setSuccess(false);
+                return response;
+            }
             newClock.setWorkShift(acIdsBum.getWorkShift());
             sfeClockDAO.saveSfeClockRecord(newClock);
             response.setSuccess(true);
-            UpdateWorkOrderOperationStepsRequestDTO stepRec = request.getgWorkOrderStep();
+
             if(request.getSfeClock().getTransactType().equals("I") && stepRec != null && "W".equals(stepRec.getOperationStatus()) ){
                 stepRec.setOperationStatus("S");
                 isSuccessWoSteps = workOrderDAO.startOperationStep(stepRec, session);
@@ -1182,9 +1197,52 @@ public class ShopFloorService {
         return response;
     }
     
+    public WorkOrderOperationStepDTO priorStepOrdersIncomplete(
+            String workOrder,
+            String businessUnit,
+            Long stepOrder,
+            Long stepOrderSub,
+            Long routeRev) {
+        List<String> buList = businessUnitService.getBusinessUnitList(businessUnit);
+        List<WorkOrderOperationStepDTO> steps = workOrderDAO.getWorkOrderOperationsList(workOrder, routeRev, buList);
+        if(isNull(steps) || steps.isEmpty()) {
+            return null;
+        }
+        int index = 0;
+        while (index < steps.size()) {
+            WorkOrderOperationStepDTO step = steps.get(index);
+            if (step.getStepOrder() == stepOrder && step.getStepOrderSub() == stepOrderSub) {
+                if ("T".equals(step.getPreventIfPriorIncomplete()) && !"C".equals(step.getOperationStatus())) {
+                    break;
+                } else {
+                    return null;
+                }
+            } else {
+                index++;
+            }
+        }
+        for (int i = 0; i < index; i++) {
+            WorkOrderOperationStepDTO currentStep = steps.get(i);
+            if (!("T".equals(currentStep.getPreventIfPriorIncomplete())
+                    && "A".equals(currentStep.getOperationStatus()))
+                    && !"C".equals(currentStep.getOperationStatus())) {
+                return currentStep;
+            }
+        }
+        return null;
+    }
+    
     public boolean startWorkOrderOperation(UpdateWorkOrderOperationStepsRequestDTO request) throws SQLException {
         boolean success = false;
         if(request.getOperationStatus().equals("W")) {
+            if (!isNull(priorStepOrdersIncomplete(
+                    request.getWorkOrder(),
+                    request.getBusinessUnit(),
+                    request.getStepOrder(),
+                    request.getStepOrderSub(),
+                    request.getRouteRev()))) {
+                return false;
+            }
             request.setOperationStatus("S");
             boolean isSuccessWoSteps = workOrderDAO.startOperationStep(request, null);
             if( isSuccessWoSteps ) {
@@ -1347,6 +1405,21 @@ public class ShopFloorService {
                 }
             }
         }
+        
+        AssignedSerialNumberForWorkOrderResponseDTO response = gSerialAssignDAO.getAssignedSerialNumberForWO( buList, request.getBusinessUnit(), request.getWorkOrder(), session );
+        List<AssignedSerialNumberForWorkOrderDTO> tmpList = response.getAssignedSerialNumberList();
+        if (assignStep != null && tmpList != null && !tmpList.isEmpty() && !aList.isEmpty()
+                && !isNull(wo) && !(wo.getOrderQty() != null && wo.getOrderQty().compareTo(BigDecimal.valueOf(tmpList.size() + aList.size())) <= 0)
+                && !"S".equals(assignStep.getOperationStatus()) && !isNull(priorStepOrdersIncomplete(
+                    assignStep.getWorkOrder(),
+                    assignStep.getBusinessUnit(),
+                    assignStep.getStepOrder(),
+                    assignStep.getStepOrderSub(),
+                    assignStep.getRouteRev()))) {
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage("WARN_COMPLETE_PRIOR_OPERATION");
+            return response;
+        }
         // step info to variables
         String op = "NOOP FOUND";
         String opCtrlIns = "F";
@@ -1436,9 +1509,9 @@ public class ShopFloorService {
             session.flush();
         }
 
-        AssignedSerialNumberForWorkOrderResponseDTO response = gSerialAssignDAO.getAssignedSerialNumberForWO( buList, request.getBusinessUnit(), request.getWorkOrder(), session );
+        response = gSerialAssignDAO.getAssignedSerialNumberForWO( buList, request.getBusinessUnit(), request.getWorkOrder(), session );
 
-        List<AssignedSerialNumberForWorkOrderDTO> tmpList = response.getAssignedSerialNumberList();
+        tmpList = response.getAssignedSerialNumberList();
         if ( assignStep != null && tmpList != null && !tmpList.isEmpty() ) {
             if ( wo.getOrderQty() != null && wo.getOrderQty().compareTo(BigDecimal.valueOf(tmpList.size())) <= 0 ) {
                 // complete the step, if needed.

@@ -1,4 +1,4 @@
-// LINT_TAG 4CB202FF7E00FEFF7A32F741365E976D07BDA4EF5391FD5EEC67F7B011F29FB8
+// LINT_TAG 3603C9AB913C87F5BB9DC5A659595E5631F131CFB470B935579AFA955E83FB2D
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -41,6 +41,9 @@ public class MaterialAllocationDTO {
     //TCM_TRANSACTION
     private String preReleaseNumber;
     private Date roomTemperatureExpirationDate;
+    
+    //TCM_INV_STAT
+    private String preReleaseState;
     
     //Additional Fields
     private boolean showSelfLifeExpirationWarning;

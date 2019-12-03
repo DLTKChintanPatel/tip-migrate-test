@@ -1,8 +1,13 @@
-// LINT_TAG 3726134224B8FB164D9BB601F87C356CEC4E59EB3DFA53F7CDA782C85B1240A0
+// LINT_TAG F03915F0637ECB7F46AD082109DF9EBD5E49A392BCD815E32536AED3F19283F9
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import java.util.Date;
 
 
 
@@ -19,6 +24,10 @@ public class GPartCriticality  extends DomainBase {
      @JsonProperty("RStatus")
      private String RStatus;
      private String businessUnit;
+    private String revisedBy;
+    @JsonSerialize(using = JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using = JsonDateDetailedDeserializer.class)
+    private Date dateRevised;
 
     public GPartCriticality() {
     }
@@ -72,6 +81,22 @@ public class GPartCriticality  extends DomainBase {
     
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public String getRevisedBy() {
+        return revisedBy;
+    }
+
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
+
+    public Date getDateRevised() {
+        return dateRevised;
+    }
+
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
     }
 
     @Override
