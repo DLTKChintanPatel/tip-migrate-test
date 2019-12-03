@@ -5739,7 +5739,7 @@ public class ReceivingInspectionService {
         long critPk = 0;
         String moduleName = "";
         String screenName = "";
-        if(dto.getCritSn() > 0) {
+        if(dto.getCritSn() != null && dto.getCritSn() > 0) {
             //This is  a specific criteria
             RiCriteria specificCriteria = receivingDAO.getRiCriteriaRecord(dto.getCritRev(), dto.getCritSn(), dto.getBusinessUnit());
             if(specificCriteria != null) {
