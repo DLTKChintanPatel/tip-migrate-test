@@ -1,4 +1,4 @@
-// LINT_TAG 28BD94F557B3F08F780EBEEE23DCB81C5EDC4BF008C568BAEEE2BD611D76CEA9
+// LINT_TAG 76BD54C16E0937537FD5343B3E0459D46B9A0C629C2776A5C84FAD789AF13346
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -8,6 +8,7 @@ import { openPoNumberFindForm } from "../../common/poNumberFindForm/poNumberFind
 import { openReceiverFindForm } from '../../common/receiverFindForm/receiverFindForm.controller';
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { openWorkOrderFindForm } from "../../common/workOrderFindForm/workOrderFindForm.controller";
+import { openPartNumberFindForm } from "../../common/partNumberFindForm/partNumberFindForm.controller";
 
 var parentScope = {};
 var woff;
@@ -80,7 +81,8 @@ class InventoryItemNumberFindFormController extends ComponentController {
             "poNumber":            this.findForm.poNumber,
             "dateOfInventory":     this.findForm.dateOfInventory,
             "workOrder":           this.findForm.workOrder,
-            "receiverNumber":      this.findForm.receiverNumber
+            "receiverNumber":      this.findForm.receiverNumber,
+            "partNumber":          this.findForm.partNumber
         };
         this.dataService.findInventoryItemNumberList( params ).then( data => {
             if ( data.data.message ) {
@@ -178,7 +180,13 @@ class InventoryItemNumberFindFormController extends ComponentController {
                 "alignment": 'center',
                 "dataField": 'receiverNumber',
                 "caption":   lang.RECEIVER_NUMBER
-            }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption":   lang.PART_NUMBER
+            },
+
         ];
         return columns;
     }
@@ -292,6 +300,22 @@ class InventoryItemNumberFindFormController extends ComponentController {
         setTimeout(() => {
             angular.element('#fiinQueryTab').trigger('click');
         }, 100);
+    }
+
+    openPartNumberFindForm() {
+        angular.element('#InventoryItemNumberFind').modal('hide');
+        openPartNumberFindForm( this );
+    }
+
+    partNumberFindFormGridClickOK(selectedRows) {
+        this.hideSubModalForm('partNumberQuery');
+        if (selectedRows && selectedRows.length > 0) {
+            this.findForm.partNumber = selectedRows[0].partNumber;
+        }
+    }
+
+    partNumberFindFormClickCancel () {
+        this.hideSubModalForm('partNumberQuery');
     }
 }
 
