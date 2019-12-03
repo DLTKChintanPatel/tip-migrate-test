@@ -9420,3 +9420,4 @@ ENTER_PROCESS_CODE=Please enter a Process Code before continuing
 REACTIVATE_CONFIRMATION_MESSAGE = This %1% is currently inactive. Would you like to reactivate?
 SPECIFIC_INSTRUCTION = Specific Instruction
 ADD_SERIALS_FROM_FILE = Add Serials From File
+SERIAL_IS_TOO_LONG = Serial is over 40 characters in length
