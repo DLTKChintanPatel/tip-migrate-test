@@ -1,4 +1,4 @@
-// LINT_TAG FA3A222EA6520FC52D28D72317C100D4C9A4D56B53F9BED405201D84016C882
+// LINT_TAG 3D3AF31381CC25F60BA72D5A3CB9626D8C26FABE961AF98469A8C0A6DFDC751D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -1219,6 +1219,7 @@ public class TcmInventoryDAO extends BaseDAO{
         Date dateOfInventory = req.getDateOfInventory();
         String workOrder = req.getWorkOrder();
         String receiverNumber = req.getReceiverNumber();
+        String partNumber = req.getPartNumber();
 
         if (!isNullOrEmpty(inventoryItemNumber)) {
             predicates.add(builder.like(root.get("inventoryItemNumber"), inventoryItemNumber));
@@ -1247,6 +1248,9 @@ public class TcmInventoryDAO extends BaseDAO{
         if (!isNullOrEmpty(receiverNumber)) {
             predicates.add(builder.like(root.get("receiverNumber"), receiverNumber));
         }
+        if (!isNullOrEmpty(partNumber)) {
+            predicates.add(builder.like(root.get("partNumber"), partNumber));
+        }
 
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<TcmInventory> queryResult = null;
@@ -1263,6 +1267,7 @@ public class TcmInventoryDAO extends BaseDAO{
             row.setToolNum(item.getToolNum());
             row.setWorkOrder(item.getWorkOrder());
             row.setReceiverNumber(item.getReceiverNumber());
+            row.setPartNumber(item.getPartNumber());
             response.add(row);
         }
         return response;

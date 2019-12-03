@@ -1,4 +1,4 @@
-// LINT_TAG 2225DA23CCAE9D0B0A0631CB9A4F53CF89904F6A37195F0F0139FF74DF8154AF
+// LINT_TAG 87E18A8EC42A3381FBBA9CD1BBB792DEDD4EB79E6F84012170BC1E393C36A4D3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,7 +24,8 @@ public class TCMInventoryListFindFormRecordDTO extends BaseDTO {
     private Date dateOfInventory;
     private String workOrder;
     private String receiverNumber;
-    
+    private String partNumber;
+
     public TCMInventoryListFindFormRecordDTO() {
     }
 
@@ -108,5 +109,13 @@ public class TCMInventoryListFindFormRecordDTO extends BaseDTO {
 
     public void setDateOfInventory(Date dateOfInventory) {
         this.dateOfInventory = dateOfInventory;
+    }
+    
+    public String getPartNumber() {
+        return partNumber;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
     }
 }

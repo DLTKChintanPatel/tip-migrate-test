@@ -1066,6 +1066,7 @@ public class WorkOrderDAO extends BaseDAO {
             tx.commit();
             session.close();
         } catch (Exception e) {
+            System.err.println(gWoAud);
             if (tx != null) {
                 tx.rollback();
             }

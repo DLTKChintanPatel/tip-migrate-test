@@ -456,6 +456,7 @@ public class NotificationService {
             if(session == null) {
                 session = getDefaultEmailSession();
             }
+            session.getProperties().put("mail.smtp.starttls.enable", "true");
             MimeMessage msg = new MimeMessage(session);
             msg.addHeader("format", "flowed");
 //            msg.addHeader("Content-Transfer-Encoding", "8bit");
