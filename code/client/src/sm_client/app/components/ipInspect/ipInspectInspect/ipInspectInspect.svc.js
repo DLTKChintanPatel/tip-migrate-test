@@ -1,4 +1,4 @@
-// LINT_TAG AFD7623908ACFD7A63FF1E0B1195C3F4F75327FBB03E3742BCE745314249F8C0
+// LINT_TAG 16C18835A05D19CAAD1F7418344B6758B1906DF952E4E70B18B1701974599C43
 'use strict';
 import $log from 'hlog';
 
@@ -497,9 +497,16 @@ class ipInspectInspectService {
                 }
             },
             {
-                "alignment": "center",
-                "dataField": 'operationStatus',
-                "caption":   lang.CRITERIA_STATUS,
+                "alignment":    "center",
+                "dataField":    'operationStatus',
+                "caption":      lang.CRITERIA_STATUS,
+                "cellTemplate": function (container, options) {
+                    if (options.data && (options.data.attribute || (options.data.measure !== null && options.data.measure !== undefined))) {
+                        container[0].innerText = options.data.operationStatus ? options.data.operationStatus : "";
+                    } else {
+                        container[0].innerText = '';
+                    }
+                }
             },
             {
                 "id":           'defectCode',
@@ -508,7 +515,11 @@ class ipInspectInspectService {
                 "caption":      lang.DEFECT_CODE,
                 "visible":      (ipType.allowDefectCode == 'T') ? true : false,
                 "cellTemplate": function (container, options) {
-                    container[0].innerText = options.data.defectCode ? options.data.defectCode : "";
+                    if (options.data && (options.data.isMeasurementFailed || (options.data.measurementType == 'A' && options.data.attribute == 'FAIL'))) {
+                        container[0].innerText = options.data.defectCode ? options.data.defectCode : "";
+                    } else {
+                        container[0].innerText = '';
+                    }
                 }
             },
             // {
