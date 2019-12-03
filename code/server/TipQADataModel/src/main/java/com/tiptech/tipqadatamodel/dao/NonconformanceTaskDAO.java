@@ -176,7 +176,8 @@ public class NonconformanceTaskDAO extends BaseDAO{
         sql.append("LEFT OUTER JOIN NCLINE_D NCD \n");
         sql.append("  ON (NCD.NCSN = NC_TASK_PLAN.NCSN) \n");
         sql.append("  AND (NCD.NC_LETTER = NC_TASK_PLAN.NC_LETTER) \n");
-        sql.append("  AND (NCD.BUSINESS_UNIT = NC_TASK_PLAN.BUSINESS_UNIT) \n");
+        sql.append("  AND (NCD.BUSINESS_UNIT = NC_TASK_PLAN.BUSINESS_UNIT) \n"); 
+        sql.append("  AND (NCD.LINE_NUMBER = NC_TASK_PLAN.LINE_NUMBER) \n");
         sql.append("LEFT OUTER JOIN G_DISP_CODES GDC \n");
         sql.append("  ON (NCD.DISPOSITION = GDC.DIS_CODE) \n");
         sql.append("  AND (NCD.BUSINESS_UNIT = GDC.BUSINESS_UNIT) \n");
