@@ -92,6 +92,16 @@
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 50px); line-height: 85px"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
+                        </div>
+                        <div class ="row margin-btn-rows">
+                            <div class="col-sm-5">
+                                <label>{{vm.vari[0].PART_NUMBER}}</label>
+                                <input type="text" class="form-control" ng-model="vm.findForm.partNumber" capitalize="true" name="none" autocomplete="off">
+                                <span 
+                                    ng-click="vm.openPartNumberFindForm()" 
+                                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 50px); line-height: 85px"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
                         </div> 
                     </div>
                 </div>
@@ -122,3 +132,4 @@
 <tipponumberfindform lang="vm.vari[0]" pagescope="vm"></tipponumberfindform>
 <tipassetnumberfindform lang="vm.vari[0]" pagescope="vm"></tipassetnumberfindform>
 <tipworkorderfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderfindform>
+<tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
