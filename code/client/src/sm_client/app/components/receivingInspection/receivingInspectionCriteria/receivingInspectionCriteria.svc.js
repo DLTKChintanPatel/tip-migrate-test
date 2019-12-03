@@ -1,4 +1,4 @@
-// LINT_TAG FD5CD155A760E1618F12C6FA4AD043E85A75E7D681B18E5C4AC59CB3DD426A60
+// LINT_TAG 5B1670EE76B659D9E87846E4DEE8548D6F16FE97A3F3214426557BEDF4B07D0F
 'use strict';
 
 class ReceivingInspectionCriteriaService {
@@ -220,15 +220,29 @@ class ReceivingInspectionCriteriaService {
             }
         },
         {
-            "alignment": 'center',
-            "dataField": 'operationStatus',
-            "caption":   lang.CRITERIA_STATUS
+            "alignment":    'center',
+            "dataField":    'operationStatus',
+            "caption":      lang.CRITERIA_STATUS,
+            "cellTemplate": function (container, options) {
+                if (options.data && (options.data.attribute || (options.data.measure !== null && options.data.measure !== undefined))) {
+                    container[0].innerText = options.data.operationStatus ? options.data.operationStatus : "";
+                } else {
+                    container[0].innerText = '';
+                }
+            }
         },
         {
-            "alignment": 'center',
-            "dataField": 'defectCode',
-            "caption":   lang.DEFECT_CODE,
-            "visible":   (riSetup.allowDefectCode == 'T') ? true : false,
+            "alignment":    'center',
+            "dataField":    'defectCode',
+            "caption":      lang.DEFECT_CODE,
+            "visible":      (riSetup.allowDefectCode == 'T') ? true : false,
+            "cellTemplate": function (container, options) {
+                if (options.data && (options.data.isMeasurementFailed || (options.data.measurementType == 'A' && options.data.attribute == 'FAIL'))) {
+                    container[0].innerText = options.data.defectCode ? options.data.defectCode : "";
+                } else {
+                    container[0].innerText = '';
+                }
+            }
         },
         {
             "alignment":    'center',
@@ -348,7 +362,7 @@ class ReceivingInspectionCriteriaService {
                     container.addClass('readonly');
                 } else if (options.data.measurementType == 'V') {
                     if (options.data.measure !== null && options.data.measure !== undefined) {
-                        if (!options.data.isMeasurementFailed) {
+                        if (!options.data.aurementFailed) {
                             container.css('background-color', '#01FF33' );
                         } else {
                             container.css('background-color', 'red');
