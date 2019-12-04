@@ -1,4 +1,4 @@
-// LINT_TAG 93C2EA82285388E6000806BBE2982865283128EC401638D9FC34DECDC8628C3B
+// LINT_TAG 20D1A891D763C092F813C1FB26CC3E17C25CE8DA2D4EB8909DF3DDE77CE2ACB0
 /**
  * Base controller class
  */
@@ -1552,13 +1552,14 @@ class ComponentController {
         return this.$q((resolve, reject) => {
             let getSerialsFromFileElem = document.createElement("INPUT");
             getSerialsFromFileElem.setAttribute('type', 'file');
+            getSerialsFromFileElem.setAttribute('accept', '.txt,.TXT');
             getSerialsFromFileElem.addEventListener('change', (evt) => {
                 getSerialsFromFileElem.remove();
                 let fileRef = evt.target.files[0];
                 if (fileRef) {
                     let reader = new FileReader();
                     reader.onload = (evt1) => {
-                        resolve(evt1.target.result.match(/[^\r\n]+/g).map(line => line.trim()).filter(line => line.length > 0));
+                        resolve(evt1.target.result.match(/[^\r\n\t]+/g).map(line => line.trim()).filter(line => line.length > 0));
                     };
                     reader.readAsText(fileRef, 'utf-8');
                 } else {

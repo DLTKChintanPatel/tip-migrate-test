@@ -1,4 +1,4 @@
-// LINT_TAG 9BFEBA0B4F967A5BA11C65C032C9CF775E48D4071A9A5B8E01D0F46610877D3F
+// LINT_TAG D46CCEB840AE2C9E4A560DD445BC47B1BF50DD83AE1E439D831EA1A058C76D2C
 'use strict';
 import $log from 'hlog';
 import IpMaintenanceController from '../ipMaintenance.controller';
@@ -227,6 +227,7 @@ class IpMaintenanceSerialController extends IpMaintenanceController {
                 let params = {
                     "serialNumbers":         serials,
                     "preexistSerialNumbers": this.rangeGridData.map(item => item.serialNum),
+                    "serialPattern":         this.serialNumberParams.serialPattern,
                     "quantity":              this.domain.inspectDetails.ipRec.lotQty,
                     "moduleType":            'IP',
                     "businessUnit":          this.userData.businessUnit
@@ -235,6 +236,12 @@ class IpMaintenanceSerialController extends IpMaintenanceController {
                     if (data.data.message) {
                         this.invalidSerialRange = true;
                         this.invalidSerialRangeMessage = this.getVariMessage(data.data.message);
+                        if (data.data.message == 'SERIAL_IS_TOO_LONG') {
+                            this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%1%', data.data.errorSerial);
+                        } else if (data.data.message == 'SERIAL_DOES_NOT_MATCH_PATTERN') {
+                            this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%1%', data.data.errorSerial);
+                            this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%2%', data.data.errorPattern);
+                        }
                     } else {
                         for (let serial of data.data.serialNumbers) {
                             this.rangeGridData.push({
@@ -242,7 +249,7 @@ class IpMaintenanceSerialController extends IpMaintenanceController {
                                 "serialNum":   serial,
                             });
                         }
-                        this.numberOfSn = this.rangeGridData.length;
+                        this.serialNumberParams.numberOfSn = this.rangeGridData.length;
                         this.invalidInput = false;
                     }
                 });

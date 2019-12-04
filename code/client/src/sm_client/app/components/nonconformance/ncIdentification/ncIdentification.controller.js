@@ -1,4 +1,4 @@
-// LINT_TAG 66AA7ACCD72BC2CF7461593C7FBCE860862E911413B62CC9481DC3AC52DFD94C
+// LINT_TAG 75B4F040E0E4A4AF5181E9BEC17817903E13D7581C4055E8D6ED45C884E439BB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1486,6 +1486,7 @@ class NcIdentificationController extends NonconformanceController {
                     "serialNumbers":         serials,
                     "preexistSerialNumbers": [],
                     "quantity":              -1,
+                    "serialPattern":         this.serialPattern,
                     "moduleType":            'NC',
                     "businessUnit":          this.userData.businessUnit
                 };
@@ -1493,6 +1494,12 @@ class NcIdentificationController extends NonconformanceController {
                     if (data.data.message) {
                         this.invalidSerialRange = true;
                         this.invalidSerialRangeMessage = this.getVariMessage(data.data.message);
+                        if (data.data.message == 'SERIAL_IS_TOO_LONG') {
+                            this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%1%', data.data.errorSerial);
+                        } else if (data.data.message == 'SERIAL_DOES_NOT_MATCH_PATTERN') {
+                            this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%1%', data.data.errorSerial);
+                            this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%2%', data.data.errorPattern);
+                        }
                     } else {
                         for (let serial of data.data.serialNumbers) {
                             this.traceBySerialGridData.push({
