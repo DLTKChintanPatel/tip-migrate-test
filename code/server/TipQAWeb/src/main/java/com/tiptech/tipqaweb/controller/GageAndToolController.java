@@ -1,4 +1,4 @@
-// LINT_TAG 915B21C948A15CD0A1F61597F8B7444BB58351174CB9D16FEDF5BCCD5306E0F6
+// LINT_TAG BF2CE31692D3029781C38C71DCBE27C0AABBBFAF59741BAE34406D44886310C8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.aspect.Loggable;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CopyWizardGtmasterRecordsSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtIntervalResultRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
@@ -63,6 +64,7 @@ import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsDTO;
 import com.tiptech.tipqadatamodel.dto.StandardToolUsedHistoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.StandardToolUsedResponseList;
 import com.tiptech.tipqadatamodel.dto.SaveUpdateGtProcessRequestDTO;
+import com.tiptech.tipqaservices.dto.CopyWizardGtmasterRecordsSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.DateOfExpectedReturnForGtCheckOutRequestDTO;
 import com.tiptech.tipqaservices.dto.DateOfExpectedReturnForGtCheckOutResponseDTO;
 import com.tiptech.tipqaservices.dto.GageRRDetailsRequestDTO;
@@ -88,6 +90,8 @@ import com.tiptech.tipqaservices.dto.SaveGtIssuedToUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveGtTransactionOutRequestDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.service.GtReportService;
+import java.util.ArrayList;
+import java.util.List;
 import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -988,6 +992,25 @@ public class GageAndToolController {
             response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
             //response.setMessage("Service failed due to unexpected exception.");
 
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/gt/saveOrUpdateCopyWizardGtmasterRecords", method = RequestMethod.PUT)
+    public CopyWizardGtmasterRecordsSaveResponseDTO saveOrupdateCopyWizardGtmasterRecords(@RequestBody CopyWizardGtmasterRecordsSaveRequestDTO request) {
+        CopyWizardGtmasterRecordsSaveResponseDTO response = new CopyWizardGtmasterRecordsSaveResponseDTO();
+        try {
+            if (request.validate()) {
+                List<GtMasterResponseDTO> responseList = new ArrayList<>();
+                for (GtMasterRequestDTO newRecord : request.getCopyWizardGtMasterRecordList()) {
+                    responseList.add((gageAndToolService.saveOrUpdateGtMaster(newRecord)));
+                }
+                response.setResponseMessages(responseList);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
