@@ -1,4 +1,4 @@
-// LINT_TAG 7FD9647417B989507621DA03723E37509863C44BBB728592FB491910A2E9601F
+// LINT_TAG 516E98DFBDD37AB64914DC283EBA8BC284E84FA6ACC55E6CBEE0D27DBFFAEF37
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -901,7 +901,6 @@ class ChIdentificationController extends ComplaintHandlingController {
     }
 
     getSerialCreate() {
- 
         let params = {
             "chsn":         this.chRecord.chsn,
             "businessUnit": this.chRecord.businessUnit,
@@ -968,6 +967,35 @@ class ChIdentificationController extends ComplaintHandlingController {
         this.serialPattern = "";
         this.startSerialNum = "";
         this.endSerialNum = "";
+    }
+
+    addSerialsFromFile () {
+        this.invalidSerialRange = false;
+        this.getSerialsFromFile().then((serials) => {
+            if (serials.length) {
+                let params = {
+                    "serialNumbers":         serials,
+                    "preexistSerialNumbers": this.traceBySerialGridData.map(item => item.serialNumber),
+                    "quantity":              this.chRecord.chLotQty,
+                    "moduleType":            'CH',
+                    "businessUnit":          this.userData.businessUnit
+                };
+                this.dataService.validateSerialNumbers(params).then(data => {
+                    if (data.data.message) {
+                        this.invalidSerialRange = true;
+                        this.invalidSerialRangeMessage = this.getVariMessage(data.data.message);
+                    } else {
+                        for (let serial of data.data.serialNumbers) {
+                            this.traceBySerialGridData.push({
+                                "serialNumber": serial
+                            });
+                            this.disOkRemoveSerialBtn = false;
+                        }
+                        this.numberOfSn = this.traceBySerialGridData.length;
+                    }
+                });
+            }
+        });
     }
 
     generateSerialNums() {
@@ -2179,8 +2207,7 @@ class ChIdentificationController extends ComplaintHandlingController {
         }
         if (this.traceBySerialGridData.length == 0) {
             this.disOkRemoveSerialBtn = true;
-        }
-        else {
+        } else {
             this.disOkRemoveSerialBtn = false;
         }
     }

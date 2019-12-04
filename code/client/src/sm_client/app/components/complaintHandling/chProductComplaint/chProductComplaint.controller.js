@@ -1,4 +1,4 @@
-// LINT_TAG 21F228DCDF3566E65A5FECA0D44A68E7115AB21E69B0017F41509A8062380F79
+// LINT_TAG F6797FFC39553C0DBEE2EC24B71FABD8A3DC922275AC231F1402FF1F234C4ED8
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -131,6 +131,16 @@ class ChProductComplaintController extends ComplaintHandlingController {
             this.saveData();
             //}, () => {
             //} );
+        } );
+
+        $scope.$on( 'CREATE_LINKED_CA', function () {
+            //Called from UI config tab of CH Type Setup
+            self.createCa(self.scope.currentNumber);
+        } );
+
+        $scope.$on( 'CREATE_LINKED_NC', function () {
+            //Called from UI config tab of CH Type Setup
+            self.createNc(self.scope.currentNumber);
         } );
 
         $scope.$on( 'CH_RECORD_PROCESS', () => {

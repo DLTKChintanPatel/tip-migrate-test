@@ -1,4 +1,4 @@
-// LINT_TAG C358D824220FE854516C7A6B8EBA4877C140724A1D811C2998E4225E7D049A1B
+// LINT_TAG 6BDB66BE802856CC43664B8CADCDE539503A9B2FEBE633C8D417477F48840C6B
 'use strict';
 import $log from 'hlog';
 import 'angular-ui';
@@ -9,9 +9,10 @@ import ComponentController from '../../components.controller';
 import TipqaUi from '../../common/tipqaUi/tipqaUi';
 import { openReceiverFindForm } from '../../common/receiverFindForm/receiverFindForm.controller';
 import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFindForm.controller';
+import { openDmDocumentFindForm } from '../../common/dmDocumentFindForm/dmDocumentFindForm.controller';
 
 class SmAssociatedDocumentsController extends SupplierMasterController {
-    constructor ( smAssociatedDocumentsService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $compile, $location, restService, $http) {
+    constructor ( smAssociatedDocumentsService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $compile, $location, restService, $http, messageDialogBoxService) {
         super( 'smAssociatedDocuments', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location );
 
         this.location = $location;
@@ -27,6 +28,8 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         this.smAssociatedDocumentsGenericName = this.enums.SUPPLIER_MASTER_DOCUMENTS_GENERIC_NAME;
         this.smDocumentsSubmittalGenericName = this.enums.DOCUMENTS_SUBMITTAL_GENERIC_NAME;
         this.userData = this.dataService.getUser().getUserData();
+        this.internalUser = (this.userData.restrictSupplier == null ? true : false);
+        this.restrictCustomer = (this.userData.restrictCustomer == null ? false : true);
         this.dmPwadmin = this.domain.getDmPwadmin();
         this.scope = {};
         this.smLineItem = {};
@@ -54,6 +57,7 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         this.gridCanEdit = !this.isSmAssocViewOnly;
         this.submitGridCanEdit = true;
         this.$http = $http;
+        this.messageDialogBoxService = messageDialogBoxService;
 
         let self = this;
         $scope.$on('UPDATE_LANG', function(event, arg) {
@@ -117,7 +121,13 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.smAssociatedDocumentsService.getListGridColumns( this.vari[0], this.$compile, this.Scope );
         gridConfig.selection = { "mode": 'single' };
-        gridConfig.editing = { "mode": 'row', "editEnabled": false };
+        gridConfig.editing = { 
+            "mode":        'row', 
+            "editEnabled": false,
+            "texts":       {
+                "confirmDeleteMessage": ''
+            }
+        };
         gridConfig.bindingOptions = {
             "dataSource":          'vm.results',
             'editing.allowAdding': 'vm.gridcanedit'
@@ -352,7 +362,7 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
             "businessUnit": this.userData.businessUnit,
             "dmsn":         dmsn
         };
-        this.document = this.dataService.getDmDocument( associatedDocumentsRequestDTO )
+        this.dataService.getDmDocument( associatedDocumentsRequestDTO )
             .then( data => {
                 $log.info( 'Received: ', data );
                 if ( data.data.message ) {
@@ -376,14 +386,19 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
             "dmsn":         dmsn,
             "siteCode":     this.domain.currentSiteCode,
             "supplier":     this.domain.currentSupplierNumber,
-            "whoModified":  this.document.whoModified,
-            "dateModified": this.document.dateModified
+            "whoModified":  this.userData.loginId,
+            "dateModified": this.frmtDateDetailedToDate(this.getCurrentDate(), true)
         };
         this.vendorRel = this.dataService.addGDmVendorRel( associatedDocumentsRequestDTO )
             .then( data => {
                 $log.info( 'Received: ', data );
                 if ( data.data.message ) {
-                    this.$state.go( 'error', { "data": data.message } );
+                    if ( data.data.message == "DUPLICATE_DM_DOCUMENT_FOR_SUPPLIER" ) {
+                        let warningMessage = this.vari[0].DUPLICATE_DM_DOCUMENT_FOR_SUPPLIER;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.$state.go( 'error', { "data": data.message } );
+                    }
                 } else {
                     $log.info( "created associated document for dmsn:" + dmsn );
                 }
@@ -392,13 +407,19 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
     }
     clickDelete () {
         $log.info( 'clickDelete' );
-        let rowKeys = this.gridInstance.getSelectedRowKeys();
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    let rowKeys = this.gridInstance.getSelectedRowKeys();
 
-        let self = this;
-        angular.forEach( rowKeys, ( row, key ) => {
-            let rIndex = gridGetRowIndexByKey( self.smAssociatedDocumentsGridContainer, row );
-            gridDeleteRow( self.smAssociatedDocumentsGridContainer, rIndex );
-        } );
+                    let self = this;
+                    angular.forEach( rowKeys, ( row, key ) => {
+                        let rIndex = gridGetRowIndexByKey( self.smAssociatedDocumentsGridContainer, row );
+                        gridDeleteRow( self.smAssociatedDocumentsGridContainer, rIndex );
+                    } );
+                }
+            });
     }
 
     clickAdd () {
@@ -406,6 +427,18 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         //this.setupAttachBars(this.resultAttachSettings);
         //this.shadowGrid = this.smAssociatedDocumentsGridData;
         this.gridInstance.addRow( this.smAssociatedDocumentsGridContainer );
+    }
+
+    openDmDocumentFindForm () {
+        angular.element('#dmDocumentFindFormModal').modal('show');
+        openDmDocumentFindForm(this, false);
+    }
+
+    selectDmDocumentFind (selectedRow) {
+        angular.element('#dmDocumentFindFormModal').modal('hide');
+        if (selectedRow && selectedRow.dmsn) {
+            this.addVendorRel(selectedRow.dmsn);
+        }
     }
 
     setDomainData ( result ) {
@@ -762,7 +795,9 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
 
     receiverFindFormGridClickOK ( selectedRow ) {
         angular.element( '#receiverQuery' ).modal( 'hide' );
-        this.smDocumentsSubmittal.receiverNum = selectedRow.receiverNum;
+        if (selectedRow && selectedRow.receiverNum) {
+            this.smDocumentsSubmittal.receiverNum = selectedRow.receiverNum;
+        }
     }
 
     insertPoNumber () {
@@ -819,6 +854,19 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         this.attachedDocuments = [];
         this.smDocumentsSubmittalGridData = [];
         this.disableSubmitBtn = true;
+    }
+
+    clearPoData () {
+        this.smDocumentsSubmittal.poNumber = "";
+        this.smDocumentsSubmittal.poLineNum = "";
+        this.smDocumentsSubmittal.poReleaseNum = "";
+    }
+
+    clearReceiverData () {
+        this.smDocumentsSubmittal.receiverNum = "";
+        this.smDocumentsSubmittal.poNumber = "";
+        this.smDocumentsSubmittal.poLineNum = "";
+        this.smDocumentsSubmittal.poReleaseNum = "";
     }
 
     selectFiles () {
@@ -911,12 +959,20 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         params.poLine = this.smDocumentsSubmittal.poLineNum;
         params.releaseNum = this.smDocumentsSubmittal.poReleaseNum;
         params.receiverNum = this.smDocumentsSubmittal.receiverNum;
+        params.supplier = this.domain.currentSupplierNumber;
+        params.siteCode = this.domain.currentSiteCode;
         this.dataService.addDmDocument( params )
             .then( data => {
                 $log.info( 'attachmentDocs: ', data );
                 if ( data.data.message ) {
                     this.warningMessage = this.getVariMessage( data.data.message );
                     angular.element( '#warningMess' ).modal( 'show' );
+                    if ( data.data.message == "PO_SET_VALID_REQUIRED" ) {
+                        this.clearPoData();
+                    }
+                    if ( data.data.message == "RECEIVER_REQUIRED" ) {
+                        this.clearReceiverData();
+                    }
                 } else {
                     this.smDocumentsSubmittalGridData.shift();
                     if ( this.smDocumentsSubmittalGridData.length == 0 || !this.smDocumentsSubmittalGridData[0].supplier) {
@@ -930,6 +986,12 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
                     }
                 }
             } );
+    }
+
+    getCurrentDate() {
+        let currentDate = new Date();
+        currentDate = this.dateToFrmtDate(currentDate);
+        return currentDate;
     }
 }
 
