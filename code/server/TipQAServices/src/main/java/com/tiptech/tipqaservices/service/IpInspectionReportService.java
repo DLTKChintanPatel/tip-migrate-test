@@ -4,6 +4,7 @@ import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.InspectionDAO;
 import com.tiptech.tipqadatamodel.domain.IpNumResult;
 import com.tiptech.tipqadatamodel.domain.IpRecord;
+import com.tiptech.tipqadatamodel.domain.IpResultToolUsage;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
@@ -27,8 +28,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 
+import javax.imageio.ImageIO;
 import javax.servlet.ServletContext;
-import java.io.File;
+import java.awt.image.BufferedImage;
+import java.io.*;
+import java.sql.SQLException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -61,6 +65,9 @@ public class IpInspectionReportService {
     @Autowired
     private MemoService memoService;
 
+    @Autowired
+    private UserInfo userInfo;
+
     public ReportResponseDTO generateIpReportFormUI(IpReportRequestDTO request) throws Exception {
         ReportResponseDTO response = new ReportResponseDTO();
         if("listOfAllIp".equals(request.getReportOption())) {
@@ -76,50 +83,49 @@ public class IpInspectionReportService {
             String actualFolderPath = reportTempFolder + File.separator + folderName;
             File file = new File(actualFolderPath);
 
-            List<Long> attachmentList = new ArrayList<>();
-            IpReportRequestDTO req = new IpReportRequestDTO();
-            PropertyHelper.copyProperties(request, req);
-            req.setIpsn(req.getIpsnList().get(0));
-            ReportResponseDTO responsePdf = this.fillJasperReportFromUI(compiledReportFilePath, req, attachmentList);
-//            if(file.mkdir() && parentFolder.exists() && parentFolder.canWrite()) {
-//                List<Long> ipSnList = request.getIpsnList();
-//                for(Long ipSn : ipSnList) {
-//                    List<Long> attachmentList = new ArrayList<>();
-//                    IpReportRequestDTO req = new IpReportRequestDTO();
-//                    PropertyHelper.copyProperties(request, req);
-//                    req.setIpsn(ipSn);
-//                    ReportResponseDTO responsePdf = this.fillJasperReportFromUI(compiledReportFilePath, req, attachmentList);
-//                    if(ipSnList.size() == 1 && ((!request.isPrintAttachment() || (request.isPrintAttachment() && attachmentList.isEmpty() )))) {
-//                        response = responsePdf;
-//                        return  response;
-//                    }
-//                    String insideFolderName = responsePdf.getFilename().replace(".pdf","");
-//                    File insideFolder = new File(actualFolderPath + File.separator + insideFolderName);
-//                    if(insideFolder.mkdir()) {
-//                        OutputStream pdfOutStream = new FileOutputStream(actualFolderPath+ File.separator + insideFolderName
-//                                +File.separator + responsePdf.getFilename());
-//                        pdfOutStream.write(responsePdf.getAttachment());
-//                        pdfOutStream.close();
-//                    }
-//                    if(request.isPrintAttachment()) {
-//                        for(Long attachmentGroup : attachmentList) {
-//                            AttachmentRequestDTO attachmentRequest = new AttachmentRequestDTO();
-//                            attachmentRequest.setAttachmentGrp(attachmentGroup);
-//                            attachmentRequest.setBusinessUnit(request.getBusinessUnit());
-//                            attachmentRequest.setrStatus("A");
-//                            attachmentRequest.setModuleType("IP");
-//                            List <AttachmentResponseDTO> attachmentResponseList = null; //@TODO ATTACHMENT
-//                            for (AttachmentResponseDTO attachmentResponse : attachmentResponseList) {
-//                                OutputStream attachmentOutputStream = new FileOutputStream(actualFolderPath+ File.separator + insideFolderName
-//                                        +File.separator + attachmentResponse.getFilename());
-//                                attachmentOutputStream.write(attachmentResponse.getAttachment());
-//                                attachmentOutputStream.close();
-//                            }
-//
-//                        }
-//                    }
-//                }
-//            }
+//            List<Long> attachmentList = new ArrayList<>();
+//            IpReportRequestDTO req = new IpReportRequestDTO();
+//            PropertyHelper.copyProperties(request, req);
+//            req.setIpsn(req.getIpsnList().get(0));
+//            ReportResponseDTO responsePdf = this.fillJasperReportFromUI(compiledReportFilePath, req, attachmentList);
+            if(file.mkdir() && parentFolder.exists() && parentFolder.canWrite()) {
+                List<Long> ipSnList = request.getIpsnList();
+                for(Long ipSn : ipSnList) {
+                    List<Long> attachmentList = new ArrayList<>();
+                    IpReportRequestDTO req = new IpReportRequestDTO();
+                    PropertyHelper.copyProperties(request, req);
+                    req.setIpsn(ipSn);
+                    ReportResponseDTO responsePdf = this.fillJasperReportFromUI(compiledReportFilePath, req, attachmentList);
+                    if(ipSnList.size() == 1 && ((!request.isPrintAttachment() || (request.isPrintAttachment() && attachmentList.isEmpty() )))) {
+                        response = responsePdf;
+                        return  response;
+                    }
+                    String insideFolderName = responsePdf.getFilename().replace(".pdf","");
+                    File insideFolder = new File(actualFolderPath + File.separator + insideFolderName);
+                    if(insideFolder.mkdir()) {
+                        OutputStream pdfOutStream = new FileOutputStream(actualFolderPath+ File.separator + insideFolderName
+                                +File.separator + responsePdf.getFilename());
+                        pdfOutStream.write(responsePdf.getAttachment());
+                        pdfOutStream.close();
+                    }
+                    if(request.isPrintAttachment()) {
+                        for(Long attachmentGroup : attachmentList) {
+                            AttachmentRequestDTO attachmentRequest = new AttachmentRequestDTO();
+                            attachmentRequest.setAttachmentGrp(attachmentGroup);
+                            attachmentRequest.setBusinessUnit(request.getBusinessUnit());
+                            attachmentRequest.setrStatus("A");
+                            attachmentRequest.setModuleType("IP");
+                            List <AttachmentResponseDTO> attachmentResponseList = getAttachmentListForIpReport(attachmentRequest);
+                            for (AttachmentResponseDTO attachmentResponse : attachmentResponseList) {
+                                OutputStream attachmentOutputStream = new FileOutputStream(actualFolderPath+ File.separator + insideFolderName
+                                        +File.separator + attachmentResponse.getFilename());
+                                attachmentOutputStream.write(attachmentResponse.getAttachment());
+                                attachmentOutputStream.close();
+                            }
+                        }
+                    }
+                }
+            }
 
         }
         return  response;
@@ -144,7 +150,15 @@ public class IpInspectionReportService {
         Map parameters = new HashMap();
         List<IPInspectRecord> ipRecordDataSource = new ArrayList<>();
         this.fillDataSourceAndParameters(request.getIpsn(), request.getBusinessUnit(), ipRecordDataSource, parameters);
-        return  new ReportResponseDTO();
+
+        JRBeanCollectionDataSource ipReportDataSource = new JRBeanCollectionDataSource(ipRecordDataSource);
+
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilepath, parameters, ipReportDataSource);
+        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, "Receiving Inspection.pdf");
+        return response;
     }
 
 
@@ -238,16 +252,52 @@ public class IpInspectionReportService {
                 }
             }
 
+
+            List<IpResultToolUsage> ipResultToolUsageList = inspectionDAO.getIpResultToolUsageList(request.getIpsn());
+
             JRBeanCollectionDataSource ipCriteriaSubReportDataSource = new JRBeanCollectionDataSource(ipCriteriaSubReportList);
             JRBeanCollectionDataSource ipLotResultSubReportDataSource = new JRBeanCollectionDataSource(ipLotResultRecords);
             JRBeanCollectionDataSource ipTraceabilityDataSource = new JRBeanCollectionDataSource(ipRecordDetail.getSerialList());
             JRBeanCollectionDataSource ipMeasurementDetailDataSource = new JRBeanCollectionDataSource(ipMeasurementDetailRecords);
+            JRBeanCollectionDataSource ipResultToolUsageDataSource = new JRBeanCollectionDataSource(ipResultToolUsageList);
+
+            byte dearr[] = userInfo.getReportHeaderImage();
+            if(dearr != null){
+                InputStream companyLogoStream = new ByteArrayInputStream(dearr);
+                BufferedImage image = ImageIO.read(companyLogoStream);
+                parameters.put("companyLogo", image);
+            }
             parameters.put("ipInspectionCriteriaRecords", ipCriteriaSubReportDataSource);
             parameters.put("remarks", inspectorRemarks);
             parameters.put("attachmentList", attachmentFileNames);
             parameters.put("ipLotResultData", ipLotResultSubReportDataSource);
             parameters.put("ipTraceabilityRecords", ipTraceabilityDataSource);
             parameters.put("ipMeasurementDetails", ipMeasurementDetailDataSource);
+            parameters.put("ipResultToolUsageDataSource", ipResultToolUsageDataSource);
         }
+    }
+
+
+    public List<AttachmentResponseDTO> getAttachmentListForIpReport(AttachmentRequestDTO aRequest) throws SQLException {
+        List <AttachmentResponseDTO> responseList = new ArrayList<>();
+        if (aRequest.getAtSn() == 0 && aRequest.getAttachmentGrp() > 0) {
+            List<AttachmentResponseDTO> responses = attachmentsDAO.getAttachmentList(aRequest);
+
+            if (responses != null && responses.size() > 0) {
+                for (AttachmentResponseDTO response : responses) {
+                    AttachmentRequestDTO tempRequest = new AttachmentRequestDTO();
+
+                    tempRequest.setAtSn(response.getAtSn());
+                    tempRequest.setAtRev(response.getAtRev());
+                    tempRequest.setAttachmentGrp(response.getAttachmentGrp());
+                    tempRequest.setBusinessUnit(response.getBusinessUnit());
+                    tempRequest.setModuleType(aRequest.getModuleType());
+                    tempRequest.setrStatus(aRequest.getrStatus());
+                    responseList.add(attachmentsDAO.getAttachment(tempRequest));
+                }
+
+            }
+        }
+        return responseList;
     }
 }

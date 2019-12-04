@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.domain.IpRecordAudit;
 import com.tiptech.tipqadatamodel.domain.IpRecordToProc;
 import com.tiptech.tipqadatamodel.domain.IpResult;
 import com.tiptech.tipqadatamodel.domain.IpResultAudit;
+import com.tiptech.tipqadatamodel.domain.IpResultToolUsage;
 import com.tiptech.tipqadatamodel.domain.IpSampLevel;
 import com.tiptech.tipqadatamodel.domain.IpSetup;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
@@ -3204,6 +3205,13 @@ public class InspectionDAO extends BaseDAO {
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.addOrder( Order.asc("workOrder"));
         return (List<IpRecord>) cr.list();
+    }
+
+    public List<IpResultToolUsage> getIpResultToolUsageList(long ipsn) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(IpResultToolUsage.class);
+        cr.add(Restrictions.eq("ipsn", ipsn));
+        return (List<IpResultToolUsage>) cr.list();
     }
 
 
