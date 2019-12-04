@@ -1402,9 +1402,11 @@ public class ManufacturingPlanService {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         response.setSummeryChanges(manufacturingPlanDAO.getSummaryChangeEventRecord(request.getPlanNumber(), request.getPlanRevision(), businessUnitList, null));
         GManufacturingPlan gManufacturingPlan = manufacturingPlanDAO.getManufacturingPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnitList, null);
-        response.setDateModified(gManufacturingPlan.getDateModified());
-        response.setAuditRevision(gManufacturingPlan.getAuditRevision());
-        response.setRevisedBy(gManufacturingPlan.getWhoModified());
+        if(gManufacturingPlan != null) {
+            response.setDateModified(gManufacturingPlan.getDateModified());
+            response.setAuditRevision(gManufacturingPlan.getAuditRevision());
+            response.setRevisedBy(gManufacturingPlan.getWhoModified());
+        }
         return response;
     }
     
