@@ -98,7 +98,8 @@ public class AgentScheduleExecutor implements Runnable {
                 AgentProcessRequestDTO c = new AgentProcessRequestDTO(
                         agent.getBusinessUnit(),
                         agent.getMrpType(),
-                        agent.getAgentType()
+                        agent.getAgentType(),
+                        agent.getInterfaceType()
                 );
                 String k = c.getKey();
 
