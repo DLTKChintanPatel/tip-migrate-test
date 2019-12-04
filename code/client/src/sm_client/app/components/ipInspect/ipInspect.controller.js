@@ -1,4 +1,4 @@
-// LINT_TAG AB26FA2346943F7FFDC73935C5C4C7F197F8FB346716B3C5A7191C2987743ADA
+// LINT_TAG 931ADC1A62EDC8F55CBD6E7EC7696C7FE790DDF473955385CA0E917213F2C505
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -3072,6 +3072,7 @@ class IpInspectController extends ComponentController {
                 let params = {
                     "serialNumbers":         serials,
                     "preexistSerialNumbers": this.traceBySerialGridData.map(item => item.serialNum),
+                    "serialPattern":         this.serialPattern,
                     "quantity":              this.newRec.lotQty,
                     "moduleType":            'IP',
                     "businessUnit":          this.userData.businessUnit
@@ -3080,6 +3081,12 @@ class IpInspectController extends ComponentController {
                     if (data.data.message) {
                         this.invalidSerialRange = true;
                         this.invalidSerialRangeMessage = this.getVariMessage(data.data.message);
+                        if (data.data.message == 'SERIAL_IS_TOO_LONG') {
+                            this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%1%', data.data.errorSerial);
+                        } else if (data.data.message == 'SERIAL_DOES_NOT_MATCH_PATTERN') {
+                            this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%1%', data.data.errorSerial);
+                            this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%2%', data.data.errorPattern);
+                        }
                     } else {
                         for (let serial of data.data.serialNumbers) {
                             this.traceBySerialGridData.push({

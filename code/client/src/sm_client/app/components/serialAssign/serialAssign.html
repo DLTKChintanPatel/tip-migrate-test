@@ -183,36 +183,55 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body">
-                <div class="tipitem margin-betn-divs">
+                <div class="tipitem">
                     <div class="col-sm-8">
-                        <div>
-                            <div class="row">
-                                <label>{{vm.vari[0].PART_NUMBER}}
-                                    <input type="text" class="form-control" ng-model="vm.itemMaster.partNumber" readonly name="none" autocomplete="off">
-                                </label>
-                            </div>
-                            <div class="row">
-                                <label>{{vm.vari[0].LOT_QTY}}
-                                    <input type="text" class="form-control" ng-model="vm.assignableSerialLotQty" readonly name="none" autocomplete="off">
-                                </label>
-                                <label>{{vm.vari[0].TOTAL_SNS}}
-                                    <input type="text" class="form-control" ng-model="vm.totalSerialAssign" readonly name="none" autocomplete="off">
-                                </label>
-                            </div>
-                            <label>{{vm.vari[0].SN_PATTERN_FORMAT}}
-                                <input id="ARM_SnPattern" type="text" class="form-control" ng-disabled="vm.currentSerialPattern" ng-model="vm.rangePattern" name="ARM_SnPattern" autocomplete="off">
+                        <div class="row">
+                            <label>{{vm.vari[0].PART_NUMBER}}
+                                <input type="text" class="form-control" ng-model="vm.itemMaster.partNumber" readonly name="none" autocomplete="off">
                             </label>
+                        </div>
+                        <div class="row">
+                            <label>{{vm.vari[0].LOT_QTY}}
+                                <input type="text" class="form-control" ng-model="vm.assignableSerialLotQty" readonly name="none" autocomplete="off">
+                            </label>
+                            <label>{{vm.vari[0].TOTAL_SNS}}
+                                <input type="text" class="form-control" ng-model="vm.totalSerialAssign" readonly name="none" autocomplete="off">
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>{{vm.vari[0].SN_PATTERN_FORMAT}}
+                                <input id="ARM_SnPattern" type="text" class="form-control" ng-disabled="vm.currentSerialPattern" ng-model="vm.rangePattern"
+                                    name="ARM_SnPattern" autocomplete="off">
+                            </label>
+                        </div>
+                        <div class="row">
                             <label>{{vm.vari[0].STARTING_SERIAL_NUMBER}}
                                 <input id="ARM_StartSn" type="text" class="form-control" ng-model="vm.rangeStart" name="ARM_StartSn" autocomplete="off">
                             </label>
+                        </div>
+                        <div class="row">
                             <label>{{vm.vari[0].ENDING_SN}}
                                 <input id="ARM_EndSn" type="text" class="form-control" ng-model="vm.rangeEnd" name="ARM_EndSn" autocomplete="off">
                             </label>
                         </div>
-
-                        <div>
-                            <button type="button" class="btn btn-default" ng-click="vm.serialRangeClear()" ng-attr-title="{{vm.vari[0].CLEAR}}">{{ vm.vari[0].CLEAR }}</button>
-                            <button type="button" class="btn btn-default" ng-click="vm.serialRangeAdd()" ng-attr-title="{{vm.vari[0].ADD}}">{{ vm.vari[0].ADD }}</button>
+                        <div class="row">
+                            <div ng-show="vm.invalidSerialRange" class="alert alert-danger">
+                                <strong>{{vm.invalidSerialRangeMessage}}</strong>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <button type="button" class="btn btn-default" ng-click="vm.serialRangeClear()" ng-attr-title="{{vm.vari[0].CLEAR}}">{{
+                                vm.vari[0].CLEAR }}</button>
+                            <button type="button" class="btn btn-default" ng-click="vm.serialRangeAdd()" ng-attr-title="{{vm.vari[0].ADD}}">{{
+                                vm.vari[0].ADD }}</button>
+                        </div>
+                        <div class="row" style="margin-top: 5px">
+                            <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].ADD_SERIALS_FROM_FILE}}" ng-click="vm.addSerialsFromFile()">
+                                {{vm.vari[0].ADD_SERIALS_FROM_FILE}}
+                            </button>
+                        </div>
+                        <div class="row">
+                            <label class="smallText" ng-attr-title="{{vm.vari[0].TXT_FILES_ONLY}}">{{vm.vari[0].TXT_FILES_ONLY}}</label>
                         </div>
                     </div>
 

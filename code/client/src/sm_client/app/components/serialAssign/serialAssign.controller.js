@@ -1,4 +1,4 @@
-// LINT_TAG D8579C164D213E35B427E9779F1D347C1A1558F856DD572CA36490F66D418E53
+// LINT_TAG 89DCB1397E812208EAB4239B887644C6A3642BAC207F5B31DE2B725D980A953B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1499,6 +1499,52 @@ class SerialAssignController extends ComponentController {
     serialRangeClear () {
         this.snRangeGridData = [];
         this.totalSerialAssign = 0;
+    }
+
+    addSerialsFromFile () {
+        this.invalidSerialRange = false;
+        this.getSerialsFromFile().then((serials) => {
+            if (serials.length) {
+                let params = {
+                    "serialNumbers":         serials,
+                    "preexistSerialNumbers": this.snRangeGridData.map(item => item.serialNumber),
+                    "quantity":              -1,
+                    "serialPattern":         this.rangePattern,
+                    "moduleType":            'G',
+                    "partNumber":            this.workOrderData.partNumber,
+                    "checkDupPnSn":          'P',
+                    "snUniqueOrSnPn":        this.itemMaster.serialNumberUniqueness,
+                    "businessUnit":          this.userData.businessUnit
+                };
+                this.dataService.validateSerialNumbers(params).then(data => {
+                    if (data.data.message) {
+                        switch (data.data.messageCode) {
+                            case 4:
+                                this.warningMessage = self.vari[0].SERIAL_ALREADY_EXISTS;
+                                this.focusId = 'ARM_StartSn';
+                                angular.element( '#snAssignWarnModel' ).modal( 'show' );
+                                break;
+                            default:
+                                this.invalidSerialRange = true;
+                                this.invalidSerialRangeMessage = this.getVariMessage(data.data.message);
+                                if (data.data.message == 'SERIAL_IS_TOO_LONG') {
+                                    this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%1%', data.data.errorSerial);
+                                } else if (data.data.message == 'SERIAL_DOES_NOT_MATCH_PATTERN') {
+                                    this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%1%', data.data.errorSerial);
+                                    this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%2%', data.data.errorPattern);
+                                }
+                        }
+                    } else {
+                        for (let serial of data.data.serialNumbers) {
+                            this.snRangeGridData.push({
+                                "serialNumber": serial
+                            });
+                        }
+                        this.totalSerialAssign = this.snRangeGridData.length;
+                    }
+                });
+            }
+        });
     }
 
     serialRangeAdd () {

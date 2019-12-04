@@ -118,13 +118,19 @@
                             <strong>{{vm.invalidSerialRangeMessage}}</strong>
                         </div>
                         <div class="modal-footer">
-                            <button type="button" class="btn-sm btn-primary" ng-click="vm.clearSerialNums()">{{vm.vari[0].CLEAR}}</button>
-                            <button type="button" class="btn-sm btn-primary" ng-click="vm.generateSerialNums()">{{vm.vari[0].ADD}}</button>
-                            <!-- <button type="button" class="btn-sm btn-primary" ng-click="vm.cancleSI()" data-dismiss="modal">{{vm.vari[0].ADD_SN_SIDE}}</button> -->
-                            <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].ADD_SERIALS_FROM_FILE}}" ng-click="vm.addSerialsFromFile()">
-                                {{vm.vari[0].ADD_SERIALS_FROM_FILE}}
-                            </button>
-                        </div>
+                            <div class="row">
+                                <button type="button" class="btn-sm btn-primary" ng-click="vm.clearSerialNums()">{{vm.vari[0].CLEAR}}</button>
+                                <button type="button" class="btn-sm btn-primary" ng-click="vm.generateSerialNums()">{{vm.vari[0].ADD}}</button>
+                                <!-- <button type="button" class="btn-sm btn-primary" ng-click="vm.cancleSI()" data-dismiss="modal">{{vm.vari[0].ADD_SN_SIDE}}</button> -->
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <button type="button" class="btn-sm btn-primary" ng-attr-title="{{vm.vari[0].ADD_SERIALS_FROM_FILE}}" ng-click="vm.addSerialsFromFile()">
+                                        {{vm.vari[0].ADD_SERIALS_FROM_FILE}}
+                                    </button>
+                                    <label class="smallText" ng-attr-title="{{vm.vari[0].TXT_FILES_ONLY}}">{{vm.vari[0].TXT_FILES_ONLY}}</label>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
