@@ -1,4 +1,4 @@
-// LINT_TAG E1F866563C5471993CB5F985C00C7C44D17284E29AD4AD401CDB88CFF5828E57
+// LINT_TAG C3E60B2486CB5C6DD91B9B3279C31226D595FFE7A3E969C39E2BA1918B3A75D6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8416,6 +8416,10 @@ class DataService {
 
     validateSerialNumbers(params) {
         return this.doPut('/validateSerialNumbers', params);
+    }
+
+    saveCopyWizardGtMasterRecord(params) {
+        return this.doPut('gt/saveOrUpdateCopyWizardGtmasterRecords', params);
     }
 
     static factory($q, $http, restService) {
