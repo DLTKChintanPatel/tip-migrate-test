@@ -747,7 +747,7 @@
                                 <label>{{ vm.vari[0].SERIAL_NUMBER}}</label>
                             </div>
                             <div class="col-md-7 col-sm-6 col-xs-6 has-feedback">    
-                                <input class="form-control" ng-model="vm.newTcRecord.ulSerialNumber" ng-change="vm.newTcRecord.workOrder = ''" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceBySerialNumber == 'T' }]" name="none" autocomplete="off"><span ng-click="vm.openSerialAssignFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input class="form-control uppercase" ng-model="vm.newTcRecord.ulSerialNumber" ng-change="vm.newTcRecord.workOrder = ''" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceBySerialNumber == 'T' }]" name="none" autocomplete="off"><span ng-click="vm.openSerialAssignFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div> 
                         <hr style="margin-bottom: 2px">
@@ -772,7 +772,7 @@
                                     <label>{{ vm.vari[0].DATE_CODE}}</label>
                                 </div>
                                 <div class="col-md-5 col-sm-6 col-xs-6">    
-                                    <input class="form-control" ng-model="vm.newTcRecord.ulDateCode" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByDateCode == 'T' }]" name="none" autocomplete="off">
+                                    <input class="form-control uppercase" ng-model="vm.newTcRecord.ulDateCode" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByDateCode == 'T' }]" name="none" autocomplete="off">
                                 </div>
                             </div> 
                             <div class="row margin-btn-rows">
@@ -780,7 +780,7 @@
                                     <label>{{ vm.vari[0].HEAT_CODE}}</label>
                                 </div>
                                 <div class="col-md-5 col-sm-6 col-xs-6">    
-                                    <input class="form-control" ng-model="vm.newTcRecord.ulHeatCode" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByHeatCode == 'T' }]" name="none" autocomplete="off">
+                                    <input class="form-control uppercase" ng-model="vm.newTcRecord.ulHeatCode" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByHeatCode == 'T' }]" name="none" autocomplete="off">
                                 </div>
                             </div> 
                             <div class="row margin-btn-rows">
@@ -788,7 +788,7 @@
                                     <label>{{ vm.vari[0].TRACE_CODE}}</label>
                                 </div>
                                 <div class="col-md-5 col-sm-6 col-xs-6">    
-                                    <input class="form-control" ng-model="vm.newTcRecord.ulTraceCode" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByTraceCode == 'T' }]" name="none" autocomplete="off">
+                                    <input class="form-control uppercase" ng-model="vm.newTcRecord.ulTraceCode" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByTraceCode == 'T' }]" name="none" autocomplete="off">
                                 </div>
                             </div> 
                             <div class="row margin-btn-rows">
@@ -796,7 +796,7 @@
                                     <label>{{ vm.vari[0].WORK_ORDER}}</label>
                                 </div>
                                 <div class="col-md-7 col-sm-6 col-xs-6 has-feedback">    
-                                    <input class="form-control" ng-model="vm.newTcRecord.workOrder" ng-blur="vm.getWorkOrder()" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByWorkOrder == 'T' }]" ng-blur="vm.getWorkOrderSerialNumber()" name="none" autocomplete="off"><span ng-click="vm.openWorkOrderFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                    <input class="form-control uppercase" ng-model="vm.newTcRecord.workOrder" ng-blur="vm.getWorkOrder()" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByWorkOrder == 'T' }]" ng-blur="vm.getWorkOrderSerialNumber()" name="none" autocomplete="off"><span ng-click="vm.openWorkOrderFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div> 
                             <div class="row margin-btn-rows">
@@ -804,7 +804,7 @@
                                     <label>{{ vm.vari[0].RECEIVER_NUMBER}}</label>
                                 </div>
                                 <div class="col-md-7 col-sm-6 col-xs-6 has-feedback">    
-                                    <input class="form-control" ng-model="vm.newTcRecord.ulReceiverNumber" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByReceiverNumber == 'T' }]" name="none" autocomplete="off"><span ng-click="vm.openReceiverFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                    <input class="form-control uppercase" ng-model="vm.newTcRecord.ulReceiverNumber" type="text" ng-class="[{'required-field': vm.itemMasterRec.traceByReceiverNumber == 'T' }]" name="none" autocomplete="off"><span ng-click="vm.openReceiverFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div>
                             <hr style="margin-bottom: 2px">
