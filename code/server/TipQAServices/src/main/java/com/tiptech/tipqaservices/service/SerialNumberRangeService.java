@@ -1,4 +1,4 @@
-// LINT_TAG D9D9C6A39AEB35288507A12CE9121B2C12512150922CAE0D4041C18D5EBCC5C
+// LINT_TAG 3BAB8C1BA1CFA601EEA143B67C1B6F092FDBA729A55E3AA5F0D11BBCA1C7C1E4
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -12,6 +12,8 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.SerialNumberRangeRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialNumberRangeResponseDTO;
+import com.tiptech.tipqaservices.dto.ValidateSerialNumbersRequestDTO;
+import com.tiptech.tipqaservices.dto.ValidateSerialNumbersResponseDTO;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
@@ -104,6 +106,96 @@ public class SerialNumberRangeService {
         }
 
         return responseDTO;
+    }
+    
+    @Transactional
+    public ValidateSerialNumbersResponseDTO validateSerialNumbers(ValidateSerialNumbersRequestDTO req) {
+        Session session = sessionFactory.getCurrentSession();
+        return validateSerialNumbers(session, req);
+    }
+    
+    public ValidateSerialNumbersResponseDTO validateSerialNumbers ( Session session, ValidateSerialNumbersRequestDTO req ) {
+        isSuccessful = true;
+        errMessage = "";
+        messageCode = 0;
+        messageText = "";
+
+        List<String> serials = null;
+        ValidateSerialNumbersResponseDTO response = new ValidateSerialNumbersResponseDTO();
+
+        // get special character handling, if any
+        String busUnit = req.getBusinessUnit();
+        if ( StringUtils.isEmpty( busUnit ) && userInfo != null ) {
+            busUnit = userInfo.getBusinessUnit();
+        }
+        GBusinessUnit gBusUnit = null;
+        if ( businessUnitDAO != null ) {
+            gBusUnit = businessUnitDAO.getGBusinessUnit( busUnit, session );
+        }
+        Pattern specialPat = null;
+        String specialChars = null;
+
+        if ( gBusUnit != null && "T".equals( gBusUnit.getActivateSnSpecialChars() ) && StringUtils.isNotEmpty( gBusUnit.getSpecialCharacters() ) ) {
+            boolean specialCheck = true;
+            if ( StringUtils.isNotEmpty( req.getPartNumber() ) ) {
+                List<String> buList = businessUnitService.getBusinessUnitList( session, busUnit );
+                GItemMaster part = itemDAO.getItemMaster( req.getPartNumber(), buList, session );
+                if ( part != null && "T".equals( part.getAllowSnSpecialChars() ) ) {
+                    specialCheck = false;
+                }
+            }
+            if ( specialCheck ) {
+                specialChars = gBusUnit.getSpecialCharacters();
+                specialPat = serialService.getRegexFromCommaString( specialChars );
+            }
+        }
+
+        //
+        serials = req.getSerialNumbers();
+
+        // serial special char check
+        if (specialPat != null) {
+            List<String> res = checkSpecialCharacters(specialPat, serials);
+            if (!res.isEmpty()) {
+                for (String s : res) {
+                    serials.remove(s);
+                }
+            }
+        }
+        
+        if (isSuccessful) {
+            for (String serial : serials) {
+                if (serial.length() > 40) {
+                    errMessage = "SERIAL_IS_TOO_LONG";
+                    messageCode = 0;
+                    messageText = errMessage;
+                    isSuccessful = false;
+                    break;
+                }
+            }
+        }
+        
+        if (isSuccessful && req.getQuantity() >= 0 && serials.size() + req.getPreexistSerialNumbers().size() > req.getQuantity()) {
+            errMessage = "TOO_MANY_SERIALS";
+            messageCode = 0;
+            messageText = errMessage;
+            isSuccessful = false;
+        }
+
+        if (isSuccessful && !"N".equals(req.getCheckDupPnSn()) && !StringHelper.isNullorEmpty(req.getModuleType())) {
+            validateDuplicateSerial(session, serials, req);
+        }
+
+        if ( isSuccessful ) {
+            response.setSerialNumbers( serials );
+        } else {
+            response.setMessageType( EnumTypes.MESSAGE_TYPE.ERROR );
+            response.setMessage( errMessage );
+            response.setMessageCode( messageCode );
+            response.setMessageText( messageText );
+        }
+
+        return response;
     }
     
     @Transactional
@@ -501,6 +593,44 @@ public class SerialNumberRangeService {
                 break;
             case "GCUST":
                 serialExists = gSerialAssignDAO.checkForDuplicateCustSerials( session, serials, requestDTO.getSnUniqueOrSnPn(), requestDTO.getPartNumber(), buList );
+            default:
+                break;
+        }
+    }
+        
+    private void validateDuplicateSerial ( Session session, List<String> serials, ValidateSerialNumbersRequestDTO req ) {
+
+        boolean serialExists;
+        Set<String> newSerials = new HashSet<>( serials );
+        
+        List<String> buList = businessUnitService.getRelatedBusinessUnits(session, req.getBusinessUnit());
+
+        switch ( req.getModuleType() ) {
+            case "SI":
+                // rjw 6/14/2018 - just noticed this issue & added ToDo
+                // ToDo: This is a terrible way to handle this check, RI_SERIAL could have a massive amount of data in it.
+                List<RiSerial> riSerials = riSerialsDAO.getRiSerialsByBU( session, req.getBusinessUnit() );
+                for ( RiSerial serial : riSerials ) {
+                    serialExists = newSerials.contains( serial );
+                    if ( serialExists ) {
+                        isSuccessful = false;
+                        messageCode = 4;
+                        errMessage = "Duplicate serial number.";
+                        return;
+                    }
+                }
+                break;
+            case "G":
+                serialExists = gSerialAssignDAO.checkForDuplicateSerials( session, serials, req.getSnUniqueOrSnPn(), req.getPartNumber(), req.getBusinessUnit() );
+                if ( serialExists ) {
+                    isSuccessful = false;
+                    messageCode = 4;
+                    errMessage = "SERIAL_ALREADY_EXISTS";
+                    return;
+                }
+                break;
+            case "GCUST":
+                serialExists = gSerialAssignDAO.checkForDuplicateCustSerials( session, serials, req.getSnUniqueOrSnPn(), req.getPartNumber(), buList );
             default:
                 break;
         }

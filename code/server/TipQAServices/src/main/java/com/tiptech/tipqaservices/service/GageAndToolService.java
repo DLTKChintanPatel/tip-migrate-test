@@ -2590,14 +2590,14 @@ public class GageAndToolService {
                             baseDate = gtCalRecordFromReq.getCompleteDate();
                         }
                         Date newNextCalDue = null;
-                        if(baseDate != null){
-                            if("Days".equals(gtMaster.getFrequencyType())){
+                        if(baseDate != null && gtMaster.getFrequencyType() != null){
+                            if("Days".equalsIgnoreCase(gtMaster.getFrequencyType())){
                                 newNextCalDue = dateUtils.addDay(baseDate, Math.toIntExact(gtMaster.getFrequency()));
                             }
-                            else if("Weeks".equals(gtMaster.getFrequencyType())){
+                            else if("Weeks".equalsIgnoreCase(gtMaster.getFrequencyType())){
                                 newNextCalDue = dateUtils.addOrSubtractWeeks(baseDate, Math.toIntExact(gtMaster.getFrequency()));
                             }
-                            else if("Months".equals(gtMaster.getFrequencyType())){
+                            else if("Months".equalsIgnoreCase(gtMaster.getFrequencyType())){
                                 newNextCalDue = dateUtils.addOrSubtractMonths(baseDate, Math.toIntExact(gtMaster.getFrequency()));
                                 if(gtType.getCalcCalibFreqEndOfMonth().equals("T")){
                                     Date lastDayOfMonth = dateUtils.getLastDateOfMonth(newNextCalDue);

@@ -1,4 +1,4 @@
-// LINT_TAG D8566B6CC0E7FD8202693C4AB43E67CBC20F9854BCA7A0A99E417DFC0704F0B6
+// LINT_TAG 3234A7BE68BD43F49C52D8957066558EAAEA101B62A9B9282E06251060A85155
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -147,6 +147,8 @@ import com.tiptech.tipqadatamodel.dto.SrQICRanksPreviewRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SrQICRanksPreviewResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierListItemDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierMasterAssocitedDocumentsForReportDTO;
+import com.tiptech.tipqadatamodel.dto.ValidateGVendorsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ValidateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.VendorContactDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes.EMAIL_TYPE;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MODULE_NAME;
@@ -1776,7 +1778,7 @@ public class SupplierMasterService {
                     return response;
                 }
                 // lookup the risn 
-                List<RiRecord> riList = riRecordDAO.getRiRecordsByReceiver( req.getReceiverNum(), buList );
+                List<RiRecord> riList = riRecordDAO.getRiRecordsBySupplier( req.getReceiverNum(), buList, req.getSupplier(), req.getSiteCode() );
                 switch ( riList.size() ) {
                     case 0:
                         response.setMessage( "RECEIVER_REQUIRED" );
@@ -1808,6 +1810,8 @@ public class SupplierMasterService {
                 poreq.setPoNumber( req.getPoNumber() );
                 poreq.setPoLineNumber( req.getPoLine() );
                 poreq.setReleaseNumber( req.getReleaseNum() );
+                poreq.setSupplier(req.getSupplier());
+                poreq.setSiteCode(req.getSiteCode());
                 List<RiPoLineItemDTO> poList = poLineItemDAO.getPoNumberPerModule( buList, poreq );
                 if ( poList.size() == 0 ) {
                     response.setMessage( "PO_SET_VALID_REQUIRED" );
@@ -2100,19 +2104,25 @@ public class SupplierMasterService {
     }
 
     public DMRepositoryResultDTO addGDmVendorRel ( DmDocumentSaveRequestDTO req ) throws Exception {
+        DMRepositoryResultDTO response = new DMRepositoryResultDTO(); 
+        GDmVendorRel existingGDmVendorRel = gDmVendorRelDAO.getGDmVendorRel(req.getDmsn(), req.getSupplier(), req.getSiteCode(), req.getBusinessUnit());
+        
+        if (existingGDmVendorRel != null) {
+            response.setMessage("DUPLICATE_DM_DOCUMENT_FOR_SUPPLIER");
+        } else {
+            GDmVendorRel gDmVendorRel = new GDmVendorRel();
+            gDmVendorRel.setDmsn( req.getDmsn() );
 
-        GDmVendorRel gDmVendorRel = new GDmVendorRel();
-        gDmVendorRel.setDmsn( req.getDmsn() );
+            gDmVendorRel.setBusinessUnit( req.getBusinessUnit() );
+            gDmVendorRel.setSiteCode( req.getSiteCode() );
+            gDmVendorRel.setSupplier( req.getSupplier() );
+            gDmVendorRel.setWhoModified( req.getOwner() );
+            gDmVendorRel.setDateModified( req.getDateModified() );
 
-        gDmVendorRel.setBusinessUnit( req.getBusinessUnit() );
-        gDmVendorRel.setSiteCode( req.getSiteCode() );
-        gDmVendorRel.setSupplier( req.getSupplier() );
-        gDmVendorRel.setWhoModified( req.getOwner() );
-        gDmVendorRel.setDateModified( req.getDateModified() );
+            gDmVendorRelDAO.saveGDmVendorRel( gDmVendorRel );
+        }
 
-        gDmVendorRelDAO.saveGDmVendorRel( gDmVendorRel );
-
-        return new DMRepositoryResultDTO();
+        return response;
     }
 
     public Boolean deleteGDmVendorRel ( DmDocumentSaveRequestDTO req ) throws Exception {
@@ -2465,5 +2475,19 @@ public class SupplierMasterService {
         }
         return result;
    }
-
+   
+   public ValidateResponseDTO validateGVendors(ValidateGVendorsRequestDTO request){
+       ValidateResponseDTO response = new ValidateResponseDTO();
+       response.setValid(true);
+       List<GVendor> supplierList = request.getSupplierList();
+       for(GVendor item : supplierList){
+           GVendor gVendor = gVendorDAO.getGVendorRecord( item.getVNumber(), item.getBusinessUnit() );
+           if(gVendor == null){
+               response.setValid(false);
+               response.setMessage("THE_SUPPLIER_NUMBER_IS_NOT_VALID_DO_YOU_WISH_TO_CONTINUE");
+               break;
+           }
+       }
+       return response;
+   }
 }
