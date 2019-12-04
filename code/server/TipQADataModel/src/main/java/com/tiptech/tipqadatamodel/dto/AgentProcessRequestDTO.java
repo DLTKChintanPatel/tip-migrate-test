@@ -19,6 +19,13 @@ public class AgentProcessRequestDTO extends BaseDTO {
     public AgentProcessRequestDTO() {
     }
 
+    public AgentProcessRequestDTO(String businessUnit, String mrpType, String agentType, String interfaceType) {
+        this.businessUnit = businessUnit;
+        this.mrpType = mrpType;
+        this.agentType = agentType;
+        this.interfaceType = interfaceType;
+    }
+
     public AgentProcessRequestDTO(String businessUnit, String mrpType, String agentType) {
         this.businessUnit = businessUnit;
         this.mrpType = mrpType;
