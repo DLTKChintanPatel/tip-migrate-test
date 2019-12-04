@@ -1,4 +1,4 @@
-// LINT_TAG CD6DA6398C7915BD63675E258DD374F9480D5DDEB8C6CC8EBA8C8EB750E72AFA
+// LINT_TAG 56A4917E782A687DDD550A382B711DD568CD673A78E7F5CFDA4F36D745B22E85
 'use strict';
 import $log from 'hlog';
 import { openFactoryFindForm } from '../../../common/factoryFindForm/factoryFindForm.controller';
@@ -442,128 +442,19 @@ class RIInitiationController extends ReceivingInspectionController {
             "supplierNumber": this.domain.currentSelectedRI.supplier,
             "siteCode":       this.domain.currentSelectedRI.siteCode
         };
-
-        let prevAssociatedSubtiersRequestDTO = {
-            "businessUnit": this.userData.businessUnit,
-            "riRecordPk":   this.domain.currentSelectedRI.riRecordPk
-        };
         this.dataService.getSupplierSubtiersList(associatedSubtiersRequestDTO)
             .then(data => {
-                $log.info('Received: ', data);
-                if (data.message) {
-                    this.$state.go('error', { "data": data.message });
-                } else {
-                    this.domain.riAssociatedSubTierSuppliersGridData = data.data.subtiers;
-                    this.dataService.getAssociatedSupplierSubtiersList(prevAssociatedSubtiersRequestDTO)
-                        .then(associatedData => {
-                            $log.info('Received: ', associatedData);
-                            if (associatedData.message) {
-                                this.$state.go('error', { "data": associatedData.message });
-                            } else {
-                                this.domain.associatedSubtiers = associatedData.data.subtiers;
-                                this.domain.associatedSubtiersIndices = [];
-                                /**
-                                 * Not sure why the team has two calls and two lists here. Adding this so the grid is displayed.
-                                 * As of now, the associatedSubtiers does not get displayed at all once the window is closed.
-                                 */
-
-                                for (let i = 0; i < this.domain.riAssociatedSubTierSuppliersGridData.length; i++) {
-                                    let findIndex = this.domain.associatedSubtiers.findIndex((record) => {
-                                        return record.subTierNumber === this.domain.riAssociatedSubTierSuppliersGridData[i].supplierNumber;
-                                    });
-                                    if (findIndex == -1) {
-                                        this.domain.riAssociatedSubTierSuppliersGridData[i].associatedToReceipt = false;
-                                    } else {
-                                        this.domain.associatedSubtiersIndices.push(i);
-                                        this.domain.riAssociatedSubTierSuppliersGridData[i].associatedToReceipt = true;
-                                    }
-                                }
-                                for (let i = 0; i < this.domain.associatedSubtiers.length; i++) {
-                                    let findIndex = this.domain.riAssociatedSubTierSuppliersGridData.findIndex((record) => {
-                                        return record.supplierNumber === this.domain.associatedSubtiers[i].subTierNumber;
-                                    });
-                                    if (findIndex == -1) {
-                                        this.domain.associatedSubtiers[i].associatedToReceipt = true;
-                                        this.domain.associatedSubtiers[i].supplierNumber = this.domain.associatedSubtiers[i].subTierNumber;
-                                        this.domain.associatedSubtiers[i].supplierName = this.domain.associatedSubtiers[i].subTierName;
-                                        //this.domain.associatedSubtiers[i].businessUnit = this.userData.businessUnit;
-                                        this.domain.associatedSubtiers[i].siteCode = this.domain.currentSelectedRI.siteCode;
-                                        this.domain.riAssociatedSubTierSuppliersGridData.push(this.domain.associatedSubtiers[i]);
-                                        this.domain.associatedSubtiersIndices.push(this.domain.riAssociatedSubTierSuppliersGridData.length - 1);
-                                    }
-                                }
-                            }
-                            angular.element('#riinitiationmodal').modal('hide');
-                            openRIAssociatedSubTierSuppliersListingModal();
-                        });
-                }
-            });
-    }
-
-    validateAssociatedSubTierSuppliers() {
-        let partStatusRequestDTO = {
-            "partNumber":     this.domain.currentSelectedRI.partNumber,
-            "businessUnit":   this.userData.businessUnit,
-            "supplierNumber": this.domain.currentSelectedRI.supplier,
-            "siteCode":       this.domain.currentSelectedRI.siteCode,
-        };
-        return this.dataService.getPartStatusRecord(partStatusRequestDTO)
-            .then(data => {
-                $log.info('Received: ', data);
                 if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    angular.element('#warningMess').modal('show');
+                    this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                // this.smPartStatusGridData = data.data;
-                    this.smPartStatusData = data.data;
-                    // countOfRecords += 1;
-                    if (this.domain.queryCheckBoxData.completedInspection ||
-                        this.smPartStatusData.usesSubTierSuppliers == 'F' ||
-                        (this.domain.riSetup.activateSubTierSupplier == "R" &&
-                        this.domain.currentSelectedAssociatedSubTierSuppliers.length == 0)) {
-                        let msg = this.vari[0].PART_RECEIVED_IS_FLAGED_FOR_USING_SUB_TIER_SUPPLIER_AND_SYSTEM_IS_SETUP_TO_REQUIRE_SUB_TIRE_ENTRY;
-                        msg = msg.replace("%1%", this.domain.currentSelectedRI.partNumber);
-                        this.showWarningMessage(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        return false;
-                    } else {
-                        return true;
-                    }
+                    this.domain.riAssociatedSubTierSuppliersGridData = data.data.subtiers ? data.data.subtiers : [];
+                    this.domain.associatedSubtiersIndices = [];
+                    angular.element('#riinitiationmodal').modal('hide');
+                    openRIAssociatedSubTierSuppliersListingModal('RIInitiation');
                 }
             });
     }
 
-    RIAssocaitedSubTierSuppliersCLickOk() {
-        angular.element('#riinitiationmodal').modal('show');
-        this.validateAssociatedSubTierSuppliers().then(response => {
-            if (response) {
-                let riSubTierAssociations =  [];
-                var i = 0;
-                for (; i < this.domain.currentSelectedAssociatedSubTierSuppliers.length; i++) {
-                    let associatedSubTier = {};
-                    let index = riSubTierAssociations.findIndex(row => row.subTierNumber === this.domain.currentSelectedAssociatedSubTierSuppliers[i].supplierNumber);
-                    if (index != -1) {
-                        continue;
-                    }
-                    associatedSubTier.riRecordPk = this.domain.currentSelectedRI.riRecordPk;
-                    associatedSubTier.businessUnit = this.userData.businessUnit;
-                    associatedSubTier.subTierName = this.domain.currentSelectedAssociatedSubTierSuppliers[i].supplierName;
-                    associatedSubTier.subTierNumber = this.domain.currentSelectedAssociatedSubTierSuppliers[i].supplierNumber;
-                    riSubTierAssociations.push(associatedSubTier);
-                }
-                let params = {
-                    "riRecordPk":            this.domain.currentSelectedRI.riRecordPk,
-                    "riSubTierAssociations": riSubTierAssociations,
-                    "businessUnit":          this.userData.businessUnit
-                };
-                this.RIInitiationService.saveRiSubTierAssociation(params).then(data => {
-                    if (data.message) {
-                        this.warningMessage = data.message;
-                        angular.element('#warningMess').modal('show');
-                    }
-                });
-            }
-        });
-    }
     RIAssociatedSubTierSuppliersClickCancel() {
         angular.element('#riinitiationmodal').modal('show');
     }
