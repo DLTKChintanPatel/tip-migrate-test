@@ -3196,4 +3196,35 @@ public class InspectionDAO extends BaseDAO {
         
         return response;
     }
+
+    public List<IpRecord> getIpRecords(List<Long> ipsnList, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(IpRecord.class);
+        cr.add(Restrictions.in("ipsn", ipsnList));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.addOrder( Order.asc("workOrder"));
+        return (List<IpRecord>) cr.list();
+    }
+
+
+    private String getIpInspectionReportSql() {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append(" SELECT IPR.*, ");
+        sql.append(" GIM.PART_DESC, ");
+        sql.append(" A1.LASTNAME AS INSPECT_LAST, ");
+        sql.append(" A1.FIRSTNAME AS INSPECT_FIRST, ");
+        sql.append(" A2.LASTNAME AS STARTED_LAST, ");
+        sql.append(" A2.FIRSTNAME AS STARTED_FIRST, ");
+        sql.append(" A3.LASTNAME AS MODIFIED_LAST, ");
+        sql.append(" A3.FIRSTNAME AS MODIFIED_FIRST ");
+        sql.append(" FROM IP_RECORD IPR LEFT JOIN AC_IDS A1 ON (IPR.INSP_BY=A1.LOGINID) ");
+        sql.append(" LEFT JOIN AC_IDS A2 ON (IPR.STARTED_BY=A2.LOGINID) ");
+        sql.append(" LEFT JOIN AC_IDS A3 ON (IPR.WHO_MODIFIED=A3.LOGINID) ");
+        sql.append(" LEFT JOIN G_ITEM_MASTER GIM ON (IPR.PART_NUMBER=GIM.PART_NUMBER) ");
+        sql.append(" AND (GIM.BUSINESS_UNIT IN :buList ) ");
+        sql.append(" WHERE  (IPR.IPSN = :ipsn ) AND (IPR.BUSINESS_UNIT = :bu ) ");
+        sql.append("ORDER BY IPR.IPSN ");
+        return sql.toString();
+    }
+
 }
