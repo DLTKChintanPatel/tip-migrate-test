@@ -1,4 +1,4 @@
-// LINT_TAG 7C42E1CE5A12968B5585BBC6C8E388B958FB172AAC33D77C23488DC73BC50483
+// LINT_TAG AB26FA2346943F7FFDC73935C5C4C7F197F8FB346716B3C5A7191C2987743ADA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -3063,6 +3063,35 @@ class IpInspectController extends ComponentController {
         if (this.isInitiating) {
             this.loadIpTransactSerialNum();
         }
+    }
+
+    addSerialsFromFile () {
+        this.invalidSerialRange = false;
+        this.getSerialsFromFile().then((serials) => {
+            if (serials.length) {
+                let params = {
+                    "serialNumbers":         serials,
+                    "preexistSerialNumbers": this.traceBySerialGridData.map(item => item.serialNum),
+                    "quantity":              this.newRec.lotQty,
+                    "moduleType":            'IP',
+                    "businessUnit":          this.userData.businessUnit
+                };
+                this.dataService.validateSerialNumbers(params).then(data => {
+                    if (data.data.message) {
+                        this.invalidSerialRange = true;
+                        this.invalidSerialRangeMessage = this.getVariMessage(data.data.message);
+                    } else {
+                        for (let serial of data.data.serialNumbers) {
+                            this.traceBySerialGridData.push({
+                                "serialNum": serial
+                            });
+                            this.disOkRemoveSerialBtn = false;
+                        }
+                        this.numberOfSn = this.traceBySerialGridData.length;
+                    }
+                });
+            }
+        });
     }
 
     generateSerialNums() {

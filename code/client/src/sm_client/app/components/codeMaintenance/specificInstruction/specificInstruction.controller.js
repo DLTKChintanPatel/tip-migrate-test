@@ -1,4 +1,4 @@
-// LINT_TAG 938D7C531F77D1A8C1725E3361C2D44EEC4E637811395A2BC00BCA5F349AA758
+// LINT_TAG DFFA721953515BC0175C78786D5DF33035D337E1033460507B7463F0984849AF
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -8,6 +8,7 @@ import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderF
 import { openRouteCodeFindForm } from '../../common/routeCodeFindForm/routeCodeFindForm.controller';
 import { hideFirstPane, showFirstPane } from '../../splitter/splitter';
 import GridController, { getGridInstance } from '../../grid/grid.controller';
+import lodash from 'lodash';
 
 class SpecificInstructionController extends ComponentController {
     constructor(name, dataService, specificInstructionDomain, specificInstructionService, $state, $stateParams, $q, $scope, mdManufacturingPlanDomain, messageDialogBoxService) {
@@ -89,6 +90,16 @@ class SpecificInstructionController extends ComponentController {
             this.urlNavigateToList = "app.codemaintenance.specificinstruction.specificinstructionlist";
             this.urlNavigateToDetails = "app.codemaintenance.specificinstruction.specificinstructiondetails";
         }
+        this.domain.createNewDisable = !this.canCreateSpecificInstruction();
+    }
+
+    canCreateSpecificInstruction() {
+        return !(
+            !this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType ||
+            this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == "V" ||
+            lodash.get(this.domain, 'currentSelectedSpecificInstructionRecord.RStatus', 'A') == 'I' ||
+            (this.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus', 'NEW') != 'NEW')
+        );
     }
 
     setRecord(record) {

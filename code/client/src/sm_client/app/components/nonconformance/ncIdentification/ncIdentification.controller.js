@@ -1,4 +1,4 @@
-// LINT_TAG 625727A227C521B9D8CBD7F06C1C34BECE8FA9DE972F6A2BFBCD1673C435D41B
+// LINT_TAG 66AA7ACCD72BC2CF7461593C7FBCE860862E911413B62CC9481DC3AC52DFD94C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1476,6 +1476,35 @@ class NcIdentificationController extends NonconformanceController {
     noTrace() {
         this.isTraceBySerial = false;
         this.isTraceByLotDateHeat = false;
+    }
+
+    addSerialsFromFile () {
+        this.invalidSerialRange = false;
+        this.getSerialsFromFile().then((serials) => {
+            if (serials.length) {
+                let params = {
+                    "serialNumbers":         serials,
+                    "preexistSerialNumbers": [],
+                    "quantity":              -1,
+                    "moduleType":            'NC',
+                    "businessUnit":          this.userData.businessUnit
+                };
+                this.dataService.validateSerialNumbers(params).then(data => {
+                    if (data.data.message) {
+                        this.invalidSerialRange = true;
+                        this.invalidSerialRangeMessage = this.getVariMessage(data.data.message);
+                    } else {
+                        for (let serial of data.data.serialNumbers) {
+                            this.traceBySerialGridData.push({
+                                "serialNumber": serial
+                            });
+                            this.disOkRemoveSerialBtn = false;
+                        }
+                        this.numberOfSn = this.traceBySerialGridData.length;
+                    }
+                });
+            }
+        });
     }
 
     generateSerialNums() {

@@ -1,4 +1,4 @@
-// LINT_TAG FB16204A6EC633966337B7E904E12538041CBEE421E82FCFE9A4F02B9DEB8F3D
+// LINT_TAG 9BFEBA0B4F967A5BA11C65C032C9CF775E48D4071A9A5B8E01D0F46610877D3F
 'use strict';
 import $log from 'hlog';
 import IpMaintenanceController from '../ipMaintenance.controller';
@@ -218,6 +218,36 @@ class IpMaintenanceSerialController extends IpMaintenanceController {
                 "endSerialNum":   ''
             };
         }, 0);
+    }
+
+    addSerialsFromFile () {
+        this.invalidSerialRange = false;
+        this.getSerialsFromFile().then((serials) => {
+            if (serials.length) {
+                let params = {
+                    "serialNumbers":         serials,
+                    "preexistSerialNumbers": this.rangeGridData.map(item => item.serialNum),
+                    "quantity":              this.domain.inspectDetails.ipRec.lotQty,
+                    "moduleType":            'IP',
+                    "businessUnit":          this.userData.businessUnit
+                };
+                this.dataService.validateSerialNumbers(params).then(data => {
+                    if (data.data.message) {
+                        this.invalidSerialRange = true;
+                        this.invalidSerialRangeMessage = this.getVariMessage(data.data.message);
+                    } else {
+                        for (let serial of data.data.serialNumbers) {
+                            this.rangeGridData.push({
+                                "beginningSn": this.serialNumberParams.endingSerial,
+                                "serialNum":   serial,
+                            });
+                        }
+                        this.numberOfSn = this.rangeGridData.length;
+                        this.invalidInput = false;
+                    }
+                });
+            }
+        });
     }
 
     generateSerialNums() {

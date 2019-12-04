@@ -1,4 +1,4 @@
-// LINT_TAG B4E274281E40D49AFB531FED82D14E5227687C2B0F2878E6C4F60A25A6FB440F
+// LINT_TAG BC1FC7E6F51AD93DA7B73E121B6DA0ABFB028FFDBC0E6DB5E7DF218519218235
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8412,6 +8412,18 @@ class DataService {
 
     getGSkillLevelOverrideList(params) {
         return this.doPut('cm/getGSkillLevelOverrideList', params);
+    }
+
+    validateSerialNumbers(params) {
+        return this.doPut('/validateSerialNumbers', params);
+    }
+
+    saveCopyWizardGtMasterRecord(params) {
+        return this.doPut('gt/saveOrUpdateCopyWizardGtmasterRecords', params);
+    }
+
+    validateGVendor(params) {
+        return this.doPut('sm/validateGVendors', params);
     }
 
     static factory($q, $http, restService) {

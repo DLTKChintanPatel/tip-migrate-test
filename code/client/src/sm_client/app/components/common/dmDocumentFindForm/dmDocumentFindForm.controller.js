@@ -1,9 +1,18 @@
-// LINT_TAG 5B24B8E31AA96FEA4C418273F891F86BD1014588111032B5220AC6AD539F8C37
+// LINT_TAG 5D5AE511A7AF9A6ED9D410C6A9711C488F1102ED2117633EC110A089264A6AB1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { openPartNumberFindForm } from '../partNumberFindForm/partNumberFindForm.controller';
+import { openLocationFindForm } from '../locationFindForm/locationFindForm.controller';
+import { openDepartmentFindForm } from '../departmentFindForm/departmentFindForm.controller';
+import { openLoginIdFindForm } from '../loginIdFindForm/loginIdFindForm.controller';
+import { openCustomerFindForm } from '../customerFindForm/customerFindForm.controller';
+import { openProjectFindForm } from '../projectFindForm/projectFindForm.controller';
+import { openFactoryFindForm } from '../factoryFindForm/factoryFindForm.controller';
+import { openProgramFindForm } from '../programFindForm/programFindForm.controller';
+import { openContractFindForm } from '../contractFindForm/contractFindForm.controller';
 
 var parentScope = {};
 var dmTemp;
@@ -38,12 +47,63 @@ class DmDocumentFindFormController extends ComponentController {
         this.findForm = {};
         this.dmDocumentListGridData = [];
         this.dmDocumentListGridConfig = this.getDmDocumentListGridConfig();
+        this.dmTypeList = [];
+        this.keywordList = [];
+        this.dmCategoryList = [];
+        this.populateDMTypeList();
+        this.populateKeywordList();
+        this.populateDMCategoryList();
     }
 
     cancel () {
         this.showDmDocumentFindForm = false;
         this.findDmDocumentQuery = true;
         this.findDmDocumentQueryResult = false;
+    }
+
+    populateDMTypeList () {
+        this.dmTypeList = [ "" ].concat(this.userData.allowDenyMap.DMTypesView);
+    }
+
+    populateKeywordList () {
+        this.keywordList = [ "" ];
+        
+        let params = {
+            "rstatus":      "A",
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.getKeywordList(params).then(data =>{
+            if (data.message) {
+                this.warningMessage = data.data.message;
+                angular.element('#warningMess').modal('show');
+            } else {
+                this.keywordListData = data.data.gKeywordList;
+                for (var i = 0; i < this.keywordListData.length; i++) {
+                    this.keywordList.push(this.keywordListData[i].keyword);
+                }
+            }
+        });
+    }
+
+    populateDMCategoryList () {
+        this.dmCategoryList = [ "" ];
+
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "rstatus":      "A"
+        };
+
+        this.dataService.getDmCategoryList(params).then(data =>{
+            if (data.message) {
+                this.warningMessage = data.data.message;
+                angular.element('#warningMess').modal('show');
+            } else {
+                this.dmCategoryListData = data.data.dmCategoryList;
+                for (var i = 0; i < this.dmCategoryListData.length; i++) {
+                    this.dmCategoryList.push(this.dmCategoryListData[i].dmCategory);
+                }
+            }
+        });
     }
 
     findDmDocument () {
@@ -53,18 +113,45 @@ class DmDocumentFindFormController extends ComponentController {
         this.findDmDocumentQueryResult = true;
         this.dmDocumentListGridData = [];
 
+        if (this.findForm.dateCreatedFrom && !this.findForm.dateCreatedTo) {
+            this.findForm.dateCreatedTo = this.findForm.dateCreatedFrom;
+        }
+        if (this.findForm.datePeriodicReviewFrom && !this.findForm.datePeriodicReviewTo) {
+            this.findForm.datePeriodicReviewTo = this.findForm.datePeriodicReviewFrom;
+        }
+        if (this.findForm.dateReleasedFrom && !this.findForm.dateReleasedTo) {
+            this.findForm.dateReleasedTo = this.findForm.dateReleasedFrom;
+        }
+
         let params = {
-            "businessUnit":        this.dataService.getUser().getUserData().businessUnit,
-            "loginId":             this.dataService.getUser().getUserData().loginId,
-            "dmsn":                this.findForm.dmsn ? this.findForm.dmsn : null,
-            "title":               this.findForm.title ? this.findForm.title : null,
-            "dmType":              this.findForm.dmType ? this.findForm.dmType : null,
-            "dmCategoryCode":      this.findForm.dmCategoryCode ? this.findForm.dmCategoryCode : null,
-            "referenceDocument":   this.findForm.referenceDocument ? this.findForm.referenceDocument : null,
-            "factoryCode":         this.findForm.factoryCode ? this.findForm.factoryCode : null,
-            "locationCode":        this.findForm.locationCode ? this.findForm.locationCode : null,
-            "keyword":             this.findForm.keyword ? this.findForm.keyword : null,
-            "findFillInTemplates": this.findFillInTemplates
+            "businessUnit":           this.dataService.getUser().getUserData().businessUnit,
+            "loginId":                this.dataService.getUser().getUserData().loginId,
+            "dmsn":                   this.findForm.dmsn ? this.findForm.dmsn : null,
+            "title":                  this.findForm.title ? this.findForm.title : null,
+            "dmType":                 this.findForm.dmType ? this.findForm.dmType : null,
+            "dmCategoryCode":         this.findForm.dmCategoryCode ? this.findForm.dmCategoryCode : null,
+            "referenceDocument":      this.findForm.referenceDocument ? this.findForm.referenceDocument : null,
+            "factoryCode":            this.findForm.factoryCode ? this.findForm.factoryCode : null,
+            "locationCode":           this.findForm.locationCode ? this.findForm.locationCode : null,
+            "keyword":                this.findForm.keyword ? this.findForm.keyword : null,
+            "findFillInTemplates":    this.findFillInTemplates,
+            "identifier":             this.findForm.identifier ? this.findForm.identifier : null,
+            "departmentNumber":       this.findForm.departmentNumber ? this.findForm.departmentNumber : null,
+            "programCode":            this.findForm.programCode ? this.findForm.programCode : null,
+            "customer":               this.findForm.customer ? this.findForm.customer : null,
+            "partNumber":             this.findForm.partNumber ? this.findForm.partNumber : null,
+            "assignedTo":             this.findForm.assignedTo ? this.findForm.assignedTo : null,
+            "owner":                  this.findForm.owner ? this.findForm.owner : null,
+            "author":                 this.findForm.author ? this.findForm.author : null,
+            "contract":               this.findForm.contract ? this.findForm.contract : null,
+            "project":                this.findForm.project ? this.findForm.project : null,
+            "priorityRating":         this.findForm.priorityRating ? this.findForm.priorityRating : null,
+            "dateCreatedFrom":        this.findForm.dateCreatedFrom ? this.dateToFrmtDate(this.findForm.dateCreatedFrom) : null,
+            "dateCreatedTo":          this.findForm.dateCreatedTo ? this.dateToFrmtDate(this.findForm.dateCreatedTo) : null,
+            "datePeriodicReviewFrom": this.findForm.datePeriodicReviewFrom ? this.dateToFrmtDate(this.findForm.datePeriodicReviewFrom) : null,
+            "datePeriodicReviewTo":   this.findForm.datePeriodicReviewTo ? this.dateToFrmtDate(this.findForm.datePeriodicReviewTo) : null,
+            "dateReleasedFrom":       this.findForm.dateReleasedFrom ? this.dateToFrmtDate(this.findForm.dateReleasedFrom) : null,
+            "dateReleasedTo":         this.findForm.dateReleasedTo ? this.dateToFrmtDate(this.findForm.dateReleasedTo) : null
         };
 
         this.dataService.findDmDocumentList( params ).then( data => {
@@ -123,7 +210,7 @@ class DmDocumentFindFormController extends ComponentController {
             {
                 "alignment": 'center',
                 "dataField": 'dmsn',
-                "caption":   lang.DMSN
+                "caption":   lang.DM_NUMBER
             },
             {
                 "alignment": 'center',
@@ -132,18 +219,23 @@ class DmDocumentFindFormController extends ComponentController {
             },
             {
                 "alignment": 'center',
-                "dataField": 'docRev',
-                "caption":   lang.DOCUMENT_REVISION
+                "dataField": 'documentIdentifier',
+                "caption":   lang.IDENTIFIER
             },
             {
                 "alignment": 'center',
                 "dataField": 'filename',
-                "caption":   lang.FILE_NAME
+                "caption":   lang.DOCUMENT
             },
             {
                 "alignment": 'center',
-                "dataField": 'dmCategory',
-                "caption":   lang.DM_CATEGORY_CODE
+                "dataField": 'parentDocument',
+                "caption":   lang.PARENT_DOCUMENT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'documentRevision',
+                "caption":   lang.DOCUMENT_REVISION
             },
             {
                 "alignment": 'center',
@@ -152,8 +244,83 @@ class DmDocumentFindFormController extends ComponentController {
             },
             {
                 "alignment": 'center',
+                "dataField": 'dmCategory',
+                "caption":   lang.DM_CATEGORY_CODE
+            },
+            {
+                "alignment": 'center',
                 "dataField": 'dmReferenceDoc',
                 "caption":   lang.REFERENCE_DOCUMENT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'whoResp',
+                "caption":   lang.ASSIGNED_TO
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'docAuthor',
+                "caption":   lang.AUTHOR
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'owner',
+                "caption":   lang.OWNER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'deptNumber',
+                "caption":   lang.DEPARTMENT_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dmStatus',
+                "caption":   lang.STATUS
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'docSuperseded',
+                "caption":   lang.DOC_SUPERESED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'docReviewDate',
+                "caption":   lang.DOC_REVIEW_DATE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateCreate',
+                "caption":   lang.DATE_CREATED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'contract',
+                "caption":   lang.CONTRACT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'project',
+                "caption":   lang.PROJECT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'priorityRating',
+                "caption":   lang.PRIORITY_RATING
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateReleased',
+                "caption":   lang.DATE_RELEASED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'documentStoredAs',
+                "caption":   lang.DOCUMENT_RELEASED
             },
             {
                 "alignment": 'center',
@@ -165,6 +332,11 @@ class DmDocumentFindFormController extends ComponentController {
                 "dataField": 'location',
                 "caption":   lang.LOCATION
             },
+            {
+                "alignment": 'center',
+                "dataField": 'programCode',
+                "caption":   lang.PROGRAM_CODE
+            }
         ];
         return columns;
     }
@@ -187,6 +359,132 @@ class DmDocumentFindFormController extends ComponentController {
         this.findDmDocumentQueryResult = false;
         // angular.element( '#DmDocumentFind' ).modal( 'hide' );
         this.clearFields();
+    }
+
+    openProjectFindForm() {
+        angular.element('#projectQuery').modal('show');
+        openProjectFindForm(this);
+    }
+
+    projectFindFormGridClickOK(selectedRow) {
+        angular.element('#projectQuery').modal('hide');
+        if (selectedRow && selectedRow[0].project) {
+            this.findForm.project = selectedRow[0].project;
+        }
+    }
+
+    openContractFindForm() {
+        angular.element('#contractQuery').modal('show');
+        openContractFindForm(this);
+    }
+
+    contractFindFormGridClickOK(selectedRow) {
+        angular.element('#contractQuery').modal('hide');
+        if (selectedRow && selectedRow[0].contract) {
+            this.findForm.contract = selectedRow[0].contract;
+        }
+    }
+
+    openFactoryFindForm() {
+        angular.element('#factoryQuery').modal('show');
+        openFactoryFindForm(this);
+    }
+
+    factoryFindFormGridClickOK(selectedRow) {
+        angular.element('#factoryQuery').modal('hide');
+        if (selectedRow && selectedRow[0].factoryCode) {
+            this.findForm.factoryCode = selectedRow[0].factoryCode;
+        }
+    }
+
+    openLocationFindForm() {
+        angular.element('#locationQuery').modal('show');
+        openLocationFindForm(this);
+    }
+
+    locationFindFormGridClickOK(selectedRow) {
+        angular.element('#locationQuery').modal('hide');
+        if (selectedRow && selectedRow[0].locateCode) {
+            this.findForm.locationCode = selectedRow[0].locateCode;
+        }
+    }
+
+    openProgramFindForm() {
+        angular.element('#programQuery').modal('show');
+        openProgramFindForm(this);
+    }
+
+    programFindFormGridClickOK(selectedRow) {
+        angular.element('#programQuery').modal('hide');
+        if (selectedRow && selectedRow[0].programCode) {
+            this.findForm.programCode = selectedRow[0].programCode;
+        }
+    }
+
+    openCustomerFindForm() {
+        angular.element('#customerQuery').modal('show');
+        openCustomerFindForm(this);
+    }
+
+    customerFindFormGridClickOK(selectedRow) {
+        angular.element('#customerQuery').modal('hide');
+        if (selectedRow && selectedRow[0].customer) {
+            this.findForm.customer = selectedRow[0].customer;
+        }
+    }
+
+    openPartNumberFindForm () {
+        openPartNumberFindForm( this, true );
+    }
+
+    partNumberFindFormGridClickOK (selectedRow) {
+        angular.element( '#partNumberQuery' ).modal( 'hide' );
+        if (selectedRow && selectedRow[0].partNumber) {
+            this.findForm.partNumber = selectedRow[0].partNumber;
+        }
+    }
+
+    openDepartmentFindForm() {
+        angular.element( '#departmentQuery' ).modal( 'show' );
+        openDepartmentFindForm( this );
+    }
+
+    departmentFindFormGridClickOK (selectedRow) {
+        angular.element( '#departmentQuery' ).modal( 'hide' );
+        if (selectedRow && selectedRow[0].deptNumber) {
+            this.findForm.departmentNumber = selectedRow[0].deptNumber;
+        }
+    }
+
+    openAssignedToFindForm() {
+        this.loginIdFind = "assignedTo";
+        angular.element('#loginIdQuery').modal('show');
+        openLoginIdFindForm(this, false);
+    }
+
+    openOwnerFindForm() {
+        this.loginIdFind = "owner";
+        angular.element('#loginIdQuery').modal('show');
+        openLoginIdFindForm(this, false);
+    }
+
+    openAuthorFindForm() {
+        this.loginIdFind = "author";
+        angular.element('#loginIdQuery').modal('show');
+        openLoginIdFindForm(this, false);
+    }
+
+    loginIdFindFormGridClickOK(data) {
+        angular.element('#loginIdQuery').modal('hide');
+        if (this.loginIdFind == "assignedTo") {
+            this.findForm.assignedTo = data[0].loginId;
+        } else {
+            if (this.loginIdFind == "owner") {
+                this.findForm.owner = data[0].loginId;
+            } else {
+                this.findForm.author = data[0].loginId;
+            }
+        }
     }
 
     clearFields () {

@@ -1,9 +1,10 @@
-// LINT_TAG 65BE282C7D700A3BBD1BC367514D24CE5199D3460179A655C97A0E6077CD66CE
+// LINT_TAG 8728568EAA854B9853A4F513AF06106E12178B860F2FA215693B85CC09C896CF
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, gridDoubleClick, } from '../../grid/grid.controller';
 var parentScope = {};
+var modalScope = {};
 
 class PoNumberFindFormController {
     constructor ( $stateParams, $state, $q, $scope, $timeout, dataService ) {
@@ -15,6 +16,7 @@ class PoNumberFindFormController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
+        modalScope = this;
     }
 
     initialize () {
@@ -22,10 +24,6 @@ class PoNumberFindFormController {
         this.poNumberListGridData = [];
         this.findForm = {};
         this.isOKDisabled = false;
-
-        if ( this.userData.restrictSupplier ) {
-            this.findForm.supplier = this.userData.restrictSupplier;
-        }
 
         this.poNumberMRUValues = this.dataService.getMRUList('poNumberMRU');
         this.releaseNumberMRUValues = this.dataService.getMRUList('releaseNumbersMRU');
@@ -206,6 +204,16 @@ class PoNumberFindFormController {
 export function openPoNumberFindForm ( pageScope ) {
     angular.element( '#fponumQuery' ).trigger( 'click' );
     parentScope = pageScope;
+    modalScope.isSupplierSiteReadOnly = false;
+    if (parentScope.name == "smAssociatedDocuments") {
+        modalScope.findForm.supplier = parentScope.domain.currentSupplierNumber;
+        modalScope.findForm.siteCode = parentScope.domain.currentSiteCode;
+        modalScope.isSupplierSiteReadOnly = true;
+    } else {
+        if ( parentScope.userData.restrictSupplier ) {
+            modalScope.findForm.supplier = parentScope.userData.restrictSupplier;
+        }
+    }
 }
 
 export default PoNumberFindFormController;
