@@ -1,4 +1,4 @@
-// LINT_TAG C3E60B2486CB5C6DD91B9B3279C31226D595FFE7A3E969C39E2BA1918B3A75D6
+// LINT_TAG BC1FC7E6F51AD93DA7B73E121B6DA0ABFB028FFDBC0E6DB5E7DF218519218235
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8420,6 +8420,10 @@ class DataService {
 
     saveCopyWizardGtMasterRecord(params) {
         return this.doPut('gt/saveOrUpdateCopyWizardGtmasterRecords', params);
+    }
+
+    validateGVendor(params) {
+        return this.doPut('sm/validateGVendors', params);
     }
 
     static factory($q, $http, restService) {
