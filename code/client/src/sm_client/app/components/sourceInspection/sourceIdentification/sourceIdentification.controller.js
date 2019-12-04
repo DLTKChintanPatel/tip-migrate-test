@@ -1,4 +1,4 @@
-// LINT_TAG A2A7A0D078A0D663E1D0690A314161A0FCC3892BE93DB9475C323525D16A6064
+// LINT_TAG 616A1F5BFD2276D3B076833F4D5DBC3B53A548405DC825FDEB1C04340197809D
 'use strict';
 import $log from 'hlog';
 import SourceInspectionController from '../sourceInspection.controller';
@@ -475,6 +475,50 @@ class SourceIdentificationController extends SourceInspectionController {
         this.endSerialNum = '';
         this.invalidSerialRange = false;
         this.invalidSerialRangeMessage = '';
+    }
+
+    addSerialsFromFile () {
+        this.invalidSerialRange = false;
+        this.getSerialsFromFile().then((serials) => {
+            if (serials.length) {
+                let params = {
+                    "serialNumbers":         serials,
+                    "preexistSerialNumbers": this.serialsList,
+                    "quantity":              this.domain.currentSelectedRI.lotQty,
+                    "moduleType":            'RI',
+                    "partNumber":            this.domain.currentSelectedRI.partNumber,
+                    "checkDupPnSn":          this.domain.riSetup.checkDupPnSn,
+                    "businessUnit":          this.domain.currentSelectedRI.businessUnit
+                };
+                this.dataService.validateSerialNumbers(params).then(data => {
+                    if (data.data.message) {
+                        switch (data.data.messageCode) {
+                            case 4:
+                                this.invalidSerialRange = false;
+                                if (this.domain.riSetup.checkDupPnSn == "M") {
+                                    this.invalidInput = false;
+                                    this.infoMessage = this.vari[0].DUPLICATE_SERIAL_M;
+                                    angular.element('#confirmModalRiSerial').modal('show');
+                                }
+                                if (this.domain.riSetup.checkDupPnSn == "P") {
+                                    this.invalidInput = true;
+                                    this.warningMessage = this.vari[0].DUPLICATE_SERIAL_P;
+                                    angular.element('#warningMessRiSerial').modal('show');
+                                }
+                                break;
+                            default:
+                                this.invalidSerialRange = true;
+                                this.invalidSerialRangeMessage = this.getVariMessage(data.data.message);
+                        }
+                    } else {
+                        for (let serial of data.data.serialNumbers) {
+                            this.serialsList.push(serial);
+                        }
+                        this.invalidInput = false;
+                    }
+                });
+            }
+        });
     }
 
     generateSerialNums () {

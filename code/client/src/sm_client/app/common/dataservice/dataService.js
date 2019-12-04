@@ -1,4 +1,4 @@
-// LINT_TAG B4E274281E40D49AFB531FED82D14E5227687C2B0F2878E6C4F60A25A6FB440F
+// LINT_TAG E1F866563C5471993CB5F985C00C7C44D17284E29AD4AD401CDB88CFF5828E57
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8412,6 +8412,10 @@ class DataService {
 
     getGSkillLevelOverrideList(params) {
         return this.doPut('cm/getGSkillLevelOverrideList', params);
+    }
+
+    validateSerialNumbers(params) {
+        return this.doPut('/validateSerialNumbers', params);
     }
 
     static factory($q, $http, restService) {
