@@ -104,12 +104,20 @@ class DataSegmentFindFormController {
         return gridConfig;
     }
 
+    getSegmentTypeList(lang) {
+        let levelTypes = [
+            { "type": 'O', "name": lang.OPERATION },
+            { "type": 'P', "name": lang.PIECE }
+        ];
+        return levelTypes;
+    }
+
     addNewDataSegment() {
         angular.element('#dataSegmentQuery').modal('hide');
         this.$state.go('app.datasegment.datasegmentdetail', { "redirectToState": this.$state.current.name });
     }
 
-    getDataSegmentListGridColumns(lang) {
+    getDataSegmentListGridColumns(lang, segmentTypeList) {
         let self = this;
         let columns = [
             {
@@ -136,7 +144,7 @@ class DataSegmentFindFormController {
                 "dataField":    'dataCaptureLevel',
                 "caption":      lang.DATA_CAPTURE_LEVEL,
                 "cellTemplate": function (container, options) {
-                    let segmentType = self.segmentTypeList.find( x => x.type === options.data.dataCaptureLevel );
+                    let segmentType = self.getSegmentTypeList(lang).find( x => x.type === options.data.dataCaptureLevel );
                     container[0].innerText = segmentType ? segmentType.name : options.data.dataCaptureLevel;
                 }
             },
@@ -254,6 +262,17 @@ class DataSegmentFindFormController {
         this.findForm = {} ;
         this.segmentName = "";
         this.segmentType = "";
+        this.appliesToOperation = undefined;
+        this.appliesToAM = undefined;
+        this.appliesToDM = undefined;
+        this.appliesToGT = undefined;
+        this.appliesToSN = undefined;
+        this.appliesToCA = undefined;
+        this.appliesToNC = undefined;
+        this.appliesToCH = undefined;
+        this.appliesToRI = undefined;
+        this.appliesToIP = undefined;
+        this.dataCaptureLevel = "";
         this.dataSegmentRowData = {};
     }
 }
