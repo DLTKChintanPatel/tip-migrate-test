@@ -1,6 +1,7 @@
-// LINT_TAG 6CF7B03202C639EC13D2964AF78C4B4199F2D6A648C9D535D3564C95F59B79BB
+// LINT_TAG C16F0228A44E8C7AC1A11EB5243425C8E13F4434B08E4E8AD453E1CE66555443
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.RiSubTierAssociation;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.dto.RequestDTO;
 import java.util.List;
@@ -39,6 +40,7 @@ public class RICriteriaRequestDTO extends RequestDTO {
     private String warehouse;
 
     private List<String> userAcceptedWarnings;
+    List<RiSubTierAssociation> riSubTierAssociations;
 
     public RICriteriaRequestDTO() {
     }
@@ -233,6 +235,14 @@ public class RICriteriaRequestDTO extends RequestDTO {
 
     public void setUserAcceptedWarnings(List<String> userAcceptedWarnings) {
         this.userAcceptedWarnings = userAcceptedWarnings;
+    }
+
+    public List<RiSubTierAssociation> getRiSubTierAssociations() {
+        return riSubTierAssociations;
+    }
+
+    public void setRiSubTierAssociations(List<RiSubTierAssociation> riSubTierAssociations) {
+        this.riSubTierAssociations = riSubTierAssociations;
     }
 
     @Override
