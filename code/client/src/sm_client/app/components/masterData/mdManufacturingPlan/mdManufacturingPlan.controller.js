@@ -100,13 +100,13 @@ class MdManufacturingPlanController extends masterDataController {
 
     getSfeSetup() {
         let params = {
-            "moduleType":   "SFE",
-            "businessUnit": this.userData.businessUnit
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
         };
-        return this.dataService.getModuleSetupData(params)
+        return this.dataService.getSFEPwAdmin(params)
             .then(result => result.data)
             .then(data => {
-                this.domain.sfeSetup = data.sfePwadmin;
+                this.domain.sfeSetup = data.sfePwAdmin;
             });
     }
 
