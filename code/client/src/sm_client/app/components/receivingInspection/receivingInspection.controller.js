@@ -1,4 +1,4 @@
-// LINT_TAG 3DDB38D7CFC94D4CC8FDF2367C8CC97D817D21272202681D12EE980DD5DC550E
+// LINT_TAG 68C2CFE1E253A104F4723D61C699020B7F9273AF32AF305F9C7B6D340E0580CB
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -489,7 +489,7 @@ class ReceivingInspectionController extends ComponentController {
     }
 
     subscribeRecordLockUpdate(record) {
-        //GT process is implemented differently than other module. 
+        //GT process is implemented differently than other module.
         if (this.notificationService) {
             if (record && record.risn > 0) {
                 //First unsubscribe existing topics so we don't have user subscribed to duplicate topic.
@@ -587,7 +587,7 @@ class ReceivingInspectionController extends ComponentController {
                         this.unlockRecord(this.domain.currentSelectedRI.risn);
                         this.domain.lockedByOther = false;
                         if (this.notificationService) { //This is being called from RiInspectionModals so we need to skip the execution if it's not defined
-                            this.notificationService.unsubscribe("RI" + this.domain.currentSelectedRI.risn + this.userData.businessUnit, this);    
+                            this.notificationService.unsubscribe("RI" + this.domain.currentSelectedRI.risn + this.userData.businessUnit, this);
                         }
                     }
                 }
@@ -765,51 +765,97 @@ class ReceivingInspectionController extends ComponentController {
         return ((this.domain.currentSelectedRI && (this.domain.currentSelectedRI.isSerialized == 'T' || this.domain.currentSelectedRI.isLotControlled == 'T')) || (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length > 0));
     }
 
-    processReport() {
-        let form = this.constructDownloadForm();
-        form.submit();
-        document.body.removeChild( form );
+    showWarningMessage(msg, decision) {
+        return this.messageDialogBoxService.show(this.getVariMessage(msg), decision);
+    }
+
+    openReportModal() {
+        this.processReport = {
+            'reportOption':               'selectedCurRi',
+            'measurements':               'printWithCriteria',
+            'includeDetailedMeasurement': true,
+            'includeInspectionCriteria':  true,
+            'includePurchasingDetail':    false,
+            'includeToolNumbersList':     false,
+            'includeImageOnHeader':       true,
+            'printRelatedAttachments':    false,
+            'printBarcodeForEachSN':      false,
+            'showSqlQueryOnReport':       false
+        };
+        angular.element('#RiProcessReportModal').modal('show');
+    }
+
+    includeInspectionCriteriaChanged() {
+        if (this.processReport.includeInspectionCriteria == false) {
+            this.processReport.includeDetailedMeasurement = false;
+            this.detailedMeasurementDisable = true;
+        } else {
+            this.detailedMeasurementDisable = false;
+        }
+    }
+
+    downloadReport() {
+        if (this.validateRequestData()) {
+            let form = this.constructDownloadForm('Report');
+            form.submit();
+            document.body.removeChild(form);
+        }
         return;
     }
 
-    constructDownloadForm() {
+    validateRequestData() {
+        let isValid = true;
+        if (!this.userData.businessUnit) {
+            isValid = false;
+        }
+        return isValid;
+    }
+
+    constructDownloadForm(reportType) {
         this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + 'ri/getRiReport';
-        var form = document.createElement( "form" );
+        var url = this.API_BASE_URL + "ri/get" + reportType;
+        var form = document.createElement("form");
         form.method = "POST";
         form.action = url;
         form.encoding = "application/x-www-form-urlencoded";
 
-        this.addFieldsToDownloadForm( form );
+        this.addFieldsToDownloadForm(form);
 
-        document.body.appendChild( form );
+        document.body.appendChild(form);
 
         return form;
     }
-    addFieldsToDownloadForm ( form ) {
+
+    addFieldsToDownloadForm(form) {
         let params = this.prepParamsForReport();
 
-        Object.keys( params ).forEach( function ( key ) {
+        Object.keys(params).forEach(function (key) {
             var value = params[key];
 
-            var hiddenField = document.createElement( "input" );
-            hiddenField.setAttribute( "type", "hidden" );
-            hiddenField.setAttribute( "name", key );
-            hiddenField.setAttribute( "value", value );
+            var hiddenField = document.createElement("input");
+            hiddenField.setAttribute("type", "hidden");
+            hiddenField.setAttribute("name", key);
+            hiddenField.setAttribute("value", value);
 
-            form.appendChild( hiddenField );
-        } );
+            form.appendChild(hiddenField);
+        });
     }
 
-    prepParamsForReport () {
-        let params = {};
-        params.businessUnit = this.userData.businessUnit;
-        params.risn = this.domain.currentSelectedRI.risn;
+    prepParamsForReport() {
+        let params = {
+            ...this.processReport,
+            'businessUnit': this.userData.businessUnit
+        };
+        if (this.processReport.reportOption == "selectedCurRi") {
+            params.risnList = [];
+            params.risnList.push(this.domain.currentSelectedRI.risn);
+        } else if (this.processReport.reportOption == "selectedRi") {
+            let selectedRows = this.domain.allSelectedListRows;
+            params.risnList = selectedRows.map(item => item.risn);
+        } else {
+            params.risnList = this.domain.receivingInspectionListData.map(item => item.risn);
+        }
         return params;
-    }
-
-    showWarningMessage(msg, decision) {
-        return this.messageDialogBoxService.show(this.getVariMessage(msg), decision);
     }
 }
 

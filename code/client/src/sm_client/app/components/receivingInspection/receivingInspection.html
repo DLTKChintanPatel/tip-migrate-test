@@ -61,7 +61,7 @@
                 class="glyphicon glyphicon-ok noMargin"></i></button>
         <button class="btn" title="Cancel" ng-disabled="!vm.canCancel()" ng-click="vm.cancelChanges()"><i
                 class="glyphicon glyphicon-remove noMargin"></i></button>
-        <button class="btn" title="Report" ng-click="vm.processReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+        <button class="btn" title="Report" ng-click="vm.openReportModal()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
     </div>
 </h4>
 <!-- <div style="clear:both;">
@@ -569,6 +569,165 @@
                 <tipgrid gridcontainer="vm.invalidInventoryListGridContainer" gridconfig="vm.invalidInventoryGridConfig"
                          results="vm.invalidInventories">
                 </tipgrid>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- RI Process Report Print -->
+<div class="modal" id="RiProcessReportModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width: 1000px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h5 class="modal-title text-center">{{vm.vari[0].RI_PROCESS}}</h5>
+                <div class="modal-title text-right">
+                    <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                    <button type="button" class="btn-sm btn-primary" ng-click="vm.downloadReport()"><i
+                            class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border">{{vm.vari[0].REPORT_OPTION}}</legend>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <label><input type="radio" ng-model="vm.processReport.reportOption"
+                                            ng-change="vm.riReportOptionChanged()" value="selectedCurRi" />
+                                        {{vm.vari[0].PRINT_CURRENTLY_SELECTED_RECEIVING_INSPECTION}}</label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <label><input type="radio" ng-model="vm.processReport.reportOption"
+                                            ng-change="vm.riReportOptionChanged()" value="listOfAllRi" />
+                                        {{vm.vari[0].PRINT_LIST_OF_ALL_RECEIVING_INSPECTIONS_IN_CURRENT_QUERY}}</label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <label><input type="radio" ng-model="vm.processReport.reportOption"
+                                            ng-change="vm.riReportOptionChanged()" value="allRiInCurQuery" />
+                                        {{vm.vari[0].PRINT_ALL_RECEIVING_INSPECTIONS_IN_CURRENT_QUERY}}</label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <label><input type="radio" ng-model="vm.processReport.reportOption"
+                                            ng-change="vm.riReportOptionChanged()" value="selectedRi" />
+                                        {{vm.vari[0].PRINT_SELECTED_RECEIVING_INSPECTIONS}}</label>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                    <div class="col-sm-6">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border">{{vm.vari[0].CRITERIA_OPTIONS}}</legend>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div class="pull-right">
+                                        <label>{{vm.vari[0].INCLUDE_INSPECTION_CRITERIA_ON_REPORT}}
+                                            <input type="checkbox" ng-model="vm.processReport.includeInspectionCriteria"
+                                                ng-change="vm.includeInspectionCriteriaChanged()" /></label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div class="pull-right">
+                                        <label>{{vm.vari[0].INCLUDE_DETAILED_MEASUREMENT_RESULTS}}
+                                            <input type="checkbox"
+                                                ng-model="vm.processReport.includeDetailedMeasurement"
+                                                ng-disabled="vm.detailedMeasurementDisable" /></label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <fieldset class="scheduler-border">
+                                        <legend class="scheduler-border">{{vm.vari[0].MEASUREMENTS}}</legend>
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                <label><input type="radio" ng-model="vm.processReport.measurements"
+                                                        value="printWithCriteria"
+                                                        ng-disabled="!vm.processReport.includeDetailedMeasurement" />
+                                                    {{vm.vari[0].PRINT_WITH_CRITERIA}}</label>
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="col-sm-12">
+                                                <label><input type="radio" ng-model="vm.processReport.measurements"
+                                                        value="printAsCompletelist"
+                                                        ng-disabled="!vm.processReport.includeDetailedMeasurement" />
+                                                    {{vm.vari[0].PRINT_AS_A_COMPLETE_LIST_AT_END_OF_REPORT}}</label>
+                                            </div>
+                                        </div>
+                                    </fieldset>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="pull-right">
+                                    <label>{{vm.vari[0].PRINT_RELATED_ATTACHMENTS}}
+                                        <input type="checkbox"
+                                            ng-model="vm.processReport.printRelatedAttachments" /></label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="pull-right">
+                                    <label>{{vm.vari[0].INCLUDE_PURCHASING_DETAIL}}
+                                        <input type="checkbox"
+                                            ng-model="vm.processReport.includePurchasingDetail" /></label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="pull-right">
+                                    <label>{{vm.vari[0].PRINT_BARCODE_FOR_EACH_SERIAL_NUMBER}}
+                                        <input type="checkbox"
+                                            ng-model="vm.processReport.printBarcodeForEachSN" /></label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="pull-right">
+                                    <label>{{vm.vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER}}
+                                        <input type="checkbox"
+                                            ng-model="vm.processReport.includeImageOnHeader" /></label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="pull-right">
+                                    <label>{{vm.vari[0].INCLUDE_TOOL_NUMBERS_LIST}}
+                                        <input type="checkbox"
+                                            ng-model="vm.processReport.includeToolNumbersList" /></label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="pull-right">
+                                    <label>{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}
+                                        <input type="checkbox"
+                                            ng-model="vm.processReport.showSqlQueryOnReport" /></label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
