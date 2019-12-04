@@ -127,7 +127,7 @@
                         ui-sref="app.masterdata.mdmanufacturingplan.mdmanufacturingplanapproval" aria-controls=""
                         role="tab"> {{vm.vari[0].PLAN_APPROVAL}} </a>
                 </li>
-                <li id="routing" role="presentation" ui-sref-active="active" style="max-width:18em" ng-hide="vm.hideRoutingTab">
+                <li id="routing" role="presentation" ui-sref-active="{'active': 'app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.**'}" style="max-width:18em" ng-hide="vm.hideRoutingTab">
                     <a ng-if="vm.domain.currentSelectedRecord.planNumber == null" id="tab_3"
                         ng-attr-title="{{vm.vari[0].ROUTING}}" class="inner_tab wrap-lablel"
                         aria-controls="" role="tab"> {{vm.vari[0].ROUTING}} </a>
@@ -137,7 +137,7 @@
                         aria-controls="" role="tab"> {{vm.vari[0].ROUTING}} </a>
 
                 </li>
-                <li id="operationCode" role="presentation" ui-sref-active="active" style="max-width:18em">
+                <li id="operationCode" role="presentation" ui-sref-active="{'active': 'app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.**'}" style="max-width:18em">
                     <a ng-if="vm.domain.currentSelectedRecord.planNumber == null" id="tab_3"
                         ng-attr-title="{{vm.vari[0].OPERATION_CODE}}" class="inner_tab wrap-lablel"
                         aria-controls="" role="tab"> {{vm.vari[0].OPERATION_CODE}} </a>
@@ -146,7 +146,7 @@
                         ui-sref="app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodelist({accessType: vm.operationCodeAccessType})"
                         aria-controls="" role="tab"> {{vm.vari[0].OPERATION_CODE}} </a>
                 </li>
-                <li id="specificInstructions" role="presentation" ui-sref-active="active" style="max-width:18em">
+                <li id="specificInstructions" role="presentation" ui-sref-active="{'active': 'app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.**'}" style="max-width:18em">
                     <a ng-if="vm.domain.currentSelectedRecord.planNumber == null" id="tab_3"
                         ng-attr-title="{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}" class="inner_tab wrap-lablel"
                         aria-controls="" role="tab"> {{vm.vari[0].SPECIFIC_INSTRUCTIONS}} </a>
