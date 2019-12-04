@@ -1,4 +1,4 @@
-// LINT_TAG E9F3D564602DC5B2E2458EB472C766B67F4D8C68079E61B387105C7B621CE4B9
+// LINT_TAG 3234A7BE68BD43F49C52D8957066558EAAEA101B62A9B9282E06251060A85155
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -147,6 +147,8 @@ import com.tiptech.tipqadatamodel.dto.SrQICRanksPreviewRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SrQICRanksPreviewResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierListItemDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierMasterAssocitedDocumentsForReportDTO;
+import com.tiptech.tipqadatamodel.dto.ValidateGVendorsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ValidateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.VendorContactDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes.EMAIL_TYPE;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MODULE_NAME;
@@ -2473,5 +2475,19 @@ public class SupplierMasterService {
         }
         return result;
    }
-
+   
+   public ValidateResponseDTO validateGVendors(ValidateGVendorsRequestDTO request){
+       ValidateResponseDTO response = new ValidateResponseDTO();
+       response.setValid(true);
+       List<GVendor> supplierList = request.getSupplierList();
+       for(GVendor item : supplierList){
+           GVendor gVendor = gVendorDAO.getGVendorRecord( item.getVNumber(), item.getBusinessUnit() );
+           if(gVendor == null){
+               response.setValid(false);
+               response.setMessage("THE_SUPPLIER_NUMBER_IS_NOT_VALID_DO_YOU_WISH_TO_CONTINUE");
+               break;
+           }
+       }
+       return response;
+   }
 }
