@@ -710,7 +710,7 @@ public class InterfaceToTipQaDAO {
                     BigDecimal previousUlRev = BigDecimal.ONE;
 
                     if (newRecord) {
-                        ZNextId zNextIdSnUpperLevel = itemDAO.getNext("SN_UPPER_LEVEL", businessUnit, "ULSN");
+                        ZNextId zNextIdSnUpperLevel = itemDAO.getNext("SN_BOM_UPPER", businessUnit, "ULSN");
                         snBomUpper.setUlsn(zNextIdSnUpperLevel.getNextId());
                         snBomUpper.setUlRev(previousUlRev);
                         snBomUpper.setAttachmentGrp(0);
@@ -1009,7 +1009,7 @@ public class InterfaceToTipQaDAO {
                     BigDecimal previousUlRev = BigDecimal.ONE;
 
                     if (newRecord) {
-                        ZNextId zNextIdSnUpperLevel = itemDAO.getNext("SN_UPPER_LEVEL", businessUnit, "ULSN");
+                        ZNextId zNextIdSnUpperLevel = itemDAO.getNext("SN_BOM_UPPER", businessUnit, "ULSN");
                         snBomUpper.setUlsn(zNextIdSnUpperLevel.getNextId());
                         snBomUpper.setUlRev(previousUlRev);
                         snBomUpper.setAttachmentGrp(0);
@@ -2579,7 +2579,7 @@ public class InterfaceToTipQaDAO {
                     BigDecimal previousUlRev = BigDecimal.ONE;
                     
                     if (newRecord) {
-                        ZNextId zNextIdSnUpperLevel = itemDAO.getNext("SN_UPPER_LEVEL", businessUnit, "ULSN");
+                        ZNextId zNextIdSnUpperLevel = itemDAO.getNext("SN_BOM_UPPER", businessUnit, "ULSN");
                         snBomUpper.setUlsn(zNextIdSnUpperLevel.getNextId());
                         snBomUpper.setUlRev(previousUlRev);
                         snBomUpper.setAttachmentGrp(0);
