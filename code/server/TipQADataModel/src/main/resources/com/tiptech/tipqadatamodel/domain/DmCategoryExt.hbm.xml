@@ -4,23 +4,23 @@
 <hibernate-mapping>
     <class name="com.tiptech.tipqadatamodel.domain.DmCategoryExt" optimistic-lock="version" table="DM_CATEGORY_EXT">
         <comment>EXTENSION TABLE FOR NEW WEB DM CATEGORY </comment>
-        <composite-id>
-          <key-property name="revisedBy" type="string">
+ 
+        <id name="dmCategoryPk" type="long">   
+          <column name="DM_CATEGORY_PK" precision="10" scale="0" not-null="true">
+                  <comment>Parent tables pk value</comment>
+          </column>
+        </id>
+        
+        <property name="revisedBy" type="string">
             <column length="8" name="REVISED_BY" not-null="true">
               <comment>Revised By</comment>
             </column>
-          </key-property>
-          <key-property name="businessUnit" type="string">
+        </property>
+        <property name="businessUnit" type="string">
             <column length="3" name="BUSINESS_UNIT" not-null="true">
               <comment>Business Unit</comment>
             </column>
-          </key-property>
-          <key-property name="dmCategoryPk" type="long">
-            <column name="DM_CATEGORY_PK" precision="10" scale="0" not-null="true">
-              <comment>Parent tables pk value</comment>
-            </column>
-          </key-property>
-        </composite-id>
+        </property>
         <property name="dateRevised" type="timestamp">
           <column length="7" name="DATE_REVISED" not-null="true">
             <comment>Date Revised</comment>

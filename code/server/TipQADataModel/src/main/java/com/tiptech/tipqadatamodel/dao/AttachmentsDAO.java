@@ -1,4 +1,4 @@
-// LINT_TAG 49353C3C9FCD7E7B9D45DB821D9E16336A3DECEA22ABCE96232E99EDB40E6552
+// LINT_TAG FFDD7A0CFB57B0836CFA262393920E95E9089AF60D56CC7AD53E7E9511C1F6F9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcCritAttach;
@@ -60,6 +60,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.tiptech.tipqadatamodel.util.NextIdGenerator;
 import com.tiptech.tipqadatamodel.util.NextIdGeneratorFactory;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import static java.util.Objects.isNull;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Root;
@@ -284,19 +285,28 @@ public class AttachmentsDAO extends BaseDAO {
         sql.append("d.LOCATION, ");
         sql.append("d.DMRSN, ");
         sql.append("d.BUSINESS_UNIT, ");
-        sql.append("d.DM_STATUS ");
-        sql.append("FROM DM_DOCUMENT d, DM_TYPE t ");
+        sql.append("d.DM_STATUS, ");
+        sql.append("d.DOCUMENT_IDENTIFIER, ");
+        sql.append("d.PARENT_DOCUMENT, ");
+        sql.append("d.DOCUMENT_REVISION, ");
+        sql.append("d.WHO_RESP, ");
+        sql.append("d.DOC_AUTHOR, ");
+        sql.append("d.OWNER, ");
+        sql.append("d.DEPT_NUMBER, ");
+        sql.append("d.DOC_SUPERSEDED, ");
+        sql.append("d.DOC_REVIEW_DATE, ");
+        sql.append("d.DATE_CREATE, ");
+        sql.append("d.CONTRACT, ");
+        sql.append("d.PROJECT, ");
+        sql.append("d.PRIORITY_RATING, ");
+        sql.append("d.DATE_RELEASED, ");       
+        sql.append("dr.DOCUMENT_STORED_AS, ");        
+        sql.append("d.PROGRAM_CODE "); 
+        sql.append("FROM DM_DOCUMENT d, DM_TYPE t, DM_RELEASED dr ");
         sql.append("WHERE d.DM_STATUS = 'REL' ");
-//        sql.append("  AND d.REVISION = ");
-//        sql.append("      (SELECT MAX (REVISION) ");
-//        sql.append("       FROM DM_DOCUMENT_HIST x ");
-//        sql.append("       WHERE x.DOC_REV = r.DOC_REV ");
-//        sql.append("         AND x.DMSN = d.DMSN ");
-//        sql.append("         AND x.BUSINESS_UNIT = d.BUSINESS_UNIT) ");
-//        sql.append("  AND r.DOC_REV_INDEX = ");
-//        sql.append("      (SELECT MAX (DOC_REV_INDEX) ");
-//        sql.append("       FROM DM_RELEASED x ");
-//        sql.append("       WHERE x.DMSN = r.DMSN AND x.BUSINESS_UNIT = r.BUSINESS_UNIT) ");
+        sql.append("  AND dr.DMSN = d.DMSN ");
+        sql.append("  AND dr.BUSINESS_UNIT = d.BUSINESS_UNIT ");
+        sql.append("  AND dr.DOC_REV = d.DOC_REV ");
         sql.append("  AND t.DM_TYPE_CODE = d.DM_TYPE_CODE ");
         sql.append("  AND t.BUSINESS_UNIT IN :businessUnits ");
         sql.append("  AND d.DM_TYPE_CODE NOT IN ");
@@ -341,13 +351,91 @@ public class AttachmentsDAO extends BaseDAO {
             sql.append("      (SELECT DMSN ");
             sql.append("       FROM DM_DOCUMENT_TO_KEYWORD ");
             sql.append("       WHERE (KEYWORD LIKE :keyword) ");
-            sql.append("         AND BUSINESS_UNIT = r.BUSINESS_UNIT) ");
+            sql.append("         AND BUSINESS_UNIT = d.BUSINESS_UNIT) ");
         }
         if(req.isFindFillInTemplates()) {
             sql.append("  AND d.IS_FILL_IN_TEMPLATE = 'T' ");
         } else {
             sql.append("  AND d.IS_FILL_IN_TEMPLATE <> 'T' ");
         }
+        
+        if(!StringHelper.isNullorEmpty(req.getIdentifier())) {
+            sql.append(" AND d.DOCUMENT_IDENTIFIER LIKE :identifier ");
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getDepartmentNumber())) {
+            sql.append(" AND d.DEPT_NUMBER LIKE :departmentNumber ");
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getProgramCode())) {
+            sql.append(" AND d.PROGRAM_CODE LIKE :programCode "); 
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getAssignedTo())) {
+            sql.append(" AND d.WHO_RESP LIKE :assignedTo ");
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getAuthor())) {
+            sql.append(" AND d.DOC_AUTHOR LIKE :author ");
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getOwner())) {
+            sql.append(" AND d.OWNER LIKE :owner ");
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getContract())) {
+            sql.append(" AND d.CONTRACT LIKE :contract ");
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getProject())) {
+            sql.append(" AND d.PROJECT LIKE :project ");
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getPriorityRating())) {
+            sql.append(" AND d.PRIORITY_RATING LIKE :priorityRating ");
+        }
+        
+        if(!isNull(req.getDateCreatedTo())){
+            sql.append(" and d.DATE_CREATE <= :dateCreatedTo \n");
+        }
+        if(!isNull(req.getDateCreatedFrom())){
+            sql.append(" and d.DATE_CREATE >= :dateCreatedFrom \n");
+        }
+        
+        if(!isNull(req.getDateReleasedTo())){
+            sql.append(" and d.DATE_RELEASED <= :dateReleasedTo \n");
+        }
+        if(!isNull(req.getDateReleasedFrom())){
+            sql.append(" and d.DATE_RELEASED >= :dateReleasedFrom \n");
+        }
+        
+        if(!isNull(req.getDatePeriodicReviewTo())){
+            sql.append(" and d.DOC_REVIEW_DATE <= :datePeriodicReviewTo \n");
+        }
+        if(!isNull(req.getDatePeriodicReviewFrom())){
+            sql.append(" and d.DOC_REVIEW_DATE >= :datePeriodicReviewFrom \n");
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getPartNumber())) {
+            sql.append("  AND d.DMSN IN ");
+            sql.append("      (SELECT DMSN ");
+            sql.append("       FROM G_DM_ITEM_MASTER_REL ");
+            sql.append("       WHERE (PART_NUMBER LIKE :partNumber) ");
+            sql.append("         AND BUSINESS_UNIT = d.BUSINESS_UNIT) ");
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getCustomer())) {
+            sql.append("  AND d.DMSN IN ");
+            sql.append("      (SELECT DD.DMSN ");
+            sql.append("       FROM G_DM_CUSTOMER_REL DCL, DM_DOCUMENT DD, G_CUSTOMER GC ");
+            sql.append("       WHERE DCL.G_CUSTOMER_PK in ");
+            sql.append("         (SELECT G_CUSTOMER_PK ");
+            sql.append("         FROM G_CUSTOMER ");
+            sql.append("         WHERE CUSTOMER_NUMBER = :customer ");
+            sql.append("         AND  BUSINESS_UNIT = d.BUSINESS_UNIT) ");
+            sql.append("       AND DD.DM_DOCUMENT_PK = DCL.DM_DOCUMENT_PK) ");
+        }
+            
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameterList("businessUnits", businessUnits);
@@ -375,6 +463,74 @@ public class AttachmentsDAO extends BaseDAO {
         }
         if(!StringHelper.isNullorEmpty(req.getKeyword())) {
             query.setParameter("keyword", req.getKeyword());
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getIdentifier())) {
+            query.setParameter("identifier", req.getIdentifier());
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getDepartmentNumber())) {
+            query.setParameter("departmentNumber", req.getDepartmentNumber());
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getProgramCode())) {
+            query.setParameter("programCode", req.getProgramCode()); 
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getAssignedTo())) {
+            query.setParameter("assignedTo", req.getAssignedTo());
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getAuthor())) {
+            query.setParameter("author", req.getAuthor());
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getOwner())) {
+            query.setParameter("owner", req.getOwner());
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getContract())) {
+            query.setParameter("contract", req.getContract());
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getProject())) {
+            query.setParameter("project", req.getProject());
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getPriorityRating())) {
+            query.setParameter("priorityRating", req.getPriorityRating());
+        }
+        
+        if(req.getDateCreatedTo() != null) {
+            query.setParameter("dateCreatedTo", dateUtils.addDay(req.getDateCreatedTo(), 1));
+        }
+        
+        if(req.getDateCreatedFrom() != null) {
+            query.setParameter("dateCreatedFrom", req.getDateCreatedFrom());
+        }
+        
+        if(req.getDateReleasedTo() != null) {
+            query.setParameter("dateReleasedTo", dateUtils.addDay(req.getDateReleasedTo(), 1));
+        }
+        
+        if(req.getDateReleasedFrom() != null) {
+            query.setParameter("dateReleasedFrom", req.getDateReleasedFrom());
+        }
+        
+        if(req.getDatePeriodicReviewTo() != null) {
+            query.setParameter("datePeriodicReviewTo", dateUtils.addDay(req.getDatePeriodicReviewTo(), 1));
+        }
+        
+        if(req.getDatePeriodicReviewFrom() != null) {
+            query.setParameter("datePeriodicReviewFrom", req.getDatePeriodicReviewFrom());
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getPartNumber())) {
+            query.setParameter("partNumber", req.getPartNumber());
+        }
+        
+        if(!StringHelper.isNullorEmpty(req.getCustomer())) {
+            query.setParameter("customer", req.getCustomer());
         }
         
         List<Object[]> resultList = query.list();

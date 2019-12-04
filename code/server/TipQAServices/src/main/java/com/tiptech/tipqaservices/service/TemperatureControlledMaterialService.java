@@ -1,4 +1,4 @@
-// LINT_TAG 125728E17FDC47E45470CB896251FF7E1F3F4E43CD912F2DD015A79A2A51DF92
+// LINT_TAG DA737E37092A9B502792C985EE37CEE6A3E0EDF266E3FFFE331069E1E12C2B6D
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -359,10 +359,9 @@ public class TemperatureControlledMaterialService {
                         long mtsn = memoService.saveMemo("G", expirSupOverride.getBusinessUnit(), expirSupOverride.getComments(), new Long(0));
                         expirSupOverride.setOverrideMtsn(mtsn);
                     }
-                    expirSupOverride.setModLinkPk(inventoryHistRecord.getTcmInventoryHistPk());
-                    expirSupOverride.setModLinkRev(inventoryHistRecord.getRevision());
-                    expirSupOverride.setBusinessUnit(inventoryHistRecord.getBusinessUnit());
-                    expirSupOverride.setDateApproved(inventoryHistRecord.getDateRevised());
+                    expirSupOverride.setModLinkPk(transactionRecord.getTcmTransactionPk());
+                    expirSupOverride.setBusinessUnit(transactionRecord.getBusinessUnit());
+                    expirSupOverride.setDateApproved(transactionRecord.getDateRevised());
                 }
             }
         }
@@ -620,10 +619,9 @@ public class TemperatureControlledMaterialService {
                         long mtsn = memoService.saveMemo("G", expirSupOverride.getBusinessUnit(), expirSupOverride.getComments(), new Long(0));
                         expirSupOverride.setOverrideMtsn(mtsn);
                     }
-                    expirSupOverride.setModLinkPk(inventoryHistRecord.getTcmInventoryHistPk());
-                    expirSupOverride.setModLinkRev(inventoryHistRecord.getRevision());
-                    expirSupOverride.setBusinessUnit(inventoryHistRecord.getBusinessUnit());
-                    expirSupOverride.setDateApproved(inventoryHistRecord.getDateRevised());
+                    expirSupOverride.setModLinkPk(transactionRecord.getTcmTransactionPk());
+                    expirSupOverride.setBusinessUnit(transactionRecord.getBusinessUnit());
+                    expirSupOverride.setDateApproved(transactionRecord.getDateRevised());
                 }
             }
         }

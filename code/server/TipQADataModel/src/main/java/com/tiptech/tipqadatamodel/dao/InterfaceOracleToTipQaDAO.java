@@ -1,4 +1,4 @@
-// LINT_TAG 9A287F346DFF209F4087A2AEFA496413AE312B6DC170CDA902A2427B0CDFFFCE
+// LINT_TAG E3E8AEC212E9EFFD1EF574D5074E4BA0F4E0444606D4B6238A40797E3E628B86
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -242,7 +242,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     if (!isDeletionViewPresent || (agentOptions.explodeBOM && !isRedesDeletionViewPresent)) {
                         String viewName = isDeletionViewPresent ? "TIPQA_MBOM_DV" : "TIPQA_MBOM_RDES_DV";
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,  "BOM Deletion View: " + viewName + " is missing", logs);
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,  "BOM Deletion View: " + viewName + " is missing", logs);
                     }
 
                     StringBuilder sql = new StringBuilder(1024);
@@ -863,6 +863,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         }
                     }
                 } catch (Exception ex) {
+                        ex.printStackTrace();
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                 "InterfaceOracleToTipQaDAO.processAgentWorkOrder Exception: " + ex.getMessage(), logs);
                 }  finally {
@@ -1056,6 +1057,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             }
             }
         } catch (Exception ex) {
+            ex.printStackTrace();
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceOracleToTipQaDAO.processAgentWorkOrder Exception: " + ex.getMessage(), logs);
         } finally {
@@ -1098,7 +1100,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     if (!isDeletionViewPresent || (agentOptions.explodeBOM)) {
                         String viewName = "TIPQA_WOBOM_DV";
-                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, "Work Order BOM Deletion View: " + viewName + " is missing");        
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Work Order BOM Deletion View: " + viewName + " is missing");        
                     }
 
                     StringBuilder sql = new StringBuilder(1024);
@@ -1218,6 +1220,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 }
             }
         } catch (Exception e) {
+            e.printStackTrace();
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceOracleToTipQaDAO.processAgentWorkOrder Exception: " + e.getMessage(), logs);
         }
@@ -3064,7 +3067,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
     private String getPoLineAttachmentSql(String viewName,  OracleToQAOptions agentOptions, Date lastRan) {
         boolean skip = false;
-        if(viewName == "TIPQA_PO_ATTACHMENTS_DV") {
+        if("TIPQA_PO_ATTACHMENTS_DV".equals(viewName)) {
             skip = true;
         }
         StringBuilder sql = new StringBuilder(1024);
@@ -3434,7 +3437,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     }
                     }
                     else{
-                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                            "PoLine Agent Warning: " + deleteViewName + " not found");
                     }
                     
@@ -3584,7 +3587,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 }
             }
             else {
-                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                            "Routing agent Error: " + "TIPQA_ROUTING_DV" + " not found");           
             }
             sql.append(") ");
@@ -3848,6 +3851,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             }
             return  response;
         } catch (Exception ex) {
+            ex.printStackTrace();
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceOracleToTipQaDAO.processAgentWorkOrder Exception: " + ex.getMessage(), logs);
             throw ex;

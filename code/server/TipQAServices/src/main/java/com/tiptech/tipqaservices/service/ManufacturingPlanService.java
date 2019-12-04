@@ -1,4 +1,4 @@
-// LINT_TAG EFCB032515FD713D5DD3F6432E7F85FA5DE1D2C1A0586101BCFE045640243A48
+// LINT_TAG 9CC1B97CF01A8AF874341AFDFC2106F1F1FCEC4B754CE6D31BAB32A4CE388814
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1402,9 +1402,11 @@ public class ManufacturingPlanService {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         response.setSummeryChanges(manufacturingPlanDAO.getSummaryChangeEventRecord(request.getPlanNumber(), request.getPlanRevision(), businessUnitList, null));
         GManufacturingPlan gManufacturingPlan = manufacturingPlanDAO.getManufacturingPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnitList, null);
-        response.setDateModified(gManufacturingPlan.getDateModified());
-        response.setAuditRevision(gManufacturingPlan.getAuditRevision());
-        response.setRevisedBy(gManufacturingPlan.getWhoModified());
+        if(gManufacturingPlan != null) {
+            response.setDateModified(gManufacturingPlan.getDateModified());
+            response.setAuditRevision(gManufacturingPlan.getAuditRevision());
+            response.setRevisedBy(gManufacturingPlan.getWhoModified());
+        }
         return response;
     }
     

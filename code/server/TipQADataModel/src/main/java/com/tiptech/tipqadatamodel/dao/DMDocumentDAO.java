@@ -1,4 +1,4 @@
-// LINT_TAG 1226BF9451C7502B9007F1DBB2AB084CA0680AA539AABFF3EE44E8909238A67A
+// LINT_TAG 60F61F71FF2074509D196D5905299991F18B0CBE97BB25ECE64BF81B86A3818E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -45,6 +45,7 @@ import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
+import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -109,7 +110,8 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( "       DM_DOCUMENT.DOC_AUTHOR, \n" );
         sql.append( "       DM_DOCUMENT.OWNER, \n" );
         sql.append( "       DM_DOCUMENT.DATE_MODIFIED, \n" );
-        sql.append( "       DM_DOCUMENT.FILENAME \n" );
+        sql.append( "       DM_DOCUMENT.FILENAME, \n" );
+        sql.append( "       DM_DOCUMENT.DOC_REVIEW_DATE \n" );
         sql.append( "FROM DM_DOCUMENT \n" );
         sql.append( "INNER JOIN G_DM_VENDOR_REL ON G_DM_VENDOR_REL.DMSN = DM_DOCUMENT.DMSN \n" );
         sql.append( "    AND G_DM_VENDOR_REL.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n" );
@@ -128,7 +130,8 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( "  DM_DOCUMENT.DOC_AUTHOR, \n" );
         sql.append( "  DM_DOCUMENT.OWNER, \n" );
         sql.append( "  DM_DOCUMENT.DATE_MODIFIED, \n" );
-        sql.append( "  DM_DOCUMENT.FILENAME \n" );
+        sql.append( "  DM_DOCUMENT.FILENAME, \n" );
+        sql.append( "  DM_DOCUMENT.DOC_REVIEW_DATE \n" );
         sql.append( "FROM DM_DOCUMENT \n" );
         sql.append( "INNER JOIN DM_RELEASED ON DM_RELEASED.DMSN = DM_DOCUMENT.DMSN \n" );
         sql.append( "  AND DM_RELEASED.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n" );
@@ -157,8 +160,9 @@ public class DMDocumentDAO extends BaseDAO {
             document.setDeptNumber( (String) item[7] );
             document.setDocAuthor( (String) item[8] );
             document.setOwner( (String) item[9] );
-            document.setDateModified( (Date) item[10] );
+            document.setDateModified( (Timestamp) item[10] );
             document.setFilename( (String) item[11] );
+            document.setDocReviewDate( (Timestamp) item[12] );
 
             response.add( document );
         }

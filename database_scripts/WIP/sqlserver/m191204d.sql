@@ -1,0 +1,9 @@
+-- create extension table for g_auto_level to hold revised date/who information
+
+CREATE TABLE G_AUTO_LEVEL_EXT (
+  G_AUTO_LEVEL_PK  NUMERIC(10)  NOT NULL,
+  REVISED_BY NVARCHAR(8)  NOT NULL,
+  DATE_REVISED  DATETIME  NOT NULL
+);
+
+CREATE UNIQUE INDEX G_AUTO_LEVEL_EXT001 ON G_AUTO_LEVEL_EXT (G_AUTO_LEVEL_PK);

@@ -1,4 +1,4 @@
-// LINT_TAG C721FD976AE262742FF069186D327F5069442E0BDA66C8ED790D9722D8F294E3
+// LINT_TAG C003958CEEA16FBE7245C7EB3E2F0B8FE3D4A57E652CE71356712899A8E8F1E3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -104,6 +104,8 @@ import com.tiptech.tipqadatamodel.aspect.LoggableProcessScreen;
 import com.tiptech.tipqadatamodel.dto.GVendorResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SrQICRanksPreviewRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SrQICRanksPreviewResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ValidateGVendorsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ValidateResponseDTO;
 import com.tiptech.tipqaservices.dto.SiteDetailsListResultDTO;
 import java.util.ArrayList;
 import java.util.List;
@@ -1198,6 +1200,21 @@ public class SupplierMasterController {
             }
         } catch ( Exception e ) {
             result = new GVendorResponseDTO();
+            logger.error( e.getMessage(), e );
+            result.setMessage( e.getMessage() );
+        }
+        return result;
+    }
+    
+    @RequestMapping( value = "/sm/validateGVendors", method = RequestMethod.PUT )
+    public ValidateResponseDTO validateGVendors (@RequestBody ValidateGVendorsRequestDTO req) {
+        ValidateResponseDTO result = null;
+        try {
+            if (req != null && req.validate()) {
+                result = supplierMasterService.validateGVendors(req);
+            }
+        } catch ( Exception e ) {
+            result = new ValidateResponseDTO();
             logger.error( e.getMessage(), e );
             result.setMessage( e.getMessage() );
         }
