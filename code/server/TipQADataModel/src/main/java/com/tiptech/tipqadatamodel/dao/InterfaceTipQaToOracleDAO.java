@@ -1,4 +1,4 @@
-// LINT_TAG F7F52F2EEDA1DA66DC0BA27F6CC01064618AADC04B6D213882DCA4EE38D346EA
+// LINT_TAG E229C9785DD8A2C9D2404F19878F6E9F0988B77216A4E828200040CC3AE8A90
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.QAToOracleOptions;
 import com.tiptech.tipqadatamodel.domain.RiPoDistributions;
+import com.tiptech.tipqadatamodel.domain.SrReceiver;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
@@ -50,6 +51,7 @@ import static java.util.Objects.isNull;
 
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.internal.SessionImpl;
+import org.springframework.beans.BeanUtils;
 
 /**
  * @author mob
@@ -80,6 +82,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
     @Autowired
     private GWorkOrderDAO gWorkOrderDAO;
+
+    @Autowired
+    private SrReceiverDAO srReceiverDAO;
 
     @PostConstruct
     public void getEBSConnection() throws Exception {
@@ -2483,12 +2488,16 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             List<Object[]> orgCodeToOrgIdMap = getOrgCodeToOrgIdMap(agentInfo, session, logId, logs);
             
             GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
+            List<String> buList = new ArrayList<>();
+            buList.add(gBusinessUnit.getBusinessUnit());
+            buList.add(gBusinessUnit.getParentBu());
             gHostTrans = getGHostTransRecordsForReceiverOut(agentInfo, "RI", "R", logId, logs, agentInfo.getBusinessUnit());
             List<GHostTrans> gHostTransCurrentItem = new ArrayList<>();
             
             for (GHostTrans gHostTransItem : gHostTrans) {
                 Long orgId = getOrgIdFromMap(orgCodeToOrgIdMap, agentInfo, gHostTransItem.getWarehouse(), logId, logs);
-                gHostTransCurrentItem.add(gHostTransItem);
+                List<GHostTrans> gHostTransCurrentItemList = getAllGHostTransForReceiver(gHostTransItem, buList);
+                gHostTransCurrentItem.addAll(gHostTransCurrentItemList);
                 if ((transactionOption == 0 || transactionOption == 1)
                         && !anyQtyHasNegativeValue(agentInfo, gHostTransItem, logId, logs)
                         && "F".equals(gBusinessUnit.getOraMaterialLotTransaction())
@@ -2714,5 +2723,21 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         response &= !StringHelper.isNullorEmpty(gWareHouse.getLocationScrap());
         response &= !StringHelper.isNullorEmpty(gWareHouse.getLocationScrapBin());
         return response;
+    }
+    
+    private List<GHostTrans> getAllGHostTransForReceiver(GHostTrans gHostTrans, List<String> businessUnits){
+        List<GHostTrans> gHostTransCurrentItemList = new ArrayList<>();
+        if("MULTIPLE".equals(gHostTrans.getHostOrderNumber())){
+            List<SrReceiver> srReceiverListFOrGHostTrans = srReceiverDAO.getSrReceiverList(gHostTrans.getQaOrderNumber(), businessUnits);
+            for(SrReceiver srReceiver: srReceiverListFOrGHostTrans){
+                GHostTrans gHostTransToBeInserted = new GHostTrans();
+                BeanUtils.copyProperties(gHostTrans, gHostTransToBeInserted);
+                gHostTransToBeInserted.setHostOrderNumber(srReceiver.getHostOrderNumber());
+                gHostTransCurrentItemList.add(gHostTransToBeInserted);
+            }
+        }else{
+            gHostTransCurrentItemList.add(gHostTrans);
+        }
+        return gHostTransCurrentItemList;
     }
 }
