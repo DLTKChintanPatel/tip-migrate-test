@@ -1,4 +1,4 @@
-// LINT_TAG 6A7C46F9727A697B5794367A31A9EF528FBC753AA0CBA2BE518D6C2E2CC6778A
+// LINT_TAG B2E941C5E4F69B6FDDD05555B0B77CD360AAAB99943DD080B3AE606B7B2D875F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -542,12 +542,11 @@ class ComplaintHandlingController extends ComponentController {
 
     allowNcCreate() {
         let result = false;
-        if (this.domain.getProcessEnabled() &&
-            this.domain.ncPwadmin &&
+        if (this.domain.ncPwadmin &&
             this.domain.ncPwadmin.allowDocumentCreation == 'T' &&
             this.domain.chData && this.domain.chData.chTypeObject && this.domain.chData.chTypeObject.usingNcTrace == 'T' &&
-            (this.domain.chData.chRecord.chStatus == 'WE' || this.domain.chData.chRecord.chStatus == 'WCA')) {
-            // this.domain.chData.chProductComplaint && this.domain.chData.chProductComplaint.length > 0) {
+            (this.domain.chData.chRecord.chStatus == 'WE' || this.domain.chData.chRecord.chStatus == 'WCA') &&
+            this.domain.chData.chProductComplaint && this.domain.chData.chProductComplaint.length > 0) {
             result = true;
         }
         return result;
@@ -555,8 +554,7 @@ class ComplaintHandlingController extends ComponentController {
 
     allowCaCreate() {
         return (
-            (this.domain.getProcessEnabled() &&
-                this.domain.caPwadmin &&
+            (this.domain.caPwadmin &&
                 this.domain.caPwadmin.allowDocumentCreation == 'T' &&
                 this.domain.chData && this.domain.chData.chTypeObject && this.domain.chData.chTypeObject.usingCaTrace == 'T' &&
                 (this.domain.chData.chRecord.chStatus == 'WE' || this.domain.chData.chRecord.chStatus == 'WCA') &&

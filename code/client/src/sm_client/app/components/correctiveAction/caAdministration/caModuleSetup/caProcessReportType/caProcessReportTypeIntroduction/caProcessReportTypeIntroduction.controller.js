@@ -1,11 +1,11 @@
-// LINT_TAG 1CFBD285A48077CF0468752931CDF6CB7DE6A074DD054EB662972059ED574459
+// LINT_TAG CD082F37EA2DBA96962BD3BA98E2880E661CA176E8E152FAC0360BB5BC5D844F
 'use strict';
 import $log from 'hlog';
-import CaProcessReportTypeController from '../caProcessReportType.controller'
+import CaProcessReportTypeController from '../caProcessReportType.controller';
 
 class CaProcessReportTypeIntroductionController extends CaProcessReportTypeController {
     constructor(caProcessReportTypeIntroductionService, dataService, $state, caProcessReportTypeDomain, $stateParams, $q, $scope, $location, $timeout, caProcessReportTypeService, messageDialogBoxService) {
-        super("caProcessReportTypeIntroduction", caProcessReportTypeService, dataService, $state, caProcessReportTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("caProcessReportTypeIntroduction", caProcessReportTypeService, dataService, $state, caProcessReportTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -32,14 +32,16 @@ class CaProcessReportTypeIntroductionController extends CaProcessReportTypeContr
             };
             if (caProcessReportTypeIntroRequestDto.mtsn != null && caProcessReportTypeIntroRequestDto.mtsn != 0) {
                 this.caProcessReportTypeIntroductionService.getMemoText( caProcessReportTypeIntroRequestDto ).then( data => {
-                    if(data.message) {
+                    if (data.message) {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.introLoading = true;
                         this.domain.currentSelectedRecord.introTextUpdated = false;
                         this.domain.currentSelectedRecord.introText = data.memoHtml;
-                        setTimeout(() => { this.introLoading = false; }, 300);
+                        setTimeout(() => {
+                            this.introLoading = false;
+                        }, 300);
                     }
                 });
             } else {
@@ -59,14 +61,16 @@ class CaProcessReportTypeIntroductionController extends CaProcessReportTypeContr
             };
             if (caProcessReportTypeHeaderRequestDto.mtsn != null && caProcessReportTypeHeaderRequestDto.mtsn != 0) {
                 this.caProcessReportTypeIntroductionService.getMemoText( caProcessReportTypeHeaderRequestDto ).then( data => {
-                    if(data.message) {
+                    if (data.message) {
                         let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.headerLoading = true;
                         this.domain.currentSelectedRecord.pageHeaderTextUpdated = false;
                         this.domain.currentSelectedRecord.pageHeaderText = data.memoHtml;
-                        setTimeout(() => { this.headerLoading = false; }, 300);
+                        setTimeout(() => {
+                            this.headerLoading = false;
+                        }, 300);
                     }
                 });
             } else {
@@ -80,7 +84,7 @@ class CaProcessReportTypeIntroductionController extends CaProcessReportTypeContr
         $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
         switch ( eventType ) {
-            case "stateChange":
+            case "stateChange": {
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
                 let goingToState = super.getGoingToState();
@@ -91,6 +95,7 @@ class CaProcessReportTypeIntroductionController extends CaProcessReportTypeContr
                 }
                 doLogout = false;
                 break;
+            }
         }
         return doLogout;
     }

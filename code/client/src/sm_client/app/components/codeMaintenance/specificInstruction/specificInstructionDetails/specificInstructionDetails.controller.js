@@ -1,4 +1,4 @@
-// LINT_TAG 7C66F010EBB99A0FCD6E698CB05D5B92B37201B16A14839C40398A988F2F91A9
+// LINT_TAG 688BE3528B11F66DD763D0E9D1D2943F3D41578BEB5DB090CBC9ED94DE577E94
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -280,6 +280,10 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         } else {
             this.specificInstructionRecord.specificInstruction = '';
         }
+        setTimeout( function () {
+            $('.note-editable').attr('contenteditable', true);
+            $('#summernote').summernote('enable');
+        }, 500 );
     }
 
     cancelChanges () {

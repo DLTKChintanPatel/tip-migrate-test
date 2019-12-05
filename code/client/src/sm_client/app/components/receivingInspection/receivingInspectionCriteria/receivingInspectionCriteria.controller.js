@@ -1,4 +1,4 @@
-// LINT_TAG 32E1107D8789AE5CA5AD7928EE35C49D2BA09A13C97CA768D9936C915F495623
+// LINT_TAG 2EABC600A27D06C91CC12002F3845B3065A1793613F96BD3C10C01DA30A8DCAB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -514,7 +514,11 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     let defectCodes = angular.copy(self.inspectionData.defectCodes);
                     defectCodes.push({ "defectCode": '' });
                     col.lookup = {
-                        "dataSource":  defectCodes,
+                        "dataSource": function (options) {
+                            return {
+                                "store": defectCodes
+                            };
+                        },
                         "valueExpr":   'defectCode',
                         "displayExpr": (item) => {
                             if (item) {
@@ -555,7 +559,11 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     let operationStati = angular.copy(self.inspectionData.operationStati);
                     operationStati.push({ "statusCode": '' });
                     col.lookup = {
-                        "dataSource":  operationStati,
+                        "dataSource": function (options) {
+                            return {
+                                "store": operationStati
+                            };
+                        },
                         "valueExpr":   'statusCode',
                         "displayExpr": 'statusCode'
                     };
@@ -603,6 +611,14 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
+            if (e.dataField == 'defectCode' && e.parentType == 'dataRow' && !(e.row.data.isMeasurementFailed || (e.row.data.measurementType == 'A' && e.row.data.attribute == 'FAIL'))) {
+                e.cancel = true;
+                return;
+            }
+            if (e.dataField == 'operationStatus' && e.parentType == 'dataRow' && !(e.row.data.attribute || (e.row.data.measure !== null && e.row.data.measure !== undefined))) {
+                e.cancel = true;
+                return;
+            }
             if (e.row && this.hasValidationFailed(e.row.data.critCode, e.row.data.riResultPk)) {
                 // e.editorOptions.disabled = true;
                 e.cancel = true;

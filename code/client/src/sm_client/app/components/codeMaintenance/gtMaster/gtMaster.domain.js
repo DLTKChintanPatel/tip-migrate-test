@@ -1,4 +1,4 @@
-// LINT_TAG 781132D27C43EF1A14C8A0B755472319026A2FD7B7883D5DEE6D2BABE22EDC65
+// LINT_TAG 364ED583217181F759FBC5638453B1F408925BED81081567A6010BC353C6E7B3
 'use strict';
 import $log from 'hlog';
 
@@ -16,6 +16,8 @@ class GTMasterDomain {
         this.currentSelectedRecord = [];
         this.activeRecords = true;
         this.isGtMasterRecReadOnly = false;
+        this.copyWizardNewRecordAssetNumber = "";
+        this.copyWizardNewRecordList = [];
     }
 
     createRecord() {

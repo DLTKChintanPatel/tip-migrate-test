@@ -1,4 +1,4 @@
-// LINT_TAG 7A979795DA8207FDA77571840D454AEC714F2CC2B4C6BA15E823D490BC7A5B71
+// LINT_TAG 6BEE48A4CA3ACA2130239C918503C1D2485D9072E658BE4FDF72142E1AD18315
 'use strict';
 import $log from 'hlog';
 
@@ -14,6 +14,7 @@ class ReceivingInspectionDomain {
         this.currentSelectedAssociatedSubTierSuppliers = [];
         this.allowViewEditInspections = false;
         this.lockedSn = 0;
+        this.saveRiSubTiersFromInitiation = false;
         // Query Check boxes
         this.queryCheckBoxData = {};
         this.clearQueryCheckBoxData();

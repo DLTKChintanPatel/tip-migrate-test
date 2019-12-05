@@ -1,3 +1,4 @@
+// LINT_TAG 802DEF39802E7535EAE3E9439E9F19EE26325A730C8B41999C44C88AB3FE901F
 'use strict';
 import $log from 'hlog';
 import AmPassFailCodeController from '../amPassFailCode.controller';

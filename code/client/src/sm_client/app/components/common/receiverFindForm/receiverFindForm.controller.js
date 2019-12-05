@@ -1,4 +1,4 @@
-// LINT_TAG B742A32E813BBE494ADD7055AF419886C6C349A2EBA7F4F4FB3D4B6D1E6BD181
+// LINT_TAG E2A41BD414CDB2B34B5D0C3A2B82E13B25960D9314079D2CFD5B3E7D3B356021
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -303,11 +303,18 @@ export function openReceiverFindForm ( pageScope, pnValue ) {
             modalScope.isPartNumReadOnly = true;
             modalScope.isSupplierReadOnly = true;
         } else {
-            modalScope.isPartNumReadOnly = false;
-            modalScope.isSupplierReadOnly = false;
-            modalScope.findForm.partNumber = "";
-            modalScope.findForm.supplier = "";
-            modalScope.findForm.siteCode = "";
+            if (parentScope.name == "smAssociatedDocuments") {
+                modalScope.findForm.supplier = parentScope.domain.currentSupplierNumber;
+                modalScope.findForm.siteCode = parentScope.domain.currentSiteCode;
+                modalScope.isPartNumReadOnly = false;
+                modalScope.isSupplierReadOnly = true;
+            } else {
+                modalScope.isPartNumReadOnly = false;
+                modalScope.isSupplierReadOnly = false;
+                modalScope.findForm.partNumber = "";
+                modalScope.findForm.supplier = "";
+                modalScope.findForm.siteCode = "";
+            }
         }
     } else if (pnValue) {
         modalScope.findForm.partNumber = pnValue;

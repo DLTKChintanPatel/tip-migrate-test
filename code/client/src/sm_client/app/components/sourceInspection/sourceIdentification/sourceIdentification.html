@@ -114,13 +114,23 @@
                                 <input type="text" class="form-control input-width" ng-model="vm.endSerialNum" name="none" autocomplete="off">
                             </div>
                         </div>
-                        <div ng-show="vm.invalidSerialRange" class="alert alert-danger">
-                            <strong>{{vm.invalidSerialRangeMessage}}</strong>
+                        <div class="row">
+                            <div ng-show="vm.invalidSerialRange" class="alert alert-danger">
+                                <strong>{{vm.invalidSerialRangeMessage}}</strong>
+                            </div>
                         </div>
-                        <div class="modal-footer">
+                        <div class="row">
                             <button type="button" class="btn-sm btn-primary" ng-click="vm.clearSerialNums()">{{vm.vari[0].CLEAR}}</button>
                             <button type="button" class="btn-sm btn-primary" ng-click="vm.generateSerialNums()">{{vm.vari[0].ADD}}</button>
                             <!-- <button type="button" class="btn-sm btn-primary" ng-click="vm.cancleSI()" data-dismiss="modal">{{vm.vari[0].ADD_SN_SIDE}}</button> -->
+                        </div>
+                        <div class="row" style="margin-top: 5px">
+                            <button type="button" class="btn-sm btn-primary" ng-attr-title="{{vm.vari[0].ADD_SERIALS_FROM_FILE}}" ng-click="vm.addSerialsFromFile()">
+                                {{vm.vari[0].ADD_SERIALS_FROM_FILE}}
+                            </button>
+                        </div>
+                        <div class="row">
+                            <label class="smallText" ng-attr-title="{{vm.vari[0].TXT_FILES_ONLY}}">{{vm.vari[0].TXT_FILES_ONLY}}</label>
                         </div>
                     </div>
                 </div>

@@ -76,7 +76,7 @@
                             <label >{{vm.vari[0].SUPPLIER}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input ng-disabled="vm.userData.restrictSupplier" type="text" class="form-control input-sm " list="supplierMRUList" ng-model="vm.findForm.supplier" capitalize="true" name="none" autocomplete="off"/>
+                            <input ng-disabled="vm.userData.restrictSupplier || vm.isSupplierSiteReadOnly" type="text" class="form-control input-sm " list="supplierMRUList" ng-model="vm.findForm.supplier" capitalize="true" name="none" autocomplete="off"/>
                             <datalist id="supplierMRUList">
                                 <option ng-repeat="mruData in vm.supplierMRUValues" value="{{mruData}}"></option>
                             </datalist>
@@ -109,7 +109,7 @@
                             <label >{{vm.vari[0].SITE_CODE}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " list="siteCodeMRUList" ng-model="vm.findForm.siteCode"  name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm " ng-disabled="vm.isSupplierSiteReadOnly" list="siteCodeMRUList" ng-model="vm.findForm.siteCode"  name="none" autocomplete="off"/>
                             <datalist id="siteCodeMRUList">
                                 <option ng-repeat="mruData in vm.siteCodeMRUValues" value="{{mruData}}"></option>
                             </datalist>

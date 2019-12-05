@@ -1,4 +1,4 @@
-// LINT_TAG 7FD9647417B989507621DA03723E37509863C44BBB728592FB491910A2E9601F
+// LINT_TAG AA502F21054018163BCD89F61D582D8DEDD6F6CBE64202991383E21BAA327723
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -901,7 +901,6 @@ class ChIdentificationController extends ComplaintHandlingController {
     }
 
     getSerialCreate() {
- 
         let params = {
             "chsn":         this.chRecord.chsn,
             "businessUnit": this.chRecord.businessUnit,
@@ -968,6 +967,42 @@ class ChIdentificationController extends ComplaintHandlingController {
         this.serialPattern = "";
         this.startSerialNum = "";
         this.endSerialNum = "";
+    }
+
+    addSerialsFromFile () {
+        this.invalidSerialRange = false;
+        this.getSerialsFromFile().then((serials) => {
+            if (serials.length) {
+                let params = {
+                    "serialNumbers":         serials,
+                    "preexistSerialNumbers": this.traceBySerialGridData.map(item => item.serialNumber),
+                    "serialPattern":         this.serialPattern,
+                    "quantity":              this.chRecord.chLotQty,
+                    "moduleType":            'CH',
+                    "businessUnit":          this.userData.businessUnit
+                };
+                this.dataService.validateSerialNumbers(params).then(data => {
+                    if (data.data.message) {
+                        this.invalidSerialRange = true;
+                        this.invalidSerialRangeMessage = this.getVariMessage(data.data.message);
+                        if (data.data.message == 'SERIAL_IS_TOO_LONG') {
+                            this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%1%', data.data.errorSerial);
+                        } else if (data.data.message == 'SERIAL_DOES_NOT_MATCH_PATTERN') {
+                            this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%1%', data.data.errorSerial);
+                            this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%2%', data.data.errorPattern);
+                        }
+                    } else {
+                        for (let serial of data.data.serialNumbers) {
+                            this.traceBySerialGridData.push({
+                                "serialNumber": serial
+                            });
+                            this.disOkRemoveSerialBtn = false;
+                        }
+                        this.numberOfSn = this.traceBySerialGridData.length;
+                    }
+                });
+            }
+        });
     }
 
     generateSerialNums() {
@@ -2179,8 +2214,7 @@ class ChIdentificationController extends ComplaintHandlingController {
         }
         if (this.traceBySerialGridData.length == 0) {
             this.disOkRemoveSerialBtn = true;
-        }
-        else {
+        } else {
             this.disOkRemoveSerialBtn = false;
         }
     }

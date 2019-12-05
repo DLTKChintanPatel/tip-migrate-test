@@ -1,4 +1,4 @@
-// LINT_TAG C07AE44C2864B490DBA3C904509B4792898994A2714B2197D930ED4FD4482AFD
+// LINT_TAG C2A53F42AD750D6890DBC55E2E429B1B7CAA824FE0E94F5F6060D66F856D3556
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -6387,7 +6387,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.$state.reload();
     }
 
-    priorStepOrdersIncomplete() {
+    priorStepOrdersIncomplete(displayWarning = true) {
         // let deferred = this.$q.defer();
         let row = this.domain.currentOperationInfo.woOperationStepRecord;
         let gridData = this.domain.originalOperationGridData;
@@ -6401,7 +6401,7 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             }
         }
-        if (incompleteOperation) {
+        if (incompleteOperation && displayWarning) {
             this.warningMessage = this.vari[0].WARN_COMPLETE_PRIOR_OPERATION.replace("%1%", incompleteOperation);
             angular.element('#sfeWarningMess').modal('show');
         }

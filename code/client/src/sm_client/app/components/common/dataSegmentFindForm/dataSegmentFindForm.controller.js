@@ -23,6 +23,7 @@ class DataSegmentFindFormController {
     initialize() {
         this.dataSegmentListGridData = [];
         this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
+        this.dataCaptureLevel = "";
         this.findForm = {};
     }
 
@@ -46,15 +47,18 @@ class DataSegmentFindFormController {
             "label":              self.segmentName,
             "elementType":        elementType,
             "businessUnit":       self.userData.businessUnit,
-            "appliesToNC":        lookupParams.appliesTo == 'NC' ? "T" : null,
-            "appliesToCH":        lookupParams.appliesTo == 'CH' ? "T" : null,
-            "appliesToAM":        lookupParams.appliesTo == 'AM' ? "T" : null,
-            "appliesToDM":        lookupParams.appliesTo == 'DM' ? "T" : null,
-            "appliesToGT":        lookupParams.appliesTo == 'GT' ? "T" : null,
-            "appliesToCA":        lookupParams.appliesTo == 'CA' ? "T" : null,
-            "appliesToRI":        lookupParams.appliesTo == 'RI' ? "T" : null,
-            "appliesToOperation": lookupParams.appliesTo == 'OPERATION' ? 'T' : null,
-            "appliesToIP":        lookupParams.appliesTo == 'IP' ? 'T' : null
+            "appliesToOperation": self.appliesToOperation == true ? "T" : (self.appliesToOperation == false ? 'F' : self.appliesToOperation),
+            "appliesToAM":        self.appliesToAM == true ? "T" : (self.appliesToAM == false ? 'F' : self.appliesToAM),
+            "appliesToDM":        self.appliesToDM == true ? "T" : (self.appliesToDM == false ? 'F' : self.appliesToDM),
+            "appliesToGT":        self.appliesToGT == true ? "T" : (self.appliesToGT == false ? 'F' : self.appliesToGT),
+            "appliesToSN":        self.appliesToSN == true ? "T" : (self.appliesToSN == false ? 'F' : self.appliesToSN),
+            "appliesToCA":        self.appliesToCA == true ? "T" : (self.appliesToCA == false ? 'F' : self.appliesToCA),
+            "appliesToNC":        self.appliesToNC == true ? "T" : (self.appliesToNC == false ? 'F' : self.appliesToNC),
+            "appliesToRI":        self.appliesToRI == true ? "T" : (self.appliesToRI == false ? 'F' : self.appliesToRI),
+            "appliesToIP":        self.appliesToIP == true ? "T" : (self.appliesToIP == false ? 'F' : self.appliesToIP),
+            "appliesToCH":        self.appliesToCH == true ? "T" : (self.appliesToCH == false ? 'F' : self.appliesToCH),
+            "dataCaptureLevel":   self.dataCaptureLevel,
+            "isFromDataSegmentQuery": true
         };
         self.dataService.findCustomElement(params).then(data =>{
             if (data.data.message) {
@@ -100,12 +104,20 @@ class DataSegmentFindFormController {
         return gridConfig;
     }
 
+    getSegmentTypeList(lang) {
+        let levelTypes = [
+            { "type": 'O', "name": lang.OPERATION },
+            { "type": 'P', "name": lang.PIECE }
+        ];
+        return levelTypes;
+    }
+
     addNewDataSegment() {
         angular.element('#dataSegmentQuery').modal('hide');
         this.$state.go('app.datasegment.datasegmentdetail', { "redirectToState": this.$state.current.name });
     }
 
-    getDataSegmentListGridColumns(lang) {
+    getDataSegmentListGridColumns(lang, segmentTypeList) {
         let self = this;
         let columns = [
             {
@@ -126,6 +138,15 @@ class DataSegmentFindFormController {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
                 "caption":   lang.BUSINESS_UNIT
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'dataCaptureLevel',
+                "caption":      lang.DATA_CAPTURE_LEVEL,
+                "cellTemplate": function (container, options) {
+                    let segmentType = self.getSegmentTypeList(lang).find( x => x.type === options.data.dataCaptureLevel );
+                    container[0].innerText = segmentType ? segmentType.name : options.data.dataCaptureLevel;
+                }
             },
             {
                 "alignment":          'center',
@@ -184,6 +205,15 @@ class DataSegmentFindFormController {
             },
             {
                 "alignment":          'center',
+                "dataField":          'appliesToSN',
+                "caption":            lang.APPLIES_TO_SN,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToSN == 'T' || data.appliesToSN == true) ? true : false;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment":          'center',
                 "dataField":          'appliesToDM',
                 "caption":            lang.APPLIES_TO_DM,
                 "calculateCellValue": function (data) {
@@ -232,6 +262,17 @@ class DataSegmentFindFormController {
         this.findForm = {} ;
         this.segmentName = "";
         this.segmentType = "";
+        this.appliesToOperation = undefined;
+        this.appliesToAM = undefined;
+        this.appliesToDM = undefined;
+        this.appliesToGT = undefined;
+        this.appliesToSN = undefined;
+        this.appliesToCA = undefined;
+        this.appliesToNC = undefined;
+        this.appliesToCH = undefined;
+        this.appliesToRI = undefined;
+        this.appliesToIP = undefined;
+        this.dataCaptureLevel = "";
         this.dataSegmentRowData = {};
     }
 }

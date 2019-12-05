@@ -1,4 +1,4 @@
-// LINT_TAG C070AB376C4E203365C1FC76AA72B6FF080AB59C040989F4B98F247B35FEC0A8
+// LINT_TAG 9BBDB41B425EA166EFA2C2F982A7F5C8CCBE51EA9034468715486A3C3B0D9B52
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -13,7 +13,9 @@ class SpecificInstructionListController extends SpecificInstructionController {
         this.dataService = dataService;
         this.domain = specificInstructionDomain;
         this.domain.saveDataDisable = true;
-        this.domain.createNewDisable = true;// !this.canCreateSpecificInstruction();
+        if (!this.isFromMfgPlan) {
+            this.domain.createNewDisable = true;// !this.canCreateSpecificInstruction();
+        }
         this.domain.deleteDisable = true;
         this.domain.isCopyHeaderDisable = true;
         this.domain.reactivateDisable = true;
@@ -43,6 +45,7 @@ class SpecificInstructionListController extends SpecificInstructionController {
                 this.domain.clearDomain();
             }
             this.getOperationStepsOfRoutingUnderMFGPlan();
+            this.domain.createNewDisable =  !this.canCreateSpecificInstruction();
         } else if (!this.$state.previousState.name.includes("app.codemaintenance.specificinstruction")) {
             this.domain.clearDomain();
         }

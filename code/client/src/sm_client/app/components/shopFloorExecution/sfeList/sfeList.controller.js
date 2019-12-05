@@ -1,4 +1,4 @@
-// LINT_TAG F19E9F688078DFE6D2F40D063214FC45E336E6DEF63229138328B3A41C675A28
+// LINT_TAG BB2F037C6849750782AC0716864AF308708F6C592CF830167A765E18C01EF5F0
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -522,40 +522,41 @@ class SfeListController extends ShopFloorExecutionController {
     startStampClick(row) {
         let self = this;
         let selectedRow = this.domain.current.gridData[row];
-
-        self.performValidationForSelectedRow(selectedRow, self, true).then(cont => {
-            if (cont) {
-                let customElementDataDTO = [];
-                let startTime = null;
-                //Get current db time
-                self.dataService.getCurrentDBTime().then(result => {
-                    //Create dto to save
-                    startTime = self.frmtDateToDate(result.data.currentDate, true);
-                    let data = {};
-                    data.elementId = selectedRow.customDataSegments.startTime.timeControlElementId;
-                    data.elapsedTime = "";
-                    if (startTime instanceof Date) {
-                        data.startTime = self.frmtDateDetailedToDate(startTime, true);
-                    }
-                    customElementDataDTO.push(data);
-                    self.saveCustomElementData(customElementDataDTO, selectedRow).then(resp => {
-                        if (resp.success) {
-                            //Update the 'Start Time' in sfeList grid row
-                            selectedRow.customDataSegments.startTime.elementValue = data.startTime;
-                            selectedRow.customDataSegments.elapsedTime.elementValue = 0;
-                            //Start incrementing elapsed time every minute
-                            selectedRow.customDataSegments.elapsedTime.timer = self.$interval(function () {
-                                selectedRow.customDataSegments.elapsedTime.elementValue++;
-                            }, 60000);
-                            self.domain.current.intervals.push(selectedRow.customDataSegments.elapsedTime.timer);
-                            self.startOperationIfNotStarted(selectedRow).then(response => {
-                                selectedRow.operationStatus = 'S';
-                            });
+        if (this.priorStepOrdersIncomplete()) {
+            self.performValidationForSelectedRow(selectedRow, self, true).then(cont => {
+                if (cont) {
+                    let customElementDataDTO = [];
+                    let startTime = null;
+                    //Get current db time
+                    self.dataService.getCurrentDBTime().then(result => {
+                        //Create dto to save
+                        startTime = self.frmtDateToDate(result.data.currentDate, true);
+                        let data = {};
+                        data.elementId = selectedRow.customDataSegments.startTime.timeControlElementId;
+                        data.elapsedTime = "";
+                        if (startTime instanceof Date) {
+                            data.startTime = self.frmtDateDetailedToDate(startTime, true);
                         }
+                        customElementDataDTO.push(data);
+                        self.saveCustomElementData(customElementDataDTO, selectedRow).then(resp => {
+                            if (resp.success) {
+                                //Update the 'Start Time' in sfeList grid row
+                                selectedRow.customDataSegments.startTime.elementValue = data.startTime;
+                                selectedRow.customDataSegments.elapsedTime.elementValue = 0;
+                                //Start incrementing elapsed time every minute
+                                selectedRow.customDataSegments.elapsedTime.timer = self.$interval(function () {
+                                    selectedRow.customDataSegments.elapsedTime.elementValue++;
+                                }, 60000);
+                                self.domain.current.intervals.push(selectedRow.customDataSegments.elapsedTime.timer);
+                                self.startOperationIfNotStarted(selectedRow).then(response => {
+                                    selectedRow.operationStatus = 'S';
+                                });
+                            }
+                        });
                     });
-                });
-            }
-        });
+                }
+            });
+        }
     }
 
     stopStampClick(row) {
