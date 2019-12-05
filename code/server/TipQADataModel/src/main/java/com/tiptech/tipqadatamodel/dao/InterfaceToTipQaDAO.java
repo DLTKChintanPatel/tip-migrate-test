@@ -1,4 +1,4 @@
-// LINT_TAG 450479595C839C0DA9CCD0A071C00665B849380F80C2274EA6235C87ACFE188F
+// LINT_TAG 13CCFFB51D19BC81D9D20CC9FA17021F8759E20A02010A1007F3BC095B93B4A3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1625,6 +1625,7 @@ public class InterfaceToTipQaDAO {
 
                 if ("F".equals(warehouseItemRelationEnabled)) {
                     GItemMaster itemMaster = stgItemMasterDAO.getItemMaster(businessUnit, stgItemMaster.getPartNumber());
+                    SnSetup snSetup = stgWorkOrderDAO.getSnSetup(businessUnit);
                     Boolean newRecord = !(itemMaster.getGItemMasterPk() > 0L);
                     if ("A".equals(itemMaster.getRStatus())) {
 
@@ -1644,7 +1645,10 @@ public class InterfaceToTipQaDAO {
                             itemMaster.setAllowSnSpecialChars("F");
                             itemMaster.setAllowDupLlForAQty("F");
                             itemMaster.setAllowQtyGreaterThanOne("F");
-                            itemMaster.setSerialNumberUniqueness("F");
+                            itemMaster.setSerialNumberUniqueness("P"); // based on snsetup
+                            if(!Objects.isNull(snSetup) && StringHelper.isNullorEmpty(snSetup.getSnUniqueOrSnPn()) && "S".equals(snSetup.getSnUniqueOrSnPn())) {
+                                itemMaster.setSerialNumberUniqueness("S");
+                            }
                             itemMaster.setPartIsOnHold("F");
                             itemMaster.setLineReplaceableUnit("F");
                             itemMaster.setReleased("F");
