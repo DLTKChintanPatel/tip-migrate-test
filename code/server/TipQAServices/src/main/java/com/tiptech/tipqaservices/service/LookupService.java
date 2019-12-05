@@ -1022,7 +1022,7 @@ public class LookupService {
         
         List<GOperation> operations = operationDAO.getOperationCodeQueryResult(opRequest, businessUnits).getOperationCodeList();
         
-        if(isNull(req.getNonUniqueOpcode()) || !req.getNonUniqueOpcode()) {
+        if(!isNull(req.getNonUniqueOpcode()) && req.getNonUniqueOpcode()) {
             Map<String, GOperation> map = new HashMap<>();
             for(GOperation opRecord : operations) {
                 map.put(opRecord.getOperationCode(), opRecord);
