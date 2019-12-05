@@ -1,4 +1,4 @@
-// LINT_TAG 21E30AECF70C99F2A4FDD3E87E3EB07C32824383E04A3499AAFDDAC336BBAA81
+// LINT_TAG B7134621894C7D6F4FC99C8898E5B6EC4633E3A8C22813CAE7ACB4FB59D4DBB2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -205,6 +205,7 @@ public class StgWorkOrderDAO extends BaseDAO{
             response = true;
         } 
         catch (Exception e) {
+            response = false;
             workOrder.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved work order: " + workOrder.getWorkOrder() + "; Exception: " + e.getMessage(), logs);

@@ -1,4 +1,4 @@
-// LINT_TAG 48AB8C47C82BEEF465B598EDAA18A4177BA966791E2C7CB12A13F11E7390F173
+// LINT_TAG F046B682FAB5D33023378AA2BF69472FCE627806109F8D9B37CE1AAAA23BAFC9
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -535,7 +535,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
             return responseDTO;
         }
 
-        List<String> serialNumberList = requestDTO.getSerialNumberList();
+        List<String> serialNumberList = new ArrayList<>(); serialNumberList = requestDTO.getSerialNumberList();
         List<SnUpperLevel> snUpperLevelList = new ArrayList<>();
         AssignedSerialNumberForWorkOrderResponseDTO assignedSerials = new AssignedSerialNumberForWorkOrderResponseDTO();
         List<RiTransactDTO> riTransacts = new ArrayList<>();
@@ -583,7 +583,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
 //                }
 //            }
         }
-        if(!serialNumberList.isEmpty()) {
+        if(serialNumberList != null) {
             for(int i = 0; i < serialNumberList.size(); i++) {
                 boolean success = false;
                 SnUpperLevel snUpperLevel = new SnUpperLevel();
@@ -664,21 +664,23 @@ public class TraceableConfigurationListDAO extends BaseDAO{
                 isSuccessful = false;
             }
         }
-        List<String> serialList = requestDTO.getSerialNumberList();
+        List<String> serialList = new ArrayList<>(); serialList = requestDTO.getSerialNumberList();
         List<String> invalidSerialList = new ArrayList<>();
-        for(int i = 0; i < serialList.size(); i++) {
-            boolean skipValidation = false;
-            if(requestDTO.getSerialListToSkipValidation() != null) {
-                for(int j = 0; j < requestDTO.getSerialListToSkipValidation().size(); j++) {
-                    if(requestDTO.getSerialListToSkipValidation().get(j).equals(serialList.get(i))) {
-                        skipValidation = true;
+        if(serialList != null){
+            for(int i = 0; i < serialList.size(); i++) {
+                boolean skipValidation = false;
+                if(requestDTO.getSerialListToSkipValidation() != null) {
+                    for(int j = 0; j < requestDTO.getSerialListToSkipValidation().size(); j++) {
+                        if(requestDTO.getSerialListToSkipValidation().get(j).equals(serialList.get(i))) {
+                            skipValidation = true;
+                        }
                     }
                 }
-            }
-            if(isSuccessful && !skipValidation && !"O".equals(snSetup.getCnfgUSnValidate()) && !requestDTO.isSkipSerialPartValidation()) {
-                boolean isSerialNumberValid = snProcDAO.gSerialAssignExists(serialList.get(i), requestDTO.getPartNumber(), requestDTO.getBusinessUnit(), snSetup.getSnUniqueOrSnPn());
-                if(!isSerialNumberValid) {
-                    invalidSerialList.add(serialList.get(i));
+                if(isSuccessful && !skipValidation && !"O".equals(snSetup.getCnfgUSnValidate()) && !requestDTO.isSkipSerialPartValidation()) {
+                    boolean isSerialNumberValid = snProcDAO.gSerialAssignExists(serialList.get(i), requestDTO.getPartNumber(), requestDTO.getBusinessUnit(), snSetup.getSnUniqueOrSnPn());
+                    if(!isSerialNumberValid) {
+                        invalidSerialList.add(serialList.get(i));
+                    }
                 }
             }
         }

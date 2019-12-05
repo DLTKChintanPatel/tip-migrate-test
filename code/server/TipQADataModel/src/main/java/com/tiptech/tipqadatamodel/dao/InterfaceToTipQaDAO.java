@@ -1,4 +1,4 @@
-// LINT_TAG 7CEEA4D6144B9818E6080E8719EDB49FC8D6956D4074DAC068AA5CFD254182B2
+// LINT_TAG D21C45374E7C1EAD822F46756836B0A02AB41BF01A270C7D780481A8F10D33C7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1743,9 +1743,12 @@ public class InterfaceToTipQaDAO {
             routingExists = checkIfWoRoutingExists(agentInfo);
 
             List<StgWorkOrder> stgWorkOrders = stgWorkOrderDAO.getWorkOrders(businessUnit);
+            List<StgWorkOrder> stgWorkOrdersForSn = new ArrayList<>();
+            
             for (StgWorkOrder stgWorkOrder : stgWorkOrders) {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Work Order record: " + stgWorkOrder.getWorkOrder(), logs);
-
+                boolean hasSavedWorkOrder = false;
+                boolean responseStgWorkOrder = false;
                 GWorkOrders workOrder = stgWorkOrderDAO.getWorkOrder(businessUnit, stgWorkOrder.getWorkOrder());
                 Boolean newRecord = !(workOrder.getGWorkOrdersPk() > 0L);
                 if ("A".equals(workOrder.getRStatus())) {
@@ -1815,16 +1818,18 @@ public class InterfaceToTipQaDAO {
                         }
                         workOrderDAO.saveGWorkOrders(workOrder);
                         stgWorkOrder.setrStatus("C");
+                        hasSavedWorkOrder = true;
                         ErrorHandler.handleError(ErrorHandler.getStat(true), null, stgWorkOrder);
                     } catch (Exception e) {
                         stgWorkOrder.setrStatus("E");
+                        hasSavedWorkOrder = false;
                         ErrorHandler.handleError(ErrorHandler.getStat(false), e.getMessage(), stgWorkOrder);
                     }
 
-                    stgWorkOrderDAO.saveWorkOrder(stgWorkOrder, false, logId, agentInfo, logs);
-
-                    // process Work Oder Sn
-                    processSubAgentWoProcessSn(businessUnit, agentInfo, logId, stgWorkOrder);
+                    responseStgWorkOrder = stgWorkOrderDAO.saveWorkOrder(stgWorkOrder, false, logId, agentInfo, logs);
+                    if(responseStgWorkOrder && hasSavedWorkOrder){
+                        stgWorkOrdersForSn.add(stgWorkOrder);
+                    }                   
                 }
             }
             response = true;
@@ -1992,6 +1997,13 @@ public class InterfaceToTipQaDAO {
                     (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) &&
                     oracleAgentOptions.activateWORouting != null && oracleAgentOptions.activateWORouting == true)) {
                 processSubAgentOperations(businessUnit, agentInfo, logId, logs);
+            }
+            
+           // process Work Oder Sn
+            if (stgWorkOrdersForSn.size() > 0) {
+                for (StgWorkOrder stgWorkOrder : stgWorkOrdersForSn) {
+                     processSubAgentWoProcessSn(businessUnit, agentInfo, logId, stgWorkOrder);
+                }                   
             }
 
         } catch (Exception e) {
@@ -2832,7 +2844,7 @@ public class InterfaceToTipQaDAO {
             List<String> buList = new ArrayList<>();
             buList.add(businessUnit);
             // process serial/lot assignment;
-            List<IntSnTransTmp> intSnList = stgWorkOrderDAO.getOrderedIntSnTransForWorkOrder(stgWorkOrder.getWorkOrder(), businessUnit, "A");
+            List<IntSnTransTmp> intSnList = stgWorkOrderDAO.getOrderedIntSnTransForWorkOrder(stgWorkOrder.getWorkOrder(), businessUnit, "P");
             for (IntSnTransTmp intSn : intSnList) {
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Started Serial/Lot assignments: " + intSn.getLotCode());
                 SnProcRequestDTO snReqDto = getSnProcRequestDtoFromIntSn(intSn);
@@ -2852,7 +2864,6 @@ public class InterfaceToTipQaDAO {
                 }
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Serial/Lot assignments: " + intSn.getLotCode());
             }
-
             // create configuration
             SnSetup snSetup = stgWorkOrderDAO.getSnSetup(agentInfo.getBusinessUnit());
             if (Objects.isNull(snSetup)) {
@@ -2872,22 +2883,30 @@ public class InterfaceToTipQaDAO {
                         partRev = transTmp.getPartRev();
                     }
 
-                    Map<String, Object> woInfo = stgWorkOrderDAO.getWoInfoForWoProcessSn(businessUnit, transTmp.getWorkOrder(), transTmp.getSerialnum(), transTmp.getPartNumber(), partRev);
+                    Map<String, Object> woInfo = stgWorkOrderDAO.getWoInfoForWoProcessSn(businessUnit, transTmp.getWorkOrder(), transTmp.getSerialnum() != null? transTmp.getSerialnum() : "", transTmp.getPartNumber(), partRev);
 
                     if (Objects.isNull(woInfo)) {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, String.format("%s Work Order not found", transTmp.getWorkOrder()));
                         continue;
                     }
+ 
+                    Integer configExist = woInfo.get("DOES_CONFIG_EXIST") != null ? ((Integer)woInfo.get("DOES_CONFIG_EXIST")).intValue() : 0;
 
-                    if (((BigDecimal) woInfo.get("DOES_CONFIG_EXIST")).longValue() > 0) {
+                    if ( configExist > 0 ) {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, String.format("This serial number <%s> is already part of either an active or inactive Configuration", transTmp.getSerialnum()));
                         continue;
                     }
-                    if (((BigDecimal) woInfo.get("DOES_BOM_UPPER_EXIST")).longValue() < 1) {
+                    
+                    Integer bomUpperExist = woInfo.get("DOES_BOM_UPPER_EXIST") != null ? ((Integer)woInfo.get("DOES_BOM_UPPER_EXIST")).intValue() : 0;
+                    
+                    if (bomUpperExist < 1) {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, String.format("No BOM with an exact match was found for this Part Number <%s>, Work Order <%s> and Part Revision <%s>", transTmp.getPartNumber(), transTmp.getWorkOrder(), partRev));
                         continue;
                     }
-                    if (((BigDecimal) woInfo.get("DOES_BOM_LOWER_EXIST")).longValue() < 1) {
+                    
+                    Integer bomLowerExist = woInfo.get("DOES_BOM_LOWER_EXIST") != null ? ((Integer)woInfo.get("DOES_BOM_LOWER_EXIST")).intValue() : 0;
+                    
+                    if (bomLowerExist < 1) {
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, String.format("No Lower Level BOM was found for this Part Number <%s>, Work Order <%s> and Part Revision <%s>", transTmp.getPartNumber(), transTmp.getWorkOrder(), partRev));
                         continue;
                     }
@@ -2895,8 +2914,9 @@ public class InterfaceToTipQaDAO {
                     if (!Objects.isNull(buObject.getAutoCreateLotConfiguration()) &&
                             !Objects.isNull(transTmp.getLotCode()) &&
                             Objects.isNull(transTmp.getSerialnum())) {
-                        if (((BigDecimal) woInfo.get("ORDER_QRY")).longValue() > 0) {
-                            lotQty = (BigDecimal) woInfo.get("ORDER_QTY");
+                        Integer orderQty = woInfo.get("ORDER_QRY") != null ? ((Integer)woInfo.get("ORDER_QRY")).intValue() : 0;
+                        if (orderQty > 0) {
+                            lotQty = BigDecimal.valueOf(orderQty);
                         } else {
                             lotQty = BigDecimal.ONE;
                         }
@@ -2932,7 +2952,7 @@ public class InterfaceToTipQaDAO {
         snReqDto.setReworkStep("F");
         snReqDto.setOperationCode(intSn.getOperation());
         snReqDto.setWhoModified("system");
-        snReqDto.getSerialnum().add(intSn.getSerialnum());
+        if(intSn.getSerialnum() != null && !intSn.getSerialnum().isEmpty()){ snReqDto.getSerialnum().add(intSn.getSerialnum()); } else { snReqDto.setSerialnum(null); }
         return snReqDto;
     }
 
@@ -2942,7 +2962,11 @@ public class InterfaceToTipQaDAO {
         traceableReqDto.setPartRevision(partRev);
         traceableReqDto.setQuantity(lotQty);
         traceableReqDto.setLoginId("system");
-        traceableReqDto.setOperationCode(intSn.getOperation());
+        traceableReqDto.setUseTraceBom("T");
+        traceableReqDto.setSkipSerialPartValidation(false);
+        traceableReqDto.setOperationCode(intSn.getOperation()); List<String> serialNumListList = new ArrayList();
+        if(intSn.getSerialnum() != null){traceableReqDto.setSerialNumber(intSn.getSerialnum()); serialNumListList.add(intSn.getSerialnum());} else{ traceableReqDto.setSerialNumber(""); serialNumListList.add(""); }  
+        traceableReqDto.setSerialNumberList(serialNumListList);
         return traceableReqDto;
     }
 

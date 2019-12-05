@@ -1,4 +1,4 @@
-// LINT_TAG 9A287F346DFF209F4087A2AEFA496413AE312B6DC170CDA902A2427B0CDFFFCE
+// LINT_TAG E1060FFCBE46EBD881B51FEFB813C82D9081EA3864CD883FF0F6FFECF5FA35
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1492,11 +1492,12 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             newSn.setWorkOrder((String) element[7]);
             newSn.setHostOrganization(element[5] == null ? "" : element[5].toString());
             newSn.setComponent((String) element[3]);
-            newSn.setRStatus("A");
+            newSn.setRStatus("P");
             newSn.setOperation(snSetup.getDfltLabelOpCode() != null ? snSetup.getDfltLabelOpCode(): EnumTypes.WO_SUBAGENT_LOTCODE.DEFAULT_ASSIGN_OPERATION.getValue());
             newSn.setOpdatetime(dateUtils.getCurrentDBDate());
             newSn.setOperator("system");
             newSn.setFromHost("F");
+            newSn.setLabelPrinted("F");
             newSn.setBusinessUnit(buObject.getBusinessUnit());
             String autoCreateConfig = "F";
             if ("T".equals(buObject.getAutoCreateConfiguration())
@@ -1618,9 +1619,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             newSn.setComponent(itemFamily.getPartNumber());
             newSn.setPartRev(workOrder.getPartRevision());
             newSn.setLotCode(workOrder.getWorkOrder());
-            newSn.setRStatus("A");
+            newSn.setRStatus("P");
             newSn.setOperation(snSetup.getDfltLabelOpCode());
             newSn.setOpdatetime(dateUtils.getCurrentDBDate());
+            newSn.setLabelPrinted("F");
             newSn.setOperator("system");
             newSn.setFromHost("F");
             String autoCreateConfig = "F";
@@ -1646,7 +1648,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
     }
 
     public boolean autoAssignSerialToWorkOrder(AgentInfoDTO agentInfo, StgWorkOrder workOrder, SnSetup snSetup,
-            GItemMaster itemMaster, GBusinessUnit buObject, long logId, GWorkOrderType workOrderType, List<AgentLogDTO> logs) throws SQLException, IOException {
+        GItemMaster itemMaster, GBusinessUnit buObject, long logId, GWorkOrderType workOrderType, List<AgentLogDTO> logs) throws SQLException, IOException {
         List<String> buList = new ArrayList<>();
         buList.add(buObject.getBusinessUnit());
         GItemMaster itemFamily = new GItemMaster();
@@ -1699,9 +1701,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             newSn.setComponent(itemFamily.getPartNumber());
             newSn.setPartRev(workOrder.getPartRevision());
             newSn.setLotCode(workOrder.getWorkOrder());
-            newSn.setRStatus("A");
+            newSn.setRStatus("P");
             newSn.setOperation(snSetup.getDfltLabelOpCode());
             newSn.setOpdatetime(dateUtils.getCurrentDBDate());
+            newSn.setLabelPrinted("F");
             newSn.setOperator("system");
             newSn.setFromHost("F");
             String autoCreateConfig = "F";
