@@ -1,4 +1,4 @@
-// LINT_TAG 688BE3528B11F66DD763D0E9D1D2943F3D41578BEB5DB090CBC9ED94DE577E94
+// LINT_TAG 283305DBD9FA0EBCE3271D4C3D103EBB5F51FA3A918444E55EC44ED17A7A1FBD
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -764,7 +764,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     updateSpecificInstructionGridData () {
         if ( this.specificInstructionRecord.specInstRev > 1 ) {
             if ( this.domain.specificInstructionGridData && this.domain.specificInstructionGridData.length > 0 ) {
-                let rowIndex = this.domain.specificInstructionGridData.indexOf( this.domain.currentSelectedSpecificInstructionRecord );
+                let rowIndex = this.domain.specificInstructionGridData.findIndex(rec => rec.snSpecInstructionsPk == this.domain.currentSelectedSpecificInstructionRecord.snSpecInstructionsPk);
                 if ( rowIndex > -1 ) {
                     if ( this.specificInstructionRecord.RStatus == this.originalRStatus ) {
                         this.domain.specificInstructionGridData[rowIndex] = this.specificInstructionRecord;
@@ -778,7 +778,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 this.domain.specificInstructionGridData.push(this.specificInstructionRecord);
             }
             if ( this.domain.currentSpecificInstructionGridResults && this.domain.currentSpecificInstructionGridResults.length > 0 ) {
-                let rowIndex = this.domain.currentSpecificInstructionGridResults.indexOf( this.domain.currentSelectedSpecificInstructionRecord );
+                let rowIndex = this.domain.currentSpecificInstructionGridResults.findIndex(rec => rec.snSpecInstructionsPk == this.domain.currentSelectedSpecificInstructionRecord.snSpecInstructionsPk);
                 if ( rowIndex > -1 ) {
                     if ( this.specificInstructionRecord.RStatus == this.originalRStatus ) {
                         this.domain.currentSpecificInstructionGridResults[rowIndex] = this.specificInstructionRecord;

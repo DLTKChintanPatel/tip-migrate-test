@@ -1,4 +1,4 @@
-// LINT_TAG 960EF5F5352A0228ED7AF4748609D863FF1C02998A5F5D926D6BFB8B9782DDEB
+// LINT_TAG 67EAE79A21598E4E2CEE09FD83E269B72FB43F62636B807B510C6FAF1288BCB2
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -118,13 +118,16 @@ class CommodityCodeController extends CodeMaintenanceController {
                     this.warningMessageParent = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessCommodityCodeParent').modal('show');
                 } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                    let originalGridIndex = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
+                    if (originalGridIndex != -1) {
+                        this.domain.originalGridData.splice(originalGridIndex, 1);
+                    }
                     if (this.domain.originalGridData.length > 0) {
                         if (this.domain.currentRecordIndex == 0) {
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                            this.domain.currentSelectedRecord = this.domain.visibleItems[this.domain.currentRecordIndex];
                         } else {
                             this.domain.currentRecordIndex--;
-                            this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                            this.domain.currentSelectedRecord = this.domain.visibleItems[this.domain.currentRecordIndex];
                         }
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('DELETE_DATA');
@@ -157,13 +160,16 @@ class CommodityCodeController extends CodeMaintenanceController {
                                 this.warningMessageParent = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                                 angular.element('#warningMessCommodityCodeParent').modal('show');
                             } else {
-                                this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                                let originalGridIndex = this.domain.originalGridData.indexOf(this.domain.currentSelectedRecord);
+                                if (originalGridIndex != -1) {
+                                    this.domain.originalGridData.splice(originalGridIndex, 1);
+                                }
                                 if (this.domain.originalGridData.length > 0) {
                                     if (this.domain.currentRecordIndex == 0) {
-                                        this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                                        this.domain.currentSelectedRecord = this.domain.visibleItems[this.domain.currentRecordIndex];
                                     } else {
                                         this.domain.currentRecordIndex--;
-                                        this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
+                                        this.domain.currentSelectedRecord = this.domain.visibleItems[this.domain.currentRecordIndex];
                                     }
                                     this.domain.saveCancel();
                                     this.segmentScope.$broadcast('DELETE_DATA');

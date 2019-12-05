@@ -1,4 +1,4 @@
-// LINT_TAG DFFA721953515BC0175C78786D5DF33035D337E1033460507B7463F0984849AF
+// LINT_TAG 5B5EA9F1663D5F04EA7F222325C2C4791A26CBDD7F3E1390F8DB91FEA7E1C849
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -177,14 +177,7 @@ class SpecificInstructionController extends ComponentController {
     }
 
     reactivateSpecificInstruction() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].SPECIFIC_INSTRUCTIONS);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
-                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.specificInstructionScope.$broadcast('REACTIVATE_SPECIFIC_INSTRUCTION');
-                }
-            });
+        this.specificInstructionScope.$broadcast('REACTIVATE_SPECIFIC_INSTRUCTION');
     }
 
     openPartNumber() {
