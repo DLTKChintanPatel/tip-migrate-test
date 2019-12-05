@@ -1,4 +1,4 @@
-// LINT_TAG 5B5EA9F1663D5F04EA7F222325C2C4791A26CBDD7F3E1390F8DB91FEA7E1C849
+// LINT_TAG ED89D5E80EB784C51714701D77F17C321D86C2185011D9FEB4B8558CFE2874CC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -22,6 +22,9 @@ class SpecificInstructionController extends ComponentController {
         this.specificInstructionService = specificInstructionService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        if (this.displayDetail == null) {
+            this.displayDetail = true;
+        }
         if (!this.userData.menuAccessMap.SNfrmSnSpecInstruct218) {
             this.warningMessage = this.vari[0].NOT_AUTHORIZED_SPECIFIC_INSTRUCTIONS;
             this.$state.go('error', { "data": this.warningMessage });
@@ -48,6 +51,8 @@ class SpecificInstructionController extends ComponentController {
             this.mdManufacturingPlanDomain = {};
             this.hideCurrentOpFilter = true;
             hideFirstPane('specificInstructionSplitter');
+        } else {
+            this.displayDetail = false;
         }
 
         this.initStateForManufacturingPlan();
@@ -414,6 +419,10 @@ class SpecificInstructionController extends ComponentController {
                 this.deleteSpecificInstruction();
             }
         });
+    }
+
+    toggleHeader() {
+        this.displayDetail = !this.displayDetail;
     }
 }
 
