@@ -1,4 +1,4 @@
-// LINT_TAG E79F98F06BD7A7110991EFC41476E91BD8BBF0D15BD58232E1A16861B9B5D2F1
+// LINT_TAG 688831326FF6EC25B0B1E58F0EBCC55E097B6615EF169DE0D1D4BC4362F2BFE3
 'use strict';
 import $log from 'hlog';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -601,6 +601,10 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    toggleHeader() {
+        this.displayDetail = !this.displayDetail;
     }
 }
 
