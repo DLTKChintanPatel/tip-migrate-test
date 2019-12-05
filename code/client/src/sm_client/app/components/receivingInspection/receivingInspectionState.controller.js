@@ -352,7 +352,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                         qlotComplete++;
                         this.domain.skipMaster.qualLotsCompl = qlotComplete;
                         let params = {
-                            "riMaster": this.confirmModalClickNo.skipMaster
+                            "riMaster": this.domain.skipMaster
                         };
                         this.receivingInspectionService.saveRiMaster(params);
                         this.openRiNcHistoryModal();
