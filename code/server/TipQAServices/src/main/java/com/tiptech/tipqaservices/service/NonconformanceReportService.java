@@ -1,4 +1,4 @@
-// LINT_TAG A56C5BBDEB1D27D0C9CA2E05481251101869EE087B23880BD6B28C0488E811A4
+// LINT_TAG 5249AE6C3B7D346A329D5B8486CB850309C460A4D29D771B57DBB5C06BADF638
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -113,7 +113,6 @@ import com.tiptech.tipqaservices.dto.NcDispositionReportDTO;
 import com.tiptech.tipqaservices.dto.NcReportRequestDTO;
 import com.tiptech.tipqaservices.dto.NcTypesForReportResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
-import java.io.FileInputStream;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import net.sf.jasperreports.engine.JREmptyDataSource;
@@ -132,6 +131,10 @@ import javax.activation.DataSource;
 import javax.mail.util.ByteArrayDataSource;
 import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.tuple.ImmutablePair;
+import org.apache.commons.lang3.tuple.ImmutableTriple;
+import org.apache.commons.lang3.tuple.Pair;
+import org.apache.commons.lang3.tuple.Triple;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.transaction.annotation.Transactional;
@@ -218,69 +221,88 @@ public class NonconformanceReportService {
     @Autowired
     private SupplierMasterService supplierMasterService;
     
-    private boolean emailReport(Session session, long ncsn, String busUnit, ReportResponseDTO pdf, String reportType) {
-        boolean result = false;
-        try {
-            Nonconform nc = nonconformanceDAO.getNonconformance(session, ncsn, busUnit);
-            String supplier = nc.getNcSupplier();
-            if(StringUtils.isEmpty(supplier)) {
-                return false;
+    private <T> List<Triple<Long, ReportResponseDTO, T>> emailReport(Session session, List<Triple<Long, ReportResponseDTO, T>> reports, String busUnit, String reportType) {
+        List<Triple<Long, ReportResponseDTO, T>> unsent = new ArrayList<>();
+        NcProcessReport pr = ncProcessReportDAO.getNcProcessReportRecordData(session, reportType, busUnit);
+        List<Triple<Nonconform, ReportResponseDTO, T>> reportsNc = new ArrayList<>();
+        for (Triple<Long, ReportResponseDTO, T> triple : reports) {
+            Nonconform nc = nonconformanceDAO.getNonconformance(session, triple.getLeft(), busUnit);
+            if (StringUtils.isBlank(pr.getMassEmailSelection())) {
+                unsent.add(triple);
+            } else if (!isNull(nc) && !nc.getNcSupplier().isEmpty()) {
+                reportsNc.add(ImmutableTriple.of(nc, triple.getMiddle(), triple.getRight()));
+            } else {
+                unsent.add(triple);
             }
-            NcProcessReport pr = ncProcessReportDAO.getNcProcessReportRecordData(session, reportType, busUnit);
-            if(StringUtils.isBlank(pr.getMassEmailSelection()) ) {
-                return false;
-            }
-            String siteCode = nc.getSiteCode();
-            VendorContactDTO dto = supplierMasterService.getReportEmail(session, supplier, siteCode, busUnit, pr.getMassEmailSelection());
-            
+        }
+        Map<Triple<String, String, String>, List<Triple<Nonconform, ReportResponseDTO, T>>> reportMap = new HashMap<>();
+        for (Triple<Nonconform, ReportResponseDTO, T> triple : reportsNc) {
+            Nonconform nc = triple.getLeft();
+            VendorContactDTO dto = supplierMasterService.getReportEmail(session, nc.getNcSupplier(), nc.getSiteCode(), busUnit, pr.getMassEmailSelection());
             String toEmail = null;
             String toUser = "";
-            if (dto != null) {
-                if("Q".equals(pr.getMassEmailSelection())) {
+            if (!isNull(dto)) {
+                if ("Q".equals(pr.getMassEmailSelection())) {
                     toEmail = dto.getContact2Email();
                     toUser = dto.getContact2();
                 }
-                if("R".equals(pr.getMassEmailSelection())) {
+                if ("R".equals(pr.getMassEmailSelection())) {
                     toEmail = dto.getvQualEmail();
                     toUser = StringHelper.getConcatenatedString(dto.getvQualFirst(), dto.getvQualLast());
                 }
             }
-            
-            if(StringUtils.isEmpty(toEmail)) {
-                return false;
+            if (!StringUtils.isEmpty(toEmail)) {
+                Triple<String, String, String> key = ImmutableTriple.of(toEmail, toUser, nc.getBusinessUnit());
+                List<Triple<Nonconform, ReportResponseDTO, T>> reportList = reportMap.get(key);
+                if (isNull(reportList)) {
+                    reportList = new ArrayList<>();
+                }
+                reportList.add(triple);
+                reportMap.put(key, reportList);
+            } else {
+                unsent.add(ImmutableTriple.of(triple.getLeft().getNcsn(), triple.getMiddle(), triple.getRight()));
             }
-
-            AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(session, nc.getBusinessUnit(), "CRONS", "EMAIL", "CRONS");
-            TEmailOptions emailOptions = new TEmailOptions();
-            if(agentInfo != null && agentInfo.getAgentOptions() != null && agentInfo.getAgentOptions().tEmailOptions != null) {
-                emailOptions = agentInfo.getAgentOptions().tEmailOptions;
-            }
-            
-            DataSource source = new ByteArrayDataSource(pdf.getAttachment(), "application/pdf");
-            
-            String body = pr.getNcHeaderMessage();
-            
-            Date today = new Date();
-
-            javax.mail.Session msession
-                    = NotificationService.createEmailSession(
-                            emailOptions.smtpServer,
-                            emailOptions.smtpPort == null ? "" : emailOptions.smtpPort.toString(),
-                            emailOptions.smtpUserName,
-                            emailOptions.decryptPassword(emailOptions.smtpPwd),
-                            Boolean.parseBoolean(emailOptions.smtpUserAuth),
-                            Boolean.parseBoolean(emailOptions.smtpUseTLS)
-                    );
-
-
-            //sendMultiPart(Session session, String fromEmail, String userName, String toEmail, String subject, String body, Date sentDate, DataSource source, String fileName)
-            NotificationService.sendMultiPart(msession, pr.getNcHeaderFrom(), "", toEmail, toUser, pr.getNcHeaderSubject(), body, today, source, pdf.getFilename());
-
-            result = true;
-        } catch (Exception e) {
-            e.printStackTrace();
         }
-        return result;
+
+        for (Map.Entry<Triple<String, String, String>, List<Triple<Nonconform, ReportResponseDTO, T>>> entry : reportMap.entrySet()) {
+            try {
+                Triple<String, String, String> key = entry.getKey();
+                AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(session, key.getRight(), "CRONS", "EMAIL", "CRONS");
+                TEmailOptions emailOptions = new TEmailOptions();
+                if (agentInfo != null && agentInfo.getAgentOptions() != null && agentInfo.getAgentOptions().tEmailOptions != null) {
+                    emailOptions = agentInfo.getAgentOptions().tEmailOptions;
+                }
+
+                List<Pair<DataSource, String>> attachments = new ArrayList<>();
+                for (Triple<Nonconform, ReportResponseDTO, T> triple : entry.getValue()) {
+                    ReportResponseDTO pdf = triple.getMiddle();
+                    attachments.add(ImmutablePair.of(new ByteArrayDataSource(pdf.getAttachment(), "application/pdf"), pdf.getFilename()));
+                }
+
+                String body = pr.getNcHeaderMessage();
+
+                Date today = new Date();
+
+                javax.mail.Session msession
+                        = NotificationService.createEmailSession(
+                                emailOptions.smtpServer,
+                                emailOptions.smtpPort == null ? "" : emailOptions.smtpPort.toString(),
+                                emailOptions.smtpUserName,
+                                !isNull(emailOptions.smtpPwd) ? emailOptions.decryptPassword(emailOptions.smtpPwd) : null,
+                                Boolean.parseBoolean(emailOptions.smtpUserAuth),
+                                Boolean.parseBoolean(emailOptions.smtpUseTLS)
+                        );
+
+                //sendMultiPart(Session session, String fromEmail, String userName, String toEmail, String subject, String body, Date sentDate, DataSource source, String fileName)
+                NotificationService.sendMultiPart(msession, pr.getNcHeaderFrom(), "", key.getLeft(), key.getMiddle(), pr.getNcHeaderSubject(), body, today, attachments);
+            } catch (Exception e) {
+                e.printStackTrace();
+                for(Triple<Nonconform, ReportResponseDTO, T> triple : entry.getValue()) {
+                    unsent.add(ImmutableTriple.of(triple.getLeft().getNcsn(), triple.getMiddle(), triple.getRight()));
+                }
+            }
+        }
+        return unsent;
     }
     
     @Transactional
@@ -292,7 +314,6 @@ public class NonconformanceReportService {
             response = fillJasperReportForAllNc(session, request.getNcsnList(), request.getBusinessUnit());
         } else {
             String webAppContextPath = context.getRealPath("");
-            String allSentFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"AllSent.pdf";
             String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncProcessReport" + File.separator + "ncProcessReport.jasper";
             String reportTempFolder = webAppContextPath + "WEB-INF"+File.separator+"reports"+File.separator+"NonConformanceProcReport";
             File parentFolder = new File(webAppContextPath + "WEB-INF"+File.separator+"reports");
@@ -303,57 +324,59 @@ public class NonconformanceReportService {
             File file = new File(actualfolderPath);
             if(file.mkdirs() && parentFolder.exists() && parentFolder.canWrite()) {
                 List<Long> ncSnList = request.getNcsnList();
-                int unsent = 0;
+                List<Triple<Long, ReportResponseDTO, List<Long>>> reports = new ArrayList<>();
+                List<Triple<Long, ReportResponseDTO, List<Long>>> unsent;
                 for(Long ncsn : ncSnList) {
                     List <Long> attachmentList = new ArrayList<>();
                     NcReportRequestDTO req = new NcReportRequestDTO();
                     PropertyHelper.copyProperties(request, req);
                     req.setNcsn(ncsn);
                     ReportResponseDTO responsePdf =  this.fillJasperReportFromUI(session, compiledReportFilePath, req, attachmentList);
-                    
-                    boolean emailSent = false;
-                    if (req.isUseEmail()) {
-                        emailSent = emailReport(session, ncsn, request.getBusinessUnit(), responsePdf, request.getReportType());
+                    reports.add(Triple.of(ncsn, responsePdf, attachmentList));
+                }
+                if(request.isUseEmail()) {
+                    unsent = emailReport(session, reports, request.getBusinessUnit(), request.getReportType());
+                } else {
+                    unsent = reports;
+                }
+                for(Triple<Long, ReportResponseDTO, List<Long>> triple : unsent) {
+                    ReportResponseDTO responsePdf = triple.getMiddle();
+                    List<Long> attachmentList = triple.getRight();
+                    if (ncSnList.size() == 1 && (!request.isPrintRelatedAttachments() || (request.isPrintRelatedAttachments() && attachmentList.isEmpty()))) {
+                        response = responsePdf;
+                        return response;
                     }
-                    if(!emailSent) {
-                        unsent++;
-                    
-                        if(ncSnList.size() == 1 && (!request.isPrintRelatedAttachments() || (request.isPrintRelatedAttachments() && attachmentList.isEmpty() ))){
-                            response = responsePdf;
-                            return response;
-                        }
 
-                        String insideFolderName = responsePdf.getFilename().replace(".pdf","");
-                        File insideFolder = new File(actualfolderPath + File.separator + insideFolderName);
-                        if(insideFolder.mkdir()) {
-                            OutputStream pdfOutStream = new FileOutputStream(actualfolderPath+ File.separator + insideFolderName
-                                    +File.separator + responsePdf.getFilename());
-                            pdfOutStream.write(responsePdf.getAttachment());
-                            pdfOutStream.close();
-                            if (request.isPrintRelatedAttachments()) {
-                                for (Long attachmentGroup : attachmentList) {
-                                    AttachmentRequestDTO attachmentRequest = new AttachmentRequestDTO();
-                                    attachmentRequest.setAttachmentGrp(attachmentGroup);
-                                    attachmentRequest.setBusinessUnit(request.getBusinessUnit());
-                                    attachmentRequest.setrStatus("A");
-                                    attachmentRequest.setModuleType("NC");
-                                    List <AttachmentResponseDTO> attachmentResponseList = getAttachmentListForNcReport(attachmentRequest);
-                                    for (AttachmentResponseDTO attachmentResponse : attachmentResponseList) {
-                                        OutputStream attachmentOutputStream = new FileOutputStream(actualfolderPath+ File.separator + insideFolderName
-                                            +File.separator + attachmentResponse.getFilename());
-                                        attachmentOutputStream.write(attachmentResponse.getAttachment());
-                                        attachmentOutputStream.close();
-                                    }
+                    String insideFolderName = responsePdf.getFilename().replace(".pdf", "");
+                    File insideFolder = new File(actualfolderPath + File.separator + insideFolderName);
+                    if (insideFolder.mkdir()) {
+                        OutputStream pdfOutStream = new FileOutputStream(actualfolderPath + File.separator + insideFolderName
+                                + File.separator + responsePdf.getFilename());
+                        pdfOutStream.write(responsePdf.getAttachment());
+                        pdfOutStream.close();
+                        if (request.isPrintRelatedAttachments()) {
+                            for (Long attachmentGroup : attachmentList) {
+                                AttachmentRequestDTO attachmentRequest = new AttachmentRequestDTO();
+                                attachmentRequest.setAttachmentGrp(attachmentGroup);
+                                attachmentRequest.setBusinessUnit(request.getBusinessUnit());
+                                attachmentRequest.setrStatus("A");
+                                attachmentRequest.setModuleType("NC");
+                                List<AttachmentResponseDTO> attachmentResponseList = getAttachmentListForNcReport(attachmentRequest);
+                                for (AttachmentResponseDTO attachmentResponse : attachmentResponseList) {
+                                    OutputStream attachmentOutputStream = new FileOutputStream(actualfolderPath + File.separator + insideFolderName
+                                            + File.separator + attachmentResponse.getFilename());
+                                    attachmentOutputStream.write(attachmentResponse.getAttachment());
+                                    attachmentOutputStream.close();
                                 }
                             }
-
-                        } else {
-                            //TODO
-                            throw new IOException("No write permission");
                         }
+                    } else {
+                        //TODO
+                        throw new IOException("No write permission");
                     }
                 }
-                if(unsent > 0) {
+
+                if(!unsent.isEmpty()) {
                     ZipOutputStream reportZip = new ZipOutputStream(new FileOutputStream(actualfolderPath+".zip"));
                     reportService.convertToZipIncludingSubFolders(file, reportZip, actualfolderPath);
                     reportZip.close();
