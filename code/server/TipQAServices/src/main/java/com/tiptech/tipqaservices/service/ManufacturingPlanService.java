@@ -1,4 +1,4 @@
-// LINT_TAG 9CC1B97CF01A8AF874341AFDFC2106F1F1FCEC4B754CE6D31BAB32A4CE388814
+// LINT_TAG 8EA10BF770A944A566C1335F452B345AA8E0D42AA2B9D572A1026A605D726F17
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1778,19 +1778,19 @@ public class ManufacturingPlanService {
                  }   } else {
              }
 
-        
-            Long asmntOrder = 0L;
-            gPlanAppr.setTransactionCompleted(dateUtils.getCurrentDBDate());
-            gPlanAppr.setPlanItem(request.planItem);
-            gPlanAppr.setPlanNumber(request.planNumber);
-            gPlanAppr.setPlanRevision(request.planRevision);
-            gPlanAppr.setBusinessUnit(request.businessUnit);
-            gPlanAppr.setItemValue(request.itemValue);
-            gPlanAppr.setAsmntOrder(asmntOrder);
-            gPlanAppr.setPlanApprovalStatus("ACC");
-            gPlanAppr.setRevision(rivision);
-
-            session.saveOrUpdate(gPlanAppr);
+             //38805	TIPWeb - MFG Plan - Ready to approve adds current user -- Do not save Plan appr != Header with transacted by user 
+//            Long asmntOrder = 0L;
+//            gPlanAppr.setTransactionCompleted(dateUtils.getCurrentDBDate());
+//            gPlanAppr.setPlanItem(request.planItem);
+//            gPlanAppr.setPlanNumber(request.planNumber);
+//            gPlanAppr.setPlanRevision(request.planRevision);
+//            gPlanAppr.setBusinessUnit(request.businessUnit);
+//            gPlanAppr.setItemValue(request.itemValue);
+//            gPlanAppr.setAsmntOrder(asmntOrder);
+//            gPlanAppr.setPlanApprovalStatus("ACC");
+//            gPlanAppr.setRevision(rivision);
+//
+//            session.saveOrUpdate(gPlanAppr);
             
            
             
@@ -1921,14 +1921,17 @@ public class ManufacturingPlanService {
     public List<String> operationCodesAreInRoutingOperationStepRelation(UpdateReadyForApprovalStatusRequestDTO request, List<String> businessUnitList) {
         List<GOperation> gOperationList = operationDAO.getOperationListByPlanNumber(request.getPlanNumber(), request.getPlanRevision(), businessUnitList);
         GRouteCode routeCode = gRouteCodeDAO.getRouteCodeByManufacturingPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnitList);
-        List<GRouteOperationSteps> gRouteOpSteps = gRouteCodeDAO.getRouteOperationDetail(
-                routeCode.getRouteCode(),
-                routeCode.getRouteRev(),
-                routeCode.getRoutingSequenceId(),
-                businessUnitList,
-                routeCode.getRouteNumber(),
-                routeCode.getPlanNumber(),
-                routeCode.getPlanRevision());
+        List<GRouteOperationSteps> gRouteOpSteps = new ArrayList<>();
+        if(!isNull(routeCode)){
+            gRouteOpSteps = gRouteCodeDAO.getRouteOperationDetail(
+                    routeCode.getRouteCode(),
+                    routeCode.getRouteRev(),
+                    routeCode.getRoutingSequenceId(),
+                    businessUnitList,
+                    routeCode.getRouteNumber(),
+                    routeCode.getPlanNumber(),
+                    routeCode.getPlanRevision());
+        }
         List<String> opCodesNotConsumed = new ArrayList<String>();
         for (GOperation opCode : gOperationList) {
             Boolean flag = false;
