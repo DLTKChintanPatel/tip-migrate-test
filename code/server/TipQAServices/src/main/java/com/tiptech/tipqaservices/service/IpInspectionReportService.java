@@ -71,17 +71,20 @@ public class IpInspectionReportService {
     public ReportResponseDTO generateIpReportFormUI(IpReportRequestDTO request) throws Exception {
         ReportResponseDTO response = new ReportResponseDTO();
         if("listOfAllIp".equals(request.getReportOption())) {
-            response = fillJasperReportForAllIp(request.getIpsnList(), request.getBusinessUnit());
+            response = fillJasperReportForAllIp(request.getIpsnList(), request.getBusinessUnit(), request.isShowSqlQuery(), request.isIncludeGraphicImage());
         } else {
             String webAppContextPath = context.getRealPath("");
-            String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ipInspectionReport" + File.separator + "ipInspectionReport.jasper";
-            String reportTempFolder = webAppContextPath + "WEB-INF"+File.separator+"reports"+File.separator+"IpInspectionReport";
+          //  String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ipInspectionReport" + File.separator + "ipInspectionReport.jasper";
+            String reportTempFolder = webAppContextPath + "WEB-INF"+File.separator+"reports"+File.separator+"ipInspectionReport";
             File parentFolder = new File(webAppContextPath + "WEB-INF"+File.separator+"reports");
             String strDate = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH-mm-ss-SSS"));
             String zipFileName = "IpInspectionReports";
             String folderName = zipFileName+ "_" +strDate;
             String actualFolderPath = reportTempFolder + File.separator + folderName;
             File file = new File(actualFolderPath);
+
+
+            String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ipInspectionReport" + File.separator + "IPInProcessInspectionReport.jasper";
 
 //            List<Long> attachmentList = new ArrayList<>();
 //            IpReportRequestDTO req = new IpReportRequestDTO();
@@ -131,7 +134,7 @@ public class IpInspectionReportService {
         return  response;
     }
 
-    public ReportResponseDTO fillJasperReportForAllIp(List<Long> ipSnList, String businessUnit) throws  Exception {
+    public ReportResponseDTO fillJasperReportForAllIp(List<Long> ipSnList, String businessUnit, boolean isShowSqlString, boolean showGraphicHeader) throws  Exception {
         ReportResponseDTO response = new ReportResponseDTO();
         List<String> buList = new ArrayList<>();
         buList.add(businessUnit);
@@ -139,10 +142,19 @@ public class IpInspectionReportService {
         JRBeanCollectionDataSource itemsJRBean = new JRBeanCollectionDataSource(ipRecords);
         Map<String, Object> parameters = new HashMap<String, Object>();
         parameters.put("ItemDataSource", itemsJRBean);
+        String sqlString = isShowSqlString? inspectionDAO.getAllIpRecordSql() : null ;
+        parameters.put("sqlString", sqlString);
+        byte imageHeader[] = userInfo.getReportHeaderImage();
+        if(imageHeader != null){
+            InputStream companyLogoStream = new ByteArrayInputStream(imageHeader);
+            BufferedImage image = ImageIO.read(companyLogoStream);
+            parameters.put("companyLogo", image);
+        }
+        parameters.put("showGraphicHeader", showGraphicHeader ? "T" : "F");
         String webAppContextPath = context.getRealPath("");
-        String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "ipProcessReport" + File.separator + "ipProcessReportForAllNc.jasper";  // confrim
+        String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "ipInspectionReport" + File.separator + "ipInspectionReportForAllIp.jasper";  // confrim
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
-        reportService.exportToPdf(jasperPrint, response, "NC Process Report For All NC.pdf");
+        reportService.exportToPdf(jasperPrint, response, "IP Inspection Report For All IP.pdf");
         return response;
     }
 
@@ -151,13 +163,19 @@ public class IpInspectionReportService {
         List<IPInspectRecord> ipRecordDataSource = new ArrayList<>();
         this.fillDataSourceAndParameters(request.getIpsn(), request.getBusinessUnit(), ipRecordDataSource, parameters);
 
+        parameters.put("reportHeader","In-Process Inspection");
+        parameters.put("includeCriteria", request.isIncludeCriteria());
+        parameters.put("measurementDetailsWithCriteria", request.isMeasurementInCriteria());
+        parameters.put("includeMeasurement", request.isIncludeMeasurement());
+
         JRBeanCollectionDataSource ipReportDataSource = new JRBeanCollectionDataSource(ipRecordDataSource);
+
 
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilepath, parameters, ipReportDataSource);
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "Receiving Inspection.pdf");
+        reportService.exportToPdf(jasperPrint, response, "Receiving Inspection " + request.getIpsn()+  ".pdf");
         return response;
     }
 
@@ -252,7 +270,6 @@ public class IpInspectionReportService {
                 }
             }
 
-
             List<IpResultToolUsage> ipResultToolUsageList = inspectionDAO.getIpResultToolUsageList(request.getIpsn());
 
             JRBeanCollectionDataSource ipCriteriaSubReportDataSource = new JRBeanCollectionDataSource(ipCriteriaSubReportList);
@@ -273,7 +290,7 @@ public class IpInspectionReportService {
             parameters.put("ipLotResultData", ipLotResultSubReportDataSource);
             parameters.put("ipTraceabilityRecords", ipTraceabilityDataSource);
             parameters.put("ipMeasurementDetails", ipMeasurementDetailDataSource);
-            parameters.put("ipResultToolUsageDataSource", ipResultToolUsageDataSource);
+            parameters.put("ipResultToolUsage", ipResultToolUsageDataSource);
         }
     }
 

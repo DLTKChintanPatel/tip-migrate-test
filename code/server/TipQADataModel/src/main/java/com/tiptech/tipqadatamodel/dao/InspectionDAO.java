@@ -3215,7 +3215,7 @@ public class InspectionDAO extends BaseDAO {
     }
 
 
-    private String getIpInspectionReportSql() {
+    public String getIpInspectionReportSql() {
         StringBuilder sql = new StringBuilder(1024);
         sql.append(" SELECT IPR.*, ");
         sql.append(" GIM.PART_DESC, ");
@@ -3232,6 +3232,15 @@ public class InspectionDAO extends BaseDAO {
         sql.append(" AND (GIM.BUSINESS_UNIT IN :buList ) ");
         sql.append(" WHERE  (IPR.IPSN = :ipsn ) AND (IPR.BUSINESS_UNIT = :bu ) ");
         sql.append("ORDER BY IPR.IPSN ");
+        return sql.toString();
+    }
+
+    public String getAllIpRecordSql() {
+        StringBuilder sql = new StringBuilder();
+        sql.append("SELECT * FROM IP_RECORD ");
+        sql.append(" WHERE (IPSN in :ipSnList) ");
+        sql.append(" And (BUSINESS_UNIT = :BU) ");
+        sql.append(" ORDER BY WORK_ORDER");
         return sql.toString();
     }
 
