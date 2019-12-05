@@ -1,4 +1,4 @@
-// LINT_TAG 52346322B9876811EC3BAD2ACBD0EA123B2400E0CA9ED0C5C4EB380AE0AC1EC8
+// LINT_TAG E5180C303A224A03222475E828A6B6C7E526DAD79443A0205971AC4062BFC587
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -181,21 +181,31 @@ public class CorrectiveActionReportService {
         List<Triple<Long, ReportResponseDTO, T>> unsent = new ArrayList<>();
         List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(session, busUnit);
         CaProcessReportFullDTO pr = correctiveActionDAO.getCaProcessReport(session, reportType, buList);
-        List<Triple<Correct, ReportResponseDTO, T>> reportsNc = new ArrayList<>();
+        List<Triple<Correct, ReportResponseDTO, T>> reportsCa = new ArrayList<>();
         for (Triple<Long, ReportResponseDTO, T> triple : reports) {
             Correct ca = correctiveActionDAO.getCaRecords(session, busUnit, triple.getLeft());
             if (StringUtils.isBlank(pr.getMassEmailSelection())) {
                 unsent.add(triple);
             } else if (!isNull(ca) && !ca.getCaSupplier().isEmpty()) {
-                reportsNc.add(ImmutableTriple.of(ca, triple.getMiddle(), triple.getRight()));
+                reportsCa.add(ImmutableTriple.of(ca, triple.getMiddle(), triple.getRight()));
             } else {
                 unsent.add(triple);
             }
         }
         Map<Triple<String, String, String>, List<Triple<Correct, ReportResponseDTO, T>>> reportMap = new HashMap<>();
-        for (Triple<Correct, ReportResponseDTO, T> triple : reportsNc) {
+        for (Triple<Correct, ReportResponseDTO, T> triple : reportsCa) {
             Correct ca = triple.getLeft();
-            VendorContactDTO dto = supplierMasterService.getReportEmail(session, ca.getCaSupplier(), ca.getSiteCode(), busUnit, pr.getMassEmailSelection());
+            Triple<String, String, String> key = ImmutableTriple.of(ca.getCaSupplier(), ca.getSiteCode(), ca.getBusinessUnit());
+            List<Triple<Correct, ReportResponseDTO, T>> reportList = reportMap.get(key);
+            if (isNull(reportList)) {
+                reportList = new ArrayList<>();
+            }
+            reportList.add(triple);
+            reportMap.put(key, reportList);
+        }
+        for (Map.Entry<Triple<String, String, String>, List<Triple<Correct, ReportResponseDTO, T>>> entry : reportMap.entrySet()) {
+            Triple<String, String, String> key = entry.getKey();
+            VendorContactDTO dto = supplierMasterService.getReportEmail(session, key.getLeft(), key.getMiddle(), busUnit, pr.getMassEmailSelection());
             String toEmail = null;
             String toUser = "";
             if (!isNull(dto)) {
@@ -209,52 +219,43 @@ public class CorrectiveActionReportService {
                 }
             }
             if (!StringUtils.isEmpty(toEmail)) {
-                Triple<String, String, String> key = ImmutableTriple.of(toEmail, toUser, ca.getBusinessUnit());
-                List<Triple<Correct, ReportResponseDTO, T>> reportList = reportMap.get(key);
-                if (isNull(reportList)) {
-                    reportList = new ArrayList<>();
+                try {
+                    AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(session, key.getRight(), "CRONS", "EMAIL", "CRONS");
+                    TEmailOptions emailOptions = new TEmailOptions();
+                    if (agentInfo != null && agentInfo.getAgentOptions() != null && agentInfo.getAgentOptions().tEmailOptions != null) {
+                        emailOptions = agentInfo.getAgentOptions().tEmailOptions;
+                    }
+
+                    List<Pair<DataSource, String>> attachments = new ArrayList<>();
+                    for (Triple<Correct, ReportResponseDTO, T> triple : entry.getValue()) {
+                        ReportResponseDTO pdf = triple.getMiddle();
+                        attachments.add(ImmutablePair.of(new ByteArrayDataSource(pdf.getAttachment(), "application/pdf"), pdf.getFilename()));
+                    }
+
+                    String body = pr.getCaHeaderMessage();
+
+                    Date today = new Date();
+
+                    javax.mail.Session msession
+                            = NotificationService.createEmailSession(
+                                    emailOptions.smtpServer,
+                                    emailOptions.smtpPort == null ? "" : emailOptions.smtpPort.toString(),
+                                    emailOptions.smtpUserName,
+                                    !isNull(emailOptions.smtpPwd) ? emailOptions.decryptPassword(emailOptions.smtpPwd) : null,
+                                    Boolean.parseBoolean(emailOptions.smtpUserAuth),
+                                    Boolean.parseBoolean(emailOptions.smtpUseTLS)
+                            );
+
+                    //sendMultiPart(Session session, String fromEmail, String userName, String toEmail, String subject, String body, Date sentDate, DataSource source, String fileName)
+                    NotificationService.sendMultiPart(msession, pr.getCaHeaderFrom(), "", toEmail, toUser, pr.getCaHeaderSubject(), body, today, attachments);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    for (Triple<Correct, ReportResponseDTO, T> triple : entry.getValue()) {
+                        unsent.add(ImmutableTriple.of(triple.getLeft().getCasn(), triple.getMiddle(), triple.getRight()));
+                    }
                 }
-                reportList.add(triple);
-                reportMap.put(key, reportList);
             } else {
-                unsent.add(ImmutableTriple.of(triple.getLeft().getCasn(), triple.getMiddle(), triple.getRight()));
-            }
-        }
-
-        for (Map.Entry<Triple<String, String, String>, List<Triple<Correct, ReportResponseDTO, T>>> entry : reportMap.entrySet()) {
-            try {
-                Triple<String, String, String> key = entry.getKey();
-                AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(session, key.getRight(), "CRONS", "EMAIL", "CRONS");
-                TEmailOptions emailOptions = new TEmailOptions();
-                if (agentInfo != null && agentInfo.getAgentOptions() != null && agentInfo.getAgentOptions().tEmailOptions != null) {
-                    emailOptions = agentInfo.getAgentOptions().tEmailOptions;
-                }
-
-                List<Pair<DataSource, String>> attachments = new ArrayList<>();
                 for (Triple<Correct, ReportResponseDTO, T> triple : entry.getValue()) {
-                    ReportResponseDTO pdf = triple.getMiddle();
-                    attachments.add(ImmutablePair.of(new ByteArrayDataSource(pdf.getAttachment(), "application/pdf"), pdf.getFilename()));
-                }
-
-                String body = pr.getCaHeaderMessage();
-
-                Date today = new Date();
-
-                javax.mail.Session msession
-                        = NotificationService.createEmailSession(
-                                emailOptions.smtpServer,
-                                emailOptions.smtpPort == null ? "" : emailOptions.smtpPort.toString(),
-                                emailOptions.smtpUserName,
-                                !isNull(emailOptions.smtpPwd) ? emailOptions.decryptPassword(emailOptions.smtpPwd) : null,
-                                Boolean.parseBoolean(emailOptions.smtpUserAuth),
-                                Boolean.parseBoolean(emailOptions.smtpUseTLS)
-                        );
-
-                //sendMultiPart(Session session, String fromEmail, String userName, String toEmail, String subject, String body, Date sentDate, DataSource source, String fileName)
-                NotificationService.sendMultiPart(msession, pr.getCaHeaderFrom(), "", key.getLeft(), key.getMiddle(), pr.getCaHeaderSubject(), body, today, attachments);
-            } catch (Exception e) {
-                e.printStackTrace();
-                for(Triple<Correct, ReportResponseDTO, T> triple : entry.getValue()) {
                     unsent.add(ImmutableTriple.of(triple.getLeft().getCasn(), triple.getMiddle(), triple.getRight()));
                 }
             }

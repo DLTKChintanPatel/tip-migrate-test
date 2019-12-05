@@ -1,4 +1,4 @@
-// LINT_TAG 5249AE6C3B7D346A329D5B8486CB850309C460A4D29D771B57DBB5C06BADF638
+// LINT_TAG 6F4D8496C31373088B5B01D1BBCD760BCB33F8AA75EE57795982FE556B862579
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -238,7 +238,18 @@ public class NonconformanceReportService {
         Map<Triple<String, String, String>, List<Triple<Nonconform, ReportResponseDTO, T>>> reportMap = new HashMap<>();
         for (Triple<Nonconform, ReportResponseDTO, T> triple : reportsNc) {
             Nonconform nc = triple.getLeft();
-            VendorContactDTO dto = supplierMasterService.getReportEmail(session, nc.getNcSupplier(), nc.getSiteCode(), busUnit, pr.getMassEmailSelection());
+            Triple<String, String, String> key = ImmutableTriple.of(nc.getNcSupplier(), nc.getSiteCode(), nc.getBusinessUnit());
+            List<Triple<Nonconform, ReportResponseDTO, T>> reportList = reportMap.get(key);
+            if (isNull(reportList)) {
+                reportList = new ArrayList<>();
+            }
+            reportList.add(triple);
+            reportMap.put(key, reportList);
+        }
+
+        for (Map.Entry<Triple<String, String, String>, List<Triple<Nonconform, ReportResponseDTO, T>>> entry : reportMap.entrySet()) {
+            Triple<String, String, String> key = entry.getKey();
+            VendorContactDTO dto = supplierMasterService.getReportEmail(session, key.getLeft(), key.getMiddle(), busUnit, pr.getMassEmailSelection());
             String toEmail = null;
             String toUser = "";
             if (!isNull(dto)) {
@@ -252,52 +263,43 @@ public class NonconformanceReportService {
                 }
             }
             if (!StringUtils.isEmpty(toEmail)) {
-                Triple<String, String, String> key = ImmutableTriple.of(toEmail, toUser, nc.getBusinessUnit());
-                List<Triple<Nonconform, ReportResponseDTO, T>> reportList = reportMap.get(key);
-                if (isNull(reportList)) {
-                    reportList = new ArrayList<>();
+                try {
+                    AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(session, key.getRight(), "CRONS", "EMAIL", "CRONS");
+                    TEmailOptions emailOptions = new TEmailOptions();
+                    if (agentInfo != null && agentInfo.getAgentOptions() != null && agentInfo.getAgentOptions().tEmailOptions != null) {
+                        emailOptions = agentInfo.getAgentOptions().tEmailOptions;
+                    }
+
+                    List<Pair<DataSource, String>> attachments = new ArrayList<>();
+                    for (Triple<Nonconform, ReportResponseDTO, T> triple : entry.getValue()) {
+                        ReportResponseDTO pdf = triple.getMiddle();
+                        attachments.add(ImmutablePair.of(new ByteArrayDataSource(pdf.getAttachment(), "application/pdf"), pdf.getFilename()));
+                    }
+
+                    String body = pr.getNcHeaderMessage();
+
+                    Date today = new Date();
+
+                    javax.mail.Session msession
+                            = NotificationService.createEmailSession(
+                                    emailOptions.smtpServer,
+                                    emailOptions.smtpPort == null ? "" : emailOptions.smtpPort.toString(),
+                                    emailOptions.smtpUserName,
+                                    !isNull(emailOptions.smtpPwd) ? emailOptions.decryptPassword(emailOptions.smtpPwd) : null,
+                                    Boolean.parseBoolean(emailOptions.smtpUserAuth),
+                                    Boolean.parseBoolean(emailOptions.smtpUseTLS)
+                            );
+
+                    //sendMultiPart(Session session, String fromEmail, String userName, String toEmail, String subject, String body, Date sentDate, DataSource source, String fileName)
+                    NotificationService.sendMultiPart(msession, pr.getNcHeaderFrom(), "", toEmail, toUser, pr.getNcHeaderSubject(), body, today, attachments);
+                } catch (Exception e) {
+                    e.printStackTrace();
+                    for (Triple<Nonconform, ReportResponseDTO, T> triple : entry.getValue()) {
+                        unsent.add(ImmutableTriple.of(triple.getLeft().getNcsn(), triple.getMiddle(), triple.getRight()));
+                    }
                 }
-                reportList.add(triple);
-                reportMap.put(key, reportList);
             } else {
-                unsent.add(ImmutableTriple.of(triple.getLeft().getNcsn(), triple.getMiddle(), triple.getRight()));
-            }
-        }
-
-        for (Map.Entry<Triple<String, String, String>, List<Triple<Nonconform, ReportResponseDTO, T>>> entry : reportMap.entrySet()) {
-            try {
-                Triple<String, String, String> key = entry.getKey();
-                AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(session, key.getRight(), "CRONS", "EMAIL", "CRONS");
-                TEmailOptions emailOptions = new TEmailOptions();
-                if (agentInfo != null && agentInfo.getAgentOptions() != null && agentInfo.getAgentOptions().tEmailOptions != null) {
-                    emailOptions = agentInfo.getAgentOptions().tEmailOptions;
-                }
-
-                List<Pair<DataSource, String>> attachments = new ArrayList<>();
                 for (Triple<Nonconform, ReportResponseDTO, T> triple : entry.getValue()) {
-                    ReportResponseDTO pdf = triple.getMiddle();
-                    attachments.add(ImmutablePair.of(new ByteArrayDataSource(pdf.getAttachment(), "application/pdf"), pdf.getFilename()));
-                }
-
-                String body = pr.getNcHeaderMessage();
-
-                Date today = new Date();
-
-                javax.mail.Session msession
-                        = NotificationService.createEmailSession(
-                                emailOptions.smtpServer,
-                                emailOptions.smtpPort == null ? "" : emailOptions.smtpPort.toString(),
-                                emailOptions.smtpUserName,
-                                !isNull(emailOptions.smtpPwd) ? emailOptions.decryptPassword(emailOptions.smtpPwd) : null,
-                                Boolean.parseBoolean(emailOptions.smtpUserAuth),
-                                Boolean.parseBoolean(emailOptions.smtpUseTLS)
-                        );
-
-                //sendMultiPart(Session session, String fromEmail, String userName, String toEmail, String subject, String body, Date sentDate, DataSource source, String fileName)
-                NotificationService.sendMultiPart(msession, pr.getNcHeaderFrom(), "", key.getLeft(), key.getMiddle(), pr.getNcHeaderSubject(), body, today, attachments);
-            } catch (Exception e) {
-                e.printStackTrace();
-                for(Triple<Nonconform, ReportResponseDTO, T> triple : entry.getValue()) {
                     unsent.add(ImmutableTriple.of(triple.getLeft().getNcsn(), triple.getMiddle(), triple.getRight()));
                 }
             }
