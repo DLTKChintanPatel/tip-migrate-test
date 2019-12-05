@@ -1,4 +1,4 @@
-// LINT_TAG 95A906E5F53C1111C658626A025EE309DF2E1CE2F721089E9A0F7A1C7C41D817
+// LINT_TAG F0CD64392ED1367B423FFD2C7F5B052DCE6AAB0C9F080BBBCF5CF9B694D4C3E7
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -226,7 +226,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                 this.timeout(() => {
                     openRIInventoryMasterModal(this);
                     this.resolveInventoryPromise = resolve;
-                }, 0);
+                }, 500);
             }
         });
     }
@@ -352,7 +352,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                         qlotComplete++;
                         this.domain.skipMaster.qualLotsCompl = qlotComplete;
                         let params = {
-                            "riMaster": this.confirmModalClickNo.skipMaster
+                            "riMaster": this.domain.skipMaster
                         };
                         this.receivingInspectionService.saveRiMaster(params);
                         this.openRiNcHistoryModal();
