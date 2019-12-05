@@ -1,4 +1,4 @@
-// LINT_TAG DFFA721953515BC0175C78786D5DF33035D337E1033460507B7463F0984849AF
+// LINT_TAG ED89D5E80EB784C51714701D77F17C321D86C2185011D9FEB4B8558CFE2874CC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -22,6 +22,9 @@ class SpecificInstructionController extends ComponentController {
         this.specificInstructionService = specificInstructionService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        if (this.displayDetail == null) {
+            this.displayDetail = true;
+        }
         if (!this.userData.menuAccessMap.SNfrmSnSpecInstruct218) {
             this.warningMessage = this.vari[0].NOT_AUTHORIZED_SPECIFIC_INSTRUCTIONS;
             this.$state.go('error', { "data": this.warningMessage });
@@ -48,6 +51,8 @@ class SpecificInstructionController extends ComponentController {
             this.mdManufacturingPlanDomain = {};
             this.hideCurrentOpFilter = true;
             hideFirstPane('specificInstructionSplitter');
+        } else {
+            this.displayDetail = false;
         }
 
         this.initStateForManufacturingPlan();
@@ -177,14 +182,7 @@ class SpecificInstructionController extends ComponentController {
     }
 
     reactivateSpecificInstruction() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].SPECIFIC_INSTRUCTIONS);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
-                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.specificInstructionScope.$broadcast('REACTIVATE_SPECIFIC_INSTRUCTION');
-                }
-            });
+        this.specificInstructionScope.$broadcast('REACTIVATE_SPECIFIC_INSTRUCTION');
     }
 
     openPartNumber() {
@@ -421,6 +419,10 @@ class SpecificInstructionController extends ComponentController {
                 this.deleteSpecificInstruction();
             }
         });
+    }
+
+    toggleHeader() {
+        this.displayDetail = !this.displayDetail;
     }
 }
 

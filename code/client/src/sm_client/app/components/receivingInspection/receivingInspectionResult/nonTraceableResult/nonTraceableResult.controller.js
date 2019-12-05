@@ -1,4 +1,4 @@
-// LINT_TAG 6727B43EE852F7E0B787F40FE0CAAA0D7E2EAA81C1924A81B0BC522A7CDE68B
+// LINT_TAG D26388BE4C68079A7763A5B9EE161B12BEC06505DD2614A091146028F8C1671E
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -679,7 +679,7 @@ class NonTraceableResultController extends RIResultController {
     }
 
     disableAddToSupplier() {
-        return (this.domain.queryCheckBoxData.completedInspection == 'T' && this.domain.riPwAdmin.editClosedInspection == 'F');
+        return (this.domain.currentSelectedRI.inspStatus == "C" && this.domain.riPwAdmin.editClosedInsp == 'F');
     }
 
     getEditorConfigForLotRes() {

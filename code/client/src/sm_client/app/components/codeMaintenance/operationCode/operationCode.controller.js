@@ -1,4 +1,4 @@
-// LINT_TAG A0CC43B9D123E807B38C7E101CCA74507D570231400B450CDD10D9A8216C4715
+// LINT_TAG FDABFD5007F5374C7A5E21F5D48DD0C19E5B44C3312E44DB0481DF149DFE0378
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -27,6 +27,10 @@ class OperationCodeController extends ComponentController {
         // if (!this.vari) {
         //     this.initLanguage($timeout);
         // }
+
+        if (this.displayDetail == null) {
+            this.displayDetail = true;
+        }
 
         let self = this;
 
@@ -58,6 +62,8 @@ class OperationCodeController extends ComponentController {
         if (!this.isFromMfgPlan) {
             this.approvalStateUrl = "app.operationcode.operationcodeapprovals";
             this.mdManufacturingPlanDomain = {};
+        } else {
+            this.displayDetail = false;
         }
         this.initializeStateVariables();
     }
@@ -385,6 +391,10 @@ class OperationCodeController extends ComponentController {
     toggleShowCurrentOperation() {
         this.domain.showCurrentOperationSelected = !this.domain.showCurrentOperationSelected;
         this.opCodeScope.$broadcast('CHANGE_CURRENT_PLAN');
+    }
+
+    toggleHeader() {
+        this.displayDetail = !this.displayDetail;
     }
 }
 
