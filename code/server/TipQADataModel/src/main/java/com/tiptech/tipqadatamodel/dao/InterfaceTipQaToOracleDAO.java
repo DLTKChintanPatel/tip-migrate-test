@@ -1,4 +1,4 @@
-// LINT_TAG 80F9B2A97D68F0B1097443E000ABD1C99AFF209F835A15497AE63BACB9FB4E6
+// LINT_TAG F7F52F2EEDA1DA66DC0BA27F6CC01064618AADC04B6D213882DCA4EE38D346EA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1192,9 +1192,22 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             StringBuilder sqlOra = new StringBuilder(1024);
             sqlOra.append(" SELECT PO_HEADER_ID, PO_LINE_ID, LINE_LOCATION_ID  FROM TIPWEB.TIPQA_PO_LINE_ITEM_V ");
             sqlOra.append(" WHERE SHIP_TO_ORGANIZATION_ID = :orgId ");
-            addSqlAnd(sqlOra, "PO_NUMBER", poNumber);
-            addSqlAnd(sqlOra, "PO_LINE", lineNumber);
-            addSqlAnd(sqlOra, "SHIPMENT_NUM", shipmentNum);
+            if(poNumber != null){
+                addSqlAnd(sqlOra, "PO_NUMBER", poNumber);
+            }
+            else{
+                sqlOra.append("AND PO_NUMBER IS NULL ");
+            }
+            if(lineNumber != null){
+                addSqlAnd(sqlOra, "PO_LINE", lineNumber);
+            }else{
+                sqlOra.append("AND PO_LINE IS NULL ");
+            }
+            if(shipmentNum != null){
+                addSqlAnd(sqlOra, "SHIPMENT_NUM", shipmentNum);
+            }else{
+                sqlOra.append("AND SHIPMENT_NUM IS NULL ");
+            }
 
             SQLQuery sqlQueryOra = sessionOra.createSQLQuery(sqlOra.toString());
             sqlQueryOra.setParameter("orgId", orgId);
@@ -1397,8 +1410,18 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             addSqlAnd(sql, "SEGMENT1", locationBins[0]);
             addSqlAnd(sql, "SEGMENT2", locationBins[1]);
             addSqlAnd(sql, "SEGMENT3", locationBins[2]);
-            addSqlAnd(sql, "PROJECT_ID", riPoDistributions.getProjectId());
-            addSqlAnd(sql, "TASK_ID", riPoDistributions.getTaskId());
+            if(riPoDistributions.getProjectId() != null) {
+                addSqlAnd(sql, "PROJECT_ID", riPoDistributions.getProjectId());
+            }
+            else{
+                sql.append("AND PROJECT_ID IS NULL ");
+            }
+            if(riPoDistributions.getTaskId() != null){
+                addSqlAnd(sql, "TASK_ID", riPoDistributions.getTaskId());
+            }
+            else{
+                sql.append("AND TASK_ID IS NULL ");
+            }
 
             SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
             response = sqlQuery.uniqueResult() != null ? ((BigDecimal) sqlQuery.uniqueResult()).longValue(): 0L;
