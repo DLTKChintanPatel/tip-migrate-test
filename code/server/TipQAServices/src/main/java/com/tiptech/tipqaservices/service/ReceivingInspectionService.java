@@ -1162,11 +1162,12 @@ public class ReceivingInspectionService {
     private List<InspectionPlanDTO> getCriteriaList(Session session, List<String> buList, RiSetup riSetup, RiRecord riRecord) {
         // sort out order of criteria from setup
         Map<String, Long> orderMap = new HashMap<>();
-        orderMap.put("specOrd", riSetup.getSpecGrpOrd());
-        orderMap.put("commOrd", riSetup.getCommGrpOrd());
-        orderMap.put("clauseOrd", riSetup.getClauseGrpOrd());
-        orderMap.put("pgrpOrd", riSetup.getPgrpGrpOrd());
-
+        int index = 5; // UI only allows 1 - 5, if found null then put it last
+        orderMap.put("specOrd", riSetup.getSpecGrpOrd() == null ? index++ : riSetup.getSpecGrpOrd());
+        orderMap.put("commOrd", riSetup.getCommGrpOrd() == null ? index++ : riSetup.getCommGrpOrd());
+        orderMap.put("clauseOrd", riSetup.getClauseGrpOrd() == null ? index++ : riSetup.getClauseGrpOrd());
+        orderMap.put("pgrpOrd", riSetup.getPgrpGrpOrd() == null ? index++ : riSetup.getPgrpGrpOrd());
+        
         Map<String, Long> sorted = orderMap
                 .entrySet()
                 .stream()
