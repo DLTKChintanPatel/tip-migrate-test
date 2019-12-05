@@ -143,6 +143,14 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
                 e.component.selectRowsByIndexes( 0 );
             }
         };
+        gridConfig.onCellClick = (e) => {
+            if (self.relationDataEdited == false) {
+                let newRec = self.ipCommodityToCommonCriteriaGridData.indexOf(e.data);
+                e.component.selectRowsByIndexes(newRec);
+            } else {
+                e.cancel = true;
+            }
+        };
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
             superCustomizeColumns(columns);
@@ -180,7 +188,7 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openCommonCriteriaForm(true, ${options.rowIndex})">`;
                             template += `</i>`;
-                            cellElement.append(self.$compile(template)(self.scope));
+                            cellElement.append(self.$compile(template)(self.$scope));
                         }
                     };
                 } else if (col.dataField === 'operationCode') {
@@ -210,7 +218,7 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
                         template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openOperationFind(${options.rowIndex})">`;
                         template += `</i>`;
-                        cellElement.append(self.$compile(template)(self.scope));
+                        cellElement.append(self.$compile(template)(self.$scope));
                     };
                 }
             });
