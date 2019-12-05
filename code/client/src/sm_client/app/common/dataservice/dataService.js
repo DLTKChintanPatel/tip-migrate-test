@@ -1,4 +1,4 @@
-// LINT_TAG B4E274281E40D49AFB531FED82D14E5227687C2B0F2878E6C4F60A25A6FB440F
+// LINT_TAG BFF8313ADF8797D091D557F6B710142720E50273554697FE0CF41DD44C34E50F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8412,6 +8412,10 @@ class DataService {
 
     getGSkillLevelOverrideList(params) {
         return this.doPut('cm/getGSkillLevelOverrideList', params);
+    }
+
+    printIpInspectionReport(params) {
+        return this.doPut('/ip/generateReport', params, undefined, { "responseType": "arraybuffer" });
     }
 
     static factory($q, $http, restService) {
