@@ -74,7 +74,7 @@
             <button type="button" class="btn btn-primary" ng-disabled="vm.getInspStatus() != 'S' || vm.fieldReadOnly" ng-click="vm.applyAndComplete()"> {{vm.vari[0].INSPECTION_COMPLETE}} </button>
             <button type="button" class="btn btn-primary" ng-disabled="vm.getInspStatus() != 'S' || vm.fieldReadOnly" ng-click="vm.acceptAllOpenComplete()"> {{vm.vari[0].ACCEPT_ALL_OPEN_COMPLETE}} </button>
             <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].VIEW_SPC_PAST_RESULTS}}" ng-click="vm.viewSpcPastResults()"><div class="fixed-length" style="width: 150px;" style="font-size:12px">{{vm.vari[0].VIEW_SPC_PAST_RESULTS}}</div></button>
-            <button type = "button" class = "btn btn-primary" ng-attr-title = "{{vm.vari[0].ADD_SUB_TIER_SUPPORT}}" ng-disabled="vm.fieldReadOnly" ng-click = "vm.openRIAssociatedSubTierModal()" ng-diabled = "vm.disableAddToSupplier()">{{vm.vari[0].ADD_SUB_TIER_SUPPORT}}</button>
+            <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].ADD_SUB_TIER_SUPPORT}}" ng-click="vm.openRIAssociatedSubTierModal()" ng-disabled="vm.disableAddToSupplier()">{{vm.vari[0].ADD_SUB_TIER_SUPPORT}}</button>
         </div>
     </div>
 </div>
