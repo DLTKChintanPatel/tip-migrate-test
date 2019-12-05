@@ -1,4 +1,4 @@
-// LINT_TAG E3E8AEC212E9EFFD1EF574D5074E4BA0F4E0444606D4B6238A40797E3E628B86
+// LINT_TAG D32A6F4165D7394CEB7CF20A93ABE09831FCBDE8E0879D61157E61D55781DA84
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -831,21 +831,21 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgWorkOrder.setrStatus("A");
                         stgWorkOrder.setTransType("A");
                         
-                        stgWorkOrder.setWorkOrder((String) queryResult[3]);
+                        stgWorkOrder.setWorkOrder(queryResult[3] != null ? String.valueOf(queryResult[3]) : "");
                         stgWorkOrder.setOrderQty((BigDecimal)queryResult[5]);
                         stgWorkOrder.setJobDate((Date) queryResult[6]);
                         stgWorkOrder.setSchCompleteDate((Date) queryResult[7]);
                         stgWorkOrder.setProjectId((queryResult[9] != null)? ((BigDecimal)queryResult[9]).longValue(): null);
                         stgWorkOrder.setTaskId((queryResult[10] != null)? ((BigDecimal)queryResult[10]).longValue(): null);
-                        stgWorkOrder.setPartNumber((String) queryResult[11]);
-                        stgWorkOrder.setPlanner((String) queryResult[12]);
-                        stgWorkOrder.setPartRevision((String) queryResult[13]);
-                        stgWorkOrder.setWorkOrderType((queryResult[14] != null)? queryResult[14].toString() : "P");
-                        stgWorkOrder.setWorkOrderStatus((queryResult[15] != null)? queryResult[15].toString() : "REL");
-                        stgWorkOrder.setAcctClassCode((String) queryResult[16]);
-                        stgWorkOrder.setWarehouse((String) queryResult[17]);
-                        stgWorkOrder.setPlanningGroup((String) queryResult[18]);
-                        stgWorkOrder.setCompletionSubinventory((String) queryResult[19]);
+                        stgWorkOrder.setPartNumber(queryResult[11] != null ? String.valueOf(queryResult[11]) : "");
+                        stgWorkOrder.setPlanner(queryResult[12] != null ? String.valueOf(queryResult[12]) : "");
+                        stgWorkOrder.setPartRevision(queryResult[13] != null ? String.valueOf(queryResult[13]) : "");
+                        stgWorkOrder.setWorkOrderType(queryResult[14] != null ? String.valueOf(queryResult[14]) : "P");
+                        stgWorkOrder.setWorkOrderStatus(queryResult[15] != null ? String.valueOf(queryResult[15]) : "REL");
+                        stgWorkOrder.setAcctClassCode(queryResult[16] != null ? String.valueOf(queryResult[16]) : "");
+                        stgWorkOrder.setWarehouse(queryResult[17] != null ? String.valueOf(queryResult[17]) : "");
+                        stgWorkOrder.setPlanningGroup(queryResult[18] != null ? String.valueOf(queryResult[18]) : "");
+                        stgWorkOrder.setCompletionSubinventory(queryResult[19] != null ? String.valueOf(queryResult[19]) : "");
                         
                         stgWorkOrder.setProject(project);
                         stgWorkOrder.setContract(contract);
