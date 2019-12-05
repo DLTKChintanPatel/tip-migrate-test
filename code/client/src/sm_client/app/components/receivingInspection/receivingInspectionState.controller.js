@@ -1,4 +1,4 @@
-// LINT_TAG BAF695871AA3FE5FEF81378B615A6C53AA90ADFCD452EC2C4FFD43238F9A1CDC
+// LINT_TAG EB9CD3B445651619F8B7482F080C66FF1066C7B70C323FEF6960A43A86BBCFC8
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -138,10 +138,6 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
 
     canDownload() {
         return !this.domain.recordIsEdited && this.domain.currentRIIndex != 0 && this.domain.currentReceivingInspectionGridResults.length;
-    }
-
-    downloadReport () {
-
     }
 
     showPreviewCriteria() {
