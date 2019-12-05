@@ -1,4 +1,4 @@
-// LINT_TAG 77DB5471DCE285DAA742ED3BDA5C45A04105199F189F2E1468C3637AD02A82D0
+// LINT_TAG 6EA82642066D918212DCD59DD9FDF793D5E122915C6C7A448E791D2E58A057A4
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -105,8 +105,9 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
                     "paginate": false
                 });
                 if ( self.domain.receivingInspectionListData && self.domain.receivingInspectionListData.length > 0 ) {
-                    self.domain.currentSelectedRI = null;
+                    self.domain.currentSelectedRI = self.domain.receivingInspectionListData[0];
                     self.domain.currentRIIndex = 0;
+                    self.changeSelectedRow();
                 }
             }
         });
@@ -131,6 +132,9 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
         };
         gridConfig.scrolling = {
             "mode": 'infinite'
+        };
+        gridConfig.selection = {
+            "mode": 'multiple'
         };
         gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.scrolling.rowRenderingMode = 'virtual';
@@ -213,6 +217,10 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
                 self.domain.modifiedRiIdentRec = {};
                 self.changeSelectedRow();
             }
+        };
+
+        gridConfig.onSelectionChanged = (e) => {
+            this.domain.allSelectedListRows = e.selectedRowsData;
         };
 
         return gridConfig;

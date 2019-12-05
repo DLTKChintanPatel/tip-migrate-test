@@ -1,4 +1,4 @@
-// LINT_TAG 1DBAC9E3663AB936CC5FCACCEED9F86932F35DFFBBC85A52FB04227EB5323F6
+// LINT_TAG 65ECBD317913236DA0B7D54E80DDD6397E876518B474F79D07A37049D624786E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -851,8 +851,7 @@ class ReceivingInspectionController extends ComponentController {
             params.risnList.push(this.domain.currentSelectedRI.risn);
         } else if (this.processReport.reportOption == "selectedRi") {
             let selectedRows = this.domain.allSelectedListRows;
-            // Uncomment the following line when multiselect is available
-            // params.risnList = selectedRows.map(item => item.risn);
+            params.risnList = selectedRows.map(item => item.risn);
         } else {
             params.risnList = this.domain.receivingInspectionListData.map(item => item.risn);
         }
