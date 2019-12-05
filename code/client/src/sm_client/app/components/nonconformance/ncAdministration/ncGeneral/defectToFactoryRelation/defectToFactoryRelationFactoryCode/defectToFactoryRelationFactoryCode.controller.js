@@ -1,4 +1,4 @@
-// LINT_TAG 5EFD5BA954D4F91EDB1AB26855750CB7F74B40465CE1823C520F00AD5100D7CE
+// LINT_TAG 86844CF29EA8C29A81C2422F76F5824D5CE30FE135213E727763D3861F7241F2
 'use strict';
 import $log from 'hlog';
 import defectToFactoryRelationController from '../defectToFactoryRelation.controller';
@@ -116,7 +116,7 @@ class defectToFactoryRelationFactoryCodeController extends defectToFactoryRelati
     }
 
     deleteFactoryCodeRelation() {
-        this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        this.warningMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
         angular.element('#yesNoFactoryRelWarningModal').modal('show');
     }
 

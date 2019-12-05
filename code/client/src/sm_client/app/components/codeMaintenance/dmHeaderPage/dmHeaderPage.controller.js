@@ -1,4 +1,4 @@
-// LINT_TAG B62800ABDE6EB43AB023B45DF33B840D0F914A50CF1D8780A641A29003788056
+// LINT_TAG EF0D3502A00CC1AE19DB6F9BA24A43937797591ABA1A78227A72019FA0B98B19
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -136,7 +136,7 @@ class DmHeaderPageController extends ComponentController {
     }
 
     openDeleteConfirmModal() {
-        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        let warningMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -154,7 +154,7 @@ class DmHeaderPageController extends ComponentController {
         this.dmHeaderPageService.deleteDmHeaderPage(params).then(data => {
             if (data.message && data.message !== 'RECORD_DELETED') {
                 let warningMessage = data.message;
-                this.messageDialogBoxService.show(warningMessage, this.vari[0].DELETE_REC_YES_NO);
+                this.messageDialogBoxService.show(warningMessage, this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD);
             } else {
                 this.removeFromGrid();
             }

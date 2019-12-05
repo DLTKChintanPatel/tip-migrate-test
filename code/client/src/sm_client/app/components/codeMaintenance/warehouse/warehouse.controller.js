@@ -1,4 +1,4 @@
-// LINT_TAG 95A4A785E92F3E5D71C1D5B363AD1276DB21D9AC0A8F8B2A342D939F4E9CF21B
+// LINT_TAG C9171F774564AD633296C3EEFA8ACB708A59585B999798DC27A9A1BE3EF58431
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -96,7 +96,7 @@ class WarehouseController extends ComponentController {
     }
 
     openDeleteConfirmModal() {
-        this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        this.warningMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
         angular.element("#cmWarningDelete").modal('show');
     }
 

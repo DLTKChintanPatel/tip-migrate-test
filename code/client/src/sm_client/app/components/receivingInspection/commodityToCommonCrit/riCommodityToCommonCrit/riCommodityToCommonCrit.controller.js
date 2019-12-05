@@ -1,4 +1,4 @@
-// LINT_TAG C74082EFF2D950F8DD172B75B2780CB3EFB83FB06DB70E327E237380B53B18FE
+// LINT_TAG 14DA3C3A51684620D398C904F96F16175217621697A90093DC1536D555F25CE
 'use strict';
 import $log from 'hlog';
 import CommodityToCommonRelation from '../riCommodityToCommonRelation.controller';
@@ -411,7 +411,7 @@ class RiCommodityToCommonCritController extends CommodityToCommonRelation {
     // }
 
     openDeleteConfirmationModal() {
-        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        let warningMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

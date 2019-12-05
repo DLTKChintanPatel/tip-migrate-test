@@ -1,4 +1,4 @@
-// LINT_TAG FEBB4DCAC3C2515CB416100ACAE5B2FB6DD049E64C965EC2BF13486E920ECC28
+// LINT_TAG 7EEEE85582FFB0D4547D8C38BBEB467302BC610357C33F5D8D48FE5EE5F3908F
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -1397,7 +1397,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         let rowKeys = this.customDataCalcGridInstance.getSelectedRowKeys();
         let self = this;
         if (rowKeys.length > 0) {
-            let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+            let warningMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

@@ -1,4 +1,4 @@
-// LINT_TAG 617964F40FADFA0E39026B82FEA8F1FF767F48266DC5249D2EFED198D37AC54F
+// LINT_TAG 16C7FB89E5020BF3864D6D371322CEB84B751024461493E7BE3CA945ED086980
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -112,8 +112,8 @@ class DMTaskPlanTemplateController extends ComponentController {
 
 
     openDeleteConfirmModal() {
-        this.messageDialogBoxService.show(this.getVariMessage('DELETE_REC_YES_NO'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
-            if(res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+        this.messageDialogBoxService.show(this.getVariMessage('ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+            if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteSelectedRecord();
             }
         });

@@ -1,4 +1,4 @@
-// LINT_TAG 5229304F3FF00D7900EBB95AF927D2C44A4C6B5BCE26A89C79B01023CF34B9C8
+// LINT_TAG 658C3A0CA8C970A6378A0B83BACFDE6F31CFD8F5E5B683075DA2ECB238B091AD
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -87,7 +87,7 @@ class FindingCodeController extends CodeMaintenanceController {
     }
 
     openDeleteConfirmModal() {
-        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        let warningMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

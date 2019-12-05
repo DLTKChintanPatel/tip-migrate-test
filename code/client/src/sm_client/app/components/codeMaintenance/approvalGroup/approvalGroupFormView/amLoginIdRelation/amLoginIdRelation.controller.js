@@ -1,4 +1,4 @@
-// LINT_TAG 5F55E944F4EE2A12946856E824B2A69363CC631010AF2C1CD527D7F3D3ABB51D
+// LINT_TAG 4C0E6BA2BD11CF3D5C2B60BB8FABD21A0E13DCCF403AA0FCC570393A7B8413C1
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../../approvalGroup.controller';
@@ -118,7 +118,7 @@ class AmLoginIdRelationController extends ApprovalGroupController {
     }
 
     deleteRelationWarning() {
-        this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        this.warningMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
         angular.element('#yesNoApprovalGroupRelWarningModal').modal('show');
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 58495B566BB4731511FB46BAB67C98F0453ACD1E8B256D9199DE6185DC0A9C2C
+// LINT_TAG C0E2ABFBA69FC54293E054DDC0AC401BE88B5A6D6144A5F0D482DB29FB797BB7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -118,9 +118,8 @@ class ChLetterTypeController extends ComponentController {
         return !this.domain.recordEdited && this.domain.currentChLetterTypeGridResults.length && this.domain.currentRecordIndex;
     }
 
-
     openDeleteConfirmModal() {
-        this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        this.warningMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
         this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
             if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteSelectedRecord();

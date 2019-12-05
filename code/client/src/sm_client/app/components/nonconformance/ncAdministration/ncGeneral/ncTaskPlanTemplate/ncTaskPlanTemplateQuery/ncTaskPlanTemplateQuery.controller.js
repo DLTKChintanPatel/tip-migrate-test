@@ -1,4 +1,4 @@
-// LINT_TAG DCE0B6A268F893DE410535CB17D7CCD5BC63589F62D2E0FE0702FD295FE8647A
+// LINT_TAG 6BF29B8DF77985C946D6E131E58EE59E54AC6D3B3EDA5DC9A239E3FBFAB87694
 'use strict';
 import $log from 'hlog';
 import ncTaskPlanTemplateController from '../ncTaskPlanTemplate.controller';
@@ -72,7 +72,7 @@ class ncTaskPlanTemplateQueryController extends ncTaskPlanTemplateController {
     }
 
     deleteTaskPlanUpper() {
-        this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        this.warningMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
         angular.element('#yesNoTaskCodeWarningModal').modal('show');
         this.DeleteTaskCodeUpperData = true;
     }

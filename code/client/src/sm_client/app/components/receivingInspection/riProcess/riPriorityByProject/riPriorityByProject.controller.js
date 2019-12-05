@@ -1,4 +1,4 @@
-// LINT_TAG 6648CD342C0E10A2A7C897E09ED43211E034EE5F1407371DE447F0CF412E4596
+// LINT_TAG 24B36C3FE31DD5BCF6A01A800A63691200514FC38DF2D3941E14BA00977BAB10
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -85,7 +85,7 @@ class RiPriorityByProjectController extends ComponentController {
     }
 
     openDeleteConfirmModal() {
-        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        let warningMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

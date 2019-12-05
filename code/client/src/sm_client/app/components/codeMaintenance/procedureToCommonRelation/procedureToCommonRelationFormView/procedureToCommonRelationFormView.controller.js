@@ -1,4 +1,4 @@
-// LINT_TAG 2BEBE811E7933721BAE9CCC04C9332170EDAD15DDED5F59F9D364E8972A2E58D
+// LINT_TAG 3FE998FF7441EEBB4EA6D9A50DE2F7DAA50EFFBDE1D894612B9DEB6D1AE105A
 'use strict';
 import $log from 'hlog';
 import procedureToCommonRelationController from '../procedureToCommonRelation.controller';
@@ -125,7 +125,7 @@ class procedureToCommonRelationFormViewController extends procedureToCommonRelat
     }
 
     deleteLoginIdRelation() {
-        this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        this.warningMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
         angular.element('#yesNoNcrApprovalRelWarningModal').modal('show');
     }
 

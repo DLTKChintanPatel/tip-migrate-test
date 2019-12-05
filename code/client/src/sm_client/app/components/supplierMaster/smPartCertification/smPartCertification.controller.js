@@ -1,4 +1,4 @@
-// LINT_TAG DE724F81D53247D98C7FCCE5FD936BD09D5AB16150BC0023787D0A700F2D8CE9
+// LINT_TAG 94791D99D73023AECF4C6AF2C7919565D61F5B25E5F953F7E497F71D0739E921
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -786,7 +786,7 @@ class SmListController extends SupplierMasterController {
         let rowKeys = this.gridInstance.getSelectedRowKeys();
         let self = this;
         if (rowKeys.length > 0) {
-            let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+            let warningMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

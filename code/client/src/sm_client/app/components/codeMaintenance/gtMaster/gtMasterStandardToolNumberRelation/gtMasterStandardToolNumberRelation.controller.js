@@ -1,4 +1,4 @@
-// LINT_TAG 1A13E47F9DDFD5FD56069E2F254371AFAA26EC58B11DE04B791599E34CF03F77
+// LINT_TAG EA75F262B73D4EBA3D0FA57E6B723BB84DBF5B44CE7E981A122F8FE299818D34
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -689,7 +689,7 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
 
     deleteStandardToolNumData() {
         if (this.stnCurrentSelectedRecord && this.stnCurrentSelectedRecord.businessUnit) {
-            this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
+            this.warningMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
             angular.element('#yesNoStandardToolNumWarningModal').modal('show');
         }
     }

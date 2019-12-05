@@ -1,4 +1,4 @@
-// LINT_TAG B7C3E3C26CDD45D2494F63AC3BD4C29A99DEADD5A1FFF38C286EEC85B3A427D6
+// LINT_TAG 6E24623EEFEBC24715E87E12F5DD4BD83DDE94C4413B7D6AD8BF5BD2285A473B
 'use strict';
 import ComponentController from './../../components.controller';
 
@@ -83,7 +83,7 @@ class KeywordController extends ComponentController {
 
     deleteOrReactiveRecord(btnName) {
         let warningMessage = btnName == 'Delete' ?
-            this.vari[0].DELETE_REC_YES_NO : this.vari[0].REACTIVATE_CONFIRM;
+            this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD : this.vari[0].REACTIVATE_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

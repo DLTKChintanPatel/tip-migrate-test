@@ -1,4 +1,4 @@
-// LINT_TAG CD655B9A7D87F666C82AFB0750C8A455C4C4087D05C9D210A1B7F4BA7C3371C3
+// LINT_TAG 7CA8F192AF1B51A136097874A33B8C54B5A2C2A8C9EF3899682C71C5ED386CE0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -458,7 +458,7 @@ class TraceableBOMController extends ComponentController {
     }
 
     openDeleteConfirmModal() {
-        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        let warningMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

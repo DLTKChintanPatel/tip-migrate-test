@@ -1,4 +1,4 @@
-// LINT_TAG 3C12975EED167FEF950988E977181E4E66BE9CB4AE71797477183D049E1C4CCF
+// LINT_TAG 46C64AE58B8A38453975AB68A9F3DB47C5B4A8BF159DCA8F39A16DF3FB0C1630
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -562,7 +562,7 @@ class SmCommodityController extends SupplierMasterController {
         // });
 
         if (rowKeys.length > 0) {
-            let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+            let warningMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

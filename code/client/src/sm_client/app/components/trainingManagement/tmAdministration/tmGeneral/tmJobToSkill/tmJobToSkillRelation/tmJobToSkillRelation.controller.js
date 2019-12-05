@@ -1,4 +1,4 @@
-// LINT_TAG 7D0EE8C80F3B8D0DF415A85FFC28F6CD4D4D07A5C75AAED73D2C7DD6453D470F
+// LINT_TAG B13A2A47BA69E293DE1EF50FBA1A36FBA720D9B2EE527BF980D6A9D134EEDF5F
 'use strict';
 import $log from 'hlog';
 import TmJobToSkillController from '../tmJobToSkill.controller';
@@ -325,7 +325,7 @@ class TmJobToSkillRelationController extends TmJobToSkillController {
     }
 
     openDeleteConfirmModal() {
-        this.messageDialogBoxService.show(this.getVariMessage('DELETE_REC_YES_NO'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+        this.messageDialogBoxService.show(this.getVariMessage('ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
             if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteRelation();
             }

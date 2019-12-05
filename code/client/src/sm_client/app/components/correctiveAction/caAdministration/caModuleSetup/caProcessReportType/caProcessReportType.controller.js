@@ -1,4 +1,4 @@
-// LINT_TAG C28411EA8AE9A50A585CA52E236EDF4C80083D8A8425C8E4F0B91EC0309600D1
+// LINT_TAG 6354BAF38740F6E0C4E01967FBD69CC6B51490AA8E728E0BAF893D1D97F72436
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -155,7 +155,7 @@ class CaProcessReportTypeController extends ComponentController {
     }
 
     openDeleteConfirmModal() {
-        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        let warningMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -259,6 +259,7 @@ class CaProcessReportTypeController extends ComponentController {
         var doLogout = true;
         switch ( eventType ) {
             case "stateChange":
+            {
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
                 let shouldPreventStateChange = this.checkShouldPreventStateChange();
@@ -269,6 +270,7 @@ class CaProcessReportTypeController extends ComponentController {
                 }
                 doLogout = false;
                 break;
+            }
         }
         return doLogout;
     }

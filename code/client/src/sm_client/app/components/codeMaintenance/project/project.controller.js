@@ -1,4 +1,4 @@
-// LINT_TAG 7C92C2345CE76E42EEDC897F801A46B0A4D0F02386EC924E5CF584A471C7067C
+// LINT_TAG 6E23D7AF287E2D845959216282DAEC58487798CEF674A6917EE13FBF002F1804
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -107,9 +107,8 @@ class ProjectController extends ComponentController {
         return this.domain.saveDataDisable && this.domain.currentProjectGridResults.length && this.domain.currentRecordIndex;
     }
 
-
     openDeleteConfirmModal() {
-        this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        this.warningMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
         angular.element("#cmWarningDelete").modal('show');
     }
 

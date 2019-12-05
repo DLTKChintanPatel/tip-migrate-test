@@ -1,4 +1,4 @@
-// LINT_TAG 12558A45962B0DE65F1A9F650DF41D8C1B91BB3CD06E4066AE548BFC950647F1
+// LINT_TAG 6AF2C58F6918D68165D36B5D81210A24000E363BF682B75A691F04921F29AD10
 'use strict';
 import $log from 'hlog';
 import factoryToDefectRelationController from '../factoryToDefectRelation.controller';
@@ -113,7 +113,7 @@ class factoryToDefectRelationDefectCodeController extends factoryToDefectRelatio
     }
 
     deleteDefectCodeRelation() {
-        this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        this.warningMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
         angular.element('#yesNoDefectRelWarningModal').modal('show');
     }
 
