@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="caApprovalsSubreport" pageWidth="555" pageHeight="842" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="93e46b2b-887c-4b17-8acf-ef65c44513d8">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
-	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.zoom" value="1.4641000000000017"/>
 	<property name="ireport.x" value="0"/>
 	<property name="ireport.y" value="0"/>
 	<parameter name="inspBy" class="java.lang.String"/>
+	<parameter name="inspByFullName" class="java.lang.String"/>
 	<parameter name="additionalChanges" class="java.lang.String"/>
 	<parameter name="ardNumber" class="java.lang.String"/>
 	<parameter name="qtyOpen" class="java.math.BigDecimal"/>
@@ -28,7 +29,7 @@
 	<columnHeader>
 		<band height="264" splitType="Stretch">
 			<rectangle>
-				<reportElement mode="Opaque" x="2" y="-8" width="553" height="272" uuid="bcf82082-979c-42b6-a497-b2cd78dfafa0"/>
+				<reportElement mode="Opaque" x="0" y="-8" width="553" height="272" uuid="bcf82082-979c-42b6-a497-b2cd78dfafa0"/>
 			</rectangle>
 			<rectangle>
 				<reportElement x="12" y="59" width="171" height="198" uuid="3e3b24db-0473-4ce3-9d8e-c0528d7f106a"/>
@@ -216,7 +217,7 @@
 				<textFieldExpression><![CDATA["Disposition Quantities"]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement positionType="Float" mode="Opaque" x="357" y="69" width="160" height="16" backcolor="#A1A1A1" uuid="c00fa651-81e4-46e0-b8da-3a1a02e72a08"/>
+				<reportElement positionType="Float" mode="Opaque" x="370" y="60" width="160" height="16" backcolor="#A1A1A1" uuid="c00fa651-81e4-46e0-b8da-3a1a02e72a08"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
 				</textElement>
@@ -237,7 +238,7 @@
 				<textFieldExpression><![CDATA["Inspected By"]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement positionType="Float" x="189" y="213" width="87" height="19" uuid="ce1588fa-e140-4c78-a53a-0a8acc0cb090"/>
+				<reportElement positionType="Float" x="183" y="219" width="87" height="19" uuid="ce1588fa-e140-4c78-a53a-0a8acc0cb090"/>
 				<box bottomPadding="0">
 					<pen lineWidth="1.0"/>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -279,7 +280,7 @@
 				<textFieldExpression><![CDATA[$P{country}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToTallestObject" x="279" y="213" width="126" height="19" uuid="005d9ec1-7302-4e7a-8b25-867db7c5b852">
+				<reportElement stretchType="RelativeToTallestObject" x="273" y="219" width="126" height="19" uuid="005d9ec1-7302-4e7a-8b25-867db7c5b852">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="local_mesure_unitwidth" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -290,68 +291,68 @@
 				<textFieldExpression><![CDATA[$P{additionalChanges}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="115" y="108" width="30" height="15" uuid="ba406e5c-fd25-451e-bc19-142fd0d2c7ec"/>
+				<reportElement x="115" y="108" width="64" height="15" uuid="ba406e5c-fd25-451e-bc19-142fd0d2c7ec"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{received}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="115" y="163" width="30" height="15" uuid="181755e3-609b-427b-b26a-b8feb3e4029d"/>
+				<reportElement x="115" y="163" width="64" height="15" uuid="181755e3-609b-427b-b26a-b8feb3e4029d"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{qtyRejected}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="115" y="122" width="30" height="15" uuid="ef21bcbe-6079-47b2-bfd8-0251c60c7def"/>
+				<reportElement x="115" y="122" width="64" height="15" uuid="ef21bcbe-6079-47b2-bfd8-0251c60c7def"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{qtyOpen}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="115" y="143" width="30" height="15" uuid="98a0d359-4513-411a-8327-eec11709dec1"/>
+				<reportElement x="115" y="143" width="64" height="15" uuid="98a0d359-4513-411a-8327-eec11709dec1"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{qtyAccepted}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="115" y="182" width="30" height="15" uuid="be0cf2d1-28c5-4592-9d92-c84d877047ac"/>
+				<reportElement x="115" y="182" width="64" height="15" uuid="be0cf2d1-28c5-4592-9d92-c84d877047ac"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{qtyMrb}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="115" y="200" width="30" height="15" uuid="e52a4b64-7f77-4774-9074-b7e99157b337"/>
+				<reportElement x="115" y="200" width="64" height="15" uuid="e52a4b64-7f77-4774-9074-b7e99157b337"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{qtyScrap}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="115" y="216" width="30" height="15" uuid="90e633f2-cd90-4c9f-bf99-2f132703bff9"/>
+				<reportElement x="115" y="216" width="64" height="15" uuid="90e633f2-cd90-4c9f-bf99-2f132703bff9"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{qtyDestroyed}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="115" y="233" width="30" height="15" uuid="4173493e-13c7-4c7c-9b66-7da986f27cde"/>
+				<reportElement x="115" y="233" width="64" height="15" uuid="4173493e-13c7-4c7c-9b66-7da986f27cde"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{qtyStocked}]]></textFieldExpression>
 			</textField>
 			<subreport>
-				<reportElement positionType="Float" x="339" y="92" width="216" height="36" isRemoveLineWhenBlank="true" uuid="24cb2f58-a95b-463d-9281-2a6a76e3c1bf"/>
+				<reportElement positionType="Float" x="339" y="85" width="214" height="36" isRemoveLineWhenBlank="true" uuid="24cb2f58-a95b-463d-9281-2a6a76e3c1bf"/>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{ncList})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["RINcReport.jasper"]]></subreportExpression>
 			</subreport>
 			<textField>
-				<reportElement positionType="Float" x="178" y="241" width="134" height="19" uuid="9db5cf30-2fe1-4eef-ae3c-7ffe8b4243c2"/>
+				<reportElement positionType="Float" x="183" y="241" width="134" height="19" uuid="9db5cf30-2fe1-4eef-ae3c-7ffe8b4243c2"/>
 				<box bottomPadding="0">
 					<pen lineWidth="1.0"/>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -365,7 +366,7 @@
 				<textFieldExpression><![CDATA["Alternate Rejection Document"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement stretchType="RelativeToTallestObject" x="316" y="241" width="126" height="19" uuid="238e803b-1952-43f1-a1a0-de4f0068742f">
+				<reportElement stretchType="RelativeToTallestObject" x="321" y="241" width="126" height="19" uuid="238e803b-1952-43f1-a1a0-de4f0068742f">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="local_mesure_unitwidth" value="pixel"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -374,6 +375,34 @@
 					<font size="8" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{ardNumber}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="193" y="162" width="146" height="19" uuid="1449b14a-e24d-4789-93f0-3bb541ba902f"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{inspByFullName}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="183" y="200" width="77" height="19" uuid="696a237b-c90a-477c-ae6c-690f00571cf7"/>
+				<box bottomPadding="0">
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Country of Melt"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="263" y="200" width="76" height="19" uuid="9fe47243-6262-4c58-b871-b2ba24548af0"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{countryOfMelt}]]></textFieldExpression>
 			</textField>
 		</band>
 	</columnHeader>
