@@ -1,4 +1,4 @@
-// LINT_TAG 23FDC2AB0D51669D04CC00EE38A83CF4AA51ADB0557D43DB2E6505C270BE1376
+// LINT_TAG 68AA543A11EC18967E037965FD821813635703F0172A8CADAE362F970F76B523
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -92,7 +92,6 @@ import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -101,6 +100,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
+import org.springframework.http.ContentDisposition;
 
 @RestController(value = "IPInspectionController")
 public class IPInspectionController {
@@ -1119,17 +1119,21 @@ public class IPInspectionController {
         return response;
     }
 
-    @RequestMapping(value = "/ip/generateReport",consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
-    public ResponseEntity<byte[]> downloadReport(@ModelAttribute IpReportRequestDTO req) {
+    @RequestMapping(value = "/ip/generateReport", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> downloadReport(@RequestBody IpReportRequestDTO req) {
         ResponseEntity<byte[]> response = null;
         try {
             if(req != null && req.validate()) {
                 ReportResponseDTO attachment = ipInspectionReportService.generateIpReportFormUI(req);
                 byte[] contents = attachment.getAttachment();
                 HttpHeaders headers = new HttpHeaders();
-                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                headers.setContentType(MediaType.APPLICATION_PDF);
                 String filename = attachment.getFilename();
-                headers.setContentDispositionFormData("attachment", filename);
+                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                        .filename(filename)
+                        .build(); 
+                headers.setContentDisposition(contentDisposition);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
                 headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
                 response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
             }
