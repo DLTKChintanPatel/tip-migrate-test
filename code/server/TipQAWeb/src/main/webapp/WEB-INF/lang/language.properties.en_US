@@ -9434,3 +9434,4 @@ GT_MASTER_COPY_WIZARD_END_SESSION_WARNING_MESSAGE = All information from the Cur
 EMPTY_ASSET_NUMBER_WARNING_MESSAGE = Please enter an Asset Number before continuing
 CURRENT_ASSET_NUMBER = Current Asset Number
 NEW_ASSET_NUMBER = New Asset Number
+LOWER_LEVEL_WORK_ORDER = Lower Level Work Order
