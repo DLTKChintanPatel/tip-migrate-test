@@ -22,7 +22,7 @@
                 <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.toggleView(true)" id="fullView" name="fullView" >{{vm.vari[0].FULL_VIEW}}</button>
             </div>
             <div>
-                <button class="btn btn-primary btn-sm btn-inline" type="button" name="button" ng-click="vm.selectMassDataEntry()" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" id="massDataEntry">{{vm.vari[0].MASS_DATA_ENTRY}}</button>
+                <button class="btn btn-primary btn-sm btn-inline" type="button" name="button" ng-click="vm.selectMassDataEntry()" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E' && vm.snUpperLevel.workOrder == null" id="massDataEntry">{{vm.vari[0].MASS_DATA_ENTRY}}</button>
             </div>
             <div>
                 <button class="btn btn-primary btn-sm btn-inline" type="button" name="button"  ng-click="vm.getIndenturedList()">{{vm.vari[0].VIEW_INDENTURE}}</button>
@@ -280,13 +280,13 @@
                 </div>
             </div>
             <br>
-            <div class='row'>   
+            <!-- <div class='row'>   
                 <div class='pull-right'>
                     <div class='col-md-2 col-sm-6 col-xs-12'>
                         <button class="btn btn-primary btn-sm" type="button" name="button" ng-click="vm.filterChange()">{{vm.vari[0].QUERY}}</button>
                     </div>
                 </div>
-            </div>
+            </div> -->
             <br>
             <div style="display: -webkit-inline-box;">
                 <div class='row' style="width: 92%">
@@ -388,6 +388,12 @@
                     deletestate= "vm.onGridConfigDeleteClick"
                     pagescope= "vm">
                 </tipgrid>
+            </div>
+        </div>
+        <div style="display: flex; justify-content: center;" ng-if="vm.massDataEntry">
+            <div>
+                <button class="btn" title="{{vm.vari[0].EXPAND}}" ng-click="vm.shrinkIPInspectGrid()"><span class="glyphicon glyphicon-arrow-up"></span></button>
+                <button class="btn" title="{{vm.vari[0].SHOW_ALL}}" ng-click="vm.expandIPInspectGrid()"><span class="glyphicon glyphicon-arrow-down"></span></button>
             </div>
         </div>
     </div>
