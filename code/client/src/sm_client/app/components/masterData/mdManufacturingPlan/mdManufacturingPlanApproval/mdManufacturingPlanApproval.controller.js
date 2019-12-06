@@ -63,7 +63,7 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
         return this.dataService.getSFEPwAdmin(params)
             .then(result => result.data)
             .then(data => {
-                this.sfeSetup = data.sfePwadmin;
+                this.sfeSetup = data.sfePwAdmin;
             });
     }
 

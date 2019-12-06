@@ -1,4 +1,4 @@
-// LINT_TAG ED6D4B7F60BCE56675A3BB3C9B4C3B9EB2175DBDA3F812E0F1D832C17EB6BD3D
+// LINT_TAG 9B96DBFE0AFAA7D675580441CEA4ED85F5137C97713CFBBE2868B7FBFD1A4A3D
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -143,7 +143,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             let combinedArrayOfAllSection = [ this.RIDrawerView, this.criticalView, this.revisionView ];
             this.domain.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             //38336 - Need to make whoResp read only for RI and editable for SI
-            if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord.inspOrigin === "R" && this.domain.lookUpUIElementById && !this.domain.lookUpUIElementById.whoResp.isReadOnly) {
+            if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.inspOrigin === "R" && this.domain.lookUpUIElementById && !this.domain.lookUpUIElementById.whoResp.isReadOnly) {
                 this.domain.lookUpUIElementById.whoResp.isReadOnly = true;
             }
             //

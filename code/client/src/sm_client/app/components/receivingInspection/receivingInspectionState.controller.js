@@ -1,4 +1,4 @@
-// LINT_TAG F0CD64392ED1367B423FFD2C7F5B052DCE6AAB0C9F080BBBCF5CF9B694D4C3E7
+// LINT_TAG CB2D7361D4CFC5442E77C25B57A8763BC8CDF45FF0C932BF4C468283C8FA60EE
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -219,14 +219,15 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
 
     integrateInventory() {
         return new Promise((resolve, reject) => {
-            if (this.domain.riSetup.promptToAssociateInventory === 'F') {
+            if (this.domain.riSetup.promptToAssociateInventory == 'F') {
                 resolve();
             } else {
-                this.findFormLoaded.riinventorymaster = true;
-                this.timeout(() => {
-                    openRIInventoryMasterModal(this);
-                    this.resolveInventoryPromise = resolve;
-                }, 500);
+                //Some reason riinventorymaster constructor is not getting call before calling openRIInventoryMasterModal
+                // this.findFormLoaded.riinventorymaster = true;
+                // this.timeout(() => {
+                openRIInventoryMasterModal(this);
+                this.resolveInventoryPromise = resolve;
+                // }, 500);
             }
         });
     }
