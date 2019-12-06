@@ -1646,7 +1646,7 @@ public class InterfaceToTipQaDAO {
                             itemMaster.setAllowDupLlForAQty("F");
                             itemMaster.setAllowQtyGreaterThanOne("F");
                             itemMaster.setSerialNumberUniqueness("P"); // based on snsetup
-                            if(!Objects.isNull(snSetup) && StringHelper.isNullorEmpty(snSetup.getSnUniqueOrSnPn()) && "S".equals(snSetup.getSnUniqueOrSnPn())) {
+                            if(!Objects.isNull(snSetup) && !StringHelper.isNullorEmpty(snSetup.getSnUniqueOrSnPn()) && "S".equals(snSetup.getSnUniqueOrSnPn())) {
                                 itemMaster.setSerialNumberUniqueness("S");
                             }
                             itemMaster.setPartIsOnHold("F");
