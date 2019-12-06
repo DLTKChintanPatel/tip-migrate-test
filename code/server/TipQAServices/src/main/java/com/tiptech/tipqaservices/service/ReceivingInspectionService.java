@@ -1,4 +1,4 @@
-// LINT_TAG FDF765896ED4A5687E8E7C0F6C1C71B485C4158630040842CD05441A9C7B3CDE
+// LINT_TAG 6303F6EAC75946A65F479350F6A2760A114AB4423DE31DF6BB8223D1B2D01A95
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1162,11 +1162,12 @@ public class ReceivingInspectionService {
     private List<InspectionPlanDTO> getCriteriaList(Session session, List<String> buList, RiSetup riSetup, RiRecord riRecord) {
         // sort out order of criteria from setup
         Map<String, Long> orderMap = new HashMap<>();
-        orderMap.put("specOrd", riSetup.getSpecGrpOrd());
-        orderMap.put("commOrd", riSetup.getCommGrpOrd());
-        orderMap.put("clauseOrd", riSetup.getClauseGrpOrd());
-        orderMap.put("pgrpOrd", riSetup.getPgrpGrpOrd());
-
+        int index = 5; // UI only allows 1 - 5, if found null then put it last
+        orderMap.put("specOrd", riSetup.getSpecGrpOrd() == null ? index++ : riSetup.getSpecGrpOrd());
+        orderMap.put("commOrd", riSetup.getCommGrpOrd() == null ? index++ : riSetup.getCommGrpOrd());
+        orderMap.put("clauseOrd", riSetup.getClauseGrpOrd() == null ? index++ : riSetup.getClauseGrpOrd());
+        orderMap.put("pgrpOrd", riSetup.getPgrpGrpOrd() == null ? index++ : riSetup.getPgrpGrpOrd());
+        
         Map<String, Long> sorted = orderMap
                 .entrySet()
                 .stream()

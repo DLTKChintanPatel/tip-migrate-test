@@ -1,4 +1,4 @@
-// LINT_TAG 7E0EC2AE98578A463477B7A83A892C1E0EBBD338D32D7C7C5C8FE66B91FCCF5A
+// LINT_TAG 22AE7F4D3E2352A15FCAC2ECA265FA70A83655CD40449AFB8242394109CD9021
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -808,7 +808,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     if (!isDeletionViewPresent) {
                         String viewName = "TIPQA_WOBOM_DV";
-                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, "Work Order BOM Deletion View: " + viewName + " is missing");
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Work Order BOM Deletion View: " + viewName + " is missing");
                     }
 
                     StringBuilder woBomUpperSql = new StringBuilder(1024);
@@ -1600,7 +1600,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                         woRoutingSql.append(" union select * from TIPQA_WO_ROUTING_DV ");
                     }
                     else{
-                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                            "Wo Rounting SubAgent Warning: " + "TIPQA_WO_ROUTING_DV" + " not found");
                     }
                     

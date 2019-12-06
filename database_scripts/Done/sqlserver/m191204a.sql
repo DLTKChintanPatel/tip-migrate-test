@@ -20,7 +20,7 @@ Begin
 End
 Else
 Begin
-	PRINT 'execute ' + @filename
+	PRINT 'execute ' + @filename;
 	
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here

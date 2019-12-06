@@ -1,4 +1,4 @@
-// LINT_TAG 80F9B2A97D68F0B1097443E000ABD1C99AFF209F835A15497AE63BACB9FB4E6
+// LINT_TAG E229C9785DD8A2C9D2404F19878F6E9F0988B77216A4E828200040CC3AE8A90
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.QAToOracleOptions;
 import com.tiptech.tipqadatamodel.domain.RiPoDistributions;
+import com.tiptech.tipqadatamodel.domain.SrReceiver;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
@@ -50,6 +51,7 @@ import static java.util.Objects.isNull;
 
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.internal.SessionImpl;
+import org.springframework.beans.BeanUtils;
 
 /**
  * @author mob
@@ -80,6 +82,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
     @Autowired
     private GWorkOrderDAO gWorkOrderDAO;
+
+    @Autowired
+    private SrReceiverDAO srReceiverDAO;
 
     @PostConstruct
     public void getEBSConnection() throws Exception {
@@ -1192,9 +1197,22 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             StringBuilder sqlOra = new StringBuilder(1024);
             sqlOra.append(" SELECT PO_HEADER_ID, PO_LINE_ID, LINE_LOCATION_ID  FROM TIPWEB.TIPQA_PO_LINE_ITEM_V ");
             sqlOra.append(" WHERE SHIP_TO_ORGANIZATION_ID = :orgId ");
-            addSqlAnd(sqlOra, "PO_NUMBER", poNumber);
-            addSqlAnd(sqlOra, "PO_LINE", lineNumber);
-            addSqlAnd(sqlOra, "SHIPMENT_NUM", shipmentNum);
+            if(poNumber != null){
+                addSqlAnd(sqlOra, "PO_NUMBER", poNumber);
+            }
+            else{
+                sqlOra.append("AND PO_NUMBER IS NULL ");
+            }
+            if(lineNumber != null){
+                addSqlAnd(sqlOra, "PO_LINE", lineNumber);
+            }else{
+                sqlOra.append("AND PO_LINE IS NULL ");
+            }
+            if(shipmentNum != null){
+                addSqlAnd(sqlOra, "SHIPMENT_NUM", shipmentNum);
+            }else{
+                sqlOra.append("AND SHIPMENT_NUM IS NULL ");
+            }
 
             SQLQuery sqlQueryOra = sessionOra.createSQLQuery(sqlOra.toString());
             sqlQueryOra.setParameter("orgId", orgId);
@@ -1397,8 +1415,18 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             addSqlAnd(sql, "SEGMENT1", locationBins[0]);
             addSqlAnd(sql, "SEGMENT2", locationBins[1]);
             addSqlAnd(sql, "SEGMENT3", locationBins[2]);
-            addSqlAnd(sql, "PROJECT_ID", riPoDistributions.getProjectId());
-            addSqlAnd(sql, "TASK_ID", riPoDistributions.getTaskId());
+            if(riPoDistributions.getProjectId() != null) {
+                addSqlAnd(sql, "PROJECT_ID", riPoDistributions.getProjectId());
+            }
+            else{
+                sql.append("AND PROJECT_ID IS NULL ");
+            }
+            if(riPoDistributions.getTaskId() != null){
+                addSqlAnd(sql, "TASK_ID", riPoDistributions.getTaskId());
+            }
+            else{
+                sql.append("AND TASK_ID IS NULL ");
+            }
 
             SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
             response = sqlQuery.uniqueResult() != null ? ((BigDecimal) sqlQuery.uniqueResult()).longValue(): 0L;
@@ -2460,12 +2488,16 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             List<Object[]> orgCodeToOrgIdMap = getOrgCodeToOrgIdMap(agentInfo, session, logId, logs);
             
             GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
+            List<String> buList = new ArrayList<>();
+            buList.add(gBusinessUnit.getBusinessUnit());
+            buList.add(gBusinessUnit.getParentBu());
             gHostTrans = getGHostTransRecordsForReceiverOut(agentInfo, "RI", "R", logId, logs, agentInfo.getBusinessUnit());
             List<GHostTrans> gHostTransCurrentItem = new ArrayList<>();
             
             for (GHostTrans gHostTransItem : gHostTrans) {
                 Long orgId = getOrgIdFromMap(orgCodeToOrgIdMap, agentInfo, gHostTransItem.getWarehouse(), logId, logs);
-                gHostTransCurrentItem.add(gHostTransItem);
+                List<GHostTrans> gHostTransCurrentItemList = getAllGHostTransForReceiver(gHostTransItem, buList);
+                gHostTransCurrentItem.addAll(gHostTransCurrentItemList);
                 if ((transactionOption == 0 || transactionOption == 1)
                         && !anyQtyHasNegativeValue(agentInfo, gHostTransItem, logId, logs)
                         && "F".equals(gBusinessUnit.getOraMaterialLotTransaction())
@@ -2691,5 +2723,21 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         response &= !StringHelper.isNullorEmpty(gWareHouse.getLocationScrap());
         response &= !StringHelper.isNullorEmpty(gWareHouse.getLocationScrapBin());
         return response;
+    }
+    
+    private List<GHostTrans> getAllGHostTransForReceiver(GHostTrans gHostTrans, List<String> businessUnits){
+        List<GHostTrans> gHostTransCurrentItemList = new ArrayList<>();
+        if("MULTIPLE".equals(gHostTrans.getHostOrderNumber())){
+            List<SrReceiver> srReceiverListFOrGHostTrans = srReceiverDAO.getSrReceiverList(gHostTrans.getQaOrderNumber(), businessUnits);
+            for(SrReceiver srReceiver: srReceiverListFOrGHostTrans){
+                GHostTrans gHostTransToBeInserted = new GHostTrans();
+                BeanUtils.copyProperties(gHostTrans, gHostTransToBeInserted);
+                gHostTransToBeInserted.setHostOrderNumber(srReceiver.getHostOrderNumber());
+                gHostTransCurrentItemList.add(gHostTransToBeInserted);
+            }
+        }else{
+            gHostTransCurrentItemList.add(gHostTrans);
+        }
+        return gHostTransCurrentItemList;
     }
 }
