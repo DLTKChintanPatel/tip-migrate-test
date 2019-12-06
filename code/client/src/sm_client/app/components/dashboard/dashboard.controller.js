@@ -1,4 +1,4 @@
-// LINT_TAG A9C7A16C9F028AB36B0D7599BAADEE23E293D1529EB641C6F03AC859D86802E5
+// LINT_TAG DA59C4010EF913ED7E8666157F57B673CD7917AF269D1488A2E8A487B6624CEA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -9,7 +9,7 @@ import lodash from 'lodash';
 import moment from 'moment';
 
 class DashboardController extends ComponentController {
-    constructor (dataService, DashboardService, $state, $stateParams, $q,$scope, $localStorage, DashboardDomain, $sessionStorage,$timeout,$element){
+    constructor (dataService, DashboardService, $state, $stateParams, $q, $scope, $localStorage, DashboardDomain, $sessionStorage, $timeout, $element) {
         super('dashboard', dataService, $state, $q, $scope);
         $log.info("DashboardController");
         this.dashboardService = DashboardService;
@@ -22,36 +22,36 @@ class DashboardController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.domain.allowDashboardConfig = (this.userData.consolidatedSecurityGroup.allowDashboardConfig == "T");
 
-        $log.info("LoggedIn UserId",this.userData.loginId);
-        
+        $log.info("LoggedIn UserId", this.userData.loginId);
+
         this.setLanguage();
 
         var self = this;
 
-        if (!this.vari){
+        if (!this.vari) {
             this.initLanguage($timeout);
         }
 
         this.actionCountGridContainter = this.enums.DASHBOARD_CNT_GRID_CONTAINER;
         this.actionCountGridGenericName = this.enums.DASHBOARD_CNT_GRID_GENERIC_NAME;
         this.actionCountGridCanEdit = false;
-        
+
         this.sfeDashboardGridContainer = 'sfeDashboardGridContainer';
         this.sfeDashboardGridGenericName = 'sfeDashboardGrid';
         this.sfeDashboardGridCanEdit = false;
         this.sfeDashboardGridCanDelete = true;
-        $scope.$on('LANGUAGE_READY',function(event,arg){
+        $scope.$on('LANGUAGE_READY', function(event, arg) {
             self.vari = self.dataService.returnLanguage();
             self.sfeDashboardGridConfig = self.opListGetGridConfig();
             self.actionCountGridConfig = self.actionCountGetGridConfig();
         });
 
-        if(self.vari){
-            self.sfeDashboardGridConfig = self.opListGetGridConfig();  
+        if (self.vari) {
+            self.sfeDashboardGridConfig = self.opListGetGridConfig();
             self.actionCountGridConfig = self.actionCountGetGridConfig();
         }
 
-        $scope.$on('UPDATE_LANG',function(event,arg){
+        $scope.$on('UPDATE_LANG', function(event, arg) {
             self.vari = self.dataService.returnLanguage();
         });
 
@@ -71,10 +71,10 @@ class DashboardController extends ComponentController {
 
         Globalize.addCultureInfo("en", {
             "messages": {
-                "dxList-selectAll": "Select all",
-                "dxDataGrid-headerFilterOK": "Ok",
+                "dxList-selectAll":              "Select all",
+                "dxDataGrid-headerFilterOK":     "Ok",
                 "dxDataGrid-headerFilterCancel": "Cancel",
-                "dxDataGrid-noDataText": "No data"
+                "dxDataGrid-noDataText":         "No data"
             }
         });
         this.addChart = {};
@@ -96,17 +96,17 @@ class DashboardController extends ComponentController {
         this.allChartsData = {};
         this.getAllCharts();
         this.fetchDashboardPreferences(this.currentUserType);
-//        this.onChangeOfUserType();
+        //        this.onChangeOfUserType();
         // this.loadChartsData(this.currentUserType);
         // this.getAllChartsForUserType(this.currentUserType);
 
         this.supplierPerformanceChartDataSource = {};
         this.allSupplierCharts = [];
-        if(this.userData.isSupplier){
-            this.loadSupplierPerformanceDashboard();            
+        if (this.userData.isSupplier) {
+            this.loadSupplierPerformanceDashboard();
         }
         this.sfeDashboardGridData = this.dashboardService.getDashboardGridData(this.dateToFrmtDateDetailed);
-        this.getMdSetup()
+        this.getMdSetup();
         let params = {
             "loginid": this.userData.loginId
         };
@@ -127,12 +127,11 @@ class DashboardController extends ComponentController {
     //     }
     // }
 
-    onWorkOrderClick(data){
-        if(this.mdSetup.alwEditWorkOrder == 'T'){
-
-            this.$state.go('app.workinstruction.workinstructionquery', {"data": data} );
-        }
-        
+    onWorkOrderClick(data) {
+        // if(this.mdSetup.alwEditWorkOrder == 'T'){
+        // pwadmin param is not needed, screen should decide if needed based on access params
+        this.$state.go('app.workinstruction.workinstructionquery', { "data": data } );
+        // }
     }
 
     getMdSetup() {
@@ -164,18 +163,18 @@ class DashboardController extends ComponentController {
             }
         };
         gridConfig.editing = {
-            'texts' : {
+            'texts': {
                 "confirmDeleteMessage": "Are you sure you want to stop?"
             }
         };
         gridConfig.height = 200;
         gridConfig.onCellPrepared = (e) => {
-            if(e.rowType === "data" && e.column.command === "edit") {
-                let editLink = e.cellElement.find(".dx-link:contains(Delete)");    
-                if(editLink){
-                    editLink.text("Stop");                   
+            if (e.rowType === "data" && e.column.command === "edit") {
+                let editLink = e.cellElement.find(".dx-link:contains(Delete)");
+                if (editLink) {
+                    editLink.text("Stop");
                 }
-            } 
+            }
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.actionCountGridContainter, self.actionCountGridGenericName);
         gridConfig.onToolbarPreparing = ( e ) => {
@@ -192,18 +191,18 @@ class DashboardController extends ComponentController {
             'editing.allowDeleting': 'vm.gridcanedit'
         };
         gridConfig.editing = {
-            'texts' : {
+            'texts': {
                 "confirmDeleteMessage": "Are you sure you want to stop?"
             }
         };
         gridConfig.height = 500;
         gridConfig.onCellPrepared = (e) => {
-            if(e.rowType === "data" && e.column.command === "edit") {
-                let editLink = e.cellElement.find(".dx-link:contains(Delete)");    
-                if(editLink){
-                    editLink.text("Stop");                   
+            if (e.rowType === "data" && e.column.command === "edit") {
+                let editLink = e.cellElement.find(".dx-link:contains(Delete)");
+                if (editLink) {
+                    editLink.text("Stop");
                 }
-            } 
+            }
         };
         gridConfig.onRowRemoving = (e) => {
             let gridInstance = e.component;
@@ -228,8 +227,8 @@ class DashboardController extends ComponentController {
             this.allSupplierCharts = data.ratingSummary;
             this.allSupplierCharts.forEach(function(item) {
                 self.supplierPerformanceChartDataSource['chart' + item.chartId] = item.qualDelSummary;
-              });
-        });     
+            });
+        });
     }
 
     loadActionCountGrid(params) {
@@ -240,9 +239,9 @@ class DashboardController extends ComponentController {
     }
 
     getSupplierPerformanceChartOptions(chartId, typeOfChart, item) {
-        let chartTitle = (typeOfChart =='quality')? 'Quality Performance' : 'Delivery Performance';
-        let caption = item.siteCode? item.siteCode+" - "+item.supplier : item.supplier;
-        let fieldName = (typeOfChart =='quality')? 'qualityRating' : 'deliveryRating';
+        let chartTitle = (typeOfChart == 'quality') ? 'Quality Performance' : 'Delivery Performance';
+        let caption = item.siteCode ? item.siteCode + " - " + item.supplier : item.supplier;
+        let fieldName = (typeOfChart == 'quality') ? 'qualityRating' : 'deliveryRating';
         let barChartOptions = {
             "bindingOptions": {
                 "dataSource": 'vm.supplierPerformanceChartDataSource.chart' + chartId
@@ -281,7 +280,7 @@ class DashboardController extends ComponentController {
     testNC() {
         let ncsn = 10;
         let params = {
-            "ncsn": ncsn,
+            "ncsn":   ncsn,
             "ncType": null
         };
         this.$state.go('app.nonconformance.ncidentification', params);
@@ -327,9 +326,9 @@ class DashboardController extends ComponentController {
             return;
         }
         selectedChart = selectedChart[0];
-        if(self.isChartAlreadyAddedToDashboard(selectedChart)) {
+        if (self.isChartAlreadyAddedToDashboard(selectedChart)) {
             angular.element('#DuplicateChartModal').modal('show');
-           return;
+            return;
         }
         var chartDetails = {
             "chartId":   selectedChart.chartId,
@@ -362,7 +361,7 @@ class DashboardController extends ComponentController {
         //         $log.info('assignChartToDashboard saved successfully');
         //     });
         // } else {
-            this
+        this
             .dashboardService
             .addChartToDashboard(params)
             .then(data => {
@@ -434,7 +433,7 @@ class DashboardController extends ComponentController {
     }
 
     fetchDashboardPreferences(userType) {
-//        var userType = this.userData.restrictSupplier === null ? "INTERNAL" : "SUPPLIER";
+        //        var userType = this.userData.restrictSupplier === null ? "INTERNAL" : "SUPPLIER";
 
         // if (this.domain.allowDashboardConfig) {
         //     userType = "WEB_ADMIN";
@@ -485,7 +484,7 @@ class DashboardController extends ComponentController {
         // /sqm/getQueryDataForDashboardQuery
         this.dashboardLayout.forEach(item => {
             // if (item.queryId === "TON") {
-                self.getDataForDashboardChart(item, true);
+            self.getDataForDashboardChart(item, true);
             // }
         });
     }
@@ -549,11 +548,11 @@ class DashboardController extends ComponentController {
 
         //     });
         // } else {
-            this.dashboardService.removeChartFromDashboard({
+        this.dashboardService.removeChartFromDashboard({
             "chartId": chartToBeRemoved[0].chartId
-            }).then(data => {
+        }).then(data => {
 
-            });
+        });
         // }
 
         this.currChartToBeRemoved = null;
@@ -645,8 +644,8 @@ class DashboardController extends ComponentController {
                         self.drilldownTable.tableRecords = data.data;
                         if (data.queryData) {
                             let queryObj = JSON.parse(data.queryData);
-                            self.drilldownTable.executeBusinessUnit = queryObj.executeBusinessUnit;     
-                            self.drilldownTable.moduleName = queryObj.queryType;                       
+                            self.drilldownTable.executeBusinessUnit = queryObj.executeBusinessUnit;
+                            self.drilldownTable.moduleName = queryObj.queryType;
                         }
                         self.sortDrillDownTable(0);
                         angular.element('#DrillDownModal').modal('show');
@@ -679,35 +678,35 @@ class DashboardController extends ComponentController {
     }
 
     drilldownToModule(uniqueSn, tempData) {
-        if(this.drilldownTable.executeBusinessUnit != this.userData.businessUnit){
+        if (this.drilldownTable.executeBusinessUnit != this.userData.businessUnit) {
             this.warningMessage = "The logged in business unit does not match record's business unit";
             angular.element('#warningMess').modal('show');
             return;
         }
-        let params = {         
+        let params = {
         };
         $log.info(this);
         let moduleName = this.drilldownTable.moduleName;
         let stateToGo = "";
-        switch(moduleName){
+        switch (moduleName) {
             case "AM":
                 {
-                params.amsn = uniqueSn.SEQUENCE_NUMBER,
+                    params.amsn = uniqueSn.SEQUENCE_NUMBER,
                     stateToGo = 'app.auditprocess.auditidentification';
                 }
                 break;
             case "NC": {
                 {
-                let ncsn = (uniqueSn.NC_NUMBER).substring(2);
-                params.ncsn = parseInt(ncsn),
+                    let ncsn = (uniqueSn.NC_NUMBER).substring(2);
+                    params.ncsn = parseInt(ncsn),
                     stateToGo = 'app.nonconformance.ncidentification';
                 }
                 break;
             }
-            case "CA":{
+            case "CA":  {
                 {
-                let casn = (uniqueSn.CA_NUMBER).substring(2);
-                params.casn = parseInt(casn),
+                    let casn = (uniqueSn.CA_NUMBER).substring(2);
+                    params.casn = parseInt(casn),
                     stateToGo = 'app.correctiveaction.caidentification';
                 }
                 break;
@@ -715,9 +714,9 @@ class DashboardController extends ComponentController {
             default:
                 {
                     this.warningMessage = "Drilldown is not supported for module " + moduleName;
-                angular.element('#warningMess').modal('show');
+                    angular.element('#warningMess').modal('show');
                 }
-            break;
+                break;
         }
 
         angular.element('#DrillDownModal').modal('hide');

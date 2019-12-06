@@ -1,4 +1,4 @@
-// LINT_TAG BC54B0288080943E0AF2DECD5218169C093A29A5390C5F680D5669FDEF31E426
+// LINT_TAG 364661298EA89E3995AFA4B0D724810555ED6F759BE39949991A4C9E23F2B7D9
 'use strict';
 import $log from 'hlog';
 import MenuItemAccessController from '../menuItemAccess.controller';
@@ -473,9 +473,9 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
             case "TCM":
                 openTemperatureControlledInventoryModule(this);
                 break;
-            case "MD":
-                openMasterDataModule(this);
-                break;
+            // case "MD":
+            //     openMasterDataModule(this);
+            //     break;
             default:
                 break;
         }

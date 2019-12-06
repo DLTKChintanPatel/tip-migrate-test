@@ -1,4 +1,4 @@
-// LINT_TAG E83E39EA6F8C6062616602BD0FFBA5A8A204B5B1A245ADB046E0A582BF2D3A34
+// LINT_TAG 6E99A54B26B13A2D8ADFB7C91359806B3A1C2BB02034BEDB7B7EFA891ABBA0AC
 'use strict';
 import $log from 'hlog';
 import MasterDataController from '../masterData.controller';
@@ -340,13 +340,13 @@ class MDWorkOrderController extends MasterDataController {
 
     getMdSetup() {
         let params = {
-            "moduleType":   "MD",
-            "businessUnit": this.userData.businessUnit
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
         };
-        return this.dataService.getModuleSetupData(params)
+        return this.dataService.getSFEPwAdmin(params)
             .then(result => result.data)
             .then(data => {
-                this.domain.mdSetup = data.mdPwadmin;
+                this.domain.sfeSetup = data.sfePwadmin;
             });
     }
 }
