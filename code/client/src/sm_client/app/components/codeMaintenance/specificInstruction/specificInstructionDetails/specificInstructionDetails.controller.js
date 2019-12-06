@@ -1,4 +1,4 @@
-// LINT_TAG 283305DBD9FA0EBCE3271D4C3D103EBB5F51FA3A918444E55EC44ED17A7A1FBD
+// LINT_TAG 80E6EF48665D5C09B1156A93FD899AC9F3B63F8DDCE210E3ABD40E6336FAAEDA
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -630,6 +630,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                         this.warningMessage = this.getVariMessage(data.message);
                         angular.element( "#specificInstructionDetailsWarningModal" ).modal( "show" );
                     } else {
+                        if (this.isInMfgPlanSpecificInstruction() && this.domain.isCreatingNewSpecificInstruction == true) {
+                            this.$scope.$emit("HIDE_HEADER", "HIDE_HEADER");
+                        }
                         this.domain.isCreatingNewSpecificInstruction = false;
                         this.domain.isDataModified = false;
                         this.domain.saveDataDisable = true;
