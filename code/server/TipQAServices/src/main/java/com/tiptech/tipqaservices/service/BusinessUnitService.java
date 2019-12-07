@@ -1,4 +1,4 @@
-// LINT_TAG EA49AB22079D21DA9E4FA08271114CD32C469DF7E44785738C707B0123EA83B0
+// LINT_TAG E72E88F70CEAF370A174BAD453AFBE30F5AA74AA64C0F2F14CF5E1619DC92CC0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -111,7 +111,10 @@ public class BusinessUnitService {
     @Autowired
     private SessionFactory sessionFactory;
     
-     /* If current BU is MBU then return MBU. If current BU is CBU then return CBU and its MBU*/
+    @Autowired
+    private SupplierSiteMigrationService supplierSiteMigrationService;
+
+    /* If current BU is MBU then return MBU. If current BU is CBU then return CBU and its MBU*/
     @Transactional
     public List<String> getBusinessUnitList(String childBusinessUnit){
         Session session = sessionFactory.getCurrentSession();
@@ -415,11 +418,26 @@ public class BusinessUnitService {
             buFromDbOld.setRStatus("I");
             businessUnitDao.updateBusinessUnit(session, buFromDb, request.getStrReportHeaderImage(), buFromDbOld);
             
+            /**
+             * This is a one-time execution at the business unit. Once the parameter is
+             *  turned-on, it can't be turned-off. User get the warning before attempt.
+             * When activating the Supplier management at the Site level, migrate all the
+             *  data from default site to non-default sites for the following:
+             *      PnCerts
+             *      ProcessCodes
+             *      StatChange
+             *      Survey
+             *      ReportSetup
+             *      CommodityStatus
+             *      PnStatus
+             *      QicRanks
+             *      DmVendorRels
+             *      SupplierRecovery
+             */
             if ("F".equals(buFromDbOld.getActivateSupplierBySiteCode()) && "T".equals(buFromDb.getActivateSupplierBySiteCode())) {
                 //whole nine yards!
-                //businessUnitDao.migrateSupplierSiteData(reqBuObj.getBusinessUnit());
+                supplierSiteMigrationService.migrateSupplierSiteData(session, reqBuObj.getBusinessUnit(), buFromDb.getDefaultSiteCode());
             }
-            
         }
         else if(request.isIsCreating()){
             //TODO

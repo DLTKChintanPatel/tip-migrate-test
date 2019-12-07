@@ -1,4 +1,4 @@
-// LINT_TAG 64F17877BB7E2A2B41C701CFDAC746885885528D59C86B6A49FD330CA07435DE
+// LINT_TAG C247EA498779BD09F25130804B52DEDF1F7D2BB12409B691AE3918876291C186
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,8 @@ import com.tiptech.tipqadatamodel.domain.GDmVendorRel;
 import com.tiptech.tipqadatamodel.dto.GDmVendorRelationRequestDTO;
 import java.util.ArrayList;
 import java.util.List;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Query;
 import org.hibernate.SQLQuery;
@@ -17,6 +19,7 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -28,6 +31,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository(value = "GDmVendorRelDAO")
 @Transactional
 public class GDmVendorRelDAO {
+
+    final static Logger logger = LogManager.getLogger(GDmVendorRelDAO.class);
 
     @Autowired
     private SessionFactory sessionFactory;
@@ -184,6 +189,40 @@ public class GDmVendorRelDAO {
         }
 
         return result;
+    }
+    
+    public List<GDmVendorRel> getGDmVendorRels(String supplier, String siteCode, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GDmVendorRel.class);
+        cr.add(Restrictions.eq("supplier", supplier));
+        cr.add(Restrictions.eq("siteCode", siteCode));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List response = cr.list();
+
+        return response;
+    }
+
+    public boolean migrateDmVendorRels(Session session, String supplierNumber, String defaultSiteCode, String siteCode, String businessUnit, List<GDmVendorRel> dmVendorRels, List<Long> dmsnList) {
+        
+        boolean response = false;
+        try {
+            for (GDmVendorRel dmVendorRel : dmVendorRels) {
+                Long dmsn = dmVendorRel.getDmsn();
+                if (!dmsnList.contains(dmsn)) {
+                    GDmVendorRel dmVendorRelWithSite = new GDmVendorRel();
+                    BeanUtils.copyProperties(dmVendorRel, dmVendorRelWithSite);
+                    dmVendorRelWithSite.setSiteCode(siteCode);
+                    session.save(dmVendorRelWithSite);
+                }
+            }
+            response = true;
+        } catch (Throwable e) {
+            response = false;
+            logger.error(e.getMessage(), e);
+            throw e;
+        }
+        
+        return response;
     }
     
 }

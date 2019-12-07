@@ -1,4 +1,4 @@
-// LINT_TAG C4D49CDE9FB927F812E673D5D05C899FEF1B1FA2F6F07ED5941E9ECF20974FA5
+// LINT_TAG 812911082FA90DFCC6E824B958F0A466F82379799060DEBA539BDFCB3FD77A5C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,11 +8,14 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GVendorReportSetup;
 import static java.util.Objects.isNull;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -24,10 +27,10 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository(value = "GVendorReportSetupDAO")
 @Transactional
 public class GVendorReportSetupDAO extends BaseDAO {
+    final static Logger logger = LogManager.getLogger(GVendorReportSetupDAO.class);
+
     @Autowired
     private SessionFactory sessionFactory;
-        
-
     
     public GVendorReportSetup getReportSetupRecord(String businessUnit,String supplier, String siteCode, String RStatus, boolean manageBySiteCode){
        
@@ -85,12 +88,24 @@ public class GVendorReportSetupDAO extends BaseDAO {
         return (GVendorReportSetup) cr.uniqueResult();
     }
     
-    public void processReportSetup(Session session, String vendorNum, String defaultSiteCode, String siteCode, String businessUnit) {
-        GVendorReportSetup reportSetup = getReportSetupRecord(businessUnit, vendorNum, defaultSiteCode, "A", true);
-        if (!isNull(reportSetup) && !isNull(getReportSetupRecord(businessUnit, vendorNum, siteCode, "A", true))) {
-            reportSetup.setSiteCode(siteCode);
-            session.save(reportSetup);
+    public boolean migrateReportSetup(Session session, String vendorNum, String defaultSiteCode, 
+            String siteCode, String businessUnit, GVendorReportSetup reportSetup, GVendorReportSetup reportSetupWithSite) {
+        
+        boolean response = false;
+        try {
+            if (!isNull(reportSetup) && isNull(reportSetupWithSite)) {
+                GVendorReportSetup reportSetupNew = new GVendorReportSetup();
+                BeanUtils.copyProperties(reportSetup, reportSetupNew); 
+                reportSetupNew.setSiteCode(siteCode);
+                session.save(reportSetupNew);
+            }    
+            response = true;
+        } catch (Throwable e) {
+            response = false;
+            logger.error(e.getMessage(), e);
+            throw e;
         }
+        return response;
     }
     
 }
