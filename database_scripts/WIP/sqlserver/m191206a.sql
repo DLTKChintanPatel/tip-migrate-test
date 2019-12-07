@@ -17,13 +17,14 @@ BEGIN
 
 DECLARE bu_list CURSOR
     FOR select business_unit, MAX(SR_RECEIVER_ID) as SR_REC_ID
-			from SR_RECEIVER
-			group by BUSINESS_UNIT;
+		from SR_RECEIVER
+		group by BUSINESS_UNIT;
 	
 OPEN bu_list;
 
 DECLARE @businessUnit NVARCHAR(3);
 DECLARE @srRecId NUMERIC(10,0);
+DECLARE @nextId NUMERIC(10,0);
 
 FETCH NEXT FROM bu_list INTO 
 	@businessUnit,
@@ -33,7 +34,16 @@ WHILE @@FETCH_STATUS = 0
 BEGIN
 	IF @businessUnit <> ''
 	BEGIN
-		UPDATE z_next_id SET next_id = @srRecId where z_next_id.table_name = 'SR_RECEIVER' and z_next_id.BUSINESS_UNIT = @businessUnit;
+		SELECT @nextId = (SELECT next_id from z_next_id where table_name = 'SR_RECEIVER' and field_name = 'SR_RECEIVER_ID' and business_unit = @businessUnit);
+		if (@nextId is null)
+			INSERT INTO z_next_id (table_name, field_name, next_id, business_unit) values ('SR_RECEIVER', 'SR_RECEIVER_ID', @srRecId, @businessUnit);
+		else
+			UPDATE z_next_id 
+			SET next_id = @srRecId 
+			where table_name = 'SR_RECEIVER' 
+			and field_name = 'SR_RECEIVER_ID' 
+			and z_next_id.BUSINESS_UNIT = @businessUnit;
+		
 	END;
 		
 	FETCH NEXT FROM bu_list INTO 
