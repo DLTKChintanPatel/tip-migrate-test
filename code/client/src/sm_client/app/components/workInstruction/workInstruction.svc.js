@@ -1,4 +1,4 @@
-// LINT_TAG 34560EF4CF9A6E7FE99FE3AFCBB827FE6BD57F6233075733F7227B2BF18B034B
+// LINT_TAG A51F34DBB8D0247E803220C7603243AF8DDC08B7EA2872AEC84536EFF5F99DED
 'use strict';
 import $log from 'hlog';
 
@@ -300,16 +300,15 @@ class workInstructionService {
     }
 
     // work order module setup parameter
-    getCanUserModifyWorkOrder(businessUnit, securityGroup ) {
+    getCanUserModifyWorkOrder(businessUnit, loginId ) {
         let params = {
-            "securityGroup": securityGroup,
-            "businessUnit":  businessUnit,
-            "moduleType":    "MD"
+            "loginId":      loginId,
+            "businessUnit": businessUnit,
         };
-        return this.dataService.getModuleSetupData(params).then(result => {
+        return this.dataService.getSFEPwAdmin(params).then(result => {
             let data = result.data;
             if (data.message === null) {
-                return data.mdPwadmin.alwEditWorkOrder === 'T' ? true : false;
+                return data.sfePwAdmin.alwEditWorkOrder === 'T' ? true : false;
             }
         });
     }

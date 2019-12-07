@@ -1,4 +1,4 @@
-// LINT_TAG ED89D5E80EB784C51714701D77F17C321D86C2185011D9FEB4B8558CFE2874CC
+// LINT_TAG 770C9B33AE6882A24F75F678D68509CEB6B85F3769A5D368C8210DB29B28F1CD
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -56,6 +56,11 @@ class SpecificInstructionController extends ComponentController {
         }
 
         this.initStateForManufacturingPlan();
+
+        let self = this;
+        $scope.$on('HIDE_HEADER', function (event, data) {
+            self.displayDetail = false;
+        });
     }
 
     refreshSpecificInstructionsList() {
@@ -166,6 +171,9 @@ class SpecificInstructionController extends ComponentController {
     }
 
     createNewSpecificInstruction() {
+        if (this.isInMfgPlanSpecificInstruction()) {
+            this.displayDetail = true;
+        }
         this.specificInstructionScope.$broadcast('CREATE_SPECIFIC_INSTRUCTION');
     }
 
@@ -178,6 +186,9 @@ class SpecificInstructionController extends ComponentController {
     }
 
     cancelData() {
+        if (this.isInMfgPlanSpecificInstruction()) {
+            this.displayDetail = false;
+        }
         this.specificInstructionScope.$broadcast('CANCEL_CHANGES');
     }
 

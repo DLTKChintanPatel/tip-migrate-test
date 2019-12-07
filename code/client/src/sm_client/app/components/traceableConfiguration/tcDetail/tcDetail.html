@@ -22,7 +22,7 @@
                 <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.toggleView(true)" id="fullView" name="fullView" >{{vm.vari[0].FULL_VIEW}}</button>
             </div>
             <div>
-                <button class="btn btn-primary btn-sm btn-inline" type="button" name="button" ng-click="vm.selectMassDataEntry()" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" id="massDataEntry">{{vm.vari[0].MASS_DATA_ENTRY}}</button>
+                <button class="btn btn-primary btn-sm btn-inline" type="button" name="button" ng-click="vm.selectMassDataEntry()" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E' && vm.snUpperLevel.workOrder == null" id="massDataEntry">{{vm.vari[0].MASS_DATA_ENTRY}}</button>
             </div>
             <div>
                 <button class="btn btn-primary btn-sm btn-inline" type="button" name="button"  ng-click="vm.getIndenturedList()">{{vm.vari[0].VIEW_INDENTURE}}</button>
@@ -280,13 +280,13 @@
                 </div>
             </div>
             <br>
-            <div class='row'>   
+            <!-- <div class='row'>   
                 <div class='pull-right'>
                     <div class='col-md-2 col-sm-6 col-xs-12'>
                         <button class="btn btn-primary btn-sm" type="button" name="button" ng-click="vm.filterChange()">{{vm.vari[0].QUERY}}</button>
                     </div>
                 </div>
-            </div>
+            </div> -->
             <br>
             <div style="display: -webkit-inline-box;">
                 <div class='row' style="width: 92%">
@@ -303,7 +303,7 @@
             </div>
         </div>
         <div class="row" style="position:relative;">
-            <div class="col-sm-4">
+            <div class="col-sm-4 col-md-4" ng-class="{'col-sm-3 col-md-3': vm.massDataEntry}">
                 <div>
                     <label for="user_title">{{vm.vari[0].PART_NUMBER_FILTER}}</label>
                 </div>
@@ -311,7 +311,11 @@
                     <input class="form-control" ng-model="vm.partNumFilter" type="text" ng-change="vm.filterChange()" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'" capitalize="true" name="none" autocomplete="off"/>
                 </div>
             </div>
-            <div class="col-sm-8" style="position: absolute;bottom: 0;right: 0;">
+            <div class="col-sm-5 col-md-4"  style="top: 30px;right: 0;" ng-if="vm.massDataEntry">
+                <label><input id="tiOnly" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.tiOnly" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'"/>{{vm.vari[0].TRACEABLE_ITEMS_ONLY}}</label>
+                <label><input id="tiMissing" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.tiMissing" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'"/>{{vm.vari[0].MISSING_TRACEABILITY_ONLY}}</label>
+            </div>
+            <div class="col-sm-8 col-md-8" ng-class="{'col-sm-4 col-md-5': vm.massDataEntry}" style="position: absolute;bottom: 0;right: 0;">
                     <div ng-if="!vm.massDataEntry">
                         <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.getDrillUpData()" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'">{{vm.vari[0].DRILL_UP}}</button>
                     </div>
@@ -344,10 +348,10 @@
                         <button class="btn btn-default btn-sm" ng-click="vm.clickLast()">
                             <span class="glyphicon glyphicon-step-forward "></span>
                         </button> -->
-                        <button ng-if="!vm.massDataEntry" class="btn btn-default btn-md" ng-disabled="vm.hasEditData() || vm.domain.snPwadmin.allowLowerConfigInsert != 'T' || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly"  ng-click="vm.clickAddLower()">
+                        <button  class="btn btn-default btn-md" ng-disabled="vm.hasEditData() || vm.domain.snPwadmin.allowLowerConfigInsert != 'T' || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly"  ng-click="vm.clickAddLower()">
                             <span class="glyphicon glyphicon-plus"></span>
                         </button>
-                        <button ng-if="!vm.massDataEntry" class="btn btn-default btn-md" ng-disabled="vm.hasEditData() || vm.domain.snPwadmin.lowerConfigDel != 'T' || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly"  ng-click="vm.clickDeleteLower()">
+                        <button  class="btn btn-default btn-md" ng-disabled="vm.hasEditData() || vm.hasAddData || vm.domain.snPwadmin.lowerConfigDel != 'T' || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly"  ng-click="vm.clickDeleteLower()">
                             <span class="glyphicon glyphicon-minus"></span>
                         </button>
                         <button class="btn btn-default btn-md" ng-click="vm.saveGridChanges()" ng-disabled="!vm.hasEditData() || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly">
@@ -384,6 +388,12 @@
                     deletestate= "vm.onGridConfigDeleteClick"
                     pagescope= "vm">
                 </tipgrid>
+            </div>
+        </div>
+        <div style="display: flex; justify-content: center;" ng-if="vm.massDataEntry">
+            <div>
+                <button class="btn" title="{{vm.vari[0].EXPAND}}" ng-click="vm.shrinkIPInspectGrid()"><span class="glyphicon glyphicon-arrow-up"></span></button>
+                <button class="btn" title="{{vm.vari[0].SHOW_ALL}}" ng-click="vm.expandIPInspectGrid()"><span class="glyphicon glyphicon-arrow-down"></span></button>
             </div>
         </div>
     </div>

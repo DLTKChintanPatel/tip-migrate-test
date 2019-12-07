@@ -1,4 +1,4 @@
-// LINT_TAG C2A53F42AD750D6890DBC55E2E429B1B7CAA824FE0E94F5F6060D66F856D3556
+// LINT_TAG DC9DAED5ABBFB2FA198FD98B6DCB8BAEB59B023576769997FFD512B13965E0A1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -8446,10 +8446,10 @@ class ShopFloorExecutionController extends ComponentController {
             if (data.message) {
                 this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                if (data.value) {
+                if (data.value || (params.testName && data[params.testName])) {
                     if (this.isInPollingMode
                         || this.machineDataRetrievalMethod == 'S') {
-                        this.customDataCalcGridData[element.id][index].measure = data.value;
+                        this.customDataCalcGridData[element.id][index].measure = data.value ? data.value : data[params.testName];
                         getGridInstance(this.customDataCalcGridContainer + element.id).saveEditData().then(() => {
                             this.evaluateFormula(element.id);
                         });
