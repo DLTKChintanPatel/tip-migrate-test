@@ -15,6 +15,7 @@ import { openPoNumberFindForm } from "../../../common/poNumberFindForm/poNumberF
 import { showInfoDrilldown } from "../../../common/infoDrilldownForm/infoDrilldownForm.controller";
 import { openReceiverFindForm } from "../../../common/receiverFindForm/receiverFindForm.controller";
 import { openWorkOrderFindForm } from "../../../common/workOrderFindForm/workOrderFindForm.controller";
+import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
 import moment from 'moment';
 
 class inventoryController extends InventoryMasterController {
@@ -32,6 +33,8 @@ class inventoryController extends InventoryMasterController {
         this.memoText = '';
         this.findFormLoaded = {};
         this.poNumChanged = false;
+        this.partNumberOnly = false;
+        this.partNumberMRUValues = this.dataService.getMRUList('partNumberMRU');
         const self = this;
 
         if (this.domain.newRecord && !this.domain.copyRecordWIP) {
@@ -62,6 +65,7 @@ class inventoryController extends InventoryMasterController {
         $scope.$on('INVENTORY_MASTER_RECORD_CHANGED', (event) => {
             this.setAttachmentConfig();
             self.poNumChanged = false;
+            self.partNumberOnly = false;
             if (this.domain.newRecord && !this.domain.copyRecordWIP) {
                 self.record = {};
                 self.record.containerOpened = 'F';
@@ -222,6 +226,98 @@ class inventoryController extends InventoryMasterController {
 
     dataChanged() {
         this.domain.recordEdited = true;
+    }
+
+    clearWorkOrderFields() {
+        if(!this.record.workOrder) {
+            this.record.partNumber = "";
+            this.record.partDesc = "";
+            this.record.partBuyer = "";
+            this.record.partPlanner = "";
+            this.record.shelfLife = "";
+            this.record.shelfLifeDaysWip = "";
+            this.record.roomLifeMinutes = "";
+            this.record.requalificationLimit = "";
+            this.record.mslLevel = "";
+
+            this.record.customerId = "";
+            this.record.contract = "";
+            this.record.project = "";
+            this.record.priorityRating = "";
+        }
+    }
+
+    clearReveiverFields() {
+        if(!this.record.receiverNumber) {
+            this.record.partNumber = "";
+            this.record.partDesc = "";
+            this.record.partBuyer = "";
+            this.record.partPlanner = "";
+            this.record.shelfLife = "";
+            this.record.shelfLifeDaysWip = "";
+            this.record.roomLifeMinutes = "";
+            this.record.requalificationLimit = "";
+            this.record.mslLevel = "";
+
+            this.record.poNumber = "";
+            this.record.poReleaseNum = "";
+            this.record.poLine = "";
+            this.record.customerId = "";
+            this.record.contract = "";
+            this.record.project = "";
+            this.record.priorityRating = "";
+            this.record.supplier = "";
+            this.record.supplierName = "";
+            this.record.siteCode = "";
+        }
+    }
+
+    clearPoNumberFields() {
+        if(!this.record.poNumber) {
+            this.record.partNumber = "";
+            this.record.partDesc = "";
+            this.record.partBuyer = "";
+            this.record.partPlanner = "";
+            this.record.shelfLife = "";
+            this.record.shelfLifeDaysWip = "";
+            this.record.roomLifeMinutes = "";
+            this.record.requalificationLimit = "";
+            this.record.mslLevel = "";
+
+            this.record.poReleaseNum = "";
+            this.record.poLine = "";
+            this.record.customerId = "";
+            this.record.contract = "";
+            this.record.project = "";
+            this.record.priorityRating = "";
+            this.record.supplier = "";
+            this.record.supplierName = "";
+            this.record.siteCode = "";
+        }
+    }
+
+    clearPartNumberFields() {
+        if(!this.record.partNumber) {
+            this.record.partNumber = "";
+            this.record.partDesc = "";
+            this.record.partPlanner = "";
+            this.record.partBuyer = "";
+            this.record.shelfLife = "";
+            this.record.shelfLifeDaysWip = "";
+            this.record.roomLifeMinutes = "";
+            this.record.requalificationLimit = "";
+            this.record.mslLevel = "";
+
+            this.record.poReleaseNum = "";
+            this.record.poLine = "";
+            this.record.customerId = "";
+            this.record.contract = "";
+            this.record.project = "";
+            this.record.priorityRating = "";
+            this.record.supplier = "";
+            this.record.supplierName = "";
+            this.record.siteCode = "";
+        }
     }
 
     getNextContainerVal() {
@@ -444,7 +540,7 @@ class inventoryController extends InventoryMasterController {
             } else if (inventory.requireManufactureDate == 'T' && !inventory.manufactureDate) {
                 resolve({ "warningMessage": "PLEASE_ENTER_MANUFACTURE_DATE", "data": false, "focusElement": '#manufactureDate' });
             } else {
-                if (!inventory.workOrder && !inventory.receiverNumber) {
+                if (!inventory.workOrder && !inventory.receiverNumber && !self.partNumberOnly) {
                     const poValidationParam = {
                         "poLine":     inventory.poLine,
                         "releaseNum": inventory.poReleaseNum,
@@ -787,6 +883,40 @@ class inventoryController extends InventoryMasterController {
                     }
                 }
             });
+        }
+    }
+
+    findPartNumberOnBlur() {
+        if (this.record && this.record.partNumber) {
+            let params = {
+                "partNumber":    this.record.partNumber,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getPartNumberList(params).then(data => {
+                if ( data.data.gItemMasterList && data.data.gItemMasterList.length>0 ) {
+                    let partNumberData = data.data.gItemMasterList ? data.data.gItemMasterList[0] : {};
+                    this.record.partNumber = partNumberData.partNumber;
+                    if (this.record.partNumber) {
+                        this.getAdditionalPartData();
+                    }
+                } else {
+                    this.warningMessage = this.vari[0].INVALID_PN;
+                    this.record.partNumber = "";
+                    angular.element('#warningMess').modal('show');
+                }
+            });
+        }
+    }
+
+    insertPartNumber() {
+        openPartNumberFindForm(this, true);
+    }
+
+    partNumberFindFormGridClickOK(selectedRow) {
+        angular.element('#partNumberQuery').modal('hide');
+        this.record.partNumber = selectedRow[0].partNumber;
+        if (this.record.partNumber) {
+            this.getAdditionalPartData();
         }
     }
 
