@@ -472,7 +472,8 @@ class GTMasterToolStatusController extends GTMasterController {
 
     enableDisableFields() {
         let gtPwadmin = this.userData.gtData.gtPwadmin || {};
-        this.setElementState("gtStatusCode", "F", this.gtType.statusValidate, "F");
+        let gtType =  this.isFromGtMasterUIConfig ? this.gttypedomain.gtType : this.gtType;
+        this.setElementState("gtStatusCode", "F", gtType.statusValidate, "F");
         this.setElementState("dueDate", gtPwadmin.allowEditDueDate == 'T' ? 'F' : 'T', "O", "F");
         //according to Jim and req on issue 37808 recalcCaldue should always be read only
         //this.setElementState("recalcCalDue", gtPwadmin.allowMaintainRecalcStatus == 'T' ? 'F' : 'T', "O", "F");
@@ -489,6 +490,7 @@ class GTMasterToolStatusController extends GTMasterController {
     updateGtType(scope) {
         let self = scope;
         //does not seem to have any validations
+        self.gttypedomain.gtType.statusValidate = self.lookUpUIElementById.gtStatusCode.validationType;
         self.gttypedomain.setRecordEdited();
     }
 
@@ -538,9 +540,9 @@ class GTMasterToolStatusController extends GTMasterController {
                 "ngChangeEventName":       "gtStatusCodeUpdated",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isLookupIconVisible":     true,
+                "isNullIconVisible":       true,
+                "isValidationIconVisible": true
             },
             {
                 "id":                      "statusCodeLogin",

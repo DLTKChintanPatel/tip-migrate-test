@@ -1,4 +1,4 @@
-// LINT_TAG 24A8F698683A41B9AB5FB7B51C1AA6DA14A58CDF7C744F75DDC93BC565DDB024
+// LINT_TAG D339D113DD461C2B699E1C8195A3D1EBF3DBCC7079242CA5723A9F9168D2D7D4
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -33,10 +33,14 @@ class OperationCustomDataCaptureController extends OperationCodeController {
             self.vari = self.dataService.returnLanguage();
         } );
         $scope.$on( 'OPERATION_RECORD_CHANGED', function () {
-            self.screenIsViewOnly = false;
             self.initializeVariables();
-            self.viewPieceGrid = false;
-            self.loadElements();
+            if (this.domain.currentSelectedOperationRecord.goperationPk) {
+                self.screenIsViewOnly = false;
+                self.viewPieceGrid = false;
+                self.loadElements();
+            } else {
+                self.screenIsViewOnly = true;
+            }
         } );
         $scope.$on( 'SAVE_DATA', function () {
             self.updateRecordsToElementsRelation();
@@ -53,9 +57,13 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         });
         super.activate();
         this.initializeVariables();
-        this.screenIsViewOnly = false;
-        this.initializeCustomVariable();
-        this.loadElements();
+        if (this.domain.currentSelectedOperationRecord.goperationPk) {
+            this.screenIsViewOnly = false;
+            this.initializeCustomVariable();
+            this.loadElements();
+        } else {
+            this.screenIsViewOnly = true;
+        }
     }
 
     applyUserAccess () {

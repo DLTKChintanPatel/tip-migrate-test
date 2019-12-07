@@ -362,19 +362,20 @@ class MdManufacturingPlanController extends masterDataController {
         let workOrders = [];
         if (selectedRows != null && selectedRows.length > 0) {
             workOrders = selectedRows.map(item => item.workOrder);
+            let params = {
+                "manufacturingPlan": this.domain.currentSelectedRecord,
+                "businessUnit":      this.userData.businessUnit,
+                "workOrders":        workOrders
+            };
+
+            this.mdManufacturingPlanService.applyPriorReleasedManufacturingPlan(params).then(data => {
+                if (data.message) {
+                    this.showWarningMessage(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            });
+        } else {
+            this.showWarningMessage(this.vari[0].SELECT_VALID_WORK_ORDERS, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
-
-        let params = {
-            "manufacturingPlan": this.domain.currentSelectedRecord,
-            "businessUnit":      this.userData.businessUnit,
-            "workOrders":        workOrders
-        };
-
-        this.mdManufacturingPlanService.applyPriorReleasedManufacturingPlan(params).then(data => {
-            if (data.message) {
-                this.showWarningMessage(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-            }
-        });
     }
 
     openWorkOrderFindForm() {
@@ -404,7 +405,7 @@ class MdManufacturingPlanController extends masterDataController {
                         // "disableRouteCodeUsed":  true
                     };
                     openWorkOrderFindForm(this, null, null, null, true, findForm, true);
-                    angular.element('WorkOrderFind').modal('show');
+                    angular.element('#WorkOrderFind').modal('show');
                 }
             });
         }

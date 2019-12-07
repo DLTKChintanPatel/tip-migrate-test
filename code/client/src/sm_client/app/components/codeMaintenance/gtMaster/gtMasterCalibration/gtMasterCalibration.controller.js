@@ -394,8 +394,9 @@ class GTMasterCalibrationController extends GTMasterController {
 
     enableDisableFields() {
         let gtPwadmin = this.userData.gtData.gtPwadmin || {};
-        this.setElementState("commRefNum", "F", this.gtType.procedureValidate, "F");
-        this.setElementState("toolFamily", "F", this.gtType.toolFamilyValidate, "F");
+        let gtType =  this.isFromGtMasterUIConfig ? this.gttypedomain.gtType : this.gtType;
+        this.setElementState("commRefNum", "F", gtType.procedureValidate, "F");
+        this.setElementState("toolFamily", "F", gtType.toolFamilyValidate, "F");
         this.setElementState("passFail", gtPwadmin.allowEditCalPf == 'T' ? "F" : "T", "O", "F");
     }
 
@@ -408,7 +409,8 @@ class GTMasterCalibrationController extends GTMasterController {
     /**When user click on validation icons for GtType setup, it doesn't update the actual value in GtType object. So we have to manualy update the GtType in domain object */
     updateGtType(scope) {
         let self = scope;
-        self.gttypedomain.gtType.supValidate = self.lookUpUIElementById.vnumber.validationType;
+        self.gttypedomain.gtType.toolFamilyValidate = self.lookUpUIElementById.toolFamily.validationType;
+        self.gttypedomain.gtType.procedureValidate = self.lookUpUIElementById.commRefNum.validationType;
         self.gttypedomain.setRecordEdited();
     }
 
@@ -454,9 +456,9 @@ class GTMasterCalibrationController extends GTMasterController {
                 "ngClickEventName":        "openProcedureCodeFindForm",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isLookupIconVisible":     true,
+                "isNullIconVisible":       true,
+                "isValidationIconVisible": true
             },
             {
                 "id":                      "calIntOrExt",
@@ -632,10 +634,10 @@ class GTMasterCalibrationController extends GTMasterController {
                 "ngChangeEventName":       "supplierUpdated",
                 "ngClickEventName":        "openSupplierFindForm",
                 "isLockIconVisible":       false,
-                "isRequiredIconVisible":   true,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
-                "isValidationIconVisible": true,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
                 "isDrilldown":             true,
                 "drilldownClickEventName": "supplierDrillDownOpen"
             },
@@ -685,9 +687,9 @@ class GTMasterCalibrationController extends GTMasterController {
                 "ngClickEventName":        "openAssetFamilyFindForm",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
-                "isValidationIconVisible": false,
+                "isLookupIconVisible":     true,
+                "isNullIconVisible":       true,
+                "isValidationIconVisible": true,
                 "maxlength":               80,
             },
             {
