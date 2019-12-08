@@ -1,4 +1,4 @@
-// LINT_TAG 85BDBEC1B639BBDA61FECDD2D68F72163E4291DA951EB85B7A3463759B68BF1D
+// LINT_TAG E0D7298966EB79AAB2BDEF53D051BAA023502A03B79726529203570670427BDE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,13 @@ public class AgentProcessRequestDTO extends BaseDTO {
     private String interfaceType;
 
     public AgentProcessRequestDTO() {
+    }
+
+    public AgentProcessRequestDTO(String businessUnit, String mrpType, String agentType, String interfaceType) {
+        this.businessUnit = businessUnit;
+        this.mrpType = mrpType;
+        this.agentType = agentType;
+        this.interfaceType = interfaceType;
     }
 
     public AgentProcessRequestDTO(String businessUnit, String mrpType, String agentType) {

@@ -1,4 +1,4 @@
-// LINT_TAG C721FD976AE262742FF069186D327F5069442E0BDA66C8ED790D9722D8F294E3
+// LINT_TAG 2FAE1EFACA6BB014F898E2465EA2A80BB6997C62FDADCBE55B3C69BF35251083
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -104,7 +104,10 @@ import com.tiptech.tipqadatamodel.aspect.LoggableProcessScreen;
 import com.tiptech.tipqadatamodel.dto.GVendorResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SrQICRanksPreviewRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SrQICRanksPreviewResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ValidateGVendorsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ValidateResponseDTO;
 import com.tiptech.tipqaservices.dto.SiteDetailsListResultDTO;
+import com.tiptech.tipqaservices.service.SupplierSiteMigrationService;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -145,6 +148,10 @@ public class SupplierMasterController {
 
     public SupplierMasterController () {
     }
+    
+    @Autowired
+    private SupplierSiteMigrationService supplierSiteMigrationService;
+
 
     @LoggableList
     @RequestMapping( value = "/supplierMaster/getSupplierList", method = RequestMethod.PUT )
@@ -1203,4 +1210,36 @@ public class SupplierMasterController {
         }
         return result;
     }
+    
+    @RequestMapping( value = "/sm/validateGVendors", method = RequestMethod.PUT )
+    public ValidateResponseDTO validateGVendors (@RequestBody ValidateGVendorsRequestDTO req) {
+        ValidateResponseDTO result = null;
+        try {
+            if (req != null && req.validate()) {
+                result = supplierMasterService.validateGVendors(req);
+            }
+        } catch ( Exception e ) {
+            result = new ValidateResponseDTO();
+            logger.error( e.getMessage(), e );
+            result.setMessage( e.getMessage() );
+        }
+        return result;
+    }
+    
+    @RequestMapping( value = "/sm/testMigrateSupplierSiteData", method = RequestMethod.PUT )
+    public BaseDTO testMigrateSupplierSiteData (@RequestBody BaseRequestDTO req) {
+        BaseDTO response = new BaseDTO();
+        try {
+            if ( supplierSiteMigrationService.testMigrateSupplierSiteData(req.getBusinessUnit(), "N/A") ) {
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                response.setMessage("Voila!");
+            }
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
+            response.setMessage( e.getMessage() );
+        }
+        return response;
+    }
+    
+    
 }

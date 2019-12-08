@@ -1,4 +1,4 @@
-// LINT_TAG EF72015DCDDECF05A2FD16E5A995FBC290AC440E73346E4C5B57CF68C13008EA
+// LINT_TAG 5A38387A69D366AA2D8524D31A49F7D6F781B40EF119051F6632BF34DED8F543
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,12 +11,14 @@ import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.List;
-import static java.util.Objects.isNull;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -27,6 +29,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository(value = "SrPartNumberStatusDAO")
 @Transactional
 public class SrPartNumberStatusDAO extends BaseDAO {
+    final static Logger logger = LogManager.getLogger(SrPartNumberStatusDAO.class);
+    
     @Autowired
     private SessionFactory sessionFactory;
 
@@ -147,7 +151,7 @@ public class SrPartNumberStatusDAO extends BaseDAO {
         return isSuccess;
     }
 
-    private List<SrPartNumberStatus> getPNStatuses(String supplierNumber, String siteCode, String businessUnit) { 
+    public List<SrPartNumberStatus> getPNStatuses(String supplierNumber, String siteCode, String businessUnit) { 
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SrPartNumberStatus.class);
         cr.add(Restrictions.eq("supplierNumber", supplierNumber));
@@ -157,26 +161,27 @@ public class SrPartNumberStatusDAO extends BaseDAO {
         return response;
     }
     
-    private SrPartNumberStatus getRecordByPNStatus(String businessUnit, String partNumber, String supplierNumber, String siteCode) {
-       Session session = sessionFactory.getCurrentSession();
-       Criteria cr = session.createCriteria(SrPartNumberStatus.class);
-       cr.add(Restrictions.eq("businessUnit", businessUnit));
-       cr.add(Restrictions.eq("partNumber", partNumber));
-       cr.add(Restrictions.eq("supplierNumber", supplierNumber));
-       cr.add(Restrictions.eq("siteCode", siteCode));
-       SrPartNumberStatus response = (SrPartNumberStatus) cr.uniqueResult();
-       return response;
-    }
-    
-    public void processPNStatus(Session session, String supplierNumber, String defaultSiteCode, String siteCode, String businessUnit) {
-        List<SrPartNumberStatus> pnStatuses = getPNStatuses(supplierNumber, defaultSiteCode, businessUnit);
-        for (SrPartNumberStatus pnStatus : pnStatuses) {
-            String partNumber = pnStatus.getPartNumber();
-            if (!isNull(getRecordByPNStatus(businessUnit, partNumber, supplierNumber, siteCode))) {
-                pnStatus.setSiteCode(siteCode);
-                session.save(pnStatus);
+    public boolean migratePnStatus(Session session, String supplierNumber, String defaultSiteCode, String siteCode, String businessUnit, List<SrPartNumberStatus> pnStatuses, List<String> pnListForStatuses) {
+
+        boolean response = false;
+        try {
+            for (SrPartNumberStatus pnStatus : pnStatuses) {
+                String partNumber = pnStatus.getPartNumber();
+                if (!pnListForStatuses.contains(partNumber)) {
+                    SrPartNumberStatus pnStatusWithSite = new SrPartNumberStatus();
+                    BeanUtils.copyProperties(pnStatus, pnStatusWithSite);
+                    pnStatusWithSite.setSiteCode(siteCode);
+                    session.save(pnStatusWithSite);
+                }
             }
+            response = true;
+        } catch (Throwable e) {
+            response = false;
+            logger.error(e.getMessage(), e);
+            throw e;
         }
+        
+        return response;
     }
     
     public GHostVendorPartStatus getGHostVendorPartStatus(String supplierNumber, String partNumber, String businessUnit, String siteCode, String hostOrganization) {

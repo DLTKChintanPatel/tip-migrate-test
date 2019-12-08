@@ -21,6 +21,20 @@
       <property name="subTierNumber" type="string">
         <column name="SUB_TIER_SUPPLIER_NUMBER" length="30"/>
       </property>
+      <property name="revisedBy" type="string">
+        <column name="REVISED_BY" length="8"/>
+      </property>
+      <property name="dateRevised" type="timestamp">
+        <column name="DATE_REVISED" length="7"/>
+      </property>
+      <property name="riRecordRevision" type="long">
+        <column name="RI_RECORD_REVISION" precision="10" scale="0"/>
+      </property>
+      <property name="RStatus" type="string">
+        <column name="R_STATUS" length="1">
+            <comment>Indicates whether the record deleted or not</comment>
+        </column>
+      </property>
     </class>
 
   <database-object>

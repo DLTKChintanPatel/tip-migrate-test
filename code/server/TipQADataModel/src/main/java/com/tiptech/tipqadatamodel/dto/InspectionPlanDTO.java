@@ -1,4 +1,4 @@
-// LINT_TAG 5553586C4E35E380F86D49A775138565594F859F78BA9E6FD51ADC9CA74BD248
+// LINT_TAG B8C90307A39BA08AB32B76FCA83D7A5CF9FD342995373633C37A6AB9B2035C7F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -728,6 +728,11 @@ public class InspectionPlanDTO extends BaseDTO {
             return false;
         }
         return true;
+    }
+
+    @Override
+    public String toString() {
+        return "InspectionPlanDTO{" + "critCode=" + critCode + ", critDesc=" + critDesc + ", critType=" + critType + ", critRev=" + critRev + ", skillLevel=" + skillLevel + ", planCode=" + planCode + ", aql=" + aql + ", sampleSize=" + sampleSize + ", measurementReq=" + measurementReq + ", manufacturer=" + manufacturer + ", instMtsn=" + instMtsn + ", receiverNum=" + receiverNum + ", critCodeOrder=" + critCodeOrder + ", inspectionLevel=" + inspectionLevel + ", defectLocation=" + defectLocation + ", classification=" + classification + ", critStatus=" + critStatus + ", componentPartNumber=" + componentPartNumber + ", componentPartDesc=" + componentPartDesc + ", referenceLocation=" + referenceLocation + ", whoModified=" + whoModified + ", critDate=" + critDate + ", businessUnit=" + businessUnit + ", attachmentGrp=" + attachmentGrp + ", attachmentGrpTemplate=" + attachmentGrpTemplate + ", attachmentGrpViewable=" + attachmentGrpViewable + ", preloadQtyType=" + preloadQtyType + ", critSn=" + critSn + ", critGroupOrder=" + critGroupOrder + ", specMin=" + specMin + ", target=" + target + ", specMax=" + specMax + ", units2=" + units2 + ", minDecimalPrecision=" + minDecimalPrecision + ", measurementType=" + measurementType + ", percentQty=" + percentQty + ", numberRowsPerPiece=" + numberRowsPerPiece + ", quantityCount=" + quantityCount + ", quantity=" + quantity + ", periodType=" + periodType + ", dateNextLoad=" + dateNextLoad + ", dateExpires=" + dateExpires + ", quantityType=" + quantityType + ", toleranceType=" + toleranceType + '}';
     }
 
 }

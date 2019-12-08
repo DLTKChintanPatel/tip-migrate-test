@@ -1,4 +1,4 @@
-// LINT_TAG B8F7C2A0DFD65BDB331D7AF44DF3A3F22A0C6A0CD501599BCE027FF175E2C3DE
+// LINT_TAG D1441B44503205BCE661EBEAC01AE0B0D5CCBBF8D4CF5D71A7B89A123B41B91
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,16 +7,17 @@
 
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
 import com.tiptech.tipqadatamodel.domain.SrQicRanks;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.List;
-import static java.util.Objects.isNull;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
+import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -24,6 +25,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class QicRanksDAO extends BaseDAO{
     
+    final static Logger logger = LogManager.getLogger(QicRanksDAO.class);
     
     public List<SrQicRanks> getSrQICRankList(String srCategory, String businessUnit, String siteCode, String supplierNumber){
         Session session = sessionFactory.getCurrentSession();
@@ -173,27 +175,26 @@ public class QicRanksDAO extends BaseDAO{
         query.executeUpdate();
     }
     
-    private SrPartNumberStatus getRecordByQicCode(String businessUnit, String srCategory, String qicCode, String supplierNumber, String siteCode) {
-       Session session = sessionFactory.getCurrentSession();
-       Criteria cr = session.createCriteria(SrPartNumberStatus.class);
-       cr.add(Restrictions.eq("businessUnit", businessUnit));
-       cr.add(Restrictions.eq("srCategory", srCategory));
-       cr.add(Restrictions.eq("qicCode", qicCode));
-       cr.add(Restrictions.eq("supplierNumber", supplierNumber));
-       cr.add(Restrictions.eq("siteCode", siteCode));
-       SrPartNumberStatus response = (SrPartNumberStatus) cr.uniqueResult();
-       return response;
-    }
-    
-    public void processQicRanks(Session session, String srCategory, String supplierNumber, String defaultSiteCode, String siteCode, String businessUnit) {
-        List<SrQicRanks> qicRanks = getSrQICRankList(srCategory, businessUnit, defaultSiteCode, supplierNumber);
-        for (SrQicRanks qicRank : qicRanks) {
-            String qicCode = qicRank.getQicCode();
-            if (!isNull(getRecordByQicCode(businessUnit, srCategory, qicCode, supplierNumber, siteCode))) {
-                qicRank.setSiteCode(siteCode);
-                session.save(qicRank);
+    public boolean migrateQicRanks(Session session, String srCategory, String supplierNumber, String defaultSiteCode, String siteCode, String businessUnit, List<SrQicRanks> qicRanks, List<String> qicList) {
+        boolean response = false;
+        try {
+            for (SrQicRanks qicRank : qicRanks) {
+                String qicCode = qicRank.getQicCode();
+                if (!qicRanks.contains(qicCode)) {
+                    SrQicRanks qicRankWithSite = new SrQicRanks();
+                    BeanUtils.copyProperties(qicRank, qicRankWithSite);
+                    qicRankWithSite.setSiteCode(siteCode);
+                    session.save(qicRankWithSite);
+                }
             }
+            response = true;
+        } catch (Throwable e) {
+            response = false;
+            logger.error(e.getMessage(), e);
+            throw e;
         }
+        
+        return response;
     }
     
 }

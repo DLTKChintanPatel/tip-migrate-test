@@ -1,4 +1,4 @@
-// LINT_TAG BBFA6EBEE4C8149D16587EADD06859D71BA144A702DC2D7A3C7058ECE407BD97
+// LINT_TAG 6A13B12990706184D764265022568F92A0988907FBBBBC72C10A87226D6CE0B9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,19 +17,24 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import static java.util.Objects.isNull;
+import org.apache.logging.log4j.LogManager;
 import org.apache.commons.lang.StringUtils;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
+import org.springframework.beans.BeanUtils;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "SupplierStatusCodesDAO")
 @Transactional
 public class SupplierStatusCodesDAO extends BaseDAO{
+
+    final static Logger logger = LogManager.getLogger(SupplierStatusCodesDAO.class);
+
     public List<SrValidStatus> getSupplierStatusCodesList(List<String> businessUnitList, EnumTypes.STATUS_CODE_TYPE appliesTo, String rStatus){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SrValidStatus.class);
@@ -216,7 +221,7 @@ public class SupplierStatusCodesDAO extends BaseDAO{
         return isSuccess;
     }
     
-    private List<SrStatChange> getStatusChanges(String vendorNum, String siteCode, String businessUnit) { 
+    public List<SrStatChange> getStatusChanges(String vendorNum, String siteCode, String businessUnit) { 
         Session session = sessionFactory.getCurrentSession();
         
         Criteria cr = session.createCriteria(SrStatChange.class);
@@ -227,26 +232,26 @@ public class SupplierStatusCodesDAO extends BaseDAO{
         return response;
     }
     
-    private SrStatChange getRecordByChangeTime(String businessUnit, Date cDatetime, String vendorNum, String siteCode) {
-       Session session = sessionFactory.getCurrentSession();
-       Criteria cr = session.createCriteria(SrStatChange.class);
-       cr.add(Restrictions.eq("businessUnit", businessUnit));
-       cr.add(Restrictions.eq("CDatetime", cDatetime));
-       cr.add(Restrictions.eq("VNumber", vendorNum));
-       cr.add(Restrictions.eq("siteCode", siteCode));
-       SrStatChange response = (SrStatChange) cr.uniqueResult();
-       return response;
-    }
-    
-    public void processStatusChange(Session session, String vendorNum, String defaultSiteCode, String siteCode, String businessUnit) {
-        List<SrStatChange> statsChange = getStatusChanges(vendorNum, defaultSiteCode, businessUnit);
-        for (SrStatChange statChange : statsChange) {
-            Date cDatetime = statChange.getCDatetime();
-            if (!isNull(getRecordByChangeTime(businessUnit, cDatetime, vendorNum, siteCode))) {
-                statChange.setSiteCode(siteCode);
-                session.save(statChange);
+    public boolean migrateStatusChange(Session session, String vendorNum, String defaultSiteCode, String siteCode, String businessUnit, List<SrStatChange> statsChange, List<Date> cDateList) {
+
+        boolean response = false;
+        try {
+            for (SrStatChange statChange : statsChange) {
+                Date cDatetime = statChange.getCDatetime();
+                if (!cDateList.contains(cDatetime)) {
+                    SrStatChange statChangeWithSite = new SrStatChange();
+                    BeanUtils.copyProperties(statChange, statChangeWithSite); 
+                    statChangeWithSite.setSiteCode(siteCode);
+                    session.save(statChangeWithSite);
+                }
             }
+            response = true;
+        } catch (Throwable e) {
+            response = false;
+            logger.error(e.getMessage(), e);
+            throw e;
         }
+        return response;
     }
     
     public Boolean updateGHostVendorStatus(GHostVendorStatus gHostVendorStatus){

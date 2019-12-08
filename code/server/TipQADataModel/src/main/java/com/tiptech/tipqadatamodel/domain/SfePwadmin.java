@@ -1,4 +1,4 @@
-// LINT_TAG E5B927C5EABB1AF773F4E1267373D09D38EC5CB1B5CA72727AA1BC12E0C2351E
+// LINT_TAG 88E164F153CDA97BDC61865FE4EB95FA9F917755B559EC04AB7D0D022F970442
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -33,11 +33,14 @@ public class SfePwadmin  extends DomainBase implements Pwadmin {
     private String alwAssocMfgPlan; //
     private String alwAddRequirement; //
     
+    private String allowApprovalOverride;
+    private String alwEditWorkOrder;
+    
     public SfePwadmin() {
         super();
     }
 
-    public void update(long sfePwadminPk, String securityGroup, String modSpecificHlp, String modSpecificMotd, String businessUnit, String allowViewWorkOrderNotes, String allowViewNonconformTab, String workAssignmentsByDept, String workAssignmentsSupBy, String shopFloorInspection, String shopFloorManufacturing, String shopFloorOther, String allowViewAllWorkOrderTime) {
+    public void update(long sfePwadminPk, String securityGroup, String modSpecificHlp, String modSpecificMotd, String businessUnit, String allowViewWorkOrderNotes, String allowViewNonconformTab, String workAssignmentsByDept, String workAssignmentsSupBy, String shopFloorInspection, String shopFloorManufacturing, String shopFloorOther, String allowViewAllWorkOrderTime, String allowApprovalOverride, String alwEditWorkOrder) {
        this.sfePwadminPk = sfePwadminPk;
        this.securityGroup = securityGroup;
        this.modSpecificHlp = modSpecificHlp;
@@ -51,8 +54,26 @@ public class SfePwadmin  extends DomainBase implements Pwadmin {
        this.shopFloorManufacturing = shopFloorManufacturing;
        this.shopFloorOther = shopFloorOther;
        this.allowViewAllWorkOrderTime = allowViewAllWorkOrderTime;
+       this.allowApprovalOverride = allowApprovalOverride;
+       this.alwEditWorkOrder = alwEditWorkOrder;
     }
-   
+
+    public String getAllowApprovalOverride() {
+        return allowApprovalOverride;
+    }
+
+    public void setAllowApprovalOverride(String allowApprovalOverride) {
+        this.allowApprovalOverride = allowApprovalOverride;
+    }
+
+    public String getAlwEditWorkOrder() {
+        return alwEditWorkOrder;
+    }
+
+    public void setAlwEditWorkOrder(String alwEditWorkOrder) {
+        this.alwEditWorkOrder = alwEditWorkOrder;
+    }
+       
     public long getSfePwadminPk() {
         return this.sfePwadminPk;
     }

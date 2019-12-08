@@ -1,4 +1,4 @@
-// LINT_TAG 8D9BC2D7E676E46F51F67DDB5E03F9C57C4821E66665D5201669106178526385
+// LINT_TAG 6D7625DEE9A0FFF8A15002F56DC809A78C2235A167703AB6C7D24AD1EF5F0A3B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,7 @@ import java.util.List;
 public class SaveRiSubTierAssociationRequestDTO extends BaseRequestDTO {
     List<RiSubTierAssociation> riSubTierAssociations;
     long riRecordPk;
+    private long riRecordRevision;
 
     public SaveRiSubTierAssociationRequestDTO() {
         
@@ -35,5 +36,13 @@ public class SaveRiSubTierAssociationRequestDTO extends BaseRequestDTO {
 
     public void setRiRecordPk(long riRecordPk) {
         this.riRecordPk = riRecordPk;
+    }
+
+    public long getRiRecordRevision() {
+        return riRecordRevision;
+    }
+
+    public void setRiRecordRevision(long riRecordRevision) {
+        this.riRecordRevision = riRecordRevision;
     }
 }

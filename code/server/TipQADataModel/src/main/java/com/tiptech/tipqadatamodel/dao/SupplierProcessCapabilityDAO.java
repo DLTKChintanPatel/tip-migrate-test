@@ -1,4 +1,4 @@
-// LINT_TAG 7FD80599A727455B9D8EFB51F5E67E7B17D3CD67A2E29E35574A12DE8CA79CC5
+// LINT_TAG 65E5AA0ECC18781573FA0B622038D6348D9137B894B11E4B316E5CBD7A24FD94
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,7 +17,8 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import static java.util.Objects.isNull;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.codehaus.plexus.util.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
@@ -25,6 +26,7 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -37,6 +39,9 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository(value = "SupplierProcessCapabilityDAO")
 @Transactional
 public class SupplierProcessCapabilityDAO extends BaseDAO{
+    
+    final static Logger logger = LogManager.getLogger(SupplierProcessCapabilityDAO.class);
+
     @Autowired
     private SessionFactory sessionFactory;
        
@@ -297,7 +302,7 @@ public class SupplierProcessCapabilityDAO extends BaseDAO{
         return isSuccess;
     }
     
-    private List<SrPCodes> getProcessCapabilityCodes(String supplierNumber, String siteCode, String businessUnit) { 
+    public List<SrPCodes> getProcessCapabilityCodes(String supplierNumber, String siteCode, String businessUnit) { 
         Session session = sessionFactory.getCurrentSession();
         
         Criteria cr = session.createCriteria(SrPCodes.class);
@@ -309,26 +314,26 @@ public class SupplierProcessCapabilityDAO extends BaseDAO{
         return response;
     }
     
-    private SrPCodes getRecordByProcessCode(String businessUnit, String processCode, String supplierNumber, String siteCode){
-       Session session = sessionFactory.getCurrentSession();
-       Criteria cr = session.createCriteria(SrPCodes.class);
-       cr.add(Restrictions.eq("businessUnit", businessUnit));
-       cr.add(Restrictions.eq("processCode", processCode));
-       cr.add(Restrictions.eq("supplierNumber", supplierNumber));
-       cr.add(Restrictions.eq("siteCode", siteCode));
-       SrPCodes response = (SrPCodes) cr.uniqueResult();
-       return response;
-    }
-    
-    public void processCapabalityCodes(Session session, String vendorNum, String defaultSiteCode, String siteCode, String businessUnit) {
-        List<SrPCodes> pCodes = getProcessCapabilityCodes(vendorNum, defaultSiteCode, businessUnit);
-        for (SrPCodes pCode : pCodes) {
-            String processCode = pCode.getProcessCode();
-            if (!isNull(getRecordByProcessCode(businessUnit, processCode, vendorNum, siteCode))) {
-                pCode.setSiteCode(siteCode);
-                session.save(pCode);
+    public boolean migrateCapabalityCodes(Session session, String vendorNum, String defaultSiteCode, String siteCode, String businessUnit, List<SrPCodes> processCapabilityCodes, List<String> processCodeList) {
+        
+        boolean response = false;
+        try {
+            for (SrPCodes pCode : processCapabilityCodes) {
+                String processCode = pCode.getProcessCode();
+                if (!processCodeList.contains(processCode)) {
+                    SrPCodes pCodeWithSite = new SrPCodes();
+                    BeanUtils.copyProperties(pCode, pCodeWithSite); 
+                    pCodeWithSite.setSiteCode(siteCode);
+                    session.save(pCodeWithSite);
+                }
             }
+            response = true;
+        } catch (Throwable e) {
+            response = false;
+            logger.error(e.getMessage(), e);
+            throw e;
         }
+        return response;
     }
     
     /**

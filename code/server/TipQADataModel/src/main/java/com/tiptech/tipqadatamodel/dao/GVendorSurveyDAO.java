@@ -1,4 +1,4 @@
-// LINT_TAG 41FCA883B3AB5664EC574DCB1FAF077F2DEF352E0119E43CC1CB54615DDC8F00
+// LINT_TAG 242D5058F652C6F82EDA9A53E3F2CAB74B52C9DF81C1A5E64F2C9B4AE3D39BDA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,7 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -109,12 +110,23 @@ public class GVendorSurveyDAO {
         return isSuccess;
     }
     
-    public void processSurvey(Session session, String vendorNum, String defaultSiteCode, String siteCode, String businessUnit) {
-        GVendorSurvey survey = getGVendorSurvey(vendorNum, defaultSiteCode, businessUnit, false);
-        if (!isNull(survey) && !isNull(getGVendorSurvey(vendorNum, siteCode, businessUnit, true))) {
-            survey.setSiteCode(siteCode);
-            session.save(survey);
+    public boolean migrateSurvey(Session session, String vendorNum, String defaultSiteCode, String siteCode, String businessUnit, GVendorSurvey survey, GVendorSurvey surveyWithSite) {
+
+        boolean response = false;
+        try {
+            if (!isNull(survey) && isNull(surveyWithSite)) {
+                GVendorSurvey surveyNew = new GVendorSurvey();
+                BeanUtils.copyProperties(survey, surveyNew); 
+                surveyNew.setSiteCode(siteCode);
+                session.save(surveyNew);
+            }
+            response = true;
+        } catch (Throwable e) {
+            response = false;
+            logger.error(e.getMessage(), e);
+            throw e;
         }
+        return response;
     }
     
 }
