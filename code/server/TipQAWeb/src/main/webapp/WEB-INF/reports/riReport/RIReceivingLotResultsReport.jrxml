@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="caApprovalsSubreport" pageWidth="555" pageHeight="842" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="93e46b2b-887c-4b17-8acf-ef65c44513d8">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
-	<property name="ireport.zoom" value="1.4641000000000017"/>
+	<property name="ireport.zoom" value="1.3310000000000015"/>
 	<property name="ireport.x" value="0"/>
 	<property name="ireport.y" value="0"/>
 	<parameter name="inspBy" class="java.lang.String"/>
@@ -29,7 +29,7 @@
 	<columnHeader>
 		<band height="264" splitType="Stretch">
 			<rectangle>
-				<reportElement mode="Opaque" x="0" y="-8" width="553" height="272" uuid="bcf82082-979c-42b6-a497-b2cd78dfafa0"/>
+				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="553" height="260" uuid="bcf82082-979c-42b6-a497-b2cd78dfafa0"/>
 			</rectangle>
 			<rectangle>
 				<reportElement x="12" y="59" width="171" height="198" uuid="3e3b24db-0473-4ce3-9d8e-c0528d7f106a"/>
@@ -266,7 +266,7 @@
 				<textFieldExpression><![CDATA[$P{dateCompleted}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="263" y="143" width="74" height="19" uuid="9fdf4431-70d0-48c9-8695-bf417c80df33"/>
+				<reportElement x="263" y="142" width="74" height="19" uuid="9fdf4431-70d0-48c9-8695-bf417c80df33"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
@@ -377,8 +377,8 @@
 				<textFieldExpression><![CDATA[$P{ardNumber}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="193" y="162" width="146" height="19" uuid="1449b14a-e24d-4789-93f0-3bb541ba902f"/>
-				<textElement textAlignment="Right" verticalAlignment="Middle">
+				<reportElement x="263" y="162" width="107" height="19" uuid="1449b14a-e24d-4789-93f0-3bb541ba902f"/>
+				<textElement verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{inspByFullName}]]></textFieldExpression>

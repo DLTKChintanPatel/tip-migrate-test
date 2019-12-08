@@ -125,8 +125,11 @@ import com.tiptech.tipqaservices.dto.SaveMultipleRiSpecCritRequestDTO;
 import com.tiptech.tipqaservices.dto.UploadRiCriteriaResponseDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.IOException;
+import java.io.InputStream;
 import java.io.StringReader;
 import java.math.BigDecimal;
 import java.security.InvalidParameterException;
@@ -138,6 +141,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import static java.util.Objects.isNull;
+import javax.imageio.ImageIO;
 import javax.servlet.ServletContext;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -1728,23 +1732,21 @@ public class ReceivingInspectionCodeMaintenanceService {
         JRBeanCollectionDataSource tranDataDataSource = new JRBeanCollectionDataSource(tranData);
         
         List<ReceivingInspectionReceivingLotResultReportDTO> receivingLotResultData = new ArrayList<>();
-         List<ReceivingInspectionReceivingLotResultReportDTO> receivingLotResultData1 = new ArrayList<>();
-        receivingLotResultData= fillReceivingLotResult(request, risn, receiverNu);
-        for(ReceivingInspectionReceivingLotResultReportDTO rSetObj:receivingLotResultData)
-        {
-            rSetObj.setNcList(fillNonconformanceInformations(request, risn));
-            receivingLotResultData1.add(rSetObj);
-        }
-        if(receivingLotResultData1.size()==0)
-        {
-            receivingLotResultData.add(new ReceivingInspectionReceivingLotResultReportDTO());
-        }
-        JRBeanCollectionDataSource receivingLotResultDataSource = new JRBeanCollectionDataSource(receivingLotResultData1);
+        ReceivingInspectionReceivingLotResultReportDTO rSetObj = new ReceivingInspectionReceivingLotResultReportDTO();
+        rSetObj.setNcList(fillNonconformanceInformations(request, risn));
+        receivingLotResultData.add(rSetObj);
+        JRBeanCollectionDataSource receivingLotResultDataSource = new JRBeanCollectionDataSource(receivingLotResultData);
         
         List<SrReceiver> srReceiverData = new ArrayList<>();
         srReceiverData= fillSrReceiver(request, receiverNu);
         JRBeanCollectionDataSource srReceivertDataSource = new JRBeanCollectionDataSource(srReceiverData);
        
+        byte companyLogoByteArray[] = userInfo.getReportHeaderImage();
+        if(companyLogoByteArray != null){
+            InputStream companyLogoStream = new ByteArrayInputStream(companyLogoByteArray);
+            BufferedImage image = ImageIO.read(companyLogoStream);
+            parameters.put("companyLogo", image);
+        }
        
         parameters.put("reportHeader", "Receiving Inspection");
         parameters.put("pusData", pusDataDataSource);
@@ -1754,10 +1756,15 @@ public class ReceivingInspectionCodeMaintenanceService {
         parameters.put("criteriaData", criteriaDataSource);
         parameters.put("measureData", measurementDataSource);
         parameters.put("inspectorRemarksData", inspectorRemarksDataSource);
+        
         parameters.put("isTraceable", (Boolean) isTraceable);
-        parameters.put("showPurchDetails", (Boolean) isTraceable);
-        parameters.put("showSqlQuery", (Boolean) isTraceable);
-        parameters.put("showSqlQuery", (Boolean) isTraceable);
+        parameters.put("showCriteria", (Boolean) request.isIncludeInspectionCriteria());
+        parameters.put("showMeasurement", (Boolean) request.isIncludeDetailedMeasurement() && request.getMeasurements().equals("printWithCriteria"));
+        parameters.put("showMeasurementList", (Boolean) request.isIncludeDetailedMeasurement() && request.getMeasurements().equals("printAsCompletelist"));
+        parameters.put("showPurchDetails", (Boolean) request.isIncludePurchasingDetail());
+        parameters.put("showSqlQuery", (Boolean) request.isShowSqlQueryOnReport());
+        parameters.put("showGraphicHeader", (Boolean) request.isIncludeImageOnHeader());
+        parameters.put("printBarcode", (Boolean) request.isPrintBarcodeForEachSN());
        // parameters.put("attachmentsDataData", attachmentsDataSource);
         
         
