@@ -1,4 +1,4 @@
-// LINT_TAG F046B682FAB5D33023378AA2BF69472FCE627806109F8D9B37CE1AAAA23BAFC9
+// LINT_TAG 221490C77593159C937B305D491890FD0AD9CFD326935FB2681285E0F3F41254
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -530,12 +530,14 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         String workOrder = !isNullorEmpty(requestDTO.getWorkOrder()) ? requestDTO.getWorkOrder() : "N/A";
 
         //Validate Traceable Configuration
-        boolean isValid = validateTcCreate(requestDTO, responseDTO, snSetup, buList);
-        if(!isValid) {
-            return responseDTO;
-        }
-
-        List<String> serialNumberList = new ArrayList<>(); serialNumberList = requestDTO.getSerialNumberList();
+        if(!requestDTO.isIsLotCode()){
+            boolean isValid = validateTcCreate(requestDTO, responseDTO, snSetup, buList);
+            if(!isValid) {
+                return responseDTO;
+            }
+        }        
+        List<String> serialNumberList = new ArrayList<>(); 
+        serialNumberList = requestDTO.getSerialNumberList();
         List<SnUpperLevel> snUpperLevelList = new ArrayList<>();
         AssignedSerialNumberForWorkOrderResponseDTO assignedSerials = new AssignedSerialNumberForWorkOrderResponseDTO();
         List<RiTransactDTO> riTransacts = new ArrayList<>();
@@ -583,7 +585,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
 //                }
 //            }
         }
-        if(serialNumberList != null) {
+        if(serialNumberList != null && !serialNumberList.isEmpty()) {
             for(int i = 0; i < serialNumberList.size(); i++) {
                 boolean success = false;
                 SnUpperLevel snUpperLevel = new SnUpperLevel();
@@ -698,6 +700,9 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         snUpperLevel.setWorkOrder(request.getWorkOrder());
         snUpperLevel.setUlPartRev(request.getPartRevision());
 //        snUpperLevel.setUlSerialNumber(request.getSerialNumber());
+        if("".equals(serialNumber.trim())){
+            serialNumber = null;
+        }
         snUpperLevel.setUlSerialNumber(serialNumber);
         snUpperLevel.setUlQuantity(request.getQuantity());
         snUpperLevel.setUlLotCode(request.getLotCode());

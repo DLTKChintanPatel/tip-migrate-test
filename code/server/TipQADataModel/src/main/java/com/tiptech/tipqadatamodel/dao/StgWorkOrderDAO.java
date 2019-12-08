@@ -1,4 +1,4 @@
-// LINT_TAG B7134621894C7D6F4FC99C8898E5B6EC4633E3A8C22813CAE7ACB4FB59D4DBB2
+// LINT_TAG 53B2472005508376EDED44BC05B931A4E2B913EBE095839B9FC7F11D16D5A8DE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -167,7 +167,11 @@ public class StgWorkOrderDAO extends BaseDAO{
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("workOrder", workOrder);
-        query.setParameter("serialNumber", serialNumber);
+        if(serialNumber != null){
+           query.setParameter("serialNumber", serialNumber);
+        }else{
+            query.setParameter("serialNumber", null);
+        }        
         query.setParameter("partNumber", partNumber);
         query.setParameter("partRev", partRev);
         
