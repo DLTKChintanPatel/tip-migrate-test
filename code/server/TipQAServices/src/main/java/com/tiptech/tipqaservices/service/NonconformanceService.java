@@ -1,4 +1,4 @@
-// LINT_TAG BDBE4DF9DB58C76A5B946BA16EC179D517E35B91DFA1C9009E1064632C28E370
+// LINT_TAG 8E7D8E8E16569CC4CD96942592FC50159260B8D7FF7B1961129C258B39D706E4
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2925,6 +2925,8 @@ public class NonconformanceService {
             ncRecord.setWhoModified(request.getLoginId());
             ncRecord.setDateModified(dateUtils.getCurrentDBDate());
             ncRecord.setNcDeptResp(userInfo.getDeptResp());
+            ncRecord.setNcSerials(booleanToSimpleString(request.isIsSerialized()));
+            ncRecord.setNcLotControlled(booleanToSimpleString(request.isIsLotControlled()));
     }
     
     public CheckModifyDTO checkModifyNcline(NcLetterRequestDTO req) throws SQLException {
@@ -3281,16 +3283,14 @@ public class NonconformanceService {
     }
 
     private void saveNcSerialMaster(List<TraceableElementDTO> elements, long ncsn, String businessUnit) throws IllegalAccessException, InvocationTargetException{
-        if(elements != null && elements.size() > 0) {
-            boolean serialIsExits = false;
+        if(elements != null) {
             List<NcSerialMaster> ncSerialMasters = nonconformanceDAO.getNcSerialMasters(ncsn, businessUnit);
             for (NcSerialMaster ncSerialMaster : ncSerialMasters) {
+                boolean serialIsExits = false;
                 for (int i = 0; i < elements.size(); i++) {
                     if (elements.get(i).getTransactSn() == ncSerialMaster.getNcTransactSn()) {
                         serialIsExits = true;
                         break;
-                    } else {
-                        serialIsExits = false;
                     }
                 }
                 //If serial is not exits then delete from Master table before Update
