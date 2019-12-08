@@ -33,7 +33,7 @@ class inventoryController extends InventoryMasterController {
         this.memoText = '';
         this.findFormLoaded = {};
         this.poNumChanged = false;
-        this.partNumberOnly = false;
+       
         this.partNumberMRUValues = this.dataService.getMRUList('partNumberMRU');
         const self = this;
 
@@ -42,6 +42,7 @@ class inventoryController extends InventoryMasterController {
             self.record.containerOpened = 'F';
             self.memoText = '';
             self.memoEdited = false;
+            self.partNumberOnly = false;
             self.record.poReleaseNum = 0;
             self.record.receivedBy = this.userData.loginId;
             self.record.inventoryStatus = this.domain.defaultForNewStatus;
@@ -60,6 +61,10 @@ class inventoryController extends InventoryMasterController {
             self.getMemoText();
 
             self.updateQRImage(this.domain.currentSelectedIM);
+            
+            if(!self.record.workOrder && !self.record.receiverNumber && !self.record.poNumber && self.record.partNumber) {
+                self.partNumberOnly = true;
+            } 
         }
 
         $scope.$on('INVENTORY_MASTER_RECORD_CHANGED', (event) => {
