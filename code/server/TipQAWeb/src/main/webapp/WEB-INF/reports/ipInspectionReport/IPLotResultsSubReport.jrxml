@@ -26,7 +26,7 @@
 				<reportElement x="12" y="59" width="171" height="84" uuid="3e3b24db-0473-4ce3-9d8e-c0528d7f106a"/>
 			</rectangle>
 			<textField>
-				<reportElement positionType="Float" mode="Opaque" x="189" y="4" width="160" height="16" backcolor="#A1A1A1" uuid="1ddf4a27-dba4-405a-961c-2ce27921a88c"/>
+				<reportElement positionType="Float" mode="Opaque" x="183" y="10" width="160" height="16" backcolor="#A1A1A1" uuid="1ddf4a27-dba4-405a-961c-2ce27921a88c"/>
 				<textElement textAlignment="Center">
 					<font size="12" isBold="true" pdfFontName="Helvetica-Bold"/>
 				</textElement>

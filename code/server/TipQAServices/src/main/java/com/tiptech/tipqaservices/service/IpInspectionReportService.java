@@ -167,6 +167,7 @@ public class IpInspectionReportService {
         parameters.put("includeCriteria", request.isIncludeCriteria());
         parameters.put("measurementDetailsWithCriteria", request.isMeasurementInCriteria());
         parameters.put("includeMeasurement", request.isIncludeMeasurement());
+        parameters.put("sqlString", request.isShowSqlQuery() ? inspectionDAO.getIpInspectionReportSql() : null );
 
         JRBeanCollectionDataSource ipReportDataSource = new JRBeanCollectionDataSource(ipRecordDataSource);
 

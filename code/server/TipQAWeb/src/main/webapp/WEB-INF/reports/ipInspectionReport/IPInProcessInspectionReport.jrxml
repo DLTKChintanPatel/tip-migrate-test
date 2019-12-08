@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncDailyActivityLog" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
-	<property name="ireport.zoom" value="1.3310000000000024"/>
+	<property name="ireport.zoom" value="1.4641000000000028"/>
 	<property name="ireport.x" value="0"/>
-	<property name="ireport.y" value="801"/>
+	<property name="ireport.y" value="0"/>
 	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<style name="BoldFont" isBold="true"/>
 	<subDataset name="dataset1" uuid="b963828b-54ab-4c82-a5c1-0a54735d0949"/>
@@ -18,6 +18,7 @@
 	<parameter name="includeCriteria" class="java.lang.Boolean"/>
 	<parameter name="measurementDetailsWithCriteria" class="java.lang.Boolean"/>
 	<parameter name="includeMeasurement" class="java.lang.Boolean"/>
+	<parameter name="sqlString" class="java.lang.String"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -680,7 +681,7 @@
 				<text><![CDATA[Revision]]></text>
 			</staticText>
 			<textField>
-				<reportElement positionType="Float" mode="Opaque" x="188" y="5" width="160" height="16" backcolor="#A1A1A1" uuid="8850539d-cb73-4abd-addf-cc5fb90a470c"/>
+				<reportElement positionType="Float" mode="Opaque" x="183" y="9" width="160" height="16" backcolor="#A1A1A1" uuid="8850539d-cb73-4abd-addf-cc5fb90a470c"/>
 				<textElement textAlignment="Center">
 					<font size="12" isBold="true"/>
 				</textElement>
@@ -909,17 +910,17 @@
 		</band>
 		<band height="61">
 			<rectangle>
-				<reportElement stretchType="RelativeToBandHeight" x="3" y="16" width="551" height="39" uuid="4659530b-b8b2-486d-963f-922ca674de0b"/>
+				<reportElement stretchType="RelativeToBandHeight" x="3" y="0" width="551" height="55" uuid="4659530b-b8b2-486d-963f-922ca674de0b"/>
 			</rectangle>
 			<textField>
-				<reportElement positionType="Float" mode="Opaque" x="202" y="0" width="160" height="16" backcolor="#A1A1A1" uuid="02b770ca-87cb-469c-a61c-7564373b0542"/>
+				<reportElement positionType="Float" mode="Opaque" x="198" y="3" width="160" height="16" backcolor="#A1A1A1" uuid="02b770ca-87cb-469c-a61c-7564373b0542"/>
 				<textElement textAlignment="Center">
 					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Traceablity"]]></textFieldExpression>
 			</textField>
 			<subreport>
-				<reportElement positionType="Float" x="3" y="16" width="548" height="39" uuid="93965d08-004c-4539-a0fd-0a2b0e56aa66">
+				<reportElement positionType="Float" x="5" y="22" width="548" height="33" uuid="93965d08-004c-4539-a0fd-0a2b0e56aa66">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -928,19 +929,19 @@
 			</subreport>
 		</band>
 		<band height="56">
-			<printWhenExpression><![CDATA[$P{measurementDetailsWithCriteria}.equals( false ) && $P{includeMeasurement}]]></printWhenExpression>
+			<printWhenExpression><![CDATA[$P{includeMeasurement}]]></printWhenExpression>
 			<rectangle>
-				<reportElement stretchType="RelativeToBandHeight" x="3" y="19" width="553" height="37" uuid="6ddf665d-2f9b-4ddf-9f75-9e54f48428c4"/>
+				<reportElement stretchType="RelativeToBandHeight" x="3" y="0" width="553" height="56" uuid="6ddf665d-2f9b-4ddf-9f75-9e54f48428c4"/>
 			</rectangle>
 			<textField>
-				<reportElement positionType="Float" mode="Opaque" x="202" y="0" width="160" height="16" backcolor="#A1A1A1" uuid="65fd0d88-2ebc-4a73-8fb3-46de7478718a"/>
+				<reportElement positionType="Float" mode="Opaque" x="202" y="5" width="160" height="16" backcolor="#A1A1A1" uuid="65fd0d88-2ebc-4a73-8fb3-46de7478718a"/>
 				<textElement textAlignment="Center">
 					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Measurement Details"]]></textFieldExpression>
 			</textField>
 			<subreport>
-				<reportElement positionType="Float" x="5" y="18" width="551" height="37" isRemoveLineWhenBlank="true" uuid="ae69b9c6-bc30-4dfa-9517-0431c414652e"/>
+				<reportElement positionType="Float" x="5" y="23" width="551" height="30" isRemoveLineWhenBlank="true" uuid="ae69b9c6-bc30-4dfa-9517-0431c414652e"/>
 				<dataSourceExpression><![CDATA[$P{ipMeasurementDetails}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["IPMeasurementDetailSubReportWithoutHeader.jasper"]]></subreportExpression>
 			</subreport>
@@ -967,8 +968,35 @@
 			</textField>
 			<textField pattern="MMMMM dd, yyyy HH:mm">
 				<reportElement x="5" y="11" width="130" height="18" uuid="1bb8e705-64ab-48e5-b06a-8add56f6d1d8"/>
+				<textElement>
+					<font isUnderline="false" isStrikeThrough="false"/>
+				</textElement>
 				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
 			</textField>
 		</band>
 	</pageFooter>
+	<summary>
+		<band height="99">
+			<printWhenExpression><![CDATA[new Boolean($P{sqlString} != "" && $P{sqlString} != null)]]></printWhenExpression>
+			<rectangle>
+				<reportElement stretchType="RelativeToTallestObject" x="3" y="29" width="540" height="49" uuid="cdbc76ce-8b52-41a1-bddf-1dd47b2dda71"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="19" y="29" width="68" height="18" uuid="18459a67-5bcd-4f17-b095-d48b4cbcbe41">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="10"/>
+				</textElement>
+				<text><![CDATA[Query]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="18" y="47" width="517" height="20" uuid="cc79d464-9e47-48c2-b434-c3b37db43f2c"/>
+				<textElement textAlignment="Center">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{sqlString}]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
 </jasperReport>

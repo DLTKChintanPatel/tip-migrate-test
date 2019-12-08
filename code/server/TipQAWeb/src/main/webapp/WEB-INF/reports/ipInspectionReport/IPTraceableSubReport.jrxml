@@ -225,6 +225,9 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Revised By"]]></textFieldExpression>
 			</textField>
+			<line>
+				<reportElement x="5" y="4" width="539" height="1" uuid="a8e3aa97-99b8-41fd-9566-eb14e32a4d43"/>
+			</line>
 		</band>
 	</columnHeader>
 	<detail>

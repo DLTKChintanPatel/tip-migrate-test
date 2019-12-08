@@ -15,7 +15,7 @@
 	<field name="measure" class="java.math.BigDecimal"/>
 	<field name="serialNum" class="java.lang.String"/>
 	<detail>
-		<band height="120" splitType="Stretch">
+		<band height="55" splitType="Stretch">
 			<staticText>
 				<reportElement x="37" y="0" width="55" height="18" uuid="426f298a-0947-49ef-803b-edd872bfb77c"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
