@@ -1500,6 +1500,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             newSn.setOpdatetime(dateUtils.getCurrentDBDate());
             newSn.setOperator("system");
             newSn.setFromHost("F");
+            newSn.setLabelPrinted("F");
             newSn.setBusinessUnit(buObject.getBusinessUnit());
             String autoCreateConfig = "F";
             if ("T".equals(buObject.getAutoCreateConfiguration())
@@ -1624,6 +1625,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             newSn.setRStatus("A");
             newSn.setOperation(snSetup.getDfltLabelOpCode());
             newSn.setOpdatetime(dateUtils.getCurrentDBDate());
+            newSn.setLabelPrinted("F");
             newSn.setOperator("system");
             newSn.setFromHost("F");
             String autoCreateConfig = "F";
@@ -1649,7 +1651,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
     }
 
     public boolean autoAssignSerialToWorkOrder(AgentInfoDTO agentInfo, StgWorkOrder workOrder, SnSetup snSetup,
-            GItemMaster itemMaster, GBusinessUnit buObject, long logId, GWorkOrderType workOrderType, List<AgentLogDTO> logs) throws SQLException, IOException {
+        GItemMaster itemMaster, GBusinessUnit buObject, long logId, GWorkOrderType workOrderType, List<AgentLogDTO> logs) throws SQLException, IOException {
         List<String> buList = new ArrayList<>();
         buList.add(buObject.getBusinessUnit());
         GItemMaster itemFamily = new GItemMaster();
@@ -1705,6 +1707,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             newSn.setRStatus("A");
             newSn.setOperation(snSetup.getDfltLabelOpCode());
             newSn.setOpdatetime(dateUtils.getCurrentDBDate());
+            newSn.setLabelPrinted("F");
             newSn.setOperator("system");
             newSn.setFromHost("F");
             String autoCreateConfig = "F";
