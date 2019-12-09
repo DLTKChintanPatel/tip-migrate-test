@@ -51,6 +51,7 @@ BEGIN
       END LOOP;
 
     END;
+	update_end_step(filename);
   END IF;
   
   commit;
