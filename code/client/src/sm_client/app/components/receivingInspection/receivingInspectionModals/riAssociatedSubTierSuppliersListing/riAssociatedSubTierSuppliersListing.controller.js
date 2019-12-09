@@ -1,4 +1,4 @@
-// LINT_TAG 810D373DF70706E1057B9F1595D7CCA234933B60A7F96AD332C53EF37F49402F
+// LINT_TAG 48E6F616734AFA0C25E3C9070C5CF509910547DBB4093287E1176BFBAE281871
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './../../receivingInspection.controller';
@@ -48,11 +48,14 @@ class RIAssociatedSubTierSuppliersListingController extends ReceivingInspectionC
                     }
                 }
             });
+        } else {
+            this.clickCancel();
         }
     }
 
     clickCancel() {
         this.domain.saveRiSubTiersFromInitiation = false;
+        this.domain.riAssociatedSubTierSuppliersGridData = [];
         angular.element('#selectassociatedsubtiersupplier').modal('hide');
         this.parentscope[this.cancelfunction]();
     }

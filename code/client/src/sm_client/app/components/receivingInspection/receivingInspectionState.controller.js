@@ -1,4 +1,4 @@
-// LINT_TAG CB2D7361D4CFC5442E77C25B57A8763BC8CDF45FF0C932BF4C468283C8FA60EE
+// LINT_TAG 16FF6F2EDF6F1F47DB195A9B82E00AF1EAB6180EF1EBF1E68649B2FD2C42FAD9
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -202,6 +202,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     }
 
     openInitiationModal() {
+        this.domain.riAssociatedSubTierSuppliersGridData = [];
         this.findFormLoaded.riinitiationmodal = true;
         this.timeout(() => {
             openRIInitiationModal(this);

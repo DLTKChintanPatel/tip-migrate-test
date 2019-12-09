@@ -1,4 +1,4 @@
-// LINT_TAG 56A4917E782A687DDD550A382B711DD568CD673A78E7F5CFDA4F36D745B22E85
+// LINT_TAG 7F16BCCA390383C894139D6D4DF787C2B713F1AB7EF874AE010E567469AB76B4
 'use strict';
 import $log from 'hlog';
 import { openFactoryFindForm } from '../../../common/factoryFindForm/factoryFindForm.controller';
@@ -45,6 +45,7 @@ class RIInitiationController extends ReceivingInspectionController {
     }
 
     clickCancel() {
+        this.domain.riAssociatedSubTierSuppliersGridData = [];
     }
 
     initUISortingOptions() {
@@ -437,6 +438,11 @@ class RIInitiationController extends ReceivingInspectionController {
     }
 
     openRIAssociatedSubTierModal() {
+        if (this.domain.riAssociatedSubTierSuppliersGridData && this.domain.riAssociatedSubTierSuppliersGridData.length > 0) {
+            this.openRiAssociatedSubTierSuppliersModal();
+            return;
+        }
+
         let associatedSubtiersRequestDTO = {
             "businessUnit":   this.userData.businessUnit,
             "supplierNumber": this.domain.currentSelectedRI.supplier,
@@ -448,11 +454,15 @@ class RIInitiationController extends ReceivingInspectionController {
                     this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.riAssociatedSubTierSuppliersGridData = data.data.subtiers ? data.data.subtiers : [];
-                    this.domain.associatedSubtiersIndices = [];
-                    angular.element('#riinitiationmodal').modal('hide');
-                    openRIAssociatedSubTierSuppliersListingModal('RIInitiation');
+                    this.openRiAssociatedSubTierSuppliersModal();
                 }
             });
+    }
+
+    openRiAssociatedSubTierSuppliersModal() {
+        this.domain.associatedSubtiersIndices = [];
+        angular.element('#riinitiationmodal').modal('hide');
+        openRIAssociatedSubTierSuppliersListingModal('RIInitiation');
     }
 
     RIAssociatedSubTierSuppliersClickCancel() {
