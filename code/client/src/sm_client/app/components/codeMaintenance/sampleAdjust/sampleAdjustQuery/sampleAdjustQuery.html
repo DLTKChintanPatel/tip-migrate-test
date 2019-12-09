@@ -1,0 +1,58 @@
+<div class=" white-bk" style="padding:20px">
+    <div class="row margin-btn-rows">
+        <div class="col-md-12">
+            <div class="pull-right">
+                <button class="btn btn-md btn-primary" ng-attr-title="{{vm.vari[0].CLEAR}}" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
+                <button class="btn btn-md btn-primary" ng-attr-title="{{vm.vari[0].OK}}" ng-click="vm.queryData()">{{vm.vari[0].OK}}</button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SAMPLING_TYPE}}">{{vm.vari[0].SAMPLING_TYPE}}
+                <select ng-model="vm.qData.sampleType" ng-options="x for x in vm.typeOptions"></select></label>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AUTOMATIC_LEVEL}}">{{vm.vari[0].AUTOMATIC_LEVEL}}
+                <input type="text" maxlength="20" class="form-control" ng-model="vm.qData.autoLevel" capitalize="true"></label>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}
+                <input type="text" maxlength="60" class="form-control" ng-model="vm.qData.autoLevelDesc"></label>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SAMPLE_METHOD}}">{{vm.vari[0].SAMPLE_METHOD}}
+                <input type="text" maxlength="20" class="form-control" ng-model="vm.qData.planCode"></label>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INSPECTION_LEVEL}}">{{vm.vari[0].INSPECTION_LEVEL}}
+                <input type="text" maxlength="20" class="form-control" ng-model="vm.qData.inspectionLevel"></label>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AQL}}">{{vm.vari[0].AQL}}
+                <input type="number"  class="form-control" ng-model="vm.qData.aql"></label>
+            </div>
+        </div>
+    </div>
+</div>

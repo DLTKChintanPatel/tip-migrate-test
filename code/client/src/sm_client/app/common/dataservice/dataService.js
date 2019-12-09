@@ -1,4 +1,4 @@
-// LINT_TAG 92B4C75E47815FD0E5912BDE418E07349CFD4915A79A7DD45299991CB2F897FE
+// LINT_TAG C33A1ABBFD67E88F7C6EA86765FF2D1756EF142213E26B533EAECF35D42F6C5A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6837,6 +6837,22 @@ class DataService {
 
     getFullSampleMethodListForCodeMaintenance(params) {
         return this.doPut('cm/getFullSampleMethodList', params);
+    }
+
+    getSampleAdjustList(params) {
+        return this.doPut('cm/getSampleAdjustList', params);
+    }
+
+    getSampleAdjustSetup(params) {
+        return this.doPut('cm/getSampleAdjustSetup', params);
+    }
+
+    saveSampleAdjustDetail(params) {
+        return this.doPut('cm/saveSampleAdjustDetail', params);
+    }
+
+    deleteSampleAdjustDetail(params) {
+        return this.doPut('cm/deleteSampleAdjustDetail', params);
     }
 
     saveOrUpdateSampleMethod(params) {
