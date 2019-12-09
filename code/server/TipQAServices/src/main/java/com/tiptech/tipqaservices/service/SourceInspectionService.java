@@ -390,10 +390,10 @@ public class SourceInspectionService {
                     null, null, false, false, "", "", "", null, null, null);
         }else{
             String errorMessage = "";
-            if(!siConfig.getDfltContact1().equals("")){
+            if(siConfig.getDfltContact1() != null && siConfig.getDfltContact1().length() > 0){
                 errorMessage = siConfig.getDfltContact1();
             }
-            if(!siConfig.getDfltContact2().equals("")){
+            if(siConfig.getDfltContact2() != null && siConfig.getDfltContact2().length() > 0){
                 if(errorMessage.length() > 0) {
                     errorMessage = errorMessage.concat(" ");
                 }

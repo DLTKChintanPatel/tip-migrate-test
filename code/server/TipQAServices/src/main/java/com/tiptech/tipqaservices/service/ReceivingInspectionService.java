@@ -1511,11 +1511,11 @@ public class ReceivingInspectionService {
 
     private String getVendorMrpErrorMessage(RiSetup riSetup) {
         StringBuilder sb = new StringBuilder(121);
-        if(riSetup.getDfltContact1() != null) {
+        if(riSetup.getDfltContact1() != null && riSetup.getDfltContact1().length() > 0) {
             sb.append(riSetup.getDfltContact1());
         }
-        sb.append((sb.length() > 0 ? " " : ""));
-        if(riSetup.getDfltContact2() != null) {
+        if(riSetup.getDfltContact2() != null && riSetup.getDfltContact2().length() > 0) {
+            sb.append((sb.length() > 0 ? " " : ""));
             sb.append(riSetup.getDfltContact2());
         }
         return sb.toString();
