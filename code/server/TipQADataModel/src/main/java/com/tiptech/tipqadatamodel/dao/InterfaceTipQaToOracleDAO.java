@@ -1,4 +1,4 @@
-// LINT_TAG E229C9785DD8A2C9D2404F19878F6E9F0988B77216A4E828200040CC3AE8A90
+// LINT_TAG 5E541C644844FC6F9157690BE9558F297DEEC852A824CCB3DC001D5FD9D615F1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1511,6 +1511,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 "Receiver Number: " + record.getQaOrderNumber()+ ", Transaction Type: DELIVER"
                 + ", Host Order Number: " + record.getHostOrderNumber()
                 + ", Error Message: " + e.getMessage(), logs);
+            if (tx != null) {
+                tx.rollback();
+            }
         } finally {
             if (session != null) {
                 session.close();
@@ -1885,11 +1888,11 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         Session session = null;
         GHostTransDisp gHostTransDisp = getGHostTransDispByGHostTrans(agentInfo, gHostTrans, logId, logs);
         if(gHostTransDisp == null) {
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-            "Receiver Number: " + gHostTrans.getQaOrderNumber()+ ", Transaction Type: DELIVER" 
-                    + ", Host Order Number: " + gHostTrans.getHostOrderNumber()
-                    + ", Error Message: G_HOST_TRANS_DISP missing for G_HOST_TRANS.TRANS_ID: " + gHostTrans.getTransId(), logs);
-            return response;
+//            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+//            "Receiver Number: " + gHostTrans.getQaOrderNumber()+ ", Transaction Type: DELIVER"
+//                    + ", Host Order Number: " + gHostTrans.getHostOrderNumber()
+//                    + ", Error Message: G_HOST_TRANS_DISP missing for G_HOST_TRANS.TRANS_ID: " + gHostTrans.getTransId(), logs);
+            return true;
         }
         try {
             session = sessionFactoryORA.openSession();

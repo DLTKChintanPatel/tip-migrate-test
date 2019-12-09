@@ -22,7 +22,7 @@
                 system.</comment>
       </column>
     </property>
-    <property name="alwAddRequirement" type="string">
+<!--    <property name="alwAddRequirement" type="string">
       <column name="ALW_ADD_REQUIREMENT" not-null="true" length="1">
         <comment>Allow to add requirement</comment>
       </column>
@@ -36,7 +36,7 @@
       <column name="ALW_EDIT_WORK_ORDER" not-null="true" length="1">
         <comment>Allow user to modify Work Order Operations from the Work Instruction Menu Screen</comment>
       </column>
-    </property>
+    </property>-->
   </class>
 
   <database-object>

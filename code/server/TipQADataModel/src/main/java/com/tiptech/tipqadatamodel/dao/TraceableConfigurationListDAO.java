@@ -1,4 +1,4 @@
-// LINT_TAG 221490C77593159C937B305D491890FD0AD9CFD326935FB2681285E0F3F41254
+// LINT_TAG 45407434505983B62831A5CB122E493D54AD7792DDA21A6FD83187F1931A7B4
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -697,9 +697,9 @@ public class TraceableConfigurationListDAO extends BaseDAO{
     private void initSnUpperLevel(TcCreateRequestDTO request, SnUpperLevel snUpperLevel, String serialNumber) {
         snUpperLevel.setWorkOrder(!isNullorEmpty(request.getWorkOrder()) ? request.getWorkOrder() : "N/A");
         snUpperLevel.setUlPartNumber(request.getPartNumber());
-        snUpperLevel.setWorkOrder(request.getWorkOrder());
+        //snUpperLevel.setWorkOrder(request.getWorkOrder());
         snUpperLevel.setUlPartRev(request.getPartRevision());
-//        snUpperLevel.setUlSerialNumber(request.getSerialNumber());
+        //snUpperLevel.setUlSerialNumber(request.getSerialNumber());
         if("".equals(serialNumber.trim())){
             serialNumber = null;
         }

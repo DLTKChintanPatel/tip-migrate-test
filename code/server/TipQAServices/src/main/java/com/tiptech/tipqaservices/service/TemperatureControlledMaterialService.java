@@ -1,4 +1,4 @@
-// LINT_TAG DA737E37092A9B502792C985EE37CEE6A3E0EDF266E3FFFE331069E1E12C2B6D
+// LINT_TAG 959421C3FF0E7962A78974D044D9B049464CEBFB9449F898CD643A19A8413703
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -627,7 +627,9 @@ public class TemperatureControlledMaterialService {
         }
         tcmInventoryDAO.saveMaterialExpirSubOverrideObjects(materialExpirSupOverrides.stream().filter(item -> item.getModLinkPk() != null).collect(Collectors.toList()));
         TcmTransactionSnListResponseDTO response =  new TcmTransactionSnListResponseDTO(transactionSnList);
-        response.setTransactionPkList(tcmInventoryDAO.getTransactionPkList(transactionSnList));
+        if(transactionSnList.size() > 0) {
+            response.setTransactionPkList(tcmInventoryDAO.getTransactionPkList(transactionSnList));
+        }
         return response;
     }
     
