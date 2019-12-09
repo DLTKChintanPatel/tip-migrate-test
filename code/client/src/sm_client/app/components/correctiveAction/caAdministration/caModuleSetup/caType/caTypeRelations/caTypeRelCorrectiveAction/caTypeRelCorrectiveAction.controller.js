@@ -1,4 +1,4 @@
-// LINT_TAG 6AC42380945F83B9248A15B934FB31FDC6168713BDF760E945B70CF2F050AF1C
+// LINT_TAG A5032F83C679C4DD4FD6E7E14F623FE6D8E1BD06069836E7C9959517FDB8DDA7
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -324,7 +324,7 @@ class CaTypeRelCorrectiveActionController extends CaTypeController {
     }
 
     openDeleteRelationConfirmation() {
-        this.messageDialogBoxService.show(this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRelation();

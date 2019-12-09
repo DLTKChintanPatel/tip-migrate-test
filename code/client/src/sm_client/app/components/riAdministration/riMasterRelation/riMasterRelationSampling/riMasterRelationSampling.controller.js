@@ -1,4 +1,4 @@
-// LINT_TAG E54945CBE7D0CD7BD211944EC9717A8661ADE7600CFB72640A0A99E4C6770467
+// LINT_TAG 717A34A7344743723167C4B03214BC33F9229279B06DB41703DD20FBDC8D862
 'use strict';
 import $log from 'hlog';
 import GridController, { activatePivotGrid, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
@@ -378,7 +378,7 @@ class RiMasterRelationSamplingController extends RiMasterRelationController {
 
     deleteRow () {
         if (this.selectedRelationIndex !== undefined && this.selectedRelationIndex !== null) {
-            this.messageDialogBoxService.show(this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(result => {
+            this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(result => {
                 if (result == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     if (!this.domain.selectedListRow.riMasterPk) {
                         this.riMasterRelationSamplingList.splice(this.selectedRelationIndex, 1);

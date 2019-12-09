@@ -1,4 +1,4 @@
-// LINT_TAG 6E23D7AF287E2D845959216282DAEC58487798CEF674A6917EE13FBF002F1804
+// LINT_TAG 7B878A91517B64399121E32BD2B41137AD93E7B9F32B307B39E5EDF09ED75E08
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -39,7 +39,6 @@ class ProjectController extends ComponentController {
         if (this.userData.menuAccessMap["MDfrmProject953"].accessType == 'E') {
             this.domain.screenReadOnly = false;
         }
-
     }
 
     prevRecord() {
@@ -108,7 +107,7 @@ class ProjectController extends ComponentController {
     }
 
     openDeleteConfirmModal() {
-        this.warningMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
+        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element("#cmWarningDelete").modal('show');
     }
 
@@ -118,14 +117,14 @@ class ProjectController extends ComponentController {
 
     deleteSelectedRecord(reactivate) {
         let params = {
-            contract: {
+            "contract": {
                 ...this.domain.currentSelectedRecord,
-                appliesToFracas: this.domain.currentSelectedRecord.appliesToFracas == true ? 'T' : 'F',
-                useProjMrbAppr: this.domain.currentSelectedRecord.useProjMrbAppr == true ? 'T' : 'F',
-                RStatus: reactivate ? 'A' : 'I',
+                "appliesToFracas": this.domain.currentSelectedRecord.appliesToFracas == true ? 'T' : 'F',
+                "useProjMrbAppr":  this.domain.currentSelectedRecord.useProjMrbAppr == true ? 'T' : 'F',
+                "RStatus":         reactivate ? 'A' : 'I',
             },
-            isNew: false,
-            businessUnit: this.userData.businessUnit,
+            "isNew":        false,
+            "businessUnit": this.userData.businessUnit,
         };
 
         this.projectService.saveOrUpdateRecord(params).then(data => {
@@ -218,7 +217,6 @@ class ProjectController extends ComponentController {
         }
         return doLogout;
     }
-
 }
 
 export default ProjectController;

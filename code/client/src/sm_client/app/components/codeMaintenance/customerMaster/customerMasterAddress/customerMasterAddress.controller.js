@@ -1,4 +1,4 @@
-// LINT_TAG D95105078EF7A62964E51CB35647F3D6BAD4ADAAD09FC31E58F815FEC6800E5A
+// LINT_TAG 3F3ECB81206B5993672226C8AE3BEDE511A63D9136E416CA2339BE0539548D34
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller';
@@ -119,7 +119,7 @@ class CustomerMasterAddressController extends CustomerMasterController {
     }
 
     deleteAddress() {
-        this.warningMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
+        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element('#yesNoAddressWarningModal').modal('show');
     }
 

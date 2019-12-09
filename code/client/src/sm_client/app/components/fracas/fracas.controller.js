@@ -1,4 +1,4 @@
-// LINT_TAG F6E3E62F928590D8B49B0421C599F4AA02DEDED91B3B646E07F63ADB71D5CCE4
+// LINT_TAG EF83E4388D84BF25283EF813F2285AED4BEC37FFECE609EE2DEC959EFF3E3AF7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -93,7 +93,7 @@ class FracasController extends ComponentController {
     }
 
     deleteFracas() {
-        let warningMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.saveFracas("I");

@@ -1,4 +1,4 @@
-// LINT_TAG 91A5B68AAD7C9821C2B26F746E23DF850ABC9DF9A7DAB83B28CC617D5688A72F
+// LINT_TAG 33B35712B8B1806D84EAC56420F56B3057E48F2690A173FF3002D2C2973F5E18
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -135,7 +135,7 @@ class SerialNumAssignmentsController extends ComponentController {
     }
 
     deleteWarning() {
-        this.warningYesNoMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
+        this.warningYesNoMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element( "#serialNumAssignmentsParentWarningModal" ).modal( "show" );
         this.softWarningMessageClickYes = this.deleteRecord;
     }

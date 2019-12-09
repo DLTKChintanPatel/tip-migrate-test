@@ -1,4 +1,4 @@
-// LINT_TAG 602024B269329B14FC58D6B02119590D0DDF5CFF67AC727390901A694F130D05
+// LINT_TAG 54BA5683804C521F05FC456F2D5E12851C54206FB04205CAD802DB9E8C52A649
 'use strict';
 import $log from 'hlog';
 import caTaskPlanTemplateController from '../caTaskPlanTemplate.controller';
@@ -222,7 +222,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
     }
 
     deleteTaskPlanUpper() {
-        this.warningMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
+        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element('#yesNoCaCodeWarningModal').modal('show');
         this.DeleteCaCodeUpperData = true;
     }
@@ -311,7 +311,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
     }
 
     deleteCaCodeData() {
-        this.warningMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
+        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element('#yesNoCaCodeWarningModal').modal('show');
     }
 

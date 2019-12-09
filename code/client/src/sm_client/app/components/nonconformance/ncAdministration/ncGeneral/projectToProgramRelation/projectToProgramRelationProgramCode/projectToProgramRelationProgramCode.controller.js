@@ -1,4 +1,4 @@
-// LINT_TAG B8EFA9F89C8B3981BF3C194782C55FF4FB66B92808BE0C11EEAEB3B53143CA8D
+// LINT_TAG 28C0A70E4B9D8AB8604FD59F63C28C8B2F286DA55E34C24D62271A6BB0077A30
 'use strict';
 import $log from 'hlog';
 import projectToProgramRelationController from '../projectToProgramRelation.controller';
@@ -113,7 +113,7 @@ class projectToProgramRelationProgramCodeController extends projectToProgramRela
     }
 
     deleteProgramCodeRelation() {
-        this.warningMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
+        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element('#yesNoProgramRelWarningModal').modal('show');
     }
 

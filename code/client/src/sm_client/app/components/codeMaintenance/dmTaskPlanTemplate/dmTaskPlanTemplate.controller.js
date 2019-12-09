@@ -1,4 +1,4 @@
-// LINT_TAG 16C7FB89E5020BF3864D6D371322CEB84B751024461493E7BE3CA945ED086980
+// LINT_TAG E898E49416A2686B64866633E256732285A5FF720DDA2C18A6D2E9F940056104
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -42,7 +42,6 @@ class DMTaskPlanTemplateController extends ComponentController {
         if (this.userData.menuAccessMap["DMfrmGTaskPlanTemplates657"].accessType == 'E') {
             this.domain.screenReadOnly = false;
         }
-
     }
 
     prevRecord() {
@@ -110,9 +109,8 @@ class DMTaskPlanTemplateController extends ComponentController {
         return !this.domain.recordEdited && !this.domain.relationRecordEdited && this.domain.currentUpperGridResults.length && this.domain.currentRecordIndex;
     }
 
-
     openDeleteConfirmModal() {
-        this.messageDialogBoxService.show(this.getVariMessage('ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+        this.messageDialogBoxService.show(this.getVariMessage('DELETE_RECORD_CONFIRM'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
             if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteSelectedRecord();
             }
@@ -129,13 +127,13 @@ class DMTaskPlanTemplateController extends ComponentController {
 
     deleteSelectedRecord(reactivate) {
         let params = {
-            taskTemplate: {
+            "taskTemplate": {
                 ...this.domain.currentSelectedRecord,
-                appliesToDM: this.domain.currentSelectedRecord.appliesToDM ? 'T' : 'F',
-                rstatus: reactivate ? 'A' : 'I',
+                "appliesToDM": this.domain.currentSelectedRecord.appliesToDM ? 'T' : 'F',
+                "rstatus":     reactivate ? 'A' : 'I',
             },
-            isNew: false,
-            businessUnit: this.userData.businessUnit,
+            "isNew":        false,
+            "businessUnit": this.userData.businessUnit,
         };
 
         this.dmTaskPlanTemplateService.saveOrUpdateRecord(params).then(data => {

@@ -1,4 +1,4 @@
-// LINT_TAG 91470DAE2F49968DEED5893C86E939D70441147025D2D1F121E310D12CD313E2
+// LINT_TAG EBCBFF63E5EC6A91C7D3B181676CD8877F249634C5C11D4F6E74CBDF11CF2B59
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -212,7 +212,7 @@ class RiCommonCriteriaController extends ComponentController {
     }
 
     deleteWarning() {
-        this.warningYesNoMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
+        this.warningYesNoMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element( "#riCommCriteriaYesNoParentWarningModal" ).modal( "show" );
         this.softWarningMessageClickYes = this.deleteRecord;
     }

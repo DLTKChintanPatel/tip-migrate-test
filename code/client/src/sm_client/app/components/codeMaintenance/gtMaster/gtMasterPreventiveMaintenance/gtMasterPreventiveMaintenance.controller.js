@@ -1,4 +1,4 @@
-// LINT_TAG 14F2C1922541DC14F7F1F65035D87F6C9EF757F780FFCB6166C7031FA699A48B
+// LINT_TAG 3FDAECCB9BF5998121233AAC08D5634D6F4CBF79A3EBEC522FD1EDEBE320BA79
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -646,7 +646,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
     }
 
     deleteTestStationData() {
-        this.warningMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
+        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element('#yesNoPreventiveMaintenanceWarningModal').modal('show');
     }
 

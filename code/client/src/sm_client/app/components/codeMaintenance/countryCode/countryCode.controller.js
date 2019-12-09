@@ -1,4 +1,4 @@
-// LINT_TAG 4D2544A40A8635F4D2557C0797A56FD97DFCC78358A03F4455D8E929D73A2B2E
+// LINT_TAG 3E6D15D24674F712B21160DC8BE91B176BAA461BF4F3F821214F254B6A78AA07
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -84,7 +84,7 @@ class CountryCodeController extends ComponentController {
     }
 
     openDeleteConfirmModal() {
-        let warningMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

@@ -1,4 +1,4 @@
-// LINT_TAG 3FE998FF7441EEBB4EA6D9A50DE2F7DAA50EFFBDE1D894612B9DEB6D1AE105A
+// LINT_TAG A95056607F25EAB79E03595570FC73F01CDE7D7588BDECABBCE20F2A44D4559E
 'use strict';
 import $log from 'hlog';
 import procedureToCommonRelationController from '../procedureToCommonRelation.controller';
@@ -125,7 +125,7 @@ class procedureToCommonRelationFormViewController extends procedureToCommonRelat
     }
 
     deleteLoginIdRelation() {
-        this.warningMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
+        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element('#yesNoNcrApprovalRelWarningModal').modal('show');
     }
 
@@ -386,7 +386,7 @@ class procedureToCommonRelationFormViewController extends procedureToCommonRelat
         openLoginIdFindForm(this, false);
     }
 
-    openGridCommonCriteriaFindForm(index) {      
+    openGridCommonCriteriaFindForm(index) {
         this.multiSelectCommonCreteriaFindForm = false;
         angular.element('#commonCriteriaQuery').modal('show');
         openCommonCriteriaFindForm(this, true, false);

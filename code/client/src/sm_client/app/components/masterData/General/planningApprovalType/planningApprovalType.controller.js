@@ -1,4 +1,4 @@
-// LINT_TAG 10FF2432CE9CB6C23B8C941B4F38F3EE573DE3C23E9CD3D27142AB24670EE939
+// LINT_TAG B45AB7983D31322AA56EAB9504C2757F3D35CB0DD0B6CE6137584CBE0F97F761
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -18,7 +18,7 @@ class PlanningApprovalTypeController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
 
         this.domain.setUserData(this.userData);
-        
+
         if (!this.vari) {
             this.initLanguage($timeout);
         }
@@ -41,7 +41,6 @@ class PlanningApprovalTypeController extends ComponentController {
                 this.springlogout();
             }
         });
-        
 
         if ( this.userData.menuAccessMap.MDfrmPlanningApprovalType953.accessType == "V" || !this.userData.menuAccessMap.MDfrmPlanningApprovalType953.accessType ) {
             this.domain.screenIsViewOnly = true;
@@ -84,26 +83,25 @@ class PlanningApprovalTypeController extends ComponentController {
 
     deleteOrReactiveRecord(btnName) {
         let warningMessage = btnName == 'Delete' ?
-            this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD : this.vari[0].REACTIVATE_CONFIRM;
+            this.vari[0].DELETE_RECORD_CONFIRM : this.vari[0].REACTIVATE_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     const params = {
-                        businessUnit: this.userData.businessUnit,
-                        plannApprTypePk: this.domain.currentSelectedRecord.gPlanningApprovalTypePk 
+                        "businessUnit":    this.userData.businessUnit,
+                        "plannApprTypePk": this.domain.currentSelectedRecord.gPlanningApprovalTypePk
                     };
-                    
+
                     this.planningApprovalTypeService
                         .deleteOrReactivateApprovalType(params).then(response2 => {
                             if (response2.message) {
                                 this.messageDialogBoxService.show(response2.message,
-                                    this.enums.MESSAGE_DIALOG_BOX.OK)
-                            }
-                            else {
+                                    this.enums.MESSAGE_DIALOG_BOX.OK);
+                            } else {
                                 this.domain.recordDeleted();
                                 this.scope.$broadcast('APPROVAL_TYPE_DELETED');
                             }
-                        })
+                        });
                 }
             });
     }

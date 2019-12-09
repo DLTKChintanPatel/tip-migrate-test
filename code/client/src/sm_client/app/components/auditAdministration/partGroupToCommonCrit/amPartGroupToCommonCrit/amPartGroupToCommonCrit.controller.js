@@ -1,4 +1,4 @@
-// LINT_TAG FDF5A855BF53EAE57EC4941A8FA218BFDC78537D83F6F908D7F5DF802ED15EA9
+// LINT_TAG 10536C6A5A110A3E689F5691BE9B33557FF454B93208937FDA992FC8C62A83CB
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../amPartGroupToCommonRelation.controller';
@@ -435,7 +435,7 @@ class AmPartGroupToCommonCritController extends PartGroupToCommonRelationControl
     }
 
     openDeleteConfirmationModal() {
-        let warningMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

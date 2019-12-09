@@ -1,4 +1,4 @@
-// LINT_TAG 49F0C484B0FD3A1410EC681268C2BA05428883530937CE245137463242A04875
+// LINT_TAG 85AA0D3934C1F316AFF01C3FFE5F17AE6C2057560FD494311588AB4458B531F1
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -2494,7 +2494,7 @@ class AuditResultController extends AuditProcessController {
     deleteCriteria() {
         $log.info("deleteCriteria");
         if (this.selRowData && this.selRowData.amResult && this.selRowData.amResult.amResultPk && this.selRowData.amResult.critType == 'X') {
-            this.messageDialogBoxService.show("ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            this.messageDialogBoxService.show("DELETE_RECORD_CONFIRM", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params = {
                         "amResultPk": this.selRowData.amResult.amResultPk

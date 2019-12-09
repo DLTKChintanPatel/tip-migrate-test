@@ -1,4 +1,4 @@
-// LINT_TAG 77CC4AB5DF23709F6AF66EACAEC91C45EB0106D9665A17D1190BEDD422AA6CB2
+// LINT_TAG 6FF6407FB9B0BD676CC901E147CFB7A843F3B9E69A63382ECB75C5365B6E1EED
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -107,7 +107,7 @@ class CARiskAssessmentLevelController extends ComponentController {
     }
 
     deleteRecord() {
-        let warningMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

@@ -1,4 +1,4 @@
-// LINT_TAG E231AC3CFCB6718A34527C463DFD13484638A4CEFD9305244A40FF07B77C4C70
+// LINT_TAG BDF61838A03817DBAC71D181AF90399D82EE070C066DFB8814382FB01D8E82B0
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -288,7 +288,7 @@ class PopupCodeSetupController extends CodeMaintenanceController {
     }
 
     deletePopupCode() {
-        let warningMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

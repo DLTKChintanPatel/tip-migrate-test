@@ -1,4 +1,4 @@
-// LINT_TAG C6922417BE192515F76F607156C035BB770222DCC8D5BDA89EF5056D34379727
+// LINT_TAG 34205651AE28C48FF94554082EB053459C084FA04128BD468F5835DC20D4B223
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -86,7 +86,7 @@ class WorkShiftController extends ComponentController {
     }
 
     openDeleteConfirmModal() {
-        let warningMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

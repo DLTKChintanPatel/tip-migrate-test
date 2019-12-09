@@ -1,14 +1,12 @@
-// LINT_TAG B9E3DACF908D601496C56A51C1CF2DE0F080681F60D6878425AEF39318CF6242
+// LINT_TAG 57BCF82684B8FE1A892434705092EAFE4737F31EA286CD2F310BEA8C397F6D59
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 
 class DMCategoryController extends ComponentController {
-    constructor(
-        name, dataService, $state, $q, $scope,
+    constructor(name, dataService, $state, $q, $scope,
         dmcategorydomain, dmcategoryservice,
         $timeout, messageDialogBoxService) {
-
         super(name, dataService, $state, $q, $scope);
 
         this.domain = dmcategorydomain;
@@ -84,7 +82,7 @@ class DMCategoryController extends ComponentController {
 
     deleteOrReactiveRecord(btnName) {
         let warningMessage = btnName == 'Delete' ?
-            this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD : this.vari[0].REACTIVATE_CONFIRM;
+            this.vari[0].DELETE_RECORD_CONFIRM : this.vari[0].REACTIVATE_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -94,13 +92,12 @@ class DMCategoryController extends ComponentController {
                             if (response.message) {
                                 let warningMessage = response.message;
                                 this.messageDialogBoxService.show(warningMessage,
-                                    this.enums.MESSAGE_DIALOG_BOX.OK)
-                            }
-                            else {
+                                    this.enums.MESSAGE_DIALOG_BOX.OK);
+                            } else {
                                 this.domain.recordDeleted();
                                 this.scope.$broadcast('DM_CATEGORY_DELETED');
                             }
-                        })
+                        });
                 }
             });
     }
@@ -116,8 +113,6 @@ class DMCategoryController extends ComponentController {
         this.domain.setBrowseModeBtnState();
         this.scope.$broadcast('DM_CATEGORY_RECORD_CHANGED');
     }
-
-
 }
 
 export default DMCategoryController;

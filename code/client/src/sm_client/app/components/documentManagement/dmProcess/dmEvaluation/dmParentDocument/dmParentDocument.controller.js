@@ -1,4 +1,4 @@
-// LINT_TAG 16FE1E9973EF91D9A9FFA30A9A817ABEC730F9F8138231281D67F0C021046CD4
+// LINT_TAG 3535E87133D27A5506766589638C8FF6E76416CAEA618B9395C0C9B9FEABD818
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -484,7 +484,7 @@ class DmParentDocumentController extends dmEvaluationController {
             this.domain.dmData.dmRecord.keywordsUpdated = true;
             this.recordEdited();
         } else {
-            let warningMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
+            let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

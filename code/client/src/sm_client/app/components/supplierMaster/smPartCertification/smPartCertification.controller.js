@@ -1,4 +1,4 @@
-// LINT_TAG 94791D99D73023AECF4C6AF2C7919565D61F5B25E5F953F7E497F71D0739E921
+// LINT_TAG CCCA214E8EF94CEF8E510AB3015EC5812161AEAC3671AB9B82ED11E4CB776DD9
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -586,7 +586,7 @@ class SmListController extends SupplierMasterController {
                             temp.name = secondary[i];
                             new_arr.push(temp);
                         }
-                        var temp = this.hostOrganizationList.concat(new_arr);
+                        temp = this.hostOrganizationList.concat(new_arr);
                         this.hostOrganizationList = temp;
                         //hostOrganizationList.push({value: this.buRecord.hostOrganizationAslDefault })
                     }
@@ -786,7 +786,7 @@ class SmListController extends SupplierMasterController {
         let rowKeys = this.gridInstance.getSelectedRowKeys();
         let self = this;
         if (rowKeys.length > 0) {
-            let warningMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
+            let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

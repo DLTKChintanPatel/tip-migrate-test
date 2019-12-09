@@ -1,4 +1,4 @@
-// LINT_TAG 4D919902A1992C5948498403827D8E021C08C297948F7406156D66C6306F1C7A
+// LINT_TAG 11D4B6F24606A0D50ABA2600FE16F20D8B2CF9CDBC9385CF21A369606253F503
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -563,7 +563,7 @@ class SmAddressController extends SupplierMasterController {
             //shouldn't ever get here.
             this.messageDialogBoxService.show("CANNOT_DELETE_USE_FOR_REPORTS", this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
-            this.messageDialogBoxService.show("ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            this.messageDialogBoxService.show("DELETE_RECORD_CONFIRM", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteAddress();
                 }

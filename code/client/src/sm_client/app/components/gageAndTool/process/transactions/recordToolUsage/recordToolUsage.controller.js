@@ -1,4 +1,4 @@
-// LINT_TAG DB427142CC9E2E1FA093D5D78C8C1D84C924CA65E29EA9B721E0FDABE42F92E7
+// LINT_TAG C5ED2010FB9FBE738A0320792D24002B7F0BFD9BDE6CF60D8E9E2A133E623219
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -303,7 +303,7 @@ class RecordToolUsageController extends ComponentController {
     }
 
     openDeleteRecordToolConfirmation() {
-        this.messageDialogBoxService.show(this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.removeFromRecordToolGrid();

@@ -1,4 +1,4 @@
-// LINT_TAG 63428F898B0E0D0B0158A74C34C386C2BE9CEBD713A358B756528A7F6F3041B2
+// LINT_TAG 7DDDB918DE831B800267002DECCE9B372CC7A0B6306375D8BC29D14E0FD9CDE5
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -137,7 +137,7 @@ class ApprovalGroupController extends ComponentController {
 
     deleteRecord() {
         // this.scope.$broadcast('DELETE_RECORD');
-        let warningMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

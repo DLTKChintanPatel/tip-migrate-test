@@ -1,4 +1,4 @@
-// LINT_TAG 8FBA081F5E29C1E9F48D3F33B20F2A320FC2863DC00E7429F6A48224588F6D33
+// LINT_TAG 92312896724AF9AF51CA97689225E7698CE2CCDB7324D31890ACC8857F863459
 'use strict';
 import $log from 'hlog';
 import ChTypeController from '../../chType.controller';
@@ -232,7 +232,7 @@ class ChTypeRelProcessReportTypeController extends ChTypeController {
     }
 
     openDeleteRelationConfirmation() {
-        this.messageDialogBoxService.show(this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRelation();

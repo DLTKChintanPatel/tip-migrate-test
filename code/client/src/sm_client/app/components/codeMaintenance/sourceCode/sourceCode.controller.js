@@ -1,4 +1,4 @@
-// LINT_TAG 7C7F6AEF3AFC3DF28ECFC4C12080A276561CD0061C5402A2E5ADFE29AFF7D828
+// LINT_TAG 682905FC6BDEC226E2CAB74626A68523571E49F65ADB8CA00D19CCBC83A179A0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -112,7 +112,7 @@ class SourceCodeController extends ComponentController {
     }
 
     openDeleteConfirmModal() {
-        let warningMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

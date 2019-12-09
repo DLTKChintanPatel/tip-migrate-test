@@ -1,4 +1,4 @@
-// LINT_TAG 674834B8ECD1E2708B90398AA82BA3387D0EFF41B03646ECD61CB803C60FE6EF
+// LINT_TAG 67ACC862A1CAB08E10A8AD5445CDC5E248C57386D722D4F783BD2A6A8A3BF716
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -1576,7 +1576,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         let rowKeys = this.customDataCalcGridInstance.getSelectedRowKeys();
         let self = this;
         if (rowKeys.length > 0) {
-            let warningMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
+            let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

@@ -1,4 +1,4 @@
-// LINT_TAG 44084DE10E9C95D8C9AFC9588AB98D0BE9A17F0BDDB9547160FEC1FC90FB7C11
+// LINT_TAG 17C5368ECF3D7C3B8ECEDF6A0B43A82D2D31C8A27BB4229C58B4D4CDEE19621E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -122,7 +122,7 @@ class IpTypeParamsController extends ComponentController {
     // }
 
     deleteWarning() {
-        this.warningYesNoMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
+        this.warningYesNoMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element( "#ipTypeParamsYesNoParentWarningModal" ).modal( "show" );
         this.softWarningMessageClickYes = this.deleteRecord;
     }
@@ -157,12 +157,12 @@ class IpTypeParamsController extends ComponentController {
             "isCreating":     ( this.domain.selectedListRow.ipTypePk != 0 && this.domain.selectedListRow.ipTypePk > 0 ) ? false : true,
             "isUpdating":     !isDeleting && this.domain.selectedListRow.ipTypePk > 0 ? true : false,
             "isDeleting":     isDeleting ? isDeleting : false,
-            "isReactivating": this.domain.isReactivating ? true: false
+            "isReactivating": this.domain.isReactivating ? true : false
         };
         this.dataService.saveIpdateDeleteIpType( params ).then( data =>{
             $log.info( "saveDataToDb result: ", data );
             if ( data.data.message) {
-                this.warningMessage = this.vari[0][data.data.message] ?  this.vari[0][data.data.message]:data.data.message;
+                this.warningMessage = this.vari[0][data.data.message] ?  this.vari[0][data.data.message] : data.data.message;
                 angular.element( "#ipTypeParamsParentWarningModal" ).modal( "show" );
             } else {
                 // if(data.data.message == "NO_MODIFICATION_MADE"){
@@ -371,7 +371,7 @@ class IpTypeParamsController extends ComponentController {
                     data.data.message = data.data.message;
                     angular.element("#ipTypeParamsParentWarningModal").modal('show');
                 } else {
-                    this.domain.criteriaStatusList = data.data.statusCodeList ?  data.data.statusCodeList:[];
+                    this.domain.criteriaStatusList = data.data.statusCodeList ?  data.data.statusCodeList : [];
                 }
             });
         }

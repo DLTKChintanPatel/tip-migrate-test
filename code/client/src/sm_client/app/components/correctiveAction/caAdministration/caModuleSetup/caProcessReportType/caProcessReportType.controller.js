@@ -1,4 +1,4 @@
-// LINT_TAG 6354BAF38740F6E0C4E01967FBD69CC6B51490AA8E728E0BAF893D1D97F72436
+// LINT_TAG 8C7F78FA14157BDD4DC07FF5861E70155D87233C3F46DFE0AB5FF1B51157322D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -36,13 +36,13 @@ class CaProcessReportTypeController extends ComponentController {
             }
         });
 
-        if(!this.$state.previousState.name.includes("app.caprocessreporttype")){
+        if (!this.$state.previousState.name.includes("app.caprocessreporttype")) {
             this.domain.clear();
         }
     }
 
     setIsReadOnlyValue() {
-        if(this.userData.menuAccessMap.CAfrmCaProcessReport416 && this.userData.menuAccessMap.CAfrmCaProcessReport416.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+        if (this.userData.menuAccessMap.CAfrmCaProcessReport416 && this.userData.menuAccessMap.CAfrmCaProcessReport416.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
             this.domain.isScreenReadOnly = false;
         } else {
             this.domain.isScreenReadOnly = true;
@@ -99,66 +99,66 @@ class CaProcessReportTypeController extends ComponentController {
 
     getNewCaProcessReportType() {
         return {
-            caRptType: null,
-            caRptTypeOrder: null,
-            showDiscrepancyValue: false,
-            showCauseCaValue: false,
-            showApprovalsValue: false,
-            showFollowupValue: false,
-            showClosureValue: false,
-            showActionHistValue: false,
-            showPartCostValue: false,
-            dfltLinesHeader: null,
-            dfltLinesBody: null,
-            dfltLinesFooter: null,
-            reportStyle: "N",
-            attention: null,
-            showAttentionValue: false,
-            caRptIntExt: "I",
-            reportTitle: null,
-            showReportTitleValue: false,
-            introMtsn: 0,
-            showIntroMtsnValue: false,
-            closeMtsn: 0,
-            showCloseMtsnValue: false,
-            author: null,
-            showAuthorValue: false,
-            authTitle: null,
-            showAuthTileValue: false,
-            businessUnit: this.userData.businessUnit,
-            showBlankNewValue: false,
-            showBlankWcaValue: false,
-            showBlankWaValue: false,
-            showBlankWflValue: false,
-            showBlankWclValue: false,
-            caHeaderFrom: null,
-            caHeaderSubject: null,
-            caHeaderCc: null,
-            caHeaderMessage: null,
-            caFooterMessage: null,
-            massEmailSelection: "R",
-            caEnableSupEmailDestValue: false,
-            caHeaderReplyTo: null,
-            pageHeaderMtsn: 0,
-            pageFooterMtsn: 0,
-            addPageHeaderValue: false,
-            addPageFooterValue: false,
-            introText: null,
-            introTextUpdated: false,
-            closeText: null,
-            closeTextUpdated: false,
-            pageHeaderText: null,
-            pageHeaderTextUpdated: false,
-            pageFooterText: null,
-            pageFooterTextUpdated: false
-        }
+            "caRptType":                 null,
+            "caRptTypeOrder":            null,
+            "showDiscrepancyValue":      false,
+            "showCauseCaValue":          false,
+            "showApprovalsValue":        false,
+            "showFollowupValue":         false,
+            "showClosureValue":          false,
+            "showActionHistValue":       false,
+            "showPartCostValue":         false,
+            "dfltLinesHeader":           null,
+            "dfltLinesBody":             null,
+            "dfltLinesFooter":           null,
+            "reportStyle":               "N",
+            "attention":                 null,
+            "showAttentionValue":        false,
+            "caRptIntExt":               "I",
+            "reportTitle":               null,
+            "showReportTitleValue":      false,
+            "introMtsn":                 0,
+            "showIntroMtsnValue":        false,
+            "closeMtsn":                 0,
+            "showCloseMtsnValue":        false,
+            "author":                    null,
+            "showAuthorValue":           false,
+            "authTitle":                 null,
+            "showAuthTileValue":         false,
+            "businessUnit":              this.userData.businessUnit,
+            "showBlankNewValue":         false,
+            "showBlankWcaValue":         false,
+            "showBlankWaValue":          false,
+            "showBlankWflValue":         false,
+            "showBlankWclValue":         false,
+            "caHeaderFrom":              null,
+            "caHeaderSubject":           null,
+            "caHeaderCc":                null,
+            "caHeaderMessage":           null,
+            "caFooterMessage":           null,
+            "massEmailSelection":        "R",
+            "caEnableSupEmailDestValue": false,
+            "caHeaderReplyTo":           null,
+            "pageHeaderMtsn":            0,
+            "pageFooterMtsn":            0,
+            "addPageHeaderValue":        false,
+            "addPageFooterValue":        false,
+            "introText":                 null,
+            "introTextUpdated":          false,
+            "closeText":                 null,
+            "closeTextUpdated":          false,
+            "pageHeaderText":            null,
+            "pageHeaderTextUpdated":     false,
+            "pageFooterText":            null,
+            "pageFooterTextUpdated":     false
+        };
     }
 
     openDeleteConfirmModal() {
-        let warningMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSelectedRecord();
                 }
             });
@@ -166,29 +166,29 @@ class CaProcessReportTypeController extends ComponentController {
 
     deleteSelectedRecord() {
         let params = {
-            caRptType: this.domain.currentSelectedRecord.caRptType,
-            businessUnit: this.domain.currentSelectedRecord.businessUnit
-        }
+            "caRptType":    this.domain.currentSelectedRecord.caRptType,
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit
+        };
         this.caProcessReportTypeService.deleteCaProcessReportRecord(params).then(data => {
-            if(data.message) {
+            if (data.message) {
                 let warningMessage = data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();
             }
-        })
+        });
     }
 
     removeFromGrid() {
-        if(this.domain.caProcessReportTypeGridData.length > 0) {
+        if (this.domain.caProcessReportTypeGridData.length > 0) {
             let index = this.domain.caProcessReportTypeGridData.findIndex(item => item.caRptType === this.domain.currentSelectedRecord.caRptType);
-            if(index != -1) {
+            if (index != -1) {
                 this.domain.caProcessReportTypeGridData.splice(index, 1);
                 index = this.domain.caProcessReportTypeGridResults.findIndex(item => item.caRptType === this.domain.currentSelectedRecord.caRptType);
                 this.domain.caProcessReportTypeGridResults.splice(index, 1);
                 this.domain.createMapSource();
-                if(this.domain.caProcessReportTypeGridResults.length > 0) {
-                    if(this.domain.caProcessReportTypeGridResults.length == index) {
+                if (this.domain.caProcessReportTypeGridResults.length > 0) {
+                    if (this.domain.caProcessReportTypeGridResults.length == index) {
                         index--;
                     }
                     this.domain.currentRecordIndex = index;
@@ -204,17 +204,17 @@ class CaProcessReportTypeController extends ComponentController {
     saveChanges() {
         this.domain.convertDataForServer(this.domain.currentSelectedRecord);
         let params = {
-            caProcessReportRecord: this.domain.currentSelectedRecord,
-            businessUnit: this.domain.currentSelectedRecord.businessUnit,
-            isNew: this.domain.newRecord
-        }
-        if(!params.caProcessReportRecord.caRptType) {
+            "caProcessReportRecord": this.domain.currentSelectedRecord,
+            "businessUnit":          this.domain.currentSelectedRecord.businessUnit,
+            "isNew":                 this.domain.newRecord
+        };
+        if (!params.caProcessReportRecord.caRptType) {
             this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_REPORT_SETUP_TYPE_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK);
-        } else if(params.caProcessReportRecord.caRptTypeOrder == null) {
+        } else if (params.caProcessReportRecord.caRptTypeOrder == null) {
             this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_REPORT_SETUP_ORDER_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             this.caProcessReportTypeService.updateSaveCaProcessReportRecord(params).then(data => {
-                if(data.message) {
+                if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -225,7 +225,7 @@ class CaProcessReportTypeController extends ComponentController {
                     this.domain.clearFlags();
                     this.scope.$broadcast("CA_PROCESS_REPORT_TYPE_RECORD_CHANGED");
                 }
-            })
+            });
         }
     }
 
@@ -243,7 +243,7 @@ class CaProcessReportTypeController extends ComponentController {
             'caProcessReportTypeGeneral',
             'caProcessReportTypeBodyAndClosing'
         ];
-        if(caProcessReportTabList.indexOf(this.name) != -1) {
+        if (caProcessReportTabList.indexOf(this.name) != -1) {
             let allowedState = [
                 'app.caprocessreporttype.caprocessreporttypeintroduction',
                 'app.caprocessreporttype.caprocessreporttypegeneral',

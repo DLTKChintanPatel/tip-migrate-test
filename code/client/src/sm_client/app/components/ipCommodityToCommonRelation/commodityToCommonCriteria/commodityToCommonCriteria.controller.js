@@ -1,4 +1,4 @@
-// LINT_TAG 3D869C7C99909E64F9A8CF549127A28DD865FD0B5194C4453589F8AB3698375D
+// LINT_TAG 4854B983E2B4A2F98EEAEB9C5ECC3A4C0259BCAAA0FACEE24FD30FFF732F70EA
 'use strict';
 import $log from 'hlog';
 import IpCommodityToCommonRelationController from '../ipCommodityToCommonRelation.controller';
@@ -352,7 +352,7 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
     }
 
     openDeleteConfirmationModal() {
-        let warningMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

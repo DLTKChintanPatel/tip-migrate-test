@@ -1,4 +1,4 @@
-// LINT_TAG 3A87903E232064AEA32CFD393C90BA1EDDA0F4510531ABCF24386AF0DB2FEDDA
+// LINT_TAG FCADA690A68E6645354AA066A7C34F1B9D7DC252E5385720041D7B269215784E
 'use strict';
 import $log from 'hlog';
 import InspectionLevelToLotQtyController from '../inspectionLevelToLotQty.controller';
@@ -236,7 +236,7 @@ class InspectionLevelLotQtyRelController extends InspectionLevelToLotQtyControll
     }
 
     openDeleteConfirmationModal() {
-        let warningMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

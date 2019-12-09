@@ -1,4 +1,4 @@
-// LINT_TAG 87536DA6FB0F61CC7BDE1ECAC3798A1FF728053F7B85AB4793C3005ABD54F2FE
+// LINT_TAG DEEBC62749307330FB0C3AC77D4D28F3596FE4955C2808D30786B53026FBD180
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -3535,7 +3535,7 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     deleteNcPopup75PnRelation() {
-        let warningMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
