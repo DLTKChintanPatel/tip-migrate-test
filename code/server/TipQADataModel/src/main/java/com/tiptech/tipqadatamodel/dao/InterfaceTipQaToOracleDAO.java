@@ -1,4 +1,4 @@
-// LINT_TAG 16DD14EE321AD0C04D4DA08B4335EBBD8CDB843748BAD6EE367559761565A50C
+// LINT_TAG 5E541C644844FC6F9157690BE9558F297DEEC852A824CCB3DC001D5FD9D615F1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1511,6 +1511,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 "Receiver Number: " + record.getQaOrderNumber()+ ", Transaction Type: DELIVER"
                 + ", Host Order Number: " + record.getHostOrderNumber()
                 + ", Error Message: " + e.getMessage(), logs);
+            if (tx != null) {
+                tx.rollback();
+            }
         } finally {
             if (session != null) {
                 session.close();
