@@ -26,29 +26,9 @@ public class GAudit  extends DomainBase {
      private String sessionName;
 
     public GAudit() {
+        super();
     }
 
-	
-    public GAudit(long GAuditPk, String businessUnit) {
-        this.GAuditPk = GAuditPk;
-        this.businessUnit = businessUnit;
-    }
-    public GAudit(long GAuditPk, String machine, String osuser, String moduleid, Date loginTime, Date logoutTime, String comments, String loginid, String businessUnit, Date lastPingTime, String modulefrom, String serverName, String sessionName) {
-       this.GAuditPk = GAuditPk;
-       this.machine = machine;
-       this.osuser = osuser;
-       this.moduleid = moduleid;
-       this.loginTime = loginTime;
-       this.logoutTime = logoutTime;
-       this.comments = comments;
-       this.loginid = loginid;
-       this.businessUnit = businessUnit;
-       this.lastPingTime = lastPingTime;
-       this.modulefrom = modulefrom;
-       this.serverName = serverName;
-       this.sessionName = sessionName;
-    }
-   
     public long getGAuditPk() {
         return this.GAuditPk;
     }
@@ -140,10 +120,6 @@ public class GAudit  extends DomainBase {
     public void setSessionName(String sessionName) {
         this.sessionName = sessionName;
     }
-
-
-
-
 }
 
 

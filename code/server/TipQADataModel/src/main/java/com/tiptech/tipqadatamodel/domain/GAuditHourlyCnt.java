@@ -17,21 +17,9 @@ public class GAuditHourlyCnt  extends DomainBase {
      private String businessUnit;
 
     public GAuditHourlyCnt() {
+        super();
     }
 
-	
-    public GAuditHourlyCnt(long GAuditHourlyCntPk, Date dateHour, String businessUnit) {
-        this.GAuditHourlyCntPk = GAuditHourlyCntPk;
-        this.dateHour = dateHour;
-        this.businessUnit = businessUnit;
-    }
-    public GAuditHourlyCnt(long GAuditHourlyCntPk, Date dateHour, Long userCount, String businessUnit) {
-       this.GAuditHourlyCntPk = GAuditHourlyCntPk;
-       this.dateHour = dateHour;
-       this.userCount = userCount;
-       this.businessUnit = businessUnit;
-    }
-   
     public long getGAuditHourlyCntPk() {
         return this.GAuditHourlyCntPk;
     }
@@ -60,10 +48,6 @@ public class GAuditHourlyCnt  extends DomainBase {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
-
-
-
-
 }
 
 
