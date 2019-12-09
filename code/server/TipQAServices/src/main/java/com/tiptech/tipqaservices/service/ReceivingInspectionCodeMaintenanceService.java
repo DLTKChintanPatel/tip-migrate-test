@@ -1,4 +1,4 @@
-// LINT_TAG 14CBE465124F844CE4F45F4C2408232A9FAB61892BDC320BBB635CBFFC67D631
+// LINT_TAG 8FD6A546313A88D9DD6C5E194C1A6EC0D6BA122E64F30517AB81AED1EB3832E0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
+import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.DefectLocationDAO;
 import com.tiptech.tipqadatamodel.dao.GClassCodeDAO;
@@ -53,6 +54,8 @@ import com.tiptech.tipqadatamodel.domain.SpcCriteria;
 import com.tiptech.tipqadatamodel.domain.SrReceiver;
 import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
+import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetRiClauseToCommonCritListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetRiClauseToCommonCritListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetRiCommodityToCommonCritListRequestDTO;
@@ -129,12 +132,17 @@ import com.tiptech.tipqaservices.util.ResultAndMessage;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.OutputStream;
 import java.io.StringReader;
 import java.math.BigDecimal;
+import java.nio.file.Files;
 import java.security.InvalidParameterException;
 import java.sql.SQLException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.Date;
@@ -144,6 +152,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 import static java.util.Objects.isNull;
+import java.util.zip.ZipOutputStream;
 import javax.imageio.ImageIO;
 import javax.servlet.ServletContext;
 import javax.xml.parsers.DocumentBuilder;
@@ -154,6 +163,7 @@ import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import org.apache.commons.io.FileUtils;
 import org.apache.commons.lang3.StringUtils;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -275,6 +285,9 @@ public class ReceivingInspectionCodeMaintenanceService {
     
     @Autowired
     private GOperationStatusDAO operationStatusDAO;
+    
+    @Autowired
+    private AttachmentsDAO attachmentsDAO;
     
     public RiCommonCritListResponseDTO getRiCommonCriteriaQueryResult(RiCommonCritQueryRequestDTO request) {
         RiCommonCritListResponseDTO response = new RiCommonCritListResponseDTO();
@@ -1587,16 +1600,75 @@ public class ReceivingInspectionCodeMaintenanceService {
             response = fillJasperReportForAllRi(session, request);
         } else {
             String webAppContextPath = context.getRealPath("");
-            String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"riReport" + File.separator + "RIReport.jasper";
-            response = this.fillRiReport(compiledReportFilePath, request);
-        }
+            String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"riReport" + File.separator + "RIReport_1.jasper";
+            String reportTempFolder = webAppContextPath + "WEB-INF"+File.separator+"reports"+File.separator+"NonConformanceProcReport";
+            File parentFolder = new File(webAppContextPath + "WEB-INF"+File.separator+"reports");
+            String strDate = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH-mm-ss-SSS"));
+            String zipFileName = "ReceivingInspecitonProcessReports";
+            String folderName = zipFileName+ "_" +strDate;
+            String actualfolderPath = reportTempFolder + File.separator + folderName;
+            File file = new File(actualfolderPath);
+            if(file.mkdirs() && parentFolder.exists() && parentFolder.canWrite()) {
+                List<Long> risnList = request.getRisnList();
+                for(Long risn : risnList) {
+                    List <Long> attachmentList = new ArrayList<>();
+                    ReceivingInspectionRecordRequestDTO req = new ReceivingInspectionRecordRequestDTO();
+                    copyProperties(request, req);
+                    req.setRisn(risn);
+                    ReportResponseDTO responsePdf =  this.fillRiReport( compiledReportFilePath, req, attachmentList);
+                    
+                    if(risnList.size() == 1 && (!request.isPrintRelatedAttachments() || (request.isPrintRelatedAttachments() && attachmentList.isEmpty() ))){
+                        response = responsePdf;
+                        return response;
+                    }
 
+                    String insideFolderName = responsePdf.getFilename().replace(".pdf","");
+                    File insideFolder = new File(actualfolderPath + File.separator + insideFolderName);
+                    if(insideFolder.mkdir()) {
+                        OutputStream pdfOutStream = new FileOutputStream(actualfolderPath+ File.separator + insideFolderName
+                                +File.separator + responsePdf.getFilename());
+                        pdfOutStream.write(responsePdf.getAttachment());
+                        pdfOutStream.close();
+                        if (request.isPrintRelatedAttachments()) {
+                            for (Long attachmentGroup : attachmentList) {
+                                if(attachmentGroup == 0) {
+                                    continue;
+                                }
+                                List <AttachmentResponseDTO> attachmentResponseList = getAttachmentListForRIReport(attachmentGroup, request.getBusinessUnit());
+                                for (AttachmentResponseDTO attachmentResponse : attachmentResponseList) {
+                                    OutputStream attachmentOutputStream = new FileOutputStream(actualfolderPath+ File.separator + insideFolderName
+                                        +File.separator + attachmentResponse.getFilename());
+                                    attachmentOutputStream.write(attachmentResponse.getAttachment());
+                                    attachmentOutputStream.close();
+                                }
+                            }
+                        }
+
+                    } else {
+                        throw new IOException("No write permission");
+                    }
+                }
+                ZipOutputStream reportZip = new ZipOutputStream(new FileOutputStream(actualfolderPath+".zip"));
+                reportService.convertToZipIncludingSubFolders(file, reportZip, actualfolderPath);
+                reportZip.close();
+                File zipFile = new File(actualfolderPath+".zip");
+                byte[] zipByteArr = Files.readAllBytes(zipFile.toPath());
+                response.setAttachment(zipByteArr);
+                response.setFilename(zipFileName+".zip");
+                if (file.exists()) {
+                    FileUtils.forceDelete(file);
+                }
+                if (zipFile.exists()) {
+                    FileUtils.forceDelete(zipFile);
+                }
+            } else {
+                throw new IOException("No write permission");
+            }  
+        }
         return response;
     }
     
-    public ReportResponseDTO fillRiReport(String compiledReportFilePath, ReceivingInspectionRecordRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException, Exception  { 
-        
-        
+    public ReportResponseDTO fillRiReport(String compiledReportFilePath, ReceivingInspectionRecordRequestDTO request, List <Long> attachmentList) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException, Exception  { 
         
         List<ReceivingInspectionRecordReportDTO> scheduleData = new ArrayList<>();
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
@@ -1646,6 +1718,9 @@ public class ReceivingInspectionCodeMaintenanceService {
         poDetails.setLineNotes(getMemoHtmlForRI(riRecord.getPurchNotesMtsn(), riRecord.getBusinessUnit()));
         if (!isNull(riRecord.getPurchAttachmentGrp()) && !riRecord.getPurchAttachmentGrp().equals(BigDecimal.ZERO)) {
             poDetails.setAttList(fillAttachments(request, riRecord.getPurchAttachmentGrp()));
+            if(request.isIncludePurchasingDetail() && riRecord.getPurchAttachmentGrp() != null) {
+                attachmentList.add((Long) riRecord.getPurchAttachmentGrp().longValue());
+            }
         }
         pusData= fillPuReport(request,risn,receiverNu);
         for (ReceivingInspectionPurchasingDetailReportDTO obj : pusData) {
@@ -1656,6 +1731,9 @@ public class ReceivingInspectionCodeMaintenanceService {
 
             obj.setAttlist(fillAttachments(request, attachmentGr));
             pusData1.add(obj);
+            if(request.isIncludePurchasingDetail() && attachmentGr != null) {
+                attachmentList.add((Long) attachmentGr.longValue());
+            }
         }
         
         poDetails.setClauseList(pusData1);
@@ -1709,9 +1787,15 @@ public class ReceivingInspectionCodeMaintenanceService {
                         criteria.setInstructionComments(getMemoHtmlForRI(criteria.getInstMtsn(), measure.getBusinessUnit()));
                         if (criteria.getResultAttachmentGrp() != 0) {
                             criteria.setResultAttList(fillAttachments(request, BigDecimal.valueOf(criteria.getResultAttachmentGrp())));
+                            if(request.isIncludeInspectionCriteria()) {
+                                attachmentList.add((Long) criteria.getResultAttachmentGrp());
+                            }
                         }
                         if (criteria.getAttachmentGrpViewable()!= 0) {
                             criteria.setViewabletAttList(fillAttachments(request, BigDecimal.valueOf(criteria.getAttachmentGrpViewable())));
+                            if(request.isIncludeInspectionCriteria()) {
+                                attachmentList.add((Long) criteria.getAttachmentGrpViewable());
+                            }
                         }
                         criteriaList.add(criteria);
                         riResultPkMap.put(riResultPk, criteria);
@@ -1722,18 +1806,22 @@ public class ReceivingInspectionCodeMaintenanceService {
         JRBeanCollectionDataSource criteriaDataSource = new JRBeanCollectionDataSource(criteriaList);
         JRBeanCollectionDataSource measurementDataSource = new JRBeanCollectionDataSource(measureList);
         
+        boolean isTraceable = StringHelper.simpleStringToBoolean(riRecord.getIsLotControlled()) 
+                || StringHelper.simpleStringToBoolean(riRecord.getIsSerialized());
         // Inspector Remarks: For traceable reports
         RiReportMemoTextAttListDTO inspectorRemarks = new RiReportMemoTextAttListDTO();
         inspectorRemarks.setMemoText(getMemoHtmlForRI(riRecord.getLotResultMtsn(), riRecord.getBusinessUnit()));
         if (riRecord.getAttachmentGrp() != null && !riRecord.getAttachmentGrp().equals(BigDecimal.ZERO)) {
             inspectorRemarks.setAttList(fillAttachments(request, riRecord.getAttachmentGrp()));
+            if(isTraceable && riRecord.getAttachmentGrp() != null) {
+                attachmentList.add((Long) riRecord.getAttachmentGrp().longValue());
+            }
         }
+                            
         List<RiReportMemoTextAttListDTO> inspectorRemarksList = new ArrayList<>();
         inspectorRemarksList.add(inspectorRemarks);
         JRBeanCollectionDataSource inspectorRemarksDataSource = new JRBeanCollectionDataSource(inspectorRemarksList);
         
-        boolean isTraceable = StringHelper.simpleStringToBoolean(riRecord.getIsLotControlled()) 
-                || StringHelper.simpleStringToBoolean(riRecord.getIsSerialized());
         // Traceable Result: For traceable reports
         List<ReceivingInspectionTraceableElementsReportDTO> tranData = new ArrayList<>();
         tranData= fillTransReport(request, risn, receiverNu);
@@ -1785,7 +1873,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, scheduleDataSource);
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "Receiving Inspection.pdf");
+        reportService.exportToPdf(jasperPrint, response, receiverNu + "_"+ risn+ ".pdf");
         
         return response;
    
@@ -1808,6 +1896,36 @@ public class ReceivingInspectionCodeMaintenanceService {
         return htmlText;
     }
     
+    
+     public List<AttachmentResponseDTO> getAttachmentListForRIReport(Long grp, String businessUnit) throws SQLException {
+        List <AttachmentResponseDTO> responseList = new ArrayList<>();
+        AttachmentRequestDTO aRequest = new AttachmentRequestDTO();
+        aRequest.setAttachmentGrp(grp);
+        aRequest.setBusinessUnit(businessUnit);
+        aRequest.setrStatus("A");
+        aRequest.setModuleType("RI");
+        if (aRequest.getAtSn() == 0 && aRequest.getAttachmentGrp() > 0) {
+            List<AttachmentResponseDTO> responses = attachmentsDAO.getAttachmentList(aRequest);
+            
+            if (responses != null && responses.size() > 0) {
+                for (AttachmentResponseDTO response : responses) {
+                    AttachmentRequestDTO tempRequest = new AttachmentRequestDTO();
+                
+                    tempRequest.setAtSn(response.getAtSn());
+                    tempRequest.setAtRev(response.getAtRev());
+                    tempRequest.setAttachmentGrp(response.getAttachmentGrp());
+                    tempRequest.setBusinessUnit(response.getBusinessUnit());
+
+                    tempRequest.setModuleType(aRequest.getModuleType());
+                    tempRequest.setrStatus(aRequest.getrStatus());
+                    responseList.add(attachmentsDAO.getAttachment(tempRequest));
+                }
+                
+            } 
+        }        
+        return responseList;
+    }
+    
     private List<ReceivingInspectionRecordReportDTO> fillRi(ReceivingInspectionRecordRequestDTO req)throws Exception {
         List<ReceivingInspectionRecordReportDTO> response =  new ArrayList<>();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
@@ -1827,12 +1945,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         response = riRecordDAO.queryTramnsList(req, businessUnits,risn,receiverNu);
         return response;
     }
-    private List<ReceivingInspectionReceivingLotResultReportDTO> fillReceivingLotResult(ReceivingInspectionRecordRequestDTO req,BigDecimal risn,String receiverNu)throws Exception {
-        List<ReceivingInspectionReceivingLotResultReportDTO> response =  new ArrayList<>();
-        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        response = riRecordDAO.queryReceivingLotResultList(req, businessUnits,risn,receiverNu);
-        return response;
-    }
+    
     private List<SrReceiver> fillSrReceiver(ReceivingInspectionRecordRequestDTO req, String receiverNu)throws Exception {
         List<SrReceiver> response =  new ArrayList<>();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
