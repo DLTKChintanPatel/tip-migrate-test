@@ -48,10 +48,6 @@ public class GAuditHourlyCnt  extends DomainBase {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
-
-
-
-
 }
 
 
