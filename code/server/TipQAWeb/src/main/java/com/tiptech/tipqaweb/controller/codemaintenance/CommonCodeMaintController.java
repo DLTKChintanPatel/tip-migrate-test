@@ -1,4 +1,4 @@
-// LINT_TAG 19341CDEC17F2084FCCB0B1BB45535FAC831A5E016911076E2B427490F08BD0F
+// LINT_TAG 2FA548702296FF3D807FCA8B1AFAB244E1AD39636D243CEB5B7B7BF2499D2F05
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -338,6 +338,9 @@ import com.tiptech.tipqaservices.dto.PartCriticalityUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.PartCriticalityUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ProcessCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
+import com.tiptech.tipqaservices.dto.SampleAdjustListReponseDTO;
+import com.tiptech.tipqaservices.dto.SampleAdjustRequestDTO;
+import com.tiptech.tipqaservices.dto.SampleAdjustSetupReponseDTO;
 import com.tiptech.tipqaservices.dto.SaveCountryCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveCountryCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateTitleOccupationRequestDTO;
@@ -353,6 +356,7 @@ import com.tiptech.tipqaservices.service.CommonCodeMaintService;
 import com.tiptech.tipqaservices.service.FactoryService;
 import java.util.ArrayList;
 import java.util.List;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -3250,6 +3254,88 @@ public class CommonCodeMaintController {
             response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
             
+        }   
+        return response;
+    }
+    
+    @RequestMapping(value = "cm/getSampleAdjustList", method = RequestMethod.PUT)
+    public @ResponseBody SampleAdjustListReponseDTO getSampleAdjustList(@RequestBody SampleAdjustRequestDTO request) {
+        SampleAdjustListReponseDTO response = null;
+        
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getSampleAdjustList(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SampleAdjustListReponseDTO();
+            String message = e.getMessage();
+            if (StringUtils.isBlank(message)) {
+                message = e.getClass().getName();
+            }
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }   
+        return response;
+    }
+    
+    @RequestMapping(value = "cm/getSampleAdjustSetup", method = RequestMethod.PUT)
+    public @ResponseBody SampleAdjustSetupReponseDTO getSampleAdjustSetup(@RequestBody SampleAdjustRequestDTO request) {
+        SampleAdjustSetupReponseDTO response = null;
+        
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.getSampleAdjustSetup(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SampleAdjustSetupReponseDTO();
+            String message = e.getMessage();
+            if (StringUtils.isBlank(message)) {
+                message = e.getClass().getName();
+            }
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }   
+        return response;
+    }
+    
+    @RequestMapping(value = "cm/saveSampleAdjustDetail", method = RequestMethod.PUT)
+    public @ResponseBody SampleAdjustListReponseDTO saveSampleAdjustDetail(@RequestBody SampleAdjustRequestDTO request) {
+        SampleAdjustListReponseDTO response = new SampleAdjustListReponseDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.saveSampleAdjustDetail(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SampleAdjustListReponseDTO();
+            String message = e.getMessage();
+            if (StringUtils.isBlank(message)) {
+                message = e.getClass().getName();
+            }
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }   
+        return response;
+    }
+    
+    @RequestMapping(value = "cm/deleteSampleAdjustDetail", method = RequestMethod.PUT)
+    public @ResponseBody SuccessDTO deleteSampleAdjustDetail(@RequestBody SampleAdjustRequestDTO request) {
+        SuccessDTO response = new SuccessDTO();
+        try {
+            if (request != null && request.validate()) {
+                response = commonCodeMaintService.deleteSampleAdjustDetail(request);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SuccessDTO();
+            String message = e.getMessage();
+            if (StringUtils.isBlank(message)) {
+                message = e.getClass().getName();
+            }
+            response.setMessage("Service failed due to unexpected exception : \n"+ e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }   
         return response;
     }
