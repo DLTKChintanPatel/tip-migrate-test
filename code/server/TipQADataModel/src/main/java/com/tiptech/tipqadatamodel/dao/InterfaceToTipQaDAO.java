@@ -1,4 +1,4 @@
-// LINT_TAG 13CCFFB51D19BC81D9D20CC9FA17021F8759E20A02010A1007F3BC095B93B4A3
+// LINT_TAG 708765E7E48244853218D50F5ACE4FB0CF01836E59F4078F52E187EC6363B5C4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2886,6 +2886,7 @@ public class InterfaceToTipQaDAO {
                 List<IntSnTransTmp> intSnPendingList = stgWorkOrderDAO.getOrderedIntSnTransForWorkOrder(stgWorkOrder.getWorkOrder(), businessUnit, rStatus);
                 for (IntSnTransTmp transTmp : intSnPendingList) {
                     if ("T".equals(transTmp.getCreateConfiguration())) {
+                        Boolean hasCreatedTraceableConfig = false;
                         if (transTmp.getPartRev() == null || transTmp.getPartRev().isEmpty()) {
                             partRev = snSetup.getSubstPartRev();
                         } else {
@@ -2896,6 +2897,7 @@ public class InterfaceToTipQaDAO {
 
                         if (Objects.isNull(woInfo)) {
                             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, String.format("%s Work Order not found", transTmp.getWorkOrder()));
+                            response = changeIntSnTransTmpRStatus(transTmp, logId, agentInfo, false);
                             continue;
                         }
 
@@ -2903,6 +2905,7 @@ public class InterfaceToTipQaDAO {
 
                         if ( configExist > 0 ) {
                             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, String.format("This serial number <%s> is already part of either an active or inactive Configuration", transTmp.getSerialnum()));
+                            response = changeIntSnTransTmpRStatus(transTmp, logId, agentInfo, false);
                             continue;
                         }
 
@@ -2910,6 +2913,7 @@ public class InterfaceToTipQaDAO {
 
                         if (bomUpperExist < 1) {
                             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, String.format("No BOM with an exact match was found for this Part Number <%s>, Work Order <%s> and Part Revision <%s>", transTmp.getPartNumber(), transTmp.getWorkOrder(), partRev));
+                            response = changeIntSnTransTmpRStatus(transTmp, logId, agentInfo, false);
                             continue;
                         }
 
@@ -2917,6 +2921,7 @@ public class InterfaceToTipQaDAO {
 
                         if (bomLowerExist < 1) {
                             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, String.format("No Lower Level BOM was found for this Part Number <%s>, Work Order <%s> and Part Revision <%s>", transTmp.getPartNumber(), transTmp.getWorkOrder(), partRev));
+                            response = changeIntSnTransTmpRStatus(transTmp, logId, agentInfo, false);
                             continue;
                         }
 
@@ -2935,13 +2940,19 @@ public class InterfaceToTipQaDAO {
 
                         try {
                             traceableConfigurationListDAO.createTraceableConfiguration(traceableReqDto);
+                            hasCreatedTraceableConfig = true;
                         } catch (Exception e) {
                             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                     "Exception on traceableconfiguration : " + e.getMessage());
+                            hasCreatedTraceableConfig = false;
                         }
-
-                        transTmp.setRStatus("D");
-                        response = stgWorkOrderDAO.saveIntSnTransTmp(transTmp, false, logId, agentInfo);
+                        
+                        if(hasCreatedTraceableConfig){
+                             response = changeIntSnTransTmpRStatus(transTmp, logId, agentInfo, true);
+                        } else{
+                             response = changeIntSnTransTmpRStatus(transTmp, logId, agentInfo, false);
+                        }
+                       
                     }
                 }
             }
@@ -2965,6 +2976,23 @@ public class InterfaceToTipQaDAO {
         snReqDto.getSerialnum().add(intSn.getSerialnum()); 
 
         return snReqDto;
+    }
+    
+     private Boolean changeIntSnTransTmpRStatus(IntSnTransTmp intSnTransTmp, long logId, AgentInfoDTO agentInfo, Boolean isSuccess) throws Exception {
+        Boolean response = false;
+         try {
+            if(intSnTransTmp != null){
+               if(!isSuccess){
+                    intSnTransTmp.setRStatus("E");               
+               } else{
+                    intSnTransTmp.setRStatus("D");
+               }     
+                response = stgWorkOrderDAO.saveIntSnTransTmp(intSnTransTmp, false, logId, agentInfo);  
+            }
+        } catch (Exception e) {
+           throw e;
+        }
+        return response;
     }
 
     private TcCreateRequestDTO getTraceableReqDtoFromIntSn(IntSnTransTmp intSn, String partRev, BigDecimal lotQty) {

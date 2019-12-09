@@ -1,4 +1,4 @@
-// LINT_TAG 53B2472005508376EDED44BC05B931A4E2B913EBE095839B9FC7F11D16D5A8DE
+// LINT_TAG 28281EF16D0F94815BB075DA15D4999651158F54C0B57A3AB521018757330B45
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -149,9 +149,14 @@ public class StgWorkOrderDAO extends BaseDAO{
         
         StringBuilder sql = new StringBuilder(1024);
         sql.append("select JOBDATE, CONFIG_EFF_DATE, ORDER_QTY, \n");
-        sql.append(" (select count(UL_SERIAL_NUMBER) from SN_UPPER_LEVEL ");
+        sql.append(" (select count(*) from SN_UPPER_LEVEL ");
         sql.append("        where BUSINESS_UNIT = :businessUnit \n");
-        sql.append("            and UL_SERIAL_NUMBER = :serialNumber and UL_PART_NUMBER = :partNumber and WORK_ORDER = :workOrder \n");
+        if(serialNumber != null){
+            sql.append("            and UL_SERIAL_NUMBER = :serialNumber \n");
+        }else{
+            sql.append("            and UL_SERIAL_NUMBER IS NULL \n");
+        }
+        sql.append("            and UL_PART_NUMBER = :partNumber and WORK_ORDER = :workOrder \n");
         sql.append("            and UL_PART_REV = :partRev and (R_STATUS = 'A' or R_STATUS = 'D')) as DOES_CONFIG_EXIST, \n");
         sql.append(" (select count(ULSN) from SN_BOM_UPPER "); 
         sql.append("        where BUSINESS_UNIT = :businessUnit and UL_PART_NUMBER = :partNumber \n");
@@ -169,8 +174,6 @@ public class StgWorkOrderDAO extends BaseDAO{
         query.setParameter("workOrder", workOrder);
         if(serialNumber != null){
            query.setParameter("serialNumber", serialNumber);
-        }else{
-            query.setParameter("serialNumber", null);
         }        
         query.setParameter("partNumber", partNumber);
         query.setParameter("partRev", partRev);
