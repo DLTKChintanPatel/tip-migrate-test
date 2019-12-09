@@ -1,4 +1,4 @@
-// LINT_TAG D32A6F4165D7394CEB7CF20A93ABE09831FCBDE8E0879D61157E61D55781DA84
+// LINT_TAG 19538DE9DBF35F50F5B5A73E822037C4476F8499E84C5C61D7BA1E2CD6821329
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1098,7 +1098,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         return false;
                     }
 
-                    if (!isDeletionViewPresent || (agentOptions.explodeBOM)) {
+                    if (!isDeletionViewPresent) {
                         String viewName = "TIPQA_WOBOM_DV";
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Work Order BOM Deletion View: " + viewName + " is missing");        
                     }
