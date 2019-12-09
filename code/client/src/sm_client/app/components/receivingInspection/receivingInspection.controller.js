@@ -1,4 +1,4 @@
-// LINT_TAG A27D6DB41BD91D57EFA0A128C12912F9C5C239C0147FC10A1F5210AEA973AD60
+// LINT_TAG 38435B62B39199B36FB9D555AA92075D19ABF572609599B31944FFBF52A1267E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -40,6 +40,11 @@ class ReceivingInspectionController extends ComponentController {
                 this.springlogout();
             }
         });
+
+        if (!this.$state.previousState.name.includes('receivinginspection')) {
+            this.domain.clear();
+            this.domain.setRiSetup({});
+        }
 
         this.loading = false;
         this.domain.isScreenReadOnly = true;
