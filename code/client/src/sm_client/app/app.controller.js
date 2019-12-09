@@ -1,4 +1,4 @@
-// LINT_TAG ECF8AF4E1D56B1F5C5A6411F033000764D6A86F0C0FFD89DC5207E64F8ABE4C3
+// LINT_TAG 67CACD12CEFBA5FB8614EE050A4ACFB7366602AB17DBD9693E748211C4852F24
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -4768,6 +4768,18 @@ class AppController extends ComponentController {
                                         "accessType": this.userData && this.userData.menuAccessMap.MDfrmSampleMethodToSize953 ? this.userData.menuAccessMap.MDfrmSampleMethodToSize953.accessType : "N"
                                     }
 
+                                ]
+                            },
+                            {
+                                "name": lang.AUTOMATIC_SAMPLING,
+                                "li":   [
+                                    {
+                                        "isVisible":  this.userCanViewPage('MDfrmAdjustLevel953'),
+                                        "name":       lang.ADJUSTMENT_LEVELS,
+                                        "url":        "app.codemaintenance.sampleadjust.sampleadjustquery",
+                                        "parentName": "app.codemaintenance.sampleadjust",
+                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmAdjustLevel953 ? this.userData.menuAccessMap.MDfrmAdjustLevel953.accessType : "N"
+                                    }
                                 ]
                             },
                             {
