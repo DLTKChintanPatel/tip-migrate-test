@@ -1,4 +1,4 @@
-// LINT_TAG 6303F6EAC75946A65F479350F6A2760A114AB4423DE31DF6BB8223D1B2D01A95
+// LINT_TAG 70BD363107B33599C64F95C6D77E6EEAD56670BAE428F6C224DD4224AF52E359
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5544,6 +5544,11 @@ public class ReceivingInspectionService {
                 gHostReceiverStatus.setQtyScrap(gHostTrans.getQtyScrap().add(gHostTrans.getQtyDestroyed()));
                 gHostReceiverStatus.setDateModified(dateUtils.getCurrentSQLDate());
                 gHostReceiverStatus.setBusinessUnit(gHostTrans.getBusinessUnit());
+                // check if ghostalreadyexists getting duplicate record with same risn
+                GHostReceiverStatus prevRecHost = inspectionDAO.getGHostReceiverStatus(gHostTrans.getBusinessUnit(), riRecord.getRisn());
+                if(!isNull(prevRecHost)) {
+                   gHostReceiverStatus.setGHostReceiverStatusPk(prevRecHost.getGHostReceiverStatusPk());
+                }
                 inspectionDAO.saveGHostReceiverStatus(gHostReceiverStatus);
                 
                 GHostTransactStatus gHostTransactStatus = new GHostTransactStatus();
