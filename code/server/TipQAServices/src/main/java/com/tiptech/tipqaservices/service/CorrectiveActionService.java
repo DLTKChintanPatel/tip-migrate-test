@@ -1,4 +1,4 @@
-// LINT_TAG 5B25D15C4C98DA66C2ED487B5AB08C3688D2F3C5C2C1BBFDB733551CBF1C9D01
+// LINT_TAG 849CFB53B25975EB52E65F5E3E3006DDAD05CA40413361B933843A127B5F0840
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.dao.FactoryDAO;
 import com.tiptech.tipqadatamodel.dao.FracasIdentifierDAO;
 import com.tiptech.tipqadatamodel.dao.GCaCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
+import com.tiptech.tipqadatamodel.dao.GDllCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GRiskAssessmentLevelDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
@@ -48,6 +49,9 @@ import com.tiptech.tipqadatamodel.domain.CaHumanFactorCategory;
 import com.tiptech.tipqadatamodel.domain.CaLinkedDocuments;
 import com.tiptech.tipqadatamodel.domain.CaPwadmin;
 import com.tiptech.tipqadatamodel.domain.CaStdLines;
+import com.tiptech.tipqadatamodel.domain.CaSuprecPopDetailAudit;
+import com.tiptech.tipqadatamodel.domain.CaSuprecPopHeader;
+import com.tiptech.tipqadatamodel.domain.CaSuprecPopHeaderAudit;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlan;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateUpper;
@@ -161,9 +165,12 @@ import com.tiptech.tipqadatamodel.dto.SaveCaEscalationDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveCaTaskPlanTemplateUpperDTO;
 import com.tiptech.tipqadatamodel.dto.Ca6MPopupDTO;
 import com.tiptech.tipqadatamodel.dto.Ca6MPopupDataDTO;
+import com.tiptech.tipqadatamodel.dto.CaSupplierRecoveryDataDTO;
+import com.tiptech.tipqadatamodel.dto.CaSuprecPopDetailDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeHistDTO;
 import com.tiptech.tipqadatamodel.dto.ResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ExportItemDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierRecoveryDocTypeResponseDTO;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -367,6 +374,9 @@ public class CorrectiveActionService extends BaseDAO {
     
     @Autowired
     private ProjectAccess projectAccess;
+    
+    @Autowired
+    private GDllCodesDAO gDllCodesDao;
     
     public List<PortalCorrectiveActionResponseDTO> getPortalCorrectiveActionRecords(PortalRequestDTO dto) throws Exception {
 //        String businessUnit = null, custNum = null, supplier = null, supplierSite = null, caWhoResp = null;
@@ -3473,6 +3483,23 @@ public class CorrectiveActionService extends BaseDAO {
         }
         isSuccessFull = true;
         response.setIsSuccessful(isSuccessFull);
+    }
+    
+    public CaSupplierRecoveryDataDTO getCaSupplierRecoveryPopupData(CaClsLetterRequestDTO req) throws Exception {
+        CaSupplierRecoveryDataDTO response = new CaSupplierRecoveryDataDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        CaSuprecPopHeader CaSuprecPopHeaderData = correctiveActionDAO.getCaSupplierRecoveryPopupHeaderData(req.getCasn(), req.getBusinessUnit(), req.getCaLetter());
+        List<CaSuprecPopHeaderAudit> CaSuprecPopHeaderAuditData = correctiveActionDAO.getCaSupplierRecoveryPopupHeaderAuditData(req.getCasn(), req.getBusinessUnit(), req.getCaLetter());
+        List<CaSuprecPopDetailDTO> CaSuprecPopDetailData = correctiveActionDAO.getCaSupplierRecoveryPopupDetailData(req.getCasn(), req.getBusinessUnit(), req.getCaLetter());
+        List<CaSuprecPopDetailAudit> CaSuprecPopDetailAuditData = correctiveActionDAO.getCaSupplierRecoveryPopupDetailAuditData(req.getCasn(), req.getBusinessUnit(), req.getCaLetter());
+        List<SupplierRecoveryDocTypeResponseDTO> documentTypeList = (List<SupplierRecoveryDocTypeResponseDTO>) (Object) gDllCodesDao.getGDllCodeList( businessUnitList, 57 );
+        
+        response.setCaSupplierRecoveryPopupHeaderData(CaSuprecPopHeaderData);
+        response.setCaSupplierRecoveryPopupHeaderAuditData(CaSuprecPopHeaderAuditData);
+        response.setCaSupplierRecoveryPopupDetailData(CaSuprecPopDetailData);
+        response.setCaSupplierRecoveryPopupDetailAuditData(CaSuprecPopDetailAuditData);
+        response.setDocumentTypeList(documentTypeList);
+        return response;
     }
 
 }

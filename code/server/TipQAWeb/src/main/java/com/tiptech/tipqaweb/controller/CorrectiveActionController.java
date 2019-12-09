@@ -1,4 +1,4 @@
-// LINT_TAG B0CAE5AFE7438C234FE403124DFDD3CB1DB691C84833D1204BF6B6A5AC48E139
+// LINT_TAG B9BF69C58A3E5DAF5E1F69340044FFC74FE764767BBF8EDCAC672573062FF526
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -130,6 +130,7 @@ import com.tiptech.tipqadatamodel.aspect.LoggableList;
 import com.tiptech.tipqadatamodel.aspect.LoggableProcessScreen;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.dto.CaReportsActionPendingRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaSupplierRecoveryDataDTO;
 import com.tiptech.tipqaservices.dto.CaReportRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTypesForReportResponseDTO;
 import com.tiptech.tipqaweb.service.PushNotificationService;
@@ -1542,6 +1543,32 @@ public class CorrectiveActionController {
     
     @RequestMapping(value = "/ca/saveCa6MPopupData", method = RequestMethod.PUT)
     public @ResponseBody BaseDTO saveCa6MPopupData(@RequestBody Ca6MPopupDataDTO req) {
+        BaseDTO response = null;
+        try {
+            response = correctiveActionService.saveCa6MPopupData(req);
+        } catch (Exception e) {
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ca/getCaSupplierRecoveryPopupData", method = RequestMethod.PUT)
+    public @ResponseBody CaSupplierRecoveryDataDTO getCaSupplierRecoveryPopupData(@RequestBody CaClsLetterRequestDTO req) {
+        CaSupplierRecoveryDataDTO response = null;
+        try {
+            response = correctiveActionService.getCaSupplierRecoveryPopupData(req);
+        } catch (Exception e) {
+            response = new CaSupplierRecoveryDataDTO();
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ca/saveCaSupplierRecoveryPopupData", method = RequestMethod.PUT)
+    public @ResponseBody BaseDTO saveCaSupplierRecoveryPopupData(@RequestBody Ca6MPopupDataDTO req) {
         BaseDTO response = null;
         try {
             response = correctiveActionService.saveCa6MPopupData(req);
