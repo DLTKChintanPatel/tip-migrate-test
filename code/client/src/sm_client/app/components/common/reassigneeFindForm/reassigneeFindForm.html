@@ -67,7 +67,7 @@
                             {{vm.vari[0].QUERY}}
                         </a>
                     </li>
-                    <li id="findAssigneeQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'findAssigneeQueryResult')">
+                    <li id="findAssigneeQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'findAssigneeQueryResult'); setTimeout(() => { $('#assigneeListGridContainer').dxDataGrid('instance').updateDimensions(); }, 0)">
                         <a id="approvalGroupListTab" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.vari[0].LIST}}
                         </a>
