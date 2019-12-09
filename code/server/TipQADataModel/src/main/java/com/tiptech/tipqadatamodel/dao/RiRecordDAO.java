@@ -1,4 +1,4 @@
-// LINT_TAG 5546192ABC54D6CF917596CA16F1020B900B5CE6ADED24AFE382329FE32364C1
+// LINT_TAG 757D276CD219701378883062DC5CACC00F330B177D286DFF345D7DA0ABAA651B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -614,10 +614,8 @@ public class RiRecordDAO extends BaseDAO{
         StringBuilder sql = new StringBuilder(6144);
         //Purchasing Detail
         sql.append("SELECT RI_TRANSACT.*, G_MANUFACTURER.MANUFACTURER_DESC\n"
-                + "FROM RI_TRANSACT, G_MANUFACTURER\n"
-                + "WHERE RI_TRANSACT.MANUFACTURER = G_MANUFACTURER.MANUFACTURER\n"
-                + "               AND G_MANUFACTURER.BUSINESS_UNIT in (:businessUnitLis)\n"
-                + "               AND RI_TRANSACT.RECEIVER_NUM =:RECEIVER_NUM\n"
+                + "FROM RI_TRANSACT LEFT JOIN G_MANUFACTURER ON RI_TRANSACT.MANUFACTURER = G_MANUFACTURER.MANUFACTURER AND G_MANUFACTURER.BUSINESS_UNIT in (:businessUnitLis)\n"
+                + "WHERE RI_TRANSACT.RECEIVER_NUM =:RECEIVER_NUM\n"
                 + "               AND RI_TRANSACT.BUSINESS_UNIT=:BUSINESS_UNIT\n"
                 + "               AND RI_TRANSACT.R_STATUS = 'A'\n"
                 + "ORDER BY BEGINNING_SN, DATE_CODE");

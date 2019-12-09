@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="caApprovalsSubreport" pageWidth="555" pageHeight="842" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="93e46b2b-887c-4b17-8acf-ef65c44513d8">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
-	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.zoom" value="2.0"/>
 	<property name="ireport.x" value="0"/>
 	<property name="ireport.y" value="0"/>
 	<parameter name="printBarcode" class="java.lang.Boolean"/>
@@ -18,113 +18,61 @@
 	<field name="shelfLifeExpire" class="java.util.Date"/>
 	<field name="qtySn" class="java.math.BigDecimal"/>
 	<field name="beginningSn" class="java.lang.String"/>
-	<columnHeader>
-		<band height="184" splitType="Stretch">
-			<rectangle>
-				<reportElement x="2" y="0" width="553" height="184" uuid="99b8a4a9-4cdd-43cc-a403-c25f149b560c"/>
-			</rectangle>
-			<textField>
-				<reportElement positionType="Float" x="5" y="33" width="90" height="19" uuid="31dbd1b3-9d0f-4c56-86b3-98a465fe7b7f"/>
-				<box bottomPadding="0">
-					<pen lineWidth="1.0"/>
-					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-				</box>
-				<textElement textAlignment="Right" verticalAlignment="Middle">
+	<detail>
+		<band height="123" splitType="Stretch">
+			<staticText>
+				<reportElement positionType="Float" x="4" y="12" width="90" height="19" uuid="dc172001-ebfc-40fa-975d-5f5b0d6ec9f7"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle" markup="none">
+					<font fontName="SansSerif" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Date Code]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="4" y="40" width="90" height="19" uuid="b2c46b88-85c5-45b2-906c-711e8e097d00"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle" markup="none">
 					<font size="8" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Date Code"]]></textFieldExpression>
-			</textField>
-			<textField>
-				<reportElement positionType="Float" x="5" y="67" width="90" height="19" uuid="04c326da-00b8-4004-a7fd-c7dab6f33a0b"/>
-				<box bottomPadding="0">
-					<pen lineWidth="1.0"/>
-					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-				</box>
-				<textElement textAlignment="Right" verticalAlignment="Middle">
+				<text><![CDATA[Manufacturer]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="4" y="26" width="90" height="19" uuid="8dd3e5b0-00dd-411a-80b7-50cb17eb7e83"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle" markup="none">
 					<font size="8" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Manufacturer"]]></textFieldExpression>
-			</textField>
-			<textField>
-				<reportElement positionType="Float" mode="Opaque" x="189" y="5" width="160" height="16" backcolor="#A1A1A1" uuid="1ddf4a27-dba4-405a-961c-2ce27921a88c"/>
-				<textElement textAlignment="Center">
-					<font size="12" isBold="true" pdfFontName="Helvetica-Bold"/>
-				</textElement>
-				<textFieldExpression><![CDATA["Traceable Elements"]]></textFieldExpression>
-			</textField>
-			<textField>
-				<reportElement positionType="Float" x="5" y="52" width="90" height="19" uuid="04d0e634-5d13-4cd6-9d6e-4a9ac1611826"/>
-				<box bottomPadding="0">
-					<pen lineWidth="1.0"/>
-					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-				</box>
-				<textElement textAlignment="Right" verticalAlignment="Middle">
+				<text><![CDATA[Lot Code]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="4" y="55" width="90" height="19" uuid="4937479a-9aa5-49a5-bc71-2caaa5b49d8d"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle" markup="none">
 					<font size="8" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Lot Code"]]></textFieldExpression>
-			</textField>
-			<textField>
-				<reportElement positionType="Float" x="5" y="89" width="90" height="19" uuid="a3944fde-d76e-4d55-a3e9-06f347acca12"/>
-				<box bottomPadding="0">
-					<pen lineWidth="1.0"/>
-					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-				</box>
-				<textElement textAlignment="Right" verticalAlignment="Middle">
+				<text><![CDATA[Serial Number]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="4" y="70" width="90" height="19" uuid="67b43355-647c-4a36-a2c3-dac399014bb1"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle" markup="none">
 					<font size="8" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Serial Number"]]></textFieldExpression>
-			</textField>
-			<textField>
-				<reportElement positionType="Float" x="5" y="109" width="90" height="19" uuid="b8d675ec-2917-4c6b-a5d9-8ce3908c09a9"/>
-				<box bottomPadding="0">
-					<pen lineWidth="1.0"/>
-					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-				</box>
-				<textElement textAlignment="Right" verticalAlignment="Middle">
+				<text><![CDATA[System Lot]]></text>
+			</staticText>
+			<staticText>
+				<reportElement positionType="Float" x="3" y="85" width="91" height="19" uuid="f4e82e26-6a66-4e8a-9e44-186f3f7e34bd"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle" markup="none">
 					<font size="8" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA["System Lot"]]></textFieldExpression>
-			</textField>
-			<textField>
-				<reportElement positionType="Float" x="4" y="128" width="91" height="19" uuid="2fc770d2-96be-41ca-ad31-c47965ff824c"/>
-				<box bottomPadding="0">
-					<pen lineWidth="1.0"/>
-					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-				</box>
-				<textElement textAlignment="Right" verticalAlignment="Middle">
-					<font size="8" isBold="true"/>
-				</textElement>
-				<textFieldExpression><![CDATA["Shelf Life Expire"]]></textFieldExpression>
-			</textField>
+				<text><![CDATA[Shelf Life Expire]]></text>
+			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="98" y="33" width="90" height="19" uuid="ceabda25-6e52-413a-a132-d5adc1feb12d">
+				<reportElement positionType="Float" x="97" y="12" width="90" height="19" uuid="0f0e2999-a624-4434-853b-732ff3f3d677">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
-					<font size="8"/>
+					<font fontName="SansSerif" size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{dateCode}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="98" y="52" width="90" height="19" uuid="b44f3d6f-4295-4889-b0fe-6e644187e3c7">
+				<reportElement positionType="Float" x="97" y="26" width="90" height="19" uuid="37dbfd1d-63b1-4cd5-b147-7555e9a76cc6">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
@@ -133,7 +81,7 @@
 				<textFieldExpression><![CDATA[$F{lotCode}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="98" y="67" width="90" height="19" uuid="c4f9cdbd-a1fb-4165-a329-6bccb08e3f59">
+				<reportElement positionType="Float" x="97" y="40" width="90" height="19" uuid="d9705667-ae4b-41e3-98ae-a8d63470f178">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
@@ -142,7 +90,7 @@
 				<textFieldExpression><![CDATA[$F{manufacturer}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="98" y="89" width="90" height="19" uuid="ed3e221d-d209-4eb7-b436-3673193e45e2">
+				<reportElement positionType="Float" x="97" y="55" width="90" height="19" uuid="1806119e-7102-44ac-a586-c133c06829f8">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
@@ -151,7 +99,7 @@
 				<textFieldExpression><![CDATA[$F{beginningSn}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="98" y="109" width="90" height="19" uuid="b9cce6a2-c2c9-4f7b-b38a-86c845a8916d">
+				<reportElement positionType="Float" x="97" y="70" width="90" height="19" uuid="54091b88-dfc0-48da-8897-54846ac367ef">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
@@ -160,7 +108,7 @@
 				<textFieldExpression><![CDATA[$F{systemLot}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="98" y="128" width="90" height="19" uuid="576ac686-0eeb-42e7-b41c-129f591a9ffe">
+				<reportElement positionType="Float" x="97" y="85" width="90" height="19" uuid="a37de6af-a492-4786-99b7-575efcb6d093">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
@@ -168,22 +116,15 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{shelfLifeExpire}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement positionType="Float" x="275" y="35" width="90" height="19" uuid="7e2b3444-b16b-4ac2-90e7-b753323a5f22"/>
-				<box bottomPadding="0">
-					<pen lineWidth="1.0"/>
-					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-				</box>
-				<textElement textAlignment="Right" verticalAlignment="Middle">
+			<staticText>
+				<reportElement positionType="Float" x="274" y="14" width="90" height="19" uuid="283e7121-8bea-417a-ba8a-2657684195c1"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle" markup="none">
 					<font size="8" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Heat Code"]]></textFieldExpression>
-			</textField>
+				<text><![CDATA[Heat Code]]></text>
+			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="367" y="35" width="90" height="19" uuid="2a39cf91-cbe6-4180-a0e3-2ac4d5c0a042">
+				<reportElement positionType="Float" x="366" y="14" width="90" height="19" uuid="32e34aed-86bf-4704-bff5-dc7138c8f138">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
@@ -191,22 +132,15 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{heatCode}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement positionType="Float" x="275" y="54" width="90" height="19" uuid="b478c31a-5c3a-43b2-b294-da012cce1217"/>
-				<box bottomPadding="0">
-					<pen lineWidth="1.0"/>
-					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-				</box>
-				<textElement textAlignment="Right" verticalAlignment="Middle">
+			<staticText>
+				<reportElement positionType="Float" x="274" y="28" width="90" height="19" uuid="a71f244c-451e-4ad2-90bf-cf43bacb1f55"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle" markup="none">
 					<font size="8" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Disp Code"]]></textFieldExpression>
-			</textField>
+				<text><![CDATA[Disp Code]]></text>
+			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="367" y="53" width="90" height="19" uuid="66627b33-71ed-4d65-b041-5756390bb099">
+				<reportElement positionType="Float" x="366" y="28" width="90" height="19" uuid="8df5296b-66a3-44c0-9115-b03fc5490ad7">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
@@ -214,22 +148,15 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{action}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement positionType="Float" x="275" y="106" width="90" height="19" uuid="491838c4-fb49-4b04-844a-fa08a749ea22"/>
-				<box bottomPadding="0">
-					<pen lineWidth="1.0"/>
-					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<bottomPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-					<rightPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
-				</box>
-				<textElement textAlignment="Right" verticalAlignment="Middle">
+			<staticText>
+				<reportElement positionType="Float" x="274" y="57" width="90" height="19" uuid="b86897f0-8731-40b9-a2c7-2d0fbd2ea762"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle" markup="none">
 					<font size="8" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Qty"]]></textFieldExpression>
-			</textField>
+				<text><![CDATA[Qty]]></text>
+			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="367" y="106" width="90" height="19" uuid="0d21d7a7-c6d8-4cd0-8036-eff5ed3f23d0">
+				<reportElement positionType="Float" x="366" y="57" width="90" height="19" uuid="7293e2bc-0925-413b-8f9b-973df4854d3d">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<textElement verticalAlignment="Middle">
@@ -238,16 +165,13 @@
 				<textFieldExpression><![CDATA[$F{qtySn}]]></textFieldExpression>
 			</textField>
 			<componentElement>
-				<reportElement x="41" y="151" width="57" height="11" isRemoveLineWhenBlank="true" uuid="dafd0eb1-094b-4a44-824c-6667fc1eb1fe">
+				<reportElement x="51" y="104" width="136" height="19" isRemoveLineWhenBlank="true" uuid="10d2630d-2693-47de-96e6-8aa7d5734da5">
 					<printWhenExpression><![CDATA[new Boolean($P{printBarcode})]]></printWhenExpression>
 				</reportElement>
-				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code39 (Extended)" drawText="false" checksumRequired="false">
+				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code39 (Extended)" drawText="true" checksumRequired="false">
 					<jr:codeExpression><![CDATA[$F{beginningSn}]]></jr:codeExpression>
 				</jr:barbecue>
 			</componentElement>
 		</band>
-	</columnHeader>
-	<detail>
-		<band splitType="Stretch"/>
 	</detail>
 </jasperReport>

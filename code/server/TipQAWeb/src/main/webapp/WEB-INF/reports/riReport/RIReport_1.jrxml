@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncDailyActivityLog" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
-	<property name="ireport.zoom" value="1.464100000000004"/>
+	<property name="ireport.zoom" value="1.6105100000000052"/>
 	<property name="ireport.x" value="0"/>
-	<property name="ireport.y" value="1168"/>
+	<property name="ireport.y" value="0"/>
 	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<style name="BoldFont" isBold="true"/>
 	<subDataset name="dataset1" uuid="b963828b-54ab-4c82-a5c1-0a54735d0949"/>
@@ -38,7 +38,7 @@
 	<parameter name="showGraphicHeader" class="java.lang.Boolean">
 		<defaultValueExpression><![CDATA[false]]></defaultValueExpression>
 	</parameter>
-	<parameter name="companyLogo" class="java.lang.String"/>
+	<parameter name="companyLogo" class="java.awt.Image"/>
 	<parameter name="showPurchDetails" class="java.lang.Boolean"/>
 	<parameter name="printBarcode" class="java.lang.Boolean"/>
 	<parameter name="showSqlQuery" class="java.lang.Boolean">
@@ -142,20 +142,27 @@
 				<textFieldExpression><![CDATA[$P{businessUnit}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement positionType="Float" mode="Opaque" x="122" y="17" width="300" height="20" backcolor="#A1A1A1" uuid="4ce07831-3777-46b5-a5a3-b9dc4faed366"/>
+				<reportElement positionType="Float" mode="Opaque" x="122" y="18" width="300" height="20" backcolor="#A1A1A1" uuid="4ce07831-3777-46b5-a5a3-b9dc4faed366"/>
 				<textElement textAlignment="Center">
 					<font size="14" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{reportHeader}]]></textFieldExpression>
 			</textField>
-			<image scaleImage="RealSize">
-				<reportElement positionType="Float" x="0" y="0" width="122" height="17" uuid="5d7e7579-aebd-4cca-8c1b-72f2efdd764d">
+			<image scaleImage="RetainShape">
+				<reportElement positionType="Float" isPrintRepeatedValues="false" x="3" y="1" width="125" height="17" uuid="5d7e7579-aebd-4cca-8c1b-72f2efdd764d">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean($P{showGraphicHeader})]]></printWhenExpression>
 				</reportElement>
 				<imageExpression><![CDATA[$P{companyLogo}]]></imageExpression>
 			</image>
+			<textField pattern="" isBlankWhenNull="true">
+				<reportElement x="111" y="40" width="217" height="14" isPrintWhenDetailOverflows="true" uuid="58ff7559-9dd6-44fe-b861-9477c562c522"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{receiverNum}]]></textFieldExpression>
+			</textField>
 		</band>
 	</columnHeader>
 	<detail>
@@ -499,13 +506,6 @@
 				</textElement>
 				<text><![CDATA[Manufaturing Part Number]]></text>
 			</staticText>
-			<textField pattern="MM/dd/yyyy" isBlankWhenNull="true">
-				<reportElement x="104" y="-17" width="84" height="14" uuid="fee069a3-e559-4b2a-a62a-12ad7dcee896"/>
-				<textElement verticalAlignment="Middle">
-					<font size="8"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$P{receiverNum}]]></textFieldExpression>
-			</textField>
 			<textField pattern="MM/dd/yyyy">
 				<reportElement x="-211" y="60" width="60" height="19" uuid="0d27392a-00c4-4271-804a-f34bb196d179"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
@@ -1048,7 +1048,7 @@
 		</band>
 		<band height="94">
 			<rectangle>
-				<reportElement x="4" y="3" width="549" height="89" uuid="91ec5b71-84ac-4ce8-99f7-43d29d53f577"/>
+				<reportElement stretchType="RelativeToBandHeight" x="4" y="3" width="549" height="89" isPrintWhenDetailOverflows="true" uuid="91ec5b71-84ac-4ce8-99f7-43d29d53f577"/>
 			</rectangle>
 			<subreport>
 				<reportElement positionType="Float" x="6" y="52" width="538" height="40" uuid="97f44e74-5fd4-4b55-a644-8a0920b9914f">
@@ -1106,19 +1106,7 @@
 				<text><![CDATA[Date Originally Promised]]></text>
 			</staticText>
 		</band>
-		<band height="291">
-			<subreport>
-				<reportElement positionType="Float" x="0" y="180" width="554" height="39" uuid="93965d08-004c-4539-a0fd-0a2b0e56aa66">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<printWhenExpression><![CDATA[new Boolean($P{isTraceable})]]></printWhenExpression>
-				</reportElement>
-				<subreportParameter name="printBarcode">
-					<subreportParameterExpression><![CDATA[$P{printBarcode}]]></subreportParameterExpression>
-				</subreportParameter>
-				<dataSourceExpression><![CDATA[$P{tranData}]]></dataSourceExpression>
-				<subreportExpression><![CDATA["RITraceableElementsReport.jasper"]]></subreportExpression>
-			</subreport>
+		<band height="40">
 			<subreport>
 				<reportElement positionType="Float" x="0" y="0" width="554" height="38" uuid="b663af0d-3a28-4adf-8b7c-18239441ee7f">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -1127,8 +1115,44 @@
 				<dataSourceExpression><![CDATA[$P{pusData}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["RIPurchasingDetailReport2.jasper"]]></subreportExpression>
 			</subreport>
+		</band>
+		<band height="62">
+			<rectangle>
+				<reportElement stretchType="RelativeToBandHeight" x="1" y="2" width="553" height="59" isPrintWhenDetailOverflows="true" uuid="080ccacf-f765-409f-9903-0e76001a20b1">
+					<printWhenExpression><![CDATA[new Boolean($P{showCriteria})]]></printWhenExpression>
+				</reportElement>
+			</rectangle>
 			<subreport>
-				<reportElement positionType="Float" x="0" y="101" width="554" height="38" uuid="9e1d52f4-ff67-4538-94a5-4c0119112607">
+				<reportElement positionType="Float" mode="Transparent" x="2" y="21" width="550" height="39" uuid="a23d97e3-aaf2-4382-b568-2912c3403ef3">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean($P{showCriteria})]]></printWhenExpression>
+				</reportElement>
+				<subreportParameter name="showMeasurement">
+					<subreportParameterExpression><![CDATA[$P{showMeasurement}]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[$P{criteriaData}]]></dataSourceExpression>
+				<subreportExpression><![CDATA["RiMeasureCriteriaSubReport.jasper"]]></subreportExpression>
+			</subreport>
+			<staticText>
+				<reportElement positionType="Float" mode="Opaque" x="136" y="4" width="262" height="17" backcolor="#CCCCCC" uuid="1fa1fb15-7727-4283-90cd-7bb5a587a092">
+					<printWhenExpression><![CDATA[new Boolean($P{showCriteria})]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.0"/>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Inspection Criteria]]></text>
+			</staticText>
+		</band>
+		<band height="81">
+			<subreport>
+				<reportElement positionType="Float" x="2" y="2" width="554" height="38" uuid="57b49bf8-2b9f-4200-a2f8-933290a304bd">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean(!$P{isTraceable})]]></printWhenExpression>
 				</reportElement>
@@ -1211,7 +1235,7 @@
 				<subreportExpression><![CDATA["RIReceivingLotResultsReport.jasper"]]></subreportExpression>
 			</subreport>
 			<subreport>
-				<reportElement positionType="Float" x="0" y="141" width="554" height="39" uuid="a7db23a9-d1f7-4740-912f-a63e53056716">
+				<reportElement positionType="Float" x="2" y="41" width="554" height="39" uuid="e4d0309a-c527-44d2-9c51-e3380c8c002b">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean($P{isTraceable})]]></printWhenExpression>
@@ -1219,40 +1243,50 @@
 				<dataSourceExpression><![CDATA[$P{inspectorRemarksData}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["RIInstructionRemarksReport.jasper"]]></subreportExpression>
 			</subreport>
+		</band>
+		<band height="63">
+			<rectangle>
+				<reportElement stretchType="RelativeToBandHeight" x="2" y="2" width="553" height="59" isPrintWhenDetailOverflows="true" uuid="0aa781d5-41ac-430b-b212-7c5bd44e365b">
+					<printWhenExpression><![CDATA[new Boolean($P{isTraceable})]]></printWhenExpression>
+				</reportElement>
+			</rectangle>
+			<subreport>
+				<reportElement positionType="Float" x="2" y="20" width="552" height="39" uuid="e57ac3d2-f642-475c-9ed6-6a15904cf84d">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean($P{isTraceable})]]></printWhenExpression>
+				</reportElement>
+				<subreportParameter name="printBarcode">
+					<subreportParameterExpression><![CDATA[$P{printBarcode}]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[$P{tranData}]]></dataSourceExpression>
+				<subreportExpression><![CDATA["RITraceableElementsReport.jasper"]]></subreportExpression>
+			</subreport>
 			<staticText>
-				<reportElement positionType="Float" mode="Opaque" x="2" y="223" width="550" height="17" backcolor="#CCCCCC" uuid="59f1ac56-2e77-474f-b7ac-16f0bbfd1b61">
+				<reportElement positionType="Float" mode="Opaque" x="136" y="3" width="262" height="17" backcolor="#CCCCCC" uuid="2924fda3-b019-4bd7-b82d-771f0b8e51bf">
+					<printWhenExpression><![CDATA[new Boolean($P{isTraceable})]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.0"/>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Traceable Elements]]></text>
+			</staticText>
+		</band>
+		<band height="57">
+			<rectangle>
+				<reportElement stretchType="RelativeToBandHeight" x="1" y="2" width="553" height="53" isPrintWhenDetailOverflows="true" uuid="1b4558a8-a63b-4fa7-9f10-569e2327d22c">
 					<printWhenExpression><![CDATA[new Boolean($P{showMeasurementList})]]></printWhenExpression>
 				</reportElement>
-				<box>
-					<pen lineWidth="0.75"/>
-					<topPen lineWidth="0.75"/>
-					<leftPen lineWidth="0.75"/>
-					<bottomPen lineWidth="0.75"/>
-					<rightPen lineWidth="0.75"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="11" isBold="true"/>
-				</textElement>
-				<text><![CDATA[Measurement Detail]]></text>
-			</staticText>
-			<staticText>
-				<reportElement positionType="Float" mode="Opaque" x="2" y="38" width="550" height="17" backcolor="#CCCCCC" uuid="f5c258a4-586c-44d5-8685-439abb73bfc3">
-					<printWhenExpression><![CDATA[new Boolean($P{showCriteria})]]></printWhenExpression>
-				</reportElement>
-				<box>
-					<pen lineWidth="0.75"/>
-					<topPen lineWidth="0.75"/>
-					<leftPen lineWidth="0.75"/>
-					<bottomPen lineWidth="0.75"/>
-					<rightPen lineWidth="0.75"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="11" isBold="true"/>
-				</textElement>
-				<text><![CDATA[Inspection Criteria]]></text>
-			</staticText>
+			</rectangle>
 			<subreport>
-				<reportElement positionType="Float" x="2" y="242" width="550" height="35" uuid="1ed2ea23-a9c1-4cfc-b5c5-003657eeaae8">
+				<reportElement positionType="Float" x="2" y="20" width="550" height="35" uuid="5ef417d8-6d92-4521-848c-138dde702a6d">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean($P{showMeasurementList})]]></printWhenExpression>
@@ -1260,26 +1294,31 @@
 				<dataSourceExpression><![CDATA[$P{measureData}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["RiMeasurementDetailSubReport.jasper"]]></subreportExpression>
 			</subreport>
-			<subreport>
-				<reportElement positionType="Float" mode="Transparent" x="2" y="57" width="550" height="43" uuid="e39fbd1e-214f-436f-b27b-4fad3366a6f1">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<printWhenExpression><![CDATA[new Boolean($P{showCriteria})]]></printWhenExpression>
+			<staticText>
+				<reportElement positionType="Float" mode="Opaque" x="136" y="3" width="262" height="17" backcolor="#CCCCCC" uuid="652036ac-8ff6-4b2b-a6f5-b4a03a904f79">
+					<printWhenExpression><![CDATA[new Boolean($P{showMeasurementList})]]></printWhenExpression>
 				</reportElement>
-				<subreportParameter name="showMeasurement">
-					<subreportParameterExpression><![CDATA[$P{showMeasurement}]]></subreportParameterExpression>
-				</subreportParameter>
-				<dataSourceExpression><![CDATA[$P{criteriaData}]]></dataSourceExpression>
-				<subreportExpression><![CDATA["RiMeasureCriteriaSubReport.jasper"]]></subreportExpression>
-			</subreport>
+				<box>
+					<pen lineWidth="0.0"/>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Measurement Detail]]></text>
+			</staticText>
 		</band>
 		<band height="281">
 			<rectangle>
-				<reportElement x="0" y="10" width="553" height="270" uuid="ade77432-4dba-4c4c-ba6b-2a57c9c7d474">
+				<reportElement x="1" y="7" width="553" height="270" uuid="fff39973-66bc-4933-81eb-4f7924f21164">
 					<printWhenExpression><![CDATA[new Boolean($P{showSqlQuery})]]></printWhenExpression>
 				</reportElement>
 			</rectangle>
 			<textField isBlankWhenNull="true">
-				<reportElement x="0" y="10" width="553" height="263" uuid="6a0f3c94-4104-41c8-8134-2b63dfb7b24c">
+				<reportElement x="0" y="7" width="553" height="263" uuid="bcb46369-a1d5-4300-96e8-0587efc2e820">
 					<printWhenExpression><![CDATA[new Boolean($P{showSqlQuery})]]></printWhenExpression>
 				</reportElement>
 				<box topPadding="30"/>
@@ -1289,7 +1328,7 @@
 				<textFieldExpression><![CDATA[$P{finalQry}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="5" y="13" width="36" height="32" uuid="ea570bf6-cc7f-4b42-b839-f20e32a65025">
+				<reportElement x="6" y="10" width="36" height="32" uuid="b400da27-b1f5-4eaf-831c-03995fc164da">
 					<printWhenExpression><![CDATA[new Boolean($P{showSqlQuery})]]></printWhenExpression>
 				</reportElement>
 				<textElement verticalAlignment="Top">
