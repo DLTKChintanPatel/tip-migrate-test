@@ -1,4 +1,4 @@
-// LINT_TAG F18E64DFE079257906157F58997AD039AB1176E8605E0AAB9B16523FCE34A559
+// LINT_TAG 170689762253B8330B848593D761B560666D9DB0AF676166026836B1D628ABD4
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../caType.controller';
@@ -25,6 +25,10 @@ class CaPopUpController extends CaTypeController {
             {
                 "value": 81,
                 "label": this.vari[0].CA_6M_POPUP
+            },
+            {
+                "value": 78,
+                "label": this.vari[0].SUPPLIER_RECOVERY_POPUP
             }
         ];
         this.caCoPopUps = [
@@ -35,6 +39,10 @@ class CaPopUpController extends CaTypeController {
             {
                 "value": 81,
                 "label": this.vari[0].CA_6M_POPUP
+            },
+            {
+                "value": 78,
+                "label": this.vari[0].SUPPLIER_RECOVERY_POPUP
             }
         ];
         this.flwPopUps = [

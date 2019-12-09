@@ -1,4 +1,4 @@
-// LINT_TAG D6E3F78E098AFDD4B75EA1DA54824FB6E3A65C326860AEF91ABCB609896DE2D4
+// LINT_TAG 15B3C31F494372602F10C57159584A1C6D3F72E85607090028420FEB927D7FD6
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -14,10 +14,11 @@ import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 import DataSegmentFindForm from './../../common/dataSegmentFindForm/dataSegmentFindForm';
 import ca6mPopUp from '../ca6mPopUp/ca6mPopUp';
+import caSupplierRecoveryPopUp from '../caSupplierRecoveryPopUp/caSupplierRecoveryPopUp';
 
 let caDiscrepancy = angular.module('caDiscrepancy', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'reassigneefindform', 'zoommemoform', 'infodrilldownform', 'datasegmentfindform',
-    ca6mPopUp.name
+    ca6mPopUp.name, caSupplierRecoveryPopUp.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

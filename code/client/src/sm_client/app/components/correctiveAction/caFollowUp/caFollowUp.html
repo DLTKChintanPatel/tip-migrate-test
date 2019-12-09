@@ -2,7 +2,7 @@
     <div id="CAFollowUpParentId" class="white-bk">
         <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
             <div class="pull-right">
-                <button class="btn btn-primary btn-md has-feedback" type="button" name="button" ng-click="vm.showFlwPopUp()" ng-class="{'required-field': vm.caData.caTypes.typeFlwPopup != null && vm.caData.caTypes.typeFlwPopup > 0 && vm.caData.caTypes.frcCmpltFlwPop}" ng-disabled="vm.caData.caTypes.typeFlwPopup == null || (vm.caData.caTypes.typeFlwPopup != null && vm.caData.caTypes.typeFlwPopup == 0)" ng-if="!vm.isStatusViewOnly">{{vm.vari[0].POP_UP}}</button>
+                <button class="btn btn-primary btn-md has-feedback" type="button" name="button" ng-click="vm.showFlwPopUp()" ng-class="{'required-field': vm.caData.caTypes.typeFlwPopup != null && vm.caData.caTypes.typeFlwPopup > 0 && vm.caData.caTypes.frcCmpltFlwPop = 'T'}" ng-disabled="vm.caData.caTypes.typeFlwPopup == null || (vm.caData.caTypes.typeFlwPopup != null && vm.caData.caTypes.typeFlwPopup == 0)" ng-if="!vm.isStatusViewOnly">{{vm.vari[0].POP_UP}}</button>
                 <button class="btn btn-primary btn-sm" type="button" name="button" ng-click="vm.showStandardText()" ng-if="!vm.isStatusViewOnly">{{vm.vari[0].STANDARD_TEXT}}</button>
                 <button class="btn btn-primary btn-sm" type="button" name="button" ng-click="vm.openTaskPlanning()" ng-if="vm.caType.disableTaskPlan == 'F' && !vm.isStatusViewOnly" ng-disabled="!vm.hasTaskPlans">{{vm.vari[0].TASK_PLANNING}}</button>
                 <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromCaUIConfig || !vm.userData.isWebAdmin || !vm.caTypeDomain || vm.caTypeDomain.isScreenReadOnly"

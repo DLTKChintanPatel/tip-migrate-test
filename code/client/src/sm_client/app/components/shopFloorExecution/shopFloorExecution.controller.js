@@ -3107,6 +3107,9 @@ class ShopFloorExecutionController extends ComponentController {
         }
 
         let currentOp = this.domain.currentOperationInfo;
+        if (currentOp.woOperationStepRecord.allowProcessPreReleaseTcm == 'F') {
+            return;
+        }
         let self = this;
         let params = {
             "workOrder":    this.domain.selectedWorkOrderData.workOrder,

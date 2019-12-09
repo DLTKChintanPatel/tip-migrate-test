@@ -1,4 +1,4 @@
-// LINT_TAG 3E7D77CCBAB2FCD709DE691C4154A8D1E8D3C7B3FBE4EE678BDAFEE20CCC7F2E
+// LINT_TAG 27193B93D04C2FCB9F9D3DB9751546278EF142538C0E9200536FF9269177BE29
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1477,6 +1477,9 @@ class RIResultController extends ReceivingInspectionController {
         let params = {};
         params.risn = this.domain.currentSelectedRI.risn;
         params.businessUnit = this.userData.businessUnit;
+        if (params.risn == null || params.risn == undefined) {
+            params.risn = this.$state.params.risn;
+        }
         return this.dataService.getRIIdent(params).then(data => {
             $log.info("getRIIdent results: ", data);
             if (data.data.message) {
@@ -1486,6 +1489,7 @@ class RIResultController extends ReceivingInspectionController {
                 this.formatDate(data.data.riRecord);
                 this.domain.riIdentRec = data.data;
                 this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
+                this.domain.currentSelectedRI = this.domain.riIdentRec.riRecord;
             }
         });
     }
