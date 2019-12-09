@@ -1,4 +1,4 @@
-// LINT_TAG 16175CD4D973D88A8FFC04780DAEA2525059BF11DB206A257BAEB248A59A9FC0
+// LINT_TAG 76D282079BF724BF24031A877E73B87C7A597FA47CE53E01075B2A4D73AA75AC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -7668,6 +7668,7 @@ class ShopFloorExecutionController extends ComponentController {
             "dataSource":            'vm.results',
             'editing.allowUpdating': 'true'
         };
+        gridConfig['height'] = 350;
         gridConfig['selection'] = { "mode": 'single' };
         gridConfig['editing'] =  { "mode": 'cell' };
         gridConfig.onContentReady = ( e ) => {
@@ -7682,6 +7683,9 @@ class ShopFloorExecutionController extends ComponentController {
                     if (e.dataField == "measure") {
                         e.editorOptions.readOnly = true;
                     }
+                }
+                if (self.recordIsViewOnly) {
+                    e.editorOptions.readOnly = true;
                 }
             }
         };
