@@ -1,4 +1,4 @@
-// LINT_TAG 65ECBD317913236DA0B7D54E80DDD6397E876518B474F79D07A37049D624786E
+// LINT_TAG 6944B0E16616DDF23598E7F6F7D35A0146E92B0636C40261508A57287E8A7FB9
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -796,8 +796,10 @@ class ReceivingInspectionController extends ComponentController {
 
     downloadReport() {
         if (this.validateRequestData()) {
-            let form = this.constructDownloadForm('RiReport');
-            form.submit();
+            let { form, allowPrint } = this.constructDownloadForm('RiReport');
+            if (allowPrint) {
+                form.submit();
+            }
             document.body.removeChild(form);
         }
         return;
@@ -819,11 +821,14 @@ class ReceivingInspectionController extends ComponentController {
         form.action = url;
         form.encoding = "application/x-www-form-urlencoded";
 
-        this.addFieldsToDownloadForm(form);
+        let allowPrint = this.addFieldsToDownloadForm(form);
 
         document.body.appendChild(form);
 
-        return form;
+        return {
+            form,
+            allowPrint
+        };
     }
 
     addFieldsToDownloadForm(form) {
@@ -839,6 +844,7 @@ class ReceivingInspectionController extends ComponentController {
 
             form.appendChild(hiddenField);
         });
+        return params && params.risnList && params.risnList.length;
     }
 
     prepParamsForReport() {
