@@ -1,4 +1,4 @@
-// LINT_TAG DC9DAED5ABBFB2FA198FD98B6DCB8BAEB59B023576769997FFD512B13965E0A1
+// LINT_TAG 76D282079BF724BF24031A877E73B87C7A597FA47CE53E01075B2A4D73AA75AC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -3107,6 +3107,9 @@ class ShopFloorExecutionController extends ComponentController {
         }
 
         let currentOp = this.domain.currentOperationInfo;
+        if (currentOp.woOperationStepRecord.allowProcessPreReleaseTcm == 'F') {
+            return;
+        }
         let self = this;
         let params = {
             "workOrder":    this.domain.selectedWorkOrderData.workOrder,
@@ -7665,6 +7668,7 @@ class ShopFloorExecutionController extends ComponentController {
             "dataSource":            'vm.results',
             'editing.allowUpdating': 'true'
         };
+        gridConfig['height'] = 350;
         gridConfig['selection'] = { "mode": 'single' };
         gridConfig['editing'] =  { "mode": 'cell' };
         gridConfig.onContentReady = ( e ) => {
@@ -7679,6 +7683,9 @@ class ShopFloorExecutionController extends ComponentController {
                     if (e.dataField == "measure") {
                         e.editorOptions.readOnly = true;
                     }
+                }
+                if (self.recordIsViewOnly) {
+                    e.editorOptions.readOnly = true;
                 }
             }
         };

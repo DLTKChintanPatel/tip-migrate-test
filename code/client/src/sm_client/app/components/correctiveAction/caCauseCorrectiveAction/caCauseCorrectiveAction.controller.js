@@ -1,4 +1,4 @@
-// LINT_TAG C1DFFF11A71287C0F17FC72003124D4CAA94321BAB2BE8DF4664717C74DF64EA
+// LINT_TAG C3FA30C8D2E04A9744E393CEDBAB528041128A87083F5A74FDC18D462FF6F029
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -6,6 +6,7 @@ import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/re
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import GridController from '../../grid/grid.controller';
 import CorrectiveActionController from '../correctiveAction.controller';
+import { openCaSupplierRecoveryPopUp } from '../caSupplierRecoveryPopUp/caSupplierRecoveryPopUp.controller';
 
 class caCauseCorrectiveActionController extends CorrectiveActionController {
     constructor ( caCauseCorrectiveActionService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, caTypeDomain, messageDialogBoxService, $compile, notificationService ) {
@@ -2017,7 +2018,6 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         angular.element( '#warningMessCaCause' ).modal( 'show' );
     }
 
-    /*
     showCAPopUp() {
         if (this.caData.caTypes.typeCaPopup != null && this.caData.caTypes.typeCaPopup > 0) {
             if (this.caData.caTypes.typeCaPopup == 81) {
@@ -2027,21 +2027,27 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                     openCa6mPopUp(this, false);
                 }, 0);
             }
+            if (this.caData.caTypes.typeCaPopup == 78) {
+                this.supplierRecoveryPopUpLoaded = true;
+                setTimeout(() => {
+                    angular.element('#caSupplierRecoveryPopUpForm').modal('show');
+                    openSupplierRecoveryPopUp(this, false);
+                }, 0);
+            }
         }
     }
-    */
-
-   getEditorConfigContent() {
-    let editorConfig = this.getDefaultHtmlEditorConfig();
-    editorConfig.height = 350;
-    editorConfig.readOnly = 'true';
-    editorConfig.bindingOptions = {
-        "value":    'vm.standardTextModalValue',
-        "readOnly": 'true',
-        "disabled": 'false'
-    };
-    return editorConfig;
-}
+    
+    getEditorConfigContent() {
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.standardTextModalValue',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
 }
 
 export default caCauseCorrectiveActionController;

@@ -1,4 +1,4 @@
-// LINT_TAG 2C7891F748F3355DFE482EDBBBE0D8266CEB16F6E114F77EF5F474401B382E29
+// LINT_TAG 7010009F529CE1FE192BB2E696BFD3F88D2AE5D779F916C4EE44D7ED35488617
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -2102,7 +2102,7 @@ class IpInspectResultController extends IpInspectController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady();
+            superOnContentReady(e);
             var dataGrid = getGridInstance( this.ncTypeListGridContainer );
             var keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 ) {

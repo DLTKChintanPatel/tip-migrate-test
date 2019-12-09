@@ -72,7 +72,7 @@
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].APPLIES_TO}}">{{vm.vari[0].APPLIES_TO}}</legend>
                     <div class="row">
                         <div class="col-sm-4 col-md-4">
-                            <div id="appliesToAM" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation'}}" ng-change="vm.dataModified()" ng-model="vm.segmentRecord.appliesToAM"></div>
+                            <div id="appliesToAM" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation'}}" ng-change="vm.s()" ng-model="vm.segmentRecord.appliesToAM"></div>
                             <label>AM</label>
                         </div>
                         <div class="col-sm-4 col-md-4">

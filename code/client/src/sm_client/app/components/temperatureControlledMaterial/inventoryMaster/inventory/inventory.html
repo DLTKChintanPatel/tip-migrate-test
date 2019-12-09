@@ -54,8 +54,8 @@
                 <!-- <span class="required">*</span> -->
             </div>
             <div class="row">
-                <input ng-disabled="vm.disableFldBasedOnCondition() || vm.record.receiverNumber || vm.poNumChanged" id="woInput"
-                        ng-change="vm.dataChanged()" class="form-control" type="text"
+                <input ng-disabled="vm.disableFldBasedOnCondition() || vm.record.receiverNumber || vm.poNumChanged || vm.partNumberOnly" id="woInput"
+                        ng-change="vm.dataChanged();vm.clearWorkOrderFields();" class="form-control" type="text"
                         ng-model="vm.record.workOrder"
                         ng-blur="vm.findWoOnBlur()"
                         style="width:80%" name="woInput" autocomplete="off"><span
@@ -71,9 +71,10 @@
             </div>
             <div class="row">
                 <input capitalize="true" id="receiverNumberFld"
-                        ng-disabled="vm.disableFldBasedOnConditionForReceiver() || vm.record.workOrder || vm.poNumChanged"
+                        ng-disabled="vm.disableFldBasedOnConditionForReceiver() || vm.record.workOrder || vm.poNumChanged || vm.partNumberOnly"
                         class="form-control" type="text"
                         ng-blur="vm.findReceiverOnBlur()"
+                        ng-change="vm.clearReveiverFields();"
                         ng-model="vm.record.receiverNumber" style="width:80%" name="none" autocomplete="off">
                         <span
                             ng-hide="vm.disableFldBasedOnConditionForReceiver() || vm.record.workOrder || vm.poNumChanged"
@@ -88,8 +89,8 @@
                 <span class="required">*</span>
             </div>
             <div class="row">
-                <input ng-disabled="vm.disableFldBasedOnCondition() || vm.record.workOrder || vm.record.receiverNumber" id="poNumberInput"
-                       ng-change="vm.dataChanged(); vm.enableDisableWoRecFld()" class="form-control" type="text"
+                <input ng-disabled="vm.disableFldBasedOnCondition() || vm.record.workOrder || vm.record.receiverNumber || vm.partNumberOnly" id="poNumberInput"
+                       ng-change="vm.dataChanged(); vm.enableDisableWoRecFld();vm.clearPoNumberFields(); " class="form-control" type="text"
                        ng-model="vm.record.poNumber"
                        ng-blur="vm.getDataByPoNumber()"
                        style="width:80%" name="poNumberInput" autocomplete="off"><span
@@ -215,6 +216,11 @@
                        ng-model="vm.record.dateOfInventory" style="width:80%">
             </div>
         </div>
+        <div class="col-xs-4">
+            <div class="row" style="margin-top:20px">
+                <input type="checkbox"  ng-disabled="vm.disableFldBasedOnCondition() || vm.record.workOrder || vm.record.receiverNumber || vm.record.poNumber" ng-model="vm.partNumberOnly" /> <label>{{ vm.vari[0].PART_NUMBER_ONLY }} </label>
+            </div>
+        </div>
     </div>
 </div>
 <fieldset class="scheduler-border" style="padding-right:0px; padding-left:40px; border:1px solid black">
@@ -226,8 +232,14 @@
                     <span class="required">*</span>
                 </div>
                 <div class="row">
-                    <input class="form-control" ng-disabled="true" type="text" ng-model="vm.record.partNumber"
-                        id="partNumberInput" style="width:80%" name="none" autocomplete="off">
+                    <input class="form-control" ng-disabled="!vm.partNumberOnly" type="text" ng-model="vm.record.partNumber" ng-change="vm.clearPartNumberFields();"  ng-blur="vm.findPartNumberOnBlur()" id="partNumberInput" list="partNumberMRUList" style="width:80%" name="none" autocomplete="off">
+                        <datalist id="partNumberMRUList" ng-disabled="vm.disableFldBasedOnCondition() || !vm.partNumberOnly">
+                                <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
+                        </datalist>
+                        <span ng-hide="vm.disableFldBasedOnCondition() || !vm.partNumberOnly"
+                        ng-click="vm.insertPartNumber()"
+                        style="pointer-events: auto;cursor:pointer;left: calc(100% - 110px); line-height: 85px"
+                        class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="col-xs-4">
@@ -519,6 +531,23 @@
     </div>
 </div>
 
+<!-- General warning model -->
+<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
+    style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}">
+                    <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- purchasingDetailModal Modal -->
 <div class="modal" id="similarExistingRecModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document">
@@ -556,4 +585,6 @@
 <tipworkorderfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.workOrder"></tipworkorderfindform>
 
 <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.infoDrillDown"></tipinfodrilldownform>
+
+<tippartnumberfindform lang="vm.vari[0]" pagescope="vm"  ng-if="vm.findFormLoaded.partNumber"></tippartnumberfindform>
 

@@ -1,4 +1,4 @@
-// LINT_TAG 40D9521E13571D61B2B6801CA46F06DF3F4AC23BF437CA0B127ED77392854E46
+// LINT_TAG 85A760F4E247258A309B6C1D98E916412973E9BF321910FA63F7BD1190C51C5E
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -22,6 +22,7 @@ let RINonTraceableResult = angular.module('RINonTraceableResult', [
                 "template": '<nontraceableresult></nontraceableresult>',
                 "params":   {
                     "ncsn": null,
+                    "risn": null,
                 },
             });
     })
