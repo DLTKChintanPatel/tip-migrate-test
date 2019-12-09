@@ -338,6 +338,7 @@ whenever sqlerror exit sql.sqlcode
 @o191028a.sql
 @o191029a.sql
 @o191030a.sql
+@o191030c.sql
 @o191103a.sql
 @o191103b.sql
 @o191105a.sql

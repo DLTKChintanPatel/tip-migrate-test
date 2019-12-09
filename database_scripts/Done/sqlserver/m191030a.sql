@@ -1,12 +1,12 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2019
-    mods by: Enosis
-       date: 10/30/2019
+    mods by: mwi
+       date: 12/09/2019
    versions: WEB
       issue: TQ-1237
-       desc: Add PLAN_APPROVAL_STATUS column for G_WORK_ORDER_OPERATION_STEPS table
- New Fields: PLAN_APPROVAL_STATUS
+       desc: The original contents of this file have been moved to file o191030c to correct an issue where the o191030a file name was being used in both the desktop and web applications with different SQL context
+ New Fields: 
 */
 
 DECLARE @filename varchar(10)
@@ -25,7 +25,6 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	UPDATE G_WORK_ORDER_OPERATION_STEPS SET PLAN_APPROVAL_STATUS = 'APPROVED' WHERE PLAN_APPROVAL_STATUS IS NULL;
 	execute update_end_step @p_update_filename = @filename;
 end
 go

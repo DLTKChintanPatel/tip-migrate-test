@@ -198,6 +198,7 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/GAqlSampleExt.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GAudit.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GAutoLevel.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GAutoLevelExt.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GBinLocationCodes.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GBusinessUnit.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GCaCode.hbm.xml"/>
@@ -667,7 +668,7 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/GManufacturingPlanAudit.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GManufacturingChangeRecord.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/MdPwadmin.hbm.xml"/>
-        <mapping resource="com/tiptech/tipqadatamodel/domain/GPlanAppr.hbm.xml"/>    
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GPlanAppr.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GPlanningApprovalType.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GPlanApprTypeApprGrp.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgCommCode.hbm.xml"/>
@@ -795,10 +796,10 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/SnCritAttach.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/SnDefectPopup.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/SnGrpToAttach.hbm.xml"/>
-        <mapping resource="com/tiptech/tipqadatamodel/domain/GAuditHourlyCnt.hbm.xml"/> 
-        <mapping resource="com/tiptech/tipqadatamodel/domain/GUserSettingsToSecurity.hbm.xml"/> 
-        <mapping resource="com/tiptech/tipqadatamodel/domain/QTypeQuickfield.hbm.xml"/> 
-        <mapping resource="com/tiptech/tipqadatamodel/domain/GDashboardValueToDrilldown.hbm.xml"/>  
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GAuditHourlyCnt.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GUserSettingsToSecurity.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/QTypeQuickfield.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GDashboardValueToDrilldown.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/RiDateCode.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GStandardDeviation.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/RiSubTierAssoAudit.hbm.xml"/>
