@@ -52,6 +52,7 @@ import com.tiptech.tipqadatamodel.domain.SpcCommCrit;
 import com.tiptech.tipqadatamodel.domain.SpcCriteria;
 import com.tiptech.tipqadatamodel.domain.SrReceiver;
 import com.tiptech.tipqadatamodel.domain.facade.MemoTextIntfc;
+import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.dto.GetRiClauseToCommonCritListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetRiClauseToCommonCritListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetRiCommodityToCommonCritListRequestDTO;
@@ -140,11 +141,15 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.stream.Collectors;
+
 import static java.util.Objects.isNull;
 import javax.imageio.ImageIO;
 import javax.servlet.ServletContext;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
+
+import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
@@ -1576,9 +1581,16 @@ public class ReceivingInspectionCodeMaintenanceService {
     
     public ReportResponseDTO generateRiReport(ReceivingInspectionRecordRequestDTO request) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
-        String webAppContextPath = context.getRealPath("");
-        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"riReport" + File.separator + "RIReport_1.jasper";
-        response = this.fillRiReport(compiledReportFilePath, request);
+        Session session = sessionFactory.getCurrentSession();
+
+        if ("listOfAllRi".equals(request.getReportOption())) {
+            response = fillJasperReportForAllRi(session, request);
+        } else {
+            String webAppContextPath = context.getRealPath("");
+            String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"riReport" + File.separator + "RIReport.jasper";
+            response = this.fillRiReport(compiledReportFilePath, request);
+        }
+
         return response;
     }
     
@@ -2016,6 +2028,56 @@ public class ReceivingInspectionCodeMaintenanceService {
         
         response.setRiCriteriaList(savedCriteriaList);
         return response;
+    }
+
+    public ReportResponseDTO fillJasperReportForAllRi(Session session, ReceivingInspectionRecordRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(session, request.getBusinessUnit());
+        /* Fetching All Ri Records */
+        List<RiRecord> riRecords = riRecordDAO.getSiRecordByRisn(request.getRisnList(), businessUnitList);
+
+        /* Convert List to JRBeanCollectionDataSource */
+        JRBeanCollectionDataSource itemsJRBean = new JRBeanCollectionDataSource(riRecords);
+
+        /* Map to hold Jasper report Parameters */
+        Map<String, Object> parameters = new HashMap<String, Object>();
+        parameters.put("ItemDataSource", itemsJRBean);
+
+        if (request.isShowSqlQueryOnReport()) {
+            parameters.put("sqlQuery", getSqlQueryForAllRiProcessReportFromUI(request.getRisnList(), businessUnitList));
+        }
+        else {
+            parameters.put("sqlQuery", null);
+        }
+
+        /* Using compiled version(.jasper) of Jasper report to generate PDF */
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "riProcessReport" + File.separator + "riProcessReportForAllRi.jasper";
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+
+        ReportResponseDTO response = new ReportResponseDTO();
+         reportService.exportToPdf(jasperPrint, response, "RI Process Report For All RI.pdf");
+
+        return response;
+    }
+
+    private String getSqlQueryForAllRiProcessReportFromUI(List<Long> risn, List<String> businessUnitList) {
+        List<String> updatedRisn = risn.stream().map(intNumber -> Long.toString(intNumber)).collect(Collectors.toList());
+
+        String sqlQuery = "Query\n\nSELECT * FROM RI_RECORD\n" +
+                "WHERE (\n" +
+                "(RISN in :risnList\n" +
+                "AND BUSINESS_UNIT in :businessUnitList\n" +
+                "))\n" +
+                "order by RISN";
+        if(!updatedRisn.isEmpty()){
+            sqlQuery = sqlQuery.replaceAll(":risnList", "('" + String.join("' ,'", updatedRisn) + "')");
+        }
+
+        if(!businessUnitList.isEmpty()){
+            sqlQuery = sqlQuery.replaceAll(":businessUnitList", "('" + String.join("' ,'", businessUnitList) + "')");
+        }
+
+        return sqlQuery;
     }
         
 }
