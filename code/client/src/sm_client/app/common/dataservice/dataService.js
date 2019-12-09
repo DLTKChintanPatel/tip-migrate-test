@@ -1,4 +1,4 @@
-// LINT_TAG BC1FC7E6F51AD93DA7B73E121B6DA0ABFB028FFDBC0E6DB5E7DF218519218235
+// LINT_TAG 92B4C75E47815FD0E5912BDE418E07349CFD4915A79A7DD45299991CB2F897FE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8109,6 +8109,14 @@ class DataService {
 
     saveCa6MPopupData(params) {
         return this.doPut("ca/saveCa6MPopupData", params);
+    }
+
+    getCaSupplierRecoveryPopupData(params) {
+        return this.doPut("ca/getCaSupplierRecoveryPopupData", params);
+    }
+
+    saveCaSupplierRecoveryPopupData(params) {
+        return this.doPut("ca/saveCaSupplierRecoveryPopupData", params);
     }
 
     performSplitTraceability(params) {

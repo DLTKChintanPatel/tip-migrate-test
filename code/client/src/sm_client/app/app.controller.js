@@ -1,4 +1,4 @@
-// LINT_TAG 9F80EDFBAE6A81C8ED690DE69319F70AD03728A3B61447AE2EB11BEE08274922
+// LINT_TAG ECF8AF4E1D56B1F5C5A6411F033000764D6A86F0C0FFD89DC5207E64F8ABE4C3
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2937,13 +2937,13 @@ class AppController extends ComponentController {
                                         "parentName": "app.suppliermaster",
                                         "accessType": this.userData && this.userData.menuAccessMap.SRfrmSupplier3 ? this.userData.menuAccessMap.SRfrmSupplier3.accessType : "N"
                                     },
-                                    /*{
+                                    {
                                         "isVisible":  this.userCanViewPage('SRfrmSrSupplierRecovery3'),
                                         "name":       lang.SM_SUPPLIER_RECOVERY,
                                         "url":        "app.suppliermanagement.supplierrecovery",
                                         "parentName": "app.suppliermanagement.supplierrecovery",
                                         "accessType": this.userData && this.userData.menuAccessMap.SRfrmSrSupplierRecovery3 ? this.userData.menuAccessMap.SRfrmSrSupplierRecovery3.accessType : "N"
-                                    },*/
+                                    },
                                     {
                                         "isVisible":  this.userCanViewPage('SRfrmViewMonthly3'),
                                         "name":       lang.VIEW_MONTHLY_RESULTS,
