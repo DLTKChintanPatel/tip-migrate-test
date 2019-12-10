@@ -1,18 +1,17 @@
-// LINT_TAG 50930D4E55BED1267519B22B50BE33B81CE4E42E078052DF84AF2F34A0CFEF89
+// LINT_TAG 617C50598A2F75446BB815F736CDD3B1E3FDA0B5CCC71A6349C1EC037F76CAAB
 
 package com.tiptech.tipqadatamodel.dto;
 
-import com.tiptech.tipqadatamodel.domain.GVendor;
 import java.util.List;
 
 public class ValidateGVendorsRequestDTO extends BaseRequestDTO{
-    private List<GVendor> supplierList;
+    private List<String> supplierNumList;
 
-    public List<GVendor> getSupplierList() {
-        return supplierList;
+    public List<String> getSupplierNumList() {
+        return supplierNumList;
     }
 
-    public void setSupplierList(List<GVendor> supplierList) {
-        this.supplierList = supplierList;
+    public void setSupplierNumList(List<String> supplierNumList) {
+        this.supplierNumList = supplierNumList;
     }
 }

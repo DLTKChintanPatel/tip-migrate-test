@@ -9472,3 +9472,6 @@ PLEASE_ENTER_QTY_OR_PERC = Please enter a Quantity or % value before continuing
 PLEASE_ENTER_AUTO_LEVEL = Please enter an Automatic Level before continuing
 DUP_AUTO_LEVEL_EXISTS = A duplicate Automatic Level exists. Please re-enter
 CANNOT_CREATE_SAMPLE_ADJUST_NON_AUTO = Cannot create a sample adjust record for non-AUTO sampling type
+THE_ENTERED_SCORE_IS_TOO_SMALL=The entered score is too small.
+THE_ENTERED_SCORE_IS_TOO_LARGE=The entered score is too large.
+

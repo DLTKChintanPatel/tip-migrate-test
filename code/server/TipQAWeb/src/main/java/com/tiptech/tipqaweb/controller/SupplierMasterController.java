@@ -1,4 +1,4 @@
-// LINT_TAG 2FAE1EFACA6BB014F898E2465EA2A80BB6997C62FDADCBE55B3C69BF35251083
+// LINT_TAG 4CE528D1A7D2A3E42DFA1EBF601D4BFF94C53B25B054587D5FA4C8BEF5241710
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -101,12 +101,11 @@ import com.tiptech.tipqaservices.service.ValidationService;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
 import com.tiptech.tipqadatamodel.aspect.LoggableProcessScreen;
-import com.tiptech.tipqadatamodel.dto.GVendorResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SrQICRanksPreviewRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SrQICRanksPreviewResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ValidateGVendorsRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ValidateResponseDTO;
 import com.tiptech.tipqaservices.dto.SiteDetailsListResultDTO;
+import com.tiptech.tipqaservices.dto.ValidateGVendorsResponseDTO;
 import com.tiptech.tipqaservices.service.SupplierSiteMigrationService;
 import java.util.ArrayList;
 import java.util.List;
@@ -1195,31 +1194,15 @@ public class SupplierMasterController {
         return response;
     }
     
-    @RequestMapping( value = "/supplierMaster/getGVendor", method = RequestMethod.PUT )
-    public @ResponseBody
-    GVendorResponseDTO getGVendorRecord ( @RequestBody GVendorRequestDTO req ) {
-        GVendorResponseDTO result = null;
-        try {
-            if ( req != null && req.validate() ) {
-                result = supplierMasterService.getGVendorRecord(req);
-            }
-        } catch ( Exception e ) {
-            result = new GVendorResponseDTO();
-            logger.error( e.getMessage(), e );
-            result.setMessage( e.getMessage() );
-        }
-        return result;
-    }
-    
     @RequestMapping( value = "/sm/validateGVendors", method = RequestMethod.PUT )
-    public ValidateResponseDTO validateGVendors (@RequestBody ValidateGVendorsRequestDTO req) {
-        ValidateResponseDTO result = null;
+    public ValidateGVendorsResponseDTO validateGVendors (@RequestBody ValidateGVendorsRequestDTO req) {
+        ValidateGVendorsResponseDTO result = null;
         try {
             if (req != null && req.validate()) {
                 result = supplierMasterService.validateGVendors(req);
             }
         } catch ( Exception e ) {
-            result = new ValidateResponseDTO();
+            result = new ValidateGVendorsResponseDTO();
             logger.error( e.getMessage(), e );
             result.setMessage( e.getMessage() );
         }
