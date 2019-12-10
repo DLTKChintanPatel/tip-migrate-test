@@ -69,109 +69,6 @@ class BidCalculatorController extends ComponentController {
 
         gridConfig['onEditorPreparing'] = (e) => {
             let grid = e.component;
-
-            if (e.row && e.row.data && e.row.data.siteCodeList && angular.isArray(e.row.data.siteCodeList)) {
-                //let rowIndex = e.row.dataIndex;
-                // if (e.parentType === 'dataRow' && e.dataField === 'siteCode' && e.row.data.siteCodeList.length > 1) {
-                //     e.editorElement.dxSelectBox({
-                //         "dataSource":     e.row.data.siteCodeList,
-                //         "value":          e.value,
-                //         // valueExpr: 'id',
-                //         "valueExpr":      'siteCode',
-                //         "displayExpr":    'siteCode',
-                //         "onValueChanged": function (ea) {
-                //             e.setValue(ea.value);
-                //             angular.forEach(e.row.data.siteCodeList, function (value, key) {
-                //                 if (value.siteCode === ea.value) {
-                //                     e.row.data.costFactor = value.costFactor;
-                //                     e.row.data.rating = value.rating;
-                //                     e.row.data.certified = value.certified;
-
-                //                     grid.cellValue(rowIndex, 'costFactor', value.costFactor);
-                //                     grid.cellValue(rowIndex, 'rating', value.rating);
-                //                     grid.cellValue(rowIndex, 'certified', value.certified);
-                //                 }
-                //             });
-                //         }
-                //     });
-                //     e.cancel = true;
-                // }
-            }
-            // if ( e.dataField == "siteCode" ) {
-            //     e.editorOptions.onValueChanged = function (args) {
-            //         $log.info( 'onValueChanged', args );
-            //         e.row.data.siteCode = args.value;
-            //         angular.forEach(e.row.data.siteCodeList, function (value, key) {
-            //             if (value.siteCode === args.value) {
-            //                 e.row.data.costFactor = value.costFactor;
-            //                 e.row.data.rating = value.rating;
-            //             }
-            //         });
-            //     };
-            // }
-
-            if (e.row && e.row.data && e.dataField == "supplierId" ) {
-                let rowIndex = e.row.dataIndex;
-                if (rowIndex == undefined) {
-                    rowIndex = e.row.rowIndex;
-                }
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info( 'onValueChanged', args );
-                    e.row.data.supplierId = args.value;
-                    self.query = e.row.data.supplierId;
-                    let params = self.getParamBase();
-                    params.supplierId = e.row.data.supplierId;
-                    self.bidCalculatorService.getSupplierData(params)
-                        .then(data => {
-                            e.row.data.siteCodeList = data.siteList;
-                            e.row.data.siteRatingList = data.siteRating;
-                            self.siteCodeList = data.siteList;
-                            grid.cellValue(rowIndex, 'supplierName', data.supplierName);
-                            //grid.cellValue(rowIndex, 'siteCode', "");
-                            grid.cellValue(rowIndex, 'ratingType', data.ratingType);
-
-                            if (data.siteList.length == 1) {
-                                grid.cellValue(rowIndex, 'siteCode', data.siteList[0].siteCode);
-                                // grid.cellValue(rowIndex, 'costFactor', value.costFactor);
-                                // grid.cellValue(rowIndex, 'rating', value.rating);
-                            }
-                            // setTimeout(() => {
-                            //     if (e.row.data.siteCodeList && e.row.data.siteCodeList.length > 1) {
-                            //         e.editorElement.dxSelectBox({
-                            //             "dataSource":     e.row.data.siteCodeList,
-                            //             "value":          "",
-                            //             // valueExpr: 'id',
-                            //             "valueExpr":      'siteCode',
-                            //             "displayExpr":    'siteCode',
-                            //             "onValueChanged": function (ea) {
-                            //                 e.setValue(ea.value);
-                            //                 angular.forEach(e.row.data.siteCodeList, function (value, key) {
-                            //                     if (value.siteCode === ea.value) {
-                            //                         e.row.data.costFactor = value.costFactor;
-                            //                         e.row.data.rating = value.rating;
-                            //                         grid.cellValue(rowIndex, 'costFactor', value.costFactor);
-                            //                         grid.cellValue(rowIndex, 'rating', value.rating);
-                            //                     }
-                            //                 });
-                            //             }
-                            //         });
-                            //     }
-                            //     if (e.row.data.siteCodeList && e.row.data.siteCodeList.length == 1) {
-                            //         grid.cellValue(rowIndex, 'costFactor', e.row.data.siteCodeList[0].costFactor);
-                            //         grid.cellValue(rowIndex, 'rating', e.row.data.siteCodeList[0].rating);
-                            //         e.editorElement.dxSelectBox({
-                            //             "value":        "",
-                            //             // valueExpr: 'id',
-                            //             "valueExpr":    'siteCode',
-                            //             "displayExpr":  'siteCode',
-                            //             "allowEditing": false,
-                            //             "cssClass":     'readonly'
-                            //         });
-                            //     }
-                            // }, 500);
-                        });
-                };
-            }
             if (e.row && e.row.data && e.dataField == "bidPrice" ) {
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info( 'onValueChanged', args );
@@ -183,27 +80,40 @@ class BidCalculatorController extends ComponentController {
             }
 
             if (e.row && e.row.data && e.dataField == "siteCode" ) {
-                let rowIndex = e.row.dataIndex;
+                // let rowIndex = e.row.dataIndex;
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info( 'onValueChanged', args );
                     e.row.data.siteCode = args.value;
-                    grid.cellValue(rowIndex, 'siteCode', args.value);
-                    angular.forEach(e.row.data.siteRatingList, function (value, key) {
-                        if (value.siteCode === args.value) {
-                            e.row.data.costFactor = value.costFactor;
-                            e.row.data.rating = value.rating;
-                        } else {
-                            e.row.data.costFactor = 0;
-                            e.row.data.rating = "";
-                        }
-                    });
-                    if (e.row.data.siteRatingList.length == 0) {
-                        e.row.data.ratingType = "NOT FOUND";
-                        e.row.data.costFactor = 0;
-                        e.row.data.rating = "";
-                        grid.cellValue(rowIndex, 'costFactor', 0);
-                        grid.cellValue(rowIndex, 'rating', "");
-                    }
+                    self.query = e.row.data.supplierId.toUpperCase();
+                    let params = self.getParamBase();
+                    params.supplierId = e.row.data.supplierId.toUpperCase();
+                    self.bidCalculatorService.getSupplierData(params)
+                        .then(data => {
+                            e.row.data.siteCodeList = data.siteList;
+                            e.row.data.siteRatingList = data.siteRating;
+                            self.siteCodeList = data.siteList;
+                            e.row.data.supplierName = data.supplierName;
+                            e.row.data.ratingType = data.ratingType;
+                            let foundSite = false;
+                            angular.forEach(data.siteRating, function (value, key) {
+                                if (value.siteCode === e.row.data.siteCode || (value.siteCode == '' && e.row.data.siteCode == 'N/A')) {
+                                    e.row.data.costFactor = value.costFactor;
+                                    e.row.data.rating = value.rating;
+                                    e.row.data.certified = value.certified;
+                                    foundSite = true;
+                                } else if (!foundSite) {
+                                    e.row.data.costFactor = 0;
+                                    e.row.data.rating = "";
+                                    e.row.data.certified = undefined;
+                                }
+                            });
+                            if (e.row.data.siteRatingList.length == 0) {
+                                e.row.data.ratingType = "NOT FOUND";
+                                e.row.data.costFactor = 0;
+                                e.row.data.rating = "";
+                                e.row.data.certified = undefined;
+                            }
+                        });
                 };
             }
         };
@@ -221,11 +131,11 @@ class BidCalculatorController extends ComponentController {
 
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            if (e.selectedRowsData && e.selectedRowsData[0] && e.selectedRowsData[0].siteCodeList) {
-                self.siteCodeList = e.selectedRowsData[0].siteCodeList;
-            } else {
-                self.siteCodeList = [];
-            }
+            // if (e.selectedRowsData && e.selectedRowsData[0] && e.selectedRowsData[0].siteCodeList) {
+            //     self.siteCodeList = e.selectedRowsData[0].siteCodeList;
+            // } else {
+            //     self.siteCodeList = [];
+            // }
         };
 
         gridConfig['onCellClick'] = ( e ) => {
@@ -269,6 +179,38 @@ class BidCalculatorController extends ComponentController {
                                 },
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    // $log.info( 'onValueChanged', args );
+                                    self.query = e.value.toUpperCase();
+                                    let params = self.getParamBase();
+                                    params.supplierId = e.value.toUpperCase();
+                                    self.bidCalculatorService.getSupplierData(params)
+                                        .then(data => {
+                                            options.data.siteCodeList = data.siteList;
+                                            options.data.siteRatingList = data.siteRating;
+                                            self.siteCodeList = data.siteList;
+                                            options.data.supplierName = data.supplierName;
+                                            options.data.siteCode = "";
+                                            options.data.ratingType = data.ratingType;
+                                            let foundSite = false;
+                                            angular.forEach(data.siteRating, function (value, key) {
+                                                if (value.siteCode === options.data.siteCode || (value.siteCode == '' && options.data.siteCode == 'N/A')) {
+                                                    options.data.costFactor = value.costFactor;
+                                                    options.data.rating = value.rating;
+                                                    options.data.certified = value.certified;
+                                                    foundSite = true;
+                                                } else if (!foundSite) {
+                                                    options.data.costFactor = 0;
+                                                    options.data.rating = "";
+                                                    options.data.certified = undefined;
+                                                }
+                                            });
+                                            if (options.data.siteRatingList.length == 0) {
+                                                options.data.ratingType = "NOT FOUND";
+                                                options.data.costFactor = 0;
+                                                options.data.rating = "";
+                                                options.data.certified = undefined;
+                                            }
+                                        });
                                 }
                             });
                         let template = "";
@@ -276,21 +218,6 @@ class BidCalculatorController extends ComponentController {
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridSupplierFindForm(${options.rowIndex})">`;
                         template += `</i>`;
                         cellElement.append(self.$compile(template)(self.scope));
-                    };
-                }
-                if ( col.dataField === 'siteCode' ) {
-                    self.siteCodeList.push({ "siteCode": '' });
-                    col.lookup = {
-                        "dataSource": function (options) {
-                            if (options.data && options.data.siteCodeList) {
-                                var dataSourceConfiguration = {
-                                    "store": options.data.siteCodeList
-                                };
-                                return dataSourceConfiguration;
-                            }
-                        },
-                        "valueExpr":   'siteCode',
-                        "displayExpr": 'siteCode'
                     };
                 }
             });
@@ -347,7 +274,7 @@ class BidCalculatorController extends ComponentController {
     }
 
     clearGrid() {
-        this.supplierBidsAndData = {};
+        this.supplierBidsAndData = [];
     }
 
     getParamBase() {
@@ -371,6 +298,7 @@ class BidCalculatorController extends ComponentController {
         //let gridInst = getGridInstance(this.gridContainer);
         if (row && row.supplierNumber) {
             this.currentSelectedKeyData.supplierId = row.supplierNumber;
+            this.currentSelectedKeyData.siteCode = row.siteCode;
             let params = this.getParamBase();
             params.supplierId = row.supplierNumber;
             this.bidCalculatorService.getSupplierData(params)
@@ -379,9 +307,23 @@ class BidCalculatorController extends ComponentController {
                     this.currentSelectedKeyData.siteRatingList = data.siteRating;
                     this.currentSelectedKeyData.supplierName = data.supplierName;
                     this.currentSelectedKeyData.ratingType = data.ratingType;
-                    if (data.siteList.length == 1) {
-                        this.currentSelectedKeyData.siteCode = data.siteList[0].siteCode;
-                    }
+                    // if (data.siteList.length == 1) {
+                    //     this.currentSelectedKeyData.siteCode = data.siteList[0].siteCode;
+                    // }
+                    let foundSite = false;
+                    let self =  this;
+                    angular.forEach(data.siteRating, function (value, key) {
+                        if (value.siteCode === row.siteCode || (value.siteCode == '' && row.siteCode == 'N/A')) {
+                            self.currentSelectedKeyData.costFactor = value.costFactor;
+                            self.currentSelectedKeyData.rating = value.rating;
+                            self.currentSelectedKeyData.certified = value.certified;
+                            foundSite = true;
+                        } else if (!foundSite) {
+                            self.currentSelectedKeyData.costFactor = 0;
+                            self.currentSelectedKeyData.rating = "";
+                            self.currentSelectedKeyData.certified = undefined;
+                        }
+                    });
                 });
         }
     }

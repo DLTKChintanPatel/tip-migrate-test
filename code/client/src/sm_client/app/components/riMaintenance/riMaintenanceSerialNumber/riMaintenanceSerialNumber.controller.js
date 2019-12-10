@@ -1,4 +1,4 @@
-// LINT_TAG 307155E197BB0EB61AB25178ACA42B967E99AD1C01643B9B1AC808B15A0F9E8F
+// LINT_TAG FBC9FB2962B53FB9F376ED4704D9DF2A4A7E979B9C2661C6E931251683B4CA4D
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -45,6 +45,62 @@ class RiMaintenanceSerialNumberController extends RiMaintenanceController {
         if (this.validateSerialList()) {
             this.parentscope[this.saveevent](angular.copy(this.RISerialData));
         }
+    }
+
+    addSerialsFromFile () {
+        this.invalidSerialRange = false;
+        this.getSerialsFromFile().then((serials) => {
+            if (serials.length) {
+                let params = {
+                    "serialNumbers":         serials,
+                    "preexistSerialNumbers": this.RISerialData.map(item => item.beginningSn),
+                    "quantity":              this.domain.currentSelectedRI.lotQty,
+                    "serialPattern":         this.serialNumberParams.serialPattern,
+                    "moduleType":            'RI',
+                    "partNumber":            this.domain.riIdentRec.riRecord ? this.domain.riIdentRec.riRecord.partNumber : this.domain.currentSelectedRI.partNumber,
+                    "checkDupPnSn":          this.domain.riSetup.checkDupPnSn,
+                    "businessUnit":          this.domain.riIdentRec.riRecord ? this.domain.riIdentRec.riRecord.businessUnit : this.domain.currentSelectedRI.businessUnit
+                };
+                this.dataService.validateSerialNumbers(params).then(data => {
+                    if (data.data.message) {
+                        switch (data.data.messageCode) {
+                            case 4:
+                                this.invalidSerialRange = false;
+                                if (this.domain.riSetup.checkDupPnSn == "M") {
+                                    this.invalidInput = false;
+                                    this.infoMessage = this.vari[0].DUPLICATE_SERIAL_M;
+                                    angular.element('#confirmModalRiSerial').modal('show');
+                                }
+                                if (this.domain.riSetup.checkDupPnSn == "P") {
+                                    this.invalidInput = true;
+                                    this.warningMessage = this.vari[0].DUPLICATE_SERIAL_P;
+                                    angular.element('#warningMessRiSerial').modal('show');
+                                }
+                                break;
+                            default:
+                                this.invalidSerialRange = true;
+                                this.invalidSerialRangeMessage = this.getVariMessage(data.data.message);
+                                if (data.data.message == 'SERIAL_IS_TOO_LONG') {
+                                    this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%1%', data.data.errorSerial);
+                                } else if (data.data.message == 'SERIAL_DOES_NOT_MATCH_PATTERN') {
+                                    this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%1%', data.data.errorSerial);
+                                    this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%2%', data.data.errorPattern);
+                                }
+                        }
+                    } else {
+                        for (let serial of data.data.serialNumbers) {
+                            this.RISerialData.push({
+                                "beginningSn":  serial,
+                                "endingSn":     serial,
+                                "businessUnit": this.domain.riIdentRec.riRecord ? this.domain.riIdentRec.riRecord.businessUnit : this.domain.currentSelectedRI.businessUnit
+                            });
+                        }
+                        this.serialNumberParams.numberOfSn = this.RISerialData.length;
+                        this.invalidInput = false;
+                    }
+                });
+            }
+        });
     }
 
     generateSerialNums() {

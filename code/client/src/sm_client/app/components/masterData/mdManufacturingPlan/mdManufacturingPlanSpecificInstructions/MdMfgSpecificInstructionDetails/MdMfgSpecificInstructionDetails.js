@@ -1,4 +1,4 @@
-// LINT_TAG D483EB9A48A856E10E7CCB5EF600DE98F612CDA7D77F1328A7E038FBF9A7E279
+// LINT_TAG B4FDA35BF9703F22E5772016A9A7DFE6EC4F3293BE1D306F5B457087C2A3A32
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -10,21 +10,21 @@ import * as dx from 'DevExpress';
 import specificInstructionDetailsComponent from '../../../../codeMaintenance/specificInstruction/specificInstructionDetails/specificInstructionDetails.component';
 
 let mfgSpecificInstructionDetails = angular.module('mfgspecificinstructiondetails', [
-    'ui.router','dx','ngSanitize','ui.sortable'
+    'ui.router', 'dx', 'ngSanitize', 'ui.sortable'
 ])
-.config(($stateProvider, $urlRouterProvider)=>{
-    $urlRouterProvider.otherwise('/');
+    .config(($stateProvider, $urlRouterProvider)=>{
+        $urlRouterProvider.otherwise('/');
 
-    $stateProvider
-        .state('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructiondetails', {
-            url: '/mfgspecificinstructiondetails',
-            template: '<mfgspecificinstructiondetails></mfgspecificinstructiondetails>',
-            params: {
-                invokeCreateNew : false,
-                initialValues: null
-            }
-        });
-})
-.directive('mfgspecificinstructiondetails', specificInstructionDetailsComponent)
+        $stateProvider
+            .state('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructiondetails', {
+                "url":      '/mfgspecificinstructiondetails',
+                "template": '<mfgspecificinstructiondetails></mfgspecificinstructiondetails>',
+                "params":   {
+                    "invokeCreateNew": false,
+                    "initialValues":   null
+                }
+            });
+    })
+    .directive('mfgspecificinstructiondetails', specificInstructionDetailsComponent);
 
 export default mfgSpecificInstructionDetails;

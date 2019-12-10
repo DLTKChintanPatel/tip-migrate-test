@@ -1,4 +1,4 @@
-// LINT_TAG 3DDB38D7CFC94D4CC8FDF2367C8CC97D817D21272202681D12EE980DD5DC550E
+// LINT_TAG 38435B62B39199B36FB9D555AA92075D19ABF572609599B31944FFBF52A1267E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -40,6 +40,11 @@ class ReceivingInspectionController extends ComponentController {
                 this.springlogout();
             }
         });
+
+        if (!this.$state.previousState.name.includes('receivinginspection')) {
+            this.domain.clear();
+            this.domain.setRiSetup({});
+        }
 
         this.loading = false;
         this.domain.isScreenReadOnly = true;
@@ -489,7 +494,7 @@ class ReceivingInspectionController extends ComponentController {
     }
 
     subscribeRecordLockUpdate(record) {
-        //GT process is implemented differently than other module. 
+        //GT process is implemented differently than other module.
         if (this.notificationService) {
             if (record && record.risn > 0) {
                 //First unsubscribe existing topics so we don't have user subscribed to duplicate topic.
@@ -587,7 +592,7 @@ class ReceivingInspectionController extends ComponentController {
                         this.unlockRecord(this.domain.currentSelectedRI.risn);
                         this.domain.lockedByOther = false;
                         if (this.notificationService) { //This is being called from RiInspectionModals so we need to skip the execution if it's not defined
-                            this.notificationService.unsubscribe("RI" + this.domain.currentSelectedRI.risn + this.userData.businessUnit, this);    
+                            this.notificationService.unsubscribe("RI" + this.domain.currentSelectedRI.risn + this.userData.businessUnit, this);
                         }
                     }
                 }
@@ -806,6 +811,35 @@ class ReceivingInspectionController extends ComponentController {
         params.businessUnit = this.userData.businessUnit;
         params.risn = this.domain.currentSelectedRI.risn;
         return params;
+    }
+
+    validateAssociatedSubTierSuppliers() {
+        let partStatusRequestDTO = {
+            "partNumber":     this.domain.currentSelectedRI.partNumber,
+            "businessUnit":   this.userData.businessUnit,
+            "supplierNumber": this.domain.currentSelectedRI.supplier,
+            "siteCode":       this.domain.currentSelectedRI.siteCode,
+        };
+        return this.dataService.getPartStatusRecord(partStatusRequestDTO)
+            .then(data => {
+                if (data.data.message) {
+                    let msg = data.data.message;
+                    this.showWarningMessage(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.srPartStatusData = data.data;
+                    if (this.domain.currentSelectedRI.inspStatus == "C" ||
+                        this.srPartStatusData.usesSubTierSuppliers == 'F' ||
+                        (this.domain.riSetup.activateSubTierSupplier == "R" &&
+                        this.domain.currentSelectedAssociatedSubTierSuppliers.length == 0)) {
+                        let msg = this.vari[0].PART_RECEIVED_IS_FLAGED_FOR_USING_SUB_TIER_SUPPLIER_AND_SYSTEM_IS_SETUP_TO_REQUIRE_SUB_TIRE_ENTRY;
+                        msg = msg.replace("%1%", this.domain.currentSelectedRI.partNumber);
+                        this.showWarningMessage(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        return false;
+                    } else {
+                        return true;
+                    }
+                }
+            });
     }
 
     showWarningMessage(msg, decision) {

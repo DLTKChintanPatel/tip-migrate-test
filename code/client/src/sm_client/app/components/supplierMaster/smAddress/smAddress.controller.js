@@ -1,4 +1,4 @@
-// LINT_TAG 4D919902A1992C5948498403827D8E021C08C297948F7406156D66C6306F1C7A
+// LINT_TAG B0B6CD8E1CCB1919BC3767E3CFEFA2D050C396943B8F99DD2612DD4F6B0E4AA7
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -53,12 +53,12 @@ class SmAddressController extends SupplierMasterController {
 
             if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
                 self.domain.setSupplierReadOnly(true);
-                self.setScreenViewOnly();
+                self.setScreenViewOnly(true);
             } else {
                 self.domain.setSupplierReadOnly(false);
                 self.isSmGeneralViewOnly = !self.userCanEdit;
                 if ( self.isSmGeneralViewOnly ) {
-                    self.setScreenViewOnly();
+                    self.setScreenViewOnly(true);
                 }
                 if ( self.domain.rwChange ) {
                     self.$state.go(self.stateName, {}, { "reload": self.stateName });
@@ -77,12 +77,12 @@ class SmAddressController extends SupplierMasterController {
 
             if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
                 self.domain.setSupplierReadOnly(true);
-                self.setScreenViewOnly();
+                self.setScreenViewOnly(true);
             } else {
                 self.domain.setSupplierReadOnly(false);
                 self.isSmGeneralViewOnly = !self.userCanEdit;
                 if ( self.isSmGeneralViewOnly ) {
-                    self.setScreenViewOnly();
+                    self.setScreenViewOnly(true);
                 }
                 if ( self.domain.rwChange ) {
                     self.$state.go(self.stateName, {}, { "reload": self.stateName });
@@ -658,10 +658,19 @@ class SmAddressController extends SupplierMasterController {
     }
 
     /**Set scrren in view only mode */
-    setScreenViewOnly() {
-        this.isSmAddressViewOnly = true;
-        let combinedArrayOfAllSection = [ this.criticalView, this.adminDrawerView ];
-        super.setScreenViewOnly(combinedArrayOfAllSection);
+    setScreenViewOnly(viewOnly) {
+        if (viewOnly) {
+            this.isSmAddressViewOnly = true;
+            let combinedArrayOfAllSection = [ this.criticalView, this.adminDrawerView ];
+            super.setScreenViewOnly(combinedArrayOfAllSection);
+        } else {
+            this.isSmAddressViewOnly = false;
+            let combinedArrayOfAllSection = [ this.criticalView, this.adminDrawerView ];
+            this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+            this.lookUpUIElementById["siteCode"].isReadOnly = false;
+            this.lookUpUIElementById["useForReports"].isReadOnly = false;
+            this.assignViewDataSources(this.criticalView, this.adminDrawerView);
+        }
     }
 
     validateSiteCode() {
@@ -778,15 +787,15 @@ class SmAddressController extends SupplierMasterController {
             let combinedArrayOfAllSection = [ this.criticalView, this.adminDrawerView ];
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             this.enableDisableField();
-            /*             if(this.smRecord){
+            /*if(this.smRecord){
                 if(this.smRecord.smStatus && this.smRecord.smStatus !== 'NEW'){
-                    this.setScreenViewOnly();
+                    this.setScreenViewOnly(true);
                 }
             } */
             this.drawAsterisks();
             this.applyMenuItemAccess();
             if ( this.isSmAddressViewOnly ) {
-                this.setScreenViewOnly();
+                this.setScreenViewOnly(true);
             }
         });
     }
@@ -896,7 +905,7 @@ class SmAddressController extends SupplierMasterController {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
         if (this.userData.restrictSupplier || this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V" || !this.userCanEdit) {
-            this.setScreenViewOnly();
+            this.setScreenViewOnly(true);
         }
     }
 
@@ -907,12 +916,12 @@ class SmAddressController extends SupplierMasterController {
     //     }
     // }
     createAddress() {
+        this.defaultUiFields();
         this.emptySiteInfo();
         this.setDefaultValues();
         this.smRecord.isSmUpdating = "F";
         this.smRecord.isSmCreating = "T";
-        this.lookUpUIElementById["siteCode"].isReadOnly = false;
-        this.lookUpUIElementById["useForReports"].isReadOnly = false;
+        this.setScreenViewOnly(false); 
         this.dataModified();
     }
 
@@ -1048,6 +1057,12 @@ class SmAddressController extends SupplierMasterController {
         }
         this.lookUpUIElementById.siteCode.isReadOnly = false;
         this.assignViewDataSources(this.criticalView, this.adminDrawerView);
+        
+        if ((!this.activateBySiteCode) && (this.smRecord.siteCode == this.userData.businessUnitObj.defaultSiteCode)) {
+            this.setScreenViewOnly(true);
+        } else {
+            this.setScreenViewOnly(false); 
+        }
     }
 
     openLoginIdFindFormForPrimaryInternalContact() {

@@ -1,6 +1,6 @@
 <div id="reporting" class="white-bk">
     <div class="row">
-        <div class="col-md-6">
+        <div class="col-md-12">
             <fieldset class="scheduler-border">
                 <!--<div class="row equal-margin">
                     <div class="col-md-12">
@@ -10,12 +10,12 @@
                         </div>
                     </div>
                 </div> -->
-                <div class="row equal-margin">
-                    <div class="col-md-6">
-                        <div class="pull-right">
-                            <label>{{vm.vari[0].DISCREPANCY}}</label>
-                            <select class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.typeDisPopup" ng-change="vm.dataModified()" ng-options="option.value as option.label for option in vm.dispPopUps" style="width:auto; display:inline"></select>
-                        </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3" style="text-align: right">
+                        <label>{{vm.vari[0].DISCREPANCY}}</label>
+                    </div>
+                    <div class="col-md-2">
+                        <select class="form-control" style="width:100%" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.typeDisPopup" ng-change="vm.dataModified()" ng-options="option.value as option.label for option in vm.dispPopUps" style="width:auto; display:inline"></select>
                     </div>
                     <div class="col-md-6">
                         <label>
@@ -24,12 +24,12 @@
                         </label>                                  
                     </div>
                 </div>
-                <div class="row equal-margin">
-                    <div class="col-md-6">
-                        <div class="pull-right">
-                            <label>{{vm.vari[0].CAUSE_CORRECTIVE_ACTION}}</label>
-                            <select class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.typeCaPopup" ng-change="vm.dataModified()" ng-options="option.value as option.label for option in vm.caCoPopUps" style="width:auto; display:inline"></select>
-                        </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3" style="text-align: right">
+                        <label>{{vm.vari[0].CAUSE_CORRECTIVE_ACTION}}</label>
+                    </div>
+                    <div class="col-md-2">
+                        <select class="form-control" style="width:100%" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.typeCaPopup" ng-change="vm.dataModified()" ng-options="option.value as option.label for option in vm.caCoPopUps" style="width:auto; display:inline"></select>
                     </div>
                     <div class="col-md-6">
                         <label>
@@ -38,12 +38,12 @@
                         </label>                                  
                     </div>
                 </div>
-                <div class="row equal-margin">
-                    <div class="col-md-6">
-                        <div class="pull-right">
-                            <label>{{vm.vari[0].FOLLOW_UP}}</label>
-                            <select class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.typeFlwPopup" ng-change="vm.dataModified()" ng-options="option.value as option.label for option in vm.flwPopUps" style="width:auto; display:inline"></select>
-                        </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-3" style="text-align: right">
+                        <label>{{vm.vari[0].FOLLOW_UP}}</label>
+                    </div>
+                    <div class="col-md-2">
+                        <select class="form-control" style="width:100%" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.typeFlwPopup" ng-change="vm.dataModified()" ng-options="option.value as option.label for option in vm.flwPopUps" style="width:auto; display:inline"></select>
                     </div>
                     <div class="col-md-6">
                         <label>

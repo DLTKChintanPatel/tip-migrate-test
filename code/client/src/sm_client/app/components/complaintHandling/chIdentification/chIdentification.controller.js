@@ -1,4 +1,4 @@
-// LINT_TAG 7FD9647417B989507621DA03723E37509863C44BBB728592FB491910A2E9601F
+// LINT_TAG 1B6121A4D9F98DCFD7B5A6F64260E99F3B935A53BAF835A257AF34C822CFC3F6
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -613,11 +613,12 @@ class ChIdentificationController extends ComplaintHandlingController {
                         this.updateViews();
                         this.domain.isChUpdating = false;
                         this.isChUpdating = false;
-                        this.isChCreating = false;
+                        this.domain.isChCreating = false;
                         this.paDateCheckedStatus = null;
                         this.isPaCommentsUpdating = false;
                         this.paUpdatedComments = null;
                     } else {
+                        this.domain.isChCreating = false;
                         this.domain.setChType({});
                         super.navigateToPage('chproductcomplaint');
                     }
@@ -901,7 +902,6 @@ class ChIdentificationController extends ComplaintHandlingController {
     }
 
     getSerialCreate() {
- 
         let params = {
             "chsn":         this.chRecord.chsn,
             "businessUnit": this.chRecord.businessUnit,
@@ -968,6 +968,42 @@ class ChIdentificationController extends ComplaintHandlingController {
         this.serialPattern = "";
         this.startSerialNum = "";
         this.endSerialNum = "";
+    }
+
+    addSerialsFromFile () {
+        this.invalidSerialRange = false;
+        this.getSerialsFromFile().then((serials) => {
+            if (serials.length) {
+                let params = {
+                    "serialNumbers":         serials,
+                    "preexistSerialNumbers": this.traceBySerialGridData.map(item => item.serialNumber),
+                    "serialPattern":         this.serialPattern,
+                    "quantity":              this.chRecord.chLotQty,
+                    "moduleType":            'CH',
+                    "businessUnit":          this.userData.businessUnit
+                };
+                this.dataService.validateSerialNumbers(params).then(data => {
+                    if (data.data.message) {
+                        this.invalidSerialRange = true;
+                        this.invalidSerialRangeMessage = this.getVariMessage(data.data.message);
+                        if (data.data.message == 'SERIAL_IS_TOO_LONG') {
+                            this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%1%', data.data.errorSerial);
+                        } else if (data.data.message == 'SERIAL_DOES_NOT_MATCH_PATTERN') {
+                            this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%1%', data.data.errorSerial);
+                            this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%2%', data.data.errorPattern);
+                        }
+                    } else {
+                        for (let serial of data.data.serialNumbers) {
+                            this.traceBySerialGridData.push({
+                                "serialNumber": serial
+                            });
+                            this.disOkRemoveSerialBtn = false;
+                        }
+                        this.numberOfSn = this.traceBySerialGridData.length;
+                    }
+                });
+            }
+        });
     }
 
     generateSerialNums() {
@@ -2179,8 +2215,7 @@ class ChIdentificationController extends ComplaintHandlingController {
         }
         if (this.traceBySerialGridData.length == 0) {
             this.disOkRemoveSerialBtn = true;
-        }
-        else {
+        } else {
             this.disOkRemoveSerialBtn = false;
         }
     }
@@ -2289,7 +2324,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                 case "stateChange":
                     if (event) {
                         //Need to show warning when user wants to navigate to different screen without creating a CH
-                        if (!this.isFromChUIConfig && !this.chRecord.chsn && !this.continueWithoutSaving) {
+                        if (!super.getGoingToState().includes('chidentification') && !this.isFromChUIConfig && (this.domain.isChUpdating || (this.domain.isChCreating && (this.chRecord.chsn === null || this.chRecord.chsn === undefined))) && !this.continueWithoutSaving) {
                             this.goingToStateWithoutSaving = super.getGoingToState();
                             event.preventDefault();
                             doLogout = false;
@@ -2305,8 +2340,16 @@ class ChIdentificationController extends ComplaintHandlingController {
                         super.unlockCh(this.chRecord.chsn);
                         this.domain.stateToReturn = null;
                     }
+                    if (!super.getGoingToState().includes('chidentification') && this.domain.isChCreating) {
+                        this.domain.clear();
+                        this.domain.isChUpdating = false;
+                        this.domain.isChCreating = false;
+                        super.emptyHeaderInfo(this.parentScope);
+                    }
                     this.domain.lockedByOther = false;
-                    this.notificationService.unsubscribe("CH" + this.chRecord.chsn + this.userData.businessUnit, this);
+                    if (this.chRecord && this.chRecord.chsn) {
+                        this.notificationService.unsubscribe("CH" + this.chRecord.chsn + this.userData.businessUnit, this);
+                    }
                     doLogout = false;
                     break;
                 case "tip:download":

@@ -1,4 +1,4 @@
-// LINT_TAG A637DD006549572FC3426ACD7790D84C921A988BFCE99EAF321E2D542EE92CB2
+// LINT_TAG 4DC0A139FA35EAC6BAA81984487F598CE105B9F1F8129DB68D0CEE1F291ABC50
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -22,6 +22,7 @@ let RITraceableResult = angular.module('RITraceableResult', [
                 "template": '<traceableresult></traceableresult>',
                 "params":   {
                     "ncsn": null,
+                    "risn": null,
                 },
             });
     })

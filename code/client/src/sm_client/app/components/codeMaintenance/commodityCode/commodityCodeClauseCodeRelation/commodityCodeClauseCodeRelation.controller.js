@@ -17,6 +17,7 @@ class CommodityCodeClauseCodeRelationController extends CommodityCodeController 
         this.commodityCodeClauseCodeRelationListGridContainer = this.enums.COMMODITY_CODE_CLAUSE_CODE_RELATION_LIST_GRID_CONTAINER;
         this.commodityCodeClauseCodeRelationListGenericName = this.enums.COMMODITY_CODE_CLAUSE_CODE_RELATION_LIST_GENERIC_NAME;
         this.commodityCodeClauseCodeRelationListData = [];
+        this.originalClauseCodeRelationData = [];
         //this.gridConfig = this.getGridConfig();
         this.domain.deleteDisable = true;
         this.domain.saveDataDisable = true;
@@ -38,7 +39,7 @@ class CommodityCodeClauseCodeRelationController extends CommodityCodeController 
             self_.vari = self.dataService.returnLanguage();
         } );
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
-            self_.loadCommodityCodeClauseCodeRelationList();
+            self_.loadData();
         } );
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
             self_.saveData();

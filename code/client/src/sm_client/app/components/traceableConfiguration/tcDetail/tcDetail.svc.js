@@ -287,7 +287,7 @@ class tcDetailService {
                 "alignment":    'center',
                 "dataField":    'workOrder',
                 "allowEditing": userCanEdit,
-                "caption":      lang.WORK_ORDER
+                "caption":      lang.LOWER_LEVEL_WORK_ORDER
             },
             {
                 "alignment":          'center',

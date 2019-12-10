@@ -1,4 +1,4 @@
-// LINT_TAG 3C473A028EA9410688CF2E9E1DE23B8E28628A7D7077E7AAA1648DC1EBA90839
+// LINT_TAG 80E6EF48665D5C09B1156A93FD899AC9F3B63F8DDCE210E3ABD40E6336FAAEDA
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -280,6 +280,10 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         } else {
             this.specificInstructionRecord.specificInstruction = '';
         }
+        setTimeout( function () {
+            $('.note-editable').attr('contenteditable', true);
+            $('#summernote').summernote('enable');
+        }, 500 );
     }
 
     cancelChanges () {
@@ -626,6 +630,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                         this.warningMessage = this.getVariMessage(data.message);
                         angular.element( "#specificInstructionDetailsWarningModal" ).modal( "show" );
                     } else {
+                        if (this.isInMfgPlanSpecificInstruction() && this.domain.isCreatingNewSpecificInstruction == true) {
+                            this.$scope.$emit("HIDE_HEADER", "HIDE_HEADER");
+                        }
                         this.domain.isCreatingNewSpecificInstruction = false;
                         this.domain.isDataModified = false;
                         this.domain.saveDataDisable = true;
@@ -760,7 +767,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     updateSpecificInstructionGridData () {
         if ( this.specificInstructionRecord.specInstRev > 1 ) {
             if ( this.domain.specificInstructionGridData && this.domain.specificInstructionGridData.length > 0 ) {
-                let rowIndex = this.domain.specificInstructionGridData.indexOf( this.domain.currentSelectedSpecificInstructionRecord );
+                let rowIndex = this.domain.specificInstructionGridData.findIndex(rec => rec.snSpecInstructionsPk == this.domain.currentSelectedSpecificInstructionRecord.snSpecInstructionsPk);
                 if ( rowIndex > -1 ) {
                     if ( this.specificInstructionRecord.RStatus == this.originalRStatus ) {
                         this.domain.specificInstructionGridData[rowIndex] = this.specificInstructionRecord;
@@ -774,7 +781,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 this.domain.specificInstructionGridData.push(this.specificInstructionRecord);
             }
             if ( this.domain.currentSpecificInstructionGridResults && this.domain.currentSpecificInstructionGridResults.length > 0 ) {
-                let rowIndex = this.domain.currentSpecificInstructionGridResults.indexOf( this.domain.currentSelectedSpecificInstructionRecord );
+                let rowIndex = this.domain.currentSpecificInstructionGridResults.findIndex(rec => rec.snSpecInstructionsPk == this.domain.currentSelectedSpecificInstructionRecord.snSpecInstructionsPk);
                 if ( rowIndex > -1 ) {
                     if ( this.specificInstructionRecord.RStatus == this.originalRStatus ) {
                         this.domain.currentSpecificInstructionGridResults[rowIndex] = this.specificInstructionRecord;

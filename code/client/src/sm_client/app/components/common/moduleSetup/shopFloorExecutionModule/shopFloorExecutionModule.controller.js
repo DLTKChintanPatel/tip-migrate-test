@@ -1,4 +1,4 @@
-// LINT_TAG CE1A372DCC34B4B90304926D453909B14B39744B7275ECF675E11CD16A24C6F5
+// LINT_TAG 239C565A176BD82D2C182E0CB5CB1D45F807025BCFAA57E9A65F2DE3B0D0539F
 'use strict';
 var parentScope = {};
 var currentScope = {};
@@ -35,6 +35,8 @@ class ShopFloorExecutionModuleController {
         data.sfePwadmin.alwRmvHold = data.sfePwadmin.alwRmvHold == 'T' ? true : false;
         data.sfePwadmin.alwAssocMfgPlan = data.sfePwadmin.alwAssocMfgPlan == 'T' ? true : false;
         data.sfePwadmin.alwAddRequirement = data.sfePwadmin.alwAddRequirement == 'T' ? true : false;
+        data.sfePwadmin.allowApprovalOverride = data.sfePwadmin.allowApprovalOverride == 'T' ? true : false;
+        data.sfePwadmin.alwEditWorkOrder = data.sfePwadmin.alwEditWorkOrder == 'T' ? true : false;
         return data;
     }
 
@@ -53,6 +55,8 @@ class ShopFloorExecutionModuleController {
         shopFloorExecution.alwRmvHold = shopFloorExecution.alwRmvHold == true ? 'T' : 'F';
         shopFloorExecution.alwAssocMfgPlan = shopFloorExecution.alwAssocMfgPlan == true ? 'T' : 'F';
         shopFloorExecution.alwAddRequirement = shopFloorExecution.alwAddRequirement == true ? 'T' : 'F';
+        shopFloorExecution.allowApprovalOverride = shopFloorExecution.allowApprovalOverride == true ? 'T' : 'F';
+        shopFloorExecution.alwEditWorkOrder = shopFloorExecution.alwEditWorkOrder == true ? 'T' : 'F';
 
         if (!shopFloorExecution.securityGroup) shopFloorExecution.securityGroup = this.domain.currentSelectedSecurityGroupRecord.securityGroup;
         if (!shopFloorExecution.businessUnit) shopFloorExecution.businessUnit = this.userData.businessUnit;

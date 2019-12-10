@@ -1,4 +1,4 @@
-// LINT_TAG A2A7A0D078A0D663E1D0690A314161A0FCC3892BE93DB9475C323525D16A6064
+// LINT_TAG 1B9EE327A7802421565069F0C2005A243C5B4373B8CB62EAB1D16DA61E157F48
 'use strict';
 import $log from 'hlog';
 import SourceInspectionController from '../sourceInspection.controller';
@@ -477,6 +477,57 @@ class SourceIdentificationController extends SourceInspectionController {
         this.invalidSerialRangeMessage = '';
     }
 
+    addSerialsFromFile () {
+        this.invalidSerialRange = false;
+        this.getSerialsFromFile().then((serials) => {
+            if (serials.length) {
+                let params = {
+                    "serialNumbers":         serials,
+                    "preexistSerialNumbers": this.serialsList,
+                    "quantity":              this.domain.currentSelectedRI.lotQty,
+                    "serialPattern":         this.serialPattern,
+                    "moduleType":            'RI',
+                    "partNumber":            this.domain.currentSelectedRI.partNumber,
+                    "checkDupPnSn":          this.domain.riSetup.checkDupPnSn,
+                    "businessUnit":          this.domain.currentSelectedRI.businessUnit
+                };
+                this.dataService.validateSerialNumbers(params).then(data => {
+                    if (data.data.message) {
+                        switch (data.data.messageCode) {
+                            case 4:
+                                this.invalidSerialRange = false;
+                                if (this.domain.riSetup.checkDupPnSn == "M") {
+                                    this.invalidInput = false;
+                                    this.infoMessage = this.vari[0].DUPLICATE_SERIAL_M;
+                                    angular.element('#confirmModalRiSerial').modal('show');
+                                }
+                                if (this.domain.riSetup.checkDupPnSn == "P") {
+                                    this.invalidInput = true;
+                                    this.warningMessage = this.vari[0].DUPLICATE_SERIAL_P;
+                                    angular.element('#warningMessRiSerial').modal('show');
+                                }
+                                break;
+                            default:
+                                this.invalidSerialRange = true;
+                                this.invalidSerialRangeMessage = this.getVariMessage(data.data.message);
+                                if (data.data.message == 'SERIAL_IS_TOO_LONG') {
+                                    this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%1%', data.data.errorSerial);
+                                } else if (data.data.message == 'SERIAL_DOES_NOT_MATCH_PATTERN') {
+                                    this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%1%', data.data.errorSerial);
+                                    this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%2%', data.data.errorPattern);
+                                }
+                        }
+                    } else {
+                        for (let serial of data.data.serialNumbers) {
+                            this.serialsList.push(serial);
+                        }
+                        this.invalidInput = false;
+                    }
+                });
+            }
+        });
+    }
+
     generateSerialNums () {
         let params = {
             "serialPattern":  this.serialPattern,
@@ -561,7 +612,7 @@ class SourceIdentificationController extends SourceInspectionController {
             this.errorMessage = this.siConfigData.dfltContact1;
         }
         if ( this.siConfigData.dfltContact2 ) {
-            this.errorMessage = this.errorMessage + this.siConfigData.dfltContact2;
+            this.errorMessage = this.errorMessage + " " + this.siConfigData.dfltContact2;
         }
         angular.element( "#warnMess" ).modal( 'show' );
     }

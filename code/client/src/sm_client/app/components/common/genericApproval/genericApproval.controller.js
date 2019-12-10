@@ -1,4 +1,4 @@
-// LINT_TAG 3E36245771DDCDDD3753115CF8DE0D554367E8A8269CC82DCE7B630B80C80CB1
+// LINT_TAG CA32751A1BFBCD85135A6F1752BF84805CE5B96CE45DC54759C12EC47D552402
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../components/grid/grid.controller';
@@ -58,19 +58,19 @@ class GaApprovalsController extends ComponentController {
             }
         } );
 
-        this.getMdSetup();
+        this.getSfeSetup();
         this.activate();
     }
 
-    getMdSetup() {
+    getSfeSetup() {
         let params = {
-            "moduleType":   "MD",
-            "businessUnit": this.userData.businessUnit
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
         };
-        return this.dataService.getModuleSetupData(params)
+        return this.dataService.getSFEPwAdmin(params)
             .then(result => result.data)
             .then(data => {
-                this.mdSetup = data.mdPwadmin;
+                this.sfeSetup = data.sfePwAdmin;
             });
     }
 
@@ -192,7 +192,7 @@ class GaApprovalsController extends ComponentController {
                     this.selectedRowData = this.gaRowData;
                 }
             }
-            if ((this.mdSetup.alwAddRequirement == "T") && (!this.isViewOnly())) {
+            if ((this.sfeSetup.alwAddRequirement == "T") && (!this.isViewOnly())) {
                 this.initDragging( e.element, this );
             }
         };

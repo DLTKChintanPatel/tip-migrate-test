@@ -1,4 +1,4 @@
-// LINT_TAG CE670A9106C741F7B1ACBB8C49537436B2893373A084B7F1F1CBD2B2D974DDB5
+// LINT_TAG 378A068674499903F8BA5933DFECD8FCC69632982D3781981B408F04281A9320
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -295,10 +295,9 @@ class IpInspectInspectController extends IpInspectController {
                     defectCodeList.push({ "defectCode": '' });
                     col.lookup = {
                         "dataSource": function (options) {
-                            var dataSourceConfiguration = {
+                            return {
                                 "store": defectCodeList
                             };
-                            return dataSourceConfiguration;
                         },
                         "valueExpr":   'defectCode',
                         "displayExpr": 'defectCode',
@@ -333,10 +332,9 @@ class IpInspectInspectController extends IpInspectController {
                     gOperationStatusList.push({ "statusCode": '' });
                     col.lookup = {
                         "dataSource": function (options) {
-                            var dataSourceConfiguration = {
+                            return {
                                 "store": gOperationStatusList
                             };
-                            return dataSourceConfiguration;
                         },
                         "valueExpr":   'statusCode',
                         "displayExpr": 'statusCode'
@@ -387,6 +385,14 @@ class IpInspectInspectController extends IpInspectController {
         };
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
+            if (e.dataField == 'defectCode' && e.parentType == 'dataRow' && !(e.row.data.isMeasurementFailed || (e.row.data.measurementType == 'A' && e.row.data.attribute == 'FAIL'))) {
+                e.cancel = true;
+                return;
+            }
+            if (e.dataField == 'operationStatus' && e.parentType == 'dataRow' && !(e.row.data.attribute || (e.row.data.measure !== null && e.row.data.measure !== undefined))) {
+                e.cancel = true;
+                return;
+            }
             if (e.dataField == "attribute" || e.dataField == "operationStatus" || e.dataField == "defectCode") {
                 e.editorOptions.onFocusIn = function (e1) {
                     if (!(e1.component.option("opened")) && !self.hasValidationFailed(e.row.data.critCode, e.row.data.pk)) {
@@ -1829,19 +1835,24 @@ class IpInspectInspectController extends IpInspectController {
         }
 
         return this.ipInspectService.ipInspectionSave( saveInspectionRowRequestDTO ).then( result =>{
-            saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
-            if ( rowData ) {
-                if ( angular.isArray( result.ipCrit ) ) {
-                    for ( let i = 0; i < rowData.length; i++ ) {
-                        angular.merge( rowData[i], result.ipCrit[i] );
-                        angular.merge( rowData[i], saveChecks ); //Reset criteria save state.
+            if (result.message) {
+                let warningMessage = self.getVariMessage(result.message);
+                this.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
+                if (rowData) {
+                    if (angular.isArray(result.ipCrit)) {
+                        for (let i = 0; i < rowData.length; i++) {
+                            angular.merge(rowData[i], result.ipCrit[i]);
+                            angular.merge(rowData[i], saveChecks); //Reset criteria save state.
+                        }
                     }
                 }
+                this.domain.setFlagChange(false);
+                this.resetSaveChecks();
+                super.ipDataWasSaved();
+                this.isInAutoAcceptMode = false;
             }
-            this.domain.setFlagChange( false );
-            this.resetSaveChecks();
-            super.ipDataWasSaved();
-            this.isInAutoAcceptMode = false;
         } );
     }
 

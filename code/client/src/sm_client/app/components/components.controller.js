@@ -1,4 +1,4 @@
-// LINT_TAG C1F3143C5CFE39C4B7ED69EFFB980341119C2EC26DC40F24FB67D7AC9C47F52B
+// LINT_TAG 20D1A891D763C092F813C1FB26CC3E17C25CE8DA2D4EB8909DF3DDE77CE2ACB0
 /**
  * Base controller class
  */
@@ -1546,6 +1546,28 @@ class ComponentController {
         }
 
         return keyValuePair;
+    }
+
+    getSerialsFromFile () {
+        return this.$q((resolve, reject) => {
+            let getSerialsFromFileElem = document.createElement("INPUT");
+            getSerialsFromFileElem.setAttribute('type', 'file');
+            getSerialsFromFileElem.setAttribute('accept', '.txt,.TXT');
+            getSerialsFromFileElem.addEventListener('change', (evt) => {
+                getSerialsFromFileElem.remove();
+                let fileRef = evt.target.files[0];
+                if (fileRef) {
+                    let reader = new FileReader();
+                    reader.onload = (evt1) => {
+                        resolve(evt1.target.result.match(/[^\r\n\t]+/g).map(line => line.trim()).filter(line => line.length > 0));
+                    };
+                    reader.readAsText(fileRef, 'utf-8');
+                } else {
+                    resolve([]);
+                }
+            }, false);
+            getSerialsFromFileElem.click();
+        });
     }
 }
 

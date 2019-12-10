@@ -43,6 +43,14 @@
                         </div>
                         <div class="row">
                             <div class="col-sm-3">
+                                <label>{{vm.vari[0].IDENTIFIER}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control input-sm" ng-model="vm.findForm.identifier"  name="none" autocomplete="off"/>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3">
                                 <label>{{vm.vari[0].TITLE}}</label>
                             </div>
                             <div class="col-sm-9">
@@ -54,7 +62,8 @@
                                 <label>{{vm.vari[0].DM_TYPE}}</label>
                             </div>
                             <div class="col-sm-9">
-                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.dmType"  name="none" autocomplete="off"/>
+                                <select class="form-control" ng-model="vm.findForm.dmType" ng-options="x for x in vm.dmTypeList">
+                                </select>
                             </div>
                         </div>
                         <div class="row">
@@ -62,7 +71,105 @@
                                 <label>{{vm.vari[0].DM_CATEGORY_CODE}}</label>
                             </div>
                             <div class="col-sm-9">
-                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.dmCategoryCode"  name="none" autocomplete="off"/>
+                                <select class="form-control" ng-model="vm.findForm.dmCategoryCode" ng-options="x for x in vm.dmCategoryList">
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label>{{vm.vari[0].DEPARTMENT_NUMBER}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control input-sm uppercase" ng-model="vm.findForm.departmentNumber"  name="none" autocomplete="off"/>
+                                <span ng-click="vm.openDepartmentFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" 
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label>{{vm.vari[0].ASSIGNED_TO}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.assignedTo"  name="none" autocomplete="off"/>
+                                <span  ng-click="vm.openAssignedToFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" 
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label>{{vm.vari[0].OWNER}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.owner"  name="none" autocomplete="off"/>
+                                <span ng-click="vm.openOwnerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label>{{vm.vari[0].AUTHOR}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control input-sm " tolowercase="true" ng-model="vm.findForm.author"  name="none" autocomplete="off"/>
+                                <span ng-click="vm.openAuthorFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label>{{vm.vari[0].CONTRACT}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control input-sm uppercase" ng-model="vm.findForm.contract"  name="none" autocomplete="off"/>
+                                <span ng-click="vm.openContractFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label>{{vm.vari[0].PROJECT}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control input-sm uppercase" ng-model="vm.findForm.project"  name="none" autocomplete="off"/>
+                                <span ng-click="vm.openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label>{{vm.vari[0].PRIORITY_RATING}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control input-sm uppercase" ng-model="vm.findForm.priorityRating"  name="none" autocomplete="off"/>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label>{{vm.vari[0].KEYWORD}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <select class="form-control" ng-model="vm.findForm.keyword" ng-options="x for x in vm.keywordList">
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label>{{vm.vari[0].CUSTOMER}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control input-sm uppercase" ng-model="vm.findForm.customer"  name="none" autocomplete="off"/>
+                                <span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label>{{vm.vari[0].PART_NUMBER}}</label>
+                            </div>
+                            <div class="col-sm-9">
+                                <input type="text" class="form-control input-sm uppercase" ng-model="vm.findForm.partNumber"  name="none" autocomplete="off"/>
+                                <span ng-click="vm.openPartNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
@@ -79,6 +186,8 @@
                             </div>
                             <div class="col-sm-9">
                                 <input type="text" class="form-control input-sm " ng-model="vm.findForm.factoryCode"  name="none" autocomplete="off"/>
+                                <span ng-click="vm.openFactoryFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
@@ -87,14 +196,60 @@
                             </div>
                             <div class="col-sm-9">
                                 <input type="text" class="form-control input-sm " ng-model="vm.findForm.locationCode"  name="none" autocomplete="off"/>
+                                <span ng-click="vm.openLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-sm-3">
-                                <label>{{vm.vari[0].KEYWORD}}</label>
+                                <label>{{vm.vari[0].PROGRAM_CODE}}</label>
                             </div>
                             <div class="col-sm-9">
-                                <input type="text" class="form-control input-sm " ng-model="vm.findForm.keyword"  name="none" autocomplete="off"/>
+                                <input type="text" class="form-control input-sm uppercase" ng-model="vm.findForm.programCode"  name="none" autocomplete="off"/>
+                                <span ng-click="vm.openProgramFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label>{{vm.vari[0].DATE_CREATED_FROM }}</label>
+                            </div>
+                            <div class="col-sm-4">
+                                <input type="date" class="form-control input-sm " ng-model="vm.findForm.dateCreatedFrom" />
+                            </div>
+                            <div class="col-sm-1">
+                                <label>{{vm.vari[0].DATE_CREATED_TO }}</label>
+                            </div>
+                            <div class="col-sm-4">
+                                <input type="date" class="form-control input-sm " ng-model="vm.findForm.dateCreatedTo" />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label>{{vm.vari[0].DATE_PERIODIC_REVIEW_FROM }}</label>
+                            </div>
+                            <div class="col-sm-4">
+                                <input type="date" class="form-control input-sm " ng-model="vm.findForm.datePeriodicReviewFrom" />
+                            </div>
+                            <div class="col-sm-1">
+                                <label>{{vm.vari[0].DATE_PERIODIC_REVIEW_TO }}</label>
+                            </div>
+                            <div class="col-sm-4">
+                                <input type="date" class="form-control input-sm " ng-model="vm.findForm.datePeriodicReviewTo" />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <label>{{vm.vari[0].DATE_RELEASED_FROM }}</label>
+                            </div>
+                            <div class="col-sm-4">
+                                <input type="date" class="form-control input-sm " ng-model="vm.findForm.dateReleasedFrom" />
+                            </div>
+                            <div class="col-sm-1">
+                                <label>{{vm.vari[0].DATE_RELEASED_TO_FIND_FORM }}</label>
+                            </div>
+                            <div class="col-sm-4">
+                                <input type="date" class="form-control input-sm " ng-model="vm.findForm.dateReleasedTo" />
                             </div>
                         </div>
                     </div>
@@ -121,3 +276,13 @@
     </div>
 </div>
 </div>
+
+<tipdepartmentfindform lang="vm.vari[0]" pagescope="vm"></tipdepartmentfindform>
+<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
+<tipcontractfindform lang="vm.vari[0]" pagescope="vm"></tipcontractfindform>
+<tipprojectfindform lang="vm.vari[0]" pagescope="vm"></tipprojectfindform>
+<tipcustomerfindform lang="vm.vari[0]" pagescope="vm"></tipcustomerfindform>
+<tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
+<tipfactoryfindform lang="vm.vari[0]" pagescope="vm"></tipfactoryfindform>
+<tiplocationfindform lang="vm.vari[0]" pagescope="vm"></tiplocationfindform>
+<tipprogramfindform lang="vm.vari[0]" pagescope="vm"></tipprogramfindform>

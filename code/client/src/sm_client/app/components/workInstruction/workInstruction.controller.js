@@ -1,4 +1,4 @@
-// LINT_TAG DA9910A6496A97A4A1CE6072CF42A3E845592018097BF0B3ED1A9906BA8093B8
+// LINT_TAG E470C783EE142163A14D429C189047352BC3716CD7B8D41BADB9592862F9164
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -41,7 +41,7 @@ class WorkInstructionController extends ComponentController {
         });
 
         // set moduleSetup parameter
-        this.workInstructionService.getCanUserModifyWorkOrder(this.userData.businessUnit, this.userData.consolidatedSecurityGroup.securityGroup)
+        this.workInstructionService.getCanUserModifyWorkOrder(this.userData.businessUnit, this.userData.loginId)
             .then(result => {
                 this.domain.screenIsViewOnly = !result;
                 this.domain.moduleSetupCanEdit = result;

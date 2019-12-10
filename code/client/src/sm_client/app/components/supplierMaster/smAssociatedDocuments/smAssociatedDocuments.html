@@ -2,8 +2,14 @@
     <div id="SMListParentId" class="white-bk">
         <div class="row">
             <div class="col-sm-4">
-                <button type="button" class="btn btn-primary" ng-click="vm.initSubmitDocument()" ng-disabled="vm.dmPwadmin.allowDocumentCreation == 'F'" ng-attr-title="{{ vm.vari[0].SUBMIT_DOC }}">
+                <button type="button" class="btn btn-primary" ng-click="vm.initSubmitDocument()" ng-hide="vm.internalUser || vm.restrictCustomer" ng-disabled="vm.dmPwadmin.allowDocumentCreation == 'F'" ng-attr-title="{{ vm.vari[0].SUBMIT_DOC }}">
                     <div class="fixed-length" style="width: 150px;">{{vm.vari[0].SUBMIT_DOC}}</div>
+                </button>
+                <button class="btn btn-default" ng-hide="!vm.internalUser || vm.restrictCustomer" ng-disabled="vm.isSmCommodityViewOnly" ng-click="vm.openDmDocumentFindForm()">
+                    <span class="glyphicon glyphicon-plus"></span>
+                </button>
+                <button class="btn btn-default" ng-hide="!vm.internalUser || vm.restrictCustomer" ng-disabled="vm.isSmCommodityViewOnly" ng-click="vm.clickDelete()">
+                    <span class="glyphicon glyphicon-minus"></span>
                 </button>
             </div>
             <div class="col-md-8 ">
@@ -15,11 +21,6 @@
             lang="vm.vari[0]" securitygroups="vm.securityGroups" savestate="vm.saveGridConfigOkClick" deletestate="vm.onGridConfigDeleteClick"
             pagescope="vm">
         </tipgrid>
-        <div class="fixed-footer-button" ng-show="vm.smPwadmin.allowDocumentCreation == 'T'">
-            <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.createSM()" ng-hide="vm.isSmAssocViewOnly">{{vm.vari[0].CREATE}}</button>
-            </div>
-        </div>
     </div>
 </div>
 <div class="modal2" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
@@ -108,3 +109,4 @@
 
 <tipreceiverfindform lang="vm.vari[0]" pagescope="vm"></tipreceiverfindform>
 <tipponumberfindform lang="vm.vari[0]" pagescope="vm"></tipponumberfindform>
+<tipdmtemplatefindform lang="vm.vari[0]" pagescope="vm"></tipdmtemplatefindform>

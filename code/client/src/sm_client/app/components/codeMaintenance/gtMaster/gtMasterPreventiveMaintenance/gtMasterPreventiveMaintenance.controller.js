@@ -36,7 +36,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
             self.getMasterPreventiveMaintenance();
         }
         $scope.$on('RECORD_CHANGED', function () {
-            self.updateGridRow();
+            self.getMasterPreventiveMaintenance();
         });
         $scope.$on('DELETE_DATA', function () {
             self.updateGridRow();

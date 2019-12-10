@@ -1,4 +1,4 @@
-// LINT_TAG 14D600C9BA39976B08716B889C2732958375F98CC14DC2364277D4355B632A62
+// LINT_TAG 6EE34CE17DEB8FBFAD689F738604E19343AC08A525CEA83822F2B0FB5E881D20
 'use strict';
 
 class Enums {
@@ -1213,6 +1213,10 @@ class Enums {
         // TCM Filtered Work Order Grid Container
         this.TCM_FILTERED_WORK_ORDER_BOM_GRID_CONTAINER = "tcmFilteredWordOrderBomGridContainer";
         this.AVAILABLE_MATERIAL_GRID_CONTAINER = "availableMaterialGridContainer";
+
+        // Popup 78 - Supplier Recovery
+        this.POP_UP_78_SUPPLIER_RECOVERY_CONTAINER = "caSupplierRecoveryContainer";
+        this.POP_UP_78_SUPPLIER_RECOVERY_GENERIC_NAME = "caSupplierRecoveryGenericName";
     }
 }
 

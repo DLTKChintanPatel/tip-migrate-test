@@ -1,4 +1,4 @@
-// LINT_TAG 3C7B0483F4BF922CE23C42EF0AE646FD7E0CD75186C6283D24286977BFF4BD3B
+// LINT_TAG 7515441250D62D4EE131EC43173468945970F4B62EFF5C8CEEEED542DA4D3A92
 
 'use strict';
 import $log from 'hlog';
@@ -8,6 +8,7 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClic
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { openCa6mPopUp } from '../ca6mPopUp/ca6mPopUp.controller';
+import { openCaSupplierRecoveryPopUp } from '../caSupplierRecoveryPopUp/caSupplierRecoveryPopUp.controller';
 
 class caDiscrepancyController extends CorrectiveActionController {
     constructor ( caDiscrepancyService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, caTypeDomain, messageDialogBoxService, $compile, notificationService ) {
@@ -2159,7 +2160,6 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.closureAttachmentSettings.attachmentGrp = attach;
     }
 
-    /*
     showDispPopUp() {
         if (this.caData.caTypes.typeDisPopup != null && this.caData.caTypes.typeDisPopup > 0) {
             if (this.caData.caTypes.typeDisPopup == 81) {
@@ -2169,10 +2169,16 @@ class caDiscrepancyController extends CorrectiveActionController {
                     openCa6mPopUp(this, false);
                 }, 0);
             }
+            if (this.caData.caTypes.typeDisPopup == 78) {
+                this.caSupplierRecoveryPopUpLoaded = true;
+                setTimeout(() => {
+                    angular.element('#caSupplierRecoveryPopUpForm').modal('show');
+                    openCaSupplierRecoveryPopUp(this, false);
+                }, 0);
+            }
         }
     }
-    */
-
+    
     getEditorConfig() {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();

@@ -1,4 +1,4 @@
-// LINT_TAG BAF695871AA3FE5FEF81378B615A6C53AA90ADFCD452EC2C4FFD43238F9A1CDC
+// LINT_TAG 16FF6F2EDF6F1F47DB195A9B82E00AF1EAB6180EF1EBF1E68649B2FD2C42FAD9
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -55,7 +55,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         this.currentSelectedKeyData = 0;
         this.resolveInventoryPromise;
         this.invalidInventoryListGridContainer = this.enums.INVALID_INVENTORY_LIST_GRID_CONTAINER;
-
+        this.riSubTierAssociationsToSave = [];
         this.activate();
     }
 
@@ -202,6 +202,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     }
 
     openInitiationModal() {
+        this.domain.riAssociatedSubTierSuppliersGridData = [];
         this.findFormLoaded.riinitiationmodal = true;
         this.timeout(() => {
             openRIInitiationModal(this);
@@ -219,14 +220,15 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
 
     integrateInventory() {
         return new Promise((resolve, reject) => {
-            if (this.domain.riSetup.promptToAssociateInventory === 'F') {
+            if (this.domain.riSetup.promptToAssociateInventory == 'F') {
                 resolve();
             } else {
-                this.findFormLoaded.riinventorymaster = true;
-                this.timeout(() => {
-                    openRIInventoryMasterModal(this);
-                    this.resolveInventoryPromise = resolve;
-                }, 0);
+                //Some reason riinventorymaster constructor is not getting call before calling openRIInventoryMasterModal
+                // this.findFormLoaded.riinventorymaster = true;
+                // this.timeout(() => {
+                openRIInventoryMasterModal(this);
+                this.resolveInventoryPromise = resolve;
+                // }, 500);
             }
         });
     }
@@ -311,9 +313,31 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         this.resolveInventoryPromise();
     }
 
+    riAssocaitedSubTierSuppliersCLickOk() {
+        this.riSubTierAssociationsToSave =  [];
+        if ( !this.domain.saveRiSubTiersFromInitiation ) {
+            return new Promise((resolve, reject) => {
+                resolve();
+            });
+        }
+
+        return this.validateAssociatedSubTierSuppliers().then(response => {
+            if (response) {
+                for (let i = 0; i < this.domain.currentSelectedAssociatedSubTierSuppliers.length; i++) {
+                    let associatedSubTier = {};
+                    associatedSubTier.riRecordPk = this.domain.currentSelectedRI.riRecordPk;
+                    associatedSubTier.businessUnit = this.userData.businessUnit;
+                    associatedSubTier.subTierName = this.domain.currentSelectedAssociatedSubTierSuppliers[i].supplierName;
+                    associatedSubTier.subTierNumber = this.domain.currentSelectedAssociatedSubTierSuppliers[i].supplierNumber;
+                    this.riSubTierAssociationsToSave.push(associatedSubTier);
+                }
+            }
+        });
+    }
+
     RIInitiationClickOK() {
-        this.integrateInventory()
-            .then(() => {
+        this.riAssocaitedSubTierSuppliersCLickOk().then(() => {
+            this.integrateInventory().then(() => {
                 angular.element('#riinitiationmodal').modal('hide');
                 if (this.domain.riSetup.skipactive == "T" && this.domain.modifiedRiIdentRec.riRecord.inspOrigin == "R"
                     && this.domain.skipMaster && this.domain.skipMaster.useAsSkipLot == "T"
@@ -330,7 +354,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                         qlotComplete++;
                         this.domain.skipMaster.qualLotsCompl = qlotComplete;
                         let params = {
-                            "riMaster": this.confirmModalClickNo.skipMaster
+                            "riMaster": this.domain.skipMaster
                         };
                         this.receivingInspectionService.saveRiMaster(params);
                         this.openRiNcHistoryModal();
@@ -345,17 +369,19 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                     this.doInitiation();
                 }
             });
+        });
     }
 
     doInitiation() {
         this.domain.suffixFocusId = 'Initiation';
         let params = {
             ...this.domain.initiationData,
-            "serialList":           this.domain.modifiedRiIdentRec.transactList,
-            "initialize":           true,
-            "businessUnit":         this.domain.modifiedRiIdentRec.riRecord.businessUnit,
-            "risn":                 this.domain.modifiedRiIdentRec.riRecord.risn,
-            "userAcceptedWarnings": this.domain.modifiedRiIdentRec.userAcceptedWarnings
+            "serialList":            this.domain.modifiedRiIdentRec.transactList,
+            "initialize":            true,
+            "businessUnit":          this.domain.modifiedRiIdentRec.riRecord.businessUnit,
+            "risn":                  this.domain.modifiedRiIdentRec.riRecord.risn,
+            "userAcceptedWarnings":  this.domain.modifiedRiIdentRec.userAcceptedWarnings,
+            "riSubTierAssociations": this.riSubTierAssociationsToSave
         };
         this.saveFunction = this.RIInitiationClickOK;
         return this.receivingInspectionService.getRiCriteriaList(params).then(data => {

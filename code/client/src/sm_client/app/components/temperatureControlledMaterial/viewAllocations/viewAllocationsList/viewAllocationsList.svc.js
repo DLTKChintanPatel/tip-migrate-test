@@ -1,4 +1,4 @@
-// LINT_TAG 2A245251CADDE5E9922AABB38552ACDBCDC115D7392F2F9D53C555056D287F7D
+// LINT_TAG 60F901A5CE810FE5BC72AD80D784CC222FDCFA989B885341359E61F250C37281
 'use strict';
 
 class viewAllocationsListService {
@@ -8,6 +8,10 @@ class viewAllocationsListService {
 
     getViewAllocationQueryList(params) {
         return this.dataService.getViewAllocationQueryList(params).then(result => result.data);
+    }
+
+    getMaterialExpirViewOverrideList(params) {
+        return this.dataService.getMaterialExpirViewOverrideList(params).then(result => result.data);
     }
 
     static factory ( dataService ) {

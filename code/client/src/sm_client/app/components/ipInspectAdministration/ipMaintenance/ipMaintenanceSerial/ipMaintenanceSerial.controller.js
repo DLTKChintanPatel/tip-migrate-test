@@ -1,4 +1,4 @@
-// LINT_TAG FB16204A6EC633966337B7E904E12538041CBEE421E82FCFE9A4F02B9DEB8F3D
+// LINT_TAG D46CCEB840AE2C9E4A560DD445BC47B1BF50DD83AE1E439D831EA1A058C76D2C
 'use strict';
 import $log from 'hlog';
 import IpMaintenanceController from '../ipMaintenance.controller';
@@ -218,6 +218,43 @@ class IpMaintenanceSerialController extends IpMaintenanceController {
                 "endSerialNum":   ''
             };
         }, 0);
+    }
+
+    addSerialsFromFile () {
+        this.invalidSerialRange = false;
+        this.getSerialsFromFile().then((serials) => {
+            if (serials.length) {
+                let params = {
+                    "serialNumbers":         serials,
+                    "preexistSerialNumbers": this.rangeGridData.map(item => item.serialNum),
+                    "serialPattern":         this.serialNumberParams.serialPattern,
+                    "quantity":              this.domain.inspectDetails.ipRec.lotQty,
+                    "moduleType":            'IP',
+                    "businessUnit":          this.userData.businessUnit
+                };
+                this.dataService.validateSerialNumbers(params).then(data => {
+                    if (data.data.message) {
+                        this.invalidSerialRange = true;
+                        this.invalidSerialRangeMessage = this.getVariMessage(data.data.message);
+                        if (data.data.message == 'SERIAL_IS_TOO_LONG') {
+                            this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%1%', data.data.errorSerial);
+                        } else if (data.data.message == 'SERIAL_DOES_NOT_MATCH_PATTERN') {
+                            this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%1%', data.data.errorSerial);
+                            this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%2%', data.data.errorPattern);
+                        }
+                    } else {
+                        for (let serial of data.data.serialNumbers) {
+                            this.rangeGridData.push({
+                                "beginningSn": this.serialNumberParams.endingSerial,
+                                "serialNum":   serial,
+                            });
+                        }
+                        this.serialNumberParams.numberOfSn = this.rangeGridData.length;
+                        this.invalidInput = false;
+                    }
+                });
+            }
+        });
     }
 
     generateSerialNums() {

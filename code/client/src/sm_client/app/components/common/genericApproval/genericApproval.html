@@ -12,7 +12,7 @@
         <div class="row">
             <div class="col-md-3">
                 <button class="btn btn-md btn-primary ng-binding" ng-click="vm.readyForApproval()"
-                    ng-disabled="vm.mdSetup.alwAssocMfgPlan != 'T' || vm.isViewOnly() || vm.planApprovalStatus != 'NEW'"
+                    ng-disabled="vm.sfeSetup.alwAssocMfgPlan != 'T' || vm.isViewOnly() || vm.planApprovalStatus != 'NEW'"
                     ng-attr-title="{{vm.vari[0].READY_FOR_APPROVAL}}">{{vm.vari[0].READY_FOR_APPROVAL}}</button>
             </div>
             <div class="col-md-3">
@@ -25,8 +25,8 @@
 
         <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
             <div class="pull-right">
-                <button class="btn btn-primary" type="button" name="button" ng-disabled=" vm.mdSetup.alwAddRequirement != 'T' || vm.isViewOnly() || vm.planApprovalStatus != 'WAITING' " ng-click="vm.addRequirement()">{{vm.vari[0].ADD_REQUIREMENT}}</button>
-                <button class="btn btn-primary" type="button" name="button" ng-disabled=" !!vm.selectedRowData.planApprovalStatus || vm.mdSetup.allowApprovalOverride != 'T' || vm.isViewOnly() || vm.planApprovalStatus != 'WAITING' " ng-click="vm.markApprovalAs('N/A')">{{vm.vari[0].MARK_NOT_APPLICABLE}}</button>
+                <button class="btn btn-primary" type="button" name="button" ng-disabled=" vm.sfeSetup.alwAddRequirement != 'T' || vm.isViewOnly() || vm.planApprovalStatus != 'WAITING' " ng-click="vm.addRequirement()">{{vm.vari[0].ADD_REQUIREMENT}}</button>
+                <button class="btn btn-primary" type="button" name="button" ng-disabled=" !!vm.selectedRowData.planApprovalStatus || vm.sfeSetup.allowApprovalOverride != 'T' || vm.isViewOnly() || vm.planApprovalStatus != 'WAITING' " ng-click="vm.markApprovalAs('N/A')">{{vm.vari[0].MARK_NOT_APPLICABLE}}</button>
                 <button class="btn btn-primary" type="button" name="button" ng-disabled=" !!vm.selectedRowData.planApprovalStatus || vm.isViewOnly() || vm.planApprovalStatus != 'WAITING'" ng-click="vm.validateApproval('ACC')">{{vm.vari[0].MARK_AS_APPROVED}}</button>
                 <button class="btn btn-primary" type="button" name="button" ng-disabled=" !!vm.selectedRowData.planApprovalStatus || vm.isViewOnly() || vm.planApprovalStatus != 'WAITING'" ng-click="vm.markApprovalAs('REJ')">{{vm.vari[0].MARK_AS_REJECT}}</button>
                 <button class="btn btn-primary" type="button" name="button" ng-disabled=" vm.isViewOnly() || vm.planApprovalStatus != 'WAITING'" ng-click="vm.addMemoText()">{{vm.vari[0].COMMENTS}}</button>
