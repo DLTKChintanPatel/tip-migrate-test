@@ -1,4 +1,4 @@
-// LINT_TAG 2ED8981279E05F6B7DC568D9E6E073F20A600E1CE895CE880F26E4A464FB78CF
+// LINT_TAG 789AE3B61925D5B76F4C73F6D1C1A2B63DE9145759C904102B50D6265FF984D1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -43,6 +43,7 @@ import com.tiptech.tipqadatamodel.dto.RiPriorityListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityWithNamesDTO;
 import com.tiptech.tipqadatamodel.dto.RiSetupHistDTO;
 import com.tiptech.tipqadatamodel.dto.RiSetupResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RiReportToolNumberDTO;
 import com.tiptech.tipqadatamodel.dto.RiTransactDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
@@ -3076,6 +3077,65 @@ public class ReceivingDAO extends BaseDAO {
 
             result.add(dto);
         }
+
+        return result;
+    }
+    
+    @Transactional
+    public  List<RiReportToolNumberDTO> getToolNumberList(Long risn, List<String> buList) {
+        StringBuilder sql = new StringBuilder(1024);
+
+        sql.append("SELECT DISTINCT RI_RESULT_TOOL_USAGE.CRIT_CODE, \n");
+        sql.append("	   RI_CRITERIA.CRIT_DESC, \n");
+        sql.append("	   RI_COMM_CRIT.CRIT_DESC CRITDESC, \n");
+        sql.append("	   RI_RESULT_TOOL_USAGE.TOOL_NUM, \n");
+        sql.append("	   GT_MASTER.TOOL_NUM_DESC, \n");
+        sql.append("	   RI_RESULT_TOOL_USAGE.DATE_USED, \n");
+        sql.append("	   AC_IDS.FIRSTNAME, \n");
+        sql.append("	   AC_IDS.LASTNAME, \n");
+        sql.append("	   GT_MASTER.LAST_CAL_DATE, \n");
+        sql.append("	   GT_MASTER.CAL_DUE_DATE, \n");
+        sql.append("	   GT_CAL_RECORD.GTSN \n");
+        sql.append("FROM RI_RESULT_TOOL_USAGE \n");
+        sql.append("LEFT JOIN AC_IDS ON ( \n");
+        sql.append("	RI_RESULT_TOOL_USAGE.LOGINID = AC_IDS.LOGINID AND \n");
+        sql.append("	RI_RESULT_TOOL_USAGE.BUSINESS_UNIT = AC_IDS.DFLT_BUSINESS_UNIT) \n");
+        sql.append("LEFT JOIN GT_MASTER ON ( \n");
+        sql.append("	RI_RESULT_TOOL_USAGE.TOOL_NUM = GT_MASTER.TOOL_NUM AND \n");
+        sql.append("	RI_RESULT_TOOL_USAGE.BUSINESS_UNIT = GT_MASTER.BUSINESS_UNIT) \n");
+        sql.append("LEFT JOIN GT_CAL_RECORD ON ( \n");
+        sql.append("	GT_CAL_RECORD.CAL_COMPLETE = 'T' AND \n");
+        sql.append("	RI_RESULT_TOOL_USAGE.TOOL_NUM = GT_CAL_RECORD.TOOL_NUM AND \n");
+        sql.append("	RI_RESULT_TOOL_USAGE.BUSINESS_UNIT = GT_CAL_RECORD.BUSINESS_UNIT) \n");
+        sql.append("LEFT JOIN RI_CRITERIA ON ( \n");
+        sql.append("	RI_RESULT_TOOL_USAGE.CRIT_SN = RI_CRITERIA.CRIT_SN AND \n");
+        sql.append("	RI_RESULT_TOOL_USAGE.CRIT_CODE = RI_CRITERIA.CRIT_CODE AND \n");
+        sql.append("	RI_RESULT_TOOL_USAGE.BUSINESS_UNIT = RI_CRITERIA.BUSINESS_UNIT AND \n");
+        sql.append("	RI_CRITERIA.CRIT_REV = ( \n");
+        sql.append("		SELECT MAX(RI_CRITERIA.CRIT_REV) \n");
+        sql.append("		FROM RI_CRITERIA \n");
+        sql.append("		WHERE \n");
+        sql.append("			 (RI_RESULT_TOOL_USAGE.CRIT_SN = RI_CRITERIA.CRIT_SN AND \n");
+        sql.append("			  RI_RESULT_TOOL_USAGE.CRIT_CODE = RI_CRITERIA.CRIT_CODE AND \n");
+        sql.append("		 	  RI_RESULT_TOOL_USAGE.BUSINESS_UNIT = RI_CRITERIA.BUSINESS_UNIT))) \n");
+        sql.append("LEFT JOIN RI_COMM_CRIT ON \n");
+        sql.append("	(RI_RESULT_TOOL_USAGE.CRIT_CODE = RI_COMM_CRIT.CRIT_CODE AND \n");
+        sql.append("	RI_RESULT_TOOL_USAGE.BUSINESS_UNIT = RI_COMM_CRIT.BUSINESS_UNIT) \n");
+        sql.append("WHERE RI_RESULT_TOOL_USAGE.BUSINESS_UNIT in (:buList) \n");
+        sql.append("	AND RI_RESULT_TOOL_USAGE.RISN = :risn \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("buList", buList);
+        query.setParameter("risn", risn);
+        
+        List<Object[]> queryResponse = query.list();
+
+        List<RiReportToolNumberDTO> result = new ArrayList<>();
+
+        queryResponse.stream().map((item) -> new RiReportToolNumberDTO(item)).forEachOrdered((riTool) -> {
+            result.add(riTool);
+        });
 
         return result;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG EF14398A0D986357665D957DA963F69F3F3535FD03BE7A9C860D4C2E29511E97
+// LINT_TAG ECE10E439A2A699B041B4A68B523A6F528D3DE11E14F9CED57F234707F1F5FE0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -91,6 +91,7 @@ import com.tiptech.tipqadatamodel.dto.RiPartGrpToCritSaveOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPgrpToComCritDTO;
 import com.tiptech.tipqadatamodel.dto.RiReportFullPODetailsDTO;
 import com.tiptech.tipqadatamodel.dto.RiReportMemoTextAttListDTO;
+import com.tiptech.tipqadatamodel.dto.RiReportToolNumberDTO;
 import com.tiptech.tipqadatamodel.dto.RiUpdateDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -1740,15 +1741,6 @@ public class ReceivingInspectionCodeMaintenanceService {
         poDetails.setClauseList(pusData1);
         poDetailList.add(poDetails);
         JRBeanCollectionDataSource pusDataDataSource = new JRBeanCollectionDataSource(poDetailList);
-       // List<ReceivingInspectionAttachmentReportDTO> attachments  = new ArrayList<>(); ;
-//        if(!pusData.isEmpty())
-//        {
-//        BigDecimal  attachmentGr=pusData.get(0).getAttachmentGrp();
-//       
-//         attachments = fillAttachments(request,risn,receiverNu,attachmentGr);
-//         
-//        }
-       // JRBeanCollectionDataSource attachmentsDataSource = new JRBeanCollectionDataSource(attachments);
        
        // Get Criteria list
         boolean retrieveRICriteria = true; // TODO: set value from request
@@ -1804,6 +1796,15 @@ public class ReceivingInspectionCodeMaintenanceService {
                 }
             }
         }
+        
+        // Set Tool Number List
+        List<RiReportToolNumberDTO> toolNumberList = null;
+        if (request.isIncludeToolNumbersList() && (request.getRisnList()).isEmpty() == false) {
+            toolNumberList = receivingDAO.getToolNumberList((request.getRisnList()).get(0), buList);
+        }
+        List<List<RiReportToolNumberDTO> > toolData = new ArrayList<>();
+        toolData.add(toolNumberList);
+        JRBeanCollectionDataSource toolNumberListDataSource = new JRBeanCollectionDataSource(toolData);
         JRBeanCollectionDataSource criteriaDataSource = new JRBeanCollectionDataSource(criteriaList);
         JRBeanCollectionDataSource measurementDataSource = new JRBeanCollectionDataSource(measureList);
         
@@ -1857,6 +1858,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         parameters.put("criteriaData", criteriaDataSource);
         parameters.put("measureData", measurementDataSource);
         parameters.put("inspectorRemarksData", inspectorRemarksDataSource);
+        parameters.put("toolNumberListDataSource", toolNumberListDataSource);
         
         parameters.put("isTraceable", (Boolean) isTraceable);
         parameters.put("showCriteria", (Boolean) request.isIncludeInspectionCriteria());
@@ -1867,6 +1869,8 @@ public class ReceivingInspectionCodeMaintenanceService {
         parameters.put("showGraphicHeader", (Boolean) request.isIncludeImageOnHeader());
         parameters.put("printBarcode", (Boolean) request.isPrintBarcodeForEachSN());
        // parameters.put("attachmentsDataData", attachmentsDataSource);
+        parameters.put("includeToolNumbersList", (Boolean) request.isIncludeToolNumbersList());
+        parameters.put("toolNumberList", new JRBeanCollectionDataSource(toolNumberList));
         
         
        

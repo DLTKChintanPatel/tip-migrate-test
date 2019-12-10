@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="template_Table" pageWidth="1085" pageHeight="842" columnWidth="1045" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="1a0aa80b-dc07-4dca-bdbc-aa78eeb0d12b">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="template_Table" pageWidth="550" pageHeight="842" columnWidth="550" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="1a0aa80b-dc07-4dca-bdbc-aa78eeb0d12b">
 	<property name="ireport.zoom" value="1.0"/>
 	<property name="ireport.x" value="0"/>
 	<property name="ireport.y" value="0"/>
@@ -30,7 +30,7 @@
 			<rightPen lineWidth="1.0" lineColor="#000000"/>
 		</box>
 	</style>
-	<subDataset name="toolNumberList" uuid="2914f7c6-c2d7-448b-b0c1-090970e18ed6">
+	<subDataset name="tableDataSource" uuid="2914f7c6-c2d7-448b-b0c1-090970e18ed6">
 		<queryString>
 			<![CDATA[]]>
 		</queryString>
@@ -38,13 +38,13 @@
 		<field name="critDesc" class="java.lang.String"/>
 		<field name="assetNum" class="java.lang.String"/>
 		<field name="assetDesc" class="java.lang.String"/>
-		<field name="revisionDate" class="java.lang.String"/>
-		<field name="loginId" class="java.lang.String"/>
-		<field name="lastCalibrationDate" class="java.lang.String"/>
+		<field name="dateUsed" class="java.util.Date"/>
+		<field name="usedBy" class="java.lang.String"/>
+		<field name="lastCalibrationDate" class="java.util.Date"/>
 		<field name="nextCalibrationDate" class="java.util.Date"/>
-		<field name="calibrationSeqNum" class="java.lang.String"/>
+		<field name="calibrationSeqNum" class="java.lang.Long"/>
 	</subDataset>
-	<parameter name="ItemDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="toolNumberList" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -54,295 +54,329 @@
 	<detail>
 		<band height="256" splitType="Stretch">
 			<componentElement>
-				<reportElement x="11" y="0" width="1045" height="256" uuid="7786bb05-503a-4b6a-991a-a7bcf3abad07">
+				<reportElement x="0" y="0" width="550" height="256" uuid="7786bb05-503a-4b6a-991a-a7bcf3abad07">
 					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
 				</reportElement>
 				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
-					<datasetRun subDataset="toolNumberList" uuid="b43754a0-e053-44e1-9920-e86f8ecc2893">
-						<dataSourceExpression><![CDATA[$P{ItemDataSource}]]></dataSourceExpression>
+					<datasetRun subDataset="tableDataSource" uuid="91aa6342-2ae4-496f-b340-994eee8718fc">
+						<dataSourceExpression><![CDATA[$P{toolNumberList}]]></dataSourceExpression>
 					</datasetRun>
-					<jr:column width="112" uuid="dca8961f-ce2d-47ac-879c-b15847d170a9">
+					<jr:column width="55" uuid="dca8961f-ce2d-47ac-879c-b15847d170a9">
 						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column1"/>
 						<jr:columnHeader height="30" rowSpan="1">
 							<staticText>
-								<reportElement x="0" y="0" width="112" height="30" uuid="778eaec2-5d5a-4dd1-aabc-5ba10f3f3968"/>
+								<reportElement x="0" y="0" width="53" height="30" uuid="778eaec2-5d5a-4dd1-aabc-5ba10f3f3968"/>
 								<box>
 									<pen lineWidth="1.0"/>
-									<topPen lineWidth="1.0"/>
-									<leftPen lineWidth="1.0"/>
+									<topPen lineWidth="0.0"/>
+									<leftPen lineWidth="0.0"/>
 									<bottomPen lineWidth="1.0"/>
-									<rightPen lineWidth="1.0"/>
+									<rightPen lineWidth="0.0"/>
 								</box>
-								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font isBold="true"/>
+								</textElement>
 								<text><![CDATA[Criteria Code]]></text>
 							</staticText>
 						</jr:columnHeader>
 						<jr:detailCell height="30" rowSpan="1">
 							<textField isBlankWhenNull="true">
-								<reportElement x="0" y="0" width="112" height="30" uuid="f1de366a-b36f-4200-9b1e-7a0009be5373"/>
+								<reportElement x="0" y="0" width="55" height="30" uuid="f1de366a-b36f-4200-9b1e-7a0009be5373"/>
 								<box>
-									<pen lineWidth="1.0" lineStyle="Solid"/>
-									<topPen lineWidth="1.0" lineStyle="Solid"/>
-									<leftPen lineWidth="1.0" lineStyle="Solid"/>
-									<bottomPen lineWidth="1.0" lineStyle="Solid"/>
-									<rightPen lineWidth="1.0" lineStyle="Solid"/>
+									<pen lineWidth="1.0"/>
+									<topPen lineWidth="0.0"/>
+									<leftPen lineWidth="0.0"/>
+									<bottomPen lineWidth="0.0"/>
+									<rightPen lineWidth="0.0"/>
 								</box>
-								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="9"/>
+								</textElement>
 								<textFieldExpression><![CDATA[$F{critCode}]]></textFieldExpression>
 							</textField>
 						</jr:detailCell>
 					</jr:column>
-					<jr:column width="131" uuid="980fffb5-1088-47a6-b00f-b5d08b7093c9">
+					<jr:column width="60" uuid="980fffb5-1088-47a6-b00f-b5d08b7093c9">
 						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column2"/>
 						<jr:columnHeader height="30" rowSpan="1">
 							<staticText>
-								<reportElement x="0" y="0" width="131" height="30" uuid="e275a20f-8f44-4a11-93d4-0083472c2cd4"/>
+								<reportElement x="0" y="0" width="58" height="30" uuid="e275a20f-8f44-4a11-93d4-0083472c2cd4"/>
 								<box>
 									<pen lineWidth="1.0"/>
-									<topPen lineWidth="1.0"/>
-									<leftPen lineWidth="1.0"/>
+									<topPen lineWidth="0.0"/>
+									<leftPen lineWidth="0.0"/>
 									<bottomPen lineWidth="1.0"/>
-									<rightPen lineWidth="1.0"/>
+									<rightPen lineWidth="0.0"/>
 								</box>
-								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="9" isBold="true"/>
+								</textElement>
 								<text><![CDATA[Criteria Description]]></text>
 							</staticText>
 						</jr:columnHeader>
 						<jr:detailCell height="30" rowSpan="1">
 							<textField isBlankWhenNull="true">
-								<reportElement x="0" y="0" width="131" height="30" uuid="341e7faf-9680-4941-a9a4-ac78b8f4aae0"/>
+								<reportElement x="0" y="0" width="60" height="30" uuid="341e7faf-9680-4941-a9a4-ac78b8f4aae0"/>
 								<box>
 									<pen lineWidth="1.0"/>
-									<topPen lineWidth="1.0"/>
-									<leftPen lineWidth="1.0"/>
-									<bottomPen lineWidth="1.0"/>
-									<rightPen lineWidth="1.0"/>
+									<topPen lineWidth="0.0"/>
+									<leftPen lineWidth="0.0"/>
+									<bottomPen lineWidth="0.0"/>
+									<rightPen lineWidth="0.0"/>
 								</box>
-								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="9"/>
+								</textElement>
 								<textFieldExpression><![CDATA[$F{critDesc}]]></textFieldExpression>
 							</textField>
 						</jr:detailCell>
 					</jr:column>
-					<jr:column width="110" uuid="7d436e8a-656a-4417-b645-40a7c9309289">
+					<jr:column width="55" uuid="7d436e8a-656a-4417-b645-40a7c9309289">
 						<jr:tableFooter height="30" rowSpan="1"/>
 						<jr:columnHeader height="30" rowSpan="1">
 							<staticText>
-								<reportElement x="0" y="0" width="110" height="30" uuid="dd669be5-e177-4a71-a570-b499da6993d4"/>
+								<reportElement x="0" y="0" width="53" height="30" uuid="dd669be5-e177-4a71-a570-b499da6993d4"/>
 								<box>
 									<pen lineWidth="1.0"/>
-									<topPen lineWidth="1.0"/>
-									<leftPen lineWidth="1.0"/>
+									<topPen lineWidth="0.0"/>
+									<leftPen lineWidth="0.0"/>
 									<bottomPen lineWidth="1.0"/>
-									<rightPen lineWidth="1.0"/>
+									<rightPen lineWidth="0.0"/>
 								</box>
-								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="9" isBold="true"/>
+								</textElement>
 								<text><![CDATA[Asset Number]]></text>
 							</staticText>
 						</jr:columnHeader>
 						<jr:columnFooter height="30" rowSpan="1"/>
 						<jr:detailCell height="30" rowSpan="1">
 							<textField isBlankWhenNull="true">
-								<reportElement x="0" y="0" width="110" height="30" uuid="e390ebe0-e909-4324-abc2-607091b87759"/>
+								<reportElement x="0" y="0" width="55" height="30" uuid="e390ebe0-e909-4324-abc2-607091b87759"/>
 								<box>
 									<pen lineWidth="1.0"/>
-									<topPen lineWidth="1.0"/>
-									<leftPen lineWidth="1.0"/>
-									<bottomPen lineWidth="1.0"/>
-									<rightPen lineWidth="1.0"/>
+									<topPen lineWidth="0.0"/>
+									<leftPen lineWidth="0.0"/>
+									<bottomPen lineWidth="0.0"/>
+									<rightPen lineWidth="0.0"/>
 								</box>
-								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="9"/>
+								</textElement>
 								<textFieldExpression><![CDATA[$F{assetNum}]]></textFieldExpression>
 							</textField>
 						</jr:detailCell>
 					</jr:column>
-					<jr:column width="164" uuid="06a7aabc-be82-4ac4-833e-cd48487e8bf9">
+					<jr:column width="60" uuid="06a7aabc-be82-4ac4-833e-cd48487e8bf9">
 						<jr:tableFooter height="30" rowSpan="1"/>
 						<jr:columnHeader height="30" rowSpan="1">
 							<staticText>
-								<reportElement x="0" y="0" width="164" height="30" uuid="746474df-71c5-4efc-93ce-ed91496a1418"/>
+								<reportElement x="0" y="0" width="58" height="30" uuid="746474df-71c5-4efc-93ce-ed91496a1418"/>
 								<box>
 									<pen lineWidth="1.0"/>
-									<topPen lineWidth="1.0"/>
-									<leftPen lineWidth="1.0"/>
+									<topPen lineWidth="0.0"/>
+									<leftPen lineWidth="0.0"/>
 									<bottomPen lineWidth="1.0"/>
-									<rightPen lineWidth="1.0"/>
+									<rightPen lineWidth="0.0"/>
 								</box>
-								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="9" isBold="true"/>
+								</textElement>
 								<text><![CDATA[Asset Description]]></text>
 							</staticText>
 						</jr:columnHeader>
 						<jr:columnFooter height="30" rowSpan="1"/>
 						<jr:detailCell height="30" rowSpan="1">
 							<textField isBlankWhenNull="true">
-								<reportElement x="0" y="0" width="164" height="30" uuid="b292de71-b98d-403a-bc55-bf5dd499124a"/>
+								<reportElement x="0" y="0" width="60" height="30" uuid="b292de71-b98d-403a-bc55-bf5dd499124a"/>
 								<box>
 									<pen lineWidth="1.0"/>
-									<topPen lineWidth="1.0"/>
-									<leftPen lineWidth="1.0"/>
-									<bottomPen lineWidth="1.0"/>
-									<rightPen lineWidth="1.0"/>
+									<topPen lineWidth="0.0"/>
+									<leftPen lineWidth="0.0"/>
+									<bottomPen lineWidth="0.0"/>
+									<rightPen lineWidth="0.0"/>
 								</box>
-								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="9"/>
+								</textElement>
 								<textFieldExpression><![CDATA[$F{assetDesc}]]></textFieldExpression>
 							</textField>
 						</jr:detailCell>
 					</jr:column>
-					<jr:column width="107" uuid="588fcea8-5d96-48b1-aac9-c74928f50342">
+					<jr:column width="50" uuid="588fcea8-5d96-48b1-aac9-c74928f50342">
 						<jr:tableFooter height="30" rowSpan="1"/>
 						<jr:columnHeader height="30" rowSpan="1">
 							<staticText>
-								<reportElement x="0" y="0" width="107" height="30" uuid="e9061fa8-5f27-4869-b145-c19e36d4a020"/>
+								<reportElement x="0" y="0" width="48" height="30" uuid="e9061fa8-5f27-4869-b145-c19e36d4a020"/>
 								<box>
 									<pen lineWidth="1.0"/>
-									<topPen lineWidth="1.0"/>
-									<leftPen lineWidth="1.0"/>
+									<topPen lineWidth="0.0"/>
+									<leftPen lineWidth="0.0"/>
 									<bottomPen lineWidth="1.0"/>
-									<rightPen lineWidth="1.0"/>
+									<rightPen lineWidth="0.0"/>
 								</box>
-								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="9" isBold="true"/>
+								</textElement>
 								<text><![CDATA[Date Used]]></text>
 							</staticText>
 						</jr:columnHeader>
 						<jr:columnFooter height="30" rowSpan="1"/>
 						<jr:detailCell height="30" rowSpan="1">
 							<textField isBlankWhenNull="true">
-								<reportElement x="0" y="0" width="107" height="30" uuid="a3b3ae71-6012-46c7-a3df-eac026bc7a14"/>
+								<reportElement x="0" y="0" width="50" height="30" uuid="a3b3ae71-6012-46c7-a3df-eac026bc7a14"/>
 								<box>
 									<pen lineWidth="1.0"/>
-									<topPen lineWidth="1.0"/>
-									<leftPen lineWidth="1.0"/>
-									<bottomPen lineWidth="1.0"/>
-									<rightPen lineWidth="1.0"/>
+									<topPen lineWidth="0.0"/>
+									<leftPen lineWidth="0.0"/>
+									<bottomPen lineWidth="0.0"/>
+									<rightPen lineWidth="0.0"/>
 								</box>
-								<textElement textAlignment="Center" verticalAlignment="Middle"/>
-								<textFieldExpression><![CDATA[$F{revisionDate}]]></textFieldExpression>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="9"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{dateUsed}]]></textFieldExpression>
 							</textField>
 						</jr:detailCell>
 					</jr:column>
-					<jr:column width="139" uuid="e6c02cdd-7774-48bf-9e42-f67325065ad1">
+					<jr:column width="60" uuid="e6c02cdd-7774-48bf-9e42-f67325065ad1">
 						<jr:tableFooter height="30" rowSpan="1"/>
 						<jr:columnHeader height="30" rowSpan="1">
 							<staticText>
-								<reportElement x="0" y="0" width="139" height="30" uuid="fb7a4422-a30a-47b1-a38f-d2ee9204d158"/>
+								<reportElement x="0" y="0" width="58" height="30" uuid="fb7a4422-a30a-47b1-a38f-d2ee9204d158"/>
 								<box>
 									<pen lineWidth="1.0"/>
-									<topPen lineWidth="1.0"/>
-									<leftPen lineWidth="1.0"/>
+									<topPen lineWidth="0.0"/>
+									<leftPen lineWidth="0.0"/>
 									<bottomPen lineWidth="1.0"/>
-									<rightPen lineWidth="1.0"/>
+									<rightPen lineWidth="0.0"/>
 								</box>
-								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="9" isBold="true"/>
+								</textElement>
 								<text><![CDATA[Used By]]></text>
 							</staticText>
 						</jr:columnHeader>
 						<jr:columnFooter height="30" rowSpan="1"/>
 						<jr:detailCell height="30" rowSpan="1">
 							<textField isBlankWhenNull="true">
-								<reportElement x="0" y="0" width="139" height="30" uuid="e0f540da-c3a0-4c19-bf2a-d452c441605f"/>
+								<reportElement x="0" y="0" width="60" height="30" uuid="e0f540da-c3a0-4c19-bf2a-d452c441605f"/>
 								<box>
 									<pen lineWidth="1.0"/>
-									<topPen lineWidth="1.0"/>
-									<leftPen lineWidth="1.0"/>
-									<bottomPen lineWidth="1.0"/>
-									<rightPen lineWidth="1.0"/>
+									<topPen lineWidth="0.0"/>
+									<leftPen lineWidth="0.0"/>
+									<bottomPen lineWidth="0.0"/>
+									<rightPen lineWidth="0.0"/>
 								</box>
 								<textElement textAlignment="Center" verticalAlignment="Middle"/>
-								<textFieldExpression><![CDATA[$F{loginId}]]></textFieldExpression>
+								<textFieldExpression><![CDATA[$F{usedBy}]]></textFieldExpression>
 							</textField>
 						</jr:detailCell>
 					</jr:column>
-					<jr:column width="120" uuid="b83910a3-36f4-44f3-9157-5bae46fd8a1e">
+					<jr:column width="60" uuid="b83910a3-36f4-44f3-9157-5bae46fd8a1e">
 						<jr:tableFooter height="30" rowSpan="1"/>
 						<jr:columnHeader height="30" rowSpan="1">
 							<staticText>
-								<reportElement x="0" y="0" width="120" height="30" uuid="2c18d404-5c93-4e81-be63-b7bcfc75b7d1"/>
+								<reportElement x="0" y="0" width="58" height="30" uuid="2c18d404-5c93-4e81-be63-b7bcfc75b7d1"/>
 								<box>
 									<pen lineWidth="1.0"/>
-									<topPen lineWidth="1.0"/>
-									<leftPen lineWidth="1.0"/>
+									<topPen lineWidth="0.0"/>
+									<leftPen lineWidth="0.0"/>
 									<bottomPen lineWidth="1.0"/>
-									<rightPen lineWidth="1.0"/>
+									<rightPen lineWidth="0.0"/>
 								</box>
-								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="9" isBold="true"/>
+								</textElement>
 								<text><![CDATA[Date Last Calibrated]]></text>
 							</staticText>
 						</jr:columnHeader>
 						<jr:columnFooter height="30" rowSpan="1"/>
 						<jr:detailCell height="30" rowSpan="1">
 							<textField isBlankWhenNull="true">
-								<reportElement x="0" y="0" width="120" height="30" uuid="2e893ad6-fd04-439b-b150-1e156c28b412"/>
+								<reportElement x="0" y="0" width="60" height="30" uuid="2e893ad6-fd04-439b-b150-1e156c28b412"/>
 								<box>
 									<pen lineWidth="1.0"/>
-									<topPen lineWidth="1.0"/>
-									<leftPen lineWidth="1.0"/>
-									<bottomPen lineWidth="1.0"/>
-									<rightPen lineWidth="1.0"/>
+									<topPen lineWidth="0.0"/>
+									<leftPen lineWidth="0.0"/>
+									<bottomPen lineWidth="0.0"/>
+									<rightPen lineWidth="0.0"/>
 								</box>
-								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="9"/>
+								</textElement>
 								<textFieldExpression><![CDATA[$F{lastCalibrationDate}]]></textFieldExpression>
 							</textField>
 						</jr:detailCell>
 					</jr:column>
-					<jr:column width="154" uuid="2e2ffca4-f699-4dc6-b799-58e479ed6a46">
+					<jr:column width="75" uuid="2e2ffca4-f699-4dc6-b799-58e479ed6a46">
 						<jr:tableFooter height="30" rowSpan="1"/>
 						<jr:columnHeader height="30" rowSpan="1">
 							<staticText>
-								<reportElement x="0" y="0" width="154" height="30" uuid="6aa836a6-3961-49aa-807f-a5850fd6b165"/>
+								<reportElement x="0" y="0" width="72" height="30" uuid="6aa836a6-3961-49aa-807f-a5850fd6b165"/>
 								<box>
 									<pen lineWidth="1.0"/>
-									<topPen lineWidth="1.0"/>
-									<leftPen lineWidth="1.0"/>
+									<topPen lineWidth="0.0"/>
+									<leftPen lineWidth="0.0"/>
 									<bottomPen lineWidth="1.0"/>
-									<rightPen lineWidth="1.0"/>
+									<rightPen lineWidth="0.0"/>
 								</box>
-								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="9" isBold="true"/>
+								</textElement>
 								<text><![CDATA[Date Next Calibration Due]]></text>
 							</staticText>
 						</jr:columnHeader>
 						<jr:columnFooter height="30" rowSpan="1"/>
 						<jr:detailCell height="30" rowSpan="1">
 							<textField isBlankWhenNull="true">
-								<reportElement x="0" y="0" width="154" height="30" uuid="9a3db2db-da54-4a06-8a59-4e27f037352c"/>
+								<reportElement x="0" y="0" width="75" height="30" uuid="9a3db2db-da54-4a06-8a59-4e27f037352c"/>
 								<box>
 									<pen lineWidth="1.0"/>
-									<topPen lineWidth="1.0"/>
-									<leftPen lineWidth="1.0"/>
-									<bottomPen lineWidth="1.0"/>
-									<rightPen lineWidth="1.0"/>
+									<topPen lineWidth="0.0"/>
+									<leftPen lineWidth="0.0"/>
+									<bottomPen lineWidth="0.0"/>
+									<rightPen lineWidth="0.0"/>
 								</box>
-								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="9"/>
+								</textElement>
 								<textFieldExpression><![CDATA[$F{nextCalibrationDate}]]></textFieldExpression>
 							</textField>
 						</jr:detailCell>
 					</jr:column>
-					<jr:column width="154" uuid="2e2ffca4-f699-4dc6-b799-58e479ed6a46">
+					<jr:column width="77" uuid="2e2ffca4-f699-4dc6-b799-58e479ed6a46">
 						<jr:tableFooter height="30" rowSpan="1"/>
 						<jr:columnHeader height="30" rowSpan="1">
 							<staticText>
-								<reportElement x="0" y="0" width="154" height="30" uuid="6aa836a6-3961-49aa-807f-a5850fd6b165"/>
+								<reportElement x="2" y="0" width="75" height="30" isPrintWhenDetailOverflows="true" uuid="6aa836a6-3961-49aa-807f-a5850fd6b165"/>
 								<box>
 									<pen lineWidth="1.0"/>
-									<topPen lineWidth="1.0"/>
-									<leftPen lineWidth="1.0"/>
+									<topPen lineWidth="0.0"/>
+									<leftPen lineWidth="0.0"/>
 									<bottomPen lineWidth="1.0"/>
-									<rightPen lineWidth="1.0"/>
+									<rightPen lineWidth="0.0"/>
 								</box>
-								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="9" isBold="true"/>
+								</textElement>
 								<text><![CDATA[Calibration Sequence Number]]></text>
 							</staticText>
 						</jr:columnHeader>
 						<jr:columnFooter height="30" rowSpan="1"/>
 						<jr:detailCell height="30" rowSpan="1">
 							<textField isBlankWhenNull="true">
-								<reportElement x="0" y="0" width="154" height="30" uuid="9a3db2db-da54-4a06-8a59-4e27f037352c"/>
+								<reportElement x="0" y="0" width="77" height="30" uuid="9a3db2db-da54-4a06-8a59-4e27f037352c"/>
 								<box>
 									<pen lineWidth="1.0"/>
-									<topPen lineWidth="1.0"/>
-									<leftPen lineWidth="1.0"/>
-									<bottomPen lineWidth="1.0"/>
-									<rightPen lineWidth="1.0"/>
+									<topPen lineWidth="0.0"/>
+									<leftPen lineWidth="0.0"/>
+									<bottomPen lineWidth="0.0"/>
+									<rightPen lineWidth="0.0"/>
 								</box>
-								<textElement textAlignment="Center" verticalAlignment="Middle"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="9"/>
+								</textElement>
 								<textFieldExpression><![CDATA[$F{calibrationSeqNum}]]></textFieldExpression>
 							</textField>
 						</jr:detailCell>
