@@ -96,7 +96,7 @@ class BidCalculatorController extends ComponentController {
                             e.row.data.ratingType = data.ratingType;
                             let foundSite = false;
                             angular.forEach(data.siteRating, function (value, key) {
-                                if (value.siteCode === e.row.data.siteCode) {
+                                if (value.siteCode === e.row.data.siteCode || (value.siteCode == '' && e.row.data.siteCode == 'N/A')) {
                                     e.row.data.costFactor = value.costFactor;
                                     e.row.data.rating = value.rating;
                                     e.row.data.certified = value.certified;
@@ -112,8 +112,6 @@ class BidCalculatorController extends ComponentController {
                                 e.row.data.costFactor = 0;
                                 e.row.data.rating = "";
                                 e.row.data.certified = undefined;
-                                // grid.cellValue(rowIndex, 'costFactor', 0);
-                                // grid.cellValue(rowIndex, 'rating', "");
                             }
                         });
                 };
@@ -195,7 +193,7 @@ class BidCalculatorController extends ComponentController {
                                             options.data.ratingType = data.ratingType;
                                             let foundSite = false;
                                             angular.forEach(data.siteRating, function (value, key) {
-                                                if (value.siteCode === options.data.siteCode) {
+                                                if (value.siteCode === options.data.siteCode || (value.siteCode == '' && options.data.siteCode == 'N/A')) {
                                                     options.data.costFactor = value.costFactor;
                                                     options.data.rating = value.rating;
                                                     options.data.certified = value.certified;
@@ -315,7 +313,7 @@ class BidCalculatorController extends ComponentController {
                     let foundSite = false;
                     let self =  this;
                     angular.forEach(data.siteRating, function (value, key) {
-                        if (value.siteCode === row.siteCode) {
+                        if (value.siteCode === row.siteCode || (value.siteCode == '' && row.siteCode == 'N/A')) {
                             self.currentSelectedKeyData.costFactor = value.costFactor;
                             self.currentSelectedKeyData.rating = value.rating;
                             self.currentSelectedKeyData.certified = value.certified;
