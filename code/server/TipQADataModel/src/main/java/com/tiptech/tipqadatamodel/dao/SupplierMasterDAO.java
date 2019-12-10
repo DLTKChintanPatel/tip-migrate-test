@@ -1,4 +1,4 @@
-// LINT_TAG 31D233E4A799C8EEF4769F43AFAACF242F210536075DDCF860D6CB1D200E1E9E
+// LINT_TAG D32B3DF3B8A2800FDFD06F99E7CD9808ADDCF926F7FDB779E8D99CB415523679
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -406,7 +406,6 @@ public class SupplierMasterDAO {
         predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
         predicates.add(builder.equal(root.get("VNumber"), vNumber));
         predicates.add(builder.equal(root.get("RStatus"), rStatus));
-        predicates.add(builder.notEqual(root.get("siteCode"), "N/A"));
 
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
 
