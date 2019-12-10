@@ -1,4 +1,4 @@
-// LINT_TAG A10FA779F1A4E7539C1E5625D461508A699D5E3FC49996B2DC6A34EA4620BA93
+// LINT_TAG 38D331BD1FCE0428CCA99F1EE6C39E5648116CA33324F953E963E6B8D72D8B1B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2310,6 +2310,52 @@ public class BusinessUnitHelperDAO {
         }
                       
         return agentOptionsPk;
+    }
+    
+    public void insertDefaultTmSetup(Session session, String businessUnit, String loginId) throws SQLException{
+        StringBuilder sb = new StringBuilder(2000);
+        sb.append("  INSERT INTO TM_SETUP (TMSETUP_SN,   \n" +
+                "    BUSINESS_UNIT, REQUIRE_TEST_SCORE, REQUIRE_DATE_TESTED, REQUIRE_TEST_RESULT,       \n" +
+                "    ESC_SENT_TO, REVISION_DATE, REVISED_BY, ATTACHMENT_GRP,       \n" +
+                "    DEPT_VALIDATE, WORK_CENTER_VALIDATE, JOB_CODE_VALIDATE,        \n" +
+                "    LOCATION_VALIDATE, SUPERVISOR_VALIDATE, PERSONNEL_TYPE_VALIDATE,        \n" +
+                "    PERSONNEL_CLASS_VALIDATE, TRAINING_TYPE_VALIDATE, WORK_SHIFT_VALIDATE,       \n" +
+                "    TRAINING_METHOD_VALIDATE, ROOM_SETUP_VALIDATE, SURVEY_FREQ_VALIDATE,       \n" +
+                "    ABSENCE_NOTIFICATION_TO, SKILL_CLASS_VALIDATE)  \n" +
+                "    values ( :TMSETUP_SN,        \n" +
+                "    :BUSINESS_UNIT, :REQUIRE_TEST_SCORE, :REQUIRE_DATE_TESTED, :REQUIRE_TEST_RESULT,       \n" +
+                "    :ESC_SENT_TO, :REVISION_DATE, :REVISED_BY, :ATTACHMENT_GRP,       \n" +
+                "    :DEPT_VALIDATE, :WORK_CENTER_VALIDATE, :JOB_CODE_VALIDATE,      \n" +
+                "    :LOCATION_VALIDATE, :SUPERVISOR_VALIDATE, :PERSONNEL_TYPE_VALIDATE,       \n" +
+                "    :PERSONNEL_CLASS_VALIDATE, :TRAINING_TYPE_VALIDATE, :WORK_SHIFT_VALIDATE,       \n" +
+                "    :TRAINING_METHOD_VALIDATE, :ROOM_SETUP_VALIDATE, :SURVEY_FREQ_VALIDATE,      \n" +
+                "    :ABSENCE_NOTIFICATION_TO, :SKILL_CLASS_VALIDATE ) ");
+
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("TMSETUP_SN", 1L);
+        query.setParameter("BUSINESS_UNIT", businessUnit);
+        query.setParameter("REQUIRE_TEST_SCORE", "N");
+        query.setParameter("REQUIRE_DATE_TESTED", "N");
+        query.setParameter("REQUIRE_TEST_RESULT", "N");
+        query.setParameter("ESC_SENT_TO", "B");
+        query.setParameter("REVISION_DATE", dateUtils.getCurrentDBDate());
+        query.setParameter("REVISED_BY", loginId);
+        query.setParameter("ATTACHMENT_GRP", 0L);
+        query.setParameter("DEPT_VALIDATE", "O");
+        query.setParameter("WORK_CENTER_VALIDATE", "O");
+        query.setParameter("JOB_CODE_VALIDATE", "O");
+        query.setParameter("LOCATION_VALIDATE", "O");
+        query.setParameter("SUPERVISOR_VALIDATE", "O");
+        query.setParameter("PERSONNEL_TYPE_VALIDATE", "O");
+        query.setParameter("PERSONNEL_CLASS_VALIDATE", "O");
+        query.setParameter("TRAINING_TYPE_VALIDATE", "O");
+        query.setParameter("WORK_SHIFT_VALIDATE", "O");
+        query.setParameter("TRAINING_METHOD_VALIDATE", "O");
+        query.setParameter("ROOM_SETUP_VALIDATE", "O");
+        query.setParameter("SURVEY_FREQ_VALIDATE", "O");
+        query.setParameter("ABSENCE_NOTIFICATION_TO", "B");
+        query.setParameter("SKILL_CLASS_VALIDATE", "O");
+        query.executeUpdate();
     }
     
     
