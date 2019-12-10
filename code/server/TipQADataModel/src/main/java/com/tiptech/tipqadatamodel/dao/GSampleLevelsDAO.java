@@ -1,4 +1,4 @@
-// LINT_TAG C4E27AE08E1BD2546F3AC4E28D69233F6D10F2D838DDBAF9D3EA6EA1D2329251
+// LINT_TAG 34C81FF2F31BA2D21C13CA33AE5A5B2AF8AFE10982CC83FB4C38F559795AAB66
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,7 +9,13 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GSampleLevels;
 import com.tiptech.tipqadatamodel.domain.GSampleLevelsExt;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import java.util.ArrayList;
 import java.util.List;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import org.apache.commons.lang.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -57,6 +63,51 @@ public class GSampleLevelsDAO extends BaseDAO{
         
         List<GSampleLevels> resultList = cr.list();
         return resultList;
+    }
+
+    public List<GSampleLevels> getSampleLevelsList(Session session, String busUnit, String planCode, String inspectionLevel, String inspLevelName, String tipDefault) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GSampleLevels> criteria = builder.createQuery(GSampleLevels.class);
+        Root<GSampleLevels> root = criteria.from(GSampleLevels.class);
+
+        final List<Predicate> predicates = new ArrayList<>(5);
+
+        predicates.add(builder.equal(root.get("businessUnit"), busUnit));
+        if (StringUtils.isNotBlank(planCode)) {
+            if (planCode.contains("%") || planCode.contains("_")) {
+                predicates.add(builder.like(root.get("planCode"), planCode));
+            } else {
+                predicates.add(builder.equal(root.get("planCode"), planCode));
+            }
+        }
+        if (StringUtils.isNotBlank(inspectionLevel)) {
+            if (inspectionLevel.contains("%") || inspectionLevel.contains("_")) {
+                predicates.add(builder.like(root.get("inspectionLevel"), inspectionLevel));
+            } else {
+                predicates.add(builder.equal(root.get("inspectionLevel"), inspectionLevel));
+            }
+        }
+        if (StringUtils.isNotBlank(inspLevelName)) {
+            if (inspLevelName.contains("%") || inspLevelName.contains("_")) {
+                predicates.add(builder.like(root.get("inspLevelName"), inspLevelName));
+            } else {
+                predicates.add(builder.equal(root.get("inspLevelName"), inspLevelName));
+            }
+        }
+        if (StringUtils.isNotBlank(tipDefault)) {
+            predicates.add(builder.equal(root.get("tipDefault"), tipDefault));
+        }
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        
+        criteria.select(root).orderBy(
+            builder.asc(root.get("planCode")),
+            builder.asc(root.get("inspectionLevel"))
+        );
+        
+        List<GSampleLevels> rlist = session.createQuery(criteria).getResultList();
+        
+        return rlist;        
     }
     
     @Transactional

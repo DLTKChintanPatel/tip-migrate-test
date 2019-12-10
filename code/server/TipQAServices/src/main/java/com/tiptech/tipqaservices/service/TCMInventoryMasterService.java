@@ -1,4 +1,4 @@
-// LINT_TAG BC363FA7D677B28717E06826D12896B47DC0D442C8FAF4694EC2EF3D5B52625D
+// LINT_TAG 3DF386B0CC0B9B26B366981E5C79F11805995D5FD67DB933FC44B82C1DCEC573
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1270,9 +1270,15 @@ public class TCMInventoryMasterService {
     
     public MaterialExpirSupOverrideResponseListDTO getMaterialExpirSupOverrideList(MaterialExpirSupOverrideRequestDTO request) throws SQLException {
         MaterialExpirSupOverrideResponseListDTO response = new MaterialExpirSupOverrideResponseListDTO();
-        List<ImMaterialAllocation> materialAllocations = tcmInventoryDAO.getMaterialAllocationByElementId(request.getMatAllocSnsn(), request.getBusinessUnit());
         List<Long> materialAllocationPkList = new ArrayList<>();
-        materialAllocationPkList.addAll(materialAllocations.stream().map(item -> item.getImMaterialAllocationPk()).collect(Collectors.toList()));
+        if (!isNull(request.getModLinkFrom()) && !"SFE_MAT_ALLOC".equals(request.getModLinkFrom())) {
+            materialAllocationPkList.addAll(request.getMatAllocSnsnList());
+        }
+        else {
+            List<ImMaterialAllocation> materialAllocations = tcmInventoryDAO.getMaterialAllocationByElementId(request.getMatAllocSnsn(), request.getBusinessUnit());
+            materialAllocationPkList.addAll(materialAllocations.stream().map(item -> item.getImMaterialAllocationPk()).collect(Collectors.toList()));
+        }
+        
         if(materialAllocationPkList != null && materialAllocationPkList.size() > 0){
             response.setMaterialExpirSupOverrideList(tcmInventoryDAO.getMaterialExpirSupOverrideList(materialAllocationPkList, request.getModLinkFrom(), request.getBusinessUnit()));
         }

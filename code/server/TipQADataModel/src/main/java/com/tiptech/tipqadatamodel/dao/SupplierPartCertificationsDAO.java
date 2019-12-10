@@ -1,4 +1,4 @@
-// LINT_TAG 102723CC6A74991405FAE2F8D342ED10FE401F1AA5BE741699CBA794446FC9C9
+// LINT_TAG 516F16A3499E0AA42211D270F9BD204B962860A44FC7D973AFD9DADDC6C8A767
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,7 +15,6 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import static java.util.Objects.isNull;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -44,9 +43,6 @@ public class SupplierPartCertificationsDAO extends BaseDAO{
     @Autowired
     private SessionFactory sessionFactory;
     
-    @Autowired
-    private SrPnCertDAO srPnCertDAO;
-
     public List<SrPnCert> getPartCertifications(String supplierNumber, String siteCode, String businessUnit, boolean manageSupplierBySiteCode) { 
         Session session = sessionFactory.getCurrentSession();
         
@@ -180,15 +176,26 @@ public class SupplierPartCertificationsDAO extends BaseDAO{
         return isSuccess;
     }
     
-    public void processPnCerts(Session session, String vendorNum, String defaultSiteCode, String siteCode, String businessUnit) {
-        List<SrPnCert> pnCerts = getPartCertifications(vendorNum, defaultSiteCode, businessUnit, true);
-        for (SrPnCert pnCert : pnCerts) {
-            String partNumber = pnCert.getPartNumber();
-            if (!isNull(srPnCertDAO.getRecordByPN(businessUnit, partNumber, vendorNum, siteCode))) {
-                pnCert.setSiteCode(siteCode);
-                session.save(pnCert);
+    public boolean migratePnCerts(Session session, String vendorNum, String defaultSiteCode, String siteCode, String businessUnit, List<SrPnCert> pnCerts, List<String> pnListForCerts) {
+        
+        boolean response = false;
+        try {
+            for (SrPnCert pnCert : pnCerts) {
+                String partNumber = pnCert.getPartNumber();
+                if (!pnListForCerts.contains(partNumber)) {
+                    SrPnCert pnCertWithSite = new SrPnCert();
+                    BeanUtils.copyProperties(pnCert, pnCertWithSite); 
+                    pnCertWithSite.setSiteCode(siteCode);
+                    session.save(pnCertWithSite);
+                }
             }
+            response = true;
+        } catch (Throwable e) {
+            response = false;
+            logger.error(e.getMessage(), e);
+            throw e;
         }
+        return response;
     }
     
     /**

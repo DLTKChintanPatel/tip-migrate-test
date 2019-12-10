@@ -1,10 +1,16 @@
-// LINT_TAG F7E32F4EA2B1C46975DAFD8A827DEACEA068860B26C23DCCC0D84B2BA6BF8AE5
+// LINT_TAG 8CEA97D3334A7BB43258E70EFCF26C9DAEBE5D481575C90E50F7E68E2E1B5C5D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.dto;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import java.util.Date;
 
 /**
  *
@@ -22,6 +28,35 @@ public class ListDMDocumentsRequestDTO extends BaseRequestDTO {
     private String locationCode;
     private String keyword;
     private boolean findFillInTemplates;
+    private String identifier;
+    private String departmentNumber;
+    private String programCode;
+    private String customer;
+    private String partNumber;
+    private String assignedTo;
+    private String owner;
+    private String author;
+    private String contract;
+    private String project;
+    private String priorityRating;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateCreatedFrom;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateCreatedTo;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date datePeriodicReviewFrom;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date datePeriodicReviewTo;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateReleasedFrom;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateReleasedTo; 
 
     public String getLoginId() {
         return loginId;
@@ -102,5 +137,143 @@ public class ListDMDocumentsRequestDTO extends BaseRequestDTO {
     public void setFindFillInTemplates(boolean findFillInTemplates) {
         this.findFillInTemplates = findFillInTemplates;
     }
+
+    public String getIdentifier() {
+        return identifier;
+    }
+
+    public void setIdentifier(String identifier) {
+        this.identifier = identifier;
+    }
+
+    public String getDepartmentNumber() {
+        return departmentNumber;
+    }
+
+    public void setDepartmentNumber(String departmentNumber) {
+        this.departmentNumber = departmentNumber;
+    }
+
+    public String getProgramCode() {
+        return programCode;
+    }
+
+    public void setProgramCode(String programCode) {
+        this.programCode = programCode;
+    }
+
+    public String getCustomer() {
+        return customer;
+    }
+
+    public void setCustomer(String customer) {
+        this.customer = customer;
+    }
+
+    public String getPartNumber() {
+        return partNumber;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
+    }
+
+    public String getAssignedTo() {
+        return assignedTo;
+    }
+
+    public void setAssignedTo(String assignedTo) {
+        this.assignedTo = assignedTo;
+    }
+
+    public String getOwner() {
+        return owner;
+    }
+
+    public void setOwner(String owner) {
+        this.owner = owner;
+    }
+
+    public String getAuthor() {
+        return author;
+    }
+
+    public void setAuthor(String author) {
+        this.author = author;
+    }
+
+    public String getContract() {
+        return contract;
+    }
+
+    public void setContract(String contract) {
+        this.contract = contract;
+    }
+
+    public String getProject() {
+        return project;
+    }
+
+    public void setProject(String project) {
+        this.project = project;
+    }
+
+    public String getPriorityRating() {
+        return priorityRating;
+    }
+
+    public void setPriorityRating(String priorityRating) {
+        this.priorityRating = priorityRating;
+    }
+
+    public Date getDateCreatedFrom() {
+        return dateCreatedFrom;
+    }
+
+    public void setDateCreatedFrom(Date dateCreatedFrom) {
+        this.dateCreatedFrom = dateCreatedFrom;
+    }
+
+    public Date getDateCreatedTo() {
+        return dateCreatedTo;
+    }
+
+    public void setDateCreatedTo(Date dateCreatedTo) {
+        this.dateCreatedTo = dateCreatedTo;
+    }
+
+    public Date getDatePeriodicReviewFrom() {
+        return datePeriodicReviewFrom;
+    }
+
+    public void setDatePeriodicReviewFrom(Date datePeriodicReviewFrom) {
+        this.datePeriodicReviewFrom = datePeriodicReviewFrom;
+    }
+
+    public Date getDatePeriodicReviewTo() {
+        return datePeriodicReviewTo;
+    }
+
+    public void setDatePeriodicReviewTo(Date datePeriodicReviewTo) {
+        this.datePeriodicReviewTo = datePeriodicReviewTo;
+    }
+
+    public Date getDateReleasedFrom() {
+        return dateReleasedFrom;
+    }
+
+    public void setDateReleasedFrom(Date dateReleasedFrom) {
+        this.dateReleasedFrom = dateReleasedFrom;
+    }
+
+    public Date getDateReleasedTo() {
+        return dateReleasedTo;
+    }
+
+    public void setDateReleasedTo(Date dateReleasedTo) {
+        this.dateReleasedTo = dateReleasedTo;
+    }
+    
+    
     
 }

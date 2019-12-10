@@ -1,4 +1,4 @@
-// LINT_TAG 98D5ED360E74C6E35DC14F05D7001D949785CE81E13786E1AA38607476A3653D
+// LINT_TAG 227E39CD6F72E16AB5BEB7F5D5024DC4B6E469018AB7C793DEA67F4F7F3B9363
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,8 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.dao.BaseDAO.ConditionType;
+import com.tiptech.tipqadatamodel.dao.BaseDAO.QueryCondition;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.dto.FindSupplierRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierListItemDTO;
@@ -32,7 +34,7 @@ import org.springframework.transaction.annotation.Transactional;
  * @author Dhaivat
  */
 @Repository(value = "GVendorDAO")
-public class GVendorDAO {
+public class GVendorDAO extends BaseDAO{
     @Autowired
     private SessionFactory sessionFactory;
     
@@ -794,13 +796,12 @@ public class GVendorDAO {
     }
     
     @Transactional
-    public GVendor getGVendorRecord(String supplier, String businessUnit) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GVendor.class);
-        cr.add(Restrictions.eq("VNumber", supplier));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("RStatus", "A"));
-        GVendor vendor = (GVendor) cr.uniqueResult();
-        return vendor;
+    public List<GVendor> getGVendorList(List<String> supplierNumberList, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "VNumber", supplierNumberList));
+        conditions.add(new QueryCondition(ConditionType.EQ, "RStatus", "A"));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        List<GVendor> response = queryList(GVendor.class, conditions);
+        return response;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 125728E17FDC47E45470CB896251FF7E1F3F4E43CD912F2DD015A79A2A51DF92
+// LINT_TAG 46BE8A66E27069277EE7A834A6279033FFCDE8218D7D4E6549E1D9677E4E2AD7
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -359,10 +359,9 @@ public class TemperatureControlledMaterialService {
                         long mtsn = memoService.saveMemo("G", expirSupOverride.getBusinessUnit(), expirSupOverride.getComments(), new Long(0));
                         expirSupOverride.setOverrideMtsn(mtsn);
                     }
-                    expirSupOverride.setModLinkPk(inventoryHistRecord.getTcmInventoryHistPk());
-                    expirSupOverride.setModLinkRev(inventoryHistRecord.getRevision());
-                    expirSupOverride.setBusinessUnit(inventoryHistRecord.getBusinessUnit());
-                    expirSupOverride.setDateApproved(inventoryHistRecord.getDateRevised());
+                    expirSupOverride.setModLinkPk(transactionRecord.getTcmTransactionPk());
+                    expirSupOverride.setBusinessUnit(transactionRecord.getBusinessUnit());
+                    expirSupOverride.setDateApproved(transactionRecord.getDateRevised());
                 }
             }
         }
@@ -620,16 +619,17 @@ public class TemperatureControlledMaterialService {
                         long mtsn = memoService.saveMemo("G", expirSupOverride.getBusinessUnit(), expirSupOverride.getComments(), new Long(0));
                         expirSupOverride.setOverrideMtsn(mtsn);
                     }
-                    expirSupOverride.setModLinkPk(inventoryHistRecord.getTcmInventoryHistPk());
-                    expirSupOverride.setModLinkRev(inventoryHistRecord.getRevision());
-                    expirSupOverride.setBusinessUnit(inventoryHistRecord.getBusinessUnit());
-                    expirSupOverride.setDateApproved(inventoryHistRecord.getDateRevised());
+                    expirSupOverride.setModLinkPk(transactionRecord.getTcmTransactionPk());
+                    expirSupOverride.setBusinessUnit(transactionRecord.getBusinessUnit());
+                    expirSupOverride.setDateApproved(transactionRecord.getDateRevised());
                 }
             }
         }
         tcmInventoryDAO.saveMaterialExpirSubOverrideObjects(materialExpirSupOverrides.stream().filter(item -> item.getModLinkPk() != null).collect(Collectors.toList()));
         TcmTransactionSnListResponseDTO response =  new TcmTransactionSnListResponseDTO(transactionSnList);
-        response.setTransactionPkList(tcmInventoryDAO.getTransactionPkList(transactionSnList));
+        if(transactionSnList.size() > 0) {
+            response.setTransactionPkList(tcmInventoryDAO.getTransactionPkList(transactionSnList));
+        }
         return response;
     }
     

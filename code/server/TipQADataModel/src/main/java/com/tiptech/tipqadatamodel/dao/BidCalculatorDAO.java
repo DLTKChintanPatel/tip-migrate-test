@@ -1,3 +1,4 @@
+// LINT_TAG D6BC2B8EADF5BA4A6350CE1C54B88C4633782AA190C544C437FDB32A579C157F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +9,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.BidCalculatorRatingFactors;
 import com.tiptech.tipqadatamodel.dto.BidCalculatorRequestDTO;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.SQLQuery;
@@ -67,12 +69,13 @@ public class BidCalculatorDAO extends BaseDAO{
             SQLQuery query = session.createSQLQuery(sql.toString());
             query.setParameter("supplier", request.getSupplierId());
             query.setParameter("businessUnit", request.getBusinessUnit());
-            query.setParameter("mbu", request.getMasterBusinessUnit());
+            query.setParameter("mbu", isNullorEmpty(request.getMasterBusinessUnit())? "" : request.getMasterBusinessUnit());
             query.setParameter("siteCode", siteCode);
             response = "T".equals((String)query.uniqueResult());
         }
         
         if (("P".equals(srCertFrom) || "B".equals(srCertFrom)) && !response ){
+            sql.setLength(0);
             sql.append("select CERTIFICATION_FLAG ");
             sql.append("from SR_PN_CERT ");
             sql.append("where SUPPLIER_NUMBER = :supplier ");

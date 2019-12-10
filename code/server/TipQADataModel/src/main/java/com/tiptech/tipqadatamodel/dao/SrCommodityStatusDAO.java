@@ -1,4 +1,4 @@
-// LINT_TAG 98A3687450ADD87D45059C463E1240329AECCBD4C9A89701744048A7C45A736
+// LINT_TAG 809F81F1B33C6981827A1DCD26D9F57F1B1F399EE2B18A033CC1A1C91E5F8FA9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,7 +27,9 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import static java.util.Objects.isNull;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.springframework.beans.BeanUtils;
 
 /**
  * @author jmc
@@ -36,6 +38,8 @@ import static java.util.Objects.isNull;
 @Transactional
 public class SrCommodityStatusDAO extends BaseDAO {
 
+    final static Logger logger = LogManager.getLogger(SrCommodityStatusDAO.class);
+    
     @Autowired
     private SessionFactory sessionFactory;
 
@@ -216,7 +220,7 @@ public class SrCommodityStatusDAO extends BaseDAO {
         return response;
     }
 
-    private List<SrCommodityStatus> getCommodityStatuses(String supplierNumber, String siteCode, String businessUnit) { 
+    public List<SrCommodityStatus> getCommodityStatuses(String supplierNumber, String siteCode, String businessUnit) { 
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SrCommodityStatus.class);
         cr.add(Restrictions.eq("supplierNumber", supplierNumber));
@@ -226,26 +230,27 @@ public class SrCommodityStatusDAO extends BaseDAO {
         return response;
     }
     
-    private SrCommodityStatus getRecordByCommodityStatus(String businessUnit, String commRefNum, String supplierNumber, String siteCode) {
-       Session session = sessionFactory.getCurrentSession();
-       Criteria cr = session.createCriteria(SrCommodityStatus.class);
-       cr.add(Restrictions.eq("businessUnit", businessUnit));
-       cr.add(Restrictions.eq("commRefNum", commRefNum));
-       cr.add(Restrictions.eq("supplierNumber", supplierNumber));
-       cr.add(Restrictions.eq("siteCode", siteCode));
-       SrCommodityStatus response = (SrCommodityStatus) cr.uniqueResult();
-       return response;
-    }
-    
-    public void processCommodityStatus(Session session, String supplierNumber, String defaultSiteCode, String siteCode, String businessUnit) {
-        List<SrCommodityStatus> commodityStatuses = getCommodityStatuses(supplierNumber, defaultSiteCode, businessUnit);
-        for (SrCommodityStatus commodityStatus : commodityStatuses) {
-            String commRefNum = commodityStatus.getCommRefNum();
-            if (!isNull(getRecordByCommodityStatus(businessUnit, commRefNum, supplierNumber, siteCode))) {
-                commodityStatus.setSiteCode(siteCode);
-                session.save(commodityStatus);
+    public boolean migrateCommodityStatus(Session session, String supplierNumber, String defaultSiteCode, String siteCode, String businessUnit, List<SrCommodityStatus> commodityStatuses, List<String> commRefList) {
+        
+        boolean response = false;
+        try {
+            for (SrCommodityStatus commodityStatus : commodityStatuses) {
+                String commRefNum = commodityStatus.getCommRefNum();
+                if (!commRefList.contains(commRefNum)) {
+                    SrCommodityStatus commodityStatusWithSite = new SrCommodityStatus();
+                    BeanUtils.copyProperties(commodityStatus, commodityStatusWithSite);
+                    commodityStatusWithSite.setSiteCode(siteCode);
+                    session.save(commodityStatusWithSite);
+                }
             }
+            response = true;
+        } catch (Throwable e) {
+            response = false;
+            logger.error(e.getMessage(), e);
+            throw e;
         }
+        
+        return response;
     }
     
     private GHostVendorCommodityStatus getGHostVendorCommodityStatus(String businessUnit, String supplier, String site, String commRef) {

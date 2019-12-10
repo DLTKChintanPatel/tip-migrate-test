@@ -1,3 +1,4 @@
+// LINT_TAG 456E7724F71534D5F5F4B65DE1C825F4423624F3F22053FD5FB318AFDC2E27F8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
@@ -22,8 +23,16 @@ public class SerialReworkOrScrapDAO extends BaseDAO{
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("partNumber", partNumber));
         cr.add(Restrictions.eq("serialnum", serialnum));
-        cr.add(Restrictions.eq("stepOrder", stepOrder));
-        cr.add(Restrictions.eq("stepOrderSub", stepOrderSub));
+        if(stepOrder != null){
+            cr.add(Restrictions.eq("stepOrder", stepOrder));
+        }else{
+            cr.add(Restrictions.isNull("stepOrder"));
+        }           
+        if(stepOrderSub != null){
+            cr.add(Restrictions.eq("stepOrderSub", stepOrderSub));
+        }else{
+            cr.add(Restrictions.isNull("stepOrderSub"));
+        }       
         cr.add(Restrictions.eq("opControlInspection", "T"));
         List<SnTransHist> snTransHistList  = cr.list(); 
         
@@ -35,10 +44,17 @@ public class SerialReworkOrScrapDAO extends BaseDAO{
             cr.add(Restrictions.eq("businessUnit", businessUnit));
             cr.add(Restrictions.eq("partNumber", partNumber));
             cr.add(Restrictions.eq("serialnum", serialnum));
-            cr.add(Restrictions.eq("stepOrder", stepOrder));
-            cr.add(Restrictions.eq("stepOrderSub", stepOrderSub));
+            if(stepOrder != null){
+                cr.add(Restrictions.eq("stepOrder", stepOrder));
+            }else{
+                cr.add(Restrictions.isNull("stepOrder"));
+            }           
+            if(stepOrderSub != null){
+                cr.add(Restrictions.eq("stepOrderSub", stepOrderSub));
+            }else{
+                cr.add(Restrictions.isNull("stepOrderSub"));
+            }            
             List<IntSnTransTmp> snTransTmpList  = cr.list();
-
             return null != snTransTmpList && snTransTmpList.size() > 0;
         }
     }

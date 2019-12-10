@@ -1,3 +1,4 @@
+// LINT_TAG 137BE6A858D0719702455F11D5D56D016F895F436DBE5D629193781B2DBB6E5D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +7,7 @@
 
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.CaSuprecPopDetail;
 import com.tiptech.tipqadatamodel.dto.SupplierRecoveryDetails;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import java.math.BigDecimal;
@@ -14,10 +16,12 @@ import java.util.Date;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.codehaus.plexus.util.StringUtils;
+import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.criterion.Restrictions;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -184,5 +188,40 @@ public class SupplierRecoveryDAO {
             response.add(supRecovery);
         }
         return response;
-    }  
+    }
+    
+    public List<CaSuprecPopDetail> getCaSuprecPopDetails(String supplier, String siteCode, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(CaSuprecPopDetail.class);
+        cr.add(Restrictions.eq("supplier", supplier));
+        cr.add(Restrictions.eq("siteCode", siteCode));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List response = cr.list();
+
+        return response;
+    }
+
+    public boolean migrateSupplierRecovery(Session session, String supplierNumber, String defaultSiteCode, String siteCode, String businessUnit, List<CaSuprecPopDetail> caSuprecPopDetails, List<Long> popupIdList) {
+        
+        boolean response = false;
+        try {
+            for (CaSuprecPopDetail popDetail : caSuprecPopDetails) {
+                Long popupId = popDetail.getPopupId();
+                if (!popupIdList.contains(popupId)) {
+                    CaSuprecPopDetail popDetailWithSite = new CaSuprecPopDetail();
+                    BeanUtils.copyProperties(popDetail, popDetailWithSite);
+                    popDetailWithSite.setSiteCode(siteCode);
+                    session.save(popDetailWithSite);
+                }
+            }
+            response = true;
+        } catch (Throwable e) {
+            response = false;
+            logger.error(e.getMessage(), e);
+            throw e;
+        }
+        
+        return response;
+    }
+    
 }

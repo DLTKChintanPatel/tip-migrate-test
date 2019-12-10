@@ -1,4 +1,4 @@
-// LINT_TAG 4EF4AD290F1641061839DA33D505486E859A9D50B635EB9B86EBE4C0014B4A89
+// LINT_TAG 25B9D679780B9C5A56694A5C79AA831F37AF7CE8D6E34171B97B6809436BF44A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GLoggedInUsers;
@@ -73,32 +73,36 @@ public class LoggedInUsersDAO extends BaseDAO {
             cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
             cr.add(Restrictions.eq("loginid", request.getLoginid()));
             cr.add(Restrictions.eq("sessionId", request.getSessionId()));
-            List<GLoggedInUsers> response =  (List<GLoggedInUsers>) cr.list();
+            GLoggedInUsers response =  (GLoggedInUsers) cr.uniqueResult();
 
             /*User already exists with same sessionId*/
-            if (response.size() > 0) {
-                request.setgLoggedInUsersPk(response.get(0).getgLoggedInUsersPk());
-                request.setConnectTime((isLoginApi) ? date : response.get(0).getConnectTime());
+            if (response != null) {
+                request.setgLoggedInUsersPk(response.getgLoggedInUsersPk());
+                request.setConnectTime((isLoginApi) ? date : response.getConnectTime());
                 request.setMachine(InetAddress.getLocalHost().getHostName());
                 request.setLastActive(date);
-            }
-            else {
-                /*check if user with same (loginId, businessUnit, Machine) exists*/
-                Criteria sql = session.createCriteria(GLoggedInUsers.class);
-                sql.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
-                sql.add(Restrictions.eq("loginid", request.getLoginid()));
-                sql.add(Restrictions.eq("machine", InetAddress.getLocalHost().getHostName()));
-                List<GLoggedInUsers> duplicate = (List<GLoggedInUsers>) sql.list();
-
+            } else {
                 request.setConnectTime(date);
-                request.setLastActive(date);
                 request.setMachine(InetAddress.getLocalHost().getHostName());
-
-                if (duplicate.size() > 0) {
-                    request.setgLoggedInUsersPk(duplicate.get(0).getgLoggedInUsersPk());
-                    request.setConnectTime((isLoginApi) ? date : duplicate.get(0).getConnectTime());
-                }
+                request.setLastActive(date);
             }
+//            else {
+//                /*check if user with same (loginId, businessUnit, Machine) exists*/
+//                Criteria sql = session.createCriteria(GLoggedInUsers.class);
+//                sql.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
+//                sql.add(Restrictions.eq("loginid", request.getLoginid()));
+//                sql.add(Restrictions.eq("machine", InetAddress.getLocalHost().getHostName()));
+//                List<GLoggedInUsers> duplicate = (List<GLoggedInUsers>) sql.list();
+//
+//                request.setConnectTime(date);
+//                request.setLastActive(date);
+//                request.setMachine(InetAddress.getLocalHost().getHostName());
+//
+//                if (duplicate.size() > 0) {
+//                    request.setgLoggedInUsersPk(duplicate.get(0).getgLoggedInUsersPk());
+//                    request.setConnectTime((isLoginApi) ? date : duplicate.get(0).getConnectTime());
+//                }
+//            }
             saveOrUpdate(request);
         } catch (Exception e) {
             e.printStackTrace();
@@ -107,6 +111,7 @@ public class LoggedInUsersDAO extends BaseDAO {
         }
     }
 
+    @Transactional
     public boolean deleteLoggedInUsers(String loginId, String businessUnit, String sessionId) {
         Session session = sessionFactory.getCurrentSession();
         boolean success = false;

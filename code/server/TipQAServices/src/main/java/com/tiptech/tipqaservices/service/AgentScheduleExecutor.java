@@ -1,4 +1,4 @@
-// LINT_TAG 8030996F8BB3505C5319072F6F2C2917C83E072BF69B9B22A4CDAC590054C25A
+// LINT_TAG 5AA71E70B2D756BD018C3F4AA88E2AF8CA0D700F6F89DDC7D2DCCBA1045E20D7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -98,7 +98,8 @@ public class AgentScheduleExecutor implements Runnable {
                 AgentProcessRequestDTO c = new AgentProcessRequestDTO(
                         agent.getBusinessUnit(),
                         agent.getMrpType(),
-                        agent.getAgentType()
+                        agent.getAgentType(),
+                        agent.getInterfaceType()
                 );
                 String k = c.getKey();
 

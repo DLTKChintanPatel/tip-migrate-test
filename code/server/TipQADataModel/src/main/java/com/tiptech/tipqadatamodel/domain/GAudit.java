@@ -1,4 +1,4 @@
-// LINT_TAG B2E32A104C7BAC33D73BDC53A4D8D1D3DEE1CD6BC8E111FE648B0C55BBD0B681
+// LINT_TAG 8D3AC9CCEDB818D43D53C82B15A8533880F5C07F82A686CA3D8D514F96B9E606
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -26,29 +26,9 @@ public class GAudit  extends DomainBase {
      private String sessionName;
 
     public GAudit() {
+        super();
     }
 
-	
-    public GAudit(long GAuditPk, String businessUnit) {
-        this.GAuditPk = GAuditPk;
-        this.businessUnit = businessUnit;
-    }
-    public GAudit(long GAuditPk, String machine, String osuser, String moduleid, Date loginTime, Date logoutTime, String comments, String loginid, String businessUnit, Date lastPingTime, String modulefrom, String serverName, String sessionName) {
-       this.GAuditPk = GAuditPk;
-       this.machine = machine;
-       this.osuser = osuser;
-       this.moduleid = moduleid;
-       this.loginTime = loginTime;
-       this.logoutTime = logoutTime;
-       this.comments = comments;
-       this.loginid = loginid;
-       this.businessUnit = businessUnit;
-       this.lastPingTime = lastPingTime;
-       this.modulefrom = modulefrom;
-       this.serverName = serverName;
-       this.sessionName = sessionName;
-    }
-   
     public long getGAuditPk() {
         return this.GAuditPk;
     }
@@ -140,10 +120,6 @@ public class GAudit  extends DomainBase {
     public void setSessionName(String sessionName) {
         this.sessionName = sessionName;
     }
-
-
-
-
 }
 
 

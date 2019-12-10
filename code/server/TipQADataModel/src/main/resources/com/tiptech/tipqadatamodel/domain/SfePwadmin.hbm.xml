@@ -70,6 +70,16 @@
         <comment>Allow to add requirement</comment>
       </column>
     </property>
+    <property name="allowApprovalOverride" type="string">
+      <column name="ALLOW_APPROVAL_OVERRIDE" length="1">
+        <comment>ALLOW APPROVAL OVERRIDE</comment>
+      </column>
+    </property>
+    <property name="alwEditWorkOrder" type="string">
+      <column name="ALW_EDIT_WORK_ORDER" length="1">
+        <comment>ALLOW EDIT WORK ORDER</comment>
+      </column>
+    </property>
   </class>
 
   <database-object>

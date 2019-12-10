@@ -1,7 +1,12 @@
-// LINT_TAG 56E43F29037E920B525520FB74101EC1E4C67398D5E61F3E184745B734D537E
+// LINT_TAG BA05B67327C865318377BB39BFC35CBF5F86E352AA0BCAD73E82668954B1B8F4
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
+import java.util.Date;
 
 /**
  *
@@ -21,6 +26,29 @@ public class DMDocumentDTO {
     private BigDecimal dmrsn;
     private String businessUnit;
     private String dmStatus;
+    private String documentIdentifier;
+    private String parentDocument;
+    private String documentRevision;
+    private String whoResp;
+    private String docAuthor;
+    private String owner;
+    private String deptNumber;
+    private String docSuperseded;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date docReviewDate;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateCreate;
+    private String contract;
+    private String project;
+    private String priorityRating;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateReleased;        
+    private String documentStoredAs;        
+    private String programCode;        
+            
 
     public BigDecimal getDmsn() {
         return dmsn;
@@ -116,6 +144,134 @@ public class DMDocumentDTO {
 
     public void setDmStatus(String dmStatus) {
         this.dmStatus = dmStatus;
+    }
+
+    public String getDocumentIdentifier() {
+        return documentIdentifier;
+    }
+
+    public void setDocumentIdentifier(String documentIdentifier) {
+        this.documentIdentifier = documentIdentifier;
+    }
+
+    public String getParentDocument() {
+        return parentDocument;
+    }
+
+    public void setParentDocument(String parentDocument) {
+        this.parentDocument = parentDocument;
+    }
+
+    public String getDocumentRevision() {
+        return documentRevision;
+    }
+
+    public void setDocumentRevision(String documentRevision) {
+        this.documentRevision = documentRevision;
+    }
+
+    public String getWhoResp() {
+        return whoResp;
+    }
+
+    public void setWhoResp(String whoResp) {
+        this.whoResp = whoResp;
+    }
+
+    public String getDocAuthor() {
+        return docAuthor;
+    }
+
+    public void setDocAuthor(String docAuthor) {
+        this.docAuthor = docAuthor;
+    }
+
+    public String getOwner() {
+        return owner;
+    }
+
+    public void setOwner(String owner) {
+        this.owner = owner;
+    }
+
+    public String getDeptNumber() {
+        return deptNumber;
+    }
+
+    public void setDeptNumber(String deptNumber) {
+        this.deptNumber = deptNumber;
+    }
+
+    public String getDocSuperseded() {
+        return docSuperseded;
+    }
+
+    public void setDocSuperseded(String docSuperseded) {
+        this.docSuperseded = docSuperseded;
+    }
+
+    public Date getDocReviewDate() {
+        return docReviewDate;
+    }
+
+    public void setDocReviewDate(Date docReviewDate) {
+        this.docReviewDate = docReviewDate;
+    }
+
+    public Date getDateCreate() {
+        return dateCreate;
+    }
+
+    public void setDateCreate(Date dateCreate) {
+        this.dateCreate = dateCreate;
+    }
+
+    public String getContract() {
+        return contract;
+    }
+
+    public void setContract(String contract) {
+        this.contract = contract;
+    }
+
+    public String getProject() {
+        return project;
+    }
+
+    public void setProject(String project) {
+        this.project = project;
+    }
+
+    public String getPriorityRating() {
+        return priorityRating;
+    }
+
+    public void setPriorityRating(String priorityRating) {
+        this.priorityRating = priorityRating;
+    }
+
+    public Date getDateReleased() {
+        return dateReleased;
+    }
+
+    public void setDateReleased(Date dateReleased) {
+        this.dateReleased = dateReleased;
+    }
+
+    public String getDocumentStoredAs() {
+        return documentStoredAs;
+    }
+
+    public void setDocumentStoredAs(String documentStoredAs) {
+        this.documentStoredAs = documentStoredAs;
+    }
+
+    public String getProgramCode() {
+        return programCode;
+    }
+
+    public void setProgramCode(String programCode) {
+        this.programCode = programCode;
     }
     
     

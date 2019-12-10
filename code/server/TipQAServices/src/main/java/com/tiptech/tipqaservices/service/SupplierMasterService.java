@@ -1,4 +1,4 @@
-// LINT_TAG D8566B6CC0E7FD8202693C4AB43E67CBC20F9854BCA7A0A99E417DFC0704F0B6
+// LINT_TAG 81C69E7AF24D45B8203BCC6500E1BEA4B0AFD2E594831996AAE6C88F406E4635
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -85,7 +85,6 @@ import com.tiptech.tipqadatamodel.dto.DmDocumentSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.EffectiveDateFlagsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormPoListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GBusinessUnitResponseDTO;
-import com.tiptech.tipqadatamodel.dto.GVendorResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartStatusListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartStatusMassUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartStatusMassUpdateResponseDTO;
@@ -147,6 +146,7 @@ import com.tiptech.tipqadatamodel.dto.SrQICRanksPreviewRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SrQICRanksPreviewResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierListItemDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierMasterAssocitedDocumentsForReportDTO;
+import com.tiptech.tipqadatamodel.dto.ValidateGVendorsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.VendorContactDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes.EMAIL_TYPE;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MODULE_NAME;
@@ -164,6 +164,7 @@ import com.tiptech.tipqaservices.dto.SupplierSiteCodeListDTO;
 import com.tiptech.tipqaservices.dto.SupplierSiteCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierStatusListResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierStatusUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ValidateGVendorsResponseDTO;
 import java.io.File;
 import java.io.IOException;
 import java.math.BigDecimal;
@@ -1776,7 +1777,7 @@ public class SupplierMasterService {
                     return response;
                 }
                 // lookup the risn 
-                List<RiRecord> riList = riRecordDAO.getRiRecordsByReceiver( req.getReceiverNum(), buList );
+                List<RiRecord> riList = riRecordDAO.getRiRecordsBySupplier( req.getReceiverNum(), buList, req.getSupplier(), req.getSiteCode() );
                 switch ( riList.size() ) {
                     case 0:
                         response.setMessage( "RECEIVER_REQUIRED" );
@@ -1808,6 +1809,8 @@ public class SupplierMasterService {
                 poreq.setPoNumber( req.getPoNumber() );
                 poreq.setPoLineNumber( req.getPoLine() );
                 poreq.setReleaseNumber( req.getReleaseNum() );
+                poreq.setSupplier(req.getSupplier());
+                poreq.setSiteCode(req.getSiteCode());
                 List<RiPoLineItemDTO> poList = poLineItemDAO.getPoNumberPerModule( buList, poreq );
                 if ( poList.size() == 0 ) {
                     response.setMessage( "PO_SET_VALID_REQUIRED" );
@@ -2100,19 +2103,25 @@ public class SupplierMasterService {
     }
 
     public DMRepositoryResultDTO addGDmVendorRel ( DmDocumentSaveRequestDTO req ) throws Exception {
+        DMRepositoryResultDTO response = new DMRepositoryResultDTO(); 
+        GDmVendorRel existingGDmVendorRel = gDmVendorRelDAO.getGDmVendorRel(req.getDmsn(), req.getSupplier(), req.getSiteCode(), req.getBusinessUnit());
+        
+        if (existingGDmVendorRel != null) {
+            response.setMessage("DUPLICATE_DM_DOCUMENT_FOR_SUPPLIER");
+        } else {
+            GDmVendorRel gDmVendorRel = new GDmVendorRel();
+            gDmVendorRel.setDmsn( req.getDmsn() );
 
-        GDmVendorRel gDmVendorRel = new GDmVendorRel();
-        gDmVendorRel.setDmsn( req.getDmsn() );
+            gDmVendorRel.setBusinessUnit( req.getBusinessUnit() );
+            gDmVendorRel.setSiteCode( req.getSiteCode() );
+            gDmVendorRel.setSupplier( req.getSupplier() );
+            gDmVendorRel.setWhoModified( req.getOwner() );
+            gDmVendorRel.setDateModified( req.getDateModified() );
 
-        gDmVendorRel.setBusinessUnit( req.getBusinessUnit() );
-        gDmVendorRel.setSiteCode( req.getSiteCode() );
-        gDmVendorRel.setSupplier( req.getSupplier() );
-        gDmVendorRel.setWhoModified( req.getOwner() );
-        gDmVendorRel.setDateModified( req.getDateModified() );
+            gDmVendorRelDAO.saveGDmVendorRel( gDmVendorRel );
+        }
 
-        gDmVendorRelDAO.saveGDmVendorRel( gDmVendorRel );
-
-        return new DMRepositoryResultDTO();
+        return response;
     }
 
     public Boolean deleteGDmVendorRel ( DmDocumentSaveRequestDTO req ) throws Exception {
@@ -2336,15 +2345,6 @@ public class SupplierMasterService {
         return response;
     }
    
-   public GVendorResponseDTO getGVendorRecord ( GVendorRequestDTO req ) {
-        GVendorResponseDTO response = new GVendorResponseDTO();
-        if ( req.getVnumber() != null && req.getBusinessUnit() != null ) {
-            GVendor gVendor = null;
-            gVendor = gVendorDAO.getGVendorRecord( req.getVnumber(), req.getBusinessUnit() );
-            response.setGvendor(gVendor);
-        }
-        return response;
-    }
    
    public VendorContactDTO getReportEmail(String supplier, String siteCode, String busUnit, String type) {
         SupplierBySiteCodeDTO buInfo = supplierMasterDAO.getSupplierBySiteCode( userInfo.getBusinessUnit() );
@@ -2465,5 +2465,18 @@ public class SupplierMasterService {
         }
         return result;
    }
-
+   
+   public ValidateGVendorsResponseDTO validateGVendors(ValidateGVendorsRequestDTO request){
+       ValidateGVendorsResponseDTO response = new ValidateGVendorsResponseDTO();
+       response.setIsValid(true);
+       List<String> supplierNumList = request.getSupplierNumList();
+       List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+       List<GVendor> gVendorList = gVendorDAO.getGVendorList(supplierNumList, businessUnitList);
+       response.setSuppliers(gVendorList);
+       if(gVendorList != null && (gVendorList.size() != supplierNumList.size())){
+           response.setIsValid(false);
+           response.setMessage("THE_SUPPLIER_NUMBER_IS_NOT_VALID_DO_YOU_WISH_TO_CONTINUE");
+       }
+       return response;
+   }
 }

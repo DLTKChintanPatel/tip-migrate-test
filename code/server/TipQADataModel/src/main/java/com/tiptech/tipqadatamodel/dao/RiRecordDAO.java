@@ -1,4 +1,4 @@
-// LINT_TAG 956DD25A3BFFE4C29EC481F628AC166971F18EDAE1CA77C57CAF485D692DF031
+// LINT_TAG 885309349174829A6667136433FCDD2D0291A5F12E814B3FABB503287A68308B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -328,6 +328,20 @@ public class RiRecordDAO extends BaseDAO{
       return riList;
     }
      
+    public  List<RiRecord> getRiRecordsBySupplier( String receiverNum, List<String> businessUnits, String supplier, String siteCode){
+      Session session = sessionFactory.getCurrentSession();
+      Criteria cr = session.createCriteria(RiRecord.class);
+      cr.add( Restrictions.eq( "receiverNum", receiverNum ) );
+      cr.add( Restrictions.in( "businessUnit", businessUnits) );
+      cr.add( Restrictions.eq( "supplier", supplier) );
+      cr.add( Restrictions.eq( "siteCode", siteCode) );
+      List<RiRecord> riList = (List<RiRecord>) cr.list();
+      if ( riList == null ) {
+          riList = new ArrayList<>();
+      }
+      return riList;
+    }
+    
     public Boolean createSIRecord(RiRecord siRecord) throws Exception{
         Transaction tx = null;
          ZNextId zNextIdNonconform = null;

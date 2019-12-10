@@ -1,4 +1,4 @@
-// LINT_TAG 173C4DB1AACF3F11D04943A3E59B5ABF1EA4A41EC6ADA5468A22317E1323C66A
+// LINT_TAG 25D3A9BE4E7EF8359AE222972246E9B92044E4303B6339A7D3BD38E76A343B05
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -17,21 +17,9 @@ public class GAuditHourlyCnt  extends DomainBase {
      private String businessUnit;
 
     public GAuditHourlyCnt() {
+        super();
     }
 
-	
-    public GAuditHourlyCnt(long GAuditHourlyCntPk, Date dateHour, String businessUnit) {
-        this.GAuditHourlyCntPk = GAuditHourlyCntPk;
-        this.dateHour = dateHour;
-        this.businessUnit = businessUnit;
-    }
-    public GAuditHourlyCnt(long GAuditHourlyCntPk, Date dateHour, Long userCount, String businessUnit) {
-       this.GAuditHourlyCntPk = GAuditHourlyCntPk;
-       this.dateHour = dateHour;
-       this.userCount = userCount;
-       this.businessUnit = businessUnit;
-    }
-   
     public long getGAuditHourlyCntPk() {
         return this.GAuditHourlyCntPk;
     }
@@ -60,10 +48,6 @@ public class GAuditHourlyCnt  extends DomainBase {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
-
-
-
-
 }
 
 

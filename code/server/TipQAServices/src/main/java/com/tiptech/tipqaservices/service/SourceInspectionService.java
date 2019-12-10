@@ -1,4 +1,4 @@
-// LINT_TAG D32B1EE40BA4538C9B0530B33CDF99C4E0BB6D9F10910FC4C056BCC7D8E3D739
+// LINT_TAG 4C6D988E6FA72E80AAF0BAEE9C03A286E3AB9ECA9888A07D7574DB025C5C22A2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -390,10 +390,10 @@ public class SourceInspectionService {
                     null, null, false, false, "", "", "", null, null, null);
         }else{
             String errorMessage = "";
-            if(!siConfig.getDfltContact1().equals("")){
+            if(siConfig.getDfltContact1() != null && siConfig.getDfltContact1().length() > 0){
                 errorMessage = siConfig.getDfltContact1();
             }
-            if(!siConfig.getDfltContact2().equals("")){
+            if(siConfig.getDfltContact2() != null && siConfig.getDfltContact2().length() > 0){
                 if(errorMessage.length() > 0) {
                     errorMessage = errorMessage.concat(" ");
                 }

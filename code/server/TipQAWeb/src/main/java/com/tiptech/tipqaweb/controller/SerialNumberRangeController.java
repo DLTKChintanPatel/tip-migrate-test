@@ -1,9 +1,11 @@
-// LINT_TAG F02C6044372FE003A8184AAFC8428502A9D34603FFEAB5E7A5B806E52B313FEB
+// LINT_TAG 166DF18CBF6B41A91B31769119993AC650A824C1459D74E94850DA427DE88419
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.SerialNumberRangeRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialNumberRangeResponseDTO;
+import com.tiptech.tipqaservices.dto.ValidateSerialNumbersRequestDTO;
+import com.tiptech.tipqaservices.dto.ValidateSerialNumbersResponseDTO;
 import com.tiptech.tipqaservices.service.SerialNumberRangeService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RestController;
@@ -24,7 +26,23 @@ public class SerialNumberRangeController {
 
     @Autowired
     SerialNumberRangeService serialNumberRangeService;
-
+    
+    @RequestMapping(value = "/validateSerialNumbers", method = RequestMethod.PUT)
+    public @ResponseBody ValidateSerialNumbersResponseDTO validateSerialNumbers(@RequestBody ValidateSerialNumbersRequestDTO req){
+        ValidateSerialNumbersResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = serialNumberRangeService.validateSerialNumbers(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new ValidateSerialNumbersResponseDTO();
+            response.setMessage(e.getMessage());
+            return response;
+        }
+        return response;
+    }
+    
     @RequestMapping(value = "/getSerialNumberRange", method = RequestMethod.PUT)
     public @ResponseBody SerialNumberRangeResponseDTO getSerialNumberRange(@RequestBody SerialNumberRangeRequestDTO req){
         SerialNumberRangeResponseDTO response = null;

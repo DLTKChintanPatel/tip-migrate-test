@@ -1,4 +1,4 @@
-// LINT_TAG EA49AB22079D21DA9E4FA08271114CD32C469DF7E44785738C707B0123EA83B0
+// LINT_TAG DA2557CCAAEE8E596F77B8C2C711323753A332DFC955470365C391C7AAE75F8B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -111,7 +111,10 @@ public class BusinessUnitService {
     @Autowired
     private SessionFactory sessionFactory;
     
-     /* If current BU is MBU then return MBU. If current BU is CBU then return CBU and its MBU*/
+    @Autowired
+    private SupplierSiteMigrationService supplierSiteMigrationService;
+
+    /* If current BU is MBU then return MBU. If current BU is CBU then return CBU and its MBU*/
     @Transactional
     public List<String> getBusinessUnitList(String childBusinessUnit){
         Session session = sessionFactory.getCurrentSession();
@@ -204,7 +207,7 @@ public class BusinessUnitService {
         List<String> businessUnitList = new ArrayList<>();
         
         if (gBusinessUnit != null) {
-            String allowQueryLbuCodeMaint = userInfo.getConsolidatedSecurityGroup().getAllowQueryLbuCodeMaint();
+            String allowQueryLbuCodeMaint = !isNull(userInfo) ? userInfo.getConsolidatedSecurityGroup().getAllowQueryLbuCodeMaint() : "T"; // For API's when user will not login
             if (gBusinessUnit.getParentBu() != null) {
                 if (gBusinessUnit.getBusinessUnit().compareTo(gBusinessUnit.getParentBu()) == 0) {
                     if ("T".equals(allowQueryLbuCodeMaint)) {
@@ -415,11 +418,26 @@ public class BusinessUnitService {
             buFromDbOld.setRStatus("I");
             businessUnitDao.updateBusinessUnit(session, buFromDb, request.getStrReportHeaderImage(), buFromDbOld);
             
+            /**
+             * This is a one-time execution at the business unit. Once the parameter is
+             *  turned-on, it can't be turned-off. User get the warning before attempt.
+             * When activating the Supplier management at the Site level, migrate all the
+             *  data from default site to non-default sites for the following:
+             *      PnCerts
+             *      ProcessCodes
+             *      StatChange
+             *      Survey
+             *      ReportSetup
+             *      CommodityStatus
+             *      PnStatus
+             *      QicRanks
+             *      DmVendorRels
+             *      SupplierRecovery
+             */
             if ("F".equals(buFromDbOld.getActivateSupplierBySiteCode()) && "T".equals(buFromDb.getActivateSupplierBySiteCode())) {
                 //whole nine yards!
-                //businessUnitDao.migrateSupplierSiteData(reqBuObj.getBusinessUnit());
+                supplierSiteMigrationService.migrateSupplierSiteData(session, reqBuObj.getBusinessUnit(), buFromDb.getDefaultSiteCode());
             }
-            
         }
         else if(request.isIsCreating()){
             //TODO
@@ -607,11 +625,11 @@ public class BusinessUnitService {
     
     private void handleSamplePlanDefaultData(GBusinessUnit businessUnitObj, Session session) throws Exception{
         String businessUnit = businessUnitObj.getBusinessUnit();
-        GSamplePlans samplePlan1 = new GSamplePlans(0, "%", businessUnit, "Percentage", new Long(1), "T", "T", "T");
-        GSamplePlans samplePlan2 = new GSamplePlans(0, "F", businessUnit, "Fixed Quantity", new Long(2), "T", "T", "T");
-        GSamplePlans samplePlan3 = new GSamplePlans(0, "AUTO", businessUnit, "Automatic Sampling Code", new Long(3), "T", "F", "T");
-        GSamplePlans samplePlan4 = new GSamplePlans(0, "Z14", businessUnit, "ANSI/ASQC Z1.4 Sampling Procedure", new Long(4), "T", "T", "T");
-        GSamplePlans samplePlan5 = new GSamplePlans(0, "1916", businessUnit, "MIL-STD 1916 Sampling Procedure", new Long(5), "T", "T", "T");
+        GSamplePlans samplePlan1 = new GSamplePlans(0, "%", businessUnit, "Percentage", Long.valueOf(1), "T", "T", "T");
+        GSamplePlans samplePlan2 = new GSamplePlans(0, "F", businessUnit, "Fixed Quantity", Long.valueOf(2), "T", "T", "T");
+        GSamplePlans samplePlan3 = new GSamplePlans(0, "AUTO", businessUnit, "Automatic Sampling Code", Long.valueOf(3), "T", "F", "T");
+        GSamplePlans samplePlan4 = new GSamplePlans(0, "Z14", businessUnit, "ANSI/ASQC Z1.4 Sampling Procedure", Long.valueOf(4), "T", "T", "T");
+        GSamplePlans samplePlan5 = new GSamplePlans(0, "1916", businessUnit, "MIL-STD 1916 Sampling Procedure", Long.valueOf(5), "T", "T", "T");
         businessUnitHelperDao.saveOrUpdateObjectInDb(samplePlan1, session);
         businessUnitHelperDao.saveOrUpdateObjectInDb(samplePlan2, session);
         businessUnitHelperDao.saveOrUpdateObjectInDb(samplePlan3, session);
@@ -635,7 +653,7 @@ public class BusinessUnitService {
             GtStatus gtStatus11 = new GtStatus(0, "TO", "Transferred Out", "F", businessUnitObj.getBusinessUnit(), "T", "F", "F", "F", "A", "F", "system", currDate);
             String businessUnit = businessUnitObj.getBusinessUnit();
             ZNextId zNextIdForGtCrit = new ZNextId(0, "GT_CRITERIA", "CRIT_SN", 1, businessUnit);
-            GtCalCriteria gtCrit = new GtCalCriteria(0, 1, "DFLT", "DFLT", 1, "Default", "F", "F", dateUtils.getCurrentDBDate(), businessUnitObj.getRevisedBy(), "T", "T", new Long(0), new Long(1), new Long(0), businessUnit, "F", "F", "F", "F", "F", "F", 0, "F", "A", "T", "1", 0, "F", new Long(0), "F", "F", "F");
+            GtCalCriteria gtCrit = new GtCalCriteria(0, 1, "DFLT", "DFLT", 1, "Default", "F", "F", dateUtils.getCurrentDBDate(), businessUnitObj.getRevisedBy(), "T", "T", Long.valueOf(0), Long.valueOf(1), Long.valueOf(0), businessUnit, "F", "F", "F", "F", "F", "F", 0, "F", "A", "T", "1", 0, "F", Long.valueOf(0), "F", "F", "F");
     //        GtCalCriteriahist gtCritHist =  new GtCalCriteriahist
             businessUnitHelperDao.saveOrUpdateObjectInDb(zNextIdForGtCrit, session);
             businessUnitHelperDao.saveOrUpdateObjectInDb(gtStatus1, session);
@@ -656,7 +674,7 @@ public class BusinessUnitService {
     private void handleIpModuleDefaultData(GBusinessUnit businessUnitObj, Session session) throws SQLException, Exception{
         String businessUnit = businessUnitObj.getBusinessUnit();
         ZNextId zNextIdForIpCrit = new ZNextId(0, "IP_CRITERIA", "CRIT_SN", 1, businessUnit);
-        IpCriteria ipCriteria = new IpCriteria(0, 1, "DFLT", "DFLT", "DFLT", "DFLT", new Long(1), "Default Criteria", "F", dateUtils.getCurrentDBDate(), businessUnitObj.getRevisedBy(), "%", "DFLT", "N", "T", "T", "T", new Long(1), new Long(100), new Long(0), "T", 0, businessUnit, "C", "A", 0, "A", "T", String.valueOf(1), 0, "F", new Long(0), "F", "F", new Long(0), "F", "F");
+        IpCriteria ipCriteria = new IpCriteria(0, 1, "DFLT", "DFLT", "DFLT", "DFLT", Long.valueOf(1), "Default Criteria", "F", dateUtils.getCurrentDBDate(), businessUnitObj.getRevisedBy(), "%", "DFLT", "N", "T", "T", "T", Long.valueOf(1), Long.valueOf(100), Long.valueOf(0), "T", 0, businessUnit, "C", "A", 0, "A", "T", String.valueOf(1), 0, "F", Long.valueOf(0), "F", "F", Long.valueOf(0), "F", "F");
         IpType ipType = new IpType();
         this.getDefaultIpType(ipType, businessUnit);
         IpSetup ipSetup = new IpSetup();
@@ -796,7 +814,7 @@ public class BusinessUnitService {
         ipType.setPrvntInspCmplt("T");
         ipType.setPrvntCmpltOnNcr("T");
         ipType.setLabelPrompt("F");
-        ipType.setLabelSn(new Long(0));
+        ipType.setLabelSn(Long.valueOf(0));
         ipType.setCheckPartRev("F");
         ipType.setLockProcessCode("F");
         ipType.setEditPn("T");
@@ -821,9 +839,9 @@ public class BusinessUnitService {
         ipType.setEnableConfigUpdate("T");
         ipType.setAddPageFooter("F");
         ipType.setAddPageHeader("F");
-        ipType.setPageHeaderMtsn(new Long(0));
-        ipType.setPageFooterMtsn(new Long(0));
-        ipType.setCommentsMtsn(new Long(0));
+        ipType.setPageHeaderMtsn(Long.valueOf(0));
+        ipType.setPageFooterMtsn(Long.valueOf(0));
+        ipType.setCommentsMtsn(Long.valueOf(0));
         ipType.setLockInspectedBy("F");
         ipType.setCreateSnTransRecord("T");
         ipType.setCreateTraceableTransRecord("T");
@@ -857,19 +875,19 @@ public class BusinessUnitService {
         ipType.setNoCritCmnt2("please contact your Supervisor");
         ipType.setDfltCritStatusOnPass("COMP");
         ipType.setDfltCritStatusOnFail("FAIL");
-        ipType.setCritAutoSaveFreq(new Long(1));
-        ipType.setSpecGrpOrd(new Long(1));
-        ipType.setCommGrpOrd(new Long(1));
-        ipType.setOperationGrpOrd(new Long(1));
-        ipType.setPgrpGrpOrd(new Long(1));
-        ipType.setProcessGrpOrd(new Long(1));
+        ipType.setCritAutoSaveFreq(Long.valueOf(1));
+        ipType.setSpecGrpOrd(Long.valueOf(1));
+        ipType.setCommGrpOrd(Long.valueOf(1));
+        ipType.setOperationGrpOrd(Long.valueOf(1));
+        ipType.setPgrpGrpOrd(Long.valueOf(1));
+        ipType.setProcessGrpOrd(Long.valueOf(1));
         ipType.setDfltNewInspType("L");
         ipType.setCountry("USA");
         ipType.setTypeCode("DEFAULT");
         ipType.setBusinessUnit(businessUnit);
         ipType.setTypeRev(1);
         ipType.setTypeDesc("Default Inspection Type");
-        ipType.setTypeOrder(new Long(1));
+        ipType.setTypeOrder(Long.valueOf(1));
         ipType.setRevisionDate(dateUtils.getCurrentDBDate());
         ipType.setRevisedBy("system");
         ipType.setLockManProcRef("F");
@@ -894,7 +912,7 @@ public class BusinessUnitService {
         ipSetup.setZ14NumStopSamp(10);
         ipSetup.setZ14InitSampLvl("Z14N");
         ipSetup.setLockoutZCritAql("T");
-        ipSetup.setCommentsMtsn(new Long(0));
+        ipSetup.setCommentsMtsn(Long.valueOf(0));
         ipSetup.setAttachmentGrp(0);
         ipSetup.setBusinessUnit(businessUnit);
         ipSetup.setReqCritApproval("F");

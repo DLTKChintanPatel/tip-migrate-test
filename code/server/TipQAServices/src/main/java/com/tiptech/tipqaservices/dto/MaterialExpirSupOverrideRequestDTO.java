@@ -1,13 +1,15 @@
-// LINT_TAG AFF53803018AC53E976774CEDC4128C4D0CB6B61560676D4865869B9759076D4
+// LINT_TAG 29A3AFE509314B20BCA86CAB005AFAC9188FEA826A6C7BB266979723B0775E80
 
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
+import java.util.List;
 
 public class MaterialExpirSupOverrideRequestDTO extends BaseRequestDTO{
     private String modLinkFrom;
     private Long matAllocSnsn;
     private Long ModLinkRev;
+    private List<Long> matAllocSnsnList;
 
     public String getModLinkFrom() {
         return modLinkFrom;
@@ -31,5 +33,13 @@ public class MaterialExpirSupOverrideRequestDTO extends BaseRequestDTO{
 
     public void setModLinkRev(Long ModLinkRev) {
         this.ModLinkRev = ModLinkRev;
+    }
+
+    public List<Long> getMatAllocSnsnList() {
+        return matAllocSnsnList;
+    }
+
+    public void setMatAllocSnsnList(List<Long> matAllocSnsnList) {
+        this.matAllocSnsnList = matAllocSnsnList;
     }
 }
