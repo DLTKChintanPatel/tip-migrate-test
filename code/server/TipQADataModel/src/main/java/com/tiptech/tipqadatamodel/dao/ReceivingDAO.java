@@ -1,4 +1,4 @@
-// LINT_TAG 9CF55DE3C31F1F87521BB075110D6CB20BD2AD158D4D5FDC7810C4B990B45443
+// LINT_TAG 2ED8981279E05F6B7DC568D9E6E073F20A600E1CE895CE880F26E4A464FB78CF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -920,7 +920,11 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  RI_CRITERIA.MACHINE_DATA_DEVICE_ID, \n");
         sql.append("  RI_COMM_CRIT_HIST.MACHINE_CAPABLE AS MACHINE_CAPABLE2, \n"); // 79
         sql.append("  RI_COMM_CRIT_HIST.MACHINE_DATA_RETRIEVAL_METHOD AS MACHINE_DATA_RETRIEVAL_METHOD2, \n");
-        sql.append("  RI_COMM_CRIT_HIST.MACHINE_DATA_DEVICE_ID AS MACHINE_DATA_DEVICE_ID2 \n");
+        sql.append("  RI_COMM_CRIT_HIST.MACHINE_DATA_DEVICE_ID AS MACHINE_DATA_DEVICE_ID2, \n");
+        sql.append("  RI_CRITERIA.REFERENCE_LOCATION AS REFERENCE_LOCATION, \n"); // 82
+        sql.append("  RI_COMM_CRIT_HIST.REFERENCE_LOCATION AS REFERENCE_LOCATION2, \n");
+        sql.append("  RI_CRITERIA.CLASSIFICATION AS CLASSIFICATION, \n"); // 84
+        sql.append("  RI_COMM_CRIT_HIST.CLASSIFICATION AS CLASSIFICATION2 \n");
 
         sql.append("FROM RI_RESULT \n");
         sql.append("LEFT JOIN RI_NUM_RESULT ON RI_NUM_RESULT.RISN = RI_RESULT.RISN AND RI_NUM_RESULT.BUSINESS_UNIT = RI_RESULT.BUSINESS_UNIT AND RI_NUM_RESULT.CRIT_CODE = RI_RESULT.CRIT_CODE AND RI_NUM_RESULT.R_STATUS = 'A' AND (RI_NUM_RESULT.CRIT_SN = RI_RESULT.CRIT_SN OR RI_RESULT.CRIT_SN IS NULL) \n");
@@ -1061,6 +1065,8 @@ public class ReceivingDAO extends BaseDAO {
                 dto.setMachineCapable((String)item[76]);
                 dto.setMachineDataRetrievalMethod((String)item[77]);
                 dto.setMachineDataDeviceId((String)item[78]);
+                dto.setReferenceLocation((String) item[82]);
+                dto.setClassification((String) item[84]);
             } else if(item[31] != null) {
                 // RI_COMM_CRIT
                 dto.setAttachmentGrp(((BigDecimal)item[31]).longValue());
@@ -1092,6 +1098,8 @@ public class ReceivingDAO extends BaseDAO {
                 dto.setMachineCapable((String)item[79]);
                 dto.setMachineDataRetrievalMethod((String)item[80]);
                 dto.setMachineDataDeviceId((String)item[81]);
+                dto.setReferenceLocation((String) item[83]);
+                dto.setClassification((String) item[85]);
             }
 
             response.add(dto);
