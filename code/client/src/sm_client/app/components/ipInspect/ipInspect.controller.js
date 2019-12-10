@@ -1,4 +1,4 @@
-// LINT_TAG 77BB3994A0CB5506D8BC8DA34E79FDD7A59D4E263D5251F31F5D8CFB02094C2F
+// LINT_TAG C118FBC66A422531712B4706BBB5498339BFFFAFDF2C3CDE1D0B46A205A5AD7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -3728,6 +3728,12 @@ class IpInspectController extends ComponentController {
         this.processReport.showSqlQueryOnReport = false;
     }
 
+    criteriaCheckboxChnage() {
+        if (!this.processReport.includeInspectionCriteria) {
+            this.processReport.includeDetailedManagementResult = false;
+        }
+    }
+
     openReportModal() {
         this.disableIncludeInspectionCriteria = false;
         this.disableIncludeDetailedManagementResult = false;
@@ -3752,9 +3758,20 @@ class IpInspectController extends ComponentController {
     downloadReport(type) {
         if (type == 'Report') {
             let ipsnList = [];
-            this.domain.ipInspectListGridData.forEach(element => {
-                ipsnList.push(element.ipsn);
-            });
+            if (this.processReport.reportOption === "selectedCurIp") {
+                if (!this.domain.ipSelectRow) {
+                    return;
+                }
+                ipsnList.push(this.domain.ipSelectRow.ipsn);
+            } else if ( this.processReport.reportOption === "selectedIp") {
+                ipsnList = this.domain.allSelectedListRows.map( ipRecord => {
+                    return ipRecord.ipsn;
+                });
+            } else {
+                ipsnList = this.domain.ipInspectListGridData.map( ipRecord => {
+                    return ipRecord.ipsn;
+                });
+            }
             let params = {
                 'businessUnit':          this.userData.businessUnit,
                 'reportOption':          this.processReport.reportOption,
@@ -3762,11 +3779,10 @@ class IpInspectController extends ComponentController {
                 'includeCriteria':       this.processReport.includeInspectionCriteria,
                 'includeMeasurement':    this.processReport.includeDetailedManagementResult,
                 'measurementInCriteria': this.processReport.printWithCriteria,
-                'printAttachment':       this.processReport.printAsCompleteList,
+                'printAttachment':       this.processReport.printRelatedAttachments,
                 'includeGraphicImage':   this.processReport.includeGraphicImageOnHeader,
                 'includeToolNumberList': this.processReport.includeToolNumberList,
                 'showSqlQuery':          this.processReport.showSqlQueryOnReport,
-                'ipsn':                  this.domain.ipSelectRow.ipsn,
                 'ipsnList':              ipsnList
             };
 
