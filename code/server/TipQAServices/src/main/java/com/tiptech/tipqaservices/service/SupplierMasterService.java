@@ -1,4 +1,4 @@
-// LINT_TAG 15D9E47B7A6A9F841C6C0E94606F1F6C76ED841A2728CFA2893EC37B31321E3B
+// LINT_TAG DABC8311FAF13E94B9DD2A95FF2F22BCF748A62EBA2B309ECF91A1BADD0F38B1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -85,7 +85,6 @@ import com.tiptech.tipqadatamodel.dto.DmDocumentSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.EffectiveDateFlagsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormPoListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GBusinessUnitResponseDTO;
-import com.tiptech.tipqadatamodel.dto.GVendorResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartStatusListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartStatusMassUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartStatusMassUpdateResponseDTO;
@@ -148,7 +147,6 @@ import com.tiptech.tipqadatamodel.dto.SrQICRanksPreviewResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierListItemDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierMasterAssocitedDocumentsForReportDTO;
 import com.tiptech.tipqadatamodel.dto.ValidateGVendorsRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ValidateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.VendorContactDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes.EMAIL_TYPE;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MODULE_NAME;
@@ -166,6 +164,7 @@ import com.tiptech.tipqaservices.dto.SupplierSiteCodeListDTO;
 import com.tiptech.tipqaservices.dto.SupplierSiteCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierStatusListResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierStatusUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ValidateGVendorsResponseDTO;
 import java.io.File;
 import java.io.IOException;
 import java.math.BigDecimal;
@@ -2346,15 +2345,6 @@ public class SupplierMasterService {
         return response;
     }
    
-   public GVendorResponseDTO getGVendorRecord ( GVendorRequestDTO req ) {
-        GVendorResponseDTO response = new GVendorResponseDTO();
-        if ( req.getVnumber() != null && req.getBusinessUnit() != null ) {
-            GVendor gVendor = null;
-            gVendor = gVendorDAO.getGVendorRecord( req.getVnumber(), req.getBusinessUnit() );
-            response.setGvendor(gVendor);
-        }
-        return response;
-    }
    
    public VendorContactDTO getReportEmail(String supplier, String siteCode, String busUnit, String type) {
         SupplierBySiteCodeDTO buInfo = supplierMasterDAO.getSupplierBySiteCode( userInfo.getBusinessUnit() );
@@ -2476,17 +2466,16 @@ public class SupplierMasterService {
         return result;
    }
    
-   public ValidateResponseDTO validateGVendors(ValidateGVendorsRequestDTO request){
-       ValidateResponseDTO response = new ValidateResponseDTO();
-       response.setValid(true);
-       List<GVendor> supplierList = request.getSupplierList();
-       for(GVendor item : supplierList){
-           GVendor gVendor = gVendorDAO.getGVendorRecord( item.getVNumber(), item.getBusinessUnit() );
-           if(gVendor == null){
-               response.setValid(false);
-               response.setMessage("THE_SUPPLIER_NUMBER_IS_NOT_VALID_DO_YOU_WISH_TO_CONTINUE");
-               break;
-           }
+   public ValidateGVendorsResponseDTO validateGVendors(ValidateGVendorsRequestDTO request){
+       ValidateGVendorsResponseDTO response = new ValidateGVendorsResponseDTO();
+       response.setIsValid(true);
+       List<String> supplierNumList = request.getSupplierNumList();
+       List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+       List<GVendor> gVendorList = gVendorDAO.getGVendorList(supplierNumList, businessUnitList);
+       response.setSuppliers(gVendorList);
+       if(gVendorList != null && (gVendorList.size() != supplierNumList.size())){
+           response.setIsValid(false);
+           response.setMessage("THE_SUPPLIER_NUMBER_IS_NOT_VALID_DO_YOU_WISH_TO_CONTINUE");
        }
        return response;
    }
