@@ -1,4 +1,4 @@
-// LINT_TAG 7E6E841D240DDC423A5EFD1ADC18A6CA27A54C5DA991D963B59E7DED9DFC468
+// LINT_TAG 4A78E64159C2128592E277518208AD048AB092039889AC60B5DE033A2DE5F747
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -175,7 +175,7 @@ class securityGroupListController extends LoginIdController {
             superOnContentReady(e);
             let dataGrid = getGridInstance(self.securityGroupListGridContainer);
 
-            if (this.domain.securityGroupGridData.length > 0) {
+            if (this.domain.securityGroupGridData && this.domain.securityGroupGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
