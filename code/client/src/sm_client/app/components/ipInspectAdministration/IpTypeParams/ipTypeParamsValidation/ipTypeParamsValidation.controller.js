@@ -4,8 +4,8 @@ import $log from 'hlog';
 import IpTypeParamsController from '../ipTypeParams.controller';
 
 class IpTypeParamsValidationController extends IpTypeParamsController {
-    constructor(ipTypeParamsValidationService, dataService, $state, iptypeparamsdomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('ipTypeParamsValidation', dataService, iptypeparamsdomain, ipTypeParamsValidationService, $state, $stateParams, $q, $scope, $timeout, $location);
+    constructor(ipTypeParamsValidationService, dataService, $state, iptypeparamsdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super('ipTypeParamsValidation', dataService, iptypeparamsdomain, ipTypeParamsValidationService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;

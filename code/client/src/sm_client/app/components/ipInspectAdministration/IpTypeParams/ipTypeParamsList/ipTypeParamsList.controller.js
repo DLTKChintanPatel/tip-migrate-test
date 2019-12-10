@@ -6,8 +6,8 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from '../../../grid/grid.controller';
 
 class IpTypeParamsListController extends IpTypeParamsController {
-    constructor(ipTypeParamsListService, dataService, $state, iptypeparamsdomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('ipTypeParamsList', dataService, iptypeparamsdomain,ipTypeParamsListService, $state, $stateParams, $q, $scope, $timeout, $location);
+    constructor(ipTypeParamsListService, dataService, $state, iptypeparamsdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super('ipTypeParamsList', dataService, iptypeparamsdomain,ipTypeParamsListService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
