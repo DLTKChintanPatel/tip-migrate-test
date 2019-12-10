@@ -10,19 +10,19 @@
 	<field name="memoText" class="java.lang.String"/>
 	<field name="attList" class="java.util.ArrayList"/>
 	<detail>
-		<band height="88" splitType="Stretch">
+		<band height="75" splitType="Stretch">
 			<rectangle>
-				<reportElement stretchType="RelativeToBandHeight" x="2" y="-1" width="552" height="88" uuid="3b9555c2-b9e8-4483-9e9f-815dd1f379f0"/>
+				<reportElement stretchType="RelativeToBandHeight" x="2" y="0" width="552" height="75" uuid="3b9555c2-b9e8-4483-9e9f-815dd1f379f0"/>
 			</rectangle>
 			<textField>
-				<reportElement positionType="Float" mode="Opaque" x="189" y="5" width="160" height="16" backcolor="#A1A1A1" uuid="01643933-39f3-46f1-b021-a79f45164de8"/>
+				<reportElement positionType="Float" mode="Opaque" x="189" y="3" width="160" height="16" backcolor="#A1A1A1" uuid="01643933-39f3-46f1-b021-a79f45164de8"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="12" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Inspector's Remarks"]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement x="3" y="24" width="549" height="20" isRemoveLineWhenBlank="true" uuid="bf9fb235-9fcb-42de-9a63-91ca9687f5b3"/>
+				<reportElement x="3" y="19" width="549" height="20" isRemoveLineWhenBlank="true" uuid="bf9fb235-9fcb-42de-9a63-91ca9687f5b3"/>
 				<box topPadding="1" leftPadding="1" bottomPadding="1" rightPadding="1">
 					<pen lineWidth="0.0"/>
 					<topPen lineWidth="0.0"/>
@@ -34,7 +34,7 @@
 				<textFieldExpression><![CDATA[$F{memoText}]]></textFieldExpression>
 			</textField>
 			<subreport>
-				<reportElement positionType="Float" x="3" y="45" width="549" height="36" isRemoveLineWhenBlank="true" uuid="a0e634df-616e-4bc7-9458-e05303fbcacc"/>
+				<reportElement positionType="Float" x="3" y="39" width="549" height="36" isRemoveLineWhenBlank="true" uuid="a0e634df-616e-4bc7-9458-e05303fbcacc"/>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{attList})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["RIAttachementReport.jasper"]]></subreportExpression>
 			</subreport>
