@@ -1,4 +1,4 @@
-// LINT_TAG E4139B817DA62ADCD1852072EB604B9EFC8055D8F0117AA47A39844D44C0B11B
+// LINT_TAG E5DC1CEB79B0D2BF88E8241497CCA67713257091D8BC4A511E128D67E69FC24A
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './../../receivingInspection.controller';
@@ -25,32 +25,35 @@ class RIAssociatedSubTierSuppliersListingController extends ReceivingInspectionC
     }
 
     clickOK() {
-        this.domain.currentSelectedAssociatedSubTierSuppliers = [];
-        if (this.domain.riAssociatedSubTierSuppliersGridData && this.domain.riAssociatedSubTierSuppliersGridData.length > 0) {
-            this.domain.riAssociatedSubTierSuppliersGridData.forEach(item => {
-                if (item.associatedToReceipt === true) {
-                    this.domain.currentSelectedAssociatedSubTierSuppliers.push(item);
-                }
-            });
-        }
-
-        if (this.domain.currentSelectedAssociatedSubTierSuppliers && this.domain.currentSelectedAssociatedSubTierSuppliers.length > 0) {
-            this.saveChangesOK(this.domain.currentSelectedAssociatedSubTierSuppliers).then(res => {
-                if (res === true) {
-                    if (this.screenName === 'RIInitiation') {
-                        this.domain.saveRiSubTiersFromInitiation = true;
-                        angular.element('#selectassociatedsubtiersupplier').modal('hide');
-                        angular.element('#riinitiationmodal').modal('show');
-                    } else {
-                        this.domain.saveRiSubTiersFromInitiation = false;
-                        angular.element('#selectassociatedsubtiersupplier').modal('hide');
-                        this.parentscope[this.okfunction]();
+        let dataGrid = getGridInstance(this.associatedSubTierSuppliersGridContainer);
+        dataGrid.saveEditData().then(() => {
+            this.domain.currentSelectedAssociatedSubTierSuppliers = [];
+            if (this.domain.riAssociatedSubTierSuppliersGridData && this.domain.riAssociatedSubTierSuppliersGridData.length > 0) {
+                this.domain.riAssociatedSubTierSuppliersGridData.forEach(item => {
+                    if (item.associatedToReceipt === true) {
+                        this.domain.currentSelectedAssociatedSubTierSuppliers.push(item);
                     }
-                }
-            });
-        } else {
-            this.clickCancel();
-        }
+                });
+            }
+
+            if (this.domain.currentSelectedAssociatedSubTierSuppliers && this.domain.currentSelectedAssociatedSubTierSuppliers.length > 0) {
+                this.saveChangesOK(this.domain.currentSelectedAssociatedSubTierSuppliers).then(res => {
+                    if (res === true) {
+                        if (this.screenName === 'RIInitiation') {
+                            this.domain.saveRiSubTiersFromInitiation = true;
+                            angular.element('#selectassociatedsubtiersupplier').modal('hide');
+                            angular.element('#riinitiationmodal').modal('show');
+                        } else {
+                            this.domain.saveRiSubTiersFromInitiation = false;
+                            angular.element('#selectassociatedsubtiersupplier').modal('hide');
+                            this.parentscope[this.okfunction]();
+                        }
+                    }
+                });
+            } else {
+                this.clickCancel();
+            }
+        });
     }
 
     clickCancel() {
@@ -246,11 +249,11 @@ class RIAssociatedSubTierSuppliersListingController extends ReceivingInspectionC
         let subTierList = riSubTierList.filter(item => (item.isNew && item.associatedToReceipt))
             .map(item => item.supplierNumber);
         let params = {
-            "supplierList": [ ... new Set(subTierList) ],
-            "businessUnit": this.userData.businessUnit
+            "supplierNumList": [ ... new Set(subTierList) ],
+            "businessUnit":    this.userData.businessUnit
         };
         return this.dataService.validateGVendor(params).then(data => {
-            if (data.data.suppliers != null && data.data.suppliers.size() > 0) {
+            if (data.data.suppliers != null && data.data.suppliers.length > 0) {
                 riSubTierList.forEach(item => {
                     let supplier = data.data.suppliers.filter(item2 => item2.vnumber === item.supplierNumber).shift();
                     if (supplier) {
@@ -259,7 +262,7 @@ class RIAssociatedSubTierSuppliersListingController extends ReceivingInspectionC
                 });
             }
             this.setSupplierNumberOrName(riSubTierList);
-            if (!data.data.valid && data.data.message == "THE_SUPPLIER_NUMBER_IS_NOT_VALID_DO_YOU_WISH_TO_CONTINUE") {
+            if (!data.data.isValid && data.data.message == "THE_SUPPLIER_NUMBER_IS_NOT_VALID_DO_YOU_WISH_TO_CONTINUE") {
                 let warnMessage = this.vari[0].THE_SUPPLIER_NUMBER_IS_NOT_VALID_DO_YOU_WISH_TO_CONTINUE;
                 return this.messageDialogBoxService.show(warnMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
                     if (res === this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -271,7 +274,7 @@ class RIAssociatedSubTierSuppliersListingController extends ReceivingInspectionC
             } else if (data.data.message) {
                 this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return false;
-            } else if (data.data.valid) {
+            } else if (data.data.isValid) {
                 return true;
             }
         });
