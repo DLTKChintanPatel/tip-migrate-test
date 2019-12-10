@@ -348,10 +348,10 @@
                         <button class="btn btn-default btn-sm" ng-click="vm.clickLast()">
                             <span class="glyphicon glyphicon-step-forward "></span>
                         </button> -->
-                        <button  class="btn btn-default btn-md" ng-disabled="vm.hasEditData() || vm.domain.snPwadmin.allowLowerConfigInsert != 'T' || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly"  ng-click="vm.clickAddLower()">
+                        <button ng-if="!vm.massDataEntry" class="btn btn-default btn-md" ng-disabled="vm.hasEditData() || vm.domain.snPwadmin.allowLowerConfigInsert != 'T' || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly"  ng-click="vm.clickAddLower()">
                             <span class="glyphicon glyphicon-plus"></span>
                         </button>
-                        <button  class="btn btn-default btn-md" ng-disabled="vm.hasEditData() || vm.hasAddData || vm.domain.snPwadmin.lowerConfigDel != 'T' || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly"  ng-click="vm.clickDeleteLower()">
+                        <button ng-if="!vm.massDataEntry" class="btn btn-default btn-md" ng-disabled="vm.hasEditData() || vm.domain.snPwadmin.lowerConfigDel != 'T' || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly"  ng-click="vm.clickDeleteLower()">
                             <span class="glyphicon glyphicon-minus"></span>
                         </button>
                         <button class="btn btn-default btn-md" ng-click="vm.saveGridChanges()" ng-disabled="!vm.hasEditData() || (vm.domain.externalDomain == null && vm.domain.accessType != 'E') || vm.isScreenViewOnly">
