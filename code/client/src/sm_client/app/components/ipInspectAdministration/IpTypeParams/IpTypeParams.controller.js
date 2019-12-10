@@ -4,13 +4,14 @@ import $log from 'hlog';
 import ComponentController from '../../components.controller';
 
 class IpTypeParamsController extends ComponentController {
-    constructor ( name, dataService, iptypeparamsdomain, iptypeparamsservice, $state, $stateParams, $q, $scope, $timeout ) {
+    constructor ( name, dataService, iptypeparamsdomain, iptypeparamsservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super( name, dataService, $state, $q, $scope );
         this.domain = iptypeparamsdomain;
         this.Scope = $scope.vm;
         this.ipTypeParamsScope = $scope;
         this.$state = $state;
         this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.ipTypeParamsService = iptypeparamsservice;
         this.vari = this.dataService.returnLanguage();
@@ -23,6 +24,12 @@ class IpTypeParamsController extends ComponentController {
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         } );
+
+        
+        $scope.$on( 'PREVENT_ADDING_EMPTY_INSPECTION_TYPE', function () {
+            self.saveRecord();
+        } );
+
 
         this.getOperationStatusList();
     }
@@ -137,12 +144,14 @@ class IpTypeParamsController extends ComponentController {
     }
 
     saveRecord() {
-        if (!this.domain.selectedListRow.typeCode) {
-            this.warningMessage = this.vari[0].PLEASE_ENTER_IP_TYPE;
-            angular.element( "#ipTypeParamsParentWarningModal" ).modal( "show" );
-            return;
-        }
-        this.saveDataToDb(false);
+        if (this.domain.selectedListRow.typeCode == null || this.domain.selectedListRow.typeCode.trim() == "") {
+            this.messageDialogBoxService.show(this.getVariMessage('PLEASE_ENTER_IP_TYPE'), this.enums.MESSAGE_DIALOG_BOX.OK)
+            .then(() => {
+                $("#typeCodeFld").focus();
+            });
+        } else {
+            this.saveDataToDb(false);
+        }        
     }
 
     saveDataToDb (isDeleting) {
@@ -162,8 +171,10 @@ class IpTypeParamsController extends ComponentController {
         this.dataService.saveIpdateDeleteIpType( params ).then( data =>{
             $log.info( "saveDataToDb result: ", data );
             if ( data.data.message) {
-                this.warningMessage = this.vari[0][data.data.message] ?  this.vari[0][data.data.message]:data.data.message;
-                angular.element( "#ipTypeParamsParentWarningModal" ).modal( "show" );
+                this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK)
+                .then(() => {
+                    $("#typeCodeFld").focus();
+                });
             } else {
                 // if(data.data.message == "NO_MODIFICATION_MADE"){
                 //     this.cancelEdit()
