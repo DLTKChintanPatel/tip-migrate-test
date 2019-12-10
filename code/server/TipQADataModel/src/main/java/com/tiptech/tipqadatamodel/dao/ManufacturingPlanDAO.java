@@ -1100,9 +1100,9 @@ public class ManufacturingPlanDAO extends BaseDAO{
         
         StringBuilder sql = new StringBuilder(1024);
         sql.append("    SELECT DISTINCT SI.*\n");
-        sql.append("    FROM SN_SPEC_INSTRUCTIONS AS SI\n");
-        sql.append("    JOIN SN_SPEC_INSTRUCTIONS_EXT AS SIE ON SI.SPEC_INST_SN = SIE.SPEC_INST_SN\n");
-        sql.append("    JOIN G_ROUTE_OPERATION_STEPS AS OPS ON SI.OPERATION_CODE = OPS.OPERATION_CODE\n");
+        sql.append("    FROM SN_SPEC_INSTRUCTIONS SI\n");
+        sql.append("    JOIN SN_SPEC_INSTRUCTIONS_EXT SIE ON SI.SPEC_INST_SN = SIE.SPEC_INST_SN\n");
+        sql.append("    JOIN G_ROUTE_OPERATION_STEPS OPS ON SI.OPERATION_CODE = OPS.OPERATION_CODE\n");
         sql.append("    AND OPS.PLAN_NUMBER = SIE.PLAN_NUMBER\n");
         sql.append("    AND OPS.PLAN_REVISION = SIE.PLAN_REVISION\n");
         sql.append("    WHERE OPS.OPERATION_CODE = :operationCode\n");
