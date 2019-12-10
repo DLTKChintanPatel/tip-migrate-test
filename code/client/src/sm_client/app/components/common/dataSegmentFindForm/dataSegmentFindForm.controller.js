@@ -6,6 +6,7 @@ import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowInd
 var parentScope = {};
 var lookupParams = {};
 var singleSelect = false;
+var embeddedHtml = false;
 
 class DataSegmentFindFormController {
     constructor($stateParams, $state, $q, $scope, dataService, datasegmentservice, $timeout) {
@@ -44,20 +45,20 @@ class DataSegmentFindFormController {
         }
         self.dataSegmentListGridData = [];
         let params = {
-            "label":              self.segmentName,
-            "elementType":        elementType,
-            "businessUnit":       self.userData.businessUnit,
-            "appliesToOperation": self.appliesToOperation == true ? "T" : (self.appliesToOperation == false ? 'F' : self.appliesToOperation),
-            "appliesToAM":        self.appliesToAM == true ? "T" : (self.appliesToAM == false ? 'F' : self.appliesToAM),
-            "appliesToDM":        self.appliesToDM == true ? "T" : (self.appliesToDM == false ? 'F' : self.appliesToDM),
-            "appliesToGT":        self.appliesToGT == true ? "T" : (self.appliesToGT == false ? 'F' : self.appliesToGT),
-            "appliesToSN":        self.appliesToSN == true ? "T" : (self.appliesToSN == false ? 'F' : self.appliesToSN),
-            "appliesToCA":        self.appliesToCA == true ? "T" : (self.appliesToCA == false ? 'F' : self.appliesToCA),
-            "appliesToNC":        self.appliesToNC == true ? "T" : (self.appliesToNC == false ? 'F' : self.appliesToNC),
-            "appliesToRI":        self.appliesToRI == true ? "T" : (self.appliesToRI == false ? 'F' : self.appliesToRI),
-            "appliesToIP":        self.appliesToIP == true ? "T" : (self.appliesToIP == false ? 'F' : self.appliesToIP),
-            "appliesToCH":        self.appliesToCH == true ? "T" : (self.appliesToCH == false ? 'F' : self.appliesToCH),
-            "dataCaptureLevel":   self.dataCaptureLevel,
+            "label":                  self.segmentName,
+            "elementType":            elementType,
+            "businessUnit":           self.userData.businessUnit,
+            "appliesToOperation":     self.appliesToOperation == true ? "T" : (self.appliesToOperation == false ? 'F' : self.appliesToOperation),
+            "appliesToAM":            self.appliesToAM == true ? "T" : (self.appliesToAM == false ? 'F' : self.appliesToAM),
+            "appliesToDM":            self.appliesToDM == true ? "T" : (self.appliesToDM == false ? 'F' : self.appliesToDM),
+            "appliesToGT":            self.appliesToGT == true ? "T" : (self.appliesToGT == false ? 'F' : self.appliesToGT),
+            "appliesToSN":            self.appliesToSN == true ? "T" : (self.appliesToSN == false ? 'F' : self.appliesToSN),
+            "appliesToCA":            self.appliesToCA == true ? "T" : (self.appliesToCA == false ? 'F' : self.appliesToCA),
+            "appliesToNC":            self.appliesToNC == true ? "T" : (self.appliesToNC == false ? 'F' : self.appliesToNC),
+            "appliesToRI":            self.appliesToRI == true ? "T" : (self.appliesToRI == false ? 'F' : self.appliesToRI),
+            "appliesToIP":            self.appliesToIP == true ? "T" : (self.appliesToIP == false ? 'F' : self.appliesToIP),
+            "appliesToCH":            self.appliesToCH == true ? "T" : (self.appliesToCH == false ? 'F' : self.appliesToCH),
+            "dataCaptureLevel":       self.dataCaptureLevel,
             "isFromDataSegmentQuery": true
         };
         self.dataService.findCustomElement(params).then(data =>{
@@ -67,7 +68,18 @@ class DataSegmentFindFormController {
             } else {
                 self.dataSegmentListGridConfig = self.getDataSegmentListGridConfig();
                 self.dataSegmentService.updateElementType(data.data.customElements);
-                self.dataSegmentListGridData = data.data.customElements;
+                if (embeddedHtml) {
+                    self.dataSegmentListGridData = [];
+                    //temp only allow following fields to be added into embedded html - will be removed in the future
+                    let allowList = [ "input", "checkbox", "date", "datetime", "number", "datetimewithstamp", "textarea", "attachmentbarWithTextarea", "dropdown", "timeControlled", "radiogroup" ];
+                    for (var i = 0; i < data.data.customElements.length; i++) {
+                        if (allowList.includes(data.data.customElements[i].elementType)) {
+                            self.dataSegmentListGridData.push(data.data.customElements[i]);
+                        }
+                    }
+                } else {
+                    self.dataSegmentListGridData = data.data.customElements;
+                }
             }
         });
     }
@@ -277,7 +289,7 @@ class DataSegmentFindFormController {
     }
 }
 
-export function openDataSegmentFindForm( pageScope, selectionModeSingle, params, timedelay) {
+export function openDataSegmentFindForm( pageScope, selectionModeSingle, params, timedelay, embedded) {
     angular.element('#dataSegmentQuery').modal('show');
     timedelay(function() {
         angular.element('#queryButton').trigger('click');
@@ -292,6 +304,9 @@ export function openDataSegmentFindForm( pageScope, selectionModeSingle, params,
         }
     } else {
         singleSelect = false;
+    }
+    if (embedded && embedded == true) {
+        embeddedHtml = embedded;
     }
 }
 
