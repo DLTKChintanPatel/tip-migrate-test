@@ -8,7 +8,7 @@
 		<![CDATA[]]>
 	</queryString>
 	<field name="ncStatus" class="java.lang.String"/>
-	<field name="ncNumber" class="java.lang.String"/>
+	<field name="ncnumber" class="java.lang.String"/>
 	<field name="ncQtyNc" class="java.lang.Long"/>
 	<detail>
 		<band height="28" splitType="Stretch">
@@ -17,14 +17,14 @@
 				<textElement>
 					<font size="8"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{ncStatus}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{ncnumber}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="106" y="2" width="84" height="20" uuid="a988e263-fa0a-4033-b2f0-af786f48f06f"/>
 				<textElement>
 					<font size="8"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{ncNumber}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{ncStatus}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="203" y="2" width="52" height="20" uuid="5a2cd375-ab39-48b9-bc99-048d631a4d32"/>

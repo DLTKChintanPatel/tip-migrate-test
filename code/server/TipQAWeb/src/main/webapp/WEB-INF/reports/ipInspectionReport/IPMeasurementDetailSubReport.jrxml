@@ -16,16 +16,6 @@
 	<field name="serialNum" class="java.lang.String"/>
 	<detail>
 		<band height="120" splitType="Stretch">
-			<rectangle>
-				<reportElement x="20" y="1" width="468" height="119" uuid="dc179ce4-8ffe-4f6a-8e81-972675550eb1"/>
-			</rectangle>
-			<textField>
-				<reportElement positionType="Float" mode="Opaque" x="169" y="10" width="160" height="16" backcolor="#A1A1A1" uuid="a2c028fa-c48f-4bd9-afcd-74e79783918c"/>
-				<textElement textAlignment="Center">
-					<font size="10" isBold="true"/>
-				</textElement>
-				<textFieldExpression><![CDATA["Measurement Detail"]]></textFieldExpression>
-			</textField>
 			<staticText>
 				<reportElement x="37" y="37" width="55" height="18" uuid="426f298a-0947-49ef-803b-edd872bfb77c"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">

@@ -1,4 +1,4 @@
-// LINT_TAG 4F87482DB7DD18DAB5B51E8AB474209B756367ACB3E03F342691DAF0212B917B
+// LINT_TAG 1BFD7F04F6A5EFED52784BB1AADDC4672AA9CF14CBAD3FA75DB7FEAF215B745A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -22,7 +22,6 @@ import com.tiptech.tipqadatamodel.domain.IpRecordAudit;
 import com.tiptech.tipqadatamodel.domain.IpRecordToProc;
 import com.tiptech.tipqadatamodel.domain.IpResult;
 import com.tiptech.tipqadatamodel.domain.IpResultAudit;
-import com.tiptech.tipqadatamodel.domain.IpResultToolUsage;
 import com.tiptech.tipqadatamodel.domain.IpSampLevel;
 import com.tiptech.tipqadatamodel.domain.IpSetup;
 import com.tiptech.tipqadatamodel.domain.IpTransact;
@@ -42,6 +41,7 @@ import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.FaiDTO;
 import com.tiptech.tipqadatamodel.dto.GetIpCriteriaHistAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
+import com.tiptech.tipqadatamodel.dto.IpResultToolUsageDTO;
 import com.tiptech.tipqadatamodel.dto.IpSpecificCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpTraceableHistoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
@@ -3207,11 +3207,47 @@ public class InspectionDAO extends BaseDAO {
         return (List<IpRecord>) cr.list();
     }
 
-    public List<IpResultToolUsage> getIpResultToolUsageList(long ipsn) {
+    public List<IpResultToolUsageDTO> getIpResultToolUsageList(long ipsn, String businessUnit) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT DISTINCT " +
+                "IPT.CRIT_SN, " +
+                "IPT.CRIT_CODE, " +
+                "IC.CRIT_DESC ," +
+                "IPT.TOOL_NUM, " +
+                "AI.FIRSTNAME, " +
+                "AI.LASTNAME, " +
+                "GM.TOOL_NUM_DESC, " +
+                "GM.LAST_CAL_DATE, GTC.GTSN ");
+        sql.append(" FROM IP_RESULT_TOOL_USAGE IPT ");
+        sql.append(" LEFT JOIN GT_MASTER GM ON IPT.TOOL_NUM = GM.TOOL_NUM AND IPT.BUSINESS_UNIT = GM.BUSINESS_UNIT ");
+        sql.append(" LEFT JOIN AC_IDS AI ON AI.LOGINID = IPT.LOGINID ");
+        sql.append(" LEFT JOIN GT_CAL_RECORD GTC ON IPT.TOOL_NUM = GTC.TOOL_NUM AND GTC.CAL_COMPLETE = 'T' ");
+        sql.append(" LEFT JOIN IP_CRITERIA IC ON IC.CRIT_SN = IPT.CRIT_SN AND IC.BUSINESS_UNIT = IPT.BUSINESS_UNIT ");
+        sql.append(" WHERE IPT.BUSINESS_UNIT = :businessUnit ");
+        sql.append(" AND IPT.IPSN = :ipsn ");
+
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(IpResultToolUsage.class);
-        cr.add(Restrictions.eq("ipsn", ipsn));
-        return (List<IpResultToolUsage>) cr.list();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("ipsn", ipsn);
+        query.setParameter("businessUnit", businessUnit);
+        List<Object[]> queryResult = query.list();
+        List<IpResultToolUsageDTO> toolUsageList = new ArrayList<>();
+        for(Object[] result : queryResult) {
+            IpResultToolUsageDTO dto = new IpResultToolUsageDTO();
+            int index = 0 ;
+            dto.setCritsn(((BigDecimal) result[index++]).longValue());
+            dto.setCritCode((String)result[index++]);
+            dto.setCritDesc((String)result[index++]);
+            dto.setAssetNum((String) result[index++]);
+            dto.setFirstName((String) result[index++]);
+            dto.setLastName((String) result[index++]);
+            dto.setAssetDesc((String) result[index++]);
+            dto.setDateLastCalibrated((Date) result[index++] );
+            BigDecimal sequnceNo = (BigDecimal) result[index];
+            dto.setCalSeqNum(sequnceNo == null ? null : sequnceNo.longValue());
+            toolUsageList.add(dto);
+        }
+        return toolUsageList;
     }
 
 
@@ -3224,13 +3260,13 @@ public class InspectionDAO extends BaseDAO {
         sql.append(" A2.LASTNAME AS STARTED_LAST, ");
         sql.append(" A2.FIRSTNAME AS STARTED_FIRST, ");
         sql.append(" A3.LASTNAME AS MODIFIED_LAST, ");
-        sql.append(" A3.FIRSTNAME AS MODIFIED_FIRST ");
-        sql.append(" FROM IP_RECORD IPR LEFT JOIN AC_IDS A1 ON (IPR.INSP_BY=A1.LOGINID) ");
-        sql.append(" LEFT JOIN AC_IDS A2 ON (IPR.STARTED_BY=A2.LOGINID) ");
-        sql.append(" LEFT JOIN AC_IDS A3 ON (IPR.WHO_MODIFIED=A3.LOGINID) ");
-        sql.append(" LEFT JOIN G_ITEM_MASTER GIM ON (IPR.PART_NUMBER=GIM.PART_NUMBER) ");
+        sql.append(" A3.FIRSTNAME AS MODIFIED_FIRST \n");
+        sql.append(" FROM \n IP_RECORD IPR LEFT JOIN AC_IDS A1 ON (IPR.INSP_BY=A1.LOGINID) \n");
+        sql.append(" LEFT JOIN AC_IDS A2 ON (IPR.STARTED_BY=A2.LOGINID) \n");
+        sql.append(" LEFT JOIN AC_IDS A3 ON (IPR.WHO_MODIFIED=A3.LOGINID) \n");
+        sql.append(" LEFT JOIN G_ITEM_MASTER GIM ON (IPR.PART_NUMBER=GIM.PART_NUMBER) \n");
         sql.append(" AND (GIM.BUSINESS_UNIT IN :buList ) ");
-        sql.append(" WHERE  (IPR.IPSN = :ipsn ) AND (IPR.BUSINESS_UNIT = :bu ) ");
+        sql.append(" WHERE \n (IPR.IPSN = :ipsn ) \n AND (IPR.BUSINESS_UNIT = :bu ) \n");
         sql.append("ORDER BY IPR.IPSN ");
         return sql.toString();
     }
