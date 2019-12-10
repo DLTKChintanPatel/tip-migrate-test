@@ -1,4 +1,4 @@
-// LINT_TAG 406D94460D0BCBD145A65A8838C7C90D2ABAEB2DE77C73E0B990997B4539171D
+// LINT_TAG 6796E835CDD73CA45355AF2B3F395BBBF4F8F53E14D0852FD43E7A0797FF8EA3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -66,7 +66,7 @@ class BidCalculatorService {
                 "dataField":    'supplierName',
                 "caption":      lang.SUPPLIER_NAME,
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
@@ -74,28 +74,28 @@ class BidCalculatorService {
                 "caption":      lang.CERTIFIED,
                 "allowEditing": false,
                 "cssClass":     'readonly',
-                "dataType":     'boolean',
+                "dataType":     'boolean'
             },
             {
                 "alignment":    'center',
                 "dataField":    'ratingType',
                 "caption":      lang.RATING_TYPE,
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
                 "dataField":    'rating',
                 "caption":      lang.RATING,
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
                 "dataField":    'costFactor',
                 "caption":      lang.COST_FACTOR,
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass":     'readonly'
             },
             {
                 "alignment": 'center',
@@ -109,14 +109,30 @@ class BidCalculatorService {
                 "dataField":    'relativeCost',
                 "caption":      lang.RELATIVE_COST,
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
                 "dataField":    'adjustedCost',
                 "caption":      lang.ADJUSTED_COST,
                 "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'certCreditAmount',
+                "caption":      'certCreditAmount',
+                "allowEditing": false,
                 "cssClass":     'readonly',
+                "visible":      false
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'certCreditPercent',
+                "caption":      'certCreditPercent',
+                "allowEditing": false,
+                "cssClass":     'readonly',
+                "visible":      false
             },
         ];
         return columns;
