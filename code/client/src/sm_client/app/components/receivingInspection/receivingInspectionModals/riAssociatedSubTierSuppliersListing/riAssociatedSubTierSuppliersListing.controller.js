@@ -1,4 +1,4 @@
-// LINT_TAG 48E6F616734AFA0C25E3C9070C5CF509910547DBB4093287E1176BFBAE281871
+// LINT_TAG E4139B817DA62ADCD1852072EB604B9EFC8055D8F0117AA47A39844D44C0B11B
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './../../receivingInspection.controller';
@@ -244,15 +244,21 @@ class RIAssociatedSubTierSuppliersListingController extends ReceivingInspectionC
 
     validateNewRiSubTiers(riSubTierList) {
         let subTierList = riSubTierList.filter(item => (item.isNew && item.associatedToReceipt))
-            .map(item => {
-                item.vnumber = item.supplierNumber;
-                return item;
-            });
+            .map(item => item.supplierNumber);
         let params = {
-            "supplierList": subTierList,
+            "supplierList": [ ... new Set(subTierList) ],
             "businessUnit": this.userData.businessUnit
         };
         return this.dataService.validateGVendor(params).then(data => {
+            if (data.data.suppliers != null && data.data.suppliers.size() > 0) {
+                riSubTierList.forEach(item => {
+                    let supplier = data.data.suppliers.filter(item2 => item2.vnumber === item.supplierNumber).shift();
+                    if (supplier) {
+                        item.supplierName = supplier.vname;
+                    }
+                });
+            }
+            this.setSupplierNumberOrName(riSubTierList);
             if (!data.data.valid && data.data.message == "THE_SUPPLIER_NUMBER_IS_NOT_VALID_DO_YOU_WISH_TO_CONTINUE") {
                 let warnMessage = this.vari[0].THE_SUPPLIER_NUMBER_IS_NOT_VALID_DO_YOU_WISH_TO_CONTINUE;
                 return this.messageDialogBoxService.show(warnMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
@@ -311,9 +317,7 @@ class RIAssociatedSubTierSuppliersListingController extends ReceivingInspectionC
     saveChangesOK(riSubTierList) {
         return this.checkSupplierNumberOrName(riSubTierList).then(res => {
             if (res === true) {
-                return this.setSupplierNumberOrName(riSubTierList).then(res => {
-                    return this.validateNewRiSubTiers(riSubTierList);
-                });
+                return this.validateNewRiSubTiers(riSubTierList);
             } else {
                 return false;
             }
