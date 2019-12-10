@@ -1357,9 +1357,13 @@ class ComponentController {
 
     getDefaultHtmlEditorConfig() {
         let editorConfig = {
-            "height":    500,
-            "valueType": 'html',
-            "toolbar":   {
+            "height":        500,
+            "valueType":     'html',
+            "mediaResizing": {
+                "allowedTargets": [ 'images' ],
+                "enabled":        true
+            },
+            "toolbar": {
                 "items": [
                     "undo",
                     "redo",
@@ -1573,9 +1577,13 @@ class ComponentController {
 
 export function getDefaultHtmlEditorConfig() {
     let editorConfig = {
-        "height":    500,
-        "valueType": 'html',
-        "toolbar":   {
+        "height":        500,
+        "valueType":     'html',
+        "mediaResizing": {
+            "allowedTargets": [ 'images' ],
+            "enabled":        true
+        },
+        "toolbar": {
             "items": [
                 "undo",
                 "redo",
