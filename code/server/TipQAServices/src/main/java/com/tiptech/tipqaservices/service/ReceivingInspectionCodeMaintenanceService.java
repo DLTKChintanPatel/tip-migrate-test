@@ -1,4 +1,4 @@
-// LINT_TAG 8FD6A546313A88D9DD6C5E194C1A6EC0D6BA122E64F30517AB81AED1EB3832E0
+// LINT_TAG EF14398A0D986357665D957DA963F69F3F3535FD03BE7A9C860D4C2E29511E97
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -95,6 +95,7 @@ import com.tiptech.tipqadatamodel.dto.RiUpdateDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.ListPartition;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -2146,7 +2147,7 @@ public class ReceivingInspectionCodeMaintenanceService {
     public ReportResponseDTO fillJasperReportForAllRi(Session session, ReceivingInspectionRecordRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(session, request.getBusinessUnit());
         /* Fetching All Ri Records */
-        List<RiRecord> riRecords = riRecordDAO.getSiRecordByRisn(request.getRisnList(), businessUnitList);
+        List<RiRecord> riRecords = getRiRecords(request.getRisnList(), businessUnitList);
 
         /* Convert List to JRBeanCollectionDataSource */
         JRBeanCollectionDataSource itemsJRBean = new JRBeanCollectionDataSource(riRecords);
@@ -2192,5 +2193,22 @@ public class ReceivingInspectionCodeMaintenanceService {
 
         return sqlQuery;
     }
-        
+
+    /**
+     * Here the RiRecord will be retrieved for list of risn and businessUnitList.
+     * First it divides the list into multiple chunks. Then it retrieves data for each chunk
+     * and combine them for return data together.
+     * For avoiding the parameter limitation in hibernate, the threshold is set for each chunk 2000.
+     */
+    private List<RiRecord> getRiRecords(List<Long> risn, List<String> businessUnitList){
+        List<RiRecord> riRecords = new ArrayList<>();
+        int numberOfPartition = (int)Math.ceil(risn.size() / 2000.00);
+        List<List<Long>> partitionList = ListPartition.ofSize(risn, numberOfPartition);
+
+        for(List<Long> list: partitionList){
+            riRecords.addAll(riRecordDAO.getSiRecordByRisn(list, businessUnitList));
+        }
+
+        return riRecords;
+    }
 }
