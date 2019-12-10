@@ -1,4 +1,4 @@
-// LINT_TAG 49A24B91D7B2E9664E40E7522DADEB8FCE4EC47D60387C171069EEE172B777E5
+// LINT_TAG CDB3AFDBF2C1BA72B564FE6CDAAEC28C11928B557671751C57EEC6018DDB8308
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -882,12 +882,9 @@ class WOOpStepRelController extends WorkInstructionController {
         this.domain.workInstructions.selectedOperationStepIndex = this.selectedStepIndex;
         this.domain.workInstructions.selectedOperationStep = this.selectedStep;
         datagrid.selectRows(this.selectedStep, false);
-        this.findFormLoaded.operationFindForm = true;
-        this.timeout(() => {
-            let params = {
-            };
-            openOperationFindForm(this, params, false);
-        }, 0);
+        let params = {
+        };
+        openOperationFindForm(this, params, false);
     }
 
     selectOperationFind (rows) {

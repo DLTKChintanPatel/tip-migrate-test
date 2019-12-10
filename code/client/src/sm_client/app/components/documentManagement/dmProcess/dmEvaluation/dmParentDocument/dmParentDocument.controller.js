@@ -1,4 +1,4 @@
-// LINT_TAG B96C11628DE0DD3EDB6E68CF47A57D6025B6A3126B89C60260CD2907CD0D277D
+// LINT_TAG A69EE5C188A738B0428F709B8B634489132403DA73AEF3CE7B9D88A0AB9BA747
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -1128,7 +1128,7 @@ class DmParentDocumentController extends dmEvaluationController {
     allowUndoCheckout() {
         return (
             !this.screenIsViewOnly &&
-                this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dateCheckedout && this.domain.dmData.dmRecord.checkedoutBy == this.userData.loginId &&
+                this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dateCheckedout &&
                 this.domain.pwAdmin && this.domain.pwAdmin.allowUndochkout == 'T' &&
                 !this.domain.screenViewOnly);
     }
