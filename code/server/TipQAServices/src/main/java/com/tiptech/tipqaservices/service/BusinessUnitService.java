@@ -1,4 +1,4 @@
-// LINT_TAG 3B89C9692ACFE2A6173209D723FBA9384F8D1D4C8A7285706FA020102CE89252
+// LINT_TAG 20B353A74484FB6F4C205C86A13FC3A5240787CA4AFFE4E084425A8F96FAF3F1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -500,6 +500,7 @@ public class BusinessUnitService {
         this.handleAmModuleDefaultData(businessUnit, session);
         this.handleCaModuleDefaultData(businessUnit, session);
         this.handleSnModuleDefaultData(businessUnit, session);
+        this.handleTmModuleDefaultData(businessUnit, session);
         if (("T".equals(businessUnit.getBuIsMasterBu())) || 
             ("F".equals(businessUnit.getBuIsMasterBu()) && isNullorEmpty(businessUnit.getParentBu()))){
             this.handleSpcModuleDefaultData(businessUnit, session);                
@@ -767,6 +768,11 @@ public class BusinessUnitService {
             businessUnitHelperDao.insertDefaultTipQaInboundAgents(session, businessUnit, gAgentServersPk, conn, creationDate);
         }
 
+    }
+    
+    private void handleTmModuleDefaultData(GBusinessUnit businessUnitObj, Session session) throws SQLException {
+        String businessUnit = businessUnitObj.getBusinessUnit();
+        businessUnitHelperDao.insertDefaultTmSetup(session, businessUnit, userInfo.getLoginId());
     }
         
     private void getDefaultIpType(IpType ipType, String businessUnit) throws SQLException{
