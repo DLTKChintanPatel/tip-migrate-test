@@ -1,4 +1,4 @@
-// LINT_TAG 39C8058288389E09801FC7A4C0A11ED53D981B9EDC36897F555918131F5D3488
+// LINT_TAG E0FD656D4B3394530FE1ECD01C8E5B2E63041402788DAEED0D1666982647912E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -72,7 +72,7 @@ public class IpTypeService {
         else if(request.isIsCreating()){
             ipType = ipTypeDAO.getIpTypeRecord(requestData.getTypeCode(),requestData.getBusinessUnit());
             if(!isNull(ipType)){
-                request.setMessage("ACTIVE_IP_TYPE_EXIST");
+                request.setMessage("ACTIVE_IP_TYPE_EXISTS");
                 request.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 return request;
             }

@@ -1,4 +1,4 @@
-// LINT_TAG 44BF5D7676725B7BA75E003BAF723ACEC00435C802297DC6C3C07B3BAF08C758
+// LINT_TAG 7931C3D6C983FA150C3120AFE88DE7D6581466A6887FC0252AC5E2B124CD24CD
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -1100,9 +1100,9 @@ public class ManufacturingPlanDAO extends BaseDAO{
         
         StringBuilder sql = new StringBuilder(1024);
         sql.append("    SELECT DISTINCT SI.*\n");
-        sql.append("    FROM SN_SPEC_INSTRUCTIONS AS SI\n");
-        sql.append("    JOIN SN_SPEC_INSTRUCTIONS_EXT AS SIE ON SI.SPEC_INST_SN = SIE.SPEC_INST_SN\n");
-        sql.append("    JOIN G_ROUTE_OPERATION_STEPS AS OPS ON SI.OPERATION_CODE = OPS.OPERATION_CODE\n");
+        sql.append("    FROM SN_SPEC_INSTRUCTIONS SI\n");
+        sql.append("    JOIN SN_SPEC_INSTRUCTIONS_EXT SIE ON SI.SPEC_INST_SN = SIE.SPEC_INST_SN\n");
+        sql.append("    JOIN G_ROUTE_OPERATION_STEPS OPS ON SI.OPERATION_CODE = OPS.OPERATION_CODE\n");
         sql.append("    AND OPS.PLAN_NUMBER = SIE.PLAN_NUMBER\n");
         sql.append("    AND OPS.PLAN_REVISION = SIE.PLAN_REVISION\n");
         sql.append("    WHERE OPS.OPERATION_CODE = :operationCode\n");
