@@ -1,4 +1,4 @@
-// LINT_TAG 931ADC1A62EDC8F55CBD6E7EC7696C7FE790DDF473955385CA0E917213F2C505
+// LINT_TAG C39DAF9D3B1D1BF930FD3833745FC9A51B5B47362DA7EEFA406B7C754CB09549
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -47,6 +47,9 @@ class IpInspectController extends ComponentController {
         this.findFormLoaded = {};
         this.scope = $scope;
         this.domain.IPAccess = this.userData.menuAccessMap.IPfrmIpInspect4.accessType;
+        this.disableIncludeInspectionCriteria = false;
+        this.disableIncludeDetailedManagementResult = false;
+        this.disableMeasurements = false;
         $log.info( "IPAccess: ", this.domain.IPAccess );
 
         if (!this.vari) {
@@ -3732,6 +3735,107 @@ class IpInspectController extends ComponentController {
 
             var addNcTypeList = store.add(ncTypeList, "ncTypeList");
         };
+    }
+
+    reportLayoutSet() {
+        if (this.processReport.reportLayout == 'abbreviatedSummeryReport') {
+            this.processReport.includeInspectionCriteria = false;
+            this.processReport.includeDetailedManagementResult = false;
+        } else {
+            this.processReport.includeInspectionCriteria = true;
+        }
+    }
+
+    measurementOptionChange(printOption) {
+        if (printOption == 'criteria') {
+            this.processReport.printAsCompleteList = false;
+            this.processReport.printWithCriteria = true;
+        } else if (printOption == 'completeList') {
+            this.processReport.printAsCompleteList = true;
+            this.processReport.printWithCriteria = false;
+        }
+    }
+
+    printAll() {
+        this.processReport.includeInspectionCriteria = false;
+        this.processReport.includeDetailedManagementResult = false;
+        this.processReport.includeGraphicImageOnHeader = false;
+        this.processReport.includeToolNumberList = false;
+        this.processReport.showSqlQueryOnReport = false;
+    }
+
+    criteriaCheckboxChnage() {
+        if (!this.processReport.includeInspectionCriteria) {
+            this.processReport.includeDetailedManagementResult = false;
+        }
+    }
+
+    openReportModal() {
+        this.disableIncludeInspectionCriteria = false;
+        this.disableIncludeDetailedManagementResult = false;
+        this.disableMeasurements = true;
+        this.processReport = {
+            'reportOption':                    'selectedCurIp',
+            'reportLayout':                    'standardInspectionReport',
+            'includeInspectionCriteria':       true,
+            'includeDetailedManagementResult': true,
+            'measurements':                    'printWithCriteria',
+            'printWithCriteria':               true,
+            'printAsCompleteList':             false,
+            'includePopUpInformation':         false,
+            'printRelatedAttachments':         false,
+            'includeGraphicImageOnHeader':     true,
+            'includeToolNumberList':           false,
+            'showSqlQueryOnReport':            false
+        };
+        angular.element('#processReport').modal('show');
+    }
+
+    downloadReport(type) {
+        if (type == 'Report') {
+            let ipsnList = [];
+            if (this.processReport.reportOption === "selectedCurIp") {
+                if (!this.domain.ipSelectRow) {
+                    return;
+                }
+                ipsnList.push(this.domain.ipSelectRow.ipsn);
+            } else if ( this.processReport.reportOption === "selectedIp") {
+                ipsnList = this.domain.allSelectedListRows.map( ipRecord => {
+                    return ipRecord.ipsn;
+                });
+            } else {
+                ipsnList = this.domain.ipInspectListGridData.map( ipRecord => {
+                    return ipRecord.ipsn;
+                });
+            }
+            let params = {
+                'businessUnit':          this.userData.businessUnit,
+                'reportOption':          this.processReport.reportOption,
+                'reportLayout':          this.processReport.reportLayout,
+                'includeCriteria':       this.processReport.includeInspectionCriteria,
+                'includeMeasurement':    this.processReport.includeDetailedManagementResult,
+                'measurementInCriteria': this.processReport.printWithCriteria,
+                'printAttachment':       this.processReport.printRelatedAttachments,
+                'includeGraphicImage':   this.processReport.includeGraphicImageOnHeader,
+                'includeToolNumberList': this.processReport.includeToolNumberList,
+                'showSqlQuery':          this.processReport.showSqlQueryOnReport,
+                'ipsnList':              ipsnList
+            };
+
+            this.dataService.printIpInspectionReport(params).then(result => {
+                var contentDispositionHeader = result.headers('Content-Disposition');
+                var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
+                var file = new Blob([ result.data ], { "type": 'octet/stream' });
+                let dllink = document.createElement('a');
+                dllink.href = window.URL.createObjectURL(file);
+                dllink.setAttribute("download", fileName);
+                document.body.appendChild(dllink);
+                dllink.click();
+                document.body.removeChild(dllink);
+                this.domain.downloadReportScope = undefined;
+                angular.element('#downloadCommentsModel').modal('hide');
+            });
+        }
     }
 }
 
