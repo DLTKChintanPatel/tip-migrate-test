@@ -1,4 +1,4 @@
-// LINT_TAG 5D78AD780AE8DDF2A47FF6D2152840951C350427C6CA3B08681BE8F938948BEF
+// LINT_TAG C6CA89CC30F6FEE94B94E85B682967A3708AD2D1CC3E8B0063042CF54AB3A0B9
 'use strict';
 
 class viewTransactionsListService {
@@ -8,6 +8,10 @@ class viewTransactionsListService {
 
     getViewTransactionQueryList(params) {
         return this.dataService.getViewTransactionQueryList(params).then(result => result.data);
+    }
+
+    getMaterialExpirViewOverrideList(params) {
+        return this.dataService.getMaterialExpirViewOverrideList(params).then(result => result.data);
     }
 
     static factory ( dataService ) {

@@ -1,4 +1,4 @@
-// LINT_TAG E1F866563C5471993CB5F985C00C7C44D17284E29AD4AD401CDB88CFF5828E57
+// LINT_TAG C33A1ABBFD67E88F7C6EA86765FF2D1756EF142213E26B533EAECF35D42F6C5A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6839,6 +6839,22 @@ class DataService {
         return this.doPut('cm/getFullSampleMethodList', params);
     }
 
+    getSampleAdjustList(params) {
+        return this.doPut('cm/getSampleAdjustList', params);
+    }
+
+    getSampleAdjustSetup(params) {
+        return this.doPut('cm/getSampleAdjustSetup', params);
+    }
+
+    saveSampleAdjustDetail(params) {
+        return this.doPut('cm/saveSampleAdjustDetail', params);
+    }
+
+    deleteSampleAdjustDetail(params) {
+        return this.doPut('cm/deleteSampleAdjustDetail', params);
+    }
+
     saveOrUpdateSampleMethod(params) {
         return this.doPut('cm/updateSaveSampleMethod', params);
     }
@@ -8111,6 +8127,14 @@ class DataService {
         return this.doPut("ca/saveCa6MPopupData", params);
     }
 
+    getCaSupplierRecoveryPopupData(params) {
+        return this.doPut("ca/getCaSupplierRecoveryPopupData", params);
+    }
+
+    saveCaSupplierRecoveryPopupData(params) {
+        return this.doPut("ca/saveCaSupplierRecoveryPopupData", params);
+    }
+
     performSplitTraceability(params) {
         return this.doPut("nc/performSplitTraceability", params);
     }
@@ -8416,6 +8440,18 @@ class DataService {
 
     validateSerialNumbers(params) {
         return this.doPut('/validateSerialNumbers', params);
+    }
+
+    saveCopyWizardGtMasterRecord(params) {
+        return this.doPut('gt/saveOrUpdateCopyWizardGtmasterRecords', params);
+    }
+
+    validateGVendor(params) {
+        return this.doPut('sm/validateGVendors', params);
+    }
+
+    printIpInspectionReport(params) {
+        return this.doPut('/ip/generateReport', params, undefined, { "responseType": "arraybuffer" });
     }
 
     static factory($q, $http, restService) {

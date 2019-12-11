@@ -19,6 +19,7 @@ class CommodityCodeLoginIdRelationController extends CommodityCodeController {
         this.commodityCodeLoginIdRelationListGridContainer = this.enums.COMMODITY_CODE_LOGIN_ID_RELATION_LIST_GRID_CONTAINER;
         this.commodityCodeLoginIdRelationListGenericName = this.enums.COMMODITY_CODE_LOGIN_ID_RELATION_LIST_GENERIC_NAME;
         this.commodityCodeLoginIdRelationListData = [];
+        this.originalLoginIdRelationData = [];
         //this.gridConfig = this.getGridConfig();
         this.domain.deleteDisable = true;
         this.domain.saveDataDisable = true;
@@ -38,7 +39,7 @@ class CommodityCodeLoginIdRelationController extends CommodityCodeController {
             self_.vari = self.dataService.returnLanguage();
         } );
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
-            self_.loadLoginIdRelationList();
+            self_.loadCommodityCodeLoginIdRelationList();
         } );
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
             self_.saveData();
@@ -110,7 +111,7 @@ class CommodityCodeLoginIdRelationController extends CommodityCodeController {
                             container.append(` `);
                         }
                         let selectedRelationIndex = options.component.getRowIndexByKey(this.selectedRelationKey);
-                        if (!(this.domain.viewOnly || this.domain.currentSelectedRecord.RStatus == 'I' || this.currentSelectedRecord.businessUnit !== this.userData.businessUnit || (this.domain.recordEdited && options.rowIndex != selectedRelationIndex))) {
+                        if (!(this.domain.viewOnly || this.domain.currentSelectedRecord.RStatus == 'I' || this.domain.currentSelectedRecord.businessUnit !== this.userData.businessUnit || (this.domain.recordEdited && options.rowIndex != selectedRelationIndex))) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openLoginIdFindForm(${options.rowIndex})"></i>`)(self.$scope));
                         }
                     };
@@ -127,12 +128,12 @@ class CommodityCodeLoginIdRelationController extends CommodityCodeController {
                                 }
                             });
                         let selectedRelationIndex = options.component.getRowIndexByKey(this.selectedRelationKey);
-                        if (!(this.domain.viewOnly || this.domain.currentSelectedRecord.RStatus == 'I' || this.currentSelectedRecord.businessUnit !== this.userData.businessUnit || (this.domain.recordEdited && options.rowIndex != selectedRelationIndex))) {
+                        if (!(this.domain.viewOnly || this.domain.currentSelectedRecord.RStatus == 'I' || this.domain.currentSelectedRecord.businessUnit !== this.userData.businessUnit || (this.domain.recordEdited && options.rowIndex != selectedRelationIndex))) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openLoginIdFindForm(${options.rowIndex})">`;
                             template += `</i>`;
-                            cellElement.append(self.$compile(template)(self.scope));
+                            cellElement.append(self.$compile(template)(self.$scope));
                         }
                     };
                 }
@@ -352,6 +353,8 @@ class CommodityCodeLoginIdRelationController extends CommodityCodeController {
                 if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element("#commodityCodeLoginIdRelationWarningModal").modal("show");
+                } else {
+                    this.loadCommodityCodeLoginIdRelationList();
                 }
             });
         }

@@ -108,6 +108,18 @@
                                     {{ vm.vari[0].ALLOW_REQUIREMENTS_TO_BE_ADDED }}
                                 </label>
                             </div>
+                            <div class="row equal-margin">
+                                <label>
+                                    <div dx-check-box="{value: false}" ng-model="vm.shopFloorExecution.allowApprovalOverride"></div>
+                                    {{ vm.vari[0].ALLOW_APPROVAL_OVERRIDE_TO_MARK_AS_NOT_APPLICABLE }}
+                                </label>
+                            </div>
+                            <div class="row equal-margin">
+                                <label>
+                                    <div dx-check-box="{value: false}" ng-model="vm.shopFloorExecution.alwEditWorkOrder"></div>
+                                    {{ vm.vari[0].ALLOW_USER_TO_MODIFY_WORK_ORDER_OPERATIONS_FROM_THE_WORK_INSTRUCTION_MENU_SCREEN }}
+                                </label>
+                            </div>
                         </div>
                     </div>
                 </fieldset>

@@ -1,4 +1,4 @@
-// LINT_TAG CAE297920FA321B747C7295EEE700ECF9A65F43A3C28364D5DFB7F6F8097E73C
+// LINT_TAG 3A003223E39A700744159EE644E3E19D79444644A006ED1511C6218EF2B08806
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -55,6 +55,7 @@ class RISerialNumberController extends ReceivingInspectionController {
                     "serialNumbers":         serials,
                     "preexistSerialNumbers": this.RISerialData.map(item => item.beginningSn),
                     "quantity":              this.domain.currentSelectedRI.lotQty,
+                    "serialPattern":         this.serialNumberParams.serialPattern,
                     "moduleType":            'RI',
                     "partNumber":            this.domain.currentSelectedRI.partNumber,
                     "checkDupPnSn":          this.domain.riSetup.checkDupPnSn,
@@ -79,6 +80,12 @@ class RISerialNumberController extends ReceivingInspectionController {
                             default:
                                 this.invalidSerialRange = true;
                                 this.invalidSerialRangeMessage = this.getVariMessage(data.data.message);
+                                if (data.data.message == 'SERIAL_IS_TOO_LONG') {
+                                    this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%1%', data.data.errorSerial);
+                                } else if (data.data.message == 'SERIAL_DOES_NOT_MATCH_PATTERN') {
+                                    this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%1%', data.data.errorSerial);
+                                    this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%2%', data.data.errorPattern);
+                                }
                         }
                     } else {
                         for (let serial of data.data.serialNumbers) {
@@ -88,7 +95,7 @@ class RISerialNumberController extends ReceivingInspectionController {
                                 "businessUnit": this.domain.currentSelectedRI.businessUnit
                             });
                         }
-                        this.numberOfSn = this.RISerialData.length;
+                        this.serialNumberParams.numberOfSn = this.RISerialData.length;
                         this.invalidInput = false;
                     }
                 });

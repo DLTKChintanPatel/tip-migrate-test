@@ -1,4 +1,4 @@
-// LINT_TAG 93C2EA82285388E6000806BBE2982865283128EC401638D9FC34DECDC8628C3B
+// LINT_TAG D540C6D3EF34C358C5F24E9AFD297ACEB3819DB0B09DC572B7E9132097BA60B1
 /**
  * Base controller class
  */
@@ -433,7 +433,24 @@ class ComponentController {
             if (tempLayoutArray[j]) {
                 for (let i = 0, temp = tempLayoutArray[j], len = temp.length; i < len; i++) {
                     if (temp[i]) {
+                        temp[i].savedReadOnly = temp[i].isReadOnly ? true : false;
                         temp[i].isReadOnly = true;
+                    }
+                }
+            }
+        }
+    }
+
+    /** Restore screen readability */
+    restoreScreenViewable(allSections) {
+        let tempLayoutArray = allSections;
+        for (let j = 0; j < tempLayoutArray.length; j++) {
+            if (tempLayoutArray[j]) {
+                for (let i = 0, temp = tempLayoutArray[j], len = temp.length; i < len; i++) {
+                    if (temp[i]) {
+                        if (temp[i].savedReadOnly !== null && temp[i].savedReadOnly !== undefined) {
+                            temp[i].isReadOnly = temp[i].savedReadOnly;
+                        }
                     }
                 }
             }
@@ -1357,9 +1374,13 @@ class ComponentController {
 
     getDefaultHtmlEditorConfig() {
         let editorConfig = {
-            "height":    500,
-            "valueType": 'html',
-            "toolbar":   {
+            "height":        500,
+            "valueType":     'html',
+            "mediaResizing": {
+                "allowedTargets": [ 'images' ],
+                "enabled":        true
+            },
+            "toolbar": {
                 "items": [
                     "undo",
                     "redo",
@@ -1552,13 +1573,14 @@ class ComponentController {
         return this.$q((resolve, reject) => {
             let getSerialsFromFileElem = document.createElement("INPUT");
             getSerialsFromFileElem.setAttribute('type', 'file');
+            getSerialsFromFileElem.setAttribute('accept', '.txt,.TXT');
             getSerialsFromFileElem.addEventListener('change', (evt) => {
                 getSerialsFromFileElem.remove();
                 let fileRef = evt.target.files[0];
                 if (fileRef) {
                     let reader = new FileReader();
                     reader.onload = (evt1) => {
-                        resolve(evt1.target.result.match(/[^\r\n]+/g).map(line => line.trim()).filter(line => line.length > 0));
+                        resolve(evt1.target.result.match(/[^\r\n\t]+/g).map(line => line.trim()).filter(line => line.length > 0));
                     };
                     reader.readAsText(fileRef, 'utf-8');
                 } else {
@@ -1572,9 +1594,13 @@ class ComponentController {
 
 export function getDefaultHtmlEditorConfig() {
     let editorConfig = {
-        "height":    500,
-        "valueType": 'html',
-        "toolbar":   {
+        "height":        500,
+        "valueType":     'html',
+        "mediaResizing": {
+            "allowedTargets": [ 'images' ],
+            "enabled":        true
+        },
+        "toolbar": {
             "items": [
                 "undo",
                 "redo",

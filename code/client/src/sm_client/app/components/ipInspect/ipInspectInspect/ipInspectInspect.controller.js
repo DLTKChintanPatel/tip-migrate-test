@@ -1,4 +1,4 @@
-// LINT_TAG 9CD49F6B1EA4CB5817E40413ACD9B0E46A5EB8FE94EFBFF8E128FB7527D26A2
+// LINT_TAG 378A068674499903F8BA5933DFECD8FCC69632982D3781981B408F04281A9320
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1835,19 +1835,24 @@ class IpInspectInspectController extends IpInspectController {
         }
 
         return this.ipInspectService.ipInspectionSave( saveInspectionRowRequestDTO ).then( result =>{
-            saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
-            if ( rowData ) {
-                if ( angular.isArray( result.ipCrit ) ) {
-                    for ( let i = 0; i < rowData.length; i++ ) {
-                        angular.merge( rowData[i], result.ipCrit[i] );
-                        angular.merge( rowData[i], saveChecks ); //Reset criteria save state.
+            if (result.message) {
+                let warningMessage = self.getVariMessage(result.message);
+                this.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                saveInspectionRowRequestDTO.isCriteriaRowSaving = false;
+                if (rowData) {
+                    if (angular.isArray(result.ipCrit)) {
+                        for (let i = 0; i < rowData.length; i++) {
+                            angular.merge(rowData[i], result.ipCrit[i]);
+                            angular.merge(rowData[i], saveChecks); //Reset criteria save state.
+                        }
                     }
                 }
+                this.domain.setFlagChange(false);
+                this.resetSaveChecks();
+                super.ipDataWasSaved();
+                this.isInAutoAcceptMode = false;
             }
-            this.domain.setFlagChange( false );
-            this.resetSaveChecks();
-            super.ipDataWasSaved();
-            this.isInAutoAcceptMode = false;
         } );
     }
 

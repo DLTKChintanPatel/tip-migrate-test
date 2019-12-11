@@ -439,7 +439,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
     }
 
     canCreateDateDetail() {
-        return !this.editedDateDetail && this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.risn != 0;
+        return !this.editedDateDetail && this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.risn > 0;
     }
 
     createDateDetail() {
@@ -447,7 +447,8 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
             let dateDetail = {
                 "businessUnit": this.domain.modifiedRiIdentRec.riRecord.businessUnit,
                 "receiverNum":  this.domain.modifiedRiIdentRec.riRecord.receiverNum,
-                "rstatus":      'A'
+                "rstatus":      'A',
+                "srReceiverPk": 0
             };
             this.riMaintenanceDateDetailListData.push(dateDetail);
             this.currentDateDetailIndex = this.currentDateDetailGridResults.length - 1;
@@ -471,8 +472,8 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                         "isNew":            false,
                         "businessUnit":     this.userData.businessUnit
                     };
-                    params.srReceiverRecord.scheduleDate = params.srReceiverRecord.scheduleDate ? this.dateToFrmtDate(params.srReceiverRecord.scheduleDate) : null;
-                    params.srReceiverRecord.dateOrgPromised = params.srReceiverRecord.dateOrgPromised ? this.dateToFrmtDate(params.srReceiverRecord.dateOrgPromised) : null;
+                    params.srReceiverRecord.scheduleDate = params.srReceiverRecord.scheduleDate ? this.dateToFrmtDateDetailed(params.srReceiverRecord.scheduleDate) : null;
+                    params.srReceiverRecord.dateOrgPromised = params.srReceiverRecord.dateOrgPromised ? this.dateToFrmtDateDetailed(params.srReceiverRecord.dateOrgPromised) : null;
                     params.srReceiverRecord.rstatus = 'I';
                     this.riMaintenanceDateDetailService.updateSaveSrReceiver(params).then(data => {
                         if (data.message) {
@@ -508,13 +509,14 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
     saveDateDetailChanges() {
         gridSaveEditData(this.riMaintenanceDateDetailListGridContainer).then(() => {
             if (this.canSaveDateDetail()) {
+                let rowIndex = this.riMaintenanceDateDetailListData.indexOf(this.editedDateDetail);
                 let params = {
                     "srReceiverRecord": angular.copy(this.editedDateDetail),
-                    "isNew":            !this.domain.modifiedRiIdentRec.riRecord.riRecordPk,
+                    "isNew":            !this.editedDateDetail.srReceiverPk,
                     "businessUnit":     this.userData.businessUnit
                 };
-                params.srReceiverRecord.scheduleDate = params.srReceiverRecord.scheduleDate ? this.dateToFrmtDate(params.srReceiverRecord.scheduleDate) : null;
-                params.srReceiverRecord.dateOrgPromised = params.srReceiverRecord.dateOrgPromised ? this.dateToFrmtDate(params.srReceiverRecord.dateOrgPromised) : null;
+                params.srReceiverRecord.scheduleDate = params.srReceiverRecord.scheduleDate ? this.dateToFrmtDateDetailed(params.srReceiverRecord.scheduleDate) : null;
+                params.srReceiverRecord.dateOrgPromised = params.srReceiverRecord.dateOrgPromised ? this.dateToFrmtDateDetailed(params.srReceiverRecord.dateOrgPromised) : null;
                 this.riMaintenanceDateDetailService.updateSaveSrReceiver(params).then(data => {
                     if (data.message) {
                         this.handleSaveError(data.message);
@@ -525,11 +527,16 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                         if (Object.prototype.toString.call(data.srReceiverRecord.dateOrgPromised) !== "[object Date]") {
                             data.srReceiverRecord.dateOrgPromised = new Date(data.srReceiverRecord.dateOrgPromised);
                         }
-                        for (let i = 0; i < this.riMaintenanceDateDetailListData.length; i++) {
-                            if (this.riMaintenanceDateDetailListData[i].srReceiverId == data.srReceiverRecord.srReceiverId) {
-                                this.riMaintenanceDateDetailListData.splice(i, 1, data.srReceiverRecord);
-                            }
-                        }
+                        // if(params.isNew){
+                        this.riMaintenanceDateDetailListData[rowIndex] = data.srReceiverRecord;
+                        // }
+                        // else{
+                        //     for (let i = 0; i < this.riMaintenanceDateDetailListData.length; i++) {
+                        //         if (this.riMaintenanceDateDetailListData[i].srReceiverId == data.srReceiverRecord.srReceiverId) {
+                        //             this.riMaintenanceDateDetailListData.splice(i, 1, data.srReceiverRecord);
+                        //         }
+                        //     }
+                        // }
                         this.timeout(() => {
                             this.createMapSource();
                             this.setDateDetail(this.currentDateDetailGridResults[this.currentDateDetailIndex]);

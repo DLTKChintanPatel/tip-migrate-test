@@ -1,4 +1,4 @@
-// LINT_TAG C2A53F42AD750D6890DBC55E2E429B1B7CAA824FE0E94F5F6060D66F856D3556
+// LINT_TAG 76D282079BF724BF24031A877E73B87C7A597FA47CE53E01075B2A4D73AA75AC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -3107,6 +3107,9 @@ class ShopFloorExecutionController extends ComponentController {
         }
 
         let currentOp = this.domain.currentOperationInfo;
+        if (currentOp.woOperationStepRecord.allowProcessPreReleaseTcm == 'F') {
+            return;
+        }
         let self = this;
         let params = {
             "workOrder":    this.domain.selectedWorkOrderData.workOrder,
@@ -7665,6 +7668,7 @@ class ShopFloorExecutionController extends ComponentController {
             "dataSource":            'vm.results',
             'editing.allowUpdating': 'true'
         };
+        gridConfig['height'] = 350;
         gridConfig['selection'] = { "mode": 'single' };
         gridConfig['editing'] =  { "mode": 'cell' };
         gridConfig.onContentReady = ( e ) => {
@@ -7679,6 +7683,9 @@ class ShopFloorExecutionController extends ComponentController {
                     if (e.dataField == "measure") {
                         e.editorOptions.readOnly = true;
                     }
+                }
+                if (self.recordIsViewOnly) {
+                    e.editorOptions.readOnly = true;
                 }
             }
         };
@@ -8446,10 +8453,10 @@ class ShopFloorExecutionController extends ComponentController {
             if (data.message) {
                 this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                if (data.value) {
+                if (data.value || (params.testName && data[params.testName])) {
                     if (this.isInPollingMode
                         || this.machineDataRetrievalMethod == 'S') {
-                        this.customDataCalcGridData[element.id][index].measure = data.value;
+                        this.customDataCalcGridData[element.id][index].measure = data.value ? data.value : data[params.testName];
                         getGridInstance(this.customDataCalcGridContainer + element.id).saveEditData().then(() => {
                             this.evaluateFormula(element.id);
                         });

@@ -1,4 +1,4 @@
-// LINT_TAG 9F80EDFBAE6A81C8ED690DE69319F70AD03728A3B61447AE2EB11BEE08274922
+// LINT_TAG 67CACD12CEFBA5FB8614EE050A4ACFB7366602AB17DBD9693E748211C4852F24
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2937,13 +2937,13 @@ class AppController extends ComponentController {
                                         "parentName": "app.suppliermaster",
                                         "accessType": this.userData && this.userData.menuAccessMap.SRfrmSupplier3 ? this.userData.menuAccessMap.SRfrmSupplier3.accessType : "N"
                                     },
-                                    /*{
+                                    {
                                         "isVisible":  this.userCanViewPage('SRfrmSrSupplierRecovery3'),
                                         "name":       lang.SM_SUPPLIER_RECOVERY,
                                         "url":        "app.suppliermanagement.supplierrecovery",
                                         "parentName": "app.suppliermanagement.supplierrecovery",
                                         "accessType": this.userData && this.userData.menuAccessMap.SRfrmSrSupplierRecovery3 ? this.userData.menuAccessMap.SRfrmSrSupplierRecovery3.accessType : "N"
-                                    },*/
+                                    },
                                     {
                                         "isVisible":  this.userCanViewPage('SRfrmViewMonthly3'),
                                         "name":       lang.VIEW_MONTHLY_RESULTS,
@@ -4768,6 +4768,18 @@ class AppController extends ComponentController {
                                         "accessType": this.userData && this.userData.menuAccessMap.MDfrmSampleMethodToSize953 ? this.userData.menuAccessMap.MDfrmSampleMethodToSize953.accessType : "N"
                                     }
 
+                                ]
+                            },
+                            {
+                                "name": lang.AUTOMATIC_SAMPLING,
+                                "li":   [
+                                    {
+                                        "isVisible":  this.userCanViewPage('MDfrmAdjustLevel953'),
+                                        "name":       lang.ADJUSTMENT_LEVELS,
+                                        "url":        "app.codemaintenance.sampleadjust.sampleadjustquery",
+                                        "parentName": "app.codemaintenance.sampleadjust",
+                                        "accessType": this.userData && this.userData.menuAccessMap.MDfrmAdjustLevel953 ? this.userData.menuAccessMap.MDfrmAdjustLevel953.accessType : "N"
+                                    }
                                 ]
                             },
                             {

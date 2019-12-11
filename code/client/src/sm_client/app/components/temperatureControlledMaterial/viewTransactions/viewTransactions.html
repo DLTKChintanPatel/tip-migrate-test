@@ -7,6 +7,8 @@
             <button class="btn btn-md bg-primary" type="button" ng-disabled="vm.screenIsViewOnly" ng-click="vm.printMaterialLabel()">
                 {{vm.vari[0].PRINT_LABEL}}
             </button>
+            <button class="btn btn-primary" ng-disabled="!vm.allowViewOverride()" ng-click="vm.showViewOverrideList()">
+                {{vm.vari[0].VIEW_OVERRIDE}}</button>
         </div>
     </div>
 </div>

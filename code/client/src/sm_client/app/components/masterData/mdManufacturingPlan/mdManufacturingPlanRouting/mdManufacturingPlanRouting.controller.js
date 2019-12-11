@@ -1,4 +1,4 @@
-// LINT_TAG 136FC190E3E8165FCFFE3B4E739288DB71BA06BE5A8F73CC62EACA6C086E5602
+// LINT_TAG C00871A9399FB6D0DC0D8F6C48C30303E5486C20F5B0DE74D79E02AA96654560
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -21,6 +21,10 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
                 this.warningMessage = this.vari[0].NOT_AUTHORIZED_ROUTING;
                 this.$state.go( 'error', { "data": this.warningMessage } );
             }
+        }
+
+        if (this.displayDetail == null) {
+            this.displayDetail = false;
         }
 
         if (!this.objectIsEmpty(this.domain.currentSelectedRecord)) {
@@ -710,6 +714,10 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
 
     goToMfgSpecificCriteria() {
         this.scope.$broadcast('GO_TO_MFG_SPECIFIC_INSTRUCTION');
+    }
+
+    toggleHeader() {
+        this.displayDetail = !this.displayDetail;
     }
 }
 

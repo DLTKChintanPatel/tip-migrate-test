@@ -1,4 +1,4 @@
-// LINT_TAG 6CD6FD7993E58F69DFB693B8B62844C4CEC4CFAA39F93F5A0432EDA42EB6B0C9
+// LINT_TAG 540F08E5781B3E7AA16560E7550D0A0976BCC071438614B5D09DDEE2E3C0A33D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -152,8 +152,10 @@ class ExportClassificationController extends ComponentController {
         } else if (this.domain.currentRecordIndex == this.domain.currentExportClassificationGridResults.length) {
             this.domain.currentRecordIndex--;
             this.setRecord(this.domain.currentExportClassificationGridResults[this.domain.currentRecordIndex]);
+            this.segmentScope.$broadcast('DELETE_EXPORT_CLASSIFICATION_RECORD');
         } else {
             this.setRecord(this.domain.currentExportClassificationGridResults[this.domain.currentRecordIndex]);
+            this.segmentScope.$broadcast('DELETE_EXPORT_CLASSIFICATION_RECORD');
         }
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 8452420625D1399EF8DCEEF047CD4A8479E35957512EB79142D955B70494A08A
+// LINT_TAG BA7781146A2C44E6D5E65635567F561C142F921C43565B72D2D731AFD1A12C8F
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -91,6 +91,14 @@ class ViewTransactionsController extends ComponentController {
         }
         this.segmentScope.$broadcast('PRINT_LABEL');
         return;
+    }
+
+    allowViewOverride() {
+        return this.domain.viewTransactionsListGridData && this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.tcmTransactionPk;
+    }
+
+    showViewOverrideList() {
+        this.segmentScope.$broadcast('VIEW_OVERRIDE');
     }
 }
 

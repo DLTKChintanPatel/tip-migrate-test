@@ -4,8 +4,8 @@ import $log from 'hlog';
 import IpTypeParamsController from '../ipTypeParams.controller';
 
 class IpTypeParamsActivationController extends IpTypeParamsController {
-    constructor(ipTypeParamsActivationService, dataService, $state, iptypeparamsdomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('ipTypeParamsActivation', dataService, iptypeparamsdomain, ipTypeParamsActivationService, $state, $stateParams, $q, $scope, $timeout, $location);
+    constructor(ipTypeParamsActivationService, dataService, $state, iptypeparamsdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super('ipTypeParamsActivation', dataService, iptypeparamsdomain, ipTypeParamsActivationService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
@@ -53,32 +53,32 @@ class IpTypeParamsActivationController extends IpTypeParamsController {
     }
 
     validateIpTypeExist(){
-        if(this.domain.allowIpTypeValidation && this.domain.selectedListRow.ipTypePk == 0){
-            let params = {
-                businessUnit: this.userData.businessUnit,
-                typeCode: this.domain.selectedListRow.typeCode
-            }
-            this.ipTypeParamsActivationService.validateIpTypeExist(params).then(data =>{
-                if(data.message){
-                    if(data.message == "ACTIVE_IP_TYPE_EXISTS"){
-                        this.warningMessage = this.vari[0].ACTIVE_IP_TYPE_EXISTS
-                        angular.element("#ipTypeParamsActivationWarningModal").modal("show")
-                        this.domain.allowIpTypeValidation = false;
-                    }
-                    if(data.message == "INACTIVE_IP_TYPE_EXISTS"){
-                        this.warningYesNoMessage =  this.vari[0].INACTIVE_IP_TYPE_EXISTS
-                        angular.element("#ipTypeParamsActivationYesNoWarningModal").modal("show")
-                        this.inactiveIpType = data.ipTypeRecord
-                        this.actiSoftWarningMessageClickYes = this.setInActiveRecord
-                        // this.domain.allowIpTypeValidation = false;
-                    }
-                    else if(data.message != "INACTIVE_IP_TYPE_EXISTS"){
-                        this.warningMessage = data.message
-                        angular.element("#ipTypeParamsActivationWarningModal").modal("show")
-                        this.domain.allowIpTypeValidation = false;
-                    }
+
+        if (this.domain.selectedListRow.typeCode == null || this.domain.selectedListRow.typeCode.trim() == "") {
+            this.scope.$broadcast('PREVENT_ADDING_EMPTY_INSPECTION_TYPE');
+        } else {       
+            if(this.domain.allowIpTypeValidation && this.domain.selectedListRow.ipTypePk == 0){
+                let params = {
+                    businessUnit: this.userData.businessUnit,
+                    typeCode: this.domain.selectedListRow.typeCode
                 }
-            });
+                this.ipTypeParamsActivationService.validateIpTypeExist(params).then(data =>{
+                    if(data.message){
+                        if(data.message == "ACTIVE_IP_TYPE_EXISTS"){
+                            this.warningMessage = this.vari[0].ACTIVE_IP_TYPE_EXISTS;
+                            angular.element("#ipTypeParamsActivationWarningModal").modal("show");
+                            this.domain.allowIpTypeValidation = false;
+                        }
+                        else if(data.message == "INACTIVE_IP_TYPE_EXISTS"){
+                            this.warningYesNoMessage =  this.vari[0].INACTIVE_IP_TYPE_EXISTS;
+                            angular.element("#ipTypeParamsActivationYesNoWarningModal").modal("show");
+                            this.inactiveIpType = data.ipTypeRecord;
+                            this.actiSoftWarningMessageClickYes = this.setInActiveRecord;
+                            // this.domain.allowIpTypeValidation = false;
+                        }
+                    }
+                });
+            }
         }
     }
 

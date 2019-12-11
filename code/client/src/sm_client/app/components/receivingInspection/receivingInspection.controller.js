@@ -1,4 +1,4 @@
-// LINT_TAG B3AE3E1C927A65A9B907A5D8CE616F4E7D9A59D58BA60985D5B0F4C196750100
+// LINT_TAG 38435B62B39199B36FB9D555AA92075D19ABF572609599B31944FFBF52A1267E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -40,6 +40,11 @@ class ReceivingInspectionController extends ComponentController {
                 this.springlogout();
             }
         });
+
+        if (!this.$state.previousState.name.includes('receivinginspection')) {
+            this.domain.clear();
+            this.domain.setRiSetup({});
+        }
 
         this.loading = false;
         this.domain.isScreenReadOnly = true;
@@ -862,6 +867,10 @@ class ReceivingInspectionController extends ComponentController {
             params.risnList = this.domain.receivingInspectionListData.map(item => item.risn);
         }
         return params;
+    }
+
+    showWarningMessage(msg, decision) {
+        return this.messageDialogBoxService.show(this.getVariMessage(msg), decision);
     }
 }
 
