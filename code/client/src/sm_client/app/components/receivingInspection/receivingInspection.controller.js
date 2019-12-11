@@ -770,76 +770,103 @@ class ReceivingInspectionController extends ComponentController {
         return ((this.domain.currentSelectedRI && (this.domain.currentSelectedRI.isSerialized == 'T' || this.domain.currentSelectedRI.isLotControlled == 'T')) || (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length > 0));
     }
 
-    processReport() {
-        let form = this.constructDownloadForm();
-        form.submit();
-        document.body.removeChild( form );
+    showWarningMessage(msg, decision) {
+        return this.messageDialogBoxService.show(this.getVariMessage(msg), decision);
+    }
+
+    openReportModal() {
+        this.processReport = {
+            'reportOption':               'selectedCurRi',
+            'measurements':               'printWithCriteria',
+            'includeDetailedMeasurement': true,
+            'includeInspectionCriteria':  true,
+            'includePurchasingDetail':    false,
+            'includeToolNumbersList':     true,
+            'includeImageOnHeader':       true,
+            'printRelatedAttachments':    false,
+            'printBarcodeForEachSN':      false,
+            'showSqlQueryOnReport':       false
+        };
+        angular.element('#RiProcessReportModal').modal('show');
+    }
+
+    includeInspectionCriteriaChanged() {
+        if (this.processReport.includeInspectionCriteria == false) {
+            this.processReport.includeDetailedMeasurement = false;
+            this.detailedMeasurementDisable = true;
+        } else {
+            this.detailedMeasurementDisable = false;
+        }
+    }
+
+    downloadReport() {
+        if (this.validateRequestData()) {
+            let { form, allowPrint } = this.constructDownloadForm('RiReport');
+            if (allowPrint) {
+                form.submit();
+            }
+            document.body.removeChild(form);
+        }
         return;
     }
 
-    constructDownloadForm() {
+    validateRequestData() {
+        let isValid = true;
+        if (!this.userData.businessUnit) {
+            isValid = false;
+        }
+        return isValid;
+    }
+
+    constructDownloadForm(reportType) {
         this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + 'ri/getRiReport';
-        var form = document.createElement( "form" );
+        var url = this.API_BASE_URL + "ri/get" + reportType;
+        var form = document.createElement("form");
         form.method = "POST";
         form.action = url;
         form.encoding = "application/x-www-form-urlencoded";
 
-        this.addFieldsToDownloadForm( form );
+        let allowPrint = this.addFieldsToDownloadForm(form);
 
-        document.body.appendChild( form );
+        document.body.appendChild(form);
 
-        return form;
+        return {
+            form,
+            allowPrint
+        };
     }
-    addFieldsToDownloadForm ( form ) {
+
+    addFieldsToDownloadForm(form) {
         let params = this.prepParamsForReport();
 
-        Object.keys( params ).forEach( function ( key ) {
+        Object.keys(params).forEach(function (key) {
             var value = params[key];
 
-            var hiddenField = document.createElement( "input" );
-            hiddenField.setAttribute( "type", "hidden" );
-            hiddenField.setAttribute( "name", key );
-            hiddenField.setAttribute( "value", value );
+            var hiddenField = document.createElement("input");
+            hiddenField.setAttribute("type", "hidden");
+            hiddenField.setAttribute("name", key);
+            hiddenField.setAttribute("value", value);
 
-            form.appendChild( hiddenField );
-        } );
+            form.appendChild(hiddenField);
+        });
+        return params && params.risnList && params.risnList.length;
     }
 
-    prepParamsForReport () {
-        let params = {};
-        params.businessUnit = this.userData.businessUnit;
-        params.risn = this.domain.currentSelectedRI.risn;
-        return params;
-    }
-
-    validateAssociatedSubTierSuppliers() {
-        let partStatusRequestDTO = {
-            "partNumber":     this.domain.currentSelectedRI.partNumber,
-            "businessUnit":   this.userData.businessUnit,
-            "supplierNumber": this.domain.currentSelectedRI.supplier,
-            "siteCode":       this.domain.currentSelectedRI.siteCode,
+    prepParamsForReport() {
+        let params = {
+            ...this.processReport,
+            'businessUnit': this.userData.businessUnit
         };
-        return this.dataService.getPartStatusRecord(partStatusRequestDTO)
-            .then(data => {
-                if (data.data.message) {
-                    let msg = data.data.message;
-                    this.showWarningMessage(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    this.srPartStatusData = data.data;
-                    if (this.domain.currentSelectedRI.inspStatus == "C" ||
-                        this.srPartStatusData.usesSubTierSuppliers == 'F' ||
-                        (this.domain.riSetup.activateSubTierSupplier == "R" &&
-                        this.domain.currentSelectedAssociatedSubTierSuppliers.length == 0)) {
-                        let msg = this.vari[0].PART_RECEIVED_IS_FLAGED_FOR_USING_SUB_TIER_SUPPLIER_AND_SYSTEM_IS_SETUP_TO_REQUIRE_SUB_TIRE_ENTRY;
-                        msg = msg.replace("%1%", this.domain.currentSelectedRI.partNumber);
-                        this.showWarningMessage(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        return false;
-                    } else {
-                        return true;
-                    }
-                }
-            });
+        if (this.processReport.reportOption == "selectedCurRi") {
+            params.risnList = [];
+            params.risnList.push(this.domain.currentSelectedRI.risn);
+        } else if (this.processReport.reportOption == "selectedRi") {
+            let selectedRows = this.domain.allSelectedListRows;
+            params.risnList = selectedRows.map(item => item.risn);
+        } else {
+            params.risnList = this.domain.receivingInspectionListData.map(item => item.risn);
+        }
+        return params;
     }
 
     showWarningMessage(msg, decision) {
