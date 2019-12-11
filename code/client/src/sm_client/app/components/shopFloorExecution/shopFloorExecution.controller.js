@@ -6362,23 +6362,33 @@ class ShopFloorExecutionController extends ComponentController {
         this.$state.reload();
     }
 
-    priorStepOrdersIncomplete(displayWarning = true) {
+    priorStepOrdersIncomplete(displayWarning = false) {
         // let deferred = this.$q.defer();
         let row = this.domain.currentOperationInfo.woOperationStepRecord;
         let gridData = this.domain.originalOperationGridData;
         let incompleteOperation = null;
+        let failedOpCodeList = [];
         if (row && gridData && gridData.length > 1 && row.preventIfPriorIncomplete == "T" && row.operationStatus != "C") {
             let selectedRowIndex = gridData.indexOf(row);
             for (let i = 0; i < selectedRowIndex; i++) {
                 if (!(gridData[i].preventIfPriorIncomplete == "T" && gridData[i].operationStatus == "A") && gridData[i].operationStatus != "C") {
+                    displayWarning = true;
                     incompleteOperation = gridData[i].operationCode;
-                    break;
+                    failedOpCodeList.push(this.buildfailedOpCode(gridData[i]));
+                    // break;
                 }
             }
         }
-        if (incompleteOperation && displayWarning) {
+        if (displayWarning) {
             this.warningMessage = this.vari[0].WARN_COMPLETE_PRIOR_OPERATION.replace("%1%", incompleteOperation);
-            angular.element('#sfeWarningMess').modal('show');
+            $("#incompOpGridContainer").dxDataGrid({
+                "dataSource": {
+                    "store": {
+                        "data": failedOpCodeList
+                    }
+                }
+            });
+            angular.element("#sfeWarningMessWithGrid").modal('show');
         }
         return incompleteOperation;
     }
@@ -8463,6 +8473,130 @@ class ShopFloorExecutionController extends ComponentController {
         this.customElementMaterialAllocation[this.currentElementRecord.id].push(this.tempInventoryGridData);
         this.customeElementDataUpdated();
         this.currentElement.disableStartTime = false;
+    }
+
+    getOpCodeFailiedDataGridConfig() {
+        var gridConfig = new GridController().getGridDefaultConfig();
+        var customGridConfig = {
+            "dataSource": {
+                "store": {
+                    "type": "array",
+                    "key":  "operationCode",
+                    "data": []
+                }
+            },
+            "columnAutoWidth": false,
+            "height":          450,
+            "headerFilter":    { "visible": false },
+            "wordWrapEnabled": false,
+            // "onRowClick":      (info) => {
+            //     if (info.isSelected) {
+            //         self.updateBU(info.data.businessUnit);
+            //         let detailGrids = $("#gridContainerBU").find(".internal-grid");
+            //         for (let i = 0; i < detailGrids.length; i++) {
+            //             let grid = $(detailGrids[i]).dxDataGrid('instance');
+            //             grid.clearSelection();
+            //         }
+            //         console.log("CliCKED");
+            //     }
+            // },
+            /*"onInitialized": function (e) {
+                var parentKey = options.key;
+                var parentGrid = options.component;
+                if (parentGrid.isRowSelected(parentKey)) {
+                    e.component.selectAll();
+                }
+            },*/
+            "columns":         [ {
+                "dataField": "stepOrder",
+                "caption":   this.vari[0].STEP_ORDER
+            },
+            {
+                "dataField": "stepDesc",
+                "caption":   this.vari[0].STEP_ORDER_DESC
+            },
+            {
+                "dataField": "operationCode",
+                "caption":   this.vari[0].OPERATION_CODE
+            },
+            {
+                "dataField": "operationCodeDesc",
+                "caption":   this.vari[0].OPERATION_CODE_DESC
+            }
+            ],
+            "onContentReady": (e) => {
+                $log.info("onContentReady up: ", e);
+                // e.component.selectRows(self.userData.businessUnit);
+            },
+            "masterDetail": {
+                "enabled":  true,
+                "template": function (container, options) {
+                    var ChildData = options.data;
+
+                    container.addClass("internal-grid-container");
+
+                    $("<div>")
+                        .addClass("internal-grid")
+                        .dxDataGrid({
+                            "allowColumnReordering": true,
+                            //allowColumnResizing: true,
+                            "headerFilter":          {
+                                "visible": false
+                            },
+                            "rowAlternationEnabled": true,
+                            "selection":             {
+                                "mode": 'single'
+                            },
+                            "wordWrapEnabled": false,
+                            "columnAutoWidth": true,
+                            "onRowClick":      (info) => {
+                                // self.updateBU(info.data.childBU);
+                                // console.log(" CHILD CliCKED");
+                                // // this.isSelectedBU = true;
+                                // $("#incompOpGridContainer").dxDataGrid('instance').clearSelection();
+                                info.jQueryEvent.stopPropagation();
+                            },
+                            "onInitialized": (e) => {
+                                $log.info("onInitialized in: ", e);
+                                e.component.selectRows(self.userData.businessUnit, false);
+                            },
+                            "columns": [ {
+                                "dataField": "serialNum",
+                                "caption":   this.vari[0].SERIAL_NUMBER
+                            }
+                            ],
+                            "dataSource": {
+                                "store": {
+                                    "type": "array",
+                                    "key":  "serilaNumber",
+                                    "data": ChildData.serialList
+                                }
+                            }
+                        }).appendTo(container);
+                }
+            }
+        };
+        let myConfig = angular.merge({}, gridConfig, customGridConfig);
+        $("#incompOpGridContainer").dxDataGrid(myConfig);
+
+        // $("#gridContainerBU").dxDataGrid({
+        //     "dataSource": {
+        //         "store": {
+        //             "data": resultData
+        //         }
+        //     }
+        // });
+        // angular.element("#selectBU").modal('show');
+    }
+
+    buildfailedOpCode(currRec) {
+        let rec = {
+            "stepOrder":         currRec.stepOrder,
+            "stepOrderDesc":     currRec.stepOrderDesc,
+            "operationCode":     currRec.operationCode,
+            "operationCodeDesc": currRec.operationCodeDesc
+        };
+        return rec;
     }
 }
 
