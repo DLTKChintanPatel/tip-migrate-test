@@ -1,4 +1,4 @@
-// LINT_TAG 78B5C3C8EEEE5EF4009EF7D157BA89A9AB0D3DC2C436A5758A47E21604BB6D7
+// LINT_TAG CC811473AD8472B08996D56F2873DB56147AC99F5517C54F685C9E3580742892
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -44,6 +44,7 @@ import com.tiptech.tipqadatamodel.dto.RiPriorityListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityWithNamesDTO;
 import com.tiptech.tipqadatamodel.dto.RiSetupHistDTO;
 import com.tiptech.tipqadatamodel.dto.RiSetupResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RiReportToolNumberDTO;
 import com.tiptech.tipqadatamodel.dto.RiTransactDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
@@ -921,7 +922,11 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  RI_CRITERIA.MACHINE_DATA_DEVICE_ID, \n");
         sql.append("  RI_COMM_CRIT_HIST.MACHINE_CAPABLE AS MACHINE_CAPABLE2, \n"); // 79
         sql.append("  RI_COMM_CRIT_HIST.MACHINE_DATA_RETRIEVAL_METHOD AS MACHINE_DATA_RETRIEVAL_METHOD2, \n");
-        sql.append("  RI_COMM_CRIT_HIST.MACHINE_DATA_DEVICE_ID AS MACHINE_DATA_DEVICE_ID2 \n");
+        sql.append("  RI_COMM_CRIT_HIST.MACHINE_DATA_DEVICE_ID AS MACHINE_DATA_DEVICE_ID2, \n");
+        sql.append("  RI_CRITERIA.REFERENCE_LOCATION AS REFERENCE_LOCATION, \n"); // 82
+        sql.append("  RI_COMM_CRIT_HIST.REFERENCE_LOCATION AS REFERENCE_LOCATION2, \n");
+        sql.append("  RI_CRITERIA.CLASSIFICATION AS CLASSIFICATION, \n"); // 84
+        sql.append("  RI_COMM_CRIT_HIST.CLASSIFICATION AS CLASSIFICATION2 \n");
 
         sql.append("FROM RI_RESULT \n");
         sql.append("LEFT JOIN RI_NUM_RESULT ON RI_NUM_RESULT.RISN = RI_RESULT.RISN AND RI_NUM_RESULT.BUSINESS_UNIT = RI_RESULT.BUSINESS_UNIT AND RI_NUM_RESULT.CRIT_CODE = RI_RESULT.CRIT_CODE AND RI_NUM_RESULT.R_STATUS = 'A' AND (RI_NUM_RESULT.CRIT_SN = RI_RESULT.CRIT_SN OR RI_RESULT.CRIT_SN IS NULL) \n");
@@ -1062,6 +1067,8 @@ public class ReceivingDAO extends BaseDAO {
                 dto.setMachineCapable((String)item[76]);
                 dto.setMachineDataRetrievalMethod((String)item[77]);
                 dto.setMachineDataDeviceId((String)item[78]);
+                dto.setReferenceLocation((String) item[82]);
+                dto.setClassification((String) item[84]);
             } else if(item[31] != null) {
                 // RI_COMM_CRIT
                 dto.setAttachmentGrp(((BigDecimal)item[31]).longValue());
@@ -1093,6 +1100,8 @@ public class ReceivingDAO extends BaseDAO {
                 dto.setMachineCapable((String)item[79]);
                 dto.setMachineDataRetrievalMethod((String)item[80]);
                 dto.setMachineDataDeviceId((String)item[81]);
+                dto.setReferenceLocation((String) item[83]);
+                dto.setClassification((String) item[85]);
             }
 
             response.add(dto);
@@ -3086,5 +3095,64 @@ public class ReceivingDAO extends BaseDAO {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "riRecordPk", riRecordPk));
         return querySingle(RiRecord.class, conditions);
+    }
+    
+    @Transactional
+    public  List<RiReportToolNumberDTO> getToolNumberList(Long risn, List<String> buList) {
+        StringBuilder sql = new StringBuilder(1024);
+
+        sql.append("SELECT DISTINCT RI_RESULT_TOOL_USAGE.CRIT_CODE, \n");
+        sql.append("	   RI_CRITERIA.CRIT_DESC, \n");
+        sql.append("	   RI_COMM_CRIT.CRIT_DESC CRITDESC, \n");
+        sql.append("	   RI_RESULT_TOOL_USAGE.TOOL_NUM, \n");
+        sql.append("	   GT_MASTER.TOOL_NUM_DESC, \n");
+        sql.append("	   RI_RESULT_TOOL_USAGE.DATE_USED, \n");
+        sql.append("	   AC_IDS.FIRSTNAME, \n");
+        sql.append("	   AC_IDS.LASTNAME, \n");
+        sql.append("	   GT_MASTER.LAST_CAL_DATE, \n");
+        sql.append("	   GT_MASTER.CAL_DUE_DATE, \n");
+        sql.append("	   GT_CAL_RECORD.GTSN \n");
+        sql.append("FROM RI_RESULT_TOOL_USAGE \n");
+        sql.append("LEFT JOIN AC_IDS ON ( \n");
+        sql.append("	RI_RESULT_TOOL_USAGE.LOGINID = AC_IDS.LOGINID AND \n");
+        sql.append("	RI_RESULT_TOOL_USAGE.BUSINESS_UNIT = AC_IDS.DFLT_BUSINESS_UNIT) \n");
+        sql.append("LEFT JOIN GT_MASTER ON ( \n");
+        sql.append("	RI_RESULT_TOOL_USAGE.TOOL_NUM = GT_MASTER.TOOL_NUM AND \n");
+        sql.append("	RI_RESULT_TOOL_USAGE.BUSINESS_UNIT = GT_MASTER.BUSINESS_UNIT) \n");
+        sql.append("LEFT JOIN GT_CAL_RECORD ON ( \n");
+        sql.append("	GT_CAL_RECORD.CAL_COMPLETE = 'T' AND \n");
+        sql.append("	RI_RESULT_TOOL_USAGE.TOOL_NUM = GT_CAL_RECORD.TOOL_NUM AND \n");
+        sql.append("	RI_RESULT_TOOL_USAGE.BUSINESS_UNIT = GT_CAL_RECORD.BUSINESS_UNIT) \n");
+        sql.append("LEFT JOIN RI_CRITERIA ON ( \n");
+        sql.append("	RI_RESULT_TOOL_USAGE.CRIT_SN = RI_CRITERIA.CRIT_SN AND \n");
+        sql.append("	RI_RESULT_TOOL_USAGE.CRIT_CODE = RI_CRITERIA.CRIT_CODE AND \n");
+        sql.append("	RI_RESULT_TOOL_USAGE.BUSINESS_UNIT = RI_CRITERIA.BUSINESS_UNIT AND \n");
+        sql.append("	RI_CRITERIA.CRIT_REV = ( \n");
+        sql.append("		SELECT MAX(RI_CRITERIA.CRIT_REV) \n");
+        sql.append("		FROM RI_CRITERIA \n");
+        sql.append("		WHERE \n");
+        sql.append("			 (RI_RESULT_TOOL_USAGE.CRIT_SN = RI_CRITERIA.CRIT_SN AND \n");
+        sql.append("			  RI_RESULT_TOOL_USAGE.CRIT_CODE = RI_CRITERIA.CRIT_CODE AND \n");
+        sql.append("		 	  RI_RESULT_TOOL_USAGE.BUSINESS_UNIT = RI_CRITERIA.BUSINESS_UNIT))) \n");
+        sql.append("LEFT JOIN RI_COMM_CRIT ON \n");
+        sql.append("	(RI_RESULT_TOOL_USAGE.CRIT_CODE = RI_COMM_CRIT.CRIT_CODE AND \n");
+        sql.append("	RI_RESULT_TOOL_USAGE.BUSINESS_UNIT = RI_COMM_CRIT.BUSINESS_UNIT) \n");
+        sql.append("WHERE RI_RESULT_TOOL_USAGE.BUSINESS_UNIT in (:buList) \n");
+        sql.append("	AND RI_RESULT_TOOL_USAGE.RISN = :risn \n");
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameterList("buList", buList);
+        query.setParameter("risn", risn);
+        
+        List<Object[]> queryResponse = query.list();
+
+        List<RiReportToolNumberDTO> result = new ArrayList<>();
+
+        queryResponse.stream().map((item) -> new RiReportToolNumberDTO(item)).forEachOrdered((riTool) -> {
+            result.add(riTool);
+        });
+
+        return result;
     }
 }
