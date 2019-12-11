@@ -1,4 +1,4 @@
-// LINT_TAG C33A1ABBFD67E88F7C6EA86765FF2D1756EF142213E26B533EAECF35D42F6C5A
+// LINT_TAG 895177BF340AC87342F23D257333E9E7FD086DBE90E436AEF3CE1511B441A328
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8452,6 +8452,10 @@ class DataService {
 
     printIpInspectionReport(params) {
         return this.doPut('/ip/generateReport', params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    updateDrillDownOperations (params) {
+        return this.doPut('/traceableConfiguration/updateDrillDownOperations', params);
     }
 
     static factory($q, $http, restService) {
