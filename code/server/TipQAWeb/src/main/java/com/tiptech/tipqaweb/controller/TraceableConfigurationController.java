@@ -1,4 +1,4 @@
-// LINT_TAG 645DA39D128B200172A69ADFA0386723357C328D9B5462188687E372695E2792
+// LINT_TAG 719A0F0B9E5DAEA0E5349E81A54014EA594F4CFE8FF7FAB258B13D33A8E717CE
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -61,6 +61,7 @@ import com.tiptech.tipqaservices.dto.TraceableConfigurationUpperLevelAuditTrailR
 import com.tiptech.tipqaservices.dto.TraceableIndenturedListsResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableIndenturedViewResponseDTO;
 import com.tiptech.tipqaservices.dto.UlLlDupCheckResponseDTO;
+import com.tiptech.tipqaservices.dto.UpdateDrillDownOperationsRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateSnUpperLevelRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateSnUpperLevelResponseDTO;
 import com.tiptech.tipqaservices.dto.UpperLowerPartRevRequestDTO;
@@ -78,6 +79,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import static java.util.Objects.isNull;
 import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
 import org.apache.commons.beanutils.BeanUtils;
@@ -122,7 +124,21 @@ public class TraceableConfigurationController {
     @Autowired
     private UserInfo userInfo;
 
-
+    @RequestMapping(value = "/traceableConfiguration/updateDrillDownOperations", method = RequestMethod.PUT)
+    public BaseDTO updateDrillDownOperations(@RequestBody UpdateDrillDownOperationsRequestDTO req) {
+        BaseDTO response = null;
+        try {
+            if (!isNull(req)) {
+                response = traceableConfigurationListService.updateDrillDownOperations(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+            
     @RequestMapping(value = "/traceableConfiguration/updateSnUpperLevel", method = RequestMethod.PUT)
     public UpdateSnUpperLevelResponseDTO updateSnUpperLevel(@RequestBody UpdateSnUpperLevelRequestDTO requestDTO) throws Exception {
         UpdateSnUpperLevelResponseDTO responseDTO = null;
