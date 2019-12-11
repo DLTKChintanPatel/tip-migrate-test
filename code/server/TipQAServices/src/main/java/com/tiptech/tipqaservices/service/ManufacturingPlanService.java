@@ -1,4 +1,4 @@
-// LINT_TAG 2A7B07483093835AB0B9F2F248EF53B1FD5F2C2F11CA876F4DDB7E7B622A29C7
+// LINT_TAG 8AFA842330B7B4E0999DB4893490520C89758680F897008D7B41F86ACFDFD71B
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -905,7 +905,7 @@ public class ManufacturingPlanService {
         GManufacturingPlan manufacturinPlan = request.getManufacturingPlan();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
         if(manufacturinPlan != null) {
-            String errorMessage = request.isActivateOrInactivate() ? null : manufacturingPlanValidationCheck(request, businessUnitList);
+            String errorMessage = manufacturingPlanValidationCheck(request, businessUnitList);
             if(isNullorEmpty(errorMessage)) {
                 List<Object> additionalObjectsToSave = new ArrayList();
                 if(manufacturinPlan.getgManufacturingPlanPk() == 0) {
@@ -994,10 +994,14 @@ public class ManufacturingPlanService {
                     manufacturingPlan.getPartRevision(),
                     manufacturingPlan.getAlternate(),
                     businessUnitList);
-            if (mfgPlanDTO != null 
-                    && (manufacturingPlan.getgManufacturingPlanPk() == 0 
-                    || mfgPlanDTO.getPlanNumber() != manufacturingPlan.getPlanNumber())) {
+            if (mfgPlanDTO != null) {
+                if(manufacturingPlan.getgManufacturingPlanPk() == 0) {
                     errorMessage = "DUPLICATE_MANUFACTURING_PLAN";
+                } else if(mfgPlanDTO.getPlanNumber() != manufacturingPlan.getPlanNumber()
+                        && request.isActivateOrInactivate() 
+                        && "A".equals(manufacturingPlan.getrStatus())) {
+                        errorMessage = "CANNOT_REACTIVATE_MFG_PLAN";
+                } 
             }
             
         }

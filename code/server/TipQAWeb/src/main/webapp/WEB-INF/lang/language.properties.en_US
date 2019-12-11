@@ -9501,4 +9501,4 @@ PRINT_BARCODE_FOR_EACH_SERIAL_NUMBER = Print Barcode for each Serial Number
 INCLUDE_TOOL_NUMBERS_LIST = Include Tool Numbers List
 PRINT_SELECTED_RECEIVING_INSPECTIONS = Print selected Receiving Inspections
 EXPORT_LICENSE = Export License
-
+CANNOT_REACTIVATE_MFG_PLAN = Can not reactivate plan. A duplicate active Manufacturing Plan record exists matching the header values.

@@ -11,8 +11,8 @@ import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 
 public class GetCustomDataCalcRunTimeDataForSnRequestDTO extends BaseRequestDTO {
     private long snsn;
-    private long gUiElementFk;
-    private long opCodePk;
+    private long elementId; 
+    private long snTransHistSnsn;
 
     public long getSnsn() {
         return snsn;
@@ -22,19 +22,19 @@ public class GetCustomDataCalcRunTimeDataForSnRequestDTO extends BaseRequestDTO 
         this.snsn = snsn;
     }
 
-    public long getgUiElementFk() {
-        return gUiElementFk;
+    public long getElementId() {
+        return elementId;
     }
 
-    public void setgUiElementFk(long gUiElementFk) {
-        this.gUiElementFk = gUiElementFk;
+    public void setElementId(long elementId) {
+        this.elementId = elementId;
     }
 
-    public long getOpCodePk() {
-        return opCodePk;
+    public long getSnTransHistSnsn() {
+        return snTransHistSnsn;
     }
 
-    public void setOpCodePk(long opCodePk) {
-        this.opCodePk = opCodePk;
+    public void setSnTransHistSnsn(long snTransHistSnsn) {
+        this.snTransHistSnsn = snTransHistSnsn;
     }
 }
