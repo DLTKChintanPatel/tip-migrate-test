@@ -1,4 +1,4 @@
-// LINT_TAG 765918481E1A80E40DDB5CFB7F0A3D6486DE33E9726EE2711F1966C07182DAB4
+// LINT_TAG E694677DC098545B0204BE8206D699CE53ED696EF53EB5E963EBC50991349EC9
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -6,8 +6,8 @@ import ShopFloorExecutionController from '../shopFloorExecution.controller';
 class SfeTestInspectController extends ShopFloorExecutionController {
     // constructor(name, dataService, $state, $stateParams, $q, doSync, $scope) {
     //     super(name, dataService, $state, $q, $scope);
-    constructor ( name, dataService, shopfloorexecutiondomain, shopfloorexecutionservice, $state, $stateParams, $q, $scope, $timeout, tcDetailService ) {
-        super( name, dataService, shopfloorexecutiondomain, shopfloorexecutionservice, $state, $stateParams, $q, $scope, $timeout, tcDetailService );
+    constructor ( name, dataService, shopfloorexecutiondomain, shopfloorexecutionservice, $state, $stateParams, $q, $scope, $timeout, tcDetailService, notificationservice ) {
+        super( name, dataService, shopfloorexecutiondomain, shopfloorexecutionservice, $state, $stateParams, $q, $scope, $timeout, tcDetailService, notificationservice);
 
         // let self = this;
         // this.$stateParams = $stateParams;

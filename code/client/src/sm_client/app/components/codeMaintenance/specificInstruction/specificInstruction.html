@@ -23,6 +23,13 @@
             <button class="btn btn-md btn-primary" ng-hide="vm.domain.reactivateDisable || !vm.domain.currentSelectedSpecificInstructionRecord || vm.domain.currentSelectedSpecificInstructionRecord.RStatus != 'I'" ng-click="vm.reactivateSpecificInstruction()">{{vm.vari[0].REACTIVATE}}</button>
             <button class="btn btn-md btn-primary" ng-click="vm.openOperationCodeDetails()">{{vm.vari[0].OPERATION_CODE}}</button>
             <button class="btn btn-md btn-primary" ng-hide="!vm.isFromMfgPlan" ng-click="vm.goToRoutingOperationSteps()">{{vm.vari[0].ROUTING}}</button>
+            <!-- <div ng-hide = "vm.hideCurrentOpFilter"> -->
+                <label ng-hide = "vm.hideCurrentOpFilter">{{vm.vari[0].CURRENT_OPERATION}}</label>
+                <label class="switch" ng-hide = "vm.hideCurrentOpFilter">
+                    <input id="showCurrentOp" type="checkbox" ng-click="vm.toggleShowCurrentOperation()" ng-checked="vm.domain.showCurrentOperationSelected" />
+                    <span class="slider round"></span>
+                </label>
+            <!-- </div> -->
         </div>
         <div class="col-md-4 col-sm-4">
             <button class="btn" title="Refresh" ng-click="vm.refreshSpecificInstructionsList()" ng-disabled="vm.domain.isDataModified" ng-hide="{{vm.hideRefreshBtn}}"><i class="glyphicon glyphicon-refresh noMargin"></i></button>
@@ -79,13 +86,6 @@
                     <label>{{ vm.vari[0].APPROVAL_TYPE}}</label>
                     <input type="text" class="form-control" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.planningApprovalType" readonly>
                 </div> 
-                <div ng-hide = "vm.hideCurrentOpFilter">
-                    <label>{{vm.vari[0].CURRENT_OPERATION}}</label>
-                    <label class="switch">
-                        <input id="showCurrentOp" type="checkbox" ng-click="vm.toggleShowCurrentOperation()" ng-checked="vm.domain.showCurrentOperationSelected" />
-                        <span class="slider round"></span>
-                    </label>
-                </div>
             </div>
 
             <div class="col-md-4 col-sm-4">

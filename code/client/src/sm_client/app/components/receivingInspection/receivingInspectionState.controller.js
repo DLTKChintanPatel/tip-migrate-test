@@ -1,4 +1,4 @@
-// LINT_TAG 16FF6F2EDF6F1F47DB195A9B82E00AF1EAB6180EF1EBF1E68649B2FD2C42FAD9
+// LINT_TAG 1D8561CD05BFE3CAF96FCA51E39B37491EE32139AA7FD88592B9DF5E442195CF
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -140,10 +140,6 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         return !this.domain.recordIsEdited && this.domain.currentRIIndex != 0 && this.domain.currentReceivingInspectionGridResults.length;
     }
 
-    downloadReport () {
-
-    }
-
     showPreviewCriteria() {
         return !this.objectIsEmpty(this.domain.currentSelectedRI);
     }
@@ -220,7 +216,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
 
     integrateInventory() {
         return new Promise((resolve, reject) => {
-            if (this.domain.riSetup.promptToAssociateInventory == 'F') {
+            if (this.domain.riSetup.promptToAssociateInventory == 'F' || (this.domain.modifiedRiIdentRec.userAcceptedWarnings && this.domain.modifiedRiIdentRec.userAcceptedWarnings.length > 0)) {
                 resolve();
             } else {
                 //Some reason riinventorymaster constructor is not getting call before calling openRIInventoryMasterModal

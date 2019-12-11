@@ -1,14 +1,14 @@
-// LINT_TAG 2A4358E38B69FA5416626DC804E09A8E3E728DA9D14ADC1C37755E7F6CD80855
+// LINT_TAG 68139B2EFB89F72E43A011893D82BAB103C384F07A19236553F0759F30080CD8
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring } from '../../grid/grid.controller';
-import { showFirstPane } from '../../splitter/splitter'
+import { showFirstPane } from '../../splitter/splitter';
 
 class SfeOrderStatusController extends ShopFloorExecutionController {
-    constructor ( sfeOrderStatusService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout, tcDetailService ) {
-        super( 'sfeOrderStatus', dataService, shopfloorexecutiondomain, sfeOrderStatusService, $state, $stateParams, $q, $scope, $timeout, tcDetailService );
+    constructor ( sfeOrderStatusService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout, tcDetailService, notificationservice ) {
+        super( 'sfeOrderStatus', dataService, shopfloorexecutiondomain, sfeOrderStatusService, $state, $stateParams, $q, $scope, $timeout, tcDetailService, notificationservice );
 
         this.dataService = dataService;
         this.domain = shopfloorexecutiondomain;
@@ -36,7 +36,7 @@ class SfeOrderStatusController extends ShopFloorExecutionController {
         showFirstPane("ShopFloorSplitter");
 
         this.domain.tab = 'OS';
-        let self1 = this
+        let self1 = this;
         this.activate();
 
         $scope.$on( 'OPERATION_CHANGED', () => {
@@ -122,16 +122,16 @@ class SfeOrderStatusController extends ShopFloorExecutionController {
         this.testInspectRecordDetailListExpanded = false;
         this.nonconformanceListExpanded = false;
         this.traceableConfigurationListExpanded = false;
-        if(ipInspectRecordDetailListWasExpanded) {
+        if (ipInspectRecordDetailListWasExpanded) {
             getGridInstance(this.ipInspectRecordDetailGridContainer).option('height', 250);
         }
-        if(testInspectRecordDetailListWasExpanded) {
+        if (testInspectRecordDetailListWasExpanded) {
             getGridInstance(this.testInspectRecordDetailGridContainer).option('height', 250);
         }
-        if(nonconformanceListWasExpanded) {
+        if (nonconformanceListWasExpanded) {
             getGridInstance(this.nonconformanceGridContainer).option('height', 250);
         }
-        if(traceableConfigurationListWasExpanded) {
+        if (traceableConfigurationListWasExpanded) {
             getGridInstance(this.traceableConfigurationGridContainer).option('height', 250);
         }
     }
@@ -140,7 +140,7 @@ class SfeOrderStatusController extends ShopFloorExecutionController {
         const workOrder = this.domain.currentOperationInfo.woOperationStepRecord.workOrder;
         const partNumber = this.domain.selectedWorkOrderData.partNumber;
         let isSerialized = (this.domain.selectedWorkOrderData.woSerialCount && this.domain.selectedWorkOrderData.woSerialCount > 0) ? true : false;
-        if(!this.showCurrentOperationSelected) {
+        if (!this.showCurrentOperationSelected) {
             this.dataService.getSpecificWOStatus(workOrder, null, null, null, null, partNumber, isSerialized).then(data => {
                 this.updateDataWithWOStatus(data.data);
             });
@@ -156,20 +156,20 @@ class SfeOrderStatusController extends ShopFloorExecutionController {
 
     updateDataWithWOStatus(data) {
         this.ipInspectRecordDetailGridData = data.ip;
-        if(this.ipInspectRecordDetailGridData) {
-            for(let entry of this.ipInspectRecordDetailGridData) {
-                entry.linkedNC = entry.ncNumber != null && entry.ncNumber != "";    
+        if (this.ipInspectRecordDetailGridData) {
+            for (let entry of this.ipInspectRecordDetailGridData) {
+                entry.linkedNC = entry.ncNumber != null && entry.ncNumber != "";
             }
         }
         this.testInspectRecordDetailGridData = data.ti;
-        if(this.testInspectRecordDetailGridData) {
-            for(let entry of this.testInspectRecordDetailGridData) {
+        if (this.testInspectRecordDetailGridData) {
+            for (let entry of this.testInspectRecordDetailGridData) {
                 entry.linkedNC = entry.defectnum != null && entry.defectnum != "";
             }
         }
         this.nonconformanceGridData = data.nc;
         this.traceableConfigurationGridData = data.tc;
-        if(this.traceableConfigurationGridData) {
+        if (this.traceableConfigurationGridData) {
             // for(let entry of this.traceableConfigurationGridData) {
             //     entry.completed = entry.isConfigComplete === 'T';
             //     entry.approved = entry.deviceApproved === 'T';
@@ -194,7 +194,7 @@ class SfeOrderStatusController extends ShopFloorExecutionController {
     }
 
     clickIPInspectRecordDetail(row) {
-        this.$state.go('app.shopfloorexecution.sfeipinspect.sfeipinspectinspect', { ipSelectRow: { ipRecordPk: row.ipRecordPk } }); 
+        this.$state.go('app.shopfloorexecution.sfeipinspect.sfeipinspectinspect', { "ipSelectRow": { "ipRecordPk": row.ipRecordPk } });
     }
 
     clickTestInspectRecordDetail(row) {
@@ -203,11 +203,11 @@ class SfeOrderStatusController extends ShopFloorExecutionController {
     }
 
     clickNonconformance(row) {
-        this.$state.go('app.shopfloorexecution.sfenonconformance.sfencidentification', { ncsn: row.ncsn });
+        this.$state.go('app.shopfloorexecution.sfenonconformance.sfencidentification', { "ncsn": row.ncsn });
     }
 
     clickTraceableConfiguration(row) {
-        this.$state.go('app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail', { ulsn: row.ulsn });
+        this.$state.go('app.shopfloorexecution.sfetraceableconfiguration.sfetcdetail', { "ulsn": row.ulsn });
     }
 }
 

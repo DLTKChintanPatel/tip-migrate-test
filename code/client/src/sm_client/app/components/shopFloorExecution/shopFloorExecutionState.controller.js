@@ -1,4 +1,4 @@
-// LINT_TAG 27F4262F6BAB618293A3FA17A36B39AA4832B567480AEE0634A85CE71672918C
+// LINT_TAG F010295B1556E812BC8CE46DF0E0065A10C12F5191ABDFF01DEE04C444A8D5D1
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from './shopFloorExecution.controller';
@@ -6,8 +6,8 @@ import { getGridInstance } from '../grid/grid.controller';
 //This controller is used by the shopFloorExecution directive.  It just passes the name to shopFloorExecutionController
 //Place any required functionality for shopFloorExecution state in shopFloorExecutionController, not here.
 class ShopFloorExecutionStateController extends ShopFloorExecutionController {
-    constructor(dataService, shopfloorexecutiondomain, shopfloorexecutionservice, $state, $stateParams, $q, $scope, $timeout, tcDetailService, messageDialogBoxService, notificationService, $compile) {
-        super('shopfloorexecution', dataService, shopfloorexecutiondomain, shopfloorexecutionservice, $state, $stateParams, $q, $scope, $timeout, tcDetailService, notificationService, $compile);
+    constructor(dataService, shopfloorexecutiondomain, shopfloorexecutionservice, $state, $stateParams, $q, $scope, $timeout, tcDetailService, messageDialogBoxService, notificationservice, $compile) {
+        super('shopfloorexecution', dataService, shopfloorexecutiondomain, shopfloorexecutionservice, $state, $stateParams, $q, $scope, $timeout, tcDetailService, notificationservice, $compile);
         this.scope = $scope;
         this.$compile = $compile;
         shopfloorexecutiondomain.messageDialogBoxService = messageDialogBoxService;
