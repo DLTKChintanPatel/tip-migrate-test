@@ -1,4 +1,4 @@
-// LINT_TAG B03C28276D6C001E38463BA7BBB9CCC00D994F57DF085BF3CD9106159605BEB9
+// LINT_TAG E36D06E102694EC364EE0B653A21B40A8768FEA706DC019D30520AAB2E88C76E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -30,6 +30,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.stream.Collectors;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -43,6 +45,9 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository(value = "ManufacturingPlanDAO")
 @Transactional
 public class ManufacturingPlanDAO extends BaseDAO{
+    
+    final static Logger logger = LogManager.getLogger(ManufacturingPlanDAO.class);
+    
     @Autowired
     private SessionFactory sessionFactory;
     
@@ -60,7 +65,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
     
     public List<ManufacturingPlanDTO> getManufacturingPlanQueryList(QueryOptionsDTO qOptions, String rStatus, String businessUnit, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder(4096);
-        addManufacturingPlanDTOSelectString(sql);
+        addManufacturingPlanQuerySelectString(sql);
         
         for(SelectDTO s : qOptions.getSelects()) {
             sql.append(", \n");
@@ -71,21 +76,24 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append(" \n");
         
         sql.append("        FROM G_MANUFACTURING_PLAN");
-        addManufacturingPlanDTOJoinString(sql);
+        addManufacturingPlanDTOAllRevJoinString(sql);
         
         for(String join : qOptions.getJoins()) {
             sql.append(join);
-            sql.append("\n");
+            sql.append(" \n");
         }
         
-        sql.append("        WHERE G_MANUFACTURING_PLAN.BUSINESS_UNIT = :businessUnit");
-        sql.append("        AND G_MANUFACTURING_PLAN.R_STATUS = :rStatus ");
+        sql.append("        WHERE G_MANUFACTURING_PLAN.BUSINESS_UNIT = :businessUnit \n");
+        sql.append("        AND G_MANUFACTURING_PLAN.R_STATUS = :rStatus  \n");
         
         for(String crit : qOptions.getCriteria()) {
             sql.append(crit);
             sql.append("\n");
         }
         
+        sql.append("ORDER BY G_MANUFACTURING_PLAN.PLAN_NUMBER ASC, G_MANUFACTURING_PLAN.PLAN_REVISION DESC ");
+        logger.debug(sql.toString());
+                
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         
@@ -206,7 +214,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         return queryList(GManufacturingPlan.class, conditions);
     }
     
-    private void addManufacturingPlanDTOSelectString(StringBuilder sql) {
+     private void addManufacturingPlanDTOSelectString(StringBuilder sql) {
         sql.append("SELECT G_MANUFACTURING_PLAN.G_MANUFACTURING_PLAN_PK,");
         sql.append("        G_MANUFACTURING_PLAN.PLAN_NUMBER,");
         sql.append("        G_MANUFACTURING_PLAN.PLAN_REVISION,");
@@ -236,6 +244,51 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        G_ITEM_MASTER.MSDS_NUMBER,");
         sql.append("        G_ROUTE_CODE.ROUTE_CODE,");
         sql.append("        G_ROUTE_CODE.ROUTE_NUMBER");
+    }
+     
+    private void addManufacturingPlanQuerySelectString(StringBuilder sql) {
+        sql.append("SELECT G_MANUFACTURING_PLAN.G_MANUFACTURING_PLAN_PK, \n");
+        sql.append("        G_MANUFACTURING_PLAN.PLAN_NUMBER, \n");
+        sql.append("        G_MANUFACTURING_PLAN.PLAN_REVISION, \n");
+        sql.append("        G_MANUFACTURING_PLAN.PART_NUMBER, \n");
+        sql.append("        G_MANUFACTURING_PLAN.PART_REVISION, \n");
+        sql.append("        G_MANUFACTURING_PLAN.PRIOR_PLAN_ON_HOLD, \n");
+        sql.append("        G_MANUFACTURING_PLAN.AUDIT_REVISION, \n");
+        sql.append("        G_MANUFACTURING_PLAN.R_STATUS, \n");
+        sql.append("        G_MANUFACTURING_PLAN.CHANGE_COMMENTS_MTSN, \n");
+        sql.append("        G_MANUFACTURING_PLAN.CHANGE_COMMENTS_ATTACHMENT_GRP, \n");
+        sql.append("        G_MANUFACTURING_PLAN.PLAN_COMMENTS_MTSN, \n");
+        sql.append("        G_MANUFACTURING_PLAN.PLAN_COMMENTS_ATTACHMENT_GRP, \n");
+        sql.append("        G_MANUFACTURING_PLAN.BUSINESS_UNIT, \n");
+        sql.append("        G_MANUFACTURING_PLAN.PLAN_APPROVAL_STATUS, \n");
+        sql.append("        G_MANUFACTURING_PLAN.PLANNING_APPROVAL_TYPE, \n");
+        sql.append("        G_MANUFACTURING_PLAN.PLANNING_TYPE, \n");
+        sql.append("        G_MANUFACTURING_PLAN.WHO_MODIFIED, \n");
+        sql.append("        G_MANUFACTURING_PLAN.DATE_MODIFIED, \n");
+        sql.append("        G_MANUFACTURING_PLAN.ALTERNATE, \n");
+        sql.append("        (SELECT MAX(PLAN_REVISION) FROM G_MANUFACTURING_PLAN P2 ");
+        sql.append("WHERE P2.BUSINESS_UNIT = G_MANUFACTURING_PLAN.BUSINESS_UNIT "); 
+        sql.append("AND P2.PLAN_NUMBER = G_MANUFACTURING_PLAN.PLAN_NUMBER) AS LATEST_PLAN_REVISION, \n");
+        sql.append("        G_ITEM_MASTER.PART_DESC, \n");
+        sql.append("        G_ITEM_MASTER.PART_PLANNER, \n");
+        sql.append("        G_ITEM_MASTER.PART_GROUP, \n");
+        sql.append("        G_ITEM_MASTER.PROD_GROUP, \n");
+        sql.append("        G_ITEM_MASTER.MODEL_NUMBER, \n");
+        sql.append("        G_ITEM_MASTER.COMM_REF_NUM, \n");
+        sql.append("        G_ITEM_MASTER.MSDS_NUMBER, \n");
+        sql.append("        G_ROUTE_CODE.ROUTE_CODE, \n");
+        sql.append("        G_ROUTE_CODE.ROUTE_NUMBER");
+    }
+    
+    private void addManufacturingPlanDTOAllRevJoinString(StringBuilder sql) {
+        sql.append("        LEFT JOIN G_ITEM_MASTER ");
+        sql.append("ON G_ITEM_MASTER.PART_NUMBER = G_MANUFACTURING_PLAN.PART_NUMBER ");
+        sql.append("AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :businessUnitList ) \n");
+        sql.append("        LEFT JOIN G_ROUTE_CODE ");
+        sql.append("ON G_ROUTE_CODE.PLAN_NUMBER = G_MANUFACTURING_PLAN.PLAN_NUMBER ");
+        sql.append("AND G_ROUTE_CODE.PLAN_REVISION = G_MANUFACTURING_PLAN.PLAN_REVISION ");
+        sql.append("AND G_ROUTE_CODE.R_STATUS = 'A' ");
+        sql.append("AND G_ROUTE_CODE.BUSINESS_UNIT IN ( :businessUnitList ) \n");
     }
     
     private void addManufacturingPlanDTOJoinString(StringBuilder sql) {
