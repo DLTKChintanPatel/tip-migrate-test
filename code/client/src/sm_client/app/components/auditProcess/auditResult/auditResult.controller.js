@@ -1,4 +1,4 @@
-// LINT_TAG 49F0C484B0FD3A1410EC681268C2BA05428883530937CE245137463242A04875
+// LINT_TAG 3143DD7653A1ABEC1462786FB05BF5694D2425D469B2F77FC522681030152570
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -382,7 +382,7 @@ class AuditResultController extends AuditProcessController {
             $log.info('onSelectionChanged', e);
             let cont = true;
             let dataGrid = e.component;
-            if (this.selRowData && this.selRowData.amResult && this.selRowKey) {
+            if (!this.objectIsEmpty(this.selRowData) && this.selRowData.amResult) {
                 if (e.selectedRowsData.length > 0 && e.selectedRowsData[0] && e.selectedRowsData[0].amResult.amResultPk != this.selRowData.amResult.amResultPk) {
                     let deferred = gridSaveEditData(this.gridContainer);
                     deferred.done(function (result) {
@@ -467,12 +467,29 @@ class AuditResultController extends AuditProcessController {
                 self1.recChanged();
                 if ( e.dataField == "amResult.score" ) {
                     $log.info( 'onValueChanged', args );
-                    e.row.data.amResult.score = args.value;
+                    if (args.value !== null && args.value !== undefined) {
+                        let cell = e.component.getCellElement(e.row.rowIndex, 'amResult.score');
+                        if (e.row.data.maxScore !== null && e.row.data.maxScore !== undefined && args.value > e.row.data.maxScore) {
+                            self1.messageDialogBoxService.show(self1.getVariMessage('THE_ENTERED_SCORE_IS_TOO_LARGE'), self1.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                                e.component.focus(cell);
+                                e.component.editCell(cell);
+                            });
+                        } else if (e.row.data.minScore !== null && e.row.data.minScore !== undefined && args.value < e.row.data.minScore) {
+                            self1.messageDialogBoxService.show(self1.getVariMessage('THE_ENTERED_SCORE_IS_TOO_SMALL'), self1.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                                e.component.focus(cell);
+                                e.component.editCell(cell);
+                            });
+                        } else {
+                            e.row.data.amResult.score = args.value;
+                        }
+                    } else {
+                        e.row.data.amResult.score = null;
+                    }
                 }
-                if ( e.dataField == "weightedScore" ) {
-                    $log.info( 'onValueChanged', args );
-                    e.row.data.weightedScore = args.value;
-                }
+                // if ( e.dataField == "weightedScore" ) {
+                //     $log.info( 'onValueChanged', args );
+                //     e.row.data.weightedScore = args.value;
+                // }
                 if ( e.dataField == "amResult.pfCode" ) {
                     $log.info( 'onValueChanged', args );
                     e.row.data.amResult.pfCode = args.value;
@@ -1035,6 +1052,8 @@ class AuditResultController extends AuditProcessController {
             || (this.auditCriteriaAndDetails.auditRecord && this.auditCriteriaAndDetails.auditRecord.businessUnit != this.userData.businessUnit)
             || (this.auditCriteriaAndDetails.auditRecord && this.auditCriteriaAndDetails.auditRecord.amsn && this.auditCriteriaAndDetails.auditRecord.assignedTo != this.userData.loginId && this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwAssignedToEditOnly == 'T' ) ) {
             this.setScreenViewOnly();
+        } else {
+            this.setScreenEditable();
         }
     }
 
@@ -1054,6 +1073,24 @@ class AuditResultController extends AuditProcessController {
             combinedArrayOfAllSection.push(this.resultSectionElements);
         }
         super.setScreenViewOnly(combinedArrayOfAllSection);
+    }
+
+    // Set screen in edit mode
+    setScreenEditable() {
+        this.gridCanEdit = true;
+        this.domain.isAuditReadOnly = false;
+        this.auditorsRemarksAttachSettings.isViewOnly = false;
+        $("#2").attr('contenteditable', true);
+        $("#5").attr('contenteditable', true);
+        this.resultAttachSettings.isViewOnly = false;
+        let combinedArrayOfAllSection = [];
+        if (this.criteriaSectionElements) {
+            combinedArrayOfAllSection.push(this.criteriaSectionElements);
+        }
+        if (this.resultSectionElements) {
+            combinedArrayOfAllSection.push(this.resultSectionElements);
+        }
+        super.restoreScreenViewable(combinedArrayOfAllSection);
     }
 
     reassignAudit() {
@@ -2493,7 +2530,7 @@ class AuditResultController extends AuditProcessController {
 
     deleteCriteria() {
         $log.info("deleteCriteria");
-        if (this.selRowData && this.selRowData.amResult && this.selRowData.amResult.amResultPk && this.selRowData.amResult.critType == 'X') {
+        if (!this.objectIsEmpty(this.selRowData) && this.selRowData.amResult && this.selRowData.amResult.amResultPk && this.selRowData.amResult.critType == 'X') {
             this.messageDialogBoxService.show("ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params = {
@@ -2506,7 +2543,7 @@ class AuditResultController extends AuditProcessController {
                         } else if (data.success) {
                             let dataGrid = getGridInstance(this.gridContainer);
 
-                            if (this.selRowData) {
+                            if (!this.objectIsEmpty(this.selRowData)) {
                                 let index = dataGrid.getRowIndexByKey(this.selRowData);
                                 if (index > -1) {
                                     this.auditCriteriaGridData.splice(index, 1);

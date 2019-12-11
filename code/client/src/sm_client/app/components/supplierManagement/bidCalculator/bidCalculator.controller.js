@@ -1,4 +1,4 @@
-// LINT_TAG 71D7C6C89F03F1D6F3DA9D4822A06FD292A8B3B991E8A84350C081340DF54147
+// LINT_TAG C9B4FC6530DC75E99A7D6B48028D5CB20A503F25A9414DD99693263258164577
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -67,15 +67,37 @@ class BidCalculatorController extends ComponentController {
             'editing.allowAdding':   'vm.gridcanedit'
         };
 
+        gridConfig['onRowRemoving'] = (e) =>{
+            $log.info( 'onRowRemoving', e );
+            e.component.refresh();
+        };
+
         gridConfig['onEditorPreparing'] = (e) => {
             let grid = e.component;
             if (e.row && e.row.data && e.dataField == "bidPrice" ) {
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info( 'onValueChanged', args );
                     e.row.data.bidPrice = args.value;
-                    //calculate relative cost and adjusted cost
-                    // e.row.data.relativeCost = (e.row.data.costFactor * args.value).toFixed(2);
-                    // e.row.data.adjustedCost = (e.row.data.costFactor * args.value).toFixed(2);
+                    //calculate relative cost
+                    e.row.data.relativeCost = (e.row.data.costFactor * args.value).toFixed(2);
+                    //calculate adjusted cost
+                    //      (vendor certification is evaluated by srSetup parameter - by vendor (V) or part (P) or both (B))
+                    //  if vendor is not cerified then adjustedCost is the same as relativeCost
+                    //  if vendor is cerified then
+                    //      if credit for certification fixed dollar amount is setup in srSetup then adjusted cost is
+                    //          adjustedCost = relativeCost - srSetup.certCreditAmount
+                    //      if credit for certification percentage is setup in srSetup then adjusted cost is
+                    //          adjustedCost = relativeCost - (relativeCost * srSetup.certCreditPercent / 100)
+                    //      if both credit for certification and percentage are setup then apply both credits
+                    e.row.data.adjustedCost = e.row.data.relativeCost;
+                    let tmpCost = e.row.data.relativeCost;
+                    if (e.row.data.certified) {
+                        tmpCost = tmpCost - e.row.data.certCreditAmount;
+                        tmpCost = tmpCost - (tmpCost * e.row.data.certCreditPercent / 100);
+                        if (tmpCost > 0) {
+                            e.row.data.adjustedCost = tmpCost.toFixed(2);
+                        }
+                    }
                 };
             }
 
@@ -94,6 +116,8 @@ class BidCalculatorController extends ComponentController {
                             self.siteCodeList = data.siteList;
                             e.row.data.supplierName = data.supplierName;
                             e.row.data.ratingType = data.ratingType;
+                            e.row.data.certCreditAmount = data.certCreditAmount;
+                            e.row.data.certCreditPercent = data.certCreditPercent;
                             let foundSite = false;
                             angular.forEach(data.siteRating, function (value, key) {
                                 if (value.siteCode === e.row.data.siteCode || (value.siteCode == '' && e.row.data.siteCode == 'N/A')) {
@@ -191,6 +215,8 @@ class BidCalculatorController extends ComponentController {
                                             options.data.supplierName = data.supplierName;
                                             options.data.siteCode = "";
                                             options.data.ratingType = data.ratingType;
+                                            options.data.certCreditAmount = data.certCreditAmount;
+                                            options.data.certCreditPercent = data.certCreditPercent;
                                             let foundSite = false;
                                             angular.forEach(data.siteRating, function (value, key) {
                                                 if (value.siteCode === options.data.siteCode || (value.siteCode == '' && options.data.siteCode == 'N/A')) {
@@ -307,6 +333,8 @@ class BidCalculatorController extends ComponentController {
                     this.currentSelectedKeyData.siteRatingList = data.siteRating;
                     this.currentSelectedKeyData.supplierName = data.supplierName;
                     this.currentSelectedKeyData.ratingType = data.ratingType;
+                    this.currentSelectedKeyData.certCreditAmount = data.certCreditAmount;
+                    this.currentSelectedKeyData.certCreditPercent = data.certCreditPercent;
                     // if (data.siteList.length == 1) {
                     //     this.currentSelectedKeyData.siteCode = data.siteList[0].siteCode;
                     // }

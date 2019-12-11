@@ -1,4 +1,4 @@
-// LINT_TAG 80E6EF48665D5C09B1156A93FD899AC9F3B63F8DDCE210E3ABD40E6336FAAEDA
+// LINT_TAG B3014498F0872931C22EA0D45D1E492CAA2D947CA4B0293E6BF4237307FD01A1
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -277,6 +277,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         if (!this.isNullOrEmpty(this.domain.isSpecficInstructionAddToPlan) && this.domain.isSpecficInstructionAddToPlan == true) {
             this.domain.isDataModified = true;
             this.visibleAttachmentSettings.attachmentGrp = this.specificInstructionRecord.attachmentGrpViewable;
+            //if adding to plan save instruction right away
+            this.saveData();
         } else {
             this.specificInstructionRecord.specificInstruction = '';
         }
@@ -324,7 +326,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             !this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType ||
             this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == "V" ||
             lodash.get(this.domain, 'currentSelectedSpecificInstructionRecord.RStatus', 'A') == 'I' ||
-            (this.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus', 'NEW') != 'NEW')
+            (this.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus', 'NEW') != 'NEW') ||
+            (this.isFromMfgPlan && this.domain.menuAccessMap.SFEfrmManufacturingPlan822 && this.domain.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E') ||
+            (this.isFromMfgPlan && !this.mdManufacturingPlanDomain.latest)
         );
     }
 
@@ -340,7 +344,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 || this.objectIsEmpty(this.domain.currentSelectedSpecificInstructionRecord)
                 || this.isNullOrEmpty(this.domain.currentSelectedSpecificInstructionRecord.operationCode)
                 || (this.domain.currentSelectedSpecificInstructionRecord.planNumber != null && !this.isFromMfgPlan && this.domain.currentSelectedSpecificInstructionRecord.planNumber > 0)
-                || (this.isFromMfgPlan && this.domain.currentSelectedSpecificInstructionRecord.planNumber != this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber);
+                || (this.isFromMfgPlan && this.domain.currentSelectedSpecificInstructionRecord.planNumber != this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber)
+                || (this.isFromMfgPlan && this.domain.menuAccessMap.SFEfrmManufacturingPlan822 && this.domain.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E')
+                || (this.isFromMfgPlan && !this.mdManufacturingPlanDomain.latest);
             $('#specificInstructionsText').attr('contenteditable', !this.screenIsViewOnly);
             this.domain.deleteDisable = this.screenIsViewOnly;
             this.domain.recreateDisable = !this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType || this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == "V" || this.screenIsViewOnly;

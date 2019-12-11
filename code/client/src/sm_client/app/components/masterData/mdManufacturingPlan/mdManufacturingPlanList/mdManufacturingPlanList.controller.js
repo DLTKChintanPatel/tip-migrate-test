@@ -1,5 +1,5 @@
 'use strict';
-// LINT_TAG 694C95278C3022EFA746CC6743EF0B53391C6617AA1F056402537DA1E3A23A31
+// LINT_TAG 88D804A51DC38EE721E04EF41113F87B01136381CEA638A7598FF73D4FAC1394
 'use strict';
 import $log from 'hlog';
 import GridController from './../../../grid/grid.controller';
@@ -201,6 +201,11 @@ class MdManufacturingPlanListController extends MdManufacturingPlanController {
                 "alignment": 'center',
                 "dataField": 'planNumber',
                 "caption":   lang.PLAN_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'planRevision',
+                "caption":   lang.PLAN_REVISION
             },
             {
                 "alignment": 'center',

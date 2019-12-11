@@ -28,7 +28,9 @@
       <div class="pull-right">
         <!-- To Do: checkbox should be toggle-switch button -->
         <label>
-          <div dx-check-box='{value: true, text: vm.vari[0].AUTHORITY_TO_APPROVE}' ng-model="vm.authorizedOnly" ng-change="vm.changeAuthority()" class="dx-check-box-font-fix"></div>
+          <span dx-check-box="{ value: true, text: vm.vari[0].AUTHORITY_TO_APPROVE, disabled: true }" 
+                id="authToApprove" ng-model="vm.authorizedOnly" ng-change="vm.changeAuthority()" 
+                class="dx-check-box-font-fix"></span>
         </label>
         <button class="btn btn-primary" type="button" name="button"
             ng-disabled=" vm.sfeSetup.alwAddRequirement != 'T' || vm.isViewOnly() || vm.planApprovalStatus != 'WAITING'"
