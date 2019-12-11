@@ -20,10 +20,16 @@ import com.tiptech.tipqadatamodel.dao.GLocationCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GManufacturerDAO;
 import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
+import com.tiptech.tipqadatamodel.dao.GtCategoryDAO;
+import com.tiptech.tipqadatamodel.dao.GtCommCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GtFedSupplyClassDAO;
+import com.tiptech.tipqadatamodel.dao.GtFedSupplyCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GtLocationDAO;
 import com.tiptech.tipqadatamodel.dao.GtPreventMaintenanceDAO;
 import com.tiptech.tipqadatamodel.dao.GtStatusDAO;
 import com.tiptech.tipqadatamodel.dao.GtStockRoomDAO;
+import com.tiptech.tipqadatamodel.dao.GtToolClassDAO;
+import com.tiptech.tipqadatamodel.dao.GtToolFamilyDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.LocationDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
@@ -82,8 +88,14 @@ import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.domain.GtVendUse;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
+import com.tiptech.tipqadatamodel.domain.GtCategory;
+import com.tiptech.tipqadatamodel.domain.GtCommCode;
+import com.tiptech.tipqadatamodel.domain.GtFedSupplyClass;
+import com.tiptech.tipqadatamodel.domain.GtFedSupplyCode;
 import com.tiptech.tipqadatamodel.domain.GtLocation;
 import com.tiptech.tipqadatamodel.domain.GtStockRoom;
+import com.tiptech.tipqadatamodel.domain.GtToolClass;
+import com.tiptech.tipqadatamodel.domain.GtToolFamily;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
@@ -279,7 +291,25 @@ public class ValidationService {
 
     @Autowired
     private GtLocationDAO gtLocationDao;
+    
+    @Autowired
+    private GtCategoryDAO gtCategoryDao;
 
+    @Autowired
+    private GtFedSupplyClassDAO gtFedSupplyClassDao;
+    
+    @Autowired
+    private GtFedSupplyCodeDAO gtFedSupplyCodeDao;
+     
+    @Autowired
+    private GtToolClassDAO gtToolClassDao;
+    
+    @Autowired
+    private GtToolFamilyDAO gtToolFamilyDao;
+    
+    @Autowired
+    private GtCommCodeDAO gtCommCodeDao;
+    
     @Autowired
     private GLocationCodeDAO gLocationCodeDAO;
     
@@ -2665,7 +2695,97 @@ public class ValidationService {
         }
         return resultPair;
     }
-
+    
+    public ResultAndMessage validateCategoryCode(String value,  List<String> aBusinessUnits, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+        if(commonValidate(value, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            GtCategory aRecord;
+            aRecord = gtCategoryDao.getAssetCategory(value, "A", aBusinessUnits);
+            resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getCategory()));
+            if(!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "Category Code", value);
+            }
+        }
+        return resultPair;
+    }
+    
+    public ResultAndMessage validateFedSupplyClass(String value, List<String> aBusinessUnits, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+        if (commonValidate(value, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            GtFedSupplyClass aRecord;
+            aRecord = gtFedSupplyClassDao.getFederalSupplyClassification(value, "A", aBusinessUnits);
+            resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getFedSupplyClass()));
+            if (!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "Federal Supply Classification", value);
+            }
+        }
+        return resultPair;
+    }
+    
+    public ResultAndMessage validateFedSupplyCode(String value, List<String> aBusinessUnits, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+        if (commonValidate(value, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            GtFedSupplyCode aRecord;
+            aRecord = gtFedSupplyCodeDao.getFederalSupplyCode(value, "A", aBusinessUnits);
+            resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getFedSupplyCode()));
+            if (!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "Federal Supply Code", value);
+            }
+        }
+        return resultPair;
+    }
+    
+    public ResultAndMessage validateToolClass(String value, List<String> aBusinessUnits, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+        if (commonValidate(value, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            GtToolClass aRecord;
+            aRecord = gtToolClassDao.getAssetClassification(value, "A", aBusinessUnits);
+            resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getToolClass()));
+            if (!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "Asset Classification", value);
+            }
+        }
+        return resultPair;
+    }
+    
+    public ResultAndMessage validateToolFamily(String value, List<String> aBusinessUnits, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+        if (commonValidate(value, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            GtToolFamily aRecord;
+            aRecord = gtToolFamilyDao.getGtToolFamily(value, "A", aBusinessUnits);
+            resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getToolFamily()));
+            if (!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "Asset Family", value);
+            }
+        }
+        return resultPair;
+    }
+    
+    public ResultAndMessage validateProcedure(String value, List<String> aBusinessUnits, ValidationType aValidationType) {
+        ResultAndMessage resultPair = new ResultAndMessage();
+        if (commonValidate(value, aValidationType)) {
+            resultPair.isSuccessful = true;
+        } else {
+            GtCommCode aRecord;
+            aRecord = gtCommCodeDao.getProcedureCode(value, "A", aBusinessUnits);
+            resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getCommRefNum()));
+            if (!resultPair.isSuccessful) {
+                resultPair.message = constructFailMessage(aValidationType, "Federal Supply Classification", value);
+            }
+        }
+        return resultPair;
+    }
+        
     public ResultAndMessage validateGLocationCode(String locateCode, String abusinessUnit, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(abusinessUnit);
