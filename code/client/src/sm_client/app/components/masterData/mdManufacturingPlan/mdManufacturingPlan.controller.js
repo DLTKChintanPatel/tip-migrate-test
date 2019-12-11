@@ -1,4 +1,4 @@
-// LINT_TAG AD61FA53DC74AAECDB328E69DE494FE397C93FC25BD8C7D4FCCE887A3F2D02C8
+// LINT_TAG FAB490D939078D7836DF0367477607C3AA433BE72588F5B238BCD56A87F1394D
 'use strict';
 
 import masterDataController from '../masterData.controller';
@@ -17,6 +17,7 @@ class MdManufacturingPlanController extends masterDataController {
         this.vari = this.dataService.returnLanguage();
         this.operationCodeAccessType = this.userData.menuAccessMap.MDfrmOperation953 ? this.userData.menuAccessMap.MDfrmOperation953.accessType : "N";
         this.routingAccessType = this.userData.menuAccessMap.MDfrmRouting953 ? this.userData.menuAccessMap.MDfrmRouting953.accessType : "N";
+        this.planAccessType = this.userData.menuAccessMap.SFEfrmManufacturingPlan822 ? this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType : "N";
         this.hideRoutingTab = this.routingAccessType == "N";
 
         if (!this.$state.previousState.name.includes("app.masterdata.mdmanufacturingplan")) {
@@ -156,6 +157,9 @@ class MdManufacturingPlanController extends masterDataController {
     setRecord() {
         this.domain.currentSelectedRecordOriginalData = this.domain.manufacturingPlanListGridDataResult[this.domain.currentRecordIndex];
         this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
+
+        this.domain.latest = (this.domain.currentSelectedRecord.planRevision == this.domain.currentSelectedRecord.latestPlanRevision) ? true : false;
+
         this.scope.$broadcast('MANUFACTURING_PLAN_RECORD_CHANGED');
     }
 
@@ -269,7 +273,8 @@ class MdManufacturingPlanController extends masterDataController {
     disabledPriorReleasedPlanCheckbox() {
         return this.objectIsEmpty(this.domain.currentSelectedRecord)
             || this.domain.currentSelectedRecord.planRevision < 2 || this.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED'
-            || this.objectIsEmpty(this.domain.sfeSetup) || this.domain.sfeSetup.alwRmvHold == 'F' || this.$state.current.name != 'app.masterdata.mdmanufacturingplan.mdmanufacturingplanformview';
+            || this.objectIsEmpty(this.domain.sfeSetup) || this.domain.sfeSetup.alwRmvHold == 'F' || !this.domain.latest
+            || this.$state.current.name != 'app.masterdata.mdmanufacturingplan.mdmanufacturingplanformview';
     }
 
     canUpdatePlan() {
@@ -278,6 +283,7 @@ class MdManufacturingPlanController extends masterDataController {
             && (!this.objectIsEmpty(this.domain.currentSelectedRecord))
             && this.domain.currentSelectedRecord.planRevision == this.domain.currentSelectedRecord.latestPlanRevision
             && this.domain.currentSelectedRecord.planApprovalStatus == "APPROVED"
+            && this.planAccessType == 'E' && this.domain.latest
         );
     }
 
