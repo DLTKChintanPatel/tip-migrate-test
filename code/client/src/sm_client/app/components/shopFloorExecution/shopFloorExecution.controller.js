@@ -1,4 +1,4 @@
-// LINT_TAG 76D282079BF724BF24031A877E73B87C7A597FA47CE53E01075B2A4D73AA75AC
+// LINT_TAG 5CD93D403F856F16A62A15CB8844EA6E00B9FCCCFB96755D7FC0C47C7D0A57D1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -2081,6 +2081,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.tcLowerLevelGridConfig = this.getLowerLevelGridConfig(!this.recordIsViewOnly, this.isSerialized);
         this.materialExpirViewOverrideGridData = [];
         this.materialExpirViewOverrideGridConfig = this.getMaterialExpirViewOverrideGridConfig(this);
+        this.filterChange(this);
     }
 
     loadPieceLevelDataCaptureGrid() {
@@ -5948,7 +5949,7 @@ class ShopFloorExecutionController extends ComponentController {
             }
         };
         gridConfig.onContentReady = (e) => {
-            $log.info('onSelectionChanged', e);
+            $log.info('onContentReady', e);
             if (e.selectedRowsData && e.selectedRowsData.length == 0) {
                 e.component.selectRowsByIndexes( 0 );
             }
@@ -6347,7 +6348,7 @@ class ShopFloorExecutionController extends ComponentController {
                     // "or",
                     // [
                     [ "stepOrder", "=", currentOp.stepOrder ],
-                    [ "stepOrderSub", "=", currentOp.stepOrderSub ]
+                    //[ "stepOrderSub", "=", currentOp.stepOrderSub ]
                     // ]
                 ];
                 comboFilter.push(opFilter);
