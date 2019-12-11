@@ -1,4 +1,4 @@
-// LINT_TAG 1CF40BADF5CE9B4668773679553E221BFBCED2C8CF79706D33AB425FA34F5A3F
+// LINT_TAG AB41B4C458E9D8370214868B131A67E9BBB535E91AFE7147134BFFC2C3C815D6
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.Date;
@@ -14,6 +14,7 @@ public class IpResultToolUsageDTO {
     private String lastName;
     private Date dateLastCalibrated;
     private Long calSeqNum;
+    private Date calDueDate;
 
     public long getCritsn() {
         return critsn;
@@ -93,5 +94,13 @@ public class IpResultToolUsageDTO {
 
     public void setCalSeqNum(Long calSeqNum) {
         this.calSeqNum = calSeqNum;
+    }
+
+    public Date getCalDueDate() {
+        return calDueDate;
+    }
+
+    public void setCalDueDate(Date calDueDate) {
+        this.calDueDate = calDueDate;
     }
 }

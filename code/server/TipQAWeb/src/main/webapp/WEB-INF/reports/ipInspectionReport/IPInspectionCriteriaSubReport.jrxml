@@ -419,7 +419,7 @@
 					<printWhenExpression><![CDATA[$P{includeMeasurement} && $P{measurementDetailsWithCriteria}]]></printWhenExpression>
 				</reportElement>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{ipMeasurementDetailRecords})]]></dataSourceExpression>
-				<subreportExpression><![CDATA["IPMeasurementDetailSubReport.jasper"]]></subreportExpression>
+				<subreportExpression><![CDATA["IPMeasurementDetailSubReportWithoutHeader.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
 	</detail>

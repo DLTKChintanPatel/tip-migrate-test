@@ -1,4 +1,4 @@
-// LINT_TAG 802BF9266C8F0D23F25ECA89A41554B29CF8DD53815E1DE39CF73C7FBA8EB0F7
+// LINT_TAG D9C34EB2D34157A464BE848514F6A5D653617BD8354A876C386128C6DB32CEBD
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -159,7 +159,7 @@ public class IpInspectionReportService {
         buList.add(businessUnit);
         List<IpRecord> ipRecords = inspectionDAO.getIpRecords(ipSnList, buList);
         JRBeanCollectionDataSource itemsJRBean = new JRBeanCollectionDataSource(ipRecords);
-        Map<String, Object> parameters = new HashMap<String, Object>();
+        Map<String, Object> parameters = new HashMap<>();
         parameters.put("ItemDataSource", itemsJRBean);
         String sqlString = isShowSqlString? inspectionDAO.getAllIpRecordSql() : null ;
         parameters.put("sqlString", sqlString);
@@ -180,7 +180,7 @@ public class IpInspectionReportService {
     private ReportResponseDTO fillJasperReportFromUI(String compiledReportFilepath, IpReportRequestDTO request, List<Long> attachmentList) throws Exception {
         Map parameters = new HashMap();
         List<IPInspectRecord> ipRecordDataSource = new ArrayList<>();
-        this.fillDataSourceAndParameters(request.getIpsn(), request.getBusinessUnit(), ipRecordDataSource, parameters, attachmentList);
+        this.fillDataSourceAndParametersForIpReport(request , ipRecordDataSource, parameters, attachmentList);
 
         String reportHeader = "abbreviatedSummeryReport".equals(request.getReportLayout()) ? "Production Inspection Record" : "In-Process Inspection";
         parameters.put("reportHeader", reportHeader);
@@ -199,17 +199,13 @@ public class IpInspectionReportService {
         return response;
     }
 
-
-    public void fillDataSourceAndParameters(Long ipsn, String businessUnit, List<IPInspectRecord> ipRecordDataSource, Map parameters,  List<Long> attachmentList) throws Exception {
-        IPInspectDetailRequestDTO request = new IPInspectDetailRequestDTO();
-        request.setIpsn(ipsn);
-        request.setBusinessunit(businessUnit);
-        request.setLockRecord(false);
-        this.fillRiReport(request, ipRecordDataSource, parameters, attachmentList);
-    }
-
-    public void fillRiReport(IPInspectDetailRequestDTO request, List<IPInspectRecord> ipRecordDataSource, Map parameters, List<Long> attachmentList) throws Exception {
-        IPInspectionResponseDTO ipRecordDetail = inspectionService.getIPInspectDetail(request);
+    public void fillDataSourceAndParametersForIpReport(IpReportRequestDTO request, List<IPInspectRecord> ipRecordDataSource,
+                                                       Map parameters, List<Long> attachmentList) throws Exception {
+        IPInspectDetailRequestDTO requestDTO = new IPInspectDetailRequestDTO();
+        requestDTO.setIpsn(request.getIpsn());
+        requestDTO.setBusinessunit(request.getBusinessUnit());
+        requestDTO.setLockRecord(false);
+        IPInspectionResponseDTO ipRecordDetail = inspectionService.getIPInspectDetail(requestDTO);
 
         if(!isNull(ipRecordDetail)){
             List <String> attachmentFileNames = new ArrayList<>();
@@ -302,7 +298,10 @@ public class IpInspectionReportService {
                     ipMeasurementDetailRecords.addAll(criteRia.getIpMeasurementDetailRecords());
                 }
             }
-            List<IpResultToolUsageDTO> ipResultToolUsageList = inspectionDAO.getIpResultToolUsageList(request.getIpsn(), request.getBusinessunit());
+            List<IpResultToolUsageDTO> ipResultToolUsageList = new ArrayList<>();
+            if(request.isIncludeToolNumberList()){
+                 ipResultToolUsageList = inspectionDAO.getIpResultToolUsageList(request.getIpsn(), request.getBusinessUnit());
+            }
 
             JRBeanCollectionDataSource ipCriteriaSubReportDataSource = new JRBeanCollectionDataSource(ipCriteriaSubReportList);
             JRBeanCollectionDataSource ipLotResultSubReportDataSource = new JRBeanCollectionDataSource(ipLotResultRecords);
@@ -312,7 +311,7 @@ public class IpInspectionReportService {
             JRBeanCollectionDataSource ipAbbreviatedCriteriaDataSource = new JRBeanCollectionDataSource(abbreviatedCriteriaDTO);
 
             byte dearr[] = userInfo.getReportHeaderImage();
-            if(dearr != null){
+            if(dearr != null && request.isIncludeGraphicImage() ){
                 InputStream companyLogoStream = new ByteArrayInputStream(dearr);
                 BufferedImage image = ImageIO.read(companyLogoStream);
                 parameters.put("companyLogo", image);

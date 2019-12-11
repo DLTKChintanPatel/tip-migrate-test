@@ -144,7 +144,7 @@
 						<jr:columnFooter height="60" rowSpan="1"/>
 						<jr:detailCell height="30" rowSpan="1">
 							<textField isBlankWhenNull="true">
-								<reportElement x="0" y="0" width="96" height="30" uuid="fae58d51-3d5d-4648-9ae2-26558afeba29"/>
+								<reportElement x="5" y="0" width="91" height="30" uuid="fae58d51-3d5d-4648-9ae2-26558afeba29"/>
 								<textElement textAlignment="Left" verticalAlignment="Middle">
 									<font size="8"/>
 								</textElement>
@@ -339,7 +339,7 @@
 						</jr:columnHeader>
 						<jr:columnFooter height="60" rowSpan="1"/>
 						<jr:detailCell height="30" rowSpan="1">
-							<textField pattern="dd/MM/yyyy h.mm a" isBlankWhenNull="true">
+							<textField pattern="" isBlankWhenNull="true">
 								<reportElement x="0" y="0" width="66" height="30" uuid="8529297f-d5f8-42a3-a400-66767aa81938"/>
 								<textElement textAlignment="Center" verticalAlignment="Middle">
 									<font size="8"/>

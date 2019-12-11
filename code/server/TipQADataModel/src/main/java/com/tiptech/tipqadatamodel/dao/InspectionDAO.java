@@ -1,4 +1,4 @@
-// LINT_TAG ED2238EE704311D911BF3185DC78D593A989E73D4626E21D9B1642B44E970501
+// LINT_TAG BF16E2C30A05862316EE991D3D2D7F8AD67BCF6FE0C928214A8931C19C27D225
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -3218,7 +3218,7 @@ public class InspectionDAO extends BaseDAO {
 
     public List<IpResultToolUsageDTO> getIpResultToolUsageList(long ipsn, String businessUnit) {
         StringBuilder sql = new StringBuilder(1024);
-        sql.append("SELECT DISTINCT " +
+        sql.append("SELECT  " +
                 "IPT.CRIT_SN, " +
                 "IPT.CRIT_CODE, " +
                 "IC.CRIT_DESC ," +
@@ -3226,7 +3226,8 @@ public class InspectionDAO extends BaseDAO {
                 "AI.FIRSTNAME, " +
                 "AI.LASTNAME, " +
                 "GM.TOOL_NUM_DESC, " +
-                "GM.LAST_CAL_DATE, GTC.GTSN ");
+                "GM.LAST_CAL_DATE, " +
+                "GTC.GTSN, GM.CAL_DUE_DATE ");
         sql.append(" FROM IP_RESULT_TOOL_USAGE IPT ");
         sql.append(" LEFT JOIN GT_MASTER GM ON IPT.TOOL_NUM = GM.TOOL_NUM AND IPT.BUSINESS_UNIT = GM.BUSINESS_UNIT ");
         sql.append(" LEFT JOIN AC_IDS AI ON AI.LOGINID = IPT.LOGINID ");
@@ -3252,8 +3253,9 @@ public class InspectionDAO extends BaseDAO {
             dto.setLastName((String) result[index++]);
             dto.setAssetDesc((String) result[index++]);
             dto.setDateLastCalibrated((Date) result[index++] );
-            BigDecimal sequnceNo = (BigDecimal) result[index];
+            BigDecimal sequnceNo = (BigDecimal) result[index++];
             dto.setCalSeqNum(sequnceNo == null ? null : sequnceNo.longValue());
+            dto.setCalDueDate((Date) result[index++] );
             toolUsageList.add(dto);
         }
         return toolUsageList;

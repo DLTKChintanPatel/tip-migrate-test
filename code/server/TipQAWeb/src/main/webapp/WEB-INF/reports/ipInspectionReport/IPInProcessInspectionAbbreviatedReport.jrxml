@@ -3,7 +3,7 @@
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.3310000000000028"/>
 	<property name="ireport.x" value="0"/>
-	<property name="ireport.y" value="436"/>
+	<property name="ireport.y" value="371"/>
 	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<style name="BoldFont" isBold="true"/>
 	<subDataset name="dataset1" uuid="b963828b-54ab-4c82-a5c1-0a54735d0949"/>
@@ -19,6 +19,7 @@
 		<field name="firstName" class="java.lang.String"/>
 		<field name="lastName" class="java.lang.String"/>
 		<field name="dateLastCalibrated" class="java.util.Date"/>
+		<field name="calDueDate" class="java.util.Date"/>
 		<field name="calSeqNum" class="java.lang.Long"/>
 	</subDataset>
 	<parameter name="ipLotResultData" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
@@ -450,7 +451,7 @@
 					</datasetRun>
 					<jr:column width="102" uuid="d8512440-eff6-43e2-adbc-3e433df9ab58">
 						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column1"/>
-						<jr:columnHeader height="49" rowSpan="1">
+						<jr:columnHeader height="47" rowSpan="1">
 							<staticText>
 								<reportElement x="0" y="16" width="102" height="30" uuid="e8c5aadb-f3c2-4257-945f-9557b7b232aa"/>
 								<textElement textAlignment="Center" verticalAlignment="Middle">
@@ -477,7 +478,7 @@
 					</jr:column>
 					<jr:column width="104" uuid="d8e3e05a-6c03-494e-bfa9-3e681295ba7c">
 						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column2"/>
-						<jr:columnHeader height="49" rowSpan="1">
+						<jr:columnHeader height="47" rowSpan="1">
 							<staticText>
 								<reportElement x="0" y="16" width="104" height="30" uuid="2aad40c4-cba0-471c-bf22-65dd0c62fd87"/>
 								<textElement textAlignment="Center" verticalAlignment="Middle">
@@ -504,7 +505,7 @@
 					</jr:column>
 					<jr:column width="96" uuid="93efbae2-9387-4a03-930a-ef9f46dc910e">
 						<jr:tableFooter height="60" rowSpan="1"/>
-						<jr:columnHeader height="49" rowSpan="1">
+						<jr:columnHeader height="47" rowSpan="1">
 							<staticText>
 								<reportElement x="0" y="16" width="96" height="30" uuid="440ca222-7bfc-4ffb-ab45-b6fa54bb5fcf"/>
 								<textElement textAlignment="Center" verticalAlignment="Middle">
@@ -522,7 +523,7 @@
 						<jr:columnFooter height="59" rowSpan="1"/>
 						<jr:detailCell height="30" rowSpan="1">
 							<textField isBlankWhenNull="true">
-								<reportElement x="0" y="0" width="96" height="30" uuid="d2d01807-8d4c-488d-9a9a-bdafd0d78239"/>
+								<reportElement x="4" y="0" width="92" height="30" uuid="d2d01807-8d4c-488d-9a9a-bdafd0d78239"/>
 								<textElement textAlignment="Left" verticalAlignment="Middle">
 									<font size="9"/>
 								</textElement>
@@ -532,7 +533,7 @@
 					</jr:column>
 					<jr:column width="91" uuid="c90f8bf5-cbba-444e-a112-ff57c7a55b7a">
 						<jr:tableFooter height="60" rowSpan="1"/>
-						<jr:columnHeader height="49" rowSpan="1">
+						<jr:columnHeader height="47" rowSpan="1">
 							<staticText>
 								<reportElement x="0" y="16" width="91" height="30" uuid="c3ff8544-849c-498d-9d36-eafc50f3d183"/>
 								<textElement textAlignment="Center" verticalAlignment="Middle">
@@ -550,7 +551,7 @@
 						<jr:columnFooter height="59" rowSpan="1"/>
 						<jr:detailCell height="30" rowSpan="1">
 							<textField isBlankWhenNull="true">
-								<reportElement x="0" y="0" width="91" height="30" uuid="676c7082-d03a-41b9-a813-00acb53d053f"/>
+								<reportElement x="5" y="0" width="86" height="30" uuid="676c7082-d03a-41b9-a813-00acb53d053f"/>
 								<textElement textAlignment="Left" verticalAlignment="Middle">
 									<font size="9"/>
 								</textElement>
@@ -558,46 +559,18 @@
 							</textField>
 						</jr:detailCell>
 					</jr:column>
-					<jr:column width="81" uuid="27d36021-52e8-4b15-b27f-3dbf2c8b46c5">
+					<jr:column width="66" uuid="27d36021-52e8-4b15-b27f-3dbf2c8b46c5">
 						<jr:tableFooter height="60" rowSpan="1"/>
-						<jr:columnHeader height="49" rowSpan="1">
+						<jr:columnHeader height="47" rowSpan="1">
 							<staticText>
-								<reportElement x="0" y="16" width="81" height="30" uuid="ecc3bace-d2f4-4f82-a6cd-05dbb0e426a0"/>
+								<reportElement x="0" y="16" width="66" height="30" uuid="ecc3bace-d2f4-4f82-a6cd-05dbb0e426a0"/>
 								<textElement textAlignment="Center" verticalAlignment="Middle">
 									<font size="10" isBold="true" isUnderline="false"/>
 								</textElement>
-								<text><![CDATA[Date Recorded]]></text>
+								<text><![CDATA[Date Used]]></text>
 							</staticText>
 							<line>
-								<reportElement x="5" y="46" width="74" height="1" uuid="58be7cca-8770-4ec9-97c5-7051da59bfc5"/>
-								<graphicElement>
-									<pen lineWidth="2.0"/>
-								</graphicElement>
-							</line>
-						</jr:columnHeader>
-						<jr:columnFooter height="59" rowSpan="1"/>
-						<jr:detailCell height="30" rowSpan="1">
-							<textField pattern="dd/MM/yyyy h.mm a" isBlankWhenNull="true">
-								<reportElement x="0" y="0" width="81" height="30" uuid="03f6c1da-fe85-4042-937b-55c7de94087c"/>
-								<textElement textAlignment="Center" verticalAlignment="Middle">
-									<font size="9"/>
-								</textElement>
-								<textFieldExpression><![CDATA[$F{dateRecorded}]]></textFieldExpression>
-							</textField>
-						</jr:detailCell>
-					</jr:column>
-					<jr:column width="58" uuid="e5d2447e-431e-4b34-ae92-e45989b343ef">
-						<jr:tableFooter height="60" rowSpan="1"/>
-						<jr:columnHeader height="49" rowSpan="1">
-							<staticText>
-								<reportElement x="0" y="16" width="58" height="30" uuid="aaa09c55-7214-4ea7-a9fd-d07d0a23382f"/>
-								<textElement textAlignment="Center" verticalAlignment="Middle">
-									<font size="10" isBold="true" isUnderline="false" isStrikeThrough="false"/>
-								</textElement>
-								<text><![CDATA[Recorded By]]></text>
-							</staticText>
-							<line>
-								<reportElement x="5" y="46" width="50" height="1" uuid="6dc771ef-687c-4e1a-b5f2-57ff4b7b7547"/>
+								<reportElement x="5" y="46" width="60" height="1" uuid="58be7cca-8770-4ec9-97c5-7051da59bfc5"/>
 								<graphicElement>
 									<pen lineWidth="2.0"/>
 								</graphicElement>
@@ -606,8 +579,36 @@
 						<jr:columnFooter height="59" rowSpan="1"/>
 						<jr:detailCell height="30" rowSpan="1">
 							<textField pattern="dd/MM/yyyy" isBlankWhenNull="true">
-								<reportElement x="0" y="0" width="58" height="30" uuid="fc09fc97-3c1d-4c15-9c42-3b764c37135e"/>
+								<reportElement x="5" y="0" width="61" height="30" uuid="03f6c1da-fe85-4042-937b-55c7de94087c"/>
 								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="9"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{dateRecorded}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="77" uuid="e5d2447e-431e-4b34-ae92-e45989b343ef">
+						<jr:tableFooter height="60" rowSpan="1"/>
+						<jr:columnHeader height="47" rowSpan="1">
+							<staticText>
+								<reportElement x="0" y="16" width="77" height="30" uuid="aaa09c55-7214-4ea7-a9fd-d07d0a23382f"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="10" isBold="true" isUnderline="false" isStrikeThrough="false"/>
+								</textElement>
+								<text><![CDATA[Used By]]></text>
+							</staticText>
+							<line>
+								<reportElement x="5" y="46" width="70" height="1" uuid="6dc771ef-687c-4e1a-b5f2-57ff4b7b7547"/>
+								<graphicElement>
+									<pen lineWidth="2.0"/>
+								</graphicElement>
+							</line>
+						</jr:columnHeader>
+						<jr:columnFooter height="59" rowSpan="1"/>
+						<jr:detailCell height="30" rowSpan="1">
+							<textField pattern="" isBlankWhenNull="true">
+								<reportElement x="5" y="0" width="72" height="30" uuid="fc09fc97-3c1d-4c15-9c42-3b764c37135e"/>
+								<textElement textAlignment="Left" verticalAlignment="Middle">
 									<font size="9"/>
 								</textElement>
 								<textFieldExpression><![CDATA[$F{firstName}]]></textFieldExpression>
@@ -616,9 +617,9 @@
 					</jr:column>
 					<jr:column width="63" uuid="fe76b5a0-7e74-4635-b8f8-b51a0defc262">
 						<jr:tableFooter height="60" rowSpan="1"/>
-						<jr:columnHeader height="49" rowSpan="1">
+						<jr:columnHeader height="47" rowSpan="1">
 							<staticText>
-								<reportElement x="0" y="0" width="63" height="46" uuid="32e88788-8c88-4e99-95cd-5ed4d00cb63c"/>
+								<reportElement x="0" y="16" width="63" height="30" uuid="32e88788-8c88-4e99-95cd-5ed4d00cb63c"/>
 								<textElement textAlignment="Center" verticalAlignment="Middle">
 									<font size="10" isBold="true" isUnderline="false"/>
 								</textElement>
@@ -633,8 +634,8 @@
 						</jr:columnHeader>
 						<jr:columnFooter height="59" rowSpan="1"/>
 						<jr:detailCell height="30" rowSpan="1">
-							<textField pattern="dd/MM/yyyy h.mm a" isBlankWhenNull="true">
-								<reportElement x="0" y="0" width="63" height="30" uuid="4bd231c3-1ed5-4003-ae76-e3e031e01017"/>
+							<textField pattern="dd/MM/yyyy" isBlankWhenNull="true">
+								<reportElement x="4" y="0" width="59" height="30" uuid="4bd231c3-1ed5-4003-ae76-e3e031e01017"/>
 								<textElement textAlignment="Center" verticalAlignment="Middle">
 									<font size="9"/>
 								</textElement>
@@ -644,13 +645,13 @@
 					</jr:column>
 					<jr:column width="72" uuid="a05ce971-9171-415c-9d9b-8a96a68f26b1">
 						<jr:tableFooter height="60" rowSpan="1"/>
-						<jr:columnHeader height="49" rowSpan="1">
+						<jr:columnHeader height="47" rowSpan="1">
 							<staticText>
 								<reportElement x="0" y="0" width="71" height="46" uuid="41d34729-b47f-4701-99ff-ea147b2f37fd"/>
 								<textElement textAlignment="Center" verticalAlignment="Middle">
 									<font size="10" isBold="true" isUnderline="false"/>
 								</textElement>
-								<text><![CDATA[Calibration Sequence Number]]></text>
+								<text><![CDATA[Date Next Calibration Due]]></text>
 							</staticText>
 							<line>
 								<reportElement x="4" y="46" width="65" height="1" uuid="ec674bfc-8c19-4d58-8d23-9fab3514ad21"/>
@@ -661,27 +662,27 @@
 						</jr:columnHeader>
 						<jr:columnFooter height="59" rowSpan="1"/>
 						<jr:detailCell height="30" rowSpan="1">
-							<textField isBlankWhenNull="true">
+							<textField pattern="dd/MM/yyyy" isBlankWhenNull="true">
 								<reportElement x="0" y="0" width="71" height="30" uuid="90a94063-5ec9-4a43-9314-ffcc01dec768"/>
 								<textElement textAlignment="Center" verticalAlignment="Middle">
-									<font size="10"/>
+									<font size="9"/>
 								</textElement>
-								<textFieldExpression><![CDATA[$F{calSeqNum}]]></textFieldExpression>
+								<textFieldExpression><![CDATA[$F{calDueDate}]]></textFieldExpression>
 							</textField>
 						</jr:detailCell>
 					</jr:column>
-					<jr:column width="94" uuid="5587ccbc-f03c-4d9e-a595-eba9fb292cae">
+					<jr:column width="83" uuid="5587ccbc-f03c-4d9e-a595-eba9fb292cae">
 						<jr:tableFooter height="60" rowSpan="1"/>
-						<jr:columnHeader height="49" rowSpan="1">
+						<jr:columnHeader height="47" rowSpan="1">
 							<staticText>
-								<reportElement x="0" y="0" width="94" height="46" uuid="90ebdd87-4b43-4ec7-8842-a667ed79df50"/>
+								<reportElement x="0" y="0" width="83" height="46" uuid="90ebdd87-4b43-4ec7-8842-a667ed79df50"/>
 								<textElement textAlignment="Center" verticalAlignment="Middle">
 									<font size="10" isBold="true" isUnderline="false"/>
 								</textElement>
-								<text><![CDATA[Certificate Number]]></text>
+								<text><![CDATA[Calibration Sequence Number]]></text>
 							</staticText>
 							<line>
-								<reportElement x="4" y="46" width="87" height="1" uuid="f3c41408-16d7-4286-afa1-af47423d78c9"/>
+								<reportElement x="4" y="46" width="76" height="1" uuid="f3c41408-16d7-4286-afa1-af47423d78c9"/>
 								<graphicElement>
 									<pen lineWidth="2.0"/>
 								</graphicElement>
@@ -690,10 +691,11 @@
 						<jr:columnFooter height="59" rowSpan="1"/>
 						<jr:detailCell height="30" rowSpan="1">
 							<textField isBlankWhenNull="true">
-								<reportElement x="0" y="0" width="91" height="30" uuid="85a1468a-d8b4-4850-ad0e-b7334aef3208"/>
+								<reportElement x="0" y="0" width="83" height="30" uuid="85a1468a-d8b4-4850-ad0e-b7334aef3208"/>
 								<textElement textAlignment="Center" verticalAlignment="Middle">
-									<font size="8"/>
+									<font size="9"/>
 								</textElement>
+								<textFieldExpression><![CDATA[$F{calSeqNum}]]></textFieldExpression>
 							</textField>
 						</jr:detailCell>
 					</jr:column>
