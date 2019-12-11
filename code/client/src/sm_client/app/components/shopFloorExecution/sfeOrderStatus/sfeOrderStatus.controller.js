@@ -1,4 +1,4 @@
-// LINT_TAG 68139B2EFB89F72E43A011893D82BAB103C384F07A19236553F0759F30080CD8
+// LINT_TAG C0B3490CDB7E91137EA935809ABF2F15748B9A64AE2AC2256D3E9C41EB84611D
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -7,8 +7,8 @@ import { getGridInstance, initGridStateStoring } from '../../grid/grid.controlle
 import { showFirstPane } from '../../splitter/splitter';
 
 class SfeOrderStatusController extends ShopFloorExecutionController {
-    constructor ( sfeOrderStatusService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout, tcDetailService, notificationservice ) {
-        super( 'sfeOrderStatus', dataService, shopfloorexecutiondomain, sfeOrderStatusService, $state, $stateParams, $q, $scope, $timeout, tcDetailService, notificationservice );
+    constructor ( sfeOrderStatusService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout, tcDetailService, notificationService ) {
+        super( 'sfeOrderStatus', dataService, shopfloorexecutiondomain, sfeOrderStatusService, $state, $stateParams, $q, $scope, $timeout, tcDetailService, notificationService );
 
         this.dataService = dataService;
         this.domain = shopfloorexecutiondomain;

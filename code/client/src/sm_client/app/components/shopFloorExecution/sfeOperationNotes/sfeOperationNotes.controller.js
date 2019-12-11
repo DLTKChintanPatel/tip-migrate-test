@@ -1,11 +1,11 @@
-// LINT_TAG 6A6892C41D5C13CB258B10E36F11858383F6A2EA59813D28F5FBC563F18AB5D2
+// LINT_TAG C7E4980770B0C79B3E17EEAB65FF705CC4C1B285EEF1873942E1B3BCD9D4C2B7
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
 
 class SfeOperationNotesController extends ShopFloorExecutionController {
-    constructor ( sfeOperationNotesService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout, tcDetailService, notificationservice) {
-        super( 'sfeOperationNotes', dataService, shopfloorexecutiondomain, sfeOperationNotesService, $state, $stateParams, $q, $scope, $timeout, tcDetailService, notificationservice);
+    constructor ( sfeOperationNotesService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout, tcDetailService, notificationService) {
+        super( 'sfeOperationNotes', dataService, shopfloorexecutiondomain, sfeOperationNotesService, $state, $stateParams, $q, $scope, $timeout, tcDetailService, notificationService);
 
         this.operationNotesService = sfeOperationNotesService;
         this.isReadOnly = this.domain.currentOperationInfo.isOperationReadOnly;

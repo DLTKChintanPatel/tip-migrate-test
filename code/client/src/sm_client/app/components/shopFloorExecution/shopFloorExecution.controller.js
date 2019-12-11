@@ -23,7 +23,7 @@ import { openMaterialExpirationWarningMessages } from '../common/materialExpirat
 import { openInventoryItemNumberFindForm } from '../common/inventoryItemNumberFindForm/inventoryItemNumberFindForm.controller';
 
 class ShopFloorExecutionController extends ComponentController {
-    constructor(name, dataService, shopfloorexecutiondomain, shopfloorexecutionservice, $state, $stateParams, $q, $scope, $timeout, tcDetailService, notificationservice, $compile) {
+    constructor(name, dataService, shopfloorexecutiondomain, shopfloorexecutionservice, $state, $stateParams, $q, $scope, $timeout, tcDetailService, notificationService, $compile) {
         super(name, dataService, $state, $q, $scope);
         $log.info("shopFloorExecution");
         this.$compile = $compile;
@@ -291,8 +291,8 @@ class ShopFloorExecutionController extends ComponentController {
             }
         });
 */
-        this.notificationService = notificationservice;
-        if (notificationservice) {
+        this.notificationService = notificationService;
+        if (notificationService) {
             this.notificationService.subscribe(this.userData.businessUnit, this);
         }
 

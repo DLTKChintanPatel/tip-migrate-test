@@ -1,4 +1,4 @@
-// LINT_TAG EF9AC3BB63D0ADDAE9522C731EE0C515691CA9E71E17B40B8120C738E2DF6124
+// LINT_TAG 21EEF42C685F9348127946A118F8BD7552F7ADDDBD3DBF3D25CDD0779257828A
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -9,8 +9,8 @@ import { setupConditionFormat, openConditionFormat } from '../../common/conditio
 import { hideFirstPane } from '../../splitter/splitter';
 import moment from 'moment';
 class SfeListController extends ShopFloorExecutionController {
-    constructor(sfeListService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout, tcDetailService, notificationservice, $compile, $interval) {
-        super('sfeList', dataService, shopfloorexecutiondomain, sfeListService, $state, $stateParams, $q, $scope, $timeout, tcDetailService, notificationservice);
+    constructor(sfeListService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout, tcDetailService, notificationService, $compile, $interval) {
+        super('sfeList', dataService, shopfloorexecutiondomain, sfeListService, $state, $stateParams, $q, $scope, $timeout, tcDetailService, notificationService);
         $log.info("sfeList");
         this.myScope = $scope;
         this.scope = $scope;
