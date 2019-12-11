@@ -1,4 +1,4 @@
-// LINT_TAG 39EA53E357C1752C0F78D940074CC72F9573A01530D2D5FCD3824E1E71BE9265
+// LINT_TAG 42EDEDB44068E521F30C9FB0C1734B503EEE64E8C7135C8E1D22140FF64E9760
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRelAudit;
 import com.tiptech.tipqadatamodel.domain.AcIdsBumAuditExt;
 import com.tiptech.tipqadatamodel.domain.AcIdsBumExt;
 import com.tiptech.tipqadatamodel.domain.AcExportClassification;
+import com.tiptech.tipqadatamodel.domain.AcIdAssociation;
 import com.tiptech.tipqadatamodel.domain.GMotd;
 import com.tiptech.tipqadatamodel.domain.GMotdLastRead;
 import com.tiptech.tipqadatamodel.domain.GProjectIdRel;
@@ -2183,6 +2184,14 @@ public class AccessControlDAO extends BaseDAO {
         
         List<AcGtAccess> response = session.createQuery(criteria).getResultList();
 
+        return response;
+    }
+    
+    public List<AcIdAssociation> getLoginAssociations(String loginID) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AcIdAssociation.class);
+        cr.add(Restrictions.eq("loginid", loginID));
+        List<AcIdAssociation> response = cr.list();
         return response;
     }
 }

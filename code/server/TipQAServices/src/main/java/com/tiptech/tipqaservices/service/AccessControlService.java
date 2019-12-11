@@ -1,4 +1,4 @@
-// LINT_TAG B8F6F195DCD9DA8ED794DDE518BFBECB4C83F50C25CABC3701B7A615AB6FA5CB
+// LINT_TAG F4AE938CECF13423EE6B26F408B5B8A23E0DCC047A6D5A6B56846E7A310AF394
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -364,6 +364,7 @@ public class AccessControlService {
                 response.setCurrentBusinessUnit(currentBusinessUnitDTO);
             }
             response.setCountryCodeList(accessControlDAO.getCountryCodeByLoginId(request.getLoginid()));
+            response.setAssociationList(accessControlDAO.getLoginAssociations(request.getLoginid()));
         }
         return response;
     }
