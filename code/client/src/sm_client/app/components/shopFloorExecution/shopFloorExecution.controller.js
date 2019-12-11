@@ -1,4 +1,4 @@
-// LINT_TAG 5CD93D403F856F16A62A15CB8844EA6E00B9FCCCFB96755D7FC0C47C7D0A57D1
+// LINT_TAG E6D3F3884875CBAF8E04755FB16D49FE7607D3A220F8037182D56F4778E5868A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -23,7 +23,7 @@ import { openMaterialExpirationWarningMessages } from '../common/materialExpirat
 import { openInventoryItemNumberFindForm } from '../common/inventoryItemNumberFindForm/inventoryItemNumberFindForm.controller';
 
 class ShopFloorExecutionController extends ComponentController {
-    constructor(name, dataService, shopfloorexecutiondomain, shopfloorexecutionservice, $state, $stateParams, $q, $scope, $timeout, tcDetailService, notificationService, $compile) {
+    constructor(name, dataService, shopfloorexecutiondomain, shopfloorexecutionservice, $state, $stateParams, $q, $scope, $timeout, tcDetailService, notificationservice, $compile) {
         super(name, dataService, $state, $q, $scope);
         $log.info("shopFloorExecution");
         this.$compile = $compile;
@@ -113,7 +113,6 @@ class ShopFloorExecutionController extends ComponentController {
         this.canInitiateOp = true;
         this.canCompleteOp = true;
         this.woIsActive = true;
-        this.woIsEdited = false;
 
         this.planNumber = '';
         this.planRevision = '';
@@ -292,9 +291,8 @@ class ShopFloorExecutionController extends ComponentController {
             }
         });
 */
-
-        if (notificationService) {
-            this.notificationService = notificationService;
+        this.notificationService = notificationservice;
+        if (notificationservice) {
             this.notificationService.subscribe(this.userData.businessUnit, this);
         }
 
@@ -317,7 +315,6 @@ class ShopFloorExecutionController extends ComponentController {
                 message = message.replace('%loginid%', data.loginId);
                 message = message.replace('%fname%', data.firstName);
                 message = message.replace('%lname%', data.lastName);
-
                 this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                     this.setCurrentWorkOrderReadOnly(data);
                     if (data.forApprStatus) {
@@ -1026,7 +1023,7 @@ class ShopFloorExecutionController extends ComponentController {
         self.setHeaderInfo(rowData, self);
         self.stepsToColor = [];
 
-        self.sfeViewOnly = this.hasViewOnlyAccess() || (rowData && rowData.planApprovalStatus != null &&
+        self.domain.disableWOButtons = this.hasViewOnlyAccess() || (rowData && rowData.planApprovalStatus != null &&
             rowData.planApprovalStatus != 'APPROVED');
         if (rowData) {
             let promise1 = self.doCheckItemMasterControl(self, showItemHoldWarning);
@@ -1187,18 +1184,12 @@ class ShopFloorExecutionController extends ComponentController {
                     $log.info("broadcast LOAD_OPERATIONS");
                     if (data.data.operationListModifiedNotApproved && data.data.operationListModifiedNotApproved.length > 0) {
                         self.stepsToColor = data.data.operationListModifiedNotApproved.map(a => a.operationStep);
-                        let message = this.vari[0].WO_INSTRUCTION_CHANGED_NOTIFICATION_MESSAGE;
-                        message = message.replace('%step%', data.data.operationListModifiedNotApproved[0].operationStep);
+                        let message = this.vari[0].WO_STEPS_CHANGED_NOTIFICATION_MESSAGE;
                         message = message.replace('%wo%', selectedWorkOrderData.workOrder);
                         message = message.replace('%loginid%', data.data.operationListModifiedNotApproved[0].loginId);
                         message = message.replace('%fname%', data.data.operationListModifiedNotApproved[0].firstName);
                         message = message.replace('%lname%', data.data.operationListModifiedNotApproved[0].lastName);
-                        this.woIsEdited = true;
-                        self.woIsEdited = true;
                         this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        self.woIsEdited = false;
-                        this.woIsEdited = false;
                     }
                 }
                 deferred.resolve();
@@ -1297,11 +1288,9 @@ class ShopFloorExecutionController extends ComponentController {
             let isNotCls = (selectedRow.operationStatus != "C");
 
             self.enableCompletion(self, isNotAlt && isNotCls && self.canInitiateOp && self.canCompleteOp
-                && self.woIsActive && !self.woIsEdited);
+                && self.woIsActive);
             self.enableClockOn(self, isNotAlt && isNotCls && self.canInitiateOp && self.woIsActive);
-            self.enableShopData(self, self.canInitiateOp && self.woIsActive && !self.woIsEdited);
-            self.enablePrintButton(self, !self.woIsEdited);
-            self.enableWitness(self, !self.woIsEdited);
+            self.enableShopData(self, self.canInitiateOp && self.woIsActive);
             self.enableSerialNumbers(self, self.woIsActive);
             self.enableViewTime(self, isNotAlt);
         }
@@ -1372,15 +1361,9 @@ class ShopFloorExecutionController extends ComponentController {
                 thisScope.woNotes = data.data.text;
             });
     }
-    enableWitness(thisScope, isEnabled) {
-        thisScope.isWitnessDisabled = !isEnabled;
-    }
 
     enableCompletion(thisScope, isEnabled) {
         thisScope.completionDisabled = !isEnabled;
-    }
-    enablePrintButton(thisScope, isEnabled) {
-        thisScope.isPrintDisabled = !isEnabled;
     }
 
     enableShopData(thisScope, isEnabled) {
@@ -2028,10 +2011,6 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     shopData() {
-        this.loadWoOperationsList(this.domain.selectedWorkOrderData, this);
-        if (this.woIsEdited) {
-            return ;
-        }
         //Load Tool Usage Entry Data
         if (this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder) {
             this.loadShopRecordToolsData(true);
@@ -3098,10 +3077,6 @@ class ShopFloorExecutionController extends ComponentController {
         //     return;
         // }
 
-        this.loadWoOperationsList(this.domain.selectedWorkOrderData, this);
-        if (this.woIsEdited) {
-            return;
-        }
         if (!ignoreReqToolValidation) {
             this.validateRequiredTools(completeAll);
             return;
@@ -3783,10 +3758,6 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     addWitness() {
-        this.loadWoOperationsList(this.domain.selectedWorkOrderData, this);
-        if (this.woIsEdited) {
-            return;
-        }
         this.witnessQuantity = 0;
         this.witnessLoginId = "";
         this.witnessCommentAttachSettings.attachmentGrp = 0;
@@ -6447,10 +6418,6 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     printTraveler() {
-        this.loadWoOperationsList(this.domain.selectedWorkOrderData, this);
-        if (this.woIsEdited) {
-            return ;
-        }
         this.domain.opGridContainer = 'sfeOperationsGridContainer';
         this.domain.sfeOperationsGenericName = this.enums.SFE_OPERATIONS_LIST_GENERIC_NAME;
         this.loadOperationsList();
