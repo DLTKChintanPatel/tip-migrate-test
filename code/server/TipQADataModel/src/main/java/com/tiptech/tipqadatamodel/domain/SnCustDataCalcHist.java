@@ -35,6 +35,8 @@ public class SnCustDataCalcHist extends DomainBase{
     private Clob customDataCalc;
     private long snsn;
     private String moduleName;
+    private long snTransHistSnsn;
+    private String serialNum;
 
     public long getSnCustDataCalcHistPk() {
         return snCustDataCalcHistPk;
@@ -122,5 +124,21 @@ public class SnCustDataCalcHist extends DomainBase{
 
     public void setModuleName(String moduleName) {
         this.moduleName = moduleName;
+    }
+
+    public long getSnTransHistSnsn() {
+        return snTransHistSnsn;
+    }
+
+    public void setSnTransHistSnsn(long snTransHistSnsn) {
+        this.snTransHistSnsn = snTransHistSnsn;
+    }
+
+    public String getSerialNum() {
+        return serialNum;
+    }
+
+    public void setSerialNum(String serialNum) {
+        this.serialNum = serialNum;
     }
 }

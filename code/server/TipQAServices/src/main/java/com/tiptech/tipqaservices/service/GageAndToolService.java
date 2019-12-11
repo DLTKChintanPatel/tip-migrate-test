@@ -1085,7 +1085,7 @@ public class GageAndToolService {
 
         ValidationType validation = ValidationType.Off;
 
-        validation = ValidationType.fromString(gtType.getLocValidate());
+        validation = ValidationType.Validation; //Must be valid
         resultPair = validationService.validateStockRoom(gtMaster.getStockRoom(), businessUnitList, validation);
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.put("stockRoom", validation.getText());
@@ -1098,16 +1098,59 @@ public class GageAndToolService {
         }
         
         //CategoryCode
+        validation = ValidationType.fromString(gtType.getCategoryValidate());
+        resultPair = validationService.validateCategoryCode(gtMaster.getCategory(), businessUnitList, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("category", validation.getText());
+        }
         //Part number
+        validation = ValidationType.fromString(gtType.getPnValidate());
+        resultPair = validationService.validatePart(gtMaster.getPartNumber(), businessUnit, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("partNumber", validation.getText());
+        }
         //Manufacturer
+        validation = ValidationType.fromString(gtType.getManufacturerValidate());
+        resultPair = validationService.validateManufacturer(gtMaster.getManufacturer(), businessUnitList, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("manufacturer", validation.getText());
+        }
         //PO, release num, po line
         //Owning contract
         //Asset Classification
+        validation = ValidationType.fromString(gtType.getToolClassValidate());
+        resultPair = validationService.validateToolClass(gtMaster.getToolClass(), businessUnitList, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("fedSupplyCode", validation.getText());
+        }
+        
         //Federal Supply Code
+        validation = ValidationType.fromString(gtType.getFedSupplyCodeValidate());
+        resultPair = validationService.validateFedSupplyCode(gtMaster.getFedSupplyCode(), businessUnitList, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("fedSupplyCode", validation.getText());
+        }
+        
         //Federal Supply Classification
-        //Procedure Code
+        validation = ValidationType.fromString(gtType.getFedSupplyClassValidate());
+        resultPair = validationService.validateFedSupplyClass(gtMaster.getFedSupplyClass(), businessUnitList, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("fedSupplyClass", validation.getText());
+        }
+//        Procedure Code
+        validation = ValidationType.fromString(gtType.getProcedureValidate());
+        resultPair = validationService.validateProcedure(gtMaster.getCommRefNum(), businessUnitList, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("commRefNum", validation.getText());
+        }
+        
         //Calibration Supplier
         //Asset Family
+        validation = ValidationType.fromString(gtType.getToolFamilyValidate());
+        resultPair = validationService.validateToolFamily(gtMaster.getToolFamily(), businessUnitList, validation);
+        if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
+            fails.put("toolFamily", validation.getText());
+        }
         
         
         //Without validation parameter

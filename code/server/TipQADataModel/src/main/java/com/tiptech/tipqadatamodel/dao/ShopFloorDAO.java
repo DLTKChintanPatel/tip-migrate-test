@@ -1,4 +1,4 @@
-// LINT_TAG 923CEB580C9B9B0C5EBE2A3D302E148810236332B4B6A8228D4A6DF5548FE9B8
+// LINT_TAG DB74EE560A514E990A4716C8CCA158E6FB8116ED99CF056AD72A01F4299EDFF8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1753,11 +1753,10 @@ public class ShopFloorDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GLotTransactions.class);
         cr.add(Restrictions.eq("businessUnit", requestObject.getBusinessUnit()));
-        cr.add(Restrictions.eq("warehouse", requestObject.getWarehouse()));
         cr.add(Restrictions.eq("partNumber", requestObject.getPartNumber()));
         
-        if (requestObject.getProjectId() != null) {
-            if (requestObject.getPlanningGroup() != null) {
+        if (requestObject.getProjectId() != null && ((requestObject.getProjectId().compareTo(0L)) > 0)) {
+            if (requestObject.getPlanningGroup() != null && requestObject.getPlanningGroup().length() > 0) {
                 cr.add(Restrictions.eq("projectId", requestObject.getProjectId()));
             } 
             else {
@@ -1768,8 +1767,8 @@ public class ShopFloorDAO extends BaseDAO {
             }
         }
 
-        if (requestObject.getTaskId() != null) {
-            if (requestObject.getPlanningGroup() != null) {
+        if (requestObject.getTaskId() != null && ((requestObject.getTaskId().compareTo(0L)) > 0)) {
+            if (requestObject.getPlanningGroup() != null && requestObject.getPlanningGroup().length() > 0) {
                 cr.add(Restrictions.eq("taskId", requestObject.getTaskId()));
             }
             else {
@@ -1779,10 +1778,10 @@ public class ShopFloorDAO extends BaseDAO {
                );
             }
         }
-        if (requestObject.getWarehouse() != null) {
+        if (requestObject.getWarehouse() != null && requestObject.getWarehouse().length() > 0) {
             cr.add(Restrictions.eq("warehouse", requestObject.getWarehouse()));
         }
-        if (requestObject.getPlanningGroup() != null) {
+        if (requestObject.getPlanningGroup() != null && requestObject.getPlanningGroup().length() > 0) {
             cr.add(Restrictions.eq("planningGroup", requestObject.getPlanningGroup()));
         }
 

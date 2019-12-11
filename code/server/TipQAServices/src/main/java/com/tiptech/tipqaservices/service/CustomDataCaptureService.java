@@ -11,7 +11,9 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.LongNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.fasterxml.jackson.databind.util.JSONPObject;
 import com.google.gson.Gson;
+import com.google.gson.JsonObject;
 import com.tiptech.tipqadatamodel.dao.ConditionalFormatDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
@@ -74,6 +76,8 @@ import com.tiptech.tipqaservices.dto.CustomElementAuditTrailRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementCreateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
+import com.tiptech.tipqadatamodel.dto.SnCustDataCalcHistDataMapper;
+import com.tiptech.tipqadatamodel.dto.SnCustDataCalcHistMapper;
 import com.tiptech.tipqaservices.dto.CustomElementDataDTO;
 import com.tiptech.tipqaservices.dto.SnCustomElementDataDTO;
 import com.tiptech.tipqaservices.dto.CustomElementDeleteRequestDTO;
@@ -139,6 +143,7 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import static java.util.Objects.isNull;
+import java.util.logging.Level;
 
 
 @Service(value = "CustomDataCaptureService")
@@ -1476,11 +1481,10 @@ public class CustomDataCaptureService {
         return success;
     }
     
-    public void performOperationCompletionTransaction(List<SnCustomData> snCustomDataList, Long snTransHistSn, String loginId, Date now, boolean clearData, String serialnum) {
+    public void performOperationCompletionTransaction(List<SnCustomData> snCustomDataList, Long snTransHistSn, String loginId, Date now, boolean clearData, String serialnum) throws IOException, SQLException {
         if(snCustomDataList != null) {
             for(SnCustomData elementData : snCustomDataList){
                 if(StringHelper.isNullorEmpty(elementData.getSerialNum())) {
-                    
                     SnCustomData snCustomDataOld = customElementDao.getAlreadySnSavedDataForElement(elementData.getElementId(), elementData.getSnsn(), elementData.getSerialNum(), elementData.getBusinessUnit(), elementData.getScreenName());
                     if(snCustomDataOld != null) {
                         //Create transaction record
@@ -1492,6 +1496,7 @@ public class CustomDataCaptureService {
                         snCustomDataTrans.setSnTransHistSnsn(snTransHistSn);
                         snCustomDataTrans.setSerialNum(serialnum);
                         customElementDao.saveOrUpdateCustomData(snCustomDataTrans);
+                        
                         if(clearData) {
                             //Clear all value to prepare for next transaction
                             snCustomDataOld.setSnCustomDataPk(0);
@@ -1508,6 +1513,53 @@ public class CustomDataCaptureService {
                             snCustomDataOld.setDateModified(now);
                             customElementDao.saveOrUpdateCustomData(snCustomDataOld);
                         }
+                        
+                        //Create transaction record for custom data calculation element
+                        SnCustDataCalcHist customData = customElementDao.getSnCustDataCalcHist(elementData.getSnsn(), snCustomDataOld.getElementId(), snCustomDataOld.getBusinessUnit(), 0);
+                        if(customData != null && customData.getCustomDataCalc() != null) {
+                            try {
+                                String jsonString = customData.getCustomDataCalc().getSubString(1, (int) customData.getCustomDataCalc().length());
+                                SnCustDataCalcHist newSnCustDataCalcRecord = new SnCustDataCalcHist();
+                                String[] propertiesToIgnore = {"snCustDataCalcHistPk", "whoModified", "dateModified", "revision", "customDataCalc"};
+                                PropertyHelper.copyProperties(customData, newSnCustDataCalcRecord, propertiesToIgnore);
+                                newSnCustDataCalcRecord.setWhoModified(userInfo.getLoginId());
+                                newSnCustDataCalcRecord.setDateModified(dateUtils.getCurrentDBDate());
+                                newSnCustDataCalcRecord.setRevision(1); 
+                                newSnCustDataCalcRecord.setSnsn(0);
+                                newSnCustDataCalcRecord.setSnTransHistSnsn(snTransHistSn);
+                                newSnCustDataCalcRecord.setSerialNum(serialnum);
+                                newSnCustDataCalcRecord.setSnCustDataCalcHistPk(0);
+                                customElementDao.saveSnCustDataCalcHist(newSnCustDataCalcRecord, jsonString);
+                                if(clearData) {
+                                    //Clear all value to prepare for next transaction
+                                    ObjectMapper mapper = new ObjectMapper();
+                                    SnCustDataCalcHistMapper customGrid = mapper.readValue(jsonString,  SnCustDataCalcHistMapper.class);
+                                    List<SnCustDataCalcHistDataMapper> customGridRows = new ArrayList<>();
+                                    if(customGrid.getCustomGrid() != null && !customGrid.getCustomGrid().isEmpty()) {
+                                        for(int i = 0; i < customGrid.getCustomGrid().size(); i++) {
+                                            SnCustDataCalcHistDataMapper rowItem = customGrid.getCustomGrid().get(i);
+                                            rowItem.setMeasure("");
+                                            customGridRows.add(rowItem);
+                                        }
+                                        customGrid.setCustomGrid(customGridRows);                                            
+                                    }
+                                    String jsonStringToSave = mapper.writeValueAsString(customGrid);
+                                    SnCustDataCalcHist emptySnCustDataCalcRecord = new SnCustDataCalcHist();
+                                    PropertyHelper.copyProperties(customData, emptySnCustDataCalcRecord, propertiesToIgnore);
+                                    newSnCustDataCalcRecord.setWhoModified(userInfo.getLoginId());
+                                    newSnCustDataCalcRecord.setDateModified(dateUtils.getCurrentDBDate());
+                                    newSnCustDataCalcRecord.setRevision(customData.getRevision()+1);
+                                    newSnCustDataCalcRecord.setSnsn(customData.getSnsn());
+                                    newSnCustDataCalcRecord.setSnTransHistSnsn(0);
+                                    newSnCustDataCalcRecord.setSerialNum(null);
+                                    newSnCustDataCalcRecord.setSnCustDataCalcHistPk(0);
+                                    customElementDao.saveSnCustDataCalcHist(newSnCustDataCalcRecord, jsonStringToSave);
+                                }
+                            } catch (SQLException ex) {
+                                java.util.logging.Logger.getLogger(CustomDataCaptureService.class.getName()).log(Level.SEVERE, null, ex);
+                                throw ex;
+                            }
+                        } 
                     }
                 }
             }
@@ -2070,7 +2122,7 @@ public class CustomDataCaptureService {
     
     public GetCustomDataCalcRunTimeDataForSnResponseDTO getCustomDataCalcRunTimeDataForSn(GetCustomDataCalcRunTimeDataForSnRequestDTO req) throws SQLException {
         GetCustomDataCalcRunTimeDataForSnResponseDTO response = new GetCustomDataCalcRunTimeDataForSnResponseDTO();
-        SnCustDataCalcHist customData = customElementDao.getSnCustDataCalcHist(req.getSnsn(), req.getOpCodePk(), req.getgUiElementFk());
+        SnCustDataCalcHist customData = customElementDao.getSnCustDataCalcHist(req.getSnsn(), req.getElementId(), req.getBusinessUnit(), req.getSnTransHistSnsn());
         if(customData != null) {
             SnCustDataCalcHistDTO responseDto = new SnCustDataCalcHistDTO();
             String[] propertiesToIgnore = {"customDataCalc"};
