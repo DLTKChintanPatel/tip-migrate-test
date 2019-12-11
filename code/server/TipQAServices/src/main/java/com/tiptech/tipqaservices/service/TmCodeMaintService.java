@@ -1,4 +1,4 @@
-// LINT_TAG 53ADCFCDEFE84A8F86A7CE093D11EE44EBEE5A1DFFBED8B213B3E345441F0F54
+// LINT_TAG 98EAA281EE9FF007050BB0FC212234F113F71F14150A9FE5E6E971F4473FC6B4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -303,8 +303,11 @@ public class TmCodeMaintService {
         TmSetup potentiallyUpdatedTmSetup = request.getTmSetupRecord();
         TmSetup tmSetupFromDb = tmCodeMaintDAO.getTmSetupRecord(request.getBusinessUnit());
         String[] excludedProperties = {"isCommentRevised", "commentsText","isActive","tmSetupPk","tmsetupSn"};
-        boolean isUpdated = (PropertyHelper.isModified(tmSetupFromDb, potentiallyUpdatedTmSetup, false, excludedProperties) ||
-                        ("T".equalsIgnoreCase(potentiallyUpdatedTmSetup.getIsCommentRevised())));
+        boolean isUpdated = true;
+        if(potentiallyUpdatedTmSetup.getTmsetupSn() != 0L) {
+            isUpdated = (PropertyHelper.isModified(tmSetupFromDb, potentiallyUpdatedTmSetup, false, excludedProperties) ||
+                            ("T".equalsIgnoreCase(potentiallyUpdatedTmSetup.getIsCommentRevised())));
+        }
         if(isUpdated){
             if("T".equalsIgnoreCase(potentiallyUpdatedTmSetup.getIsCommentRevised())){
                 potentiallyUpdatedTmSetup.setCommentsMtsn(memoService.saveMemoHtml("TM", potentiallyUpdatedTmSetup.getBusinessUnit(), potentiallyUpdatedTmSetup.getCommentsText(), potentiallyUpdatedTmSetup.getCommentsMtsn()));
