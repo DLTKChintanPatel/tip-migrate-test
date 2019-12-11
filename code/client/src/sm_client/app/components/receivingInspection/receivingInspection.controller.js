@@ -1,4 +1,4 @@
-// LINT_TAG 38435B62B39199B36FB9D555AA92075D19ABF572609599B31944FFBF52A1267E
+// LINT_TAG 3612837A009BAE36D0685F83CE0581DFA48786B7CE6B9F1C699186A70E4916C6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -769,7 +769,9 @@ class ReceivingInspectionController extends ComponentController {
         let isTracebleRI = false;
         if (this.domain.modifiedRiIdentRec) {
             isTracebleRI = (this.domain.modifiedRiIdentRec.isSerialized == 'T' ||
+                            (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.isSerialized == 'T') ||
                             this.domain.modifiedRiIdentRec.isLotControlled == 'T' ||
+                            (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.isLotControlled == 'T') ||
                             (this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length > 0));
         }
         if (!isTracebleRI && this.domain.currentSelectedRI) {
@@ -778,10 +780,6 @@ class ReceivingInspectionController extends ComponentController {
                             (this.domain.currentSelectedRI.transactList && this.domain.currentSelectedRI.transactList.length > 0));
         }
         return isTracebleRI;
-    }
-
-    showWarningMessage(msg, decision) {
-        return this.messageDialogBoxService.show(this.getVariMessage(msg), decision);
     }
 
     openReportModal() {
@@ -877,6 +875,35 @@ class ReceivingInspectionController extends ComponentController {
             params.risnList = this.domain.receivingInspectionListData.map(item => item.risn);
         }
         return params;
+    }
+
+    validateAssociatedSubTierSuppliers() {
+        let partStatusRequestDTO = {
+            "partNumber":     this.domain.currentSelectedRI.partNumber,
+            "businessUnit":   this.userData.businessUnit,
+            "supplierNumber": this.domain.currentSelectedRI.supplier,
+            "siteCode":       this.domain.currentSelectedRI.siteCode,
+        };
+        return this.dataService.getPartStatusRecord(partStatusRequestDTO)
+            .then(data => {
+                if (data.data.message) {
+                    let msg = data.data.message;
+                    this.showWarningMessage(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.srPartStatusData = data.data;
+                    if (this.domain.currentSelectedRI.inspStatus == "C" ||
+                        this.srPartStatusData.usesSubTierSuppliers == 'F' ||
+                        (this.domain.riSetup.activateSubTierSupplier == "R" &&
+                        this.domain.currentSelectedAssociatedSubTierSuppliers.length == 0)) {
+                        let msg = this.vari[0].PART_RECEIVED_IS_FLAGED_FOR_USING_SUB_TIER_SUPPLIER_AND_SYSTEM_IS_SETUP_TO_REQUIRE_SUB_TIRE_ENTRY;
+                        msg = msg.replace("%1%", this.domain.currentSelectedRI.partNumber);
+                        this.showWarningMessage(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        return false;
+                    } else {
+                        return true;
+                    }
+                }
+            });
     }
 
     showWarningMessage(msg, decision) {

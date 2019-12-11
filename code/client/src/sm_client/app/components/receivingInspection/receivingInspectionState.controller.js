@@ -1,4 +1,4 @@
-// LINT_TAG 16FF6F2EDF6F1F47DB195A9B82E00AF1EAB6180EF1EBF1E68649B2FD2C42FAD9
+// LINT_TAG BF97682E6A84F55C7952C3791BEB69211183F2DDE798467ED8AB2DEBA528951C
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -216,7 +216,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
 
     integrateInventory() {
         return new Promise((resolve, reject) => {
-            if (this.domain.riSetup.promptToAssociateInventory == 'F') {
+            if (this.domain.riSetup.promptToAssociateInventory == 'F' || (this.domain.modifiedRiIdentRec.userAcceptedWarnings && this.domain.modifiedRiIdentRec.userAcceptedWarnings.length > 0)) {
                 resolve();
             } else {
                 //Some reason riinventorymaster constructor is not getting call before calling openRIInventoryMasterModal

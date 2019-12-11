@@ -1,4 +1,4 @@
-// LINT_TAG 6DD0F80B7B2615BBD1DE181A1378B484C309F8F280AABB926BBDA34513141599
+// LINT_TAG B3014498F0872931C22EA0D45D1E492CAA2D947CA4B0293E6BF4237307FD01A1
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -277,6 +277,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         if (!this.isNullOrEmpty(this.domain.isSpecficInstructionAddToPlan) && this.domain.isSpecficInstructionAddToPlan == true) {
             this.domain.isDataModified = true;
             this.visibleAttachmentSettings.attachmentGrp = this.specificInstructionRecord.attachmentGrpViewable;
+            //if adding to plan save instruction right away
+            this.saveData();
         } else {
             this.specificInstructionRecord.specificInstruction = '';
         }

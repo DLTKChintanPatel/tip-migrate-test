@@ -1,4 +1,4 @@
-// LINT_TAG 326664CB6F6EB1BF8D5055161CDCC6563046C002B137E780B4AE796A3A210815
+// LINT_TAG 5C76B778F8ACE42BE8E57415408FBA3FDD0FFE5E65F2DD5FCB99F30ABF8E68EA
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -6,8 +6,8 @@ import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring, gridGetSelectedRowsData } from '../../grid/grid.controller';
 
 class SfeListController extends ShopFloorExecutionController {
-    constructor ( sfeOperationsService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout, tcDetailService ) {
-        super( 'sfeOperations', dataService, shopfloorexecutiondomain, sfeOperationsService, $state, $stateParams, $q, $scope, $timeout, tcDetailService );
+    constructor ( sfeOperationsService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout, tcDetailService, notificationService ) {
+        super( 'sfeOperations', dataService, shopfloorexecutiondomain, sfeOperationsService, $state, $stateParams, $q, $scope, $timeout, tcDetailService, notificationService );
 
         this.location = $location;
         this.fromState = $stateParams.fromState;

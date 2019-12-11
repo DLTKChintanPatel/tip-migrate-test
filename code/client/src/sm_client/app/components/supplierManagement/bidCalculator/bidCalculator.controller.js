@@ -1,4 +1,4 @@
-// LINT_TAG B6244DB63D114BBD0FFF7DBAABBC1AC7D68224A2BD8044CECB030302456C40FB
+// LINT_TAG C9B4FC6530DC75E99A7D6B48028D5CB20A503F25A9414DD99693263258164577
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -67,6 +67,11 @@ class BidCalculatorController extends ComponentController {
             'editing.allowAdding':   'vm.gridcanedit'
         };
 
+        gridConfig['onRowRemoving'] = (e) =>{
+            $log.info( 'onRowRemoving', e );
+            e.component.refresh();
+        };
+
         gridConfig['onEditorPreparing'] = (e) => {
             let grid = e.component;
             if (e.row && e.row.data && e.dataField == "bidPrice" ) {
@@ -78,14 +83,14 @@ class BidCalculatorController extends ComponentController {
                     //calculate adjusted cost
                     //      (vendor certification is evaluated by srSetup parameter - by vendor (V) or part (P) or both (B))
                     //  if vendor is not cerified then adjustedCost is the same as relativeCost
-                    //  if vendor is cerified then 
+                    //  if vendor is cerified then
                     //      if credit for certification fixed dollar amount is setup in srSetup then adjusted cost is
                     //          adjustedCost = relativeCost - srSetup.certCreditAmount
                     //      if credit for certification percentage is setup in srSetup then adjusted cost is
                     //          adjustedCost = relativeCost - (relativeCost * srSetup.certCreditPercent / 100)
                     //      if both credit for certification and percentage are setup then apply both credits
                     e.row.data.adjustedCost = e.row.data.relativeCost;
-                    let tmpCost = e.row.data.relativeCost; 
+                    let tmpCost = e.row.data.relativeCost;
                     if (e.row.data.certified) {
                         tmpCost = tmpCost - e.row.data.certCreditAmount;
                         tmpCost = tmpCost - (tmpCost * e.row.data.certCreditPercent / 100);
