@@ -1,4 +1,4 @@
-// LINT_TAG D9C34EB2D34157A464BE848514F6A5D653617BD8354A876C386128C6DB32CEBD
+// LINT_TAG 91F1D1D4AAF1BAFD2775BC94ABCF09DF3005B6AEB5334D7341D2A39256B40E83
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -195,7 +195,7 @@ public class IpInspectionReportService {
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilepath, parameters, ipReportDataSource);
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "Receiving Inspection " + request.getIpsn()+  ".pdf");
+        reportService.exportToPdf(jasperPrint, response, "Ip Inspection " + request.getIpsn()+  ".pdf");
         return response;
     }
 
