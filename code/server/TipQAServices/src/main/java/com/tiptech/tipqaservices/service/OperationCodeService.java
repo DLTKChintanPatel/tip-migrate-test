@@ -1,4 +1,4 @@
-// LINT_TAG B63C6DECBF07AE0E00B79649BA23F3ECA490B07A7BB385DD1B7D77D0C7A05BE8
+// LINT_TAG C20C8AB6EB6E50C1BB1F72960FE5B2C6FB082D88561FE31A999D9B2ED332060A
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -161,13 +161,15 @@ public class OperationCodeService {
                                         businessUnits);
                                 if(routeOperationSteps != null && routeOperationSteps.size() > 0) {
                                     for(GRouteOperationSteps steps: routeOperationSteps) {
-                                        GRouteCode roteCode = gRouteCodeDAO.getRouteCodeDetail(steps.getRouteCode(),
-                                                steps.getRouteRev(),
-                                                steps.getRoutingSequenceId(),
+                                        GRouteCode routeCode = gRouteCodeDAO.getLatestRouteCode(steps.getRouteCode(),
+                                                steps.getRouteNumber(),
                                                 businessUnits,
-                                                "A",
-                                                steps.getRouteNumber());
-                                        if(roteCode != null) {
+                                                steps.getRoutingSequenceId(),
+                                                request.getOperationRecord().getPlanNumber(),
+                                                request.getOperationRecord().getPlanRevision());
+                                        if(routeCode != null && 
+                                           "A".equals(routeCode.getRStatus()) && 
+                                           steps.getRouteRev() == routeCode.getRouteRev()) {
                                             hasActiveRouteCode = true;
                                             break;
                                         }

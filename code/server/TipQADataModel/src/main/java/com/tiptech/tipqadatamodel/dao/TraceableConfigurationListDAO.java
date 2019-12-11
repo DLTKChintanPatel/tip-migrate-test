@@ -1,4 +1,4 @@
-// LINT_TAG 48AB8C47C82BEEF465B598EDAA18A4177BA966791E2C7CB12A13F11E7390F173
+// LINT_TAG 2894EE5EC48A32D04BA537E466E91DDDBA93B28341B407D259650D4545BCD074
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -530,12 +530,14 @@ public class TraceableConfigurationListDAO extends BaseDAO{
         String workOrder = !isNullorEmpty(requestDTO.getWorkOrder()) ? requestDTO.getWorkOrder() : "N/A";
 
         //Validate Traceable Configuration
-        boolean isValid = validateTcCreate(requestDTO, responseDTO, snSetup, buList);
-        if(!isValid) {
-            return responseDTO;
-        }
-
-        List<String> serialNumberList = requestDTO.getSerialNumberList();
+        if(!requestDTO.isIsLotCode()){
+            boolean isValid = validateTcCreate(requestDTO, responseDTO, snSetup, buList);
+            if(!isValid) {
+                return responseDTO;
+            }
+        }        
+        List<String> serialNumberList = new ArrayList<>(); 
+        serialNumberList = requestDTO.getSerialNumberList();
         List<SnUpperLevel> snUpperLevelList = new ArrayList<>();
         AssignedSerialNumberForWorkOrderResponseDTO assignedSerials = new AssignedSerialNumberForWorkOrderResponseDTO();
         List<RiTransactDTO> riTransacts = new ArrayList<>();
@@ -583,7 +585,7 @@ public class TraceableConfigurationListDAO extends BaseDAO{
 //                }
 //            }
         }
-        if(!serialNumberList.isEmpty()) {
+        if(serialNumberList != null && !serialNumberList.isEmpty()) {
             for(int i = 0; i < serialNumberList.size(); i++) {
                 boolean success = false;
                 SnUpperLevel snUpperLevel = new SnUpperLevel();
@@ -664,21 +666,23 @@ public class TraceableConfigurationListDAO extends BaseDAO{
                 isSuccessful = false;
             }
         }
-        List<String> serialList = requestDTO.getSerialNumberList();
+        List<String> serialList = new ArrayList<>(); serialList = requestDTO.getSerialNumberList();
         List<String> invalidSerialList = new ArrayList<>();
-        for(int i = 0; i < serialList.size(); i++) {
-            boolean skipValidation = false;
-            if(requestDTO.getSerialListToSkipValidation() != null) {
-                for(int j = 0; j < requestDTO.getSerialListToSkipValidation().size(); j++) {
-                    if(requestDTO.getSerialListToSkipValidation().get(j).equals(serialList.get(i))) {
-                        skipValidation = true;
+        if(serialList != null){
+            for(int i = 0; i < serialList.size(); i++) {
+                boolean skipValidation = false;
+                if(requestDTO.getSerialListToSkipValidation() != null) {
+                    for(int j = 0; j < requestDTO.getSerialListToSkipValidation().size(); j++) {
+                        if(requestDTO.getSerialListToSkipValidation().get(j).equals(serialList.get(i))) {
+                            skipValidation = true;
+                        }
                     }
                 }
-            }
-            if(isSuccessful && !skipValidation && !"O".equals(snSetup.getCnfgUSnValidate()) && !requestDTO.isSkipSerialPartValidation()) {
-                boolean isSerialNumberValid = snProcDAO.gSerialAssignExists(serialList.get(i), requestDTO.getPartNumber(), requestDTO.getBusinessUnit(), snSetup.getSnUniqueOrSnPn());
-                if(!isSerialNumberValid) {
-                    invalidSerialList.add(serialList.get(i));
+                if(isSuccessful && !skipValidation && !"O".equals(snSetup.getCnfgUSnValidate()) && !requestDTO.isSkipSerialPartValidation()) {
+                    boolean isSerialNumberValid = snProcDAO.gSerialAssignExists(serialList.get(i), requestDTO.getPartNumber(), requestDTO.getBusinessUnit(), snSetup.getSnUniqueOrSnPn());
+                    if(!isSerialNumberValid) {
+                        invalidSerialList.add(serialList.get(i));
+                    }
                 }
             }
         }
@@ -693,9 +697,12 @@ public class TraceableConfigurationListDAO extends BaseDAO{
     private void initSnUpperLevel(TcCreateRequestDTO request, SnUpperLevel snUpperLevel, String serialNumber) {
         snUpperLevel.setWorkOrder(!isNullorEmpty(request.getWorkOrder()) ? request.getWorkOrder() : "N/A");
         snUpperLevel.setUlPartNumber(request.getPartNumber());
-        snUpperLevel.setWorkOrder(request.getWorkOrder());
+        //snUpperLevel.setWorkOrder(request.getWorkOrder());
         snUpperLevel.setUlPartRev(request.getPartRevision());
-//        snUpperLevel.setUlSerialNumber(request.getSerialNumber());
+        //snUpperLevel.setUlSerialNumber(request.getSerialNumber());
+        if("".equals(serialNumber.trim())){
+            serialNumber = null;
+        }
         snUpperLevel.setUlSerialNumber(serialNumber);
         snUpperLevel.setUlQuantity(request.getQuantity());
         snUpperLevel.setUlLotCode(request.getLotCode());

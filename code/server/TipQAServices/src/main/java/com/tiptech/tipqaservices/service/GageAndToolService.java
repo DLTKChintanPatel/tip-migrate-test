@@ -1,4 +1,4 @@
-// LINT_TAG 28DA18337E419EEC37BBC3B690EB061FCCFBBBC29A13B368F82E2C5F46493EE
+// LINT_TAG 4D3A0692DAB3AD314547A1DEE019BE67FFEF32E46D8DB7F040EA641F2DD95D9C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1975,32 +1975,30 @@ public class GageAndToolService {
         List<String> transactionToolList = request.getTransactionToolList();
         GtType gtTypeMain = gtTypeDao.getGtType(request.getGtType(), businessUnitList);
         Map<String, String> fails = validateTransactionOutToTransfer(request.getWarningAccepted(), request.getBusinessUnit(), businessUnitList, transactionToolList);
-        if(fails.isEmpty()){
-            if(!transactionToolList.isEmpty()){
-                List<GtCheckoutPreventValidInfo> failedToolInfo = new ArrayList<>();
-                List<CheckOutToolDisplayMessageDTO> checkedOutToolMessageList = new ArrayList<>();
-                List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-                for(String transactionTool : transactionToolList){       
-                    // Validate Tools
-                    boolean isToolValid = request.isContinueCheckOut() || validationService.validateAssetNumberForCheckOut(transactionTool, request.getEmployee(), request.getBusinessUnit(), businessUnits, gtTypeMain, failedToolInfo, ASSET_TRANSACTION_TYPE.CHECK_OUT_SUUPLIER, currentDbDate);
-                    if(isToolValid){
-                        //Insert Tool Usage and Update Gt master
-                        GtMaster gtMaster = toolDAO.getGtMaster(transactionTool, request.getBusinessUnit(), null, null);
-                        String stockRoom = gtMaster.getStockRoom();
-                        GtType gtType = toolDAO.getGtType(gtMaster.getGtype(), businessUnits);
-                        Date newDueDate =  assetManagementService.calculateToolDueDate(gtMaster.getBusinessUnit(), gtMaster, gtType);
-                        this.insertGtToolUsageRecordForCheckOut(request, currentDbDate, newDueDate, stockRoom, gtMaster, ASSET_TRANSACTION_TYPE.CHECK_OUT_TRANSFER);
-                        this.updateGtMasterForCheckOut(request, currentDbDate, newDueDate, gtType, gtMaster, businessUnits, ASSET_TRANSACTION_TYPE.CHECK_OUT_TRANSFER);
-                        if(!isNullorEmpty(gtMaster.getTransOutDisplayMessage())){
-                            CheckOutToolDisplayMessageDTO checkedOutToolInfo = new CheckOutToolDisplayMessageDTO(transactionTool, gtMaster.getTransOutDisplayMessage());
-                            checkedOutToolMessageList.add(checkedOutToolInfo);
-                        }
+        if (fails.isEmpty() && !transactionToolList.isEmpty()) {
+            List<GtCheckoutPreventValidInfo> failedToolInfo = new ArrayList<>();
+            List<CheckOutToolDisplayMessageDTO> checkedOutToolMessageList = new ArrayList<>();
+            List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+            for (String transactionTool : transactionToolList) {
+                // Validate Tools
+                boolean isToolValid = request.isContinueCheckOut() || validationService.validateAssetNumberForCheckOut(transactionTool, request.getEmployee(), request.getBusinessUnit(), businessUnits, gtTypeMain, failedToolInfo, ASSET_TRANSACTION_TYPE.CHECK_OUT_SUUPLIER, currentDbDate);
+                if (isToolValid) {
+                    //Insert Tool Usage and Update Gt master
+                    GtMaster gtMaster = toolDAO.getGtMaster(transactionTool, request.getBusinessUnit(), null, null);
+                    String stockRoom = gtMaster.getStockRoom();
+                    GtType gtType = toolDAO.getGtType(gtMaster.getGtype(), businessUnits);
+                    Date newDueDate = assetManagementService.calculateToolDueDate(gtMaster.getBusinessUnit(), gtMaster, gtType);
+                    this.insertGtToolUsageRecordForCheckOut(request, currentDbDate, newDueDate, stockRoom, gtMaster, ASSET_TRANSACTION_TYPE.CHECK_OUT_TRANSFER);
+                    this.updateGtMasterForCheckOut(request, currentDbDate, newDueDate, gtType, gtMaster, businessUnits, ASSET_TRANSACTION_TYPE.CHECK_OUT_TRANSFER);
+                    if (!isNullorEmpty(gtMaster.getTransOutDisplayMessage())) {
+                        CheckOutToolDisplayMessageDTO checkedOutToolInfo = new CheckOutToolDisplayMessageDTO(transactionTool, gtMaster.getTransOutDisplayMessage());
+                        checkedOutToolMessageList.add(checkedOutToolInfo);
                     }
                 }
-                response.setFailedToolListForPreventValid(failedToolInfo);
-                // Perfomed cause Handheld does this. Need to check req if we need this
-    //            this.insertGtTransactionAuditRecord(request.getEmployee(), request.getBusinessUnit(), transactionToolList.size(), remoteHost, ASSET_TRANSACTION_TYPE.CHECK_OUT_TRANSFER);
             }
+            response.setFailedToolListForPreventValid(failedToolInfo);
+            // Perfomed cause Handheld does this. Need to check req if we need this
+            //            this.insertGtTransactionAuditRecord(request.getEmployee(), request.getBusinessUnit(), transactionToolList.size(), remoteHost, ASSET_TRANSACTION_TYPE.CHECK_OUT_TRANSFER);
         }
         response.setFailsList(fails);
         return response;
@@ -2590,14 +2588,14 @@ public class GageAndToolService {
                             baseDate = gtCalRecordFromReq.getCompleteDate();
                         }
                         Date newNextCalDue = null;
-                        if(baseDate != null){
-                            if("Days".equals(gtMaster.getFrequencyType())){
+                        if(baseDate != null && gtMaster.getFrequencyType() != null){
+                            if("Days".equalsIgnoreCase(gtMaster.getFrequencyType())){
                                 newNextCalDue = dateUtils.addDay(baseDate, Math.toIntExact(gtMaster.getFrequency()));
                             }
-                            else if("Weeks".equals(gtMaster.getFrequencyType())){
+                            else if("Weeks".equalsIgnoreCase(gtMaster.getFrequencyType())){
                                 newNextCalDue = dateUtils.addOrSubtractWeeks(baseDate, Math.toIntExact(gtMaster.getFrequency()));
                             }
-                            else if("Months".equals(gtMaster.getFrequencyType())){
+                            else if("Months".equalsIgnoreCase(gtMaster.getFrequencyType())){
                                 newNextCalDue = dateUtils.addOrSubtractMonths(baseDate, Math.toIntExact(gtMaster.getFrequency()));
                                 if(gtType.getCalcCalibFreqEndOfMonth().equals("T")){
                                     Date lastDayOfMonth = dateUtils.getLastDateOfMonth(newNextCalDue);

@@ -1,4 +1,4 @@
-// LINT_TAG C1A69F3A121D7A5E03F0872A897191BF22F0985E9C711ECEE43AE789A15A8F42
+// LINT_TAG 1727CE638F6658333B3F9A090A318C41C01AF427078235790D54DF11A15C0CC2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.dto.SupplierBySiteCodeDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierListResultDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsResultDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierMasterAssocitedDocumentsForReportDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierSiteDataMigrationDTO;
 import com.tiptech.tipqadatamodel.dto.VendorContactDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -66,9 +67,6 @@ public class SupplierMasterDAO {
     private SessionFactory sessionFactory;
     
     @Autowired
-    private GVendorSitesDAO gVendorSitesDAO;
-    
-    @Autowired
     private SupplierPartCertificationsDAO supplierPartCertificationsDAO;
 
     @Autowired
@@ -92,6 +90,12 @@ public class SupplierMasterDAO {
     @Autowired
     private QicRanksDAO qicRanksDAO;
     
+    @Autowired
+    private GDmVendorRelDAO gDmVendorRelDAO;
+    
+    @Autowired
+    private SupplierRecoveryDAO supplierRecoveryDAO;
+        
     public SupplierBySiteCodeDTO getSupplierBySiteCode(String businessUnit){
         Session session = sessionFactory.getCurrentSession();
         return getSupplierBySiteCode(session, businessUnit);
@@ -402,7 +406,6 @@ public class SupplierMasterDAO {
         predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
         predicates.add(builder.equal(root.get("VNumber"), vNumber));
         predicates.add(builder.equal(root.get("RStatus"), rStatus));
-        predicates.add(builder.notEqual(root.get("siteCode"), "N/A"));
 
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
 
@@ -906,13 +909,120 @@ public class SupplierMasterDAO {
         return result;
     }
     
+    public List<GVendor> getSuppliers(Session session, String businessUnit) {
+        Criteria cr = session.createCriteria(GVendor.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        List<GVendor> vendors = cr.list();
+        
+        return vendors;
+    }
+        
+    public boolean migrateSupplierSiteData(String businessUnit,
+                        String srCategory,
+                        String defaultSiteCode,
+                        String vendorNum,
+                        String siteCode,
+                        SupplierSiteDataMigrationDTO ssdmDTO) {
+        
+        boolean response = false; 
+        Transaction tx = null;
+        try (Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+
+            response = supplierPartCertificationsDAO.migratePnCerts(session, vendorNum, defaultSiteCode, siteCode, businessUnit, ssdmDTO.getPnCerts(), ssdmDTO.getPnListForCerts());
+            
+            if (response) {
+                response = supplierProcessCapabilityDAO.migrateCapabalityCodes(session, vendorNum, defaultSiteCode, siteCode, businessUnit, ssdmDTO.getProcessCapabilityCodes(), ssdmDTO.getProcessCodeList());
+            }
+
+            if (response) {
+                response = supplierStatusCodesDAO.migrateStatusChange(session, vendorNum, defaultSiteCode, siteCode, businessUnit, ssdmDTO.getStatsChange(), ssdmDTO.getcDateList());
+            }
+            
+            if (response) {
+                response = gVendorSurveyDAO.migrateSurvey(session, vendorNum, defaultSiteCode, siteCode, businessUnit, ssdmDTO.getSurvey(), ssdmDTO.getSurveyWithSite());
+            }
+            
+            if (response) {
+                response = gVendorReportSetupDAO.migrateReportSetup(session, vendorNum, defaultSiteCode, siteCode, businessUnit, ssdmDTO.getReportSetup(), ssdmDTO.getReportSetupWithSite());
+            }
+
+            if (response) {
+                response = srCommodityStatusDAO.migrateCommodityStatus(session, vendorNum, defaultSiteCode, siteCode, businessUnit, ssdmDTO.getCommodityStatuses(), ssdmDTO.getCommRefList());
+            }
+                    
+            if (response) {
+             response = srPartNumberStatusDAO.migratePnStatus(session, vendorNum, defaultSiteCode, siteCode, businessUnit, ssdmDTO.getPnStatuses(), ssdmDTO.getPnListForStatuses());
+            }
+            
+            if (response) {
+                response = qicRanksDAO.migrateQicRanks(session, srCategory, vendorNum, defaultSiteCode, siteCode, businessUnit, ssdmDTO.getQicRanks(), ssdmDTO.getQicList());
+            }
+            
+            if (response) {
+                response = gDmVendorRelDAO.migrateDmVendorRels(session, vendorNum, defaultSiteCode, siteCode, businessUnit, ssdmDTO.getDmVendorRels(), ssdmDTO.getDmsnList());
+            }
+            
+            if (response) {
+                response = supplierRecoveryDAO.migrateSupplierRecovery(session, vendorNum, defaultSiteCode, siteCode, businessUnit, ssdmDTO.getCaSuprecPopDetails(), ssdmDTO.getPopupIdList());
+            }
+            
+            if (response) {
+                tx.commit();
+            }
+        } catch (Throwable e) {
+            response = false;
+            logger.error(e.getMessage() + " -> vendor: " + vendorNum + "; site: " + siteCode, e);
+            if (tx != null) {
+                tx.rollback();
+            }
+            throw e;
+        }
+        
+        return response;
+    }   
     
     /**
      * Remove all the records with default site codes from a child table if there
      * is any record exist in G_VENDOR_SITES for a supplier.  In other words,
-     * if a supplier doesn't have any non-default site(s), the supplier will be skipped and the
-     * default value record will remain.
+     * if a supplier doesn't have any non-default site(s), the supplier will be 
+     * skipped and the default value record will remain.
      * 
+     */
+    public boolean deleteDefaultRecords(String defaultSiteCode, String businessUnit) {
+        boolean response = false; 
+        Transaction tx = null;
+        try (Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            deleteDefaultRecords(session, defaultSiteCode, businessUnit, "SR_PN_CERT", "SUPPLIER_NUMBER", false);
+            deleteDefaultRecords(session, defaultSiteCode, businessUnit, "SR_P_CODES", "SUPPLIER_NUMBER", true);
+            deleteDefaultRecords(session, defaultSiteCode, businessUnit, "SR_STAT_CHANGE", "V_NUMBER", false);
+            deleteDefaultRecords(session, defaultSiteCode, businessUnit, "G_VENDOR_SURVEY", "SUPPLIER", false);
+            deleteDefaultRecords(session, defaultSiteCode, businessUnit, "G_VENDOR_REPORT_SETUP", "SUPPLIER", true);
+            deleteDefaultRecords(session, defaultSiteCode, businessUnit, "SR_COMMODITY_STATUS", "SUPPLIER_NUMBER", false);
+            deleteDefaultRecords(session, defaultSiteCode, businessUnit, "SR_PART_NUMBER_STATUS", "SUPPLIER_NUMBER", false);
+            deleteDefaultRecords(session, defaultSiteCode, businessUnit, "SR_QIC_RANKS", "SUPPLIER_NUMBER", false);
+            deleteDefaultRecords(session, defaultSiteCode, businessUnit, "G_DM_VENDOR_REL", "SUPPLIER", false);
+            deleteDefaultRecords(session, defaultSiteCode, businessUnit, "CA_SUPREC_POP_DETAIL", "SUPPLIER", false);
+        
+            tx.commit();
+            response = true;
+        } catch (Throwable e) {
+            response = false;
+            logger.error(e.getMessage(), e);
+            if (tx != null) {
+                tx.rollback();
+            }
+            throw e;
+        }
+        
+        return response;
+    }
+    
+    /**
      *e.g.
      *DELETE FROM SR_P_CODES WHERE
      *  BUSINESS_UNIT = 'DEM'
@@ -921,7 +1031,7 @@ public class SupplierMasterDAO {
      *   AND SUPPLIER_NUMBER IN (SELECT V_NUMBER FROM G_VENDOR_SITES WHERE (BUSINESS_UNIT = 'DEM') AND (SITE_CODE <> DEFAULT_SITE_CODE));
      * 
      */
-    public void deleteDefaultRecords(Session session, String defaultSiteCode, String businessUnit, String tableName, String supplierField, boolean activeRecord) {
+    private void deleteDefaultRecords(Session session, String defaultSiteCode, String businessUnit, String tableName, String supplierField, boolean activeRecord) {
         String sql = "delete from %s "
                 + " where (BUSINESS_UNIT = :businessUnit) "
                 + " and (SITE_CODE = :defaultSiteCode) "
@@ -932,98 +1042,6 @@ public class SupplierMasterDAO {
         query.setParameter("defaultSiteCode", defaultSiteCode);
         query.executeUpdate();
     }
-    
-    /**
-     *
-     *for each vendor (BU, R_STATUS=A) {
-     *  for each vendor non-default site (VENDOR, SC != default, BU, R_STATUS = A) {
-     *      sc = get site code
-     *      processPnCerts*
-     *      processProcessCodes*
-     *      processStatChange
-     *      processSurvey
-     *      processReportSetup
-     *      processCommodityStatus?
-     *      processPnStatus?
-     *      processQicRanks?
-     *  }
-     * }
-     *  
-     *      e.g. for processPnCerts*
-     *          for each default site pn-cert (VENDOR, SC = default, BU),
-     *              get pn = PART_NUMBER
-     *              if non-default site pn-cert not already exists (PART_NUMBER = pn, VENDOR, SC = sc, BU),
-     *                  insert pn-cert with VENDOR, sc, .....
-     * 
-     *      e.g. for processProcessCodes*
-     *          for each default site pCode (VENDOR, SC = default, BU, R_STATUS = A),
-     *              get pc = PROCESS_CODE
-     *              if non-default site pCode not already exists (PROCESS_CODE = pc, VENDOR, SC = sc, BU, R_STATUS = A),
-     *                  insert pCode with VENDOR, sc, .....
-     * 
-     * finally remove records with default site code for each child tables
-     * 
-     * @param businessUnit
-     */
-    public boolean migrateSupplierSiteData(String businessUnit) {
-        
-        boolean response = false; 
-        String defaultSiteCode = "N/A";
-        Transaction tx = null;
-        Session session = sessionFactory.openSession();
-        try {
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-            Criteria cr = session.createCriteria(GVendor.class);
-            cr.add(Restrictions.eq("businessUnit", businessUnit));
-            cr.add(Restrictions.eq("RStatus", "A"));
-            List<GVendor> vendors = cr.list();
-
-            for (GVendor vendor : vendors) {
-                String vendorNum = vendor.getVNumber();
-                String srCategory = vendor.getSrCategory();
-                //this will give the list of all non-default sites
-                List<GVendorSites> vendorSites = gVendorSitesDAO.getVendorSiteList(vendorNum, businessUnit, "A", "T");
-                for (GVendorSites vendorSite : vendorSites) {
-                    String siteCode = vendorSite.getSiteCode();
-                    
-                    supplierPartCertificationsDAO.processPnCerts(session, vendorNum, defaultSiteCode, siteCode, businessUnit);
-                    supplierProcessCapabilityDAO.processCapabalityCodes(session, vendorNum, defaultSiteCode, siteCode, businessUnit);
-                    supplierStatusCodesDAO.processStatusChange(session, vendorNum, defaultSiteCode, siteCode, businessUnit);
-                    gVendorSurveyDAO.processSurvey(session, vendorNum, defaultSiteCode, siteCode, businessUnit);
-                    gVendorReportSetupDAO.processReportSetup(session, vendorNum, defaultSiteCode, siteCode, businessUnit);
-                    srCommodityStatusDAO.processCommodityStatus(session, vendorNum, defaultSiteCode, siteCode, businessUnit);
-                    srPartNumberStatusDAO.processPNStatus(session, vendorNum, defaultSiteCode, siteCode, businessUnit);
-                    qicRanksDAO.processQicRanks(session, srCategory, vendorNum, defaultSiteCode, siteCode, businessUnit);
-                }
-            }
-            
-            deleteDefaultRecords(session, defaultSiteCode, businessUnit, "SR_PN_CERT", "SUPPLIER_NUMBER", false);
-            deleteDefaultRecords(session, defaultSiteCode, businessUnit, "SR_P_CODES", "SUPPLIER_NUMBER", true);
-            deleteDefaultRecords(session, defaultSiteCode, businessUnit, "SR_STAT_CHANGE", "V_NUMBER", false);
-            deleteDefaultRecords(session, defaultSiteCode, businessUnit, "G_VENDOR_SURVEY", "SUPPLIER", false);
-            deleteDefaultRecords(session, defaultSiteCode, businessUnit, "G_VENDOR_REPORT_SETUP", "SUPPLIER", true);
-            deleteDefaultRecords(session, defaultSiteCode, businessUnit, "SR_COMMODITY_STATUS", "SUPPLIER_NUMBER", false);
-            deleteDefaultRecords(session, defaultSiteCode, businessUnit, "SR_PART_NUMBER_STATUS", "SUPPLIER_NUMBER", false);
-            deleteDefaultRecords(session, defaultSiteCode, businessUnit, "SR_QIC_RANKS", "SUPPLIER_NUMBER", false);
-            
-            //supplierPartCertificationsDAO.deletePnCerts(session, defaultSiteCode, businessUnit);
-            //supplierProcessCapabilityDAO.deleteCapabalityCodes(session, defaultSiteCode, businessUnit);
-            
-            tx.commit();
-            session.close();
-            response = true;
-        } catch (Throwable e) {
-            logger.error(e.getMessage(), e);
-            if(tx != null) {
-                tx.rollback();
-                session.close();
-            }
-            throw e;
-        }
-        
-        return response;
-    }   
     
     private VendorContactDTO resultToVendorContactDTO(Object[] item) {
         VendorContactDTO dto = new VendorContactDTO();

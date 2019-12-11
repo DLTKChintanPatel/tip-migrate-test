@@ -1,4 +1,4 @@
-// LINT_TAG BCE4C851E5ABE50FA7C9B1E1B57291384F5D03C8250B55C731FA4D1F1E00BC2B
+// LINT_TAG 1B2919A21C364F7969B4B3460794A8DB9762762158B11434775895DBED5CB5BA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -689,7 +689,12 @@ public class SnProcDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         gSerialAssign.setWhoModified( "system" );
         gSerialAssign.setDateModified( dateUtils.getCurrentDBDate() );
-        gSerialAssign.setOpdatetime( gSerialAssign.getDateModified() );
+        if(gSerialAssign.getOpdatetime() == null){
+            gSerialAssign.setOpdatetime( gSerialAssign.getDateModified() );
+        }
+        if(gSerialAssign.getLabelPrinted() == null){
+            gSerialAssign.setLabelPrinted("F");
+        }
         if ( gSerialAssign.getAssignRevision() == null ) {
             gSerialAssign.setAssignRevision( "A" );
         }
@@ -702,7 +707,7 @@ public class SnProcDAO extends BaseDAO {
 
         if ( updateRev ) {
             gSerialAssign.setRevision( getMaxRev( gSerialAssign ) );
-        };
+        }
 
         try {
             session.saveOrUpdate( gSerialAssign );
@@ -1937,7 +1942,6 @@ public class SnProcDAO extends BaseDAO {
             serialAssign.setRevision(revision);
             serialAssign.setWhoModified("system");
             serialAssign.setDateModified(dateUtils.getCurrentDBDate());
-            serialAssign.setLabelPrinted("F");
             serialAssign.setOperator(aRequest.getOperator());
             serialAssign.setAssetNumber(assetId);
             serialAssign.setLastOperation(aRequest.getOperationCode());
@@ -1987,7 +1991,7 @@ public class SnProcDAO extends BaseDAO {
             snTransCurr.setReworkStep(rework ? "T" : "F");
             aRequest.setReinspect(rework); 
         } else { //Non serialized, use the user's retest/reinspect checkbox setting.
-            snTransCurr.setReworkStep(aRequest.getReinspect() ? "T" : "F");
+            snTransCurr.setReworkStep(aRequest.getReinspect() != null ? "T" : "F");
             aRequest.setReinspect(aRequest.getReinspect());             
         }
         if (aRequest.getOpControlInspection() != null && !"".equals(aRequest.getOpControlInspection())) {

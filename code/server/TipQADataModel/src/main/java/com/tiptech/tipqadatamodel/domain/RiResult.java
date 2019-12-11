@@ -1,4 +1,4 @@
-// LINT_TAG A586D3E35A123B34060239070B85F93EC3A24915A262C787DFE544E7C4126E90
+// LINT_TAG 20AF85CF13385AF61833032CCACC74C1066CC97F4CB20337CB9F0AC5D99798DF
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -416,4 +416,10 @@ public class RiResult  extends DomainBase {
     public void setfCriterion(BigDecimal fCriterion) {
         this.fCriterion = fCriterion;
     }
+
+    @Override
+    public String toString() {
+        return "RiResult{" + "riResultPk=" + riResultPk + ", risn=" + risn + ", critCode=" + critCode + ", critRev=" + critRev + ", passQty=" + passQty + ", failQty=" + failQty + ", gageSn=" + gageSn + ", loginId=" + loginId + ", measurements=" + measurements + ", skillLevel=" + skillLevel + ", operationStatus=" + operationStatus + ", resultMtsn=" + resultMtsn + ", critSn=" + critSn + ", revisionDate=" + revisionDate + ", critType=" + critType + ", critCodeOrder=" + critCodeOrder + ", critGroupOrder=" + critGroupOrder + ", aql=" + aql + ", planCode=" + planCode + ", inspectionLevel=" + inspectionLevel + ", sampleSize=" + sampleSize + ", rejectQty=" + rejectQty + ", percentQty=" + percentQty + ", businessUnit=" + businessUnit + ", revision=" + revision + ", isTextRevised=" + isTextRevised + ", originatingBusinessUnit=" + originatingBusinessUnit + ", defectCode=" + defectCode + ", childNcsn=" + childNcsn + ", cp=" + cp + ", cpk=" + cpk + ", mean=" + mean + ", stddev=" + stddev + ", faiResultTrace=" + faiResultTrace + ", intCritType=" + intCritType + ", faiComplete=" + faiComplete + ", resultAttachmentGrp=" + resultAttachmentGrp + ", blankCritDesc=" + blankCritDesc + ", blankClassification=" + blankClassification + ", blankInstMtsn=" + blankInstMtsn + ", defectLocation=" + defectLocation + ", instAttachmentGrp=" + instAttachmentGrp + ", sampDiscontinue=" + sampDiscontinue + ", kCriterion=" + kCriterion + ", critIs100PctRequired=" + critIs100PctRequired + ", currentLevel=" + currentLevel + ", fValue=" + fValue + ", kQualityIndex=" + kQualityIndex + ", fCriterion=" + fCriterion + '}';
+    }
+    
 }

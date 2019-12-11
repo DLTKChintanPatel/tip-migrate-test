@@ -1,4 +1,4 @@
-// LINT_TAG EF17C795076B1C7C702633DB1B712898E3868EECB9FF00BEA2ACC968FF5FD0E3
+// LINT_TAG 5FA6D3EFC7D8B5AE8C94133A5A02F8F40BDCF670BE88FCD6A2DCF6C66507CD74
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -785,6 +785,11 @@ public class RiCriteria  extends DomainBase implements CriteriaIntfc{
     @Override
     public void setPk(long pk) {
         this.riCriteriaPk = riCriteriaPk;
+    }
+
+    @Override
+    public String toString() {
+        return "RiCriteria{" + "riCriteriaPk=" + riCriteriaPk + ", critSn=" + critSn + ", partNumber=" + partNumber + ", partRevision=" + partRevision + ", supplier=" + supplier + ", manufacturer=" + manufacturer + ", poNumber=" + poNumber + ", poLine=" + poLine + ", critCode=" + critCode + ", critDesc=" + critDesc + ", critRev=" + critRev + ", aql=" + aql + ", measurementReq=" + measurementReq + ", planCode=" + planCode + ", critDate=" + critDate + ", whoModified=" + whoModified + ", sampleSize=" + sampleSize + ", specMin=" + specMin + ", target=" + target + ", specMax=" + specMax + ", units2=" + units2 + ", firstarticle=" + firstarticle + ", engineering=" + engineering + ", lotByLot=" + lotByLot + ", periodicInsp=" + periodicInsp + ", classification=" + classification + ", inspectionLevel=" + inspectionLevel + ", displayOrder=" + displayOrder + ", skillLevel=" + skillLevel + ", instMtsn=" + instMtsn + ", percentQty=" + percentQty + ", appliesToCertify=" + appliesToCertify + ", sourceInsp=" + sourceInsp + ", RStatus=" + RStatus + ", spcCritSn=" + spcCritSn + ", attachmentGrp=" + attachmentGrp + ", businessUnit=" + businessUnit + ", periodType=" + periodType + ", frequencyType=" + frequencyType + ", frequency=" + frequency + ", quantityType=" + quantityType + ", quantity=" + quantity + ", dateExpires=" + dateExpires + ", dateNextLoad=" + dateNextLoad + ", quantityCount=" + quantityCount + ", approvedBy=" + approvedBy + ", dateApproved=" + dateApproved + ", critStatus=" + critStatus + ", accountability=" + accountability + ", referenceLocation=" + referenceLocation + ", attachmentGrpTemplate=" + attachmentGrpTemplate + ", negativeTolerance=" + negativeTolerance + ", bilateralTolerance=" + bilateralTolerance + ", positiveTolerance=" + positiveTolerance + ", measurementType=" + measurementType + ", toleranceType=" + toleranceType + ", preloadQtyType=" + preloadQtyType + ", numberRowsPerPiece=" + numberRowsPerPiece + ", attachmentGrpViewable=" + attachmentGrpViewable + ", gdtPrimary=" + gdtPrimary + ", gdtDescription=" + gdtDescription + ", toolNumbersRequired=" + toolNumbersRequired + ", minimumNumberToolsRequired=" + minimumNumberToolsRequired + ", componentPartNumber=" + componentPartNumber + ", allowAttributeSpecs=" + allowAttributeSpecs + ", hostMrpType=" + hostMrpType + ", hostLastImportDate=" + hostLastImportDate + ", siteCode=" + siteCode + ", customerNumber=" + customerNumber + ", hostOrganization=" + hostOrganization + ", defectLocation=" + defectLocation + ", minimumDecimalPrecision=" + minimumDecimalPrecision + ", isApprovedByModified=" + isApprovedByModified + ", isInstTextRevised=" + isInstTextRevised + ", instText=" + instText + ", error=" + error + ", machineCapable=" + machineCapable + ", machineDataRetrievalMethod=" + machineDataRetrievalMethod + ", machineDataDeviceId=" + machineDataDeviceId + '}';
     }
     
 }

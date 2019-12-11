@@ -1,4 +1,4 @@
-// LINT_TAG B4ACE4D53500FACA29E53C5884984AC7D60BF84CEB8F2D4294C78E5EC394D3A9
+// LINT_TAG 462DA03025446E03C459797F4393A61988E197250D74E9FD29F73834D9F90BCF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.domain.TmTrainingType;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.Date;
 import java.util.List;
+import static java.util.Objects.isNull;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -377,8 +378,10 @@ public class TmCodeMaintDAO extends BaseDAO{
         Criteria cr = session.createCriteria(TmSetup.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.addOrder((Order.desc("tmsetupSn")));
-        List<TmSetup> tmSetupList = cr.list();   
-        tmSetupList.get(0).setIsActive("A");
+        List<TmSetup> tmSetupList = cr.list(); 
+        if(!isNull(tmSetupList) && tmSetupList.size() > 0){
+            tmSetupList.get(0).setIsActive("A");
+        }
         return tmSetupList;        
     }
     

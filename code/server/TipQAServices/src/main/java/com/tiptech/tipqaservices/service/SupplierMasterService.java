@@ -1,4 +1,4 @@
-// LINT_TAG E9F3D564602DC5B2E2458EB472C766B67F4D8C68079E61B387105C7B621CE4B9
+// LINT_TAG FD85FFC3B9CD2E354AB827179D9702DBD3BCA86B3B9CE418F44450214E7F2194
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -85,7 +85,6 @@ import com.tiptech.tipqadatamodel.dto.DmDocumentSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.EffectiveDateFlagsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormPoListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GBusinessUnitResponseDTO;
-import com.tiptech.tipqadatamodel.dto.GVendorResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartStatusListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartStatusMassUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartStatusMassUpdateResponseDTO;
@@ -147,6 +146,7 @@ import com.tiptech.tipqadatamodel.dto.SrQICRanksPreviewRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SrQICRanksPreviewResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierListItemDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierMasterAssocitedDocumentsForReportDTO;
+import com.tiptech.tipqadatamodel.dto.ValidateGVendorsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.VendorContactDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes.EMAIL_TYPE;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MODULE_NAME;
@@ -164,6 +164,7 @@ import com.tiptech.tipqaservices.dto.SupplierSiteCodeListDTO;
 import com.tiptech.tipqaservices.dto.SupplierSiteCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierStatusListResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierStatusUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.ValidateGVendorsResponseDTO;
 import java.io.File;
 import java.io.IOException;
 import java.math.BigDecimal;
@@ -2344,15 +2345,6 @@ public class SupplierMasterService {
         return response;
     }
    
-   public GVendorResponseDTO getGVendorRecord ( GVendorRequestDTO req ) {
-        GVendorResponseDTO response = new GVendorResponseDTO();
-        if ( req.getVnumber() != null && req.getBusinessUnit() != null ) {
-            GVendor gVendor = null;
-            gVendor = gVendorDAO.getGVendorRecord( req.getVnumber(), req.getBusinessUnit() );
-            response.setGvendor(gVendor);
-        }
-        return response;
-    }
    
    public VendorContactDTO getReportEmail(String supplier, String siteCode, String busUnit, String type) {
         SupplierBySiteCodeDTO buInfo = supplierMasterDAO.getSupplierBySiteCode( userInfo.getBusinessUnit() );
@@ -2473,5 +2465,18 @@ public class SupplierMasterService {
         }
         return result;
    }
-
+   
+   public ValidateGVendorsResponseDTO validateGVendors(ValidateGVendorsRequestDTO request){
+       ValidateGVendorsResponseDTO response = new ValidateGVendorsResponseDTO();
+       response.setIsValid(true);
+       List<String> supplierNumList = request.getSupplierNumList();
+       List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+       List<GVendor> gVendorList = gVendorDAO.getGVendorList(supplierNumList, businessUnitList);
+       response.setSuppliers(gVendorList);
+       if(gVendorList != null && (gVendorList.size() != supplierNumList.size())){
+           response.setIsValid(false);
+           response.setMessage("THE_SUPPLIER_NUMBER_IS_NOT_VALID_DO_YOU_WISH_TO_CONTINUE");
+       }
+       return response;
+   }
 }

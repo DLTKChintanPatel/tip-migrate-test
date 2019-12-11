@@ -1,4 +1,4 @@
-// LINT_TAG AB76CE9B9924DC4CD75D075B8BBDEB13228EE1782B6D855F1627DE9FE1E03125
+// LINT_TAG FA45B68321548410A6084AADBF6474C74A2F1F931506B2757384618DC7DEA41C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,11 @@
 
 package com.tiptech.tipqadatamodel.domain;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import java.util.Date;
 
 public class RiSubTierAssociation extends DomainBase {
     private long riSubTierAssociationPk;
@@ -14,6 +19,12 @@ public class RiSubTierAssociation extends DomainBase {
     private String businessUnit;
     private String subTierName;
     private String subTierNumber;
+    private String revisedBy;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    private Date dateRevised;
+    private Long riRecordRevision;
+    private String RStatus;
 
     public long getRiSubTierAssociationPk() {
         return riSubTierAssociationPk;
@@ -61,5 +72,37 @@ public class RiSubTierAssociation extends DomainBase {
 
     public void setSubTierNumber(String subTierNumber) {
         this.subTierNumber = subTierNumber;
+    }
+
+    public String getRevisedBy() {
+        return revisedBy;
+    }
+
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
+
+    public Date getDateRevised() {
+        return dateRevised;
+    }
+
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
+    }
+
+    public Long getRiRecordRevision() {
+        return riRecordRevision;
+    }
+
+    public void setRiRecordRevision(Long riRecordRevision) {
+        this.riRecordRevision = riRecordRevision;
+    }
+
+    public String getRStatus() {
+        return RStatus;
+    }
+
+    public void setRStatus(String RStatus) {
+        this.RStatus = RStatus;
     }
 }

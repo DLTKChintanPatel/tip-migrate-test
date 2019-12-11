@@ -1,4 +1,4 @@
-// LINT_TAG D42A6BDEBBCBC7BEC353188A540CC5124E3D34DB91B395C9238DAF48E1FECCBF
+// LINT_TAG D6A210033B6CDC498B2D8831FB212FE77E6A867230A48E42D182FAB7A2F1645E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,9 @@ import com.tiptech.tipqadatamodel.domain.CaApprovals;
 import com.tiptech.tipqadatamodel.domain.CaLetter;
 import com.tiptech.tipqadatamodel.domain.CaLinkedDocuments;
 import com.tiptech.tipqadatamodel.domain.CaProcessReport;
+import com.tiptech.tipqadatamodel.domain.CaSuprecPopDetailAudit;
+import com.tiptech.tipqadatamodel.domain.CaSuprecPopHeader;
+import com.tiptech.tipqadatamodel.domain.CaSuprecPopHeaderAudit;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.CalineCaCo;
@@ -56,6 +59,7 @@ import com.tiptech.tipqadatamodel.dto.CaParetoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaProcessReportFullDTO;
 import com.tiptech.tipqadatamodel.dto.CaResponsePendingResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaReportsActionPendingRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaSuprecPopDetailDTO;
 import com.tiptech.tipqadatamodel.dto.CaToAmRelationDTO;
 import com.tiptech.tipqadatamodel.dto.CaToChRelationDTO;
 import com.tiptech.tipqadatamodel.dto.CaVoidDTO;
@@ -3206,6 +3210,104 @@ public class CorrectiveActionDAO extends BaseDAO {
             throw e;
         }
         return isSuccess;
+    }
+    
+    public CaSuprecPopHeader getCaSupplierRecoveryPopupHeaderData(long casn, String businessUnit, String caLetter){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(CaSuprecPopHeader.class);
+        ca.add(Restrictions.eq("businessUnit", businessUnit));
+        ca.add(Restrictions.eq("casn", casn));
+        ca.add(Restrictions.eq("caLetter", caLetter));
+        CaSuprecPopHeader response = (CaSuprecPopHeader) ca.uniqueResult();
+        return response;
+    }
+    
+    public List<CaSuprecPopHeaderAudit> getCaSupplierRecoveryPopupHeaderAuditData(long casn, String businessUnit, String caLetter){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(CaSuprecPopHeaderAudit.class);
+        ca.add(Restrictions.eq("businessUnit", businessUnit));
+        ca.add(Restrictions.eq("casn", casn));
+        ca.add(Restrictions.eq("caLetter", caLetter));
+        List<CaSuprecPopHeaderAudit> response = ca.list();
+        return response;
+    }
+    
+    public List<CaSuprecPopDetailDTO> getCaSupplierRecoveryPopupDetailData(long casn, String businessUnit, String caLetter){
+        List<CaSuprecPopDetailDTO> response = new ArrayList<>();
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sb = new StringBuilder( 2048 );
+
+        sb.append(" SELECT ca.POPUP_ID, ca.CASN, ca.CANUMBER, ca.CA_LETTER, ca.CA_LETTER_ORD, \n");
+        sb.append(" ca.BUSINESS_UNIT, ca.REVISION, ca.WHO_MODIFIED, ca.DATE_MODIFIED, \n");
+        sb.append(" ca.SUPPLIER, ca.SITE_CODE, ca.REFERENCE_DOCUMENT, ca.DATE_ADDED, \n");
+        sb.append(" ca.DOCUMENT_TYPE, ca.DESCRIPTION, ca.ENTERED_BY, ca.LABOR_HOURS, \n");
+        sb.append(" ca.LABOR_RATE, ca.LABOR_COST, ca.OTHER_COST, ca.MATERIAL_COST, \n");
+        sb.append(" ca.TOTAL_COST, ca.RECOVERY_STATUS, ca.PROCESSED_BY, ca.DATE_PROCESSED, \n");
+        sb.append(" ca.ITEM_MTSN, ca.ITEM_ATTACHMENT_GRP, ca.RECOVERED_AMOUNT, \n");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sb.append("  AC_IDS1.FIRSTNAME || '  ' || AC_IDS1.LASTNAME AS ENTERED_BY_FULLNAME \n");
+        } else {
+            sb.append("  AC_IDS1.FIRSTNAME + ' ' + AC_IDS1.LASTNAME AS ENTERED_BY_FULLNAME \n");
+        }
+        sb.append(" FROM CA_SUPREC_POP_DETAIL ca \n ");
+        sb.append("LEFT JOIN AC_IDS AC_IDS1 ON (ca.ENTERED_BY = AC_IDS1.LOGINID) \n");
+        sb.append(" WHERE ca.BUSINESS_UNIT = :businessUnit \n");
+        sb.append(" AND ca.CASN = :casn \n");
+        sb.append(" AND ca.CA_LETTER = :caLetter \n");
+        
+        NativeQuery query = session.createNativeQuery( sb.toString() );
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("casn", casn);
+        query.setParameter("caLetter", caLetter);
+        
+        List<Object[]> qlist = query.list();
+        
+        for ( Object item[] : qlist ) {
+            CaSuprecPopDetailDTO dto = new CaSuprecPopDetailDTO();
+            dto.setPopupId(((Number) item[0]).longValue());
+            dto.setCasn(((Number) item[1]).longValue());
+            dto.setCanumber((String) item[2] );
+            dto.setCaLetter((String) item[3] );
+            dto.setCaLetterOrd(((Number) item[4]).longValue());
+            dto.setBusinessUnit((String) item[5] );
+            dto.setRevision(((Number) item[6]).longValue());
+            dto.setWhoModified((String) item[7] );
+            dto.setDateModified((Date) item[8] );
+            dto.setSupplier((String) item[9] );
+            dto.setSiteCode((String) item[10] );
+            dto.setReferenceDocument((String) item[11] );
+            dto.setDateAdded((Date) item[12] );
+            dto.setDocumentType((String) item[13] );
+            dto.setDescription((String) item[14] );
+            dto.setEnteredBy((String) item[15] );
+            dto.setLaborHours((BigDecimal) item[16]);
+            dto.setLaborRate((BigDecimal) item[17]);
+            dto.setLaborCost((BigDecimal) item[18]);
+            dto.setOtherCost((BigDecimal) item[19]);
+            dto.setMaterialCost(((BigDecimal) item[20]));
+            dto.setTotalCost((BigDecimal) item[21]);
+            dto.setRecoveryStatus((String) item[22] );
+            dto.setProcessedBy((String) item[23] );
+            dto.setDateProcessed((Date) item[24] );
+            dto.setItemMtsn(((Number) item[25]).longValue());
+            dto.setItemAttachmentGrp(((Number) item[26]).longValue());
+            dto.setRecoveredAmount((BigDecimal) item[27]);
+            dto.setEnteredByName((String) item[28] );
+
+            response.add( dto );
+        }
+        
+        return response;
+    }
+    
+    public List<CaSuprecPopDetailAudit> getCaSupplierRecoveryPopupDetailAuditData(long casn, String businessUnit, String caLetter){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(CaSuprecPopDetailAudit.class);
+        ca.add(Restrictions.eq("businessUnit", businessUnit));
+        ca.add(Restrictions.eq("casn", casn));
+        ca.add(Restrictions.eq("caLetter", caLetter));
+        List<CaSuprecPopDetailAudit> response = ca.list();
+        return response;
     }
     
     public List<ProcessAgentEscalationCaDTO> getCorrectList(String caStatus, String businessUnit){

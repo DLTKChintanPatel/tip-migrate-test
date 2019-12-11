@@ -1,4 +1,4 @@
-// LINT_TAG 12D473689C6ADCAB2695F9A5D296A416F99C657F2110C8C5F7A5941ED6C20F4F
+// LINT_TAG D08A28020EB2BD056701B66CCB10608DBAE21091C2CFA0725DD1545560D4DF86
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
@@ -263,22 +263,28 @@ public final class EnumTypes {
     };
     
     public static enum MRP_TYPE {
-        DELTEK ("DELTEK"),
-        INFOR ("INFOR"),
-        MANUGISTICS ("MANU"),
-        ORACLE ("ORACLE"),
-        SAP ("SAP"),
-        CRONS ("CRONS"),
-        REPORTS("REPORTS"),
-        TIPQA ("TIPQA");
+        DELTEK ("DELTEK", "IDeltek"),
+        INFOR ("INFOR", "IInfor"),
+        MANUGISTICS ("MANU", "IManu"),
+        ORACLE ("ORACLE", "IOracle"),
+        SAP ("SAP", "ISAP"),
+        CRONS ("CRONS", "Crons"),
+        REPORTS("REPORTS", "Reports"),
+        TIPQA ("TIPQA", "IGeneric");
 
         private final String value;
+        private final String interfaceKeyId;
         private static final Map<String, MRP_TYPE> ENUM_MAP;
 
-        private MRP_TYPE(String value) {
+        private MRP_TYPE(String value, String interfaceKeyId) {
             this.value = value;
+            this.interfaceKeyId = interfaceKeyId;
         }
 
+        public String getInterfaceKeyId() {
+            return interfaceKeyId;
+        }
+        
         public String getValue() {
             return value;
         }
@@ -303,6 +309,16 @@ public final class EnumTypes {
                 }
             }
             return namedMRPTypes;
+        }
+        
+        public static List<String> getInterfaceKeyIds() {
+            List<String> interfaceKeyIds = new ArrayList<String> ();
+            for(MRP_TYPE mrpType : MRP_TYPE.values()) {
+                if(!(mrpType.equals(MRP_TYPE.CRONS) || mrpType.equals(MRP_TYPE.REPORTS)) ) {
+                    interfaceKeyIds.add(mrpType.getInterfaceKeyId());
+                }
+            }
+            return interfaceKeyIds;
         }
         
         public static List<String> getAllMRPTypes() {

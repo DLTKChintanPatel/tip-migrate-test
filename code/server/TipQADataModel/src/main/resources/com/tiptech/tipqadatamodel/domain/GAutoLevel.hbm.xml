@@ -2,111 +2,112 @@
 <!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
 <!-- Generated Oct 27, 2015 7:59:59 AM by Hibernate Tools 4.3.1 -->
 <hibernate-mapping>
-  <class name="com.tiptech.tipqadatamodel.domain.GAutoLevel" optimistic-lock="version" table="G_AUTO_LEVEL">
-    <comment>Automatic Sampling Levels for RI/IP</comment>
-    <id name="GAutoLevelPk" type="long">
-      <column name="G_AUTO_LEVEL_PK" precision="10" scale="0"/>
-      <generator class="native">
-          <param name="sequence">G_AUTO_LEVEL_SEQ</param>
-      </generator>
-    </id>
-    <property name="autoLevel" type="string">
-      <column length="20" name="AUTO_LEVEL" not-null="true">
-        <comment>Automatic Level for inspections of this type.</comment>
-      </column>
-    </property>
-    <property name="autoLevelDesc" type="string">
-      <column length="60" name="AUTO_LEVEL_DESC">
-        <comment>Auto Level Description : An explanation of the Auto Level.</comment>
-      </column>
-    </property>
-    <property name="autoLevelOrder" type="long">
-      <column name="AUTO_LEVEL_ORDER" not-null="true" precision="10" scale="0">
-        <comment>Display Order (Global): The display order field is used to indicate the sequencial listing of the data element that will be presented to the
-                user</comment>
-      </column>
-    </property>
-    <property name="planCode" type="string">
-      <column length="20" name="PLAN_CODE">
-        <comment>Sample Method: A user-defined field that indicates within an inspection criteria the selected sample method. This parameter establishes a default Sample
-                Method that will fill in automatically when generating a new Common or Specific criteria. If desired, the user can change the sample setup on the criteria screen.
-                This functionality is simply a time saving technique.</comment>
-      </column>
-    </property>
-    <property name="inspectionLevel" type="string">
-      <column length="20" name="INSPECTION_LEVEL">
-        <comment>Inspection Level: The level of Inspection associated with Mil Std 105E or ANSI Spec for sampling inspection characteristics. This parameter establishes a
-                default Inspection Level that will fill in automatically when generating a new Common or Specific criteria. If desired, the user can change the sample setup on the
-                criteria screen. This functionality is simply a time saving technique.</comment>
-      </column>
-    </property>
-    <property name="aql" type="big_decimal">
-      <column name="AQL" precision="8" scale="4">
-        <comment>AQL (Acceptable Quality Level): This parameter establishes a default AQL that will fill in automatically when generating a new Common or Specific
-                criteria. If desired, the user can change this default sample setup on the criteria maintenance screen. This functionality is simply a time saving
-                technique</comment>
-      </column>
-    </property>
-    <property name="percentQty" type="java.lang.Long">
-      <column name="PERCENT_QTY" precision="10" scale="0">
-        <comment>Quantity / Percent: Displays fixed or percent quantity for sample method</comment>
-      </column>
-    </property>
-    <property name="businessUnit" type="string">
-      <column length="3" name="BUSINESS_UNIT" not-null="true">
-        <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
-                system.</comment>
-      </column>
-    </property>
-    <property name="tipDefault" type="string">
-      <column length="1" name="TIP_DEFAULT" not-null="true">
-        <comment>Tip Default: Indicator of a non-editable or removable row of data.</comment>
-      </column>
-    </property>
-    <property name="sampleType" type="string">
-      <column length="4" name="SAMPLE_TYPE" not-null="true"/>
-    </property>
-  </class>
+    <class name="com.tiptech.tipqadatamodel.domain.GAutoLevel" optimistic-lock="version" table="G_AUTO_LEVEL">
+        <comment>Automatic Sampling Levels for RI/IP</comment>
+        <id name="GAutoLevelPk" type="long">
+            <column name="G_AUTO_LEVEL_PK" precision="10" scale="0"/>
+            <generator class="native">
+                <param name="sequence">G_AUTO_LEVEL_SEQ</param>
+            </generator>
+        </id>
+        <property name="autoLevel" type="string">
+            <column length="20" name="AUTO_LEVEL" not-null="true">
+                <comment>Automatic Level for inspections of this type.</comment>
+            </column>
+        </property>
+        <property name="autoLevelDesc" type="string">
+            <column length="60" name="AUTO_LEVEL_DESC">
+                <comment>Auto Level Description : An explanation of the Auto Level.</comment>
+            </column>
+        </property>
+        <property name="autoLevelOrder" type="long">
+            <column name="AUTO_LEVEL_ORDER" not-null="true" precision="10" scale="0">
+                <comment>Display Order (Global): The display order field is used to indicate the sequencial listing of the data element that will be presented to the
+                    user</comment>
+            </column>
+        </property>
+        <property name="planCode" type="string">
+            <column length="20" name="PLAN_CODE">
+                <comment>Sample Method: A user-defined field that indicates within an inspection criteria the selected sample method. This parameter establishes a default Sample
+                    Method that will fill in automatically when generating a new Common or Specific criteria. If desired, the user can change the sample setup on the criteria screen.
+                    This functionality is simply a time saving technique.</comment>
+            </column>
+        </property>
+        <property name="inspectionLevel" type="string">
+            <column length="20" name="INSPECTION_LEVEL">
+                <comment>Inspection Level: The level of Inspection associated with Mil Std 105E or ANSI Spec for sampling inspection characteristics. This parameter establishes a
+                    default Inspection Level that will fill in automatically when generating a new Common or Specific criteria. If desired, the user can change the sample setup on the
+                    criteria screen. This functionality is simply a time saving technique.</comment>
+            </column>
+        </property>
+        <property name="aql" type="big_decimal">
+            <column name="AQL" precision="8" scale="4">
+                <comment>AQL (Acceptable Quality Level): This parameter establishes a default AQL that will fill in automatically when generating a new Common or Specific
+                    criteria. If desired, the user can change this default sample setup on the criteria maintenance screen. This functionality is simply a time saving
+                    technique</comment>
+            </column>
+        </property>
+        <property name="percentQty" type="java.lang.Long">
+            <column name="PERCENT_QTY" precision="10" scale="0">
+                <comment>Quantity / Percent: Displays fixed or percent quantity for sample method</comment>
+            </column>
+        </property>
+        <property name="businessUnit" type="string">
+            <column length="3" name="BUSINESS_UNIT" not-null="true">
+                <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
+                    system.</comment>
+            </column>
+        </property>
+        <property name="tipDefault" type="string">
+            <column length="1" name="TIP_DEFAULT" not-null="true">
+                <comment>Tip Default: Indicator of a non-editable or removable row of data.</comment>
+            </column>
+        </property>
+        <property name="sampleType" type="string">
+            <column length="4" name="SAMPLE_TYPE" not-null="true"/>
+        </property>
+        <one-to-one name="gAutoLevelExt" cascade="all" />
+    </class>
 
-  <database-object>
-    <create>
-      CREATE UNIQUE INDEX "G_AUTO_LEVEL_PK" ON "G_AUTO_LEVEL" ("G_AUTO_LEVEL_PK") 
-    </create>
-    <drop></drop>
-  </database-object>
-
-
-  <database-object>
-    <create>
-      CREATE UNIQUE INDEX "G_AUTO_LEVEL001" ON "G_AUTO_LEVEL" ("AUTO_LEVEL", "BUSINESS_UNIT") 
-    </create>
-    <drop></drop>
-  </database-object>
+    <database-object>
+        <create>
+            CREATE UNIQUE INDEX "G_AUTO_LEVEL_PK" ON "G_AUTO_LEVEL" ("G_AUTO_LEVEL_PK")
+        </create>
+        <drop></drop>
+    </database-object>
 
 
-
-  <database-object>
-    <create>
-      CREATE SEQUENCE  "G_AUTO_LEVEL_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
-    </create>
-    <drop></drop>
-    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
-  </database-object>
+    <database-object>
+        <create>
+            CREATE UNIQUE INDEX "G_AUTO_LEVEL001" ON "G_AUTO_LEVEL" ("AUTO_LEVEL", "BUSINESS_UNIT")
+        </create>
+        <drop></drop>
+    </database-object>
 
 
-  <database-object>
-    <create>
-      
-        CREATE OR REPLACE EDITIONABLE TRIGGER "G_AUTO_LEVEL_TRG" 
-      BEFORE INSERT ON G_AUTO_LEVEL
-      FOR EACH ROW 
-       WHEN ((NEW.G_AUTO_LEVEL_PK IS NULL) OR (NEW.G_AUTO_LEVEL_PK &lt; 1)) BEGIN
-        :NEW.G_AUTO_LEVEL_PK := G_AUTO_LEVEL_SEQ.NEXTVAL; 
-      END;
-      ALTER TRIGGER "G_AUTO_LEVEL_TRG" ENABLE
-    </create>
-    <drop></drop>
-    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
-  </database-object>
+
+    <database-object>
+        <create>
+            CREATE SEQUENCE  "G_AUTO_LEVEL_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
+
+
+    <database-object>
+        <create>
+
+            CREATE OR REPLACE EDITIONABLE TRIGGER "G_AUTO_LEVEL_TRG"
+            BEFORE INSERT ON G_AUTO_LEVEL
+            FOR EACH ROW
+            WHEN ((NEW.G_AUTO_LEVEL_PK IS NULL) OR (NEW.G_AUTO_LEVEL_PK &lt; 1)) BEGIN
+            :NEW.G_AUTO_LEVEL_PK := G_AUTO_LEVEL_SEQ.NEXTVAL;
+            END;
+            ALTER TRIGGER "G_AUTO_LEVEL_TRG" ENABLE
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
 
 </hibernate-mapping>

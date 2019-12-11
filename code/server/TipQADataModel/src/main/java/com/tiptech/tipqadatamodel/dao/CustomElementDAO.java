@@ -1,4 +1,4 @@
-// LINT_TAG 7321315D5169D51E3AEA132907157E879A0E4B1DF09E9A9C62F74E46C99788C5
+// LINT_TAG 74E95E284E31772305D96CAA53C2A2D255FB07BF3170F8FF9B8E792EACAF018E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -75,6 +75,11 @@ public class CustomElementDAO extends BaseDAO {
         if(!StringHelper.isNullorEmpty(serialNum)) {
             maxRevisionQuery.add(Restrictions.eq("serialNum", serialNum));
         }
+        if(!StringHelper.isNullorEmpty(screenName)) {
+            maxRevisionQuery.add(Restrictions.eq("screenName", screenName));
+        } else {
+            maxRevisionQuery.add(Restrictions.eq("screenName", "shopData"));
+        }
         maxRevisionQuery.setProjection(proj);
         Criteria cr = session.createCriteria(SnCustomData.class);
         cr.add(Restrictions.eq("elementId", elementId));
@@ -85,11 +90,10 @@ public class CustomElementDAO extends BaseDAO {
         if(!StringHelper.isNullorEmpty(screenName)) {
             cr.add(Restrictions.eq("screenName", screenName));
         } else {
-            cr.add(Restrictions.eq("screenName", screenName));
+            cr.add(Restrictions.eq("screenName", "shopData"));
         }
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
-        cr.add(Restrictions.eq("screenName", screenName));
         SnCustomData result = (SnCustomData) cr.uniqueResult();
         if(!isNull(result)) {
            session.evict(result);   //Detach object from hibernate so further updateRelation will not persist in database

@@ -1,4 +1,4 @@
-// LINT_TAG FC8F7F91BEFCC49A8CED681AF9BD26925360375062EA2F5CD88F6996C8919742
+// LINT_TAG EF4868B9AE19DD9E75BF012F05355469F8ECAED4052580994C52DE6471E4FD21
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -126,6 +126,7 @@ import com.tiptech.tipqadatamodel.domain.GActionCodes;
 import com.tiptech.tipqadatamodel.domain.GAqlSample;
 import com.tiptech.tipqadatamodel.domain.GAqlSampleExt;
 import com.tiptech.tipqadatamodel.domain.GAutoLevel;
+import com.tiptech.tipqadatamodel.domain.GAutoLevelExt;
 import com.tiptech.tipqadatamodel.domain.GBinLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
@@ -288,6 +289,7 @@ import com.tiptech.tipqadatamodel.dto.FindingCodeDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindingCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindingCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GAqlSampleDTO;
+import com.tiptech.tipqadatamodel.dto.GAutoLevelDTO;
 import com.tiptech.tipqadatamodel.dto.GDllCodeTypesDTO;
 import com.tiptech.tipqadatamodel.dto.GPlanApprTypeApprGrpListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GPlanApprTypeApprGrpListResponseDTO;
@@ -572,6 +574,9 @@ import com.tiptech.tipqaservices.dto.OperationStatusListResponseDTO;
 import com.tiptech.tipqaservices.dto.PartCriticalityUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.PartCriticalityUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ProcessCodeListResponseDTO;
+import com.tiptech.tipqaservices.dto.SampleAdjustListReponseDTO;
+import com.tiptech.tipqaservices.dto.SampleAdjustRequestDTO;
+import com.tiptech.tipqaservices.dto.SampleAdjustSetupReponseDTO;
 import com.tiptech.tipqaservices.dto.SaveCountryCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveCountryCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateTitleOccupationRequestDTO;
@@ -5057,7 +5062,7 @@ public class CommonCodeMaintService {
         }
         return response;
     }
-
+    
     public GetSampleMethodToSampleSizeListResponseDTO getSampleMethodToSampleSizeList(GetSampleMethodToSampleSizeListRequestDTO request) {
         GetSampleMethodToSampleSizeListResponseDTO response = new GetSampleMethodToSampleSizeListResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
@@ -5132,6 +5137,115 @@ public class CommonCodeMaintService {
             requestResponse.setPlanCode(request.getPlanCode());
             response = getSampleMethodToSampleSizeList(requestResponse);
         }
+        return response;
+    }
+    
+    @Transactional
+    public SampleAdjustListReponseDTO getSampleAdjustList(SampleAdjustRequestDTO req) {
+        SampleAdjustListReponseDTO response = new SampleAdjustListReponseDTO();
+        
+        Session session = sessionFactory.getCurrentSession();
+        
+        List<GAutoLevelDTO> autoLevelList = gAutoLevelDAO.getAutoLevelList(session, req.getBusinessUnit(), req.getPlanCode(), req.getAql(), req.getAutoLevel(), req.getAutoLevelDesc(), req.getAutoLevelOrder(), req.getInspectionLevel(), req.getPercentQty(), req.getSampleType(), null);
+        
+        response.setAutoLevelList(autoLevelList);
+        
+        return response;
+    }
+    
+    @Transactional
+    public SampleAdjustSetupReponseDTO getSampleAdjustSetup(SampleAdjustRequestDTO req) {
+        SampleAdjustSetupReponseDTO response = new SampleAdjustSetupReponseDTO();
+        
+        Session session = sessionFactory.getCurrentSession();
+        
+        List<GSamplePlans> planList = gSamplePlanDAO.getSamplePlanList(session, req.getBusinessUnit(), null, null, null, null, null, null);
+        response.setSamplePlans(planList);
+        
+        List<GSampleLevels> levelList = gSampleLevelsDAO.getSampleLevelsList(session, req.getBusinessUnit(), null, null, null, null);
+        response.setSampleLevels(levelList);
+        
+        List<GAqlSample> aqlList = gAqlSampleDAO.getAqlSampleList(session, req.getBusinessUnit(), null, null, null, null, null, null, "A", null);
+        response.setAqlSample(aqlList);
+        
+        return response;
+    }
+    
+    private String validateAutoLevel(Session session, SampleAdjustRequestDTO req) {
+        if ( !"AUTO".equals(req.getSampleType()) && (req.getgAutoLevelPk() == null || req.getgAutoLevelPk() < 1) ) {
+            // cannot create a non-AUTO
+            return "CANNOT_CREATE_SAMPLE_ADJUST_NON_AUTO";
+        }
+        if ( req.getAutoLevelOrder() < 1 ) {
+            return "PLEASE_ENTER_A_DISAPLAY_ORDER";
+        }
+        if ( ("F".equals(req.getPlanCode()) || "%".equals(req.getPlanCode())) && (req.getPercentQty() == null || req.getPercentQty() < 1 )  ) {
+            return "PLEASE_ENTER_QTY_OR_PERC";
+        }
+        if (StringUtils.isBlank(req.getAutoLevel())) {
+            return "PLEASE_ENTER_AUTO_LEVEL";
+        }
+        // check for dup auto-level
+        if (req.getgAutoLevelPk() == null || req.getgAutoLevelPk() < 1) {
+            List<GAutoLevelDTO> autoLevelList = gAutoLevelDAO.getAutoLevelList(session, req.getBusinessUnit(), null, null, req.getAutoLevel(), null, null, null, null, req.getSampleType(), null);
+            if (!autoLevelList.isEmpty()) {
+                return "DUP_AUTO_LEVEL_EXISTS";
+            }
+        }
+        return "";
+    }
+    
+    @Transactional
+    public SampleAdjustListReponseDTO saveSampleAdjustDetail(SampleAdjustRequestDTO req) {
+        SampleAdjustListReponseDTO response = new SampleAdjustListReponseDTO();
+        
+        Session session = sessionFactory.getCurrentSession();
+         
+        String err = validateAutoLevel(session, req);
+        if (err.length() > 0) {
+            response.setMessage(err);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            return response;
+        }
+        
+        GAutoLevelDTO dto = new GAutoLevelDTO();
+        PropertyHelper.copyProperties(req, dto, PropertyHelper.getNullPropertyNames(req));
+                
+        String who = userInfo.getLoginId();
+        Date now = utilDAO.getDBCurrentDate(session);
+        dto.setRevisedBy(who);
+        dto.setDateRevised(now);
+        
+        GAutoLevelDTO res = gAutoLevelDAO.saveAutoLevel(session, dto);
+        List<GAutoLevelDTO> rlist = new ArrayList<>();
+        rlist.add(res);
+        
+        response.setAutoLevelList(rlist);
+        
+        return response;
+    }
+    
+    @Transactional
+    public SuccessDTO deleteSampleAdjustDetail(SampleAdjustRequestDTO req) {
+        SuccessDTO response = new SuccessDTO();
+        
+        if (req.getgAutoLevelPk() == null || req.getgAutoLevelPk() < 1) {
+            throw new IllegalArgumentException("No Key Provided.");
+        }
+        
+        Session session = sessionFactory.getCurrentSession();
+        
+        GAutoLevel gAutoLevel = gAutoLevelDAO.getGAutoLevel(session, req.getgAutoLevelPk());
+        if (gAutoLevel == null) {
+            throw new IllegalArgumentException("RI_MASTER_NOT_FOUND");
+        }
+        GAutoLevelExt ext = gAutoLevel.getgAutoLevelExt();
+        if (ext != null) {
+            session.remove(ext);
+        }
+        session.remove(gAutoLevel);
+        
+        response.setSuccess(true);
         return response;
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG FE11D496256275F17B4D23F637BFB8A4C25AEE99CEFC318B125228A3E6AC94DE
+// LINT_TAG 71DC4ACAE1F9E8FAE45AABEB985530CF16D6A39FD640794BF8D948927325D258
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -558,7 +558,7 @@ public class WorkOrderService {
                             workOrderNew.setAlternate(planWithMaxRevision.getAlternate());
 
                             response.setWorkOrderManufacturingPlan(planWithMaxRevision);
-                            IntegrateRoutingWithWo(workOrderNew, planWithMaxRevision.getPlanNumber(), planWithMaxRevision.getPlanRevision(), planWithMaxRevision.getAlternate());
+                            IntegrateRoutingWithWo(workOrderNew, planWithMaxRevision.getPlanNumber(), planWithMaxRevision.getPlanRevision(), planWithMaxRevision.getAlternate(), gItemMasterExt.getManufacturingPlanRequired().equals("T"));
                         } else {
                             if (planWithMaxRevision.getPlanRevision() == 1 ) {
                                 response.setWorkOrderManufacturingPlan(new WorkOrderManufacturingDTO("AN_APPROVED_MANUFACTURING_PLAN_REQUIRED_BY_THE_PART_NUMBER_CANNOT_BE_FOUND"));
@@ -571,7 +571,7 @@ public class WorkOrderService {
                                         workOrderNew.setAlternate(record.getAlternate());
 
                                         response.setWorkOrderManufacturingPlan(record);
-                                        IntegrateRoutingWithWo(workOrderNew, record.getPlanNumber(), record.getPlanRevision(), record.getAlternate());
+                                        IntegrateRoutingWithWo(workOrderNew, record.getPlanNumber(), record.getPlanRevision(), record.getAlternate(), gItemMasterExt.getManufacturingPlanRequired().equals("T"));
                                         foundPlan = true;
                                         break;
                                     }
@@ -597,7 +597,7 @@ public class WorkOrderService {
                         workOrderNew.setTemplateRoutingSeqIdUsed(routeListResponseDTO.getRouteList().get(0).getRoutingSequenceId());
                         workOrderNew.setTemplateRouteRevUsed(routeListResponseDTO.getRouteList().get(0).getRouteRev());
                         workOrderNew.setTemplateRouteNumberUsed(routeListResponseDTO.getRouteList().get(0).getRouteNumber());
-                        AddWoOpStepRelation(workOrderNew);
+                        AddWoOpStepRelation(workOrderNew, false);
                     }
                 }
                 workOrderDAO.saveGWorkOrders(workOrderNew);
@@ -623,9 +623,14 @@ public class WorkOrderService {
                     userInfo.getLoginId(),
                     workOrderNew.getBusinessUnit());
 
+            GItemMasterExt gItemMasterExt = itemDAO.getItemMasterExt(workOrderNew.getPartNumber(), businessUnits);
             //Add new Specific instructions routing
             if(request.isSkipSpecificRouting() == false) {
-                AddWoOpStepRelation(workOrderNew);
+                if (gItemMasterExt != null && !StringHelper.isNullorEmpty(gItemMasterExt.getManufacturingPlanRequired()) && gItemMasterExt.getManufacturingPlanRequired().equals("T")) {
+                    AddWoOpStepRelation(workOrderNew, true);
+                } else {
+                    AddWoOpStepRelation(workOrderNew, false);
+                }
             } else {
                 //Update Work Order Operation Steps
                 List<WoOpStepResultTextDTO> opSteps = request.getWoOperationStepsList();
@@ -668,7 +673,7 @@ public class WorkOrderService {
         }
     }
     
-    public void IntegrateRoutingWithWo(GWorkOrders workOrderNew, Long planNumber, Long planRevision, String alternate) throws SQLException {
+    public void IntegrateRoutingWithWo(GWorkOrders workOrderNew, Long planNumber, Long planRevision, String alternate, boolean mfgPlanSpecific) throws SQLException {
         RoutingListRequestDTO routeListDTO = new RoutingListRequestDTO();
         
         routeListDTO.setPlanNumber(planNumber);
@@ -681,11 +686,11 @@ public class WorkOrderService {
             workOrderNew.setTemplateRoutingSeqIdUsed(routeListResponseDTO.getRouteList().get(0).getRoutingSequenceId());
             workOrderNew.setTemplateRouteRevUsed(routeListResponseDTO.getRouteList().get(0).getRouteRev());
             workOrderNew.setTemplateRouteNumberUsed(routeListResponseDTO.getRouteList().get(0).getRouteNumber());
-            AddWoOpStepRelation(workOrderNew);
+            AddWoOpStepRelation(workOrderNew, mfgPlanSpecific);
         }
     }
     
-    public void AddWoOpStepRelation(GWorkOrders workOrder) throws SQLException{
+    public void AddWoOpStepRelation(GWorkOrders workOrder, boolean mfgPlanSpecific) throws SQLException{
         //Remove old Records 
         List<String> businessUnits = businessUnitService.getBusinessUnitList(workOrder.getBusinessUnit());
         workOrderDAO.deleteWoStepRelation(workOrder.getWorkOrder(), null, businessUnits);
@@ -700,7 +705,7 @@ public class WorkOrderService {
             opStepReqDTO.setRouteNumber(workOrder.getTemplateRouteNumberUsed());
             opStepReqDTO.setPlanNumber(workOrder.getPlanNumber());
             opStepReqDTO.setPlanRevision(workOrder.getPlanRevision());
-            RoutingStepRelationResponseDTO opStepResponseDTO = routingCodeService.getRoutingStepRelation(opStepReqDTO, true);
+            RoutingStepRelationResponseDTO opStepResponseDTO = routingCodeService.getRoutingStepRelation(opStepReqDTO, mfgPlanSpecific);
             for(GRouteOperationSteps opSp : opStepResponseDTO.getOperationSteps()) {
                 GWorkOrderOperationSteps gWorkOrderOperationSteps = new GWorkOrderOperationSteps();
                 BeanUtils.copyProperties(workOrder, gWorkOrderOperationSteps);

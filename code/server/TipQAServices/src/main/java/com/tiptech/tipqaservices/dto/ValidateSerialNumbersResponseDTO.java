@@ -1,4 +1,4 @@
-// LINT_TAG 53ED0F890AB4CE8DCEC588A523BC5598FE028A9B635BA244B012E885275E7678
+// LINT_TAG 25B671E3ACB6541AC9F31CF3170C52C3AA9D6B70330272B3DD6953FF88B3B9AF
 package com.tiptech.tipqaservices.dto;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.List;
@@ -11,6 +11,8 @@ public class ValidateSerialNumbersResponseDTO extends BaseDTO {
     private List<String> serialNumbers;
     private Integer messageCode;
     private String messageText;
+    private String errorSerial;
+    private String errorPattern;
 
     public Integer getMessageCode() {
         return messageCode;
@@ -34,5 +36,21 @@ public class ValidateSerialNumbersResponseDTO extends BaseDTO {
 
     public void setMessageText(String messageText) {
         this.messageText = messageText;
+    }
+
+    public String getErrorSerial() {
+        return errorSerial;
+    }
+
+    public void setErrorSerial(String errorSerial) {
+        this.errorSerial = errorSerial;
+    }
+
+    public String getErrorPattern() {
+        return errorPattern;
+    }
+
+    public void setErrorPattern(String errorPattern) {
+        this.errorPattern = errorPattern;
     }
 }

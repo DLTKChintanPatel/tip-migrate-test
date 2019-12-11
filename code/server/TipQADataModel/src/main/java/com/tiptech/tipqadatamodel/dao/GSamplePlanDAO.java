@@ -1,4 +1,4 @@
-// LINT_TAG B9C760E1382373A62A85AE0A67D5008EBEAC61469D93E67FFDB0FDA978C5E4B7
+// LINT_TAG 209E5047EAB1F37F555E31A6FE929F57F694FEDEA6A6CD5D8B45ABE467A6E6D8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,11 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
+import org.apache.commons.lang3.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -47,6 +52,53 @@ public class GSamplePlanDAO extends BaseDAO{
         }
         List<GSamplePlans> repsonse = ca.list();
         return repsonse;
+    }
+    
+    public List<GSamplePlans> getSamplePlanList(Session session, String busUnit, String planCode, String planName, Long planOrder, String appliesToRi, String appliesToIp, String tipDefault) {
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GSamplePlans> criteria = builder.createQuery(GSamplePlans.class);
+        Root<GSamplePlans> root = criteria.from(GSamplePlans.class);
+
+        final List<Predicate> predicates = new ArrayList<>(7);
+
+        predicates.add(builder.equal(root.get("businessUnit"), busUnit));
+        if (StringUtils.isNotBlank(planCode)) {
+            if (planCode.contains("%") || planCode.contains("_")) {
+                predicates.add(builder.like(root.get("planCode"), planCode));
+            } else {
+                predicates.add(builder.equal(root.get("planCode"), planCode));
+            }
+        }
+        if (StringUtils.isNotBlank(planName)) {
+            if (planName.contains("%") || planName.contains("_")) {
+                predicates.add(builder.like(root.get("planName"), planName));
+            } else {
+                predicates.add(builder.equal(root.get("planName"), planName));
+            }
+        }
+        if (planOrder != null) {
+            predicates.add(builder.equal(root.get("planOrder"), planOrder));
+        }
+        if (StringUtils.isNotBlank(appliesToRi)) {
+            predicates.add(builder.equal(root.get("samplForRiTrace"), appliesToRi));
+        }
+        if (StringUtils.isNotBlank(appliesToIp)) {
+            predicates.add(builder.equal(root.get("samplForIpTrace"), appliesToIp));
+        }
+        if (StringUtils.isNotBlank(tipDefault)) {
+            predicates.add(builder.equal(root.get("tipDefault"), tipDefault));
+        }
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        
+        criteria.select(root).orderBy(
+            builder.asc(root.get("planOrder")),
+            builder.asc(root.get("planCode"))
+        );
+        
+        List<GSamplePlans> rlist = session.createQuery(criteria).getResultList();
+        
+        return rlist;        
     }
     
     @Transactional

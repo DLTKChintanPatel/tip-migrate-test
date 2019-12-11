@@ -1,4 +1,4 @@
-// LINT_TAG 3BAB8C1BA1CFA601EEA143B67C1B6F092FDBA729A55E3AA5F0D11BBCA1C7C1E4
+// LINT_TAG 57B92F85E38E1F6F02F9D016057EFF76072DA667F1EE6203D74DB2201881436A
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -17,6 +17,8 @@ import com.tiptech.tipqaservices.dto.ValidateSerialNumbersResponseDTO;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import static java.util.Objects.isNull;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.Set;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -62,6 +64,8 @@ public class SerialNumberRangeService {
     private String errMessage;
     private Integer messageCode;
     private String messageText;
+    private String errorSerial;
+    private String errorPattern;
     
     public List<String> checkSpecialCharacters( Pattern specialPat, List<String> serials ) {
         List<String> rejects = new ArrayList<>();
@@ -84,12 +88,12 @@ public class SerialNumberRangeService {
         SerialNumberRangeResponseDTO responseDTO = new SerialNumberRangeResponseDTO();
 
         //
-        if ( StringHelper.isNullorEmpty( requestDTO.getStartingSerial() ) && StringHelper.isNullorEmpty( requestDTO.getEndingSerial() ) ) {
+        if ( isNullorEmpty( requestDTO.getStartingSerial() ) && isNullorEmpty( requestDTO.getEndingSerial() ) ) {
             isSuccessful = false;
             messageCode = 5;
             errMessage = "Invalid SerialRange request : no Starting or Ending Serial";
         } else {
-            if ( StringHelper.isNullorEmpty( requestDTO.getSerialPattern() ) ) {
+            if ( isNullorEmpty( requestDTO.getSerialPattern() ) ) {
                 serials = getSerialNoPattern( requestDTO.getStartingSerial(), requestDTO.getEndingSerial(), requestDTO.getQuantity() );
             } else {
                 serials = getSerialWithPattern( requestDTO.getSerialPattern(), requestDTO.getStartingSerial(), requestDTO.getEndingSerial(), requestDTO.getQuantity() );
@@ -119,6 +123,8 @@ public class SerialNumberRangeService {
         errMessage = "";
         messageCode = 0;
         messageText = "";
+        errorSerial = null;
+        errorPattern = null;
 
         List<String> serials = null;
         ValidateSerialNumbersResponseDTO response = new ValidateSerialNumbersResponseDTO();
@@ -134,15 +140,26 @@ public class SerialNumberRangeService {
         }
         Pattern specialPat = null;
         String specialChars = null;
+        GItemMaster part = null;
+        
+        List<String> buList = businessUnitService.getBusinessUnitList( session, busUnit );
+        
+        if ( StringUtils.isNotEmpty( req.getPartNumber() ) ) {
+            part = itemDAO.getItemMaster( req.getPartNumber(), buList, session );
+        }
+//        
+//        GItemMaster itemFamily = new GItemMaster();
+//        if(!isNull(part)) {
+//            BeanUtils.copyProperties(part, itemFamily);
+//            if(!isNull(part.getPartFamily())) {
+//                itemFamily = itemDAO.getPartFamily(part.getPartFamily(), buList);
+//            }
+//        }
 
         if ( gBusUnit != null && "T".equals( gBusUnit.getActivateSnSpecialChars() ) && StringUtils.isNotEmpty( gBusUnit.getSpecialCharacters() ) ) {
             boolean specialCheck = true;
-            if ( StringUtils.isNotEmpty( req.getPartNumber() ) ) {
-                List<String> buList = businessUnitService.getBusinessUnitList( session, busUnit );
-                GItemMaster part = itemDAO.getItemMaster( req.getPartNumber(), buList, session );
-                if ( part != null && "T".equals( part.getAllowSnSpecialChars() ) ) {
-                    specialCheck = false;
-                }
+            if ( !isNull(part) && "T".equals( part.getAllowSnSpecialChars() ) ) {
+                specialCheck = false;
             }
             if ( specialCheck ) {
                 specialChars = gBusUnit.getSpecialCharacters();
@@ -169,12 +186,41 @@ public class SerialNumberRangeService {
                     errMessage = "SERIAL_IS_TOO_LONG";
                     messageCode = 0;
                     messageText = errMessage;
+                    errorSerial = serial;
+                    errorPattern = null;
                     isSuccessful = false;
                     break;
                 }
             }
         }
         
+//        if (isSuccessful && !isNullorEmpty(itemFamily.getPatternNumber())) {
+//            for (String serial : serials) {
+//                if (!serialPatternMatch(itemFamily.getPatternNumber(), serial)) {
+//                    errMessage = "SERIAL_DOES_NOT_MATCH_PATTERN";
+//                    messageCode = 0;
+//                    messageText = errMessage;
+//                    errorSerial = serial;
+//                    errorPattern = itemFamily.getPatternNumber();
+//                    isSuccessful = false;
+//                    break;
+//                }
+//            }
+//        }
+        
+        if (isSuccessful && !isNullorEmpty(req.getSerialPattern())) {
+            for (String serial : serials) {
+                if (!serialPatternMatch(req.getSerialPattern(), serial)) {
+                    errMessage = "SERIAL_DOES_NOT_MATCH_PATTERN";
+                    messageCode = 0;
+                    messageText = errMessage;
+                    errorSerial = serial;
+                    errorPattern = req.getSerialPattern();
+                    isSuccessful = false;
+                    break;
+                }
+            }
+        }
         if (isSuccessful && req.getQuantity() >= 0 && serials.size() + req.getPreexistSerialNumbers().size() > req.getQuantity()) {
             errMessage = "TOO_MANY_SERIALS";
             messageCode = 0;
@@ -182,7 +228,7 @@ public class SerialNumberRangeService {
             isSuccessful = false;
         }
 
-        if (isSuccessful && !"N".equals(req.getCheckDupPnSn()) && !StringHelper.isNullorEmpty(req.getModuleType())) {
+        if (isSuccessful && !"N".equals(req.getCheckDupPnSn()) && !isNullorEmpty(req.getModuleType())) {
             validateDuplicateSerial(session, serials, req);
         }
 
@@ -193,6 +239,8 @@ public class SerialNumberRangeService {
             response.setMessage( errMessage );
             response.setMessageCode( messageCode );
             response.setMessageText( messageText );
+            response.setErrorSerial( errorSerial );
+            response.setErrorPattern( errorPattern );
         }
 
         return response;
@@ -241,12 +289,12 @@ public class SerialNumberRangeService {
         }
 
         //
-        if ( StringHelper.isNullorEmpty( requestDTO.getStartingSerial() ) && StringHelper.isNullorEmpty( requestDTO.getEndingSerial() ) ) {
+        if ( isNullorEmpty( requestDTO.getStartingSerial() ) && isNullorEmpty( requestDTO.getEndingSerial() ) ) {
             isSuccessful = false;
             messageCode = 5;
             errMessage = "Invalid SerialRange request : no Starting or Ending Serial";
         } else {
-            if ( StringHelper.isNullorEmpty( requestDTO.getSerialPattern() ) ) {
+            if ( isNullorEmpty( requestDTO.getSerialPattern() ) ) {
                 serials = getSerialNoPattern( requestDTO.getStartingSerial(), requestDTO.getEndingSerial(), requestDTO.getQuantity() );
             } else {
                 serials = getSerialWithPattern( requestDTO.getSerialPattern(), requestDTO.getStartingSerial(), requestDTO.getEndingSerial(), requestDTO.getQuantity() );
@@ -262,7 +310,7 @@ public class SerialNumberRangeService {
                 }
             }
 
-            if ( isSuccessful && !"N".equals( requestDTO.getCheckDupPnSn() ) && !StringHelper.isNullorEmpty( requestDTO.getModuleType() ) ) {
+            if ( isSuccessful && !"N".equals( requestDTO.getCheckDupPnSn() ) && !isNullorEmpty( requestDTO.getModuleType() ) ) {
                 validateDuplicateSerial( session, serials, requestDTO );
             }
         }
@@ -386,24 +434,24 @@ public class SerialNumberRangeService {
         int e = 0;
         boolean intRange = false;
 
-        if ( !StringHelper.isNullorEmpty( startingSn ) && !serialPatternMatch( snPattern, startingSn ) ) {
+        if ( !isNullorEmpty( startingSn ) && !serialPatternMatch( snPattern, startingSn ) ) {
             isSuccessful = false;
             messageCode = 2;
             errMessage = "Starting Serial does not match pattern. ";
             return serials;
         }
 
-        if ( !StringHelper.isNullorEmpty( endingSn ) && !serialPatternMatch( snPattern, endingSn ) ) {
+        if ( !isNullorEmpty( endingSn ) && !serialPatternMatch( snPattern, endingSn ) ) {
             isSuccessful = false;
             messageCode = 3;
             errMessage = "Ending Serial does not match pattern. ";
             return serials;
         }
 
-        if ( !StringHelper.isNullorEmpty( startingSn ) && StringHelper.isNullorEmpty( endingSn ) && quantity <= 0 ) {
+        if ( !isNullorEmpty( startingSn ) && isNullorEmpty( endingSn ) && quantity <= 0 ) {
             // Only Stargin SN and pattern passed, return the SN
             serials.add( startingSn );
-        } else if ( StringHelper.isNullorEmpty( startingSn ) && !StringHelper.isNullorEmpty( endingSn ) ) {
+        } else if ( isNullorEmpty( startingSn ) && !isNullorEmpty( endingSn ) ) {
             // Only Ending SN and pattern passed, ignore qty and return the SN
             serials.add( endingSn );
         } else {
@@ -436,7 +484,7 @@ public class SerialNumberRangeService {
             serials = getSerialNumbers( midstr, endingSn, quantity, prefix, suffix, intRange );
 
             String lastSn = serials.get( serials.size() - 1 );
-            if ( !StringHelper.isNullorEmpty( endingSn ) && ( ( quantity > 0 && serials.size() != quantity ) || !lastSn.equals( endingSn ) ) ) {
+            if ( !isNullorEmpty( endingSn ) && ( ( quantity > 0 && serials.size() != quantity ) || !lastSn.equals( endingSn ) ) ) {
                 serials.clear();
                 isSuccessful = false;
                 messageCode = 1;

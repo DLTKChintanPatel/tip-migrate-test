@@ -1,4 +1,4 @@
-// LINT_TAG 2A698BA03F1A7359B075AA86435B38CCA4CBA5EC0C35925CA41B0A89CF6B9062
+// LINT_TAG 57C555F54201190365830A5C4D5824571C1432A77F04B4B7BDB26E135E23EC2E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -48,6 +48,7 @@ import javax.mail.internet.MimeMessage;
 import javax.mail.internet.MimeMultipart;
 import org.apache.commons.lang.exception.ExceptionUtils;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.commons.lang3.tuple.Pair;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.jsmpp.InvalidResponseException;
@@ -350,6 +351,40 @@ public class NotificationService {
         Multipart multipart = new MimeMultipart();
         multipart.addBodyPart(messageBodyPart1);
         multipart.addBodyPart(messageBodyPart2);
+
+        msg.setContent(multipart);
+        
+        msg.saveChanges();
+        
+        Transport.send(msg);
+    }
+    
+    public static void sendMultiPart(Session session, String fromEmail, String fromUser, String toEmail, String toUser, String subject, String body, Date sentDate, List<Pair<DataSource, String>> attachments) throws Exception {
+        MimeMessage msg = new MimeMessage(session);
+        if (StringUtils.isBlank(fromEmail)) {
+            fromEmail = defaultFrom;
+        }
+        msg.setFrom(new InternetAddress(fromEmail, fromUser));
+        msg.setSubject(subject, "UTF-8");
+        msg.setSentDate(sentDate);
+        InternetAddress[] addresses = InternetAddress.parse(toEmail, false);
+        if (addresses.length == 1) {
+            addresses[0].setPersonal(toUser);
+        }
+        msg.setRecipients(Message.RecipientType.TO, addresses);
+        
+        BodyPart messageBodyPart1 = new MimeBodyPart();
+        messageBodyPart1.setContent(body, "text/html");
+
+        Multipart multipart = new MimeMultipart();
+        multipart.addBodyPart(messageBodyPart1);
+        
+        for(Pair<DataSource, String> attachment : attachments) {
+            MimeBodyPart messageBodyPart2 = new MimeBodyPart();
+            messageBodyPart2.setDataHandler(new DataHandler(attachment.getLeft()));
+            messageBodyPart2.setFileName(attachment.getRight());
+            multipart.addBodyPart(messageBodyPart2);
+        }
 
         msg.setContent(multipart);
         

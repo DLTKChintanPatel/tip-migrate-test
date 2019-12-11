@@ -1,4 +1,4 @@
-// LINT_TAG A7EE2BBF59A52D5425AA0B48F9D6A958FC019847F4B1AD12E2DA87F18E254EE5
+// LINT_TAG 28999B00855CB4A029BEA1BA899A876D4DE3F80305364E5DE07B372509C4595B
 package com.tiptech.tipqaservices.dto;
 
 import java.util.List;
@@ -11,6 +11,7 @@ public class ValidateSerialNumbersRequestDTO {
     private List<String> serialNumbers;
     private List<String> preexistSerialNumbers;
     private Integer quantity;
+    private String serialPattern;
     private String businessUnit;
     private String moduleType;
     private String checkDupPnSn;
@@ -47,6 +48,14 @@ public class ValidateSerialNumbersRequestDTO {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public String getSerialPattern() {
+        return serialPattern;
+    }
+
+    public void setSerialPattern(String serialPattern) {
+        this.serialPattern = serialPattern;
     }
 
     public String getModuleType() {

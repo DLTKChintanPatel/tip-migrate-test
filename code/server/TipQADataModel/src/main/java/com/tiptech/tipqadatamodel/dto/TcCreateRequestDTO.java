@@ -1,4 +1,4 @@
-// LINT_TAG 8625E700910ACADED734AE0BE269F4A680D2C5236F00C9B536203DEF04DBB5D3
+// LINT_TAG 90E10D58EF24FE1B15B794BD26CD967F3222BF3FA448E6E8FA50E9783F790F50
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -35,6 +35,15 @@ public class TcCreateRequestDTO {
     private List<String> serialListToSkipValidation;
     private boolean onlyCreateSNUpper;
     private String receiverNum;
+    private boolean isLotCode;
+
+    public boolean isIsLotCode() {
+        return isLotCode;
+    }
+
+    public void setIsLotCode(boolean isLotCode) {
+        this.isLotCode = isLotCode;
+    }
 
     public String getWorkOrder() {
         return workOrder;

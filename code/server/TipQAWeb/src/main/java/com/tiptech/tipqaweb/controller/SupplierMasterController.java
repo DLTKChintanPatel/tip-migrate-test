@@ -1,4 +1,4 @@
-// LINT_TAG C721FD976AE262742FF069186D327F5069442E0BDA66C8ED790D9722D8F294E3
+// LINT_TAG AF329537964473CD2FF7C0019529D07F0EE2C1B822549C7AAA737658326D8F94
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -101,10 +101,12 @@ import com.tiptech.tipqaservices.service.ValidationService;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
 import com.tiptech.tipqadatamodel.aspect.LoggableProcessScreen;
-import com.tiptech.tipqadatamodel.dto.GVendorResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SrQICRanksPreviewRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SrQICRanksPreviewResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ValidateGVendorsRequestDTO;
 import com.tiptech.tipqaservices.dto.SiteDetailsListResultDTO;
+import com.tiptech.tipqaservices.dto.ValidateGVendorsResponseDTO;
+import com.tiptech.tipqaservices.service.SupplierSiteMigrationService;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -145,6 +147,10 @@ public class SupplierMasterController {
 
     public SupplierMasterController () {
     }
+    
+    @Autowired
+    private SupplierSiteMigrationService supplierSiteMigrationService;
+
 
     @LoggableList
     @RequestMapping( value = "/supplierMaster/getSupplierList", method = RequestMethod.PUT )
@@ -1188,19 +1194,35 @@ public class SupplierMasterController {
         return response;
     }
     
-    @RequestMapping( value = "/supplierMaster/getGVendor", method = RequestMethod.PUT )
-    public @ResponseBody
-    GVendorResponseDTO getGVendorRecord ( @RequestBody GVendorRequestDTO req ) {
-        GVendorResponseDTO result = null;
+    @RequestMapping( value = "/sm/validateGVendors", method = RequestMethod.PUT )
+    public ValidateGVendorsResponseDTO validateGVendors (@RequestBody ValidateGVendorsRequestDTO req) {
+        ValidateGVendorsResponseDTO result = null;
         try {
-            if ( req != null && req.validate() ) {
-                result = supplierMasterService.getGVendorRecord(req);
+            if (req != null && req.validate()) {
+                result = supplierMasterService.validateGVendors(req);
             }
         } catch ( Exception e ) {
-            result = new GVendorResponseDTO();
+            result = new ValidateGVendorsResponseDTO();
             logger.error( e.getMessage(), e );
             result.setMessage( e.getMessage() );
         }
         return result;
     }
+    
+    @RequestMapping( value = "/sm/testMigrateSupplierSiteData", method = RequestMethod.PUT )
+    public BaseDTO testMigrateSupplierSiteData (@RequestBody BaseRequestDTO req) {
+        BaseDTO response = new BaseDTO();
+        try {
+            if ( supplierSiteMigrationService.testMigrateSupplierSiteData(req.getBusinessUnit(), "N/A") ) {
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                response.setMessage("Voila!");
+            }
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
+            response.setMessage( e.getMessage() );
+        }
+        return response;
+    }
+    
+    
 }

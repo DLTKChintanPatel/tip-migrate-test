@@ -1,4 +1,4 @@
-// LINT_TAG 79C195981CF4B03A1C0C13BD54B5DE92618443EE44FC0D6CDCC70F250C6E7DE2
+// LINT_TAG CF4051996F2727F3EE14F368BFB2A100CB923BC722C13EE969F6D453A77D1333
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -964,14 +964,14 @@ public class GRouteCodeDAO extends BaseDAO{
         sql.append(" gmp.PART_REVISION ");
         sql.append(" FROM G_ROUTE_CODE rc ");
         if (req.getParentPlanNumber() != -1) {
-            sql.append(" INNER JOIN ( SELECT ROUTE_CODE, PLAN_NUMBER, PLAN_REVISION, ROUTING_SEQUENCE_ID, ROUTE_NUMBER, max(ROUTE_REV) as maxRev  from G_ROUTE_CODE ");
-            sql.append(" group by ROUTE_CODE, PLAN_NUMBER, PLAN_REVISION, ROUTING_SEQUENCE_ID, ROUTE_NUMBER) rd ");
-            sql.append(" on rc.ROUTE_CODE = rd.ROUTE_CODE AND rc.ROUTE_REV = rd.maxRev AND rc.PLAN_NUMBER = rd.PLAN_NUMBER AND rc.PLAN_REVISION = rd.PLAN_REVISION  ");
+            sql.append(" INNER JOIN ( SELECT ROUTE_CODE, PLAN_NUMBER, PLAN_REVISION, ROUTING_SEQUENCE_ID, ROUTE_NUMBER, BUSINESS_UNIT, max(ROUTE_REV) as maxRev  from G_ROUTE_CODE ");
+            sql.append(" group by ROUTE_CODE, PLAN_NUMBER, PLAN_REVISION, ROUTING_SEQUENCE_ID, ROUTE_NUMBER, BUSINESS_UNIT) rd ");
+            sql.append(" on rc.ROUTE_CODE = rd.ROUTE_CODE AND rc.BUSINESS_UNIT = rd.BUSINESS_UNIT AND rc.ROUTE_REV = rd.maxRev AND rc.PLAN_NUMBER = rd.PLAN_NUMBER AND rc.PLAN_REVISION = rd.PLAN_REVISION  ");
         }
         else {
-            sql.append(" INNER JOIN ( SELECT ROUTE_CODE, ROUTING_SEQUENCE_ID, ROUTE_NUMBER, max(ROUTE_REV) as maxRev  from G_ROUTE_CODE ");
-            sql.append(" group by ROUTE_CODE, ROUTING_SEQUENCE_ID, ROUTE_NUMBER) rd ");
-            sql.append(" on rc.ROUTE_CODE = rd.ROUTE_CODE AND rc.ROUTE_REV = rd.maxRev ");
+            sql.append(" INNER JOIN ( SELECT ROUTE_CODE, ROUTING_SEQUENCE_ID, ROUTE_NUMBER, BUSINESS_UNIT, max(ROUTE_REV) as maxRev  from G_ROUTE_CODE ");
+            sql.append(" group by ROUTE_CODE, ROUTING_SEQUENCE_ID, ROUTE_NUMBER, BUSINESS_UNIT) rd ");
+            sql.append(" on rc.ROUTE_CODE = rd.ROUTE_CODE AND rc.BUSINESS_UNIT = rd.BUSINESS_UNIT AND rc.ROUTE_REV = rd.maxRev ");
         }
         sql.append(" LEFT JOIN G_MANUFACTURING_PLAN gmp ON gmp.PLAN_NUMBER = rc.PLAN_NUMBER AND gmp.PLAN_REVISION = rc.PLAN_REVISION AND gmp.BUSINESS_UNIT = rc.BUSINESS_UNIT ");
         sql.append(" WHERE rc.BUSINESS_UNIT IN (:businessUnitList) ");

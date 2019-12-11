@@ -1,4 +1,4 @@
-// LINT_TAG 789AE3B61925D5B76F4C73F6D1C1A2B63DE9145759C904102B50D6265FF984D1
+// LINT_TAG CC811473AD8472B08996D56F2873DB56147AC99F5517C54F685C9E3580742892
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +20,7 @@ import com.tiptech.tipqadatamodel.domain.RiSampLevel;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
 import com.tiptech.tipqadatamodel.domain.RiSrcResult;
 import com.tiptech.tipqadatamodel.domain.RiSrcResultAudit;
+import com.tiptech.tipqadatamodel.domain.RiSubTierAssoAudit;
 import com.tiptech.tipqadatamodel.domain.RiSubTierAssociation;
 import com.tiptech.tipqadatamodel.domain.RiTime;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
@@ -2904,7 +2905,7 @@ public class ReceivingDAO extends BaseDAO {
     }
     
     @Transactional
-    public void saveNewRiSubTierAssociation(List <RiSubTierAssociation> toSave, List <RiSubTierAssociation> toDelete) {
+    public void saveNewRiSubTierAssociation(List <RiSubTierAssociation> toSave, List <RiSubTierAssociation> toDelete, List<RiSubTierAssoAudit> riSubTierAssoAuditList) {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
@@ -2915,6 +2916,14 @@ public class ReceivingDAO extends BaseDAO {
             }
             for (Object object: toSave) {
                 session.saveOrUpdate(object);
+            }
+            for(RiSubTierAssociation item: toSave) {
+                RiSubTierAssoAudit riSubTierAssoAudit = new RiSubTierAssoAudit();
+                copyProperties(item, riSubTierAssoAudit);
+                riSubTierAssoAuditList.add(riSubTierAssoAudit);
+            }
+            for(Object object : riSubTierAssoAuditList){
+                session.save(object);
             }
             tx.commit();
         } catch (Exception e) {
@@ -3079,6 +3088,13 @@ public class ReceivingDAO extends BaseDAO {
         }
 
         return result;
+    }
+    
+    @Transactional
+    public RiRecord getRiRecordByPk(long riRecordPk){
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "riRecordPk", riRecordPk));
+        return querySingle(RiRecord.class, conditions);
     }
     
     @Transactional

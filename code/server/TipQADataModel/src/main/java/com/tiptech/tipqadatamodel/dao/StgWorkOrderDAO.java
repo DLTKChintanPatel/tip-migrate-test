@@ -1,4 +1,4 @@
-// LINT_TAG 21E30AECF70C99F2A4FDD3E87E3EB07C32824383E04A3499AAFDDAC336BBAA81
+// LINT_TAG 21086C8B726E45957C1026E6A2FBE2B25B8CA23CF656E6D5C86609868F576784
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -149,9 +149,14 @@ public class StgWorkOrderDAO extends BaseDAO{
         
         StringBuilder sql = new StringBuilder(1024);
         sql.append("select JOBDATE, CONFIG_EFF_DATE, ORDER_QTY, \n");
-        sql.append(" (select count(UL_SERIAL_NUMBER) from SN_UPPER_LEVEL ");
+        sql.append(" (select count(*) from SN_UPPER_LEVEL ");
         sql.append("        where BUSINESS_UNIT = :businessUnit \n");
-        sql.append("            and UL_SERIAL_NUMBER = :serialNumber and UL_PART_NUMBER = :partNumber and WORK_ORDER = :workOrder \n");
+        if(serialNumber != null){
+            sql.append("            and UL_SERIAL_NUMBER = :serialNumber \n");
+        }else{
+            sql.append("            and UL_SERIAL_NUMBER IS NULL \n");
+        }
+        sql.append("            and UL_PART_NUMBER = :partNumber and WORK_ORDER = :workOrder \n");
         sql.append("            and UL_PART_REV = :partRev and (R_STATUS = 'A' or R_STATUS = 'D')) as DOES_CONFIG_EXIST, \n");
         sql.append(" (select count(ULSN) from SN_BOM_UPPER "); 
         sql.append("        where BUSINESS_UNIT = :businessUnit and UL_PART_NUMBER = :partNumber \n");
@@ -167,7 +172,9 @@ public class StgWorkOrderDAO extends BaseDAO{
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("workOrder", workOrder);
-        query.setParameter("serialNumber", serialNumber);
+        if(serialNumber != null){
+           query.setParameter("serialNumber", serialNumber);
+        }        
         query.setParameter("partNumber", partNumber);
         query.setParameter("partRev", partRev);
         
@@ -205,6 +212,7 @@ public class StgWorkOrderDAO extends BaseDAO{
             response = true;
         } 
         catch (Exception e) {
+            response = false;
             workOrder.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved work order: " + workOrder.getWorkOrder() + "; Exception: " + e.getMessage(), logs);
