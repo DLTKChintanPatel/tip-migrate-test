@@ -6362,7 +6362,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.$state.reload();
     }
 
-    priorStepOrdersIncomplete(displayWarning = false) {
+    priorStepOrdersIncomplete() {
         // let deferred = this.$q.defer();
         let row = this.domain.currentOperationInfo.woOperationStepRecord;
         let gridData = this.domain.originalOperationGridData;
@@ -6372,15 +6372,16 @@ class ShopFloorExecutionController extends ComponentController {
             let selectedRowIndex = gridData.indexOf(row);
             for (let i = 0; i < selectedRowIndex; i++) {
                 if (!(gridData[i].preventIfPriorIncomplete == "T" && gridData[i].operationStatus == "A") && gridData[i].operationStatus != "C") {
-                    displayWarning = true;
                     incompleteOperation = gridData[i].operationCode;
                     failedOpCodeList.push(this.buildfailedOpCode(gridData[i]));
                     // break;
                 }
             }
         }
-        if (displayWarning) {
-            this.warningMessage = this.vari[0].WARN_COMPLETE_PRIOR_OPERATION.replace("%1%", incompleteOperation);
+        if (incompleteOperation && failedOpCodeList.length > 0) {
+            // this.warningMessage = this.vari[0].WARN_COMPLETE_PRIOR_OPERATION.replace("%1%", incompleteOperation);
+            this.warningMessage = this.vari[0].WARN_COMPLETE_PRIOR_OPERATION;
+            this.getOpCodeFailiedDataGridConfig();
             $("#incompOpGridContainer").dxDataGrid({
                 "dataSource": {
                     "store": {
@@ -7787,12 +7788,12 @@ class ShopFloorExecutionController extends ComponentController {
     getCustomDataCalcRunTimeData(customCalcElement, stepSn, snTransHistSnsn) {
         var gridData = [];
         let params = {
-            "snsn":             stepSn,
+            "snsn":            stepSn,
             // "gUiElementFk": customCalcElement.guiElementsPk,
             // "opCodePk":     this.domain.currentOperationInfo.woOperationStepRecord.goperationPk,
-            "businessUnit":     this.userData.businessUnit,
-            "elementId":        customCalcElement.id,
-            "snTransHistSnsn":  snTransHistSnsn
+            "businessUnit":    this.userData.businessUnit,
+            "elementId":       customCalcElement.id,
+            "snTransHistSnsn": snTransHistSnsn
         };
         this.dataService.getCustomDataCalcRunTimeDataForSn(params).then(data => {
             if (data.data.message) {
@@ -8558,17 +8559,17 @@ class ShopFloorExecutionController extends ComponentController {
                             },
                             "onInitialized": (e) => {
                                 $log.info("onInitialized in: ", e);
-                                e.component.selectRows(self.userData.businessUnit, false);
+                                // e.component.selectRows(self.userData.businessUnit, false);
                             },
                             "columns": [ {
-                                "dataField": "serialNum",
+                                "dataField": "serialNumber",
                                 "caption":   this.vari[0].SERIAL_NUMBER
                             }
                             ],
                             "dataSource": {
                                 "store": {
                                     "type": "array",
-                                    "key":  "serilaNumber",
+                                    "key":  "serialNumber",
                                     "data": ChildData.serialList
                                 }
                             }
@@ -8594,7 +8595,8 @@ class ShopFloorExecutionController extends ComponentController {
             "stepOrder":         currRec.stepOrder,
             "stepOrderDesc":     currRec.stepOrderDesc,
             "operationCode":     currRec.operationCode,
-            "operationCodeDesc": currRec.operationCodeDesc
+            "operationCodeDesc": currRec.operationCodeDesc,
+            "serialList":        []
         };
         return rec;
     }
