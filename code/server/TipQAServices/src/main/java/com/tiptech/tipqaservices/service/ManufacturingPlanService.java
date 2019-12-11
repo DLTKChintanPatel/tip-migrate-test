@@ -1,4 +1,4 @@
-// LINT_TAG 8CAB8C1CDFBC1DB0210EF50B7F97DEB1E4E475F59FEA403019CA99F90201EBF8
+// LINT_TAG 2A7B07483093835AB0B9F2F248EF53B1FD5F2C2F11CA876F4DDB7E7B622A29C7
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -988,17 +988,18 @@ public class ManufacturingPlanService {
         }
         
         if(isNullorEmpty(errorMessage)) {
-            List<ManufacturingPlanDTO> manufacturingPlanList = manufacturingPlanDAO.getManufacturingPlans(
+            ManufacturingPlanDTO mfgPlanDTO = 
+                    manufacturingPlanDAO.getActiveMfgPlanDTOByPartNumber (
                     manufacturingPlan.getPartNumber(),
                     manufacturingPlan.getPartRevision(),
                     manufacturingPlan.getAlternate(),
                     businessUnitList);
-            if (manufacturingPlanList != null && manufacturingPlanList.size() > 0) {
-                ManufacturingPlanDTO responseMfgPlan = manufacturingPlanList.get(0);
-                if (manufacturingPlan.getgManufacturingPlanPk() == 0 || responseMfgPlan.getPlanNumber() != manufacturingPlan.getPlanNumber()) {
+            if (mfgPlanDTO != null 
+                    && (manufacturingPlan.getgManufacturingPlanPk() == 0 
+                    || mfgPlanDTO.getPlanNumber() != manufacturingPlan.getPlanNumber())) {
                     errorMessage = "DUPLICATE_MANUFACTURING_PLAN";
-                }
             }
+            
         }
         
         if(isNullorEmpty(errorMessage) && isNull(request.getPlanningApprovalType())) {

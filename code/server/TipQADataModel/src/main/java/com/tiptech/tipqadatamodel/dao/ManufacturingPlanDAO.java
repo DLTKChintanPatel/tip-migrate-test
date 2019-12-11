@@ -1,4 +1,4 @@
-// LINT_TAG AEA79D13B823ED28D123C315382385732F73E381CAF8801A61817C0A0DBD36B5
+// LINT_TAG 7FFA45130C5B6AE077BDB0075552621D2682FDC8261064C6C9A4D9B31692E00C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -137,11 +137,28 @@ public class ManufacturingPlanDAO extends BaseDAO{
         return manufacturingPlan;
     }
     
-    public List<ManufacturingPlanDTO> getManufacturingPlans(String partNumber, String partRevision, String alternate, List<String> businessUnitList) {
+    public ManufacturingPlanDTO getActiveMfgPlanDTOByPartNumber(
+            String partNumber, String partRevision, String alternate, 
+            List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder(4096);
         addManufacturingPlanDTOSelectString(sql);
         sql.append("        FROM G_MANUFACTURING_PLAN");
         addManufacturingPlanDTOJoinString(sql);
+        //Finding the latest plan created with this part number and part revision
+        sql.append( "      JOIN (SELECT PART_NUMBER, PART_REVISION, BUSINESS_UNIT, MAX(PLAN_NUMBER) MAX_PN");
+        sql.append( "      FROM G_MANUFACTURING_PLAN");
+        sql.append( "      GROUP BY PART_NUMBER, PART_REVISION, BUSINESS_UNIT) B ");
+        sql.append( "      ON G_MANUFACTURING_PLAN.PART_NUMBER = B.PART_NUMBER");
+        sql.append( "      AND G_MANUFACTURING_PLAN.PART_REVISION = B.PART_REVISION");
+        sql.append( "      AND G_MANUFACTURING_PLAN.BUSINESS_UNIT = B.BUSINESS_UNIT");
+        sql.append( "      AND G_MANUFACTURING_PLAN.PLAN_NUMBER = B.MAX_PN");
+        //Finding the latest revision of that plan 
+        sql.append( "      JOIN (SELECT PLAN_NUMBER, BUSINESS_UNIT, MAX(PLAN_REVISION) MAX_REV");
+        sql.append( "      FROM G_MANUFACTURING_PLAN ");
+        sql.append( "      GROUP BY PLAN_NUMBER, BUSINESS_UNIT) C");
+        sql.append( "      ON G_MANUFACTURING_PLAN.PLAN_REVISION = C.MAX_REV");
+        sql.append( "      AND B.MAX_PN = C.PLAN_NUMBER");
+        sql.append( "      AND G_MANUFACTURING_PLAN.BUSINESS_UNIT = C.BUSINESS_UNIT");
         sql.append("        WHERE G_MANUFACTURING_PLAN.BUSINESS_UNIT IN ( :businessUnitList )");
         sql.append("        AND G_MANUFACTURING_PLAN.PART_NUMBER = :partNumber");
         sql.append("        AND G_MANUFACTURING_PLAN.PART_REVISION = :partRevision");
@@ -150,7 +167,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         } else {
             sql.append("        AND G_MANUFACTURING_PLAN.ALTERNATE IS NULL ");
         }
-        
+        sql.append("        AND G_MANUFACTURING_PLAN.R_STATUS = 'A'");
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         
@@ -161,13 +178,9 @@ public class ManufacturingPlanDAO extends BaseDAO{
         }
         query.setParameterList("businessUnitList", businessUnitList);
         
-        List<Object[]> queryResponse = query.list();
-        List<ManufacturingPlanDTO> response = new ArrayList();
-        queryResponse.stream().map((element) -> new ManufacturingPlanDTO(element)).forEachOrdered((manufacturingPlanDTO) -> {
-            response.add(manufacturingPlanDTO);
-        });
+        Object[] queryResponse = (Object[]) query.uniqueResult();
         
-        return response;
+        return queryResponse != null ? new ManufacturingPlanDTO(queryResponse) : null;
     }
     
     public List<GManufacturingPlan> getManufacturingPlans(Long planNumber, Long planRevision, String partNumber, String rStatus, List<String> businessUnitList) {
