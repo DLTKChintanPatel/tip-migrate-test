@@ -766,8 +766,18 @@ class ReceivingInspectionController extends ComponentController {
     }
 
     isTraceControlled() {
-        if (!this.domain.currentSelectedRI && !this.domain.modifiedRiIdentRec) return false;
-        return ((this.domain.currentSelectedRI && (this.domain.currentSelectedRI.isSerialized == 'T' || this.domain.currentSelectedRI.isLotControlled == 'T')) || (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length > 0));
+        let isTracebleRI = false;
+        if (this.domain.modifiedRiIdentRec) {
+            isTracebleRI = (this.domain.modifiedRiIdentRec.isSerialized == 'T' ||
+                            this.domain.modifiedRiIdentRec.isLotControlled == 'T' ||
+                            (this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length > 0));
+        }
+        if (!isTracebleRI && this.domain.currentSelectedRI) {
+            isTracebleRI = (this.domain.currentSelectedRI.isSerialized == 'T' ||
+                            this.domain.currentSelectedRI.isLotControlled == 'T' ||
+                            (this.domain.currentSelectedRI.transactList && this.domain.currentSelectedRI.transactList.length > 0));
+        }
+        return isTracebleRI;
     }
 
     showWarningMessage(msg, decision) {
