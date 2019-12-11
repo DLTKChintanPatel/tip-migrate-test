@@ -67,6 +67,11 @@ class BidCalculatorController extends ComponentController {
             'editing.allowAdding':   'vm.gridcanedit'
         };
 
+        gridConfig['onRowRemoving'] = (e) =>{
+            $log.info( 'onRowRemoving', e );
+            e.component.refresh();
+        };
+
         gridConfig['onEditorPreparing'] = (e) => {
             let grid = e.component;
             if (e.row && e.row.data && e.dataField == "bidPrice" ) {
@@ -78,14 +83,14 @@ class BidCalculatorController extends ComponentController {
                     //calculate adjusted cost
                     //      (vendor certification is evaluated by srSetup parameter - by vendor (V) or part (P) or both (B))
                     //  if vendor is not cerified then adjustedCost is the same as relativeCost
-                    //  if vendor is cerified then 
+                    //  if vendor is cerified then
                     //      if credit for certification fixed dollar amount is setup in srSetup then adjusted cost is
                     //          adjustedCost = relativeCost - srSetup.certCreditAmount
                     //      if credit for certification percentage is setup in srSetup then adjusted cost is
                     //          adjustedCost = relativeCost - (relativeCost * srSetup.certCreditPercent / 100)
                     //      if both credit for certification and percentage are setup then apply both credits
                     e.row.data.adjustedCost = e.row.data.relativeCost;
-                    let tmpCost = e.row.data.relativeCost; 
+                    let tmpCost = e.row.data.relativeCost;
                     if (e.row.data.certified) {
                         tmpCost = tmpCost - e.row.data.certCreditAmount;
                         tmpCost = tmpCost - (tmpCost * e.row.data.certCreditPercent / 100);

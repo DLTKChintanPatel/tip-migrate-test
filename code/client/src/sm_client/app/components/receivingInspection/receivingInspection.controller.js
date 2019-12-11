@@ -1,4 +1,4 @@
-// LINT_TAG 45AC9D81251F06C9A36839374AD6CF331137F128C9B4064F2947CF241E0420C3
+// LINT_TAG C9920D400A0C1C2CC99EA7ED5040F6D5F759C1EFF55183F9AD96B51AB809ACD1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -769,9 +769,9 @@ class ReceivingInspectionController extends ComponentController {
         let isTracebleRI = false;
         if (this.domain.modifiedRiIdentRec) {
             isTracebleRI = (this.domain.modifiedRiIdentRec.isSerialized == 'T' ||
-                            this.domain.modifiedRiIdentRec.riRecord.isSerialized == 'T' ||
+                            (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.isSerialized == 'T') ||
                             this.domain.modifiedRiIdentRec.isLotControlled == 'T' ||
-                            this.domain.modifiedRiIdentRec.riRecord.isLotControlled == 'T' ||
+                            (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.isLotControlled == 'T') ||
                             (this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length > 0));
         }
         if (!isTracebleRI && this.domain.currentSelectedRI) {
