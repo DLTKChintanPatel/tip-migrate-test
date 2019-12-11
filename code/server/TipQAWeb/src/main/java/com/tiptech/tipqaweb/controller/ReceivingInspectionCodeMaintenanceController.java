@@ -1,4 +1,4 @@
-// LINT_TAG 14DB900FA306EBD8D354AF5B72C4A56139930ED134F41E3E813AF58592E1CD2A
+// LINT_TAG CAE36E9A52CA7BA30D209ECB1CE251213FE7ECB9065DDD7FCB81E252D6A789A1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -612,7 +612,7 @@ public class ReceivingInspectionCodeMaintenanceController {
                 response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
             }
 
-        } catch (Exception e) {
+        } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
             headers.setContentDispositionFormData("", "");

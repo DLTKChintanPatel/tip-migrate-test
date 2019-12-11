@@ -1,4 +1,4 @@
-// LINT_TAG DABC8311FAF13E94B9DD2A95FF2F22BCF748A62EBA2B309ECF91A1BADD0F38B1
+// LINT_TAG E61D50B4D8F1D325079CAD43925AD034C77FDE7BC55B5A665A0E1B1F10EF8459
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2473,7 +2473,7 @@ public class SupplierMasterService {
        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
        List<GVendor> gVendorList = gVendorDAO.getGVendorList(supplierNumList, businessUnitList);
        response.setSuppliers(gVendorList);
-       if(gVendorList != null && (gVendorList.size() != supplierNumList.size())){
+       if(gVendorList.size() != supplierNumList.size()){
            response.setIsValid(false);
            response.setMessage("THE_SUPPLIER_NUMBER_IS_NOT_VALID_DO_YOU_WISH_TO_CONTINUE");
        }

@@ -1,4 +1,4 @@
-// LINT_TAG C6C005D02B09A810998C4D0C6101B5F888A404405F578558FA4B325ECCE90565
+// LINT_TAG 645DA39D128B200172A69ADFA0386723357C328D9B5462188687E372695E2792
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -904,7 +904,7 @@ public class TraceableConfigurationController {
                 headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
                 response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
             }
-        } catch (Exception e) {
+        } catch (Throwable e) {
             logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
             headers.setContentDispositionFormData("", "");

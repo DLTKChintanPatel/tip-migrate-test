@@ -1,4 +1,4 @@
-// LINT_TAG EBE093FA81CA8FA6CFE958987B0314097B9714AA1FAE3A1DC0144A5C471558FB
+// LINT_TAG 249C4D59387E2DADA2135E6D74EE2E6B09B8EF7AA8F640F13F77BFF21A1CE55E
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -3099,7 +3099,7 @@ public class TraceableConfigurationListService {
         return entries;
     }
     
-    public ReportResponseDTO traceableConfigurationPrintFunction(TraceableConfigurationReportRequestDTO request) throws Exception {
+    public ReportResponseDTO traceableConfigurationPrintFunction(TraceableConfigurationReportRequestDTO request) throws Exception, Throwable {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "generatedReports" + File.separator + "tracebleConfigReports";
@@ -3262,7 +3262,7 @@ public class TraceableConfigurationListService {
         }
     }
 
-    private void populateSubFoldersWithReport(List<TraceableIndenturedTreeView> printableList, List<File> directoriesToBeCreated,  TraceableConfigurationReportRequestDTO request) throws Exception {
+    private void populateSubFoldersWithReport(List<TraceableIndenturedTreeView> printableList, List<File> directoriesToBeCreated,  TraceableConfigurationReportRequestDTO request) throws Exception, IOException, Throwable {
         for(TraceableIndenturedTreeView printableItem : printableList) {
             if(printableItem.getParentId() != 0) {
                 // process nc
@@ -3284,8 +3284,20 @@ public class TraceableConfigurationListService {
                     List<RiRecord> riList  = itemDAO.getRiRecordsForTraceeableConfigurationReport(printableItem.getLlPartNumber(), printableItem.getLlSerialNumber(), printableItem.getLotCode(), printableItem.getHeatCode(), printableItem.getDateCode(), printableItem.getBusinessUnit());
                     for(RiRecord ri : riList) {
                         ReceivingInspectionRecordRequestDTO riReportRequest = new ReceivingInspectionRecordRequestDTO();
-                        riReportRequest.setRisn(ri.getRisn());
                         riReportRequest.setBusinessUnit(request.getBusinessUnit());
+                        List risnList = new ArrayList<>();
+                        risnList.add(ri.getRisn());
+                        // The previous report had identification, result, purchase details and sql query sections
+                        // Stopping other sections from showing
+                        riReportRequest.setIncludeInspectionCriteria(false);
+                        riReportRequest.setIncludeImageOnHeader(false);
+                        riReportRequest.setIncludeToolNumbersList(false);
+                        riReportRequest.setPrintRelatedAttachments(false);
+                        riReportRequest.setIncludePurchasingDetail(true);
+                        riReportRequest.setShowSqlQueryOnReport(true);
+                        riReportRequest.setIncludeDetailedMeasurement(false);
+                        riReportRequest.setRisnList(risnList);
+                        riReportRequest.setReportOption("selectedCurRi");
                         ReportResponseDTO response = receivingInspectionCodeMaintenanceService.generateRiReport(riReportRequest);
                         String folderName = getCurrentFolderNameForReport(printableItem);
                         File file = directoriesToBeCreated.stream().filter(x -> x.getName().equals(folderName)).findFirst().orElse(null);
