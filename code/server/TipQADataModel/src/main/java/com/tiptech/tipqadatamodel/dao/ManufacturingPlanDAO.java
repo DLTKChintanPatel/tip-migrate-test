@@ -1,4 +1,4 @@
-// LINT_TAG F198E2F4A8EF6695D0D9B1558A37425F36E42D8149BAABFB5EA4B9017AB07BA4
+// LINT_TAG B03C28276D6C001E38463BA7BBB9CCC00D994F57DF085BF3CD9106159605BEB9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -145,19 +145,19 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        FROM G_MANUFACTURING_PLAN");
         addManufacturingPlanDTOJoinString(sql);
         //Finding the latest active plan created with this part number and part revision
-        sql.append( "      JOIN (SELECT PART_NUMBER, PART_REVISION, BUSINESS_UNIT, MAX(PLAN_NUMBER) MAX_PN");
+        sql.append( "      JOIN (SELECT PART_NUMBER, PART_REVISION, BUSINESS_UNIT, ALTERNATE, MAX(PLAN_NUMBER) MAX_PN");
         sql.append( "      FROM G_MANUFACTURING_PLAN");
         sql.append( "      WHERE R_STATUS = 'A'");
-        sql.append( "      GROUP BY PART_NUMBER, PART_REVISION, BUSINESS_UNIT) B ");
+        sql.append( "      GROUP BY PART_NUMBER, PART_REVISION, BUSINESS_UNIT, ALTERNATE) B ");
         sql.append( "      ON G_MANUFACTURING_PLAN.PART_NUMBER = B.PART_NUMBER");
         sql.append( "      AND G_MANUFACTURING_PLAN.PART_REVISION = B.PART_REVISION");
         sql.append( "      AND G_MANUFACTURING_PLAN.BUSINESS_UNIT = B.BUSINESS_UNIT");
         sql.append( "      AND G_MANUFACTURING_PLAN.PLAN_NUMBER = B.MAX_PN");
         //Finding the latest revision of that plan 
-        sql.append( "      JOIN (SELECT PLAN_NUMBER, BUSINESS_UNIT, MAX(PLAN_REVISION) MAX_REV");
+        sql.append( "      JOIN (SELECT PLAN_NUMBER, BUSINESS_UNIT, ALTERNATE, MAX(PLAN_REVISION) MAX_REV");
         sql.append( "      FROM G_MANUFACTURING_PLAN ");
         sql.append( "      WHERE R_STATUS = 'A'");
-        sql.append( "      GROUP BY PLAN_NUMBER, BUSINESS_UNIT) C");
+        sql.append( "      GROUP BY PLAN_NUMBER, BUSINESS_UNIT, ALTERNATE) C");
         sql.append( "      ON G_MANUFACTURING_PLAN.PLAN_REVISION = C.MAX_REV");
         sql.append( "      AND B.MAX_PN = C.PLAN_NUMBER");
         sql.append( "      AND G_MANUFACTURING_PLAN.BUSINESS_UNIT = C.BUSINESS_UNIT");
