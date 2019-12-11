@@ -652,20 +652,18 @@ public class ReceivingInspectionCodeMaintenanceService {
         
         if ( isCreate ) {
         
+            // Validate Supplier
             ValidationType validationType = ValidationType.fromString( "T" );
             resultPair = validationService.validateSupplier( rec.getSupplier(), businessUnit, validationType);
             addThisFailure( fails, resultPair, validationType, "supplier", warningsAccepted );
-        
-        }
-        
-        if ( isCreate ) {
-        
-            ValidationType validationType = ValidationType.fromString( "T" );
+            
+            // Validate Manufacturer
+            validationType = ValidationType.fromString( "T" );
             resultPair = validationService.validateManufacturer( rec.getManufacturer(), buList, validationType);
             addThisFailure( fails, resultPair, validationType, "supplier", warningsAccepted );
         
         }
-
+        
         String tempMessage = "";
         if ( fails.size() > 0 ) {
             tempMessage = new ObjectMapper().writeValueAsString( fails );
