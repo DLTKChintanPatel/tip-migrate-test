@@ -1,4 +1,4 @@
-// LINT_TAG 931ADC1A62EDC8F55CBD6E7EC7696C7FE790DDF473955385CA0E917213F2C505
+// LINT_TAG C39DAF9D3B1D1BF930FD3833745FC9A51B5B47362DA7EEFA406B7C754CB09549
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -3780,7 +3780,7 @@ class IpInspectController extends ComponentController {
             'includeInspectionCriteria':       true,
             'includeDetailedManagementResult': true,
             'measurements':                    'printWithCriteria',
-            'printWithCriteria':               false,
+            'printWithCriteria':               true,
             'printAsCompleteList':             false,
             'includePopUpInformation':         false,
             'printRelatedAttachments':         false,
