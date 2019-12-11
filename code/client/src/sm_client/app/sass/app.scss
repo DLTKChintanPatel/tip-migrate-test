@@ -2735,6 +2735,11 @@ legend.scheduler-border {
     height: 20px !important;
 }
 
+.dx-scrollbar-vertical .dx-scrollable-scroll {
+  height: 50px !important;
+  width: 20px !important;
+}
+
 .dx-selection td[role=gridcell].readonly {
   color: $tipweb-normal-clr;
   background-color: $tipweb-normal-bg-clr;

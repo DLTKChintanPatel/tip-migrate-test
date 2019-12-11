@@ -6,8 +6,8 @@ import IpTypeParamsController from './ipTypeParams.controller';
 //This controller is used by the riCommonCriteria directive.  It just passes the name to riCommonCriteriaController
 //Place any required functionality for riCommonCriteria state in documentViewerController, not here. 
 class IpTypeParamsStateController extends IpTypeParamsController{
-      constructor(dataService, iptypeparamsdomain, iptypeparamsservice, $state, $stateParams, $q, $scope, $timeout){
-        super('iptypeparams', dataService, iptypeparamsdomain, iptypeparamsservice, $state, $stateParams, $q, $scope, $timeout);
+      constructor(dataService, iptypeparamsdomain, iptypeparamsservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService){
+        super('iptypeparams', dataService, iptypeparamsdomain, iptypeparamsservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.activate();
     }   

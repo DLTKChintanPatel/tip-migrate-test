@@ -1,4 +1,4 @@
-// LINT_TAG EA47BAEA47B3C096AE56F761B7A991C7DC19FC5E01F31E81B5E7DD2919D331EC
+// LINT_TAG 12688FF23618296AEDD1026FE80A900824D4DBFF5F3F0A23788E180534A63102
 'use strict';
 import $log from 'hlog';
 
@@ -21,6 +21,7 @@ class IpInspectDomain {
         this.isShopFloorIP = false;
         this.queryCheckBoxData = {};
         this.clearQueryCheckBoxData();
+        this.allSelectedListRows = [];
     }
 
     clear () {

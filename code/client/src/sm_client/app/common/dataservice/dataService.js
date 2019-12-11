@@ -8450,6 +8450,10 @@ class DataService {
         return this.doPut('sm/validateGVendors', params);
     }
 
+    printIpInspectionReport(params) {
+        return this.doPut('/ip/generateReport', params, undefined, { "responseType": "arraybuffer" });
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

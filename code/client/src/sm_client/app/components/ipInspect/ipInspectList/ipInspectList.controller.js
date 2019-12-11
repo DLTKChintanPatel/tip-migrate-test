@@ -1,4 +1,4 @@
-// LINT_TAG 87FC1458BD6113C7997D06C1D179CBA909F1480C0CAF6224DAEA23F0F235E65C
+// LINT_TAG 9FBFC763D58E74490DFEA7ACC4048130DB5922F4961C570587ACA7BE756DE680
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -236,6 +236,7 @@ class IpInspectListController extends IpInspectController {
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
+            this.domain.allSelectedListRows = e.selectedRowsData;
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );

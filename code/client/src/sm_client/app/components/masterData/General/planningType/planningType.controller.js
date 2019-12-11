@@ -1,4 +1,4 @@
-// LINT_TAG 428A202EF8BFEE1D97CA4C06DBD0EA1391B322733EE618C4316CC151EEF05DE8
+// LINT_TAG 3BFE365D8AF7D0B55EFEFE7D6FC4A36887B588B80988A715EB0CFC0F9E29E29E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -96,7 +96,7 @@ class PlanningTypeController extends ComponentController {
     }
 
     openDeleteConfirmModal() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         warningMessage = warningMessage.replace("%1%", this.vari[0].PLANNING_TYPE);
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
