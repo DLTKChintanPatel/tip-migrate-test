@@ -1,4 +1,4 @@
-// LINT_TAG 38435B62B39199B36FB9D555AA92075D19ABF572609599B31944FFBF52A1267E
+// LINT_TAG 45AC9D81251F06C9A36839374AD6CF331137F128C9B4064F2947CF241E0420C3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -780,10 +780,6 @@ class ReceivingInspectionController extends ComponentController {
         return isTracebleRI;
     }
 
-    showWarningMessage(msg, decision) {
-        return this.messageDialogBoxService.show(this.getVariMessage(msg), decision);
-    }
-
     openReportModal() {
         this.processReport = {
             'reportOption':               'selectedCurRi',
@@ -877,6 +873,35 @@ class ReceivingInspectionController extends ComponentController {
             params.risnList = this.domain.receivingInspectionListData.map(item => item.risn);
         }
         return params;
+    }
+
+    validateAssociatedSubTierSuppliers() {
+        let partStatusRequestDTO = {
+            "partNumber":     this.domain.currentSelectedRI.partNumber,
+            "businessUnit":   this.userData.businessUnit,
+            "supplierNumber": this.domain.currentSelectedRI.supplier,
+            "siteCode":       this.domain.currentSelectedRI.siteCode,
+        };
+        return this.dataService.getPartStatusRecord(partStatusRequestDTO)
+            .then(data => {
+                if (data.data.message) {
+                    let msg = data.data.message;
+                    this.showWarningMessage(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.srPartStatusData = data.data;
+                    if (this.domain.currentSelectedRI.inspStatus == "C" ||
+                        this.srPartStatusData.usesSubTierSuppliers == 'F' ||
+                        (this.domain.riSetup.activateSubTierSupplier == "R" &&
+                        this.domain.currentSelectedAssociatedSubTierSuppliers.length == 0)) {
+                        let msg = this.vari[0].PART_RECEIVED_IS_FLAGED_FOR_USING_SUB_TIER_SUPPLIER_AND_SYSTEM_IS_SETUP_TO_REQUIRE_SUB_TIRE_ENTRY;
+                        msg = msg.replace("%1%", this.domain.currentSelectedRI.partNumber);
+                        this.showWarningMessage(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        return false;
+                    } else {
+                        return true;
+                    }
+                }
+            });
     }
 
     showWarningMessage(msg, decision) {
