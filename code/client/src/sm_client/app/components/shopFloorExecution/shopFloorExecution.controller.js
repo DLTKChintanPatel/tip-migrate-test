@@ -4398,7 +4398,7 @@ class ShopFloorExecutionController extends ComponentController {
                     if (data.customElementsData) {
                         this.customElementsDataFromDb = data.customElementsData;
                         this.preventReload = false;
-                        this.updateView(data.customElementsData);
+                        this.updateView(data.customElementsData, snTransHistSn);
                         return this.getSerialsToDisplayPieceLevelData(data.customElementsData);
                     }
                 }
@@ -4470,7 +4470,7 @@ class ShopFloorExecutionController extends ComponentController {
                     $log.info('customElementsData', data.customElementsData);
                     if (data.customElementsData) {
                         this.customElementsDataFromDb = data.customElementsData;
-                        this.updateView(data.customElementsData);
+                        this.updateView(data.customElementsData, snTransHistSn);
                         return this.getSerialsToDisplayPieceLevelData(data.customElementsData);
                     }
                 }
@@ -4549,7 +4549,7 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    updateView(dataFromDb) {
+    updateView(dataFromDb, snTransHistSn) {
         if (dataFromDb && dataFromDb.length > 0) {
             for (let i = 0; i < dataFromDb.length; i++) {
                 for (let j = 0; j < this.customDataCaptureView.length; j++) {
@@ -4634,7 +4634,7 @@ class ShopFloorExecutionController extends ComponentController {
         }
 
         this.customDataCalcIndex = 0;
-        this.customDataCalc();
+        this.customDataCalc(snTransHistSn);
     }
 
     /**Return memotext for mtsn*/
@@ -7782,10 +7782,10 @@ class ShopFloorExecutionController extends ComponentController {
         this.currentCustomGrid[customCalcElement.id] = angular.copy(this.customDataCalcGridData[customCalcElement.id]);
     }
 
-    customDataCalc() {
+    customDataCalc(snTransHistSnsn) {
         if (this.customDataCalcIndex < this.customDataCalculationElements.length) {
             if (this.customDataCalculationElements[this.customDataCalcIndex].gridGenerated) {
-                this.getCustomDataCalcRunTimeData(this.customDataCalculationElements[this.customDataCalcIndex], this.elementIdSn);
+                this.getCustomDataCalcRunTimeData(this.customDataCalculationElements[this.customDataCalcIndex], this.elementIdSn, snTransHistSnsn);
             } else {
                 let customCalcElement = this.customDataCalculationElements[this.customDataCalcIndex];
                 var gridData = angular.copy(this.customDataCalcGridData[customCalcElement.id]);
@@ -7807,14 +7807,15 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    getCustomDataCalcRunTimeData(customCalcElement, stepSn) {
+    getCustomDataCalcRunTimeData(customCalcElement, stepSn, snTransHistSnsn) {
         var gridData = [];
         let params = {
-            "snsn":         stepSn,
-            "gUiElementFk": customCalcElement.guiElementsPk,
-            "opCodePk":     this.domain.currentOperationInfo.woOperationStepRecord.goperationPk,
-            "businessUnit": this.userData.businessUnit
-
+            "snsn":             stepSn,
+            // "gUiElementFk": customCalcElement.guiElementsPk,
+            // "opCodePk":     this.domain.currentOperationInfo.woOperationStepRecord.goperationPk,
+            "businessUnit":     this.userData.businessUnit,
+            "elementId":        customCalcElement.id,
+            "snTransHistSnsn":  snTransHistSnsn
         };
         this.dataService.getCustomDataCalcRunTimeDataForSn(params).then(data => {
             if (data.data.message) {
@@ -7925,7 +7926,7 @@ class ShopFloorExecutionController extends ComponentController {
         let dataGrid = getGridInstance( this.customDataCalcGridContainer + customCalcElement.id);
         let selectedRow = dataGrid.getSelectedRowsData()[0];
         let rows = dataGrid.getVisibleRows();
-        this.selectedRowIndex = rows.findIndex(row => row.identifier == selectedRow.identifier);
+        this.selectedRowIndex = rows.findIndex(row => row.data.identifier == selectedRow.identifier);
         this.machineDataRetrievalMethod = '';
         this.deviceId = selectedRow.deviceId ? selectedRow.deviceId : (customCalcElement.machineDataDeviceId ? customCalcElement.machineDataDeviceId : "");
 
@@ -8390,11 +8391,11 @@ class ShopFloorExecutionController extends ComponentController {
 
     machine(customCalcElement) {
         this.setMachineData(customCalcElement);
-        angular.element("#sfeMachineModal").modal('show');
+        angular.element("#sfeMachineModal" + customCalcElement.id).modal('show');
     }
 
-    hideMachineModal() {
-        angular.element("#sfeMachineModal").modal("hide");
+    hideMachineModal(element) {
+        angular.element("#sfeMachineModal" + element.id).modal("hide");
     }
 
     isMachineDisabled(element) {
@@ -8428,7 +8429,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     machineDataPromptClickOk(element) {
-        angular.element("#sfeMachineModal").modal('hide');
+        angular.element("#sfeMachineModal" + element.id).modal('hide');
         if (this.vari[0].GET_REQUEST_URL_PREFIX && this.vari[0].GET_REQUEST_URL_PREFIX != null) {
             let url = this.vari[0].GET_REQUEST_URL_PREFIX;
             let params = {
