@@ -432,8 +432,23 @@ class GTMasterController extends CodeMaintenanceController {
                                 this.focusId = key;
                             }
                         } else {
-                            str = this.vari[0].ENTER_VALID_VARIABLE;
-                            errorMsg += str.replace("%1%", key) + '\n';
+                            let itemValidateElement = this.validateLookupElementbyId();
+                            if(itemValidateElement[key]) {
+                                key = itemValidateElement[key];
+                                str = this.vari[0].ENTER_VALID_VARIABLE;
+                                if(errorMsg != "") {
+                                    errorMsg += ', ' +  str.replace("%1%", key) ;
+                                } else {
+                                     errorMsg += str.replace("%1%", key);
+                                }  
+                            } else {
+                                str = this.vari[0].ENTER_VALID_VARIABLE;
+                                if(errorMsg != "") {
+                                    errorMsg += ', ' +  str.replace("%1%", key) ;
+                                } else {
+                                    errorMsg += str.replace("%1%", key);
+                                } 
+                            }                           
                         }
                     }
                 } else {
@@ -455,6 +470,17 @@ class GTMasterController extends CodeMaintenanceController {
         }
     }
 
+    validateLookupElementbyId () {
+        let elementDisplayId = {
+            "fedSupplyCode" :   this.vari[0].FEDERAL_SUPPLY_CODE,
+            "fedSupplyClass"    :   this.vari[0].FEDERAL_SUPPLY_CLASSIFICATION,
+            "commRefNum"    :   this.vari[0].PROCEDURE_CODE,
+            "partNumber"    :   this.vari[0].PART_NUMBER,
+            "toolClass" :   this.vari[0].ASSET_CLASSIFICATION,
+        }
+        return elementDisplayId;
+    }
+    
     clickWarningYes() {
         // if (this.addingAssociatedWO) {
         //     this.deleteAssocWOClickYes();

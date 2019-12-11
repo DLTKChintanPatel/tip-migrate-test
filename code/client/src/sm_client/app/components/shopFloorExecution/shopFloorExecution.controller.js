@@ -1,4 +1,4 @@
-// LINT_TAG E6D3F3884875CBAF8E04755FB16D49FE7607D3A220F8037182D56F4778E5868A
+// LINT_TAG F839AEC48AB247D025C731D6BE18C0B7C5350319446B888A148533DEC87C76FD
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -23,7 +23,7 @@ import { openMaterialExpirationWarningMessages } from '../common/materialExpirat
 import { openInventoryItemNumberFindForm } from '../common/inventoryItemNumberFindForm/inventoryItemNumberFindForm.controller';
 
 class ShopFloorExecutionController extends ComponentController {
-    constructor(name, dataService, shopfloorexecutiondomain, shopfloorexecutionservice, $state, $stateParams, $q, $scope, $timeout, tcDetailService, notificationservice, $compile) {
+    constructor(name, dataService, shopfloorexecutiondomain, shopfloorexecutionservice, $state, $stateParams, $q, $scope, $timeout, tcDetailService, notificationService, $compile) {
         super(name, dataService, $state, $q, $scope);
         $log.info("shopFloorExecution");
         this.$compile = $compile;
@@ -291,8 +291,8 @@ class ShopFloorExecutionController extends ComponentController {
             }
         });
 */
-        this.notificationService = notificationservice;
-        if (notificationservice) {
+        this.notificationService = notificationService;
+        if (notificationService) {
             this.notificationService.subscribe(this.userData.businessUnit, this);
         }
 

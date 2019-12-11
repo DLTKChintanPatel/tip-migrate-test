@@ -1,4 +1,4 @@
-// LINT_TAG BE667CB85E31B5F69F8F45AE356273D0B44657B7976EA95B4EF93B04D4E19272
+// LINT_TAG 466BD47163D3429EC6C8F1EF6FCF776701E8565AA94DAFD8802B232D628048C8
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -74,5 +74,5 @@ let shopFloorExecution = angular.module( 'app.shopfloorexecution', [
     .directive( 'shopfloorexecution', shopFloorExecutionComponent )
     .factory( 'shopfloorexecutiondomain', shopFloorExecutionDomain.factory )
     .factory( 'shopfloorexecutionservice', shopFloorExecutionService.factory )
-    .factory('notificationservice', NotificationService.factory);
+    .factory('notificationService', NotificationService.factory);
 export default shopFloorExecution;

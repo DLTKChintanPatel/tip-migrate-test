@@ -1,4 +1,4 @@
-// LINT_TAG 312EC1F4CC8E1DD5ED5AF2CB74D0DB6FCFE25B633D435EE3CA65055415FCBFAF
+// LINT_TAG FB72FCB16D8E5122917F4AB2BC7FEFDFDE4C077A21A4958B15D1C4789EDBC04F
 'use strict';
 import $log from 'hlog';
 import SfeTestInspectController from '../sfetestinspect.controller';
@@ -299,11 +299,7 @@ class SfeTestInspectListController extends SfeTestInspectController {
 
             this.dataService.saveClockOnClockOffData( params ).then( data => {
                 if ( data.data.message ) {
-                    if (data.data.message == 'WARN_COMPLETE_PRIOR_OPERATION') {
-                        this.warningMessage = this.getVariMessage(data.data.message).replace('%1%', operationCode);
-                    } else {
-                        this.warningMessage = data.data.message;
-                    }
+                    this.warningMessage = data.data.message;
                     if ( clockOn ) {
                         angular.element( "#tiClockOnModal" ).modal( "hide" );
                     }
