@@ -1,4 +1,4 @@
-// LINT_TAG ECE10E439A2A699B041B4A68B523A6F528D3DE11E14F9CED57F234707F1F5FE0
+// LINT_TAG F951123A33ECA1352D8B3DAEEE7347DB34EC217E462376E8A79380DEB0B53EE7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -110,6 +110,8 @@ import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.QIFCriteriaDataDTO;
 import com.tiptech.tipqaservices.dto.QIFTraceabilityDataDTO;
 import com.tiptech.tipqaservices.dto.QIFUploadDTO;
+import com.tiptech.tipqaservices.dto.RICriteriaListResponseDTO;
+import com.tiptech.tipqaservices.dto.RICriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.RiFirstRcptSkipLotSampleListRequestDTO;
 import com.tiptech.tipqaservices.dto.RiFirstReceiptHistoryListResponseDTO;
@@ -290,6 +292,9 @@ public class ReceivingInspectionCodeMaintenanceService {
     
     @Autowired
     private AttachmentsDAO attachmentsDAO;
+    
+    @Autowired
+    private ReceivingInspectionService receivingInspectionService;
     
     public RiCommonCritListResponseDTO getRiCommonCriteriaQueryResult(RiCommonCritQueryRequestDTO request) {
         RiCommonCritListResponseDTO response = new RiCommonCritListResponseDTO();
@@ -1594,7 +1599,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         return response;
     }
     
-    public ReportResponseDTO generateRiReport(ReceivingInspectionRecordRequestDTO request) throws JRException, IOException, Exception {
+    public ReportResponseDTO generateRiReport(ReceivingInspectionRecordRequestDTO request) throws JRException, IOException, Exception, IllegalAccessException, Throwable {
         ReportResponseDTO response = new ReportResponseDTO();
         Session session = sessionFactory.getCurrentSession();
 
@@ -1670,7 +1675,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         return response;
     }
     
-    public ReportResponseDTO fillRiReport(String compiledReportFilePath, ReceivingInspectionRecordRequestDTO request, List <Long> attachmentList) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException, Exception  { 
+    public ReportResponseDTO fillRiReport(String compiledReportFilePath, ReceivingInspectionRecordRequestDTO request, List <Long> attachmentList) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException, Exception, Throwable  { 
         
         List<ReceivingInspectionRecordReportDTO> scheduleData = new ArrayList<>();
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
@@ -1747,7 +1752,18 @@ public class ReceivingInspectionCodeMaintenanceService {
         List<RICriteriaRecordDTO> measureList = null;
         List<RiReportCriteriaDTO> criteriaList = null;
         if(retrieveRICriteria) {
-            measureList = receivingDAO.getRiCriteriaRecords(buList, riRecord.getRisn().longValue());
+            RICriteriaRequestDTO critReq = new RICriteriaRequestDTO();
+            
+            critReq.setRisn(risn.longValue());
+            critReq.setBusinessUnit(riRecord.getBusinessUnit());
+            critReq.setInitialize(false);
+            critReq.setPreview(false);
+            
+            RICriteriaListResponseDTO critResponse = receivingInspectionService.getRiCriteriaList(critReq);
+            if(critResponse != null) {
+                measureList = critResponse.getRiCriteriaRecords();
+            }
+            
             if(measureList != null) {
                 criteriaList = new ArrayList<>();
                 Map<Long, RiReportCriteriaDTO> riResultPkMap = new HashMap<>();
@@ -1775,7 +1791,9 @@ public class ReceivingInspectionCodeMaintenanceService {
                         RiReportCriteriaDTO criteria = new RiReportCriteriaDTO();
                         copyProperties(measure, criteria);
                         criteria.addMeasure(measure);
-                        
+                        if(criteria.getResultMtsn() == null) {
+                            criteria.setResultMtsn(0L);
+                        }
                         criteria.setResultComments(getMemoHtmlForRI(criteria.getResultMtsn(), measure.getBusinessUnit()));
                         criteria.setInstructionComments(getMemoHtmlForRI(criteria.getInstMtsn(), measure.getBusinessUnit()));
                         if (criteria.getResultAttachmentGrp() != 0) {
