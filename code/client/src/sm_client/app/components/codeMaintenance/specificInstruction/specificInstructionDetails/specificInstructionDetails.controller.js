@@ -849,7 +849,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         let findFormParams = {
             "appliesTo": "OPERATION"
         };
-        openDataSegmentFindForm(this, true, findFormParams, this.$timeout);
+        openDataSegmentFindForm(this, true, findFormParams, this.$timeout, true);
     }
 
     dataSegmentFindFormGridClickOK(row) {
