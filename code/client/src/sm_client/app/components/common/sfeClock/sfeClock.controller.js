@@ -1,4 +1,4 @@
-// LINT_TAG 2D0F32A1611B627739824734012F0588DEE35A6E841336A4AE9D981D6F525C00
+// LINT_TAG EDDF43EC69868AF0287761E2CC9D374350C8F71763A66D2ED530A6F7BA057C6D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -69,12 +69,8 @@ class SFEClockController extends ComponentController {
             let self = this;
             this.serverClockOn().then(data => {
                 if (data.data.message) {
-                    if (data.data.message == 'WARN_COMPLETE_PRIOR_OPERATION') {
-                        this.warningMessage = this.getVariMessage(data.data.message).replace('%1%', this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode);
-                    } else {
-                        this.warningMessage = this.getVariMessage(data.data.message);
-                    }
-                    this.failOnWarn = true;
+                    self.warningMessage = self.getVariMessage(data.data.message);
+                    self.failOnWarn = true;
                     angular.element('#sfeClockWarning').modal('show');
                 } else {
                     if (data.data.clockedOnOperationStatusChanged && data.data.clockedOnOperationStatus && ( data.data.clockedOnOperation == this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode )) {
@@ -463,11 +459,7 @@ class SFEClockController extends ComponentController {
                     } else {
                         self.serverClockOn().then(data => {
                             if (data.data.message) {
-                                if (data.data.message == 'WARN_COMPLETE_PRIOR_OPERATION') {
-                                    self.warningMessage = self.getVariMessage(data.data.message).replace('%1%', this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode);
-                                } else {
-                                    self.warningMessage = self.getVariMessage(data.data.message);
-                                }
+                                self.warningMessage = self.getVariMessage(data.data.message);
                                 self.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                                     // after OK actions
                                     let val = {
@@ -571,19 +563,15 @@ class SFEClockController extends ComponentController {
                     } else {
                         this.serverClockOn().then(data => {
                             if (data.data.message) {
-                                if (data.data.message == 'WARN_COMPLETE_PRIOR_OPERATION') {
-                                    this.warningMessage = this.getVariMessage(data.data.message).replace('%1%', this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode);
-                                } else {
-                                    this.warningMessage = this.getVariMessage(data.data.message);
-                                }
-                                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                                self.warningMessage = self.getVariMessage(data.data.message);
+                                self.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                                     // after OK actions
                                     let val = {
-                                        "userId":    this.userId,
-                                        "message":   this.warningMessage,
+                                        "userId":    self.userId,
+                                        "message":   self.warningMessage,
                                         "clockedOn": false
                                     };
-                                    this.deferred.resolve(val);
+                                    self.deferred.resolve(val);
                                     angular.element('#sfeClockMultiModal').modal('hide');
                                 });
                             } else {
@@ -607,8 +595,8 @@ class SFEClockController extends ComponentController {
                     // clock off
                     this.serverClockOff().then(data => {
                         if (data.data.message) {
-                            this.warningMessage = this.getVariMessage(data.data.message);
-                            this.failOnWarn = true;
+                            self.warningMessage = self.getVariMessage(data.data.message);
+                            self.failOnWarn = true;
                             angular.element('#sfeClockWarning').modal('show');
                         } else {
                             let val = {
