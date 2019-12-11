@@ -769,7 +769,9 @@ class ReceivingInspectionController extends ComponentController {
         let isTracebleRI = false;
         if (this.domain.modifiedRiIdentRec) {
             isTracebleRI = (this.domain.modifiedRiIdentRec.isSerialized == 'T' ||
+                            this.domain.modifiedRiIdentRec.riRecord.isSerialized == 'T' ||
                             this.domain.modifiedRiIdentRec.isLotControlled == 'T' ||
+                            this.domain.modifiedRiIdentRec.riRecord.isLotControlled == 'T' ||
                             (this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length > 0));
         }
         if (!isTracebleRI && this.domain.currentSelectedRI) {
