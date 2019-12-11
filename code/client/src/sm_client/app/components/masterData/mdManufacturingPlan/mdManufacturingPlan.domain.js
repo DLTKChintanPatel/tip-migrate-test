@@ -1,4 +1,4 @@
-// LINT_TAG 58F3682654BA92E61BBD3AFE70907034BF2D293C1616A4663394E393714D3C2E
+// LINT_TAG D0B6BB3A2A5F1135E08EDE2D7D4707CEF4917A493FBFFEC78C074EA8DE357575
 'use strict';
 const AP = new WeakMap();
 class MdManufacturingPlanDomain {
@@ -11,6 +11,7 @@ class MdManufacturingPlanDomain {
         this.recordEdited = false;
         this.isScreenReadOnly = false;
         this.newRecord = false;
+        this.latest = false;
         this.currentSelectedRecord = {};
         this.currentRecordIndex = 0;
         this.currentSelectedRecordOriginalData = {};

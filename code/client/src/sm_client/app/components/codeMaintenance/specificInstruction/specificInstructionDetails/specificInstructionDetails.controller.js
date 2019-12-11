@@ -1,4 +1,4 @@
-// LINT_TAG 8A075461C7B40FF60E73A2A0B7F09F79D6DE167A7FDE0B1898A2EDFADA00EBFF
+// LINT_TAG B3014498F0872931C22EA0D45D1E492CAA2D947CA4B0293E6BF4237307FD01A1
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -326,7 +326,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             !this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType ||
             this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == "V" ||
             lodash.get(this.domain, 'currentSelectedSpecificInstructionRecord.RStatus', 'A') == 'I' ||
-            (this.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus', 'NEW') != 'NEW')
+            (this.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus', 'NEW') != 'NEW') ||
+            (this.isFromMfgPlan && this.domain.menuAccessMap.SFEfrmManufacturingPlan822 && this.domain.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E') ||
+            (this.isFromMfgPlan && !this.mdManufacturingPlanDomain.latest)
         );
     }
 
@@ -342,7 +344,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 || this.objectIsEmpty(this.domain.currentSelectedSpecificInstructionRecord)
                 || this.isNullOrEmpty(this.domain.currentSelectedSpecificInstructionRecord.operationCode)
                 || (this.domain.currentSelectedSpecificInstructionRecord.planNumber != null && !this.isFromMfgPlan && this.domain.currentSelectedSpecificInstructionRecord.planNumber > 0)
-                || (this.isFromMfgPlan && this.domain.currentSelectedSpecificInstructionRecord.planNumber != this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber);
+                || (this.isFromMfgPlan && this.domain.currentSelectedSpecificInstructionRecord.planNumber != this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber)
+                || (this.isFromMfgPlan && this.domain.menuAccessMap.SFEfrmManufacturingPlan822 && this.domain.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E')
+                || (this.isFromMfgPlan && !this.mdManufacturingPlanDomain.latest);
             $('#specificInstructionsText').attr('contenteditable', !this.screenIsViewOnly);
             this.domain.deleteDisable = this.screenIsViewOnly;
             this.domain.recreateDisable = !this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType || this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == "V" || this.screenIsViewOnly;

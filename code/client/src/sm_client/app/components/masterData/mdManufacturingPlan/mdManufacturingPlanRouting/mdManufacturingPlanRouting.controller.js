@@ -1,4 +1,4 @@
-// LINT_TAG C00871A9399FB6D0DC0D8F6C48C30303E5486C20F5B0DE74D79E02AA96654560
+// LINT_TAG DF619E8394DF41AE6BEF8E2FEC207F8A32337DDF27AAA29982EA1264646FF12B
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -15,7 +15,8 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
         this.selectRouteStepsGridContainer = "selectRouteStepsGridContainer";
         var self = this;
         this.domain.routeScreenReadOnly = false;
-        if ( this.userData.menuAccessMap.MDfrmRouting953.accessType == "V" || !this.userData.menuAccessMap.MDfrmRouting953 ) {
+        if ( this.userData.menuAccessMap.MDfrmRouting953.accessType == "V" || !this.userData.menuAccessMap.MDfrmRouting953 ||
+                !this.domain.latest || this.planAccessType != 'E') {
             this.domain.routeScreenReadOnly = true;
             if ( !this.userData.menuAccessMap.MDfrmRouting953 ) {
                 this.warningMessage = this.vari[0].NOT_AUTHORIZED_ROUTING;
@@ -41,6 +42,7 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
             this.domain.findRoutingStart = false;
             this.domain.routeScreenReadOnly = this.userData.menuAccessMap.MDfrmRouting953.accessType == "V" || !this.userData.menuAccessMap.MDfrmRouting953;
             this.domain.routeScreenReadOnly = this.domain.routeScreenReadOnly || this.domain.currentSelectedRecord.planApprovalStatus != "NEW";
+            this.domain.routeScreenReadOnly = this.domain.routeScreenReadOnly || this.planAccessType != 'E' || !this.domain.latest;
         } );
 
         $scope.$on("MASS_UPDATE_WORK_ORDER", () => {

@@ -1,4 +1,4 @@
-// LINT_TAG E6D3F3884875CBAF8E04755FB16D49FE7607D3A220F8037182D56F4778E5868A
+// LINT_TAG F839AEC48AB247D025C731D6BE18C0B7C5350319446B888A148533DEC87C76FD
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -7787,12 +7787,12 @@ class ShopFloorExecutionController extends ComponentController {
     getCustomDataCalcRunTimeData(customCalcElement, stepSn, snTransHistSnsn) {
         var gridData = [];
         let params = {
-            "snsn":             stepSn,
+            "snsn":            stepSn,
             // "gUiElementFk": customCalcElement.guiElementsPk,
             // "opCodePk":     this.domain.currentOperationInfo.woOperationStepRecord.goperationPk,
-            "businessUnit":     this.userData.businessUnit,
-            "elementId":        customCalcElement.id,
-            "snTransHistSnsn":  snTransHistSnsn
+            "businessUnit":    this.userData.businessUnit,
+            "elementId":       customCalcElement.id,
+            "snTransHistSnsn": snTransHistSnsn
         };
         this.dataService.getCustomDataCalcRunTimeDataForSn(params).then(data => {
             if (data.data.message) {

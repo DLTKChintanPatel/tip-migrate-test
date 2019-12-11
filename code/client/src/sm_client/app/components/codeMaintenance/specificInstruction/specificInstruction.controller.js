@@ -1,4 +1,4 @@
-// LINT_TAG 770C9B33AE6882A24F75F678D68509CEB6B85F3769A5D368C8210DB29B28F1CD
+// LINT_TAG C9A2A3092568131D5171BBD1289C8341D849395CE3DD1000117EE307FC9136DE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -108,7 +108,9 @@ class SpecificInstructionController extends ComponentController {
             !this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType ||
             this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == "V" ||
             lodash.get(this.domain, 'currentSelectedSpecificInstructionRecord.RStatus', 'A') == 'I' ||
-            (this.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus', 'NEW') != 'NEW')
+            (this.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus', 'NEW') != 'NEW') ||
+            (this.isFromMfgPlan && this.userData.menuAccessMap.SFEfrmManufacturingPlan822 != 'E') ||
+            (this.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.latest', false) === false)
         );
     }
 

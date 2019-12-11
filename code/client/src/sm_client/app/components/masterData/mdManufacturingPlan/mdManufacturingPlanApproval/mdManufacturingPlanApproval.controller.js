@@ -1,4 +1,4 @@
-// LINT_TAG 688831326FF6EC25B0B1E58F0EBCC55E097B6615EF169DE0D1D4BC4362F2BFE3
+// LINT_TAG F6F01EB96DE2DCB8B10B0F22C11D9A157FCACD9F0D130E7A8C99E0FDD45F26B9
 'use strict';
 import $log from 'hlog';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -26,9 +26,10 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
         this.gaApprovalsgridCanEdit = false;
         this.isAllApproved = false;
         this.isAllNotPlanItemSelected = false;
+        this.checkDisabled = true;
 
         $scope.$on('MANUFACTURING_PLAN_RECORD_CHANGED', () => {
-            this.activate();
+            self.activate(self);
         });
 
         if (this.objectIsEmpty(this.domain.sfeSetup)) {
@@ -36,7 +37,7 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
         } else {
             this.sfeSetup = this.domain.sfeSetup;
         }
-        this.activate();
+        this.activate(self);
     }
 
     refreshParentData() {
@@ -67,7 +68,7 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
             });
     }
 
-    activate() {
+    activate(self) {
         super.activate();
         if (!this.objectIsEmpty(this.domain.currentSelectedRecord)) {
             this.planItem  = "PLAN HEADER";
@@ -115,6 +116,11 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
             this.setupAttachBars(this.updatecommentsAttachSettings);
             this.loadGAApprovalsGrid();
             this.loadCommentMemoText();
+            this.$timeout( () => {}, 0).then( () => {
+                $("#authToApprove").dxCheckBox({
+                    "disabled": self.isViewOnly()
+                });
+            });
         }
     }
 
@@ -129,7 +135,8 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
     }
 
     isViewOnly() {
-        return this.viewOnly || this.objectIsEmpty(this.parentObject) || this.planApprovalStatus == "APPROVED";
+        return this.viewOnly || this.objectIsEmpty(this.parentObject) || this.planApprovalStatus == "APPROVED" ||
+                this.planAccessType != 'E' || !this.domain.latest;
     }
 
     loadGAApprovalsGrid() {
@@ -174,6 +181,7 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
                             gridClearFilter(this.gaApprovalsGridContainer);
                         }
                         this.isAllApproved = this.doOtherApprovalsHasStatus();
+                        dataGrid.option('selection.mode', this.isViewOnly() ? 'none' : 'multiple');
                     }
                 });
         }
@@ -186,7 +194,7 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
         gridConfig.height = 300;
         let self = this;
         gridConfig.selection = {
-            "mode": 'multiple'
+            "mode": this.isViewOnly() ? 'none' : 'multiple'
         };
         gridConfig.bindingOptions = {
             "dataSource":            'vm.results',
