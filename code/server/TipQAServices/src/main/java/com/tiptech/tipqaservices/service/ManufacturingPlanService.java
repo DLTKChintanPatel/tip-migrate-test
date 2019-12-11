@@ -1,4 +1,4 @@
-// LINT_TAG 8EA10BF770A944A566C1335F452B345AA8E0D42AA2B9D572A1026A605D726F17
+// LINT_TAG 8AFA842330B7B4E0999DB4893490520C89758680F897008D7B41F86ACFDFD71B
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -905,7 +905,7 @@ public class ManufacturingPlanService {
         GManufacturingPlan manufacturinPlan = request.getManufacturingPlan();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
         if(manufacturinPlan != null) {
-            String errorMessage = request.isActivateOrInactivate() ? null : manufacturingPlanValidationCheck(request, businessUnitList);
+            String errorMessage = manufacturingPlanValidationCheck(request, businessUnitList);
             if(isNullorEmpty(errorMessage)) {
                 List<Object> additionalObjectsToSave = new ArrayList();
                 if(manufacturinPlan.getgManufacturingPlanPk() == 0) {
@@ -988,17 +988,22 @@ public class ManufacturingPlanService {
         }
         
         if(isNullorEmpty(errorMessage)) {
-            List<ManufacturingPlanDTO> manufacturingPlanList = manufacturingPlanDAO.getManufacturingPlans(
+            ManufacturingPlanDTO mfgPlanDTO = 
+                    manufacturingPlanDAO.getActiveMfgPlanDTOByPartNumber (
                     manufacturingPlan.getPartNumber(),
                     manufacturingPlan.getPartRevision(),
                     manufacturingPlan.getAlternate(),
                     businessUnitList);
-            if (manufacturingPlanList != null && manufacturingPlanList.size() > 0) {
-                ManufacturingPlanDTO responseMfgPlan = manufacturingPlanList.get(0);
-                if (manufacturingPlan.getgManufacturingPlanPk() == 0 || responseMfgPlan.getPlanNumber() != manufacturingPlan.getPlanNumber()) {
+            if (mfgPlanDTO != null) {
+                if(manufacturingPlan.getgManufacturingPlanPk() == 0) {
                     errorMessage = "DUPLICATE_MANUFACTURING_PLAN";
-                }
+                } else if(mfgPlanDTO.getPlanNumber() != manufacturingPlan.getPlanNumber()
+                        && request.isActivateOrInactivate() 
+                        && "A".equals(manufacturingPlan.getrStatus())) {
+                        errorMessage = "CANNOT_REACTIVATE_MFG_PLAN";
+                } 
             }
+            
         }
         
         if(isNullorEmpty(errorMessage) && isNull(request.getPlanningApprovalType())) {

@@ -1,4 +1,4 @@
-// LINT_TAG C061BFA4CC2D02A5FECDA7F2F9167BAF5929AB4B936FB53D6F864E6456FB4EEB
+// LINT_TAG 74E95E284E31772305D96CAA53C2A2D255FB07BF3170F8FF9B8E792EACAF018E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1127,17 +1127,23 @@ public class CustomElementDAO extends BaseDAO {
         List<GUiElements> result = query.list();
         return result;
     }
-
-    public SnCustDataCalcHist getSnCustDataCalcHist(long snsn, long opCodePk, long gUiElementFk) {
+    
+    public SnCustDataCalcHist getSnCustDataCalcHist(long snsn, long elementId, String businessUnit, long snTransHistSnsn) {
         SnCustDataCalcHist response = null;
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<SnCustDataCalcHist> criteria = builder.createQuery(SnCustDataCalcHist.class);
         Root<SnCustDataCalcHist> root = criteria.from(SnCustDataCalcHist.class);
         List<Predicate> predicates = new ArrayList<>(3);
-        predicates.add(builder.equal(root.get("snsn"), snsn));
-        predicates.add(builder.equal(root.get("opCodePk"), opCodePk));
-        predicates.add(builder.equal(root.get("gUiElementsFk"), gUiElementFk));
+        
+        predicates.add(builder.equal(root.get("elementId"), elementId));
+        predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
+        if(snTransHistSnsn != 0) {
+            predicates.add(builder.equal(root.get("snTransHistSnsn"), snTransHistSnsn));
+            predicates.add(builder.equal(root.get("snsn"), 0));
+        } else {
+            predicates.add(builder.equal(root.get("snsn"), snsn));
+        }
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         criteria.orderBy(builder.desc(root.get("revision")));
         List<SnCustDataCalcHist> list = session.createQuery(criteria).getResultList();

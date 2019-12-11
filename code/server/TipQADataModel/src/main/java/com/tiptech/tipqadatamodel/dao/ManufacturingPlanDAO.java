@@ -1,4 +1,4 @@
-// LINT_TAG 44BF5D7676725B7BA75E003BAF723ACEC00435C802297DC6C3C07B3BAF08C758
+// LINT_TAG B03C28276D6C001E38463BA7BBB9CCC00D994F57DF085BF3CD9106159605BEB9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -137,11 +137,30 @@ public class ManufacturingPlanDAO extends BaseDAO{
         return manufacturingPlan;
     }
     
-    public List<ManufacturingPlanDTO> getManufacturingPlans(String partNumber, String partRevision, String alternate, List<String> businessUnitList) {
+    public ManufacturingPlanDTO getActiveMfgPlanDTOByPartNumber(
+            String partNumber, String partRevision, String alternate, 
+            List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder(4096);
         addManufacturingPlanDTOSelectString(sql);
         sql.append("        FROM G_MANUFACTURING_PLAN");
         addManufacturingPlanDTOJoinString(sql);
+        //Finding the latest active plan created with this part number and part revision
+        sql.append( "      JOIN (SELECT PART_NUMBER, PART_REVISION, BUSINESS_UNIT, ALTERNATE, MAX(PLAN_NUMBER) MAX_PN");
+        sql.append( "      FROM G_MANUFACTURING_PLAN");
+        sql.append( "      WHERE R_STATUS = 'A'");
+        sql.append( "      GROUP BY PART_NUMBER, PART_REVISION, BUSINESS_UNIT, ALTERNATE) B ");
+        sql.append( "      ON G_MANUFACTURING_PLAN.PART_NUMBER = B.PART_NUMBER");
+        sql.append( "      AND G_MANUFACTURING_PLAN.PART_REVISION = B.PART_REVISION");
+        sql.append( "      AND G_MANUFACTURING_PLAN.BUSINESS_UNIT = B.BUSINESS_UNIT");
+        sql.append( "      AND G_MANUFACTURING_PLAN.PLAN_NUMBER = B.MAX_PN");
+        //Finding the latest revision of that plan 
+        sql.append( "      JOIN (SELECT PLAN_NUMBER, BUSINESS_UNIT, ALTERNATE, MAX(PLAN_REVISION) MAX_REV");
+        sql.append( "      FROM G_MANUFACTURING_PLAN ");
+        sql.append( "      WHERE R_STATUS = 'A'");
+        sql.append( "      GROUP BY PLAN_NUMBER, BUSINESS_UNIT, ALTERNATE) C");
+        sql.append( "      ON G_MANUFACTURING_PLAN.PLAN_REVISION = C.MAX_REV");
+        sql.append( "      AND B.MAX_PN = C.PLAN_NUMBER");
+        sql.append( "      AND G_MANUFACTURING_PLAN.BUSINESS_UNIT = C.BUSINESS_UNIT");
         sql.append("        WHERE G_MANUFACTURING_PLAN.BUSINESS_UNIT IN ( :businessUnitList )");
         sql.append("        AND G_MANUFACTURING_PLAN.PART_NUMBER = :partNumber");
         sql.append("        AND G_MANUFACTURING_PLAN.PART_REVISION = :partRevision");
@@ -150,7 +169,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         } else {
             sql.append("        AND G_MANUFACTURING_PLAN.ALTERNATE IS NULL ");
         }
-        
+        sql.append("        AND G_MANUFACTURING_PLAN.R_STATUS = 'A'");
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         
@@ -161,13 +180,9 @@ public class ManufacturingPlanDAO extends BaseDAO{
         }
         query.setParameterList("businessUnitList", businessUnitList);
         
-        List<Object[]> queryResponse = query.list();
-        List<ManufacturingPlanDTO> response = new ArrayList();
-        queryResponse.stream().map((element) -> new ManufacturingPlanDTO(element)).forEachOrdered((manufacturingPlanDTO) -> {
-            response.add(manufacturingPlanDTO);
-        });
+        Object[] queryResponse = (Object[]) query.uniqueResult();
         
-        return response;
+        return queryResponse != null ? new ManufacturingPlanDTO(queryResponse) : null;
     }
     
     public List<GManufacturingPlan> getManufacturingPlans(Long planNumber, Long planRevision, String partNumber, String rStatus, List<String> businessUnitList) {
@@ -1100,9 +1115,9 @@ public class ManufacturingPlanDAO extends BaseDAO{
         
         StringBuilder sql = new StringBuilder(1024);
         sql.append("    SELECT DISTINCT SI.*\n");
-        sql.append("    FROM SN_SPEC_INSTRUCTIONS AS SI\n");
-        sql.append("    JOIN SN_SPEC_INSTRUCTIONS_EXT AS SIE ON SI.SPEC_INST_SN = SIE.SPEC_INST_SN\n");
-        sql.append("    JOIN G_ROUTE_OPERATION_STEPS AS OPS ON SI.OPERATION_CODE = OPS.OPERATION_CODE\n");
+        sql.append("    FROM SN_SPEC_INSTRUCTIONS SI\n");
+        sql.append("    JOIN SN_SPEC_INSTRUCTIONS_EXT SIE ON SI.SPEC_INST_SN = SIE.SPEC_INST_SN\n");
+        sql.append("    JOIN G_ROUTE_OPERATION_STEPS OPS ON SI.OPERATION_CODE = OPS.OPERATION_CODE\n");
         sql.append("    AND OPS.PLAN_NUMBER = SIE.PLAN_NUMBER\n");
         sql.append("    AND OPS.PLAN_REVISION = SIE.PLAN_REVISION\n");
         sql.append("    WHERE OPS.OPERATION_CODE = :operationCode\n");

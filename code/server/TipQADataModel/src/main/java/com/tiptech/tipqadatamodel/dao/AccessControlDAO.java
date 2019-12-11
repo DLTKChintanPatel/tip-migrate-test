@@ -1,4 +1,4 @@
-// LINT_TAG 39EA53E357C1752C0F78D940074CC72F9573A01530D2D5FCD3824E1E71BE9265
+// LINT_TAG BB5BB4CBD69ABF41FC8A738BF357FEBC126D1C7FDBD5DDE065A4B17B0184F33D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -48,6 +48,7 @@ import com.tiptech.tipqadatamodel.dto.SecurityGroupAuditTrailDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import static com.tiptech.tipqadatamodel.util.StringHelper.denull;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 
@@ -2184,5 +2185,16 @@ public class AccessControlDAO extends BaseDAO {
         List<AcGtAccess> response = session.createQuery(criteria).getResultList();
 
         return response;
+    }
+    
+    public String getLoginIdFullName(String loginId) {
+        if(loginId == null) {
+            return "";
+        }
+        AcIds acIds = getLoginId(loginId);
+        if(acIds != null) {
+            return denull(acIds.getFirstname()) + " " + denull(acIds.getLastname());
+        }
+        return "";
     }
 }

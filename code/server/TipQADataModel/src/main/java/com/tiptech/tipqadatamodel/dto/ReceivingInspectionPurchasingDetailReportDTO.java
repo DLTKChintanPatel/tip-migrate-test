@@ -1,4 +1,4 @@
-// LINT_TAG 654A68A704FBBDDD1E29E5488E1A71310630B13907C399F39B0BA4CF26B7901A
+// LINT_TAG 759FA3DD71606615C57C0E871070D6A299BED99FC95E7C5853995C7612CA737D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,6 +24,7 @@ public class ReceivingInspectionPurchasingDetailReportDTO extends BaseDTO {
     private BigDecimal riReceiverClausePk;
     private String origBusinessUnit;
     private String clauseDesc;
+    private String clauseNotes;
     
    private  List<ReceivingInspectionAttachmentReportDTO> attlist= new ArrayList<>();
     
@@ -123,6 +124,14 @@ public class ReceivingInspectionPurchasingDetailReportDTO extends BaseDTO {
 
     public void setAttlist(List<ReceivingInspectionAttachmentReportDTO> attlist) {
         this.attlist = attlist;
+    }
+
+    public String getClauseNotes() {
+        return clauseNotes;
+    }
+
+    public void setClauseNotes(String clauseNotes) {
+        this.clauseNotes = clauseNotes;
     }
     
     
