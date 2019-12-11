@@ -16,6 +16,7 @@ import java.util.Set;
 public class SFEClockOnValidationsResponseDTO extends BaseDTO{
     private List<String> openNcList;
     private Set<String> compPriorSerial;
+    private List<OperationCodeFailedDTO> failedOpList;
 
     public List<String> getOpenNcList() {
         return openNcList;
@@ -31,6 +32,14 @@ public class SFEClockOnValidationsResponseDTO extends BaseDTO{
 
     public void setCompPriorSerial(Set<String> compPriorSerial) {
         this.compPriorSerial = compPriorSerial;
+    }
+
+    public List<OperationCodeFailedDTO> getFailedOpList() {
+        return failedOpList;
+    }
+
+    public void setFailedOpList(List<OperationCodeFailedDTO> failedOpList) {
+        this.failedOpList = failedOpList;
     }
 
 

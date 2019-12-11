@@ -9502,3 +9502,5 @@ INCLUDE_TOOL_NUMBERS_LIST = Include Tool Numbers List
 PRINT_SELECTED_RECEIVING_INSPECTIONS = Print selected Receiving Inspections
 EXPORT_LICENSE = Export License
 CANNOT_REACTIVATE_MFG_PLAN = Can not reactivate plan. A duplicate active Manufacturing Plan record exists matching the header values.
+WARN_COMPLETE_PRIOR_OPERATION_SIMPLE=One or more prior operation steps have not been completed for this Work Order. This Operation Code does not allow out of sequence work until all prior operations are complete.
+INCOMPLETE_OPERATIONS = Incomplete Operations
