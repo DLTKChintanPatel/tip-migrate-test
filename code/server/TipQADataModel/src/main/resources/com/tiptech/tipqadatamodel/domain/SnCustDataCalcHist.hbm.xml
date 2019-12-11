@@ -38,6 +38,12 @@
         <property name="moduleName" type="string">
             <column length="10" name="MODULE_NAME"/>
         </property>
+        <property name="snTransHistSnsn" type="long">
+            <column name="SN_TRANS_HIST_SNSN" precision="10" scale="0" not-null="true"/>
+        </property>
+        <property name="serialNum" type="string">
+            <column length="40" name="SERIAL_NUM"/>
+        </property>
   </class>
 
   <database-object>
