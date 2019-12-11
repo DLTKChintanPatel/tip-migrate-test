@@ -30,7 +30,7 @@
 				<textElement textAlignment="Center">
 					<font size="12" isBold="true" pdfFontName="Helvetica-Bold"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Receiving Lot Results"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Lot Results"]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement positionType="Float" x="260" y="40" width="105" height="19" uuid="7e2b3444-b16b-4ac2-90e7-b753323a5f22"/>
