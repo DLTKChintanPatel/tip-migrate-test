@@ -1,4 +1,4 @@
-// LINT_TAG 6944B0E16616DDF23598E7F6F7D35A0146E92B0636C40261508A57287E8A7FB9
+// LINT_TAG B3AE3E1C927A65A9B907A5D8CE616F4E7D9A59D58BA60985D5B0F4C196750100
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -776,7 +776,7 @@ class ReceivingInspectionController extends ComponentController {
             'includeDetailedMeasurement': true,
             'includeInspectionCriteria':  true,
             'includePurchasingDetail':    false,
-            'includeToolNumbersList':     false,
+            'includeToolNumbersList':     true,
             'includeImageOnHeader':       true,
             'printRelatedAttachments':    false,
             'printBarcodeForEachSN':      false,
