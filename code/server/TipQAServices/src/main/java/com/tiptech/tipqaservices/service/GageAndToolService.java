@@ -1121,7 +1121,7 @@ public class GageAndToolService {
         validation = ValidationType.fromString(gtType.getToolClassValidate());
         resultPair = validationService.validateToolClass(gtMaster.getToolClass(), businessUnitList, validation);
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
-            fails.put("fedSupplyCode", validation.getText());
+            fails.put("toolClass", validation.getText());
         }
         
         //Federal Supply Code
