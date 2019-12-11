@@ -1,11 +1,11 @@
-// LINT_TAG 2A7FCA761FEEAC8C20D6575BF60481E3241A6D47FBDEB5CAE3284ECFA71CA354
+// LINT_TAG 6A6892C41D5C13CB258B10E36F11858383F6A2EA59813D28F5FBC563F18AB5D2
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
 
 class SfeOperationNotesController extends ShopFloorExecutionController {
-    constructor ( sfeOperationNotesService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout, tcDetailService ) {
-        super( 'sfeOperationNotes', dataService, shopfloorexecutiondomain, sfeOperationNotesService, $state, $stateParams, $q, $scope, $timeout, tcDetailService );
+    constructor ( sfeOperationNotesService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout, tcDetailService, notificationservice) {
+        super( 'sfeOperationNotes', dataService, shopfloorexecutiondomain, sfeOperationNotesService, $state, $stateParams, $q, $scope, $timeout, tcDetailService, notificationservice);
 
         this.operationNotesService = sfeOperationNotesService;
         this.isReadOnly = this.domain.currentOperationInfo.isOperationReadOnly;
@@ -53,8 +53,7 @@ class SfeOperationNotesController extends ShopFloorExecutionController {
             self.getOperationNotesData();
         } );
 
-        if ( this.vari ) {
-        } else {
+        if ( !this.vari ) {
             $scope.$on( 'LANGUAGE_READY', function () {
                 self.vari = self.dataService.returnLanguage();
             } );
@@ -85,8 +84,7 @@ class SfeOperationNotesController extends ShopFloorExecutionController {
                     $log.info( 'Received: ', data );
                     if ( data.message && data.messageType == 'ERROR' ) {
                         self.$state.go( 'error', { "data": data.message } );
-                    }
-                    else {
+                    } else {
                         this.operationNotes = data;
                         this.domain.setSfeOperationNotesData( data );
                     }
@@ -106,8 +104,7 @@ class SfeOperationNotesController extends ShopFloorExecutionController {
                 $log.info( 'Received: ', data );
                 if ( data.message && data.messageType == 'ERROR' ) {
                     self.$state.go( 'error', { "data": data.message } );
-                }
-                else {
+                } else {
                     this.operationNotes = data;
                     this.domain.setSfeOperationNotesData( data );
                     this.tabSaved = true;
