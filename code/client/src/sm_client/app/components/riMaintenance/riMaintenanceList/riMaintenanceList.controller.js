@@ -1,4 +1,4 @@
-// LINT_TAG 7E497EF55E255EF0C6CD004F9DABF4DB3861847D80FBCA28EAC81CF0CFAFC79F
+// LINT_TAG 2D14E20464AF8CCCCE8B4228AFC1A8FD397B6DA643556313453C3DAB6AC688E4
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -61,22 +61,24 @@ class ReceivingInspectionListController extends RiMaintenanceController {
     }
 
     handleQuery(params) {
-        params.skippable = "F";
-        if (this.domain && this.domain.queryCheckBoxData) {
-            params.waitingInspection = this.domain.queryCheckBoxData.waitingInspection;
-            params.startedInspection = this.domain.queryCheckBoxData.startedInspection;
-            params.completedInspection = this.domain.queryCheckBoxData.completedInspection;
-            params.waitingSourceInspection = this.domain.queryCheckBoxData.waitingSourceInspection;
-            params.startedSourceInspection = this.domain.queryCheckBoxData.startedSourceInspection;
-            params.completedSourceInspection = this.domain.queryCheckBoxData.completedSourceInspection;
-            if ( this.domain.queryCheckBoxData.skippable ) {
-                params.skippable = "T";
-            } else if ( this.domain.queryCheckBoxData.skippable === false) {
-                params.skippable = "F";
+        if (params) {
+            params.skippable = "F";
+            if (this.domain && this.domain.queryCheckBoxData) {
+                params.waitingInspection = this.domain.queryCheckBoxData.waitingInspection;
+                params.startedInspection = this.domain.queryCheckBoxData.startedInspection;
+                params.completedInspection = this.domain.queryCheckBoxData.completedInspection;
+                params.waitingSourceInspection = this.domain.queryCheckBoxData.waitingSourceInspection;
+                params.startedSourceInspection = this.domain.queryCheckBoxData.startedSourceInspection;
+                params.completedSourceInspection = this.domain.queryCheckBoxData.completedSourceInspection;
+                if ( this.domain.queryCheckBoxData.skippable ) {
+                    params.skippable = "T";
+                } else if ( this.domain.queryCheckBoxData.skippable === false) {
+                    params.skippable = "F";
+                }
             }
+            this.savedQuery = angular.copy(params);
+            this.loadRIListGrid(params);
         }
-        this.savedQuery = angular.copy(params);
-        this.loadRIListGrid(params);
     }
 
     loadRIListGrid(params) {
