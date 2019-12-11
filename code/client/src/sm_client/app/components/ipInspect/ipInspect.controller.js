@@ -1,4 +1,4 @@
-// LINT_TAG C39DAF9D3B1D1BF930FD3833745FC9A51B5B47362DA7EEFA406B7C754CB09549
+// LINT_TAG AEDBFC908534BA63B8DBBEBB4D6A4E7196880942F2749750404F5DB2D87F9DDC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -3785,7 +3785,7 @@ class IpInspectController extends ComponentController {
             'includePopUpInformation':         false,
             'printRelatedAttachments':         false,
             'includeGraphicImageOnHeader':     true,
-            'includeToolNumberList':           false,
+            'includeToolNumberList':           true,
             'showSqlQueryOnReport':            false
         };
         angular.element('#processReport').modal('show');
