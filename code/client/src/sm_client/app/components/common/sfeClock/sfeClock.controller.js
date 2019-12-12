@@ -136,14 +136,23 @@ class SFEClockController extends ComponentController {
                 } else {
                     let priorOpCompleted = self.priorStepOrdersIncomplete(self.sfeDomain.currentOperationInfo.woOperationStepRecord, this.sfeDomain.originalOperationGridData);
                     if (self.sfeDomain.currentOperationInfo.operation && self.sfeDomain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && priorOpCompleted != null) {
-                        self.warningMessage = self.vari[0].WARN_PREVENT_PRIOR_NON_SERIALIZED.replace("%1%", priorOpCompleted);
+                        // self.warningMessage = self.vari[0].WARN_PREVENT_PRIOR_NON_SERIALIZED.replace("%1%", priorOpCompleted);
+                        self.warningMessage = self.vari[0].WARN_COMPLETE_PRIOR_OPERATION_SIMPLE;
                         self.failOnWarn = true;
                         if (this.multiFlag) {
                             angular.element("#sfeClockMultiModal").modal("hide");
                         } else {
                             angular.element("#sfeClockOnModal").modal("hide");
                         }
-                        angular.element('#sfeClockWarning').modal('show');
+                        this.getOpCodeFailiedDataGridConfig("incompOpGridContainerSfeClock");
+                        $("#incompOpGridContainerSfeClock").dxDataGrid({
+                            "dataSource": {
+                                "store": {
+                                    "data": this.failedOpCodeList
+                                }
+                            }
+                        });
+                        angular.element('#sfeClockWarningWithGrid').modal('show');
                     } else {
                         this.doExtendChecks = false;
                         if (this.multiFlag) {
@@ -194,10 +203,19 @@ class SFEClockController extends ComponentController {
                 angular.element('#sfeClockWarning').modal('show');
             } else {
                 self.sfeDomain.currentOperationInfo.operation.serialValidate = data.data;
-                if (self.sfeDomain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && data.data.compPriorSerial.length > 0) {
-                    self.warningMessage = self.vari[0].WARN_PREVENT_PRIOR_SERIALIZED.replace("%1%", data.data.compPriorSerial.toString());
+                if (self.sfeDomain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && data.data.failedOpList.length > 0) {
+                    // self.warningMessage = self.vari[0].WARN_PREVENT_PRIOR_SERIALIZED.replace("%1%", data.data.compPriorSerial.toString());
+                    self.warningMessage = self.vari[0].WARN_PREVENT_PRIOR_SERIALIZED_SIMPLE;
                     self.failOnWarn = true;
-                    angular.element('#sfeClockWarning').modal('show');
+                    this.getOpCodeFailiedDataGridConfig("incompOpGridContainerSfeClock");
+                    $("#incompOpGridContainerSfeClock").dxDataGrid({
+                        "dataSource": {
+                            "store": {
+                                "data": data.data.failedOpList
+                            }
+                        }
+                    });
+                    angular.element('#sfeClockWarningWithGrid').modal('show');
                 } else {
                     if (self.sfeDomain.currentOperationInfo.operation.warnOfOpenNc == "T" && (data.data.openNcList.length > 0)) {
                         self.warningMessage = self.vari[0].WARN_MSG_WHEN_OPEN_NC.replace("%1%", data.data.openNcList.toString());
@@ -223,12 +241,14 @@ class SFEClockController extends ComponentController {
 
     priorStepOrdersIncomplete(row, gridData) {
         let response = null;
+        this.failedOpCodeList = [];
         if (row && gridData && gridData.length > 1) {
             let selectedRowIndex = gridData.indexOf(row);
             for (let i = 0; i < selectedRowIndex; i++) {
                 if (gridData[i].operationStatus != "C") {
                     response = gridData[i].operationCode;
-                    break;
+                    this.failedOpCodeList.push(this.buildfailedOpCode(gridData[i]));
+                    // break;
                 }
             }
         }

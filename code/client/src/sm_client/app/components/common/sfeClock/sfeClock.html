@@ -135,6 +135,25 @@
     </div>
 </div>
 
+<div class="modal3" id="sfeClockWarningWithGrid" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-body" style="white-space:pre-line;">
+                    {{vm.warningMessage}}
+                    <label><u>{{vm.vari[0].INCOMPLETE_OPERATIONS}}</u></label>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <tipgrid id="incompOpGridContainerSfeClock"></tipgrid>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" ng-click="vm.sfeClockHideWarning()">{{vm.vari[0].OK}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
 <div class="modal3" id="sfeClockYesNoModal" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">

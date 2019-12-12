@@ -1539,12 +1539,14 @@ class IpInspectController extends ComponentController {
 
     priorStepOrdersIncomplete ( row, gridData ) {
         let response = null;
+        this.failedOpCodeList = [];
         if ( row && gridData && gridData.length > 1 && row.preventIfPriorIncomplete == "T" ) {
             let selectedRowIndex = gridData.indexOf( row );
             for ( let i = 0;i < selectedRowIndex;i++ ) {
                 if ( gridData[i].operationStatus != "C" ) {
                     response = gridData[i].operationCode;
-                    break;
+                    this.failedOpCodeList.push(this.buildfailedOpCode(gridData[i]));
+                    // break;
                 }
             }
         }
@@ -1562,8 +1564,16 @@ class IpInspectController extends ComponentController {
             step = this.domain.step;
             let priorOpCompleted = this.priorStepOrdersIncomplete( this.domain.externalDomain.currentOperationInfo.woOperationStepRecord, this.domain.externalDomain.originalOperationGridData );
             if ( priorOpCompleted ) {
-                this.setIpInspectMessage( this.vari[0].WARN_PREVENT_PRIOR_NON_SERIALIZED.replace( "%1%", priorOpCompleted ) );
-                angular.element( '#ipInspectWarn' ).modal( 'show' );
+                this.setIpInspectMessage( this.vari[0].WARN_COMPLETE_PRIOR_OPERATION_SIMPLE );
+                this.getOpCodeFailiedDataGridConfig("incompOpGridContainerIpInspect");
+                $("#incompOpGridContainerIpInspect").dxDataGrid({
+                    "dataSource": {
+                        "store": {
+                            "data": this.failedOpCodeList
+                        }
+                    }
+                });
+                angular.element( '#ipInspectWarnWithGrid' ).modal( 'show' );
                 return;
             }
 

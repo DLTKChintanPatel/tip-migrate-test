@@ -1590,6 +1590,130 @@ class ComponentController {
             getSerialsFromFileElem.click();
         });
     }
+
+
+    // FOR SFE 
+    buildfailedOpCode(currRec) {
+        let rec = {
+            "stepOrder":         currRec.stepOrder,
+            "stepOrderDesc":     currRec.stepOrderDesc,
+            "operationCode":     currRec.operationCode,
+            "operationCodeDesc": currRec.operationCodeDesc,
+            "serialList":        []
+        };
+        return rec;
+    }
+
+    getOpCodeFailiedDataGridConfig(gridId) {
+        let self = this;
+        var gridConfig = new GridController().getGridDefaultConfig();
+        var customGridConfig = {
+            "dataSource": {
+                "store": {
+                    "type": "array",
+                    "key":  "operationCode",
+                    "data": []
+                }
+            },
+            "columnAutoWidth": false,
+            "height":          250,
+            "headerFilter":    { "visible": false },
+            "wordWrapEnabled": false,
+            // "onRowClick":      (info) => {
+            //     if (info.isSelected) {
+            //         self.updateBU(info.data.businessUnit);
+            //         let detailGrids = $("#gridContainerBU").find(".internal-grid");
+            //         for (let i = 0; i < detailGrids.length; i++) {
+            //             let grid = $(detailGrids[i]).dxDataGrid('instance');
+            //             grid.clearSelection();
+            //         }
+            //         console.log("CliCKED");
+            //     }
+            // },
+            /*"onInitialized": function (e) {
+                var parentKey = options.key;
+                var parentGrid = options.component;
+                if (parentGrid.isRowSelected(parentKey)) {
+                    e.component.selectAll();
+                }
+            },*/
+            "columns":         [ {
+                "alignment": 'center',
+                "dataField": "stepOrder",
+                "caption":   this.vari[0].STEP_ORDER
+            },
+            {
+                "alignment": 'center',
+                "dataField": "stepOrderDesc",
+                "caption":   this.vari[0].STEP_ORDER_DESC
+            },
+            {
+                "alignment": 'center',
+                "dataField": "operationCode",
+                "caption":   this.vari[0].OPERATION_CODE
+            },
+            {
+                "alignment": 'center',
+                "dataField": "operationCodeDesc",
+                "caption":   this.vari[0].OPERATION_CODE_DESC
+            }
+            ],
+            "onContentReady": (e) => {
+                $log.info("onContentReady up: ", e);
+                // e.component.selectRows(self.userData.businessUnit);
+            },
+            "masterDetail": {
+                "enabled":  true,
+                "template": function (container, options) {
+                    var ChildData = options.data;
+
+                    container.addClass("internal-grid-container");
+
+                    $("<div>")
+                        .addClass("internal-grid")
+                        .dxDataGrid({
+                            "allowColumnReordering": true,
+                            //allowColumnResizing: true,
+                            "headerFilter":          {
+                                "visible": false
+                            },
+                            "rowAlternationEnabled": true,
+                            "selection":             {
+                                "mode": 'single'
+                            },
+                            "wordWrapEnabled": false,
+                            "columnAutoWidth": true,
+                            "onRowClick":      (info) => {
+                                // self.updateBU(info.data.childBU);
+                                // console.log(" CHILD CliCKED");
+                                // // this.isSelectedBU = true;
+                                // $("#" + gridId).dxDataGrid('instance').clearSelection();
+                                info.jQueryEvent.stopPropagation();
+                            },
+                            "onInitialized": (e) => {
+                                $log.info("onInitialized in: ", e);
+                                // e.component.selectRows(self.userData.businessUnit, false);
+                            },
+                            "columns": [ {
+                                "alignment": 'center',
+                                "dataField": "serialNumber",
+                                "caption":   self.vari[0].SERIAL_NUMBER
+                            }
+                            ],
+                            "dataSource": {
+                                "store": {
+                                    "type": "array",
+                                    "key":  "serialNumber",
+                                    "data": ChildData.serialList
+                                }
+                            }
+                        }).appendTo(container);
+                }
+            }
+        };
+        let myConfig = angular.merge({}, gridConfig, customGridConfig);
+        $("#" + gridId).dxDataGrid(myConfig);
+    }
 }
 
 export function getDefaultHtmlEditorConfig() {
