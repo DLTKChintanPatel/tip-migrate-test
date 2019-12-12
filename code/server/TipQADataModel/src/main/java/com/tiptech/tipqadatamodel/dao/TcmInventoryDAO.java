@@ -1,4 +1,4 @@
-// LINT_TAG 21B51A99B88D831370737E3A6BCC920EB3F898F9EB64C90DABEFED1AA7C3FB20
+// LINT_TAG C3669A1AF45939624A68235F7B853BB64647615FE7D9BC80818A1169C3F8F139
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -772,6 +772,9 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("       AND TCM_INVENTORY.BUSINESS_UNIT IN ( :businessUnitList ) ) ");
         sql.append("       LEFT JOIN TCM_TRANSACTION TCM_TRANSACTION ");
         sql.append("       ON (TCM_TRANSACTION.INVENTORY_ITEM_NUMBER = TCM_INVENTORY.INVENTORY_ITEM_NUMBER ");
+        sql.append("       AND TCM_TRANSACTION.STATUS_TYPE = 'OUT' ");
+        sql.append("       AND TCM_TRANSACTION.R_STATUS = 'A' ");
+        sql.append("       AND TCM_TRANSACTION.TRANSACTION_SN = TCM_INVENTORY.TRANSACTION_SN ");
         sql.append("       AND TCM_INVENTORY.BUSINESS_UNIT = TCM_TRANSACTION.BUSINESS_UNIT) ");
         sql.append("       LEFT JOIN G_WORK_ORDERS G_WORK_ORDERS ");
         sql.append("       ON ( IM_MATERIAL_ALLOCATION.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER ");
