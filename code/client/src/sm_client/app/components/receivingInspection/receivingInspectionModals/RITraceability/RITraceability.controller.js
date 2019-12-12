@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
 import GridController from '../../../grid/grid.controller';
-import { getGridInstance } from '../../../grid/grid.controller';
+import { getGridInstance, getToolBarConfig, initGridStateStoring, } from '../../../grid/grid.controller';
 import { openManufacturerFindForm } from '../../../common/manufacturerFindForm/manufacturerFindForm.controller';
 
 var ritc;
@@ -19,6 +19,8 @@ class RITraceabilityController extends ReceivingInspectionController {
         this.receivingInspectionService = receivingInspectionService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.RTraceabilityGridContainer = this.enums.RI_ADD_REMOVE_TRACEABILITY_GRID_CONTAINER;
+        this.RIAddRemoveTraceabilityGridGenericNameNonSerialized = this.enums.RI_ADD_REMOVE_TRACEABILITY_NONSERIALIZED_GENERIC_NAME;
+        this.RIAddRemoveTraceabilityGridGenericNameSerialized = this.enums.RI_ADD_REMOVE_TRACEABILITY_SERIALIZED_GENERIC_NAME;
         this.$compile = $compile;
         this.riTraceGridCanEdit = true; // TODO:
         ritc = this;
@@ -93,6 +95,7 @@ class RITraceabilityController extends ReceivingInspectionController {
 
     getTraceGridConfig(lang, isSerialized) {
         let gridConfig = new GridController().getGridDefaultConfig();
+
         if (isSerialized) {
             gridConfig.columns = this.RITraceabilityService.getSerializedColumns(lang);
         } else {
@@ -158,6 +161,15 @@ class RITraceabilityController extends ReceivingInspectionController {
             if (row.data.action && row.data.action != 'O') {
                 row.cancel = true;
             }
+        };
+
+        if (isSerialized) {
+            gridConfig.stateStoring = initGridStateStoring( self, self.RTraceabilityGridContainer, self.RIAddRemoveTraceabilityGridGenericNameSerialized );
+        } else {
+            gridConfig.stateStoring = initGridStateStoring( self, self.RTraceabilityGridContainer, self.RIAddRemoveTraceabilityGridGenericNameNonSerialized );
+        }
+        gridConfig.onToolbarPreparing = ( e ) => {
+            getToolBarConfig( e, self, self.RTraceabilityGridContainer, self.RIAddRemoveTraceabilityGridGenericNameNonSerialized, self.gridConfigList, self.vari[0]);
         };
         return gridConfig;
     }

@@ -692,6 +692,8 @@ class Enums {
         this.RI_COMMON_CLAUSE_REL_LIST_GRID_CONTAINER = "riCommonClauseRelListGridContainer";
         this.RI_COMMON_CLAUSE_REL_LIST_GENERIC_NAME = "riCommonClauseRelListGenericName";
         this.RI_ADD_REMOVE_TRACEABILITY_GRID_CONTAINER = 'RIAddRemoveTraceabilityGridContainer';
+        this.RI_ADD_REMOVE_TRACEABILITY_SERIALIZED_GENERIC_NAME = 'RIAddRemoveTraceabilityGridGenericNameSerialized';
+        this.RI_ADD_REMOVE_TRACEABILITY_NONSERIALIZED_GENERIC_NAME = 'RIAddRemoveTraceabilityGridGenericNameNonSerialized';
         this.RECEIVING_INSPECTION_CRITERIA_RECORD_TOOL_GRID_CONTAINER = "receivingInspectionCriteriaRecordToolGridContainer";
         this.RECEIVING_INSPECTION_CRITERIA_FAI_GRID_CONTAINER = "receivingInspectionCriteriaFaiDetailsGridContainer";
         this.RI_HISTORY_LIST_GRID_CONTAINER = "RIHistoryListGridContainer";
