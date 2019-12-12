@@ -9509,3 +9509,4 @@ QUANTITY_NOT_EMPTY = Quantity can not be empty
 HEAT_CODE_NOT_EMPTY = Heat Code can not be empty
 LOT_CODE_NOT_EMPTY = Lot Code can not be empty
 DATE_CODE_NOT_EMPTY = Date Code can not be empty
+APPROVAL_NEEDED = Approval still needed.
