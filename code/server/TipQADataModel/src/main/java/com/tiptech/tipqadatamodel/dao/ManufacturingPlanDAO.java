@@ -1,4 +1,4 @@
-// LINT_TAG E36D06E102694EC364EE0B653A21B40A8768FEA706DC019D30520AAB2E88C76E
+// LINT_TAG 21A77E2692FDDB324EA316D217287F3F0BD1C4534830E28B6310A1321504B6B8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -317,6 +317,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        AND G_PLAN_APPR.PLAN_ITEM IN ('PLAN HEADER', 'OPERATION CODE', 'INSTRUCTIONS', 'ROUTING')");
         sql.append("        AND G_MANUFACTURING_PLAN.BUSINESS_UNIT = :businessUnit");
         sql.append("        AND G_PLAN_APPR.APPROVEDBY IN ( :approvalGroup )");
+        sql.append("        AND G_MANUFACTURING_PLAN.R_STATUS = 'A'");
         addManufacturingPlanDTOGroupByString(sql);
         
         Session session = sessionFactory.getCurrentSession();
