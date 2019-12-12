@@ -1,4 +1,4 @@
-// LINT_TAG AF0BE30A90CE5798D93DC6847436E4167EFE4B5A863A870C77762A9982B62666
+// LINT_TAG 536EA7DB0D481F929822BDE15868DA2B33FD848C4970C5E3FBA473E67E5314D9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.WorkOrderManufacturingDTO;
@@ -1644,6 +1644,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("FROM G_MANUFACTURING_PLAN \n ");
         sb.append("WHERE G_MANUFACTURING_PLAN.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
         sb.append("      AND G_MANUFACTURING_PLAN.PART_NUMBER = :partNumber \n");
+        sb.append("      AND G_MANUFACTURING_PLAN.R_STATUS = :rStatus \n");
         
         if (!StringHelper.isNullorEmpty(partRevision)) {
             sb.append("      AND G_MANUFACTURING_PLAN.PART_REVISION = :partRevision \n");
@@ -1663,6 +1664,7 @@ public class WorkOrderDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(sb.toString());
         //Add parameters in:
         query.setParameterList("businessUnitList", businessUnits);
+        query.setParameter("rStatus", "A");
         //query.setParameter("businessUnit", req.getBusinessUnit());
         if (!StringHelper.isNullorEmpty(partNumber)) {
             query.setParameter("partNumber", partNumber);
