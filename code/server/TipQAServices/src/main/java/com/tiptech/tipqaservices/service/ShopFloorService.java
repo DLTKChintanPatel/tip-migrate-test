@@ -186,6 +186,8 @@ import com.tiptech.tipqaservices.dto.SFEClockedInForWOStepRequestDTO;
 import com.tiptech.tipqaservices.dto.SFETraceabilityMissingDTO;
 import com.tiptech.tipqaservices.dto.SFETraceabilityValidationRequestDTO;
 import com.tiptech.tipqaservices.dto.SFETraceabilityValidationResponseDTO;
+import com.tiptech.tipqaservices.dto.SerialNumberListDTO;
+import com.tiptech.tipqaservices.dto.OperationCodeFailedDTO;
 import com.tiptech.tipqaservices.dto.TcConfigListResponseDTO;
 import com.tiptech.tipqaservices.dto.TcListRequestDTO;
 import com.tiptech.tipqaservices.dto.TimeLapseEventAttributesDTO;
@@ -2874,8 +2876,9 @@ public class ShopFloorService {
 
         List<WoOpStepResultDTO> woOpStepRelList = new ArrayList<>();
         GWorkOrders workOrderObj = workOrderDAO.getGWorkOrder(req.getWorkOrder(), businessUnitList);
-        boolean isPriorOperationIncomplete = true;
-        Set<String> compPriorSerial = new HashSet<>();
+//        boolean isPriorOperationIncomplete = true;
+//        Set<String> compPriorSerial = new HashSet<>();
+        List<OperationCodeFailedDTO> failedOpList = new ArrayList<>();
         if(!isNull(workOrderObj)) {
             woOpStepRelList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(req.getWorkOrder(), req.getBusinessUnit(), businessUnitList, workOrderObj.getRouteRev());
             List<SnTransCurrAudit> getSnTransCurrHistory = shopFloorDAO.getSnTransCurrHistory(req.getBusinessUnit(), req.getSerialNumbers(), req.getWorkOrder());
@@ -2884,6 +2887,7 @@ public class ShopFloorService {
                 if(woOpStepRelList.get(i).getOperationCode().equals(req.getOperation()) && woOpStepRelList.get(i).getStepOrder() == req.getStepOrder() && woOpStepRelList.get(i).getStepOrderSub() == req.getSubStepOrder()) {
                     break;
                 }
+                List<SerialNumberListDTO> serialNumberList = new ArrayList<>();
                 //We only need to validate completing serials
                 for (int k =0; k< req.getSerialNumbers().size(); k++) {
                     boolean isPriorOperationCompleteForSerial = false;
@@ -2900,19 +2904,33 @@ public class ShopFloorService {
                     }
                     //Capture the incomplete operation for a serial
                     if(!isPriorOperationCompleteForSerial) {
-                        compPriorSerial.add(woOpStepRelList.get(i).getOperationCode());
-                        isPriorOperationIncomplete = false;
-                        break;
+                        SerialNumberListDTO serialNumberListDTO = new SerialNumberListDTO(req.getSerialNumbers().get(k));
+                        serialNumberList.add(serialNumberListDTO);
+//                        compPriorSerial.add(woOpStepRelList.get(i).getOperationCode());
+//                        isPriorOperationIncomplete = false;
+//                        break;
                     }
                 }
-                //Since we started from first operation, we can exit right away if we find incomplete operation for any serial number
-                if(!isPriorOperationIncomplete) {
-                    break;
+                if(!serialNumberList.isEmpty()){
+                    WoOpStepResultDTO tempObj = woOpStepRelList.get(i);
+                    GOperation gOpCode = operationDAO.getOperation(tempObj.getOperationCode(), tempObj.getPlanNumber(), tempObj.getPlanRevision(), businessUnitList);
+                    OperationCodeFailedDTO operationCodeFailedRec = new OperationCodeFailedDTO();
+                    operationCodeFailedRec.setOperationCode(woOpStepRelList.get(i).getOperationCode());
+                    operationCodeFailedRec.setOperationCodeDesc(gOpCode.getOperationDesc());
+                    operationCodeFailedRec.setStepOrder(woOpStepRelList.get(i).getStepOrder());
+                    operationCodeFailedRec.setStepOrderDesc(woOpStepRelList.get(i).getStepOrderDesc());
+                    operationCodeFailedRec.setSerialList(serialNumberList);
+                    failedOpList.add(operationCodeFailedRec);
                 }
+                //Since we started from first operation, we can exit right away if we find incomplete operation for any serial number
+//                if(!isPriorOperationIncomplete) {
+//                    break;
+//                }
             }
         }
         
-        response.setCompPriorSerial(compPriorSerial);
+        response.setFailedOpList(failedOpList);
+//        response.setCompPriorSerial(compPriorSerial);
         return response;
     }
     
