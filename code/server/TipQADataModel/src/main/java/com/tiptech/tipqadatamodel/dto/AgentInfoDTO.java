@@ -293,4 +293,10 @@ public class AgentInfoDTO {
         this.lastImportDate = lastImportDate;
     }
 
+    @Override
+    public String toString() {
+        return "AgentInfoDTO{" + "agentStatusPk=" + agentStatusPk + ", agentServersPk=" + agentServersPk + ", agentServer=" + agentServer + ", agentPk=" + agentPk + ", businessUnit=" + businessUnit + ", mrpType=" + mrpType + ", interfaceType=" + interfaceType + ", agentType=" + agentType + ", agentStatus=" + agentStatus + ", nextStartTime=" + nextStartTime + ", lastRunTime=" + lastRunTime + ", interfaceOptionsPk=" + interfaceOptionsPk + ", interfaceOptions=" + interfaceOptions + ", agentOprionsPk=" + agentOprionsPk + ", agentOptions=" + agentOptions + ", revisedBy=" + revisedBy + ", dateRevised=" + dateRevised + ", mrpVersion=" + mrpVersion + ", interfaceOptionsString=" + interfaceOptionsString + ", agentOptionsString=" + agentOptionsString + ", lastImportDate=" + lastImportDate + '}';
+    }
+
+    
 }
