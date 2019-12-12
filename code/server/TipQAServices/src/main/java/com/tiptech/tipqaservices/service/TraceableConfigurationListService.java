@@ -1,4 +1,4 @@
-// LINT_TAG DBDCD5DAEA9AA6DE724F1015D34EA20A863AFEF9794CA64744394A7995056747
+// LINT_TAG FCDE08C7295011D55A54B5800DA88720FBD5CB43C8241493F9ED4F744AB7F926
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -285,11 +285,17 @@ public class TraceableConfigurationListService {
                     snUpperLevel = itemDAO.getSnUpperLevel(session, item.getRight(), item.getLeft(), item.getMiddle());
                     if (!isNull(snUpperLevel)) {
                         lowerLevels = itemDAO.getSnLowerLevel(session, req.getBusinessUnit(), snUpperLevel.getUlsn(), snUpperLevel.getUlRev(), businessUnitList, null);
-                        snUpperLevel.setUlRev(snUpperLevel.getUlRev().add(BigDecimal.ONE));
-                        snUpperLevel.setUlOperation(req.getUlOperation());
-                        snUpperLevel.setDateModified(now);
-                        snUpperLevel.setWhoModified(userInfo.getLoginId());
+                        SnUpperLevel newSnUpperLevel = new SnUpperLevel();
+                        BeanUtils.copyProperties(newSnUpperLevel, snUpperLevel);
+                        newSnUpperLevel.setSnUpperLevelPk(0);
+                        newSnUpperLevel.setUlRev(snUpperLevel.getUlRev().add(BigDecimal.ONE));
+                        snUpperLevel.setRStatus("I");
                         itemDAO.saveSnUpperLevel(snUpperLevel);
+                        newSnUpperLevel.setRStatus("A");
+                        newSnUpperLevel.setUlOperation(req.getUlOperation());
+                        newSnUpperLevel.setDateModified(now);
+                        newSnUpperLevel.setWhoModified(userInfo.getLoginId());
+                        itemDAO.saveSnUpperLevel(newSnUpperLevel);
                         for (LowerLevelResponseDTO lowerLevel : lowerLevels) {
                             SnLowerLevel snLowerLevel = new SnLowerLevel();
                             BeanUtils.copyProperties(snLowerLevel, lowerLevel);
