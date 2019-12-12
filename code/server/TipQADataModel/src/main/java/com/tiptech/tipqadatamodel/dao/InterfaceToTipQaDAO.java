@@ -4753,21 +4753,16 @@ public class InterfaceToTipQaDAO {
                 }
                 if(isNewRecord || !Objects.isNull(stgSerialNum.getLotCode())) {
                     riTransact.setLotCode(stgSerialNum.getLotCode());
-                    if(!isNewRecord) {
-                        traceFromHost.append("LOT,");
-                    }
+                    traceFromHost.append("LOT,");
                 }
                 if(isNewRecord || !Objects.isNull(stgSerialNum.getDateCode())) {
                     riTransact.setDateCode(stgSerialNum.getDateCode());
-                    if(!isNewRecord) {
-                        traceFromHost.append("DATE,");
-                    }
+                    traceFromHost.append("DATE,");
                 }
                 if(isNewRecord || !Objects.isNull(stgSerialNum.getHeatCode())) {
                     riTransact.setHeatCode(stgSerialNum.getHeatCode());
-                    if(!isNewRecord) {
-                        traceFromHost.append("HEAT,");
-                    }
+                    traceFromHost.append("HEAT");
+                    
                 }
                 if(isNewRecord || !Objects.isNull(stgSerialNum.getSystemLot())) {
                     riTransact.setSystemLot(stgSerialNum.getSystemLot());
