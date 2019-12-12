@@ -38,7 +38,7 @@
                 </div>
             </div>
             <div class="col-sm-4 pull-right">
-                <button class="btn btn-md bg-primary" type="button" ng-click="vm.printTraveler()" ng-disabled="!vm.isRecordSelected() ||  vm.domain.disableWOButtons">
+                <button class="btn btn-md bg-primary" type="button" ng-click="vm.printTraveler()" ng-disabled="!vm.isRecordSelected() || vm.isPrintDisabled">
                     {{vm.vari[0].PRINT}}
                 </button>
                 <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()">
@@ -227,10 +227,10 @@
         <button class="btn btn-md btn-sm btn-default" ng-hide="vm.Scope.$state.current.name == 'app.shopfloorexecution.sfelist'" ng-disabled="!vm.allowNextOp()" title="Last" ng-click="vm.moveToLastOperation()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
         <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.domain.disableWOButtons || vm.completionDisabled" ng-click="vm.completions(true)" ng-hide="!vm.completionsVisible || vm.domain.sfeViewOnly"> {{ vm.vari[0].COMPLETE_ALL }}</button>
         <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.domain.disableWOButtons || vm.completionDisabled" ng-click="vm.completions(false)" ng-hide="!vm.completionsVisible || vm.domain.sfeViewOnly"> {{ vm.vari[0].COMPLETE_PARTIAL }}</button>
-        <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.domain.disableWOButtons || vm.shopDataDisabled || vm.priorStepOrdersIncomplete(false)" ng-click="vm.shopData()"> {{ vm.vari[0].SHOP_DATA }}</button>
+        <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.domain.disableWOButtons || vm.shopDataDisabled" ng-click="vm.shopData()"> {{ vm.vari[0].SHOP_DATA }}</button>
         <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.serialNumbersDisabled" ng-click="vm.openSerialNumbersModal()"> {{ vm.vari[0].SERIAL_NUMBERS }}</button>
         <!-- for witness, remove operationStatus== 'S' if not needed-->
-        <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.domain.disableWOButtons || !vm.domain.selectedWorkOrderData || !vm.domain.selectedWorkOrderData.workOrder || vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness =='N' || vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == 'null'" ng-click="vm.addWitness()"> {{ vm.vari[0].WITNESS }}</button>
+        <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.isWitnessDisabled || !vm.domain.selectedWorkOrderData || !vm.domain.selectedWorkOrderData.workOrder || vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness =='N' || vm.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == 'null'" ng-click="vm.addWitness()"> {{ vm.vari[0].WITNESS }}</button>
         <div class="pull-right" style="display: -webkit-inline-box">
             <button class="btn btn-md btn-sm btn-default " ng-disabled="vm.domain.originalOperationGridData.length < 1" ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F' || vm.userData.businessUnitObj.allowMultiTime != 'T'"  ng-if="!vm.domain.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_ON}}" ng-click="vm.performMultiClock()"> <span class="glyphicon glyphicon-time"></button>
             <button class="btn btn-md btn-sm btn-primary " ng-hide="vm.userData.businessUnitObj.activateTimeCharging == 'F'|| vm.userData.businessUnitObj.allowMultiTime == 'T' || !vm.domain.sfeClockState || vm.domain.sfeClockState.transactType == 'O'" ng-if="!vm.domain.sfeViewOnly" ng-attr-title="{{vm.vari[0].CLOCK_OFF}}" ng-click="vm.clockOff()"> <span class="glyphicon glyphicon-time"></button>
@@ -810,7 +810,7 @@
                                 </div>
                             </div>
                             <!-- Machine Data Modal -->
-                            <div class="modal" id="sfeMachineModal{{element.id}}" tabindex="-2" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" width="20%">
+                            <div class="modal" id="sfeMachineModal" tabindex="-2" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" width="20%">
                                 <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
                                     <div class="modal-content" >
                                         <div class="modal-header">
@@ -854,7 +854,7 @@
                                                 </div>
                                                 <div class="col-md-2"></div>
                                                 <div class ="col-md-2">
-                                                    <button type="button" class="btn btn-primary center-block" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-click = "vm.hideMachineModal(element)"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].CANCEL }}</div></button>
+                                                    <button type="button" class="btn btn-primary center-block" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-click = "vm.hideMachineModal()"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].CANCEL }}</div></button>
                                                 </div>
                                                 <div class = "col-md-3">
                                                 </div>
@@ -902,7 +902,7 @@
                     <div class="col-xs-12 col-sm-12 col-md-12">
                         <div class="row">
                             <div class="col-sm-12" id="resultInstructionsContainer">
-                                <textarea ng-readonly="vm.recordIsViewOnly && !vm.domain.disableWOButtons" id="instructionsMemo" style="height: 400px" ng-model="vm.operationNotes.text" ng-change = "vm.operationNotesUpdated()" class="form-control textarea-smaller" ng-blur="vm.tabSaved = false" rows="3"></textarea>
+                                <textarea ng-readonly="vm.recordIsViewOnly && !vm.sfeViewOnly" id="instructionsMemo" style="height: 400px" ng-model="vm.operationNotes.text" ng-change = "vm.operationNotesUpdated()" class="form-control textarea-smaller" ng-blur="vm.tabSaved = false" rows="3"></textarea>
                             </div>
                         </div>
                         <div class="row">
@@ -1036,8 +1036,6 @@
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
                 {{vm.warningMessage}}
-                <br>
-                <br>
                 <label><u>{{vm.vari[0].INCOMPLETE_OPERATIONS}}</u></label>
                 <div class="row">
                     <div class="col-sm-12">
