@@ -1,4 +1,4 @@
-// LINT_TAG CC566FE7F374681A2EB69A0D506033A56F853092DAF0C7770A3D335A4E4E6A7B
+// LINT_TAG 4F40C46D918A79A89DA4CA3D3D8584119C1499D8804B9BAB62C6C3605E9FD0C1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -253,6 +253,16 @@ public final class StringHelper {
     public static String filterMemoTextForPdf(String memoHtml) {
         if(memoHtml == null) {
             return null;
+        }
+        if(memoHtml.contains("<body>")) {
+            // If the html content contains body/html tags then the html will not be rendered in pdf
+            // so only taking the elements inside the body tag
+            int start = memoHtml.indexOf("<body>") + 6;
+            int end = memoHtml.indexOf("</body>");
+            if(end == -1) {
+                end = memoHtml.length();
+            }
+            memoHtml = memoHtml.substring(start, end);
         }
         return memoHtml.replaceAll("&quot;", "&quot#&").replaceAll("font-family\\s*:.*?;","").replaceAll("&quot#&", "&quot;");
     }

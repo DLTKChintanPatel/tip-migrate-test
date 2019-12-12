@@ -1,4 +1,4 @@
-// LINT_TAG 249C4D59387E2DADA2135E6D74EE2E6B09B8EF7AA8F640F13F77BFF21A1CE55E
+// LINT_TAG FCDE08C7295011D55A54B5800DA88720FBD5CB43C8241493F9ED4F744AB7F926
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -100,6 +100,7 @@ import com.tiptech.tipqaservices.dto.TraceableConfigurationUpdateLowerLevelRespo
 import com.tiptech.tipqaservices.dto.TraceableConfigurationUpperLevelAuditTrailRequestDTO;
 import com.tiptech.tipqaservices.dto.TraceableIndenturedListsResponseDTO;
 import com.tiptech.tipqaservices.dto.TraceableIndenturedViewResponseDTO;
+import com.tiptech.tipqaservices.dto.UpdateDrillDownOperationsRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateSnUpperLevelRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateSnUpperLevelResponseDTO;
 import com.tiptech.tipqaservices.dto.UpperLowerPartRevRequestDTO;
@@ -149,7 +150,8 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-
+import org.apache.commons.lang3.tuple.ImmutableTriple;
+import org.apache.commons.lang3.tuple.Triple;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -257,6 +259,59 @@ public class TraceableConfigurationListService {
     @Autowired
     private InspectionService inspectionService;
 
+    @Transactional
+    public BaseDTO updateDrillDownOperations(UpdateDrillDownOperationsRequestDTO req) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
+        SnSetupDTO snSetup = snSetUpDAO.getSnSetup(req.getBusinessUnit());
+        if(!"T".equals(snSetup.getUpdateOpcodeInConfigChain())) {
+            return new BaseDTO();
+        }
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<Triple<String, String, String>> currentList = new ArrayList<>();
+        Set<Triple<String, String, String>> prevSet = new HashSet<>();
+        SnUpperLevel snUpperLevel = itemDAO.getSnUpperLevel(session, req.getBusinessUnit(), req.getUlsn(), req.getUlRev());
+        if(!isNull(snUpperLevel)) {
+            List<LowerLevelResponseDTO> lowerLevels
+                    = itemDAO.getSnLowerLevel(session, req.getBusinessUnit(), snUpperLevel.getUlsn(), snUpperLevel.getUlRev(), businessUnitList, null);
+            for(LowerLevelResponseDTO lowerLevel : lowerLevels) {
+                currentList.add(ImmutableTriple.of(lowerLevel.getLlPartNumber(), lowerLevel.getLlSerialNumber(), lowerLevel.getBusinessUnit()));
+            }
+            Date now = dateUtils.getCurrentDBDate();
+            while (!currentList.isEmpty()) {
+                Triple<String, String, String> item = currentList.get(0);
+                currentList.remove(item);
+                if (!prevSet.contains(item)) {
+                    prevSet.add(item);
+                    snUpperLevel = itemDAO.getSnUpperLevel(session, item.getRight(), item.getLeft(), item.getMiddle());
+                    if (!isNull(snUpperLevel)) {
+                        lowerLevels = itemDAO.getSnLowerLevel(session, req.getBusinessUnit(), snUpperLevel.getUlsn(), snUpperLevel.getUlRev(), businessUnitList, null);
+                        SnUpperLevel newSnUpperLevel = new SnUpperLevel();
+                        BeanUtils.copyProperties(newSnUpperLevel, snUpperLevel);
+                        newSnUpperLevel.setSnUpperLevelPk(0);
+                        newSnUpperLevel.setUlRev(snUpperLevel.getUlRev().add(BigDecimal.ONE));
+                        snUpperLevel.setRStatus("I");
+                        itemDAO.saveSnUpperLevel(snUpperLevel);
+                        newSnUpperLevel.setRStatus("A");
+                        newSnUpperLevel.setUlOperation(req.getUlOperation());
+                        newSnUpperLevel.setDateModified(now);
+                        newSnUpperLevel.setWhoModified(userInfo.getLoginId());
+                        itemDAO.saveSnUpperLevel(newSnUpperLevel);
+                        for (LowerLevelResponseDTO lowerLevel : lowerLevels) {
+                            SnLowerLevel snLowerLevel = new SnLowerLevel();
+                            BeanUtils.copyProperties(snLowerLevel, lowerLevel);
+                            snLowerLevel.setUlRev(snUpperLevel.getUlRev());
+                            snLowerLevel.setDateModified(now);
+                            snLowerLevel.setWhoModified(userInfo.getLoginId());
+                            itemDAO.saveSnLowerLevel(snLowerLevel);
+                            currentList.add(ImmutableTriple.of(lowerLevel.getLlPartNumber(), lowerLevel.getLlSerialNumber(), lowerLevel.getBusinessUnit()));
+                        }
+                    }
+                }
+            }
+        }
+        return new BaseDTO();
+    }
+    
     public UpdateSnUpperLevelResponseDTO updateSnUpperLevel(UpdateSnUpperLevelRequestDTO requestDTO) throws Exception {
 
         if(requestDTO.getIsUpperLevelCommentsChange()) {

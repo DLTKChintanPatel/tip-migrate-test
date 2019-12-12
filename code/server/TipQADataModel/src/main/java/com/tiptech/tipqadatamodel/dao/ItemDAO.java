@@ -1,4 +1,4 @@
-// LINT_TAG 28CEB5ED16D2D9BA5912D8866F0345B201B58604FA6C6550B29622AAB5F27CF2
+// LINT_TAG 7E6716255EFE217E0E494BF4BF3200E0486F43D37378653C5AE05C203C99C795
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -76,6 +76,22 @@ public class ItemDAO extends BaseDAO {
         List approvalList = cr.list();
 
         return approvalList;
+    }
+    
+    @Transactional
+    public SnUpperLevel getSnUpperLevel(String businessUnit, String partNumber, String serialNumber) throws Exception {
+        return getSnUpperLevel(sessionFactory.getCurrentSession(), businessUnit, partNumber, serialNumber);
+    }
+
+    public SnUpperLevel getSnUpperLevel(Session session, String businessUnit, String partNumber, String serialNumber) throws Exception {
+        Criteria cr = session.createCriteria(SnUpperLevel.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("ulPartNumber", partNumber));
+        cr.add(Restrictions.eq("ulSerialNumber", serialNumber));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.addOrder(Order.desc("ulRev"));
+        cr.setMaxResults(1);
+        return (SnUpperLevel)cr.uniqueResult();
     }
 
     @Transactional
@@ -215,7 +231,10 @@ public class ItemDAO extends BaseDAO {
 
     @Transactional
     public SnUpperLevel getSnUpperLevel(String businessUnit, Long ulsn, BigDecimal ulRev) {
-        Session session = sessionFactory.getCurrentSession();
+        return getSnUpperLevel(sessionFactory.getCurrentSession(), businessUnit, ulsn, ulRev);
+    }
+    
+    public SnUpperLevel getSnUpperLevel(Session session, String businessUnit, Long ulsn, BigDecimal ulRev) {
         Criteria cr = session.createCriteria(SnUpperLevel.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("ulsn", ulsn));
@@ -359,6 +378,10 @@ public class ItemDAO extends BaseDAO {
          
     @Transactional
     public List<LowerLevelResponseDTO> getSnLowerLevel(String businessUnit, Long ulsn, BigDecimal ulRev, List<String> businessUnitList, Long stepOrder) {
+        return getSnLowerLevel(sessionFactory.getCurrentSession(), businessUnit, ulsn, ulRev, businessUnitList, stepOrder);
+    }
+
+    public List<LowerLevelResponseDTO> getSnLowerLevel(Session session, String businessUnit, Long ulsn, BigDecimal ulRev, List<String> businessUnitList, Long stepOrder) {
         StringBuilder sb = getLowerLevelResponseSelect();
         
         sb.append(" WHERE SN_LOWER_LEVEL.LL_ULSN = :LL_ULSN  ");
@@ -369,7 +392,6 @@ public class ItemDAO extends BaseDAO {
         }
         sb.append(" ORDER BY SN_LOWER_LEVEL.LL_ORDER DESC ");
 
-        Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameterList("BUSINESS_UNIT_LIST", businessUnitList);

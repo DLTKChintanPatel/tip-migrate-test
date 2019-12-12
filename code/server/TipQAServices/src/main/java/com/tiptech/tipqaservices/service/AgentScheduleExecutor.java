@@ -82,7 +82,7 @@ public class AgentScheduleExecutor implements Runnable {
             }
 
         } catch (Exception e) {
-            logger.error(String.format("%s: %s", AgentScheduleExecutor.class.getName(), e));
+            logger.error(String.format("%s: %s", AgentScheduleExecutor.class.getName(), e), e);
             return;
         }
 
@@ -90,7 +90,7 @@ public class AgentScheduleExecutor implements Runnable {
             return;
         }
         
-
+        AgentScheduleDTO scheduleInfo = null;
         for (AgentInfoDTO agent : agents) {    
             try {      
                 String scheduleType = AgentUtil.getScheduleType (agent);
@@ -138,7 +138,7 @@ public class AgentScheduleExecutor implements Runnable {
                     continue;
                 }
 
-                AgentScheduleDTO scheduleInfo = AgentUtil.calculateSchedule(
+                scheduleInfo = AgentUtil.calculateSchedule(
                         agent.getNextStartTime().getTime(),
                         scheduleType,
                         scheduleInterval
@@ -168,7 +168,7 @@ public class AgentScheduleExecutor implements Runnable {
                                 scheduleInfo.getUnit()));
             
                 } catch (Exception e) {
-                    logger.error("Exception Occured in AgentScheduleExecutor", e);
+                    logger.error("Exception Occured in AgentScheduleExecutor: Schedule Info --> "+scheduleInfo +", Agent Info --> "+agent, e);
                 } 
         }
 
