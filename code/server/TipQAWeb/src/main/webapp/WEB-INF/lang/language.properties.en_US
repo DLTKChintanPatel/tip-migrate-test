@@ -9475,3 +9475,6 @@ CANNOT_CREATE_SAMPLE_ADJUST_NON_AUTO = Cannot create a sample adjust record for 
 ASSOCIATIONS = Associations
 ASSOCIATION = Association
 ASSOCIATION_TYPE = Association Type 
+ENTER_ASSOCIATION = Please enter an Association value before continuing
+ENTER_ASSOCIATION_TYPE = Please enter an Association Type value before continuing
+DUPLICATE_ASSOCIATION = A Duplicate Association value exists for this (%1%) Association Type

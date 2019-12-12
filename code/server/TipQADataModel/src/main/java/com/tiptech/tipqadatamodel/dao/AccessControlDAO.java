@@ -1,4 +1,4 @@
-// LINT_TAG 42EDEDB44068E521F30C9FB0C1734B503EEE64E8C7135C8E1D22140FF64E9760
+// LINT_TAG 1946778F7F414F45A6BA15C03D5199FD6EA126EB82A158D8F74465B7E7C8F660
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.domain.AcIdsBumAuditExt;
 import com.tiptech.tipqadatamodel.domain.AcIdsBumExt;
 import com.tiptech.tipqadatamodel.domain.AcExportClassification;
 import com.tiptech.tipqadatamodel.domain.AcIdAssociation;
+import com.tiptech.tipqadatamodel.domain.AcIdAssociationAudit;
 import com.tiptech.tipqadatamodel.domain.GMotd;
 import com.tiptech.tipqadatamodel.domain.GMotdLastRead;
 import com.tiptech.tipqadatamodel.domain.GProjectIdRel;
@@ -2193,5 +2194,48 @@ public class AccessControlDAO extends BaseDAO {
         cr.add(Restrictions.eq("loginid", loginID));
         List<AcIdAssociation> response = cr.list();
         return response;
+    }
+    
+    public AcIdAssociation getLoginAssociation(String association, String associationType) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AcIdAssociation.class);
+        cr.add(Restrictions.eq("association", association));      
+        cr.add(Restrictions.eq("associationType", associationType));
+        AcIdAssociation response = (AcIdAssociation) cr.uniqueResult();
+        return response;
+    }
+    
+    public boolean addOrDeleteAcIdAssociation(AcIdAssociation association, boolean added) {
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        boolean isSuccess = false;
+        try {
+            transaction = session.beginTransaction();
+            transaction.setTimeout(1000);
+            if (added) {
+                session.save(association);
+            } else {
+                session.delete(association);
+            }
+
+            AcIdAssociationAudit associationAudit = new AcIdAssociationAudit();
+            PropertyHelper.copyProperties(association, associationAudit, PropertyHelper.getNullPropertyNames(association));
+            associationAudit.setAcIdAssociationAuditPk(0);
+            associationAudit.setRecordStatus(added ? "ADDED" : "REMOVED");
+            session.save(associationAudit);
+            transaction.commit();
+            isSuccess = true;
+        } catch ( Exception e ) {
+            if ( transaction != null ) {
+                transaction.rollback();
+            }
+
+            isSuccess = false;
+            throw e;
+        } finally {
+            session.close();
+        }
+
+        return isSuccess;
     }
 }

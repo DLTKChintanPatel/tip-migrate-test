@@ -1,5 +1,7 @@
-// LINT_TAG 238F5750D21566BC081C0F3AE4070DD4692D2D878F06F14218FF6984EA6EA36E
+// LINT_TAG C97A913DA41DBAE052C6D3604F418AAF131FE73A9DE1D7412C8B2624B6C4519F
 package com.tiptech.tipqadatamodel.domain;
+
+import java.util.Date;
 
 public class AcIdAssociation extends DomainBase {
 
@@ -7,6 +9,8 @@ public class AcIdAssociation extends DomainBase {
     private String loginid;
     private String association;
     private String associationType;
+    private Date dateModified;
+    private String whoModified;
 
     public AcIdAssociation() {
     }
@@ -54,6 +58,22 @@ public class AcIdAssociation extends DomainBase {
 
     public void setAssociationType(String associationType) {
         this.associationType = associationType;
+    }
+
+    public Date getDateModified() {
+        return dateModified;
+    }
+
+    public void setDateModified(Date dateModified) {
+        this.dateModified = dateModified;
+    }
+
+    public String getWhoModified() {
+        return whoModified;
+    }
+
+    public void setWhoModified(String whoModified) {
+        this.whoModified = whoModified;
     }
     
 }
