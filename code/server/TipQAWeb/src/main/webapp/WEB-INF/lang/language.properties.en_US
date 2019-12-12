@@ -9505,3 +9505,7 @@ CANNOT_REACTIVATE_MFG_PLAN = Can not reactivate plan. A duplicate active Manufac
 WARN_COMPLETE_PRIOR_OPERATION_SIMPLE=One or more prior operation steps have not been completed for this Work Order. This Operation Code does not allow out of sequence work until all prior operations are complete.
 INCOMPLETE_OPERATIONS = Incomplete Operations
 WARN_PREVENT_PRIOR_SERIALIZED_SIMPLE=One or more prior operation steps have not been completed for one or more Serial Numbers against this Work Order. This Operation Code does not allow out of sequence work until all prior operations are complete. Serial Number transactions are not allowed on Serial Numbers with incomplete prior operations.
+QUANTITY_NOT_EMPTY = Quantity can not be empty
+HEAT_CODE_NOT_EMPTY = Heat Code can not be empty
+LOT_CODE_NOT_EMPTY = Lot Code can not be empty
+DATE_CODE_NOT_EMPTY = Date Code can not be empty
