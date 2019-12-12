@@ -1,4 +1,4 @@
-// LINT_TAG F951123A33ECA1352D8B3DAEEE7347DB34EC217E462376E8A79380DEB0B53EE7
+// LINT_TAG 8FE44881A21D714AA4BD76C897BABB6308EF2765638433A1F63B4FF39FA0B646
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1616,7 +1616,7 @@ public class ReceivingInspectionCodeMaintenanceService {
             if(file.mkdirs() && parentFolder.exists() && parentFolder.canWrite()) {
                 List<Long> risnList = request.getRisnList();
                 for(Long risn : risnList) {
-                    List <Long> attachmentList = new ArrayList<>();
+                    List <AttachmentRequestDTO> attachmentList = new ArrayList<>();
                     ReceivingInspectionRecordRequestDTO req = new ReceivingInspectionRecordRequestDTO();
                     copyProperties(request, req);
                     req.setRisn(risn);
@@ -1635,11 +1635,11 @@ public class ReceivingInspectionCodeMaintenanceService {
                         pdfOutStream.write(responsePdf.getAttachment());
                         pdfOutStream.close();
                         if (request.isPrintRelatedAttachments()) {
-                            for (Long attachmentGroup : attachmentList) {
-                                if(attachmentGroup == 0) {
+                            for (AttachmentRequestDTO attachmentGroup : attachmentList) {
+                                if(attachmentGroup.getAttachmentGrp() == 0) {
                                     continue;
                                 }
-                                List <AttachmentResponseDTO> attachmentResponseList = getAttachmentListForRIReport(attachmentGroup, request.getBusinessUnit());
+                                List <AttachmentResponseDTO> attachmentResponseList = getAttachmentListForReport(attachmentGroup.getAttachmentGrp(), request.getBusinessUnit(), attachmentGroup.getModuleType());
                                 for (AttachmentResponseDTO attachmentResponse : attachmentResponseList) {
                                     OutputStream attachmentOutputStream = new FileOutputStream(actualfolderPath+ File.separator + insideFolderName
                                         +File.separator + attachmentResponse.getFilename());
@@ -1673,7 +1673,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         return response;
     }
     
-    public ReportResponseDTO fillRiReport(String compiledReportFilePath, ReceivingInspectionRecordRequestDTO request, List <Long> attachmentList) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException, Exception, Throwable  { 
+    public ReportResponseDTO fillRiReport(String compiledReportFilePath, ReceivingInspectionRecordRequestDTO request, List <AttachmentRequestDTO> attachmentList) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException, Exception, Throwable  { 
         
         List<ReceivingInspectionRecordReportDTO> scheduleData = new ArrayList<>();
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
@@ -1724,7 +1724,10 @@ public class ReceivingInspectionCodeMaintenanceService {
         if (!isNull(riRecord.getPurchAttachmentGrp()) && !riRecord.getPurchAttachmentGrp().equals(BigDecimal.ZERO)) {
             poDetails.setAttList(fillAttachments(request, riRecord.getPurchAttachmentGrp()));
             if(request.isIncludePurchasingDetail() && riRecord.getPurchAttachmentGrp() != null) {
-                attachmentList.add((Long) riRecord.getPurchAttachmentGrp().longValue());
+                AttachmentRequestDTO atReq = new AttachmentRequestDTO();
+                atReq.setAttachmentGrp(riRecord.getPurchAttachmentGrp().longValue());
+                atReq.setModuleType("RI");
+                attachmentList.add(atReq);
             }
         }
         pusData= fillPuReport(request,risn,receiverNu);
@@ -1737,7 +1740,10 @@ public class ReceivingInspectionCodeMaintenanceService {
             obj.setAttlist(fillAttachments(request, attachmentGr));
             pusData1.add(obj);
             if(request.isIncludePurchasingDetail() && attachmentGr != null) {
-                attachmentList.add((Long) attachmentGr.longValue());
+                AttachmentRequestDTO atReq = new AttachmentRequestDTO();
+                atReq.setAttachmentGrp(attachmentGr.longValue());
+                atReq.setModuleType("RI");
+                attachmentList.add(atReq);
             }
         }
         
@@ -1795,15 +1801,21 @@ public class ReceivingInspectionCodeMaintenanceService {
                         criteria.setResultComments(getMemoHtmlForRI(criteria.getResultMtsn(), measure.getBusinessUnit()));
                         criteria.setInstructionComments(getMemoHtmlForRI(criteria.getInstMtsn(), measure.getBusinessUnit()));
                         if (criteria.getResultAttachmentGrp() != 0) {
-                            criteria.setResultAttList(fillAttachments(request, BigDecimal.valueOf(criteria.getResultAttachmentGrp())));
+                            criteria.setResultAttList(fillAttachments(request, BigDecimal.valueOf(criteria.getResultAttachmentGrp()), "G"));
                             if(request.isIncludeInspectionCriteria()) {
-                                attachmentList.add((Long) criteria.getResultAttachmentGrp());
+                                AttachmentRequestDTO atReq = new AttachmentRequestDTO();
+                                atReq.setAttachmentGrp(criteria.getResultAttachmentGrp());
+                                atReq.setModuleType("G");
+                                attachmentList.add(atReq);
                             }
                         }
                         if (criteria.getAttachmentGrpViewable()!= 0) {
                             criteria.setViewabletAttList(fillAttachments(request, BigDecimal.valueOf(criteria.getAttachmentGrpViewable())));
                             if(request.isIncludeInspectionCriteria()) {
-                                attachmentList.add((Long) criteria.getAttachmentGrpViewable());
+                                AttachmentRequestDTO atReq = new AttachmentRequestDTO();
+                                atReq.setAttachmentGrp(criteria.getAttachmentGrpViewable());
+                                atReq.setModuleType("RI");
+                                attachmentList.add(atReq);
                             }
                         }
                         criteriaList.add(criteria);
@@ -1830,9 +1842,12 @@ public class ReceivingInspectionCodeMaintenanceService {
         RiReportMemoTextAttListDTO inspectorRemarks = new RiReportMemoTextAttListDTO();
         inspectorRemarks.setMemoText(getMemoHtmlForRI(riRecord.getLotResultMtsn(), riRecord.getBusinessUnit()));
         if (riRecord.getAttachmentGrp() != null && !riRecord.getAttachmentGrp().equals(BigDecimal.ZERO)) {
-            inspectorRemarks.setAttList(fillAttachments(request, riRecord.getAttachmentGrp()));
+            inspectorRemarks.setAttList(fillAttachments(request, riRecord.getAttachmentGrp(), "G"));
             if(isTraceable && riRecord.getAttachmentGrp() != null) {
-                attachmentList.add((Long) riRecord.getAttachmentGrp().longValue());
+                AttachmentRequestDTO atReq = new AttachmentRequestDTO();
+                atReq.setAttachmentGrp(riRecord.getAttachmentGrp().longValue());
+                atReq.setModuleType("G");
+                attachmentList.add(atReq);
             }
         }
                             
@@ -1918,13 +1933,16 @@ public class ReceivingInspectionCodeMaintenanceService {
     }
     
     
-     public List<AttachmentResponseDTO> getAttachmentListForRIReport(Long grp, String businessUnit) throws SQLException {
+     public List<AttachmentResponseDTO> getAttachmentListForReport(Long grp, String businessUnit) throws SQLException {
+         return getAttachmentListForReport(grp, businessUnit, "RI");
+     }
+     public List<AttachmentResponseDTO> getAttachmentListForReport(Long grp, String businessUnit, String moduleType) throws SQLException {
         List <AttachmentResponseDTO> responseList = new ArrayList<>();
         AttachmentRequestDTO aRequest = new AttachmentRequestDTO();
         aRequest.setAttachmentGrp(grp);
         aRequest.setBusinessUnit(businessUnit);
         aRequest.setrStatus("A");
-        aRequest.setModuleType("RI");
+        aRequest.setModuleType(moduleType);
         if (aRequest.getAtSn() == 0 && aRequest.getAttachmentGrp() > 0) {
             List<AttachmentResponseDTO> responses = attachmentsDAO.getAttachmentList(aRequest);
             
@@ -1975,8 +1993,11 @@ public class ReceivingInspectionCodeMaintenanceService {
     }
     
     private List<ReceivingInspectionAttachmentReportDTO> fillAttachments(ReceivingInspectionRecordRequestDTO req, BigDecimal attachmentGr)throws Exception {
+        return fillAttachments(req, attachmentGr, "RI");
+    }
+    private List<ReceivingInspectionAttachmentReportDTO> fillAttachments(ReceivingInspectionRecordRequestDTO req, BigDecimal attachmentGr, String moduleType)throws Exception {
         List<ReceivingInspectionAttachmentReportDTO> response =  new ArrayList<>();
-        List<String> fileNameList = reportService.getAttachmentFileNameList(attachmentGr.longValue(), req.getBusinessUnit(), "A","RI");
+        List<String> fileNameList = reportService.getAttachmentFileNameList(attachmentGr.longValue(), req.getBusinessUnit(), "A", moduleType);
         if(fileNameList != null) {
             for(String fileName: fileNameList) {
                 ReceivingInspectionAttachmentReportDTO record = new ReceivingInspectionAttachmentReportDTO();
