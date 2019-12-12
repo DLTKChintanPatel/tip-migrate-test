@@ -513,6 +513,7 @@ public class InterfaceDAO {
                 AgentInfoDTO dto = new AgentInfoDTO(queryResult);
                 response.add(dto);
             } catch (IOException ioe) {
+                logger.error(ioe);
                 //ioe.printStackTrace();
                 //Ignore unrecognized property exception.
             } catch (Exception ex) {
