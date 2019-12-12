@@ -1,4 +1,4 @@
-// LINT_TAG 3CD56AD7D36AE7F7BAE7F2922065B463E5B059599B4D057F5F90595F78C2CE67
+// LINT_TAG AAE650495257CC338548E6426E00CB40CD13C9F47AFE8A3A06C2BFD97C642E06
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -513,9 +513,9 @@ public class InterfaceDAO {
                 AgentInfoDTO dto = new AgentInfoDTO(queryResult);
                 response.add(dto);
             } catch (IOException ioe) {
-                logger.error(ioe);
+                //Ignore unrecognized property exception. We don't need to log these error
+//                logger.error(ioe);
                 //ioe.printStackTrace();
-                //Ignore unrecognized property exception.
             } catch (Exception ex) {
                 logger.error(ex);
             }

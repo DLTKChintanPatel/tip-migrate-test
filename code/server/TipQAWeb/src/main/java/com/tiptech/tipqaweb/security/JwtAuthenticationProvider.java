@@ -1,4 +1,4 @@
-// LINT_TAG 1AB107F40984730B55CA81135E436C357BDD32A374C62337D7ECA1E7D2E1DE41
+// LINT_TAG 716D4E15CCA40C36809AEEB69C515DF6343B57D675C0AFB9B85946859B2D5560
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -43,13 +43,12 @@ public class JwtAuthenticationProvider extends AbstractUserDetailsAuthentication
         JwtUser parsedUser = jwtUtil.parseToken(token);
 
         if (parsedUser == null) {
-//            throw new JwtTokenMalformedException("JWT token is not valid");
             throw new RuntimeException("JWT token is not valid");
         }
 
-        List<GrantedAuthority> authorityList = AuthorityUtils.commaSeparatedStringToAuthorityList(parsedUser.getRole());
+        List<GrantedAuthority> authorityList = AuthorityUtils.commaSeparatedStringToAuthorityList("ROLE_USER");
 
-        return new JwtUserDetails(parsedUser.getUserName(),parsedUser.getId(), token, authorityList);
+        return new JwtUserDetails(parsedUser.getLoginId(),parsedUser.getExpirationDate(), token, authorityList);
     }
     
 }

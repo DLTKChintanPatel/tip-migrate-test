@@ -1,4 +1,4 @@
-// LINT_TAG FD09B24579E33EF0A8A30163B4B9246AE5220C14B95F719A22B73FEA7EA36BA0
+// LINT_TAG EABB6C72455673099E0D5375F6E85AB59B66D0ECC6EA80310A9240FB2ECC52EC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ import com.tiptech.tipqaweb.security.JwtUtil;
 import com.tiptech.tipqaweb.security.model.JwtUser;
 import javax.servlet.ServletContext;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
@@ -27,10 +28,10 @@ public class JwtTestController {
     private ServletContext context;
     
     @RequestMapping(value = "/api/generateToken", method = RequestMethod.PUT)
-    public BaseDTO tipqaLogin() throws Exception, Throwable {
+    public BaseDTO tipqaLogin(@RequestBody JwtUser tokenRequest) throws Exception, Throwable {
         BaseDTO response = new BaseDTO();
         try {
-            JwtUser jwtUser = new JwtUser("admin", 1, "USER");
+            JwtUser jwtUser = new JwtUser(tokenRequest.getLoginId(), tokenRequest.getExpirationDate());
             PropertyUtil.getSystemPropertyObjectAsJSON(context.getRealPath(""));
             String generatedToken = jwtUtil.generateToken(jwtUser);
             response.setMessage(generatedToken);
