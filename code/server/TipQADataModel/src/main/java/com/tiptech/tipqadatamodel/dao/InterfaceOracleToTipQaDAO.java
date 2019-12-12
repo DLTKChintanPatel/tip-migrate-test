@@ -1,4 +1,4 @@
-// LINT_TAG 9F277B17888E3AE90DE17A7A87CC90A640CC91F53D060F650FB4A72D7CE351BA
+// LINT_TAG 975F52BC46D7E1DCCC0E019FC8FA0EA567DB5478B186F1FFFDB72A6939FBD4D0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3676,7 +3676,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgRouting.setAlternate((String) queryResult[13]);
                         stgRouting.setSupersedePrev("F");
                         stgRouting.setLaunchExternalType("N");
-                        stgRouting.setAltOperation("F");
+                        stgRouting.setAltOperation("N");
                         stgRouting.setRouteReleased("F");
                         stgRouting.setRouteType("S");
                         response = stgRoutingDAO.saveRouting(stgRouting, true, logId, agentInfo, logs);
