@@ -1,4 +1,4 @@
-// LINT_TAG 69D93D6141E57F7272209DD8C2B4CF0CF5B4D471CD3F61411F07AD7101BF77BA
+// LINT_TAG 20EFD5D8DD493A7C400E5C1C2632D8D925916880A3B964B3DEDE8024DA1DB5D6
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './../../receivingInspection.controller';
@@ -21,6 +21,7 @@ class RIAssociatedSubTierSuppliersListingController extends ReceivingInspectionC
         this.associatedSubTierSuppliersGridGenericName = this.enums.ASSOCIATED_SUB_TIER_SUPPLIERS_GRID_GENERIC_NAME;
         rias = this;
         this.isCreatingNewRecord = false;
+        this.allValidSupplier = [];
         this.assocaitedSubTierSuppliersGridConfig = this.getAssociatedSubTierSupplierGridConfig(this);
     }
 
@@ -147,6 +148,12 @@ class RIAssociatedSubTierSuppliersListingController extends ReceivingInspectionC
                                 },
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    let element = self.getValidSupplierName(options.row.data.supplierNumber);
+                                    if (element) {
+                                        options.data.supplierName = element.vName;
+                                        options.data.supplierStatus = element.supplierStatus;
+                                        options.data.mrpstatus = element.vStatus;
+                                    }
                                 }
                             });
                         let template = "";
@@ -229,6 +236,33 @@ class RIAssociatedSubTierSuppliersListingController extends ReceivingInspectionC
         this.selectedSubTierRecordIndex = this.domain.riAssociatedSubTierSuppliersGridData.length - 1;
         let dataGrid = getGridInstance(this.associatedSubTierSuppliersGridContainer);
         dataGrid.selectRowsByIndexes(this.selectedSubTierRecordIndex);
+
+        if (this.allValidSupplier == null || this.allValidSupplier.length <= 0) {
+            this.getAllValidSupplier();
+        }
+    }
+
+    getAllValidSupplier() {
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+
+        this.dataService.findSupplierList(params).then(data =>{
+            if (data.data.message) {
+                this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.allValidSupplier = data.data.gVendorDataList ? data.data.gVendorDataList : [];
+            }
+        });
+    }
+
+    getValidSupplierName(value) {
+        let element = this.allValidSupplier.find(item => {
+            if (item.supplierNumber === value) {
+                return item;
+            }
+        });
+        return element;
     }
 
     deleteDisable() {
