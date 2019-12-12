@@ -218,7 +218,7 @@ class DayOfWeekController extends ComponentController {
                 data.dow = dow;
                 break;
             case 5:
-                data.day = this.vari[0].THUSDAY;
+                data.day = this.vari[0].THURSDAY;
                 data.dow = dow;
                 break;
             case 6:

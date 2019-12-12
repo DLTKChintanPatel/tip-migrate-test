@@ -1,4 +1,4 @@
-// LINT_TAG 9C83801C2D853223FE9D97B6B77E748604F58E095DDE7C59A46FD17745598A66
+// LINT_TAG CFF6AC6D04F3345EC3B704B5BF02C336BC2C3CB340A8EF89A158E5F23D5869F6
 'use strict';
 import $log from 'hlog';
 
@@ -7,11 +7,11 @@ class ncTypeSetupHistoryService {
         this.dataService = dataService;
     }
 
-    ncTypeHistoryList(request){
+    ncTypeHistoryList(request) {
         return this.dataService.ncTypeHistoryList(request).then(result => result.data);
     }
 
-    getNcTypeHistoryListGridColumns(lang){
+    getNcTypeHistoryListGridColumns(lang) {
         let columns = [
             {
                 "alignment": 'center',
@@ -143,11 +143,11 @@ class ncTypeSetupHistoryService {
                 "dataField": 'typeSpecTitle',
                 "caption":   lang.TYPE_SPEC_TITLE
             },
-            // {
-            //     "alignment": 'center',
-            //     "dataField": 'revDate',
-            //     "caption":   lang.TYPE_CLASSIFICATION
-            // },
+            {
+                "alignment": 'center',
+                "dataField": 'revDate',
+                "caption":   lang.DATE_REVISED
+            },
             {
                 "alignment": 'center',
                 "dataField": 'whoModified',
@@ -963,5 +963,5 @@ class ncTypeSetupHistoryService {
     }
 }
 
-ncTypeSetupHistoryService.factory.$inject = ['dataService'];
+ncTypeSetupHistoryService.factory.$inject = [ 'dataService' ];
 export default ncTypeSetupHistoryService;
