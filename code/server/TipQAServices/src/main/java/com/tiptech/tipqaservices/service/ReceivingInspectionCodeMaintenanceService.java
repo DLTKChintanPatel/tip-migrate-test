@@ -1,4 +1,4 @@
-// LINT_TAG 8FE44881A21D714AA4BD76C897BABB6308EF2765638433A1F63B4FF39FA0B646
+// LINT_TAG 402069067CD2E926EA1AF7947B0A2C978B82A615699D078310953862BCE48C20
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1632,7 +1632,9 @@ public class ReceivingInspectionCodeMaintenanceService {
                     if(insideFolder.mkdir()) {
                         OutputStream pdfOutStream = new FileOutputStream(actualfolderPath+ File.separator + insideFolderName
                                 +File.separator + responsePdf.getFilename());
-                        pdfOutStream.write(responsePdf.getAttachment());
+                        if(responsePdf.getAttachment() != null) {
+                            pdfOutStream.write(responsePdf.getAttachment());
+                        }
                         pdfOutStream.close();
                         if (request.isPrintRelatedAttachments()) {
                             for (AttachmentRequestDTO attachmentGroup : attachmentList) {
@@ -1643,7 +1645,9 @@ public class ReceivingInspectionCodeMaintenanceService {
                                 for (AttachmentResponseDTO attachmentResponse : attachmentResponseList) {
                                     OutputStream attachmentOutputStream = new FileOutputStream(actualfolderPath+ File.separator + insideFolderName
                                         +File.separator + attachmentResponse.getFilename());
-                                    attachmentOutputStream.write(attachmentResponse.getAttachment());
+                                    if(attachmentResponse.getAttachment() != null) {
+                                        attachmentOutputStream.write(attachmentResponse.getAttachment());
+                                    }
                                     attachmentOutputStream.close();
                                 }
                             }

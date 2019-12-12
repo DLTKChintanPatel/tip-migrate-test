@@ -17,4 +17,11 @@ public class AgentScheduleDTO {
     private long lapse;
     private long delay;
     private TimeUnit unit;
+
+    @Override
+    public String toString() {
+        return "AgentScheduleDTO{" + "lapse=" + lapse + ", delay=" + delay + ", unit=" + unit + '}';
+    }
+    
+    
 }

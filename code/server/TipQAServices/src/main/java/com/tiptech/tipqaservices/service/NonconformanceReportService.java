@@ -1,4 +1,4 @@
-// LINT_TAG 84AEC6E31DD1B8EED4F362AB564BF12BADD9FA4CE805193023C98D09445DD85D
+// LINT_TAG 600D1E6B4A5B015841BAFD3AEFFA82C077223042FAFD3444EA01088683184869
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -354,7 +354,9 @@ public class NonconformanceReportService {
                     if (insideFolder.mkdir()) {
                         OutputStream pdfOutStream = new FileOutputStream(actualfolderPath + File.separator + insideFolderName
                                 + File.separator + responsePdf.getFilename());
-                        pdfOutStream.write(responsePdf.getAttachment());
+                        if(responsePdf.getAttachment() != null) {
+                            pdfOutStream.write(responsePdf.getAttachment());
+                        }
                         pdfOutStream.close();
                         if (request.isPrintRelatedAttachments()) {
                             for (Long attachmentGroup : attachmentList) {
@@ -367,7 +369,9 @@ public class NonconformanceReportService {
                                 for (AttachmentResponseDTO attachmentResponse : attachmentResponseList) {
                                     OutputStream attachmentOutputStream = new FileOutputStream(actualfolderPath + File.separator + insideFolderName
                                             + File.separator + attachmentResponse.getFilename());
-                                    attachmentOutputStream.write(attachmentResponse.getAttachment());
+                                    if(attachmentResponse.getAttachment() != null) {
+                                        attachmentOutputStream.write(attachmentResponse.getAttachment());
+                                    }
                                     attachmentOutputStream.close();
                                 }
                             }

@@ -1,4 +1,4 @@
-// LINT_TAG 8D8F522CE7A3FDB41A7A1E6C75756C169424DDBE4AD78B22B8ABDB4605665A31
+// LINT_TAG F42F9DEE3C0B53C4E6623EB6F0335969E71197C11970E2E171074151E1844C31
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -319,7 +319,9 @@ public class CorrectiveActionReportService {
                         }
                     }
                     OutputStream pdfOutStream = new FileOutputStream(actualfolderPath + File.separator + responseRelatedAttachments.getFilename());
-                    pdfOutStream.write(responseRelatedAttachments.getAttachment());
+                    if(responseRelatedAttachments.getAttachment() != null) {
+                        pdfOutStream.write(responseRelatedAttachments.getAttachment());
+                    }
                     pdfOutStream.close();
                     
                     ZipOutputStream reportZip = new ZipOutputStream(new FileOutputStream(actualfolderPath+".zip"));
@@ -393,7 +395,9 @@ public class CorrectiveActionReportService {
                     if (insideFolder.mkdir()) {
                         OutputStream pdfOutStream = new FileOutputStream(actualfolderPath + File.separator + insideFolderName
                                 + File.separator + responsePdf.getFilename());
-                        pdfOutStream.write(responsePdf.getAttachment());
+                        if(responsePdf.getAttachment() != null) {
+                            pdfOutStream.write(responsePdf.getAttachment());
+                        }
                         pdfOutStream.close();
                         for (Map.Entry attach : attachmentsList.entrySet()) {
                             OutputStream attachOutStream = null;
