@@ -1,4 +1,4 @@
-// LINT_TAG 361011E5EC7793028C16DD4F6FD4E1CEC2CD37E6DA0A5649BCB4076641D7E221
+// LINT_TAG 879913DBC53A6689298C326B1FDD1557A27E1375FC417D4753C1E9BB644FFC06
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -342,6 +342,8 @@ class NcApprovalsController extends NonconformanceController {
             }
             if ( count == 0 ) {
                 this.processToNextNcStatus();
+            } else {
+                this.messageDialogBoxService.show("APPROVAL_NEEDED", this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         }
     }
@@ -1123,7 +1125,6 @@ class NcApprovalsController extends NonconformanceController {
     }
 
     getEditorConfig() {
-        let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
         editorConfig.height = 350;
         editorConfig.readOnly = 'true';
@@ -1136,7 +1137,6 @@ class NcApprovalsController extends NonconformanceController {
     }
 
     getEditorConfig2() {
-        let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.readOnly = 'false';
