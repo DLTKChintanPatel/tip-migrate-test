@@ -1,4 +1,4 @@
-// LINT_TAG F839AEC48AB247D025C731D6BE18C0B7C5350319446B888A148533DEC87C76FD
+// LINT_TAG AB0E8EB78C3392B9E8EE1884E149AEE9948983BA6BDAAD50FD2F704702665D4D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -3083,9 +3083,7 @@ class ShopFloorExecutionController extends ComponentController {
         }
 
         let currentOp = this.domain.currentOperationInfo;
-        if (currentOp.woOperationStepRecord.allowProcessPreReleaseTcm == 'F') {
-            return;
-        }
+
         let self = this;
         let params = {
             "workOrder":    this.domain.selectedWorkOrderData.workOrder,
