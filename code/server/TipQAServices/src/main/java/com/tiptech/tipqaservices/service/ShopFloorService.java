@@ -1,4 +1,4 @@
-// LINT_TAG 38B1FD276CF7CA05DB299FF23849DC80BFE3C1023E611C570D03AF849B99F45B
+// LINT_TAG C143EDA09B0C78EB52B7AABE2B42172DE9B603B30F37538BC6D60382F709AE84
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -214,13 +214,11 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import static java.util.Objects.isNull;
-import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Collectors;
 import org.apache.commons.lang3.time.DateUtils;
@@ -2172,7 +2170,7 @@ public class ShopFloorService {
         
         if(req.isCheckAlternate()) {
             if (req.getAlternate() != null) {
-                criteria.add( " G_WORK_ORDERS.ALTERNATE = "+ req.getAlternate() + " " );
+                criteria.add( " G_WORK_ORDERS.ALTERNATE = '"+ req.getAlternate() + "' " );
             } else {
                 criteria.add( " G_WORK_ORDERS.ALTERNATE IS NULL " );
             }
