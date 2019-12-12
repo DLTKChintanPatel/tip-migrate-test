@@ -1,4 +1,4 @@
-// LINT_TAG B536C60CEDB353F6260EA0A172AB63FB4B8EC388C09227B0B81FE453FD4FF458
+// LINT_TAG 11C52F176560312DF30F25F0E39CBB9D42D5D05C7E4FC810DA3BF1149C5FB3DD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,16 +7,21 @@
 
 package com.tiptech.tipqaweb.security;
 
+import com.tiptech.api.security.LoginController;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqaweb.security.model.JwtUser;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.springframework.stereotype.Component;
 
 @Component(value = "JwtUtil")
 public class JwtUtil {
+    
+    final static Logger logger = LogManager.getLogger(JwtUtil.class);
     
     /**
      * Tries to parse specified String as a JWT token. If successful, returns User object with username, id and role prefilled (extracted from token).
@@ -33,15 +38,17 @@ public class JwtUtil {
                     .getBody();
 
             JwtUser u = new JwtUser();
-            u.setUserName(body.getSubject());
-            u.setId(Long.parseLong((String) body.get("userId")));
-            u.setRole((String) body.get("role"));
-
+            u.setLoginId(body.getSubject());
+            u.setExpirationDate(body.getExpiration());
+//            u.setId(Long.parseLong((String) body.get("userId")));
+//            u.setRole((String) body.get("role"));
+            logger.info("Token verified for login id: " + body.getSubject());
             return u;
 
         } catch (JwtException | ClassCastException e) {
+            logger.error("Exception Occured while parsing JWT token: " + e.getMessage(), e);
             return null;
-        }
+        } 
     }
 
     /**
@@ -52,12 +59,14 @@ public class JwtUtil {
      * @return the JWT token
      */
     public String generateToken(JwtUser u) {
-        Claims claims = Jwts.claims().setSubject(u.getUserName());
-        claims.put("userId", u.getId() + "");
-        claims.put("role", u.getRole());
+        Claims claims = Jwts.claims().setSubject(u.getLoginId());
+//        claims.setExpiration(new Date());
+//        claims.put("userId", u.getId() + "");
+//        claims.put("role", u.getRole());
 
         return Jwts.builder()
                 .setClaims(claims)
+                .setExpiration(u.getExpirationDate())
                 .signWith(SignatureAlgorithm.HS256, PropertyUtil.getSystemPropertiesValue("JWT_SECRET"))
                 .compact();
     }
