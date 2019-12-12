@@ -1,4 +1,4 @@
-// LINT_TAG 794A5D14FCE2023AC0A88D47A9E2E62BE566D4F0BC441770D4E46F7D719A19A7
+// LINT_TAG 97D4C3C15AB55FEDC5CFEF1ECD479A6F220F3E2540CF3C0F2FC3546C18AEB9F1
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -114,7 +114,9 @@ public class IpInspectionReportService {
                     if(insideFolder.mkdir()) {
                         OutputStream pdfOutStream = new FileOutputStream(actualFolderPath+ File.separator + insideFolderName
                                 +File.separator + responsePdf.getFilename());
-                        pdfOutStream.write(responsePdf.getAttachment());
+                        if(responsePdf.getAttachment() != null) {
+                            pdfOutStream.write(responsePdf.getAttachment());
+                        }
                         pdfOutStream.close();
                     }
                     if(request.isPrintAttachment()) {
@@ -128,7 +130,9 @@ public class IpInspectionReportService {
                             for (AttachmentResponseDTO attachmentResponse : attachmentResponseList) {
                                 OutputStream attachmentOutputStream = new FileOutputStream(actualFolderPath+ File.separator + insideFolderName
                                         +File.separator + attachmentResponse.getFilename());
-                                attachmentOutputStream.write(attachmentResponse.getAttachment());
+                                if(attachmentResponse.getAttachment() != null) {
+                                    attachmentOutputStream.write(attachmentResponse.getAttachment());
+                                }
                                 attachmentOutputStream.close();
                             }
                         }
