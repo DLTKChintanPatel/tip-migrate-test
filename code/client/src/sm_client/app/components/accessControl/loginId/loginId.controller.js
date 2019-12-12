@@ -1,4 +1,4 @@
-// LINT_TAG D626B350E69B6904D0C5B5C4BDBF5650035A89821B2401B608CC507FA3BA8B9A
+// LINT_TAG E326AF344F1BCEA83CE3C2EBA7F569C6589A1D7F46EB3E51F0384C7995978007
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -79,6 +79,8 @@ class LoginIdController extends ComponentController {
         if (this.domain.isCreatingNew == false && this.domain.currentSelectedLoginIdRecord && this.domain.currentSelectedLoginIdRecord.loginid) {
             this.domain.addedCountryCodeList = [];
             this.domain.deletedCountryCodeList = [];
+            this.domain.addedAssociationList = [];
+            this.domain.deletedAssociationList = [];
             let params = {
                 "loginid": this.domain.currentSelectedLoginIdRecord.loginid
             };
@@ -97,6 +99,8 @@ class LoginIdController extends ComponentController {
                     self.domain.preserveCurrentSelectedLoginIdDetail = angular.copy(self.domain.currentSelectedLoginIdDetail);
                     self.domain.loginIdCountryCodeGridData = data.data.countryCodeList;
                     self.domain.preserveLoginIdCountryCodeGridData = angular.copy(self.domain.loginIdCountryCodeGridData);
+                    self.domain.loginIdAssociationGridData = data.data.associationList;
+                    self.domain.preserveLoginIdAssociationGridData = angular.copy(self.domain.loginIdAssociationGridData);
                     self.domain.currentBusinessUnitDetail = data.data.currentBusinessUnit;
                     self.convertCurrentBusinessUnitDetailData(self);
                     self.domain.preserveCurrentBusinessUnitDetail = angular.copy(self.domain.currentBusinessUnitDetail);
@@ -201,6 +205,7 @@ class LoginIdController extends ComponentController {
         this.deletedCountryCodeList = [];
         this.domain.securityGroupGridData = [];
         this.domain.loginIdCountryCodeGridData = [];
+        this.domain.loginIdAssociationGridData = [];
         this.domain.digitalSignatureAttachmentSettings.businessUnit = "???";
         this.domain.digitalSignatureAttachmentSettings.attachmentGrp = 0;
         this.getDigitalSignatureImage(this);
@@ -242,8 +247,10 @@ class LoginIdController extends ComponentController {
             this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_VALID_SECURITY_GROUP_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK);
             return;
         }
-        if ((this.domain.loginIdDataModified || this.domain.currentBusinessUnitDataModified || this.domain.countryCodeDataModified)) {
-            this.saveLoginIdData();
+        if ((this.domain.loginIdDataModified || this.domain.currentBusinessUnitDataModified || this.domain.countryCodeDataModified || this.domain.associationDataModified)) {
+            this.validateAssociationData().done(() => {
+                this.saveLoginIdData();
+            });
         }
         if (!this.domain.isCreatingNew) {
             this.Scope.$broadcast('LOGIN_ID_SAVE_CHANGES');
@@ -254,6 +261,8 @@ class LoginIdController extends ComponentController {
         let acIdsToSave = null;
         let countryCodeToAdd = null;
         let countryCodeToDelete = null;
+        let associationToAdd = null;
+        let associationToDelete = null;
         let currentBusinessUnitToSave = null;
         if (this.domain.loginIdDataModified) {
             this.domain.currentSelectedLoginIdDetail.chgPwNextLogin = this.domain.currentSelectedLoginIdDetail.chgPwNextLoginValue == true ? 'T' : 'F';
@@ -275,6 +284,14 @@ class LoginIdController extends ComponentController {
 
         if (this.domain.countryCodeDataModified && this.domain.deletedCountryCodeList.length > 0) {
             countryCodeToDelete = this.domain.deletedCountryCodeList;
+        }
+
+        if (this.domain.associationDataModified && this.domain.addedAssociationList.length > 0) {
+            associationToAdd = this.domain.addedAssociationList;
+        }
+
+        if (this.domain.associationDataModified && this.domain.deletedAssociationList.length > 0) {
+            associationToDelete = this.domain.deletedAssociationList;
         }
 
         if (this.domain.currentBusinessUnitDataModified) {
@@ -308,6 +325,8 @@ class LoginIdController extends ComponentController {
             "acIds":                       acIdsToSave,
             "addedCountryCodeList":        countryCodeToAdd,
             "deletedCountryCodeList":      countryCodeToDelete,
+            "addedAssociationList":        associationToAdd,
+            "deletedAssociationList":      associationToDelete,
             "currentBusinessUnit":         currentBusinessUnitToSave,
             "isPersonnelIdRecordModified": this.isPersonnelIdRecordModified
         };
@@ -351,6 +370,18 @@ class LoginIdController extends ComponentController {
                                     self.activatePersonnelIdModified.call(self);
                                 }
                             });
+                    } else if (message === "DUPLICATE_ASSOCIATION") {
+                        var duplicateAssociationsData = '';
+                        for (var i = 0; i < data.duplicateAssociations.length; i++) {
+                            var item = data.duplicateAssociations[i];
+                            if (i != data.duplicateAssociations.length - 1) { // not last item
+                                duplicateAssociationsData += ',';
+                            }
+                            duplicateAssociationsData += '(' + item.loginid +
+                                                         ',' + item.associationType +
+                                                         ',' + item.association + ')';
+                        }
+                        self.warningMessage = self.warningMessage.replace('%1%', duplicateAssociationsData);
                     } else {
                         self.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
@@ -380,6 +411,8 @@ class LoginIdController extends ComponentController {
                     }
                     self.domain.addedCountryCodeList = [];
                     self.domain.deletedCountryCodeList = [];
+                    self.domain.addedAssociationList = [];
+                    self.domain.deletedAssociationList = [];
                     self.resetEditStatus.call(self);
                     self.isPersonnelIdRecordModified = null;
                 }
@@ -446,11 +479,13 @@ class LoginIdController extends ComponentController {
                     self.domain.currentSelectedLoginIdDetail = data.acIds;
                     self.domain.currentBusinessUnitDetail = data.currentBusinessUnit;
                     self.domain.loginIdCountryCodeGridData = data.countryCodeList;
+                    self.domain.loginIdAssociationGridData = data.associationList || [];
                     self.domain.digitalSignatureAttachmentSettings.businessUnit = "???";
                     self.domain.digitalSignatureAttachmentSettings.attachmentGrp = self.domain.currentSelectedLoginIdDetail.attachmentGrpSignature;
                     self.convertLoginIdDetailsData(self);
                     self.domain.preserveCurrentSelectedLoginIdDetail = angular.copy(self.domain.currentSelectedLoginIdDetail);
                     self.domain.preserveLoginIdCountryCodeGridData = angular.copy(self.domain.loginIdCountryCodeGridData);
+                    self.domain.preserveLoginIdAssociationGridData = angular.copy(self.domain.loginIdAssociationGridData);
                     self.convertCurrentBusinessUnitDetailData(self);
                     self.domain.preserveCurrentBusinessUnitDetail = angular.copy(self.domain.currentBusinessUnitDetail);
                     self.loadLoginIdCommentText(self);
@@ -483,6 +518,7 @@ class LoginIdController extends ComponentController {
                     self.domain.currentSelectedLoginIdDetail = {};
                     self.domain.currentBusinessUnitDetail = {};
                     self.domain.loginIdCountryCodeGridData = {};
+                    self.domain.loginIdAssociationGridData = [];
                     self.clearPreserveRecords.call(self);
                     self.Scope.$broadcast('LOGIN_ID_RECORD_CHANGED');
                     self.messageDialogBoxService.show(self.vari[0].SUCCESSFULLY_DONE, self.enums.MESSAGE_DIALOG_BOX.OK);
@@ -499,6 +535,7 @@ class LoginIdController extends ComponentController {
     clearPreserveRecords() {
         this.domain.preserveCurrentSelectedLoginIdDetail = {};
         this.domain.preserveLoginIdCountryCodeGridData = {};
+        this.domain.preserveLoginIdAssociationGridData = [];
         this.domain.preserveCurrentBusinessUnitDetail = {};
     }
 
@@ -508,6 +545,7 @@ class LoginIdController extends ComponentController {
         this.domain.currentBusinessUnitDataModified = false;
         this.domain.loginIdDataModified = false;
         this.domain.countryCodeDataModified = false;
+        this.domain.associationDataModified = false;
         this.isPersonnelIdRecordModified = null;
     }
 
@@ -583,6 +621,7 @@ class LoginIdController extends ComponentController {
         this.resetEditStatus();
         this.domain.currentSelectedLoginIdDetail = angular.copy( this.domain.preserveCurrentSelectedLoginIdDetail );
         this.domain.loginIdCountryCodeGridData = angular.copy( this.domain.preserveLoginIdCountryCodeGridData );
+        this.domain.loginIdAssociationGridData = angular.copy( this.domain.preserveLoginIdAssociationGridData );
         this.domain.currentBusinessUnitDetail = angular.copy(this.domain.preserveCurrentBusinessUnitDetail);
         this.Scope.$broadcast('CANCEL_EDIT_MODE');
     }
@@ -771,6 +810,18 @@ class LoginIdController extends ComponentController {
                 break;
         }
         return doLogout;
+    }
+
+    validateAssociationData() {
+        var deferred = $.Deferred();
+        var warningMessage = this.domain.validateAssociationRowData();
+        if (warningMessage) {
+            this.messageDialogBoxService.show(this.vari[0][warningMessage], this.enums.MESSAGE_DIALOG_BOX.OK);
+            deferred.reject();
+        } else {
+            deferred.resolve();
+        }
+        return deferred.promise();
     }
 }
 
