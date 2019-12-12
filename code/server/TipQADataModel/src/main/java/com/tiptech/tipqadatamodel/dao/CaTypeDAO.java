@@ -139,6 +139,7 @@ public class CaTypeDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(CaType.class);
         ca.add(Restrictions.in("businessUnit", businessUnitList));
+        ca.addOrder(Order.asc("typeOrder"));
         if(!isNullorEmpty(type)) {
             ca.add(Restrictions.like("type", type));
         }
