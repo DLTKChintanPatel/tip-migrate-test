@@ -14,7 +14,7 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	DROP TABLE RI_RECORD_EXT;
+	IF OBJECT_ID (N'RI_RECORD_EXT', N'U') IS NOT NULL DROP TABLE RI_RECORD_EXT;
 	execute update_end_step @p_update_filename = @filename;
 end
 go
