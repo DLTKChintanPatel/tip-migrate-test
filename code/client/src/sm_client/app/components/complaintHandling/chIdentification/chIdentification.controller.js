@@ -1,4 +1,4 @@
-// LINT_TAG 1B6121A4D9F98DCFD7B5A6F64260E99F3B935A53BAF835A257AF34C822CFC3F6
+// LINT_TAG 21F7E7110A97D56DA4EF185740FBC3A180B8E86702CD2E1E7921D55389E21529
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -1003,6 +1003,9 @@ class ChIdentificationController extends ComplaintHandlingController {
                     }
                 });
             }
+        }, (message) => {
+            this.invalidSerialRange = true;
+            this.invalidSerialRangeMessage = this.getVariMessage(message);
         });
     }
 

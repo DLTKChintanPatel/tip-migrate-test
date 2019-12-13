@@ -1,4 +1,4 @@
-// LINT_TAG AEDBFC908534BA63B8DBBEBB4D6A4E7196880942F2749750404F5DB2D87F9DDC
+// LINT_TAG 5A3661D6398CD0EC0B27938D174FBC8B9A0473B6233C920DD775A9466B05E9E9
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -3111,6 +3111,9 @@ class IpInspectController extends ComponentController {
                     }
                 });
             }
+        }, (message) => {
+            this.invalidSerialRange = true;
+            this.invalidSerialRangeMessage = this.getVariMessage(message);
         });
     }
 

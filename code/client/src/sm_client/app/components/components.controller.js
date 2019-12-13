@@ -1,4 +1,4 @@
-// LINT_TAG D540C6D3EF34C358C5F24E9AFD297ACEB3819DB0B09DC572B7E9132097BA60B1
+// LINT_TAG 9CD54AB404DA1D838C6112B468A361F8D44E77B40726FF0004697B734ECEB601
 /**
  * Base controller class
  */
@@ -1578,11 +1578,15 @@ class ComponentController {
                 getSerialsFromFileElem.remove();
                 let fileRef = evt.target.files[0];
                 if (fileRef) {
-                    let reader = new FileReader();
-                    reader.onload = (evt1) => {
-                        resolve(evt1.target.result.match(/[^\r\n\t]+/g).map(line => line.trim()).filter(line => line.length > 0));
-                    };
-                    reader.readAsText(fileRef, 'utf-8');
+                    if ((fileRef.name.indexOf('.txt') == fileRef.name.length - 4) || (fileRef.name.indexOf('.TXT') == fileRef.name.length - 4)) {
+                        let reader = new FileReader();
+                        reader.onload = (evt1) => {
+                            resolve(evt1.target.result.match(/[^\r\n\t]+/g).map(line => line.trim()).filter(line => line.length > 0));
+                        };
+                        reader.readAsText(fileRef, 'utf-8');
+                    } else {
+                        reject(this.getVariMessage('PLEASE_SELECT_A_TXT_FILE'));
+                    }
                 } else {
                     resolve([]);
                 }
@@ -1591,8 +1595,7 @@ class ComponentController {
         });
     }
 
-
-    // FOR SFE 
+    // FOR SFE
     buildfailedOpCode(currRec) {
         let rec = {
             "stepOrder":         currRec.stepOrder,

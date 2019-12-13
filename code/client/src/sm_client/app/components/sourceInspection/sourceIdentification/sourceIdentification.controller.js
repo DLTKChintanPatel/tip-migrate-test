@@ -1,4 +1,4 @@
-// LINT_TAG 1B9EE327A7802421565069F0C2005A243C5B4373B8CB62EAB1D16DA61E157F48
+// LINT_TAG 6DD4F602B0E8CE929A312B2510AEABABE561ED615074A438E77E31443EA64EA6
 'use strict';
 import $log from 'hlog';
 import SourceInspectionController from '../sourceInspection.controller';
@@ -525,6 +525,9 @@ class SourceIdentificationController extends SourceInspectionController {
                     }
                 });
             }
+        }, (message) => {
+            this.invalidSerialRange = true;
+            this.invalidSerialRangeMessage = this.getVariMessage(message);
         });
     }
 
