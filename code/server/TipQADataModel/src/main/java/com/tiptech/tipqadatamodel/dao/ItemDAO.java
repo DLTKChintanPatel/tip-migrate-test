@@ -2794,6 +2794,7 @@ public class ItemDAO extends BaseDAO {
     }
     
 
+    @Transactional
     public GItemMaster getGItemMaster(String partNumber, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GItemMaster.class);
