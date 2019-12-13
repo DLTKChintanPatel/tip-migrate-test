@@ -164,6 +164,7 @@ class SmGeneralController extends SupplierMasterController {
         this.sortableOptionsSMDrawer = {
             "connectWith": '#SMGeneralParentId .tipitem',
             'ui-floating': true,
+            "disabled": true,
             "stop":        (e, ui) => {
                 var logEntry = this.adminDrawerView.map(function (i) {
                     return i.id;
@@ -173,6 +174,7 @@ class SmGeneralController extends SupplierMasterController {
         this.sortableOptionsCriticalView = {
             "connectWith": '#SMGeneralParentId .tipitem',
             'ui-floating': true,
+            "disabled": true,
             "stop":        (e, ui) => {
                 var logEntry = this.criticalView.map(function (i) {
                     return i.id;
@@ -182,6 +184,7 @@ class SmGeneralController extends SupplierMasterController {
         this.sortableOptionsQuantityView = {
             "connectWith": '#SMGeneralParentId .tipitem',
             'ui-floating': true,
+            "disabled": true,
             "stop":        (e, ui) => {
                 var logEntry = this.quantityView.map(function (i) {
                     return i.id;

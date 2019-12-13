@@ -76,6 +76,7 @@ class SmCurrentRatingController extends SupplierMasterController {
         this.sortableOptionsCriticalView = {
             "connectWith": '#SMCurrentRatingParentId .tipitem',
             'ui-floating': true,
+            "disabled": true,
             "stop":        (e, ui) => {
                 var logEntry = this.criticalView.map(function (i) {
                     return i.id;
@@ -85,6 +86,7 @@ class SmCurrentRatingController extends SupplierMasterController {
         this.sortableOptionsRatingSummaryView = {
             "connectWith": '#SMCurrentRatingParentId .tipitem',
             'ui-floating': true,
+            "disabled": true,
             "stop":        (e, ui) => {
                 var logEntry = this.ratingSummary.map(function (i) {
                     return i.id;
@@ -94,6 +96,7 @@ class SmCurrentRatingController extends SupplierMasterController {
         this.sortableOptionsRatingGoalsView = {
             "connectWith": '#SMCurrentRatingParentId .tipitem',
             'ui-floating': true,
+            "disabled": true,
             "stop":        (e, ui) => {
                 var logEntry = this.ratingGoals.map(function (i) {
                     return i.id;
