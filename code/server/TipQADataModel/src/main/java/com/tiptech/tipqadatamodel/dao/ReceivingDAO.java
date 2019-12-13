@@ -1,4 +1,4 @@
-// LINT_TAG CC811473AD8472B08996D56F2873DB56147AC99F5517C54F685C9E3580742892
+// LINT_TAG 8991B1162EE77F184AF847C848B7625E770E8D9F412D963DCD8AA9A888CAED84
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3002,11 +3002,11 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("WHERE RI_TRANSACT.BUSINESS_UNIT = :businessUnit \n");
         sql.append("  AND RI_TRANSACT.RECEIVER_NUM = :receiveNum \n");
         sql.append("  AND RI_TRANSACT.R_STATUS = 'A' \n");
-        if(lotCode == null) {
-            sql.append(" AND RI_TRANSACT.LOT_CODE IS NULL ");
-        } else {
-            sql.append(" AND RI_TRANSACT.LOT_CODE = :lotCode ");
-        }
+//        if(lotCode != null) {
+//            sql.append(" AND RI_TRANSACT.LOT_CODE IS NULL ");
+//        } else {
+//            sql.append(" AND RI_TRANSACT.LOT_CODE = :lotCode ");
+//        }
         sql.append("ORDER BY BEGINNING_SN ");
 
         Session session = sessionFactory.getCurrentSession();
@@ -3014,9 +3014,9 @@ public class ReceivingDAO extends BaseDAO {
         query.setParameterList("buList", buList);
         query.setParameter("receiveNum", receiverNum);
         query.setParameter("businessUnit", buList.get(0));
-        if(lotCode != null) {
-            query.setParameter("lotCode", lotCode);
-        }
+//        if(lotCode != null) {
+//            query.setParameter("lotCode", lotCode);
+//        }
         List<Object[]> queryResponse = query.list();
 
         List<RiTransactDTO> result = new ArrayList<>();
