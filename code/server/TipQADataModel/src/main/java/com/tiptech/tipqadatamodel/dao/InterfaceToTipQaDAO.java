@@ -4767,7 +4767,7 @@ public class InterfaceToTipQaDAO {
                 if(isNewRecord || !Objects.isNull(stgSerialNum.getHeatCode())) {
                     riTransact.setHeatCode(stgSerialNum.getHeatCode());
                     if(!Objects.isNull(stgSerialNum.getHeatCode())) {
-                        traceFromHost.append("HEAT");
+                        traceFromHost.append("HEAT,");
                     }
                 }
                 if(isNewRecord || !Objects.isNull(stgSerialNum.getSystemLot())) {
@@ -4795,7 +4795,7 @@ public class InterfaceToTipQaDAO {
                 Session session = sessionFactory.openSession();
                 Transaction tx = session.beginTransaction();
                 try {
-                    riTransactDAO.saveRiTransact(riTransact);
+                    riTransactDAO.saveRiTransact(session, riTransact);
                     tx.commit();
                 } catch ( Exception e) {
                     if(tx != null) {
