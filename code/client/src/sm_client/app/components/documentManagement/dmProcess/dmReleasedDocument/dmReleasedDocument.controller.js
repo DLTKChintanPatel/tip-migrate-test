@@ -1,4 +1,4 @@
-// LINT_TAG 50BBBCEC372A8F70665EBF2B32373039334B3A591989A4768E5345A541A42C18
+// LINT_TAG 3B3983031284EB68249CA737CFDB60A4ECE6615D1D5F5668AC6063AE515DFC92
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -30,6 +30,7 @@ class DmReleasedDocumentController extends dmProcessController {
         this.pageWidth = "hide";
         this.showChartView = "true";
         this.treeView = true;
+        this.releasedRow = {};
         this.viewDocFamily();
 
         var self = this;
@@ -54,26 +55,25 @@ class DmReleasedDocumentController extends dmProcessController {
         $scope.$on('SELECTED_ROW_CHANGED', () => {
             self.$state.go( self.stateName, {}, { "reload": self.stateName } );
         });
-
     }
 
     viewDocFamily() {
         let params = {
-            businessUnit: this.userData.businessUnit,
-            dmsn: this.domain.dmData.dmRecord.dmsn
-        }
+            "businessUnit": this.userData.businessUnit,
+            "dmsn":         this.domain.dmData.dmRecord.dmsn
+        };
 
-        this.dmReleasedDocumentService.getDMFamilyViewerList(params)
+        this.dmReleasedDocumentService.getDMFamilyViewerListAll(params)
             .then(data => {
                 if (data.message) {
                     this.warningMessage = data.message;
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.dmTreeGridList = data.documentFamilyTreeView;
-                    this.dmNodeView = data.documentFamilyNodeView;
+                    // this.dmNodeView = data.documentFamilyNodeView;
                     this.treeListOptions = this.getTreeListGridConfig();
-                    let nodeView = new NodeViewController();
-                    nodeView.nodeViewConfig(this.dmNodeView, this.state);
+                    // let nodeView = new NodeViewController();
+                    // nodeView.nodeViewConfig(this.dmNodeView, this.state);
 
                     //angular.element('#viewDocumentFamily').modal('show');
                 }
@@ -81,12 +81,13 @@ class DmReleasedDocumentController extends dmProcessController {
     }
 
     getTreeListGridConfig() {
+        let self = this;
         let gridConfig = new TreeListController().getGridDefaultConfig();
         gridConfig['columns'] = this.dmReleasedDocumentService.getIndentureGridColumns(this.vari[0]);
-        gridConfig['height'] = 550
+        gridConfig['height'] = 550;
         gridConfig['bindingOptions'] = {
-            dataSource: 'vm.results',
-        }
+            "dataSource": 'vm.results',
+        };
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['keyExpr'] = "keyId";
@@ -96,28 +97,47 @@ class DmReleasedDocumentController extends dmProcessController {
             $log.info('onSelectionChanged', e);
             //this.traceableIndenturedListsData(e.selectedRowsData[0]);
             //this.traceableconfigurationdomain.manageIndenturedSelectedRow = e.selectedRowsData[0]
-
-        }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-
-        }
+            self.releasedRow = e.data;
+        };
 
         return gridConfig;
+    }
+
+    viewChanged() {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "dmsn":         this.releasedRow.dmsn
+        };
+        this.dmReleasedDocumentService.getDMFamilyViewerList(params)
+            .then(data => {
+                if (data.message) {
+                    this.warningMessage = data.message;
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    // this.dmTreeGridList = data.documentFamilyTreeView;
+                    this.dmNodeView = data.documentFamilyNodeView;
+                    this.treeListOptions = this.getTreeListGridConfig();
+                    let nodeView = new NodeViewController();
+                    nodeView.nodeViewConfig(this.dmNodeView, this.state);
+                }
+            });
     }
 
     cleanup(eventType, event) {
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
-        switch(eventType) {
+        switch (eventType) {
             case "messageHandler":
                 super.cleanup();
                 doLogout = false;
                 break;
             case "stateChange":
-                if(event){
+                if (event) {
                     //Need to show warning when user wants to navigate to different screen without creating a DM
-                    if(!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn){
+                    if (!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn) {
                         this.goingToStateWithoutSaving = super.getGoingToState();
                         event.preventDefault();
                         doLogout = false;
@@ -125,7 +145,7 @@ class DmReleasedDocumentController extends dmProcessController {
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                             .then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                    if(this.goingToStateWithoutSaving){
+                                    if (this.goingToStateWithoutSaving) {
                                         this.domain.saveDataDisable = true;
                                         this.domain.resetDmData();
                                         this.$state.go(this.goingToStateWithoutSaving, {});
@@ -148,7 +168,6 @@ class DmReleasedDocumentController extends dmProcessController {
                 this.unlockDocument(true);
                 doLogout = false;
                 break;
-
         }
         return doLogout;
     }
@@ -156,13 +175,12 @@ class DmReleasedDocumentController extends dmProcessController {
     unlockDocument(cleanup) {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "loginId": this.userData.loginId,
-            "dmsn": this.domain.dmData.dmRecord.dmsn
+            "loginId":      this.userData.loginId,
+            "dmsn":         this.domain.dmData.dmRecord.dmsn
         };
         $log.info('params: ' + params);
         this.dataService.unlockDocument(params, cleanup);
     }
-
 }
 
 export default DmReleasedDocumentController;
