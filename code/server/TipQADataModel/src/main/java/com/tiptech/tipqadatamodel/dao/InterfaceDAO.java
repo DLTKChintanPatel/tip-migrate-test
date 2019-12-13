@@ -1,4 +1,4 @@
-// LINT_TAG AAE650495257CC338548E6426E00CB40CD13C9F47AFE8A3A06C2BFD97C642E06
+// LINT_TAG FD4634D2E7F09A4FF70B369AFAB2C272424D2C43B411ABFD83CEADD5F5F8B1EC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -736,7 +736,7 @@ public class InterfaceDAO {
                     newRecord.setAgentObject(agentType);
                     newRecord.setKeyField(getStagingKeyFieldForAgent(agentType));
                     newRecord.setKeyValue("<ALL>");
-                    newRecord.setOverwriteField(column);
+                    newRecord.setOverwriteField(column.replace("\"", ""));  //Remove the quotes, we need PART_NUMBER, not "PART_NUMBER"
                     newRecord.setOverwriteSetting(0);
                     newRecord.setBusinessUnit(businessUnit);
                     response.add(newRecord);
