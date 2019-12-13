@@ -1,4 +1,4 @@
-// LINT_TAG EBAFCDB6DCDE9F40790ECEA24007EB276E258F89EDF4CD816F9E30DFA7BA4304
+// LINT_TAG 3F3F1CEC9F8285A623F5CC72F292A22D2097BA3F9723B3D4F4B4DEE2578B5C77
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1633,6 +1633,9 @@ class NcIdentificationController extends NonconformanceController {
                     }
                 });
             }
+        }, (message) => {
+            this.invalidSerialRange = true;
+            this.invalidSerialRangeMessage = this.getVariMessage(message);
         });
     }
 

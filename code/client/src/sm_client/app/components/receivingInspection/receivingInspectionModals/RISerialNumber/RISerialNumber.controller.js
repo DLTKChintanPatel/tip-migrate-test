@@ -1,4 +1,4 @@
-// LINT_TAG 3A003223E39A700744159EE644E3E19D79444644A006ED1511C6218EF2B08806
+// LINT_TAG 947E70A2486069A4428A48BD5A37444A1FD2D5C8591EF9CA47939A33CD43F914
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -100,6 +100,9 @@ class RISerialNumberController extends ReceivingInspectionController {
                     }
                 });
             }
+        }, (message) => {
+            this.invalidSerialRange = true;
+            this.invalidSerialRangeMessage = this.getVariMessage(message);
         });
     }
 

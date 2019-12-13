@@ -1,4 +1,4 @@
-// LINT_TAG 89DCB1397E812208EAB4239B887644C6A3642BAC207F5B31DE2B725D980A953B
+// LINT_TAG C6E07B95D0CC0B72245DD131B0CCC38515CCEA248B65B42415EA711ABBAE8D6C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1544,6 +1544,9 @@ class SerialAssignController extends ComponentController {
                     }
                 });
             }
+        }, (message) => {
+            this.invalidSerialRange = true;
+            this.invalidSerialRangeMessage = this.getVariMessage(message);
         });
     }
 
