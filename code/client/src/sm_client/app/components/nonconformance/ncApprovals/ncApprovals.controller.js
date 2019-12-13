@@ -1,4 +1,4 @@
-// LINT_TAG 879913DBC53A6689298C326B1FDD1557A27E1375FC417D4753C1E9BB644FFC06
+// LINT_TAG 4748F767655D506ADA55CA7EC6C5D3A9F0170E31B3AF872127C2DF10ED6AF115
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -342,8 +342,6 @@ class NcApprovalsController extends NonconformanceController {
             }
             if ( count == 0 ) {
                 this.processToNextNcStatus();
-            } else {
-                this.messageDialogBoxService.show("APPROVAL_NEEDED", this.enums.MESSAGE_DIALOG_BOX.OK);
             }
         }
     }
