@@ -1,4 +1,4 @@
-// LINT_TAG 8CE6A96ABBFBA4E0FC3FF543FFA58ADA34C2BFBA2752C2F4D76906E357F0C351
+// LINT_TAG D98D1951B75CB37D4B10DE89FC45E19147474C96A4085B8E1EF7348577B58123
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -216,6 +216,22 @@ public class DMDocumentController {
         try {
             if (req != null && req.validate()) {
                 response = dmDocumentService.getDocumentFamilyView(req);
+            }
+
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new DocumentFamilyViewResponseDTO();
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/dm/getDocumentFamilyViewAll", method = RequestMethod.PUT)
+    public DocumentFamilyViewResponseDTO getTraceableIndenturedViewAll(@RequestBody DocumentFamilyViewRequestDTO req) throws Exception {
+        DocumentFamilyViewResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = dmDocumentService.getDocumentFamilyViewAll(req);
             }
 
         } catch (Exception e) {

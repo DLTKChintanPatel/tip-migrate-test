@@ -1,5 +1,5 @@
-// LINT_TAG AEDC7BD809024349703EEF4EF43CF535F5FBAC156CFE5007F9BB50ECF00AD37C
-// LINT_TAG 3A9360EACBA3547B4EFBE6C1DB85420B2DB7C95AF091E51ACA76D1C7A01B83E4
+// LINT_TAG 41BCD440C9801A36A904FA00815521F43C4382EB7874FA5F0D335E279C8217AB
+// LINT_TAG 397EB83D69F042E7F3A9CEDBD7936EEB38186201FA674BB7F954FDE2C442A473
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -425,6 +425,60 @@ public class DMDocumentService {
         response.setDocumentFamilyTreeView( responseTree );
 
         response.setDocumentFamilyNodeView( responseChart );
+
+        return response;
+    }
+    
+    public DocumentFamilyViewResponseDTO getDocumentFamilyViewAll ( DocumentFamilyViewRequestDTO req ) throws IllegalAccessException, InvocationTargetException {
+        DocumentFamilyViewResponseDTO response = new DocumentFamilyViewResponseDTO();
+
+        List<DmDocumentHist> upperLevelList = dmDocumentDAO.getupperLevelDocumentHistList(req.getBusinessUnit(), req.getDmsn());
+        
+        for(DmDocumentHist upperLevel : upperLevelList) {
+            DocumentFamilyViewResponseDTO tempResponse = documentFamilyViewsAll( upperLevel, req.isShowAll() );
+            List<DocumentFamilyTreeView> tempTree = tempResponse.getDocumentFamilyTreeView();
+            //setting parent record for tree view with parentId of 0(top node)
+            DocumentFamilyTreeView parentTree = new DocumentFamilyTreeView();
+            BeanUtils.copyProperties( parentTree, upperLevel );
+            parentTree.setKeyId( upperLevel.getDmDocumentHistPk());
+            parentTree.setParentId( 0L );
+            tempTree.add( parentTree );
+            response.addDocumentFamilyTreeView(tempTree);
+        }
+        return response;
+    }
+    
+    public DocumentFamilyViewResponseDTO documentFamilyViewsAll ( DmDocumentHist req, boolean showAllDocs ) throws IllegalAccessException, InvocationTargetException {
+        DocumentFamilyViewResponseDTO response = new DocumentFamilyViewResponseDTO();
+        List<DocumentFamilyTreeView> responseTree = new ArrayList<>();
+
+        //Get ChildUseGroup number 
+        DmChildDocs dMChildDocs = dmDocumentDAO.getDMChildUseGroup( req.getBusinessUnit(), req.getDmsn(), req.getDocRev() );
+        if ( dMChildDocs != null ) {
+            List<DMLowerLevelDocumentResponseDTO> lowerList = dmDocumentDAO.getDMLowerLevelDocuments( req.getBusinessUnit(), req.getDmsn(), userInfo.getLoginId(), dMChildDocs.getChildUseGroup(), showAllDocs );
+            for ( DMLowerLevelDocumentResponseDTO lowerList1 : lowerList ) {
+                DmDocument upperLevelDm = dmDocumentDAO.getupperLevelDocument( lowerList1.getBusinessUnit(), lowerList1.getChildDmsn(), true );
+                DmDocumentHist upperLevel = dmDocumentDAO.getDmDocumentHist(lowerList1.getChildDmsn(), lowerList1.getBusinessUnit(), upperLevelDm.getDmDocumentPk());
+                DocumentFamilyTreeView tempTree = new DocumentFamilyTreeView();
+                
+                BeanUtils.copyProperties( tempTree, upperLevel );
+                tempTree.setParentId( req.getDmDocumentHistPk() );
+                if ( upperLevel != null ) {
+                    DocumentFamilyViewResponseDTO responseTemp = new DocumentFamilyViewResponseDTO();
+                    responseTemp = documentFamilyViewsAll( upperLevel, showAllDocs );
+                    BeanUtils.copyProperties( tempTree, upperLevel );
+                    tempTree.setKeyId( upperLevel.getDmDocumentHistPk());
+                    responseTree.add( tempTree );
+                    responseTree.addAll( responseTemp.getDocumentFamilyTreeView() );
+                } else {
+                    //Dev Extreme required a keyId to keep from matching with upperlevel ulsn turn negative
+                    tempTree.setKeyId( ( upperLevel.getDmDocumentHistPk() * -1 ) );
+                    responseTree.add( tempTree );
+                }
+            }
+        }
+
+        response.setDocumentFamilyTreeView( responseTree );
 
         return response;
     }

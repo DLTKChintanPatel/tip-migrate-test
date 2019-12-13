@@ -1,4 +1,4 @@
-// LINT_TAG C6044DCE43C5945D533C92DA68FAD0D300C53D9F92A33CA0329273A609DCDB39
+// LINT_TAG 576AC05F2B25D1FB6FD717238BAF5BFDE07E34BB388520D8CC7DE4542F5B19C2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -975,7 +975,34 @@ public class DMDocumentDAO extends BaseDAO {
         DmDocument dmDocument = (DmDocument) query.uniqueResult();
         return dmDocument;
     }
+    
+    public List<DmDocumentHist> getupperLevelDocumentHistList ( String businessUnit, Long dmsn ) {
+        Session session = sessionFactory.getCurrentSession();
+        List<DmDocumentHist> dmDocument = this.getupperLevelDocumentHistList(session, businessUnit, dmsn);
+        return dmDocument;
+    }
+    
+    public List<DmDocumentHist> getupperLevelDocumentHistList ( Session session, String businessUnit, Long dmsn ) {
 
+        StringBuilder sb = new StringBuilder( 200 );
+        sb.append( "SELECT hist.* \n" );
+        sb.append( "FROM DM_DOCUMENT_HIST hist \n" );
+        sb.append( "WHERE     DMSN = :DMSN \n" );
+        sb.append( "AND BUSINESS_UNIT = :BUSINESS_UNIT \n" );
+        sb.append( "AND DM_STATUS = 'REL' \n" );
+        sb.append( "AND REVISION = ( SELECT max(REVISION) FROM DM_DOCUMENT_HIST hist2 WHERE hist2.DMSN = hist.DMSN AND hist2.DOC_REV = hist.DOC_REV ) \n" );
+
+        if(session == null){
+            session = sessionFactory.getCurrentSession();
+        }
+        SQLQuery query = session.createSQLQuery( sb.toString() );
+        query.addEntity( DmDocumentHist.class );
+        query.setParameter( "BUSINESS_UNIT", businessUnit );
+        query.setParameter( "DMSN", dmsn );
+        List<DmDocumentHist> dmDocument = query.list();
+        return dmDocument;
+    }
+    
     public DmChildDocs getDMChildUseGroup ( String businessUnit, Long dmsn, String docRev ) {
         Session session = sessionFactory.getCurrentSession();
         DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass( DmChildDocs.class );
@@ -2300,5 +2327,15 @@ public class DMDocumentDAO extends BaseDAO {
             session.close();
         }
         return isSuccess;
+    }
+    
+    public DmDocumentHist getDmDocumentHist(long dmsn, String businessUnit, Long dmDocumentPk) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(DmDocumentHist.class);
+        ca.add(Restrictions.eq("dmsn", dmsn));
+        ca.add(Restrictions.eq("businessUnit", dmsn));
+        ca.add(Restrictions.eq("dmDocumentPk", dmDocumentPk));
+        DmDocumentHist dmDocument = (DmDocumentHist) ca.uniqueResult();
+        return dmDocument;
     }
 }
