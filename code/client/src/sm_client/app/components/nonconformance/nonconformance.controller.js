@@ -499,6 +499,7 @@ class NonconformanceController extends ComponentController {
         } else {
             params.ncsnList = this.domain.ncResults.map(item => item.ncsn);
         }
+        params.ncsn = this.ncsn;
         return params;
     }
 
