@@ -1064,14 +1064,16 @@ class CopyMultiNcFormController {
         if (!this.typeCode) {
             this.warningMessage = this.vari[0].PLEASE_ENTER_NC_TYPE;
             angular.element('#copyMultiNcWarningMess').modal('show');
+        } else {
+            let params = {
+                "useProgramToProject": this.typeCode.useProgramToProject,
+                "programCode":         this.newNc.ncProgramcode
+            };
+            openProjectFindForm(this, params, false);
+            angular.element('#projectQuery').modal('show');
         }
-        let params = {
-            "useProgramToProject": this.typeCode.useProgramToProject,
-            "programCode":         this.newNc.ncProgramcode
-        };
-        openProjectFindForm(this, params, false);
-        angular.element('#projectQuery').modal('show');
     }
+    
     projectFindFormGridClickOK(rows) {
         angular.element('#projectQuery').modal('hide');
         if (this.newNc.ncProject != rows[0].project) {
