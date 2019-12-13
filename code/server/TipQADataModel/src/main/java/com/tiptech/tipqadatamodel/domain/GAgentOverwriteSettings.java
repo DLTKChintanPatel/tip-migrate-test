@@ -91,9 +91,12 @@ public class GAgentOverwriteSettings  extends DomainBase {
         this.businessUnit = businessUnit;
     }
 
+    @Override
+    public String toString() {
+        return "GAgentOverwriteSettings{" + "GAgentOverwriteSettingsPk=" + GAgentOverwriteSettingsPk + ", agent=" + agent + ", agentObject=" + agentObject + ", keyField=" + keyField + ", keyValue=" + keyValue + ", overwriteField=" + overwriteField + ", overwriteSetting=" + overwriteSetting + ", businessUnit=" + businessUnit + '}';
+    }
 
-
-
+    
 }
 
 
