@@ -224,6 +224,11 @@ class MdManufacturingPlanListController extends MdManufacturingPlanController {
             },
             {
                 "alignment": 'center',
+                "dataField": 'alternate',
+                "caption":   lang.ALTERNATE
+            },
+            {
+                "alignment": 'center',
                 "dataField": 'whoModified',
                 "caption":   lang.REVISED_BY
             },

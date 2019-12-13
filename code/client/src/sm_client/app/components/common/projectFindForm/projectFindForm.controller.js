@@ -171,9 +171,9 @@ export function openProjectFindForm(pageScope, params, selectionModeMultiple, sk
         multiSelect = false;
     }
 
-    if (!skipOpenTab) {
-        openTab(event, 'findProjectQuery');
-    }
+    // if (!skipOpenTab) {
+    //     openTab(event, 'findProjectQuery');
+    // }
     if (params) {
         lookupParams = params;
     } else {

@@ -165,7 +165,7 @@ export function openContractFindForm(pageScope, selectionModeMultiple) {
     }
 
     parentScope = pageScope;
-    openTab(event, 'findContractQuery');
+    // openTab(event, 'findContractQuery');
 }
 
 export default ContractFindFormController;
