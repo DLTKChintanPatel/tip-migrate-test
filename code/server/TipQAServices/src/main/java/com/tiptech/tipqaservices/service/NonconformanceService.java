@@ -1,4 +1,4 @@
-// LINT_TAG ED665ED2E3B4BEDAD0DC5FDBBAA8E64DD401625B83686E61ACE2D1993A714C8C
+// LINT_TAG 6A077A07B9BF8B0E6FEC095590CB1314BD359300B64C38F4B8F958560F99D517
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3218,8 +3218,13 @@ public class NonconformanceService {
             if (userInfo.isSupplierLogin()) {
                 modLinkFrom = "PS";
             }
-
-            List<NcTypeExtDTO> ncTypeList = ncTypeDAO.getNcTypesToCreate(ncTypesToCreate, businessUnitList, modLinkFrom, request.getTypeSrClass());
+            // only call if list not empty
+            List<NcTypeExtDTO> ncTypeList;
+            if (!ncTypesToCreate.isEmpty()) {
+                ncTypeList = ncTypeDAO.getNcTypesToCreate(ncTypesToCreate, businessUnitList, modLinkFrom, request.getTypeSrClass());
+            } else {
+                ncTypeList = new ArrayList<>();
+            }
             response.setNcTypeList(ncTypeList);
         } catch (Exception ex) {
             logger.error("Exception occured while getting NC Types for Creation ", ex);

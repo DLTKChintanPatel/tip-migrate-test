@@ -349,9 +349,8 @@
     <!-- Unsecured pages -->
     <security:http security="none" pattern="/authorize"/>
     <security:http security="none" pattern="/views/home.html"/>
-    <security:http security="none" pattern="/api/generateToken"/>
-    <!--<security:http security="none" pattern="/connect/"/>-->
-
+    <!--<security:http security="none" pattern="/api/generateToken"/>-->
+    
     <security:http pattern="/api/**" entry-point-ref="restServicesEntryPoint" create-session="stateless">
         <security:csrf disabled="true"/>
         <security:custom-filter before="FORM_LOGIN_FILTER" ref="jwtAuthenticationFilter"/>
