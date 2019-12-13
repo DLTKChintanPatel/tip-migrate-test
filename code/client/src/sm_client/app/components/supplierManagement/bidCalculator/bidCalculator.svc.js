@@ -1,4 +1,4 @@
-// LINT_TAG 6796E835CDD73CA45355AF2B3F395BBBF4F8F53E14D0852FD43E7A0797FF8EA3
+// LINT_TAG F70349DFDE9B04493FE6A15D08FFE568EB215089648ED1AC854E952DEBF150A9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -40,12 +40,16 @@ class BidCalculatorService {
             });
     }
 
-    getPartInfo(params) {
-        if (this.partNumber == "")
-            return;
+    getPartInfo(pn) {
         //sends a part number,
         // recieves if valid, and if valid gets part number description and commodity code
         // return {"partNumber": params.partNumber, "partNumberDescription" : "This is a test.", "commodityCode": "some code"}
+        let userData = this.dataService.getUser().getUserData();
+        let params = {
+            "partNumber":         pn,
+            "businessUnit":       userData.businessUnit,
+            "masterBusinessUnit": userData.masterBusinessUnit
+        }; 
         return this.dataService.getPartInfo(params).then(result => result.data);
     }
 
