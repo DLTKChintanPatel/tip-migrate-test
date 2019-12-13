@@ -1,4 +1,4 @@
-// LINT_TAG 2EABC600A27D06C91CC12002F3845B3065A1793613F96BD3C10C01DA30A8DCAB
+// LINT_TAG 844E7D24D1558DBCFC3356BCFDEE2BDCC625455FE23413B7F265F932A9CC7B57
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2524,11 +2524,21 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 }
             } else { //one row per criteria
                 if (data.attribute == "PASS") {
-                    data.passQty = data.sampleSize;
-                    data.failQty = 0;
+                    if (data.passQty) {
+                        //Don't do anything to passQty
+                        data.failQty = data.sampleSize - data.passQty;
+                    } else {
+                        data.passQty = data.sampleSize;
+                        data.failQty = 0;
+                    }
                 } else if (data.attribute == "FAIL") {
-                    data.passQty = 0;
-                    data.failQty = data.sampleSize;
+                    if (data.failQty) {
+                        //Don't do anything to failQty
+                        data.passQty = data.sampleSize - data.failQty;
+                    } else {
+                        data.passQty = 0;
+                        data.failQty = data.sampleSize;
+                    }
                 } else {
                     // data.passQty = 0;
                     // data.failQty = 0;
