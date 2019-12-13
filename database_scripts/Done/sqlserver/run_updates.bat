@@ -89,6 +89,8 @@ REM --------------------------------------------
 REM sqlcmd -E -S%servername% -d%dbname% -e -i m190508a.sql  -b -r 1 >> %logname%
 REM sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190508a.sql  -b -r 1 >> %logname%
 
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m191213a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
 sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190508a.sql  -b -r 1 >> %logname%
 IF %ERRORLEVEL% NEQ 0 GOTO ERROR 
 sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m190508b.sql  -b -r 1 >> %logname%
