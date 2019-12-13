@@ -356,7 +356,8 @@
                 <label>{{vm.vari[0].SHELF_LIFE_WIP_EXPIRATION_DATE}}</label>
             </div>
             <div class="row">
-                <input class="form-control" ng-disabled="vm.disableEditRecord()" type="date" ng-model="vm.record.shelfLifeWipExpirationDate"
+                <!-- DDD: 38939 : Made this field read-only -->
+                <input class="form-control" ng-disabled="true" type="date" ng-model="vm.record.shelfLifeWipExpirationDate"
                 ng-change="vm.dataChanged()" style="width:80%">
             </div>
         </div>
@@ -378,7 +379,7 @@
             </div>
             <div class="row">
                 <input class="form-control" ng-disabled="vm.disableEditRecord()" type="date" ng-model="vm.record.manufactureDate"
-                id="manufactureDate" ng-change="vm.dataChanged()" style="width:80%">
+                id="manufactureDate" ng-change="vm.dataChanged()" style="width:80%" ng-blur="vm.updateExpirationDate()">
             </div>
         </div>
     </div>
