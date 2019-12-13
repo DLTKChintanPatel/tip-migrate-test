@@ -4298,6 +4298,7 @@ public class InterfaceToTipQaDAO {
                 }catch(Exception e){
                     saveResult = false;
                     errorMessage = e.getMessage();
+                    logger.error("Exception in InterfaceToTipQaDAO.processSubAgentReceiver[4299]", e);
                 }
                 stgReceiver.setrStatus(saveResult ? "C" : "E");
                 ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgReceiver);
@@ -4753,16 +4754,21 @@ public class InterfaceToTipQaDAO {
                 }
                 if(isNewRecord || !Objects.isNull(stgSerialNum.getLotCode())) {
                     riTransact.setLotCode(stgSerialNum.getLotCode());
-                    traceFromHost.append("LOT,");
+                    if(!Objects.isNull(stgSerialNum.getLotCode())) {
+                        traceFromHost.append("LOT,");
+                    }
                 }
                 if(isNewRecord || !Objects.isNull(stgSerialNum.getDateCode())) {
                     riTransact.setDateCode(stgSerialNum.getDateCode());
-                    traceFromHost.append("DATE,");
+                    if(!Objects.isNull(stgSerialNum.getDateCode())) {
+                        traceFromHost.append("DATE,");
+                    }
                 }
                 if(isNewRecord || !Objects.isNull(stgSerialNum.getHeatCode())) {
                     riTransact.setHeatCode(stgSerialNum.getHeatCode());
-                    traceFromHost.append("HEAT");
-                    
+                    if(!Objects.isNull(stgSerialNum.getHeatCode())) {
+                        traceFromHost.append("HEAT");
+                    }
                 }
                 if(isNewRecord || !Objects.isNull(stgSerialNum.getSystemLot())) {
                     riTransact.setSystemLot(stgSerialNum.getSystemLot());
