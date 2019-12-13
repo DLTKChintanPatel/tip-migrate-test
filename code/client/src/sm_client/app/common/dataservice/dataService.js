@@ -1,4 +1,4 @@
-// LINT_TAG 895177BF340AC87342F23D257333E9E7FD086DBE90E436AEF3CE1511B441A328
+// LINT_TAG 62A6E34AAFCE255510435843B15055A7ABBB48133D6AB9A94FDFF675D24799BC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4565,6 +4565,10 @@ class DataService {
 
     getDMFamilyViewerList(params) {
         return this.doPut('/dm/getDocumentFamilyView', params);
+    }
+
+    getDMFamilyViewerListAll(params) {
+        return this.doPut('/dm/getDocumentFamilyViewAll', params);
     }
 
     getWorkOrder(params) {

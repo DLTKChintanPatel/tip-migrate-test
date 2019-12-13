@@ -17,11 +17,11 @@ class MassDocReassignmentListController extends MassDocReassignmentController {
         this.massDocReassignmentListService = massDocReassignmentListService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
-        this.dataService = dataService
+        this.dataService = dataService;
 
         this.massDocReassignmentListGridContainer = this.enums.MASS_DOC_REASSIGNMENT_LIST_GRID_CONTAINER;
         this.massDocReassignmentListGenericName = this.enums.MASS_DOC_REASSIGNMENT_LIST_GENERIC_NAME;
-        this.massDocReassignmentList = []
+        this.massDocReassignmentList = [];
         this.gridCanEdit = false;
         this.qyeryButton = false;
         this.repaintGrid = false;
@@ -53,31 +53,29 @@ class MassDocReassignmentListController extends MassDocReassignmentController {
             } );
         }
 
-        $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
+        $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event, arg) {
             self.changeSelectedRow();
-         });
+        });
 
-         $scope.$on('UPDATE_CALL', function(event,arg){
+        $scope.$on('UPDATE_CALL', function(event, arg) {
             self.promptUpdateCall();
-         });
+        });
 
-        this.loadListData()
-        
-
+        this.loadListData();
     }
 
-    loadListData(){
-        this.massDocReassignmentList = this.domain.massDocReassignmentGridData? this.domain.massDocReassignmentGridData: [];
+    loadListData() {
+        this.massDocReassignmentList = this.domain.massDocReassignmentGridData ? this.domain.massDocReassignmentGridData: [];
         this.pivotGridConfig = updatePivotGridConfig( this.massDocReassignmentList );
-        let self_ = this
+        let self_ = this;
         this.mapSource = new DevExpress.data.DataSource( {
             "store":    self_.massDocReassignmentList,
             "paginate": false
         } );
-        if(this.domain.newQueryExecuted){
+        if (this.domain.newQueryExecuted) {
             this.firstLoad = true;
             this.repaintGrid = true;
-            this.domain.newQueryExecuted = false
+            this.domain.newQueryExecuted = false;
             this.domain.currentRecordIndex = 0;
         }
     }
@@ -87,7 +85,7 @@ class MassDocReassignmentListController extends MassDocReassignmentController {
         gridConfig.columns = this.massDocReassignmentListService.getListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.selection = { mode: 'multiple' };
+        gridConfig.selection = { "mode": 'multiple' };
         gridConfig.export = {
             "enabled": true
         };
@@ -108,7 +106,7 @@ class MassDocReassignmentListController extends MassDocReassignmentController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
 
             if ( this.domain.massDocReassignmentGridData && this.domain.massDocReassignmentGridData.length > 0 && this.firstLoad ) {
                 this.firstLoad = false;
@@ -144,7 +142,7 @@ class MassDocReassignmentListController extends MassDocReassignmentController {
                                 self_.domain.currentRecordIndex = 0;
                                 self_.setRecord( ( self.domain.getCurrentGridResults()[self_.domain.currentRecordIndex] ), self.parentScope );
                                 self_.changeSelectedRow();
-                                self_.domain.createNewDisable = true
+                                self_.domain.createNewDisable = true;
                             // } else {
                             //     self_.firstLoad = false;
                             }
@@ -174,9 +172,8 @@ class MassDocReassignmentListController extends MassDocReassignmentController {
                 this.domain.currentMassDocReassignmentRecordIndex = this.domain.currentGridResults.indexOf( e.data );
                 this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentMassDocReassignmentRecordIndex];
                 this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
-                this.changeSelectedRow()
+                this.changeSelectedRow();
             }
-
         };
         gridConfig.onRowRemoving = ( e ) => {
             $log.info( 'onRowRemoving', e );
@@ -211,48 +208,44 @@ class MassDocReassignmentListController extends MassDocReassignmentController {
         }
     }
 
-    promptUpdateCall(){
-        let selectedRowDataList = gridGetSelectedRowsDataAll( this.massDocReassignmentListGridContainer )
-        if((selectedRowDataList && selectedRowDataList.length > 0) && (this.domain.newAssignedTo || this.domain.newAuthor)){
+    promptUpdateCall() {
+        let selectedRowDataList = gridGetSelectedRowsDataAll( this.massDocReassignmentListGridContainer );
+        if ((selectedRowDataList && selectedRowDataList.length > 0) && (this.domain.newAssignedTo || this.domain.newAuthor)) {
             this.warningMessageYesNo = this.vari[0].REASSIGN_WANING_MESSAGE;
             this.listWarningMessageClickYes = this.performMassRecReassignment;
             angular.element("#massDocReassignmentListWarningYesNoModal").modal("show");
-        }
-        else{
-            if(!selectedRowDataList || selectedRowDataList.length == 0){
-                this.warningMessage = this.vari[0].PLEASE_SELECT_ONE_OR_MORE_RECORDS_TO_PERFORM_AN_UPDATE
+        } else {
+            if (!selectedRowDataList || selectedRowDataList.length == 0) {
+                this.warningMessage = this.vari[0].PLEASE_SELECT_ONE_OR_MORE_RECORDS_TO_PERFORM_AN_UPDATE;
                 angular.element("#massDocReassignmentListWarningModal").modal("show");
-            }
-            else if(!this.domain.newAssignedTo && !this.domain.newAuthor){
-                this.warningMessage = this.vari[0].CANNOT_REASSIGN_TO_A_BLANK_LOGINID_APPROVAL_GRP
+            } else if (!this.domain.newAssignedTo && !this.domain.newAuthor) {
+                this.warningMessage = this.vari[0].CANNOT_REASSIGN_TO_A_BLANK_LOGINID_APPROVAL_GRP;
                 angular.element("#massDocReassignmentListWarningModal").modal("show");
             }
         }
     }
 
-    performMassRecReassignment(){
-        let selectedRowDataList = gridGetSelectedRowsDataAll( this.massDocReassignmentListGridContainer )
+    performMassRecReassignment() {
+        let selectedRowDataList = gridGetSelectedRowsDataAll( this.massDocReassignmentListGridContainer );
         let params = {
-            docList : selectedRowDataList,
-            newAssignedTo: this.domain.newAssignedTo,
-            newAuthor: this.domain.newAuthor,
-            businessUnit: this.userData.businessUnit
-        }
+            "docList":       selectedRowDataList,
+            "newAssignedTo": this.domain.newAssignedTo,
+            "newAuthor":     this.domain.newAuthor,
+            "businessUnit":  this.userData.businessUnit
+        };
         this.massDocReassignmentListService.updateMassRecReassignment(params).then(data =>{
-            if(data.message){
+            if (data.message) {
                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 angular.element("#massDocReassignmentListWarningModal").modal("show");
-            }
-            else{
-                if(data.docList){
-                    for(let i=0;i<selectedRowDataList.length;i++){
+            } else {
+                if (data.docList) {
+                    for (let i = 0;i < selectedRowDataList.length;i++) {
                         this.domain.currentGridResults[this.domain.currentGridResults.indexOf(selectedRowDataList[i])] = data.docList[i];
                     }
                 }
             }
-        })
+        });
     }
-    
 }
 
 export default MassDocReassignmentListController;
