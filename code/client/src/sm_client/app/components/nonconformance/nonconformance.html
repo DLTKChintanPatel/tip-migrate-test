@@ -230,7 +230,8 @@
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn-sm" data-dismiss="modal" ng-click="vm.ncTypeSelectCancelClick()">{{vm.vari[0].CANCEL}}</button>
-                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-hide="vm.ncPwAdmin.allowDocumentCreation =='F'" ng-click="vm.ncTypeSelectOkClick( vm.ncTypeListGridContainer )">{{vm.vari[0].OK}}</button>
+                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-disabled="vm.typeSelectOkDisabled(vm.ncTypeListGridContainer)" 
+                        ng-hide="vm.ncPwAdmin.allowDocumentCreation =='F'" ng-click="vm.ncTypeSelectOkClick( vm.ncTypeListGridContainer )">{{vm.vari[0].OK}}</button>
                 </div>
             </div>
         </div>

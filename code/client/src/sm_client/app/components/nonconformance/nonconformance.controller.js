@@ -1,4 +1,4 @@
-// LINT_TAG E81EF3682CA7FFE481968F2D38D35782AD521B36A2E412838B5A556AFD3A7547
+// LINT_TAG C73994F5203DA8689E08262BB50D04D27A4B1A140AE570538B0791F86F067268
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1455,6 +1455,20 @@ class NonconformanceController extends ComponentController {
                 hideFirstPane("ShopFloorSplitter");
             }
         }
+    }
+
+    typeSelectOkDisabled(containerName) {
+        let retval = false;
+        if (!this.ncTypeListGridData || this.ncTypeListGridData.length < 1) {
+            retval = true;
+        } else {
+            let dataGrid = getGridInstance(containerName);
+            let selectedRows = dataGrid.getSelectedRowsData();
+            if (!selectedRows || selectedRows.length < 1) {
+                retval = true;
+            }
+        }
+        return retval;
     }
 
     ncTypeSelectCreate() {
