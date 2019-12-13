@@ -1,4 +1,4 @@
-// LINT_TAG C2AC747D0FDA4DEF74515A23DA1F4AD3E010DFC146877503A4A506C0D9158EFF
+// LINT_TAG B7209F1F0966A0C86A9C0D638D68B460E3CA3EA975E7977607734560CBAC2A42
 'use strict';
 
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -354,6 +354,9 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
                 } else {
                     this.domain.manufacturingPlanListGridDataResult.push(this.domain.currentSelectedRecord);
                 }
+                index = this.domain.manufacturingPlanListGridDataResult.findIndex(item => item.gManufacturingPlanPk == this.domain.currentSelectedRecord.gManufacturingPlanPk);
+                this.domain.currentRecordIndex = index;
+                this.setRecord();
                 this.domain.clearFlags();
             }
         });

@@ -1,4 +1,4 @@
-// LINT_TAG FAB490D939078D7836DF0367477607C3AA433BE72588F5B238BCD56A87F1394D
+// LINT_TAG 436D38783AD616ABD357C1134179A3F8B44A07579F75EFCDAB07C410C4F3787E
 'use strict';
 
 import masterDataController from '../masterData.controller';
@@ -427,6 +427,14 @@ class MdManufacturingPlanController extends masterDataController {
 
     openAuditHistory() {
         this.scope.$broadcast('GET_MANUFACTURING_PLAN_AUDITS');
+    }
+
+    // Added not to change tabs but to warn user on create new who are trying to go to a differnt tab that they need to save first
+    tabChange() {
+        if (this.domain.newRecord == true) {
+            let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
     }
 }
 

@@ -128,7 +128,7 @@
                         role="tab"> {{vm.vari[0].PLAN_APPROVAL}} </a>
                 </li>
                 <li id="routing" role="presentation" ui-sref-active="{'active': 'app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.**'}" style="max-width:18em" ng-hide="vm.hideRoutingTab">
-                    <a ng-if="vm.domain.currentSelectedRecord.planNumber == null" id="tab_3"
+                    <a ng-if="vm.domain.currentSelectedRecord.planNumber == null" id="tab_3" ng-click="vm.tabChange()"
                         ng-attr-title="{{vm.vari[0].ROUTING}}" class="inner_tab wrap-lablel"
                         aria-controls="" role="tab"> {{vm.vari[0].ROUTING}} </a>
                     <a ng-if="vm.domain.currentSelectedRecord.planNumber != null" id="tab_3"
@@ -138,7 +138,7 @@
 
                 </li>
                 <li id="operationCode" role="presentation" ui-sref-active="{'active': 'app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.**'}" style="max-width:18em">
-                    <a ng-if="vm.domain.currentSelectedRecord.planNumber == null" id="tab_3"
+                    <a ng-if="vm.domain.currentSelectedRecord.planNumber == null" id="tab_3" ng-click="vm.tabChange()"
                         ng-attr-title="{{vm.vari[0].OPERATION_CODE}}" class="inner_tab wrap-lablel"
                         aria-controls="" role="tab"> {{vm.vari[0].OPERATION_CODE}} </a>
                     <a ng-if="vm.domain.currentSelectedRecord.planNumber != null" id="tab_3"
@@ -147,7 +147,7 @@
                         aria-controls="" role="tab"> {{vm.vari[0].OPERATION_CODE}} </a>
                 </li>
                 <li id="specificInstructions" role="presentation" ui-sref-active="{'active': 'app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.**'}" style="max-width:18em">
-                    <a ng-if="vm.domain.currentSelectedRecord.planNumber == null" id="tab_3"
+                    <a ng-if="vm.domain.currentSelectedRecord.planNumber == null" id="tab_3" ng-click="vm.tabChange()"
                         ng-attr-title="{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}" class="inner_tab wrap-lablel"
                         aria-controls="" role="tab"> {{vm.vari[0].SPECIFIC_INSTRUCTIONS}} </a>
                     <a ng-if="vm.domain.currentSelectedRecord.planNumber != null" id="tab_3"
