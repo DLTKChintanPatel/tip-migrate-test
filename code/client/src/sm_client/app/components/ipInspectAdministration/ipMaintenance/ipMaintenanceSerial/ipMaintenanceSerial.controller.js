@@ -1,4 +1,4 @@
-// LINT_TAG D46CCEB840AE2C9E4A560DD445BC47B1BF50DD83AE1E439D831EA1A058C76D2C
+// LINT_TAG 39FA2626BF69921B79FF8778B1614A0D6E8092BC436DDDAFB6808312A777F4C4
 'use strict';
 import $log from 'hlog';
 import IpMaintenanceController from '../ipMaintenance.controller';
@@ -254,6 +254,9 @@ class IpMaintenanceSerialController extends IpMaintenanceController {
                     }
                 });
             }
+        }, (message) => {
+            this.invalidSerialRange = true;
+            this.invalidSerialRangeMessage = this.getVariMessage(message);
         });
     }
 

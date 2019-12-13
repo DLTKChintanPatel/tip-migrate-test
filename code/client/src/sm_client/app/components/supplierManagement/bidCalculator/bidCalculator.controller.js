@@ -1,4 +1,4 @@
-// LINT_TAG C9B4FC6530DC75E99A7D6B48028D5CB20A503F25A9414DD99693263258164577
+// LINT_TAG 6E512694ACFED333DC925F3576C908FB3166D3D81A2753A5D3B4CCCDDE8F4FD0
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -142,6 +142,12 @@ class BidCalculatorController extends ComponentController {
             }
         };
 
+        gridConfig.onRowInserting = ( e ) => {
+            $log.info( 'onRowInserting', e );
+            e.data.supplierId = '';
+            e.data.siteCode = '';
+        };
+
         gridConfig['onEditingStart'] = (e) => {
             $log.info('onEditingStart', e);
             if (e && e.data && e.data.businessUnit) {
@@ -270,6 +276,19 @@ class BidCalculatorController extends ComponentController {
                 this.supplierBidsAndData = data.amTypes;
                 $log.info('RESULTS: ', this.supplierBidsAndData);
             });
+    }
+
+    findPart() {
+        if (this.partNumber) {
+            this.bidCalculatorService.getPartInfo(this.partNumber)
+                .then(data => {
+                    $log.info('Received: ', data);
+                    if (!data.message) {
+                        this.partNumberDescription = data.partNumberDescription;
+                        this.commodityCode = data.commodityCode;
+                    }
+                });
+        }
     }
 
     loadPartNumber() {

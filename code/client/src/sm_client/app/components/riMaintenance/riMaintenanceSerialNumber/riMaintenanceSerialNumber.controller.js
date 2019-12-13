@@ -1,4 +1,4 @@
-// LINT_TAG FBC9FB2962B53FB9F376ED4704D9DF2A4A7E979B9C2661C6E931251683B4CA4D
+// LINT_TAG C4D3F0BC9BD5DE307831F056CEB2BA255E778501338ACC2F1601C6E6FFDA4365
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -100,6 +100,9 @@ class RiMaintenanceSerialNumberController extends RiMaintenanceController {
                     }
                 });
             }
+        }, (message) => {
+            this.invalidSerialRange = true;
+            this.invalidSerialRangeMessage = this.getVariMessage(message);
         });
     }
 
