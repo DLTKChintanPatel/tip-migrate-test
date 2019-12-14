@@ -1,4 +1,4 @@
-// LINT_TAG 6A077A07B9BF8B0E6FEC095590CB1314BD359300B64C38F4B8F958560F99D517
+// LINT_TAG 372CD402B66710D182EC1F34C591634E013ED6388976146AEFA14551E9ED00FC
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2331,7 +2331,9 @@ public class NonconformanceService {
             long ncPkTemp = 0;
             BigDecimal previousNcQtyNc = BigDecimal.ZERO;
 
-            if(req.isIsNcUpdating()){
+            if(req.isIsNcCreating()){
+                ncRecord = new Nonconform();
+            } else if(req.isIsNcUpdating()){
                 ncRecord = nonconformanceDAO.getNonconformance(req.getNcsn(),req.getBusinessUnit());
                 if(ncRecord == null){
                     req.setMessage(PropertyUtil.getString("NONCONFORMANCE_NOT_FOUND"));
@@ -2344,8 +2346,6 @@ public class NonconformanceService {
                     previousNcQtyNc = ncRecord.getNcQtyNc();
                     request.setRevision(ncRecord.getRevision()+1);
                 }
-            }else if(req.isIsNcCreating()){
-                ncRecord = new Nonconform();
             }
             if(ncRecord != null){
                 NcTypeExtDTO ncType;
