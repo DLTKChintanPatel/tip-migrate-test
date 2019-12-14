@@ -1,4 +1,4 @@
-// LINT_TAG 3F3F1CEC9F8285A623F5CC72F292A22D2097BA3F9723B3D4F4B4DEE2578B5C77
+// LINT_TAG 591644CA723F192C457502515DE13CB1FB29AA4CDD5EEC16FF40C331C47A3B4C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1096,15 +1096,15 @@ class NcIdentificationController extends NonconformanceController {
 
     popUpTracebilityModal() {
         if (!this.domain.isNcCreateInit) {
-            if (this.domain.ncData.ncRecord.ncLotControlled == "T" && this.domain.ncData.ncRecord.ncSerials == "T") {
+            if (this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncLotControlled == "T" && this.domain.ncData.ncRecord.ncSerials == "T") {
                 this.isTraceBySerial = true;
                 this.isTraceByLotDateHeat = true;
                 this.isTraceByNone = false;
-            } else if (this.domain.ncData.ncRecord.ncSerials == "T") {
+            } else if (this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncSerials == "T") {
                 this.isTraceBySerial = true;
                 this.isTraceByLotDateHeat = false;
                 this.isTraceByNone = false;
-            } else if (this.domain.ncData.ncRecord.ncLotControlled == "T") {
+            } else if (this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncLotControlled == "T") {
                 this.isTraceBySerial = false;
                 this.isTraceByLotDateHeat = true;
                 this.isTraceByNone = false;
@@ -1406,7 +1406,7 @@ class NcIdentificationController extends NonconformanceController {
         angular.element('#tracebility').modal('hide');
         if (this.domain.isNcCreateInit) {
             this.assignTracebility();
-        } else if (this.domain.ncData.ncRecord.ncLotControlled == "T" && this.domain.ncData.ncRecord.ncSerials == "T") {
+        } else if (this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncLotControlled == "T" && this.domain.ncData.ncRecord.ncSerials == "T") {
             if (this.isTraceByLotDateHeat == true && this.isTraceBySerial == true) {
                 this.isTracebilityUpdating = true;
                 this.traceByLotGridCanEdit = true;
@@ -1422,7 +1422,7 @@ class NcIdentificationController extends NonconformanceController {
                 this.domain.isNcUpdating = true;
                 this.assignTracebility();
             }
-        } else if (this.domain.ncData.ncRecord.ncSerials == "T") {
+        } else if (this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncSerials == "T") {
             if (this.isTraceByLotDateHeat == false && this.isTraceBySerial == true) {
                 this.updateSerial();
             } else if (this.traceBySerialGridData && this.traceBySerialGridData.length > 0) {
@@ -1436,7 +1436,7 @@ class NcIdentificationController extends NonconformanceController {
                 this.domain.isNcUpdating = true;
                 this.assignTracebility();
             }
-        } else if (this.domain.ncData.ncRecord.ncLotControlled == "T") {
+        } else if (this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncLotControlled == "T") {
             if (this.isTraceByLotDateHeat == true && this.isTraceBySerial == false) {
                 this.isTracebilityUpdating = true;
                 this.traceByLotGridCanEdit = true;
@@ -3484,16 +3484,16 @@ class NcIdentificationController extends NonconformanceController {
 
     serialTracebilityBtn() {
         if (this.domain && this.domain.ncData && this.domain.ncData.ncStatus == "NEW" && !this.ncRecord.modLinkFrom) {
-            if ( this.domain.ncData.ncRecord.ncLotControlled == "T" && this.domain.ncData.ncRecord.ncSerials == "T" ) {
+            if ( this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncLotControlled == "T" && this.domain.ncData.ncRecord.ncSerials == "T" ) {
                 this.disTraceability = false;
                 this.disSerial = false;
                 this.isTraceBySerial = true;
                 this.isTraceByLotDateHeat = true;
-            } else if ( this.domain.ncData.ncRecord.ncSerials == "T" ) {
+            } else if ( this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncSerials == "T" ) {
                 this.disSerial = false;
                 this.disTraceability = true;
                 this.isTraceBySerial = true;
-            } else if ( this.domain.ncData.ncRecord.ncLotControlled == "T" ) {
+            } else if ( this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncLotControlled == "T" ) {
                 this.disTraceability = false;
                 this.disSerial = true;
                 this.isTraceByLotDateHeat = true;

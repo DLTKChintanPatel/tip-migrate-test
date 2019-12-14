@@ -1556,7 +1556,9 @@ class ncDiscrepancyController extends NonconformanceController {
                     ncLineList[i].ndate = this.dateToFrmtDate(ncLineList[i].ndate);
                     // ncLineList[i].ncDesc = this.removeHeadAndBodyTagsFromHTML(ncLineList[i].ncDesc);
                     // ncLineList[i].ncInvestigation = this.removeHeadAndBodyTagsFromHTML(ncLineList[i].ncInvestigation);
-                    ncLineList[i].ncDesc = ncLineList[i].ncDesc.replace(new RegExp("&lt;blank&gt;", 'g'), "<blank>");
+                    if (ncLineList[i].ncDesc) {
+                        ncLineList[i].ncDesc = ncLineList[i].ncDesc.replace(new RegExp("&lt;blank&gt;", 'g'), "<blank>");
+                    }
                 }
                 let params = {
                     "ncLineList":   ncLineList,
@@ -2350,7 +2352,9 @@ class ncDiscrepancyController extends NonconformanceController {
                     return this.ncDiscrepancyService.getMemoText( memoTextReqDto )
                         .then( data => {
                             if ( data && data.text !== null && data.text !== "" ) {
-                                data.memoHtml =  data.memoHtml.replace(new RegExp("<blank>", 'g'), "&lt;blank&gt;");
+                                if ( data.memoHtml ) {
+                                    data.memoHtml =  data.memoHtml.replace(new RegExp("<blank>", 'g'), "&lt;blank&gt;");
+                                }
                                 this.ncData.nclines[lineIndex].ncDesc = data.memoHtml;
                                 this.domain.setMemoText( memoTextReqDto.mtsn, data.memoHtml );
                             }
@@ -3170,7 +3174,7 @@ class ncDiscrepancyController extends NonconformanceController {
                     }
                     this.domain.lockedByOther = false;
                     if (this.ncRecord) {
-                        this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                    this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
                     }
                     doLogout = false;
                     break;
@@ -3190,8 +3194,8 @@ class ncDiscrepancyController extends NonconformanceController {
                         this.saveData( true );
                         super.unlockNc(this.ncRecord.ncsn, true);
                         if (this.ncRecord) {
-                            this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
-                        }
+                        this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                    }
                     }
                     doLogout = false;
                     //}, () => {
