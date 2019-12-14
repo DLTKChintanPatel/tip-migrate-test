@@ -109,7 +109,7 @@ class TraceableResultController extends RIResultController {
     }
 
     canSplit() {
-        if (this.domain.currentRITraceableResultRecord && this.domain.currentRITraceableResultRecord.action == 'O' && this.domain.currentRITraceableResultRecord.qtySn > 0) {
+        if (this.domain.currentRITraceableResultRecord && this.domain.currentRITraceableResultRecord.action == 'O' && this.domain.currentRITraceableResultRecord.qtySn > 1) {
             return true;
         } else {
             return false;
@@ -131,7 +131,7 @@ class TraceableResultController extends RIResultController {
         }
 
         angular.element("#riTraceableSplitModal").modal('hide');
-        if (this.splitQty == 0) {
+        if (!this.splitQty) {
             return;
         }
         let params = {};
