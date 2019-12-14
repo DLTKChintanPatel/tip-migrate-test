@@ -1,8 +1,12 @@
-// LINT_TAG 5104A5D8C2F534ABDCB0F901E8608E392A2703C097FB1ADF940359CBA010DD92
+// LINT_TAG 5EB0E9F98E5C030B84C37537D284225CA16C848E76DA818541E77CB9467C2403
 
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.GPlanApprTypeApprGrp;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.util.Date;
 
 
@@ -14,6 +18,8 @@ public class DeleteGPlanApprTypeApprGrpRequestDTO extends BaseRequestDTO{
     private String businessUnit;
     private String origBusinessUnit;
     private String whoModified;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date dateModified;
 
 
