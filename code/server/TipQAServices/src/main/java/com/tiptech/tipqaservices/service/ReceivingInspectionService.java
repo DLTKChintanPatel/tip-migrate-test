@@ -4719,7 +4719,7 @@ public class ReceivingInspectionService {
 
         sourceTransact.setQtySn(newSourceValue);
         riTransactDAO.saveRiTransact(session, sourceTransact);
-
+        session.flush();
         List<String> buList = businessUnitService.getBusinessUnitList(session, req.getBusinessUnit());
 
         List<RiTransactDTO> list = receivingDAO.getRiTransactList(session, riRecord.getReceiverNum(), buList);
