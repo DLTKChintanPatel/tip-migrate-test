@@ -469,6 +469,7 @@ public class InterfaceToTipQaDAO {
                     routingExists = ((Object) query.getSingleResult()) != null;
                 } catch (Exception e) {
                     routingExists = false;
+                    logger.error(e);
                 } finally {
                     session.close();
                 }
@@ -507,6 +508,7 @@ public class InterfaceToTipQaDAO {
                     routingExists = ((Object) query.getSingleResult()) != null;
                 } catch (Exception e) {
                     routingExists = false;
+                    logger.error(e);
                 } finally {
                     session.close();
                 }
@@ -733,6 +735,7 @@ public class InterfaceToTipQaDAO {
                                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                         "InterfaceToTipQaDAO.processAgentBom Exception: " + ex.getMessage(), logs);
                                 setErrorStatusInStgBomUpper(logId, logs, stgBomUpper, agentInfo, "InterfaceToTipQaDAO.processAgentBom Exception: ");
+                                logger.error(ex);
                                 continue;
                             }
                         }
@@ -756,6 +759,7 @@ public class InterfaceToTipQaDAO {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                 "InterfaceToTipQaDAO.processAgentBom Exception: " + ex.getMessage(), logs);
                         setErrorStatusInStgBomUpper(logId, logs, stgBomUpper, agentInfo, "InterfaceToTipQaDAO.processAgentBom Exception: ");
+                        logger.error(ex);
                         continue;
                     }
 
@@ -787,6 +791,7 @@ public class InterfaceToTipQaDAO {
                                 errorMessage = e.getMessage();
                                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                         "InterfaceToTipQaDAO.processAgentBom Exception: " + e.getMessage(), logs);
+                                logger.error(e);
                             }
 
                             continue;
@@ -860,6 +865,7 @@ public class InterfaceToTipQaDAO {
                                 errorMessage = ex.getMessage();
                                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                         "InterfaceToTipQaDAO.processAgentBom Exception: " + ex.getMessage(), logs);
+                                logger.error(ex);
                             }
 
                             if (lowerBomResponse) {
@@ -885,6 +891,7 @@ public class InterfaceToTipQaDAO {
                             errorMessage = e.getMessage();
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                     "InterfaceToTipQaDAO.processAgentBom Exception: " + e.getMessage(), logs);
+                            logger.error(e);
                         }
                     }
 
@@ -894,6 +901,7 @@ public class InterfaceToTipQaDAO {
                         errorMessage = e.getMessage();
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                 "InterfaceToTipQaDAO.processAgentBom Exception: " + e.getMessage(), logs);
+                        logger.error(e);
                     }
 
                     if (!snBomLowerObjectMap.isEmpty()) {
@@ -917,6 +925,7 @@ public class InterfaceToTipQaDAO {
                                             errorMessage = e.getMessage();
                                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                                     "InterfaceToTipQaDAO.processAgentBom Exception: " + e.getMessage(), logs);
+                                            logger.error(e);
                                         }
                                     }
                                 }
@@ -932,6 +941,7 @@ public class InterfaceToTipQaDAO {
                 } catch (Exception e) {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                             "InterfaceToTipQaDAO.processAgentBom Exception: " + e.getMessage(), logs);
+                    logger.error(e);
                 }
 
             }
@@ -940,6 +950,7 @@ public class InterfaceToTipQaDAO {
         } catch (Exception e) {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentBom Exception: " + e.getMessage(), logs);
+            logger.error(e);
         } finally {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed BOM");
@@ -956,6 +967,7 @@ public class InterfaceToTipQaDAO {
             errorMessage = ex.getMessage();
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     logExtraMessage + ex.getMessage(), logs);
+            logger.error(ex);
         }
         return errorMessage;
     }
@@ -999,6 +1011,7 @@ public class InterfaceToTipQaDAO {
                             errorMessage = ex.getMessage();
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                     "InterfaceToTipQaDAO.processAgentBom Exception: " + ex.getMessage(), logs);
+                            logger.error(ex);
                         }
 
                         continue;
@@ -1031,6 +1044,7 @@ public class InterfaceToTipQaDAO {
                         errorMessage = ex.getMessage();
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                 "InterfaceToTipQaDAO.processAgentBom Exception: " + ex.getMessage(), logs);
+                        logger.error(ex);
                     }
 
                     SnBomLower snBomLower = null;
@@ -1074,6 +1088,7 @@ public class InterfaceToTipQaDAO {
                                     errorMessage = e.getMessage();
                                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                             "InterfaceToTipQaDAO.processAgentBom Exception: " + e.getMessage(), logs);
+                                    logger.error(e);
                                 }
 
                                 continue;
@@ -1110,6 +1125,7 @@ public class InterfaceToTipQaDAO {
                                 errorMessage = ex.getMessage();
                                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                         "InterfaceToTipQaDAO.processAgentBom Exception: " + ex.getMessage(), logs);
+                                logger.error(ex);
                             }
                         }
 
@@ -1122,6 +1138,7 @@ public class InterfaceToTipQaDAO {
                             errorMessage = e.getMessage();
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                     "InterfaceToTipQaDAO.processAgentBom Exception: " + e.getMessage(), logs);
+                            logger.error(e);
                         }
                     }
                     try {
@@ -1131,6 +1148,7 @@ public class InterfaceToTipQaDAO {
                         errorMessage = e.getMessage();
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                 "InterfaceToTipQaDAO.processAgentBom Exception: " + e.getMessage(), logs);
+                        logger.error(e);
                     }
 
                 }
@@ -1142,6 +1160,7 @@ public class InterfaceToTipQaDAO {
                 } catch (Exception e) {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                             "InterfaceToTipQaDAO.processAgentBom Exception: " + e.getMessage(), logs);
+                    logger.error(e);
                 }
 
             }
@@ -1150,6 +1169,7 @@ public class InterfaceToTipQaDAO {
         } catch (Exception e) {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentBom Exception: " + e.getMessage(), logs);
+            logger.error(e);
         } finally {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed BOM");
@@ -1351,6 +1371,7 @@ public class InterfaceToTipQaDAO {
         } catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.applyOverwriteSettings Exception: " + e.getMessage());
+            logger.error(e);
         }
     }
 
@@ -1393,6 +1414,7 @@ public class InterfaceToTipQaDAO {
                     } catch (Exception ex) {
                         saveResult = false;
                         errorMessage = ex.getMessage();
+                        logger.error(ex);
                     }
 
 
@@ -1410,6 +1432,7 @@ public class InterfaceToTipQaDAO {
         } catch (Exception e) {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentCommodity Exception: " + e.getMessage(), logs);
+            logger.error(e);
         } finally {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Commodity");
@@ -1467,6 +1490,7 @@ public class InterfaceToTipQaDAO {
                         }
                     } catch (Exception ex) {
                         errorMessage = ex.getMessage();
+                        logger.error(ex);
                     }
 
                     stgProject.setrStatus(saveResult ? "C" : "E");
@@ -1505,6 +1529,7 @@ public class InterfaceToTipQaDAO {
                             saveResult = stgProjectDAO.saveOrUpdateProject(projectTask);
                        } catch (Exception ex) {
                             errorMessage = ex.getMessage();
+                            logger.error(ex);
                         }
 
                         stgProject.setrStatus(saveResult ? "C" : "E");
@@ -1520,6 +1545,7 @@ public class InterfaceToTipQaDAO {
                             stgProjectDAO.saveProject(stgProject, false, logId, agentInfo, logs);
                         } catch (Exception e) {
                             // do nothing
+                            logger.error(e);
                         }
                     }
                 }
@@ -1528,6 +1554,7 @@ public class InterfaceToTipQaDAO {
         } catch (Exception e) {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentProject Exception: " + e.getMessage(), logs);
+            logger.error(e);
         } finally{
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Project");
@@ -1574,6 +1601,7 @@ public class InterfaceToTipQaDAO {
                      agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "processAgentRepairOrder Saving Exception: " + ex.getMessage(), logs);
                         errorMessage = ex.getMessage();
+                        logger.error(ex);
                     }
 
                     stgRepairOrder.setrStatus(saveResult ? "C" : "E");
@@ -1585,6 +1613,7 @@ public class InterfaceToTipQaDAO {
         } catch (Exception e) {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentRepairOrder Exception: " + e.getMessage(), logs);
+            logger.error(e);
         } finally {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed RepairOrder", logs);
             agentLog.pushAgentLog(logs, true);
@@ -1688,6 +1717,7 @@ public class InterfaceToTipQaDAO {
                         } catch (Exception e) {
                             saveResult = false;
                             errorMessage = e.getMessage();
+                            logger.error(e);
                         }
                     }
                 } else {
@@ -1713,6 +1743,7 @@ public class InterfaceToTipQaDAO {
                         } catch (Exception ex) {
                             saveResult = false;
                             errorMessage = ex.getMessage();
+                            logger.error(ex);
                         }
 
                     }
@@ -1726,6 +1757,7 @@ public class InterfaceToTipQaDAO {
         } catch (Exception e) {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentItemMaster Exception: " + e.getMessage(), logs);
+            logger.error(e);
         } finally {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed ItemMaster");
@@ -1828,6 +1860,7 @@ public class InterfaceToTipQaDAO {
                     } catch (Exception e) {
                         stgWorkOrder.setrStatus("E");
                         hasSavedWorkOrder = false;
+                        logger.error(e);
                         ErrorHandler.handleError(ErrorHandler.getStat(false), e.getMessage(), stgWorkOrder);
                     }
 
@@ -1893,6 +1926,7 @@ public class InterfaceToTipQaDAO {
                         } catch (Exception e) {
                             saveResult = false;
                             ErrorHandler.handleError(ErrorHandler.getStat(false), e.getMessage(), stgWorkOrderRouteHeader);
+                            logger.error(e);
                         }
                     } else {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Work Order : " +
@@ -1979,6 +2013,7 @@ public class InterfaceToTipQaDAO {
                             } catch (Exception e) {
                                 saveResult = false;
                                 ErrorHandler.handleError(ErrorHandler.getStat(false), e.getMessage(), stgWoOpStep);
+                                logger.error(e);
                             }
                             stgWoOpStep.setrStatus(saveResult ? "C" : "E");
                             stgWorkOrderOperationStepsDAO.saveWorkOrderOperationSteps(stgWoOpStep, false, logId, agentInfo, logs);
@@ -2015,6 +2050,7 @@ public class InterfaceToTipQaDAO {
             e.printStackTrace();
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentWorkOrder Exception: " + e.getMessage(), logs);
+            logger.error(e);
         } finally {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order");
@@ -2118,6 +2154,7 @@ public class InterfaceToTipQaDAO {
                 }catch (Exception ex) {
                     saveResult = false;
                     errorMessage = ex.getMessage();
+                    logger.error(ex);
                 }
 
                 stgWoPickList.setrStatus(saveResult ? "C" : "E" );
@@ -2132,6 +2169,7 @@ public class InterfaceToTipQaDAO {
         } catch (Exception e) {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentPicList Exception: " + e.getMessage(), logs);
+            logger.error(e);
         }
         return response;
     }
@@ -2617,6 +2655,7 @@ public class InterfaceToTipQaDAO {
                                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                         "InterfaceToTipQaDAO.processAgentWorkOrderBom Exception: " + ex.getMessage(), logs);
                                 setErrorStatusInStgBomUpper(logId, logs, stgBomUpper, agentInfo, "InterfaceToTipQaDAO.processAgentWorkOrderBom Exception: ");
+                                logger.error(ex);
                                 continue;
                             }
                         }
@@ -2658,6 +2697,7 @@ public class InterfaceToTipQaDAO {
                                     errorMessage = ex.getMessage();
                                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                             "InterfaceToTipQaDAO.processAgentWorkOrderBom Exception: " + ex.getMessage(), logs);
+                                    logger.error(ex);
                                 }
                                 continue;
                             }
@@ -2743,6 +2783,7 @@ public class InterfaceToTipQaDAO {
                                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                             "InterfaceToTipQaDAO.processAgentWorkOrderBom Exception: " + ex.getMessage(), logs);
                                     lowerBomResponse = false;
+                                    logger.error(ex);
                                 }
 
 
@@ -2766,6 +2807,7 @@ public class InterfaceToTipQaDAO {
                                 errorMessage = ex.getMessage();
                                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                             "InterfaceToTipQaDAO.processAgentWorkOrderBom Exception: " + ex.getMessage(), logs);
+                                logger.error(ex);
                             }
                         }
 
@@ -2775,6 +2817,7 @@ public class InterfaceToTipQaDAO {
                             errorMessage = e.getMessage();
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                     "InterfaceToTipQaDAO.processAgentWorkOrderBom Exception: " + e.getMessage(), logs);
+                            logger.error(e);
                         }
 
                         if (!snBomLowerObjectMap.isEmpty()) {
@@ -2801,6 +2844,7 @@ public class InterfaceToTipQaDAO {
                                                 errorMessage = ex.getMessage();
                                                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                                         "InterfaceToTipQaDAO.processAgentWorkOrderBom Exception: " + ex.getMessage(), logs);
+                                                logger.error(ex);
                                             }
                                         }
                                     }
@@ -2819,6 +2863,7 @@ public class InterfaceToTipQaDAO {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                               "InterfaceToTipQaDAO.processAgentWorkOrderBom Exception: " + ex.getMessage(), logs);
                         response = false;
+                        logger.error(ex);
                     }
 
                     stgBomUpper.setrStatus(response ? "C" : "E");
@@ -2828,6 +2873,7 @@ public class InterfaceToTipQaDAO {
                     } catch (Exception ex) {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                 "InterfaceToTipQaDAO.processAgentWorkOrderBom Exception: " + ex.getMessage(), logs);
+                        logger.error(ex);
                     }
                 }
             }
@@ -2836,6 +2882,7 @@ public class InterfaceToTipQaDAO {
             e.printStackTrace();
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentWorkOrderBom Exception: " + e.getMessage(), logs);
+            logger.error(e);
         } finally {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order Bom", logs);
         }
@@ -2866,6 +2913,7 @@ public class InterfaceToTipQaDAO {
                     }
                 } catch (Exception e) {
                     agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Error executing snProc: " + e.getMessage());
+                    logger.error(e);
                 }
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Serial/Lot assignments: " + intSn.getLotCode());
             }
@@ -2945,6 +2993,7 @@ public class InterfaceToTipQaDAO {
                             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                     "Exception on traceableconfiguration : " + e.getMessage());
                             hasCreatedTraceableConfig = false;
+                            logger.error(e);
                         }
                         
                         if(hasCreatedTraceableConfig){
@@ -2960,6 +3009,7 @@ public class InterfaceToTipQaDAO {
             e.printStackTrace();
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                 "Exception on processSubAgentWoProcessSn : " + e.getMessage());
+            logger.error(e);
             return false;
         }
 
@@ -2990,6 +3040,7 @@ public class InterfaceToTipQaDAO {
                 response = stgWorkOrderDAO.saveIntSnTransTmp(intSnTransTmp, false, logId, agentInfo);  
             }
         } catch (Exception e) {
+            logger.error(e);
            throw e;
         }
         return response;
@@ -3094,6 +3145,7 @@ public class InterfaceToTipQaDAO {
                             saveResult = gVendorDAO.saveOrUpdateGVendor(gVendor);
                         } catch (Exception ex) {
                             errorMessage = ex.getMessage();
+                            logger.error(ex);
                         }
 
                         if (saveResult && newRecord && "F".equals(ASBSC)) {
@@ -3115,6 +3167,7 @@ public class InterfaceToTipQaDAO {
             }catch (Exception e) {
                  agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentVendor Exception: " + e.getMessage());
+                 logger.error(e);
             }
             finally {
                 agentLog.pushAgentLog(logs, true);
@@ -3198,6 +3251,7 @@ public class InterfaceToTipQaDAO {
                             saveResult = gVendorSitesDAO.saveOrUpdateGVendorSites(vendorSites);
                         } catch (Exception ex) {
                             errorMessage = ex.getMessage();
+                            logger.error(ex);
                         }
 
                         stgSites.setrStatus(saveResult ? "C" : "E");
@@ -3223,6 +3277,7 @@ public class InterfaceToTipQaDAO {
         } catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentVendor Exception: " + e.getMessage());
+            logger.error(e);
         }
 
         return response;
@@ -3266,6 +3321,7 @@ public class InterfaceToTipQaDAO {
                         dao.save(b);
                         e.setrStatus("C");
                     } catch (Exception x) {
+                        logger.error(x);
                         e.setrStatus("E");
                     }
                     dao.update(e);
@@ -3281,6 +3337,7 @@ public class InterfaceToTipQaDAO {
                     agentInfo,
                     EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     String.format("InterfaceToTipQaDAO.processAgent%s Exception: %s", agent, x.getMessage()));
+            logger.error(x);
         }
     }
 
@@ -3317,6 +3374,7 @@ public class InterfaceToTipQaDAO {
                         } catch (Exception ex) {
                             saveResult = false;
                             errorMessage = ex.getMessage();
+                            logger.error(ex);
                         }
 
 
@@ -3343,6 +3401,7 @@ public class InterfaceToTipQaDAO {
                         } catch (Exception ex) {
                             saveResult = false;
                             errorMessage = ex.getMessage();
+                            logger.error(ex);
                         }
                     }
 
@@ -3353,17 +3412,20 @@ public class InterfaceToTipQaDAO {
                     asl.setrStatus("E");
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Error Saving ASL: " + asl.getCommodityCode() + " " + asl.getPartNumber() + " " + asl.getSupplierNumber(), logs);
                     ErrorHandler.handleError(ErrorHandler.getStat(false), ex.getMessage(), asl);
+                    logger.error(ex);
                 }
                 try {
                     stgAslDAO.saveASL(asl, false, logId, agentInfo, logs);
                 } catch (Exception e) {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Error Saving StgASL: " + asl.getCommodityCode() + " " + asl.getPartNumber() + " " + asl.getSupplierNumber(), logs);
                     ErrorHandler.handleError(ErrorHandler.getStat(false), e.getMessage(), asl);
+                    logger.error(e);
                 }
             }
         } catch (Exception e) {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentASLException: " + e.getMessage(), logs);
+            logger.error(e);
         } finally {
             if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue())) {
                 processAgentASLStatus(businessUnit, agentInfo, logId, logs);
@@ -3413,6 +3475,7 @@ public class InterfaceToTipQaDAO {
                     } catch (Exception e) {
                         ErrorHandler.handleError(EnumTypes.AGENT_STAT.FAILURE, e.getMessage(), stgAslStatus);
                         stgAslStatus.setrStatus("E");
+                        logger.error(e);
                     }
 
                     stgAslStatusDAO.saveASLStatus(stgAslStatus, false, logId, agentInfo, logs);
@@ -3423,6 +3486,7 @@ public class InterfaceToTipQaDAO {
         } catch (Exception e) {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentASLStatus Exception: " + e.getMessage(), logs);
+            logger.error(e);
         }
         return response;
     }
@@ -3485,6 +3549,7 @@ public class InterfaceToTipQaDAO {
                     } catch (Exception e) {
                         saveResult = false;
                         errorMessage = e.getMessage();
+                        logger.error(e);
                     }
 
                     stgCustomer.setrStatus(saveResult ? "C" : "E");
@@ -3526,6 +3591,7 @@ public class InterfaceToTipQaDAO {
                     } catch (Exception e) {
                         saveResult = false;
                         errorMessage = e.getMessage();
+                        logger.error(e);
                     }
                     stgSites.setrStatus(saveResult ? "C" : "E");
                     ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgSites);
@@ -3567,6 +3633,7 @@ public class InterfaceToTipQaDAO {
                     } catch (Exception e) {
                         saveResult = false;
                         errorMessage = e.getMessage();
+                        logger.error(e);
                     }
                     stgSiteContacts.setrStatus(saveResult ? "C" : "E");
                     ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgSiteContacts);
@@ -3579,6 +3646,7 @@ public class InterfaceToTipQaDAO {
         } catch (Exception e) {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentCustomer Exception: " + e.getMessage(), logs);
+            logger.error(e);
         } finally {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Customer");
@@ -3662,6 +3730,7 @@ public class InterfaceToTipQaDAO {
                         } catch (Exception e) {
                             saveResult = false;
                             errorMessage = e.getMessage();
+                            logger.error(e);
                         }
                         stgClauseCode.setrStatus(saveResult ? "C" : "E");
                         ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgClauseCode);
@@ -3738,6 +3807,7 @@ public class InterfaceToTipQaDAO {
                         } catch (Exception ex) {
                             saveResult = false;
                             errorMessage = ex.getMessage();
+                            logger.error(ex);
                         }
 
                         stgPoLineItem.setrStatus(saveResult ? "C" : "E");
@@ -3782,6 +3852,7 @@ public class InterfaceToTipQaDAO {
                         } catch (Exception ex) {
                             saveResult = false;
                             errorMessage = ex.getMessage();
+                            logger.error(ex);
                         }
                     }
 
@@ -3798,6 +3869,7 @@ public class InterfaceToTipQaDAO {
         }catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentPoLine Exception: " + e.getMessage());
+            logger.error(e);
         }
         return  response;
     }
@@ -3901,6 +3973,7 @@ public class InterfaceToTipQaDAO {
                             } catch (Exception ex) {
                                 saveResult = false;
                                 errorMessage = ex.getMessage();
+                                logger.error(ex);
                             }
 
 
@@ -3966,6 +4039,7 @@ public class InterfaceToTipQaDAO {
                             } catch (Exception ex) {
                                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                         "InterfaceToTipQaDAO.processAgentOperation Exception: " + ex.getMessage(), logs);
+                                logger.error(ex);
                             }
                         }
                     }
@@ -3987,6 +4061,7 @@ public class InterfaceToTipQaDAO {
                         } catch (Exception ex) {
                             saveResult = false;
                             errorMessage = ex.getMessage();
+                            logger.error(ex);
                         }
 
 
@@ -4023,6 +4098,7 @@ public class InterfaceToTipQaDAO {
         } catch (Exception e) {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentRouting Exception: " + e.getMessage(), logs);
+            logger.error(e);
         } finally {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Routing");
@@ -4039,6 +4115,7 @@ public class InterfaceToTipQaDAO {
         } catch (Exception e) {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentOperation Exception: " + e.getMessage(), logs);
+            logger.error(e);
         } finally {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Operation");
@@ -4124,6 +4201,7 @@ public class InterfaceToTipQaDAO {
                         } catch (Exception ex) {
                             saveResult = false;
                             errorMessage = ex.getMessage();
+                            logger.error(ex);
                         }
 
                         stgOperation.setrStatus(saveResult ? "C" : "E");
@@ -4135,6 +4213,7 @@ public class InterfaceToTipQaDAO {
         } catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentOperation Exception: " + e.getMessage());
+            logger.error(e);
         } finally {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Operation Subagent", logs);
         }
@@ -4173,6 +4252,7 @@ public class InterfaceToTipQaDAO {
                     } catch (Exception ex) {
                         errorMessage = ex.getMessage();
                         isSuccess = false;
+                        logger.error(ex);
                     }
                     stgWoCustomer.setrStatus(isSuccess ? "C" : "E");
                     ErrorHandler.handleError(ErrorHandler.getStat(isSuccess), errorMessage, stgWoCustomer);
@@ -4184,6 +4264,7 @@ public class InterfaceToTipQaDAO {
             return  true;
         } catch (Exception ex) {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Error in Work Orders Customer: " + ex.getMessage(), logs);
+            logger.error(ex);
             return  false;
         } finally {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order Customer", logs);
@@ -4201,6 +4282,7 @@ public class InterfaceToTipQaDAO {
         catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentReceiver Exception: " + e.getMessage());
+            logger.error(e);
 
         }
         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Receiver");
@@ -4264,6 +4346,7 @@ public class InterfaceToTipQaDAO {
                 } catch (Exception e){
                     saveResult = false;
                     errorMessage = e.getMessage();
+                    logger.error(e);
                 }
                 stgLocationCode.setrStatus(saveResult ? "C" : "E");
                 ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgLocationCode);
@@ -4363,6 +4446,7 @@ public class InterfaceToTipQaDAO {
                 stgReceiverDAO.updateOrSaveObject(srReceiver);
             } catch (Exception e) {
                 saveResult = false;
+                logger.error(e);
             }
             if(saveResult) {
                 BigDecimal riRecordPk = (BigDecimal) queryResult[19];
@@ -4373,6 +4457,7 @@ public class InterfaceToTipQaDAO {
                 receivingDAO.saveRiRecord(riRecord);
             }
         } catch (Exception e) {
+            logger.error(e);
             throw  e;
         } finally {
             session.close();
@@ -4441,6 +4526,7 @@ public class InterfaceToTipQaDAO {
             tx.commit();
 
         } catch (Exception e) {
+            logger.error(e);
             if(tx != null) {
                 tx.rollback();
             }
@@ -4671,6 +4757,7 @@ public class InterfaceToTipQaDAO {
                 receivingDAO.saveRiRecord(session, riRecord);
                 tx.commit();
             } catch (Exception e){
+                logger.error(e);
                 tx.rollback();
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                         "InterfaceToTipQaDAO.processTransactionTypeReceive Exception: " + e.getMessage(), logs);
@@ -4726,6 +4813,7 @@ public class InterfaceToTipQaDAO {
                 } catch (Exception e) {
                     saveResult = false;
                     errorMessage = e.getMessage();
+                    logger.error(e);
                 }
                 stgSerialNum.setrStatus(saveResult ? "C" : "E");
                 ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgSerialNum);
@@ -4866,6 +4954,7 @@ public class InterfaceToTipQaDAO {
                 } catch (Exception e) {
                     saveResult = false;
                     errorMessage = e.getMessage();
+                    logger.error(e);
                 }
                 stgPoDistributions.setrStatus(saveResult ? "C" : "E");
                 ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgPoDistributions);
@@ -4912,6 +5001,7 @@ public class InterfaceToTipQaDAO {
                         saveResult = false;
                         errorMessage = e.getMessage();
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, errorMessage, logs);
+                        logger.error(e);
                     }
                     stgDepartment.setrStatus(saveResult ? "C" : "E");
                     ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgDepartment);
@@ -4923,6 +5013,7 @@ public class InterfaceToTipQaDAO {
         } catch (Exception e) {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentDepartment Exception: " + e.getMessage(), logs);
+            logger.error(e);
         } finally {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Department");
@@ -4961,6 +5052,7 @@ public class InterfaceToTipQaDAO {
                         saveResult = false;
                         errorMessage = e.getMessage();
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, errorMessage, logs);
+                        logger.error(e);
                     }
                     stgWorkCenter.setrStatus(saveResult ? "C" : "E");
                     ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgWorkCenter);
@@ -4972,6 +5064,7 @@ public class InterfaceToTipQaDAO {
         } catch (Exception e) {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentWorkCenter Exception: " + e.getMessage(), logs);
+            logger.error(e);
         } finally {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Center");
@@ -5096,6 +5189,7 @@ public class InterfaceToTipQaDAO {
         } catch (Exception e) {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentPersonnel Exception: " + e.getMessage(), logs);
+            logger.error(e);
         } finally {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Personnel");
@@ -5118,6 +5212,7 @@ public class InterfaceToTipQaDAO {
             saveResult = false;
             errorMessage = e.getMessage();
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, errorMessage, logs);
+            logger.error(e);
         }
         ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgPersonnel);
         return saveResult;
@@ -5161,6 +5256,7 @@ public class InterfaceToTipQaDAO {
                     } catch (Exception ex) {
                         saveResult = false;
                         errorMessage = ex.getMessage();
+                        logger.error(ex);
                     }
                     snTransactions.setrStatus(saveResult ? "C" : "E");
                     ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, snTransactions);
@@ -5171,6 +5267,7 @@ public class InterfaceToTipQaDAO {
         } catch (Exception e) {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processSnTransaction Exception: " + e.getMessage(), logs);
+            logger.error(e);
         } finally {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed SnTransactions");
@@ -5211,6 +5308,7 @@ public class InterfaceToTipQaDAO {
                     } catch (Exception ex) {
                         saveResult = false;
                         errorMessage = ex.getMessage();
+                        logger.error(ex);
                     }
                     lotTransactions.setrStatus(saveResult ? "C" : "E");
                     ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, lotTransactions);
@@ -5221,6 +5319,7 @@ public class InterfaceToTipQaDAO {
         } catch (Exception e) {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processLotTransaction Exception: " + e.getMessage(), logs);
+            logger.error(e);
         } finally {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed LotTransactions");
