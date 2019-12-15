@@ -1187,6 +1187,11 @@ public class InterfaceToTipQaDAO {
                 try {
                     dbField = ((AbstractEntityPersister) sessionFactory.getClassMetadata(obj.getClass())).getPropertyColumnNames(prop)[0];
                     result.put(dbField, prop);
+                    
+                    String colReplace = dbField.replace("\"", "");   //Remove the quotes, we need PART_NUMBER, not "PART_NUMBER"
+                    colReplace = colReplace.replace("[", "");       //Remove the [, we need PART_NUMBER, not [PART_NUMBER
+                    colReplace = colReplace.replace("]", "");       //Remove the ], we need PART_NUMBER, not PART_NUMBER]
+                    result.put(colReplace, prop);
                 } catch (Exception e) {
                     e.printStackTrace();
                 }
