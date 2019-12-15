@@ -208,6 +208,9 @@ class NcApprovalsController extends NonconformanceController {
                     e.component.selectRowsByIndexes( 0 );
                     this.ncRowData = e.component.getSelectedRowsData( 0 )[0];
                     this.selectedRowData = this.ncRowData;
+                } else if (keys.length > 0) {
+                    this.ncRowData = e.component.getSelectedRowsData( 0 )[0];
+                    this.selectedRowData = this.ncRowData;
                 }
             }
             if ( ( this.ncPwAdmin.alwApprGroupAdd == "T" ) || ( this.ncData.recordAlreadyLocked ) ) {
