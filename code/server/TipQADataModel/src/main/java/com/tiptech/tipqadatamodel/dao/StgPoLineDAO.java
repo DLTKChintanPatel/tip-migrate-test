@@ -327,7 +327,7 @@ public class StgPoLineDAO {
             poLine.setrStatus(poLine.validate("R_STATUS", poLine.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
             poLine.setTransType(poLine.validate("TRANS_TYPE", poLine.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
             poLine.setHostMrpType(poLine.validate("HOST_MRP_TYPE", poLine.getHostMrpType(), 12, false, logId, agentInfo, agentLog, currentTime, logs));
-            poLine.setHostOrganization(poLine.validate("HOST_ORGANIZATION", poLine.getHostOrganization(), 10, true, logId, agentInfo, agentLog, currentTime, logs));
+            poLine.setHostOrganization(poLine.validate("HOST_ORGANIZATION", poLine.getHostOrganization(), 10, (!"TIPQA".equals(agentInfo.getMrpType())), logId, agentInfo, agentLog, currentTime, logs));
 
     }
 
