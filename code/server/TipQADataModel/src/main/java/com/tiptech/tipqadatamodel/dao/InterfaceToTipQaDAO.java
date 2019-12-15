@@ -3791,12 +3791,10 @@ public class InterfaceToTipQaDAO {
                         riPoLineItem.setHostMrpType(stgPoLineItem.getHostMrpType());
                         riPoLineItem.setHostOrganization(stgPoLineItem.getHostOrganization());
 
-                        riPoLineItem.setDateModified(stgPoLineItem.getHostLastModifiedDate());
+                        riPoLineItem.setDateModified(stgPoLineItem.getHostLastModifiedDate() != null ? stgPoLineItem.getHostLastModifiedDate() : dateUtils.getCurrentDBDate());
                         riPoLineItem.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                         riPoLineItem.setTranstat(stgPoLineItem.getTransType());
-
-
-
+                        
                         applyOverwriteSettings(logId, agentInfo, stgPoLineItem, riPoLineItem, newRecord,
                             new HashMap<>(), null);
 
