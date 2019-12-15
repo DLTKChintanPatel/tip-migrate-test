@@ -1,4 +1,4 @@
-// LINT_TAG AB0E8EB78C3392B9E8EE1884E149AEE9948983BA6BDAAD50FD2F704702665D4D
+// LINT_TAG 3BB0757572186CCFA5D27C83EF4ED73E561676AE0326361402EA9AB7BB2AEB13
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -302,7 +302,8 @@ class ShopFloorExecutionController extends ComponentController {
     onNotificationArrived(data) {
         if (this.woIsActive) {
             if (this.domain.selectedWorkOrderData.workOrder == data.workOrder
-                && this.domain.selectedWorkOrderData.businessUnit == data.businessUnit) {
+                && this.domain.selectedWorkOrderData.businessUnit == data.businessUnit
+                && this.$state.current.name.includes("app.shopfloorexecution")) {
                 let message = this.vari[0].WO_STEPS_CHANGED_NOTIFICATION_MESSAGE;
 
                 if (data.forWOInst) {
