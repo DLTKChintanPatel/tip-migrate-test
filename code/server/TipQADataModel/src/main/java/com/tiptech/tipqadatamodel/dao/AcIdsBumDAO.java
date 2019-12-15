@@ -11,6 +11,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
+import org.hibernate.Transaction;
 import org.hibernate.SessionFactory;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -28,9 +29,8 @@ public class AcIdsBumDAO {
 
     public AcIdsBum getAcIdsBumByLoginId(String loginId, String businessUnit, AgentInfoDTO agentInfo, Long logId, List<AgentLogDTO> logs) throws Exception {
         AcIdsBum acIdsBum = null;
-        Session session = null;
         try {
-            session = sessionFactory.openSession();
+            Session session = sessionFactory.getCurrentSession();
             Criteria cr = session.createCriteria(AcIdsBum.class);
             cr.add(Restrictions.eq("loginid", loginId));
             cr.add(Restrictions.eq("businessUnit", businessUnit));
@@ -38,26 +38,34 @@ public class AcIdsBumDAO {
         } catch (Exception e) {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "getAcIdsBumByLoginId: Exception " + e.getMessage(), logs);
-        } finally {
-            session.close();
-        }
+            logger.error(e);
+            throw e;
+        } 
         return acIdsBum;
     }
 
-    public Boolean saveOrUpdateAcIdsBum(AcIdsBum acIdsBum, Boolean newRecord, AgentInfoDTO agentInfo, Long logId, List<AgentLogDTO> logs) {
+    public Boolean saveOrUpdateAcIdsBum(AcIdsBum acIdsBum, Boolean newRecord, AgentInfoDTO agentInfo, Long logId, List<AgentLogDTO> logs) throws Exception {
         Boolean response = false;
-        Session session = null;
+        Session session = sessionFactory.openSession();
+        Transaction tx = null;
         try {
-            session = sessionFactory.openSession();
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
             if (newRecord) {
                 session.save(acIdsBum);
             } else {
                 session.update(acIdsBum);
             }
+            tx.commit();
             response = true;
         } catch (Exception e) {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "saveOrUpdateAcIdsBum: Exception " + e.getMessage(), logs);
+            logger.error(e);
+            if(tx != null) {
+                tx.rollback();
+            }
+            throw e;
         } finally {
             session.close();
         }

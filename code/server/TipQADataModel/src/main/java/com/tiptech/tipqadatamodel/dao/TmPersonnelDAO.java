@@ -568,19 +568,16 @@ public class TmPersonnelDAO {
     
     public Long getMaxPisn() {
         Long pisn = 0L;
-        Session session = null;
-        try {
-            session = sessionFactory.openSession();
-            StringBuilder sql = new StringBuilder(1024);
-            sql.append(" SELECT MAX(PISN) FROM TM_PERSONNEL ");
-            SQLQuery query = session.createSQLQuery(sql.toString());
-            BigDecimal bigDecimal = (BigDecimal) query.uniqueResult();
-            if (bigDecimal != null) {
-                pisn = bigDecimal.longValue();
-            }
-        } finally {
-            session.close();
+
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append(" SELECT MAX(PISN) FROM TM_PERSONNEL ");
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        BigDecimal bigDecimal = (BigDecimal) query.uniqueResult();
+        if (bigDecimal != null) {
+            pisn = bigDecimal.longValue();
         }
+
         return pisn;
     }
     

@@ -11,6 +11,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
+import org.hibernate.Transaction;
 import org.hibernate.SessionFactory;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -38,19 +39,27 @@ public class StgPersonnelDAO {
     public Boolean saveOrUpdatePersonnel(StgPersonnel personnel, Boolean isNewRecord, long logId,
                                          AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception {
         Boolean response = false;
-        Session session = null;
+        Session session = sessionFactory.openSession();
+        Transaction tx = null;
         try {
-            session = sessionFactory.openSession();
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
             validateStgPersonnel(personnel, logId, agentInfo, logs);
             if (isNewRecord) {
                 session.save(personnel);
             } else {
                 session.update(personnel);
             }
+            tx.commit();
             response = true;
         } catch (Exception e) {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved Personnel record: " + personnel.getFirstname() + "; Exception: " + e.getMessage(), logs);
+            logger.error(e);
+            if(tx!= null) {
+                tx.rollback();
+            }
+            throw e;
         } finally {
             session.close();
         }
@@ -104,24 +113,21 @@ public class StgPersonnelDAO {
         return  stgPersonnelList;
     }
 
-    public TmPersonnel getTmPersonnel(String loginid, String personnelId) {
-        Session session = null;
+    @Transactional
+    public TmPersonnel getTmPersonnel(String loginid, String personnelId) throws Exception {
 
-        try {
-            session = sessionFactory.openSession();
-            Criteria cr = session.createCriteria(TmPersonnel.class);
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(TmPersonnel.class);
 
-            cr.add(Restrictions.eq("loginid", loginid));
-            cr.add(Restrictions.eq("personnelId", personnelId));
+        cr.add(Restrictions.eq("loginid", loginid));
+        cr.add(Restrictions.eq("personnelId", personnelId));
 
-            TmPersonnel tmPersonnel = (TmPersonnel) cr.uniqueResult();
-            if (Objects.isNull(tmPersonnel)) {
-                tmPersonnel = new TmPersonnel();
-                tmPersonnel.setRStatus("A");
-            }
-            return tmPersonnel;
-        } finally {
-            session.close();
+        TmPersonnel tmPersonnel = (TmPersonnel) cr.uniqueResult();
+        if (Objects.isNull(tmPersonnel)) {
+            tmPersonnel = new TmPersonnel();
+            tmPersonnel.setRStatus("A");
         }
+        return tmPersonnel;
+
     }
 }

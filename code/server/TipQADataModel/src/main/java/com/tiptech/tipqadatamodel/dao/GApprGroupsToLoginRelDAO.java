@@ -142,15 +142,23 @@ public class GApprGroupsToLoginRelDAO extends BaseDAO {
 
     public Boolean deleteGApprGroupsToLoginRelByLoginId(String loginId, List<String> businessUnitList, AgentInfoDTO agentInfo, Long logId, List<AgentLogDTO> logs) throws Exception {
         Boolean response = false;
-        Session session = null;
+        Session session = sessionFactory.openSession();
+        Transaction tx = null;
         try {
-            session = sessionFactory.openSession();
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
             List<GApprGroupsToLoginRel> records = getGApprGroupsToLoginRelByLoginId(loginId, businessUnitList);
             session.delete(records);
+            tx.commit();
             response = true;
         } catch (Exception e) {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "deleteGApprGroupsToLoginRelByLoginId: Exception " + e.getMessage(), logs);
+            logger.error(e);
+            if (tx != null) {
+                tx.rollback();
+            }
+            throw e;
         } finally {
             session.close();
         }

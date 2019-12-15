@@ -11,6 +11,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
+import org.hibernate.Transaction;
 import org.hibernate.SessionFactory;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -31,29 +32,36 @@ public class TmPersonnelBumDAO {
     public Boolean saveOrUpdateTmPersonnelBum(TmPersonnelBum tmPersonnelBum, Boolean newRecord, long logId,
                                               AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws  Exception {
         Boolean response = false;
-        Session session = null;
+        Session session = sessionFactory.openSession();
+        Transaction tx = null;
         try {
-            session = sessionFactory.openSession();
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
             if (newRecord) {
                 session.save(tmPersonnelBum);
             } else {
                 session.update(tmPersonnelBum);
             }
+             tx.commit();
             response = true;
         } catch (Exception e) {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved TmPersonnelBum record Dept num : " + tmPersonnelBum.getDeptNum() + " Exception " + e.getMessage(), logs);
+            logger.error(e);
+            if(tx != null) {
+                tx.rollback();
+            }
+            throw e;
         } finally {
             session.close();
         }
         return response;
     }
 
-    public TmPersonnelBum getTmPersonnelBumByPersonnelId(AgentInfoDTO agentInfo,Long Pisn, String businessUnit, long logId, List<AgentLogDTO> logs) {
+    public TmPersonnelBum getTmPersonnelBumByPersonnelId(AgentInfoDTO agentInfo,Long Pisn, String businessUnit, long logId, List<AgentLogDTO> logs) throws Exception {
         TmPersonnelBum tmPersonnelBum = null;
-        Session session = null;
         try {
-            session = sessionFactory.openSession();
+            Session session = sessionFactory.getCurrentSession();
             Criteria cr = session.createCriteria(TmPersonnelBum.class);
             cr.add(Restrictions.eq("pisn", Pisn));
             cr.add(Restrictions.eq("businessUnit", businessUnit));
@@ -67,9 +75,9 @@ public class TmPersonnelBumDAO {
             
         } catch (Exception e) {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, " Exception " + e.getMessage(), logs);
-        } finally {
-            session.close();
-        }
+            logger.error(e);
+            throw e;
+        } 
         return tmPersonnelBum;
     }
     
