@@ -207,7 +207,7 @@ public class BusinessUnitService {
         List<String> businessUnitList = new ArrayList<>();
         
         if (gBusinessUnit != null) {
-            String allowQueryLbuCodeMaint = !isNull(userInfo) ? userInfo.getConsolidatedSecurityGroup().getAllowQueryLbuCodeMaint() : "T"; // For API's when user will not login
+            String allowQueryLbuCodeMaint = !isNull(userInfo) && !isNull(userInfo.getConsolidatedSecurityGroup()) ? userInfo.getConsolidatedSecurityGroup().getAllowQueryLbuCodeMaint() : "T"; // For API's when user will not login
             if (gBusinessUnit.getParentBu() != null) {
                 if (gBusinessUnit.getBusinessUnit().compareTo(gBusinessUnit.getParentBu()) == 0) {
                     if ("T".equals(allowQueryLbuCodeMaint)) {
