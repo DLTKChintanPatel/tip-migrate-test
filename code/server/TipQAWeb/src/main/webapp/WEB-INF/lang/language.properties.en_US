@@ -9510,3 +9510,7 @@ HEAT_CODE_NOT_EMPTY = Heat Code can not be empty
 LOT_CODE_NOT_EMPTY = Lot Code can not be empty
 DATE_CODE_NOT_EMPTY = Date Code can not be empty
 PLEASE_SELECT_A_TXT_FILE = Please select a file with a .TXT File Extension before continuing
+CURRENT_TOOL_NUMBER = Current Tool Number
+SELECTED_TOOL_NUMBERS = Selected Tool Numbers
+LIST_OF_SELECTED_TOOL_NUMBERS = List of Selected Tool Numbers
+PRINT_RESULTS_GROUP_BOX_BEFORE_INSPECTION_CRITERIA = Print Results Group Box Before Inspection Criteria
