@@ -736,7 +736,10 @@ public class InterfaceDAO {
                     newRecord.setAgentObject(agentType);
                     newRecord.setKeyField(getStagingKeyFieldForAgent(agentType));
                     newRecord.setKeyValue("<ALL>");
-                    newRecord.setOverwriteField(column.replace("\"", ""));  //Remove the quotes, we need PART_NUMBER, not "PART_NUMBER"
+                    String colReplace = column.replace("\"", "");   //Remove the quotes, we need PART_NUMBER, not "PART_NUMBER"
+                    colReplace = colReplace.replace("[", "");       //Remove the [, we need PART_NUMBER, not [PART_NUMBER
+                    colReplace = colReplace.replace("]", "");       //Remove the ], we need PART_NUMBER, not PART_NUMBER]
+                    newRecord.setOverwriteField(colReplace);
                     newRecord.setOverwriteSetting(0);
                     newRecord.setBusinessUnit(businessUnit);
                     response.add(newRecord);
