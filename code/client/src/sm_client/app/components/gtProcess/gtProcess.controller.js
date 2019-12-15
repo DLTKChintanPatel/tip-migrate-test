@@ -1,4 +1,4 @@
-// LINT_TAG 4067B2FB2754A18EF8B65F730440493AE9645516E790B9529316DD0391C8CAC
+// LINT_TAG CCEA7D53677FBED558927D5666DBF7767A0D89E9AF3FF83A078B6C1D3AE9107E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -300,7 +300,7 @@ class GtProcessController extends ComponentController {
     }
 
     subscribeRecordLockUpdate(gtRecord) {
-        //GT process is implemented differently than other module. 
+        //GT process is implemented differently than other module.
         if (this.notificationService) {
             if (gtRecord && gtRecord.gtsn > 0) {
                 //First unsubscribe existing topics so we don't have user subscribed to duplicate topic.
@@ -604,6 +604,99 @@ class GtProcessController extends ComponentController {
                     self.scope.$broadcast('GT_PROCESS_CHANGED');
                 }
             });
+    }
+
+    openReportModal() {
+        this.processReport = {
+            'reportOption':                           'currentToolNumber',
+            'measurements':                           'printWithCriteria',
+            'includeDetailedMeasurement':             true,
+            'includeInspectionCriteria':              true,
+            'includeImageOnHeader':                   true,
+            'printRelatedAttachments':                false,
+            'showSqlQueryOnReport':                   false,
+            'printResGrpBoxBeforeInspectionCriteria': false
+        };
+        angular.element('#GtProcessReportModal').modal('show');
+    }
+
+    includeInspectionCriteriaChanged() {
+        if (this.processReport.includeInspectionCriteria == false) {
+            this.processReport.includeDetailedMeasurement = false;
+            this.detailedMeasurementDisable = true;
+        } else {
+            this.detailedMeasurementDisable = false;
+        }
+    }
+
+    downloadReport() {
+        if (this.validateRequestData()) {
+            let { form, allowPrint } = this.constructDownloadForm('GtReport');
+            if (allowPrint) {
+                form.submit();
+            }
+            document.body.removeChild(form);
+        }
+        return;
+    }
+
+    validateRequestData() {
+        let isValid = true;
+        if (!this.userData.businessUnit) {
+            isValid = false;
+        }
+        return isValid;
+    }
+
+    constructDownloadForm(reportType) {
+        this.API_BASE_URL = this.dataService.API_BASE_URL;
+        var url = this.API_BASE_URL + "gt/get" + reportType;
+        var form = document.createElement("form");
+        form.method = "POST";
+        form.action = url;
+        form.encoding = "application/x-www-form-urlencoded";
+
+        let allowPrint = this.addFieldsToDownloadForm(form);
+
+        document.body.appendChild(form);
+
+        return {
+            form,
+            allowPrint
+        };
+    }
+
+    addFieldsToDownloadForm(form) {
+        let params = this.prepParamsForReport();
+
+        Object.keys(params).forEach(function (key) {
+            var value = params[key];
+
+            var hiddenField = document.createElement("input");
+            hiddenField.setAttribute("type", "hidden");
+            hiddenField.setAttribute("name", key);
+            hiddenField.setAttribute("value", value);
+
+            form.appendChild(hiddenField);
+        });
+        return params && params.gtsnList && params.gtsnList.length;
+    }
+
+    prepParamsForReport() {
+        let params = {
+            ...this.processReport,
+            'businessUnit': this.userData.businessUnit
+        };
+        if (this.processReport.reportOption == "currentToolNumber") {
+            params.gtsnList = [];
+            params.gtsnList.push(this.domain.currentSelectedRecord.gtsn);
+        } else if (this.processReport.reportOption == "selectedToolNumbers") {
+            let selectedRows = this.domain.allSelectedListRows;
+            params.gtsnList = selectedRows.map(item => item.gtsn);
+        } else {
+            params.gtsnList = this.domain.GtListData.map(item => item.gtsn);
+        }
+        return params;
     }
 }
 export default GtProcessController;
