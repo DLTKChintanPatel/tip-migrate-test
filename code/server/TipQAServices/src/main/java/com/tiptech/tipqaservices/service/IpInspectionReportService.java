@@ -1,4 +1,4 @@
-// LINT_TAG 97D4C3C15AB55FEDC5CFEF1ECD479A6F220F3E2540CF3C0F2FC3546C18AEB9F1
+// LINT_TAG ACF256D4B69F424580460F6978A65076E240256F9ACEE97B676F222EDB067332
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -245,8 +245,8 @@ public class IpInspectionReportService {
             for (InspectionCriteriaDTO ipCriteria : ipRecordDetail.getSpecificCriteriaDTOList()) {
                 IpCriteriaSubReportDTO ipCriteriaRecord = new IpCriteriaSubReportDTO();
                 BeanUtils.copyProperties( ipCriteriaRecord, ipCriteria );
-                attachmentRequest.setAttachmentGrp(ipCriteria.getAttachmentGrp());
-                attachmentList.add(ipCriteria.getAttachmentGrp());
+                attachmentRequest.setAttachmentGrp(ipCriteria.getResultAttachmentGrp().longValue());
+                attachmentList.add(ipCriteria.getResultAttachmentGrp());
                 attachmentRequest.setModuleType("IP");
                 attachmentRequest.setrStatus("A");
                 attachmentRequest.setBusinessUnit(ipRecord.getBusinessUnit());
