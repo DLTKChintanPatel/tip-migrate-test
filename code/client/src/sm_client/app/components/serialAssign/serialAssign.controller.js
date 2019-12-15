@@ -1520,7 +1520,7 @@ class SerialAssignController extends ComponentController {
                     if (data.data.message) {
                         switch (data.data.messageCode) {
                             case 4:
-                                this.warningMessage = self.vari[0].SERIAL_ALREADY_EXISTS;
+                                this.warningMessage = this.vari[0].SERIAL_ALREADY_EXISTS;
                                 this.focusId = 'ARM_StartSn';
                                 angular.element( '#snAssignWarnModel' ).modal( 'show' );
                                 break;

@@ -1,4 +1,4 @@
-// LINT_TAG 591644CA723F192C457502515DE13CB1FB29AA4CDD5EEC16FF40C331C47A3B4C
+// LINT_TAG 90044DD7907275E8745A76C5E035823FD9335C99266F9CCFB73BD0F74CCD488
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1729,20 +1729,14 @@ class NcIdentificationController extends NonconformanceController {
             let quantity = 0;
             for (let i = 0; i < this.traceByLotGridData.length; i++) {
                 let warningMessage = null;
-                if (this.isTraceBySerial) {
-                    if (this.traceByLotGridData[i].quantity == null) {
-                        warningMessage = this.vari[0].QUANTITY_NOT_EMPTY;
-                    }
-                } else {
-                    if (this.traceByLotGridData[i].lotCode == null) {
-                        warningMessage = this.vari[0].LOT_CODE_NOT_EMPTY;
-                    } else if (this.traceByLotGridData[i].heatCode == null) {
-                        warningMessage = this.vari[0].HEAT_CODE_NOT_EMPTY;
-                    } else if (this.traceByLotGridData[i].dateCode == null) {
-                        warningMessage = this.vari[0].DATE_CODE_NOT_EMPTY;
-                    } else if (this.traceByLotGridData[i].quantity == null) {
-                        warningMessage = this.vari[0].QUANTITY_NOT_EMPTY;
-                    }
+                if (this.traceByLotGridData[i].lotCode == null) {
+                    warningMessage = this.vari[0].LOT_CODE_NOT_EMPTY;
+                } else if (this.traceByLotGridData[i].heatCode == null) {
+                    warningMessage = this.vari[0].HEAT_CODE_NOT_EMPTY;
+                } else if (this.traceByLotGridData[i].dateCode == null) {
+                    warningMessage = this.vari[0].DATE_CODE_NOT_EMPTY;
+                } else if (this.traceByLotGridData[i].quantity == null) {
+                    warningMessage = this.vari[0].QUANTITY_NOT_EMPTY;
                 }
                 if (warningMessage != null) {
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {

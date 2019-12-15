@@ -1,4 +1,4 @@
-// LINT_TAG 733F203CDC103ECB13769C2BC329D02E05F096FC1FAD852D70E7EB0E49AEEAE6
+// LINT_TAG 15DE3A0F7F9773E42369E5F6685FB76D54D2449F65A9599DF3BD4FA00FD76325
 'use strict';
 import $log from 'hlog';
 import PlanningApprovalTypeController from './../planningApprovalType.controller';
@@ -450,6 +450,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
 
     delete() {
         let record = this.currentSelectedRecord;
+        record.dateModified = this.dateToFrmtDateDetailedWithoutAmPm(this.currentSelectedRecord.dateModified);
         this.planningApprovalTypeFormViewService
             .deleteApprovalGroup(record).then(response => {
                 if (response.message && response.message != 'RECORD_DELETED') {
@@ -742,6 +743,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
             this.currentRecordIndex = this.openFindFormIndex;
             this.currentSelectedRecord.approvalGroup = data;
             this.customEditField.approvalGroup = data;
+            dxdatagrid.cellValue(this.currentRecordIndex, 'approvalGroup', data);
             if (this.formMode == this.enums.FROM_MODE_BROWSE) {
                 this.formMode = this.enums.FROM_MODE_EDIT;
             }
