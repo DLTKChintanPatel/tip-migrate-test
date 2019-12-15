@@ -643,6 +643,7 @@ class SFEClockController extends ComponentController {
     }
 
     sfeClockHideWarning() {
+        angular.element('#sfeClockWarningWithGrid').modal('hide');
         angular.element('#sfeClockWarning').modal('hide');
         if (this.failOnWarn) {
             let val = {
