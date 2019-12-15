@@ -1,4 +1,4 @@
-// LINT_TAG 1271343869B46B739A06A888C08B5E1D3695685C41EBD3E3E1867951A06D49C3
+// LINT_TAG A00C7F04FAE80CDA5ECE00389B34AB8E6ED2DF7AA573C4E1438130237A4A954F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -110,6 +110,7 @@ import com.tiptech.tipqadatamodel.dto.NcTypeHistDTO;
 import com.tiptech.tipqadatamodel.interfaces.Pwadmin;
 import com.tiptech.tipqadatamodel.util.AcModuleSortModuleMenuGt;
 import com.tiptech.tipqadatamodel.util.AcGtAccessCompare;
+import com.tiptech.tipqaservices.domain.AcIdAssociationAuditResponseDTO;
 import com.tiptech.tipqaservices.dto.CopyMenuItemAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveMotdDTO;
 import com.tiptech.tipqaservices.dto.SaveMotdLastReadDTO;
@@ -522,23 +523,23 @@ public class AccessControlService {
                 if(!isValid) {
                     errorMessage += ":currentbusinessunit";
                 }
-                
-                // check association duplication
-                if(isValid && request.getAddedAssociationList()!= null && request.getAddedAssociationList().size() > 0) {
-                    List<AcIdAssociation> duplicateAssociations = new ArrayList<>();
-                    for(AcIdAssociation association : request.getAddedAssociationList()) {
-                        AcIdAssociation acIdAssociation = accessControlDAO.getLoginAssociation(association.getAssociation(), association.getAssociationType());
-                        if(acIdAssociation != null) {
-                            duplicateAssociations.add(acIdAssociation);
-                        }
+            }
+            
+            // check association duplication
+            if (isValid && request.getAddedAssociationList() != null && request.getAddedAssociationList().size() > 0) {
+                List<AcIdAssociation> duplicateAssociations = new ArrayList<>();
+                for (AcIdAssociation association : request.getAddedAssociationList()) {
+                    AcIdAssociation acIdAssociation = accessControlDAO.getLoginAssociation(association.getAssociation(), association.getAssociationType());
+                    if (acIdAssociation != null) {
+                        duplicateAssociations.add(association);
                     }
-                    
-                    if(duplicateAssociations.size() > 0) {
-                        isValid = false;
-                        errorMessage = "DUPLICATE_ASSOCIATION";
-                        errorMessage += ":loginiddetails";
-                        response.setDuplicateAssociations(duplicateAssociations);
-                    }
+                }
+
+                if (duplicateAssociations.size() > 0) {
+                    isValid = false;
+                    errorMessage = "DUPLICATE_ASSOCIATION";
+                    errorMessage += ":loginiddetails";
+                    response.setDuplicateAssociations(duplicateAssociations);
                 }
             }
 
@@ -1390,4 +1391,9 @@ public class AccessControlService {
         return response;
     }
     
+    public AcIdAssociationAuditResponseDTO getLoginIdAssociationAuditTrail(LoginIdRequestDTO request) {
+        AcIdAssociationAuditResponseDTO response = new AcIdAssociationAuditResponseDTO();
+        response.setAssociationAuditRecords(accessControlDAO.getLoginAssociationsAudit(request.getLoginid()));
+        return response;
+    }
 }

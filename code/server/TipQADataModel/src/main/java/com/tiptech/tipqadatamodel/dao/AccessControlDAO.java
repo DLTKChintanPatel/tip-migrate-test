@@ -1,4 +1,4 @@
-// LINT_TAG 1946778F7F414F45A6BA15C03D5199FD6EA126EB82A158D8F74465B7E7C8F660
+// LINT_TAG C69F949A0485F2387AB9F422508FDD676B490C9A67147A07218A81A525B52585
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -2237,5 +2237,13 @@ public class AccessControlDAO extends BaseDAO {
         }
 
         return isSuccess;
+    }
+    
+    public List<AcIdAssociationAudit> getLoginAssociationsAudit(String loginID) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AcIdAssociationAudit.class);
+        cr.add(Restrictions.eq("loginid", loginID));
+        List<AcIdAssociationAudit> response = cr.list();
+        return response;
     }
 }
