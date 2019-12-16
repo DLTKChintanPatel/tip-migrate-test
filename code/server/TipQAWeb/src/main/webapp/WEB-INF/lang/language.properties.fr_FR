@@ -2394,7 +2394,6 @@ OUT_ALTERNATE_LOC_CONTACT=Out Autre Lieu Contact
 APPLIES_TO_FRACAS=S'applique \u00e0 FRACAS
 SPC_RESULT_MAINTENANCE=Maintenance des r\u00e9sultats SPC
 CANNOT_COMPLETE_INSP_WITH_OPEN_NC_QTY=L'inspection ne peut pas \u00eatre compl\u00e9t\u00e9e avec une quantit\u00e9 non conforme ouverte.
-CURRENT_OP_STEP_SUB_STEP_ORDER=Op\u00e9ration en cours / Ordre des \u00e9tapes / Ordre des sous-\u00e9tapes
 CA_TASK_PLAN_LATE_ACTIONS=Actions tardives du plan de t\u00e2che de l'autorit\u00e9 de certification
 COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_OBSOLETE=Commentaires sur la raison pour laquelle ce document est obsol\u00e8te
 CANCEL_SESSION_CHANGES=L'annulation ignorera toutes les modifications apport\u00e9es au cours de cette session. Es-tu s\u00fbre de vouloir annuler?

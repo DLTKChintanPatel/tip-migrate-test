@@ -188,7 +188,7 @@ public class WorkOrderDAO extends BaseDAO {
             GWorkOrdersAudit gWorkOrdersAudit = new GWorkOrdersAudit();
             session.saveOrUpdate(gWorkOrders);
             PropertyHelper.copyProperties(gWorkOrders, gWorkOrdersAudit);
-            session.save(gWorkOrdersAudit);
+            session.saveOrUpdate(gWorkOrdersAudit);
             tx.commit();
             session.close();
 
