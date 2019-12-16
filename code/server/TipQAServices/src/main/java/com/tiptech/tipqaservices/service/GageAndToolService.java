@@ -1,4 +1,4 @@
-// LINT_TAG 4D3A0692DAB3AD314547A1DEE019BE67FFEF32E46D8DB7F040EA641F2DD95D9C
+// LINT_TAG 732310556AFA18CE3B154614E5836DD750D66BF17CC58E4DC4E52E5430A8D0C6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1625,8 +1625,8 @@ public class GageAndToolService {
 //        AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(request.getEmployee(), request.getBusinessUnit());
 //        request.setEmpSupervisor(acIdsBum.getSupervisor());
         Map<String, String> fails = validateTransactionOutByEmployee(gtTypeMain, request.getWarningAccepted(), businessUnitList, request.getEmployeeScreenInfo(), request.getBusinessUnit(), transactionToolList);
-
-        if(fails.isEmpty()){
+        
+        if(fails.isEmpty() || request.isContinueCheckOut()){
             List<GtCheckoutPreventValidInfo> failedToolInfo = new ArrayList<>();
             List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
             List<CheckOutToolDisplayMessageDTO> checkedOutToolMessageList = new ArrayList<>();
@@ -1653,7 +1653,10 @@ public class GageAndToolService {
             // Perfomed cause Handheld does this. Need to check req if we need this
 //            this.insertGtTransactionAuditRecord(request.getEmployee(), request.getBusinessUnit(), transactionToolList.size(), remoteHost, ASSET_TRANSACTION_TYPE.CHECK_OUT_EMPLOYEE);
         }
-        response.setFailsList(fails);
+        //Added to get rid of looping report messages
+        if(!fails.isEmpty() && request.isContinueCheckOut() == false){
+            response.setFailsList(fails);
+        }
         return response;
         
     }

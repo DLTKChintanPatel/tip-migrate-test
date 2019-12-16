@@ -2394,7 +2394,6 @@ OUT_ALTERNATE_LOC_CONTACT=Contacto de ubicaci\u00ef\u00bf\u00bdn alternativa
 APPLIES_TO_FRACAS=Se aplica a las FRACAS
 SPC_RESULT_MAINTENANCE=Mantenimiento de resultados SPC
 CANNOT_COMPLETE_INSP_WITH_OPEN_NC_QTY=La inspecci\u00ef\u00bf\u00bdn no se puede completar con una cantidad abierta no conforme.
-CURRENT_OP_STEP_SUB_STEP_ORDER=Operaci\u00ef\u00bf\u00bdn actual / Orden de pasos / Orden de sub-pasos
 CA_TASK_PLAN_LATE_ACTIONS=Acciones tard\u00ef\u00bf\u00bdas del plan de tareas de CA
 COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_OBSOLETE=Comentarios sobre por qu\u00ef\u00bf\u00bd este documento est\u00ef\u00bf\u00bd siendo obsoleto
 CANCEL_SESSION_CHANGES=La cancelaci\u00ef\u00bf\u00bdn ignorar\u00ef\u00bf\u00bd todos los cambios realizados durante esta sesi\u00ef\u00bf\u00bdn. \u00ef\u00bf\u00bdEstas seguro que quieres cancelar?
