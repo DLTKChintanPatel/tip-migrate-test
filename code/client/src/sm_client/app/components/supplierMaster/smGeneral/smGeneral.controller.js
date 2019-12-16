@@ -1,4 +1,4 @@
-// LINT_TAG F48F8AB84942944328A31E379B3145ED4EA7B9A19283C535B0E252C2ABB1577
+// LINT_TAG DCF475B5A81D453ADC48E640A704988B73F044E1717A0F2CDE8A1B3D7F1D4B86
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -164,6 +164,7 @@ class SmGeneralController extends SupplierMasterController {
         this.sortableOptionsSMDrawer = {
             "connectWith": '#SMGeneralParentId .tipitem',
             'ui-floating': true,
+            "disabled":    true,
             "stop":        (e, ui) => {
                 var logEntry = this.adminDrawerView.map(function (i) {
                     return i.id;
@@ -173,6 +174,7 @@ class SmGeneralController extends SupplierMasterController {
         this.sortableOptionsCriticalView = {
             "connectWith": '#SMGeneralParentId .tipitem',
             'ui-floating': true,
+            "disabled":    true,
             "stop":        (e, ui) => {
                 var logEntry = this.criticalView.map(function (i) {
                     return i.id;
@@ -182,6 +184,7 @@ class SmGeneralController extends SupplierMasterController {
         this.sortableOptionsQuantityView = {
             "connectWith": '#SMGeneralParentId .tipitem',
             'ui-floating': true,
+            "disabled":    true,
             "stop":        (e, ui) => {
                 var logEntry = this.quantityView.map(function (i) {
                     return i.id;

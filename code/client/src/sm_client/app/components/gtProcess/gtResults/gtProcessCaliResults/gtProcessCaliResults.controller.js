@@ -1,4 +1,4 @@
-// LINT_TAG AB6B46F378E872DD5B1179F419DFD994A9F49F485D87648813E0D41AC62CACE5
+// LINT_TAG DB8592B1FB922827CBBED75BE859F0C5D6E3E6D29B9D7DAA5C001A8489A76012
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -1066,18 +1066,18 @@ class GtProcessCaliResultsController extends GtResultController {
 
     allowGenerateNc() {
         let allowNcCreate = true;
-        let haveFail = false;
-        if (this.gtCalResultList) {
-            for (let i = 0; i < this.gtCalResultList.length; i++) {
-                let item = this.gtCalResultList[i];
-                if (item.passFail == 'F') {
-                    haveFail = true;
-                }
-            }
-        }
+        // let haveFail = false;
+        // if (this.gtCalResultList) {
+        //     for (let i = 0; i < this.gtCalResultList.length; i++) {
+        //         let item = this.gtCalResultList[i];
+        //         if (item.passFail == 'F') {
+        //             haveFail = true;
+        //         }
+        //     }
+        // }
 
-        if (!this.currentCalibRec || this.currentCalibRec.passOrFail != 'F' || !this.currentCalibRec.passOrFail || !this.domain.gtSelectRow ||
-                !this.domain.gtSelectRow.businessUnit || this.domain.gtType.usingNcTrace != 'T' || this.domain.ncPwadmin.allowDocumentCreation != 'T' || !haveFail) {
+        if (!this.currentCalibRec || /* this.currentCalibRec.passOrFail != 'F' || !this.currentCalibRec.passOrFail || */ !this.domain.gtSelectRow ||
+                !this.domain.gtSelectRow.businessUnit || this.domain.gtType.usingNcTrace != 'T' || this.domain.ncPwadmin.allowDocumentCreation != 'T' /* || !haveFail */) {
             allowNcCreate = false;
         }
         return allowNcCreate;

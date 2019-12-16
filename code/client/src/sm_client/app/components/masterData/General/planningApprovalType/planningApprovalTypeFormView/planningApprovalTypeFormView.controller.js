@@ -1,4 +1,4 @@
-// LINT_TAG 15DE3A0F7F9773E42369E5F6685FB76D54D2449F65A9599DF3BD4FA00FD76325
+// LINT_TAG 9EBF12946CA46BDC4C2AF8C916B32B8744C22840FD3A50F31645C8B77D6A859
 'use strict';
 import $log from 'hlog';
 import PlanningApprovalTypeController from './../planningApprovalType.controller';
@@ -243,6 +243,10 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = self.planningApprovalTypeFormViewService.getGridColumns(this.vari[0]);
         //Add custom Columns
+        gridConfig.bindingOptions = {
+            "dataSource":            'vm.results',
+            "editing.allowUpdating": 'vm.gridcanedit'
+        };
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
             superCustomizeColumns(columns);
@@ -294,22 +298,22 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
 
         //***Editing Start
         gridConfig['editing'] = {
-            "mode": 'row',
+            "mode": 'cell',
         };
 
-        //TODO
-        gridConfig.onInitNewRow = (e) => {
-            //Default values
-            e.data.approvals = true;
-            e.data.notification = true;
-        };
+        // //TODO
+        // gridConfig.onInitNewRow = (e) => {
+        //     //Default values
+        //     e.data.approvals = true;
+        //     e.data.notification = true;
+        // };
 
-        gridConfig.onRowInserting = (e) => {
-            e.cancel = self.saveAprovalRecord(e.data)
-                .done(() => {
-                    this.formMode = this.enums.FROM_MODE_BROWSE;
-                });
-        };
+        // gridConfig.onRowInserting = (e) => {
+        //     e.cancel = self.saveAprovalRecord(e.data)
+        //         .done(() => {
+        //             this.formMode = this.enums.FROM_MODE_BROWSE;
+        //         });
+        // };
 
         // gridConfig.onRowUpdating = (e) => {
         //     e.cancel = self.saveAprovalRecord(e.data);
@@ -327,19 +331,19 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
 
         //For Accept/Cancel Button enable***
         gridConfig.onEditorPreparing = (e) => {
-            if (e.dataField == "approvalGroup") {
-                e.editorOptions.onValueChanged = function (args) {
-                    e.row.data.approvalGroup = args.value;
-                    self.gridValueChanged('approvalGroup', args.value);
-                };
-                e.editorOptions.onKeyDown = function (args) {
-                    self.gridKeyDown('approvalGroup', args);
-                };
-            }
+            // if (e.dataField == "approvalGroup") {
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         e.row.data.approvalGroup = args.value;
+            //         self.gridValueChanged('approvalGroup', args.value);
+            //     };
+            //     e.editorOptions.onKeyDown = function (args) {
+            //         self.gridKeyDown('approvalGroup', args);
+            //     };
+            // }
             if (e.dataField == "asmntOrder") {
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);
-                    e.row.data.asmntOrder = args.value;
+                    // e.row.data.asmntOrder = args.value;
                     self.gridValueChanged('asmntOrder', args.value);
                 };
                 e.editorOptions.onKeyDown = function (args) {
@@ -349,19 +353,37 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
             if (e.dataField == "approvals") {
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);
-                    e.row.data.approvals = args.value;
+                    // e.row.data.approvals = args.value;
                     self.gridValueChanged('approvals', args.value);
                 };
             }
             if (e.dataField == "notification") {
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);
-                    e.row.data.notification = args.value;
+                    // e.row.data.notification = args.value;
                     self.gridValueChanged('notification', args.value);
                 };
             }
         };
         //***End */
+
+        gridConfig.onEditingStart = (e) => {
+            if (self.isReadOnly()) {
+                e.cancel = true;
+                return;
+            }
+
+            //Do not select/edit another row if there is already a row editing
+            if (self.formMode == self.enums.FROM_MODE_EDIT ||
+                self.formMode == self.enums.FROM_MODE_NEW) {
+                if (e.data != this.currentSelectedRecord) {
+                    e.cancel = true;
+                    return;
+                }
+            }
+
+            self.customEditField.approvalGroup = e.data.approvalGroup;
+        };
 
         //Selection Handle/Double click editing***
         gridConfig.onSelectionChanged = (e) => {
@@ -369,7 +391,10 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
             if (self.formMode == self.enums.FROM_MODE_EDIT ||
                 self.formMode == self.enums.FROM_MODE_NEW) {
                 var selectedRows = e.selectedRowKeys;
-                e.component.deselectRows(selectedRows);
+                if (selectedRows[0] != this.currentSelectedRecord) {
+                    e.component.deselectRows(selectedRows);
+                }
+                e.component.selectRows([ this.currentSelectedRecord ], false);
             }
         };
         gridConfig.onRowClick = (e) => {
@@ -377,26 +402,30 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
                 return;
             }
 
-            //Do not select/edit another row if there is already a row editing
-            if (self.formMode == self.enums.FROM_MODE_EDIT ||
-                self.formMode == self.enums.FROM_MODE_NEW) {
-                return;
-            }
-
-            //Focus current row
-            this.currentRecordIndex = e.rowIndex;
-            self.selectRow(e.data);
-
             //On double click enable, editing, check if its eligible to edit
             if (self.isReadOnly()) {
                 return;
             }
 
-            if (gridDoubleClick(e)) {
-                self.customEditField.approvalGroup = e.data.approvalGroup;
-                self.oldDataForCancel = angular.copy(e.data);
-                e.component.editRow(e.rowIndex);
+            //Do not select/edit another row if there is already a row editing
+            if (self.formMode == self.enums.FROM_MODE_EDIT ||
+                self.formMode == self.enums.FROM_MODE_NEW) {
+                if (e.data != this.currentSelectedRecord) {
+                    e.component.selectRows([ this.currentSelectedRecord ], false);
+                    return;
+                }
             }
+
+            //Focus current row
+            self.currentRecordIndex = e.rowIndex;
+            e.component.selectRows([ e.data ], false);
+            self.setApprovalsBrowseModeBtnState();
+
+            // if (gridDoubleClick(e)) {
+            //     self.customEditField.approvalGroup = e.data.approvalGroup;
+            //     self.oldDataForCancel = angular.copy(e.data);
+            //     e.component.editRow(e.rowIndex);
+            // }
         };
         //**End */
 
@@ -449,8 +478,8 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
     }
 
     delete() {
-        let record = this.currentSelectedRecord;
-        record.dateModified = this.dateToFrmtDateDetailedWithoutAmPm(this.currentSelectedRecord.dateModified);
+        let record = angular.copy(this.visibleItems[this.currentRecordIndex]);
+        record.dateModified = this.dateToFrmtDateDetailedWithoutAmPm(record.dateModified);
         this.planningApprovalTypeFormViewService
             .deleteApprovalGroup(record).then(response => {
                 if (response.message && response.message != 'RECORD_DELETED') {
@@ -466,16 +495,35 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
     }
 
     newRecord() {
-        this.formMode = this.enums.FROM_MODE_NEW;
-        this.customEditField.approvalGroup = '';
-        this.timeout(() => {
-            this.setApprovalsEditModeBtnState();
-        }, 0);
-        let datagrid = getGridInstance(this.gridParameters.containerName);
-        datagrid.addRow();
+        if (this.formMode == this.enums.FROM_MODE_BROWSE) {
+            this.formMode = this.enums.FROM_MODE_NEW;
+            this.customEditField.approvalGroup = '';
+            this.currentSelectedRecord = {
+                "approvalGroup":        '',
+                "asmntOrder":           1,
+                "planningApprovalType": this.record.planningApprovalType,
+                "businessUnit":         this.userData.businessUnit,
+                "origBusinessUnit":     this.userData.businessUnit,
+                "approvals":            true,
+                "notification":         true
+            };
+            this.gridData.push(this.currentSelectedRecord);
+            this.timeout(() => {
+                let datagrid = getGridInstance(this.gridParameters.containerName);
+                this.currentRecordIndex = this.visibleItems.indexOf(this.currentSelectedRecord);
+                this.setApprovalsEditModeBtnState();
+                datagrid.selectRows([ this.currentSelectedRecord ], false);
+                datagrid.focus(datagrid.getCellElement(this.currentRecordIndex, 'approvalGroup'));
+                datagrid.editCell(datagrid.getCellElement(this.currentRecordIndex, 'approvalGroup'));
+            }, 100);
+        }
+        //datagrid.addRow();
     }
 
     cancelChange() {
+        let datagrid = getGridInstance(this.gridParameters.containerName);
+        datagrid.cancelEditData();
+
         if (this.formMode == this.enums.FROM_MODE_EDIT) {
             this.currentSelectedRecord.approvalGroup
                 = this.oldDataForCancel.approvalGroup;
@@ -485,9 +533,9 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
                 = this.oldDataForCancel.approvals;
             this.currentSelectedRecord.notification
                 = this.oldDataForCancel.notification;
+        } else {
+            this.gridData.splice(this.gridData.length - 1, 1);
         }
-        let datagrid = getGridInstance(this.gridParameters.containerName);
-        datagrid.cancelEditData();
 
         this.formMode = this.enums.FROM_MODE_BROWSE;
 
@@ -504,13 +552,14 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
         datagrid.saveEditData().done((e) => {
             //We need to additionaly handle update here,
             //because onRowUpdating will not fire bacase of custom edit template
-            if (that.formMode == that.enums.FROM_MODE_EDIT) {
+            if (that.formMode == that.enums.FROM_MODE_EDIT || that.formMode == that.enums.FROM_MODE_NEW) {
                 that.saveAprovalRecord()
                     .done(() => {
                         this.formMode = that.enums.FROM_MODE_BROWSE;
                     })
                     .fail(() => {
-                        datagrid.editRow(this.currentRecordIndex);
+                        datagrid.focus(datagrid.getCellElement(this.currentRecordIndex, 'approvalGroup'));
+                        datagrid.editCell(datagrid.getCellElement(this.currentRecordIndex, 'approvalGroup'));
                     });
             }
         });
@@ -534,16 +583,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
             "planApprTypeApprGrpList": []
         };
 
-        if (this.formMode == this.enums.FROM_MODE_NEW) {
-            let apprGrp = data;
-            apprGrp.planningApprovalType = this.record.planningApprovalType;
-            apprGrp.businessUnit = this.userData.businessUnit;
-            apprGrp.approvalGroup = this.customEditField.approvalGroup;
-            apprGrp.origBusinessUnit = this.userData.businessUnit;
-            saveParam.planApprTypeApprGrpList.push(apprGrp);
-        } else {
-            saveParam.planApprTypeApprGrpList = [ this.visibleItems[this.currentRecordIndex] ];
-        }
+        saveParam.planApprTypeApprGrpList = [ this.visibleItems[this.currentRecordIndex] ];
 
         if (this.formMode == this.enums.FROM_MODE_EDIT
             && !this.validateApprovalEditedRecord()) {
@@ -705,7 +745,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
         this.currentSelectedRecord = row;
         this.currentRecordIndex = this.visibleItems.indexOf(row);
         let dataGrid = getGridInstance(this.gridParameters.containerName);
-        dataGrid.selectRows(row, false);
+        dataGrid.selectRows([ row ], false);
         this.setApprovalsBrowseModeBtnState();
         this.formMode = this.enums.FROM_MODE_BROWSE;
     }
@@ -713,6 +753,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
     gridValueChanged(field, value) {
         if (this.formMode == this.enums.FROM_MODE_BROWSE) {
             this.formMode = this.enums.FROM_MODE_EDIT;
+            this.oldDataForCancel = angular.copy(this.currentSelectedRecord);
         }
         if (this.currentSelectedRecord) {
             this.currentSelectedRecord[field] = value;
@@ -738,6 +779,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
     approvalGroupClickOk(data) {
         if (data) {
             let dxdatagrid = getGridInstance(this.gridParameters.containerName);
+<<<<<<< HEAD
             // dxdatagrid.saveEditData(() => {
             this.currentSelectedRecord = dxdatagrid.getKeyByRowIndex(this.openFindFormIndex);
             this.currentRecordIndex = this.openFindFormIndex;
@@ -751,6 +793,21 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
                 this.setApprovalsEditModeBtnState();
             }, 0);
             // });
+=======
+            dxdatagrid.saveEditData().then(() => {
+                this.timeout(() => {
+                    this.currentSelectedRecord = dxdatagrid.getKeyByRowIndex(this.openFindFormIndex);
+                    dxdatagrid.selectRows([ this.currentSelectedRecord ], false);
+                    this.currentRecordIndex = this.openFindFormIndex;
+                    this.currentSelectedRecord.approvalGroup = data;
+                    this.customEditField.approvalGroup = data;
+                    if (this.formMode == this.enums.FROM_MODE_BROWSE) {
+                        this.formMode = this.enums.FROM_MODE_EDIT;
+                    }
+                    this.setApprovalsEditModeBtnState();
+                }, 100);
+            });
+>>>>>>> feature/Jan2020
         }
     }
 
