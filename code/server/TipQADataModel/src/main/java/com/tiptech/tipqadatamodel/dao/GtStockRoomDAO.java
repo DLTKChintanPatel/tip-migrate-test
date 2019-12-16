@@ -1,4 +1,4 @@
-// LINT_TAG A679632D06D10771A0404CEF3ECB99A470C0D92179C748055D5C5EFDAD02D6AE
+// LINT_TAG 57B354005E2CF85B512CE7D7E78FE893F6AE93532D6E42A45243F66383CE0533
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -117,8 +117,11 @@ public class GtStockRoomDAO extends BaseDAO {
         cr.add(Restrictions.eq("stockRoom", stockRoom));
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("RStatus", rstatus));
-        GtStockRoom response = (GtStockRoom) cr.uniqueResult();
-        return response;
+        List<GtStockRoom> response = cr.list();
+        if(response != null && !response.isEmpty()) {
+            return response.get(0);
+        }
+        return null;
     }
     
     public GtStockRoomExt getStockRoomExt(String stockRoom, List<String> businessUnits) {

@@ -1,4 +1,4 @@
-// LINT_TAG E6CF2D65B15843FB65D8C713EC0AA34E606ED4CEFC4EA467D573BD4CD29233A5
+// LINT_TAG 51EE9CC3889D0FE0B6802C56F4CFFAA8B9E4B4D40041414ADC21EB51C7F22F3A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -962,8 +962,11 @@ public class GtTypeDOA extends BaseDAO {
         cr.add(Restrictions.eq("gtype", gtype));
         cr.add(Restrictions.in("businessUnit", businessUnits));
         //cr.add(Restrictions.eq("RStatus", "A"));
-        GtType response = (GtType) cr.uniqueResult();
-        return response;
+        List<GtType> response = cr.list();
+        if(response != null && !response.isEmpty()) {
+            return response.get(0);
+        }
+        return null;
     }
     
     public List<GtTypeHist> getGtTypeHistList(String gtype, List<String> businessUnits) {
