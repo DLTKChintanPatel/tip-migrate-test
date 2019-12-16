@@ -243,21 +243,21 @@
         </div>
         </form>
         <div class='row' ng-if="!vm.massDataEntry">
-            <div class='col-md-4 col-sm-6 col-xs-12'>  
+            <div class='col-md-4 col-sm-6 col-xs-12' ng-show="vm.domain.externalDomain">  
                 <div>
                     <label class="switch">
                         <input id="opStepSub" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.opStepSub" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'"/>
                         <span class="slider round"></span>
                       </label>
-                      <label>{{vm.vari[0].CURRENT_OP_STEP_SUB_STEP_ORDER}}</label>
+                      <label>{{vm.vari[0].CURRENT_STEP_ORDER_ONLY}}</label>
                 </div>
             </div>
-            <div class='col-md-3 col-sm-6 col-xs-12'>  
+            <div class='col-md-3 col-sm-6 col-xs-12'>
                 <div>
                     <input id="tiOnly" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.tiOnly" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'"/>{{vm.vari[0].TRACEABLE_ITEMS_ONLY}}
                 </div>
             </div>
-            <div class='col-md-3 col-sm-6 col-xs-12'>  
+            <div class='col-md-3 col-sm-6 col-xs-12'>
                 <div>
                     <input id="tiMissing" type="checkbox" ng-click="vm.filterChange()" ng-model="vm.tiMissing" ng-disabled="vm.domain.externalDomain == null && vm.domain.accessType != 'E'"/>{{vm.vari[0].MISSING_TRACEABILITY_ONLY}}
                 </div>

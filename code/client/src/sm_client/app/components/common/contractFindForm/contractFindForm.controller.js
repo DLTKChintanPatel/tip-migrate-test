@@ -1,4 +1,4 @@
-// LINT_TAG 235637F2196B5257357D5AFBCAC9E1BDFE146A51EA7A7654F21A14F807193886
+// LINT_TAG 840CB7E766B1B03F6FAA09D3A9A599F5E07FCB939C7313B13E171835C051A00F
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -165,7 +165,7 @@ export function openContractFindForm(pageScope, selectionModeMultiple) {
     }
 
     parentScope = pageScope;
-    openTab(event, 'findContractQuery');
+    // openTab(event, 'findContractQuery');
 }
 
 export default ContractFindFormController;

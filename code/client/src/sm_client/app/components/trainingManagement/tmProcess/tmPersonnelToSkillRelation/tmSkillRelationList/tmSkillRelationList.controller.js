@@ -1,9 +1,9 @@
-// LINT_TAG DDA0EA613F837B2A6559FBEDB4EB9B3DCC0E814072CFCACA3A86FFA481DBEBA
+// LINT_TAG 1FFCA44C44D62C705F3487C5202D4DA9F760D49533876225BCAF419BD66F04C3
 'use strict';
 import $log from 'hlog';
 import TmPersonnelToSkillRelController from '../tmPersonnelToSkillRelation.controller';
 import GridController from '../../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, gridGetSelectedRowsDataAll, gridGetRowIndexByKey } from '../../../../grid/grid.controller';
+import { getGridInstance, gridCellDoubleClick, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, gridGetSelectedRowsDataAll, gridGetRowIndexByKey } from '../../../../grid/grid.controller';
 import { openSkillLevelFindForm }  from '../../../../common/skillLevelFindForm/skillLevelFindForm.controller';
 
 class TmSkillRelationListController extends TmPersonnelToSkillRelController {
@@ -237,8 +237,11 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
             $log.info('onRowUpdated', e);
             self.dataChanged();
         };
+
+        let superOnCellClick = gridConfig.onCellClick;
         gridConfig.onCellClick = (e) => {
             $log.info('onCellClick', e);
+            superOnCellClick(e);
             if (e.data) {
                 e.component.columnOption("origBusinessUnit", "allowEditing", false);
                 e.component.columnOption("skillDesc", "allowEditing", false);
