@@ -1,9 +1,13 @@
-// LINT_TAG 45B631B564056777FC541488D26939223077E40F53DA8ADEBD40B59C1FDC2B7C
+// LINT_TAG D747075D9A3FA518EE14AF596D4FAA1D49C9174DA24F5E42CDDF3E11B3281F56
 'use strict';
 
 class ReceivingInspectionListService {
     constructor(dataService) {
         this.dataService = dataService;
+    }
+
+    getRIIdent(params) {
+        return this.dataService.getRIIdent(params).then(result => result.data);
     }
 
     getListGridColumns(lang) {

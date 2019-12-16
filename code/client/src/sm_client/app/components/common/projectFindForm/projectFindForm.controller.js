@@ -1,4 +1,4 @@
-// LINT_TAG FFFFEEFFF3DE4980BAE2CB47E7123F6B4F11E5A2E753686C5915D109BECB4DB7
+// LINT_TAG 2C92204094FD30C853D10D8DF10EB408881AC4D4A3B417EC33CD01CC8185B39B
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -171,9 +171,9 @@ export function openProjectFindForm(pageScope, params, selectionModeMultiple, sk
         multiSelect = false;
     }
 
-    if (!skipOpenTab) {
-        openTab(event, 'findProjectQuery');
-    }
+    // if (!skipOpenTab) {
+    //     openTab(event, 'findProjectQuery');
+    // }
     if (params) {
         lookupParams = params;
     } else {

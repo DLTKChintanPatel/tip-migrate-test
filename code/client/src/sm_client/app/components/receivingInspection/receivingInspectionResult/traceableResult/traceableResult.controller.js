@@ -146,7 +146,8 @@ class TraceableResultController extends RIResultController {
                 msg = msg.replace("%1%", this.domain.currentRITraceableResultRecord.qtySn);
                 this.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.domain.RITraceableResultData = data.transactList;
+                this.domain.modifiedRiIdentRec.transactList = data.transactList;
+                this.domain.RITraceableResultData = this.domain.modifiedRiIdentRec.transactList;
             }
         });
     }

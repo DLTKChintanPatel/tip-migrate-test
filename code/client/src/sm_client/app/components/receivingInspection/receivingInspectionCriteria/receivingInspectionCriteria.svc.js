@@ -1,4 +1,4 @@
-// LINT_TAG 5B1670EE76B659D9E87846E4DEE8548D6F16FE97A3F3214426557BEDF4B07D0F
+// LINT_TAG 7EB377FD600974D708CD8559AD1AB1F55BB25628867C06D5546EDED9570EA0FA
 'use strict';
 
 class ReceivingInspectionCriteriaService {
@@ -196,6 +196,23 @@ class ReceivingInspectionCriteriaService {
             "caption":      lang.C,
             "allowEditing": false,
             "cssClass":     'readonly',
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'attribute',
+            "caption":      lang.ATTRIBUTE,
+            "cellTemplate": function ( container, options ) {
+                container[0].innerText = options.data.attribute;
+                if ( options.data.measurementType != 'A' ) {
+                    container.addClass('readonly');
+                } else {
+                    if (options.data.attribute == 'PASS') {
+                        container.css('background-color', '#01FF33' );
+                    } else if (options.data.attribute == 'FAIL') {
+                        container.css('background-color', 'red');
+                    }
+                }
+            }
         },
         {
             "alignment":    'center',
@@ -412,23 +429,6 @@ class ReceivingInspectionCriteriaService {
             "caption":      lang.AV_TYPE,
             "allowEditing": false,
             "cssClass":     'readonly',
-        },
-        {
-            "alignment":    'center',
-            "dataField":    'attribute',
-            "caption":      lang.ATTRIBUTE,
-            "cellTemplate": function ( container, options ) {
-                container[0].innerText = options.data.attribute;
-                if ( options.data.measurementType != 'A' ) {
-                    container.addClass('readonly');
-                } else {
-                    if (options.data.attribute == 'PASS') {
-                        container.css('background-color', '#01FF33' );
-                    } else if (options.data.attribute == 'FAIL') {
-                        container.css('background-color', 'red');
-                    }
-                }
-            }
         },
         {
             "alignment": 'center',

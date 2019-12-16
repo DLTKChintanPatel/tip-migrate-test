@@ -1,4 +1,4 @@
-// LINT_TAG D0D847CDFC6CE2AAE8985FEBF7D308A67164901F5E007280658143C2F9EF5AB7
+// LINT_TAG F33FA631174BEBDDD2108C07594BBEC748E2589C85F7FF0B714F6EF53B91CD7C
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -76,6 +76,7 @@ class SmCurrentRatingController extends SupplierMasterController {
         this.sortableOptionsCriticalView = {
             "connectWith": '#SMCurrentRatingParentId .tipitem',
             'ui-floating': true,
+            "disabled":    true,
             "stop":        (e, ui) => {
                 var logEntry = this.criticalView.map(function (i) {
                     return i.id;
@@ -85,6 +86,7 @@ class SmCurrentRatingController extends SupplierMasterController {
         this.sortableOptionsRatingSummaryView = {
             "connectWith": '#SMCurrentRatingParentId .tipitem',
             'ui-floating': true,
+            "disabled":    true,
             "stop":        (e, ui) => {
                 var logEntry = this.ratingSummary.map(function (i) {
                     return i.id;
@@ -94,6 +96,7 @@ class SmCurrentRatingController extends SupplierMasterController {
         this.sortableOptionsRatingGoalsView = {
             "connectWith": '#SMCurrentRatingParentId .tipitem',
             'ui-floating': true,
+            "disabled":    true,
             "stop":        (e, ui) => {
                 var logEntry = this.ratingGoals.map(function (i) {
                     return i.id;
