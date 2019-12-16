@@ -1,4 +1,4 @@
-// LINT_TAG EF4868B9AE19DD9E75BF012F05355469F8ECAED4052580994C52DE6471E4FD21
+// LINT_TAG 7F37B6459FF9AC052388F94CA039D8DC62F4FDFF78538101078D7C37FBACA068
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5178,6 +5178,9 @@ public class CommonCodeMaintService {
         }
         if ( req.getAutoLevelOrder() < 1 ) {
             return "PLEASE_ENTER_A_DISAPLAY_ORDER";
+        }
+        if (StringUtils.isBlank(req.getPlanCode())) {
+            return "PLEASE_ENTER_A_SAMPLE_METHOD_BEFORE_CONTINUING";
         }
         if ( ("F".equals(req.getPlanCode()) || "%".equals(req.getPlanCode())) && (req.getPercentQty() == null || req.getPercentQty() < 1 )  ) {
             return "PLEASE_ENTER_QTY_OR_PERC";
