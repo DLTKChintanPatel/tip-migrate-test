@@ -1,4 +1,4 @@
-// LINT_TAG C5DAE8658578E3EF5DDE3AA7F9DAB35796FE737D5E7FEEE6291C3F7E03D9E3DB
+// LINT_TAG 7D425249CC91E6A661618C49670790D75B84A5C2CEDA54A38F26B99B841C0300
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -77,7 +77,7 @@ class SampleAdjustDetailController extends SampleAdjustController {
             });
             if (filtList && filtList.length > 0) {
                 for (let i = 0; i < filtList.length; i++) {
-                    this.domain.levelChoices.push( { "id": filtList.inspectionLevel, "name": filtList.inspectionLevel + " - " + filtList.inspLevelName });
+                    this.domain.levelChoices.push( { "id": filtList[i].inspectionLevel, "name": filtList[i].inspectionLevel + " - " + filtList[i].inspLevelName });
                 }
             }
         }
