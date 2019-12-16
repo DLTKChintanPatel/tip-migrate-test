@@ -9510,3 +9510,5 @@ LOT_CODE_NOT_EMPTY = Lot Code can not be empty
 DATE_CODE_NOT_EMPTY = Date Code can not be empty
 PLEASE_SELECT_A_TXT_FILE = Please select a file with a .TXT File Extension before continuing
 CURRENT_STEP_ORDER_ONLY = Current Step Order Only
+APPROVAL_NEEDED = Approval still needed.
+PROCESS_REPORT_TYPE=Process Report Type
