@@ -1,4 +1,4 @@
-// LINT_TAG 7D425249CC91E6A661618C49670790D75B84A5C2CEDA54A38F26B99B841C0300
+// LINT_TAG 3B8C3C1C10B45105EAE3EC3BD414FADD18BABEA335D8783900EE56E9288950E9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -27,6 +27,7 @@ class SampleAdjustDetailController extends SampleAdjustController {
             self.domain.newRecord = false;
             if (self.domain.currentRecord) {
                 self.currentRecord = angular.copy(self.domain.currentRecord);
+                self.populateChoices();
             } else {
                 self.$state.go('app.codemaintenance.sampleadjust.sampleadjustquery');
             }
@@ -62,19 +63,41 @@ class SampleAdjustDetailController extends SampleAdjustController {
             };
         } else {
             this.currentRecord = angular.copy(this.domain.currentRecord);
+            this.populateChoices();
         }
     }
 
     methodChanged() {
         this.domain.recordEdited = true;
-        this.domain.levelChoices = [];
         this.currentRecord.inspectionLevel = null;
         this.currentRecord.aql = null;
         this.currentRecord.percentQty = null;
+        this.populateChoices();
+    }
+
+    populateChoices() {
+        this.domain.levelChoices = [];
         if (this.domain.sampleLevels) {
-            let filtList = this.domain.sampleLevels.filter( item => {
-                return !item.planCode || item.planCode == this.currentRecord.planCode;
-            });
+            let filterFunc;
+            switch (this.currentRecord.sampleType) {
+                case 'Z1.4':
+                    filterFunc = (item) => {
+                        return item.planCode == 'Z14';
+                    };
+                    break;
+                case '1916':
+                    filterFunc = (item) => {
+                        return item.planCode == '1916';
+                    };
+                    break;
+                default:
+                    filterFunc = (item) => {
+                        return !item.planCode || item.planCode == this.currentRecord.planCode;
+                    };
+                    break;
+            }
+
+            let filtList = this.domain.sampleLevels.filter( filterFunc );
             if (filtList && filtList.length > 0) {
                 for (let i = 0; i < filtList.length; i++) {
                     this.domain.levelChoices.push( { "id": filtList[i].inspectionLevel, "name": filtList[i].inspectionLevel + " - " + filtList[i].inspLevelName });
@@ -111,12 +134,18 @@ class SampleAdjustDetailController extends SampleAdjustController {
     changeSelectedRow(self) {
         self.domain.currentRecord = self.domain.autoLevelListData[self.domain.currentRecordIndex];
         self.currentRecord = angular.copy(self.domain.currentRecord);
+        self.populateChoices();
     }
 
     validate() {
         if (!this.currentRecord.autoLevel) {
             this.messageDialogBoxService.show("PLEASE_ENTER_AUTO_LEVEL", this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                 $('#autoLevel').focus();
+                return false;
+            });
+        } else if (!this.currentRecord.planCode) {
+            this.messageDialogBoxService.show("PLEASE_ENTER_A_SAMPLE_METHOD_BEFORE_CONTINUING", this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                $('#planCode').focus();
                 return false;
             });
         } else if (this.hasQtyPerc() && !this.currentRecord.percentQty) {
