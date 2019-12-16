@@ -86,14 +86,14 @@ License: You must have a valid license purchased only from themeforest(the above
 					<div class="input-icon right">
 						<i class="fa fa-warning tooltips"></i>
 					</div>
-					<input type="text" ng-model="login" placeholder="Login Id" name="name" id="loginid" autocapitalize=off  autocomplete="off">
+					<input type="text" ng-model="login" placeholder="Login Id" name="name" id="loginid" autocapitalize=off  autocomplete="off" readonly onfocus="this.removeAttribute('readonly');" >
 					<label class="validate-lbl">Please enter a valid login id</label>
 				</div>
 				<div id="password-container" class="input-wrapper">
 					<div class="input-icon right">
 						<i class="fa fa-warning tooltips"></i>
 					</div>
-					<input type="password" ng-model="password" placeholder="Password" name="word" id="pwd" autocapitalize=off>
+					<input type="password" ng-model="password" placeholder="Password" name="word" id="pwd" autocapitalize=off  autocomplete="off" readonly onfocus="this.removeAttribute('readonly');" >
 					<label class="validate-lbl">Please enter your password</label>
 				</div>
 				<!-- <div class="mt-checkbox-list text-left">
