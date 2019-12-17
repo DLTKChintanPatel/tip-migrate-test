@@ -3065,12 +3065,23 @@ public class ReceivingInspectionService {
             }
 
             receivingDAO.saveRiRecord(session, riRecord);
-
+            if(isNew){
+                SrReceiver newSrRecRecord = new SrReceiver();
+                newSrRecRecord.setReceiverNum(riRecord.getReceiverNum());
+                newSrRecRecord.setSrReceiverPk(0);
+                newSrRecRecord.setSrReceiverId(0);
+                newSrRecRecord.setBusinessUnit(riRecord.getBusinessUnit());
+                newSrRecRecord.setLotQty(riRecord.getLotQty());
+                newSrRecRecord.setScheduleDate(utilDAO.getDBCurrentDate());
+                newSrRecRecord.setDateOrgPromised(utilDAO.getDBCurrentDate());
+                newSrRecRecord.setRStatus("A");
+                srReceiverDAO.updateSaveSrReceiver(newSrRecRecord, true);
+            }
             RIIdentificationRequestDTO req = new RIIdentificationRequestDTO();
             req.setBusinessUnit(riRecord.getBusinessUnit());
             req.setRisn(riRecord.getRisn());
             response = getRiIdentificationRecord(req);
-
+            
         } else {
 
             response.setMessage(message);
