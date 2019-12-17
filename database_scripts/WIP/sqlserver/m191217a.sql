@@ -4,7 +4,7 @@
     mods by: Paul
        date: 12/17/2019
    versions: 10.0.0.09
-      issue: 
+      issue: 39027
        desc: Make change to display_key to differentiate NC/CA assigned to and NC/CA task plan assigned to
  New Fields: 
 */
