@@ -1,4 +1,4 @@
-// LINT_TAG 79D1BECFB49EE7ABCC23C570D08E9DAEEEAFF77579EADA296DDE6149377514C9
+// LINT_TAG 2D22699D502A8D84624069BC7064328BB2870865C04E98382974D28DF6EACE4B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1864,7 +1864,7 @@ public class GageAndToolService {
 //        gtMaster.setPriority();
         if("T".equals(gtType.getCalculateToolUsage()) || "B".equals(gtType.getCalculateToolUsage())){
             // For Calibration
-            if( "Uses".equals(gtMaster.getFrequencyType())){
+            if( "Uses".equalsIgnoreCase(gtMaster.getFrequencyType())){
                 gtMaster.setTotalNumUses(!isNull(gtMaster.getTotalNumUses()) ? gtMaster.getTotalNumUses() +1 : 1);
                 gtMaster.setCalUses(!isNull(gtMaster.getCalUses()) ? gtMaster.getCalUses() +1 : 1);
                 if(!isNull(gtMaster.getCalUses()) && !isNull(gtMaster.getFrequency()) && Objects.equals(gtMaster.getCalUses(), gtMaster.getFrequency())){
@@ -2622,7 +2622,7 @@ public class GageAndToolService {
                 
                 if(request.getRecordType().equals(EnumTypes.GT_RECORD_TYPE.CALIBRATION.toString())){
                     // DDD 4/8/2019: After to talking to NJP only update excalation and next calibration due date when completing
-                    if("P".equals(gtCalRecordFromReq.getCalPassFail()) && !isNullorEmpty(gtType.getCalDueConfig())  && !isNullorEmpty(gtMaster.getFrequencyType()) && !"Uses".equals(gtMaster.getFrequencyType()) && !isNull(gtMaster.getFrequency()) && gtMaster.getFrequency() > 0){
+                    if("P".equals(gtCalRecordFromReq.getCalPassFail()) && !isNullorEmpty(gtType.getCalDueConfig())  && !isNullorEmpty(gtMaster.getFrequencyType()) && !"Uses".equalsIgnoreCase(gtMaster.getFrequencyType()) && !isNull(gtMaster.getFrequency()) && gtMaster.getFrequency() > 0){
                         Date baseDate = null;
                         if("T".equals(gtType.getCalDueConfig())){
                             baseDate = today;
@@ -2901,7 +2901,7 @@ public class GageAndToolService {
             GtMaster gtMaster = gtMasterDAO.getGtMaster(businessUnit, record.getToolNum());
             gtMaster.setToolNumRev(gtMaster.getToolNumRev() != null? gtMaster.getToolNumRev() + 1 : null);
             if(inspType.equals(EnumTypes.GT_RECORD_TYPE.CALIBRATION.toString())){
-                if(("T".equals(calculateToolUsage) || "B".equals(calculateToolUsage)) && "Uses".equals(gtMaster.getFrequencyType())){
+                if(("T".equals(calculateToolUsage) || "B".equals(calculateToolUsage)) && "Uses".equalsIgnoreCase(gtMaster.getFrequencyType())){
                     gtMaster.setTotalNumUses(gtMaster.getTotalNumUses() != null? gtMaster.getTotalNumUses() + 1 : 1);
                     gtMaster.setCalUses(gtMaster.getCalUses() != null? gtMaster.getCalUses() + 1 : 1);
                     if(Objects.equals(gtMaster.getCalUses(), gtMaster.getFrequency())){
