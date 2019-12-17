@@ -1,4 +1,4 @@
-// LINT_TAG E12917415FB2B97060C25F00CD385FED2B1C07A119A4BE2C1C5C82A531D2EF11
+// LINT_TAG 78C8B487DD23F5F0EF08FCFBF5F02AAF3AA4C498E95D07CC60062B31CF0E1B16
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -618,6 +618,81 @@ class GTMasterController extends CodeMaintenanceController {
             }
         }
         this.domain.isGtMasterRecReadOnly = readOnly;
+    }
+
+    openReportModal() {
+        this.processReport = {
+            'reportOption':         'currentRecord',
+            'showSqlQueryOnReport': false
+        };
+        angular.element('#GtMasterReportModal').modal('show');
+    }
+
+    downloadReport() {
+        if (this.validateRequestData()) {
+            let { form, allowPrint } = this.constructDownloadForm('GtReport');
+            if (allowPrint) {
+                form.submit();
+            }
+            document.body.removeChild(form);
+        }
+        return;
+    }
+
+    validateRequestData() {
+        let isValid = true;
+        if (!this.userData.businessUnit) {
+            isValid = false;
+        }
+        return isValid;
+    }
+
+    constructDownloadForm(reportType) {
+        this.API_BASE_URL = this.dataService.API_BASE_URL;
+        var url = this.API_BASE_URL + "gt/get" + reportType;
+        var form = document.createElement("form");
+        form.method = "POST";
+        form.action = url;
+        form.encoding = "application/x-www-form-urlencoded";
+
+        let allowPrint = this.addFieldsToDownloadForm(form);
+
+        document.body.appendChild(form);
+
+        return {
+            form,
+            allowPrint
+        };
+    }
+
+    addFieldsToDownloadForm(form) {
+        let params = this.prepParamsForReport();
+
+        Object.keys(params).forEach(function (key) {
+            var value = params[key];
+
+            var hiddenField = document.createElement("input");
+            hiddenField.setAttribute("type", "hidden");
+            hiddenField.setAttribute("name", key);
+            hiddenField.setAttribute("value", value);
+
+            form.appendChild(hiddenField);
+        });
+        return params && params.toolNumList && params.toolNumList.length;
+    }
+
+    prepParamsForReport() {
+        let params = {
+            ...this.processReport,
+            'businessUnit': this.userData.businessUnit
+        };
+        if (this.processReport.reportOption == "currentRecord") {
+            params.toolNumList = [];
+            params.toolNumList.push(this.domain.currentSelectedRecord.toolNum);
+        } else {
+            params.toolNumList = this.domain.originalGridData.map(item => item.toolNum);
+        }
+        return params;
     }
 }
 
