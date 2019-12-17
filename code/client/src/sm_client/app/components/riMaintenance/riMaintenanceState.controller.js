@@ -206,6 +206,8 @@ class RiMaintenanceStateController extends RiMaintenanceController {
                     }
                 });
             } else {
+                params.riRecord.dateRec = !params.riRecord.dateRec ? this.dateToFrmtDate(new Date()) : params.riRecord.dateRec;
+                params.riRecord.dueDate = !params.riRecord.dueDate ? this.dateToFrmtDate(new Date()) : params.riRecord.dueDate;
                 promise = this.riMaintenanceService.createRiIdentificationRecord(params).then(data => {
                     if (data.message) {
                         this.handleSaveError(data);
