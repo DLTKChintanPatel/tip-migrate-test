@@ -365,6 +365,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                 this.domain.subrecordIsEdited = true;
                 this.origDateDetail = angular.copy(e.key);
                 this.setDateDetail(this.editedDateDetail);
+                this.usedLotQty = this.usedLotQty - this.editedDateDetail.lotQty;
                 this.currentDateDetailIndex = e.component.getRowIndexByKey(e.key);
             }
         };
@@ -611,6 +612,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                         this.riMaintenanceDateDetailListData.splice(i, 1, this.origDateDetail);
                     }
                 }
+                this.usedLotQty = this.usedLotQty + this.origDateDetail.lotQty;
             } else {
                 for (let i = 0; i < this.riMaintenanceDateDetailListData.length; i++) {
                     if (!this.riMaintenanceDateDetailListData[i].srReceiverId) {
