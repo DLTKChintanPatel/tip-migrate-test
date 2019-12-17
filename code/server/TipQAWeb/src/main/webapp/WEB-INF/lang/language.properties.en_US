@@ -9512,3 +9512,5 @@ PLEASE_SELECT_A_TXT_FILE = Please select a file with a .TXT File Extension befor
 CURRENT_STEP_ORDER_ONLY = Current Step Order Only
 APPROVAL_NEEDED = Approval still needed.
 PROCESS_REPORT_TYPE=Process Report Type
+TASK_ASSIGNED_TO = Task Assigned To
+LOT_QUANTITY_SUM_WARNING = The sum of the Delivery Date Detail Quanitities must be equal to the Lot Quantity for this Receipt..

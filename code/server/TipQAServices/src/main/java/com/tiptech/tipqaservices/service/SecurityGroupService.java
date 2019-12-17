@@ -1,4 +1,4 @@
-// LINT_TAG 39D290EF34111B23B7F24F1BD34478D554244615A90E4C176AECEBF81FA30B7E
+// LINT_TAG 3F93AB3ABADE6C11D3A35C1691635853A1AC7775B70E969D741202CFB5241C8B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -368,8 +368,8 @@ public class SecurityGroupService {
         List<AcGtAccess> secGrpToGtTypes = securityDao.getSecGrpRelList(request.getSecurityGroup(), request.getBusinessUnit(), AcGtAccess.class);
         for(Iterator<AcGtAccess> iterator = secGrpToGtTypes.iterator(); iterator.hasNext(); ){
             AcGtAccess currentRelation = iterator.next();
-            GtType gtType = gtTypeDao.getGtType(currentRelation.getGtype(), businessUnits);
-            GtStockRoom stockRoom = gtStockRoomDao.getStockRoom(currentRelation.getStockRoom(),"A", businessUnits);
+            GtType gtType = gtTypeDao.getGtType(currentRelation.getGtype(), request.getBusinessUnit(), businessUnits);
+            GtStockRoom stockRoom = gtStockRoomDao.getStockRoom(currentRelation.getStockRoom(),"A", request.getBusinessUnit(), businessUnits);
             if( gtType == null || stockRoom == null ) {
                iterator.remove(); 
             }
@@ -387,8 +387,8 @@ public class SecurityGroupService {
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         for (int i = 0; i < request.getSecGrpToGtTypeRelList().size(); i++) {
             if(!request.isIsDeleting()) {
-                GtType gtType = gtTypeDao.getGtType(request.getSecGrpToGtTypeRelList().get(i).getGtype(), businessUnits);
-                GtStockRoom stockRoom = gtStockRoomDao.getStockRoom(request.getSecGrpToGtTypeRelList().get(i).getStockRoom(),"A", businessUnits);
+                GtType gtType = gtTypeDao.getGtType(request.getSecGrpToGtTypeRelList().get(i).getGtype(), request.getBusinessUnit(), businessUnits);
+                GtStockRoom stockRoom = gtStockRoomDao.getStockRoom(request.getSecGrpToGtTypeRelList().get(i).getStockRoom(),"A", request.getBusinessUnit(), businessUnits);
                 if (!isNull(gtType) && !isNull(stockRoom)) {
                     request.getSecGrpToGtTypeRelList().get(i).setWhoModified(userInfo.getLoginId());
                     gtTypeDao.saveOrUpdateAcGtAccess(request.getSecGrpToGtTypeRelList().get(i));

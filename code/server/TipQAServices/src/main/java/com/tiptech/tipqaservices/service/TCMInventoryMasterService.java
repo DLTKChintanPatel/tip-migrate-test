@@ -1,4 +1,4 @@
-// LINT_TAG 52137A43D5C74B03233304D0C387DD4D50D04C8EED3B8C54E07BAE01CC9EDF36
+// LINT_TAG A9EE913040F3CA031D5D648D3F7D5270D3ACD93A4DCB00F4E0F42B714A21F962
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -103,6 +103,7 @@ import com.tiptech.tipqaservices.dto.GetMaterialAllocationListResponseDTO;
 import com.tiptech.tipqaservices.dto.MaterialExpirSupOverrideRequestDTO;
 import com.tiptech.tipqaservices.dto.MaterialExpirSupOverrideResponseListDTO;
 import com.tiptech.tipqaservices.dto.GetPnByTcmInventoryResponseDTO;
+import com.tiptech.tipqaservices.dto.MaterialExpirSupOverrideDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveMaterialAllocationRequestDTO;
@@ -855,7 +856,7 @@ public class TCMInventoryMasterService {
         saveMaterialAllocationListForDataSegment(request, true);
         List<Object> saveObjectList = new ArrayList<>();
         Date currentDate = dateUtils.getCurrentDBDate();
-        List<MaterialExpirSupOverride> materialExpirSupOverrides = request.getMaterialExpirSupOverrides();
+        List<MaterialExpirSupOverrideDTO> materialExpirSupOverrideList = request.getMaterialExpirSupOverrides();
         for(MaterialAllocationDTO record: materialAllocationList) {
             ImMaterialAllocation allocationRecord = tcmInventoryDAO.getMaterialAllocationByPk(record.getImMaterialAllocationPk());
             if(allocationRecord == null) {
@@ -875,9 +876,13 @@ public class TCMInventoryMasterService {
         
         List<ImMaterialAllocation> newSavedMaterialAllocations = new ArrayList<>();
         List<Long> savedPk = new ArrayList();
-        for(MaterialExpirSupOverride item : materialExpirSupOverrides){
+        List<MaterialExpirSupOverride> materialExpirSupOverrides = new ArrayList<>();
+        for(MaterialExpirSupOverrideDTO item : materialExpirSupOverrideList){
             newSavedMaterialAllocations.addAll(tcmInventoryDAO.getMaterialAllocations(item.getWorkOrder(), item.getInventoryItemNumber(), 
                     userInfo.getLoginId(), currentDate, request.getBusinessUnit(), request.getElementId()));
+            MaterialExpirSupOverride newOverrideRecord = new MaterialExpirSupOverride();
+            BeanUtils.copyProperties(item, newOverrideRecord);
+            materialExpirSupOverrides.add(newOverrideRecord);
         }
 
         for(ImMaterialAllocation record : newSavedMaterialAllocations){
@@ -912,7 +917,7 @@ public class TCMInventoryMasterService {
         List<MaterialAllocationDTO> deleted = request.getDeletedList();
         List<Object> saveObjectList = new ArrayList<>();
         Date currentDate = dateUtils.getCurrentDBDate();
-        List<MaterialExpirSupOverride> materialExpirSupOverrides = request.getMaterialExpirSupOverrides();
+        List<MaterialExpirSupOverrideDTO> materialExpirSupOverrideList = request.getMaterialExpirSupOverrides();
         if(onlyDelete == false) {
             for(MaterialAllocationDTO record: materialAllocationList) {
                 ImMaterialAllocation allocationRecord = tcmInventoryDAO.getMaterialAllocationByPk(record.getImMaterialAllocationPk());
@@ -937,9 +942,13 @@ public class TCMInventoryMasterService {
         if(onlyDelete == false){
             List<ImMaterialAllocation> newSavedMaterialAllocations = new ArrayList<>();
             List<Long> savedPk = new ArrayList();
-            for(MaterialExpirSupOverride item : materialExpirSupOverrides){
+            List<MaterialExpirSupOverride> materialExpirSupOverrides = new ArrayList<>();
+            for(MaterialExpirSupOverrideDTO item : materialExpirSupOverrideList){
                 newSavedMaterialAllocations.addAll(tcmInventoryDAO.getMaterialAllocations(item.getWorkOrder(), item.getInventoryItemNumber(), 
                         userInfo.getLoginId(), currentDate, request.getBusinessUnit(), request.getElementId()));
+                MaterialExpirSupOverride newOverrideRecord = new MaterialExpirSupOverride();
+                BeanUtils.copyProperties(item, newOverrideRecord);
+                materialExpirSupOverrides.add(newOverrideRecord);
             }
 
             for(ImMaterialAllocation record : newSavedMaterialAllocations){

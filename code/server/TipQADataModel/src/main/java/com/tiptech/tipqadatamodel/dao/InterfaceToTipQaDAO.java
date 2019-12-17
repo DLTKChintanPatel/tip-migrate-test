@@ -1854,7 +1854,7 @@ public class InterfaceToTipQaDAO {
                         }
                         workOrder.setRouteRev(workOrder.getRouteRev() + 1);*/
                         
-                        if (!newRecord) {
+                        if (!newRecord && shouldRunWoRoutingForMfg(workOrder, routingInfo)) {
                             workOrder.setRouteRev(workOrder.getRouteRev() + 1);
                             gWorkOrderOperationStepsDAO.updateRouteRev(workOrder.getWorkOrder(), workOrder.getRouteRev());
                         }

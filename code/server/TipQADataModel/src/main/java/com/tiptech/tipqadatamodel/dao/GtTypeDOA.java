@@ -1,4 +1,4 @@
-// LINT_TAG E6CF2D65B15843FB65D8C713EC0AA34E606ED4CEFC4EA467D573BD4CD29233A5
+// LINT_TAG 5F21F42919F41BC3908A260D2157A70EAEA88166534FFDBA8C4BD9B9CAD794DD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -933,37 +933,30 @@ public class GtTypeDOA extends BaseDAO {
         
     }
     
-    public GtTypeHist getGtType(String gtype, String typeRev,List<String> businessUnits) {
+    public GtType getGtType(String gtype, String businessUnit, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtType.class);
-        cr.add(Restrictions.eq("gtype", gtype));
-        cr.add(Restrictions.eq("typeRev", typeRev));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        GtTypeHist typehist = (GtTypeHist) cr.uniqueResult();
-        return typehist;
-    }
-     public GtTypeHist getGtTypeHist(String gtype, List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtType.class);
-        cr.add(Restrictions.eq("gtype", gtype));
-        cr.add(Restrictions.in("businessUnit", businessUnits));
-        GtTypeHist typehist = (GtTypeHist) cr.uniqueResult();
-        return typehist;
-    }
-    
-    public GtType getGtType(String gtype, List<String> businessUnits) {
-        Session session = sessionFactory.getCurrentSession();
-        return getGtType(session, gtype, businessUnits);
+        return getGtType(session, gtype, businessUnit, businessUnits);
     }
      
-    public GtType getGtType(Session session, String gtype, List<String> businessUnits) {
-        
+    public GtType getGtType(Session session, String gtype, String businessUnit, List<String> businessUnits) {
+        GtType gtType = null;
         Criteria cr = session.createCriteria(GtType.class);
         cr.add(Restrictions.eq("gtype", gtype));
         cr.add(Restrictions.in("businessUnit", businessUnits));
         //cr.add(Restrictions.eq("RStatus", "A"));
-        GtType response = (GtType) cr.uniqueResult();
-        return response;
+        List<GtType> response = cr.list();
+         if (response != null && !response.isEmpty()) {
+             gtType = response.get(0);
+             if (response.size() > 1) {
+                 for (GtType gtH : response) {
+                     if (businessUnit.equals(gtH.getBusinessUnit())) {
+                         gtType = gtH;
+                         break;
+                     }
+                 }
+             }
+         }
+         return gtType;
     }
     
     public List<GtTypeHist> getGtTypeHistList(String gtype, List<String> businessUnits) {
