@@ -355,10 +355,10 @@ public class CorrectiveActionReportService {
                 }
                 if(!unsent.isEmpty()) {
                     response = responsePdf;
+                } else if (request.isUseEmail()){
+                  response.setFilename("AllSent.pdf");    //User asked for email and email was sent to all recipients        
                 } else {
-//                    FileInputStream allSent = new FileInputStream(allSentFilePath);
-//                    response.setAttachment(allSent.readAllBytes());
-                    response.setFilename("AllSent.pdf");            
+                    response = responsePdf;
                 }
             }
             
