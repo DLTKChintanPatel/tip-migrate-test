@@ -61,6 +61,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
         this.editedDateDetail = null;
         this.domain.subrecordIsEdited = false;
         this.origDateDetail = null;
+        this.usedLotQty = null;
         this.isFromRiUIConfig = false;
         if (this.$state.current.name.includes('uiconfiguration')) {
             this.isFromRiUIConfig = true;
@@ -151,6 +152,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                 dateDetail.dateOrgPromised = new Date(dateDetail.dateOrgPromised);
             }
         }
+        this.getUsedLotQty();
         this.initializeUILayout();
     }
 
@@ -444,9 +446,15 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
 
     createDateDetail() {
         if (this.canCreateDateDetail()) {
+            if (!this.usedLotQty) {
+                this.lotQty = this.domain.modifiedRiIdentRec.riRecord.lotQty;
+            } else {
+                this.lotQty = this.domain.modifiedRiIdentRec.riRecord.lotQty - this.usedLotQty;
+            }
             let dateDetail = {
                 "businessUnit": this.domain.modifiedRiIdentRec.riRecord.businessUnit,
                 "receiverNum":  this.domain.modifiedRiIdentRec.riRecord.receiverNum,
+                "lotQty":  this.lotQty,
                 "rstatus":      'A',
                 "srReceiverPk": 0
             };
@@ -484,6 +492,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                                     this.riMaintenanceDateDetailListData.splice(i, 1);
                                 }
                             }
+                            this.getUsedLotQty();
                             this.timeout(() => {
                                 if (this.currentDateDetailIndex > 0) {
                                     this.currentDateDetailIndex--;
@@ -517,37 +526,58 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                 };
                 params.srReceiverRecord.scheduleDate = params.srReceiverRecord.scheduleDate ? this.dateToFrmtDateDetailed(params.srReceiverRecord.scheduleDate) : null;
                 params.srReceiverRecord.dateOrgPromised = params.srReceiverRecord.dateOrgPromised ? this.dateToFrmtDateDetailed(params.srReceiverRecord.dateOrgPromised) : null;
-                this.riMaintenanceDateDetailService.updateSaveSrReceiver(params).then(data => {
-                    if (data.message) {
-                        this.handleSaveError(data.message);
-                    } else if (data.srReceiverRecord) {
-                        if (Object.prototype.toString.call(data.srReceiverRecord.scheduleDate) !== "[object Date]") {
-                            data.srReceiverRecord.scheduleDate = new Date(data.srReceiverRecord.scheduleDate);
+                if (!this.validateLotQty(params.srReceiverRecord.lotQty,)) {
+                    this.riMaintenanceDateDetailService.updateSaveSrReceiver(params).then(data => {
+                        if (data.message) {
+                            this.handleSaveError(data.message);
+                        } else if (data.srReceiverRecord) {
+                            if (Object.prototype.toString.call(data.srReceiverRecord.scheduleDate) !== "[object Date]") {
+                                data.srReceiverRecord.scheduleDate = new Date(data.srReceiverRecord.scheduleDate);
+                            }
+                            if (Object.prototype.toString.call(data.srReceiverRecord.dateOrgPromised) !== "[object Date]") {
+                                data.srReceiverRecord.dateOrgPromised = new Date(data.srReceiverRecord.dateOrgPromised);
+                            }
+                            // if(params.isNew){
+                            this.riMaintenanceDateDetailListData[rowIndex] = data.srReceiverRecord;
+                            // }
+                            // else{
+                            //     for (let i = 0; i < this.riMaintenanceDateDetailListData.length; i++) {
+                            //         if (this.riMaintenanceDateDetailListData[i].srReceiverId == data.srReceiverRecord.srReceiverId) {
+                            //             this.riMaintenanceDateDetailListData.splice(i, 1, data.srReceiverRecord);
+                            //         }
+                            //     }
+                            // }
+                            this.getUsedLotQty();
+                            this.timeout(() => {
+                                this.createMapSource();
+                                this.setDateDetail(this.currentDateDetailGridResults[this.currentDateDetailIndex]);
+                                this.editedDateDetail = null;
+                                this.domain.subrecordIsEdited = false;
+                                this.origDateDetail = null;
+                            }, 0);
                         }
-                        if (Object.prototype.toString.call(data.srReceiverRecord.dateOrgPromised) !== "[object Date]") {
-                            data.srReceiverRecord.dateOrgPromised = new Date(data.srReceiverRecord.dateOrgPromised);
-                        }
-                        // if(params.isNew){
-                        this.riMaintenanceDateDetailListData[rowIndex] = data.srReceiverRecord;
-                        // }
-                        // else{
-                        //     for (let i = 0; i < this.riMaintenanceDateDetailListData.length; i++) {
-                        //         if (this.riMaintenanceDateDetailListData[i].srReceiverId == data.srReceiverRecord.srReceiverId) {
-                        //             this.riMaintenanceDateDetailListData.splice(i, 1, data.srReceiverRecord);
-                        //         }
-                        //     }
-                        // }
-                        this.timeout(() => {
-                            this.createMapSource();
-                            this.setDateDetail(this.currentDateDetailGridResults[this.currentDateDetailIndex]);
-                            this.editedDateDetail = null;
-                            this.domain.subrecordIsEdited = false;
-                            this.origDateDetail = null;
-                        }, 0);
-                    }
-                });
+                    });
+                }
             }
         });
+    }
+
+    validateLotQty(lotQty) {
+        if()
+        if (lotQty + this.usedLotQty > this.domain.modifiedRiIdentRec.riRecord.lotQty) {
+            this.warningMessage = this.vari[0].LOT_QUANTITY_SUM_WARNING;
+            angular.element('#RIDateDetailWarningModal').modal('show');
+            return true;
+        }
+    }
+
+    getUsedLotQty() {
+        let tempLotQty = null;
+        for (let i = 0; i< this.riMaintenanceDateDetailListData.length; i++ ) {
+            tempLotQty += this.riMaintenanceDateDetailListData[i].lotQty;
+        }
+        this.usedLotQty = tempLotQty;
+        tempLotQty = null;
     }
 
     handleSaveError(message) {

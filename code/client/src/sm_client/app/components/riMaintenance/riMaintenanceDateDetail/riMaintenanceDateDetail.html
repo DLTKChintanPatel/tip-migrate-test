@@ -39,3 +39,17 @@
         <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="vm.isFromRiUIConfig && vm.userData.isWebAdmin"></div>
     </div>
 </div>
+
+<!-- General warning model -->
+<div class="modal" id="RIDateDetailWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document" style="margin-top: 160px;">
+            <div class="modal-content">
+                <div class="modal-body" style="white-space:pre-line;">
+                    {{vm.warningMessage}}
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ><div class="fixed-length" style="width: 30px;">OK</div></button>
+                </div>
+            </div>
+        </div>
+    </div>
