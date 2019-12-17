@@ -346,18 +346,19 @@ public class CorrectiveActionReportService {
                 List<Triple<Long, ReportResponseDTO, Map<String, byte[]>>> reports = new ArrayList<>();
                 List<Triple<Long, ReportResponseDTO, Map<String, byte[]>>> unsent;
                 
-                long casn = request.getCasnList().get(0);
-                reports.add(ImmutableTriple.of(casn, responsePdf, attachmentsList));
-                    
                 if (request.isUseEmail()) {
+                    long casn = request.getCasnList().get(0);
+                    reports.add(ImmutableTriple.of(casn, responsePdf, attachmentsList));
                     unsent = emailReport(session, reports, request.getBusinessUnit(), request.getReportType());
                 } else  {
                     unsent = reports;
                 }
                 if(!unsent.isEmpty()) {
                     response = responsePdf;
+                } else if (request.isUseEmail()){
+                  response.setFilename("AllSent.pdf");    //User asked for email and email was sent to all recipients        
                 } else {
-                    response.setFilename("AllSent.pdf");    //User asked for email and email was sent to all recipients        
+                    response = responsePdf;
                 }
             }
             
