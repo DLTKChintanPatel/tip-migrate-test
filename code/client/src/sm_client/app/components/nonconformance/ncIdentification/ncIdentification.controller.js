@@ -5913,6 +5913,22 @@ class NcIdentificationController extends NonconformanceController {
         this.isTraceByLotDateHeat = this.stateParams.ncDataInfo.ncRecordParams.isLotControlled;
         this.serialMasterList = this.stateParams.ncDataInfo.ncRecordParams.serialMaster;
         this.loadPartNumberDetails(this.ncRecord.ncPn);
+        if (this.stateParams.fromModule == "RI" && (this.isTraceBySerial || this.isTraceByLotDateHeat)) {
+            this.traceByLotGridData = [];
+            this.traceBySerialGridData = [];
+            for (let i = 0; i < this.serialMasterList.length; i++) {
+                let element = {
+                    "serialNumber": this.serialMasterList[i].serialNumber,
+                    "lotCode":      this.serialMasterList[i].lotCode  || null,
+                    "dateCode":     this.serialMasterList[i].dateCode || null,
+                    "heatCode":     this.serialMasterList[i].heatCode || null,
+                    "quantity":     this.serialMasterList[i].quantity || 1,
+                    "transactSn":   0
+                };
+                this.traceByLotGridData.push(element);
+                this.traceBySerialGridData.push(element);
+            }
+        }
     }
 
     handleCreatedNcRecordFromRI(ncRecord) {
