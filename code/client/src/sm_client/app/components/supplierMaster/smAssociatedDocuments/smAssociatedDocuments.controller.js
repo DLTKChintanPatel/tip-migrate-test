@@ -1,4 +1,4 @@
-// LINT_TAG 6BDB66BE802856CC43664B8CADCDE539503A9B2FEBE633C8D417477F48840C6B
+// LINT_TAG 908DF9514FACA42B433306672549EBCBCC7D524119DA250E5293E2510758D04B
 'use strict';
 import $log from 'hlog';
 import 'angular-ui';
@@ -12,7 +12,7 @@ import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFind
 import { openDmDocumentFindForm } from '../../common/dmDocumentFindForm/dmDocumentFindForm.controller';
 
 class SmAssociatedDocumentsController extends SupplierMasterController {
-    constructor ( smAssociatedDocumentsService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $compile, $location, restService, $http, messageDialogBoxService) {
+    constructor ( smAssociatedDocumentsService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $compile, $location, restService, $http, messageDialogBoxService, $timeout) {
         super( 'smAssociatedDocuments', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location );
 
         this.location = $location;
@@ -21,6 +21,7 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         this.fromState = $stateParams.fromState;
         this.stateName = $state.current.name;
         this.smAssociatedDocumentsService = smAssociatedDocumentsService;
+        this.timeout = $timeout;
         this.smAssociatedDocumentsGridContainer = 'smAssociatedDocumentsGridContainer';
         this.smDocumentsSubmittalGridContainer = 'smDocumentsSubmittalGridContainer';
         this.smAssociatedDocumentsGridConfig = this.getListGridConfig();
@@ -121,8 +122,8 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.smAssociatedDocumentsService.getListGridColumns( this.vari[0], this.$compile, this.Scope );
         gridConfig.selection = { "mode": 'single' };
-        gridConfig.editing = { 
-            "mode":        'row', 
+        gridConfig.editing = {
+            "mode":        'row',
             "editEnabled": false,
             "texts":       {
                 "confirmDeleteMessage": ''
@@ -825,12 +826,11 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
             }
         };
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
+            $log.info( 'submittalList onContentReady', e );
         };
-        // gridConfig.bindingOptions = {
-        //     "dataSource":            'vm.results',
-        //     'editing.allowUpdating': 'vm.gridcanedit'
-        // };
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results'
+        };
         gridConfig.paging = {
             "pageSize": 10
         };
@@ -906,14 +906,20 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
     }
 
     fileCheckDone() {
-        let self = this;
-        //grid refresh would not load upntil a record was added not ideal solution
-        let gridData = getGridInstance( this.smDocumentsSubmittalGridContainer );
-        gridData.addRow();
-        gridData.deleteRow(0);
-        self.smDocumentsSubmittalGridData = this.attachedDocuments;
-        self.smDocumentsSubmittalGridConfig = [];
-        self.smDocumentsSubmittalGridConfig = self.getDocumentsSubmittalListGridConfig();
+        $log.info("fileCheckDone: ", this.attachedDocuments);
+        //grid refresh would not load until a record was added not ideal solution
+        let grid = getGridInstance( this.smDocumentsSubmittalGridContainer );
+        // gridData.addRow();
+        // gridData.deleteRow(0);
+
+        this.smDocumentsSubmittalGridData = this.attachedDocuments;
+
+        this.timeout( () => {
+            grid.clearSorting();
+        }, 0);
+
+        // self.smDocumentsSubmittalGridConfig = [];
+        // self.smDocumentsSubmittalGridConfig = self.getDocumentsSubmittalListGridConfig();
         //refresh was just creating an infinate loop for some reason
         //gridData.refresh();
     }

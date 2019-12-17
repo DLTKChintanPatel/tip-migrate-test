@@ -1,4 +1,4 @@
-// LINT_TAG B04DDFDC376F0E187131147838396FD8E0A2F445C699296A778CDDE12DE0C99B
+// LINT_TAG C887E85543AF273E71631751C6F2A4DBAB6A0F20911CF842EC0E078276F7B77E
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -45,7 +45,7 @@ class RITraceabilityController extends ReceivingInspectionController {
     clickOK() {
         let dataGrid = getGridInstance(this.RTraceabilityGridContainer);
         dataGrid.saveEditData().then(() => {
-            this.parentscope[this.saveevent](angular.copy(this.riTraceGridData));
+            this.parentscope[this.saveevent](angular.copy(this.riTraceGridData), true);
         });
     }
 
