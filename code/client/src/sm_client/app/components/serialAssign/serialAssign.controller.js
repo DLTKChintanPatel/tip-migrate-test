@@ -1,4 +1,4 @@
-// LINT_TAG B31A8168FAD5626B2FB88096DEE526730C6AF536F5E8827FE0900966171AF414
+// LINT_TAG 3491A2D82AB4C64E7B25614BABC6586DE9D4317D8D810D841303FDDE7B8703FB
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -289,7 +289,7 @@ class SerialAssignController extends ComponentController {
         gridConfig.columns = this.serialAssignService.getSerialColumn( lang );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
-        gridConfig.allowColumnReordering = true;
+        gridConfig.allowColumnReordering = false;
         gridConfig.columnChooser = {
             "visible": false,
             "enabled": false
