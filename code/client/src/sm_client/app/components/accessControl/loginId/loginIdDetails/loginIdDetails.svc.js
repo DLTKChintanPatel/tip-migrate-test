@@ -1,4 +1,4 @@
-// LINT_TAG 426D149B2B1962A01F292995A9540EF801EDE57C7E11BBAD33A1AA88D4599B3F
+// LINT_TAG 73507C9F2066239555E3C87A49E4F2308551EAF3B1E252961139ED30F10D0E88
 'use strict';
 
 class LoginIdDetailsService {
@@ -251,6 +251,7 @@ class LoginIdDetailsService {
                 "alignment": 'center',
                 "dataField": 'association',
                 "caption":   lang.ASSOCIATION,
+                "cssClass":  "uppercase"
             },
             {
                 "alignment": 'center',
@@ -258,9 +259,9 @@ class LoginIdDetailsService {
                 "caption":   lang.ASSOCIATION_TYPE,
                 "lookup":    {
                     "dataSource": [
-                        { "dbValue": "BUYER", "dispValue": lang["BUYER"] || "BUYER" },
-                        { "dbValue": "PLANNER", "dispValue": lang["PLANNER"] || "PLANNER" },
-                        { "dbValue": "ENGINEER", "dispValue": lang["ENGINEER"] || "ENGINEER" }
+                        { "dbValue": "BUYER", "dispValue": "BUYER" },
+                        { "dbValue": "PLANNER", "dispValue": "PLANNER" },
+                        { "dbValue": "ENGINEER", "dispValue": "ENGINEER" }
                     ],
                     "valueExpr":   "dbValue",
                     "displayExpr": "dispValue"
@@ -269,6 +270,43 @@ class LoginIdDetailsService {
         ];
 
         return columns;
+    }
+
+    getAssociationAuditTrailGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption":   lang.REVISED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "caption":   lang.DATE_REVISED,
+                "dataType":  'date'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'association',
+                "cssClass":  "uppercase",
+                "caption":   lang.ASSOCIATION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'associationType',
+                "caption":   lang.ASSOCIATION_TYPE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'recordStatus',
+                "caption":   lang.RECORD_STATUS
+            }
+        ];
+        return columns;
+    }
+
+    getLoginIdAssociationAuditTrail(params) {
+        return this.dataService.getLoginIdAssociationAuditTrail(params).then(result => result.data);
     }
 
     static factory ( dataService ) {

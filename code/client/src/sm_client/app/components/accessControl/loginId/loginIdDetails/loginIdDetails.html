@@ -359,6 +359,47 @@
     </div>
 </div>
 
+<!-- Association Audit Trail Modal -->
+<div class="modal" id="loginIdAssociationAuditTrailModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].ASSOCIATION_AUDIT_TRAIL}}</h5>
+            </div>
+            <div class="modal-body" >
+                <div class="row" style="padding-bottom: 10px;">
+                    <div class="col-sm-2 text-right">
+                        <label class="wrap-lablel">{{vm.vari[0].LOGIN_ID}}</label>
+                    </div>
+                    <div class="col-sm-2">
+                        <input type="text" ng-attr-title="{{vm.vari[0].LOGIN_ID}}" ng-model="vm.domain.currentSelectedLoginIdDetail.loginid" readonly name="none" autocomplete="off">
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-lg-12 col-sm-12">
+                        <tipgrid
+                            gridcontainer="vm.loginIdAssociationAuditTrailListGridContainer"
+                            gridconfig="vm.loginIdAssociationAuditTrailListGridConfig"
+                            results="vm.loginIdAssociationAuditTrailGridData"
+                            gridcanedit="vm.loginIdAssociationAuditTrailGridCanEdit"
+                            stategenericname="vm.loginIdAssociationAuditTrailListGenericName"
+                            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.loginIdAssociationAuditTrailListGridContainer]"
+                            lang="vm.vari[0]"
+                            securitygroups= "vm.securityGroups"
+                            savestate="vm.saveGridConfigOkClick"
+                            deletestate="vm.onGridConfigDeleteClick"
+                            pagescope="vm">
+                        </tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <tipcountrycodefindform lang="vm.vari[0]" pagescope="vm"></tipcountrycodefindform>
 
 <tipinfodrilldownform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipinfodrilldownform>

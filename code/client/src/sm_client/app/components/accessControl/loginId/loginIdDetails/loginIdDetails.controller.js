@@ -1,4 +1,4 @@
-// LINT_TAG 6C19926A1DF1A51FEA424FD2CF4E41FA95AD777B3A57532FC9AABDD38CAB4D77
+// LINT_TAG 8567B4D3044CE35143E8A2DED9F008A930E67CAD2F9337BD8140CDAF138C5642
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -395,15 +395,15 @@ class LoginIdDetailsController extends LoginIdController {
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
             superOnContentReady(e);
-            if (self.gridData.length > 0) {
+            if (self.domain.loginIdAssociationGridData.length > 0) {
                 var keys = e.component.getSelectedRowKeys();
-                let lastSelectedRow = this.selectedAssociation;
+                let lastSelectedRow = self.selectedAssociation;
                 if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                     $log.info("Selecting First Row");
                     e.component.selectRowsByIndexes(0);
-                    this.selectedAssociation = e.component.getSelectedRowsData()[0];
+                    self.selectedAssociation = e.component.getSelectedRowsData()[0];
                 } else {
-                    e.component.selectRows(this.selectedAssociation, false);
+                    e.component.selectRows(self.selectedAssociation, false);
                 }
             }
         };
@@ -411,33 +411,34 @@ class LoginIdDetailsController extends LoginIdController {
         gridConfig.onCellClick = (e) => {
             $log.info('onCellClick', e);
             if (e.data) {
-                this.selectedAssociation = e.data;
+                self.selectedAssociation = e.data;
             }
-            e.component.selectRows(this.selectedAssociation, false);
+            e.component.selectRows(self.selectedAssociation, false);
         };
 
         gridConfig.onEditorPreparing =  (e) => {
             var valueChangedSuper;
             if (e.parentType === "dataRow" && e.dataField === "association") {
                 var selectedRow = e.row.data;
-                e.editorOptions.readOnly = this.domain.addedAssociationList
+                e.editorOptions.readOnly = self.domain.addedAssociationList
                     .findIndex(x => x.association == selectedRow.association
-                                                && x.associationType == selectedRow.associationType) < 0;
+                                 && x.associationType == selectedRow.associationType) < 0;
                 valueChangedSuper = e.editorOptions.onValueChanged;
                 e.editorOptions.onValueChanged =  (args) => {
                     $log.info('onValueChanged', args);
-                    this.associationDataChanged();
+                    args.value = args.value.toUpperCase();
+                    self.associationDataChanged();
                     valueChangedSuper(args);
                 };
             } else if (e.parentType === "dataRow" && e.dataField === "associationType") {
                 var currentRow = e.row.data;
-                e.editorOptions.readOnly = this.domain.addedAssociationList
+                e.editorOptions.readOnly = self.domain.addedAssociationList
                     .findIndex(x => x.association == currentRow.association
-                                                && x.associationType == currentRow.associationType) < 0;
+                                 && x.associationType == currentRow.associationType) < 0;
                 valueChangedSuper = e.editorOptions.onValueChanged;
                 e.editorOptions.onValueChanged =  (args) => {
                     $log.info('onValueChanged', args);
-                    this.associationDataChanged();
+                    self.associationDataChanged();
                     valueChangedSuper(args);
                 };
             }
@@ -465,8 +466,6 @@ class LoginIdDetailsController extends LoginIdController {
                 this.domain.loginIdAssociationGridData.push(newRow);
                 this.domain.addedAssociationList.push(newRow);
                 this.associationDataChanged();
-                // let index = this.domain.loginIdAssociationGridData.length - 1;
-                // grid.selectRowsByIndexes(index);
                 this.selectedAssociation = newRow;
                 grid.selectRows(this.selectedAssociation, false);
             });
@@ -494,7 +493,68 @@ class LoginIdDetailsController extends LoginIdController {
 
             this.domain.loginIdAssociationGridData.splice(index, 1);
             this.associationDataChanged();
+            // this.selectedAssociation = this.domain.loginIdAssociationGridData[this.domain.loginIdAssociationGridData.length > index ? index : index -1];
+            // grid.selectRows(this.selectedAssociation, false);
+            grid.selectRowsByIndexes(this.domain.loginIdAssociationGridData.length > index ? index : index - 1);
+            this.selectedAssociation = grid.getSelectedRowsData() && grid.getSelectedRowsData()[0];
         }
+    }
+
+    associationAuditTrail() {
+        if (this.domain.currentSelectedLoginIdDetail.loginid) {
+            let self = this;
+            this.loginIdAssociationAuditTrailListGridContainer = this.enums.LOGIN_ID_ASSOCIATION_AUDIT_TRAIL_LIST_GRID_CONTAINER;
+            this.loginIdAssociationAuditTrailListGenericName = this.enums.LOGIN_ID_ASSOCIATION_AUDIT_TRAIL_LIST_GENERIC_NAME;
+            this.loginIdAssociationAuditTrailGridCanEdit = false;
+            this.loginIdAssociationAuditTrailGridData = [];
+            this.qyeryButton = false;
+            let params = {
+                "loginid": this.domain.currentSelectedLoginIdDetail.loginid
+            };
+            angular.element("#loginIdAssociationAuditTrailModal").modal("show");
+            this.loginIdDetailsService.getLoginIdAssociationAuditTrail(params).then(data => {
+                if (data.message) {
+                    let warningMessage = data.message;
+                    angular.element("#loginIdAssociationAuditTrailModal").modal("hide");
+                    self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    self.loginIdAssociationAuditTrailListGridConfig = self.getAssociationAuditTrailGridConfig(self);
+                    self.loginIdAssociationAuditTrailGridData = data.associationAuditRecords || [];
+                }
+            });
+        }
+    }
+
+    getAssociationAuditTrailGridConfig(self) {
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = self.loginIdDetailsService.getAssociationAuditTrailGridColumns(self.vari[0]);
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results',
+        };
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig.export = {
+            "enabled": true
+        };
+        gridConfig.scrolling = {
+            "mode": 'virtual'
+        };
+        gridConfig.height = 300;
+        gridConfig.stateStoring = initGridStateStoring(self, self.loginIdAssociationAuditTrailListGridContainer, self.loginIdAssociationAuditTrailListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.loginIdAssociationAuditTrailListGridContainer, self.loginIdAssociationAuditTrailListGenericName, self.loginIdAssociationAuditTrailListGridConfig, self.vari[0], self.qyeryButton);
+        };
+
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            if (self.loginIdAssociationAuditTrailGridData.length > 0) {
+                e.component.selectRowsByIndexes(0);
+            }
+        };
+
+        return gridConfig;
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG E326AF344F1BCEA83CE3C2EBA7F569C6589A1D7F46EB3E51F0384C7995978007
+// LINT_TAG 46CB8E50D75FF1746C99E29410163D49A298B8D1EC0138575CBAEA2B9C5649F3
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -372,16 +372,24 @@ class LoginIdController extends ComponentController {
                             });
                     } else if (message === "DUPLICATE_ASSOCIATION") {
                         var duplicateAssociationsData = '';
-                        for (var i = 0; i < data.duplicateAssociations.length; i++) {
-                            var item = data.duplicateAssociations[i];
-                            if (i != data.duplicateAssociations.length - 1) { // not last item
-                                duplicateAssociationsData += ',';
-                            }
-                            duplicateAssociationsData += '(' + item.loginid +
+                        if (data.duplicateAssociations.length == 1) {
+                            var item = data.duplicateAssociations[0];
+                            duplicateAssociationsData =  item.loginid +
                                                          ',' + item.associationType +
-                                                         ',' + item.association + ')';
+                                                         ',' + item.association;
+                        } else {
+                            for (var i = 0; i < data.duplicateAssociations.length; i++) {
+                                var currentItem = data.duplicateAssociations[i];
+                                if (i != data.duplicateAssociations.length - 1) { // not last item
+                                    duplicateAssociationsData += ',';
+                                }
+                                duplicateAssociationsData += '(' + currentItem.loginid +
+                                                             ',' + currentItem.associationType +
+                                                             ',' + currentItem.association + ')';
+                            }
                         }
                         self.warningMessage = self.warningMessage.replace('%1%', duplicateAssociationsData);
+                        self.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         self.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
@@ -415,6 +423,7 @@ class LoginIdController extends ComponentController {
                     self.domain.deletedAssociationList = [];
                     self.resetEditStatus.call(self);
                     self.isPersonnelIdRecordModified = null;
+                    self.domain.preserveLoginIdAssociationGridData = angular.copy(self.domain.loginIdAssociationGridData);
                 }
             });
         }
@@ -819,6 +828,20 @@ class LoginIdController extends ComponentController {
             this.messageDialogBoxService.show(this.vari[0][warningMessage], this.enums.MESSAGE_DIALOG_BOX.OK);
             deferred.reject();
         } else {
+            // remove items that are deleted and then added again
+            var nonAddableItems = [];
+            for (var i = 0; i < this.domain.deletedAssociationList.length; i++) {
+                var currentDeletedAssociation = this.domain.deletedAssociationList[i];
+                var removableIndex = this.domain.addedAssociationList
+                    .findIndex(x => x.association == currentDeletedAssociation.association
+                                                      && x.associationType == currentDeletedAssociation.associationType);
+                if (removableIndex >= 0) {
+                    this.domain.addedAssociationList.splice(removableIndex, 1);
+                    nonAddableItems.push(i);
+                }
+            }
+
+            nonAddableItems.forEach(x => this.domain.deletedAssociationList.splice(x));
             deferred.resolve();
         }
         return deferred.promise();
