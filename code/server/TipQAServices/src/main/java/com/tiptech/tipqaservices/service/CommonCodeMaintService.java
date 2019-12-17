@@ -1,4 +1,4 @@
-// LINT_TAG 7F37B6459FF9AC052388F94CA039D8DC62F4FDFF78538101078D7C37FBACA068
+// LINT_TAG 7844978F0FB1E73FDEF16ADCC52B422F86EBC7430FCB12BB29D1283CBAB17630
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2322,7 +2322,7 @@ public class CommonCodeMaintService {
             gtStockRoomResponseDTO.setStockRoomDesc(sr.getStockRoomDesc());
             gtStockRoomResponseDTO.setStatus(sr.getRStatus());
             gtStockRoomResponseDTO.setBusinessUnit(sr.getBusinessUnit());
-            GtStockRoomExt ext = gtStockRoomDAO.getStockRoomExt(sr.getStockRoom(), businessUnits);
+            GtStockRoomExt ext = gtStockRoomDAO.getStockRoomExt(sr.getStockRoom(), req.getBusinessUnit(), businessUnits);
             if(ext != null) {
                 gtStockRoomResponseDTO.setDateRevised(ext.getDateRevised());
                 gtStockRoomResponseDTO.setRevisedBy(ext.getRevisedBy());
@@ -2362,9 +2362,9 @@ public class CommonCodeMaintService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         GtStockRoom gtStockRoom = null;
         if("I".equals(req.getStatus())) {
-            gtStockRoom = gtStockRoomDAO.getStockRoom(req.getStockRoom(), "A", businessUnits);
+            gtStockRoom = gtStockRoomDAO.getStockRoom(req.getStockRoom(), "A", req.getBusinessUnit(), businessUnits);
         } else if("A".equals(req.getStatus())) {
-            gtStockRoom = gtStockRoomDAO.getStockRoom(req.getStockRoom(), "I", businessUnits);
+            gtStockRoom = gtStockRoomDAO.getStockRoom(req.getStockRoom(), "I", req.getBusinessUnit(), businessUnits);
         }
 
         /* if (gtStockRoom != null) {
@@ -3350,7 +3350,7 @@ public class CommonCodeMaintService {
         GtTypeResponseDTO response = new GtTypeResponseDTO();
         GtType gtType = null;
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        gtType = gtTypeDAO.getGtType(req.getGtype(), businessUnits);
+        gtType = gtTypeDAO.getGtType(req.getGtype(), req.getBusinessUnit(), businessUnits);
         if(!isNull(gtType) && req.isIsNew()){
             response.setMessage("DUPLICATE_GT_TYPE");
             return response;
@@ -3399,7 +3399,7 @@ public class CommonCodeMaintService {
             newgtType.setPromptPasswd("F");
         }
         gtTypeDAO.saveOrUpdateGtType(newgtType, req.isIsNew());
-        gtType = gtTypeDAO.getGtType(req.getGtype(), businessUnits);
+        gtType = gtTypeDAO.getGtType(req.getGtype(), req.getBusinessUnit(), businessUnits);
         response.setGtType(gtType);
         return response;
     }

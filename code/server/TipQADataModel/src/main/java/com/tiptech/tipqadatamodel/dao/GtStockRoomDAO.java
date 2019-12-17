@@ -1,4 +1,4 @@
-// LINT_TAG 57B354005E2CF85B512CE7D7E78FE893F6AE93532D6E42A45243F66383CE0533
+// LINT_TAG 5E9EBEA4C5C44FC25609FC3CD7C6CA0B867F2E986342528018431EC23B4EE54C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -89,48 +89,70 @@ public class GtStockRoomDAO extends BaseDAO {
     }
     
     public List<AcGtAccess> getToolTypeToStockRoomRel(List<String> securityGroups, String busUnit, List<String> gtypeList, List<String> buList) {
+        List<AcGtAccess> response = new ArrayList<>();
+        
         if (!gtypeList.isEmpty()) {
             Session session = sessionFactory.getCurrentSession();
             Criteria cr = session.createCriteria(AcGtAccess.class);
             cr.add(Restrictions.in("securityGroup", securityGroups));
             cr.add(Restrictions.eq("businessUnit", busUnit));
             cr.add(Restrictions.in("gtype", gtypeList));
-            List<AcGtAccess> response = cr.list();
+            response = cr.list();
             if(!isNull(response)){
                 buList.add(busUnit);
                 for(AcGtAccess acGtAccess : response){
-                    GtStockRoom stockRoom = getStockRoom(acGtAccess.getStockRoom(), "A", buList);
-                    GtType gtType = gtTypeDAO.getGtType(acGtAccess.getGtype(), buList);
+                    GtStockRoom stockRoom = getStockRoom(acGtAccess.getStockRoom(), "A", acGtAccess.getBusinessUnit(), buList);
+                    GtType gtType = gtTypeDAO.getGtType(acGtAccess.getGtype(), acGtAccess.getBusinessUnit(), buList);
                     acGtAccess.setStockRoomDesc(stockRoom != null ? stockRoom.getStockRoomDesc() : "");
                     acGtAccess.setGtTypeDesc(gtType != null ? gtType.getGtypeDesc() : "");
                 }
             }
-            return response;
-        } else {
-            return new ArrayList<>();
-        }
+        } 
+        return response;
     }
 
-    public GtStockRoom getStockRoom(String stockRoom, String rstatus, List<String> businessUnits) {
+    public GtStockRoom getStockRoom(String stockRoom, String rstatus, String businessUnit, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtStockRoom.class);
         cr.add(Restrictions.eq("stockRoom", stockRoom));
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("RStatus", rstatus));
         List<GtStockRoom> response = cr.list();
-        if(response != null && !response.isEmpty()) {
-            return response.get(0);
+        GtStockRoom gtStockRoom = null;
+        if (response != null && !response.isEmpty()) {
+            gtStockRoom = response.get(0);
+            if (response.size() > 1) {
+                for (GtStockRoom gtSR : response) {
+                    if (businessUnit.equals(gtSR.getBusinessUnit())) {
+                        gtStockRoom = gtSR;
+                        break;
+                    }
+                }
+            }
         }
-        return null;
+        return gtStockRoom;
     }
     
-    public GtStockRoomExt getStockRoomExt(String stockRoom, List<String> businessUnits) {
+    public GtStockRoomExt getStockRoomExt(String stockRoom, String businessUnit, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtStockRoomExt.class);
         cr.add(Restrictions.eq("stockRoom", stockRoom));
         cr.add(Restrictions.in("businessUnit", businessUnits));
-        GtStockRoomExt response = (GtStockRoomExt) cr.uniqueResult();
-        return response;
+
+        List<GtStockRoomExt> response = cr.list();
+        GtStockRoomExt gtStockRoomExt = null;
+        if (response != null && !response.isEmpty()) {
+            gtStockRoomExt = response.get(0);
+            if (response.size() > 1) {
+                for (GtStockRoomExt gtSR : response) {
+                    if (businessUnit.equals(gtSR.getBusinessUnit())) {
+                        gtStockRoomExt = gtSR;
+                        break;
+                    }
+                }
+            }
+        }
+        return gtStockRoomExt;
     }
     
     public GtStockRoom duplicateStockRoom(String stockRoom, List<String> businessUnits) {
