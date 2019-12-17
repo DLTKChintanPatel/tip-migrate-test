@@ -1,4 +1,4 @@
-// LINT_TAG B3D14A711883EB51A190E6D788463B9CB324DCF862718173B8E822CA4A2284E1
+// LINT_TAG AE0D3CCEA429F8FB9D4E51A914E6988950F4135546D920DCBF93E46412F31A71
 'use strict';
 import CheckInTransactionController from '../checkInTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
@@ -55,7 +55,7 @@ class ByEmployeeController extends CheckInTransactionController {
 
     saveChanges() {
         let treeList = getTreeListInstance(this.domain.treeListContainer);
-        let gridRow = treeList.getNodeByKey(this.currentSelectedKey).data;
+        let gridRow = treeList.getNodeByKey(this.currentSelectedRecord).data;
 
         gridRow.calDueDate = this.currentSelectedRecord.calDueDate;
         gridRow.location = this.currentSelectedRecord.location;

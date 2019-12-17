@@ -1,4 +1,4 @@
-// LINT_TAG 50263FAFD1892448B8B760492D75E5EFCE23624FDE654456AE2909DF4768B500
+// LINT_TAG 8D598AAE6639C3ADAF9CA1F31F0C44632AE7078230580F7F950079A5FAAED198
 'use strict';
 import CheckOutTransactionController from '../checkOutTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
@@ -63,7 +63,7 @@ class OutToTransferController extends CheckOutTransactionController {
 
     saveChanges() {
         let treeList = getTreeListInstance(this.domain.treeListContainer);
-        let gridRow = treeList.getNodeByKey(this.currentSelectedKey).data;
+        let gridRow = treeList.getNodeByKey(this.currentSelectedRecord).data;
 
         // gridRow.calDueDate = this.currentSelectedRecord.calDueDate;
         // gridRow.location = this.currentSelectedRecord.location;
