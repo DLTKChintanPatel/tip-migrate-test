@@ -1,4 +1,4 @@
-// LINT_TAG AF9F33E676F6777F3A9189E155C0D7CE2D1B12E64478DE678F52A192D1974674
+// LINT_TAG 3BDBBF266BC8F0FA329EEB4BDCBC5FBDB9BAA0ADEC396200275524E09108BD0A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -65,8 +65,11 @@ class SampleAdjustController extends ComponentController {
         result.push({ "id": "F", "name": "F -- " + this.vari[0].FIXED_QUANTITY });
         if (plans) {
             for (let i = 0; i < plans.length; i++) {
-                let name = plans[i].planCode + " -- " + plans[i].planName;
-                result.push({ "id": plans[i].planCode, "name": name });
+                let plan = plans[i].planCode;
+                if (plan !== '%' && plan !== 'F' && plans[i].tipDefault !== 'T') {
+                    let name = plan + " -- " + plans[i].planName;
+                    result.push({ "id": plan, "name": name });
+                }
             }
         }
         return result;
@@ -121,7 +124,7 @@ class SampleAdjustController extends ComponentController {
             } else {
                 if (data.success) {
                     self.domain.autoLevelListData.splice(self.domain.currentRecordIndex, 1);
-                    if (self.domain.autoLevellistData.length == 0) {
+                    if (self.domain.autoLevelListData.length == 0) {
                         self.domain.currentRecord = null;
                         self.domain.currentRecordIndex = -1;
                         this.$state.go('app.codemaintenance.sampleadjust.sampleadjustquery');

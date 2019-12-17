@@ -69,7 +69,7 @@ class OutToSupplierController extends CheckOutTransactionController {
 
     saveChanges() {
         let treeList = getTreeListInstance(this.domain.treeListContainer);
-        let gridRow = treeList.getNodeByKey(this.currentSelectedKey).data;
+        let gridRow = treeList.getNodeByKey(this.currentSelectedRecord).data;
 
         // gridRow.calDueDate = this.currentSelectedRecord.calDueDate;
         // gridRow.location = this.currentSelectedRecord.location;

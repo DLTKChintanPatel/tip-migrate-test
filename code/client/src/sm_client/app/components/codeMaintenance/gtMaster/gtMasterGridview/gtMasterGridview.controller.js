@@ -1,4 +1,4 @@
-// LINT_TAG 5F4EDB249A8548C6A2EBC6B4A9E03FC1F0EC7100E6BA0E5A791190BFA6F0F129
+// LINT_TAG E70BA544A81F5247D60AF654D167AA7F30C859EDE94E5BA486A0163A6F6020E4
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -510,7 +510,7 @@ class GTMasterGridViewController extends GTMasterController {
             },
             {
                 "alignment": 'center',
-                "dataField": 'location',
+                "dataField": 'locationCode',
                 "caption":   lang.LOCATION_CODE
             },
             {
