@@ -526,7 +526,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                 };
                 params.srReceiverRecord.scheduleDate = params.srReceiverRecord.scheduleDate ? this.dateToFrmtDateDetailed(params.srReceiverRecord.scheduleDate) : null;
                 params.srReceiverRecord.dateOrgPromised = params.srReceiverRecord.dateOrgPromised ? this.dateToFrmtDateDetailed(params.srReceiverRecord.dateOrgPromised) : null;
-                if (!this.validateLotQty(params.srReceiverRecord.lotQty,)) {
+                if (!this.validateLotQty(params.srReceiverRecord.lotQty)) {
                     this.riMaintenanceDateDetailService.updateSaveSrReceiver(params).then(data => {
                         if (data.message) {
                             this.handleSaveError(data.message);
