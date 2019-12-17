@@ -563,7 +563,6 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
     }
 
     validateLotQty(lotQty) {
-        if()
         if (lotQty + this.usedLotQty > this.domain.modifiedRiIdentRec.riRecord.lotQty) {
             this.warningMessage = this.vari[0].LOT_QUANTITY_SUM_WARNING;
             angular.element('#RIDateDetailWarningModal').modal('show');
