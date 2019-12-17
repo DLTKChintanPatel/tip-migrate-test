@@ -1,4 +1,4 @@
-// LINT_TAG C2C3551A70E2594D31D0D079ECCA22AE3EE760F33821156E957A212381882C32
+// LINT_TAG BDEF567FB683565A3D42E9E370976A91DF481A689B57AD5A56E3DF6808927BC5
 import * as dx from 'DevExpress';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -2364,7 +2364,7 @@ class CorrectiveActionController extends ComponentController {
         } else if (this.processReport.reportOption == "selectedCa") {
             selectedCaType = this.domain.allSelectedListRows.map(item => item.caType);
         } else {
-            selectedCaType = this.domain.caResults.map(item => item.caType);
+            selectedCaType = this.domain.gridList.map(item => item.caType);
         }
 
         let reportTypeRelList = this.domain.caTypeToCaProcessReportList
