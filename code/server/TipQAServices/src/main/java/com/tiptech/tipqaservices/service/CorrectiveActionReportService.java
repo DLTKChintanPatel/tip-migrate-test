@@ -1,4 +1,4 @@
-// LINT_TAG F42F9DEE3C0B53C4E6623EB6F0335969E71197C11970E2E171074151E1844C31
+// LINT_TAG 32DDF2197F39038F235E41686B4668E67ABBDE8011C49A3CFD2E819162133CC9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -346,19 +346,18 @@ public class CorrectiveActionReportService {
                 List<Triple<Long, ReportResponseDTO, Map<String, byte[]>>> reports = new ArrayList<>();
                 List<Triple<Long, ReportResponseDTO, Map<String, byte[]>>> unsent;
                 
+                long casn = request.getCasnList().get(0);
+                reports.add(ImmutableTriple.of(casn, responsePdf, attachmentsList));
+                    
                 if (request.isUseEmail()) {
-                    long casn = request.getCasnList().get(0);
-                    reports.add(ImmutableTriple.of(casn, responsePdf, attachmentsList));
                     unsent = emailReport(session, reports, request.getBusinessUnit(), request.getReportType());
                 } else  {
                     unsent = reports;
                 }
                 if(!unsent.isEmpty()) {
                     response = responsePdf;
-                } else if (request.isUseEmail()){
-                  response.setFilename("AllSent.pdf");    //User asked for email and email was sent to all recipients        
                 } else {
-                    response = responsePdf;
+                    response.setFilename("AllSent.pdf");    //User asked for email and email was sent to all recipients        
                 }
             }
             
