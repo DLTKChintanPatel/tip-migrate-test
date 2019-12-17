@@ -1,4 +1,4 @@
-// LINT_TAG 7F16BCCA390383C894139D6D4DF787C2B713F1AB7EF874AE010E567469AB76B4
+// LINT_TAG 4D15B5D20AEEBA5C6043C87F2BE4A9C8E2BF0DC6CAB8AB0C6DD3B3D5FAE07DD5
 'use strict';
 import $log from 'hlog';
 import { openFactoryFindForm } from '../../../common/factoryFindForm/factoryFindForm.controller';
@@ -403,9 +403,9 @@ class RIInitiationController extends ReceivingInspectionController {
         openRITraceabilityModal();
     }
 
-    updateTransactList(data) {
+    updateTransactList(data, deleteMissing) {
         this.transactList = angular.copy(data);
-        this.saveRITransactList(false).then(res => {
+        this.saveRITransactList(false, deleteMissing).then(res => {
             this.domain.modifiedRiIdentRec.transactList = res.transactList;
             this.domain.modifiedRiIdentRec.riRecord.isLotControlled = (data.length) ? 'T' : 'F';
             angular.element('#riTraceabilityModal').modal('hide');

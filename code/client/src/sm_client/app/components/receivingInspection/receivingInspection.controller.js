@@ -1,4 +1,4 @@
-// LINT_TAG 3612837A009BAE36D0685F83CE0581DFA48786B7CE6B9F1C699186A70E4916C6
+// LINT_TAG A0F6F5D6A49DA2030131C00E0164C96A41B946C8888362E899ED3D71629FE548
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -647,14 +647,15 @@ class ReceivingInspectionController extends ComponentController {
         return this.isSerialized() || (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.isLotControlled);
     }
 
-    saveRITransactList(serialOnly = false) {
+    saveRITransactList(serialOnly = false, deleteMissing = false) {
         return this.$q((resolve, reject) => {
             let params = {
                 "serialOnly":           !!serialOnly,
                 "businessUnit":         this.domain.modifiedRiIdentRec.riRecord.businessUnit,
                 "risn":                 this.domain.modifiedRiIdentRec.riRecord.risn,
                 "transactList":         this.transactList,
-                "userAcceptedWarnings": this.userAcceptedWarnings ? this.userAcceptedWarnings : []
+                "userAcceptedWarnings": this.userAcceptedWarnings ? this.userAcceptedWarnings : [],
+                "deleteMissing":        deleteMissing
             };
             this.receivingInspectionService.saveRITransactList(params).then(data => {
                 if (data.message) {

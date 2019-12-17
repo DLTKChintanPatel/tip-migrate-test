@@ -1,4 +1,4 @@
-// LINT_TAG 1BD630D52A55C66A2729E09335F13A3D15F5D9F004726DFC14CE32EB70E042B6
+// LINT_TAG 35DE9D485EC258E6C56EF3E077855666E5EC329795793E6C1B135C8CCBC9091B
 'use strict';
 
 class SampleAdjustListService {
@@ -9,44 +9,52 @@ class SampleAdjustListService {
     getColumns(lang) {
         let columns = [
             {
-                "alignment": 'center',
-                "dataField": 'sampleType',
-                "caption":   lang.SAMPLING_TYPE
+                "alignment":   'center',
+                "dataField":   'sampleType',
+                "caption":     lang.SAMPLING_TYPE,
+                "allowSearch": false
             },
             {
-                "alignment": 'center',
-                "dataField": 'autoLevel',
-                "caption":   lang.AUTOMATIC_LEVEL
+                "alignment":   'center',
+                "dataField":   'autoLevel',
+                "caption":     lang.AUTOMATIC_LEVEL,
+                "allowSearch": false
             },
             {
-                "alignment": 'left',
-                "dataField": 'autoLevelDesc',
-                "caption":   lang.DESCRIPTION
+                "alignment":   'left',
+                "dataField":   'autoLevelDesc',
+                "caption":     lang.DESCRIPTION,
+                "allowSearch": false
             },
             {
-                "alignment": 'center',
-                "dataField": 'planType',
-                "caption":   lang.SAMPLE_METHOD
+                "alignment":   'center',
+                "dataField":   'planCode',
+                "caption":     lang.SAMPLE_METHOD,
+                "allowSearch": false
             },
             {
-                "alignment": 'center',
-                "dataField": 'inspectionLevel',
-                "caption":   lang.INSPECTION_LEVEL
+                "alignment":   'center',
+                "dataField":   'inspectionLevel',
+                "caption":     lang.INSPECTION_LEVEL,
+                "allowSearch": false
             },
             {
-                "alignment": 'center',
-                "dataField": 'aql',
-                "caption":   lang.AQL
+                "alignment":   'center',
+                "dataField":   'aql',
+                "caption":     lang.AQL,
+                "allowSearch": false
             },
             {
-                "alignment": 'center',
-                "dataField": 'autoLevelOrder',
-                "caption":   lang.DISPLAY_ORDER
+                "alignment":   'center',
+                "dataField":   'autoLevelOrder',
+                "caption":     lang.DISPLAY_ORDER,
+                "allowSearch": false
             },
             {
-                "alignment": 'center',
-                "dataField": 'percentQty',
-                "caption":   lang.QUANTITY_OR_PERCENT
+                "alignment":   'center',
+                "dataField":   'percentQty',
+                "caption":     lang.QUANTITY_OR_PERCENT,
+                "allowSearch": false
             }
         ];
 

@@ -1,4 +1,4 @@
-// LINT_TAG D4F20AD9EF00189D6142475C91E33E8E9C35F15956525B358DCF5B5D47905011
+// LINT_TAG ACCB651353DBC55522B5CEA0A13D4740C2FED1F18171592746F694463B6E77C0
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../grid/grid.controller';
@@ -41,6 +41,15 @@ class SampleAdjustListController extends SampleAdjustController {
         };
         gridConfig.sorting = {
             "mode": 'none'
+        };
+        gridConfig.headerFilter = {
+            "visible": false
+        };
+        gridConfig.filterRow = {
+            "visible": false
+        };
+        gridConfig.searchPanel = {
+            "visible": false
         };
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
