@@ -1,4 +1,4 @@
-// LINT_TAG 3158A81A9A4612553AA9A12717BC7C2D4C4580C68E20FD295DDEB8636F59946
+// LINT_TAG 44E984D1F5868A42EEDFB12F742384D2D8DDC21BD02D1E9FBF8BC9935BC3137D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -362,6 +362,14 @@ class OperationCodeController extends ComponentController {
 
     toggleHeader() {
         this.displayDetail = !this.displayDetail;
+    }
+
+    viewOnlyCheckForMfgPlan() {
+        return this.isFromMfgPlan 
+        && !this.objectIsEmpty(this.mdManufacturingPlanDomain)
+        && !this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
+        && (this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != "NEW"
+        || this.mdManufacturingPlanDomain.currentSelectedRecord.rStatus == 'I');
     }
 }
 

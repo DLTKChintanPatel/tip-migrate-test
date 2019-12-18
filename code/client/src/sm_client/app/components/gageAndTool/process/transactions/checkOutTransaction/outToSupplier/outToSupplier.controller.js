@@ -136,7 +136,7 @@ class OutToSupplierController extends CheckOutTransactionController {
     getEditorConfig() {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
-        editorConfig.height = 350;
+        editorConfig.height = 200;
         editorConfig.readOnly = '!vm.domain.bySuppCommentEditable';
         editorConfig.bindingOptions = {
             "value":    'vm.domain.outToSupplierInfo.commentsText',

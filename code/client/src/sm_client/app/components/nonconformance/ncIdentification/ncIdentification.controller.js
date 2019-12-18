@@ -1,4 +1,4 @@
-// LINT_TAG C1414F23DB77F1ABE50C21F661A61058EB6FE0D1313795D75DF89653D6345B72
+// LINT_TAG 98B17F682F5271755B025F3C29B9C1ED4DEBEE7151A9D50DF6395F17E57514F9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1729,13 +1729,7 @@ class NcIdentificationController extends NonconformanceController {
             let quantity = 0;
             for (let i = 0; i < this.traceByLotGridData.length; i++) {
                 let warningMessage = null;
-                if (this.traceByLotGridData[i].lotCode == null) {
-                    warningMessage = this.vari[0].LOT_CODE_NOT_EMPTY;
-                } else if (this.traceByLotGridData[i].heatCode == null) {
-                    warningMessage = this.vari[0].HEAT_CODE_NOT_EMPTY;
-                } else if (this.traceByLotGridData[i].dateCode == null) {
-                    warningMessage = this.vari[0].DATE_CODE_NOT_EMPTY;
-                } else if (this.traceByLotGridData[i].quantity == null) {
+                if (this.traceByLotGridData[i].quantity == null) {
                     warningMessage = this.vari[0].QUANTITY_NOT_EMPTY;
                 }
                 if (warningMessage != null) {

@@ -1,4 +1,4 @@
-// LINT_TAG 8D598AAE6639C3ADAF9CA1F31F0C44632AE7078230580F7F950079A5FAAED198
+// LINT_TAG 3D7BEE94012E89707E5F629BF90E2C4610BAFE819BACF2EB49135CD47ACEE574
 'use strict';
 import CheckOutTransactionController from '../checkOutTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
@@ -102,7 +102,7 @@ class OutToTransferController extends CheckOutTransactionController {
     getEditorConfig() {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
-        editorConfig.height = 350;
+        editorConfig.height = 200;
         editorConfig.readOnly = '!vm.domain.byTransCommentEditable';
         editorConfig.bindingOptions = {
             "value":    'vm.domain.outToTransferInfo.commentsText',

@@ -38,7 +38,7 @@ class FromCustomerController extends CheckInTransactionController {
 
     saveChanges() {
         let treeList = getTreeListInstance(this.domain.treeListContainer);
-        let gridRow = treeList.getNodeByKey(this.currentSelectedRecord).data; 
+        let gridRow = treeList.getNodeByKey(this.currentSelectedKey).data; 
         gridRow.customerNumber = this.currentSelectedRecord.customerNumber;
         gridRow.customerName = this.currentSelectedRecord.customerName;
         gridRow.owningContract = this.currentSelectedRecord.owningContract;
