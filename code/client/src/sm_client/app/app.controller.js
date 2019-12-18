@@ -1,4 +1,4 @@
-// LINT_TAG 1CE6FE8999748ED11F40957C994DE87C46EFDB13E8FFBB090562FF32638E1FAF
+// LINT_TAG 8C2D240DD3F9AE8A78568C4D06CE803EC5230526BF30A9DB75505178B365FDF2
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -446,7 +446,7 @@ class AppController extends ComponentController {
                         self.loadGtAllAccessItem = true;
                         // self.getUserFavorites();
                         self.getStockRoomLocation(true);
-                        this.$state.go("app.dashboard");
+                        this.$state.go("app.dashboard", {}, { "reload": 'app.dashboard' });
                     }
                 });
                 $('#txtWorkOrderHeader,#txtPartNumberHeader,#txtOrderQtyHeader,#txtOperationHeader,#txtStepHeader,#txtSubStepHeader,#txtworkOrder').val("");
