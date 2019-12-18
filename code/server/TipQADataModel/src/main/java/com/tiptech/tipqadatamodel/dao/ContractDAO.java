@@ -1,4 +1,4 @@
-// LINT_TAG 6106CA4262DA4565D2F442E658215CB1E5E63750EE26202365804E118B7E4A4E
+// LINT_TAG AAE382B7F7D8E65428D755DBCC8759DB60FB6923C70BED780ADAA4B65079631
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -34,17 +34,29 @@ import org.springframework.transaction.annotation.Transactional;
 public class ContractDAO extends BaseDAO {
 
     @Transactional
-    public GContract getContract(String aContract, List<String> businessUnits) {
+    public GContract getContract(String aContract, String businessUnit, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
-        return getContract(session, aContract, businessUnits);
+        return getContract(session, aContract, businessUnit, businessUnits);
     }
     
-    public GContract getContract(Session session, String aContract, List<String> businessUnits) {
+    public GContract getContract(Session session, String aContract, String businessUnit, List<String> businessUnits) {
         Criteria cr = session.createCriteria(GContract.class);
         cr.add(Restrictions.eq("contract", aContract));
         cr.add(Restrictions.in("businessUnit", businessUnits));
-        GContract gContract = (GContract) cr.uniqueResult();
-        return gContract;
+        GContract gContract = null;
+        List<GContract> response = cr.list();
+         if (response != null && !response.isEmpty()) {
+             gContract = response.get(0);
+             if (response.size() > 1) {
+                 for (GContract gc : response) {
+                     if (businessUnit.equals(gc.getBusinessUnit())) {
+                         gContract = gc;
+                         break;
+                     }
+                 }
+             }
+         }
+       return gContract;
     }
     
     @Transactional

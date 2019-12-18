@@ -1,4 +1,4 @@
-// LINT_TAG B5C2241B666BDEEB122B2DA6EAAD7CD44AB324BC52B2665F4E194CC9455E706C
+// LINT_TAG 16ECAA6BB6EAF8A300BF0102B5DEE346B51124CF9FF3E5CFA75A2A74A2B444D5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1078,11 +1078,11 @@ public class ValidationService {
         return resultPair;
     }
 
-    public ResultAndMessage validateContract(String value, List<String> aBusinessUnits, ValidationType aValidationType) {
-        return validateContract(null, value, aBusinessUnits, aValidationType);
+    public ResultAndMessage validateContract(String value, String businessUnit, List<String> aBusinessUnits, ValidationType aValidationType) {
+        return validateContract(null, value, businessUnit, aBusinessUnits, aValidationType);
     }
 
-    public ResultAndMessage validateContract(Session session, String value, List<String> aBusinessUnits, ValidationType aValidationType) {
+    public ResultAndMessage validateContract(Session session, String value, String businessUnit, List<String> aBusinessUnits, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
         if(commonValidate(value, aValidationType)) {
@@ -1090,9 +1090,9 @@ public class ValidationService {
         } else {
             GContract aRecord;
             if(session == null) {
-                aRecord = contractDAO.getContract(value, aBusinessUnits);
+                aRecord = contractDAO.getContract(value, businessUnit, aBusinessUnits);
             } else {
-                aRecord = contractDAO.getContract(session, value, aBusinessUnits);
+                aRecord = contractDAO.getContract(session, value, businessUnit, aBusinessUnits);
             }
             resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getContract()) && "A".equals(aRecord.getRStatus()));
             if(!resultPair.isSuccessful) {

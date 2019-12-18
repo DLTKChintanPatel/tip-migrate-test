@@ -1,4 +1,4 @@
-// LINT_TAG A0C082DCD1929815FF04355AFE2B21128D0D4DABC5AD43CE0E5B483B47690B39
+// LINT_TAG 65F469A62A141F2E13E6E82D85B860715FF6156D9BEBA77E7F7B6C74ABBB3B13
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2961,7 +2961,7 @@ public class ReceivingInspectionService {
 
         if(!"S".equals(rec.getIitype()) || "T".equals(riSetup.getAppliesToSiContract())) {
             validationType = ValidationType.fromString(riSetup.getContractValidate());
-            resultPair = validationService.validateContract(session, rec.getContract(), buList, validationType);
+            resultPair = validationService.validateContract(session, rec.getContract(), businessUnit, buList, validationType);
             addThisFailure(fails, resultPair, validationType, "contract", warningsAccepted);
         }
 
