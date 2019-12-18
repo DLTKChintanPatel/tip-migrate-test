@@ -1,4 +1,4 @@
-// LINT_TAG DA9D4AF2EE6EF0769927393695AE82FC8B6F3B6E9780F823EDC0B872E452D3B3
+// LINT_TAG B6048F17B34EBD24D7019A0D933C763B8734B4F17DF5EBE1AACB70642C06866F
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -206,6 +206,8 @@ class LoginIdController extends ComponentController {
         this.domain.securityGroupGridData = [];
         this.domain.loginIdCountryCodeGridData = [];
         this.domain.loginIdAssociationGridData = [];
+        this.domain.addedAssociationList = [];
+        this.domain.deletedAssociationList = [];
         this.domain.digitalSignatureAttachmentSettings.businessUnit = "???";
         this.domain.digitalSignatureAttachmentSettings.attachmentGrp = 0;
         this.getDigitalSignatureImage(this);
