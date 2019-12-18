@@ -1,5 +1,6 @@
-// LINT_TAG 715F17517452DD0F523760996A5C07653AF9FA4DEE755DEA38104FE28D1F75EF
+// LINT_TAG A3D86DABFC3BE2145193B474988902AD124A62E5ED3DEE0543AC40E4C80A3451
 package com.tiptech.tipqaservices.service;
+import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
 import com.tiptech.tipqaservices.dto.InfoDrilldownRequestDTO;
 import com.tiptech.tipqaservices.dto.InforDrilldownResponseDTO;
@@ -13,6 +14,7 @@ import com.tiptech.tipqadatamodel.dao.SpcDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierDAO;
 import com.tiptech.tipqadatamodel.dao.TmPersonnelDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
+import com.tiptech.tipqadatamodel.domain.AcIdAssociation;
 import com.tiptech.tipqadatamodel.domain.GApprGroups;
 import com.tiptech.tipqadatamodel.domain.GCommCode;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
@@ -89,6 +91,9 @@ public class InfoDrilldownService {
     
     @Autowired
     private TmPersonnelDAO tmPersonnelDAO;
+    
+    @Autowired
+    private AccessControlDAO accessControlDAO;
     
     final static Logger logger = LogManager.getLogger(InfoDrilldownService.class);
  
@@ -290,16 +295,36 @@ public class InfoDrilldownService {
         } else {
             response.put("LOGIN_ID", (String) temp[0]);
             response.put("LOGIN_NAME", (String) temp[1] + " " + (String) temp[2]);
-            response.put("DEPARTMENT", (String) temp[11]);
-            response.put("PHONE_NUMBER", (String) temp[7]);
-            response.put("PHONE_EXTENSION", (String) temp[8]);
-            response.put("TITLE", (String) temp[12]);
-            response.put("WORK_SHIFT", (String) temp[9]);
-            response.put("SUPERVISOR", (String) temp[10]);
+            response.put("DEPARTMENT", (String) temp[9]);
+            response.put("PHONE_NUMBER", (String) temp[5]);
+            response.put("PHONE_EXTENSION", (String) temp[6]);
+            response.put("TITLE", (String) temp[10]);
+            response.put("WORK_SHIFT", (String) temp[7]);
+            response.put("SUPERVISOR", (String) temp[8]);
             response.put("EMAIL", (String) temp[3]);
-            response.put("BUYER", (String) temp[5]);
-            response.put("PLANNER", (String) temp[6]);
             response.put("INSPECTION_STAMP", (String) temp[4]);
+            List<AcIdAssociation> associationList = accessControlDAO.getLoginAssociations((String) temp[0]);
+            StringBuilder buyers = new StringBuilder();
+            StringBuilder planners = new StringBuilder();
+            for (AcIdAssociation acIdAssoc : associationList) {
+                if (acIdAssoc.getAssociationType().equals("BUYER")) {
+                    if (buyers.length() == 0) {
+                        buyers.append(acIdAssoc.getAssociation());
+                    } else {
+                        buyers.append(", ");
+                        buyers.append(acIdAssoc.getAssociation());
+                    }
+                } else if (acIdAssoc.getAssociationType().equals("PLANNER")) {
+                    if (planners.length() == 0) {
+                        planners.append(acIdAssoc.getAssociation());
+                    } else {
+                        planners.append(", ");
+                        planners.append(acIdAssoc.getAssociation());
+                    }
+                }
+            }
+            response.put("BUYER", buyers.toString());
+            response.put("PLANNER", planners.toString());
         }
         return response;
     }   
