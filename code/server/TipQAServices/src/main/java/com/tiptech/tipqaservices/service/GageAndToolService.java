@@ -1,4 +1,4 @@
-// LINT_TAG 2D22699D502A8D84624069BC7064328BB2870865C04E98382974D28DF6EACE4B
+// LINT_TAG 199456857732A98F99B38BEE0DA57947D6B8208677918F49950A9A4826564D6E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1754,6 +1754,7 @@ public class GageAndToolService {
         gtCustTrans.setToolNum(gtMaster.getToolNum());
         gtCustTrans.setGtype(gtMaster.getGtype());
         gtCustTrans.setToolNumStatus("O");
+        gtCustTrans.setPostUid("F");
         gtCustTrans.setProgramCode(request.getCustomerScreenInfo().getProgramCode());
         gtCustTrans.setOwningContract(request.getCustomerScreenInfo().getContract());
         gtCustTrans.setCustomerNumber(request.getCustomerScreenInfo().getCustomer());
@@ -1769,7 +1770,7 @@ public class GageAndToolService {
         //            gtVendUse.setOutLocation(gtMaster.getLocation()); Need to ask
         gtCustTrans.setOutStockRoom(stockRoom); //Need to ask
         gtCustTrans.setDueDate(newDueDate);
-        if(!isNullorEmpty(request.getSupplierScreenInfo().getCommentsText())){
+        if(!isNullorEmpty(request.getCustomerScreenInfo().getCommentsText())){
             gtCustTrans.setCustUseOutMtsn(memoService.saveMemo("GT", gtCustTrans.getBusinessUnit(), request.getCustomerScreenInfo().getCommentsText(), gtCustTrans.getCustUseOutMtsn()));
         }
         else{
