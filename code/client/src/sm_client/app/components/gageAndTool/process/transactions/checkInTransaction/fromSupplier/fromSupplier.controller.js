@@ -37,7 +37,7 @@ class FromSupplierController extends CheckInTransactionController {
 
     saveChanges() {
         let treeList = getTreeListInstance(this.domain.treeListContainer);
-        let gridRow = treeList.getNodeByKey(this.currentSelectedRecord).data;
+        let gridRow = treeList.getNodeByKey(this.currentSelectedKey).data;
         gridRow.certificateNum = this.currentSelectedRecord.certificateNum;
         gridRow.calibrationCost = this.currentSelectedRecord.calibrationCost;
         gridRow.supplierAuthDoc = this.currentSelectedRecord.supplierAuthDoc;

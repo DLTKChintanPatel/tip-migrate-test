@@ -1,4 +1,4 @@
-// LINT_TAG 3DB9C7685CFBEA5A369736D984BA2E9EC8438D2F5D56D1689B2BF55A6DBD6846
+// LINT_TAG 88ABB229A5C6E379B0653CAE51E7552BB84DC9DE1484DDC1C79F5D99766F9E6A
 'use strict';
 import CheckOutTransactionController from '../checkOutTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
@@ -424,7 +424,7 @@ class OutByEmployeeController extends CheckOutTransactionController {
     getEditorConfig() {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
-        editorConfig.height = 350;
+        editorConfig.height = 200;
         editorConfig.readOnly = '!vm.domain.byEmpCommentEditable';
         editorConfig.bindingOptions = {
             "value":    'vm.domain.outByEmployeeInfo.commentsText',

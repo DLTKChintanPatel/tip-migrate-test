@@ -1,4 +1,4 @@
-// LINT_TAG 452CF97040CB4FE52EC3DCD90BCADF77A01B5E62F52822C945DF287F21F0A724
+// LINT_TAG CFC0A2739C7A28DDB60DA45865E63A39710ADBB62A39C42603595300A6D51C4E
 'use strict';
 import CheckOutTransactionController from '../checkOutTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
@@ -107,7 +107,7 @@ class OutToCustomerController extends CheckOutTransactionController {
     getEditorConfig() {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
-        editorConfig.height = 350;
+        editorConfig.height = 200;
         editorConfig.readOnly = '!vm.domain.byCustCommentEditable';
         editorConfig.bindingOptions = {
             "value":    'vm.domain.outToCustomerInfo.commentsText',
