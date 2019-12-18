@@ -1,4 +1,4 @@
-// LINT_TAG 9B96DBFE0AFAA7D675580441CEA4ED85F5137C97713CFBBE2868B7FBFD1A4A3D
+// LINT_TAG F6B3867EE38C5FFC735CAD30868279AD68D0871FDCF579B71FE603A4A5547DC6
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -1670,7 +1670,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "displayLabelID":           "PART_FAMILY",
                 "isVisible":                true,
                 "isReadOnly":               true,
-                "isRequired":               false,
+                "isRequired":               this.domain.riSetup.partFamilyValidate == 'V',
                 "drawRedBorder":            this.domain.drawRedBorderRiIdent['partFamily'],
                 "dataSourceName":           "domain.modifiedRiIdentRec.riRecord",
                 "maxlength":                255,
