@@ -1,4 +1,4 @@
-// LINT_TAG B8F6F195DCD9DA8ED794DDE518BFBECB4C83F50C25CABC3701B7A615AB6FA5CB
+// LINT_TAG E5AF118CB4A113F441A057742EFDFB35933106717C21845390D4FBD263306353
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.dao.SupplierPerformanceDAO;
 import com.tiptech.tipqadatamodel.dao.TmPersonnelDAO;
 import java.util.List;
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
+import com.tiptech.tipqadatamodel.domain.AcIdAssociation;
 import com.tiptech.tipqadatamodel.domain.AcIdCountryCodeRel;
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcIds;
@@ -109,6 +110,7 @@ import com.tiptech.tipqadatamodel.dto.NcTypeHistDTO;
 import com.tiptech.tipqadatamodel.interfaces.Pwadmin;
 import com.tiptech.tipqadatamodel.util.AcModuleSortModuleMenuGt;
 import com.tiptech.tipqadatamodel.util.AcGtAccessCompare;
+import com.tiptech.tipqaservices.domain.AcIdAssociationAuditResponseDTO;
 import com.tiptech.tipqaservices.dto.CopyMenuItemAccessRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveMotdDTO;
 import com.tiptech.tipqaservices.dto.SaveMotdLastReadDTO;
@@ -364,6 +366,7 @@ public class AccessControlService {
                 response.setCurrentBusinessUnit(currentBusinessUnitDTO);
             }
             response.setCountryCodeList(accessControlDAO.getCountryCodeByLoginId(request.getLoginid()));
+            response.setAssociationList(accessControlDAO.getLoginAssociations(request.getLoginid()));
         }
         return response;
     }
@@ -521,6 +524,24 @@ public class AccessControlService {
                     errorMessage += ":currentbusinessunit";
                 }
             }
+            
+            // check association duplication
+            if (isValid && request.getAddedAssociationList() != null && request.getAddedAssociationList().size() > 0) {
+                List<AcIdAssociation> duplicateAssociations = new ArrayList<>();
+                for (AcIdAssociation association : request.getAddedAssociationList()) {
+                    AcIdAssociation acIdAssociation = accessControlDAO.getLoginAssociation(association.getAssociation(), association.getAssociationType());
+                    if (acIdAssociation != null) {
+                        duplicateAssociations.add(acIdAssociation);
+                    }
+                }
+
+                if (duplicateAssociations.size() > 0) {
+                    isValid = false;
+                    errorMessage = "DUPLICATE_ASSOCIATION";
+                    errorMessage += ":loginiddetails";
+                    response.setDuplicateAssociations(duplicateAssociations);
+                }
+            }
 
             if(isValid) {
                 if(!isNull(acIdsDTO)) {
@@ -589,6 +610,27 @@ public class AccessControlService {
                         acIdCountryCodeRel.setWhoModified(userInfo.getLoginId());
                         acIdCountryCodeRel.setRecordStatus("REMOVED");
                         accessControlDAO.addOrDeleteAcIdCountryCode(acIdCountryCodeRel, false);
+                    }
+                }
+                
+                if(request.getAddedAssociationList()!= null && request.getAddedAssociationList().size() > 0) {
+                    for(AcIdAssociation association: request.getAddedAssociationList()) {
+                        AcIdAssociation acIdAssociation = new AcIdAssociation();
+                        acIdAssociation.setAssociation(association.getAssociation());
+                        acIdAssociation.setAssociationType(association.getAssociationType());
+                        acIdAssociation.setLoginid(request.getLoginid());
+                        acIdAssociation.setDateModified(dateUtils.getCurrentDBDate());
+                        acIdAssociation.setWhoModified(userInfo.getLoginId());
+                        accessControlDAO.addOrDeleteAcIdAssociation(acIdAssociation, true);
+                    }
+                }
+                
+                if(request.getDeletedAssociationList() != null && request.getDeletedAssociationList().size() > 0) {
+                    for(AcIdAssociation association: request.getDeletedAssociationList()) {
+                        AcIdAssociation acIdAssociation = accessControlDAO.getLoginAssociation(association.getAssociation(), association.getAssociationType());
+                        acIdAssociation.setDateModified(dateUtils.getCurrentDBDate());
+                        acIdAssociation.setWhoModified(userInfo.getLoginId());
+                        accessControlDAO.addOrDeleteAcIdAssociation(acIdAssociation, false);
                     }
                 }
 
@@ -1349,4 +1391,9 @@ public class AccessControlService {
         return response;
     }
     
+    public AcIdAssociationAuditResponseDTO getLoginIdAssociationAuditTrail(LoginIdRequestDTO request) {
+        AcIdAssociationAuditResponseDTO response = new AcIdAssociationAuditResponseDTO();
+        response.setAssociationAuditRecords(accessControlDAO.getLoginAssociationsAudit(request.getLoginid()));
+        return response;
+    }
 }

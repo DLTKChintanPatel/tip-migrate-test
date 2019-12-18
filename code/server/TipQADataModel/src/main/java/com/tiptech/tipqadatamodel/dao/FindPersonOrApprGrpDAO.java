@@ -1,4 +1,4 @@
-// LINT_TAG FF9E505B23465CA0F2B5ACBE0D65FAEF93B553F120FEBB6FCB89FA5584DBBC3B
+// LINT_TAG 3DF6B6492A6345E2F16537002461CDAC6B1EF981817D4A8AB20AE8DFD82F891F
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -448,9 +448,7 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
                 " ac.lastname,\n" +
                 " ac.email,\n" +
                 " ac.insp_stamp_id,\n" +
-                " ac.part_buyer,\n" +
-                " ac.part_planner,\n" +
-                " ac.phone,\n" +
+                " ac.phone,\n" + 
                 " ac.phone_extension,\n" +
                 " acb.work_shift,\n" +
                 " acb.supervisor,\n" +
@@ -461,9 +459,11 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
                 " left join g_departments gd on gd.dept_number = acb.dept_num and gd.business_Unit = :businessUnit\n ");
         
         if (!isNullorEmpty(req.getBuyer())) {
-            sql.append(" where ac.part_buyer = :buyer");
+            sql.append(" inner join ac_id_association aca on aca.loginid = ac.loginid");
+            sql.append(" where aca.part_buyer = :buyer");
         } else if (!isNullorEmpty(req.getPlanner())) {
-            sql.append(" where ac.part_planner = :planner");
+            sql.append(" inner join ac_id_association aca on aca.loginid = ac.loginid");
+            sql.append(" where aca.part_planner = :planner");
         } else {
             sql.append(" where ac.loginid = :loginid");
         }

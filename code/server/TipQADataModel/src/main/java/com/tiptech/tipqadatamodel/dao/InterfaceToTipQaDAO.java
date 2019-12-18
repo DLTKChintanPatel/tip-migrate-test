@@ -1,4 +1,4 @@
-// LINT_TAG 910731278EDEDDCAB95E788CC443CA2AE3F58864428BE48C60F08D16B3BE2F2C
+// LINT_TAG 7B5E9186F721EE666A96D8D98CDC8AF53C0EC178917209A5215FCE2F45D892DF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.AcIdAssociation;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsAudit;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
@@ -412,6 +413,9 @@ public class InterfaceToTipQaDAO {
 
     @Autowired
     private GWorkOrderOperationStepsDAO gWorkOrderOperationStepsDAO;
+    
+    @Autowired
+    private AccessControlDAO accessControlDAO;
 
     public Boolean woRoutingOperationStepsChanged(StgWorkOrderOperationSteps stgOp, GWorkOrderOperationSteps gOp) {
         if (Objects.isNull(stgOp.getStepOrderDesc()) || Objects.isNull(stgOp.getOperationCode()) || Objects.isNull(stgOp.getDeptCode())) {
@@ -5120,7 +5124,10 @@ public class InterfaceToTipQaDAO {
                             acIds.setRStatus("I");
                         }
                         acIdsDAO.saveOrUpdateAcIds(acIds, false, agentInfo, logId, logs);
-
+                        // TO-DO: implement same logic for AC_IDS insert
+                        insertNewAcIdAssociation(acIds.getLoginid(), stgPersonnel.getPartBuyer(), EnumTypes.ASSOCIATION_TYPE.BUYER);
+                        insertNewAcIdAssociation(acIds.getLoginid(), stgPersonnel.getPartPlanner(), EnumTypes.ASSOCIATION_TYPE.PLANNER);
+                        
                         /*Inserting into AcIdsAudit*/
                         AcIdsAudit acIdsAudit = new AcIdsAudit();
                         copyProperties(tmPersonnel, acIdsAudit, getNullPropertyNames(tmPersonnel));
@@ -5392,5 +5399,19 @@ public class InterfaceToTipQaDAO {
             }
         }
     }
-
+    
+    private void insertNewAcIdAssociation(String loginId, String association, EnumTypes.ASSOCIATION_TYPE associationType) {
+        if (!Objects.isNull(association)) {
+            AcIdAssociation acIdAssociation = accessControlDAO.getLoginAssociation(association, associationType.getValue());
+            if (acIdAssociation == null) {
+                acIdAssociation = new AcIdAssociation();
+                acIdAssociation.setLoginid(loginId);
+                acIdAssociation.setAssociation(association);
+                acIdAssociation.setAssociationType(associationType.getValue());
+                acIdAssociation.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                acIdAssociation.setDateModified(dateUtils.getDateTime());
+                accessControlDAO.addOrDeleteAcIdAssociation(acIdAssociation, true);
+            }
+        }
+    }
 }
