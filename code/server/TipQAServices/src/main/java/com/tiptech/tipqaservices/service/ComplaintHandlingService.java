@@ -2220,7 +2220,7 @@ public class ComplaintHandlingService {
         List<ChSerialProductDTO> traceableElements = new ArrayList();
         for (ChSerialProduct master : chSerialCreates) {
             ChSerialProductDTO element = new ChSerialProductDTO();
-            copyProperties(master, element, getNullPropertyNames(master));
+            BeanUtils.copyProperties(master, element, PropertyHelper.getNullPropertyNames(master));
 
             traceableElements.add(element);
         }
