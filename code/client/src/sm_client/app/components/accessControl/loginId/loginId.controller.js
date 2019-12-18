@@ -1,4 +1,4 @@
-// LINT_TAG 46CB8E50D75FF1746C99E29410163D49A298B8D1EC0138575CBAEA2B9C5649F3
+// LINT_TAG DA9D4AF2EE6EF0769927393695AE82FC8B6F3B6E9780F823EDC0B872E452D3B3
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -378,14 +378,12 @@ class LoginIdController extends ComponentController {
                                                          ',' + item.associationType +
                                                          ',' + item.association;
                         } else {
+                            self.warningMessage = self.vari[0].MULTIPLE_DUPLICATE_ASSOCIATION;
                             for (var i = 0; i < data.duplicateAssociations.length; i++) {
                                 var currentItem = data.duplicateAssociations[i];
-                                if (i != data.duplicateAssociations.length - 1) { // not last item
-                                    duplicateAssociationsData += ',';
-                                }
-                                duplicateAssociationsData += '(' + currentItem.loginid +
+                                duplicateAssociationsData += currentItem.loginid +
                                                              ',' + currentItem.associationType +
-                                                             ',' + currentItem.association + ')';
+                                                             ',' + currentItem.association + '\n';
                             }
                         }
                         self.warningMessage = self.warningMessage.replace('%1%', duplicateAssociationsData);
