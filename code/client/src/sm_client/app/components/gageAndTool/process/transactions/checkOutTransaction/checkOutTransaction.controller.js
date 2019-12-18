@@ -1004,6 +1004,7 @@ class CheckOutTransactionController extends ComponentController {
             //     });
             // }
         } else {
+            this.domain.header.toolNum = dataList[0].toolNum;
             this.domain.transactionTreeData = dataList ? dataList : [];
             this.$scope.$broadcast('GT_TRANSACTION_DATA_FETCHED');
         }
