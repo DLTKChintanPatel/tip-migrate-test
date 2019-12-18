@@ -351,6 +351,9 @@ public class InfoDrilldownService {
             response.put("CUSTOMER_REPORTABLE", item.getCustomerReportable());
             response.put("PROPRIETARY", item.getProprietary());
             response.put("SOFTWARE_TYPE", item.getSoftwareType());
+            response.put("TRACE_BY_SERIAL_NUMBER", item.getTraceBySerialNumber());
+            response.put("TRACE_BY_LOT_CODE", item.getTraceByLotCode());
+            response.put("TRACE_BY_SHELF_LIFE", item.getTraceByShelfLife());
             response.put("ITEM_TYPE", item.getItemType());
          }
          return response;
