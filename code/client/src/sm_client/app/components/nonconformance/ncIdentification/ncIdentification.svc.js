@@ -308,28 +308,28 @@ class ncIdentificationService {
                 "alignment":       'center',
                 "dataField":       'lotCode',
                 "caption":         lang.LOT_CODE,
-                "validationRules": [ { "type": "required", "message": lang.LOT_CODE_NOT_EMPTY } ],
+                //"validationRules": [ { "type": "required", "message": lang.LOT_CODE_NOT_EMPTY } ],
                 "allowEditing":    true
             },
             {
                 "alignment":       'center',
                 "dataField":       'heatCode',
                 "caption":         lang.HEAT_CODE,
-                "validationRules": [ { "type": "required", "message": lang.HEAT_CODE_NOT_EMPTY } ],
+                //"validationRules": [ { "type": "required", "message": lang.HEAT_CODE_NOT_EMPTY } ],
                 "allowEditing":    true
             },
             {
                 "alignment":       'center',
                 "dataField":       'dateCode',
                 "caption":         lang.DATE_CODE,
-                "validationRules": [ { "type": "required", "message": lang.DATE_CODE_NOT_EMPTY } ],
+                //"validationRules": [ { "type": "required", "message": lang.DATE_CODE_NOT_EMPTY } ],
                 "allowEditing":    true
             },
             {
                 "alignment":       'center',
                 "dataField":       'quantity',
                 "caption":         lang.QUANTITY,
-                "validationRules": [ { "type": "required", "message": lang.QUANTITY_NOT_EMPTY } ],
+                //"validationRules": [ { "type": "required", "message": lang.QUANTITY_NOT_EMPTY } ],
                 "dataType":        'number',
                 "allowEditing":    !isTraceBySerial
             },
