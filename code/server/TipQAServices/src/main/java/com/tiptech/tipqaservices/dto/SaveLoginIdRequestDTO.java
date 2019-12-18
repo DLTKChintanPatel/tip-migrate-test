@@ -1,6 +1,7 @@
-// LINT_TAG B52AC0D449790F9E9F872808FC8AB327E82B012BD3D98401EB1DACDE97BFE776
+// LINT_TAG 24C4021C5560CDDD79438EF7273B973C85A7D71FA56AB16AC6F210B39C0EE070
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.domain.AcIdAssociation;
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.GCountryCode;
 import com.tiptech.tipqadatamodel.dto.AcIdsDTO;
@@ -13,6 +14,8 @@ public class SaveLoginIdRequestDTO {
     private AcIdsDTO acIds;
     private List<GCountryCode> addedCountryCodeList;
     private List<GCountryCode> deletedCountryCodeList;
+    private List<AcIdAssociation> addedAssociationList;
+    private List<AcIdAssociation> deletedAssociationList;
     private CurrentBusinessUnitDTO currentBusinessUnit;
     private List<AcIdSecgrpRel> securityGroups;
     private Boolean isPersonnelIdRecordModified;
@@ -72,6 +75,20 @@ public class SaveLoginIdRequestDTO {
     public void setIsPersonnelIdRecordModified(Boolean isPersonnelIdRecordModified) {
         this.isPersonnelIdRecordModified = isPersonnelIdRecordModified;
     }
-    
-    
+
+    public List<AcIdAssociation> getAddedAssociationList() {
+        return addedAssociationList;
+    }
+
+    public void setAddedAssociationList(List<AcIdAssociation> addedAssociationList) {
+        this.addedAssociationList = addedAssociationList;
+    }
+
+    public List<AcIdAssociation> getDeletedAssociationList() {
+        return deletedAssociationList;
+    }
+
+    public void setDeletedAssociationList(List<AcIdAssociation> deletedAssociationList) {
+        this.deletedAssociationList = deletedAssociationList;
+    }
 }

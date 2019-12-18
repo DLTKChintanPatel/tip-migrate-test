@@ -1,7 +1,8 @@
-// LINT_TAG 372CD402B66710D182EC1F34C591634E013ED6388976146AEFA14551E9ED00FC
+// LINT_TAG 34D5DD422DD50A625FB2D22A28249C9F0546C4BAC9D2D175F19D4E91D4C068AA
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.AgingDAO;
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.ContractDAO;
@@ -38,6 +39,7 @@ import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.dao.NcTracePopupDAO;
 import com.tiptech.tipqadatamodel.dao.RiFirstArticleDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
+import com.tiptech.tipqadatamodel.domain.AcIdAssociation;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.Correct;
@@ -431,6 +433,9 @@ public class NonconformanceService {
     
     @Autowired
     private UtilDAO utilDAO;
+    
+    @Autowired
+    private AccessControlDAO accessControlDAO;
         
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
@@ -5780,9 +5785,15 @@ public class NonconformanceService {
         if("T".equals(assignAuthor) && !isNullorEmpty(nonconformObj.getNcInspector())) {
             response = nonconformObj.getNcInspector();
         } else if ("T".equals(assignBuyer) && !isNullorEmpty(nonconformObj.getNcBuyer())) {
-            response = nonconformObj.getNcBuyer();
+            AcIdAssociation acIdAssociation = accessControlDAO.getLoginAssociation(nonconformObj.getNcBuyer(), "BUYER");
+            if (acIdAssociation != null) {
+                response = acIdAssociation.getLoginid();
+            }
         } else if ("T".equals(assignPlanner) && !isNullorEmpty(nonconformObj.getPlanner())) {
-            response = nonconformObj.getPlanner();
+            AcIdAssociation acIdAssociation = accessControlDAO.getLoginAssociation(nonconformObj.getPlanner(), "PLANNER");
+            if (acIdAssociation != null) {
+                response = acIdAssociation.getLoginid();
+            }
         } else if (!isNullorEmpty(dfltSupvr)){
             response = dfltSupvr;
         }

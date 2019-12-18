@@ -1,4 +1,4 @@
-// LINT_TAG BB5BB4CBD69ABF41FC8A738BF357FEBC126D1C7FDBD5DDE065A4B17B0184F33D
+// LINT_TAG C69F949A0485F2387AB9F422508FDD676B490C9A67147A07218A81A525B52585
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -22,6 +22,8 @@ import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRelAudit;
 import com.tiptech.tipqadatamodel.domain.AcIdsBumAuditExt;
 import com.tiptech.tipqadatamodel.domain.AcIdsBumExt;
 import com.tiptech.tipqadatamodel.domain.AcExportClassification;
+import com.tiptech.tipqadatamodel.domain.AcIdAssociation;
+import com.tiptech.tipqadatamodel.domain.AcIdAssociationAudit;
 import com.tiptech.tipqadatamodel.domain.GMotd;
 import com.tiptech.tipqadatamodel.domain.GMotdLastRead;
 import com.tiptech.tipqadatamodel.domain.GProjectIdRel;
@@ -2196,5 +2198,64 @@ public class AccessControlDAO extends BaseDAO {
             return denull(acIds.getFirstname()) + " " + denull(acIds.getLastname());
         }
         return "";
+    }
+
+    public List<AcIdAssociation> getLoginAssociations(String loginID) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AcIdAssociation.class);
+        cr.add(Restrictions.eq("loginid", loginID));
+        List<AcIdAssociation> response = cr.list();
+        return response;
+    }
+    
+    public AcIdAssociation getLoginAssociation(String association, String associationType) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AcIdAssociation.class);
+        cr.add(Restrictions.eq("association", association));      
+        cr.add(Restrictions.eq("associationType", associationType));
+        AcIdAssociation response = (AcIdAssociation) cr.uniqueResult();
+        return response;
+    }
+    
+    public boolean addOrDeleteAcIdAssociation(AcIdAssociation association, boolean added) {
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        boolean isSuccess = false;
+        try {
+            transaction = session.beginTransaction();
+            transaction.setTimeout(1000);
+            if (added) {
+                session.save(association);
+            } else {
+                session.delete(association);
+            }
+
+            AcIdAssociationAudit associationAudit = new AcIdAssociationAudit();
+            PropertyHelper.copyProperties(association, associationAudit, PropertyHelper.getNullPropertyNames(association));
+            associationAudit.setAcIdAssociationAuditPk(0);
+            associationAudit.setRecordStatus(added ? "ADDED" : "REMOVED");
+            session.save(associationAudit);
+            transaction.commit();
+            isSuccess = true;
+        } catch ( Exception e ) {
+            if ( transaction != null ) {
+                transaction.rollback();
+            }
+
+            isSuccess = false;
+            throw e;
+        } finally {
+            session.close();
+        }
+
+        return isSuccess;
+    }
+    
+    public List<AcIdAssociationAudit> getLoginAssociationsAudit(String loginID) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AcIdAssociationAudit.class);
+        cr.add(Restrictions.eq("loginid", loginID));
+        List<AcIdAssociationAudit> response = cr.list();
+        return response;
     }
 }
