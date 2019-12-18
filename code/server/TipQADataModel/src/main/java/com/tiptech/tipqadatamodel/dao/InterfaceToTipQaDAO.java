@@ -1,4 +1,4 @@
-// LINT_TAG 1F73421FB549B76C41F2FD5EFAB844258DA634B39253C07EF30AD337B6E51268
+// LINT_TAG 7B5E9186F721EE666A96D8D98CDC8AF53C0EC178917209A5215FCE2F45D892DF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5019,6 +5019,7 @@ public class InterfaceToTipQaDAO {
                             acIds.setRStatus("I");
                         }
                         acIdsDAO.saveOrUpdateAcIds(acIds, false, agentInfo, logId, logs);
+                        // TO-DO: implement same logic for AC_IDS insert
                         insertNewAcIdAssociation(acIds.getLoginid(), stgPersonnel.getPartBuyer(), EnumTypes.ASSOCIATION_TYPE.BUYER);
                         insertNewAcIdAssociation(acIds.getLoginid(), stgPersonnel.getPartPlanner(), EnumTypes.ASSOCIATION_TYPE.PLANNER);
                         
