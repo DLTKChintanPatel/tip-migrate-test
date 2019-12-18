@@ -1,4 +1,4 @@
-// LINT_TAG D08A28020EB2BD056701B66CCB10608DBAE21091C2CFA0725DD1545560D4DF86
+// LINT_TAG 3D23E138009F6C5EEAB8543D68950F44BDC4808FCB769E6664D8327F35FD4943
 package com.tiptech.tipqadatamodel.util;
 
 import java.util.ArrayList;
@@ -654,4 +654,18 @@ public final class EnumTypes {
             return ENUM_MAP.get(value);
         }
     };
+    
+    public static enum ASSOCIATION_TYPE {
+        BUYER ("BUYER"),
+        PLANNER ("PLANNER"),
+        ENGINEER ("ENGINEER");
+
+        private final String value;
+        private ASSOCIATION_TYPE(String value) {
+            this.value = value;
+        }
+        public String getValue() {
+            return value;
+        }
+    }
 }
