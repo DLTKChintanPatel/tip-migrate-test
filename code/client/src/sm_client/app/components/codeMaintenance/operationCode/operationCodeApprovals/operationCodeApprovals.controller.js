@@ -1,4 +1,4 @@
-// LINT_TAG 1EFC8FBEA72A3A213BCCF0951E3F433BE6948C9E8789288FA378BC8AA639D226
+// LINT_TAG 93E3E16C46A86997BAD78E78F970C716D214C579BC4AD4159B1CF26AEF804FB9
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -25,7 +25,8 @@ class OperationCodeApprovalsController extends OperationCodeController {
 
     viewOnlyCheck() {
         this.screenIsViewOnly = false;
-        if (this.domain.currentSelectedOperationRecord.rstatus == "I" || this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit || this.domain.accessType == "V" || !this.domain.accessType || (!this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)) {
+        if (this.domain.currentSelectedOperationRecord.rstatus == "I" || this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit || this.domain.accessType == "V" || !this.domain.accessType || (!this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)
+        || this.viewOnlyCheckForMfgPlan()) {
             this.screenIsViewOnly = true;
             this.domain.deleteDisable = true;
             if (!this.domain.accessType) {

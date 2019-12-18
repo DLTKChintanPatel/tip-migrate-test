@@ -1,4 +1,4 @@
-// LINT_TAG DF619E8394DF41AE6BEF8E2FEC207F8A32337DDF27AAA29982EA1264646FF12B
+// LINT_TAG 6F585A02269791CC5940F42F16B8E75A67B9ED46AA2762685A589E652B4B75B3
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -33,7 +33,8 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
                 this.getManufacturingPlanRouteCodeData();
                 this.domain.findRoutingStart = false;
             }
-            this.domain.routeScreenReadOnly = this.domain.routeScreenReadOnly || this.domain.currentSelectedRecord.planApprovalStatus != "NEW";
+            this.domain.routeScreenReadOnly = this.domain.routeScreenReadOnly || this.domain.currentSelectedRecord.planApprovalStatus != "NEW"
+            || this.domain.currentSelectedRecord.rStatus == 'I';
         } else {
             this.domain.routeScreenReadOnly = true;
         }
@@ -41,7 +42,8 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
             this.getManufacturingPlanRouteCodeData();
             this.domain.findRoutingStart = false;
             this.domain.routeScreenReadOnly = this.userData.menuAccessMap.MDfrmRouting953.accessType == "V" || !this.userData.menuAccessMap.MDfrmRouting953;
-            this.domain.routeScreenReadOnly = this.domain.routeScreenReadOnly || this.domain.currentSelectedRecord.planApprovalStatus != "NEW";
+            this.domain.routeScreenReadOnly = this.domain.routeScreenReadOnly || this.domain.currentSelectedRecord.planApprovalStatus != "NEW"
+            || this.domain.currentSelectedRecord.rStatus == 'I';
             this.domain.routeScreenReadOnly = this.domain.routeScreenReadOnly || this.planAccessType != 'E' || !this.domain.latest;
         } );
 
