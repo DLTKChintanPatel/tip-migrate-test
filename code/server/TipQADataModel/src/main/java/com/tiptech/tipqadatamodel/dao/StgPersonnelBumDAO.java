@@ -11,6 +11,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
+import org.hibernate.Transaction;
 import org.hibernate.SessionFactory;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -56,14 +57,26 @@ public class StgPersonnelBumDAO {
     
     public Boolean saveOrUpdatePersonnelBum(StgPersonnelBum personnelBum) throws Exception {
         Boolean response = false;
-        Session session = null;
+
+        Session session = sessionFactory.openSession();
+        Transaction tx = null;
         try {
-            session = sessionFactory.openSession();
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
             session.saveOrUpdate(personnelBum);
+            tx.commit();
             response = true;
+
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            logger.error(e);
+            throw e;
         } finally {
             session.close();
         }
+
         return response;
     }
 

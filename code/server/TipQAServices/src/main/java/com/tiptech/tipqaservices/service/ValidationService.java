@@ -1,4 +1,4 @@
-// LINT_TAG 6D13DB04E4106346C1F8A99EFDE516101D1B29EEADAA0841B61B82696F37C9C5
+// LINT_TAG B5C2241B666BDEEB122B2DA6EAAD7CD44AB324BC52B2665F4E194CC9455E706C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2666,13 +2666,13 @@ public class ValidationService {
         return response;
     }
 
-    public ResultAndMessage validateStockRoom(String value, List<String> aBusinessUnits, ValidationType aValidationType) {
+    public ResultAndMessage validateStockRoom(String value, String businessUnit, List<String> aBusinessUnits, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
         if(commonValidate(value, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
             GtStockRoom aRecord;
-            aRecord = gtStockRoomDao.getStockRoom(value, "A", aBusinessUnits);
+            aRecord = gtStockRoomDao.getStockRoom(value, "A", businessUnit, aBusinessUnits);
             resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getStockRoom()));
             if(!resultPair.isSuccessful) {
                 resultPair.message = constructFailMessage(aValidationType, "Stock Room", value);

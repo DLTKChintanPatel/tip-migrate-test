@@ -7,7 +7,6 @@
 
 package com.tiptech.tipqaweb.security;
 
-import com.tiptech.api.security.LoginController;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqaweb.security.model.JwtUser;
 import io.jsonwebtoken.Claims;

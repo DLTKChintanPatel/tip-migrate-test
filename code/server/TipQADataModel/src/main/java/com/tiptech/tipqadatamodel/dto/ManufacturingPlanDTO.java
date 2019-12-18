@@ -66,7 +66,8 @@ public class ManufacturingPlanDTO {
         this.priorPlanOnHold = (String)element[i++];
         this.auditRevision = element[i] == null ? 0 : ((BigDecimal)element[i]).longValue();
         i++;
-        this.rStatus = (String)element[i++];
+        this.rStatus = element[i] != null ? String.valueOf(element[i]) : "";
+        i++;
         this.changeCommentsMtsn = element[i] == null ? 0 : ((BigDecimal)element[i]).longValue();
         i++;
         this.changeCommentsAttachmentGrp = element[i] == null ? 0 : ((BigDecimal)element[i]).longValue();

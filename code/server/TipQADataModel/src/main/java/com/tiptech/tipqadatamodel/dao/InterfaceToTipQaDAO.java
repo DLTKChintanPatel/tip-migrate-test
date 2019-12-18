@@ -1187,6 +1187,11 @@ public class InterfaceToTipQaDAO {
                 try {
                     dbField = ((AbstractEntityPersister) sessionFactory.getClassMetadata(obj.getClass())).getPropertyColumnNames(prop)[0];
                     result.put(dbField, prop);
+                    
+                    String colReplace = dbField.replace("\"", "");   //Remove the quotes, we need PART_NUMBER, not "PART_NUMBER"
+                    colReplace = colReplace.replace("[", "");       //Remove the [, we need PART_NUMBER, not [PART_NUMBER
+                    colReplace = colReplace.replace("]", "");       //Remove the ], we need PART_NUMBER, not PART_NUMBER]
+                    result.put(colReplace, prop);
                 } catch (Exception e) {
                     e.printStackTrace();
                 }
@@ -1849,7 +1854,7 @@ public class InterfaceToTipQaDAO {
                         }
                         workOrder.setRouteRev(workOrder.getRouteRev() + 1);*/
                         
-                        if (!newRecord) {
+                        if (!newRecord && shouldRunWoRoutingForMfg(workOrder, routingInfo)) {
                             workOrder.setRouteRev(workOrder.getRouteRev() + 1);
                             gWorkOrderOperationStepsDAO.updateRouteRev(workOrder.getWorkOrder(), workOrder.getRouteRev());
                         }
@@ -3791,12 +3796,10 @@ public class InterfaceToTipQaDAO {
                         riPoLineItem.setHostMrpType(stgPoLineItem.getHostMrpType());
                         riPoLineItem.setHostOrganization(stgPoLineItem.getHostOrganization());
 
-                        riPoLineItem.setDateModified(stgPoLineItem.getHostLastModifiedDate());
+                        riPoLineItem.setDateModified(stgPoLineItem.getHostLastModifiedDate() != null ? stgPoLineItem.getHostLastModifiedDate() : dateUtils.getCurrentDBDate());
                         riPoLineItem.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                         riPoLineItem.setTranstat(stgPoLineItem.getTransType());
-
-
-
+                        
                         applyOverwriteSettings(logId, agentInfo, stgPoLineItem, riPoLineItem, newRecord,
                             new HashMap<>(), null);
 
@@ -5102,8 +5105,12 @@ public class InterfaceToTipQaDAO {
 
                     /*Inserting into TmPersonnelAudit*/
                     TmPersonnelAudit tmPersonnelAudit = new TmPersonnelAudit();
+                    String[] tmPersonnelNullPropertyNames = getNullPropertyNames(tmPersonnel);
+                     String[] defaultAuditPropToSkip = {"commentsTextString"};
+                     String[] propertiesToSkip = Stream.concat(Arrays.stream(tmPersonnelNullPropertyNames), Arrays.stream(defaultAuditPropToSkip))
+                                        .toArray(String[]::new);
                     applyOverwriteSettings(logId, agentInfo,tmPersonnel, tmPersonnelAudit,
-                            newRecord, new HashMap<>(),  getNullPropertyNames(tmPersonnel));
+                            true, new HashMap<>(), propertiesToSkip);
                     tmPersonnelAuditDAO.saveOrUpdatePersonnel(tmPersonnelAudit, true, agentInfo, logId, logs);
 
                     /*Update AcIds*/
@@ -5150,7 +5157,7 @@ public class InterfaceToTipQaDAO {
 
                     /*Inserting into TmPersonnelBumAudit*/
                     TmPersonnelBumAudit tmPersonnelBumAudit = new TmPersonnelBumAudit();
-                    copyProperties(tmPersonnelBum, tmPersonnelBumAudit, getNullPropertyNames(tmPersonnel));
+                    copyProperties(tmPersonnelBum, tmPersonnelBumAudit, getNullPropertyNames(tmPersonnelBum));
                     tmPersonnelBumAudit.setAllowBuAccess("T");
                     tmPersonnelBumAuditDAO.saveOrUpdateTmPersonnelBumAudit(tmPersonnelBumAudit, newRecord, logId, agentInfo, logs);
 
@@ -5196,7 +5203,7 @@ public class InterfaceToTipQaDAO {
         }
         return  response;
     }
-
+   
     public Boolean insertToTmPersonnel(TmPersonnel tmPersonnel, StgPersonnel stgPersonnel, AgentInfoDTO agentInfo, Long logId, Boolean newRecord, List<AgentLogDTO> logs) throws Exception {
         Boolean saveResult = true;
         String errorMessage = null;
@@ -5205,14 +5212,25 @@ public class InterfaceToTipQaDAO {
         Long maxPisn = tmPersonnelDAO.getMaxPisn();
         tmPersonnel.setPisn(maxPisn + 1);
         tmPersonnel.setRevision((newRecord) ? 1L : tmPersonnel.getRevision() + 1);
+        
+        Session session = sessionFactory.openSession();
+        Transaction tx = null;
         try {
-            Session session = sessionFactory.getCurrentSession();
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
             session.saveOrUpdate(tmPersonnel);
+            tx.commit();
         } catch (Exception e) {
             saveResult = false;
             errorMessage = e.getMessage();
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, errorMessage, logs);
             logger.error(e);
+            if(tx != null) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            session.close();
         }
         ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgPersonnel);
         return saveResult;

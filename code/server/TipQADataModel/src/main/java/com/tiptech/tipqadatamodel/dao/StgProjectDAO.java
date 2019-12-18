@@ -103,7 +103,7 @@ public class StgProjectDAO {
         project.setBusinessUnit(project.validate("BUSINESS_UNIT", project.getBusinessUnit(), 3, true, logId, agentInfo, agentLog, currentTime, list));
         project.setTransType(project.validate("TRANS_TYPE", project.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, list));
         project.setHostMrpType(project.validate("HOST_MRP_TYPE", project.getHostMrpType(), 12, false, logId, agentInfo, agentLog, currentTime, list));
-        project.setHostOrganization(project.validate("HOST_ORGANIZATION", project.getHostOrganization(), 10, true, logId, agentInfo, agentLog, currentTime, list));
+        project.setHostOrganization(project.validate("HOST_ORGANIZATION", project.getHostOrganization(), 10, (!"TIPQA".equals(agentInfo.getMrpType())), logId, agentInfo, agentLog, currentTime, list));
         project.setProject(project.validate("PROJECT", project.getProject(), 50, true, logId, agentInfo, agentLog, currentTime, list));
         project.setProjectDesc(project.validate("PROJECT_DESC", project.getProjectDesc(), 60, false, logId, agentInfo, agentLog, currentTime, list));
         project.setTaskNumber(project.validate("TASK_NUMBER", project.getTaskNumber(), 30, false, logId, agentInfo, agentLog, currentTime, list));

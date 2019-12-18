@@ -1,4 +1,4 @@
-// LINT_TAG 4D3A0692DAB3AD314547A1DEE019BE67FFEF32E46D8DB7F040EA641F2DD95D9C
+// LINT_TAG 2D22699D502A8D84624069BC7064328BB2870865C04E98382974D28DF6EACE4B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -843,7 +843,7 @@ public class GageAndToolService {
     public GtTypeRespDTO getGtType(GtTypeGetRequestDTO req) {
         GtTypeRespDTO response = new GtTypeRespDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        GtType gtType = gtTypeDao.getGtType(req.getGtType(), buList);
+        GtType gtType = gtTypeDao.getGtType(req.getGtType(), req.getBusinessUnit(), buList);
         response.setGtType(gtType);
         return response;
     }
@@ -914,7 +914,7 @@ public class GageAndToolService {
             response.setMessage("DUPLICATE_GTMASTER");
         } else {
             List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-            GtType gtType = gtTypeDao.getGtType(req.getGtype(), buList);
+            GtType gtType = gtTypeDao.getGtType(req.getGtype(), req.getBusinessUnit(), buList);
             
             String resp = validateGtMasterData(req, gtType, req.isUserAcceptedAllWarnings());
             if (!("".equals(resp))) {
@@ -1086,7 +1086,7 @@ public class GageAndToolService {
         ValidationType validation = ValidationType.Off;
 
         validation = ValidationType.Validation; //Must be valid
-        resultPair = validationService.validateStockRoom(gtMaster.getStockRoom(), businessUnitList, validation);
+        resultPair = validationService.validateStockRoom(gtMaster.getStockRoom(), businessUnit, businessUnitList, validation);
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.put("stockRoom", validation.getText());
         }
@@ -1432,7 +1432,7 @@ public class GageAndToolService {
         Map<String, Map<String, String>> failsList = new HashMap();
         Date currentDbDate = dateUtils.getCurrentDBDate();
         List<GtTransactionInFromSupplierDTO> transactionList = request.getTransactionList();
-        GtType gtType = gtTypeDao.getGtType(request.getGtType(), businessUnitList);
+        GtType gtType = gtTypeDao.getGtType(request.getGtType(), request.getBusinessUnit(), businessUnitList);
         for (GtTransactionInFromSupplierDTO transaction : transactionList) {
             Map<String, String> fails = validateTransactionInFromSupplier(gtType, request.getWarningAccepted(), businessUnitList,
                     transaction);
@@ -1489,7 +1489,7 @@ public class GageAndToolService {
         Map<String, Map<String, String>> failsList = new HashMap();
         Date currentDbDate = dateUtils.getCurrentDBDate();
         List<GtTransactionInFromCustomerDTO> transactionList = request.getTransactionList();
-        GtType gtType = gtTypeDao.getGtType(request.getGtType(), businessUnitList);
+        GtType gtType = gtTypeDao.getGtType(request.getGtType(), request.getBusinessUnit(), businessUnitList);
         for (GtTransactionInFromCustomerDTO transaction : transactionList) {
             Map<String, String> fails = validateTransactionInFromCustomer(gtType, request.getWarningAccepted(), businessUnitList,
                     transaction);
@@ -1553,7 +1553,7 @@ public class GageAndToolService {
         Map<String, Map<String, String> > failsList = new HashMap();
         Date currentDbDate = dateUtils.getCurrentDBDate();
         List<GtTransactionInByEmployeeRequestDTO> transactionList = request.getTransactionList();
-        GtType gtType = gtTypeDao.getGtType(request.getGtType(), businessUnitList);
+        GtType gtType = gtTypeDao.getGtType(request.getGtType(), request.getBusinessUnit(), businessUnitList);
         
         for(GtTransactionInByEmployeeRequestDTO transaction : transactionList){
             GtCommonTransactionInDataDTO commonData = new GtCommonTransactionInDataDTO();
@@ -1621,12 +1621,12 @@ public class GageAndToolService {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         Date currentDbDate = dateUtils.getCurrentDBDate();
         List<String> transactionToolList = request.getTransactionToolList();
-        GtType gtTypeMain = gtTypeDao.getGtType(request.getGtType(), businessUnitList);
+        GtType gtTypeMain = gtTypeDao.getGtType(request.getGtType(), request.getBusinessUnit(), businessUnitList);
 //        AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(request.getEmployee(), request.getBusinessUnit());
 //        request.setEmpSupervisor(acIdsBum.getSupervisor());
         Map<String, String> fails = validateTransactionOutByEmployee(gtTypeMain, request.getWarningAccepted(), businessUnitList, request.getEmployeeScreenInfo(), request.getBusinessUnit(), transactionToolList);
-
-        if(fails.isEmpty()){
+        
+        if(fails.isEmpty() || request.isContinueCheckOut()){
             List<GtCheckoutPreventValidInfo> failedToolInfo = new ArrayList<>();
             List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
             List<CheckOutToolDisplayMessageDTO> checkedOutToolMessageList = new ArrayList<>();
@@ -1653,7 +1653,10 @@ public class GageAndToolService {
             // Perfomed cause Handheld does this. Need to check req if we need this
 //            this.insertGtTransactionAuditRecord(request.getEmployee(), request.getBusinessUnit(), transactionToolList.size(), remoteHost, ASSET_TRANSACTION_TYPE.CHECK_OUT_EMPLOYEE);
         }
-        response.setFailsList(fails);
+        //Added to get rid of looping report messages
+        if(!fails.isEmpty() && request.isContinueCheckOut() == false){
+            response.setFailsList(fails);
+        }
         return response;
         
     }
@@ -1861,7 +1864,7 @@ public class GageAndToolService {
 //        gtMaster.setPriority();
         if("T".equals(gtType.getCalculateToolUsage()) || "B".equals(gtType.getCalculateToolUsage())){
             // For Calibration
-            if( "Uses".equals(gtMaster.getFrequencyType())){
+            if( "Uses".equalsIgnoreCase(gtMaster.getFrequencyType())){
                 gtMaster.setTotalNumUses(!isNull(gtMaster.getTotalNumUses()) ? gtMaster.getTotalNumUses() +1 : 1);
                 gtMaster.setCalUses(!isNull(gtMaster.getCalUses()) ? gtMaster.getCalUses() +1 : 1);
                 if(!isNull(gtMaster.getCalUses()) && !isNull(gtMaster.getFrequency()) && Objects.equals(gtMaster.getCalUses(), gtMaster.getFrequency())){
@@ -1937,7 +1940,7 @@ public class GageAndToolService {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         Date currentDbDate = dateUtils.getCurrentDBDate();
         List<String> transactionToolList = request.getTransactionToolList();
-        GtType gtTypeMain = gtTypeDao.getGtType(request.getGtType(), businessUnitList);
+        GtType gtTypeMain = gtTypeDao.getGtType(request.getGtType(), request.getBusinessUnit(), businessUnitList);
         Map<String, String> fails = validateTransactionOutToSupplier(gtTypeMain, request.getWarningAccepted(), request.getSupplierScreenInfo(), request.getBusinessUnit(), businessUnitList, transactionToolList);
 
         if(fails.isEmpty()){
@@ -1975,7 +1978,7 @@ public class GageAndToolService {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         Date currentDbDate = dateUtils.getCurrentDBDate();
         List<String> transactionToolList = request.getTransactionToolList();
-        GtType gtTypeMain = gtTypeDao.getGtType(request.getGtType(), businessUnitList);
+        GtType gtTypeMain = gtTypeDao.getGtType(request.getGtType(), request.getBusinessUnit(), businessUnitList);
         Map<String, String> fails = validateTransactionOutToCustomer(gtTypeMain, request.getWarningAccepted(), request.getCustomerScreenInfo(), businessUnitList);
 
         if(fails.isEmpty()){
@@ -2016,7 +2019,7 @@ public class GageAndToolService {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         Date currentDbDate = dateUtils.getCurrentDBDate();
         List<String> transactionToolList = request.getTransactionToolList();
-        GtType gtTypeMain = gtTypeDao.getGtType(request.getGtType(), businessUnitList);
+        GtType gtTypeMain = gtTypeDao.getGtType(request.getGtType(), request.getBusinessUnit(), businessUnitList);
         Map<String, String> fails = validateTransactionOutToTransfer(request.getWarningAccepted(), request.getBusinessUnit(), businessUnitList, transactionToolList);
         if (fails.isEmpty() && !transactionToolList.isEmpty()) {
             List<GtCheckoutPreventValidInfo> failedToolInfo = new ArrayList<>();
@@ -2068,7 +2071,7 @@ public class GageAndToolService {
     public DateOfExpectedReturnForGtCheckOutResponseDTO getDateOfExpectedReturnForCheckOut(DateOfExpectedReturnForGtCheckOutRequestDTO request) throws SQLException{
         DateOfExpectedReturnForGtCheckOutResponseDTO response = new DateOfExpectedReturnForGtCheckOutResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        GtType gtTypeMain = gtTypeDao.getGtType(request.getGtType(), businessUnitList);
+        GtType gtTypeMain = gtTypeDao.getGtType(request.getGtType(), request.getBusinessUnit(), businessUnitList);
         Date dateOfExpectedReturn = assetManagementService.calculateToolDueDate(gtTypeMain.getBusinessUnit(), null, gtTypeMain);
         response.setDateOfExpectedReturn(dateOfExpectedReturn);
         return response;
@@ -2081,7 +2084,7 @@ public class GageAndToolService {
         Map<String, Map<String, String> > failsList = new HashMap();
         Date currentDbDate = dateUtils.getCurrentDBDate();
         List<GtTransactionInTransferInDTO> transactionList = request.getTransactionList();
-        GtType gtType = gtTypeDao.getGtType(request.getGtType(), businessUnitList);
+        GtType gtType = gtTypeDao.getGtType(request.getGtType(), request.getBusinessUnit(), businessUnitList);
         for(GtTransactionInTransferInDTO transaction : transactionList){
             GtCommonTransactionInDataDTO commonData = new GtCommonTransactionInDataDTO();
             BeanUtils.copyProperties(transaction, commonData);
@@ -2303,7 +2306,7 @@ public class GageAndToolService {
         Map<String, Map<String, String> > failsList = new HashMap();
         Date currentDate = dateUtils.getCurrentDBDate();
         List<GtIssuedToUpdateDTO> transactionList = request.getTransactionList();
-        GtType gtType = gtTypeDao.getGtType(request.getGtType(), businessUnitList);
+        GtType gtType = gtTypeDao.getGtType(request.getGtType(), request.getBusinessUnit(), businessUnitList);
         
         for(GtIssuedToUpdateDTO transaction : transactionList){
             Map<String, String> fails = validateIssuedToUpdate(gtType, request.getWarningAccepted(), request.getBusinessUnit(),
@@ -2557,7 +2560,7 @@ public class GageAndToolService {
         GtProcCalibResultsResponseDTO response = null;
         List<String> businessUnitList = null;
         businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        GtType gtType = gtTypeDao.getGtType(request.getGtType(), businessUnitList);
+        GtType gtType = gtTypeDao.getGtType(request.getGtType(), request.getBusinessUnit(), businessUnitList);
         GtMaster gtMaster = gtMasterDAO.getGtMaster(request.getBusinessUnit(), request.getGtCalRecordDTO().getToolNum());
         GtCalRecord gtCalRecord = gtCalRecordDAO.getGtCalRecord(request.getBusinessUnit(), request.getGtCalRecordDTO().getGtsn());
         GtCalRecord gtCalRecordFromReq =  gtCalRecord.clone();
@@ -2619,7 +2622,7 @@ public class GageAndToolService {
                 
                 if(request.getRecordType().equals(EnumTypes.GT_RECORD_TYPE.CALIBRATION.toString())){
                     // DDD 4/8/2019: After to talking to NJP only update excalation and next calibration due date when completing
-                    if("P".equals(gtCalRecordFromReq.getCalPassFail()) && !isNullorEmpty(gtType.getCalDueConfig())  && !isNullorEmpty(gtMaster.getFrequencyType()) && !"Uses".equals(gtMaster.getFrequencyType()) && !isNull(gtMaster.getFrequency()) && gtMaster.getFrequency() > 0){
+                    if("P".equals(gtCalRecordFromReq.getCalPassFail()) && !isNullorEmpty(gtType.getCalDueConfig())  && !isNullorEmpty(gtMaster.getFrequencyType()) && !"Uses".equalsIgnoreCase(gtMaster.getFrequencyType()) && !isNull(gtMaster.getFrequency()) && gtMaster.getFrequency() > 0){
                         Date baseDate = null;
                         if("T".equals(gtType.getCalDueConfig())){
                             baseDate = today;
@@ -2898,7 +2901,7 @@ public class GageAndToolService {
             GtMaster gtMaster = gtMasterDAO.getGtMaster(businessUnit, record.getToolNum());
             gtMaster.setToolNumRev(gtMaster.getToolNumRev() != null? gtMaster.getToolNumRev() + 1 : null);
             if(inspType.equals(EnumTypes.GT_RECORD_TYPE.CALIBRATION.toString())){
-                if(("T".equals(calculateToolUsage) || "B".equals(calculateToolUsage)) && "Uses".equals(gtMaster.getFrequencyType())){
+                if(("T".equals(calculateToolUsage) || "B".equals(calculateToolUsage)) && "Uses".equalsIgnoreCase(gtMaster.getFrequencyType())){
                     gtMaster.setTotalNumUses(gtMaster.getTotalNumUses() != null? gtMaster.getTotalNumUses() + 1 : 1);
                     gtMaster.setCalUses(gtMaster.getCalUses() != null? gtMaster.getCalUses() + 1 : 1);
                     if(Objects.equals(gtMaster.getCalUses(), gtMaster.getFrequency())){

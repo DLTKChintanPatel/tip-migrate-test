@@ -7,10 +7,12 @@ import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import java.util.List;
+import javax.transaction.Transactional;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
+import org.hibernate.Transaction;
 import org.hibernate.SessionFactory;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -26,39 +28,46 @@ public class AcIdsDAO {
     @Autowired
     private AgentLog agentLog;
 
-    public AcIds getAcIdsByPersonnelId(String personnelId, AgentInfoDTO agentInfo, Long logId, List<AgentLogDTO> logs) {
+    @Transactional
+    public AcIds getAcIdsByPersonnelId(String personnelId, AgentInfoDTO agentInfo, Long logId, List<AgentLogDTO> logs) throws Exception {
         AcIds acIds = new AcIds();
-        Session session = null;
         try {
-            session = sessionFactory.openSession();
+            Session session = sessionFactory.getCurrentSession();
             Criteria cr = session.createCriteria(AcIds.class);
             cr.add(Restrictions.eq("personnelId", personnelId));
             acIds = (AcIds) cr.uniqueResult();
-            session.close();
         } catch (Exception e) {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "getAcIdsByPersonnelId record: Exception " + e.getMessage(), logs);
-        } finally {
-            session.close();
-        }
+            logger.error(e);
+            throw e;
+        } 
         return acIds;
     }
 
-    public Boolean saveOrUpdateAcIds(AcIds acIds, boolean newRecord, AgentInfoDTO agentInfo, Long logId, List<AgentLogDTO> logs) {
+    public Boolean saveOrUpdateAcIds(AcIds acIds, boolean newRecord, AgentInfoDTO agentInfo, Long logId, List<AgentLogDTO> logs) throws Exception {
         Boolean response = true;
-        Session session = null;
+        Session session = sessionFactory.openSession();
+        Transaction tx = null;
         try {
-            session = sessionFactory.openSession();
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
             if (newRecord) {
                 session.save(acIds);
             } else {
                 session.update(acIds);
             }
+            tx.commit();
             response = true;
         } catch (Exception e) {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "saveOrUpdateAcIds record: Exception " + e.getMessage(), logs);
-        } finally {
+            logger.error(e);
+            if(tx != null) {
+                tx.rollback();
+            }
+            throw e;
+        }  finally {
             session.close();
         }
         return response;

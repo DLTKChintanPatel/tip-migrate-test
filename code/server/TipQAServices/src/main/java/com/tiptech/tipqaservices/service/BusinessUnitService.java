@@ -1,4 +1,4 @@
-// LINT_TAG 72E659305C9F91A436CD29A627152156E2D6FEFE861C67F02BEA5DD349FB669A
+// LINT_TAG 5B3D36BEC7CE851B81B3E8E3152386FDAA70BBBEA08407CDBABE7ECE3B56BBCF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -207,7 +207,7 @@ public class BusinessUnitService {
         List<String> businessUnitList = new ArrayList<>();
         
         if (gBusinessUnit != null) {
-            String allowQueryLbuCodeMaint = !isNull(userInfo) ? userInfo.getConsolidatedSecurityGroup().getAllowQueryLbuCodeMaint() : "T"; // For API's when user will not login
+            String allowQueryLbuCodeMaint = !isNull(userInfo) && !isNull(userInfo.getConsolidatedSecurityGroup()) ? userInfo.getConsolidatedSecurityGroup().getAllowQueryLbuCodeMaint() : "T"; // For API's when user will not login
             if (gBusinessUnit.getParentBu() != null) {
                 if (gBusinessUnit.getBusinessUnit().compareTo(gBusinessUnit.getParentBu()) == 0) {
                     if ("T".equals(allowQueryLbuCodeMaint)) {
@@ -525,10 +525,10 @@ public class BusinessUnitService {
         List<String> buList = new ArrayList<>();
         if (StringUtils.isNotEmpty(typeName) && StringUtils.isNotEmpty(typeBusUnit)) {
             buList.add(typeBusUnit);
-            gtType = gtTypeDao.getGtType(session, typeName, buList);
+            gtType = gtTypeDao.getGtType(session, typeName, typeBusUnit, buList);
         } else {
             buList.add("PRD");
-            gtType = gtTypeDao.getGtType(session, "DFLT", buList);
+            gtType = gtTypeDao.getGtType(session, "DFLT", busUnit, buList);
         }
         GtType newGt;
         if ( gtType == null ) {

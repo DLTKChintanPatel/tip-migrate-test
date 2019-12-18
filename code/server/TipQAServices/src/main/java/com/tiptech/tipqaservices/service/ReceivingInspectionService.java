@@ -1,4 +1,4 @@
-// LINT_TAG 39678779040DFDB98BFFF0E7B5D0E6620B8E4C9B7F615699E39EDF963EF3FAC3
+// LINT_TAG A0C082DCD1929815FF04355AFE2B21128D0D4DABC5AD43CE0E5B483B47690B39
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3065,12 +3065,23 @@ public class ReceivingInspectionService {
             }
 
             receivingDAO.saveRiRecord(session, riRecord);
-
+            if(isNew){
+                SrReceiver newSrRecRecord = new SrReceiver();
+                newSrRecRecord.setReceiverNum(riRecord.getReceiverNum());
+                newSrRecRecord.setSrReceiverPk(0);
+                newSrRecRecord.setSrReceiverId(0);
+                newSrRecRecord.setBusinessUnit(riRecord.getBusinessUnit());
+                newSrRecRecord.setLotQty(riRecord.getLotQty());
+                newSrRecRecord.setScheduleDate(utilDAO.getDBCurrentDate());
+                newSrRecRecord.setDateOrgPromised(utilDAO.getDBCurrentDate());
+                newSrRecRecord.setRStatus("A");
+                srReceiverDAO.updateSaveSrReceiver(newSrRecRecord, true);
+            }
             RIIdentificationRequestDTO req = new RIIdentificationRequestDTO();
             req.setBusinessUnit(riRecord.getBusinessUnit());
             req.setRisn(riRecord.getRisn());
             response = getRiIdentificationRecord(req);
-
+            
         } else {
 
             response.setMessage(message);
@@ -5568,6 +5579,13 @@ public class ReceivingInspectionService {
         } else if (isInterfaceBeingUsed(MRP_TYPE.ORACLE, webInterfaceProfiles, bu)) {
             if(!"C".equals(riRecord.getInspStatus()) && "T".equals(bu.getSendOnlyCompletedReceiver())) {
                 return;
+            } else if("C".equals(riRecord.getInspStatus()) && "T".equals(bu.getSendOnlyCompletedReceiver())) {
+                //When SendOnlyCompletedReceiver is True then we need to send all quantities to host in one shot
+                gHostTrans.setQtyAccepted(riRecordQtyAccepted);
+                gHostTrans.setQtyRejected(riRecordQtyRejected);
+                gHostTrans.setQtyMrb(riRecordQtyMrb);
+                gHostTrans.setQtyScrap(riRecordQtyScrap);
+                gHostTrans.setQtyDestroyed(riRecordQtyDestroyed);
             }
             List<GWarehouse> warehouses = warehouseDAO.getWarehouseList(buList, riRecord.getWarehouse(), null, null, null, null);
             if (warehouses.size() == 1) {
