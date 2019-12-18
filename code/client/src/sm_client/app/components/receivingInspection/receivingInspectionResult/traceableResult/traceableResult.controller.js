@@ -56,6 +56,7 @@ class TraceableResultController extends RIResultController {
             this.initializeRiIdentificationFields().then(() =>{
                 this.loadGridData(this);
                 this.loadData();
+                this.setAccess();
             });
         } else {
             this.loadGridData(this);

@@ -1,4 +1,4 @@
-// LINT_TAG 15AF7A629FFCD511CE3D4867CB0A44C6FB7BFD7AD77537629A2F0E634D48CE72
+// LINT_TAG 24A61FAC83FE9F39FAE661D802DDABE2B99F3072CDAA61DCF312D44FDD760B24
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -357,7 +357,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             let planApprovalStatus = this.domain.currentSelectedSpecificInstructionRecord.planApprovalStatus;
             let manufacturingPlansPlanNumber = this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber;
             let specificInstructionsPlanNumber = this.domain.currentSelectedSpecificInstructionRecord.planNumber;
-            let condition = planApprovalStatus != 'NEW' 
+            let condition = planApprovalStatus != 'NEW'
             || manufacturingPlansPlanNumber != specificInstructionsPlanNumber
             || this.mdManufacturingPlanDomain.currentSelectedRecord.rStatus != 'A';
             this.screenIsViewOnly |= condition;

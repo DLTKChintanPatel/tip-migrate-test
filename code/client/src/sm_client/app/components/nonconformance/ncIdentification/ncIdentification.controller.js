@@ -1,4 +1,4 @@
-// LINT_TAG 98B17F682F5271755B025F3C29B9C1ED4DEBEE7151A9D50DF6395F17E57514F9
+// LINT_TAG 6AED00D1B6C99A94FA42FCC1AFD771E50D93930C1FF56DA82A91DCD0744F562D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -6110,19 +6110,15 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     saveRiTransactForTraceable() {
-        let serialNumberArray = this.stateParams.ncDataInfo.ncRecordParams.serialMaster.map(row=> row.serialNumber);
+        // let serialNumberArray = this.stateParams.ncDataInfo.ncRecordParams.serialMaster.map(row=> row.serialNumber);
         let tranactList = this.stateParams.ncDataInfo.transactionList;
         if (tranactList && tranactList.length > 0 ) {
-            let transListToSave =  [];
             for (let transRec of  tranactList) {
-                if (serialNumberArray.indexOf(transRec.beginningSn) >= 0) {
-                    transRec.riNcsn = this.ncRecord.ncsn;
-                    transListToSave.push(transRec);
-                }
+                transRec.riNcsn = this.ncRecord.ncsn;
             }
             let parentRecord = this.stateParams.ncDataInfo.parentRecord;
             let updateRiTransactList = {
-                "transactList": transListToSave,
+                "transactList": tranactList,
                 "businessUnit": parentRecord.businessUnit,
                 "risn":         parentRecord.risn
             };

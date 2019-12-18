@@ -1,4 +1,4 @@
-// LINT_TAG 9278830D48BCEBFD93BC447069599B9A041EE70CE413E98070E544360218C5AE
+// LINT_TAG 482A5422AA44376412CBD9D4B43880C2DA37F2BF95F02A2407A870730B8399FC
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -56,7 +56,11 @@ class AuditListController extends AuditProcessController {
             "ctx":          this
         };
 
-        if (this.domain.getAuditList().length > 0) {
+        if (this.passedQuery) {
+            this.mapSource = null;
+            this.loadAuditList(this.passedQuery);
+            this.passedQuery = null;
+        } else if (this.domain.getAuditList().length > 0) {
             this.auditListGridData = this.domain.getAuditList();
             if (this.auditListGridData && this.auditListGridData.length > 0) {
                 this.pivotGridConfig = updatePivotGridConfig(this.auditListGridData);
@@ -65,8 +69,6 @@ class AuditListController extends AuditProcessController {
                 "store":    this.auditListGridData,
                 "paginate": false
             });
-        } else if (this.passedQuery) {
-            this.loadAuditList(this.passedQuery);
         } else {
             this.refreshData();
         }

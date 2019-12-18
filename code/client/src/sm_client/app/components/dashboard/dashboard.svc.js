@@ -1,4 +1,4 @@
-// LINT_TAG D2DA0BD50A76CCD2F185F5DCBB48D473B26EF17A20C58357063636305C694AAE
+// LINT_TAG 3AD8BF5AC8E957BCC9AA30D801F9A576305BE73EC1E0D40BBD3E084C0E50EFFC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -385,7 +385,7 @@ class DashboardService {
                                     ]
                                 };
                                 params.conditions = JSON.stringify(cond);
-                                self.$state.go('app.documentviewer.documentviewerlist', { "data": { "params": params } } );
+                                self.$state.go('app.documentmanagement.dmprocess.dmlist', { "data": { "params": params } } );
                             })
                             .appendTo(container);
                     } else {

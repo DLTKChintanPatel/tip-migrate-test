@@ -1,4 +1,4 @@
-// LINT_TAG 1B41FCBD2A82557D9440EC079925264BA791C2CBBA53250F5CD7925B282D2A09
+// LINT_TAG 7328B30F0BF0E310DDBD81EDC7F62162DC48D620C3428DDDE4816EE8925233B7
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -84,7 +84,11 @@ class CaListController extends CorrectiveActionController {
         this.domain.setIsStateFromCaUIConfig( false );
         this.applyMenuItemAccess ();
 
-        if ( this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && !this.passedQuery) {
+        if (this.passedQuery) {
+            this.mapSource = null;
+            this.loadCAList(this.passedQuery);
+            this.passedQuery = null;
+        } else if ( this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && !this.passedQuery) {
             this.caListGridData = this.domain.getGridResults();
             this.pivotGridConfig = updatePivotGridConfig( this.caListGridData );
             this.mapSource = new DevExpress.data.DataSource( {
@@ -92,8 +96,6 @@ class CaListController extends CorrectiveActionController {
                 "paginate": false,
                 "pageSize": 8
             } );
-        } else if (this.passedQuery) {
-            this.loadCAList(this.passedQuery);
         } else {
             this.refreshData();
         }
@@ -216,22 +218,24 @@ class CaListController extends CorrectiveActionController {
                     self.changeSelectedRow(false);
                 }
 
-                self.mapSource.filter(self.filter ? self.filter : null);
-                self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
-                self.domain.setCurrentGridResults(self.mapSource.store() ? self.mapSource.store()._array : []);
+                if (self.mapSource) {
+                    self.mapSource.filter(self.filter ? self.filter : null);
+                    self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+                    self.domain.setCurrentGridResults(self.mapSource.store() ? self.mapSource.store()._array : []);
 
-                let self_ = this;
-                if (self.filter || self.sortOptions) {
-                    self_.mapSource.load()
-                        .done(function (items) {
-                            $log.info('My filtered datasource', items);
-                            self_.domain.setCurrentGridResults(items);
-                            if (!self_.domain.selectedListRow || self_.domain.currentGridResults.indexOf(self_.domain.selectedListRow) < 0) {
-                                self_.domain.currentCaRecordIndex = 0;
-                                self_.domain.selectedListRow = self_.domain.currentGridResults[0];
-                            }
-                            self_.changeSelectedRow();
-                        });
+                    let self_ = this;
+                    if (self.filter || self.sortOptions) {
+                        self_.mapSource.load()
+                            .done(function (items) {
+                                $log.info('My filtered datasource', items);
+                                self_.domain.setCurrentGridResults(items);
+                                if (!self_.domain.selectedListRow || self_.domain.currentGridResults.indexOf(self_.domain.selectedListRow) < 0) {
+                                    self_.domain.currentCaRecordIndex = 0;
+                                    self_.domain.selectedListRow = self_.domain.currentGridResults[0];
+                                }
+                                self_.changeSelectedRow();
+                            });
+                    }
                 }
             }
 
