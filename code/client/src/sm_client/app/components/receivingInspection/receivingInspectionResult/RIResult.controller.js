@@ -83,8 +83,7 @@ class RIResultController extends ReceivingInspectionController {
             this.domain.setFlagChange(false);
         });
 
-        this.editAccessBasedOnModuleSetup = this.domain.allowViewEditInspections || (!this.objectIsEmpty(this.domain.currentSelectedRI)  && this.domain.currentSelectedRI.startedBy == this.userData.loginId);
-        this.fieldReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || !this.editAccessBasedOnModuleSetup;
+        this.setAccess();
         this.getAttachmentSettings();
         this.loadUILayout();
 
@@ -105,6 +104,11 @@ class RIResultController extends ReceivingInspectionController {
             }, 300);
         }
         this.loadRiCritRequiredToolsValidationData();
+    }
+
+    setAccess() {
+        this.editAccessBasedOnModuleSetup = this.domain.allowViewEditInspections || (!this.objectIsEmpty(this.domain.currentSelectedRI)  && this.domain.currentSelectedRI.startedBy == this.userData.loginId);
+        this.fieldReadOnly = this.domain.isScreenReadOnly || this.objectIsEmpty(this.domain.currentSelectedRI) || !this.editAccessBasedOnModuleSetup;
     }
 
     loadData() {
@@ -1348,12 +1352,12 @@ class RIResultController extends ReceivingInspectionController {
             "lotControlled":               this.isLotControlled(mrbSerials),
             "selectLinesNotSerialNumbers": true,
             "selectedFailedCriteria":      this.selectedFailedCriteria,
-            "transactionList":             this.domain.modifiedRiIdentRec.transactList
+            "transactionList":             this.getMrbSerials()
         };
         this.findFormLoaded.tiplinkednccreationprompt = true;
         this.timeout(() => {
             openLinkedNcCreationPrompt(this, params);
-        }, 0);
+        }, 100);
 
         function getUniqueCriterias(criteriaList) {
             criteriaList.sort( ( a, b ) =>{
