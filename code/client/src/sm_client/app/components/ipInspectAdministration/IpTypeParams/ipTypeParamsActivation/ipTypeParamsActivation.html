@@ -8,7 +8,7 @@
                         <label>{{vm.vari[0].INSPECTION_TYPE}}</label>
                     </div>
                     <div class="col-md-3 col-sm-6 col-xs-6" >
-                        <input id="typeCodeFld" type="text" class="form-control" max-length="10" ng-change="vm.ipTypeChanged()" ng-disabled="vm.domain.selectedListRow.ipTypePk > 0 ||!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.typeCode" ng-blur="vm.validateIpTypeExist()" capitalize="true" name="typeCodeFld" autocomplete="off"/>
+                        <input id="typeCodeFld" type="text" class="form-control" maxlength="10" ng-change="vm.ipTypeChanged()" ng-disabled="vm.domain.selectedListRow.ipTypePk > 0 ||!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.typeCode" ng-blur="vm.validateIpTypeExist()" capitalize="true" name="typeCodeFld" autocomplete="off"/>
                     </div>
                     <div class="col-md-2 col-sm-6 col-xs-6 ">
                         <label>{{vm.vari[0].DESCRIPTION}}</label>
