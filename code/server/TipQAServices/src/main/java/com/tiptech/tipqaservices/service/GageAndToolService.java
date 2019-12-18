@@ -1260,7 +1260,7 @@ public class GageAndToolService {
         
         if (warningAccepted.contains("contract") == false) {
             validation = ValidationType.fromString(gtType.getContractValidate());
-            resultPair = validationService.validateContract(commonData.getContract(), businessUnitList, validation);
+            resultPair = validationService.validateContract(commonData.getContract(), businessUnit, businessUnitList, validation);
             if (addThisFailure(resultPair, validation, false)) {
                 fails.put("contract", validation.getText());
             }
@@ -1341,7 +1341,7 @@ public class GageAndToolService {
         return fails;
     }
     
-    private Map<String, String> validateTransactionOutToCustomer(GtType gtType, List<String> warningAccepted, CheckOutToCustScreenInfoObj commonData, List<String> businessUnitList) {
+    private Map<String, String> validateTransactionOutToCustomer(GtType gtType, List<String> warningAccepted, CheckOutToCustScreenInfoObj commonData, String businessUnit, List<String> businessUnitList) {
         Map<String, String> fails = new HashMap();
 //        GBusinessUnit businessUnitObj = businessUnitDAO.getGBusinessUnit(businessUnit);
         ResultAndMessage resultPair;
@@ -1356,7 +1356,7 @@ public class GageAndToolService {
         
         if (warningAccepted.contains("owningContract") == false) {
             validation = ValidationType.fromString(gtType.getContractValidate());
-            resultPair = validationService.validateContract(commonData.getContract(), businessUnitList, validation);
+            resultPair = validationService.validateContract(commonData.getContract(), businessUnit, businessUnitList, validation);
             if (addThisFailure(resultPair, validation, false)) {
                 fails.put("owningContract", validation.getText());
             }
@@ -1388,7 +1388,7 @@ public class GageAndToolService {
         return fails;
     }
 
-    private Map<String, String> validateTransactionInFromCustomer(GtType gtType, List<String> warningAccepted,
+    private Map<String, String> validateTransactionInFromCustomer(GtType gtType, List<String> warningAccepted, String businessUnit,
             List<String> businessUnitList, GtTransactionInFromCustomerDTO itemSepecificData) {
         GtCommonTransactionInDataDTO commonData = new GtCommonTransactionInDataDTO();
         BeanUtils.copyProperties(itemSepecificData, commonData);
@@ -1402,7 +1402,7 @@ public class GageAndToolService {
         }
         if (warningAccepted.contains("owningContract") == false) {
             validation = ValidationType.fromString(gtType.getContractValidate());
-            resultPair = validationService.validateContract(itemSepecificData.getOwningContract(), businessUnitList, validation);
+            resultPair = validationService.validateContract(itemSepecificData.getOwningContract(), businessUnit, businessUnitList, validation);
             if (addThisFailure(resultPair, validation, false)) {
                 fails.put("owningContract", validation.getText());
             }
@@ -1491,7 +1491,7 @@ public class GageAndToolService {
         List<GtTransactionInFromCustomerDTO> transactionList = request.getTransactionList();
         GtType gtType = gtTypeDao.getGtType(request.getGtType(), request.getBusinessUnit(), businessUnitList);
         for (GtTransactionInFromCustomerDTO transaction : transactionList) {
-            Map<String, String> fails = validateTransactionInFromCustomer(gtType, request.getWarningAccepted(), businessUnitList,
+            Map<String, String> fails = validateTransactionInFromCustomer(gtType, request.getWarningAccepted(), request.getBusinessUnit(), businessUnitList,
                     transaction);
             if (!fails.isEmpty()) {
                 failsList.put(transaction.getToolNum(), fails);
@@ -1980,7 +1980,7 @@ public class GageAndToolService {
         Date currentDbDate = dateUtils.getCurrentDBDate();
         List<String> transactionToolList = request.getTransactionToolList();
         GtType gtTypeMain = gtTypeDao.getGtType(request.getGtType(), request.getBusinessUnit(), businessUnitList);
-        Map<String, String> fails = validateTransactionOutToCustomer(gtTypeMain, request.getWarningAccepted(), request.getCustomerScreenInfo(), businessUnitList);
+        Map<String, String> fails = validateTransactionOutToCustomer(gtTypeMain, request.getWarningAccepted(), request.getCustomerScreenInfo(), request.getBusinessUnit(), businessUnitList);
 
         if(fails.isEmpty()){
             List<GtCheckoutPreventValidInfo> failedToolInfo = new ArrayList<>();

@@ -1541,7 +1541,7 @@ public class NonconformanceService {
         }
 
         validation = ValidationType.fromString(aType.getContractValidate());
-        resultPair = validationService.validateContract(aNonconformance.getNcContract(), businessUnitList, validation);
+        resultPair = validationService.validateContract(aNonconformance.getNcContract(), businessUnit, businessUnitList, validation);
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.put("ncContract", validation.getText());
         }

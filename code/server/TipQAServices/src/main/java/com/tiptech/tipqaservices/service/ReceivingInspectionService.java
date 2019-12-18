@@ -2961,7 +2961,7 @@ public class ReceivingInspectionService {
 
         if(!"S".equals(rec.getIitype()) || "T".equals(riSetup.getAppliesToSiContract())) {
             validationType = ValidationType.fromString(riSetup.getContractValidate());
-            resultPair = validationService.validateContract(session, rec.getContract(), buList, validationType);
+            resultPair = validationService.validateContract(session, rec.getContract(), businessUnit, buList, validationType);
             addThisFailure(fails, resultPair, validationType, "contract", warningsAccepted);
         }
 

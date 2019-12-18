@@ -2570,7 +2570,7 @@ public class CorrectiveActionService extends BaseDAO {
         }
 
         validation = ValidationType.fromString(aType.getContractValidate());
-        resultPair = validationService.validateContract(aCorrect.getCaContract(), businessUnitList, validation);
+        resultPair = validationService.validateContract(aCorrect.getCaContract(), businessUnit, businessUnitList, validation);
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.put("caContract", validation.getText());
         }

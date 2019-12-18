@@ -1078,11 +1078,11 @@ public class ValidationService {
         return resultPair;
     }
 
-    public ResultAndMessage validateContract(String value, List<String> aBusinessUnits, ValidationType aValidationType) {
-        return validateContract(null, value, aBusinessUnits, aValidationType);
+    public ResultAndMessage validateContract(String value, String businessUnit, List<String> aBusinessUnits, ValidationType aValidationType) {
+        return validateContract(null, value, businessUnit, aBusinessUnits, aValidationType);
     }
 
-    public ResultAndMessage validateContract(Session session, String value, List<String> aBusinessUnits, ValidationType aValidationType) {
+    public ResultAndMessage validateContract(Session session, String value, String businessUnit, List<String> aBusinessUnits, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
 
         if(commonValidate(value, aValidationType)) {
@@ -1090,9 +1090,9 @@ public class ValidationService {
         } else {
             GContract aRecord;
             if(session == null) {
-                aRecord = contractDAO.getContract(value, aBusinessUnits);
+                aRecord = contractDAO.getContract(value, businessUnit, aBusinessUnits);
             } else {
-                aRecord = contractDAO.getContract(session, value, aBusinessUnits);
+                aRecord = contractDAO.getContract(session, value, businessUnit, aBusinessUnits);
             }
             resultPair.isSuccessful = (!isNull(aRecord) && value.equals(aRecord.getContract()) && "A".equals(aRecord.getRStatus()));
             if(!resultPair.isSuccessful) {

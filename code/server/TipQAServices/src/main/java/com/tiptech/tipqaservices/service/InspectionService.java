@@ -3460,7 +3460,7 @@ public class InspectionService {
         addThisFailure( fails, resultPair, validationType, "project", warningsAccepted );
         
         validationType = ValidationType.fromString( ipType.getContractValidate() );
-        resultPair = validationService.validateContract( rec.getContract(), businessUnitList, validationType );
+        resultPair = validationService.validateContract( rec.getContract(), businessUnit, businessUnitList, validationType );
         addThisFailure( fails, resultPair, validationType, "contract", warningsAccepted );
 
         //

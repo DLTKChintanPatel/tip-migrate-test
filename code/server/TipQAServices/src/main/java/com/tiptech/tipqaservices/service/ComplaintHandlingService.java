@@ -3238,7 +3238,7 @@ public class ComplaintHandlingService {
             }
             
             validation = ValidationType.fromString(chType.getContractValidate());
-            resultPair = validationService.validateContract(chProductComplaints.get(i).getProduct().getContract(), businessUnitList, validation);
+            resultPair = validationService.validateContract(chProductComplaints.get(i).getProduct().getContract(), businessUnit, businessUnitList, validation);
             if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
                 fails.add(new ValidationResponse("contract", validation.getText(), chProductComplaints.get(i).getProduct().getChLetter()));
             }
