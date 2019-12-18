@@ -1,4 +1,4 @@
-// LINT_TAG 29EEDEE452500B82F0BE154DAAA3CB3E3957D0B72D7BB014C42B91A0CC754A2D
+// LINT_TAG 8F0DFDA0279FAA7ED5BFE651451121F749A058E19ECE44A7A840E502B419CB5E
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -114,7 +114,8 @@ class OperationCodeDetailsController extends OperationCodeController {
                         this.screenIsViewOnly = true;
                     } else {
                         if (!this.objectIsEmpty(this.mdManufacturingPlanDomain) && !this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)) {
-                            this.screenIsViewOnly = (this.domain.currentSelectedOperationRecord.planNumber == this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber) ? false : true;
+                            this.screenIsViewOnly = (this.domain.currentSelectedOperationRecord.planNumber == this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber
+                            && this.mdManufacturingPlanDomain.currentSelectedRecord.rStatus == 'A') ? false : true;
                         }
                     }
                     this.screenIsViewOnly = this.screenIsViewOnly || !this.userData.menuAccessMap.SFEfrmManufacturingPlan822 || this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E';

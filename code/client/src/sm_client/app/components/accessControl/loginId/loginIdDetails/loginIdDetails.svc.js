@@ -1,4 +1,4 @@
-// LINT_TAG 4980978355DF48F0459727819B2888DDD4CEF7242DDB5664703C0A8C281F0C03
+// LINT_TAG D20B2C6B6D94F8D86932911045E728FAD3DB751D9B1CA6BBE4AABD7377D4C922
 'use strict';
 
 class LoginIdDetailsService {
@@ -6,17 +6,17 @@ class LoginIdDetailsService {
         this.dataService = dataService;
     }
 
-    getCountryCodeColumns(lang){
+    getCountryCodeColumns(lang) {
         let columns = [
-            {            
-                alignment: 'center',
-                dataField: 'countryCode',
-                caption: lang.COUNTRY_CODE
+            {
+                "alignment": 'center',
+                "dataField": 'countryCode',
+                "caption":   lang.COUNTRY_CODE
             },
-            {            
-                alignment: 'center',
-                dataField: 'countryName',
-                caption: "Country Name"
+            {
+                "alignment": 'center',
+                "dataField": 'countryName',
+                "caption":   "Country Name"
             }
         ];
         return columns;
@@ -42,177 +42,177 @@ class LoginIdDetailsService {
         return this.dataService.getLoginIdAuditTrail(params).then(result => result.data);
     }
 
-    getCountryCodeAuditTrailGridColumns(lang){
+    getCountryCodeAuditTrailGridColumns(lang) {
         let self = this;
         let columns = [
-            {            
-                alignment: 'center',
-                dataField: 'whoModified',
-                caption: lang.REVISED_BY
+            {
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption":   lang.REVISED_BY
             },
-            {            
-                alignment: 'center',
-                dataField: 'dateModified',
-                caption: lang.DATE_REVISED,
-                dataType : 'date'
+            {
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "caption":   lang.DATE_REVISED,
+                "dataType":  'date'
             },
-            {            
-                alignment: 'center',
-                dataField: 'countryCode',
-                caption: lang.COUNTRY_CODE
+            {
+                "alignment": 'center',
+                "dataField": 'countryCode',
+                "caption":   lang.COUNTRY_CODE
             },
-            {            
-                alignment: 'center',
-                dataField: 'countryName',
-                caption: lang.COUNTRY_NAME
+            {
+                "alignment": 'center',
+                "dataField": 'countryName',
+                "caption":   lang.COUNTRY_NAME
             },
-            {            
-                alignment: 'center',
-                dataField: 'recordStatus',
-                caption: lang.RECORD_STATUS
+            {
+                "alignment": 'center',
+                "dataField": 'recordStatus',
+                "caption":   lang.RECORD_STATUS
             }
         ];
         return columns;
     }
 
-    getLoginIdAuditTrailGridColumns(lang){
+    getLoginIdAuditTrailGridColumns(lang) {
         let self = this;
         let columns = [
-            {            
-                alignment: 'center',
-                dataField: 'revision',
-                caption: lang.REVISION
+            {
+                "alignment": 'center',
+                "dataField": 'revision',
+                "caption":   lang.REVISION
             },
-            {            
-                alignment: 'center',
-                dataField: 'loginid',
-                caption: lang.LOGIN_ID
+            {
+                "alignment": 'center',
+                "dataField": 'loginid',
+                "caption":   lang.LOGIN_ID
             },
-            {            
-                alignment: 'center',
-                dataField: 'loginidAlias',
-                caption: lang.LOGIN_ID_ALIAS
+            {
+                "alignment": 'center',
+                "dataField": 'loginidAlias',
+                "caption":   lang.LOGIN_ID_ALIAS
             },
-            {            
-                alignment: 'center',
-                dataField: 'firstname',
-                caption: lang.FIRST_NAME
+            {
+                "alignment": 'center',
+                "dataField": 'firstname',
+                "caption":   lang.FIRST_NAME
             },
-            {            
-                alignment: 'center',
-                dataField: 'firstInitial',
-                caption: lang.FIRST_INITIAL
+            {
+                "alignment": 'center',
+                "dataField": 'firstInitial',
+                "caption":   lang.FIRST_INITIAL
             },
-            {            
-                alignment: 'center',
-                dataField: 'lastname',
-                caption: lang.LAST_NAME
+            {
+                "alignment": 'center',
+                "dataField": 'lastname',
+                "caption":   lang.LAST_NAME
             },
-            {            
-                alignment: 'center',
-                dataField: 'phone',
-                caption: lang.OFFICE_PHONE_NUMBER
+            {
+                "alignment": 'center',
+                "dataField": 'phone',
+                "caption":   lang.OFFICE_PHONE_NUMBER
             },
-            {            
-                alignment: 'center',
-                dataField: 'phoneExtension',
-                caption: lang.OFFICE_PHONE_EXTENSION
+            {
+                "alignment": 'center',
+                "dataField": 'phoneExtension',
+                "caption":   lang.OFFICE_PHONE_EXTENSION
             },
-            {            
-                alignment: 'center',
-                dataField: 'mobilePhone',
-                caption: lang.MOBILE_PHONE_NUMBER
+            {
+                "alignment": 'center',
+                "dataField": 'mobilePhone',
+                "caption":   lang.MOBILE_PHONE_NUMBER
             },
-            {            
-                alignment: 'center',
-                dataField: 'inspStampId',
-                caption: lang.INSPECTION_STAMP
+            {
+                "alignment": 'center',
+                "dataField": 'inspStampId',
+                "caption":   lang.INSPECTION_STAMP
             },
-            {            
-                alignment: 'center',
-                dataField: 'email',
-                caption: lang.EMAIL
+            {
+                "alignment": 'center',
+                "dataField": 'email',
+                "caption":   lang.EMAIL
             },
-            {            
-                alignment: 'center',
-                dataField: 'receiveAmEmail',
-                caption: lang.RECEIVE_AM_EMAIL
+            {
+                "alignment": 'center',
+                "dataField": 'receiveAmEmail',
+                "caption":   lang.RECEIVE_AM_EMAIL
             },
-            {            
-                alignment: 'center',
-                dataField: 'receiveCaEmail',
-                caption: lang.RECEIVE_CA_EMAIL
+            {
+                "alignment": 'center',
+                "dataField": 'receiveCaEmail',
+                "caption":   lang.RECEIVE_CA_EMAIL
             },
-            {            
-                alignment: 'center',
-                dataField: 'receiveChEmail',
-                caption: lang.RECEIVE_CH_EMAIL
+            {
+                "alignment": 'center',
+                "dataField": 'receiveChEmail',
+                "caption":   lang.RECEIVE_CH_EMAIL
             },
-            {            
-                alignment: 'center',
-                dataField: 'receiveNcEmail',
-                caption: lang.RECEIVE_NC_EMAIL
+            {
+                "alignment": 'center',
+                "dataField": 'receiveNcEmail',
+                "caption":   lang.RECEIVE_NC_EMAIL
             },
-            {            
-                alignment: 'center',
-                dataField: 'receiveSprEmail',
-                caption: lang.RECEIVE_SPR_EMAIL
+            {
+                "alignment": 'center',
+                "dataField": 'receiveSprEmail',
+                "caption":   lang.RECEIVE_SPR_EMAIL
             },
-            {            
-                alignment: 'center',
-                dataField: 'receiveTmEmail',
-                caption: lang.RECEIVE_TM_EMAIL
+            {
+                "alignment": 'center',
+                "dataField": 'receiveTmEmail',
+                "caption":   lang.RECEIVE_TM_EMAIL
             },
-            {            
-                alignment: 'center',
-                dataField: 'failedLogins',
-                caption: lang.FAILED_LOGIN_COUNT
+            {
+                "alignment": 'center',
+                "dataField": 'failedLogins',
+                "caption":   lang.FAILED_LOGIN_COUNT
             },
-            {            
-                alignment: 'center',
-                dataField: 'chgPwNextLogin',
-                caption: lang.FORCE_CHANGE_NEXT_LOGIN
+            {
+                "alignment": 'center',
+                "dataField": 'chgPwNextLogin',
+                "caption":   lang.FORCE_CHANGE_NEXT_LOGIN
             },
-            {            
-                alignment: 'center',
-                dataField: 'whoModified',
-                caption: lang.REVISED_BY
+            {
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption":   lang.REVISED_BY
             },
-            {            
-                alignment: 'center',
-                dataField: 'dateModified',
-                caption: lang.DATE_REVISED,
-                dataType : 'date'
+            {
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "caption":   lang.DATE_REVISED,
+                "dataType":  'date'
             },
-            {            
-                alignment: 'center',
-                dataField: 'isTextRevised',
-                caption: lang.TEXT_REVISED
+            {
+                "alignment": 'center',
+                "dataField": 'isTextRevised',
+                "caption":   lang.TEXT_REVISED
             },
-            {            
-                alignment: 'center',
-                dataField: 'rstatus',
-                caption: lang.ACTIVE_STATUS
+            {
+                "alignment": 'center',
+                "dataField": 'rstatus',
+                "caption":   lang.ACTIVE_STATUS
             },
-            {            
-                alignment: 'center',
-                dataField: 'passwordChged',
-                caption: lang.IS_PASSWORD_CHANGED
+            {
+                "alignment": 'center',
+                "dataField": 'passwordChged',
+                "caption":   lang.IS_PASSWORD_CHANGED
             },
-            {            
-                alignment: 'center',
-                dataField: 'personnelId',
-                caption: lang.PERSONNEL_ID
+            {
+                "alignment": 'center',
+                "dataField": 'personnelId',
+                "caption":   lang.PERSONNEL_ID
             },
-            {            
-                alignment: 'center',
-                dataField: 'partBuyer',
-                caption: lang.BUYER
+            {
+                "alignment": 'center',
+                "dataField": 'partBuyer',
+                "caption":   lang.BUYER
             },
-            {            
-                alignment: 'center',
-                dataField: 'partPlanner',
-                caption: lang.PLANNER
+            {
+                "alignment": 'center',
+                "dataField": 'partPlanner',
+                "caption":   lang.PLANNER
             }
         ];
         return columns;
@@ -244,7 +244,70 @@ class LoginIdDetailsService {
             return null;
         }
     }
-    
+
+    getAssociationGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'association',
+                "caption":   lang.ASSOCIATION,
+                "cssClass":  "uppercase"
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'associationType',
+                "caption":   lang.ASSOCIATION_TYPE,
+                "lookup":    {
+                    "dataSource": [
+                        { "dbValue": "BUYER", "dispValue": "BUYER" },
+                        { "dbValue": "PLANNER", "dispValue": "PLANNER" },
+                        { "dbValue": "ENGINEER", "dispValue": "ENGINEER" }
+                    ],
+                    "valueExpr":   "dbValue",
+                    "displayExpr": "dispValue"
+                }
+            }
+        ];
+
+        return columns;
+    }
+
+    getAssociationAuditTrailGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption":   lang.REVISED_BY
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "caption":   lang.DATE_REVISED,
+                "dataType":  'date'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'association',
+                "cssClass":  "uppercase",
+                "caption":   lang.ASSOCIATION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'associationType',
+                "caption":   lang.ASSOCIATION_TYPE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'recordStatus',
+                "caption":   lang.RECORD_STATUS
+            }
+        ];
+        return columns;
+    }
+
+    getLoginIdAssociationAuditTrail(params) {
+        return this.dataService.getLoginIdAssociationAuditTrail(params).then(result => result.data);
+    }
 
     static factory ( dataService ) {
         return new LoginIdDetailsService( dataService );

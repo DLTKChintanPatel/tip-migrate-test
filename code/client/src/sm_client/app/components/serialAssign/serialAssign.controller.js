@@ -1,4 +1,4 @@
-// LINT_TAG C6E07B95D0CC0B72245DD131B0CCC38515CCEA248B65B42415EA711ABBAE8D6C
+// LINT_TAG 3752B411B3022EA2EE57DB741CD8378B7CB38FDF5D62FF9F87A145AC0D9D63BA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -289,6 +289,17 @@ class SerialAssignController extends ComponentController {
         gridConfig.columns = this.serialAssignService.getSerialColumn( lang );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
+        gridConfig.allowColumnReordering = false;
+        gridConfig.columnChooser = {
+            "visible": false,
+            "enabled": false
+        };
+        gridConfig.groupPanel = {
+            "visible": false
+        };
+        gridConfig.filterRow = {
+            "visible": false
+        };
         gridConfig.editing = {
             "mode": 'row'
         };
@@ -1716,7 +1727,6 @@ class SerialAssignController extends ComponentController {
     }
 
     autoGenerateSerialNumbers ( serialNumberList, customerNum ) {
-        let self = this;
         this.proceedNoUid = false;
 
         let params = {

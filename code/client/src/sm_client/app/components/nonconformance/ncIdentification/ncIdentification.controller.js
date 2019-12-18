@@ -1,4 +1,4 @@
-// LINT_TAG C1414F23DB77F1ABE50C21F661A61058EB6FE0D1313795D75DF89653D6345B72
+// LINT_TAG 6AED00D1B6C99A94FA42FCC1AFD771E50D93930C1FF56DA82A91DCD0744F562D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1729,13 +1729,7 @@ class NcIdentificationController extends NonconformanceController {
             let quantity = 0;
             for (let i = 0; i < this.traceByLotGridData.length; i++) {
                 let warningMessage = null;
-                if (this.traceByLotGridData[i].lotCode == null) {
-                    warningMessage = this.vari[0].LOT_CODE_NOT_EMPTY;
-                } else if (this.traceByLotGridData[i].heatCode == null) {
-                    warningMessage = this.vari[0].HEAT_CODE_NOT_EMPTY;
-                } else if (this.traceByLotGridData[i].dateCode == null) {
-                    warningMessage = this.vari[0].DATE_CODE_NOT_EMPTY;
-                } else if (this.traceByLotGridData[i].quantity == null) {
+                if (this.traceByLotGridData[i].quantity == null) {
                     warningMessage = this.vari[0].QUANTITY_NOT_EMPTY;
                 }
                 if (warningMessage != null) {
@@ -5913,6 +5907,22 @@ class NcIdentificationController extends NonconformanceController {
         this.isTraceByLotDateHeat = this.stateParams.ncDataInfo.ncRecordParams.isLotControlled;
         this.serialMasterList = this.stateParams.ncDataInfo.ncRecordParams.serialMaster;
         this.loadPartNumberDetails(this.ncRecord.ncPn);
+        if (this.stateParams.fromModule == "RI" && (this.isTraceBySerial || this.isTraceByLotDateHeat)) {
+            this.traceByLotGridData = [];
+            this.traceBySerialGridData = [];
+            for (let i = 0; i < this.serialMasterList.length; i++) {
+                let element = {
+                    "serialNumber": this.serialMasterList[i].serialNumber,
+                    "lotCode":      this.serialMasterList[i].lotCode  || null,
+                    "dateCode":     this.serialMasterList[i].dateCode || null,
+                    "heatCode":     this.serialMasterList[i].heatCode || null,
+                    "quantity":     this.serialMasterList[i].quantity || 1,
+                    "transactSn":   0
+                };
+                this.traceByLotGridData.push(element);
+                this.traceBySerialGridData.push(element);
+            }
+        }
     }
 
     handleCreatedNcRecordFromRI(ncRecord) {

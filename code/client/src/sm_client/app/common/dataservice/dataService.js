@@ -1,4 +1,4 @@
-// LINT_TAG 62A6E34AAFCE255510435843B15055A7ABBB48133D6AB9A94FDFF675D24799BC
+// LINT_TAG F70A7A9761119D583D179685DEB5EC1EFC15CBA7C3CD24EE47486D6E0390C345
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8460,6 +8460,10 @@ class DataService {
 
     updateDrillDownOperations (params) {
         return this.doPut('/traceableConfiguration/updateDrillDownOperations', params);
+    }
+
+    getLoginIdAssociationAuditTrail(params) {
+        return this.doPut('/getloginidassociationaudittrail', params);
     }
 
     static factory($q, $http, restService) {

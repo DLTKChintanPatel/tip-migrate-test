@@ -1,4 +1,4 @@
-// LINT_TAG B3014498F0872931C22EA0D45D1E492CAA2D947CA4B0293E6BF4237307FD01A1
+// LINT_TAG 24A61FAC83FE9F39FAE661D802DDABE2B99F3072CDAA61DCF312D44FDD760B24
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -357,7 +357,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             let planApprovalStatus = this.domain.currentSelectedSpecificInstructionRecord.planApprovalStatus;
             let manufacturingPlansPlanNumber = this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber;
             let specificInstructionsPlanNumber = this.domain.currentSelectedSpecificInstructionRecord.planNumber;
-            let condition = planApprovalStatus != 'NEW' || manufacturingPlansPlanNumber != specificInstructionsPlanNumber;
+            let condition = planApprovalStatus != 'NEW'
+            || manufacturingPlansPlanNumber != specificInstructionsPlanNumber
+            || this.mdManufacturingPlanDomain.currentSelectedRecord.rStatus != 'A';
             this.screenIsViewOnly |= condition;
         }
         this.visibleAttachmentSettings.isViewOnly = this.screenIsViewOnly;

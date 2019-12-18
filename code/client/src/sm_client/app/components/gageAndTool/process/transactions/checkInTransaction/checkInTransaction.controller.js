@@ -1,4 +1,4 @@
-// LINT_TAG B5DA56B731BA551E669BB1FDDB33D5E4E27661E7A243B348B6998AF2F9BE6DE9
+// LINT_TAG A46C2A402EC32BE3A034A23F7DC44659979660BB53566CE00AFBF716AEAE2160
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -588,7 +588,7 @@ class CheckInTransactionController extends ComponentController {
     }
 
     fieldReadOnly() {
-        return this.objectIsEmpty(this.currentSelectedRecord);
+        return this.objectIsEmpty(this.currentSelectedKey);
     }
 
     showModal(id) {
@@ -908,7 +908,7 @@ class CheckInTransactionController extends ComponentController {
     getEditorConfigCheckOut() {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
-        editorConfig.height = 350;
+        editorConfig.height = 200;
         editorConfig.readOnly = 'false';
         editorConfig.bindingOptions = {
             "value":    'vm.commentsOutMemoText',
@@ -921,7 +921,7 @@ class CheckInTransactionController extends ComponentController {
     getEditorConfigCheckIn() {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
-        editorConfig.height = 350;
+        editorConfig.height = 200;
         editorConfig.readOnly = 'false';
         editorConfig.bindingOptions = {
             "value":    'vm.commentsInMemoText',

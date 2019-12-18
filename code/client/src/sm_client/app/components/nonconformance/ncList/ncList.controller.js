@@ -1,4 +1,4 @@
-// LINT_TAG A5903AFE04FBDB58FD18329EDE84F5D521FFFD2FE538F90979BD7DEA2E7B26EB
+// LINT_TAG F9AACA5F256585A83696CBD2FBB837E48320BCF4E7C34B49EE8217DF572B5989
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -346,16 +346,11 @@ class NcListController extends NonconformanceController {
                 "displayFormat": "{0} NC Quantity",
             }, {
                 "column":            "partExtendedCost",
-                "summaryType":       "max",
-                "valueFormat":       "currency",
-                "showInGroupFooter": false,
-                "alignByColumn":     true
-            }, {
-                "column":            "partExtendedCost",
                 "summaryType":       "sum",
                 "valueFormat":       "currency",
-                "displayFormat":     "Total Cost: {0}",
-                "showInGroupFooter": true
+                "displayFormat":     "Total: {0}",
+                "showInGroupFooter": false,
+                "alignByColumn":     true
             } ]
         };
         let superOnContentReady = gridConfig.onContentReady;

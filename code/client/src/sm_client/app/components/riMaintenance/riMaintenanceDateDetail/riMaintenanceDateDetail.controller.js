@@ -1,4 +1,4 @@
-// LINT_TAG 4A8E2E71026E2B5F9A254C4AE619533013BB877231A3915D7F05BE9AB3474A61
+// LINT_TAG 52353D8ACCF2E2E9B504517F2868F847445FD42495C1A49587DB69FE82FB3B86
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -365,6 +365,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                 this.domain.subrecordIsEdited = true;
                 this.origDateDetail = angular.copy(e.key);
                 this.setDateDetail(this.editedDateDetail);
+                this.usedLotQty = this.usedLotQty - this.editedDateDetail.lotQty;
                 this.currentDateDetailIndex = e.component.getRowIndexByKey(e.key);
             }
         };
@@ -454,7 +455,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
             let dateDetail = {
                 "businessUnit": this.domain.modifiedRiIdentRec.riRecord.businessUnit,
                 "receiverNum":  this.domain.modifiedRiIdentRec.riRecord.receiverNum,
-                "lotQty":  this.lotQty,
+                "lotQty":       this.lotQty,
                 "rstatus":      'A',
                 "srReceiverPk": 0
             };
@@ -572,7 +573,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
 
     getUsedLotQty() {
         let tempLotQty = null;
-        for (let i = 0; i< this.riMaintenanceDateDetailListData.length; i++ ) {
+        for (let i = 0; i < this.riMaintenanceDateDetailListData.length; i++ ) {
             tempLotQty += this.riMaintenanceDateDetailListData[i].lotQty;
         }
         this.usedLotQty = tempLotQty;
@@ -611,6 +612,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                         this.riMaintenanceDateDetailListData.splice(i, 1, this.origDateDetail);
                     }
                 }
+                this.usedLotQty = this.usedLotQty + this.origDateDetail.lotQty;
             } else {
                 for (let i = 0; i < this.riMaintenanceDateDetailListData.length; i++) {
                     if (!this.riMaintenanceDateDetailListData[i].srReceiverId) {
