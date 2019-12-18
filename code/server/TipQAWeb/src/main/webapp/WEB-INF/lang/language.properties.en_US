@@ -9479,3 +9479,4 @@ ENTER_ASSOCIATION = Please enter an Association value before continuing
 ENTER_ASSOCIATION_TYPE = Please enter an Association Type value before continuing
 DUPLICATE_ASSOCIATION = A Duplicate Association value exists for this (%1%) Association Type
 ASSOCIATION_AUDIT_TRAIL = Associations Audit Trail
+MULTIPLE_DUPLICATE_ASSOCIATION = Duplicate Association values exist for this following Association Type combination: \n %1%

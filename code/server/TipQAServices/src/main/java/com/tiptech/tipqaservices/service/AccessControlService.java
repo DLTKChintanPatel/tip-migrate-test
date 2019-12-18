@@ -1,4 +1,4 @@
-// LINT_TAG A00C7F04FAE80CDA5ECE00389B34AB8E6ED2DF7AA573C4E1438130237A4A954F
+// LINT_TAG E5AF118CB4A113F441A057742EFDFB35933106717C21845390D4FBD263306353
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -531,7 +531,7 @@ public class AccessControlService {
                 for (AcIdAssociation association : request.getAddedAssociationList()) {
                     AcIdAssociation acIdAssociation = accessControlDAO.getLoginAssociation(association.getAssociation(), association.getAssociationType());
                     if (acIdAssociation != null) {
-                        duplicateAssociations.add(association);
+                        duplicateAssociations.add(acIdAssociation);
                     }
                 }
 
