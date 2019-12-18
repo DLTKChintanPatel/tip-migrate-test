@@ -1,4 +1,4 @@
-// LINT_TAG 1FA84448717370D7AAAE26071199EDBD9FF20422749D2FE0895FC138B57E8080
+// LINT_TAG ED006AE1A3DE4EE08E0EE4481801B41C4AFBD054DE65EF1B5CF4F7D66F19FBF0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,21 +33,29 @@ import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsListDTO;
 import com.tiptech.tipqadatamodel.dto.gtToolCriteriaDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import com.tiptech.tipqaservices.dto.GtCalResultRequestDTO;
+import com.tiptech.tipqaservices.dto.GtMasterReportRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.File;
+import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.OutputStream;
+import java.nio.file.Files;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import static java.util.Objects.isNull;
+import java.util.zip.ZipOutputStream;
 import javax.imageio.ImageIO;
 import javax.servlet.ServletContext;
 import net.sf.jasperreports.engine.JREmptyDataSource;
@@ -55,6 +63,7 @@ import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
+import org.apache.commons.io.FileUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -224,7 +233,7 @@ public class GtReportService {
                             continue;
                         }
                         calHist = new GtCommCritHist();
-                        PropertyHelper.copyProperties(commCrit, calHist);
+                        copyProperties(commCrit, calHist);
                     }
                     crit.setCritDesc(calHist.getCritDesc());
                     crit.setInstructionMtsn(calHist.getInstMtsn());
@@ -250,7 +259,7 @@ public class GtReportService {
                             continue;
                         }
                         calHist = new GtCalCriteriahst();
-                        PropertyHelper.copyProperties(specCrit, calHist);
+                        copyProperties(specCrit, calHist);
                     }
                     crit.setCritDesc(calHist.getCritDesc());
                     crit.setInstructionMtsn(calHist.getInstMtsn());
@@ -406,6 +415,70 @@ public class GtReportService {
         ReportResponseDTO response = new ReportResponseDTO();
         reportService.exportToPdf(printList, response, "transactionOut.pdf");
         
+        return response;
+    }
+    
+    public ReportResponseDTO generateGtMasterReport(GtMasterReportRequestDTO request) throws JRException, FileNotFoundException, IOException, Throwable {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator
+                + "WEB-INF" + File.separator + "reports" + File.separator
+                + "gtMasterReport" + File.separator + "GtMasterReport.jasper";
+        
+        String reportTempFolder = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "GTMasterReport";
+        File parentFolder = new File(webAppContextPath + "WEB-INF" + File.separator + "reports");
+        String strDate = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH-mm-ss-SSS"));
+        String zipFileName = "GtMasterReports";
+        String folderName = zipFileName + "_" + strDate;
+        String actualfolderPath = reportTempFolder + File.separator + folderName;
+        File file = new File(actualfolderPath);
+        if(request.getToolNumList()== null || request.getToolNumList().isEmpty()) {
+            throw new Throwable("No report to print");
+        } else if (file.mkdirs() && parentFolder.exists() && parentFolder.canWrite()) {
+            List<String> toolNumList = request.getToolNumList();
+            for (String toolNum : toolNumList) {
+                GtMasterReportRequestDTO req = new GtMasterReportRequestDTO();
+                copyProperties(request, req);
+                req.setToolNum(toolNum);
+                ReportResponseDTO responsePdf = this.fillGtMasterReport(compiledReportFilePath, req);
+
+                if (toolNumList.size() == 1) {
+                    response = responsePdf;
+                    return response;
+                }
+                OutputStream pdfOutStream = new FileOutputStream(actualfolderPath + File.separator + responsePdf.getFilename());
+                pdfOutStream.close();
+            }
+            ZipOutputStream reportZip = new ZipOutputStream(new FileOutputStream(actualfolderPath + ".zip"));
+            reportService.convertToZipIncludingSubFolders(file, reportZip, actualfolderPath);
+            reportZip.close();
+            File zipFile = new File(actualfolderPath + ".zip");
+            byte[] zipByteArr = Files.readAllBytes(zipFile.toPath());
+            response.setAttachment(zipByteArr);
+            response.setFilename(zipFileName + ".zip");
+            if (file.exists()) {
+                FileUtils.forceDelete(file);
+            }
+            if (zipFile.exists()) {
+                FileUtils.forceDelete(zipFile);
+            }
+        } else {
+            throw new IOException("No write permission");
+        }
+        return response;
+    }
+    
+    public ReportResponseDTO fillGtMasterReport(String compiledReportFilePath, GtMasterReportRequestDTO request) throws JRException {
+        ReportResponseDTO response = new ReportResponseDTO();
+
+        Map parameters = new HashMap();
+
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters);
+        System.out.println("GT Master Report filling time : " + (System.currentTimeMillis() - start));
+
+        reportService.exportToPdf(jasperPrint, response, "GT_MASTER_" + request.getToolNum()+ ".pdf");
+
         return response;
     }
 }
