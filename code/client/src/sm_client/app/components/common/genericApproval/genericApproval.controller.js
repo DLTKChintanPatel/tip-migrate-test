@@ -1,4 +1,4 @@
-// LINT_TAG CA32751A1BFBCD85135A6F1752BF84805CE5B96CE45DC54759C12EC47D552402
+// LINT_TAG 422893B08558220E59D436DD16D14A274E19F29BD5569736BA99B35EFC7A4EB7
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../components/grid/grid.controller';
@@ -119,6 +119,33 @@ class GaApprovalsController extends ComponentController {
             this.setupAttachBars(this.updatecommentsAttachSettings);
             this.loadGAApprovalsGrid();
             this.loadCommentMemoText();
+        } else {
+            this.commentsAttachSettings = {
+                "isViewOnly":          this.viewOnly,
+                "moduleType":          'G',
+                "canInsertAttachment": false,
+                "maxAttachmentSize":   0,
+                "allowProprietary":    false,
+                "canShowProprietary":  false,
+                "businessUnit":        "",
+                "attachmentGrp":       0,
+                "viewingDoc":          false
+            };
+
+            this.updatecommentsAttachSettings = {
+                "isViewOnly":          false,
+                "moduleType":          'G',
+                "canInsertAttachment": true,
+                "maxAttachmentSize":   0,
+                "allowProprietary":    false,
+                "canShowProprietary":  false,
+                "businessUnit":        "",
+                "attachmentGrp":       0,
+                "viewingDoc":          false
+            };
+            this.memoText = "";
+            this.setupAttachBars(this.commentsAttachSettings);
+            this.setupAttachBars(this.updatecommentsAttachSettings);
         }
 
         this.dateCompleted = null;
