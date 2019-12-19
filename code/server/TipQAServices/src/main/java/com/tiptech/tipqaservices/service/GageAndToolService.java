@@ -2980,6 +2980,7 @@ public class GageAndToolService {
         gtCalRecordFromReq.setPmComplete("T");
         gtMaster.setPmStatus("C");
         gtMaster.setDateModified(today);
+        gtMaster.setLastPmBy(userInfo.getLoginId());
         gtMaster.setWhoModified(userInfo.getLoginId());
         gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
     }
