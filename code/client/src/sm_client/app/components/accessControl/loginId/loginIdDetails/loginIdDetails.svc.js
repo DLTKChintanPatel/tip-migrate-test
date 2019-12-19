@@ -1,4 +1,4 @@
-// LINT_TAG D20B2C6B6D94F8D86932911045E728FAD3DB751D9B1CA6BBE4AABD7377D4C922
+// LINT_TAG DAA44982EF3BF13E709BC4C2EEFEAD7BF9A9F7E52C43D863FA27C216A6AE31FC
 'use strict';
 
 class LoginIdDetailsService {
@@ -283,7 +283,7 @@ class LoginIdDetailsService {
                 "alignment": 'center',
                 "dataField": 'dateModified',
                 "caption":   lang.DATE_REVISED,
-                "dataType":  'date'
+                "dataType":  'datetime'
             },
             {
                 "alignment": 'center',
