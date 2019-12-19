@@ -1,4 +1,4 @@
-// LINT_TAG B3EE6439326F2A615F4EB4825649CF44C4176A637DB5B0F896DD5B4D03093929
+// LINT_TAG 54E0B3BC66B534D277249B490D5E4E3CDA6310BAA197C9332B65B8D71B89C069
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2812,7 +2812,10 @@ public class NonconformanceService {
             fetched.setNcDateCca(null);
             fetched.setNcDateDis(null);
         }
-
+        
+        //mwi 6/6/2016 #31965 - updateRelation the NC Escalation data
+        setNCEscalationInfo(null, ncType, fetched);
+        
         nonconformanceDAO.updateNonconformance(fetched);
         //mwi 6/6/2016 #31965 - write out the G_HOST_TRANS records
         doMrbUploadHold(fetched);
@@ -2824,8 +2827,6 @@ public class NonconformanceService {
             notificationTemplateService.writeEmailRecordForNc(fetched, "", req.getComments(), false, "", "");
 //        createNcEmail(fetched, req.getComments(), previousStatus, "REVERSE", "");
         }
-        //mwi 6/6/2016 #31965 - updateRelation the NC Escalation data
-        setNCEscalationInfo(null, ncType, fetched);
 
         return response;
     }
