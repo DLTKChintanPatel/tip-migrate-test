@@ -1,5 +1,5 @@
 
-// LINT_TAG 3CDE9D54395956A44AD3824EB3F0205D95973554DEE133FD82CF570DAFE34C92
+// LINT_TAG CC0CF4C15304B450F41980CDD247EB7FA28459E231593A59F36D0BA729AC759B
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -82,7 +82,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Scope("singleton")
 public class NotificationTemplateService {
 
-    final static Logger logger = LogManager.getLogger(InterfaceService.class);
+    final static Logger logger = LogManager.getLogger(NotificationTemplateService.class);
     
     final static String MAILSEP = ";";
 
@@ -1401,7 +1401,7 @@ public class NotificationTemplateService {
                             }
                     };
                 Session session = Session.getInstance(props, auth);
-                NotificationService.sendHTMLEmail(session, smtpUserName, smtpUserName, email, notificationTemplate.getSubject(), notificationTemplate.getContentText(), dateUtils.getCurrentDBDate());
+                NotificationService.sendHTMLEmail(session, smtpUserName, smtpUserName, email, "", notificationTemplate.getSubject(), notificationTemplate.getContentText(), dateUtils.getCurrentDBDate());
             } catch (Exception e) {
                 throw e;
             }
