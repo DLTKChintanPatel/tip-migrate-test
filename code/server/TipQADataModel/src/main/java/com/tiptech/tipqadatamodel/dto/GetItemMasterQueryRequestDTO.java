@@ -1,4 +1,4 @@
-// LINT_TAG 732669763E48C26BC8A2F5DC42DEABB4EC884C8D1FC7B39266199A3DCAE69213
+// LINT_TAG 10522AAEB76AB4916A69C8E1CABA027A00C2D8713AF71C3DD63990E1AC93B832
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -135,6 +135,15 @@ public class GetItemMasterQueryRequestDTO extends BaseRequestDTO{
     @Setter
     private Long maxRecordCount;
     private String traceByInventoryItemNumber;
+    private String suppressMaterialAllocationToHost;
+
+    public String getSuppressMaterialAllocationToHost() {
+        return suppressMaterialAllocationToHost;
+    }
+
+    public void setSuppressMaterialAllocationToHost(String suppressMaterialAllocationToHost) {
+        this.suppressMaterialAllocationToHost = suppressMaterialAllocationToHost;
+    }
     
     public GetItemMasterQueryRequestDTO() {
     }

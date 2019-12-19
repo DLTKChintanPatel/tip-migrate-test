@@ -9519,3 +9519,4 @@ ENTER_ASSOCIATION_TYPE = Please enter an Association Type value before continuin
 DUPLICATE_ASSOCIATION = A Duplicate Association value exists for this (%1%) Association Type
 ASSOCIATION_AUDIT_TRAIL = Associations Audit Trail
 MULTIPLE_DUPLICATE_ASSOCIATION = Duplicate Association values exist for this following Association Type combination: \n %1%
+SUPPRESS_MATERIAL_ALLOCATION_TO_HOST = Suppress Material Allocation to Host
