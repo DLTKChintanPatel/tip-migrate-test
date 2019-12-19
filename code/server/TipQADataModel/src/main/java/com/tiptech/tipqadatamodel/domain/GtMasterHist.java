@@ -3,6 +3,12 @@ package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -18,6 +24,8 @@ public class GtMasterHist  extends DomainBase {
      private String gtype;
      private String category;
      private String certificateNum;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date lastActivityDate;
      private String gaugeIdentity;
      private String location;
@@ -28,7 +36,11 @@ public class GtMasterHist  extends DomainBase {
      private String frequencyType;
      private String associatedTo;
      private String commRefNum;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date lastCalDate;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date calDueDate;
      private Long totalNumUses;
      private Long calUses;
@@ -43,8 +55,14 @@ public class GtMasterHist  extends DomainBase {
      private BigDecimal toolNumCost;
      private String lastCalBy;
      private String delinqNoticeSent;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date statusCodeDate;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date delinqNoticeDate;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date purchaseDate;
      private String modelNum;
      private String rangeNum;
@@ -60,15 +78,23 @@ public class GtMasterHist  extends DomainBase {
      private String deptNumber;
      private String calStatus;
      private String useAsTstStation;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
      private Date dateModified;
      private String whoModified;
      private long toolNumRev;
      private String RStatus;
      private Long origFrequency;
      private String useAsFreqAdj;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date freqChangeDate;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date escCalibDate;
      private String escCalibLoginid;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date escTransDate;
      private String escTransLoginid;
      private long attachmentGrp;
@@ -77,11 +103,21 @@ public class GtMasterHist  extends DomainBase {
      private String fedSupplyClass;
      private String owningContract;
      private String contractAuthDoc;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date contractAuthDate;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date contractPostDate;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date invDate;
      private String invRefDoc;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date invRefDocDate;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date invPostDate;
      private String toolClass;
      private String unitOfMeasure;
@@ -102,6 +138,8 @@ public class GtMasterHist  extends DomainBase {
      private Long pmGtsn;
      private String pmStatus;
      private String locationCode;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateService;
      private String VNumber;
      private BigDecimal cost;
@@ -113,10 +151,14 @@ public class GtMasterHist  extends DomainBase {
      private String invLastAccounted;
      private String technician;
      private String transOutDisplayMessage;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dueDate;
      private String skillLevel;
      private String recalcCalDue;
      private String siteCode;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date recalcCalStatusDate;
      private String passFail;
      private String nationalStockroomNumber;
@@ -125,6 +167,8 @@ public class GtMasterHist  extends DomainBase {
      private String rawUid;
      private String concatenatedUid;
      private String uidConfirmed;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateConfirmed;
      private String whoConfirmed;
      private String toolCriticalityCode;

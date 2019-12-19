@@ -1,4 +1,4 @@
-// LINT_TAG F86B5072BE464F132AA38AC615DD54C9C3A0666FCF329B73F5E4318AFF45174E
+// LINT_TAG 6F12142260377AA52D43BEEC2DF5376CEF9CD347210290171CA7202487034062
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -139,7 +139,7 @@ public class NcTypeService {
     
     public NcTypeCaRelationResponseDTO getNcTypeCaRelation(NcTypeCaRelationRequestDTO request) throws Exception{
         NcTypeCaRelationResponseDTO response = new NcTypeCaRelationResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         response.setCaRelation(ncTypeDAO.getNcTypeCaRelation(businessUnitList, request.getNcType()));
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> caTypesToCreate = allowDenyMap.get("CATypesCreate");
