@@ -84,7 +84,7 @@ public class GtCalRecord  extends DomainBase implements Cloneable {
        this.siteCode = siteCode;
     }
 
-    public GtCalRecord(String toolNum, Date startDate, String calComplete, long attachmentGrp, String businessUnit, String startedBy, String whoModified, Date dateModified, BigDecimal temperature, BigDecimal humidity, String calType, String pmComplete, String commRefNum) {
+    public GtCalRecord(String toolNum, Date startDate, String calComplete, long attachmentGrp, String businessUnit, String startedBy, String whoModified, Date dateModified, BigDecimal temperature, BigDecimal humidity, String calType, String pmComplete, String commRefNum, String siteCode, String VNumber) {
         this.toolNum = toolNum;
         this.startDate = startDate;
         this.calComplete = calComplete;
@@ -98,6 +98,8 @@ public class GtCalRecord  extends DomainBase implements Cloneable {
         this.calType = calType;
         this.pmComplete = pmComplete;
         this.commRefNum = commRefNum;
+        this.siteCode = siteCode;
+        this.VNumber = VNumber;
     }
 
     public String getCommRefNum() {
