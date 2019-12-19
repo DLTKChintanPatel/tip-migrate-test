@@ -1,4 +1,4 @@
-// LINT_TAG 1FFCA44C44D62C705F3487C5202D4DA9F760D49533876225BCAF419BD66F04C3
+// LINT_TAG 4FA8148DA810412CA2E67EE2C883BE9639BF2F2469AD0E09B4066FBD9136A81F
 'use strict';
 import $log from 'hlog';
 import TmPersonnelToSkillRelController from '../tmPersonnelToSkillRelation.controller';
@@ -395,7 +395,7 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
         let dataGrid = getGridInstance( container );
         let selectedRows = dataGrid.getSelectedRowsData();
         if ( selectedRows && selectedRows[0]) {
-            this.warningYesNoMessage = this.vari[0].DELETE_RECORD_QUESTION;
+            this.warningYesNoMessage = this.vari[0].DELETE_RECORD_CONFIRM;
             this.softWarningMessageClickYes = deleteFunction;
             this.softWarningMessageClickNo = null;
             angular.element("#tmSkillRelationListByPersonnelYesNoParentWarningModal").modal("show");

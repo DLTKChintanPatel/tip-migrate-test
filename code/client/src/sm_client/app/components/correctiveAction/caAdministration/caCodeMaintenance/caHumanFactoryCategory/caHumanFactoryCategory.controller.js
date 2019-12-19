@@ -1,4 +1,4 @@
-// LINT_TAG AD51AED307AFC0801F9C54580BB42FBDEB9C9EAFE03FC64FC4EAE13834800E29
+// LINT_TAG E8599E0A781BB1ED1F78F8E4E5904B8E236C3CCF635F2A0B2CA79790B98AA5D3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -113,7 +113,7 @@ class CAHumanFactoryCategoryController extends ComponentController {
     }
 
     deleteRecord() {
-        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

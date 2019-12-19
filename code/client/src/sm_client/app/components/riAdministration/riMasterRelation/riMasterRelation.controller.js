@@ -1,4 +1,4 @@
-// LINT_TAG C2623DBF2C87317358102BD28B52CBFEF7FBE91E61A2D644A1170ADD75F2F014
+// LINT_TAG F68D6000E4190DF43F7D882B4EBDADEF05B60A9666C293907545FA57BB450E55
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -117,7 +117,7 @@ class RiMasterRelationController extends ComponentController {
     }
 
     deleteWarning() {
-        this.warningYesNoMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
+        this.warningYesNoMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element( "#riMasterRelationYesNoParentWarningModal" ).modal( "show" );
         this.softWarningMessageClickYes = this.deleteRecord;
     }

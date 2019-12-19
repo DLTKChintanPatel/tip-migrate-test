@@ -1,4 +1,4 @@
-// LINT_TAG 47B0D8C28F9DE2878F06C53E9C9CB466281F146419E12AC8B69AE291AE13B141
+// LINT_TAG 264E83C5ED345BD00FD3DD7590277A94F5CDE31C78EB3BE6466C71DA32C61A3C
 'use strict';
 import $log from 'hlog';
 import dmDepartmentToApprovalRelationController from '../dmDepartmentToApprovalRelation.controller';
@@ -424,7 +424,7 @@ class dmDepartmentToApprovalRelationFormViewController extends dmDepartmentToApp
     }
 
     openDeleteConfirmModal() {
-        this.messageDialogBoxService.show(this.getVariMessage('DELETE_REC_YES_NO'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+        this.messageDialogBoxService.show(this.getVariMessage('DELETE_RECORD_CONFIRM'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
             if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteRelation();
             }

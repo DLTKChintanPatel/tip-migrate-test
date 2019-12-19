@@ -1,4 +1,4 @@
-// LINT_TAG 7F10B2256575EF82C6658AB2B13D85763D9E3FAD1FFE83B0A978F64575A9C5FF
+// LINT_TAG B8FD6439F9B2A9AC34AC26EEF81D61A211ED1224095B4EBE4BF3D7F05877F870
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -628,7 +628,7 @@ class MaterialAllocationController extends ComponentController {
     }
 
     openDeleteConfirmModal(flag) {
-        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.showWarningMessage(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
             if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteInventoryList(flag);

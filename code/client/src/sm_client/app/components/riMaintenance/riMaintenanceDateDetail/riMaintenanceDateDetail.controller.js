@@ -1,4 +1,4 @@
-// LINT_TAG 52353D8ACCF2E2E9B504517F2868F847445FD42495C1A49587DB69FE82FB3B86
+// LINT_TAG 282231783C194334686641173ABC546A54ED6F607B08F56D5589B8E22837D33F
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -474,7 +474,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
 
     deleteDateDetail() {
         if (this.canDeleteDateDetail()) {
-            this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params = {
                         "srReceiverRecord": this.currentSelectedDateDetail,

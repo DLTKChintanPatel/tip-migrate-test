@@ -1,4 +1,4 @@
-// LINT_TAG E362B4626016B916553284A506E04EC604E4F3AC32925B39C8260CF5AFA55598
+// LINT_TAG F7EF259C19DB110F699A8DF6624F7B2987D255541A3DDF477E6C95262AB7928B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -113,7 +113,7 @@ class AmPassFailCodeController extends ComponentController {
     }
 
     clickDelete() {
-        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteAmPassFailCode();

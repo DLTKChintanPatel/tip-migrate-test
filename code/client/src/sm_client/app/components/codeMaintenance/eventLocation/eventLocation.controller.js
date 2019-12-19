@@ -1,4 +1,4 @@
-// LINT_TAG F3AA2D17E8128E11B0BBE153E9322061D78D67260E4C0E94DA4684B5FFE7AC1A
+// LINT_TAG 245925B24E9FEDBA5149BF67B77877C8FC8A502EEE7EE250F440B0432EAF2368
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -108,7 +108,7 @@ class EventLocationController extends ComponentController {
     }
 
     openDeleteConfirmModal() {
-        this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element("#cmWarningDelete").modal('show');
     }
 

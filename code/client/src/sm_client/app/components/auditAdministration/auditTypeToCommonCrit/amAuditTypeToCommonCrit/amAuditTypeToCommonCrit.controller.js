@@ -1,4 +1,4 @@
-// LINT_TAG 985D8CC48C60EF9C631B340B8AF4B3571398A6F8FD2AD04D08CD57E0BD4CFFE
+// LINT_TAG 836D7D578683D57BE52C93CE55C27A94108D603B8820AA8BC555470CBEF882ED
 'use strict';
 import $log from 'hlog';
 import AuditTypeToCommonRelationController from '../amAuditTypeToCommonRelation.controller';
@@ -435,7 +435,7 @@ class AmAuditTypeToCommonCritController extends AuditTypeToCommonRelationControl
     }
 
     openDeleteConfirmationModal() {
-        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

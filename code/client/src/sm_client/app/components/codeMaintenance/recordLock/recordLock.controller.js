@@ -1,4 +1,4 @@
-// LINT_TAG 4497E7F0D874FF5448C762C22F485DFF49BD95BB67DCC91011064FBE022C8E6
+// LINT_TAG 9C8BCD23B7951C10472F5ABF4119C80775185C279E30E79E1C7D5ED6A2B91970
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -37,7 +37,7 @@ class RecordLockController extends ComponentController {
             }
         });
 
-        if(!this.$state.previousState.name.includes("app.codemaintenance.recordlock")){
+        if (!this.$state.previousState.name.includes("app.codemaintenance.recordlock")) {
             this.domain.clear();
         }
     }
@@ -76,10 +76,10 @@ class RecordLockController extends ComponentController {
     }
 
     openDeleteConfirmModal() {
-        let warningMessage = this.vari[0]['DELETE_RECORD'];
+        let warningMessage = this.vari[0]['DELETE_RECORD_CONFIRM'];
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSelectedRecord();
                 }
             });
@@ -87,7 +87,7 @@ class RecordLockController extends ComponentController {
 
     deleteSelectedRecord() {
         let params = {
-            recordLock: {
+            "recordLock": {
                 ...this.domain.currentSelectedRecord
             }
         };

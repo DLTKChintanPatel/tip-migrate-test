@@ -1,4 +1,4 @@
-// LINT_TAG E578FFB4AC42354353321F7589800A5AE2D9F99CDDD9547516D9FC3285D4AE7
+// LINT_TAG 530D0416C398FAB9F0F7AF8107981B211A24E22BF06B5E5F5C8707C0DCBA70C9
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../riPartGroupToCommonRelation.controller';
@@ -405,7 +405,7 @@ class RiPartGroupToCommonCritController extends PartGroupToCommonRelationControl
     // }
 
     openDeleteConfirmationModal() {
-        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

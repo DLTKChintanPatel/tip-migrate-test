@@ -1,4 +1,4 @@
-// LINT_TAG EC659C598556E0DB628558C3C950E25F252EEE0B8263721B50274E7A45BAA98E
+// LINT_TAG 520933581E28E8747EC6338F699AD1601A77867576BF77A44F4788FC4B902190
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -400,7 +400,7 @@ class RiSpecificCriteriaController extends ComponentController {
     }
 
     deleteWarning() {
-        this.warningYesNoMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
+        this.warningYesNoMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element("#specCriteriaYesNoParentWarningModal").modal("show");
         this.softWarningMessageClickYes = this.deleteRecord;
     }

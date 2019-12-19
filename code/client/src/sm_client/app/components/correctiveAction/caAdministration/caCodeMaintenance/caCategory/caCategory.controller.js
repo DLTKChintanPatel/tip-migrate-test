@@ -1,4 +1,4 @@
-// LINT_TAG 7C341CBF0E28533B4DCD2C45293EF0752996A4E269EC0F2A028D2165CE3697B1
+// LINT_TAG A0F2E0384123648356365D572A4B172D30DACA3DF1DC01467B89B34081285FB
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -113,7 +113,7 @@ class CACategoryController extends ComponentController {
     }
 
     deleteRecord() {
-        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

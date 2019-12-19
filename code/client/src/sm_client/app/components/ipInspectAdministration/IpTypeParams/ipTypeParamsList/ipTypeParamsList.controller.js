@@ -1,4 +1,4 @@
-// LINT_TAG 18947C70CE7C9652F99ACAFB2265B8484879CDE5748BFB6D4188368D1192BDE6
+// LINT_TAG DE2996B95F97F7EA4E94F505624DE424836BDF4AEE300F324733C5A68DCAC78D
 'use strict';
 import $log from 'hlog';
 import IpTypeParamsController from '../ipTypeParams.controller';
@@ -138,9 +138,10 @@ class IpTypeParamsListController extends IpTypeParamsController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
 
             if ( this.domain.ipTypeParamsGridData && this.domain.ipTypeParamsGridData.length > 0 && this.firstLoad ) {
+                self.domain.setCurrentGridResults( self.mapSource.store()._array );
                 this.firstLoad = false;
                 var dataGrid = getGridInstance( self.ipTypeParamsListGridContainer );
                 let filter = dataGrid.getCombinedFilter();
@@ -160,8 +161,6 @@ class IpTypeParamsListController extends IpTypeParamsController {
 
                 self.mapSource.filter( filter ? filter : null );
                 self.mapSource.sort( sortOptions ? sortOptions : null );
-
-                self.domain.setCurrentGridResults( self.mapSource.store()._array );
 
                 let self_ = this;
                 if ( filter || sortOptions ) {

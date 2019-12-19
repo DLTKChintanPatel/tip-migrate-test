@@ -1,11 +1,9 @@
-// LINT_TAG 18547785BBE5726AAAF290A8FC273F5F6EA7EB563ECEC727BEB3016D9713FB48
+// LINT_TAG 97395671D2127363D30391B45F6632812FEAB305715E60732245E256EFA5A861
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
 import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, gridGetSelectedRowsDataAll } from '../../../grid/grid.controller';
-
-
 
 class SnProcReportTypeController extends ComponentController {
     constructor ( name, dataService, snprocreporttypedomain, snprocreporttypeservice, $state, $stateParams, $q, $scope, $timeout ) {
@@ -25,7 +23,7 @@ class SnProcReportTypeController extends ComponentController {
         // this.snProcReportTypeListGridContainer = this.enums.TM_SKILL_LEVEL_HISTORY_LIST_GRID_CONTAINER;
         // this.snProcReportTypeListGenericName = this.enums.TM_SKILL_LEVEL_HISTORY_LIST_GENERIC_NAME;
         // this.snProcReportTypeList = [];
-        
+
         let self = this;
         $scope.$on('UPDATE_LANG', function ( ) {
             self.vari = self.dataService.returnLanguage();
@@ -43,9 +41,7 @@ class SnProcReportTypeController extends ComponentController {
                 this.springlogout();
             }
         });
-
     }
-
 
     checkSaveDataFlag () {
         return this.domain.saveDataDisable;
@@ -105,13 +101,13 @@ class SnProcReportTypeController extends ComponentController {
         }
     }
 
-    deleteWarning(){
-        this.warningYesNoMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
+    deleteWarning() {
+        this.warningYesNoMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element( "#snProcReportTypeYesNoParentWarningModal" ).modal( "show" );
-        this.softWarningMessageClickYes = this.deleteRecord
+        this.softWarningMessageClickYes = this.deleteRecord;
     }
 
-    deleteRecord(){
+    deleteRecord() {
         this.saveDataToDb(true);
     }
 
@@ -123,9 +119,9 @@ class SnProcReportTypeController extends ComponentController {
         return ( this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentSnProcReportTypeRecordIndex < ( this.domain.currentGridResults.length - 1 ) ) ? true : false;
     }
 
-    isSnProcReportTypeViewOnly(){
+    isSnProcReportTypeViewOnly() {
         let isViewOnly = false;
-        if(this.domain.accessType != 'E' || !this.domain.selectedListRow || this.domain.selectedListRow.businessUnit != this.userData.businessUnit){
+        if (this.domain.accessType != 'E' || !this.domain.selectedListRow || this.domain.selectedListRow.businessUnit != this.userData.businessUnit) {
             isViewOnly = true;
         }
         return isViewOnly;
@@ -133,16 +129,16 @@ class SnProcReportTypeController extends ComponentController {
 
     saveDataToDb (isDeleting) {
         $log.info( "saveDataToDb" );
-        if(this.domain.selectedListRow){
+        if (this.domain.selectedListRow) {
             this.domain.selectedListRow.bodyText = this.removeHeadAndBodyTagsFromHTML(this.domain.selectedListRow.bodyText);
             let params = {
-                "snProcRptRec":             this.domain.selectedListRow,
-                "businessUnit":             this.domain.selectedListRow.businessUnit,
-                "isCreating":               ( this.domain.selectedListRow.snDevHistRptPk != 0 && this.domain.selectedListRow.snDevHistRptPk > 0 ) ? false : true,
-                "isUpdating":               !isDeleting && this.domain.selectedListRow.snDevHistRptPk > 0 ? true : false,
-                "isDeleting" :              isDeleting? true: false,
+                "snProcRptRec": this.domain.selectedListRow,
+                "businessUnit": this.domain.selectedListRow.businessUnit,
+                "isCreating":   ( this.domain.selectedListRow.snDevHistRptPk != 0 && this.domain.selectedListRow.snDevHistRptPk > 0 ) ? false : true,
+                "isUpdating":   !isDeleting && this.domain.selectedListRow.snDevHistRptPk > 0 ? true : false,
+                "isDeleting":   isDeleting ? true : false,
             };
-            if((params.isCreating || params.isUpdating) && !this.validateData()){
+            if ((params.isCreating || params.isUpdating) && !this.validateData()) {
                 return;
             }
             this.dataService.saveUpdateDelSnProcRptType( params ).then( data =>{
@@ -153,10 +149,10 @@ class SnProcReportTypeController extends ComponentController {
                 } else {
                     if ( params.isUpdating ) {
                         this.domain.currentGridResults[this.domain.currentSnProcReportTypeRecordIndex] = data.data.snProcRptRec;
-                    } else if(params.isCreating) {
+                    } else if (params.isCreating) {
                         this.domain.currentGridResults.push( data.data.snProcRptRec );
                         this.domain.currentSnProcReportTypeRecordIndex = this.domain.currentGridResults.length - 1;
-                    } else if(params.isDeleting) {
+                    } else if (params.isDeleting) {
                         if ( this.domain.snProcReportTypeGridData && this.domain.snProcReportTypeGridData.length > 0 ) {
                             let rowIndex = this.domain.snProcReportTypeGridData.indexOf( this.domain.selectedListRow );
                             if ( rowIndex > -1 ) {
@@ -174,20 +170,19 @@ class SnProcReportTypeController extends ComponentController {
                         this.$state.go( "app.snprocreporttype.snprocreporttypelist", {},  { "reload": 'app.snprocreporttype.snprocreporttypelist' } );
                         return;
                     }
-                    
+
                     this.setRecord( data.data.snProcRptRec, this.Scope );
                 }
             });
         }
     }
 
-    createNewRecord(){
+    createNewRecord() {
         this.domain.recordCreationInProcess = true;
         this.domain.saveDataDisable = this.domain.recordCreationInProcess ? false : true;
-        this.domain.createNewDisable = true
-        this.domain.deleteDisable = true
+        this.domain.createNewDisable = true;
+        this.domain.deleteDisable = true;
         this.domain.dataChanged = true;
-
 
         this.domain.selectedListRow = {};
         this.domain.selectedListRow.snDevHistRptPk = 0;
@@ -205,7 +200,6 @@ class SnProcReportTypeController extends ComponentController {
         this.domain.selectedListRow.pageFooterMtsn = 0;
         this.domain.selectedListRow.businessUnit = this.userData.businessUnit;
 
-
         this.$state.go( "app.snprocreporttype.snprocreporttypegeneral", {},  { "reload": 'app.snprocreporttype.snprocreporttypegeneral' } );
     }
 
@@ -219,24 +213,23 @@ class SnProcReportTypeController extends ComponentController {
         this.parentScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
     }
 
-    validateData(){
+    validateData() {
         let isValid = true;
         this.warningMessage = "";
-        if(!this.domain.selectedListRow.snRptType){
+        if (!this.domain.selectedListRow.snRptType) {
             this.warningMessage = this.vari[0].PLEASE_ENTER_SN_REPORT_SETUP_TYPE;
-        }
-        else if(!this.domain.selectedListRow.snRptTypeOrder){
+        } else if (!this.domain.selectedListRow.snRptTypeOrder) {
             this.warningMessage = this.vari[0].PLEASE_ENTER_A_DISAPLAY_ORDER;
         }
 
-        if(this.warningMessage){
+        if (this.warningMessage) {
             isValid = false;
             angular.element( "#snProcReportTypeParentWarningModal" ).modal( "show" );
         }
         return isValid;
     }
 
-    dataModified(){
+    dataModified() {
         if (!this.isSnProcReportTypeViewOnly() ) {
             this.domain.dataChanged = true;
             this.domain.saveDataDisable = false;
@@ -245,16 +238,14 @@ class SnProcReportTypeController extends ComponentController {
         }
     }
 
-    
-    checkIfUnsavedDataAvailable(){
-        if(this.domain.dataChanged){
+    checkIfUnsavedDataAvailable() {
+        if (this.domain.dataChanged) {
             this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
             angular.element( "#snProcReportTypeParentWarningModal" ).modal( "show" );
-            return true
+            return true;
         }
         return false;
     }
-
 }
 
 export default SnProcReportTypeController;

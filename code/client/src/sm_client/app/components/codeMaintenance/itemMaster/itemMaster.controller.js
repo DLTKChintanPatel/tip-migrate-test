@@ -1,4 +1,4 @@
-// LINT_TAG 236CB2888BF14EF4CDBDD92C31BF3A95E01DB267E59F160F48E9379E1EE561B4
+// LINT_TAG D2C9FD56698E48526C7DB0678CD13DDDFB068F739ACF10B1B3148918BB2C594B
 
 'use strict';
 import $log from 'hlog';
@@ -150,7 +150,7 @@ class ItemMasterController extends ComponentController {
     }
 
     deleteRecord() {
-        this.warningYesNoMessage = this.vari[0].DELETE_RECORD;
+        this.warningYesNoMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element( "#itemMasterYesNoParentWarningModal" ).modal( "show" );
         this.softWarningMessageClickYes = this.deleteData;
     }

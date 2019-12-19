@@ -1,4 +1,4 @@
-// LINT_TAG 9CDF9296D558C15008ED5213F02266A579C689BC4AF996E9B105B812E66F8B9A
+// LINT_TAG 5208F9951C66BF3F6ABE4ED7A623CA99548BFA47256DA8ACCF4C23EF749CEC72
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -142,7 +142,7 @@ class NcTypeSetupController extends ComponentController {
 
     deleteRecord() {
         if (this.domain.ncType && this.domain.ncType.ncTypePk > 0) {
-            this.warningYesNoMessage = this.vari[0].DELETE_RECORD;
+            this.warningYesNoMessage = this.vari[0].DELETE_RECORD_CONFIRM;
             angular.element( "#warningMessYesNo" ).modal( "show" );
             this.clickWarningYes = this.deleteNcType;
             this.clickWarningNo = null;

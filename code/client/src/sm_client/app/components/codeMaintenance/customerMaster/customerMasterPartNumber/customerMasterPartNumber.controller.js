@@ -1,4 +1,4 @@
-// LINT_TAG F6B0177D97D136EEFC1B8A002515AF0BC53ABB2AF8D9F5B41D7CB1F168EAD3FA
+// LINT_TAG 74A6D683F778959407E70D54017482F38C5ABC99D61BACD298D61B792BD046B1
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller';
@@ -246,7 +246,7 @@ class CustomerMasterPartNumberController extends CustomerMasterController {
     }
 
     deletePartNumber() {
-        let message = this.vari[0].DELETE_REC_YES_NO;
+        let message = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteRelation();

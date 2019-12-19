@@ -1,4 +1,4 @@
-// LINT_TAG 783CC37E1F73615D52BFADB3B5C2B2F1CB90280F4B470FFA89A6FDBF05D78C33
+// LINT_TAG D5B385D5802E2CE8D4B2FE4ADF0F32E8D88987C0D8079A89E9BF3357AF6330BB
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -456,7 +456,7 @@ class LoginIdController extends ComponentController {
     }
 
     deleteData() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_QUESTION, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.activateOrDeleteLoginId.call(this);
@@ -631,6 +631,8 @@ class LoginIdController extends ComponentController {
         this.domain.currentSelectedLoginIdDetail = angular.copy( this.domain.preserveCurrentSelectedLoginIdDetail );
         this.domain.loginIdCountryCodeGridData = angular.copy( this.domain.preserveLoginIdCountryCodeGridData );
         this.domain.loginIdAssociationGridData = angular.copy( this.domain.preserveLoginIdAssociationGridData );
+        this.domain.addedAssociationList = [];
+        this.domain.deletedAssociationList = [];
         this.domain.currentBusinessUnitDetail = angular.copy(this.domain.preserveCurrentBusinessUnitDetail);
         this.Scope.$broadcast('CANCEL_EDIT_MODE');
     }

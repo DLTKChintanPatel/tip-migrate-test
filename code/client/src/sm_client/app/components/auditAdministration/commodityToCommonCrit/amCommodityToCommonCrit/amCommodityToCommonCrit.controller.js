@@ -1,4 +1,4 @@
-// LINT_TAG B8F0F235CDE73C708DA3EBBC89CE4C85B96D90CCC1B54A46A871C30FF0C14EBF
+// LINT_TAG AB989F48D9AAE060933F5D24E38131C1103E844F898504899143147559E2613D
 'use strict';
 import $log from 'hlog';
 import CommodityToCommonRelation from '../amCommodityToCommonRelation.controller';
@@ -439,7 +439,7 @@ class AmCommodityToCommonCritController extends CommodityToCommonRelation {
     }
 
     openDeleteConfirmationModal() {
-        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

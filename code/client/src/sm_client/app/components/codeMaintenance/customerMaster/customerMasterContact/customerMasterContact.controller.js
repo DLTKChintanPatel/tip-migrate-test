@@ -1,4 +1,4 @@
-// LINT_TAG A5B9C2B9E5B8533F6520A3B2DCD6AD7756EC7F290B2EF1FC3E06772B797C3B2E
+// LINT_TAG 270E54620C07AC819A571DFBF8305B158FE8EA1F864818158C419A74EBFFB5FD
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller';
@@ -92,7 +92,7 @@ class CustomerMasterContactController extends CustomerMasterController {
     }
 
     deleteContact() {
-        this.messageDialogBoxService.show("DELETE_REC_YES_NO", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+        this.messageDialogBoxService.show("DELETE_RECORD_CONFIRM", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteContactData();
             }

@@ -1,4 +1,4 @@
-// LINT_TAG 692B5DF674933961F65F7F5C507210F44FC2744E41F6E1E1A43ECCF129F0E345
+// LINT_TAG 65C1E8D57348051FEB1907043826FF6D69BFCFD842B020F25E3FBC095C229C40
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -1597,7 +1597,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         let rowKeys = this.customDataCalcGridInstance.getSelectedRowKeys();
         let self = this;
         if (rowKeys.length > 0) {
-            let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+            let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

@@ -1,4 +1,4 @@
-// LINT_TAG 37E0A5F32BBA5329C375781B082A256D4094CFE7F3452BB3EB8B47C3AE821D48
+// LINT_TAG 5FC1450388EF9B1EFCAD0CB196D012653FFF918659C3F17DB933482E3C6FB201
 'use strict';
 import $log from 'hlog';
 import factoryToOperationRelationController from '../factoryToOperationRelation.controller';
@@ -116,7 +116,7 @@ class factoryToOperationRelationOperationCodeController extends factoryToOperati
     }
 
     deleteOperationCodeRelation() {
-        this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element('#yesNoOperationRelWarningModal').modal('show');
     }
 

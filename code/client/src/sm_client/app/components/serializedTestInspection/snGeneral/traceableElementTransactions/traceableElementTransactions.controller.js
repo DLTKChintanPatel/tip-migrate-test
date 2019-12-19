@@ -1,4 +1,4 @@
-// LINT_TAG 561F27948B29A2F253E7C24B94E789D1BD102BB3589A929D2EDC5D07C8E4974E
+// LINT_TAG 4FE7FFA951A8BA997F66C4EBF69CBAE6E4676B05488F02F22007C3A27B518406
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -174,7 +174,7 @@ class TraceableElementTransactionsController extends ComponentController {
     }
 
     deleteWarning() {
-        this.warningYesNoMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
+        this.warningYesNoMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element( "#warningMessYesNoTraceElemTransParent" ).modal( "show" );
         this.softWarningMessageClickYes = this.deleteRecord;
     }

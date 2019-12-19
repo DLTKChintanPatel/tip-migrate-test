@@ -1,12 +1,10 @@
-// LINT_TAG DEB48AE437DECE7A170D8E78D5E5F472715F6CFEE1BAC75131DF8A6E9085308E
+// LINT_TAG 548424A1FCD32FB9B41AB480ABCA57FD0663A5A256ECAD2FD4BA1740629AA58B
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
 import ComponentController from '../../../components.controller';
 import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, gridGetSelectedRowsDataAll } from '../../../grid/grid.controller';
-
-
 
 class TraceElementStatusController extends ComponentController {
     constructor ( name, dataService, traceelementstatusdomain, traceelementstatusservice, $state, $stateParams, $q, $scope, $timeout ) {
@@ -22,7 +20,7 @@ class TraceElementStatusController extends ComponentController {
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
-        
+
         let self = this;
         $scope.$on('UPDATE_LANG', function ( ) {
             self.vari = self.dataService.returnLanguage();
@@ -40,9 +38,7 @@ class TraceElementStatusController extends ComponentController {
                 this.springlogout();
             }
         });
-
     }
-
 
     checkSaveDataFlag () {
         return this.domain.saveDataDisable;
@@ -102,13 +98,13 @@ class TraceElementStatusController extends ComponentController {
         }
     }
 
-    deleteWarning(){
-        this.warningYesNoMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
+    deleteWarning() {
+        this.warningYesNoMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element( "#traceElementStatusYesNoParentWarningModal" ).modal( "show" );
-        this.softWarningMessageClickYes = this.deleteRecord
+        this.softWarningMessageClickYes = this.deleteRecord;
     }
 
-    deleteRecord(){
+    deleteRecord() {
         this.saveDataToDb(true);
     }
 
@@ -120,9 +116,9 @@ class TraceElementStatusController extends ComponentController {
         return ( this.domain.currentGridResults && this.domain.saveDataDisable && this.domain.currentTraceElementStatusRecordIndex < ( this.domain.currentGridResults.length - 1 ) ) ? true : false;
     }
 
-    isTraceElementStatusViewOnly(){
+    isTraceElementStatusViewOnly() {
         let isViewOnly = false;
-        if(this.domain.accessType != 'E' || !this.domain.selectedListRow || this.domain.selectedListRow.businessUnit != this.userData.businessUnit){
+        if (this.domain.accessType != 'E' || !this.domain.selectedListRow || this.domain.selectedListRow.businessUnit != this.userData.businessUnit) {
             isViewOnly = true;
         }
         return isViewOnly;
@@ -130,13 +126,13 @@ class TraceElementStatusController extends ComponentController {
 
     saveDataToDb (isDeleting) {
         $log.info( "saveDataToDb" );
-        if(this.domain.selectedListRow){
+        if (this.domain.selectedListRow) {
             this.domain.selectedListRow.opdatetime = this.dateToFrmtDate(this.domain.selectedListRow.opdatetime);
             let params = {
-                "snTransCurr":             this.domain.selectedListRow,
-                "businessUnit":             this.domain.selectedListRow.businessUnit,
-                "isUpdating":               !isDeleting && this.domain.selectedListRow.snTransCurrPk > 0 ? true : false,
-                "isDeleting" :              isDeleting? true: false,
+                "snTransCurr":  this.domain.selectedListRow,
+                "businessUnit": this.domain.selectedListRow.businessUnit,
+                "isUpdating":   !isDeleting && this.domain.selectedListRow.snTransCurrPk > 0 ? true : false,
+                "isDeleting":   isDeleting ? true : false,
             };
             this.dataService.updateDelTraceElementStatus( params ).then( data =>{
                 $log.info( "saveDataToDb result: ", data );
@@ -146,7 +142,7 @@ class TraceElementStatusController extends ComponentController {
                 } else {
                     if ( params.isUpdating) {
                         this.domain.currentGridResults[this.domain.currentTraceElementStatusRecordIndex] = data.data.snTransCurr;
-                    } else if(params.isDeleting) {
+                    } else if (params.isDeleting) {
                         if ( this.domain.traceElementStatusGridData && this.domain.traceElementStatusGridData.length > 0 ) {
                             let rowIndex = this.domain.traceElementStatusGridData.indexOf( this.domain.selectedListRow );
                             if ( rowIndex > -1 ) {
@@ -164,7 +160,7 @@ class TraceElementStatusController extends ComponentController {
                         // this.$state.go( "app.snprocreporttype.snprocreporttypelist", {},  { "reload": 'app.snprocreporttype.snprocreporttypelist' } );
                         return;
                     }
-                    
+
                     this.setRecord( data.data.snTransCurr, this.Scope );
                 }
             });
@@ -192,7 +188,6 @@ class TraceElementStatusController extends ComponentController {
     //     this.domain.selectedListRow.addPageFooter = "F";
     //     this.domain.selectedListRow.pageFooterMtsn = 0;
     //     this.domain.selectedListRow.businessUnit = this.userData.businessUnit;
-
 
     //     // this.$state.go( "app.snprocreporttype.snprocreporttypegeneral", {},  { "reload": 'app.snprocreporttype.snprocreporttypegeneral' } );
     // }
@@ -224,7 +219,7 @@ class TraceElementStatusController extends ComponentController {
     //     return isValid;
     // }
 
-    dataModified(){
+    dataModified() {
         if (!this.isTraceElementStatusViewOnly() ) {
             this.domain.dataChanged = true;
             this.domain.saveDataDisable = false;
@@ -233,16 +228,14 @@ class TraceElementStatusController extends ComponentController {
         }
     }
 
-    
-    checkIfUnsavedDataAvailable(){
-        if(this.domain.dataChanged){
+    checkIfUnsavedDataAvailable() {
+        if (this.domain.dataChanged) {
             this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
             angular.element( "#traceElementStatusParentWarningModal" ).modal( "show" );
-            return true
+            return true;
         }
         return false;
     }
-
 }
 
 export default TraceElementStatusController;

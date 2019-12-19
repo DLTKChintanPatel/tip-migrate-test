@@ -1,4 +1,4 @@
-// LINT_TAG 617964F40FADFA0E39026B82FEA8F1FF767F48266DC5249D2EFED198D37AC54F
+// LINT_TAG E8CDD95FE73635CA6A8D5BC406D8D188DCA5C3CF90597D7B45848C0DEA93A658
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -42,7 +42,6 @@ class DMTaskPlanTemplateController extends ComponentController {
         if (this.userData.menuAccessMap["DMfrmGTaskPlanTemplates657"].accessType == 'E') {
             this.domain.screenReadOnly = false;
         }
-
     }
 
     prevRecord() {
@@ -110,10 +109,9 @@ class DMTaskPlanTemplateController extends ComponentController {
         return !this.domain.recordEdited && !this.domain.relationRecordEdited && this.domain.currentUpperGridResults.length && this.domain.currentRecordIndex;
     }
 
-
     openDeleteConfirmModal() {
-        this.messageDialogBoxService.show(this.getVariMessage('DELETE_REC_YES_NO'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
-            if(res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+        this.messageDialogBoxService.show(this.getVariMessage('DELETE_RECORD_CONFIRM'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+            if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteSelectedRecord();
             }
         });
@@ -129,13 +127,13 @@ class DMTaskPlanTemplateController extends ComponentController {
 
     deleteSelectedRecord(reactivate) {
         let params = {
-            taskTemplate: {
+            "taskTemplate": {
                 ...this.domain.currentSelectedRecord,
-                appliesToDM: this.domain.currentSelectedRecord.appliesToDM ? 'T' : 'F',
-                rstatus: reactivate ? 'A' : 'I',
+                "appliesToDM": this.domain.currentSelectedRecord.appliesToDM ? 'T' : 'F',
+                "rstatus":     reactivate ? 'A' : 'I',
             },
-            isNew: false,
-            businessUnit: this.userData.businessUnit,
+            "isNew":        false,
+            "businessUnit": this.userData.businessUnit,
         };
 
         this.dmTaskPlanTemplateService.saveOrUpdateRecord(params).then(data => {

@@ -1,4 +1,4 @@
-// LINT_TAG E2C493D5203A1468CAD9571425939C7D5C70AA179B5C20D9ED819FFA48660357
+// LINT_TAG 3A619FAC144BDA0994BE3BC40C9378D678BA4EEBB9F49AC98336B52E5CB592E8
 'use strict';
 import $log from 'hlog';
 import projectToNcrApprovalRelationController from '../projectToNcrApprovalRelation.controller';
@@ -116,7 +116,7 @@ class projectToNcrApprovalRelationResultController extends projectToNcrApprovalR
     }
 
     deleteLoginIdRelation() {
-        this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element('#yesNoNcrApprovalRelWarningModal').modal('show');
     }
 

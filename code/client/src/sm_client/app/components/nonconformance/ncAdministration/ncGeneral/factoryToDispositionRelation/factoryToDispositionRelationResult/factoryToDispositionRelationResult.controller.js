@@ -1,4 +1,4 @@
-// LINT_TAG 6FD43A51A73D97752E24432D8FD73FD74A8B8E61BFE1FA51A3FFD4F16AAC89FE
+// LINT_TAG C8683D6CE1CD6CBF58EB1EC8F8D91922EDFDD1DA2CE66728C34CA1CD7B63F1FC
 'use strict';
 import $log from 'hlog';
 import factoryToDispositionRelationController from '../factoryToDispositionRelation.controller';
@@ -131,7 +131,7 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
     }
 
     deleteDispCommentRelation() {
-        this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element('#yesNoDIspCommentRelWarningModal').modal('show');
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG D987E7C1F0EAAFAD2E7A7FAFE1C68E8CD07E72CBF632B4B0DA5A06BC56937DC
+// LINT_TAG B60FA83194B9928CDA7E5A1C084ED949AD658D732A4E9E16367FCBDB0D32F6ED
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -627,7 +627,7 @@ class InventoryMasterController extends ComponentController {
     }
 
     deleteWarning() {
-        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

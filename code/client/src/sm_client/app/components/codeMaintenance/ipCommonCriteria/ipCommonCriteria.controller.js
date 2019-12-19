@@ -1,4 +1,4 @@
-// LINT_TAG F030921213A70102DEFB61C198C9453A2180E0AA62F5F342C84681FFD2370B5C
+// LINT_TAG 25CA002410A0831B96DEAB3ECF6B1FACE479B74ADA7C6B0866B7880E92518D6B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -145,7 +145,7 @@ class IpCommonCriteriaController extends ComponentController {
 
     deleteRecord () {
         if ( !this.domain.deleteDisable && !this.domain.recordCreationInProcess && this.domain.selectedListRow ) {
-            this.warningYesNoMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
+            this.warningYesNoMessage = this.vari[0].DELETE_RECORD_CONFIRM;
             angular.element( '#ipCommonCriteriaYesNoParentWarningModal' ).modal( 'show' );
         }
     }
@@ -361,7 +361,7 @@ class IpCommonCriteriaController extends ComponentController {
             case this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
                 this.saveDataToDb();
                 break;
-            case this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD:
+            case this.vari[0].DELETE_RECORD_CONFIRM:
                 this.deleteDataFromDb();
                 break;
             default:

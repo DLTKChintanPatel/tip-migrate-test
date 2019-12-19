@@ -1,4 +1,4 @@
-// LINT_TAG E12693A19E2DC9D3B440A861344730D9DCA95FF5F56B58A2940FD92F9ED9CE
+// LINT_TAG 5B2272F1CEC087D4B613ABB08D8B0FF7029F790565B9774DA29AE422F30C78C5
 'use strict';
 import $log from 'hlog';
 import TmSkillLevelController from '../tmSkillLevel.controller';
@@ -723,7 +723,7 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
         let dataGrid = getGridInstance( container );
         let selectedRows = dataGrid.getSelectedRowsData();
         if ( selectedRows && selectedRows[0]) {
-            this.warningYesNoMessage = this.vari[0].DELETE_RECORD_QUESTION;
+            this.warningYesNoMessage = this.vari[0].DELETE_RECORD_CONFIRM;
             this.softWarningMessageClickYes = deleteFunction;
             this.softWarningMessageClickNo = null;
             angular.element("#tmSkillLevelTrainingYesNoParentWarningModal").modal("show");
