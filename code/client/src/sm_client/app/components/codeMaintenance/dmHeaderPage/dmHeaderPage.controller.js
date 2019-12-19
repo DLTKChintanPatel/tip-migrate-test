@@ -1,10 +1,9 @@
-// LINT_TAG B62800ABDE6EB43AB023B45DF33B840D0F914A50CF1D8780A641A29003788056
+// LINT_TAG 8D5C9178E00D31A903902B3B1DB77C3474C35A7AB5370ABF1F8785ECF890BB6A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 
 class DmHeaderPageController extends ComponentController {
-
     constructor(name, dmHeaderPageService, dataService, $state, dmHeaderPageDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope);
         this.dmHeaderPageService = dmHeaderPageService;
@@ -104,39 +103,39 @@ class DmHeaderPageController extends ComponentController {
 
     getNewDmHeaderPage() {
         return {
-            rptHeader: null,
-            dmProcessReportPk: null,
-            rptOrder: null,
-            dfltLinesHeader: 0,
-            dfltLinesBody: 0,
-            dfltLinesFooter: 0,
-            showReportTitle: false,
-            reportTitle: null,
-            showAuthor: false,
-            showOwner: false,
-            showTitle: false,
-            showProject: false,
-            showType: false,
-            showCategory: false,
-            showDepartment: false,
-            showRevision: false,
-            showDateReleased: false,
-            addPageHeader: false,
-            addPageFooter: false,
-            showApprovals: false,
-            businessUnit: this.userData.businessUnit,
-            reportApprovalType: 'T',
-            pageHeaderMtsn: 0,
-            pageFooterMtsn: 0,
-            showChkoutinDetails: false,
-            showDmRevision: false,
-            pageHeaderText: null,
-            pageFooterText: null
-        }
+            "rptHeader":           null,
+            "dmProcessReportPk":   null,
+            "rptOrder":            null,
+            "dfltLinesHeader":     0,
+            "dfltLinesBody":       0,
+            "dfltLinesFooter":     0,
+            "showReportTitle":     false,
+            "reportTitle":         null,
+            "showAuthor":          false,
+            "showOwner":           false,
+            "showTitle":           false,
+            "showProject":         false,
+            "showType":            false,
+            "showCategory":        false,
+            "showDepartment":      false,
+            "showRevision":        false,
+            "showDateReleased":    false,
+            "addPageHeader":       false,
+            "addPageFooter":       false,
+            "showApprovals":       false,
+            "businessUnit":        this.userData.businessUnit,
+            "reportApprovalType":  'T',
+            "pageHeaderMtsn":      0,
+            "pageFooterMtsn":      0,
+            "showChkoutinDetails": false,
+            "showDmRevision":      false,
+            "pageHeaderText":      null,
+            "pageFooterText":      null
+        };
     }
 
     openDeleteConfirmModal() {
-        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -147,18 +146,18 @@ class DmHeaderPageController extends ComponentController {
 
     deleteSelectedRecord() {
         let params = {
-            dmProcessReportPk: this.domain.currentSelectedRecord.dmProcessReportPk,
-            rptHeader: this.domain.currentSelectedRecord.rptHeader,
-            businessUnit: this.domain.currentSelectedRecord.businessUnit
+            "dmProcessReportPk": this.domain.currentSelectedRecord.dmProcessReportPk,
+            "rptHeader":         this.domain.currentSelectedRecord.rptHeader,
+            "businessUnit":      this.domain.currentSelectedRecord.businessUnit
         };
         this.dmHeaderPageService.deleteDmHeaderPage(params).then(data => {
             if (data.message && data.message !== 'RECORD_DELETED') {
                 let warningMessage = data.message;
-                this.messageDialogBoxService.show(warningMessage, this.vari[0].DELETE_REC_YES_NO);
+                this.messageDialogBoxService.show(warningMessage, this.vari[0].DELETE_RECORD_CONFIRM);
             } else {
                 this.removeFromGrid();
             }
-        })
+        });
     }
 
     removeFromGrid() {
@@ -204,7 +203,7 @@ class DmHeaderPageController extends ComponentController {
                     this.domain.clearFlags();
                     this.scope.$broadcast('DM_HEADER_PAGE_RECORD_CHANGED');
                 }
-            })
+            });
         }
     }
 
@@ -235,7 +234,8 @@ class DmHeaderPageController extends ComponentController {
         $log.info('cleanup eventType =' + eventType);
         let doLogout = true;
         switch (eventType) {
-            case 'stateChange':
+            case "stateChange":
+            {
                 super.cleanup();
                 $log.info('goingtostate=', super.getGoingToState());
                 let shouldPreventStateChange = this.checkShouldPreventStateChange();
@@ -246,6 +246,7 @@ class DmHeaderPageController extends ComponentController {
                 }
                 doLogout = false;
                 break;
+            }
         }
         return doLogout;
     }

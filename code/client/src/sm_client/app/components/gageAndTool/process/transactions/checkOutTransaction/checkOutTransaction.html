@@ -38,8 +38,8 @@
         <div class="col-xs-6">
             <label ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
             <div>
-                <div class="input-group">
-                    <div class="has-feedback ">
+                <div class="row">
+                    <div class="col-xs-11 col-md-11 col-sm-11 has-feedback ">
                         <input type="text" class="form-control" capitalize="true" ng-model="vm.domain.header.toolNum" name="none" autocomplete="off">
                         <span ng-click="vm.openAssetNumberFindFormModal()"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback">
@@ -47,7 +47,7 @@
                         </span>
                     </div>
                     <span class="input-group-btn">
-                        <button class="btn btn-default" style="line-height: inherit" title="New" ng-disabled="!vm.allowCreate()" ng-click="vm.createRecord()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                        <button class="btn btn-default" style="line-height: inherit;margin-left:-17px" title="New" ng-disabled="!vm.allowCreate()" ng-click="vm.createRecord()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
                     </span>
                 </div>
             </div>

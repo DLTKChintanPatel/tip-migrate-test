@@ -1,4 +1,4 @@
-// LINT_TAG B1DF81EA9A7FB618D1394C9CA76FFE9DB6DC2ADFB6755EA62C914DD04C646FAC
+// LINT_TAG BDFCCCAA2DB48B7E3FB942D685C3A6ABB26F9E16EE6266BC69FF03F4E93130BC
 'use strict';
 import $log from 'hlog';
 import contractToLocationRelationController from '../contractToLocationRelation.controller';
@@ -114,7 +114,7 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
     }
 
     deleteLocationCodeRelation() {
-        this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element('#yesNoPartNumberRelWarningModal').modal('show');
     }
 

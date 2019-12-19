@@ -1,4 +1,4 @@
-// LINT_TAG 860C62101D75770C3182E97CB84280213D7E2B057C5D9AD52FA9CB92A4FB3123
+// LINT_TAG 590212FEEA9E58216B04C79D0A612E4E2EFBDC1EBD1E14882A6D2E4677FB6B6F
 'use strict';
 
 import masterDataController from '../masterData.controller';
@@ -213,7 +213,7 @@ class MdManufacturingPlanController extends masterDataController {
     }
 
     openDeleteConfirmModal() {
-        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteOrReactivateManufacturingPlan('I');

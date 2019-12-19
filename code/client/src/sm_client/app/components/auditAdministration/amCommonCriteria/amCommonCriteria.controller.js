@@ -1,4 +1,4 @@
-// LINT_TAG 187ADEEB9FE1502E8F97ECFC71B7AB2D107E3DBC0C38D5EE89AC818CB403F416
+// LINT_TAG 534F863347CC70734AECC330866C01403B5B5AE2FF969910ABD1BDB0D922EC71
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -12,8 +12,8 @@ class AmCommonCriteriaController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.critCodeScope = $scope;
         this.$state = $state;
-        if($stateParams && $stateParams.accessType){
-            this.domain.accessType = $stateParams.accessType
+        if ($stateParams && $stateParams.accessType) {
+            this.domain.accessType = $stateParams.accessType;
         }
 
         this.domain.isScreenReadOnly = this.domain.accessType !== "E" || (this.domain.selectedListRow && this.domain.selectedListRow.businessUnit != this.userData.businessUnit);
@@ -93,22 +93,22 @@ class AmCommonCriteriaController extends ComponentController {
 
     // Navigation
     allowPrev() {
-        if(this.domain.recordChanged) {
+        if (this.domain.recordChanged) {
             return false;
         }
-        if(this.domain.currentGridResults && this.domain.currentCritRecordIndex > 0) {
+        if (this.domain.currentGridResults && this.domain.currentCritRecordIndex > 0) {
             return true;
         }
         return false;
     }
 
     allowNext() {
-        if(this.domain.recordChanged) {
+        if (this.domain.recordChanged) {
             return false;
         }
-        if(this.domain.currentGridResults && this.domain.currentCritRecordIndex < (this.domain.currentGridResults.length - 1) ) {
+        if (this.domain.currentGridResults && this.domain.currentCritRecordIndex < (this.domain.currentGridResults.length - 1) ) {
             return true;
-        } 
+        }
         return false;
     }
 
@@ -160,7 +160,7 @@ class AmCommonCriteriaController extends ComponentController {
 
     deleteRecord () {
         if ( !this.domain.deleteDisable && !this.domain.recordCreationInProcess && this.domain.selectedListRow ) {
-            this.warningYesNoMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
+            this.warningYesNoMessage = this.vari[0].DELETE_RECORD_CONFIRM;
             angular.element( '#amCommonCriteriaYesNoParentWarningModal' ).modal( 'show' );
         }
     }
@@ -169,11 +169,11 @@ class AmCommonCriteriaController extends ComponentController {
         if ( !this.domain.deleteDisable && !this.domain.recordCreationInProcess && this.domain.selectedListRow ) {
             let params = {
                 "auditCommonCriteria": this.domain.selectedListRow,
-                "businessUnit": this.userData.businessUnit,
-                "memoText": this.domain.memoText,
-                "memoTextEdited": this.domain.memoTextEdited,
-                "isDeleting": true,
-                "histReactivate": this.domain.histReactivate
+                "businessUnit":        this.userData.businessUnit,
+                "memoText":            this.domain.memoText,
+                "memoTextEdited":      this.domain.memoTextEdited,
+                "isDeleting":          true,
+                "histReactivate":      this.domain.histReactivate
             };
             this.amCommonCriteriaService.deleteAmCommonCriteria( params ).then( data => {
                 if ( data.message ) {
@@ -267,7 +267,7 @@ class AmCommonCriteriaController extends ComponentController {
                     this.warningMessage = this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING;
                     angular.element( "#amCommonCriteriaParentWarningModal" ).modal( "show" );
                     return;
-                } 
+                }
                 // else if ( this.checkIfHeaderValuesEmpty() ) {
                 //     this.warningYesNoMessage = this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION;
                 //     angular.element( "#amCommonCriteriaYesNoParentWarningModal" ).modal( "show" );
@@ -282,7 +282,7 @@ class AmCommonCriteriaController extends ComponentController {
     mergeHeaderInfoToDataToBeSaved ( objToBeMerged, objToBeMergedWith ) {
         $log.info( "mergeHeaderInfoToDataToBeSaved" );
         Object.keys( objToBeMerged ).forEach( function ( key ) {
-            if(key != "critCode"){
+            if (key != "critCode") {
                 objToBeMergedWith[key] = objToBeMerged[key];
             }
         } );
@@ -293,11 +293,11 @@ class AmCommonCriteriaController extends ComponentController {
         $log.info( "saveDataToDb" );
         let params = {
             "auditCommonCriteria": this.domain.modifiedCritRecord,
-            "businessUnit": this.userData.businessUnit,
-            "memoText": this.domain.memoText,
-            "memoTextEdited": this.domain.memoTextEdited,
-            "isDeleting": false,
-            "histReactivate": this.domain.histReactivate
+            "businessUnit":        this.userData.businessUnit,
+            "memoText":            this.domain.memoText,
+            "memoTextEdited":      this.domain.memoTextEdited,
+            "isDeleting":          false,
+            "histReactivate":      this.domain.histReactivate
         };
         this.amCommonCriteriaService.saveAmCommonCriteria( params ).then( data =>{
             $log.info( "saveDataToDb result: ", data );
@@ -337,11 +337,11 @@ class AmCommonCriteriaController extends ComponentController {
         $log.info( "reactivateCrit" );
         let params = {
             "auditCommonCriteria": this.domain.query.active ? this.domain.modifiedCritRecord : this.domain.selectedListRow,
-            "businessUnit": this.userData.businessUnit,
-            "memoText": this.domain.memoText,
-            "memoTextEdited": this.domain.memoTextEdited,
-            "isDeleting": false,
-            "histReactivate": 'Y'
+            "businessUnit":        this.userData.businessUnit,
+            "memoText":            this.domain.memoText,
+            "memoTextEdited":      this.domain.memoTextEdited,
+            "isDeleting":          false,
+            "histReactivate":      'Y'
         };
 
         this.amCommonCriteriaService.saveAmCommonCriteria( params ).then( data =>{
@@ -388,10 +388,11 @@ class AmCommonCriteriaController extends ComponentController {
             case this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
                 this.saveDataToDb();
                 break;
-            case this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD:
+            case this.vari[0].DELETE_RECORD_CONFIRM:
                 this.deleteDataFromDb();
                 break;
             default:
+            {
                 let self = this;
                 let index = this.domain.savedDataWarningMsgs.findIndex( function ( element ) {
                     return element[0] == self.domain.focusId;
@@ -403,6 +404,7 @@ class AmCommonCriteriaController extends ComponentController {
                 }
                 this.showNextWarningMessage();
                 break;
+            }
         }
     }
 
@@ -414,13 +416,6 @@ class AmCommonCriteriaController extends ComponentController {
                 this.doFocus();
                 break;
         }
-    }
-
-    checkIfHeaderValuesEmpty () {
-        if ( !this.domain.headerData || ( this.isEmptyOrNull( this.domain.headerData.critCode ) ) ) {
-            return true;
-        }
-        return false;
     }
 
     handleValidationErrors ( message ) {

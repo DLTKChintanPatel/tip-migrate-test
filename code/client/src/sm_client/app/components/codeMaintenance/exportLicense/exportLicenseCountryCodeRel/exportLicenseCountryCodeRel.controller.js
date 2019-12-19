@@ -1,4 +1,4 @@
-// LINT_TAG 8EC673C190CEEB56212BF9E037456C59DF9E90ADF070AE31F1C4E22BDE56C94E
+// LINT_TAG 7D1004C269D5AFD31198B97456CFC6BDDA3A7AD79376441EBD1EDE241D3333F3
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -399,7 +399,7 @@ class ExportLicenseCountryCodeRelController extends ExportLicenseController {
         let dataGrid = getGridInstance( this.countryCodeRelationListGridContainer );
         let selectedRows = dataGrid.getSelectedRowsData();
         if ( selectedRows && selectedRows[0]) {
-            this.warningYesNoMessage = this.vari[0].DELETE_RECORD_QUESTION;
+            this.warningYesNoMessage = this.vari[0].DELETE_RECORD_CONFIRM;
             this.clickYesSoftWarning = this.deleteRow;
             this.clickNoSoftWarning = null;
             angular.element("#countryCodeRelWarningYesNoMess").modal("show");

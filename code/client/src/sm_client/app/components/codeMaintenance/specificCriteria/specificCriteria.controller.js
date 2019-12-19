@@ -1,4 +1,4 @@
-// LINT_TAG 46B9926FF7BD9502B932A7932DBB8A74EB576B5CC335F55676D97AE682CC1A46
+// LINT_TAG B0F0E01600311DEE98421186E40DC45AC63C402920DE18230A9BA958E7FB53F0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -399,7 +399,7 @@ class SpecificCriteriaController extends ComponentController {
     }
 
     deleteRecord () {
-        this.messageDialogBoxService.show(this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
             if (result == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 if (this.domain.selectedListRow && this.domain.selectedListRow.critSn > 0) {
                     let params = {

@@ -1,4 +1,4 @@
-// LINT_TAG 8FA8B5C58D3F19DDB803449E9E8BD96481BF0E1BBDADAC611E75AA0CA10D2F94
+// LINT_TAG C60C3F0578A91449AE5F6C7E978D847E787E7E47F71BA7B686C0CC00D208C958
 'use strict';
 
 import $log from 'hlog';
@@ -322,7 +322,7 @@ class ProjectToPlanApprovalRelationFormViewController extends ProjectToPlanAppro
     }
 
     openDeleteRelationConfirmation() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_REC_YES_NO, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRelation();

@@ -1,4 +1,4 @@
-// LINT_TAG C19A9C790C56A49DBE905DC147861AB33A43E39415ABAB8EBBD55F4C16AD70D2
+// LINT_TAG 6B87F0C8CC2E3DAA21E3A7C2EE6947A3E7344999A776BEA7349D286CF426B608
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -109,7 +109,7 @@ class acSecurityGroupSprTypeRelController extends acSecurityGroupController {
     }
 
     deleteSecurityGroupRelation() {
-        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

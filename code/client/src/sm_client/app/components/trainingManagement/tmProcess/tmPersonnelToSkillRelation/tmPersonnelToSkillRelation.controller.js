@@ -1,4 +1,4 @@
-// LINT_TAG AE7E1D5698394CD71BBE8194CFB73421295DA933C8112D2950C407185B6EA3AF
+// LINT_TAG 405E4BBE666280B7C157C4509E8AC5F8BA7EC1947C8B9C830AABD3A630A4163
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -119,7 +119,7 @@ class TmPersonnelToSkillRelationController extends ComponentController {
     }
 
     deleteWarning() {
-        this.warningYesNoMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
+        this.warningYesNoMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element( "#tmSkillLevelYesNoParentWarningModal" ).modal( "show" );
         this.softWarningMessageClickYes = this.deleteRecord;
     }
