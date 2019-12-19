@@ -1,4 +1,4 @@
-// LINT_TAG 4DA4E3CAE5FC2C054668D786A56601B549032303EF5F658AC0BC3E650B73EA9E
+// LINT_TAG B10A6E7327C32C918194E675A660B9C28CC57D96E7595DF6AFDEBCAB51A84829
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -316,7 +316,9 @@ public class GtMasterDAO extends BaseDAO {
 
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("toolNum", toolNum));
-        cr.add(Restrictions.eq("RStatus", rStatus));
+        if (!StringHelper.isNullorEmpty(rStatus)) {
+            cr.add(Restrictions.eq("RStatus", rStatus));
+        }
         logger.log(Level.INFO, "03. About to check GTMaster uniqueness");
         GtMaster gtMaster = (GtMaster) cr.uniqueResult();
         logger.log(Level.INFO, "04. Finished checking GTMaster uniqueness :\n"+gtMaster);

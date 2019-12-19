@@ -1,4 +1,4 @@
-// LINT_TAG ED006AE1A3DE4EE08E0EE4481801B41C4AFBD054DE65EF1B5CF4F7D66F19FBF0
+// LINT_TAG 2D76F02F0DAE217A551DEC58BFFCFB066CEE0F6BA0DE8DDFE36144D355A33FAE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,13 +11,17 @@ import com.tiptech.tipqadatamodel.dao.GtCalRecordDAO;
 import com.tiptech.tipqadatamodel.dao.GtCommCritDAO;
 import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
 import com.tiptech.tipqadatamodel.dao.GtReportsDAO;
+import com.tiptech.tipqadatamodel.dao.GtStockRoomDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolCriteriaDAO;
+import com.tiptech.tipqadatamodel.dao.GtTypeDOA;
 import com.tiptech.tipqadatamodel.domain.GtCalCriteria;
 import com.tiptech.tipqadatamodel.domain.GtCalCriteriahst;
 import com.tiptech.tipqadatamodel.domain.GtCalRecord;
 import com.tiptech.tipqadatamodel.domain.GtCommCrit;
 import com.tiptech.tipqadatamodel.domain.GtCommCritHist;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
+import com.tiptech.tipqadatamodel.domain.GtStockRoom;
+import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.dto.CalibrationScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.CalibrationScheduleListDTO;
 import com.tiptech.tipqadatamodel.dto.CalibrationScheduleObjDTO;
@@ -109,6 +113,12 @@ public class GtReportService {
     
     @Autowired
     private GtMasterDAO gtMasterDAO;
+    
+    @Autowired
+    private GtTypeDOA gtTypeDAO;
+    
+    @Autowired
+    private GtStockRoomDAO gtStockRoomDAO;
     
     public ReportResponseDTO generateCalibrationSchedule(GtCalibrationScheduleDTO req) throws JRException {
         ReportResponseDTO response = new ReportResponseDTO();
@@ -468,11 +478,27 @@ public class GtReportService {
         return response;
     }
     
-    public ReportResponseDTO fillGtMasterReport(String compiledReportFilePath, GtMasterReportRequestDTO request) throws JRException {
+    public ReportResponseDTO fillGtMasterReport(String compiledReportFilePath, GtMasterReportRequestDTO request) throws JRException, Throwable {
         ReportResponseDTO response = new ReportResponseDTO();
-
+        GtMaster gtMaster = gtMasterDAO.getGtMaster(request.getBusinessUnit(), request.getToolNum(), null);
+        if(gtMaster == null) {
+            throw new Throwable("GtMaster not found for tool number: "+ request.getToolNum());
+        }
+        List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        GtType gtType = gtTypeDAO.getGtType(gtMaster.getGtype(), gtMaster.getBusinessUnit(), buList);
+        
         Map parameters = new HashMap();
-
+        parameters.put("toolType", gtMaster.getGtype());
+        if(gtType != null) {
+            parameters.put("toolTypeDesc", gtType.getGtypeDesc());
+        }
+        
+        GtStockRoom stockRoom = gtStockRoomDAO.duplicateStockRoom(gtMaster.getStockRoom(), buList);
+        parameters.put("stockRoom", gtMaster.getStockRoom());
+        if(stockRoom != null) {
+            parameters.put("StockRoomDesc", stockRoom.getStockRoomDesc());
+        }
+        
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters);
         System.out.println("GT Master Report filling time : " + (System.currentTimeMillis() - start));
