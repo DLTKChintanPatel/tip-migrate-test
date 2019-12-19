@@ -1,4 +1,4 @@
-// LINT_TAG 4497E7F0D874FF5448C762C22F485DFF49BD95BB67DCC91011064FBE022C8E6
+// LINT_TAG 4481F13D64699233704A8864E487E10E6CC8DE910FC2C703D05C6816796C3173
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -76,7 +76,7 @@ class RecordLockController extends ComponentController {
     }
 
     openDeleteConfirmModal() {
-        let warningMessage = this.vari[0]['DELETE_RECORD'];
+        let warningMessage = this.vari[0]['DELETE_RECORD_CONFIRM'];
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {

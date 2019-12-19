@@ -1,4 +1,4 @@
-// LINT_TAG E83E39EA6F8C6062616602BD0FFBA5A8A204B5B1A245ADB046E0A582BF2D3A34
+// LINT_TAG E7C1E8AC51D53713126FE8854E0048E3F2FF7A0871432A6F746BF759AA91A3A9
 'use strict';
 import $log from 'hlog';
 import MasterDataController from '../masterData.controller';
@@ -179,7 +179,7 @@ class MDWorkOrderController extends MasterDataController {
                     }
                 });
         } else {
-            this.warningMessage = this.vari[0].DELETE_RECORD_QUESTION;
+            this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
             angular.element('#deleteWarningModal').modal('show');
         }
     }
