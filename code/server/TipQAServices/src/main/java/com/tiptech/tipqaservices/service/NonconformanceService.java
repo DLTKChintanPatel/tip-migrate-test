@@ -1,4 +1,4 @@
-// LINT_TAG 34D5DD422DD50A625FB2D22A28249C9F0546C4BAC9D2D175F19D4E91D4C068AA
+// LINT_TAG B3EE6439326F2A615F4EB4825649CF44C4176A637DB5B0F896DD5B4D03093929
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1541,7 +1541,7 @@ public class NonconformanceService {
         }
 
         validation = ValidationType.fromString(aType.getContractValidate());
-        resultPair = validationService.validateContract(aNonconformance.getNcContract(), businessUnitList, validation);
+        resultPair = validationService.validateContract(aNonconformance.getNcContract(), businessUnit, businessUnitList, validation);
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.put("ncContract", validation.getText());
         }

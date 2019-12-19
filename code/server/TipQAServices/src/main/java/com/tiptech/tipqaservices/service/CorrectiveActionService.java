@@ -1,4 +1,4 @@
-// LINT_TAG 32FCC878CF9876B73722A19F7555CF41D6884C899AB24967A949CBF02BCEA4B5
+// LINT_TAG A502524D02535C0F8ABC914773B1508D80AD799DE1EB5AEC44085A484718AECB
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2570,7 +2570,7 @@ public class CorrectiveActionService extends BaseDAO {
         }
 
         validation = ValidationType.fromString(aType.getContractValidate());
-        resultPair = validationService.validateContract(aCorrect.getCaContract(), businessUnitList, validation);
+        resultPair = validationService.validateContract(aCorrect.getCaContract(), businessUnit, businessUnitList, validation);
         if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
             fails.put("caContract", validation.getText());
         }

@@ -1,4 +1,4 @@
-// LINT_TAG EDE0D672F5055C983440700918BC34DF75E3457D0CEFBC9A4FAA5E325792FD08
+// LINT_TAG 93E4A6627D3AB469C760B87C7FA57BF993672BB51B43E63414FAFFA4CFC8FCF7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -105,8 +105,6 @@ import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
-import static com.tiptech.tipqadatamodel.util.PropertyHelper.getNullPropertyNames;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.booleanToSimpleString;
@@ -242,7 +240,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
 
 @Service(value = "ComplaintHnadlingService")
 @Scope("singleton")
@@ -2223,7 +2220,7 @@ public class ComplaintHandlingService {
         List<ChSerialProductDTO> traceableElements = new ArrayList();
         for (ChSerialProduct master : chSerialCreates) {
             ChSerialProductDTO element = new ChSerialProductDTO();
-            copyProperties(master, element, getNullPropertyNames(master));
+            BeanUtils.copyProperties(master, element, PropertyHelper.getNullPropertyNames(master));
 
             traceableElements.add(element);
         }
@@ -3238,7 +3235,7 @@ public class ComplaintHandlingService {
             }
             
             validation = ValidationType.fromString(chType.getContractValidate());
-            resultPair = validationService.validateContract(chProductComplaints.get(i).getProduct().getContract(), businessUnitList, validation);
+            resultPair = validationService.validateContract(chProductComplaints.get(i).getProduct().getContract(), businessUnit, businessUnitList, validation);
             if (addThisFailure(resultPair, validation, userAcceptedWarnings)) {
                 fails.add(new ValidationResponse("contract", validation.getText(), chProductComplaints.get(i).getProduct().getChLetter()));
             }
