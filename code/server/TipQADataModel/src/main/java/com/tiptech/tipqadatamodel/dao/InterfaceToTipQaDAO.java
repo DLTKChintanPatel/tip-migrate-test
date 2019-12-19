@@ -1,4 +1,4 @@
-// LINT_TAG 7B5E9186F721EE666A96D8D98CDC8AF53C0EC178917209A5215FCE2F45D892DF
+// LINT_TAG 6C63A410D47CD6BA4E31723EA05780EC5FA717A2511BD3C19923185028888EBC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5119,18 +5119,22 @@ public class InterfaceToTipQaDAO {
 
                     /*Update AcIds*/
                     if (acIds != null) {
-                        copyProperties(tmPersonnel, acIds, getNullPropertyNames(tmPersonnel));
+                        String[] properties = {"revision"};
+                        String[] defaultAcIdsProperties = Stream.concat(Arrays.stream(getNullPropertyNames(tmPersonnel)), Arrays.stream(properties)).toArray(String[]::new);
+                        
+                        copyProperties(tmPersonnel, acIds, defaultAcIdsProperties);
                         if (stgPersonnel.getrStatus().equals("I")) {
                             acIds.setRStatus("I");
                         }
+                        acIds.setRevision(acIds.getRevision() + 1);
                         acIdsDAO.saveOrUpdateAcIds(acIds, false, agentInfo, logId, logs);
                         // TO-DO: implement same logic for AC_IDS insert
-                        insertNewAcIdAssociation(acIds.getLoginid(), stgPersonnel.getPartBuyer(), EnumTypes.ASSOCIATION_TYPE.BUYER);
-                        insertNewAcIdAssociation(acIds.getLoginid(), stgPersonnel.getPartPlanner(), EnumTypes.ASSOCIATION_TYPE.PLANNER);
+                        insertNewAcIdAssociation(acIds.getLoginid(), stgPersonnel.getPartBuyer(), EnumTypes.ASSOCIATION_TYPE.BUYER, logId, agentInfo, logs);
+                        insertNewAcIdAssociation(acIds.getLoginid(), stgPersonnel.getPartPlanner(), EnumTypes.ASSOCIATION_TYPE.PLANNER, logId, agentInfo, logs);
                         
                         /*Inserting into AcIdsAudit*/
                         AcIdsAudit acIdsAudit = new AcIdsAudit();
-                        copyProperties(tmPersonnel, acIdsAudit, getNullPropertyNames(tmPersonnel));
+                        copyProperties(acIds, acIdsAudit, getNullPropertyNames(acIds));
                         acIdsAuditDAO.saveOrUpdateAcIdsAudit(acIdsAudit, true, agentInfo, logId, logs);
                     }
 
@@ -5400,7 +5404,7 @@ public class InterfaceToTipQaDAO {
         }
     }
     
-    private void insertNewAcIdAssociation(String loginId, String association, EnumTypes.ASSOCIATION_TYPE associationType) {
+    private void insertNewAcIdAssociation(String loginId, String association, EnumTypes.ASSOCIATION_TYPE associationType, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) {
         if (!Objects.isNull(association)) {
             AcIdAssociation acIdAssociation = accessControlDAO.getLoginAssociation(association, associationType.getValue());
             if (acIdAssociation == null) {
@@ -5411,6 +5415,13 @@ public class InterfaceToTipQaDAO {
                 acIdAssociation.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                 acIdAssociation.setDateModified(dateUtils.getDateTime());
                 accessControlDAO.addOrDeleteAcIdAssociation(acIdAssociation, true);
+            } else {
+                String errorMessage = "Duplicate Association value (" 
+                                    + association + ", " 
+                                    + associationType.getValue() + ", " 
+                                    + ") Association Type";
+                
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, errorMessage, logs);
             }
         }
     }

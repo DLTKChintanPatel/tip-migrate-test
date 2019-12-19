@@ -1,4 +1,4 @@
-// LINT_TAG A289CF2DB528C9B6D14E8D4745CFA476D56D31057EC7C3DEA451DF8214A5A04D
+// LINT_TAG E09C7C5670FF85702BF15E5448BDD84E1C7321F3319B48D4DA981C306461A94C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -141,6 +141,15 @@ public class GetItemMasterQueryResponseObject {
      private boolean riPlanningRequiredBoolean;
      private String itemTypeFullName;
      private String modelLoginId;
+     private String suppressMaterialAllocationToHost;
+
+    public String getSuppressMaterialAllocationToHost() {
+        return suppressMaterialAllocationToHost;
+    }
+
+    public void setSuppressMaterialAllocationToHost(String suppressMaterialAllocationToHost) {
+        this.suppressMaterialAllocationToHost = suppressMaterialAllocationToHost;
+    }
      
 
     public String getModelLoginId() {
@@ -263,6 +272,7 @@ public class GetItemMasterQueryResponseObject {
         this.sendBuyerMatOverConsNotif = (String)queryResult[103];
         this.requireManufactureDate = (String)queryResult[104];
         this.warnDaysPastManufacture = (queryResult[105] != null) ? ((BigDecimal)queryResult[105]).longValue() : null;
+        this.suppressMaterialAllocationToHost = (String)queryResult[106];
         // non db, fixed value (for now)
         this.modelLoginId = "xxx";
     }

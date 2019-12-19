@@ -1,4 +1,4 @@
-// LINT_TAG 57C555F54201190365830A5C4D5824571C1432A77F04B4B7BDB26E135E23EC2E
+// LINT_TAG 807825571F571EFEE31C8040A9BACCC9F00C91DDCC0F78B6B0C67DD00470DDB0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -454,47 +454,12 @@ public class NotificationService {
      * @param sentDate date of sending email
      * @throws Exception when error occurred
      */
-    public static void sendHTMLEmail(Session session, String fromEmail, String userName, String toEmail, String subject, String htmlBody, Date sentDate) throws Exception {
-        try {
-            if(session == null) {
-                session = getDefaultEmailSession();
-            }
-            MimeMessage msg = new MimeMessage(session);
-            msg.addHeader("format", "flowed");
-//            msg.addHeader("Content-Transfer-Encoding", "8bit");
-            if (StringUtils.isBlank(fromEmail)) {
-                fromEmail = defaultFrom;
-            }
-            msg.setFrom(new InternetAddress(fromEmail));
-            msg.setSubject(subject, "UTF-8");
-            msg.setContent(
-                  htmlBody,
-                 "text/html");
-            msg.setSentDate(sentDate);
-            msg.setRecipients(Message.RecipientType.TO, InternetAddress.parse(toEmail, false));
-            Transport.send(msg);
-        } catch (SendFailedException ex) {
-            ex.printStackTrace();
-            if( ex.getClass() == SendFailedException.class && ex.getInvalidAddresses() != null && ex.getInvalidAddresses().length > 0) {
-                if(ExceptionUtils.getRootCauseMessage(ex) != null && ExceptionUtils.getRootCauseMessage(ex).indexOf("Spamhaus") != -1){
-                    throw new Exception (ExceptionUtils.getRootCauseMessage(ex));
-                }else{
-                    throw new Exception("INVALID_EMAIL_ADDRESS");
-                }               
-            }
-            throw ex;
-        }
-    }
-    
     public static void sendHTMLEmail(Session session, String fromEmail, String userName, String toEmail, String ccEmail, String subject, String htmlBody, Date sentDate) throws Exception {
         try {
-            if(session == null) {
-                session = getDefaultEmailSession();
-            }
-            session.getProperties().put("mail.smtp.starttls.enable", "true");
+            
             MimeMessage msg = new MimeMessage(session);
             msg.addHeader("format", "flowed");
-//            msg.addHeader("Content-Transfer-Encoding", "8bit");
+
             if (StringUtils.isBlank(fromEmail)) {
                 fromEmail = defaultFrom;
             }
@@ -511,17 +476,14 @@ public class NotificationService {
             Transport.send(msg);
         } catch (SendFailedException ex) {
             ex.printStackTrace();
+            logger.error(ex);
             if( ex.getClass() == SendFailedException.class && ex.getInvalidAddresses() != null && ex.getInvalidAddresses().length > 0) {
-                if(ExceptionUtils.getRootCauseMessage(ex) != null && ExceptionUtils.getRootCauseMessage(ex).indexOf("Spamhaus") != -1){
-                    throw new Exception (ExceptionUtils.getRootCauseMessage(ex));
-                }else{
-                    throw new Exception("INVALID_EMAIL_ADDRESS");
-                }               
+                throw new Exception("INVALID_EMAIL_ADDRESS : "+ExceptionUtils.getRootCauseMessage(ex));
             }
             throw ex;
         }
     }
-    
+   
     public void reinitializeNotifications() throws SQLException, Exception {
         Date timeNow = dateUtils.getCurrentDBDate();
         List<GNotification> gNotifications = gNotificationDao.getSavedNotificationRecord(timeNow);
