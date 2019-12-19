@@ -1,4 +1,4 @@
-// LINT_TAG 931D5CDEB39F8D7D4D9E89171C6C5396E75BA7D5094CA3FC7CE6C668CD42AFA5
+// LINT_TAG 7D1AF5E2A4A6DFAB8837BD8C7ED2680F170104B5E46C59EC76955A7C7D0DFFA6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -60,7 +60,7 @@ public class IpTypeService {
             ipTypeOld.setRevisionDate(dateUtil.getCurrentDBDate());
             if(!isNull(requestData)){
                 ipTypePk = ipTypeOld.getIpTypePk();
-                requestData.setTypeRev(requestData.getTypeRev()+1);
+                requestData.setTypeRev(ipTypeOld.getTypeRev()+1);
             }
             else{
                 request.setMessage("IP_TYPE_NOT_FOUND");
