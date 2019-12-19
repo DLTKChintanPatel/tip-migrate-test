@@ -275,39 +275,6 @@ public class NotificationService {
         return response;
     }
     
-    public SendNotificationResponseDTO sendEmailNotification(SendNotificationRequestDTO request) {
-        SendNotificationResponseDTO response = new SendNotificationResponseDTO();
-        AcIds loginIdObj = businessUnitDao.getAcIds(request.getRecipientTo());
-        String email = loginIdObj.getEmail();
-        if(!StringHelper.isNullorEmpty(email)) {
-            try {
-                String smtpHost = PropertyUtil.getSystemPropertiesValue("SMTP_HOST");
-                String smtpPort = PropertyUtil.getSystemPropertiesValue("SMTP_PORT");
-                String smtpUserName = PropertyUtil.getSystemPropertiesValue("SMTP_USERNAME");
-                String smtpPassword = PropertyUtil.getSystemPropertiesValue("SMTP_PASSWORD");
-                Properties props = new Properties();
-                props.put("mail.smtp.host", smtpHost); //SMTP Host
-                props.put("mail.smtp.port", smtpPort); //SMTP Port
-
-                //create Authenticator object to pass in Session.getInstance argument
-                Authenticator auth = new Authenticator() {
-                    //override the getPasswordAuthentication method
-                    protected PasswordAuthentication getPasswordAuthentication() {
-                        return new PasswordAuthentication(smtpUserName, smtpPassword);
-                            }
-                    };
-                Session session = Session.getInstance(props, auth);
-                sendEmail(session, smtpUserName, smtpUserName, email, "TIPQA Alert", request.getMessageText(), dateUtils.getCurrentDBDate());
-                response.setSuccess(true);
-            } catch (Exception e) {
-                logger.error("Email not sent", e);
-            }
-        } else {
-            response.setMessage("Email not on file");
-        }
-        return response;
-    }
-    
     private static void sendEmail(Session session, String fromEmail, String userName, String toEmail, String subject, String body, Date sentDate){
         try {
             MimeMessage msg = new MimeMessage(session);
