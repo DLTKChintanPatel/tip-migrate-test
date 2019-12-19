@@ -129,8 +129,11 @@ public class GtReportService {
             }
             List<CalibrationScheduleObjDTO> objList = gtReportsDAO.calibrationScheduleObj(req, businessUnitList, grp.getGroupBy(), grp.getgType(), grp.getStockRoom());
             Long subCount = 0L;
-            for(CalibrationScheduleObjDTO obj : objList) {
-                subCount = subCount + obj.getCount();
+//            for(CalibrationScheduleObjDTO obj : objList) {
+//                subCount = subCount + obj.getCount();
+//            }
+            if(!isNull(objList)){
+                subCount = Long.valueOf(objList.size());
             }
             tmp.setSubCount(subCount);
             totalCount = totalCount + subCount;
