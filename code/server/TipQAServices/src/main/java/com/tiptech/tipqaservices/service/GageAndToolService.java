@@ -1,4 +1,4 @@
-// LINT_TAG 5083C3D1474942722F7CF7128CA502EC1AFAD7F9002EC43B895EE2BC63DB54C8
+// LINT_TAG 2883801DCA0CF8C60BAA4555C81BD3E04C5FEAB68998352A98929D5BCF0179A9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -816,7 +816,7 @@ public class GageAndToolService {
         }
     }
     
-    public GtMasterResponseDTO deleteReactiveGtMaster(GtMasterRequestDTO req) {
+    public GtMasterResponseDTO deleteReactiveGtMaster(GtMasterRequestDTO req) throws Exception {
         GtMasterResponseDTO response = new GtMasterResponseDTO();
 //        Avoid unused local variables such as 'businessUnits'
 //        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
@@ -833,6 +833,8 @@ public class GageAndToolService {
             }
             gtMaster.setWhoModified(userInfo.getLoginId());
             gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
+            gtMaster.setDateModified(dateUtils.getCurrentDBDate());
+            gtMaster.setWhoModified(userInfo.getLoginId());
 //            copyProperties(req, gtMaster);
             gtMasterDao.saveOrUpdateGtMaster(gtMaster, false);
         }
@@ -2668,6 +2670,8 @@ public class GageAndToolService {
                     gtMaster.setCalUses(gtMaster.getCalUses() != null? gtMaster.getCalUses() + 1 : 1);
                     
                     gtMaster.setCalStatus("C");
+                    gtMaster.setDateModified(today);
+                    gtMaster.setWhoModified(userInfo.getLoginId());
                     gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
                     
                     List<GtCalRecordFamilyDTO> gtCalRecordFamilyList = gtMasterDAO.getGtCalRecordFamilyList(request.getBusinessUnit());
@@ -2720,6 +2724,8 @@ public class GageAndToolService {
             else{
                 if(isLocationUpdated){
                     gtMaster.setToolNumRev(gtMaster.getToolNumRev() != null? gtMaster.getToolNumRev() + 1 : 1);
+                    gtMaster.setDateModified(today);
+                    gtMaster.setWhoModified(userInfo.getLoginId());
                     gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
                 }
             }
@@ -2927,6 +2933,8 @@ public class GageAndToolService {
                  }
             }
             gtMaster.setLastActivityDate(today);
+            gtMaster.setDateModified(today);
+            gtMaster.setWhoModified(userInfo.getLoginId());
             gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
             GtMasterUsage  gtMasterUsage =  new GtMasterUsage();
             copyProperties(gtMaster, gtMasterUsage);
@@ -2971,6 +2979,8 @@ public class GageAndToolService {
         }
         gtCalRecordFromReq.setPmComplete("T");
         gtMaster.setPmStatus("C");
+        gtMaster.setDateModified(today);
+        gtMaster.setWhoModified(userInfo.getLoginId());
         gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
     }
     
@@ -3045,6 +3055,8 @@ public class GageAndToolService {
         }
         if(!isNull(req.getGtCalRecord()) && req.getGtCalRecord().getGtsn() > 0){
             GtCalRecord reqCal = req.getGtCalRecord();
+            reqCal.setDateModified(dateUtils.getCurrentDBDate());
+            reqCal.setWhoModified(userInfo.getLoginId());
             logger.info("saveUpdateGtProcess: saveUpdateGtCalRecord start");
             gtCalRecordDAO.saveUpdateGtCalRecord(reqCal);
             logger.info("saveUpdateGtProcess: saveUpdateGtCalRecord end");
@@ -3201,12 +3213,17 @@ public class GageAndToolService {
                 return gtCalRecord;
             }
             
+            gtCalRecord.setDateModified(dateUtils.getCurrentDBDate());
+            gtCalRecord.setWhoModified(userInfo.getLoginId());
+            
             gtCalRecord.setGtsn(gtCalRecordDAO.saveUpdateGtCalRecord(gtCalRecord));
             logger.info("saveUpdateGtProcess: initiateGtCalToolCriteria starts");
             initiateGtCalToolCriteria(gtCalRecord, gtMaster, initObject.getToolsType(), false);
             logger.info("saveUpdateGtProcess: initiateGtCalToolCriteria ends");
             //update GtMaster.CalStatus
             gtMaster.setCalStatus("S");
+            gtMaster.setDateModified(dateUtils.getCurrentDBDate());
+            gtMaster.setWhoModified(userInfo.getLoginId());
             gtProcessDAO.saveOrUpdate(gtMaster);
             
         }
