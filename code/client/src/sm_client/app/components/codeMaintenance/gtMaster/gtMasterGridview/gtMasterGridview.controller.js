@@ -1,4 +1,4 @@
-// LINT_TAG 5826FC832DD428DC54147DBBD23480B58BB912594844DAE9C0AEF6C1E585BA7
+// LINT_TAG C4D9145ED32BFD1ACE256E8EFF2E30E859255F34981070C6D989DD20FD2AD5F6
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -651,7 +651,12 @@ class GTMasterGridViewController extends GTMasterController {
                 "dataField": 'storageType',
                 "caption":   lang.STORAGE_TYPE
             },
-
+            {
+                "alignment": 'center',
+                "dataField": 'pmDueDate',
+                "caption":   lang.PM_DUE_DATE,
+                "dataType":  'date'
+            }
         ];
         return columns;
     }
