@@ -1,4 +1,4 @@
-// LINT_TAG A6F198092B12A59BDDEB60A4D093817E5EA324C95987A2534DD1B3715D471406
+// LINT_TAG D5B385D5802E2CE8D4B2FE4ADF0F32E8D88987C0D8079A89E9BF3357AF6330BB
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -456,7 +456,7 @@ class LoginIdController extends ComponentController {
     }
 
     deleteData() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_QUESTION, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.activateOrDeleteLoginId.call(this);
