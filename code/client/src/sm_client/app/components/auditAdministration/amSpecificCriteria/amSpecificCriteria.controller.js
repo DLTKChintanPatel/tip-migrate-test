@@ -1,4 +1,4 @@
-// LINT_TAG CA0E549D2830EE7EC72FE40640474DC75CE383B6FA658225175AC0914AEA8DF3
+// LINT_TAG 7C3771133116E336A2707F2B84C351E171C61E8BFB914727A4DC11BCC4AC7079
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -78,7 +78,6 @@ class AmSpecificCriteriaController extends ComponentController {
         this.domain.headerData.siteCode = critRecord ? critRecord.siteCode : "";
         this.domain.headerData.partNumber = critRecord ? critRecord.partNumber : "";
         this.domain.headerData.supplier = critRecord ? critRecord.supplier : "";
-
     }
 
     checkIfUnsavedDataAvailable () {
@@ -140,7 +139,7 @@ class AmSpecificCriteriaController extends ComponentController {
 
     deleteRecord () {
         if ( !this.domain.deleteDisable && !this.domain.recordCreationInProcess && this.domain.selectedListRow ) {
-            this.warningYesNoMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
+            this.warningYesNoMessage = this.vari[0].DELETE_RECORD_CONFIRM;
             angular.element( '#amSpecificCriteriaYesNoParentWarningModal' ).modal( 'show' );
         }
     }
@@ -148,11 +147,11 @@ class AmSpecificCriteriaController extends ComponentController {
     deleteDataFromDb () {
         if ( !this.domain.deleteDisable && !this.domain.recordCreationInProcess && this.domain.selectedListRow ) {
             let params = {
-                "amCriteria": this.domain.selectedListRow,
-                "businessUnit": this.userData.businessUnit,
-                "memoText": this.domain.memoText,
+                "amCriteria":     this.domain.selectedListRow,
+                "businessUnit":   this.userData.businessUnit,
+                "memoText":       this.domain.memoText,
                 "memoTextEdited": this.domain.memoTextEdited,
-                "isDeleting": true,
+                "isDeleting":     true,
                 "histReactivate": this.domain.histReactivate
             };
             this.amSpecificCriteriaService.deleteAmSpecificCriteria( params ).then( data => {
@@ -247,7 +246,7 @@ class AmSpecificCriteriaController extends ComponentController {
                     this.warningMessage = this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING;
                     angular.element( "#amSpecificCriteriaParentWarningModal" ).modal( "show" );
                     return;
-                } 
+                }
                 // else if ( this.checkIfHeaderValuesEmpty() ) {
                 //     this.warningYesNoMessage = this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION;
                 //     angular.element( "#amSpecificCriteriaYesNoParentWarningModal" ).modal( "show" );
@@ -262,7 +261,7 @@ class AmSpecificCriteriaController extends ComponentController {
     mergeHeaderInfoToDataToBeSaved ( objToBeMerged, objToBeMergedWith ) {
         $log.info( "mergeHeaderInfoToDataToBeSaved" );
         Object.keys( objToBeMerged ).forEach( function ( key ) {
-            if(key != "critCode"){
+            if (key != "critCode") {
                 objToBeMergedWith[key] = objToBeMerged[key];
             }
         } );
@@ -272,11 +271,11 @@ class AmSpecificCriteriaController extends ComponentController {
     saveDataToDb () {
         $log.info( "saveDataToDb" );
         let params = {
-            "amCriteria": this.domain.modifiedCritRecord,
-            "businessUnit": this.userData.businessUnit,
-            "memoText": this.domain.memoText,
+            "amCriteria":     this.domain.modifiedCritRecord,
+            "businessUnit":   this.userData.businessUnit,
+            "memoText":       this.domain.memoText,
             "memoTextEdited": this.domain.memoTextEdited,
-            "isDeleting": false,
+            "isDeleting":     false,
             "histReactivate": this.domain.histReactivate
         };
         this.amSpecificCriteriaService.saveAmSpecificCriteria( params ).then( data =>{
@@ -316,11 +315,11 @@ class AmSpecificCriteriaController extends ComponentController {
     reactivateCrit () {
         $log.info( "reactivateCrit" );
         let params = {
-            "amCriteria": this.domain.query.active ? this.domain.modifiedCritRecord : this.domain.selectedListRow,
-            "businessUnit": this.userData.businessUnit,
-            "memoText": this.domain.memoText,
+            "amCriteria":     this.domain.query.active ? this.domain.modifiedCritRecord : this.domain.selectedListRow,
+            "businessUnit":   this.userData.businessUnit,
+            "memoText":       this.domain.memoText,
             "memoTextEdited": this.domain.memoTextEdited,
-            "isDeleting": false,
+            "isDeleting":     false,
             "histReactivate": 'Y'
         };
         this.amSpecificCriteriaService.saveAmSpecificCriteria( params ).then( data =>{
@@ -366,10 +365,11 @@ class AmSpecificCriteriaController extends ComponentController {
             case this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
                 this.saveDataToDb();
                 break;
-            case this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD:
+            case this.vari[0].DELETE_RECORD_CONFIRM:
                 this.deleteDataFromDb();
                 break;
             default:
+            {
                 let self = this;
                 let index = this.domain.savedDataWarningMsgs.findIndex( function ( element ) {
                     return element[0] == self.domain.focusId;
@@ -381,6 +381,7 @@ class AmSpecificCriteriaController extends ComponentController {
                 }
                 this.showNextWarningMessage();
                 break;
+            }
         }
     }
 
@@ -392,13 +393,6 @@ class AmSpecificCriteriaController extends ComponentController {
                 this.doFocus();
                 break;
         }
-    }
-
-    checkIfHeaderValuesEmpty () {
-        if ( !this.domain.headerData || ( this.isEmptyOrNull( this.domain.headerData.critCode ) ) ) {
-            return true;
-        }
-        return false;
     }
 
     handleValidationErrors ( message ) {
@@ -514,52 +508,51 @@ class AmSpecificCriteriaController extends ComponentController {
     }
 
     openPartNumberFind() {
-        if(this.domain.recordCreationInProcess){
+        if (this.domain.recordCreationInProcess) {
             openPartNumberFindForm(this, true);
         }
     }
 
     partNumberFindFormGridClickOK ( row ) {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
-        if(row && row[0].partNumber){
+        if (row && row[0].partNumber) {
             this.domain.headerData.partNumber = row[0].partNumber;
         }
     }
 
     openLocationFind() {
-        if(this.domain.recordCreationInProcess){
+        if (this.domain.recordCreationInProcess) {
             angular.element( '#locationQuery' ).modal( 'show' );
             let lookupParams = {
-                moduleType : "AM"
-            }
+                "moduleType": "AM"
+            };
             openLocationFindForm(this, lookupParams, false);
         }
     }
 
     locationFindFormGridClickOK ( row ) {
         angular.element( '#locationQuery' ).modal( 'hide' );
-        if(row && row[0].locateCode){
+        if (row && row[0].locateCode) {
             this.domain.headerData.location = row[0].locateCode;
         }
     }
 
     openAuditTypeFind() {
-        if(this.domain.recordCreationInProcess){
+        if (this.domain.recordCreationInProcess) {
             angular.element( '#auditTypeQuery' ).modal( 'show' );
             openAuditTypeFindForm(this, false);
         }
-        
     }
 
     auditTypeFindFormGridClickOK ( row ) {
         angular.element( '#auditTypeQuery' ).modal( 'hide' );
-        if(row ){
+        if (row ) {
             this.domain.headerData.auditType = row.auditTypeCode;
         }
     }
 
     openSupplierFind() {
-        if(this.domain.recordCreationInProcess){
+        if (this.domain.recordCreationInProcess) {
             angular.element( '#supplierQuery' ).modal( 'show' );
             openSupplierFindForm(this);
         }
@@ -567,13 +560,13 @@ class AmSpecificCriteriaController extends ComponentController {
 
     supplierFindFormGridClickOK ( row ) {
         angular.element( '#supplierQuery' ).modal( 'hide' );
-        if(row){
+        if (row) {
             this.domain.headerData.supplier = row.supplierNumber;
         }
     }
 
     validateSupplier() {
-        if(this.domain.recordCreationInProcess) {
+        if (this.domain.recordCreationInProcess) {
             this.validateSupplierAndGetSiteCodes();
         }
     }
@@ -581,7 +574,7 @@ class AmSpecificCriteriaController extends ComponentController {
     validateSupplierAndGetSiteCodes() {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "supplier": this.domain.headerData.supplier
+            "supplier":     this.domain.headerData.supplier
         };
         let self = this;
         this.dataService.getSupplierName(params).then(data => {
@@ -597,10 +590,10 @@ class AmSpecificCriteriaController extends ComponentController {
         if (!this.isNullOrEmpty(fieldData) && type != null) {
             let params = {
                 "drilldownValue": fieldData,
-                "businessUnit": this.userData.businessUnit,
-                "drilldownType": type
+                "businessUnit":   this.userData.businessUnit,
+                "drilldownType":  type
             };
-            showInfoDrilldown(this, caption, params)
+            showInfoDrilldown(this, caption, params);
         }
     }
 }

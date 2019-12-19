@@ -1,4 +1,4 @@
-// LINT_TAG E5EDDA5448A33472BFDF2EE6D1A97CD8505F1CA04DBEAAA8A43384C7FBC3B618
+// LINT_TAG FAB7CE7373C8285FAB7DA86FE0C856CE7BE3A879659F0BBB7298F8B27083E8D1
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -226,7 +226,7 @@ class mdRoutingOpStepController extends mdRoutingController {
                 this.domain.applyOrCancelShow = true;
             }
         } else {
-            this.warningMessage = this.vari[0].DELETE_RECORD_QUESTION;
+            this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
             angular.element('#yesNoDeleteWarningModal').modal('show');
         }
     }

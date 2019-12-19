@@ -1,4 +1,4 @@
-// LINT_TAG 47DC1CA9DA75A27EA9DC13A274617F0F1041BB76B77EEE8EF7F3111B0637DCE2
+// LINT_TAG 8479A5CECFF38A058D4A30330336F281553F67277217DD5A56D6F827E92EDD0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -118,7 +118,7 @@ class AuditObjectiveCommentsController extends ComponentController {
     }
 
     clickDelete() {
-        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteObjectiveComment();

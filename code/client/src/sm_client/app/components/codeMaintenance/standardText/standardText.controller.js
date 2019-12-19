@@ -1,4 +1,4 @@
-// LINT_TAG 369494D7EFD0F54FC241C4E7B28BB4046BC1032153006A627B88B874E04DF1EF
+// LINT_TAG 6FEE6AA36FAC17E435D5CBBA5BA022650CA7F04145236E67C8F2B618F8B19AE4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -88,7 +88,7 @@ class StandardTextController extends ComponentController {
     }
 
     openDeleteConfirmModal() {
-        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

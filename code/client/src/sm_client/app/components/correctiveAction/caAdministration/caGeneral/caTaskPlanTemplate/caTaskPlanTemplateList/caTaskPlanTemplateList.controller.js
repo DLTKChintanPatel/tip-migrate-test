@@ -1,4 +1,4 @@
-// LINT_TAG E6C0F89786AF53CBAC94E42F68B779179BF7C7B127F7F366C0E70E873EC76B7C
+// LINT_TAG 5FA1DD0CC620E6702307C72C9D23322F1EAE173AA4CB8B683633AC7D80398E1C
 'use strict';
 import $log from 'hlog';
 import caTaskPlanTemplateController from '../caTaskPlanTemplate.controller';
@@ -19,11 +19,11 @@ class caTaskPlanTemplateListController extends caTaskPlanTemplateController {
         this.caTaskPlanTemplateListGridContainer = this.enums.CA_TASK_PLAN_TEMPLATE_LIST_GRID_CONTAINER;
         this.caTaskPlanTemplateListGenericName = this.enums.CA_TASK_PLAN_TEMPLATE_LIST_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
- 
-         var self = this;
-         $scope.$on('TEMPLATE_NAME_CHANGED', function (event, arg) {
-             self.updateGridRow();
-        }); 
+
+        var self = this;
+        $scope.$on('TEMPLATE_NAME_CHANGED', function (event, arg) {
+            self.updateGridRow();
+        });
 
         $scope.$on('tip:logout', () => {
             $log.info("caTaskPlanTemplateList tip:logout");
@@ -47,7 +47,6 @@ class caTaskPlanTemplateListController extends caTaskPlanTemplateController {
         this.activate();
     }
 
-
     activate() {
         if (this.domain.templateNameList) {
             this.templateNameListGridData = this.domain.templateNameList;
@@ -61,7 +60,7 @@ class caTaskPlanTemplateListController extends caTaskPlanTemplateController {
     }
 
     deleteTaskPlanUpper() {
-        this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element('#yesNoCaCodeWarningModal').modal('show');
         this.DeleteCaCodeUpperData = true;
     }
@@ -69,7 +68,7 @@ class caTaskPlanTemplateListController extends caTaskPlanTemplateController {
     deleteTaskPlanUpperData() {
         let params = {
             "caTaskPlanTemplateUppPk": this.domain.selectedTemplateName.caTaskPlanTemplateUppPk,
-            "templateUlsn": this.domain.selectedTemplateName.templateUlsn
+            "templateUlsn":            this.domain.selectedTemplateName.templateUlsn
         };
         this.dataService.deleteCaTaskPlanUpperData(params).then(data => {
             for (let i = 0; i < this.domain.templateNameList.length; i++) {
@@ -119,7 +118,6 @@ class caTaskPlanTemplateListController extends caTaskPlanTemplateController {
                 self.domain.selectedTemplateNameIndex = self.domain.templateNameList.indexOf(self.domain.selectedTemplateName);
                 self.domain.selectedTemplateName = self.domain.templateNameList[self.domain.templateNameList.indexOf(self.domain.selectedTemplateName)];
                 //}
-
             }
         };
         gridConfig.onSelectionChanged = (e) => {
@@ -140,7 +138,7 @@ class caTaskPlanTemplateListController extends caTaskPlanTemplateController {
         gridConfig.stateStoring = initGridStateStoring(self, self.caTaskPlanTemplateListGridContainer, self.caTaskPlanTemplateListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.caTaskPlanTemplateListGridContainer, self.caTaskPlanTemplateListGenericName, self.gridConfigList, self.vari[0]);
-        }
+        };
 
         return gridConfig;
     }
@@ -148,24 +146,23 @@ class caTaskPlanTemplateListController extends caTaskPlanTemplateController {
     getListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'templateName',
-                caption: lang.TASK_PLAN_TEMPLATE_NAME
+                "alignment": 'center',
+                "dataField": 'templateName',
+                "caption":   lang.TASK_PLAN_TEMPLATE_NAME
             },
             {
-                alignment: 'center',
-                dataField: 'templateDesc',
-                caption: lang.DESCRIPTION
+                "alignment": 'center',
+                "dataField": 'templateDesc',
+                "caption":   lang.DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             }
         ];
         return columns;
     }
-
 }
 
 export default caTaskPlanTemplateListController;

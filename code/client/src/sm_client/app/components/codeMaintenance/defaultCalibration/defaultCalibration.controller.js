@@ -1,4 +1,4 @@
-// LINT_TAG 28C634DD995DA1499D2C4210CFC4A63C94E247CD825D638D22D00606A551321E
+// LINT_TAG 50556CD0FBC4E854B154C2FB7FA4BFB030282C09F558EEB10A2022BB976DDDF3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -140,7 +140,7 @@ class DefaultCalibrationController extends ComponentController {
 
     deleteRecord () {
         if ( !this.domain.deleteDisable && !this.domain.recordCreationInProcess && this.domain.selectedListRow ) {
-            this.warningYesNoMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
+            this.warningYesNoMessage = this.vari[0].DELETE_RECORD_CONFIRM;
             angular.element( '#specificCalibrationYesNoParentWarningModal' ).modal( 'show' );
         }
     }
@@ -300,7 +300,7 @@ class DefaultCalibrationController extends ComponentController {
             case this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
                 this.saveDataToDb();
                 break;
-            case this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD:
+            case this.vari[0].DELETE_RECORD_CONFIRM:
                 this.deleteDataFromDb();
                 break;
             default: {

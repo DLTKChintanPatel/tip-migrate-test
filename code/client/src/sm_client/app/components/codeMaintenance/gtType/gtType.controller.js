@@ -1,4 +1,4 @@
-// LINT_TAG 8BBD9CAE57FD6A317E3E103D542F250DF77C381E50E97F2193FF8F4618ECC495
+// LINT_TAG AA10C38B24825C411647FD201F93A8CC05B83F29328CEB5AFD41B039EF9023A9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -165,7 +165,7 @@ class GTTypeController extends ComponentController {
 
     deleteRecord() {
         if (this.domain.gtType && this.domain.gtType.gtTypePk > 0) {
-            this.warningYesNoMessage = this.vari[0].DELETE_RECORD;
+            this.warningYesNoMessage = this.vari[0].DELETE_RECORD_CONFIRM;
             angular.element( "#warningMessYesNo" ).modal( "show" );
             this.clickWarningYes = this.deleteGTType;
             this.clickWarningNo = null;

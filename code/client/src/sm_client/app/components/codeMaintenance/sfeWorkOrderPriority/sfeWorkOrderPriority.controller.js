@@ -1,4 +1,4 @@
-// LINT_TAG 19079C473C9DE0B270316A47E96D4E5E2D86148210AE2C0B8B37A5FAC2793059
+// LINT_TAG 611C0EA81326AED918A3C4B2132ED9DFFFC14FDEA99378F793B96A5EC8CF5349
 'use strict';
 
 import $log from 'hlog';
@@ -87,7 +87,7 @@ class SfeWorkOrderPriorityController extends ComponentController {
     }
 
     openDeleteConfirmModal() {
-        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

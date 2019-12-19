@@ -1,4 +1,4 @@
-// LINT_TAG B9D8705D428A078E6AB96064260EE4D88781668132511C66A443FA7C31FBA87C
+// LINT_TAG 4AD01AE3FA24F9C462A9DDB752BA8C1213352E86C609226F4B5955767A75B97E
 'use strict';
 import $log from 'hlog';
 import ncTaskPlanTemplateController from '../ncTaskPlanTemplate.controller';
@@ -16,13 +16,13 @@ class ncTaskPlanTemplateListController extends ncTaskPlanTemplateController {
         this.userData = this.dataService.getUser().getUserData();
 
         this.templateNameListGridData = [];
-         this.gridListContainer = 'gridListContainer';
-         this.gridListConfig = this.getListGridConfigs(this);
- 
-         var self = this;
-         $scope.$on('TEMPLATE_NAME_CHANGED', function (event, arg) {
-             self.updateGridRow();
-        }); 
+        this.gridListContainer = 'gridListContainer';
+        this.gridListConfig = this.getListGridConfigs(this);
+
+        var self = this;
+        $scope.$on('TEMPLATE_NAME_CHANGED', function (event, arg) {
+            self.updateGridRow();
+        });
 
         $scope.$on('tip:logout', () => {
             $log.info("ncTaskPlanTemplateList tip:logout");
@@ -46,7 +46,6 @@ class ncTaskPlanTemplateListController extends ncTaskPlanTemplateController {
         this.activate();
     }
 
-
     activate() {
         if (this.domain.templateNameList) {
             this.templateNameListGridData = this.domain.templateNameList;
@@ -60,7 +59,7 @@ class ncTaskPlanTemplateListController extends ncTaskPlanTemplateController {
     }
 
     deleteTaskPlanUpper() {
-        this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element('#yesNoTaskCodeWarningModal').modal('show');
         this.DeleteTaskCodeUpperData = true;
     }
@@ -68,7 +67,7 @@ class ncTaskPlanTemplateListController extends ncTaskPlanTemplateController {
     deleteTaskPlanUpperData() {
         let params = {
             "ncTaskPlanTemplateUppPk": this.domain.selectedTemplateName.ncTaskPlanTemplateUppPk,
-            "templateUlsn": this.domain.selectedTemplateName.templateUlsn
+            "templateUlsn":            this.domain.selectedTemplateName.templateUlsn
         };
         this.dataService.deleteTaskPlanUpperData(params).then(data => {
             for (let i = 0; i < this.domain.templateNameList.length; i++) {
@@ -118,7 +117,6 @@ class ncTaskPlanTemplateListController extends ncTaskPlanTemplateController {
                 self.domain.selectedTemplateNameIndex = self.domain.templateNameList.indexOf(self.domain.selectedTemplateName);
                 self.domain.selectedTemplateName = self.domain.templateNameList[self.domain.templateNameList.indexOf(self.domain.selectedTemplateName)];
                 //}
-
             }
         };
         gridConfig.onSelectionChanged = (e) => {
@@ -141,24 +139,23 @@ class ncTaskPlanTemplateListController extends ncTaskPlanTemplateController {
     getListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'templateName',
-                caption: lang.TASK_PLAN_TEMPLATE_NAME
+                "alignment": 'center',
+                "dataField": 'templateName',
+                "caption":   lang.TASK_PLAN_TEMPLATE_NAME
             },
             {
-                alignment: 'center',
-                dataField: 'templateDesc',
-                caption: lang.DESCRIPTION
+                "alignment": 'center',
+                "dataField": 'templateDesc',
+                "caption":   lang.DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.templateDesc
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.templateDesc
             }
         ];
         return columns;
     }
-
 }
 
 export default ncTaskPlanTemplateListController;

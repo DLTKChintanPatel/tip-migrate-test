@@ -1,4 +1,4 @@
-// LINT_TAG CDE2ACEF539794AB0F0CC7DB41C3C4E3846F3FC37DAF048C2A1FBAECC8562489
+// LINT_TAG EAC787A09CA247415F5F47EC1EAB308EF239CACD391E30B0B3D18963395C951
 'use strict';
 import $log from 'hlog';
 import ClauseToCommonRelation from '../riClauseToCommonRelation.controller';
@@ -419,7 +419,7 @@ class RiClauseToCommonCritController extends ClauseToCommonRelation {
     }
 
     openDeleteConfirmationModal() {
-        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

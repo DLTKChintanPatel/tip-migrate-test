@@ -1,4 +1,4 @@
-// LINT_TAG 64307164835BBA4E80E4E0BC31E81DAE866D722AC348C61210B9B05F8CF8A5D
+// LINT_TAG FF2CB5EBFD60D58AC3F6F4B1D4819E10910FB41A13FD8FB4C1483CBA85CA9E0C
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -310,7 +310,7 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
     }
 
     openDeleteRelationConfirmation() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_REC_YES_NO, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRelation();

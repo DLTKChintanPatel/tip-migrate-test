@@ -1,13 +1,11 @@
-// LINT_TAG B7C3E3C26CDD45D2494F63AC3BD4C29A99DEADD5A1FFF38C286EEC85B3A427D6
+// LINT_TAG C49A5C98727ACF7628B2F33C7CFAA1800735235E708CC7FE846C839F4EE6153
 'use strict';
 import ComponentController from './../../components.controller';
 
 class KeywordController extends ComponentController {
-    constructor(
-        name, dataService, $state, $q, $scope,
+    constructor(name, dataService, $state, $q, $scope,
         keywordDomain, keywordService,
         $timeout, messageDialogBoxService) {
-
         super(name, dataService, $state, $q, $scope);
 
         this.domain = keywordDomain;
@@ -83,25 +81,24 @@ class KeywordController extends ComponentController {
 
     deleteOrReactiveRecord(btnName) {
         let warningMessage = btnName == 'Delete' ?
-            this.vari[0].DELETE_REC_YES_NO : this.vari[0].REACTIVATE_CONFIRM;
+            this.vari[0].DELETE_RECORD_CONFIRM : this.vari[0].REACTIVATE_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let record = {
-                        gkeyword:this.domain.currentSelectedRecord
-                    }
+                        "gkeyword": this.domain.currentSelectedRecord
+                    };
                     this.keywordService
                         .deleteOrReactivateKeywordRecord(record).then(response => {
                             if (response.message) {
                                 let warningMessage = response.message;
                                 this.messageDialogBoxService.show(warningMessage,
-                                    this.enums.MESSAGE_DIALOG_BOX.OK)
-                            }
-                            else {
+                                    this.enums.MESSAGE_DIALOG_BOX.OK);
+                            } else {
                                 this.domain.recordDeleted();
                                 this.scope.$broadcast('KEYWORD_DELETED');
                             }
-                        })
+                        });
                 }
             });
     }

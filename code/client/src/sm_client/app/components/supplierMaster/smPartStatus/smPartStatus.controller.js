@@ -1,4 +1,4 @@
-// LINT_TAG 637D3392CAC6E72DBEB9533792531B5EB884001B68171BAE89516CF927F30EA0
+// LINT_TAG 7E5BAE12C039D7FC57A18BE443FA8853FDEA12AD4F33FFA250B403227AA9EA76
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -577,7 +577,7 @@ class SmPartStatusController extends SupplierMasterController {
         // });
 
         if (rowKeys.length > 0) {
-            let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+            let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

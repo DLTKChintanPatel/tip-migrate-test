@@ -1,4 +1,4 @@
-// LINT_TAG 44084DE10E9C95D8C9AFC9588AB98D0BE9A17F0BDDB9547160FEC1FC90FB7C11
+// LINT_TAG 4B80F5E639F2A1D815F0120C21FE371CAD77F3B54D5D04AA769A17E5DB9B2C87
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -25,11 +25,9 @@ class IpTypeParamsController extends ComponentController {
             self.vari = self.dataService.returnLanguage();
         } );
 
-        
         $scope.$on( 'PREVENT_ADDING_EMPTY_INSPECTION_TYPE', function () {
             self.saveRecord();
         } );
-
 
         this.getOperationStatusList();
     }
@@ -129,7 +127,7 @@ class IpTypeParamsController extends ComponentController {
     // }
 
     deleteWarning() {
-        this.warningYesNoMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
+        this.warningYesNoMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element( "#ipTypeParamsYesNoParentWarningModal" ).modal( "show" );
         this.softWarningMessageClickYes = this.deleteRecord;
     }
@@ -146,12 +144,12 @@ class IpTypeParamsController extends ComponentController {
     saveRecord() {
         if (this.domain.selectedListRow.typeCode == null || this.domain.selectedListRow.typeCode.trim() == "") {
             this.messageDialogBoxService.show(this.getVariMessage('PLEASE_ENTER_IP_TYPE'), this.enums.MESSAGE_DIALOG_BOX.OK)
-            .then(() => {
-                $("#typeCodeFld").focus();
-            });
+                .then(() => {
+                    $("#typeCodeFld").focus();
+                });
         } else {
             this.saveDataToDb(false);
-        }        
+        }
     }
 
     saveDataToDb (isDeleting) {
@@ -166,15 +164,15 @@ class IpTypeParamsController extends ComponentController {
             "isCreating":     ( this.domain.selectedListRow.ipTypePk != 0 && this.domain.selectedListRow.ipTypePk > 0 ) ? false : true,
             "isUpdating":     !isDeleting && this.domain.selectedListRow.ipTypePk > 0 ? true : false,
             "isDeleting":     isDeleting ? isDeleting : false,
-            "isReactivating": this.domain.isReactivating ? true: false
+            "isReactivating": this.domain.isReactivating ? true : false
         };
         this.dataService.saveIpdateDeleteIpType( params ).then( data =>{
             $log.info( "saveDataToDb result: ", data );
             if ( data.data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK)
-                .then(() => {
-                    $("#typeCodeFld").focus();
-                });
+                    .then(() => {
+                        $("#typeCodeFld").focus();
+                    });
             } else {
                 // if(data.data.message == "NO_MODIFICATION_MADE"){
                 //     this.cancelEdit()
@@ -382,7 +380,7 @@ class IpTypeParamsController extends ComponentController {
                     data.data.message = data.data.message;
                     angular.element("#ipTypeParamsParentWarningModal").modal('show');
                 } else {
-                    this.domain.criteriaStatusList = data.data.statusCodeList ?  data.data.statusCodeList:[];
+                    this.domain.criteriaStatusList = data.data.statusCodeList ?  data.data.statusCodeList : [];
                 }
             });
         }

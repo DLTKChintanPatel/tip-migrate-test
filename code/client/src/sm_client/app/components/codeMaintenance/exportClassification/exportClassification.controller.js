@@ -1,4 +1,4 @@
-// LINT_TAG 540F08E5781B3E7AA16560E7550D0A0976BCC071438614B5D09DDEE2E3C0A33D
+// LINT_TAG E5BD6B426AD42474E3A19954995F2FE6E4C6D2D339BBE2249FD32A5E40D64D65
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -86,7 +86,7 @@ class ExportClassificationController extends ComponentController {
     }
 
     openDeleteConfirmModal() {
-        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

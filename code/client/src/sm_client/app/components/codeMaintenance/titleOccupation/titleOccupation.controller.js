@@ -1,4 +1,4 @@
-// LINT_TAG 817497ED4746B0FBDFB026237ED85F1A577780A6C854E56F9B88F310DB73B032
+// LINT_TAG 35E0198B7E70F0914D21170AF45582502B68132767E2D025E59DB21AE131895F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -68,7 +68,7 @@ class TitleOccupationController extends ComponentController {
     }
 
     deleteData() {
-        let warningMessage = this.vari[0].DELETE_RECORD_QUESTION;
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

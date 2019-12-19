@@ -1,4 +1,4 @@
-// LINT_TAG 78561783CFBE5BFA119D03D5E6705790E4C61BE5944AB47CA0549ECC61EEDD71
+// LINT_TAG 5BD6C5AF37FBBA185C821C6EEA0E0543039C7CF2300FC55D7139900AF3E3C979
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -41,7 +41,7 @@ class ManufacturerController extends ComponentController {
         if (this.userData.menuAccessMap["MDfrmManufacturer953"].accessType == 'E') {
             this.domain.screenReadOnly = false;
         }
-        this.issuingAgencyCodeOptions = ['D', 'LB', 'LD', 'LH', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+        this.issuingAgencyCodeOptions = [ 'D', 'LB', 'LD', 'LH', '0', '1', '2', '3', '4', '5', '6', '7', '8', '9' ];
     }
 
     prevRecord() {
@@ -85,32 +85,32 @@ class ManufacturerController extends ComponentController {
         this.segmentScope.$broadcast('MANUFACTURER_RECORD_CHANGED');
     }
 
-    canAdd(){
+    canAdd() {
         return !this.domain.screenReadOnly && this.domain.saveDataDisable;
     }
 
-    canDelete(){
+    canDelete() {
         return !this.domain.screenReadOnly && !this.objectIsEmpty(this.domain.currentSelectedRecord) && this.domain.saveDataDisable && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit;
     }
 
-    canReactivate(){
+    canReactivate() {
         return !this.domain.screenReadOnly && !this.objectIsEmpty(this.domain.currentSelectedRecord) && this.domain.saveDataDisable && this.domain.currentSelectedRecord.businessUnit == this.userData.businessUnit;
     }
 
-    canSaveOrCancel(){
+    canSaveOrCancel() {
         return !this.domain.screenReadOnly && !this.domain.saveDataDisable;
     }
 
-    allowNext(){
+    allowNext() {
         return this.domain.saveDataDisable && this.domain.currentManufacturerGridResults.length && this.domain.currentRecordIndex != this.domain.currentManufacturerGridResults.length - 1;
     }
 
-    allowPrev(){
+    allowPrev() {
         return this.domain.saveDataDisable && this.domain.currentManufacturerGridResults.length && this.domain.currentRecordIndex;
     }
 
     openDeleteConfirmModal() {
-        this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element("#cmWarningDelete").modal('show');
     }
 
@@ -120,12 +120,12 @@ class ManufacturerController extends ComponentController {
 
     deleteSelectedRecord(reactivate) {
         let params = {
-            manufacturer: {
+            "manufacturer": {
                 ...this.domain.currentSelectedRecord,
-                RStatus: reactivate ? 'A' : 'I'
+                "RStatus": reactivate ? 'A' : 'I'
             },
-            businessUnit: this.userData.businessUnit,
-            isNew: false
+            "businessUnit": this.userData.businessUnit,
+            "isNew":        false
         };
 
         this.manufacturerService.saveOrUpdateRecord(params).then(data => {
@@ -218,7 +218,6 @@ class ManufacturerController extends ComponentController {
         }
         return doLogout;
     }
-
 }
 
 export default ManufacturerController;

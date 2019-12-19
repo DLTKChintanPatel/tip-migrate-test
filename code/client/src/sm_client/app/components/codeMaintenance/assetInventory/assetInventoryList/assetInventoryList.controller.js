@@ -1,4 +1,4 @@
-// LINT_TAG BF3679E5ACB1B8A632E0353AB4623DD8167647C4D7BEE24E9E273409782A72EF
+// LINT_TAG 982CAC8C434261BD1FB518AAE913D84739EC1522D2D8DE28170606CA6A237705
 'use strict';
 import $log from 'hlog';
 import AssetInventoryController from '../AssetInventory.controller';
@@ -189,7 +189,7 @@ class AssetInventoryListController extends AssetInventoryController {
     }
 
     removeCurrentRow() {
-        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

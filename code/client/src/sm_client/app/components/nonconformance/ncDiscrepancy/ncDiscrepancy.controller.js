@@ -1,4 +1,4 @@
-// LINT_TAG 772246C9BDFDA31A937AE2E9AC74AFF1D45E3C9D89533EBBFE7F9D08F828FC5F
+// LINT_TAG 397F88F4BCE94658E735C0F52B8F67B61F845653FE29FB2001F02DD74D69E9E9
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -3174,7 +3174,7 @@ class ncDiscrepancyController extends NonconformanceController {
                     }
                     this.domain.lockedByOther = false;
                     if (this.ncRecord) {
-                    this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                        this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
                     }
                     doLogout = false;
                     break;
@@ -3194,8 +3194,8 @@ class ncDiscrepancyController extends NonconformanceController {
                         this.saveData( true );
                         super.unlockNc(this.ncRecord.ncsn, true);
                         if (this.ncRecord) {
-                        this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
-                    }
+                            this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                        }
                     }
                     doLogout = false;
                     //}, () => {
@@ -3539,7 +3539,7 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     deleteNcPopup75PnRelation() {
-        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

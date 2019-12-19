@@ -1,4 +1,4 @@
-// LINT_TAG 6A7BF48ADF31462C168102B7F509FF756F5F1CDF375783A7779B94F49EA60094
+// LINT_TAG D487A9A9AC9193B3ADEB1F03436351F353D4AD53F3387E815EAEDE1F9EB18D5D
 'use strict';
 import $log from 'hlog';
 import programToProjectRelationController from '../programToProjectRelation.controller';
@@ -116,7 +116,7 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
     }
 
     deleteProjectCodeRelation() {
-        this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element('#yesNoProjectRelWarningModal').modal('show');
     }
 
