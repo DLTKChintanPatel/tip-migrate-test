@@ -420,21 +420,23 @@ class NcListController extends NonconformanceController {
                 if (JSON.stringify(newFilter) !== JSON.stringify(self.filter) || JSON.stringify(newSortOptions) !== JSON.stringify(self.sortOptions)) {
                     self.sortOptions = newSortOptions;
                     self.filter = newFilter;
-                    self.mapSource.filter(self.filter  ? self.filter  : null);
-                    self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
-                    self.domain.setCurrentGridResults(self.mapSource.store() ? self.mapSource.store()._array : []);
-                    let self_ = this;
-                    if (newFilter || newSortOptions) {
-                        self_.mapSource.load()
-                            .done(function (items) {
-                                $log.info('My filtered datasource', items);
-                                self_.domain.setCurrentGridResults(items);
-                                if (!self_.domain.selectedRowsData || self_.domain.currentGridResults.indexOf(self_.domain.selectedRowsData) < 0) {
-                                    self_.domain.currentRecordIndex = 0;
-                                    self_.domain.selectedRowsData = self_.domain.currentGridResults[0];
-                                }
-                                self_.changeSelectedRow();
-                            });
+                    if (self.mapSource) {
+                        self.mapSource.filter(self.filter ? self.filter : null);
+                        self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+                        self.domain.setCurrentGridResults(self.mapSource.store() ? self.mapSource.store()._array : []);
+                        let self_ = this;
+                        if (newFilter || newSortOptions) {
+                            self_.mapSource.load()
+                                .done(function (items) {
+                                    $log.info('My filtered datasource', items);
+                                    self_.domain.setCurrentGridResults(items);
+                                    if (!self_.domain.selectedRowsData || self_.domain.currentGridResults.indexOf(self_.domain.selectedRowsData) < 0) {
+                                        self_.domain.currentRecordIndex = 0;
+                                        self_.domain.selectedRowsData = self_.domain.currentGridResults[0];
+                                    }
+                                    self_.changeSelectedRow();
+                                });
+                        }
                     }
                 }
             }
