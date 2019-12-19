@@ -1,4 +1,4 @@
-// LINT_TAG D2C9FD56698E48526C7DB0678CD13DDDFB068F739ACF10B1B3148918BB2C594B
+// LINT_TAG A92A4877B8632728A0663BC11DC866B981CF24D5105396F7304309F6491A9283
 
 'use strict';
 import $log from 'hlog';
@@ -1072,6 +1072,16 @@ class ItemMasterController extends ComponentController {
                 "alignment": 'center',
                 "dataField": 'recevingOpportunityCount',
                 "caption":   lang.RECEIVING_OPPORUNITY_COUNT
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'suppressMaterialAllocationToHost',
+                "caption":            lang.SUPPRESS_MATERIAL_ALLOCATION_TO_HOST,
+                "dataType":           'boolean',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.suppressMaterialAllocationToHost == 'T' || data.suppressMaterialAllocationToHost == true ) ? true : false;
+                    return cellvalue;
+                },
             },
 
         ];

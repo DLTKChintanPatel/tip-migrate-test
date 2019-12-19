@@ -1,4 +1,4 @@
-// LINT_TAG 6B064A9A1133C79E48CFE1D1822BF62FD9B185962970DFC1F40C33BB14F1EDCF
+// LINT_TAG E6C8DC1A27DD43CA20AC47B19BC4AEB0212D11B380229B655A450A2F617CBFCC
 'use strict';
 
 class MaterialAllocationService {
@@ -124,6 +124,16 @@ class MaterialAllocationService {
                 "alignment": 'center',
                 "dataField": 'transactionQuantity',
                 "caption":   lang.TRANSACTION_QUANTITY
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'suppressMaterialAllocationToHost',
+                "caption":            lang.SUPPRESS_MATERIAL_ALLOCATION_TO_HOST,
+                "dataType":           'boolean',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.suppressMaterialAllocationToHost == 'T' || data.suppressMaterialAllocationToHost == true ) ? true : false;
+                    return cellvalue;
+                },
             }
         ];
         return columns;

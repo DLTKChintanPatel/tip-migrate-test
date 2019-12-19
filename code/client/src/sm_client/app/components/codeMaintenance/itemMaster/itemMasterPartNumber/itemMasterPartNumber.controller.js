@@ -1,4 +1,4 @@
-// LINT_TAG 955CC7C4B9776F31B81CE36BA0F216174BA0D02AE84E5B96E09EFD7B9D54FAF2
+// LINT_TAG 923132921E04A2D4763DDCFBFC7EDD1F6B30EAF653DA34FDC9D928F00955DA15
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -244,6 +244,7 @@ class ItemMasterPartNumber extends ItemMasterController {
         this.itemMasterRecord.sendBuyerMatOverConsNotif = "F";
         this.itemMasterRecord.requireManufactureDate = "F";
         this.itemMasterRecord.warnDaysPastManufacture = 0;
+        this.itemMasterRecord.suppressMaterialAllocationToHost = "F";
         this.setSerialNumberUniquess();
         this.updateHeaderInfo(this.itemMasterRecord);
         this.dataChanged();

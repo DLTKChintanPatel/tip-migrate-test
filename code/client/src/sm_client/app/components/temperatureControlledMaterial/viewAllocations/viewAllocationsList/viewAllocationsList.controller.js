@@ -1,4 +1,4 @@
-// LINT_TAG 5FD255BAADB5CA36EC776D8CBDE44D646B1D8A0E9D6A7A0DE20F245C57C1AAE3
+// LINT_TAG 7FF6F0CC1B8F8D0BD667BACEFEBB7AD20AC620EEEEDCD5D28064FB5C14DA0BD7
 'use strict';
 import $log from 'hlog';
 import ViewAllocationsController from '../viewAllocations.controller';
@@ -479,6 +479,16 @@ class ViewAllocationsListController extends ViewAllocationsController {
                 "dataType":  'date',
                 "caption":   lang.SHELF_LIFE_WIP_EXPIRATION_DATE
             },
+            {
+                "alignment":          'center',
+                "dataField":          'suppressMaterialAllocationToHost',
+                "caption":            lang.SUPPRESS_MATERIAL_ALLOCATION_TO_HOST,
+                "dataType":           'boolean',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.suppressMaterialAllocationToHost == 'T' || data.suppressMaterialAllocationToHost == true ) ? true : false;
+                    return cellvalue;
+                },
+            }
         ];
         return columns;
     }
