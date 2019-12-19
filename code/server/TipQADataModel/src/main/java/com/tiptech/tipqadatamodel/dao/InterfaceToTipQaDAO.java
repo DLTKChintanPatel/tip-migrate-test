@@ -1,4 +1,4 @@
-// LINT_TAG D73DAF4452E0052FE405C83E0296C48129833AB8D9A3F7DEFA6F68A18201AF50
+// LINT_TAG 6C63A410D47CD6BA4E31723EA05780EC5FA717A2511BD3C19923185028888EBC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5119,10 +5119,14 @@ public class InterfaceToTipQaDAO {
 
                     /*Update AcIds*/
                     if (acIds != null) {
-                        copyProperties(tmPersonnel, acIds, getNullPropertyNames(tmPersonnel));
+                        String[] properties = {"revision"};
+                        String[] defaultAcIdsProperties = Stream.concat(Arrays.stream(getNullPropertyNames(tmPersonnel)), Arrays.stream(properties)).toArray(String[]::new);
+                        
+                        copyProperties(tmPersonnel, acIds, defaultAcIdsProperties);
                         if (stgPersonnel.getrStatus().equals("I")) {
                             acIds.setRStatus("I");
                         }
+                        acIds.setRevision(acIds.getRevision() + 1);
                         acIdsDAO.saveOrUpdateAcIds(acIds, false, agentInfo, logId, logs);
                         // TO-DO: implement same logic for AC_IDS insert
                         insertNewAcIdAssociation(acIds.getLoginid(), stgPersonnel.getPartBuyer(), EnumTypes.ASSOCIATION_TYPE.BUYER, logId, agentInfo, logs);
@@ -5130,7 +5134,7 @@ public class InterfaceToTipQaDAO {
                         
                         /*Inserting into AcIdsAudit*/
                         AcIdsAudit acIdsAudit = new AcIdsAudit();
-                        copyProperties(tmPersonnel, acIdsAudit, getNullPropertyNames(tmPersonnel));
+                        copyProperties(acIds, acIdsAudit, getNullPropertyNames(acIds));
                         acIdsAuditDAO.saveOrUpdateAcIdsAudit(acIdsAudit, true, agentInfo, logId, logs);
                     }
 
