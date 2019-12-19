@@ -25,6 +25,16 @@
         <comment>Type of the Association(i.e. Buyer, Planner, Engineer)</comment>
       </column>
     </property>
+    <property name="dateModified" type="timestamp">
+      <column length="7" name="DATE_MODIFIED">
+        <comment>Date Revised: The date the revision was posted to the system.</comment>
+      </column>
+    </property>
+    <property name="whoModified" type="string">
+      <column length="8" name="WHO_MODIFIED">
+        <comment>Revised By: The Login ID of the person who made the revision.</comment>
+      </column>
+    </property>
   </class>
 
   <database-object>
