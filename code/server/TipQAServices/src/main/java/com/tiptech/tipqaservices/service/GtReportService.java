@@ -1,4 +1,4 @@
-// LINT_TAG 2D76F02F0DAE217A551DEC58BFFCFB066CEE0F6BA0DE8DDFE36144D355A33FAE
+// LINT_TAG 85A4D56E9B9E5F96D21B5C6D6E44C9C42D342CAEEC0DC15505992339687B3024
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dao.GtCalCriteriaSpecificCalibrationDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalRecordDAO;
 import com.tiptech.tipqadatamodel.dao.GtCommCritDAO;
 import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
+import com.tiptech.tipqadatamodel.dao.GtProcessDAO;
 import com.tiptech.tipqadatamodel.dao.GtReportsDAO;
 import com.tiptech.tipqadatamodel.dao.GtStockRoomDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolCriteriaDAO;
@@ -33,6 +34,7 @@ import com.tiptech.tipqadatamodel.dto.PmScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.PmScheduleListDTO;
 import com.tiptech.tipqadatamodel.dto.PmScheduleObjDTO;
 import com.tiptech.tipqadatamodel.dto.GtLabelDTO;
+import com.tiptech.tipqadatamodel.dto.GtProcessItemDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsListDTO;
 import com.tiptech.tipqadatamodel.dto.gtToolCriteriaDTO;
@@ -40,6 +42,7 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import com.tiptech.tipqaservices.dto.GtCalResultRequestDTO;
 import com.tiptech.tipqaservices.dto.GtMasterReportRequestDTO;
+import com.tiptech.tipqaservices.dto.GtProcessReportRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
@@ -119,6 +122,9 @@ public class GtReportService {
     
     @Autowired
     private GtStockRoomDAO gtStockRoomDAO;
+    
+    @Autowired
+    private GtProcessDAO gtProcessDAO;
     
     public ReportResponseDTO generateCalibrationSchedule(GtCalibrationScheduleDTO req) throws JRException {
         ReportResponseDTO response = new ReportResponseDTO();
@@ -504,6 +510,90 @@ public class GtReportService {
         System.out.println("GT Master Report filling time : " + (System.currentTimeMillis() - start));
 
         reportService.exportToPdf(jasperPrint, response, "GT_MASTER_" + request.getToolNum()+ ".pdf");
+
+        return response;
+    }
+    
+    public ReportResponseDTO generateGtProcessReport(GtProcessReportRequestDTO request) throws JRException, FileNotFoundException, IOException, Throwable {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator
+                + "WEB-INF" + File.separator + "reports" + File.separator
+                + "gtProcessReport" + File.separator + "GtProcessReport.jasper";
+        
+        String reportTempFolder = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "GTProcessReport";
+        File parentFolder = new File(webAppContextPath + "WEB-INF" + File.separator + "reports");
+        String strDate = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH-mm-ss-SSS"));
+        String zipFileName = "GtProcessReports";
+        String folderName = zipFileName + "_" + strDate;
+        String actualfolderPath = reportTempFolder + File.separator + folderName;
+        File file = new File(actualfolderPath);
+        if(request.getToolNumList()== null || request.getToolNumList().isEmpty()) {
+            throw new Throwable("No report to print");
+        } else if (file.mkdirs() && parentFolder.exists() && parentFolder.canWrite()) {
+            List<String> toolNumList = request.getToolNumList();
+            for (String toolNum : toolNumList) {
+                GtProcessReportRequestDTO req = new GtProcessReportRequestDTO();
+                copyProperties(request, req);
+                req.setToolNum(toolNum);
+                ReportResponseDTO responsePdf = this.fillGtProcessReport(compiledReportFilePath, req);
+
+                if (toolNumList.size() == 1) {
+                    response = responsePdf;
+                    return response;
+                }
+                OutputStream pdfOutStream = new FileOutputStream(actualfolderPath + File.separator + responsePdf.getFilename());
+                pdfOutStream.close();
+            }
+            ZipOutputStream reportZip = new ZipOutputStream(new FileOutputStream(actualfolderPath + ".zip"));
+            reportService.convertToZipIncludingSubFolders(file, reportZip, actualfolderPath);
+            reportZip.close();
+            File zipFile = new File(actualfolderPath + ".zip");
+            byte[] zipByteArr = Files.readAllBytes(zipFile.toPath());
+            response.setAttachment(zipByteArr);
+            response.setFilename(zipFileName + ".zip");
+            if (file.exists()) {
+                FileUtils.forceDelete(file);
+            }
+            if (zipFile.exists()) {
+                FileUtils.forceDelete(zipFile);
+            }
+        } else {
+            throw new IOException("No write permission");
+        }
+        return response;
+    }
+    
+    public ReportResponseDTO fillGtProcessReport(String compiledReportFilePath, GtProcessReportRequestDTO request) throws JRException, Throwable {
+        ReportResponseDTO response = new ReportResponseDTO();
+        List<GtProcessItemDTO> gtProcessReportData = new ArrayList<>();
+        GtProcessItemDTO gtProcessItem = gtProcessDAO.getGtProcessItemForReport(request.getBusinessUnit(), request.getToolNum());
+        if(gtProcessItem == null) {
+            throw new Throwable("GtProcess record not found for asset number: "+ request.getToolNum());
+        }
+        gtProcessReportData.add(gtProcessItem);
+        Map parameters = new HashMap();
+        String reportHeader = "GT Process Report";
+        parameters.put("reportHeader", reportHeader);
+        byte imageHeader[] = userInfo.getReportHeaderImage();
+        if(imageHeader != null){
+            InputStream companyLogoStream = new ByteArrayInputStream(imageHeader);
+            BufferedImage image = ImageIO.read(companyLogoStream);
+            parameters.put("companyLogo", image);
+        }
+        parameters.put("includeCriteria", request.isIncludeInspectionCriteria());
+        parameters.put("measurementDetailsWithCriteria", "printWithCriteria".equals(request.getMeasurements()));
+        parameters.put("includeMeasurement", request.isIncludeDetailedMeasurement());
+        parameters.put("sqlString", request.isShowSqlQueryOnReport()? gtProcessDAO.getGtProcessReportSql(true) : null );
+        parameters.put("showGraphicHeader", request.isIncludeImageOnHeader());
+        parameters.put("gtProcessResult", request.isIncludeImageOnHeader());
+        parameters.put("gtInspectionCriteriaRecords", request.isIncludeImageOnHeader());
+        JRBeanCollectionDataSource gtProcessReportDataSource = new JRBeanCollectionDataSource(gtProcessReportData);
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, gtProcessReportDataSource);
+        System.out.println("GT Master Report filling time : " + (System.currentTimeMillis() - start));
+
+        reportService.exportToPdf(jasperPrint, response, "GT_PROCESS_" + request.getToolNum()+ ".pdf");
 
         return response;
     }
