@@ -1,4 +1,4 @@
-// LINT_TAG 7E6716255EFE217E0E494BF4BF3200E0486F43D37378653C5AE05C203C99C795
+// LINT_TAG 86E48F967A3CE184A6F738AE318A090CFFC42B6DF9686E13366F18130A463E91
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -1616,7 +1616,9 @@ public class ItemDAO extends BaseDAO {
         cnt++;
         sql.append("G_ITEM_MASTER_EXT.REQUIRE_MANUFACTURE_DATE, \n");
         cnt++;
-        sql.append("G_ITEM_MASTER_EXT.WARN_DAYS_PAST_MANUFACTURE");
+        sql.append("G_ITEM_MASTER_EXT.WARN_DAYS_PAST_MANUFACTURE, \n");
+        cnt++;
+        sql.append("G_ITEM_MASTER_EXT.SUPPRESS_MATERIAL_ALLOCATION_TO_HOST");
         cnt++;
         
         return cnt;
@@ -1859,6 +1861,9 @@ public class ItemDAO extends BaseDAO {
             }
         }
         
+        if(!isNullorEmpty(request.getSuppressMaterialAllocationToHost())) {
+            sql.append(" AND (G_ITEM_MASTER_EXT.SUPPRESS_MATERIAL_ALLOCATION_TO_HOST = :suppressMaterialAllocationToHost) ");
+        }
         if(!isNullorEmpty(request.getPartRevision())){
             if(request.getPartRevision().contains("_") || request.getPartRevision().contains("%")){
                 sql.append(" AND (PART_REVISION like :partRevision) ");
@@ -2405,7 +2410,9 @@ public class ItemDAO extends BaseDAO {
         if(limit > 0L) {
             query.setMaxResults(limit);
         }
-
+        if(!isNullorEmpty(request.getSuppressMaterialAllocationToHost())) {
+            query.setParameter("suppressMaterialAllocationToHost",request.getSuppressMaterialAllocationToHost());
+        }
         if(!isNullorEmpty(request.getRStatus())){
             query.setParameter("RStatus", request.getRStatus());
         }
