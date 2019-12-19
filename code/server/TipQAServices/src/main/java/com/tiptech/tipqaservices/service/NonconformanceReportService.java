@@ -294,7 +294,7 @@ public class NonconformanceReportService {
                             );
 
                     //sendMultiPart(Session session, String fromEmail, String userName, String toEmail, String subject, String body, Date sentDate, DataSource source, String fileName)
-                    NotificationService.sendMultiPart(msession, pr.getNcHeaderFrom(), "", toEmail, toUser, "", pr.getNcHeaderSubject(), body, today, attachments);
+                    NotificationService.sendMultiPart(msession, pr.getNcHeaderFrom(), "", toEmail, toUser, pr.getNcHeaderSubject(), body, today, attachments);
                 } catch (Exception e) {
                     e.printStackTrace();
                     logger.error(e);
