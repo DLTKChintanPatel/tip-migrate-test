@@ -1,4 +1,4 @@
-// LINT_TAG 783CC37E1F73615D52BFADB3B5C2B2F1CB90280F4B470FFA89A6FDBF05D78C33
+// LINT_TAG A6F198092B12A59BDDEB60A4D093817E5EA324C95987A2534DD1B3715D471406
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -631,6 +631,8 @@ class LoginIdController extends ComponentController {
         this.domain.currentSelectedLoginIdDetail = angular.copy( this.domain.preserveCurrentSelectedLoginIdDetail );
         this.domain.loginIdCountryCodeGridData = angular.copy( this.domain.preserveLoginIdCountryCodeGridData );
         this.domain.loginIdAssociationGridData = angular.copy( this.domain.preserveLoginIdAssociationGridData );
+        this.domain.addedAssociationList = [];
+        this.domain.deletedAssociationList = [];
         this.domain.currentBusinessUnitDetail = angular.copy(this.domain.preserveCurrentBusinessUnitDetail);
         this.Scope.$broadcast('CANCEL_EDIT_MODE');
     }
