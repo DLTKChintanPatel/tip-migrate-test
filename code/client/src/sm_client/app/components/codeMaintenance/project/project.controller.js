@@ -1,4 +1,4 @@
-// LINT_TAG 7C92C2345CE76E42EEDC897F801A46B0A4D0F02386EC924E5CF584A471C7067C
+// LINT_TAG 104B2316CF96DAFC7DA8158B71236F25E416165F68CC328F06094D6834B05877
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -39,7 +39,6 @@ class ProjectController extends ComponentController {
         if (this.userData.menuAccessMap["MDfrmProject953"].accessType == 'E') {
             this.domain.screenReadOnly = false;
         }
-
     }
 
     prevRecord() {
@@ -107,9 +106,8 @@ class ProjectController extends ComponentController {
         return this.domain.saveDataDisable && this.domain.currentProjectGridResults.length && this.domain.currentRecordIndex;
     }
 
-
     openDeleteConfirmModal() {
-        this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element("#cmWarningDelete").modal('show');
     }
 
@@ -119,14 +117,14 @@ class ProjectController extends ComponentController {
 
     deleteSelectedRecord(reactivate) {
         let params = {
-            contract: {
+            "contract": {
                 ...this.domain.currentSelectedRecord,
-                appliesToFracas: this.domain.currentSelectedRecord.appliesToFracas == true ? 'T' : 'F',
-                useProjMrbAppr: this.domain.currentSelectedRecord.useProjMrbAppr == true ? 'T' : 'F',
-                RStatus: reactivate ? 'A' : 'I',
+                "appliesToFracas": this.domain.currentSelectedRecord.appliesToFracas == true ? 'T' : 'F',
+                "useProjMrbAppr":  this.domain.currentSelectedRecord.useProjMrbAppr == true ? 'T' : 'F',
+                "RStatus":         reactivate ? 'A' : 'I',
             },
-            isNew: false,
-            businessUnit: this.userData.businessUnit,
+            "isNew":        false,
+            "businessUnit": this.userData.businessUnit,
         };
 
         this.projectService.saveOrUpdateRecord(params).then(data => {
@@ -219,7 +217,6 @@ class ProjectController extends ComponentController {
         }
         return doLogout;
     }
-
 }
 
 export default ProjectController;

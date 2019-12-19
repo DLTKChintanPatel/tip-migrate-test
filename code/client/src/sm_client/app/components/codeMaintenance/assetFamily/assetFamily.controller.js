@@ -1,4 +1,4 @@
-// LINT_TAG 1813CB7C794F3B38D8367FFFEB1962AF3C208CAB1281FA76EA5A401DC0939E76
+// LINT_TAG 2999002A6B2DB78D212533565A85E098EC60B404D51AA61D72B53C27B61E6196
 'use strict';
 
 import $log from 'hlog';
@@ -110,7 +110,7 @@ class AssetFamilyController extends ComponentController {
     }
 
     openDeleteConfirmModal() {
-        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

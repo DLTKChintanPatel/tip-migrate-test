@@ -1,4 +1,4 @@
-// LINT_TAG C826C13C3FFFFB46E967AD2C94CE93F0D367CCE2832BD6E306E57AAD33D92046
+// LINT_TAG 5DA1D6E3DEEA3A7D515DAC688D001C75A3FF8C902590C1CCD417930AB024B06
 'use strict';
 
 class ncIdentificationService {
@@ -305,25 +305,25 @@ class ncIdentificationService {
                 "allowEditing": false
             },
             {
-                "alignment":       'center',
-                "dataField":       'lotCode',
-                "caption":         lang.LOT_CODE,
-                "validationRules": [ { "type": "required", "message": lang.LOT_CODE_NOT_EMPTY } ],
-                "allowEditing":    true
+                "alignment":    'center',
+                "dataField":    'lotCode',
+                "caption":      lang.LOT_CODE,
+                //"validationRules": [ { "type": "required", "message": lang.LOT_CODE_NOT_EMPTY } ],
+                "allowEditing": true
             },
             {
-                "alignment":       'center',
-                "dataField":       'heatCode',
-                "caption":         lang.HEAT_CODE,
-                "validationRules": [ { "type": "required", "message": lang.HEAT_CODE_NOT_EMPTY } ],
-                "allowEditing":    true
+                "alignment":    'center',
+                "dataField":    'heatCode',
+                "caption":      lang.HEAT_CODE,
+                //"validationRules": [ { "type": "required", "message": lang.HEAT_CODE_NOT_EMPTY } ],
+                "allowEditing": true
             },
             {
-                "alignment":       'center',
-                "dataField":       'dateCode',
-                "caption":         lang.DATE_CODE,
-                "validationRules": [ { "type": "required", "message": lang.DATE_CODE_NOT_EMPTY } ],
-                "allowEditing":    true
+                "alignment":    'center',
+                "dataField":    'dateCode',
+                "caption":      lang.DATE_CODE,
+                //"validationRules": [ { "type": "required", "message": lang.DATE_CODE_NOT_EMPTY } ],
+                "allowEditing": true
             },
             {
                 "alignment":       'center',

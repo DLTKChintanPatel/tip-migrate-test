@@ -1,4 +1,4 @@
-// LINT_TAG 7E906A71091736D77A4B8F039625F2F3CE805D29A6AE15A414C98A963635D92B
+// LINT_TAG 6C84F1595262B471E405D3D1B025D67647993D551447CDC975329DB322C66D38
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -134,7 +134,7 @@ class GTMasterTestStationController extends GTMasterController {
 
     deleteTestStationData() {
         if (this.currentTestStationSelectedRecord && this.currentTestStationSelectedRecord.businessUnit) {
-            this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
+            this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
             angular.element('#yesNoTestStationWarningModal').modal('show');
         }
     }

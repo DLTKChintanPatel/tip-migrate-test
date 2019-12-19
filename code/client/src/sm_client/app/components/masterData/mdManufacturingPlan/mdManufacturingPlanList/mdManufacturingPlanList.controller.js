@@ -1,5 +1,5 @@
 'use strict';
-// LINT_TAG 615136BFD5CC12EAC4EF771791701D2CF720186C4D5C3ECF72CC8C55546A4B4A
+// LINT_TAG E6B5780BCE8C9941BA65D094B2DFD822F4B18BF0A287CCF5193FCCEC3584DC3F
 'use strict';
 import $log from 'hlog';
 import GridController from './../../../grid/grid.controller';
@@ -138,7 +138,7 @@ class MdManufacturingPlanListController extends MdManufacturingPlanController {
                     self.domain.currentRecordIndex = 0;
                     self.domain.currentSelectedRecordOriginalData = e.component.getSelectedRowsData()[0];
                     self.domain.currentSelectedRecord = angular.copy(self.domain.currentSelectedRecordOriginalData);
-                    self.domain.isScreenReadOnly = self.domain.isScreenReadOnly 
+                    self.domain.isScreenReadOnly = self.domain.isScreenReadOnly
                     || self.domain.currentSelectedRecord.rStatus == 'I';
                 } else {
                     self.domain.currentSelectedRecord = angular.copy(self.domain.currentSelectedRecordOriginalData);

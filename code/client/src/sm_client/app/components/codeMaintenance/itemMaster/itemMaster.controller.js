@@ -1,4 +1,4 @@
-// LINT_TAG 236CB2888BF14EF4CDBDD92C31BF3A95E01DB267E59F160F48E9379E1EE561B4
+// LINT_TAG B6A55D8A575360DAB2930A09269CDB603EAC60C68F48EEF7AA0390FFF5ECC61C
 
 'use strict';
 import $log from 'hlog';
@@ -150,7 +150,7 @@ class ItemMasterController extends ComponentController {
     }
 
     deleteRecord() {
-        this.warningYesNoMessage = this.vari[0].DELETE_RECORD;
+        this.warningYesNoMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element( "#itemMasterYesNoParentWarningModal" ).modal( "show" );
         this.softWarningMessageClickYes = this.deleteData;
     }
@@ -1072,6 +1072,16 @@ class ItemMasterController extends ComponentController {
                 "alignment": 'center',
                 "dataField": 'recevingOpportunityCount',
                 "caption":   lang.RECEIVING_OPPORUNITY_COUNT
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'suppressMaterialAllocationToHost',
+                "caption":            lang.SUPPRESS_MATERIAL_ALLOCATION_TO_HOST,
+                "dataType":           'boolean',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.suppressMaterialAllocationToHost == 'T' || data.suppressMaterialAllocationToHost == true ) ? true : false;
+                    return cellvalue;
+                },
             },
 
         ];

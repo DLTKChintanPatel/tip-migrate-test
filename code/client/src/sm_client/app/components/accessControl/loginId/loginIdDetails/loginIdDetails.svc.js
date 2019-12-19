@@ -1,4 +1,4 @@
-// LINT_TAG 73507C9F2066239555E3C87A49E4F2308551EAF3B1E252961139ED30F10D0E88
+// LINT_TAG 40D19B6F32052C5CF6AD5D71D9F3EE8A072BBBE6E1F85001B6B90BEFB174389B
 'use strict';
 
 class LoginIdDetailsService {
@@ -246,6 +246,12 @@ class LoginIdDetailsService {
     }
 
     getAssociationGridColumns(lang) {
+        var associationTypes = [
+            { "dbValue": "BUYER", "dispValue": "BUYER" },
+            { "dbValue": "ENGINEER", "dispValue": "ENGINEER" },
+            { "dbValue": "PLANNER", "dispValue": "PLANNER" }
+        ].sort((x, y) => x.dbValue.localeCompare(y.dbValue));
+
         let columns = [
             {
                 "alignment": 'center',
@@ -258,11 +264,7 @@ class LoginIdDetailsService {
                 "dataField": 'associationType',
                 "caption":   lang.ASSOCIATION_TYPE,
                 "lookup":    {
-                    "dataSource": [
-                        { "dbValue": "BUYER", "dispValue": "BUYER" },
-                        { "dbValue": "PLANNER", "dispValue": "PLANNER" },
-                        { "dbValue": "ENGINEER", "dispValue": "ENGINEER" }
-                    ],
+                    "dataSource":  associationTypes,
                     "valueExpr":   "dbValue",
                     "displayExpr": "dispValue"
                 }
@@ -283,7 +285,7 @@ class LoginIdDetailsService {
                 "alignment": 'center',
                 "dataField": 'dateModified',
                 "caption":   lang.DATE_REVISED,
-                "dataType":  'date'
+                "dataType":  'datetime'
             },
             {
                 "alignment": 'center',

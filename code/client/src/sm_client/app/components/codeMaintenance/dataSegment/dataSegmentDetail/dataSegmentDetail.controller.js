@@ -1,4 +1,4 @@
-// LINT_TAG 92D38504BBEDF2BDA4B3250640793F2A289C9AED3C1858C291A9342BC5C9F941
+// LINT_TAG 71CAEEC53224D403421C6F0FFD766F19CC2EABAA0D14837AED4BB2B1AF8235D9
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -1388,7 +1388,7 @@ class DataSegmentDetailController extends DataSegmentController {
         let rowKeys = this.customDataCalcGridInstance.getSelectedRowKeys();
         let self = this;
         if (rowKeys.length > 0) {
-            let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+            let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

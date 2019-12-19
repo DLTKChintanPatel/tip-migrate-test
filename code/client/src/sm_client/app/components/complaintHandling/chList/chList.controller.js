@@ -1,4 +1,4 @@
-// LINT_TAG A8272112E52BBAF5A3BF67BB74300184D4A8E39BDC0443DC88A62389A1FB26DD
+// LINT_TAG 8D9FD3378CD91A1835E3DA08BFD8715EFC0EF28D235C6D3BCA322D9466FF49D9
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -103,15 +103,17 @@ class ChListController extends ComplaintHandlingController {
 
         this.chListGridData = [];
 
-        if (this.domain.getChList().length > 0) {
+        if (this.passedQuery) {
+            this.mapSource = null;
+            this.loadChListGrid(this.passedQuery);
+            this.passedQuery = null;
+        } else if (this.domain.getChList().length > 0) {
             this.chListGridData = this.domain.getChList();
             this.pivotGridConfig = updatePivotGridConfig(this.chListGridData);
             this.mapSource = new DevExpress.data.DataSource({
                 "store":    this.chListGridData,
                 "paginate": false
             });
-        } else if (this.passedQuery) {
-            this.loadChListGrid(this.passedQuery);
         } else {
             if (this.domain.query) {
                 this.queryArg.autoLoad = false;
@@ -344,27 +346,29 @@ class ChListController extends ComplaintHandlingController {
                     this.changeSelectedRow();
                 }
 
-                self.mapSource.filter(filter ? filter : null);
-                self.mapSource.sort(sortOptions ? sortOptions : null);
+                if (self.mapSource) {
+                    self.mapSource.filter(filter ? filter : null);
+                    self.mapSource.sort(sortOptions ? sortOptions : null);
 
-                self.domain.setCurrentGridResults(self.mapSource.store() ? self.mapSource.store()._array : []);
+                    self.domain.setCurrentGridResults(self.mapSource.store() ? self.mapSource.store()._array : []);
 
-                let self_ = this;
-                if (filter || sortOptions) {
-                    self_.mapSource.load()
-                        .done(function (items) {
-                            $log.info('My filtered datasource', items);
-                            self_.domain.setCurrentGridResults(items);
-                            if (!self_.firstLoad) {
-                                self_.domain.currentRecordIndex = 0;
-                                self_.setRecord((self.domain.getCurrentGridResults()[self_.domain.currentRecordIndex]), self.parentScope);
-                                self_.changeSelectedRow();
-                                // } else {
-                                //     self_.firstLoad = false;
-                            }
-                        });
-                    // } else {
-                    //     self_.firstLoad = false;
+                    let self_ = this;
+                    if (filter || sortOptions) {
+                        self_.mapSource.load()
+                            .done(function (items) {
+                                $log.info('My filtered datasource', items);
+                                self_.domain.setCurrentGridResults(items);
+                                if (!self_.firstLoad) {
+                                    self_.domain.currentRecordIndex = 0;
+                                    self_.setRecord((self.domain.getCurrentGridResults()[self_.domain.currentRecordIndex]), self.parentScope);
+                                    self_.changeSelectedRow();
+                                    // } else {
+                                    //     self_.firstLoad = false;
+                                }
+                            });
+                        // } else {
+                        //     self_.firstLoad = false;
+                    }
                 }
 
                 if (Object.keys(self.domain.getChData()).length == 0) {

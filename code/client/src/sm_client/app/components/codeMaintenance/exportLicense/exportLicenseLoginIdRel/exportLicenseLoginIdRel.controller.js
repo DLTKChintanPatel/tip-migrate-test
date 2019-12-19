@@ -1,4 +1,4 @@
-// LINT_TAG 87737103CE189DC92A0E751463985B89CEC70B12C6801EB9A1997A67E5BAC8ED
+// LINT_TAG C8CC519B9867CEE448A5AF85B14C1B19596EB4FADD855FB1F51A4DDBC4C6271
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -315,7 +315,7 @@ class ExportLicenseLoginIdRelController extends ExportLicenseController {
         let dataGrid = getGridInstance( this.loginIdRelationListGridContainer );
         let selectedRows = dataGrid.getSelectedRowsData();
         if ( selectedRows && selectedRows[0]) {
-            this.warningYesNoMessage = this.vari[0].DELETE_RECORD_QUESTION;
+            this.warningYesNoMessage = this.vari[0].DELETE_RECORD_CONFIRM;
             this.clickYesSoftWarning = this.deleteRow;
             this.clickNoSoftWarning = null;
             angular.element("#loginIdRelWarningYesNoMess").modal("show");

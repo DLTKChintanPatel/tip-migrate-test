@@ -1,4 +1,4 @@
-// LINT_TAG 33563D94EA897DAF915D19BC7AB692028CFEBFE7709FB3B9DCD85E03A6EED8F8
+// LINT_TAG E7F3182AC0E9AFBAF928084C2C6150A4416081CEB95C924FA7A7B943D69C7EF8
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -36,13 +36,13 @@ class ChProcessReportTypeController extends ComponentController {
             }
         });
 
-        if(!this.$state.previousState.name.includes("app.chprocessreporttype")){
+        if (!this.$state.previousState.name.includes("app.chprocessreporttype")) {
             this.domain.clear();
         }
     }
 
     setIsReadOnlyValue() {
-        if(this.userData.menuAccessMap.CHfrmChProcessRptSetup506 && this.userData.menuAccessMap.CHfrmChProcessRptSetup506.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+        if (this.userData.menuAccessMap.CHfrmChProcessRptSetup506 && this.userData.menuAccessMap.CHfrmChProcessRptSetup506.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
             this.domain.isScreenReadOnly = false;
         } else {
             this.domain.isScreenReadOnly = true;
@@ -88,10 +88,6 @@ class ChProcessReportTypeController extends ComponentController {
         }
     }
 
-
-
-
-
     disableNext() {
         return this.domain.recordEdited || !this.domain.currentSelectedRecordOriginalData.length || this.domain.currentRecordIndex == this.domain.currentSelectedRecordOriginalData.length - 1;
     }
@@ -112,13 +108,6 @@ class ChProcessReportTypeController extends ComponentController {
         return !this.domain.recordEdited || this.domain.isScreenReadOnly;
     }
 
-
-
-
-
-
-
-
     createNewChProcessReportType() {
         this.domain.newRecord = true;
         this.domain.recordEdited = true;
@@ -128,38 +117,38 @@ class ChProcessReportTypeController extends ComponentController {
 
     getNewChProcessReportType() {
         return {
-            showIdentificationValue: false,
-            showProductValue: false,
-            showBlankProductValue: false,
-            showComplaintValue: false,
-            showBlankComplaintValue: false,
-            showEvaluationValue: false,
-            showBlankEvaluationValue: false,
-            showApprovalsValue: false,
-            showBlankApprovalValue: false,
-            showCauseCaValue: false,
-            showBlankCauseCaValue: false,
-            showClosureValue: false,
-            showBlankClosureValue: false,
-            showActionHistValue: false,
-            showAuthorValue: false,
-            showAuthorTitleValue: false,
-            showClosingValue: false,
-            addPageFooterValue: false,
-            addPageHeaderValue: false,
-            showReportTitleValue: false,
-            showAttentionValue: false,
-            showIntroductionValue: false,
-            chRptIntExt: 'I',
-            businessUnit: this.userData.businessUnit
-        }
+            "showIdentificationValue":  false,
+            "showProductValue":         false,
+            "showBlankProductValue":    false,
+            "showComplaintValue":       false,
+            "showBlankComplaintValue":  false,
+            "showEvaluationValue":      false,
+            "showBlankEvaluationValue": false,
+            "showApprovalsValue":       false,
+            "showBlankApprovalValue":   false,
+            "showCauseCaValue":         false,
+            "showBlankCauseCaValue":    false,
+            "showClosureValue":         false,
+            "showBlankClosureValue":    false,
+            "showActionHistValue":      false,
+            "showAuthorValue":          false,
+            "showAuthorTitleValue":     false,
+            "showClosingValue":         false,
+            "addPageFooterValue":       false,
+            "addPageHeaderValue":       false,
+            "showReportTitleValue":     false,
+            "showAttentionValue":       false,
+            "showIntroductionValue":    false,
+            "chRptIntExt":              'I',
+            "businessUnit":             this.userData.businessUnit
+        };
     }
 
     openDeleteConfirmModal() {
-        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteSelectedRecord();
                 }
             });
@@ -167,30 +156,30 @@ class ChProcessReportTypeController extends ComponentController {
 
     deleteSelectedRecord() {
         let params = {
-            chProcessReport: this.domain.currentSelectedRecord,
-            isDeleting: true,
-            businessUnit: this.domain.currentSelectedRecord.businessUnit
-        }
+            "chProcessReport": this.domain.currentSelectedRecord,
+            "isDeleting":      true,
+            "businessUnit":    this.domain.currentSelectedRecord.businessUnit
+        };
         this.chProcessReportTypeService.updateSaveChProcessReport(params).then(data => {
-            if(data.message) {
+            if (data.message) {
                 let warningMessage = data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();
             }
-        })
+        });
     }
 
     removeFromGrid() {
-        if(this.domain.chProcessReportTypeGridData.length > 0) {
+        if (this.domain.chProcessReportTypeGridData.length > 0) {
             let index = this.domain.chProcessReportTypeGridData.findIndex(item => item.chRptType === this.domain.currentSelectedRecord.chRptType);
-            if(index != -1) {
+            if (index != -1) {
                 this.domain.chProcessReportTypeGridData.splice(index, 1);
                 index = this.domain.chProcessReportTypeGridResults.findIndex(item => item.chRptType === this.domain.currentSelectedRecord.chRptType);
                 this.domain.chProcessReportTypeGridResults.splice(index, 1);
                 this.domain.createMapSource();
-                if(this.domain.chProcessReportTypeGridResults.length > 0) {
-                    if(this.domain.chProcessReportTypeGridResults.length == index) {
+                if (this.domain.chProcessReportTypeGridResults.length > 0) {
+                    if (this.domain.chProcessReportTypeGridResults.length == index) {
                         index--;
                     }
                     this.domain.currentRecordIndex = index;
@@ -206,17 +195,17 @@ class ChProcessReportTypeController extends ComponentController {
     saveChanges() {
         this.domain.convertDataForServer(this.domain.currentSelectedRecord);
         let params = {
-            chProcessReport: this.domain.currentSelectedRecord,
-            businessUnit: this.domain.currentSelectedRecord.businessUnit,
-            isNew: this.domain.newRecord
-        }
-        if(!params.chProcessReport.chRptType) {
+            "chProcessReport": this.domain.currentSelectedRecord,
+            "businessUnit":    this.domain.currentSelectedRecord.businessUnit,
+            "isNew":           this.domain.newRecord
+        };
+        if (!params.chProcessReport.chRptType) {
             this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_REPORT_SETUP_TYPE_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK);
-        } else if(params.chProcessReport.chRptTypeOrder == null) {
+        } else if (params.chProcessReport.chRptTypeOrder == null) {
             this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_REPORT_SETUP_ORDER_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             this.chProcessReportTypeService.updateSaveChProcessReport(params).then(data => {
-                if(data.message) {
+                if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
@@ -227,7 +216,7 @@ class ChProcessReportTypeController extends ComponentController {
                     this.domain.clearFlags();
                     this.scope.$broadcast("CA_PROCESS_REPORT_TYPE_RECORD_CHANGED");
                 }
-            })
+            });
         }
     }
 
@@ -245,7 +234,7 @@ class ChProcessReportTypeController extends ComponentController {
             'chProcessReportTypeGeneral',
             'chProcessReportTypeBodyAndClosing'
         ];
-        if(chProcessReportTabList.indexOf(this.name) != -1) {
+        if (chProcessReportTabList.indexOf(this.name) != -1) {
             let allowedState = [
                 'app.chprocessreporttype.chprocessreporttypeintroduction',
                 'app.chprocessreporttype.chprocessreporttypegeneral',
@@ -261,6 +250,7 @@ class ChProcessReportTypeController extends ComponentController {
         var doLogout = true;
         switch ( eventType ) {
             case "stateChange":
+            {
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
                 let shouldPreventStateChange = this.checkShouldPreventStateChange();
@@ -271,6 +261,7 @@ class ChProcessReportTypeController extends ComponentController {
                 }
                 doLogout = false;
                 break;
+            }
         }
         return doLogout;
     }

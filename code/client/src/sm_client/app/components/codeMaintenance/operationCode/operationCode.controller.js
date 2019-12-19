@@ -1,4 +1,4 @@
-// LINT_TAG 44E984D1F5868A42EEDFB12F742384D2D8DDC21BD02D1E9FBF8BC9935BC3137D
+// LINT_TAG 515FCF97F8325CBC0715A7AC1EE83D4F00986C403C2218D23B95547B28BF8CCE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -365,7 +365,7 @@ class OperationCodeController extends ComponentController {
     }
 
     viewOnlyCheckForMfgPlan() {
-        return this.isFromMfgPlan 
+        return this.isFromMfgPlan
         && !this.objectIsEmpty(this.mdManufacturingPlanDomain)
         && !this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
         && (this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != "NEW"

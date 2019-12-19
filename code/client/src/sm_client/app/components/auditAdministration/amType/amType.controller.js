@@ -1,4 +1,4 @@
-// LINT_TAG 15BEE48012B516C5934F2FEE5A9FBEA72BB6458D0FE533631AC195375753C92E
+// LINT_TAG F306AA35DDF006D7E5A9F0963125DBDE174B3D1FE587317A617E1411506B7FB9
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -110,14 +110,14 @@ class AmTypeController extends ComponentController {
 
     openDeleteConfirmModal() {
         if ( !this.domain.newRecord && this.domain.currentSelectedRecord ) {
-            this.warningYesNoMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
+            this.warningYesNoMessage = this.vari[0].DELETE_RECORD_CONFIRM;
             angular.element( '#amTypeYesNoParentWarningModal' ).modal( 'show' );
         }
     }
 
     softWarningMessageClickYes() {
         switch (this.warningYesNoMessage) {
-            case this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD:
+            case this.vari[0].DELETE_RECORD_CONFIRM:
                 this.deleteAmTypeRecord();
                 break;
             case this.vari[0].USE_AM_TYPE_HISTORY:

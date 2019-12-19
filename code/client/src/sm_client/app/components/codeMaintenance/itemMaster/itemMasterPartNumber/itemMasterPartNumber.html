@@ -342,6 +342,16 @@
                                        ng-change="vm.dataChanged()"
                                        ng-model="vm.itemMasterRecord.requalificationLimit">
                             </div>
+                            <div class="col-md-6 col-sm-6">
+                                <label>
+                                <input type="checkbox" 
+                                    ng-disabled="vm.isScreenReadOnly" 
+                                    ng-change="vm.dataChanged()" 
+                                    ng-model="vm.itemMasterRecord.suppressMaterialAllocationToHost" 
+                                    ng-true-value="'T'" ng-false-value="'F'" >
+                                    {{vm.vari[0].SUPPRESS_MATERIAL_ALLOCATION_TO_HOST}}
+                                </label>
+                            </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-12 col-sm-12">

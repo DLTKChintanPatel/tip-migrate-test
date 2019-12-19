@@ -1,4 +1,4 @@
-// LINT_TAG F9AACA5F256585A83696CBD2FBB837E48320BCF4E7C34B49EE8217DF572B5989
+// LINT_TAG 9B772F951C3C14D0ADD018A5AEDD59F01C312716760C7C73472577C33DF0174F
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -110,6 +110,10 @@ class NcListController extends NonconformanceController {
         this.activate();
         if (this.domain.lastQuery && this.isLineItemUpdate() && !this.passedQuery && !this.domain.isShopFloorNc && this.domain.showLine) {
             this.refreshData();
+        } else if (this.passedQuery) {
+            this.mapSource = null;
+            this.loadNcListGrid(this.passedQuery);
+            this.passedQuery = null;
         } else if (this.domain.getNcList().length > 0) {
             this.ncListGridData = this.domain.getNcList();
             this.pivotGridConfig = updatePivotGridConfig(this.ncListGridData);
@@ -118,8 +122,6 @@ class NcListController extends NonconformanceController {
                 "paginate": false,
                 "pageSize": 8
             });
-        } else if (this.passedQuery) {
-            this.loadNcListGrid(this.passedQuery);
         } else {
             var params;
             if (this.domain.query) {
@@ -378,22 +380,24 @@ class NcListController extends NonconformanceController {
                     self.changeSelectedRow();
                 }
 
-                self.mapSource.filter(self.filter ? self.filter : null);
-                self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
-                self.domain.setCurrentGridResults(self.mapSource.store() ? self.mapSource.store()._array : []);
+                if (self.mapSource) {
+                    self.mapSource.filter(self.filter ? self.filter : null);
+                    self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+                    self.domain.setCurrentGridResults(self.mapSource.store() ? self.mapSource.store()._array : []);
 
-                let self_ = this;
-                if (self.filter || self.sortOptions) {
-                    self_.mapSource.load()
-                        .done(function (items) {
-                            $log.info('My filtered datasource', items);
-                            self_.domain.setCurrentGridResults(items);
-                            if (!self_.domain.selectedRowsData || self_.domain.currentGridResults.indexOf(self_.domain.selectedRowsData) < 0) {
-                                self_.domain.currentRecordIndex = 0;
-                                self_.domain.selectedRowsData = self_.domain.currentGridResults[0];
-                            }
-                            self_.changeSelectedRow();
-                        });
+                    let self_ = this;
+                    if (self.filter || self.sortOptions) {
+                        self_.mapSource.load()
+                            .done(function (items) {
+                                $log.info('My filtered datasource', items);
+                                self_.domain.setCurrentGridResults(items);
+                                if (!self_.domain.selectedRowsData || self_.domain.currentGridResults.indexOf(self_.domain.selectedRowsData) < 0) {
+                                    self_.domain.currentRecordIndex = 0;
+                                    self_.domain.selectedRowsData = self_.domain.currentGridResults[0];
+                                }
+                                self_.changeSelectedRow();
+                            });
+                    }
                 }
 
                 if (Object.keys(self.domain.getNcData()).length == 0) {
@@ -416,21 +420,23 @@ class NcListController extends NonconformanceController {
                 if (JSON.stringify(newFilter) !== JSON.stringify(self.filter) || JSON.stringify(newSortOptions) !== JSON.stringify(self.sortOptions)) {
                     self.sortOptions = newSortOptions;
                     self.filter = newFilter;
-                    self.mapSource.filter(self.filter  ? self.filter  : null);
-                    self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
-                    self.domain.setCurrentGridResults(self.mapSource.store() ? self.mapSource.store()._array : []);
-                    let self_ = this;
-                    if (newFilter || newSortOptions) {
-                        self_.mapSource.load()
-                            .done(function (items) {
-                                $log.info('My filtered datasource', items);
-                                self_.domain.setCurrentGridResults(items);
-                                if (!self_.domain.selectedRowsData || self_.domain.currentGridResults.indexOf(self_.domain.selectedRowsData) < 0) {
-                                    self_.domain.currentRecordIndex = 0;
-                                    self_.domain.selectedRowsData = self_.domain.currentGridResults[0];
-                                }
-                                self_.changeSelectedRow();
-                            });
+                    if (self.mapSource) {
+                        self.mapSource.filter(self.filter ? self.filter : null);
+                        self.mapSource.sort(self.sortOptions ? self.sortOptions : null);
+                        self.domain.setCurrentGridResults(self.mapSource.store() ? self.mapSource.store()._array : []);
+                        let self_ = this;
+                        if (newFilter || newSortOptions) {
+                            self_.mapSource.load()
+                                .done(function (items) {
+                                    $log.info('My filtered datasource', items);
+                                    self_.domain.setCurrentGridResults(items);
+                                    if (!self_.domain.selectedRowsData || self_.domain.currentGridResults.indexOf(self_.domain.selectedRowsData) < 0) {
+                                        self_.domain.currentRecordIndex = 0;
+                                        self_.domain.selectedRowsData = self_.domain.currentGridResults[0];
+                                    }
+                                    self_.changeSelectedRow();
+                                });
+                        }
                     }
                 }
             }
@@ -517,7 +523,10 @@ class NcListController extends NonconformanceController {
         return config;
     }
 
-    loadNcListGrid(params) {
+    loadNcListGrid(params, qsource) {
+        if (qsource == 'QF') {
+            this.domain.qfQuery = angular.copy(params);
+        }
         this.domain.showLine = this.queryArg.addCol.showLine.val;
         this.domain.lineItemUpdated = false;
         this.domain.lastQuery = params;

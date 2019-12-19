@@ -1,4 +1,4 @@
-// LINT_TAG 4A8E2E71026E2B5F9A254C4AE619533013BB877231A3915D7F05BE9AB3474A61
+// LINT_TAG 9529233F64B36D95D5A3A224A4A8C1424C5931F0A59EA45CE498C9C647BDACC1
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -455,7 +455,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
             let dateDetail = {
                 "businessUnit": this.domain.modifiedRiIdentRec.riRecord.businessUnit,
                 "receiverNum":  this.domain.modifiedRiIdentRec.riRecord.receiverNum,
-                "lotQty":  this.lotQty,
+                "lotQty":       this.lotQty,
                 "rstatus":      'A',
                 "srReceiverPk": 0
             };
@@ -474,7 +474,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
 
     deleteDateDetail() {
         if (this.canDeleteDateDetail()) {
-            this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params = {
                         "srReceiverRecord": this.currentSelectedDateDetail,
@@ -573,7 +573,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
 
     getUsedLotQty() {
         let tempLotQty = null;
-        for (let i = 0; i< this.riMaintenanceDateDetailListData.length; i++ ) {
+        for (let i = 0; i < this.riMaintenanceDateDetailListData.length; i++ ) {
             tempLotQty += this.riMaintenanceDateDetailListData[i].lotQty;
         }
         this.usedLotQty = tempLotQty;

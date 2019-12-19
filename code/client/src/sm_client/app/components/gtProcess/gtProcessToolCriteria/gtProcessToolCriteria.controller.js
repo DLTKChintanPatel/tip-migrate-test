@@ -400,12 +400,31 @@ class GtProcessToolCriteriaController extends GtProcessController {
                         if (e.dataField == "measure") {
                             $log.info('onValueChanged', args);
                             e.row.data.measure = args.value;
+                            if ((e.row.data.specMin || e.row.data.specMin === 0) && (e.row.data.specMax || e.row.data.specMax === 0)) {
+                                if (e.row.data.measure || e.row.data.measure === 0) {
+                                    if ((e.row.data.measure >= e.row.data.specMin) && (e.row.data.measure <= e.row.data.specMax)) {
+                                        e.row.data.passFail = 'P';
+                                    } else {
+                                        e.row.data.passFail = 'F';
+                                    }
+                                }
+                            }
+                            if (e.row.data.target && e.row.data.measure) {
+                                e.row.data.passFail = 'P';
+                            }
                             e.row.data.isEdited = true;
                             self.setHasChanged();
                         }
                         if (e.dataField == "attribute") {
                             $log.info('onValueChanged', args);
                             e.row.data.attribute = args.value;
+                            if (e.row.data.attribute) {
+                                if (e.row.data.attribute == "PASS") {
+                                    e.row.data.passFail = 'P';
+                                } else {
+                                    e.row.data.passFail = 'F';
+                                }
+                            }
                             e.row.data.isEdited = true;
                             self.setHasChanged();
                         }

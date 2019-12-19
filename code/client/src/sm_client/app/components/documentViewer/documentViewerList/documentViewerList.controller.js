@@ -1,4 +1,4 @@
-// LINT_TAG C64367F25F477370B9880C4FF0925A75EFB875F7A320DE47E9684CE42E3B9F5F
+// LINT_TAG 2ACFB0FAE3AA58CE6443D013E0EEC349C22CF9834C97BF966DB38CE819F8BA0E
 'use strict';
 import $log from 'hlog';
 import DocumentViewerController from '../documentViewer.controller';
@@ -25,6 +25,10 @@ class DocumentViewerListController extends DocumentViewerController {
         this.rowClickCount = 0;
         var self = this;
         this.$http = $http;
+        if ($stateParams.data) {
+            this.passedQuery = $stateParams.data.params;
+            $log.info("passedQuery: ", this.passedQuery);
+        }
 
         //dynamic setting of column width
         this.chartWidth = "col-md-12";

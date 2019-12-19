@@ -1,4 +1,4 @@
-// LINT_TAG 3DF47A0BD291653593CA3075E13FA22C7A8EEF5797214B5218A30E60506563EA
+// LINT_TAG 6ED86B1E8D056F6E8C291188EA35A06FF04E9E474E6C17487AA684ECD5DA77D7
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -362,7 +362,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
     }
 
     deleteRecord() {
-        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

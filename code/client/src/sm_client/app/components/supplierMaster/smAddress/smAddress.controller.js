@@ -1,4 +1,4 @@
-// LINT_TAG FBF9F2ACAA9C859730EDA479292EF145FB6025805D61C6862C9D6ADA7F26008F
+// LINT_TAG 236F899C5EFC3B0ADE868938A8DB3E2F9DE4B12668CABAE209457F0B8F06A670
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -563,7 +563,7 @@ class SmAddressController extends SupplierMasterController {
             //shouldn't ever get here.
             this.messageDialogBoxService.show("CANNOT_DELETE_USE_FOR_REPORTS", this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
-            this.messageDialogBoxService.show("ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            this.messageDialogBoxService.show("DELETE_RECORD_CONFIRM", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteAddress();
                 }
@@ -913,14 +913,14 @@ class SmAddressController extends SupplierMasterController {
         // }
         // this.lookUpUIElementById.siteCode.isReadOnly = false;
         //this.assignViewDataSources(this.criticalView, this.adminDrawerView);
-        
+
         if ((!this.activateBySiteCode) && (this.smRecord.siteCode == this.userData.businessUnitObj.defaultSiteCode)) {
             this.setScreenViewOnly();
         } else {
-            this.enableFields(); 
+            this.enableFields();
         }
     }
-    
+
     enableFields() {
         this.isSmAddressViewOnly = false;
         let enable = true;
@@ -980,7 +980,7 @@ class SmAddressController extends SupplierMasterController {
         this.setDefaultValues();
         this.smRecord.isSmUpdating = "F";
         this.smRecord.isSmCreating = "T";
-        this.enableFields(); 
+        this.enableFields();
         this.dataModified();
     }
 

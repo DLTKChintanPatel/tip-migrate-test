@@ -1,4 +1,4 @@
-// LINT_TAG DCA08B4DD8C1204FA0CF177CA5EA56B3D2B46DBFD5B48FCC28D021E23F8400A5
+// LINT_TAG C6E99702AE14BE660FC630E8778B1A6127AE2DDC6A29BF7E626BCC075CEE91B6
 'use strict';
 import $log from 'hlog';
 import ProcessToCommonRelation from '../amProcessToCommonRelation.controller';
@@ -442,7 +442,7 @@ class AmProcessToCommonCritController extends ProcessToCommonRelation {
     }
 
     openDeleteConfirmationModal() {
-        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
