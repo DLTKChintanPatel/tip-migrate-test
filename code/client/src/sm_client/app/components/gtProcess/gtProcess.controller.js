@@ -1,4 +1,4 @@
-// LINT_TAG CCEA7D53677FBED558927D5666DBF7767A0D89E9AF3FF83A078B6C1D3AE9107E
+// LINT_TAG 6C55CF134D8BC6810C4D122E8DA73992B179C46838D3FEF617A710E258B5282E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -631,7 +631,7 @@ class GtProcessController extends ComponentController {
 
     downloadReport() {
         if (this.validateRequestData()) {
-            let { form, allowPrint } = this.constructDownloadForm('GtReport');
+            let { form, allowPrint } = this.constructDownloadForm('GtProcessReport');
             if (allowPrint) {
                 form.submit();
             }
@@ -679,7 +679,7 @@ class GtProcessController extends ComponentController {
 
             form.appendChild(hiddenField);
         });
-        return params && params.gtsnList && params.gtsnList.length;
+        return params && params.toolNumList && params.toolNumList.length;
     }
 
     prepParamsForReport() {
@@ -688,13 +688,13 @@ class GtProcessController extends ComponentController {
             'businessUnit': this.userData.businessUnit
         };
         if (this.processReport.reportOption == "currentToolNumber") {
-            params.gtsnList = [];
-            params.gtsnList.push(this.domain.currentSelectedRecord.gtsn);
+            params.toolNumList = [];
+            params.toolNumList.push(this.domain.gtSelectRow.toolNum);
         } else if (this.processReport.reportOption == "selectedToolNumbers") {
             let selectedRows = this.domain.allSelectedListRows;
-            params.gtsnList = selectedRows.map(item => item.gtsn);
+            params.toolNumList = selectedRows.map(item => item.toolNum);
         } else {
-            params.gtsnList = this.domain.GtListData.map(item => item.gtsn);
+            params.toolNumList = this.domain.GtListData.map(item => item.toolNum);
         }
         return params;
     }
