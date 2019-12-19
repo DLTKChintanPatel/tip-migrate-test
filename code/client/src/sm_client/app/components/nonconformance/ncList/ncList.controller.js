@@ -1,4 +1,4 @@
-// LINT_TAG F9AACA5F256585A83696CBD2FBB837E48320BCF4E7C34B49EE8217DF572B5989
+// LINT_TAG 9B772F951C3C14D0ADD018A5AEDD59F01C312716760C7C73472577C33DF0174F
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -521,7 +521,10 @@ class NcListController extends NonconformanceController {
         return config;
     }
 
-    loadNcListGrid(params) {
+    loadNcListGrid(params, qsource) {
+        if (qsource == 'QF') {
+            this.domain.qfQuery = angular.copy(params);
+        }
         this.domain.showLine = this.queryArg.addCol.showLine.val;
         this.domain.lineItemUpdated = false;
         this.domain.lastQuery = params;
