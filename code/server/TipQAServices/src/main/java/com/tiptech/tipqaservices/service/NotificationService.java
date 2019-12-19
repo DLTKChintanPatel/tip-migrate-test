@@ -416,7 +416,7 @@ public class NotificationService {
         } catch (MessagingException ex) {
             ex.printStackTrace();
             statusMessage = ex.toString();
-            logger.error(e);
+            logger.error(ex);
         }
         return statusMessage;
     }
