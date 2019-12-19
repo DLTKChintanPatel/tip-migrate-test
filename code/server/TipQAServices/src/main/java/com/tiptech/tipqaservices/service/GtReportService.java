@@ -1,4 +1,4 @@
-// LINT_TAG 85A4D56E9B9E5F96D21B5C6D6E44C9C42D342CAEEC0DC15505992339687B3024
+// LINT_TAG 72DFF00E5379DF06B279032A91F367D5B35994F5993ABFE4330084B17D439EAD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -504,6 +504,12 @@ public class GtReportService {
         if(stockRoom != null) {
             parameters.put("StockRoomDesc", stockRoom.getStockRoomDesc());
         }
+        
+        // Tool Number Identification Sub-Report
+        List<GtMaster> identificationList = new ArrayList<>();
+        identificationList.add(gtMaster);
+        JRBeanCollectionDataSource identificationData = new JRBeanCollectionDataSource(identificationList);
+        parameters.put("identificationData", identificationData);
         
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters);
