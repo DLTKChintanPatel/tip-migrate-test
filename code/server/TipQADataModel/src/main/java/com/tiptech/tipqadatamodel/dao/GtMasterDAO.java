@@ -1,4 +1,4 @@
-// LINT_TAG CC027A8BEC518090198ABC9B15164BAEDD9A05FC20C884BAA18E97A9F38B74A8
+// LINT_TAG 2E6E126FF9E55EF2E93C6065E0B4F30A64C94C63674917A27336997320842E40
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -553,8 +553,7 @@ public class GtMasterDAO extends BaseDAO {
         sql.append("GT_MASTER.WEIGHT, \n");
         sql.append("GT_MASTER.WHO_CONFIRMED, \n");                              // 115
         sql.append("GT_MASTER.WHO_MODIFIED, \n");
-        sql.append("GT_MASTER.STORAGE_TYPE, \n");
-        sql.append("(SELECT MIN(PM_DUE_DATE) FROM GT_PREVENT_MAINTENANCE WHERE TOOL_NUM = GT_MASTER.TOOL_NUM AND BUSINESS_UNIT = GT_MASTER.BUSINESS_UNIT AND PM_COMPLETE = 'F') PM_DUE_DATE");
+        sql.append("GT_MASTER.STORAGE_TYPE");
     }
     
     public int masterLoad(Object[] item, int startIdx, GtMasterIF obj) {
@@ -835,6 +834,8 @@ public class GtMasterDAO extends BaseDAO {
         List<GtMasterDTO> records = new ArrayList<>();
 
         gtMasterSelect( sql );
+        sql.append(", \n");
+        sql.append("(SELECT MIN(PM_DUE_DATE) FROM GT_PREVENT_MAINTENANCE WHERE TOOL_NUM = GT_MASTER.TOOL_NUM AND BUSINESS_UNIT = GT_MASTER.BUSINESS_UNIT AND PM_COMPLETE = 'F') FIRST_PM_DUE_DATE");
         
         // handle selection additions here
         for(SelectDTO s : selects) {
