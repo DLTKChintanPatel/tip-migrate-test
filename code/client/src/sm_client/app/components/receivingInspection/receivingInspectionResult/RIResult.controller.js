@@ -184,7 +184,7 @@ class RIResultController extends ReceivingInspectionController {
     getAttachmentSettings() {
         this.inspectorsRemarksSettings = {
             "isViewOnly":          this.fieldReadOnly,
-            "moduleType":          "G",
+            "moduleType":          "RI",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
