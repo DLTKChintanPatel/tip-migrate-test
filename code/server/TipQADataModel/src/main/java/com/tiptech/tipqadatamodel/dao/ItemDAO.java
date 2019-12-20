@@ -1,4 +1,4 @@
-// LINT_TAG 61B375ADA17388FCF4CC72C180C4AA2E2115A6610CD642CE800E5AEA59D9C192
+// LINT_TAG DD17F4C2CF6161D6AB0F75DF9D5846E08BEA462FA6B3E043871B411150D5CC66
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -1616,7 +1616,7 @@ public class ItemDAO extends BaseDAO {
         cnt++;
         sql.append("G_ITEM_MASTER_EXT.REQUIRE_MANUFACTURE_DATE, \n");
         cnt++;
-        sql.append("G_ITEM_MASTER_EXT.WARN_DAYS_PAST_MANUFACTURE, \n");
+        sql.append("G_ITEM_MASTER_EXT.WARN_DAYS_PAST_MANUFACTURE \n");
         cnt++;
 //        sql.append("G_ITEM_MASTER_EXT.SUPPRESS_MATERIAL_ALLOCATION_TO_HOST");
 //        cnt++;
