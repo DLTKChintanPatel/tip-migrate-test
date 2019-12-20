@@ -1,4 +1,4 @@
-// LINT_TAG 77F46EC201AD88D9DAC1DADE32F44A5D7C3DAF84B544BD19024867023479300C
+// LINT_TAG D8F532BEEB144E100157EB3B003719AD67E416BE1CD6F5D1BF2D34F5897357AC
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -358,7 +358,10 @@ class CaListController extends CorrectiveActionController {
         } );
     }
 
-    loadCAList ( params ) {
+    loadCAList ( params, qsource ) {
+        if (qsource == 'QF') {
+            this.domain.qfQuery = angular.copy(params);
+        }
         this.domain.currentCaRecordIndex = 0;
         this.domain.query = params;
         $log.info(`queryCAList start: ${new Date().getTime() - this.domain.startMs}`);

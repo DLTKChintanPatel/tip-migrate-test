@@ -1,4 +1,4 @@
-// LINT_TAG A59521AD959FC604FBCFA7FADB30C6F1B5519CC465841F25F06CEE0C541CB80
+// LINT_TAG 74798C03337B9112298D6BAFF6BB239442D1194094461CCAF5396CD1211A3669
 'use strict';
 import $log from 'hlog';
 import SourceInspectionController from '../sourceInspection.controller';
@@ -248,7 +248,10 @@ class SourceListController extends SourceInspectionController {
         dataGrid.endUpdate();
     }
 
-    loadSIListGrid(params) {
+    loadSIListGrid(params, qsource) {
+        if (qsource == 'QF') {
+            this.domain.qfQuery = angular.copy(params);
+        }
         this.domain.currentSiRecordIndex = 0;
         this.domain.lastQuery = params;
         this.dataService.querySIList(params)

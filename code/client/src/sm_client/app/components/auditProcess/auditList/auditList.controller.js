@@ -1,4 +1,4 @@
-// LINT_TAG 482A5422AA44376412CBD9D4B43880C2DA37F2BF95F02A2407A870730B8399FC
+// LINT_TAG 91336410FD5624B1C25987D4EDED7EA541459D7D25F38C756D6A85BB03BD21C3
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -317,7 +317,10 @@ class AuditListController extends AuditProcessController {
         // var dataGrid = getGridInstance(this.gridContainer);
     }
 
-    loadAuditList(params) {
+    loadAuditList(params, qsource) {
+        if (qsource == 'QF') {
+            this.domain.qfQuery = angular.copy(params);
+        }
         this.domain.currentAuditRecordIndex = 0;
         this.domain.lastQuery = params;
         var self = this;

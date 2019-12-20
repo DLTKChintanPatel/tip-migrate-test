@@ -1,4 +1,4 @@
-// LINT_TAG CC18CE29B79E41A133B8F6B8DFA0BF6FD6524284B3A5EE9997237B1A3E1F889
+// LINT_TAG 6DADA9C3AFB8DEA88FE62875C5D639176815F2664DCAFF298405A97C108CA6AB
 'use strict';
 import InventoryMasterController from './../inventoryMaster.controller';
 import GridController from './../../../grid/grid.controller';
@@ -95,12 +95,14 @@ class InventoryMasterListController extends InventoryMasterController {
         }
     }
 
-    loadIMListGrid(params) {
+    loadIMListGrid(params, qsource) {
         const self = this;
         if (!params) {
             params = {};
         }
-
+        if (qsource == 'QF') {
+            this.domain.qfQuery = angular.copy(params);
+        }
         params.businessUnit = this.userData.businessUnit;
         params.rStatus = this.domain.addCol.showLine.val ? 'A' : 'I';
         params.containerOpened = this.domain.containerOpened;
