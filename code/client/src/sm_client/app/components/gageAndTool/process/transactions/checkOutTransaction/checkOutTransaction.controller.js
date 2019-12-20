@@ -907,7 +907,7 @@ class CheckOutTransactionController extends ComponentController {
 
     showNextWarningMessage(index, failList, acceptedWarnings = []) {
         if (index == failList.length) {
-            this.checkOutTransactionData(acceptedWarnings);
+            this.checkOutTransactionData(acceptedWarnings, true);
             return;
         }
         let field = failList[index];
