@@ -1,4 +1,4 @@
-// LINT_TAG 2883801DCA0CF8C60BAA4555C81BD3E04C5FEAB68998352A98929D5BCF0179A9
+// LINT_TAG 372004F245BA44AF53DE86EB42ECE621FAF9A0D39DE922A376B7A4A1F3235A4E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2968,6 +2968,8 @@ public class GageAndToolService {
             record.setCertificateNum(gtCalRecordFromReq.getCertificateNum());
             record.setPmStatus("C");
             record.setPmComplete("T");
+            record.setDateModified(today);
+            record.setWhoModified(userInfo.getLoginId());
             gtPreventMaintenanceDAO.saveOrUpdateGtPreventMaint(record, false);
         }
 
