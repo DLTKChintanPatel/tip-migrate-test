@@ -1,4 +1,4 @@
-// LINT_TAG 844E7D24D1558DBCFC3356BCFDEE2BDCC625455FE23413B7F265F932A9CC7B57
+// LINT_TAG DFC9F9ED969830F7262220365F1397384C25B1679D8995A6DED3BE88138B10EF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -136,7 +136,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             });
         });
         $scope.$on('CANCEL_RECEIVING_INSPECTION_CHANGES', function () {
-            self.dataModified();
+            // self.dataModified();
             self.domain.RICriteriaListData = angular.copy(self.domain.actualCriteriaGridData);
             self.domain.currentSelectedRICriteria = self.domain.RICriteriaListData[0];
             self.domain.currentRICriteriaIndex = 0;
