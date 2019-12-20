@@ -1,4 +1,4 @@
-// LINT_TAG D7244BBFB8C4047B562EE13C12B2012B5603169EFB9BBCDBB01265A4A5A42A87
+// LINT_TAG B6ED0AEA181DF295347801945705E3F211463C9CD1284F53A109FB664B65FF8D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,7 +18,7 @@ import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
 
-/**invDate
+/** invDate
  *
  * @author SriHarsha
  */
@@ -177,6 +177,10 @@ public class GtMasterResponseDTO extends BaseDTO {
     private String toolCriticalityCode;
     private Long priority;
     private String storageType;
+
+    @JsonSerialize(using = JsonDateSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
+    private Date pmDueDate;
 
     private List<CustomDataDTO> additionalFields;
 
@@ -1811,7 +1815,7 @@ public class GtMasterResponseDTO extends BaseDTO {
     public void setAdditionalFields(List<CustomDataDTO> additionalFields) {
         this.additionalFields = additionalFields;
     }
-    
+
     public String getStorageType() {
         return storageType;
     }
@@ -1819,6 +1823,13 @@ public class GtMasterResponseDTO extends BaseDTO {
     public void setStorageType(String storageType) {
         this.storageType = storageType;
     }
-    
+
+    public Date getPmDueDate() {
+        return pmDueDate;
+    }
+
+    public void setPmDueDate(Date pmDueDate) {
+        this.pmDueDate = pmDueDate;
+    }
 
 }
