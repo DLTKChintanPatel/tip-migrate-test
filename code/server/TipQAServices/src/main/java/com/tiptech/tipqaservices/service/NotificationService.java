@@ -374,28 +374,25 @@ public class NotificationService {
         return createEmailSession(smtpHost, smtpPort, smtpUserName, smtpPassword, true, true);
     }
     public static Session createEmailSession(String smtpHost, String smtpPort, String smtpUserName, String smtpPassword, boolean userAuth, boolean useTls) {
-       Properties props = new Properties();
-       Session session = null;
-        // need to test first
-        props.put("mail.smtp.auth", userAuth);
-        props.put("mail.smtp.starttls.enable", useTls);
+
+        Properties props = new Properties();
         props.put("mail.smtp.host", smtpHost); //SMTP Host
         props.put("mail.smtp.port", smtpPort); //SMTP Port
 
         if (userAuth) {
-            //create Authenticator object to pass in Session.getInstance argument
-            Authenticator auth = new Authenticator() {
-                //override the getPasswordAuthentication method
-                protected PasswordAuthentication getPasswordAuthentication() {
-                    return new PasswordAuthentication(smtpUserName, smtpPassword);
-                }
-            };
-            session = Session.getInstance(props, auth);
-        } else {
-            session = Session.getInstance(props);
+            props.put("mail.smtp.auth", userAuth);
+            props.put("mail.smtp.starttls.enable", useTls);
         }
-        
-        return session; 
+
+        Authenticator auth = new Authenticator() {
+            //override the getPasswordAuthentication method
+            protected PasswordAuthentication getPasswordAuthentication() {
+                return new PasswordAuthentication(smtpUserName, smtpPassword);
+            }
+        };
+        Session session = Session.getInstance(props, userAuth ? auth : null);
+
+        return session;
     }
     
     public static String testSmtpConnection(String smtpHost, String smtpPort, String smtpUserName, String smtpPassword) {
@@ -411,7 +408,9 @@ public class NotificationService {
             transport.close();
         } catch (AuthenticationFailedException e) {
             e.printStackTrace();
-            statusMessage = "PLEASE_ENTER_A_VALID_USERNAME_PASSWORD_COMBINATION";
+            if (userAuth) {
+                statusMessage = "PLEASE_ENTER_A_VALID_USERNAME_PASSWORD_COMBINATION";
+            }
             logger.error(e);
         } catch (MessagingException ex) {
             ex.printStackTrace();
