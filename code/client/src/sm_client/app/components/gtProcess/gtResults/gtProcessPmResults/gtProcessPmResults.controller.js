@@ -101,7 +101,6 @@ class GtProcessPmResultsController extends GtResultController {
         this.toolValidWarningAccepted = false;
         this.pmResultDataModified = false;
         this.domain.recordEdited = false;
-        this.getNcPwadmin();
         this.getStandardToolNumbers();
         this.loadPmSchedulingGridData().then(data => {
             this.loadData();
@@ -141,6 +140,7 @@ class GtProcessPmResultsController extends GtResultController {
                     angular.element("#gtPrevMaintResultsWarningModal").modal("show");
                 } else {
                     this.currentPrevMaintRec = data;
+                    this.currentPrevMaintRec.siteCodeList = [];
                     this.orignalPrevMaintRec = angular.copy(data);
                     this.gtMaster = this.currentPrevMaintRec.gtMasterRec ? this.currentPrevMaintRec.gtMasterRec : {};
                     this.checkSupplier();

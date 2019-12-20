@@ -96,7 +96,6 @@ class GtProcessCaliResultsController extends GtResultController {
         this.calibResultDataModified = false;
         this.domain.recordEdited = false;
         this.completeLabel = this.domain.gtType.calScreenDesc ?  (this.domain.gtType.calScreenDesc + " " + this.vari[0].COMPLETE) : this.vari[0].COMPLETE;
-        this.getNcPwadmin();
         this.loadData();
         this.getStandardToolNumbers();
         this.getAttachmentSettings();
@@ -134,6 +133,7 @@ class GtProcessCaliResultsController extends GtResultController {
                     angular.element("#gtCalibResultsWarningModal").modal("show");
                 } else {
                     this.currentCalibRec = data;
+                    this.currentCalibRec.siteCodeList = [];
                     this.orignalCalibRec = angular.copy(data);
                     this.gtMaster = data.gtMasterRec ? data.gtMasterRec : {};
                     this.checkSupplier();
