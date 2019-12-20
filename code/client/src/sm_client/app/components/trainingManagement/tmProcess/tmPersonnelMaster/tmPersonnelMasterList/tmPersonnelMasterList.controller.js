@@ -1,4 +1,4 @@
-// LINT_TAG F2C468F9BDA8D46A5A156F248D2F170272BA634628F0D128AED80A94976F4A64
+// LINT_TAG 18F4B6B99F9C8E6E77A5A56FAC13AB9B192EED04063DC118CDF328084FFAE762
 'use strict';
 import $log from 'hlog';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
@@ -113,8 +113,11 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
         return gridConfig;
     }
 
-    queryData(params) {
+    queryData(params, qsource) {
         $log.info( 'queryData' );
+        if (qsource == 'QF') {
+            this.domain.qfQuery = angular.copy(params);
+        }
         //let params = angular.copy(this.domain.queryData);
         params.rStatus =  this.domain.active == true ? "A" : "I";
         this.domain.lastQuery = params;

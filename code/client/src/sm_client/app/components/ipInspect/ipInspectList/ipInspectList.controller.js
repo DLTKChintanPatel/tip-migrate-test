@@ -1,4 +1,4 @@
-// LINT_TAG 9FBFC763D58E74490DFEA7ACC4048130DB5922F4961C570587ACA7BE756DE680
+// LINT_TAG 4F0FC744E74572147A471AF99AA1D0FDF79769678E5857E7FEAAFC9229CE3989
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -294,9 +294,12 @@ class IpInspectListController extends IpInspectController {
         }
     }
 
-    loadIPListGrid(params) {
+    loadIPListGrid(params, qsource) {
         if (!params) {
             params = {};
+        }
+        if (qsource == 'QF') {
+            this.domain.qfQuery = angular.copy(params);
         }
         this.domain.lastQuery = params;
         // 871 is the inspection status field

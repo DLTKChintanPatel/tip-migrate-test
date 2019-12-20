@@ -1,4 +1,4 @@
-// LINT_TAG B1B0A5050F741F5F1358C02FC46206D7AD4ADC98882F517BBA405AA2C65DD983
+// LINT_TAG F18E93B68AF6FF993E2A3F8179EDAE9569F1A664CE0DC37C91B7C48C0D17188A
 'use strict';
 import $log from 'hlog';
 import ViewTransactionsController from '../viewTransactions.controller';
@@ -296,9 +296,12 @@ class ViewTransactionsListController extends ViewTransactionsController {
             });
     }
 
-    queryData(params) {
+    queryData(params, qsource) {
         if (!params) {
             params = {};
+        }
+        if (qsource == 'QF') {
+            this.domain.qfQuery = angular.copy(params);
         }
 
         params.businessUnit = this.userData.businessUnit;

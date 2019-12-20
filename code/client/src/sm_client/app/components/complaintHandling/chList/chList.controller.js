@@ -1,4 +1,4 @@
-// LINT_TAG 8D9FD3378CD91A1835E3DA08BFD8715EFC0EF28D235C6D3BCA322D9466FF49D9
+// LINT_TAG 4CDBFC1A205F6757E241D87CB4638996FB520EAC4F9881D2BB5ECA21BE8E4532
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -463,7 +463,10 @@ class ChListController extends ComplaintHandlingController {
         return config;
     }
 
-    loadChListGrid(params) {
+    loadChListGrid(params, qsource) {
+        if (qsource == 'QF') {
+            this.domain.qfQuery = angular.copy(params);
+        }
         this.domain.lastQuery = params;
         var self = this;
         //params = {}; //TODO - Remove

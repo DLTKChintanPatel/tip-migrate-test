@@ -1,4 +1,4 @@
-// LINT_TAG C4D9145ED32BFD1ACE256E8EFF2E30E859255F34981070C6D989DD20FD2AD5F6
+// LINT_TAG 1207BD5063650AD69ADB15A62608C4C46E9D963B8C7B925C0DFDC3D610383A64
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -139,7 +139,10 @@ class GTMasterGridViewController extends GTMasterController {
         this.$state.go('app.gtmaster.gtmasteridentification');
     }
 
-    loadGTMasterData(params) {
+    loadGTMasterData(params, qsource) {
+        if (qsource == 'QF') {
+            this.domain.qfQuery = angular.copy(params);
+        }
         let self = this;
         if (params && this.userData && this.userData.gtData) {
             params.stockRoom = this.userData.gtData.stockRoom;

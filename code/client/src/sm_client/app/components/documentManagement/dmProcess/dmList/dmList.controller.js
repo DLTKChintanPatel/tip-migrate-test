@@ -1,4 +1,4 @@
-// LINT_TAG 99ACC58635EA0D7090515208B62F8A02D310FB014F6082CA0F13B855A7B6EB1C
+// LINT_TAG FB0D46F2BFDDEF34F3619698741A44FF4ADF0705111D524ADC6D1B15F1A80719
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -278,7 +278,10 @@ class dmListController extends dmProcessController {
         return config;
     }
 
-    loadDmListGrid(params) {
+    loadDmListGrid(params, qsource) {
+        if (qsource == 'QF') {
+            this.domain.qfQuery = angular.copy(params);
+        }
         this.domain.lastQuery = params;
         var self = this;
         //params = {}; //TODO - Remove
