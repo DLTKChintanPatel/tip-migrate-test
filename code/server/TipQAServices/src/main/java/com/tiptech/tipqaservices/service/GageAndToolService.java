@@ -1,4 +1,4 @@
-// LINT_TAG 372004F245BA44AF53DE86EB42ECE621FAF9A0D39DE922A376B7A4A1F3235A4E
+// LINT_TAG 41612088E4D3A6B79952BAEDCDEFF03CED5BEAE301C49087FABF421534B37571
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2722,12 +2722,12 @@ public class GageAndToolService {
                 }
             }
             else{
-                if(isLocationUpdated){
+//              if(isLocationUpdated){
                     gtMaster.setToolNumRev(gtMaster.getToolNumRev() != null? gtMaster.getToolNumRev() + 1 : 1);
                     gtMaster.setDateModified(today);
                     gtMaster.setWhoModified(userInfo.getLoginId());
                     gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
-                }
+//                }
             }
             
             
