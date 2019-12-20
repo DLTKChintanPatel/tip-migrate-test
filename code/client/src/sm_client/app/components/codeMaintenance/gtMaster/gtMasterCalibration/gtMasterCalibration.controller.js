@@ -741,9 +741,13 @@ class GTMasterCalibrationController extends GTMasterController {
             this.getDefaultContacts();
         }
         this.formatDate();
-        this.validateSupplierAndGetSiteCodes().then(()=>{
+        if (this.domain.gtMaster.vnumber) {
+            this.validateSupplierAndGetSiteCodes().then(() => {
+                this.loadUILayout();
+            });
+        } else {
             this.loadUILayout();
-        });
+        }
     }
 
     /** Convert all string date into javascript object to display in UI*/
