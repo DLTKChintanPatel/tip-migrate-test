@@ -1,5 +1,5 @@
 'use strict';
-// LINT_TAG E6B5780BCE8C9941BA65D094B2DFD822F4B18BF0A287CCF5193FCCEC3584DC3F
+// LINT_TAG 36EB64181945503FB3E735AB63717DF505720146EB46F33B8E8A12E8A6FD7AB8
 'use strict';
 import $log from 'hlog';
 import GridController from './../../../grid/grid.controller';
@@ -81,9 +81,12 @@ class MdManufacturingPlanListController extends MdManufacturingPlanController {
         });
     }
 
-    queryData(params) {
+    queryData(params, qsource) {
         if (!params) {
             params = {};
+        }
+        if (qsource == 'QF') {
+            this.domain.qfQuery = angular.copy(params);
         }
 
         params.businessUnit = this.userData.businessUnit;

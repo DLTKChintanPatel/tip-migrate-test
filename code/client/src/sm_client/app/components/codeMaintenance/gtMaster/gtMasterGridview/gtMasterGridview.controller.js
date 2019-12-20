@@ -1,4 +1,4 @@
-// LINT_TAG 5826FC832DD428DC54147DBBD23480B58BB912594844DAE9C0AEF6C1E585BA7
+// LINT_TAG 1207BD5063650AD69ADB15A62608C4C46E9D963B8C7B925C0DFDC3D610383A64
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -139,7 +139,10 @@ class GTMasterGridViewController extends GTMasterController {
         this.$state.go('app.gtmaster.gtmasteridentification');
     }
 
-    loadGTMasterData(params) {
+    loadGTMasterData(params, qsource) {
+        if (qsource == 'QF') {
+            this.domain.qfQuery = angular.copy(params);
+        }
         let self = this;
         if (params && this.userData && this.userData.gtData) {
             params.stockRoom = this.userData.gtData.stockRoom;
@@ -651,7 +654,12 @@ class GTMasterGridViewController extends GTMasterController {
                 "dataField": 'storageType',
                 "caption":   lang.STORAGE_TYPE
             },
-
+            {
+                "alignment": 'center',
+                "dataField": 'pmDueDate',
+                "caption":   lang.PM_DUE_DATE,
+                "dataType":  'date'
+            }
         ];
         return columns;
     }

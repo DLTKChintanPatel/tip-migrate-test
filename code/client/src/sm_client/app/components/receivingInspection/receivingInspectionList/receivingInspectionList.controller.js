@@ -1,4 +1,4 @@
-// LINT_TAG 9E155CA7C66707B6EAC15B800C142F6D798E3CE9FA5789CD617A7A5342521D29
+// LINT_TAG 3C51D53AF07041747F33647E54BC63B0DE05D3759B52202437B75C9580D5E61
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -59,9 +59,12 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
         }
     }
 
-    handleQuery (params) {
+    handleQuery (params, qsource) {
         if (!params) {
             return;
+        }
+        if (qsource == 'QF') {
+            this.domain.qfQuery = angular.copy(params);
         }
         // 868 is the inspection status, 862 is inspection origin, the checkboxes cover both
         if (params.conditions && (params.conditions.includes(':868,') || params.conditions.includes(':862,'))) {

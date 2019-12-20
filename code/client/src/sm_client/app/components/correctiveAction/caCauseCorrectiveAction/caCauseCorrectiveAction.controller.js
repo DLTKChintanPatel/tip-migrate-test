@@ -573,7 +573,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isReadOnly":              false,
                 "dataSourceName":          "caLineItem",
                 "bindValue":               "detailTaskPlanReq",
-                "ngChangeEventName":       "activateTaskPlanning",
+                "ngChangeEventName":       "activateTaskPlanningWarning",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1117,7 +1117,6 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         $log.info( 'updateViews' );
         this.caLineItemOrig = jQuery.extend( true, {}, this.caLineItem );
         this.loadCustomElementsData(this.caLineItem.caLetter);
-        this.activateTaskPlanning();
         this.formatDate();
         this.populateCodes();
         this.causeAttachSettings.attachmentGrp = this.caLineItem.attachGrpCause;
@@ -1125,6 +1124,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.preventiveActionAttachSettings.attachmentGrp = this.caLineItem.attachGrpPa;
         this.resetMemoTextFlags();
         this.loadMemoTextForLetter();
+        this.activateTaskPlanning();
         this.assingViewDataSources( this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.firstPassYieldView, this.permanentView, this.adminDrawerView );
     }
 
@@ -1268,18 +1268,44 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.dataModified();
     }
 
+    activateTaskPlanningWarning (confirm) {
+        if ( this.caLineItem.detailTaskPlanReq === 'T' ) { 
+            if (confirm) {
+                this.activateTaskPlanning();
+            } else {
+                let warningMessage = this.vari[0].CA_TASK_PLAN_WARNING;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                    .then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.activateTaskPlanningWarning(true);
+                        } else {
+                            this.caLineItem.detailTaskPlanReq = 'F';
+                        }
+                    });
+            }
+        } else {
+            this.enableDisableFields();
+        }
+    }
+
     activateTaskPlanning () {
         //Code to enable/disable corrective/preventive action description based on task planning will go here when we have requirements
         if ( this.caLineItem.detailTaskPlanReq === 'T' ) {
             this.caLineItem.correctCode = "";
             this.caLineItem.correctCodeDescription = "";
+            this.caLineItem.correctiveActionDescription = this.vari[0].CA_DESCRIPTION_TASK_PLAN_WARN;
+            this.caLineItem.preventiveActionDescription = this.vari[0].CA_DESCRIPTION_TASK_PLAN_WARN;
+            this.correctiveActionAttachSettings.attachmentGrp = null;
+            this.preventiveActionAttachSettings.attachmentGrp = null;
+            this.lookUpUIElementById["correctiveActionDescription"].isReadOnly = true;
+            this.lookUpUIElementById["preventiveActionDescription"].isReadOnly = true;
         //     this.lookUpUIElementById.correctCode.isReadOnly = true;
         // } else {
         //     this.lookUpUIElementById.correctCode.isReadOnly = this.isStatusViewOnly;
         }
         this.enableDisableFields();
     }
-
+    
     resetMemoTextFlags () {
         console.log( "resetMemoTextFlags" );
         if ( this.caData.calineCaCo ) {

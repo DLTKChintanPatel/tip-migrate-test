@@ -1,4 +1,4 @@
-// LINT_TAG AFCF9F60497E477F47C74BFCB5A31CD3206BAAAE8B241F8F1873C402460521D9
+// LINT_TAG 4EAAA0CBB848AC4808C573E13EAD54BE02CC83B653A6D47E1EF0DBCC7D2856AD
 
 'use strict';
 
@@ -22,7 +22,7 @@ class TmCourseTemplateListController extends TmCourseTemplateController {
         this.tmCourseTemplateGenericName = this.enums.TM_COURSE_TEMPLATE_LIST_GENERIC_NAME;
         this.tmCourseTemplateGridConfig = this.getListGridConfig(this);
 
-        if($stateParams && $stateParams.accessType){
+        if ($stateParams && $stateParams.accessType) {
             this.domain.isScreenReadOnly = $stateParams && $stateParams.accessType && $stateParams.accessType != "E";
         }
 
@@ -48,12 +48,12 @@ class TmCourseTemplateListController extends TmCourseTemplateController {
             this.domain.currentTmCourseTemplateGridResults = [];
         }
         this.domain.queryArg = {
-            queryType: 'TM_CTP',
-            accessName: '',
-            useDefault: false,
-            loadFunction: this.loadTmCtpListGrid,
-            autoLoad: true,
-            ctx: this
+            "queryType":    'TM_CTP',
+            "accessName":   '',
+            "useDefault":   false,
+            "loadFunction": this.loadTmCtpListGrid,
+            "autoLoad":     true,
+            "ctx":          this
         };
 
         $scope.$on('SEND_QB_PREP', function (event, arg) {
@@ -70,7 +70,10 @@ class TmCourseTemplateListController extends TmCourseTemplateController {
         // nothing at the moment
     }
 
-    loadTmCtpListGrid(params) {
+    loadTmCtpListGrid(params, qsource) {
+        if (qsource == 'QF') {
+            this.domain.qfQuery = angular.copy(params);
+        }
         let self = this;
         params.rStatus = self.domain.activeRecords ? 'A' : 'I';
 
@@ -87,18 +90,14 @@ class TmCourseTemplateListController extends TmCourseTemplateController {
                 if (data.courseTemplates.length) {
                     self.domain.currentRecordIndex = 0;
                     self.domain.currentSelectedRecord = self.domain.tmCourseTemplateListData[self.domain.currentRecordIndex];
-                    self.domain.originalRecord = angular.copy(self.domain.currentSelectedRecord); 
+                    self.domain.originalRecord = angular.copy(self.domain.currentSelectedRecord);
                 }
                 self.mapSource = new DevExpress.data.DataSource({
-                    store: self.domain.tmCourseTemplateListData,
-                    paginate: false
+                    "store":    self.domain.tmCourseTemplateListData,
+                    "paginate": false
                 });
             }
         });
-    }
-
-    warningClickOk() {
-        // nothing at the moment
     }
 
     changeSelectedRow() {
@@ -112,14 +111,14 @@ class TmCourseTemplateListController extends TmCourseTemplateController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -138,7 +137,7 @@ class TmCourseTemplateListController extends TmCourseTemplateController {
                     e.component.selectRowsByIndexes(0);
                     self.tmCourseTemplateRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.tmCourseTemplateRowData) {
-                        this.domain.currentSelectedRecord = self.tmCourseTemplateRowData
+                        this.domain.currentSelectedRecord = self.tmCourseTemplateRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -146,8 +145,8 @@ class TmCourseTemplateListController extends TmCourseTemplateController {
 
                 if (!self.mapSource) {
                     self.mapSource = new DevExpress.data.DataSource({
-                        store: self.domain.tmCourseTemplateListData,
-                        paginate: false
+                        "store":    self.domain.tmCourseTemplateListData,
+                        "paginate": false
                     });
                 }
                 self.mapSource.filter(filter ? filter : null);
@@ -180,7 +179,7 @@ class TmCourseTemplateListController extends TmCourseTemplateController {
             if (gridDoubleClick(e)) {
                 this.$state.go('app.tmcoursetemplate.tmcoursetemplatecourse');
             } else {
-                this.domain.currentSelectedRecord = e.data
+                this.domain.currentSelectedRecord = e.data;
                 this.domain.currentRecordIndex = this.domain.tmCourseTemplateListData.indexOf(e.data);
                 this.domain.originalRecord = angular.copy(e.data);
                 this.changeSelectedRow();

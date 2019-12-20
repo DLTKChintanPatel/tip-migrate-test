@@ -1,4 +1,4 @@
-// LINT_TAG A0F48E1A9487A657E46C76EDDC0AE961DAB9E9F64E6ECBB96E170344C32A85C5
+// LINT_TAG 792850A4BB9EFAFA75C00EEED1F5831DB0DF75C23D123B085B699F074E94CEC5
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -170,14 +170,14 @@ class TcListController extends TraceableConfigurationController {
                 if (gridDoubleClick(e)) {
                     this.navigateDetailsPage();
                 } else {
-                this.domain.partNumberList = [];
-                this.domain.partList = [];
-                self.domain.tcSelectedRow = e.key;
-                this.domain.currentRecordIndex = this.traceableConfigList.indexOf(self.domain.tcSelectedRow);
-                this.domain.partNumberList.push( e.key.ulPartNumber );
-                this.domain.partList.push({ "partNo": e.key.ulPartNumber, "ulsn": e.key.ulsn });
+                    this.domain.partNumberList = [];
+                    this.domain.partList = [];
+                    self.domain.tcSelectedRow = e.key;
+                    this.domain.currentRecordIndex = this.traceableConfigList.indexOf(self.domain.tcSelectedRow);
+                    this.domain.partNumberList.push( e.key.ulPartNumber );
+                    this.domain.partList.push({ "partNo": e.key.ulPartNumber, "ulsn": e.key.ulsn });
                     e.component.selectRows(e.key, false);
-            }
+                }
             }
         };
         gridConfig.stateStoring = initGridStateStoring( this, this.tcListGridContainer, this.tcListConfigGenericName );
@@ -187,7 +187,10 @@ class TcListController extends TraceableConfigurationController {
         return gridConfig;
     }
 
-    getTcList(params) {
+    getTcList(params, qsource) {
+        if (qsource == 'QF') {
+            this.domain.qfQuery = angular.copy(params);
+        }
         if (this.domain.externalDomain) {
             if (this.domain.externalDomain.selectedWorkOrderData) {
                 let wparams = {
