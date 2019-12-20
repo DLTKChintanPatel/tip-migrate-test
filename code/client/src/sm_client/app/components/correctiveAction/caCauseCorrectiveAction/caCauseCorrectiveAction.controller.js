@@ -1877,6 +1877,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                                         e.messagenum === standardText.shortDesc &&
                                         e.businessUnit === standardText.businessUnit))) {
                                         this.standardTextGridData.push({
+                                            "moduleType":             "G",
                                             "messagenum":             standardText.shortDesc,
                                             "standMessMtsn":          standardText.standardTextMtsn,
                                             "attachmentGrp":          standardText.attachmentGrp,
@@ -1921,7 +1922,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     getStandardTextMemo ( selectedRowData ) {
         $log.info( 'getStandardTextMemo()', angular.toJson( selectedRowData ) );
         let standardTextMemoReqDto = {
-            "moduleType":   "G",
+            "moduleType":   selectedRowData.moduleType || "CA",
             "rStatus":      "A",
             "mtsn":         selectedRowData.standMessMtsn,
             "businessUnit": selectedRowData.businessUnit
@@ -1935,6 +1936,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             this.standardTextModalValue = '';
         }
         this.standardTextAttachSettings.businessUnit = selectedRowData.businessUnit;
+        this.standardTextAttachSettings.moduleType = selectedRowData.moduleType || "CA";
         this.standardTextAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
     }
 

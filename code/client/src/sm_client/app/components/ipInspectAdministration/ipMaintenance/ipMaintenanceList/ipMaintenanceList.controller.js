@@ -1,4 +1,4 @@
-// LINT_TAG A94462A4C8850C9AC71640FAD9E447F62C94FD3580D2C5D563D33FCAD77EF9D3
+// LINT_TAG 1AB785147FEE6A7A0AF73E193B634F6F4DCC619D066A8420BA7C6B4DC125B243
 'use strict';
 import $log from 'hlog';
 import IpMaintenanceController from '../ipMaintenance.controller';
@@ -61,7 +61,10 @@ class IpMaintenanceListController extends IpMaintenanceController {
         super.activate();
     }
 
-    loadIpListGrid(params) {
+    loadIpListGrid(params, qsource) {
+        if (qsource == 'QF') {
+            this.domain.qfQuery = angular.copy(params);
+        }
         let self = this;
         this.ipListService.queryIpList(params).then( data => {
             $log.info("queryIpList result: ", data);

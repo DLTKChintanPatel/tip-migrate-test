@@ -1,4 +1,4 @@
-// LINT_TAG F7CFBBD4CAAFBFED82DA6756A05F126A22EF7A10492635984C52B44F9AF7FAC1
+// LINT_TAG 81A2D05673101B2B80ED35A5ADD15DCF35BE051C30851CC3787E74CF29D76664
 'use strict';
 import $log from 'hlog';
 import TmPersonnelToSkillRelController from '../tmPersonnelToSkillRelation.controller';
@@ -153,7 +153,7 @@ class TmPersonnelToSkillRelListController extends TmPersonnelToSkillRelControlle
                         .done( function ( items ) {
                             $log.info( 'My filtered datasource', items );
                             self_.domain.setCurrentGridResults( items );
-                            if (!self_.domain.selectedListRow || self_.domain.currentGridResults.indexOf(self_.domain.selectedListRow) < 0) {                                
+                            if (!self_.domain.selectedListRow || self_.domain.currentGridResults.indexOf(self_.domain.selectedListRow) < 0) {
                                 self_.domain.currentTmPersonalToSkillRelationRecordIndex = 0;
                                 self_.setRecord( ( self.domain.getCurrentGridResults()[self_.domain.currentTmPersonalToSkillRelationRecordIndex] ), self.parentScope );
                                 self_.changeSelectedRow();
@@ -223,7 +223,10 @@ class TmPersonnelToSkillRelListController extends TmPersonnelToSkillRelControlle
         return gridConfig;
     }
 
-    performQuery(params) {
+    performQuery(params, qsource) {
+        if (qsource == 'QF') {
+            this.domain.qfQuery = angular.copy(params);
+        }
         $log.info(`queryPersonnelToSkillRel start: ${new Date().getTime() - this.domain.startMs}`);
         this.tmPersonnelToSkillRelationListService.queryPersonnelToSkillRel(params).then(data =>{
             $log.info(`queryPersonnelToSkillRel received: ${new Date().getTime() - this.domain.startMs}`);

@@ -1,4 +1,4 @@
-// LINT_TAG 6CAA7B09FA9D9967604CFA6F24A0AE39F93367BCA0F3574B67F5B958A3391704
+// LINT_TAG A9B740F12B7093BDFA67C89D906EB40395EFF968EA8136917C8938BC33530D52
 'use strict';
 import $log from 'hlog';
 import TmClassSchedulingController from '../tmClassScheduling.controller';
@@ -118,7 +118,10 @@ class ClassSchedulingListController extends TmClassSchedulingController {
         return gridConfig;
     }
 
-    queryData(params) {
+    queryData(params, qsource) {
+        if (qsource == 'QF') {
+            this.domain.qfQuery = angular.copy(params);
+        }
         params.rStatus =  this.domain.active == true ? "A" : "I";
         $log.info( 'queryData: ', params );
         //let params = angular.copy(this.domain.queryData);

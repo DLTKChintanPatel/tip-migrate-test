@@ -1,4 +1,4 @@
-// LINT_TAG 27EDCBC31FE8708A8C79E2D6F4E223DE791443717AB22B3196129D44808032DC
+// LINT_TAG 61FC967585626F2358A357A7901E5BC8302327BE44FCB081F8318934CDD812DB
 'use strict';
 import $log from 'hlog';
 import ViewAllocationsController from '../viewAllocations.controller';
@@ -258,7 +258,10 @@ class ViewAllocationsListController extends ViewAllocationsController {
         return gridConfig;
     }
 
-    queryData(params) {
+    queryData(params, qsource) {
+        if (qsource == 'QF') {
+            this.domain.qfQuery = angular.copy(params);
+        }
         params.rStatus = this.domain.active == true ? "A" : "I";
         $log.info('queryData: ', params);
         this.domain.lastQuery = angular.copy(params);
