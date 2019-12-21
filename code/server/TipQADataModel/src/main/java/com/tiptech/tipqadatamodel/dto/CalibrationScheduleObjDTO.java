@@ -49,7 +49,7 @@ public class CalibrationScheduleObjDTO {
     }
     
     public CalibrationScheduleObjDTO(Object item[]) {
-        this.count = ((Number)item[0]).longValue();
+        this.count = ((Number)1).longValue();
         this.gType = (String) item[1];
         this.stockRoom = (String) item[2];
         this.toolNum = (String) item[3];
