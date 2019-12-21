@@ -1,4 +1,4 @@
-// LINT_TAG 2883801DCA0CF8C60BAA4555C81BD3E04C5FEAB68998352A98929D5BCF0179A9
+// LINT_TAG FC2818FAE0C55379E48AE303FBC4DFDD94F17A63BC9090646E0A476AC9E1BF3B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2722,12 +2722,12 @@ public class GageAndToolService {
                 }
             }
             else{
-                if(isLocationUpdated){
+//              if(isLocationUpdated){
                     gtMaster.setToolNumRev(gtMaster.getToolNumRev() != null? gtMaster.getToolNumRev() + 1 : 1);
                     gtMaster.setDateModified(today);
                     gtMaster.setWhoModified(userInfo.getLoginId());
                     gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
-                }
+//                }
             }
             
             
@@ -2968,6 +2968,8 @@ public class GageAndToolService {
             record.setCertificateNum(gtCalRecordFromReq.getCertificateNum());
             record.setPmStatus("C");
             record.setPmComplete("T");
+            record.setDateModified(today);
+            record.setWhoModified(userInfo.getLoginId());
             gtPreventMaintenanceDAO.saveOrUpdateGtPreventMaint(record, false);
         }
 
@@ -3187,7 +3189,7 @@ public class GageAndToolService {
             gtCalRecord = gtCalRecordDAO.getGtCalRecordPmNotCompleted(gtMaster.getBusinessUnit(), gtMaster.getToolNum());
             if(gtCalRecord == null){
                 logger.info("saveUpdateGtProcess: Create GtCalRecord");
-                gtCalRecord = new GtCalRecord(gtMaster.getToolNum(), dateUtils.getCurrentDBDate(), "F", 0L, gtMaster.getBusinessUnit(), userInfo.getLoginId(), userInfo.getLoginId(), dateUtils.getCurrentDBDate(), initObject.getTemperature(), initObject.getHumidity(), "P", "F", gtMaster.getCommRefNum(), gtMaster.getSiteCode(), gtMaster.getVNumber());
+                gtCalRecord = new GtCalRecord(gtMaster.getToolNum(), dateUtils.getCurrentDBDate(), "F", 0L, gtMaster.getBusinessUnit(), userInfo.getLoginId(), userInfo.getLoginId(), dateUtils.getCurrentDBDate(), initObject.getTemperature(), initObject.getHumidity(), "P", "F", gtMaster.getCommRefNum(), gtMaster.getSiteCode(), gtMaster.getVNumber(), gtMaster.getCertificateNum());
                 //preview criteria
                 List<GtCriteriaDTO> calList = initiateGtPmToolCriteria(gtCalRecord, gtMaster, initObject, true);
                 if(calList.size() <= 0){
@@ -3207,7 +3209,7 @@ public class GageAndToolService {
             logger.info("saveUpdateGtProcess: CalType: "+initObject.getCalType());
             String supplier = "E".equalsIgnoreCase(gtMaster.getCalIntOrExt()) ? gtMaster.getVNumber() : "";
             String siteCode = "E".equalsIgnoreCase(gtMaster.getCalIntOrExt()) ? gtMaster.getSiteCode() : "";
-            gtCalRecord = new GtCalRecord(gtMaster.getToolNum(), dateUtils.getCurrentDBDate(), "F", 0L, gtMaster.getBusinessUnit(), userInfo.getLoginId(), userInfo.getLoginId(), dateUtils.getCurrentDBDate(), initObject.getTemperature(), initObject.getHumidity(), "C", "F", gtMaster.getCommRefNum(), siteCode, supplier);
+            gtCalRecord = new GtCalRecord(gtMaster.getToolNum(), dateUtils.getCurrentDBDate(), "F", 0L, gtMaster.getBusinessUnit(), userInfo.getLoginId(), userInfo.getLoginId(), dateUtils.getCurrentDBDate(), initObject.getTemperature(), initObject.getHumidity(), "C", "F", gtMaster.getCommRefNum(), siteCode, supplier, gtMaster.getCertificateNum());
             gtCalRecord.setCalDueDate(gtMaster.getCalDueDate());
             logger.info("saveUpdateGtProcess: Create GtCalRecord");
             List<GtCriteriaDTO> calList =  initiateGtCalToolCriteria(gtCalRecord, gtMaster, initObject.getToolsType(), true);
@@ -4304,14 +4306,14 @@ public class GageAndToolService {
             //check if nonCompleted GtCalRecord Exists
             gtCalRecord = gtCalRecordDAO.getGtCalRecordPmNotCompleted(gtMaster.getBusinessUnit(), gtMaster.getToolNum());
             if(gtCalRecord == null){
-                gtCalRecord = new GtCalRecord(gtMaster.getToolNum(), dateUtils.getCurrentDBDate(), "F", 0L, gtMaster.getBusinessUnit(), userInfo.getLoginId(), userInfo.getLoginId(), dateUtils.getCurrentDBDate(), initObject.getTemperature(), initObject.getHumidity(), "P", "F", gtMaster.getCommRefNum(), gtMaster.getSiteCode(), gtMaster.getVNumber());
+                gtCalRecord = new GtCalRecord(gtMaster.getToolNum(), dateUtils.getCurrentDBDate(), "F", 0L, gtMaster.getBusinessUnit(), userInfo.getLoginId(), userInfo.getLoginId(), dateUtils.getCurrentDBDate(), initObject.getTemperature(), initObject.getHumidity(), "P", "F", gtMaster.getCommRefNum(), gtMaster.getSiteCode(), gtMaster.getVNumber(), gtMaster.getCertificateNum());
             }
             criteriaList = initiateGtPmToolCriteria(gtCalRecord, gtMaster, initObject, true);  
         }
 
         //calibration
         if(("C").equals(req.getCalType())){
-            gtCalRecord = new GtCalRecord(gtMaster.getToolNum(), dateUtils.getCurrentDBDate(), "F", 0L, gtMaster.getBusinessUnit(), userInfo.getLoginId(), userInfo.getLoginId(), dateUtils.getCurrentDBDate(), initObject.getTemperature(), initObject.getHumidity(), "C", "F", gtMaster.getCommRefNum(), gtMaster.getSiteCode(), gtMaster.getVNumber());        
+            gtCalRecord = new GtCalRecord(gtMaster.getToolNum(), dateUtils.getCurrentDBDate(), "F", 0L, gtMaster.getBusinessUnit(), userInfo.getLoginId(), userInfo.getLoginId(), dateUtils.getCurrentDBDate(), initObject.getTemperature(), initObject.getHumidity(), "C", "F", gtMaster.getCommRefNum(), gtMaster.getSiteCode(), gtMaster.getVNumber(), gtMaster.getCertificateNum());
             criteriaList = initiateGtCalToolCriteria(gtCalRecord, gtMaster, initObject.getToolsType(), true);
         }
         resp.setGtPreviewCriteria(criteriaList);

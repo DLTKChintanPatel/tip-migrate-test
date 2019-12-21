@@ -1,4 +1,4 @@
-// LINT_TAG E664763AC40DD05C518ECE2233DD95D0311E920D1EEAC92B844E54D6B12EF386
+// LINT_TAG DB5E9FB8D636653B80BB5CAB25C30777C6E92EE080187BB969DE3076A5FF475F
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -84,7 +84,7 @@ public class GtCalRecord  extends DomainBase implements Cloneable {
        this.siteCode = siteCode;
     }
 
-    public GtCalRecord(String toolNum, Date startDate, String calComplete, long attachmentGrp, String businessUnit, String startedBy, String whoModified, Date dateModified, BigDecimal temperature, BigDecimal humidity, String calType, String pmComplete, String commRefNum, String siteCode, String VNumber) {
+    public GtCalRecord(String toolNum, Date startDate, String calComplete, long attachmentGrp, String businessUnit, String startedBy, String whoModified, Date dateModified, BigDecimal temperature, BigDecimal humidity, String calType, String pmComplete, String commRefNum, String siteCode, String VNumber, String certificateNum) {
         this.toolNum = toolNum;
         this.startDate = startDate;
         this.calComplete = calComplete;
@@ -100,6 +100,7 @@ public class GtCalRecord  extends DomainBase implements Cloneable {
         this.commRefNum = commRefNum;
         this.siteCode = siteCode;
         this.VNumber = VNumber;
+        this.certificateNum = certificateNum;
     }
 
     public String getCommRefNum() {

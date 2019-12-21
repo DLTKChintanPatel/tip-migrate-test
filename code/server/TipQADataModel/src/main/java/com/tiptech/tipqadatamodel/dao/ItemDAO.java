@@ -1,4 +1,4 @@
-// LINT_TAG 86E48F967A3CE184A6F738AE318A090CFFC42B6DF9686E13366F18130A463E91
+// LINT_TAG DD17F4C2CF6161D6AB0F75DF9D5846E08BEA462FA6B3E043871B411150D5CC66
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -1616,10 +1616,10 @@ public class ItemDAO extends BaseDAO {
         cnt++;
         sql.append("G_ITEM_MASTER_EXT.REQUIRE_MANUFACTURE_DATE, \n");
         cnt++;
-        sql.append("G_ITEM_MASTER_EXT.WARN_DAYS_PAST_MANUFACTURE, \n");
+        sql.append("G_ITEM_MASTER_EXT.WARN_DAYS_PAST_MANUFACTURE \n");
         cnt++;
-        sql.append("G_ITEM_MASTER_EXT.SUPPRESS_MATERIAL_ALLOCATION_TO_HOST");
-        cnt++;
+//        sql.append("G_ITEM_MASTER_EXT.SUPPRESS_MATERIAL_ALLOCATION_TO_HOST");
+//        cnt++;
         
         return cnt;
     }
@@ -1861,9 +1861,9 @@ public class ItemDAO extends BaseDAO {
             }
         }
         
-        if(!isNullorEmpty(request.getSuppressMaterialAllocationToHost())) {
-            sql.append(" AND (G_ITEM_MASTER_EXT.SUPPRESS_MATERIAL_ALLOCATION_TO_HOST = :suppressMaterialAllocationToHost) ");
-        }
+//        if(!isNullorEmpty(request.getSuppressMaterialAllocationToHost())) {
+//            sql.append(" AND (G_ITEM_MASTER_EXT.SUPPRESS_MATERIAL_ALLOCATION_TO_HOST = :suppressMaterialAllocationToHost) ");
+//        }
         if(!isNullorEmpty(request.getPartRevision())){
             if(request.getPartRevision().contains("_") || request.getPartRevision().contains("%")){
                 sql.append(" AND (PART_REVISION like :partRevision) ");
@@ -2410,9 +2410,9 @@ public class ItemDAO extends BaseDAO {
         if(limit > 0L) {
             query.setMaxResults(limit);
         }
-        if(!isNullorEmpty(request.getSuppressMaterialAllocationToHost())) {
-            query.setParameter("suppressMaterialAllocationToHost",request.getSuppressMaterialAllocationToHost());
-        }
+//        if(!isNullorEmpty(request.getSuppressMaterialAllocationToHost())) {
+//            query.setParameter("suppressMaterialAllocationToHost",request.getSuppressMaterialAllocationToHost());
+//        }
         if(!isNullorEmpty(request.getRStatus())){
             query.setParameter("RStatus", request.getRStatus());
         }

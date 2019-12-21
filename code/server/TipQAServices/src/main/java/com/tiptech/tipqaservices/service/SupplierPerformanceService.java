@@ -1,4 +1,4 @@
-// LINT_TAG 5BD95E9AB75E15E15C1FB08371C1AA03498DE631F3902641C85F048649DFAADB
+// LINT_TAG 8826591B18D2B2023FD2EF3A19C26A971D3DCFD2FE2B674D827401C530D6266C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -300,49 +300,52 @@ public class SupplierPerformanceService {
 
                     /* Supplier Rating start */
                     List<SrDelivery> srDeliveries = new ArrayList<>();
-
+                    logger.debug("executeRIDeliveryRating");
                     riDeliveries = supplierPerformanceReceivingService.executeRIDeliveryRating(
                             spSupplierSearch, request, srSetup, spSupplierRatingResult, 
                             srDeliveries, childBusinessUnitList, businessUnitMBUList,
                             startDateOfMonth, endDateOfMonth, doNotCalculateRating);
-
+                    logger.debug("executeRIQualityRating");
                     riQualities = supplierPerformanceRIQualityService.executeRIQualityRating(
                             spSupplierSearch, srSetup, spSupplierRatingResult, 
                             childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
-
+                    logger.debug("executePoDeliveryRating");
                     poDeliveries = supplierPerformancePoService.executePoDeliveryRating(
                             spSupplierSearch, request, srSetup, spSupplierRatingResult, 
                             childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
-
+                    logger.debug("executeCaRating");
                     caTransactions = supplierPerformanceCaService.executeCaRating(
                             spSupplierSearch, srSetup, spSupplierRatingResult, 
                             childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
-
+                    logger.debug("executeNcRating");
                     nonconformances = supplierPerformanceNonconformanceService.executeNcRating(
                             spSupplierSearch, srSetup, spSupplierRatingResult, 
                             childBusinessUnitList, businessUnitMBUList, startDateOfMonth, endDateOfMonth);
-
+                    logger.debug("executeQicRating");
                     qualitativeRecords = supplierPerformanceQicService.executeQicRating(spSupplierSearch, 
                             request, spSupplierRatingResult);
-
+                    logger.debug("buildAndReturnRolledUpSupplierLevelQICRecords");
                     List<SrVendorRateQic> rollupQicRecords = buildAndReturnRolledUpSupplierLevelQICRecords(qualitativeRecords);
                     // use Rollup records to calculate Qualitive Rating for Vendor level record
+                    logger.debug("calculateQicResult: " +rollupQicRecords.size());
                     if(rollupQicRecords.size() > 0) {
                         supplierPerformanceQicService.calculateQicResult(rollupQicRecords, spSupplierRatingResult.getQualitativeRate());
                     }
+                    logger.debug("carryOverPriorMonthRating");
                     carryOverPriorMonthRating(spSupplierSearch, request, spSupplierRatingResult, null);
-
+                    logger.debug("executeBlendRating");
                     blendRates = supplierPerformanceBlendService.executeBlendRating(spSupplierSearch, 
                             request, srSetup, spSupplierRatingResult, false, "");
-
+                    logger.debug("saveVendorRating");
                     saveVendorRating(spSupplierSearch, request, spSupplierRatingResult, srSetup, null, doNotCalculateRating);
-
+                    logger.debug("saveVendorRateQic");
                     /* Qualitative rating can't be updated once insetred */
                     if (!spSupplierSearch.isRatingExists() && !isNull(qualitativeRecords) 
                             && !isNull(spSupplierRatingResult.getBaseVendorRate())
                             && !StringHelper.isNullorEmpty(spSupplierRatingResult.getBaseVendorRate().getVNumber()) 
                             && spSupplierSearch.getCalcType().equals(EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE.SUPPLIER) //Need not to save when we are not doing rating by Supplier
                             && !doNotCalculateRating) {
+                        logger.debug("saveVendorRateQic2");
                         saveVendorRateQic(qualitativeRecords);                        
                     }
                     /* Supplier Rating end*/
@@ -350,41 +353,45 @@ public class SupplierPerformanceService {
                     /* Supplier Site Rating start */
                     List<GVendorSites> supplierSites = null;
                     if ("T".equals(gBusinessUnit.getActivateSupplierBySiteCode())) {
+                        logger.debug("ActivateSupplierBySiteCode");
                         supplierSites = gVendorSitesDAO.getVendorSites(spSupplierSearch.getSupplier(), request.getBusinessUnit());
                     }
-
-                    if (!isNull(supplierSites) && !supplierSites.isEmpty()) {
+                    logger.debug("supplierSites");
+                    if (supplierSites != null && !supplierSites.isEmpty()) {
+                        logger.debug("supplierSites: "+supplierSites.size());
                         for (GVendorSites supplierSite : supplierSites) {
                             if (!supplierSite.getSiteCode().equals(gBusinessUnit.getDefaultSiteCode())) {
+                                logger.debug("supplierSite: "+supplierSite.getSiteCode());
                                 SpRatingResult spSiteRatingResult = new SpRatingResult();
-
+                                logger.debug("executeRISiteDeliveryRating");
                                 supplierPerformanceReceivingService.executeRISiteDeliveryRating(
                                             spSupplierSearch, request, srSetup, 
                                             riDeliveries, srDeliveries, supplierSite.getSiteCode(), spSiteRatingResult);
-
+                                logger.debug("executeRISiteQualityRating");
                                 supplierPerformanceRIQualityService.executeRISiteQualityRating(
                                             spSupplierSearch.getCalcType(), request, srSetup, 
                                             riQualities, supplierSite.getSiteCode(), spSiteRatingResult);
-
+                                logger.debug("executePoSiteDeliveryRating");
                                 supplierPerformancePoService.executePoSiteDeliveryRating(
                                             spSupplierSearch, request, srSetup, 
                                             poDeliveries, supplierSite.getSiteCode(), spSiteRatingResult);
-
+                                logger.debug("executeCaSiteRating");
                                 supplierPerformanceCaService.executeCaSiteRating(srSetup, caTransactions, 
                                             supplierSite.getSiteCode(), spSiteRatingResult);
-
+                                logger.debug("executeNcSiteRating");
                                 supplierPerformanceNonconformanceService.executeNcSiteRating(srSetup, 
                                             nonconformances, supplierSite.getSiteCode(), spSiteRatingResult);
-
+                                logger.debug("executeQicSiteRating");
                                 supplierPerformanceQicService.executeQicSiteRating(spSupplierSearch, 
                                             request, qualitativeRecords, supplierSite.getSiteCode(), spSiteRatingResult);
-
+                                logger.debug("carryOverPriorMonthRating");
                                 carryOverPriorMonthRating(spSupplierSearch, request, spSiteRatingResult, supplierSite.getSiteCode());
-
+                                logger.debug("executeBlendRating");
                                 supplierPerformanceBlendService.executeBlendRating(spSupplierSearch, 
                                         request, srSetup, spSiteRatingResult, true, supplierSite.getSiteCode());
-
+                                logger.debug("saveVendorRating");
                                 saveVendorRating(spSupplierSearch, request, spSiteRatingResult, srSetup, supplierSite.getSiteCode(), doNotCalculateRating);
+                                logger.debug("site rating calculation end");
                             }    
                         }
                     }    
@@ -396,7 +403,7 @@ public class SupplierPerformanceService {
                             && !isNull(spSupplierRatingResult) 
                             && !isNull(spSupplierRatingResult.getBaseVendorRate())
                             && !StringHelper.isNullorEmpty(spSupplierRatingResult.getBaseVendorRate().getVNumber())) {
-
+                        logger.debug("site rating calculation end");
                         spResponse.setSpRatingResult(spSupplierRatingResult);
                         populateSupplierPerformanceSettings(spSupplierRatingResult, srSetup);
                         spResponse.setRiDeliveries(riDeliveries);
@@ -417,9 +424,13 @@ public class SupplierPerformanceService {
                         spResponse.setSupplierQualitativeRecords(rollupQicRecords);                    
                         spResponse.setBlendRates(blendRates);
                         firstResultPopulated = true;
+                        logger.debug("site rating result calculated");
                     }
                 } catch (Exception e) {
-                    agentLog.addAgentLogDetails(request.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Error processing: " + e.getMessage(), logs);
+                    logger.error("Exception occured: " +e);
+                    if (EnumTypes.SUPPLIER_PERFORMANCE_BY_PROCESS_TYPE.CRON.equals(request.getProcessType())){
+                        agentLog.addAgentLogDetails(request.getLogId(), EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Error processing: " + e.getMessage(), logs); 
+                    }
                 }
             }
             if (EnumTypes.SUPPLIER_PERFORMANCE_BY_PROCESS_TYPE.CRON.equals(request.getProcessType())) {
