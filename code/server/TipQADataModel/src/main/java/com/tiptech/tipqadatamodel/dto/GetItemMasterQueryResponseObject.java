@@ -1,4 +1,4 @@
-// LINT_TAG E09C7C5670FF85702BF15E5448BDD84E1C7321F3319B48D4DA981C306461A94C
+// LINT_TAG 39ABFD184CB26B32FF4374E4F5AD7F9B9584DACEB747DA6739B21E18590ECF1F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -272,7 +272,7 @@ public class GetItemMasterQueryResponseObject {
         this.sendBuyerMatOverConsNotif = (String)queryResult[103];
         this.requireManufactureDate = (String)queryResult[104];
         this.warnDaysPastManufacture = (queryResult[105] != null) ? ((BigDecimal)queryResult[105]).longValue() : null;
-        this.suppressMaterialAllocationToHost = (String)queryResult[106];
+//        this.suppressMaterialAllocationToHost = (String)queryResult[106];
         // non db, fixed value (for now)
         this.modelLoginId = "xxx";
     }
