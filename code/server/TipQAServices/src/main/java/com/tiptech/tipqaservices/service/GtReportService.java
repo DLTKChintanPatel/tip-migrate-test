@@ -1,4 +1,4 @@
-// LINT_TAG 72DFF00E5379DF06B279032A91F367D5B35994F5993ABFE4330084B17D439EAD
+// LINT_TAG C10E5BAC308A0562689C5C40D8464056BA548806FD582EA250A6EF28926D32D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -39,12 +39,15 @@ import com.tiptech.tipqadatamodel.dto.GtStdUsedReportResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtTestStationReportResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsListDTO;
+import com.tiptech.tipqadatamodel.dto.ReceivingInspectionAttachmentReportDTO;
 import com.tiptech.tipqadatamodel.dto.gtToolCriteriaDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.GtCalResultRequestDTO;
 import com.tiptech.tipqaservices.dto.GtMasterReportRequestDTO;
 import com.tiptech.tipqaservices.dto.GtProcessReportRequestDTO;
+import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
@@ -64,6 +67,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import static java.util.Objects.isNull;
+import java.util.stream.Collectors;
 import java.util.zip.ZipOutputStream;
 import javax.imageio.ImageIO;
 import javax.servlet.ServletContext;
@@ -130,6 +134,9 @@ public class GtReportService {
     
     @Autowired
     private GageAndToolService gageAndToolService;
+    
+    @Autowired
+    private MemoService memoService;
 
     public ReportResponseDTO generateCalibrationSchedule(GtCalibrationScheduleDTO req) throws JRException {
         ReportResponseDTO response = new ReportResponseDTO();
@@ -498,6 +505,7 @@ public class GtReportService {
         if(gtMaster == null) {
             throw new Throwable("GtMaster not found for tool number: "+ request.getToolNum());
         }
+        String businessUnit = gtMaster.getBusinessUnit();
         List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         GtType gtType = gtTypeDAO.getGtType(gtMaster.getGtype(), gtMaster.getBusinessUnit(), buList);
         
@@ -518,6 +526,13 @@ public class GtReportService {
         identificationList.add(gtMaster);
         JRBeanCollectionDataSource identificationData = new JRBeanCollectionDataSource(identificationList);
         parameters.put("identificationData", identificationData);
+        
+        // Identification Comments
+        String commentAttachments = getAttachmentFileNames(businessUnit, gtMaster.getAttachmentGrp());
+        parameters.put("commentsMemo", getMemoHtmlForModule(gtMaster.getGtMasterMtsn(), businessUnit));
+        parameters.put("commentAttachments", commentAttachments);
+        parameters.put("showIdentAttachments", !StringHelper.isNullorEmpty(commentAttachments));
+        
 
         List<GtTestStationReportResponseDTO> gtTestStationList = gageAndToolService.getGtTestStationList(request.getToolNum(), request.getBusinessUnit());
         List<GtStdUsedReportResponseDTO> gtStdUsedList = gageAndToolService.getGtStdToolsUsedList(request.getToolNum(), request.getBusinessUnit());
@@ -619,6 +634,55 @@ public class GtReportService {
 
         reportService.exportToPdf(jasperPrint, response, "GT_PROCESS_" + request.getToolNum()+ ".pdf");
 
+        return response;
+    }
+    
+    private String getMemoHtmlForModule(Long mtsn, String businessUnit) {
+        return getMemoHtmlForModule(mtsn, businessUnit, "GT");
+    }
+    
+    private String getMemoHtmlForModule(Long mtsn, String businessUnit, String moduleType) {
+        if(mtsn == null || mtsn == 0) {
+            return null;
+        }
+        String htmlText = memoService.getMemoText(new MemoRequestDTO(moduleType, "A", mtsn), businessUnit, false).getMemoHtml();
+        if(htmlText != null) {
+            htmlText = StringHelper.filterMemoTextForPdf(htmlText);
+        }
+        return htmlText;
+    }
+    
+    private String getAttachmentFileNames(String businessUnit, Long attachmentGr) throws Exception {
+        return getAttachmentFileNames(businessUnit, attachmentGr, "GT");
+    }
+    
+    private String getAttachmentFileNames(String businessUnit, Long attachmentGr, String moduleType) throws Exception {
+        if(attachmentGr == 0L) {
+            return null;
+        }
+        List<ReceivingInspectionAttachmentReportDTO> attachments = fillAttachments(businessUnit, attachmentGr, moduleType);
+        if(attachments != null) {
+            return String.join("   ",
+                    attachments.stream()
+                            .map(attachment -> attachment.getFilename())
+                            .collect(Collectors.toList())
+            );
+        }
+        return null;
+    }
+    
+    private List<ReceivingInspectionAttachmentReportDTO> fillAttachments(String businessUnit, Long attachmentGr, String moduleType)throws Exception {
+        List<ReceivingInspectionAttachmentReportDTO> response =  new ArrayList<>();
+        List<String> fileNameList = reportService.getAttachmentFileNameList(attachmentGr, businessUnit, "A", moduleType);
+        if(fileNameList != null) {
+            for(String fileName: fileNameList) {
+                ReceivingInspectionAttachmentReportDTO record = new ReceivingInspectionAttachmentReportDTO();
+                record.setBusinessUnit(businessUnit);
+                record.setFilename(fileName);
+                response.add(record);
+            }
+        }
+        
         return response;
     }
 }

@@ -3,7 +3,7 @@
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.4641000000000006"/>
 	<property name="ireport.x" value="0"/>
-	<property name="ireport.y" value="144"/>
+	<property name="ireport.y" value="96"/>
 	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<style name="BoldFont" isBold="true"/>
 	<subDataset name="dataset1" uuid="b963828b-54ab-4c82-a5c1-0a54735d0949"/>
@@ -24,6 +24,9 @@
 	<parameter name="toolLimitAttachments" class="java.lang.String"/>
 	<parameter name="sqlQuery" class="java.lang.String"/>
 	<parameter name="showSqlQuery" class="java.lang.Boolean">
+		<defaultValueExpression><![CDATA[false]]></defaultValueExpression>
+	</parameter>
+	<parameter name="showIdentAttachments" class="java.lang.Boolean">
 		<defaultValueExpression><![CDATA[false]]></defaultValueExpression>
 	</parameter>
 	<parameter name="commentsMemo" class="java.lang.String"/>
@@ -110,7 +113,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<dataSourceExpression><![CDATA[$P{identificationData}]]></dataSourceExpression>
-				<subreportExpression><![CDATA["BlankSubreport.jasper"]]></subreportExpression>
+				<subreportExpression><![CDATA["GtMasterIdentificationSubReport.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
 		<band height="52">
@@ -132,6 +135,7 @@
 			</textField>
 		</band>
 		<band height="23">
+			<printWhenExpression><![CDATA[new Boolean($P{showIdentAttachments})]]></printWhenExpression>
 			<rectangle>
 				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="0" y="0" width="555" height="21" isPrintWhenDetailOverflows="true" uuid="5974de7c-8d64-4ef7-bf53-a7be37fc3e9d"/>
 			</rectangle>

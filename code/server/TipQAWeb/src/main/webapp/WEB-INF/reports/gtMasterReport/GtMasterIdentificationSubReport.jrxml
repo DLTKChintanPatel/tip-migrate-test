@@ -1,10 +1,11 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="GtMasterIdentificationSubReport" pageWidth="555" pageHeight="210" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="d4804a95-e4b5-463c-9236-52e4701982f0">
-	<property name="ireport.zoom" value="1.6105100000000008"/>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="GtMasterIdentificationSubReport" pageWidth="550" pageHeight="210" columnWidth="550" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="d4804a95-e4b5-463c-9236-52e4701982f0">
+	<property name="ireport.zoom" value="1.7715610000000017"/>
 	<property name="ireport.x" value="0"/>
 	<property name="ireport.y" value="0"/>
 	<field name="toolNum" class="java.lang.String"/>
-	<field name="stockRoom" class="java.lang.String"/>
+	<field name="location" class="java.lang.String"/>
+	<field name="toolNumDesc" class="java.lang.String"/>
 	<field name="category" class="java.lang.String"/>
 	<field name="partNumber" class="java.lang.String"/>
 	<field name="partRevision" class="java.lang.String"/>
@@ -16,7 +17,7 @@
 	<field name="skillLevel" class="java.lang.String"/>
 	<field name="fixedAssetNumber" class="java.lang.String"/>
 	<field name="manufacturerSn" class="java.lang.String"/>
-	<field name="lastCalDate" class="java.util.Date"/>
+	<field name="associatedTo" class="java.lang.String"/>
 	<field name="lastActivityDate" class="java.util.Date"/>
 	<field name="dateModified" class="java.util.Date"/>
 	<field name="whoModified" class="java.lang.String"/>
@@ -47,7 +48,7 @@
 			</staticText>
 			<textField isBlankWhenNull="true">
 				<reportElement x="134" y="20" width="120" height="15" uuid="26b5453c-8cd4-4758-a775-7902687467f1"/>
-				<textFieldExpression><![CDATA[$F{stockRoom}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{location}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="4" y="37" width="120" height="15" uuid="894b5f86-9a47-4534-95c2-d20007011516"/>
@@ -190,7 +191,7 @@
 			</staticText>
 			<textField isBlankWhenNull="true">
 				<reportElement x="428" y="94" width="120" height="15" uuid="7e84830f-75e6-463a-9f67-54f843046eb3"/>
-				<textFieldExpression><![CDATA[$F{lastCalDate}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{associatedTo}]]></textFieldExpression>
 			</textField>
 			<staticText>
 				<reportElement x="292" y="111" width="125" height="15" uuid="bdbdb213-b63b-4260-b99a-56d81b827eb3"/>
@@ -211,7 +212,7 @@
 				<text><![CDATA[Revised By]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="428" y="153" width="120" height="15" uuid="72891f55-c41d-493f-a007-79224ab4233e"/>
+				<reportElement x="428" y="170" width="120" height="15" uuid="72891f55-c41d-493f-a007-79224ab4233e"/>
 				<textFieldExpression><![CDATA[$F{dateModified}]]></textFieldExpression>
 			</textField>
 			<staticText>
@@ -222,7 +223,7 @@
 				<text><![CDATA[Date Revised]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="428" y="170" width="120" height="15" uuid="06a43b0f-8d0a-4f7a-99b1-9350b766c1fb"/>
+				<reportElement x="428" y="153" width="120" height="15" uuid="06a43b0f-8d0a-4f7a-99b1-9350b766c1fb"/>
 				<textFieldExpression><![CDATA[$F{whoModified}]]></textFieldExpression>
 			</textField>
 			<staticText>
@@ -249,6 +250,10 @@
 					<pen lineWidth="1.5"/>
 				</graphicElement>
 			</line>
+			<textField isBlankWhenNull="true">
+				<reportElement x="264" y="3" width="274" height="15" uuid="b68bc5cb-e1d3-4937-82e6-d8dfda4ba953"/>
+				<textFieldExpression><![CDATA[$F{toolNumDesc}]]></textFieldExpression>
+			</textField>
 		</band>
 	</detail>
 </jasperReport>
