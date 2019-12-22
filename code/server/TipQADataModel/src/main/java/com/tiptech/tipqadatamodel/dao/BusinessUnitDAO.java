@@ -1,4 +1,4 @@
-// LINT_TAG 1155510D361D0C6B224545B53DD3A58648011534BD01F90A1BF8094DB3C3AB69
+// LINT_TAG 3073E9B9B263FB59AEA27B7365345B3BA5B1CA47E2EBFDDE83FBF88D71D0CCDC
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
@@ -409,22 +409,20 @@ public class BusinessUnitDAO extends BaseDAO {
         return result;
     }
     
-    @Transactional
     public boolean updateBusinessUnit(GBusinessUnit businessUnitObj, String lData, GBusinessUnit businessUnitObjOld) throws Exception {
         Session session = sessionFactory.getCurrentSession();
         return updateBusinessUnit(session, businessUnitObj, lData, businessUnitObjOld);
     }
-    
+   
     public boolean updateBusinessUnit(Session session, GBusinessUnit businessUnitObj, String lData, GBusinessUnit businessUnitObjOld) throws Exception {
         if(!isNullorEmpty(lData)){
-            //Blob blob = new javax.sql.rowset.serial.SerialBlob(lData.getBytes());
             byte[] logoArr = Base64.decodeBase64(lData);
             Blob blob = org.hibernate.Hibernate.getLobCreator(session).createBlob(logoArr);
             businessUnitObj.setReportHeaderImage(blob);
         }
         businessUnitObj.setGBusinessUnitPk(0);
-        session.save(businessUnitObj);
-        session.update(businessUnitObjOld);
+        saveObject(businessUnitObj);
+        saveOrUpdate(businessUnitObjOld);
 
         AcIdsBum acIdsBum = getAcIdsBumByBusinessUnitAndLoginId(session, businessUnitObj.getBusinessUnit(), businessUnitObj.getAdministrator(), businessUnitObj.getRevisedBy());
         if(acIdsBum.getAcIdsBumPk() == 0){
