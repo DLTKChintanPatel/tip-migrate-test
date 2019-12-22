@@ -1,4 +1,4 @@
-// LINT_TAG 2062B6CEBB3D1C08C5DF45959F02BE0845AF772750E2FA016C7889555D11B7DF
+// LINT_TAG 399D79228A3A73C0BDC91CC79859B8779C678E09E0796D9A93B1E196A7F33E22
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -463,6 +463,9 @@ public class GtReportService {
                     return response;
                 }
                 OutputStream pdfOutStream = new FileOutputStream(actualfolderPath + File.separator + responsePdf.getFilename());
+                if(responsePdf.getAttachment() != null) {
+                    pdfOutStream.write(responsePdf.getAttachment());
+                }
                 pdfOutStream.close();
             }
             ZipOutputStream reportZip = new ZipOutputStream(new FileOutputStream(actualfolderPath + ".zip"));
@@ -543,6 +546,9 @@ public class GtReportService {
                     return response;
                 }
                 OutputStream pdfOutStream = new FileOutputStream(actualfolderPath + File.separator + responsePdf.getFilename());
+                if(responsePdf.getAttachment() != null) {
+                    pdfOutStream.write(responsePdf.getAttachment());
+                }
                 pdfOutStream.close();
             }
             ZipOutputStream reportZip = new ZipOutputStream(new FileOutputStream(actualfolderPath + ".zip"));
