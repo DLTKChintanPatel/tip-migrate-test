@@ -1,4 +1,4 @@
-// LINT_TAG DD4AFAF9BA7B9C6B60B5169B37B950B492D9FF74E5ED76C1E01E85A6030768ED
+// LINT_TAG 2BC7938F5407CDD21AD76F3515BCA830CB61B2383C1481467DE28B50CCB51273
 package com.tiptech.tipqadatamodel.domain;
 
 import java.util.Date;
@@ -19,15 +19,17 @@ public class ImMaterialAllocation {
     private String ovenAutoclave;
     private Date coolerExpirationDate;
     private Long remainingCoolerMinutes;
-    private String suppressMaterialAllocationToHost;
+    private String suppressMatAllocToHost;
 
-    public String getSuppressMaterialAllocationToHost() {
-        return suppressMaterialAllocationToHost;
+    public String getSuppressMatAllocToHost() {
+        return suppressMatAllocToHost;
     }
 
-    public void setSuppressMaterialAllocationToHost(String suppressMaterialAllocationToHost) {
-        this.suppressMaterialAllocationToHost = suppressMaterialAllocationToHost;
+    public void setSuppressMatAllocToHost(String suppressMatAllocToHost) {
+        this.suppressMatAllocToHost = suppressMatAllocToHost;
     }
+
+  
     
     public ImMaterialAllocation() {
         

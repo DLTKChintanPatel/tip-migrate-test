@@ -1,4 +1,4 @@
-// LINT_TAG FF953BA59C3355CBF3FD87DB9EB8F7EB9F1BB631C1AA1F025ADDA46E93F8FCDB
+// LINT_TAG 7E80169F9D5A28FDA4083B5609BCD8448153E7D5985B47051F8C12A1E5BE84A9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -536,7 +536,7 @@ public class TCMInventoryMasterService {
                 materialAllocation.setCoolerExpirationDate(null);
                 materialAllocation.setShelfLifeWipExpirationDate(inventory.getShelfLifeWipExpirationDate());
                 if(gItemMasterExtRecord != null) {
-		    materialAllocation.setSuppressMaterialAllocationToHost(gItemMasterExtRecord.getSuppressMaterialAllocationToHost());
+		    materialAllocation.setSuppressMatAllocToHost(gItemMasterExtRecord.getSuppressMatAllocToHost());
                     materialAllocation.setRemainingCoolerMinutes(gItemMasterExtRecord.getCoolerLifeMinutes());
                 } else {
                     materialAllocation.setRemainingCoolerMinutes(null);
@@ -712,7 +712,7 @@ public class TCMInventoryMasterService {
                     snLowerLevel.setIssuedQuantity(snLowerLevel.getIssuedQuantity() - transactionQuantity);
                     traceableConfigurationListDAO.saveOrUpdateSnLowerLevel(snLowerLevel);
                 }
-                if("F".equals(materialAllocation.getSuppressMaterialAllocationToHost()) || materialAllocation.getSuppressMaterialAllocationToHost()==null) {
+                if("F".equals(materialAllocation.getSuppressMatAllocToHost()) || materialAllocation.getSuppressMatAllocToHost()==null) {
                     GHostTrans gHostTrans = new GHostTrans();
                     gHostTrans.setModuleCode("TCM");
                     gHostTrans.setQaOrderNumber(materialAllocation.getWorkOrder());

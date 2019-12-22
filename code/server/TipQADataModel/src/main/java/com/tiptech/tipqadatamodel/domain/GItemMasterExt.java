@@ -1,4 +1,4 @@
-// LINT_TAG 871177497F3DB6E26E8B63A6B6089CA017D722743876BFA561D89C94D891368E
+// LINT_TAG 8B1CE6B738E24D29F02949E514DDD7C8FF5131C65E37974B22EFFD5D417ADC6B
 package com.tiptech.tipqadatamodel.domain;
 
 public class GItemMasterExt extends DomainBase {
@@ -23,16 +23,15 @@ public class GItemMasterExt extends DomainBase {
     private String sendBuyerMatOverConsNotif;
     private String requireManufactureDate;
     private Long warnDaysPastManufacture;
-    private String suppressMaterialAllocationToHost;
+    private String suppressMatAllocToHost;
 
-    public String getSuppressMaterialAllocationToHost() {
-        return suppressMaterialAllocationToHost;
+    public String getSuppressMatAllocToHost() {
+        return suppressMatAllocToHost;
     }
 
-    public void setSuppressMaterialAllocationToHost(String suppressMaterialAllocationToHost) {
-        this.suppressMaterialAllocationToHost = suppressMaterialAllocationToHost;
+    public void setSuppressMatAllocToHost(String suppressMatAllocToHost) {
+        this.suppressMatAllocToHost = suppressMatAllocToHost;
     }
-    
 
     public GItemMasterExt() {
         

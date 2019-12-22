@@ -49,10 +49,10 @@
         <property name="remainingCoolerMinutes" type="java.lang.Long">
           <column name="REMAINING_COOLER_MINUTES" precision="10" scale="0"/>
         </property>
-        <!--DDD: Commented cause it was failing and giving exception. Niraj said he will inform offshore team-->
-<!--        <property name="suppressMaterialAllocationToHost" type="string">
-            <column name="SUPPRESS_MATERIAL_ALLOCATION_TO_HOST" length="1" default="'F'"/>
-        </property>-->
+        
+        <property name="suppressMatAllocToHost" type="string">
+            <column name="SUPPRESS_MAT_ALLOC_TO_HOST" length="1" default="'F'"/>
+        </property>
     </class>
 
   <database-object>
