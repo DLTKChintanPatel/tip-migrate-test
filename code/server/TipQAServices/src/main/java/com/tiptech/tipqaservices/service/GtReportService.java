@@ -1,4 +1,4 @@
-// LINT_TAG 399D79228A3A73C0BDC91CC79859B8779C678E09E0796D9A93B1E196A7F33E22
+// LINT_TAG B4163463C7847A77066A66A12E8855CF1D5B6FB545BEA4B447E50F3E342202E6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -35,6 +35,8 @@ import com.tiptech.tipqadatamodel.dto.PmScheduleListDTO;
 import com.tiptech.tipqadatamodel.dto.PmScheduleObjDTO;
 import com.tiptech.tipqadatamodel.dto.GtLabelDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessItemDTO;
+import com.tiptech.tipqadatamodel.dto.GtStdUsedReportResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtTestStationReportResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsListDTO;
 import com.tiptech.tipqadatamodel.dto.gtToolCriteriaDTO;
@@ -126,6 +128,9 @@ public class GtReportService {
     @Autowired
     private GtProcessDAO gtProcessDAO;
     
+    @Autowired
+    private GageAndToolService gageAndToolService;
+
     public ReportResponseDTO generateCalibrationSchedule(GtCalibrationScheduleDTO req) throws JRException {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
@@ -507,6 +512,13 @@ public class GtReportService {
         if(stockRoom != null) {
             parameters.put("StockRoomDesc", stockRoom.getStockRoomDesc());
         }
+        
+        List<GtTestStationReportResponseDTO> gtTestStationList = gageAndToolService.getGtTestStationList(request.getToolNum(), request.getBusinessUnit());
+        List<GtStdUsedReportResponseDTO> gtStdUsedList = gageAndToolService.getGtStdToolsUsedList(request.getToolNum(), request.getBusinessUnit());
+        JRBeanCollectionDataSource gtTestStationDataSource = new JRBeanCollectionDataSource(gtTestStationList);
+        JRBeanCollectionDataSource gtStandardToolRelDataSource = new JRBeanCollectionDataSource(gtStdUsedList);
+        parameters.put("testStationData", gtTestStationDataSource);
+        parameters.put("standardToolRelData", gtStandardToolRelDataSource);
         
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
