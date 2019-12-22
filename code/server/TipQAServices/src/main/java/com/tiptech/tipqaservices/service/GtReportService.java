@@ -1,4 +1,4 @@
-// LINT_TAG 85A4D56E9B9E5F96D21B5C6D6E44C9C42D342CAEEC0DC15505992339687B3024
+// LINT_TAG 2062B6CEBB3D1C08C5DF45959F02BE0845AF772750E2FA016C7889555D11B7DF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -506,7 +506,7 @@ public class GtReportService {
         }
         
         long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters);
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
         System.out.println("GT Master Report filling time : " + (System.currentTimeMillis() - start));
 
         reportService.exportToPdf(jasperPrint, response, "GT_MASTER_" + request.getToolNum()+ ".pdf");
