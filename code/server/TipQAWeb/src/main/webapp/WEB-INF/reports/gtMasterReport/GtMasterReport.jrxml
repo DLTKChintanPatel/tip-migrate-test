@@ -29,6 +29,12 @@
 	<parameter name="showIdentAttachments" class="java.lang.Boolean">
 		<defaultValueExpression><![CDATA[false]]></defaultValueExpression>
 	</parameter>
+	<parameter name="showTestStation" class="java.lang.Boolean">
+		<defaultValueExpression><![CDATA[false]]></defaultValueExpression>
+	</parameter>
+	<parameter name="showStandardToolRel" class="java.lang.Boolean">
+		<defaultValueExpression><![CDATA[false]]></defaultValueExpression>
+	</parameter>
 	<parameter name="commentsMemo" class="java.lang.String"/>
 	<parameter name="commentAttachments" class="java.lang.String"/>
 	<queryString>
@@ -174,6 +180,7 @@
 			</subreport>
 		</band>
 		<band height="54">
+			<printWhenExpression><![CDATA[new Boolean($P{showTestStation})]]></printWhenExpression>
 			<rectangle>
 				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="0" y="1" width="555" height="51" isPrintWhenDetailOverflows="true" uuid="49041bbb-e358-4267-8b78-402569a5e4b5"/>
 			</rectangle>
@@ -194,6 +201,7 @@
 			</subreport>
 		</band>
 		<band height="53">
+			<printWhenExpression><![CDATA[new Boolean($P{showStandardToolRel})]]></printWhenExpression>
 			<rectangle>
 				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="0" y="1" width="555" height="51" isPrintWhenDetailOverflows="true" uuid="f05b4e4d-bdcf-433d-952c-9b5c1af20162"/>
 			</rectangle>

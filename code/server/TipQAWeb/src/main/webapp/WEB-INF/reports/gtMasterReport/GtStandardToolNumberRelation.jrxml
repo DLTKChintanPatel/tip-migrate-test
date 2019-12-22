@@ -50,7 +50,7 @@
 	<field name="stdToolNum" class="java.lang.String"/>
 	<field name="category" class="java.lang.String"/>
 	<field name="lastCalDate" class="java.util.Date"/>
-	<field name="calUses" class="java.math.BigDecimal"/>
+	<field name="calUses" class="java.lang.Long"/>
 	<field name="calIntOrExt" class="java.lang.String"/>
 	<field name="recalcCalStatusDate" class="java.util.Date"/>
 	<field name="fixedAssetNumber" class="java.lang.String"/>
@@ -59,7 +59,7 @@
 	<field name="skillLevel" class="java.lang.String"/>
 	<field name="lastCalBy" class="java.lang.String"/>
 	<field name="vNumber" class="java.lang.String"/>
-	<field name="totalNumUses" class="java.math.BigDecimal"/>
+	<field name="totalNumUses" class="java.lang.Long"/>
 	<field name="location" class="java.lang.String"/>
 	<title>
 		<band splitType="Stretch"/>

@@ -1,4 +1,4 @@
-// LINT_TAG 6DAA33A4385A06A9CC147E7D8D45E7CF79D94A5FF7C56E5AA64379FDDA4E89E1
+// LINT_TAG 8CD550993B01C297B4CC58D8908EDFC5FC15141D908CA3DBE28C01D9F9BCE1F5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -544,7 +544,10 @@ public class GtReportService {
         JRBeanCollectionDataSource gtTestStationDataSource = new JRBeanCollectionDataSource(gtTestStationList);
         JRBeanCollectionDataSource gtStandardToolRelDataSource = new JRBeanCollectionDataSource(gtStdUsedList);
         parameters.put("testStationData", gtTestStationDataSource);
+        parameters.put("showTestStation", (gtTestStationList != null) && (!gtTestStationList.isEmpty()));
+        
         parameters.put("standardToolRelData", gtStandardToolRelDataSource);
+        parameters.put("showStandardToolRel", (gtStdUsedList != null) && (!gtStdUsedList.isEmpty()));
         
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
