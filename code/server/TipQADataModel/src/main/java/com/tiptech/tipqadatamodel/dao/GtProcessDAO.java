@@ -469,6 +469,8 @@ public class GtProcessDAO extends BaseDAO {
         idx++;
         dto.setCalCommRefNum((String)item[idx]);
         idx++;
+        dto.setCalType((String)item[idx]);
+        idx++;
         return dto;
     }
     
@@ -502,7 +504,8 @@ public class GtProcessDAO extends BaseDAO {
         sql.append("GT_CAL_RECORD.DATE_MODIFIED AS CAL_DATE_MODIFIED, \n");
         sql.append("GT_CAL_RECORD.TEMPERATURE, \n");
         sql.append("GT_CAL_RECORD.HUMIDITY, \n");
-        sql.append("GT_CAL_RECORD.COMM_REF_NUM AS CAL_COMM_REF_NUM \n");
+        sql.append("GT_CAL_RECORD.COMM_REF_NUM AS CAL_COMM_REF_NUM, \n");
+        sql.append("GT_CAL_RECORD.CAL_TYPE \n");
         sql.append("FROM GT_MASTER \n" );
         sql.append("LEFT JOIN GT_CAL_RECORD ON (GT_MASTER.TOOL_NUM = GT_CAL_RECORD.TOOL_NUM) ");
         sql.append("WHERE GT_MASTER.TOOL_NUM = :toolNum \n");

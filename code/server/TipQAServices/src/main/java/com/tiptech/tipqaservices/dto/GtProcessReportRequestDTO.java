@@ -14,6 +14,7 @@ public class GtProcessReportRequestDTO extends BaseRequestDTO{
     private boolean includeImageOnHeader;
     private boolean printRelatedAttachments;
     private boolean showSqlQueryOnReport;
+    private boolean printResGrpBoxBeforeInspectionCriteria;
     private List<String> toolNumList;
 
     public String getToolNum() {
@@ -78,6 +79,14 @@ public class GtProcessReportRequestDTO extends BaseRequestDTO{
 
     public void setShowSqlQueryOnReport(boolean showSqlQueryOnReport) {
         this.showSqlQueryOnReport = showSqlQueryOnReport;
+    }
+
+    public boolean isPrintResGrpBoxBeforeInspectionCriteria() {
+        return printResGrpBoxBeforeInspectionCriteria;
+    }
+
+    public void setPrintResGrpBoxBeforeInspectionCriteria(boolean printResGrpBoxBeforeInspectionCriteria) {
+        this.printResGrpBoxBeforeInspectionCriteria = printResGrpBoxBeforeInspectionCriteria;
     }
 
     public List<String> getToolNumList() {

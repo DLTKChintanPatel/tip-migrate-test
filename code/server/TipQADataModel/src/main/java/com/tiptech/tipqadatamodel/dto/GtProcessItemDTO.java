@@ -54,6 +54,7 @@ public class GtProcessItemDTO extends GtMaster implements GtMasterIF {
     private String crCommRefNum;
     private Long gtPmSn;
     private String inspStatus;
+    private String calType;
 
     private List<CustomDataDTO> additionalFields;
 
@@ -356,4 +357,11 @@ public class GtProcessItemDTO extends GtMaster implements GtMasterIF {
         this.additionalFields = additionalFields;
     }
 
+    public String getCalType() {
+        return calType;
+    }
+
+    public void setCalType(String calType) {
+        this.calType = calType;
+    }
 }

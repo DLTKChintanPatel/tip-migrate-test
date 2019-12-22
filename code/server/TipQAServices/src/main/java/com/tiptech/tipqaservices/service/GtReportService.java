@@ -34,6 +34,7 @@ import com.tiptech.tipqadatamodel.dto.PmScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.PmScheduleListDTO;
 import com.tiptech.tipqadatamodel.dto.PmScheduleObjDTO;
 import com.tiptech.tipqadatamodel.dto.GtLabelDTO;
+import com.tiptech.tipqadatamodel.dto.GtProcCalibResultsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessItemDTO;
 import com.tiptech.tipqadatamodel.dto.GtStdUsedReportResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtTestStationReportResponseDTO;
@@ -46,6 +47,7 @@ import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.GtCalResultRequestDTO;
 import com.tiptech.tipqaservices.dto.GtMasterReportRequestDTO;
+import com.tiptech.tipqaservices.dto.GtProcCalibPmResultsRequestDTO;
 import com.tiptech.tipqaservices.dto.GtProcessReportRequestDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
@@ -628,13 +630,35 @@ public class GtReportService {
             BufferedImage image = ImageIO.read(companyLogoStream);
             parameters.put("companyLogo", image);
         }
+        else {
+            parameters.put("companyLogo", null);
+        }
+        if (!isNull(gtProcessItem.getGtMasterMtsn()) && gtProcessItem.getGtMasterMtsn() > 0) {
+            parameters.put("commentText", getMemoHtmlForModule(gtProcessItem.getGtMasterMtsn(), request.getBusinessUnit()));
+        } else {
+            parameters.put("commentText", null);
+        }
+        
+        List <GtProcCalibResultsResponseDTO> gtProcCalibResultList = new ArrayList<>();
+        if (!isNull(gtProcessItem.getGtsn())) {
+            GtProcCalibPmResultsRequestDTO gtResultRequestDTO = new GtProcCalibPmResultsRequestDTO();
+            gtResultRequestDTO.setGtsn(gtProcessItem.getGtsn());
+            gtResultRequestDTO.setToolNum(request.getToolNum());
+            gtResultRequestDTO.setBusinessUnit(request.getBusinessUnit());
+            gtProcCalibResultList.add(gageAndToolService.getGtCalibrationRecord(gtResultRequestDTO));
+        }
+        JRBeanCollectionDataSource gtProcCalibResultData = new JRBeanCollectionDataSource(gtProcCalibResultList);
+        
         parameters.put("includeCriteria", request.isIncludeInspectionCriteria());
         parameters.put("measurementDetailsWithCriteria", "printWithCriteria".equals(request.getMeasurements()));
         parameters.put("includeMeasurement", request.isIncludeDetailedMeasurement());
         parameters.put("sqlString", request.isShowSqlQueryOnReport()? gtProcessDAO.getGtProcessReportSql(true) : null );
         parameters.put("showGraphicHeader", request.isIncludeImageOnHeader());
-        parameters.put("gtProcessResult", request.isIncludeImageOnHeader());
-        parameters.put("gtInspectionCriteriaRecords", request.isIncludeImageOnHeader());
+        parameters.put("showResultBeforeCriteria", request.isPrintResGrpBoxBeforeInspectionCriteria());
+        parameters.put("gtProcessResult", gtProcCalibResultData);
+        parameters.put("gtInspectionCriteriaRecords", null);
+        parameters.put("associatedToolRecords", null);
+        
         JRBeanCollectionDataSource gtProcessReportDataSource = new JRBeanCollectionDataSource(gtProcessReportData);
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, gtProcessReportDataSource);
