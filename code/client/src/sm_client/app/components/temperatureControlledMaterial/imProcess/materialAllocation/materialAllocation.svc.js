@@ -1,4 +1,4 @@
-// LINT_TAG AB1D576BC3AE3248579FED4ACE8499E59437F15E89E6FABD2C91B19E12332EC5
+// LINT_TAG C81082531BE7D66F7014185EA1AF32E292483B817DB1BDCFA3BA8E775703F17
 'use strict';
 
 class MaterialAllocationService {
@@ -127,11 +127,11 @@ class MaterialAllocationService {
             },
             {
                 "alignment":          'center',
-                "dataField":          'suppressMaterialAllocationToHost',
+                "dataField":          'suppressMatAllocToHost',
                 "caption":            lang.SUPPRESS_MATERIAL_ALLOCATION_TO_HOST,
                 "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.suppressMaterialAllocationToHost == 'T' || data.suppressMaterialAllocationToHost == true ) ? true : false;
+                    let cellvalue = ( data.suppressMatAllocToHost == 'T' || data.suppressMatAllocToHost == true ) ? true : false;
                     return cellvalue;
                 },
             }
