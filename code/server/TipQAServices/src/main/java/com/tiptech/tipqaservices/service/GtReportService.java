@@ -1,4 +1,4 @@
-// LINT_TAG C10E5BAC308A0562689C5C40D8464056BA548806FD582EA250A6EF28926D32D
+// LINT_TAG 6DAA33A4385A06A9CC147E7D8D45E7CF79D94A5FF7C56E5AA64379FDDA4E89E1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -535,6 +535,11 @@ public class GtReportService {
         
 
         List<GtTestStationReportResponseDTO> gtTestStationList = gageAndToolService.getGtTestStationList(request.getToolNum(), request.getBusinessUnit());
+        if(gtTestStationList != null) {
+            for(GtTestStationReportResponseDTO tst: gtTestStationList) {
+                tst.setUseAsTstStation(gtMaster.getUseAsTstStation());
+            }
+        }
         List<GtStdUsedReportResponseDTO> gtStdUsedList = gageAndToolService.getGtStdToolsUsedList(request.getToolNum(), request.getBusinessUnit());
         JRBeanCollectionDataSource gtTestStationDataSource = new JRBeanCollectionDataSource(gtTestStationList);
         JRBeanCollectionDataSource gtStandardToolRelDataSource = new JRBeanCollectionDataSource(gtStdUsedList);

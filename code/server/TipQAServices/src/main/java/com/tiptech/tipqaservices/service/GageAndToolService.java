@@ -1,4 +1,4 @@
-// LINT_TAG E46BF01140222C6562BE244B6F07BA80141694AB6E743A28D4BE1A8164A05E0
+// LINT_TAG 21BC00155C02111F613EA9671390468C0FBC57519F014B21369D13C766CD5867
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4514,7 +4514,7 @@ public class GageAndToolService {
         List<GtTstStation> gtTstStation = gtTstStationDAO.getGtTstStation(businessUnits, req);
         for(GtTstStation gtTstStn : gtTstStation) {
             GtMaster gtMaster = null;
-            gtMaster = gtMasterDAO.getGtMaster(req.getBusinessUnit(), req.getToolNum());
+            gtMaster = gtMasterDAO.getGtMaster(gtTstStn.getBusinessUnit(), gtTstStn.getSubToolNum(), null);
             GtTestStationReportResponseDTO response = new GtTestStationReportResponseDTO();
             if(gtMaster == null){
                 gtMaster = new GtMaster();
@@ -4533,6 +4533,7 @@ public class GageAndToolService {
             response.setCustodian(gtMaster.getCustodian());
             response.setOwningOrganization(gtMaster.getOwningOrganization());
             response.setOwningDepartment(gtMaster.getOwningDepartment());
+            response.setOwningContract(gtMaster.getOwningContract());
             response.setLocationCmnts(gtMaster.getLocationCmnts());
             response.setModelNum(gtMaster.getModelNum());
             response.setRangeNum(gtMaster.getRangeNum());
