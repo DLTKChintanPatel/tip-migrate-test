@@ -1,4 +1,4 @@
-// LINT_TAG B4163463C7847A77066A66A12E8855CF1D5B6FB545BEA4B447E50F3E342202E6
+// LINT_TAG 72DFF00E5379DF06B279032A91F367D5B35994F5993ABFE4330084B17D439EAD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -513,6 +513,12 @@ public class GtReportService {
             parameters.put("StockRoomDesc", stockRoom.getStockRoomDesc());
         }
         
+        // Tool Number Identification Sub-Report
+        List<GtMaster> identificationList = new ArrayList<>();
+        identificationList.add(gtMaster);
+        JRBeanCollectionDataSource identificationData = new JRBeanCollectionDataSource(identificationList);
+        parameters.put("identificationData", identificationData);
+
         List<GtTestStationReportResponseDTO> gtTestStationList = gageAndToolService.getGtTestStationList(request.getToolNum(), request.getBusinessUnit());
         List<GtStdUsedReportResponseDTO> gtStdUsedList = gageAndToolService.getGtStdToolsUsedList(request.getToolNum(), request.getBusinessUnit());
         JRBeanCollectionDataSource gtTestStationDataSource = new JRBeanCollectionDataSource(gtTestStationList);
