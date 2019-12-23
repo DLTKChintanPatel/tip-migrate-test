@@ -1837,6 +1837,7 @@ public class InterfaceToTipQaDAO {
                     Boolean warehouseExists = stgWorkOrderDAO.checkIfExistsWarehouse(businessUnit);
                     if (!warehouseExists) {
                         GWarehouse warehouse = new GWarehouse();
+                        warehouse.setBusinessUnit(businessUnit);
                         warehouse.setWarehouse(stgWorkOrder.getWarehouse());
                         warehouse.setRStatus("A");
                         warehouse.setReasonCdScrap(businessUnitObject.getReasonCdScrap());
