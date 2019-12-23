@@ -349,7 +349,7 @@ class CaSupplierRecoveryPopUpController {
                         "totalOther":         0
                     };
                 }
-                if (caSupplierRecoveryPopupCodes.length == 0) {
+                if (this.caSupplierRecoveryPopupCodes.length == 0) {
                     this.showMarningMessage("NO_DOCUMENT_TYPE_CODES_EXIST");
                     this.isRecordReadOnly = true;
                 }
