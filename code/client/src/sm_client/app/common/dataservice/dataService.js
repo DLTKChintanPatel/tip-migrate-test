@@ -1,4 +1,4 @@
-// LINT_TAG 934C6C1F9567A2E111BA95B74226EAEEFBFAEA66C542CACB93CB56CAB023FB94
+// LINT_TAG 4B06403FD5141580921EAB13E1EFAE9AFB94D1543B96A4BFB5779395ADBC57C0
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8464,6 +8464,10 @@ class DataService {
 
     getLoginIdAssociationAuditTrail(params) {
         return this.doPut('/getloginidassociationaudittrail', params);
+    }
+
+    printInactiveTools(params) {
+        return this.doPut("gt/gtInactiveTools", params, undefined, { "responseType": "arraybuffer" });
     }
 
     static factory($q, $http, restService) {

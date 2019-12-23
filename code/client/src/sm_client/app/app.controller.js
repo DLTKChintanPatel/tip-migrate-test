@@ -1,4 +1,4 @@
-// LINT_TAG 8C2D240DD3F9AE8A78568C4D06CE803EC5230526BF30A9DB75505178B365FDF2
+// LINT_TAG D4240A73C8CD9401A3FE00D6AA2B44EBCA29E7E8CEF3CEC62D157B5AD133BD4B
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3549,6 +3549,13 @@ class AppController extends ComponentController {
                                 "url":        "app.codemaintenance.gtpmschedule", // app.gageandtool.gtprocess
                                 "parentName": "app.codemaintenance.gtpmschedule",
                                 "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmGtPmSchedRpt239 ? this.userData.gtData.gtAccessMap.GTfrmGtPmSchedRpt239.accessType : "N"
+                            },
+                            {
+                                "isVisible":  this.userCanViewPageForGt('GTfrmGtInactiveToolsRpt245'),
+                                "name":       lang.INACTIVE_TOOLS,
+                                "url":        "app.codemaintenance.gtinactivetools",
+                                "parentName": "app.codemaintenance.gtinactivetools",
+                                "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmGtInactiveToolsRpt245 ? this.userData.gtData.gtAccessMap.GTfrmGtInactiveToolsRpt245.accessType : "N"
                             }
                         ]
                     }
