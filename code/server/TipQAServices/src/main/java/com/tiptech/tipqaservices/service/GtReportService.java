@@ -1,4 +1,4 @@
-// LINT_TAG 1FA84448717370D7AAAE26071199EDBD9FF20422749D2FE0895FC138B57E8080
+// LINT_TAG B501D43BD8E18B931F7F54C2885AEF41540681D2F881EE800702B3EFB9C2C859
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,6 +24,8 @@ import com.tiptech.tipqadatamodel.dto.CalibrationScheduleObjDTO;
 import com.tiptech.tipqadatamodel.dto.CertificationLetterDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalibrationScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.GtCertificationLetterDTO;
+import com.tiptech.tipqadatamodel.dto.GtInactiveToolsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtInactiveToolsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtPmScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.PmScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.PmScheduleListDTO;
@@ -403,6 +405,38 @@ public class GtReportService {
         ReportResponseDTO response = new ReportResponseDTO();
         reportService.exportToPdf(printList, response, "transactionOut.pdf");
         
+        return response;
+    }
+    
+    public ReportResponseDTO generateInactiveToolsReport(GtInactiveToolsRequestDTO req) throws JRException, IOException {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"gtInactiveTools" + File.separator + "gtInactiveTools.jasper";
+        response = this.fillInactiveToolsReport(compiledReportFilePath, req);
+        return response;
+    }
+    
+    private ReportResponseDTO fillInactiveToolsReport(String compiledReportFilePath, GtInactiveToolsRequestDTO req) throws JRException, IOException { 
+        List<GtInactiveToolsResponseDTO> inactiveTools = gtReportsDAO.getGtInactiveToolsList(req);
+        JRBeanCollectionDataSource inactiveToolsDataSource = new JRBeanCollectionDataSource(inactiveTools);
+        DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+        String dateTo = df.format(req.getDateCreatedTo());
+        String dateFrom = df.format(req.getDateCreatedFrom());
+        String dateRange = dateFrom + " TO " + dateTo;
+        Map parameters = new HashMap();
+        parameters.put("reportHeader", "Inactive Tools");
+        parameters.put("dateRange", dateRange);
+        parameters.put("gtInactiveToolsDataSource", inactiveToolsDataSource);
+        if(req.isShowQuery()) {
+            String sqlString = gtReportsDAO.getGtInactiveToolsQueryString(req);
+            parameters.put("query", sqlString);
+        }   
+        
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, "Inactive Tools.pdf");
         return response;
     }
 }

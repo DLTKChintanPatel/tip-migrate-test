@@ -1,4 +1,4 @@
-// LINT_TAG 45BEF6C8C95AA264325DFCA243113D2B9ADE0BF75DD96D87A691F15EBE0D6EC1
+// LINT_TAG 721BB0AE989F32DF72962263BA884A805C7A36BB637B76DBB323522D637859F5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,11 +6,14 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.dto.CalibrationScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.CalibrationScheduleObjDTO;
 import com.tiptech.tipqadatamodel.dto.CertificationLetterDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalibrationScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.GtCertificationLetterDTO;
+import com.tiptech.tipqadatamodel.dto.GtInactiveToolsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtInactiveToolsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtPmScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.PmScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.PmScheduleObjDTO;
@@ -22,6 +25,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import static java.util.Objects.isNull;
+import java.util.stream.Collectors;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.query.NativeQuery;
@@ -621,5 +625,95 @@ public class GtReportsDAO {
             sql.append(" AND GT_MASTER.CAL_INT_OR_EXT = 'I' \n");
         }
         return sql;
+    }
+    
+    public List<GtInactiveToolsResponseDTO> getGtInactiveToolsList(GtInactiveToolsRequestDTO req) {
+        String sql = getGtInactiveToolsQueryString(req);
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("businessUnit", req.getBusinessUnit());
+        
+        if(!isNullorEmpty(req.getStockRoom())){
+            query.setParameter("stockRoom", req.getStockRoom());
+        }
+        
+        if(!isNullorEmpty(req.getGtype())){
+            query.setParameter("gType", req.getGtype());
+        }
+        
+        if(!isNullorEmpty(req.getActiveStatus())){
+            query.setParameter("rStatus", req.getActiveStatus());
+        }
+        
+        if(req.getDateCreatedFrom() != null){
+            query.setParameter("fromDate", req.getDateCreatedFrom());
+            if(req.getDateCreatedTo()!= null){
+                query.setParameter("toDate", req.getDateCreatedTo());
+            }
+        }
+        
+        List<Object[]> queryResponse = query.list();
+        
+        List<GtMaster> masterList = new ArrayList<>();
+        for (Object item[] : queryResponse) {
+            GtMaster gtMaster = new GtMaster();
+            gtMaster.setToolNum((String) item[0]);
+            gtMaster.setStockRoom((String) item[1]);
+            gtMaster.setGtype((String) item[2]);
+            gtMaster.setLastActivityDate((Date) item[3]);
+            gtMaster.setRStatus((String) item[4]);
+            gtMaster.setBusinessUnit((String) item[5]);
+            gtMaster.setLocation((String) item[6]);
+            gtMaster.setToolNumDesc((String) item[7]);
+            gtMaster.setPartNumber((String) item[8]);
+            gtMaster.setGtStatusCode((String) item[9]);
+            masterList.add(gtMaster);
+        }
+        
+        List<GtInactiveToolsResponseDTO> response = masterList.stream()
+                .collect(Collectors.groupingBy(GtMaster::getGtype,
+                         Collectors.groupingBy(GtMaster::getStockRoom, 
+                         Collectors.groupingBy(GtMaster::getGtStatusCode))))
+                .entrySet().stream().flatMap(e1 -> e1.getValue()
+                    .entrySet()
+                    .stream()
+                    .flatMap(e2 -> e2.getValue()
+                        .entrySet()
+                        .stream()
+                        .map(e3 -> new GtInactiveToolsResponseDTO(e1.getKey(),e2.getKey(), e3.getKey(), e3.getValue()))))
+                .collect(Collectors.toList());
+                
+        return response;
+    }
+    
+    public String getGtInactiveToolsQueryString(GtInactiveToolsRequestDTO req) {
+        StringBuilder sql = new StringBuilder();
+        
+        sql.append(" SELECT TOOL_NUM, STOCK_ROOM, GTYPE, LAST_ACTIVITY_DATE, R_STATUS, BUSINESS_UNIT, ");
+        sql.append(" LOCATION, TOOL_NUM_DESC, PART_NUMBER, GT_STATUS_CODE  FROM GT_MASTER ");
+        sql.append(" WHERE GT_STATUS_CODE = 'I' ");
+        sql.append(" AND BUSINESS_UNIT = :businessUnit ");
+        if (req.getDateCreatedFrom() != null) {
+            sql.append(" AND STATUS_CODE_DATE >= :fromDate ");
+            if (req.getDateCreatedTo() != null) {
+                sql.append(" AND STATUS_CODE_DATE <= :toDate ");
+            }
+        }
+        
+        if (!isNullorEmpty(req.getGtype())) {
+            sql.append(" AND GTYPE = :gType ");
+        }
+        
+        if (!isNullorEmpty(req.getStockRoom())) {
+            sql.append(" AND STOCK_ROOM = :stockRoom ");
+        }
+        
+        if (!isNullorEmpty(req.getActiveStatus())) {
+            sql.append(" AND R_STATUS = :rStatus ");
+        }
+        
+        sql.append("  ORDER BY GTYPE, STOCK_ROOM, GT_STATUS_CODE, TOOL_NUM ");
+        
+        return sql.toString();
     }
 }
