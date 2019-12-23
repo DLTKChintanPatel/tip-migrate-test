@@ -1614,39 +1614,46 @@ class AppController extends ComponentController {
         document.title = "TIPQA - " + clickedItem.name;
     }
 
-    megaMenu(menuName, clickedItemIconUri) {
+    megaMenu(menuName, clickedItemIconUri, elemId) {
         this.clickedItemIconUri = clickedItemIconUri;
         this.isMegaMenu = true;
         this.isFavorite = false;
         this.isGtMenu = false;
         console.log(megaMenu);
-
+        $("*").removeClass("bold-main-menu");
         switch (menuName) {
             case 'MASTER_DATA': {
+                $("#masterDataMenuLink").addClass("bold-main-menu");
                 this.megaMenuItem = this.getMasterDataManagement(this.vari[0]);
                 break;
             }
             case 'AM': {
+                $("#amMenuLink").addClass("bold-main-menu");
                 this.megaMenuItem = this.getAuditManagement(this.vari[0]);
                 break;
             }
             case 'CA': {
+                $("#caMenuLink").addClass("bold-main-menu");
                 this.megaMenuItem = this.getCorrectiveAction(this.vari[0]);
                 break;
             }
             case 'NC': {
+                $("#ncMenuLink").addClass("bold-main-menu");
                 this.megaMenuItem = this.getNonconformance(this.vari[0]);
                 break;
             }
             case 'SM': {
+                $("#smMenuLink").addClass("bold-main-menu");
                 this.megaMenuItem = this.getSupplierManagement(this.vari[0]);
                 break;
             }
             case 'AC': {
+                $("#acMenuLink").addClass("bold-main-menu");
                 this.megaMenuItem = this.getAccessControl(this.vari[0]);
                 break;
             }
             case 'CH': {
+                $("#chMenuLink").addClass("bold-main-menu");
                 this.megaMenuItem = this.getComplaintHandling(this.vari[0]);
                 break;
             }
@@ -1665,37 +1672,46 @@ class AppController extends ComponentController {
                 if (this.selectedStockRoom) {
                     this.megaMenuItem = this.getGageTool(this.vari[0]);
                 }
+                $("#gtMenuLink").addClass("bold-main-menu");
                 break;
             }
             case 'TM': {
+                $("#tmMenuLink").addClass("bold-main-menu");
                 this.megaMenuItem = this.getTrainingManagement(this.vari[0]);
                 break;
             }
             case 'SPC': {
+                $("#spcMenuLink").addClass("bold-main-menu");
                 this.megaMenuItem = this.getStatisticalProcessControl(this.vari[0]);
                 break;
             }
             case 'DM': {
+                $("#dmMenuLink").addClass("bold-main-menu");
                 this.megaMenuItem = this.getDocumentManagement(this.vari[0]);
                 break;
             }
             case 'IP': {
+                $("#ipMenuLink").addClass("bold-main-menu");
                 this.megaMenuItem = this.getInProcessInspection(this.vari[0]);
                 break;
             }
             case 'RI': {
+                $("#" + elemId).addClass("bold-main-menu");
                 this.megaMenuItem = this.getReceivingInspection(this.vari[0]);
                 break;
             }
             case 'SN': {
+                $("#snMenuLink").addClass("bold-main-menu");
                 this.megaMenuItem = this.getConfigurationManagement(this.vari[0]);
                 break;
             }
             case 'SFE': {
+                $("#sfeMenuLink").addClass("bold-main-menu");
                 this.megaMenuItem = this.getShopFloorExecution(this.vari[0]);
                 break;
             }
             case 'TCM': {
+                $("#tcmMenuLink").addClass("bold-main-menu");
                 this.megaMenuItem = this.getTemperatureControlledMaterial(this.vari[0]);
                 break;
             }
@@ -5118,6 +5134,11 @@ class AppController extends ComponentController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    linkMenuClicked(eleId) {
+        $("*").removeClass("bold-main-menu");
+        $("#" + eleId).addClass("bold-main-menu");
     }
 }
 

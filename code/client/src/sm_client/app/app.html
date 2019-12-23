@@ -198,7 +198,7 @@
                      <!-- <li class="nav-item" ng-if="vm.userData.moduleId == vm.enums.MODULE_NAME.SFE"> -->
                     <!-- Master Data is Global -->
                     <li class="nav-item side_Menu" ng-if="!vm.userData.restrictSupplier && vm.hasModuleAccess('MD')">
-                        <a ng-click="vm.megaMenu('MASTER_DATA', 'images/icons/favorites.png')">
+                        <a ng-click="vm.megaMenu('MASTER_DATA', 'images/icons/favorites.png')" id="masterDataMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/favorites.png" title="Master Data">
                             </span>
@@ -231,7 +231,7 @@
                                     
                    
                     <li class="nav-item side_Menu" ng-if="(!vm.userData.restrictSupplier && vm.hasModuleAccess('AC') && vm.userData.licenseInfo.ac)">
-                        <a ng-click="vm.megaMenu('AC', 'images/icons/access_control.png')" class="">
+                        <a ng-click="vm.megaMenu('AC', 'images/icons/access_control.png')" id="acMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/access_control.png" title="Access Control">
                             </span>
@@ -242,7 +242,7 @@
                     <li class="nav-item side_Menu"
                         ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE && vm.hasModuleAccess('AM') && vm.userData.licenseInfo.am && vm.isAMEnabled">
                         <!-- TODO Change Back when mega menu has more then 1 Item -->
-                        <a ng-click="vm.megaMenu('AM', 'images/icons/audit_management.png')">
+                        <a ng-click="vm.megaMenu('AM', 'images/icons/audit_management.png')" id="amMenuLink">
                         <!-- <a ui-sref="app.auditprocess.auditlist"> -->
                             <span class="left-menu-icon">
                                 <img src="images/icons/audit_management.png" title="Audit Management">
@@ -253,7 +253,7 @@
                     <li class="start nav-item side_Menu"
                         ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE && vm.hasModuleAccess('CA') && vm.userData.licenseInfo.ca && vm.isCAEnabled">
                         <!-- TODO Change Back when mega menu has more then 1 Item -->
-                        <a ng-click="vm.megaMenu('CA', 'images/icons/corrective_action.png')">
+                        <a ng-click="vm.megaMenu('CA', 'images/icons/corrective_action.png')" id="caMenuLink">
                         <!-- <a ui-sref="app.correctiveaction.calist"> -->
                             <span class="left-menu-icon">
                                 <img src="images/icons/corrective_action.png" title="Corrective Action">
@@ -262,7 +262,7 @@
                         </a>
                     </li>
                     <li class="nav-item side_Menu" ng-if="(vm.userData.moduleId != vm.enums.MODULE_NAME.SFE) && vm.hasModuleAccess('CH') && vm.userData.licenseInfo.ch && vm.isCHEnabled">
-                        <a ng-click="vm.megaMenu('CH', 'images/icons/complaint_handling.png')">
+                        <a ng-click="vm.megaMenu('CH', 'images/icons/complaint_handling.png')" id="chMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/complaint_handling.png" title="Complaint Handling">
                             </span>
@@ -270,7 +270,7 @@
                         </a>
                     </li>
                     <li class="nav-item side_Menu" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE && vm.hasModuleAccess('DM') && vm.userData.licenseInfo.dm && vm.isDMEnabled">
-                        <a ng-click="vm.megaMenu('DM', 'images/icons/document_management.png')">
+                        <a ng-click="vm.megaMenu('DM', 'images/icons/document_management.png')" id="dmMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/document_management.png" title="Document Management">
                             </span>
@@ -278,7 +278,7 @@
                         </a>
                     </li>
                     <li class="nav-item side_Menu" ng-class="{'ng-hide': vm.userData.restrictSupplier}" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE && vm.userData.licenseInfo.gt && vm.isGTEnabled && !vm.disableGT">
-                        <a ng-click="vm.megaMenu('GT', 'images/icons/gage_tool.png')">
+                        <a ng-click="vm.megaMenu('GT', 'images/icons/gage_tool.png')" id="gtMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/gage_tool.png" title="Gage Tool">
                             </span>
@@ -286,7 +286,7 @@
                         </a>
                     </li>
                     <li class="nav-item side_Menu" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE && vm.hasModuleAccess('IP') && vm.userData.licenseInfo.ip && vm.isIPEnabled">
-                        <a ng-click="vm.megaMenu('IP', 'images/icons/ip_inspection.png')">
+                        <a ng-click="vm.megaMenu('IP', 'images/icons/ip_inspection.png')" id="ipMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/ip_inspection.png" title="In-Process Inspection">
                             </span>
@@ -295,7 +295,7 @@
                     </li>
                     <li class="start nav-item side_Menu" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE && vm.hasModuleAccess('NC') && vm.userData.licenseInfo.nc && vm.isNCEnabled" id="ncMenu">
                         <!-- TODO Change Back when mega menu has more then 1 Item -->
-                        <a ng-click="vm.megaMenu('NC', 'images/icons/nonconformance.png')">
+                        <a ng-click="vm.megaMenu('NC', 'images/icons/nonconformance.png')" id="ncMenuLink">
                         <!-- <a ui-sref="app.nonconformance.nclist"> -->
                             <span class="left-menu-icon">
                                 <img src="images/icons/nonconformance.png" title="Nonconformance">
@@ -305,7 +305,7 @@
                     </li>
                     <li class="nav-item side_Menu" ng-class="{'ng-hide': !vm.userData.restrictSupplier}" ng-if="(vm.userData.moduleId != vm.enums.MODULE_NAME.SFE) && vm.hasModuleAccess('RI') && vm.userData.licenseInfo.ri && vm.isRIEnabled">
                         <!-- TODO Change Back when mega menu has more then 1 Item -->
-                        <a ng-click="vm.megaMenu('RI', 'images/icons/receiving_inspection.png')">
+                        <a ng-click="vm.megaMenu('RI', 'images/icons/receiving_inspection.png', 'siMenuLink')" id="siMenuLink">
                         <!-- <a ui-sref="app.sourceinspection.sourcelist"> -->
                             <span class="left-menu-icon">
                                 <img src="images/icons/receiving_inspection.png" title="Source Inspection">
@@ -314,7 +314,7 @@
                         </a>
                     </li>
                     <li class="nav-item side_Menu" ng-class="{'ng-hide': vm.userData.restrictSupplier}" ng-if="(vm.userData.moduleId != vm.enums.MODULE_NAME.SFE) && vm.hasModuleAccess('RI') && vm.userData.licenseInfo.ri &&  vm.isRIEnabled">
-                        <a ng-click="vm.megaMenu('RI', 'images/icons/receiving_inspection.png')">
+                        <a ng-click="vm.megaMenu('RI', 'images/icons/receiving_inspection.png','riMenuLink')" id="riMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/receiving_inspection.png" title="{{vm.vari[0].RECEIVING_INSPECTION}}">
                             </span>
@@ -322,7 +322,7 @@
                         </a>
                     </li>
                     <li class="nav-item side_Menu" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE && vm.hasModuleAccess('SN') && vm.userData.licenseInfo.sn && vm.isSNEnabled">
-                        <a ng-click="vm.megaMenu('SN', 'images/icons/serialized_inspection.png')">
+                        <a ng-click="vm.megaMenu('SN', 'images/icons/serialized_inspection.png')" id="snMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/serialized_inspection.png" title="Serialized Inspection">
                             </span>
@@ -330,7 +330,7 @@
                         </a>
                     </li>
                     <li class="nav-item side_Menu" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE && vm.hasModuleAccess('SPC') && vm.userData.licenseInfo.spc && vm.isSPCEnabled">
-                        <a ng-click="vm.megaMenu('SPC', 'images/icons/statistical_process_control.png')">
+                        <a ng-click="vm.megaMenu('SPC', 'images/icons/statistical_process_control.png')" id="spcMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/statistical_process_control.png" title="Statistical Process Control">
                             </span>
@@ -339,7 +339,7 @@
                     </li>
 
                     <li class="nav-item side_Menu" ng-if="(vm.userData.moduleId != vm.enums.MODULE_NAME.SFE) && vm.hasModuleAccess('SM') && vm.userData.licenseInfo.sqm">
-                        <a ng-click="vm.megaMenu('SM', 'images/icons/supplier_management.png')">
+                        <a ng-click="vm.megaMenu('SM', 'images/icons/supplier_management.png')" id="smMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/supplier_management.png" title="Supplier Management">
                             </span>
@@ -347,7 +347,7 @@
                         </a>
                     </li>
                     <li class="nav-item side_Menu" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE && vm.hasModuleAccess('TM') && vm.userData.licenseInfo.tm && vm.isTMEnabled">
-                        <a ng-click="vm.megaMenu('TM', 'images/icons/training_management.png')">
+                        <a ng-click="vm.megaMenu('TM', 'images/icons/training_management.png')" id="tmMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/training_management.png" title="Training Management">
                             </span>
@@ -356,7 +356,7 @@
                     </li>
                     <li class="nav-item side_Menu"
                         ng-if="vm.hasModuleAccess('TCM') && vm.userData.licenseInfo.tcm && vm.isTCMEnabled">
-                        <a ng-click="vm.megaMenu('TCM', 'images/icons/shop_floor_execution.png')">
+                        <a ng-click="vm.megaMenu('TCM', 'images/icons/shop_floor_execution.png')" id="tcmMenuLink">
                             <span class="left-menu-icon">
                                 <img src="images/icons/shop_floor_execution.png" title="Temperature Controlled Material">
                             </span>
@@ -371,7 +371,7 @@
                           <div class="panel-heading" role="tab" id="headingThree">
                                 <li class="nav-item side_Menu">
                             <h4 class="panel-title">
-                              <a class="nav-link nav-toggle collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                              <a class="nav-link nav-toggle collapsed" id ="favMenuLink" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseThree" aria-expanded="false" aria-controls="collapseThree"  ng-click="vm.linkMenuClicked('favMenuLink')">
                                     <span class="left-menu-icon">
                                             <img src="images/icons/favorites.png" title="Favorites">
                                         </span>
@@ -400,7 +400,7 @@
                             <div class="panel-heading" role="tab" id="headingFour">
 
                                     <li class="nav-item side_Menu">
-                                            <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseFour" aria-expanded="false" aria-controls="collapseFour">
+                                            <a class="collapsed" role="button" data-toggle="collapse" data-parent="#accordion" href="#collapseFour" aria-expanded="false" aria-controls="collapseFour" id="mruMenuLink" ng-click="vm.linkMenuClicked('mruMenuLink')">
                                                 <span class="title">{{vm.vari[0].MOST_RECENTLY_USED}}</span>
                                             </a>
                                         </li>
