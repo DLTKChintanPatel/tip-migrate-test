@@ -40,6 +40,10 @@ class ReassigneeFindFormController {
 
     initialize() {
         this.assigneeListGridConfig = this.getAssigneeListGridConfig();
+        this.loginIdMRUValues = this.dataService.getMRUList("loginIdMRU");
+        this.approvalGroupMRUValues = this.dataService.getMRUList("approvalGroupMRU");
+        this.commodityCodeMRUValues = this.dataService.getMRUList("commodityCodeMRU");
+        this.endUsePartNumMRUValues = this.dataService.getMRUList("endUsePartNumMRU");
         this.assigneeListGridData = [];
         this.assigneeFindForm = {};
         this.searchBy = 'person';
@@ -88,8 +92,18 @@ class ReassigneeFindFormController {
         angular.element('#approvalGroupListTab').trigger('click');
         this.assigneeRowData = {};
         let apprGroup;
-        if (this.assigneeFindForm.apprGrp) {
+        if ( this.assigneeFindForm.loginId ) {
+            this.dataService.addMRUEntry( "loginIdMRU", this.assigneeFindForm.loginId  );
+        }
+        if (this.assigneeFindForm.apprGrp ) {
+            this.dataService.addMRUEntry( "approvalGroupMRU", this.assigneeFindForm.apprGrp  );
             apprGroup = this.assigneeFindForm.apprGrp.toUpperCase();
+        }
+        if ( this.assigneeFindForm.commodityCode ) {
+            this.dataService.addMRUEntry( "commodityCodeMRU", this.assigneeFindForm.commodityCode  );
+        }
+        if ( this.assigneeFindForm.endUsePartNum ) {
+            this.dataService.addMRUEntry( "endUsePartNumMRU", this.assigneeFindForm.endUsePartNum  );
         }
         let params = {
             "isSearchByPerson":                this.searchBy == 'person' ? true : false,
