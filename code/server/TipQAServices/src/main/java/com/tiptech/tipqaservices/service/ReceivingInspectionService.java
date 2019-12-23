@@ -2172,7 +2172,7 @@ public class ReceivingInspectionService {
 
         } else {
             // Pull from RI_RESULT
-            recList = receivingDAO.getRiCriteriaRecords(session, buList, req.getRisn());
+            recList = receivingDAO.getRiCriteriaRecords(session, buList, req.getRisn(), "T".equals(riSetup.getReqCritApproval()));
         }
 
         response.setRiCriteriaRecords(recList);
@@ -5697,7 +5697,8 @@ public class ReceivingInspectionService {
         RiCritReqToolsValidationResponseDTO response = new RiCritReqToolsValidationResponseDTO();
         //RICriteriaListResponseDTO riCriteriaListResponse = null;
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        List<RICriteriaRecordDTO> riCriteriaRecordList = receivingDAO.getRiCriteriaRecords(businessUnitList, request.getRisn());
+        RiSetup riSetup = riSetupDAO.getSiConfig(null, request.getBusinessUnit());
+        List<RICriteriaRecordDTO> riCriteriaRecordList = receivingDAO.getRiCriteriaRecords(businessUnitList, request.getRisn(), "T".equals(riSetup.getReqCritApproval()));
         //riCriteriaListResponse = getRiCriteriaList(request);
         response.setRiCriteriaRecordList(riCriteriaRecordList);
 

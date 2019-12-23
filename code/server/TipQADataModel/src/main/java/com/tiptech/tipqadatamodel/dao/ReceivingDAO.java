@@ -831,8 +831,12 @@ public class ReceivingDAO extends BaseDAO {
 
 
     @Transactional
-    public List<RICriteriaRecordDTO> getRiCriteriaRecords(List<String> buList, Long risn) {
+    public List<RICriteriaRecordDTO> getRiCriteriaRecords(List<String> buList, Long risn, boolean useHistory) {
         Session session = sessionFactory.getCurrentSession();
+        return getRiCriteriaRecords(session, buList, risn, useHistory);
+    }
+    
+    public List<RICriteriaRecordDTO> getRiCriteriaRecords(Session session, List<String> buList, Long risn, boolean useHistory) {
         return getRiCriteriaRecords(session, buList, risn);
     }
 
