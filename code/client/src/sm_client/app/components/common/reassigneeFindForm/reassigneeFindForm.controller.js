@@ -43,6 +43,7 @@ class ReassigneeFindFormController {
         this.loginIdMRUValues = this.dataService.getMRUList("loginIdMRU");
         this.approvalGroupMRUValues = this.dataService.getMRUList("approvalGroupMRU");
         this.commodityCodeMRUValues = this.dataService.getMRUList("commodityCodeMRU");
+        this.endUsePartNumMRUValues = this.dataService.getMRUList("endUsePartNumMRU");
         this.assigneeListGridData = [];
         this.assigneeFindForm = {};
         this.searchBy = 'person';
@@ -100,6 +101,9 @@ class ReassigneeFindFormController {
         }
         if ( this.assigneeFindForm.commodityCode ) {
             this.dataService.addMRUEntry( "commodityCodeMRU", this.assigneeFindForm.commodityCode  );
+        }
+        if ( this.assigneeFindForm.endUsePartNum ) {
+            this.dataService.addMRUEntry( "endUsePartNumMRU", this.assigneeFindForm.endUsePartNum  );
         }
         let params = {
             "isSearchByPerson":                this.searchBy == 'person' ? true : false,
