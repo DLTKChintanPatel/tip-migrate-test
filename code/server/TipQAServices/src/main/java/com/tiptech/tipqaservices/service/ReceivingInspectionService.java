@@ -5697,7 +5697,7 @@ public class ReceivingInspectionService {
         RiCritReqToolsValidationResponseDTO response = new RiCritReqToolsValidationResponseDTO();
         //RICriteriaListResponseDTO riCriteriaListResponse = null;
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        RiSetup riSetup = riSetupDAO.getSiConfig(null, request.getBusinessUnit());
+        RiSetup riSetup = riSetupDAO.getSiConfig(request.getBusinessUnit());
         List<RICriteriaRecordDTO> riCriteriaRecordList = receivingDAO.getRiCriteriaRecords(businessUnitList, request.getRisn(), "T".equals(riSetup.getReqCritApproval()));
         //riCriteriaListResponse = getRiCriteriaList(request);
         response.setRiCriteriaRecordList(riCriteriaRecordList);
