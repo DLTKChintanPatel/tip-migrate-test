@@ -1,4 +1,4 @@
-// LINT_TAG F8D3109A6363428CDCEEB3A7BB2780E4CBB036728F23BBE33824E0DAF153996F
+// LINT_TAG F350217F3AF60F3F9DBEC6741C8869768A32FBED51FF74A4786C7235D87E8ADA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -291,6 +291,12 @@ class QueryBuilderController extends ComponentController {
                 this.showActive = false;
                 break;
         }
+
+        this.columns = [];
+        this.quickFields = [];
+        this.colsrc.columns = this.columns;
+        this.colsrc.quickFields = this.quickFields;
+        this.ops = new Map();
 
         this.dataService.getQuerySetup(params).then(data => {
             $log.info('querySetup Received: ', data);
