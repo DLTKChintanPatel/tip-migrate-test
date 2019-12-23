@@ -288,7 +288,7 @@
 				<text><![CDATA[Standard]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="0" y="110" width="100" height="12" uuid="c0fd84b8-35f6-4843-91f1-e40f9ee3df9f"/>
+				<reportElement positionType="Float" x="0" y="110" width="100" height="12" uuid="c0fd84b8-35f6-4843-91f1-e40f9ee3df9f"/>
 				<textElement>
 					<font size="9"/>
 				</textElement>
