@@ -1,4 +1,4 @@
-// LINT_TAG F6F01EB96DE2DCB8B10B0F22C11D9A157FCACD9F0D130E7A8C99E0FDD45F26B9
+// LINT_TAG 9A96313578EAFC31DB486077563461A02C41B333D6B571B481E47BCB750A4A1A
 'use strict';
 import $log from 'hlog';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -302,7 +302,7 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
 
     addRequirement() {
         this.addApprovalGrp = true;
-        openPersonApprovalGroupModal(this, "CA_APPROVALS");
+        openPersonApprovalGroupModal(this, "CA_APPROVALS_NO_DEFAULT");
     }
 
     createCAApprovalGroup(newWhoResp) {

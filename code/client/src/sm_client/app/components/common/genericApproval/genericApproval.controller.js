@@ -1,4 +1,4 @@
-// LINT_TAG A052B905B7DACA36F23E1F02CD908D329BF1D70B5196DB06FCA720E5B7002777
+// LINT_TAG 31BBCF5EE9DB97AE6B631B364F695AE5465EDAFA46CEF4B208A35BFB9AE1A78F
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../components/grid/grid.controller';
@@ -276,7 +276,7 @@ class GaApprovalsController extends ComponentController {
 
     addRequirement () {
         this.addApprovalGrp = true;
-        openPersonApprovalGroupModal( this, "CA_APPROVALS" );
+        openPersonApprovalGroupModal( this, "CA_APPROVALS_NO_DEFAULT" );
     }
 
     createCAApprovalGroup(newWhoResp) {
