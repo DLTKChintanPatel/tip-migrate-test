@@ -83,6 +83,7 @@ public class AgentLogPurgeExecutor implements Runnable {
                         agent.getInterfaceType(), agent.getAgentType(), removeBeforeDate);
             } catch (Exception ex) {
                 logger.error(String.format("%s: %s", AgentLogPurgeExecutor.class.getName(), ex));
+                logger.error(ex);
             }
         }
     }   
