@@ -121,7 +121,7 @@ public class NonconformanceTaskService {
         //TODO: check for null/empty values and set to known value.
         Long resultMtsn = 0L;
         if ("T".equals(isResultTextRevised)){
-            resultMtsn = memosDAO.updateMemo("NC", resultsText, businessUnit, ncsn);
+            resultMtsn = memosDAO.updateMemo("NC", resultsText, businessUnit, 0L);
         }
         Long attachGrpResult = request.getAttachGrpResult();
         int recordsUpdated = nonconformanceTaskDAO.updateTaskPlan(getNcTaskPlanPk, isResultTextRevised, taskComplete, completedBy, inspectComplete, inspectedBy, userInfo.getLoginId(), updateDateCompleted, updateDateInspected, resultMtsn, attachGrpResult, modifyDateCompleted, modifyDateInspected);
