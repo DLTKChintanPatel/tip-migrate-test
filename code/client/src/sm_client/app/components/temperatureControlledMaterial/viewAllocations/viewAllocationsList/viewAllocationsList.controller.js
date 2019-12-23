@@ -1,4 +1,4 @@
-// LINT_TAG 61FC967585626F2358A357A7901E5BC8302327BE44FCB081F8318934CDD812DB
+// LINT_TAG D6DD9EB0BB4E7E60D55DF616BE89B41DF875D9B078FFD9802644CB1B88E0FDC0
 'use strict';
 import $log from 'hlog';
 import ViewAllocationsController from '../viewAllocations.controller';
@@ -484,11 +484,11 @@ class ViewAllocationsListController extends ViewAllocationsController {
             },
             {
                 "alignment":          'center',
-                "dataField":          'suppressMaterialAllocationToHost',
+                "dataField":          'suppressMatAllocToHost',
                 "caption":            lang.SUPPRESS_MATERIAL_ALLOCATION_TO_HOST,
                 "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.suppressMaterialAllocationToHost == 'T' || data.suppressMaterialAllocationToHost == true ) ? true : false;
+                    let cellvalue = ( data.suppressMatAllocToHost == 'T' || data.suppressMatAllocToHost == true ) ? true : false;
                     return cellvalue;
                 },
             }

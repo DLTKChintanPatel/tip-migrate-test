@@ -1,4 +1,4 @@
-// LINT_TAG B6A55D8A575360DAB2930A09269CDB603EAC60C68F48EEF7AA0390FFF5ECC61C
+// LINT_TAG 69BC783494D81753899EFAC2906E6ACAC950A23BB2D2748F6DF71A8EC9C286E2
 
 'use strict';
 import $log from 'hlog';
@@ -1075,11 +1075,11 @@ class ItemMasterController extends ComponentController {
             },
             {
                 "alignment":          'center',
-                "dataField":          'suppressMaterialAllocationToHost',
+                "dataField":          'suppressMatAllocToHost',
                 "caption":            lang.SUPPRESS_MATERIAL_ALLOCATION_TO_HOST,
                 "dataType":           'boolean',
                 "calculateCellValue": function ( data ) {
-                    let cellvalue = ( data.suppressMaterialAllocationToHost == 'T' || data.suppressMaterialAllocationToHost == true ) ? true : false;
+                    let cellvalue = ( data.suppressMatAllocToHost == 'T' || data.suppressMatAllocToHost == true ) ? true : false;
                     return cellvalue;
                 },
             },

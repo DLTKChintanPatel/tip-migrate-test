@@ -1,4 +1,4 @@
-// LINT_TAG F70A7A9761119D583D179685DEB5EC1EFC15CBA7C3CD24EE47486D6E0390C345
+// LINT_TAG 934C6C1F9567A2E111BA95B74226EAEEFBFAEA66C542CACB93CB56CAB023FB94
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1217,11 +1217,11 @@ class DataService {
         };
         let key = JSON.stringify(params);
         if (this.gridLayoutConfigCache[key]) {
-            d.resolve(this.gridLayoutConfigCache[key]);
+            d.resolve(angular.copy(this.gridLayoutConfigCache[key]));
         } else {
             this.doPut('getGridConfigList', params, true).then(result => {
                 this.gridLayoutConfigCache[key] = result.data.gridConfigs;
-                d.resolve(result.data.gridConfigs);
+                d.resolve(angular.copy(result.data.gridConfigs));
             });
         }
         return d.promise();
