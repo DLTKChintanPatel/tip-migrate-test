@@ -425,6 +425,7 @@ public class NotificationService {
      * @param fromEmail alias for from email
      * @param userName SMTP user name
      * @param toEmail the email recipients email address
+     * @param ccEmail the email CC recipients email address
      * @param subject email subject
      * @param htmlBody the content of the email
      * @param sentDate date of sending email
