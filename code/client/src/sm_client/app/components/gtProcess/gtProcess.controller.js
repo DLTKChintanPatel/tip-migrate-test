@@ -1,4 +1,4 @@
-// LINT_TAG 6C55CF134D8BC6810C4D122E8DA73992B179C46838D3FEF617A710E258B5282E
+// LINT_TAG 8CC262131CB6E106D66B4F60F353B8A7AE897C954A77D4FB3E2AE9992286CB03
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -615,7 +615,8 @@ class GtProcessController extends ComponentController {
             'includeImageOnHeader':                   true,
             'printRelatedAttachments':                false,
             'showSqlQueryOnReport':                   false,
-            'printResGrpBoxBeforeInspectionCriteria': false
+            'printResGrpBoxBeforeInspectionCriteria': false,
+            'calType':                                this.domain.currentProcessChoice
         };
         angular.element('#GtProcessReportModal').modal('show');
     }
