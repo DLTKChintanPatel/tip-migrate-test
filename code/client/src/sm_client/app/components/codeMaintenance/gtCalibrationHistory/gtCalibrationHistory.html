@@ -1,0 +1,123 @@
+<div class="white-bk">
+    <div class="row">
+        <div class="col-md-8 col-sm-6">
+            <h4>{{ vm.vari[0].CALIBRATION_HISTORY}}</h4>
+        </div>
+        <div class="col-md-4">
+            <div class="pull-right">
+                <button class="btn" title="Download" ng-click="vm.triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-7 col-sm-12">  
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATE_NEXT_CALIBRATION_DUE}}">{{vm.vari[0].DATE_NEXT_CALIBRATION_DUE}}</legend>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
+                        <input type="date" class="form-control" ng-model="vm.record.dateCreatedFrom">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
+                        <input type="date" class="form-control" ng-model="vm.record.dateCreatedTo">
+                    </div>
+                </div>
+            </fieldset>
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
+                    <input type="text" class="form-control" name="none" autocomplete="off" ng-model="vm.record.toolNum">
+                    <span ng-click="vm.openAssetNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CATEGORY_CODE}}">{{vm.vari[0].CATEGORY_CODE}}</label>
+                    <input type="text" class="form-control" ng-model="vm.record.category" name="none" autocomplete="off">
+                    <!-- <span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span> -->
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM_LOCATION}}">{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
+                    <input type="text" class="form-control" ng-model="vm.record.location" name="none" autocomplete="off">
+                    <span ng-click="vm.openStockRoomLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_STATUS}}">{{vm.vari[0].ASSET_STATUS}}</label>
+                    <input type="text" class="form-control" ng-model="vm.record.gtStatusCode" name="none" autocomplete="off">
+                    <span ng-click="vm.openAssetStatusFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_CENTER}}">{{vm.vari[0].WORK_CENTER}}</label>
+                    <input type="text" class="form-control" ng-model="vm.record.workCenter" name="none" autocomplete="off">
+                    <span ng-click="vm.openWorkCenterFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOCATION_CODE}}">{{vm.vari[0].LOCATION_CODE}}</label>
+                    <input type="text" class="form-control" ng-model="vm.record.locationCode" name="none" autocomplete="off">
+                    <span ng-click="vm.openLocationCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-6 col-sm-12">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_TYPE}}">{{vm.vari[0].ASSET_TYPE}}</label>
+                    <input type="text" class="form-control" ng-model="vm.record.gtype" name="none" autocomplete="off">
+                    <span ng-click="vm.openAssetTypeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+                <div class="col-md-6 col-sm-12">
+                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM}}">{{vm.vari[0].STOCK_ROOM}}</label>
+                    <input type="text" class="form-control" ng-model="vm.record.stockRoom" name="none" autocomplete="off">
+                    <span ng-click="vm.openStockRoomForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-5 col-sm-12">
+            <div class="row">
+                <div class="col-md-12">
+                    <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].GROUP_BY}}">{{vm.vari[0].GROUP_BY}}</legend>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <input type="radio" ng-model="vm.record.groupBy" value="AN"/>
+                                <label>{{vm.vari[0].ASSET_NUMBER}}</label>
+                            </div>
+                            <div class="col-md-4">
+                                <input type="radio" ng-model="vm.record.groupBy" value="DLC"/>
+                                <label>{{vm.vari[0].DATE_LAST_CALIBRATED}}</label>
+                            </div>
+                            <div class="col-md-4">
+                                <input type="radio" ng-model="vm.record.groupBy" value="DC"/>
+                                <label>{{vm.vari[0].DATE_COMPLETED}}</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-4">
+                                <input type="radio" ng-model="vm.record.groupBy" value="WC"/>
+                                <label>{{vm.vari[0].WORK_CENTER}}</label>
+                            </div>
+                            <div class="col-md-4">
+                                <input type="radio" ng-model="vm.record.groupBy" value="DS"/>
+                                <label>{{vm.vari[0].DATE_STARTED}}</label>
+                            </div>
+                            <div class="col-md-4">
+                                <input type="radio" ng-model="vm.record.groupBy" value="DNC"/>
+                                <label>{{vm.vari[0].DATE_NEXT_CALIBRATION}}</label>
+                            </div>
+                        </div>
+                    </fieldset>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+    
+<!-- Find Form -->
+<tiplocationfindform lang="vm.vari[0]" pagescope="vm"></tiplocationfindform>
+<tiptooltypefindform pagescope="vm" lang="vm.vari[0]"></tiptooltypefindform>
+<tipstockroomfindform pagescope="vm" lang="vm.vari[0]"></tipstockroomfindform>
+<tipworkcenterfindform pagescope="vm" lang="vm.vari[0]"></tipworkcenterfindform>
+<tipassetstatusfindform pagescope="vm" lang="vm.vari[0]"></tipassetstatusfindform>
+<tipstockroomlocfindform pagescope="vm" lang="vm.vari[0]"></tipstockroomlocfindform>    
+<tipassetnumberfindform lang="vm.vari[0]" pagescope="vm"> </tipassetnumberfindform>
