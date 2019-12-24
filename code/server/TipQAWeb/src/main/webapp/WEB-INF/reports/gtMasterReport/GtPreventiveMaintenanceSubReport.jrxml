@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="GtPreventiveMaintenanceSubReport" pageWidth="550" pageHeight="210" columnWidth="550" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="d4804a95-e4b5-463c-9236-52e4701982f0">
+	<property name="ireport.zoom" value="1.7715610000000017"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<field name="pmType" class="java.lang.String"/>
+	<field name="pmStatus" class="java.lang.String"/>
+	<field name="VNumber" class="java.lang.String"/>
+	<field name="commRefNum" class="java.lang.String"/>
+	<field name="maintainedIntOrExt" class="java.lang.String"/>
+	<field name="certificateNum" class="java.lang.String"/>
+	<field name="lastPmDate" class="java.util.Date"/>
+	<field name="pmDueDate" class="java.util.Date"/>
+	<field name="whoModified" class="java.lang.String"/>
+	<field name="dateModified" class="java.util.Date"/>
+	<field name="pmFrequency" class="java.lang.Long"/>
+	<field name="pmCalUses" class="java.lang.Long"/>
+	<field name="pmTotalNumUses" class="java.lang.Long"/>
+	<field name="intervalType" class="java.lang.String"/>
+	<field name="intervalsQtyToDate" class="java.math.BigDecimal"/>
+	<field name="pmLastIntervalCompleted" class="java.math.BigDecimal"/>
+	<field name="pmIntervalFrequency" class="java.math.BigDecimal"/>
+	<field name="pmIntervalsDue" class="java.math.BigDecimal"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="210" splitType="Stretch">
+			<staticText>
+				<reportElement x="4" y="3" width="120" height="15" uuid="2bfd335a-a713-4695-bdaf-02200bec1f49"/>
+				<textElement textAlignment="Right">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[PM Type]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="134" y="3" width="120" height="15" uuid="00eb590a-127c-4fd2-97a0-1d5a2699148a"/>
+				<textFieldExpression><![CDATA[$F{pmType}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="4" y="20" width="120" height="15" uuid="c7707c7a-44e6-4c0c-ad34-302a3700de97"/>
+				<textElement textAlignment="Right">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[PM Status]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="134" y="20" width="120" height="15" uuid="26b5453c-8cd4-4758-a775-7902687467f1"/>
+				<textFieldExpression><![CDATA[$F{pmStatus}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="4" y="37" width="120" height="15" uuid="894b5f86-9a47-4534-95c2-d20007011516"/>
+				<textElement textAlignment="Right">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Supplier]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="134" y="37" width="120" height="15" uuid="b0105cb1-7f0c-4b1b-a825-51ab1a257974"/>
+				<textFieldExpression><![CDATA[$F{VNumber}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="4" y="54" width="120" height="15" uuid="fedd1f3c-9ef0-4e80-83de-08eca3c847dc"/>
+				<textElement textAlignment="Right">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Procedure Code]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="134" y="54" width="120" height="15" uuid="dcc4c496-1a29-4199-a426-14d8516ba581"/>
+				<textFieldExpression><![CDATA[$F{commRefNum}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="4" y="70" width="120" height="15" uuid="59328dda-7d68-41c0-87b8-15a711a0047c"/>
+				<textElement textAlignment="Right">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Maintained (I or E)]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="134" y="70" width="120" height="15" uuid="5463e13f-eddf-4567-b758-3c23e4566dec"/>
+				<textFieldExpression><![CDATA[$F{maintainedIntOrExt}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="4" y="86" width="120" height="15" uuid="230527f4-fcaf-43db-9451-5f7624d10d90"/>
+				<textElement textAlignment="Right">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Certificate Number]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="134" y="86" width="120" height="15" uuid="07f51bd1-9cfb-485b-9c93-4acea541489a"/>
+				<textFieldExpression><![CDATA[$F{certificateNum}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="4" y="119" width="120" height="15" uuid="cafc688c-5ab9-4408-8add-a26f47abd68d"/>
+				<textElement textAlignment="Right">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Date Next PM Due]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="134" y="119" width="120" height="15" uuid="e02bd289-5f38-4d09-a616-08a4f62032d1"/>
+				<textFieldExpression><![CDATA[$F{pmDueDate}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="4" y="136" width="120" height="15" uuid="9281436d-88fd-454d-b524-44f14db32310"/>
+				<textElement textAlignment="Right">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Revised By]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="134" y="136" width="120" height="15" uuid="85cb9702-9db7-4f11-a55e-da90d3c0fa34"/>
+				<textFieldExpression><![CDATA[$F{whoModified}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="4" y="153" width="120" height="15" uuid="c70354b9-a403-4643-8a10-a9f5da77a99c"/>
+				<textElement textAlignment="Right">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Date Revised]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="134" y="153" width="120" height="15" uuid="bb04bc21-7f3b-4268-8766-8a44dc5a624c"/>
+				<textFieldExpression><![CDATA[$F{dateModified}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="134" y="102" width="120" height="15" uuid="a1d535c9-0822-431f-a6c6-c44781700ed4"/>
+				<textFieldExpression><![CDATA[$F{lastPmDate}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="4" y="102" width="120" height="15" uuid="fcea7c39-7388-437e-af39-b074da6cbe5d"/>
+				<textElement textAlignment="Right">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Date Last Maintained]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="267" y="3" width="120" height="15" uuid="8b2c944f-6a1b-4857-9bee-86c70a70aaf7"/>
+				<textElement textAlignment="Right">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Uses Frequency]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="397" y="20" width="120" height="15" uuid="72891f55-c41d-493f-a007-79224ab4233e"/>
+				<textFieldExpression><![CDATA[$F{pmCalUses}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="267" y="20" width="120" height="15" uuid="cb77c12b-d879-404f-a9fd-3c2ecc51b954"/>
+				<textElement textAlignment="Right">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Uses Since Last PM]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="397" y="3" width="120" height="15" uuid="06a43b0f-8d0a-4f7a-99b1-9350b766c1fb"/>
+				<textFieldExpression><![CDATA[$F{pmFrequency}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="267" y="37" width="120" height="15" uuid="a491cda4-f8fc-441d-8fa6-f4714d4184b4"/>
+				<textElement textAlignment="Right">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Total PM Uses To Date]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="397" y="37" width="120" height="15" uuid="a3fae104-eb9d-4485-b0a6-266558fd8da6"/>
+				<textFieldExpression><![CDATA[$F{pmTotalNumUses}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="267" y="54" width="120" height="15" uuid="0504dc03-c32a-49b3-9b80-9ff0c7b8374e"/>
+				<textElement textAlignment="Right">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Interval Type]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="397" y="54" width="120" height="15" uuid="1dd24086-e5f5-4818-9e27-caeb46ff7373"/>
+				<textFieldExpression><![CDATA[$F{intervalType}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="267" y="70" width="120" height="15" uuid="3e4172ba-4c78-48fa-911f-17fed550a962"/>
+				<textElement textAlignment="Right">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Current Interval]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="397" y="70" width="120" height="15" uuid="f1fe54f9-1fb7-4c89-9e95-898375127cae"/>
+				<textFieldExpression><![CDATA[$F{intervalsQtyToDate}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="267" y="86" width="120" height="15" uuid="805bff6f-0d25-4bf8-bc62-8beaebb7d8c9"/>
+				<textElement textAlignment="Right">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Last Interval Completed]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="397" y="86" width="120" height="15" uuid="0b19c723-3c22-4306-941c-2f875f02efa3"/>
+				<textFieldExpression><![CDATA[$F{pmLastIntervalCompleted}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="267" y="102" width="120" height="15" uuid="e675a8bb-a74e-4863-8a7c-7191cef1aedc"/>
+				<textElement textAlignment="Right">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[IntervalFrequency]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="267" y="118" width="120" height="15" uuid="5beeca61-b871-4ac7-b4af-959a11d4e354"/>
+				<textElement textAlignment="Right">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Interval Due]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="397" y="118" width="120" height="15" uuid="9549dcc0-b76f-4adb-a6fa-582fc9beb120"/>
+				<textFieldExpression><![CDATA[$F{pmIntervalsDue}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="397" y="103" width="120" height="15" uuid="1a66f505-e698-4d2d-8e61-1a77a17ae849"/>
+				<textFieldExpression><![CDATA[$F{pmIntervalFrequency}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

@@ -1,4 +1,4 @@
-// LINT_TAG E4DEDDD1A3B1861586BF5C1C6E76A6288E66FECAAE7355DBE30FDB748A2362D5
+// LINT_TAG 72243695F9CF86BA45556DAB8E6A8F0ED9741AC522504D5265F4E201BA9E25D6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dao.GtCalCriteriaSpecificCalibrationDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalRecordDAO;
 import com.tiptech.tipqadatamodel.dao.GtCommCritDAO;
 import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
+import com.tiptech.tipqadatamodel.dao.GtPreventMaintenanceDAO;
 import com.tiptech.tipqadatamodel.dao.GtProcessDAO;
 import com.tiptech.tipqadatamodel.dao.GtReportsDAO;
 import com.tiptech.tipqadatamodel.dao.GtRrHeaderDAO;
@@ -24,6 +25,7 @@ import com.tiptech.tipqadatamodel.domain.GtCommCritHist;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.GtRrDetail;
 import com.tiptech.tipqadatamodel.domain.GtRrResults;
+import com.tiptech.tipqadatamodel.domain.GtPreventMaintenance;
 import com.tiptech.tipqadatamodel.domain.GtStockRoom;
 import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.dto.CalibrationScheduleDTO;
@@ -38,6 +40,7 @@ import com.tiptech.tipqadatamodel.dto.PmScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.PmScheduleListDTO;
 import com.tiptech.tipqadatamodel.dto.PmScheduleObjDTO;
 import com.tiptech.tipqadatamodel.dto.GtLabelDTO;
+import com.tiptech.tipqadatamodel.dto.GtPreventMaintenanceRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcCalibResultsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessItemDTO;
 import com.tiptech.tipqadatamodel.dto.GtStdUsedReportResponseDTO;
@@ -154,6 +157,9 @@ public class GtReportService {
     
     @Autowired
     private GtRrHeaderDAO gtRrHeaderDAO;
+
+    @Autowired
+    private GtPreventMaintenanceDAO gtPreventMaintenanceDAO;
 
     public ReportResponseDTO generateCalibrationSchedule(GtCalibrationScheduleDTO req) throws JRException {
         ReportResponseDTO response = new ReportResponseDTO();
@@ -565,6 +571,18 @@ public class GtReportService {
         
         parameters.put("standardToolRelData", gtStandardToolRelDataSource);
         parameters.put("showStandardToolRel", (gtStdUsedList != null) && (!gtStdUsedList.isEmpty()));
+        
+        List<GtMaster> calibrationInspList = new ArrayList<>();
+        calibrationInspList.add(gtMaster);
+        JRBeanCollectionDataSource calibrationDataSource = new JRBeanCollectionDataSource(calibrationInspList);
+        parameters.put("calibrationInspData", calibrationDataSource);
+        
+        //GT Preventive Maintenance Sub-Report
+        GtPreventMaintenanceRequestDTO gtPreventRequestDTO = new GtPreventMaintenanceRequestDTO();
+        gtPreventRequestDTO.setToolNum(request.getToolNum());
+        List<GtPreventMaintenance> gtPreventMaintList = gtPreventMaintenanceDAO.getGtPreventMaintenance(buList, gtPreventRequestDTO);
+        JRBeanCollectionDataSource gtPreventMaintDataSource = new JRBeanCollectionDataSource(gtPreventMaintList);
+        parameters.put("preventMaintData", gtPreventMaintDataSource);
         
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
