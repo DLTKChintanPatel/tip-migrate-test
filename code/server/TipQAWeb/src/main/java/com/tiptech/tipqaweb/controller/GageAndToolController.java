@@ -1,4 +1,4 @@
-// LINT_TAG A51AB119E90692F71F57F6240963E539DDE837422774A2E728C91891CEA39D2F
+// LINT_TAG 82C96B7A1C833FE41ACBE6C15C51D0160E997C58CE4496A67E8C5E6AC3F8D73D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -49,6 +49,7 @@ import com.tiptech.tipqadatamodel.dto.GetCalRecordResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalibrationScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.GtCertificationLetterDTO;
 import com.tiptech.tipqadatamodel.dto.GtInactiveToolsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtOverdueAssetsReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtPmScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.GtPreviewCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtPreviewCritResponseDTO;
@@ -1037,6 +1038,34 @@ public class GageAndToolController {
         } catch (Exception e) {
             e.printStackTrace();
             logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/gt/generateOverdueAssetsReport", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> downloadGtOverdueAssetsReport(@RequestBody GtOverdueAssetsReportRequestDTO request) {
+        ResponseEntity<byte[]> response = null;
+        try {
+            if (request.validate()) {
+                ReportResponseDTO attachment = gtReportService.generateGtOverdueAssetsReport(request);
+                byte[] contents = attachment.getAttachment();
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_PDF);
+                String filename = attachment.getFilename();
+                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                        .filename(filename)
+                        .build(); 
+                headers.setContentDisposition(contentDisposition);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }
+        } catch (Exception e) {
+            logger.error("Error in OverdueAssets Report generation: " + e.getCause().getMessage());
             HttpHeaders headers = new HttpHeaders();
             headers.setContentDispositionFormData("", "");
             byte[] contents = new byte[0];

@@ -1,4 +1,4 @@
-// LINT_TAG 721BB0AE989F32DF72962263BA884A805C7A36BB637B76DBB323522D637859F5
+// LINT_TAG FC4F2C14FC76F88726BC44B03D70D326C94F9A7CDEDDEE82970C449EB32328EC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,16 +14,22 @@ import com.tiptech.tipqadatamodel.dto.GtCalibrationScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.GtCertificationLetterDTO;
 import com.tiptech.tipqadatamodel.dto.GtInactiveToolsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtInactiveToolsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtOverdueAssetsEmployeeTransactionReportPrintDTO;
+import com.tiptech.tipqadatamodel.dto.GtOverdueAssetsReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtOverdueAssetsSupplierTransactionReportPrintDTO;
 import com.tiptech.tipqadatamodel.dto.GtPmScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.PmScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.PmScheduleObjDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import java.sql.SQLException;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 import static java.util.Objects.isNull;
 import java.util.stream.Collectors;
 import org.hibernate.Session;
@@ -43,6 +49,9 @@ public class GtReportsDAO {
     
     @Autowired
     private SessionFactory sessionFactory;
+    
+    @Autowired
+    DateUtils dateUtils;
     
     public List<CalibrationScheduleDTO> calibrationScheduleGroup(GtCalibrationScheduleDTO req, List<String> businuessUnitList){
         StringBuilder sql = new StringBuilder(2048);
@@ -715,5 +724,349 @@ public class GtReportsDAO {
         sql.append("  ORDER BY GTYPE, STOCK_ROOM, GT_STATUS_CODE, TOOL_NUM ");
         
         return sql.toString();
+    }
+    
+    public List<GtOverdueAssetsEmployeeTransactionReportPrintDTO> getOverDueAssetsForEmployeeTransaction(GtOverdueAssetsReportRequestDTO request, Map parameters, List<String> businessUnitList) throws SQLException{
+        List<GtOverdueAssetsEmployeeTransactionReportPrintDTO> gtOverdueAssetList = new ArrayList<>();
+        String gtOverdueAssetsSQL = getGtOverdueAssetsEmployeeTransactionSQL(request);
+        NativeQuery gtOverdueAssetsQuery = getGtOverDueAssetEmployeeTransactionQuery(request, gtOverdueAssetsSQL, businessUnitList, parameters);
+        gtOverdueAssetList = getGtOverdueAssetCollectionForEmployeeTransaction(gtOverdueAssetsQuery);
+        return gtOverdueAssetList;
+    }
+    
+    String getGtOverdueAssetsEmployeeTransactionSQL(GtOverdueAssetsReportRequestDTO request){
+        StringBuilder query = new StringBuilder(1024);
+        
+        query.append("SELECT GT_TOOL_USE.TOOL_NUM, GT_TOOL_USE.GTYPE, GT_TOOL_USE.OUT_EMPLOYEE,\n");
+        query.append(" GT_TOOL_USE.ISSUED_TO_LOCATION, GT_TOOL_USE.BUSINESS_UNIT, GT_TOOL_USE.OUT_DATE, GT_TOOL_USE.DUE_DATE, \n");
+        query.append(" GT_TOOL_USE.WORK_ORDER, GT_TOOL_USE.OUT_LOCATION, GT_TOOL_USE.OUT_STOCK_ROOM,\n");
+        query.append(" GT_MASTER.TOOL_NUM_DESC, AC_IDS.FIRSTNAME, AC_IDS.LASTNAME");
+        
+        query.append(" FROM GT_TOOL_USE LEFT JOIN GT_MASTER ON\n");
+        query.append(" (GT_TOOL_USE.TOOL_NUM = GT_MASTER.TOOL_NUM)\n");
+        query.append(" AND (GT_TOOL_USE.BUSINESS_UNIT = GT_MASTER.BUSINESS_UNIT) \n");
+        query.append(", AC_IDS");
+        
+        query.append(" WHERE (GT_TOOL_USE.GTYPE = GT_MASTER.GTYPE)\n");
+        query.append(" AND (GT_TOOL_USE.OUT_EMPLOYEE = AC_IDS.LOGINID)\n");
+        query.append(" AND (GT_MASTER.R_STATUS = 'A')");
+        
+        if(!isNullorEmpty(request.getStockRoom())){
+            query.append(" AND (GT_TOOL_USE.OUT_STOCK_ROOM = :stockRoom)");
+        }
+        
+        if(!isNullorEmpty(request.getEmployee())){
+            query.append(" AND (GT_TOOL_USE.OUT_EMPLOYEE = :employee)");
+        }
+        
+        if(!isNullorEmpty(request.getAssetType())){
+            query.append(" AND (GT_TOOL_USE.GTYPE = :assetType)");
+        }
+        
+        query.append(" AND (GT_TOOL_USE.BUSINESS_UNIT = :businessUnit )");
+        
+        if(!isNullorEmpty(request.getStockRoomLocation())){
+            query.append(" AND (GT_TOOL_USE.OUT_LOCATION = :stockRoomLocation)");
+        }
+        
+        if(!isNullorEmpty(request.getLocationCode())){
+            query.append(" AND (GT_TOOL_USE.ISSUED_TO_LOCATION = :locCode)");
+        }
+        
+        if(request.getDateCreatedFrom() != null){
+            query.append(" AND ((GT_TOOL_USE.DUE_DATE >= :creationDateFrom) AND ");
+            if(request.getDateCreatedTo() != null){
+                query.append("(GT_TOOL_USE.DUE_DATE <= :creationDateTo)) ");
+            }
+            else{
+                query.append("(GT_TOOL_USE.DUE_DATE <= :currentDate)) ");
+            }
+        }
+         
+        query.append(" AND GT_TOOL_USE.DUE_DATE < :currentDate");
+        query.append(" AND  (GT_TOOL_USE.TOOL_NUM_STATUS = 'O')");
+        query.append(" ORDER BY GT_TOOL_USE.GTYPE, GT_TOOL_USE.OUT_STOCK_ROOM, ");
+        query.append(" GT_TOOL_USE.OUT_EMPLOYEE, GT_TOOL_USE.TOOL_NUM");
+        
+        return query.toString();
+    }
+    
+    public NativeQuery getGtOverDueAssetEmployeeTransactionQuery(GtOverdueAssetsReportRequestDTO request, String sql, List<String> businessUnitList, Map parameters) throws SQLException{
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql);
+        
+        if(!isNullorEmpty(request.getStockRoom())){
+            query.setParameter("stockRoom", request.getStockRoom());
+        }
+        
+        if(!isNullorEmpty(request.getEmployee())){
+            query.setParameter("employee", request.getEmployee());
+        }
+        
+        if(!isNullorEmpty(request.getAssetType())){
+            query.setParameter("assetType", request.getAssetType());
+        }
+        
+        query.setParameter("businessUnit", request.getBusinessUnit());
+        
+        
+        if(!isNullorEmpty(request.getStockRoomLocation())){
+            query.setParameter("stockRoomLocation", request.getStockRoomLocation());
+        }
+        
+        if(!isNullorEmpty(request.getLocationCode())){
+            query.setParameter("locCode", request.getLocationCode());
+        }
+        
+        Date currentDate = dateUtils.getCurrentDBDate();
+        if(request.getDateCreatedFrom() != null){
+            query.setParameter("creationDateFrom", request.getDateCreatedFrom());
+            if(request.getDateCreatedTo() != null){
+                query.setParameter("creationDateTo", request.getDateCreatedTo());
+            }
+        }
+        query.setParameter("currentDate", currentDate);
+        if(request.isShowSqlQuery()){
+            parameters.put("sqlString", sql);
+        }
+        
+        return query;
+    }
+    
+    public List<GtOverdueAssetsEmployeeTransactionReportPrintDTO> getGtOverdueAssetCollectionForEmployeeTransaction(NativeQuery query){
+        List<GtOverdueAssetsEmployeeTransactionReportPrintDTO> gtOverdueAssetList = new ArrayList<>();
+        List<Object[]> queryResult = query.list();
+        String currentEmployeeLoginId = "", 
+               currentEmployeefName = "", 
+               currentEmployeelName = "", 
+               currentStockRoom = "", 
+               currentAssetType = "";
+        
+        for(Object[] result: queryResult){
+            GtOverdueAssetsEmployeeTransactionReportPrintDTO newRecord = new GtOverdueAssetsEmployeeTransactionReportPrintDTO();
+            newRecord.setToolNum((String) result[0]);
+            newRecord.setAssetType((String) result[1]);
+            newRecord.setLoginId((String) result[2]);
+            newRecord.setLocCode((String) result[3]);
+            newRecord.setDateTaken((Date) result[5]);
+            newRecord.setDateDue((Date) result[6]);
+            newRecord.setWorkOrder((String) result[7]);
+            newRecord.setStockRoom((String) result[9]);
+            newRecord.setToolDesc((String) result[10]);
+            newRecord.setFirstName((String) result[11]);
+            newRecord.setLastName((String) result[12]);
+            
+            if(isNullorEmpty(currentStockRoom) || isNullorEmpty(currentAssetType)){
+                currentAssetType = (String) result[1];
+                currentStockRoom = (String) result[9];
+                newRecord.setIsNewAssetOrStock(Boolean.TRUE);
+            }else{
+                if(!currentAssetType.equals((String) result[1]) || !currentStockRoom.equals((String) result[9])){
+                    currentAssetType = (String) result[1];
+                    currentStockRoom = (String) result[9];
+                    newRecord.setIsNewAssetOrStock(Boolean.TRUE);
+                }
+                else{
+                    newRecord.setIsNewAssetOrStock(Boolean.FALSE);
+                }
+            }
+            
+            if(isNullorEmpty(currentEmployeeLoginId)){
+                currentEmployeeLoginId = (String) result[2];
+                currentEmployeefName = (String) result[11];
+                currentEmployeelName = (String) result[12];
+                newRecord.setIsNewEmployee(Boolean.TRUE);
+            }
+            else {
+                if (!currentEmployeeLoginId.equals((String) result[2])
+                        || currentEmployeefName.equals((String) result[11])
+                        || currentEmployeelName.equals((String) result[12])
+                        || newRecord.isIsNewAssetOrStock()) {
+                    currentEmployeeLoginId = (String) result[2];
+                    currentEmployeefName = (String) result[11];
+                    currentEmployeelName = (String) result[12];
+                    newRecord.setIsNewEmployee(Boolean.TRUE);
+                } else {
+                    newRecord.setIsNewEmployee(Boolean.FALSE);
+                }
+            }
+            gtOverdueAssetList.add(newRecord);
+        }
+        if(gtOverdueAssetList.size() <= 0){
+            GtOverdueAssetsEmployeeTransactionReportPrintDTO newRecord = new GtOverdueAssetsEmployeeTransactionReportPrintDTO();
+            newRecord.setIsNewAssetOrStock(true);
+            newRecord.setIsNewEmployee(true);
+            gtOverdueAssetList.add(newRecord);
+        }
+        
+        return gtOverdueAssetList;
+    }
+    
+    public List<GtOverdueAssetsSupplierTransactionReportPrintDTO> getOverDueAssetsForSupplierTransaction(GtOverdueAssetsReportRequestDTO request, Map parameters, List<String> businessUnitList) throws SQLException{
+        List<GtOverdueAssetsSupplierTransactionReportPrintDTO> gtOverdueAssetList = new ArrayList<>();
+        String gtOverdueAssetsSQL = getGtOverdueAssetsSupplierTransactionSQL(request);
+        NativeQuery gtOverdueAssetsQuery = getGtOverDueAssetSupplierTransactionQuery(request, gtOverdueAssetsSQL, businessUnitList, parameters);
+        gtOverdueAssetList = getGtOverdueAssetCollectionForSupplierTransaction(gtOverdueAssetsQuery);
+        return gtOverdueAssetList;
+    }
+    
+    public String getGtOverdueAssetsSupplierTransactionSQL(GtOverdueAssetsReportRequestDTO request){
+        StringBuilder query = new StringBuilder(1024);
+        
+        query.append("SELECT GT_VEND_USE.TOOL_NUM, GT_VEND_USE.GTYPE, GT_VEND_USE.V_NUMBER, GT_VEND_USE.BUSINESS_UNIT, \n");
+        query.append(" GT_VEND_USE.OUT_EMPLOYEE, GT_VEND_USE.OUT_DATE, GT_VEND_USE.OUT_LOCATION, GT_VEND_USE.OUT_STOCK_ROOM, \n");
+        query.append(" GT_VEND_USE.DUE_DATE, GT_MASTER.TOOL_NUM_DESC, G_VENDOR.V_NAME");
+        
+        query.append(" FROM GT_VEND_USE LEFT JOIN GT_MASTER ON\n");
+        query.append(" (GT_VEND_USE.TOOL_NUM = GT_MASTER.TOOL_NUM)\n");
+        query.append(" AND (GT_VEND_USE.BUSINESS_UNIT = GT_MASTER.BUSINESS_UNIT)\n");
+        query.append(" LEFT JOIN G_VENDOR ON\n");
+        query.append(" (GT_VEND_USE.V_NUMBER = G_VENDOR.V_NUMBER)\n");
+        query.append(" AND (G_VENDOR.BUSINESS_UNIT IN (:businessUnits))");
+        
+        query.append(" WHERE (GT_VEND_USE.GTYPE = GT_MASTER.GTYPE)\n");
+        query.append(" AND (GT_VEND_USE.V_NUMBER = G_VENDOR.V_NUMBER)\n");
+        query.append(" AND (GT_MASTER.R_STATUS = 'A')\n" );
+        query.append(" AND (GT_VEND_USE.GTYPE = GT_MASTER.GTYPE)");
+        
+        if(!isNullorEmpty(request.getStockRoom())){
+            query.append(" AND (GT_VEND_USE.OUT_STOCK_ROOM = :stockRoom)");
+        }
+        
+        if(!isNullorEmpty(request.getSupplier())){
+            query.append(" AND (GT_VEND_USE.V_NUMBER = :supplier)");
+        }
+        
+        if(!isNullorEmpty(request.getAssetType())){
+            query.append(" AND (GT_VEND_USE.GTYPE = :assetType)");
+        }
+        
+        query.append(" AND (GT_VEND_USE.BUSINESS_UNIT = :businessUnit )");
+        
+        if(!isNullorEmpty(request.getStockRoomLocation())){
+            query.append(" AND (GT_VEND_USE.OUT_LOCATION = :stockRoomLocation)");
+        }
+        
+        if(request.getDateCreatedFrom() != null){
+            query.append(" AND ((GT_VEND_USE.DUE_DATE >= :creationDateFrom) AND ");
+            if(request.getDateCreatedTo() != null){
+                query.append("(GT_VEND_USE.DUE_DATE <= :creationDateTo)) ");
+            }
+            else{
+                query.append("(GT_VEND_USE.DUE_DATE <= :currentDate)) ");
+            }
+        }
+         
+        query.append(" AND GT_VEND_USE.DUE_DATE < :currentDate");
+        query.append(" AND  (GT_VEND_USE.TOOL_NUM_STATUS = 'O')");
+        query.append(" ORDER BY GT_VEND_USE.GTYPE, GT_VEND_USE.OUT_STOCK_ROOM, ");
+        query.append(" GT_VEND_USE.V_NUMBER");
+        
+        return query.toString();
+    }
+    
+    public NativeQuery getGtOverDueAssetSupplierTransactionQuery(GtOverdueAssetsReportRequestDTO request, String sql, List<String> businessUnitList, Map parameters) throws SQLException{
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql);
+        
+        if(!isNullorEmpty(request.getStockRoom())){
+            query.setParameter("stockRoom", request.getStockRoom());
+        }
+        
+        if(!isNullorEmpty(request.getSupplier())){
+            query.setParameter("supplier", request.getSupplier());
+        }
+        
+        if(!isNullorEmpty(request.getAssetType())){
+            query.setParameter("assetType", request.getAssetType());
+        }
+        
+        query.setParameterList("businessUnit", businessUnitList);
+        query.setParameter("businessUnit", request.getBusinessUnit());
+        
+        
+        if(!isNullorEmpty(request.getStockRoomLocation())){
+            query.setParameter("stockRoomLocation", request.getStockRoomLocation());
+        }
+        
+        Date currentDate = dateUtils.getCurrentDBDate();
+        if(request.getDateCreatedFrom() != null){
+            query.setParameter("creationDateFrom", request.getDateCreatedFrom());
+            sql = sql.replace(":creationDateFrom", "'" + request.getDateCreatedFrom() + "'");
+            if(request.getDateCreatedTo() != null){
+                query.setParameter("creationDateTo", request.getDateCreatedTo());
+                sql = sql.replace(":creationDateTo", "'" + request.getDateCreatedTo() + "'");
+            }
+        }
+        query.setParameter("currentDate", currentDate);
+        if(request.isShowSqlQuery()){
+            parameters.put("sqlString", sql);
+        }
+        
+        return query;
+    }
+    
+    public List<GtOverdueAssetsSupplierTransactionReportPrintDTO> getGtOverdueAssetCollectionForSupplierTransaction(NativeQuery query){
+        List<GtOverdueAssetsSupplierTransactionReportPrintDTO> gtOverdueAssetList = new ArrayList<>();
+        List<Object[]> queryResult = query.list();
+        String currentVNumber = "", 
+               currentVName = "", 
+               currentStockRoom = "", 
+               currentAssetType = "";
+        
+        for(Object[] result: queryResult){
+            GtOverdueAssetsSupplierTransactionReportPrintDTO newRecord = new GtOverdueAssetsSupplierTransactionReportPrintDTO();
+            newRecord.setToolNum((String) result[0]);
+            newRecord.setAssetType((String) result[1]);
+            newRecord.setvNumber((String) result[2]);
+            newRecord.setEmployee((String) result[4]);
+            newRecord.setDateTaken((Date) result[5]);
+            newRecord.setStockRoomLoc((String) result[6]);
+            newRecord.setStockRoom((String) result[7]);
+            newRecord.setDateDue((Date) result[8]);
+            newRecord.setToolDesc((String) result[9]);
+            newRecord.setvName((String) result[10]);
+            
+            if(isNullorEmpty(currentStockRoom) || isNullorEmpty(currentAssetType)){
+                currentAssetType = (String) result[1];
+                currentStockRoom = (String) result[7];
+                newRecord.setIsNewAssetOrStock(Boolean.TRUE);
+            }else{
+                if(!currentAssetType.equals((String) result[1]) || !currentStockRoom.equals((String) result[9])){
+                    currentAssetType = (String) result[1];
+                    currentStockRoom = (String) result[7];
+                    newRecord.setIsNewAssetOrStock(Boolean.TRUE);
+                }
+                else{
+                    newRecord.setIsNewAssetOrStock(Boolean.FALSE);
+                }
+            }
+            
+            if(isNullorEmpty(currentVNumber)){
+                currentVNumber = (String) result[2];
+                currentVName = (String) result[10];
+                newRecord.setIsNewSupplier(Boolean.TRUE);
+            }
+            else {
+                if (!currentVNumber.equals((String) result[2])
+                        || currentVName.equals((String) result[10])
+                        || newRecord.isIsNewAssetOrStock()) {
+                    currentVNumber = (String) result[2];
+                    currentVName = (String) result[10];
+                    newRecord.setIsNewSupplier(Boolean.TRUE);
+                } else {
+                    newRecord.setIsNewSupplier(Boolean.FALSE);
+                }
+            }
+            gtOverdueAssetList.add(newRecord);
+        }
+        if(gtOverdueAssetList.size() <= 0){
+            GtOverdueAssetsSupplierTransactionReportPrintDTO newRecord = new GtOverdueAssetsSupplierTransactionReportPrintDTO();
+            newRecord.setIsNewAssetOrStock(true);
+            newRecord.setIsNewSupplier(true);
+            gtOverdueAssetList.add(newRecord);
+        }
+        
+        return gtOverdueAssetList;
     }
 }

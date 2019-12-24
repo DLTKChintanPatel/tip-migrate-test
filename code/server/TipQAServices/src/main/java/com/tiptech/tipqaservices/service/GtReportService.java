@@ -1,4 +1,4 @@
-// LINT_TAG B501D43BD8E18B931F7F54C2885AEF41540681D2F881EE800702B3EFB9C2C859
+// LINT_TAG 439C7A3EEE1A45E91742BF50DED6F19514CB3E20C61375C2E8626DEF48C61B31
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,6 +31,9 @@ import com.tiptech.tipqadatamodel.dto.PmScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.PmScheduleListDTO;
 import com.tiptech.tipqadatamodel.dto.PmScheduleObjDTO;
 import com.tiptech.tipqadatamodel.dto.GtLabelDTO;
+import com.tiptech.tipqadatamodel.dto.GtOverdueAssetsEmployeeTransactionReportPrintDTO;
+import com.tiptech.tipqadatamodel.dto.GtOverdueAssetsReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtOverdueAssetsSupplierTransactionReportPrintDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsListDTO;
 import com.tiptech.tipqadatamodel.dto.gtToolCriteriaDTO;
@@ -43,6 +46,7 @@ import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.sql.SQLException;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -437,6 +441,51 @@ public class GtReportService {
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
         reportService.exportToPdf(jasperPrint, response, "Inactive Tools.pdf");
+        return response;
+    }
+    
+    public ReportResponseDTO generateGtOverdueAssetsReport(GtOverdueAssetsReportRequestDTO request) throws JRException, SQLException {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"gtOverdueAssets" + File.separator;
+        if("E".equals(request.getTransactionBy())){
+            response = fillJasperforEmployeeTransaction(request, compiledReportFilePath + "gtOverdueAssetsReportForEmployeeTransaction.jasper");
+        }
+        else if("S".equals(request.getTransactionBy())){
+            response = fillJasperforSupplierTransaction(request, compiledReportFilePath + "gtOverdueAssetsReportForSupplierTransaction.jasper");
+        }
+        return response;
+    }
+    
+    public ReportResponseDTO fillJasperforEmployeeTransaction(GtOverdueAssetsReportRequestDTO request, String compiledReportFilePath) throws JRException, SQLException{
+        ReportResponseDTO response = new ReportResponseDTO();
+        List<GtOverdueAssetsEmployeeTransactionReportPrintDTO> gtOverdueAssetList = new ArrayList<>();
+        Map parameters = new HashMap();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        gtOverdueAssetList.addAll(gtReportsDAO.getOverDueAssetsForEmployeeTransaction(request, parameters, businessUnits));
+        JRBeanCollectionDataSource gtOverdueAssetSource = new JRBeanCollectionDataSource(gtOverdueAssetList);
+        parameters.put("reportHeader", "Overdue Assets");
+        parameters.put("groupByName", "Employee");
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, gtOverdueAssetSource);
+        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        reportService.exportToPdf(jasperPrint, response, "Overdue Assets.pdf");
+        return response;
+    }
+    
+    public ReportResponseDTO fillJasperforSupplierTransaction(GtOverdueAssetsReportRequestDTO request, String compiledReportFilePath) throws JRException, SQLException{
+        ReportResponseDTO response = new ReportResponseDTO();
+        List<GtOverdueAssetsSupplierTransactionReportPrintDTO> gtOverdueAssetList = new ArrayList<>();
+        Map parameters = new HashMap();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        gtOverdueAssetList.addAll(gtReportsDAO.getOverDueAssetsForSupplierTransaction(request, parameters, businessUnits));
+        JRBeanCollectionDataSource gtOverdueAssetSource = new JRBeanCollectionDataSource(gtOverdueAssetList);
+        parameters.put("reportHeader", "Overdue Assets");
+        parameters.put("groupByName", "Supplier");
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, gtOverdueAssetSource);
+        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        reportService.exportToPdf(jasperPrint, response, "Overdue Assets.pdf");
         return response;
     }
 }
