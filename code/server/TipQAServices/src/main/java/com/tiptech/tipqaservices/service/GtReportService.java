@@ -1,4 +1,4 @@
-// LINT_TAG 8CD550993B01C297B4CC58D8908EDFC5FC15141D908CA3DBE28C01D9F9BCE1F5
+// LINT_TAG E4DEDDD1A3B1861586BF5C1C6E76A6288E66FECAAE7355DBE30FDB748A2362D5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.dao.GtCommCritDAO;
 import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
 import com.tiptech.tipqadatamodel.dao.GtProcessDAO;
 import com.tiptech.tipqadatamodel.dao.GtReportsDAO;
+import com.tiptech.tipqadatamodel.dao.GtRrHeaderDAO;
 import com.tiptech.tipqadatamodel.dao.GtStockRoomDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolCriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.GtTypeDOA;
@@ -21,12 +22,15 @@ import com.tiptech.tipqadatamodel.domain.GtCalRecord;
 import com.tiptech.tipqadatamodel.domain.GtCommCrit;
 import com.tiptech.tipqadatamodel.domain.GtCommCritHist;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
+import com.tiptech.tipqadatamodel.domain.GtRrDetail;
+import com.tiptech.tipqadatamodel.domain.GtRrResults;
 import com.tiptech.tipqadatamodel.domain.GtStockRoom;
 import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.dto.CalibrationScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.CalibrationScheduleListDTO;
 import com.tiptech.tipqadatamodel.dto.CalibrationScheduleObjDTO;
 import com.tiptech.tipqadatamodel.dto.CertificationLetterDTO;
+import com.tiptech.tipqadatamodel.dto.GageRRAnalysisObj;
 import com.tiptech.tipqadatamodel.dto.GtCalibrationScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.GtCertificationLetterDTO;
 import com.tiptech.tipqadatamodel.dto.GtPmScheduleDTO;
@@ -49,8 +53,14 @@ import com.tiptech.tipqaservices.dto.GtCalResultRequestDTO;
 import com.tiptech.tipqaservices.dto.GtMasterReportRequestDTO;
 import com.tiptech.tipqaservices.dto.GtProcCalibPmResultsRequestDTO;
 import com.tiptech.tipqaservices.dto.GtProcessReportRequestDTO;
+import com.tiptech.tipqaservices.dto.GtRRAnalysisReportRequestDTO;
+import com.tiptech.tipqaservices.dto.GtRRReportTableChartDTO;
+import com.tiptech.tipqaservices.dto.GtRRReportTableDTO;
+import com.tiptech.tipqaservices.dto.GtRRReportXYChartDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+import com.tiptech.tipqaservices.enums.ReportEnums.GT_RR_APPRAISER_CHART_SERIES_TYPE;
+import edu.emory.mathcs.backport.java.util.Collections;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.File;
@@ -59,12 +69,14 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.math.BigDecimal;
 import java.nio.file.Files;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -139,6 +151,9 @@ public class GtReportService {
     
     @Autowired
     private MemoService memoService;
+    
+    @Autowired
+    private GtRrHeaderDAO gtRrHeaderDAO;
 
     public ReportResponseDTO generateCalibrationSchedule(GtCalibrationScheduleDTO req) throws JRException {
         ReportResponseDTO response = new ReportResponseDTO();
@@ -662,7 +677,7 @@ public class GtReportService {
         JRBeanCollectionDataSource gtProcessReportDataSource = new JRBeanCollectionDataSource(gtProcessReportData);
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, gtProcessReportDataSource);
-        System.out.println("GT Master Report filling time : " + (System.currentTimeMillis() - start));
+        System.out.println("GT Process Report filling time : " + (System.currentTimeMillis() - start));
 
         reportService.exportToPdf(jasperPrint, response, "GT_PROCESS_" + request.getToolNum()+ ".pdf");
 
@@ -716,5 +731,215 @@ public class GtReportService {
         }
         
         return response;
+    }
+    
+    public ReportResponseDTO generateGtRRAnalysisReport(GtRRAnalysisReportRequestDTO request) throws JRException, FileNotFoundException, IOException, Throwable {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator
+                + "WEB-INF" + File.separator + "reports" + File.separator
+                + "gtRRReport" + File.separator + "GtRRReport.jasper";
+
+        ReportResponseDTO responsePdf = this.fillGtRRAnalysisReport(compiledReportFilePath, request);
+        response = responsePdf;
+        return response;
+    }
+
+    public ReportResponseDTO fillGtRRAnalysisReport(String compiledReportFilePath, GtRRAnalysisReportRequestDTO request) throws JRException, Throwable {
+        ReportResponseDTO response = new ReportResponseDTO();
+        List<GageRRAnalysisObj> headerResponse = gtRrHeaderDAO
+                .getGageRRAnalysisObjBySessionNumber(request.getGtrrsn(), request.getBusinessUnit());
+
+        if (headerResponse == null || headerResponse.isEmpty()) {
+            throw new Throwable("GT RR Header record not found for session number: "+ request.getGtrrsn());
+        }
+        
+        Map parameters = new HashMap();
+        List<GtRrDetail> gtRrDetailList = gtRrHeaderDAO.getRRDetail(request.getGtrrsn(), request.getBusinessUnit());
+        adjustGtRRDetailsList(gtRrDetailList);
+        
+        List<GtRrResults> gtRrResultList = gtRrHeaderDAO.getRRResults(request.getGtrrsn(), request.getBusinessUnit());
+        if(gtRrResultList == null) {
+            gtRrResultList = new ArrayList<>();
+        }
+        adjustGtRrResultList(gtRrResultList);
+        
+        List<GtRRReportTableChartDTO> tableChartData = new ArrayList<>();
+        for(int i=1;i<=3;i++) {
+            final long index = i;
+            tableChartData.add(getChartTableDataForSessionSn(index,
+                    gtRrDetailList.get(i-1),
+                    gtRrResultList.stream()
+                            .filter(result -> result.getSessionSn() == index)
+                            .collect(Collectors.toList()),
+                    headerResponse.get(0)
+                    ));
+        }
+        
+        parameters.put("tableChartsData", new JRBeanCollectionDataSource(tableChartData));
+
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager
+                .fillReport(compiledReportFilePath,
+                         parameters,
+                         new JRBeanCollectionDataSource(headerResponse));
+        System.out.println("GT RR Analysis Report filling time : " + (System.currentTimeMillis() - start));
+
+        reportService.exportToPdf(jasperPrint, response, "GT_RR_Analysis_" + request.getGtrrsn() + ".pdf");
+
+        return response;
+    }
+    
+    private GtRRReportTableChartDTO getChartTableDataForSessionSn(long sessionSn,
+            GtRrDetail gtRrDetail, List<GtRrResults> gtRrResultList, GageRRAnalysisObj gtRrHeader) {
+        GtRRReportTableChartDTO tableChartData = new GtRRReportTableChartDTO();
+
+        copyProperties(gtRrDetail, tableChartData);
+        tableChartData.setAppraiser(String.valueOf((char)('A' + sessionSn - 1)));
+        
+        GtRRReportTableDTO avgTableRow = new GtRRReportTableDTO();
+        GtRRReportTableDTO rangeTableRow = new GtRRReportTableDTO();
+        
+        tableChartData.setTableData(populateGtRRReportTableData(gtRrDetail, gtRrResultList,
+                avgTableRow, rangeTableRow));
+        
+        tableChartData.setAverageData(populateGtRRReportChartData(avgTableRow, gtRrHeader.getXucl(),
+                gtRrHeader.getXlcl(), gtRrHeader.getXbarbar()));
+        
+        tableChartData.setRangeData(populateGtRRReportChartData(rangeTableRow, gtRrHeader.getRucl(),
+                gtRrHeader.getRlcl(), gtRrHeader.getRbarbar()));
+        
+        return tableChartData;
+    }
+    
+    private void adjustGtRRDetailsList(List<GtRrDetail> gtRrDetailList) {
+        List<Long> sessionFromDetailList = new ArrayList<>();
+        if(gtRrDetailList != null && !gtRrDetailList.isEmpty()) {
+            sessionFromDetailList = gtRrDetailList.stream()
+                    .map(detail -> (Long) detail.getSessionSn())
+                    .collect(Collectors.toList());
+        }
+        
+        for(long i=1; i<=3; i++) {
+            if(!sessionFromDetailList.contains((Long) i)) {
+                GtRrDetail newGtRrDetail =new GtRrDetail();
+                newGtRrDetail.setSessionSn(i);
+                gtRrDetailList.add(newGtRrDetail);
+            }
+        }
+        
+        Collections.sort(gtRrDetailList, (Comparator<GtRrDetail>) (GtRrDetail a, GtRrDetail b) -> {
+            return (a.getSessionSn() < b.getSessionSn()) ? -1: 1 ;
+        });
+    }
+    
+    private void adjustGtRrResultList(List<GtRrResults> gtRrResultList) {
+        for(long i=1; i<=3; i++) {
+            adjustGtRrResultListForSessionSn(gtRrResultList, i);
+        }
+        Collections.sort(gtRrResultList, (Comparator<GtRrResults>) (GtRrResults a, GtRrResults b) -> {
+            if(a.getSessionSn() == b.getSessionSn()) {
+                return (a.getTrialNumber() < b.getTrialNumber()) ? -1: 1;
+            }
+            return (a.getSessionSn() < b.getSessionSn()) ? -1: 1;
+        });
+    }
+    
+    private void adjustGtRrResultListForSessionSn(List<GtRrResults> mainGtRrResultList, long sessionSn) {
+        List<GtRrResults> gtRrResultList = new ArrayList<>();
+        if(mainGtRrResultList != null) {
+            gtRrResultList = mainGtRrResultList
+                    .stream()
+                    .filter(result -> result.getSessionSn() == sessionSn)
+                    .collect(Collectors.toList());
+        }
+        List<Long> trialFromResultList = gtRrResultList.stream()
+                .map(result -> (Long) result.getTrialNumber())
+                .collect(Collectors.toList());
+        
+        for(long i=1; i<=3; i++) {
+            if(!trialFromResultList.contains((Long) i)) {
+                GtRrResults newGtRrResult =new GtRrResults();
+                newGtRrResult.setSessionSn(sessionSn);
+                newGtRrResult.setTrialNumber(i);
+                mainGtRrResultList.add(newGtRrResult);
+            }
+        }
+    }
+    
+    private List<GtRRReportTableDTO> populateGtRRReportTableData(GtRrDetail gtRrDetail, 
+            List<GtRrResults> gtRrResultList, GtRRReportTableDTO avgTableRow,
+            GtRRReportTableDTO rangeTableRow) {
+        List<GtRRReportTableDTO> tableData =  new ArrayList<>();
+        for(GtRrResults result: gtRrResultList) {
+            GtRRReportTableDTO tableRow = new GtRRReportTableDTO();
+            copyProperties(result, tableRow);
+            tableRow.setName("Trial "+ result.getTrialNumber());
+            tableData.add(tableRow);
+        }
+        
+        avgTableRow.setName("Average");
+        avgTableRow.setShowXbar(false);
+        avgTableRow.setTest1(gtRrDetail.getAvg1());
+        avgTableRow.setTest2(gtRrDetail.getAvg2());
+        avgTableRow.setTest3(gtRrDetail.getAvg3());
+        avgTableRow.setTest4(gtRrDetail.getAvg4());
+        avgTableRow.setTest5(gtRrDetail.getAvg5());
+        avgTableRow.setTest6(gtRrDetail.getAvg6());
+        avgTableRow.setTest7(gtRrDetail.getAvg7());
+        avgTableRow.setTest8(gtRrDetail.getAvg8());
+        avgTableRow.setTest9(gtRrDetail.getAvg9());
+        avgTableRow.setTest10(gtRrDetail.getAvg10());
+        tableData.add(avgTableRow);
+        
+        rangeTableRow.setName("Range");
+        rangeTableRow.setShowXbar(false);
+        rangeTableRow.setTest1(gtRrDetail.getRange1());
+        rangeTableRow.setTest2(gtRrDetail.getRange2());
+        rangeTableRow.setTest3(gtRrDetail.getRange3());
+        rangeTableRow.setTest4(gtRrDetail.getRange4());
+        rangeTableRow.setTest5(gtRrDetail.getRange5());
+        rangeTableRow.setTest6(gtRrDetail.getRange6());
+        rangeTableRow.setTest7(gtRrDetail.getRange7());
+        rangeTableRow.setTest8(gtRrDetail.getRange8());
+        rangeTableRow.setTest9(gtRrDetail.getRange9());
+        rangeTableRow.setTest10(gtRrDetail.getRange10());
+        tableData.add(rangeTableRow);
+        
+        return tableData;
+    }
+    
+    private List<GtRRReportXYChartDTO> populateGtRRReportChartData(GtRRReportTableDTO xbarData,
+            BigDecimal ucl, BigDecimal lcl, BigDecimal xbarbar) {
+        List<GtRRReportXYChartDTO> points = new ArrayList<>();
+        
+        addPointsToXYChartDTOList(points, 1, 10, ucl,
+                GT_RR_APPRAISER_CHART_SERIES_TYPE.UCL.getValue());
+        addPointsToXYChartDTOList(points, 1, 10, lcl,
+                GT_RR_APPRAISER_CHART_SERIES_TYPE.LCL.getValue());
+        addPointsToXYChartDTOList(points, 1, 10, xbarbar,
+                GT_RR_APPRAISER_CHART_SERIES_TYPE.XBARBAR.getValue());
+        
+        for(int i=1;i<=10;i++) {
+            GtRRReportXYChartDTO point = new GtRRReportXYChartDTO();
+            point.setSeries(GT_RR_APPRAISER_CHART_SERIES_TYPE.XBAR.getValue());
+            point.setTestNo(i);
+            BigDecimal value = xbarData.getTestValueByIndex(i);
+            point.setValue(value == null ? null :value.doubleValue());
+            points.add(point);
+        }
+        
+        return points;
+    }
+    
+    private void addPointsToXYChartDTOList(List<GtRRReportXYChartDTO> points, int start, int end,
+            BigDecimal value, String series) {
+        for(int i=start; i<=end; i++) {
+            GtRRReportXYChartDTO point = new GtRRReportXYChartDTO();
+            point.setSeries(series);
+            point.setTestNo(i);
+            point.setValue(value == null ? null :value.doubleValue());
+            points.add(point);
+        }
     }
 }
