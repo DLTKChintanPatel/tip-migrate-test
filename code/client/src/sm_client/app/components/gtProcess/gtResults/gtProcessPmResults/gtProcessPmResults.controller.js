@@ -44,6 +44,8 @@ class GtProcessPmResultsController extends GtResultController {
         this.historyList = [];
         this.userData = this.dataService.getUser().getUserData();
         this.findFormLoaded = {};
+        this.$stateParams = $stateParams;
+        this.loadDataFlag = true;
 
         let self = this;
         this.loadPmSchedulingGridData();
@@ -151,6 +153,10 @@ class GtProcessPmResultsController extends GtResultController {
                     this.loadCalResults();
                     this.loadUILayout();
                     this.loadResultRemarks();
+                    if (this.$stateParams.ncNumber && this.$stateParams.ncStatus && this.loadDataFlag) {
+                        this.loadDataFlag = false;
+                        this.createLinkedNcCallback({ "ncNumber": this.$stateParams.ncNumber, "ncStatus": this.$stateParams.ncStatus, "ncsn": this.$stateParams.ncsn });
+                    }
                 }
             });
         } else {
@@ -661,8 +667,8 @@ class GtProcessPmResultsController extends GtResultController {
     }
 
     checkSupplier() {
-        if (this.currentPrevMaintRec && this.currentPrevMaintRec.gtsn > 0 && this.currentPrevMaintRec.businessUnit && this.currentPrevMaintRec.supplier && this.currentPrevMaintRec.gtMasterRec && this.currentPrevMaintRec.gtMasterRec.calIntOrExt == "E") {
-            this.commonValidateSupplierAndGetSiteCodes(this.currentPrevMaintRec, this.currentPrevMaintRec.supplier, this.currentPrevMaintRec.businessUnit);
+        if (this.currentPrevMaintRec && this.currentPrevMaintRec.gtsn > 0  && this.currentPrevMaintRec.supplier && this.currentPrevMaintRec.gtMasterRec && this.currentPrevMaintRec.gtMasterRec.businessUnit ) { //&& this.currentPrevMaintRec.gtMasterRec.calIntOrExt == "E"
+            this.commonValidateSupplierAndGetSiteCodes(this.currentPrevMaintRec, this.currentPrevMaintRec.supplier, this.currentPrevMaintRec.gtMasterRec.businessUnit);
         }
     }
 
@@ -794,7 +800,7 @@ class GtProcessPmResultsController extends GtResultController {
         this.saveOrCompleteCalibration(true);
     }
 
-    saveOrCompleteCalibration(isComplete, isNavToNC = false) {
+    saveOrCompleteCalibration(isComplete) {
         if (this.domain.gtSelectRow.gtsn && this.currentPrevMaintRec.gtsn) {
             this.covertDateFieldsForDB();
             this.currentPrevMaintRec.remarkText = this.removeHeadAndBodyTagsFromHTML(this.currentPrevMaintRec.remarkText);
@@ -829,11 +835,7 @@ class GtProcessPmResultsController extends GtResultController {
                     if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
                         this.unlockRecord(this.domain.gtSelectRow.gtsn);
                     }
-                    if (isNavToNC) {
-                        this.$state.go('app.nonconformance.ncidentification', { "ncsn": this.currentPrevMaintRec.ncsn, "stateToReturn": this.$state.current.name });
-                    } else {
-                        this.loadData();
-                    }
+                    this.loadData();
                 }
             });
         }
@@ -1066,10 +1068,10 @@ class GtProcessPmResultsController extends GtResultController {
 
     generateNcInfo(record) {
         let propertyMap = {
-            "ncRecNum":      "toolNum",
-            "ncPn":          "partNumber",
+            // "ncRecNum":      "toolNum",
+            "ncPn":          "toolNum",
             "ncPnRev":       "partRevision",
-            "ncSupplier":    "vNumber",
+            "ncSupplier":    "supplier",
             "siteCode":      "siteCode",
             "ncContract":    "owningContract",
             "ncModelNumber": "modelNum",
@@ -1115,7 +1117,7 @@ class GtProcessPmResultsController extends GtResultController {
                 "parentLines":                 evaluations, //Object(s) from where you want to copy data to NC Discrepancy
                 "propertyMap":                 propertyMap, //Map which map properties of two module
                 "currentModule":               'GT', //Module in which you are currently in
-                "screenName":                  'GT_REPAIR',
+                "screenName":                  'GT_PROCESS',
                 //letterFieldName: 'ncLetter',    //Filled name of letter eg: ncLetter, chLetter
                 "allowLetterSelect":           false, //If you want to create CA using multiple letter then true, else false
                 "defaultLine":                 evaluations[0], //allowLetterSelect is false than set the current line as default line
@@ -1128,12 +1130,12 @@ class GtProcessPmResultsController extends GtResultController {
         });
     }
 
-    createLinkedNcCallback(ncRecord, selectedRecords) {
-        this.currentPrevMaintRec.ncsn = ncRecord.ncsn;
-        this.currentPrevMaintRec.ncnumer = ncRecord.ncnumber;
-        this.currentPrevMaintRec.ncStatus = ncRecord.ncStatus;
+    createLinkedNcCallback(ncRecordInfo) {
+        this.currentPrevMaintRec.ncsn = ncRecordInfo.ncsn;
+        this.currentPrevMaintRec.ncnumer = ncRecordInfo.ncNumber;
+        this.currentPrevMaintRec.ncStatus = ncRecordInfo.ncStatus;
 
-        this.saveOrCompleteCalibration(false, true);
+        this.saveOrCompleteCalibration(false);
         // this.loadData();
     }
 

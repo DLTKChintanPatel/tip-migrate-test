@@ -12,7 +12,7 @@ import assetNumberFindForm from '../../../common/assetNumberFindForm/assetNumber
 import locationFindForm from '../../../common/locationFindForm/locationFindForm';
 
 let GtProcessCaliResults = angular.module('gtProcessCaliResults', [
-	'ui.router','dx','ngSanitize','app.common', 'grid', 'standardtextfindform','assetnumberfindform','locationfindform',
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'standardtextfindform', 'assetnumberfindform', 'locationfindform',
     infoDrilldownForm.name,
     LinkedNcCreationPrompt.name
 ])
@@ -21,11 +21,16 @@ let GtProcessCaliResults = angular.module('gtProcessCaliResults', [
 
         $stateProvider
             .state('app.gtprocess.gtprocesscaliresults', {
-                url: '/gtprocesscaliresults',
-                template: '<gtprocesscaliresults></gtprocesscaliresults>'
+                "url":      '/gtprocesscaliresults',
+                "template": '<gtprocesscaliresults></gtprocesscaliresults>',
+                "params":   {
+                    "ncStatus": null,
+                    "ncNumber": null,
+                    "ncsn":     null
+                },
             });
     })
-.directive('gtprocesscaliresults', gtProcessCaliResultsComponent)
-.factory('gtProcessCaliResultsService', gtProcessCaliResultsService.factory);
+    .directive('gtprocesscaliresults', gtProcessCaliResultsComponent)
+    .factory('gtProcessCaliResultsService', gtProcessCaliResultsService.factory);
 
 export default GtProcessCaliResults;

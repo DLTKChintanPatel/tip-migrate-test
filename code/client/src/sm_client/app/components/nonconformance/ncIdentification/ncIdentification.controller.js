@@ -5852,6 +5852,7 @@ class NcIdentificationController extends NonconformanceController {
     handleIncomingDataFromOtherModule() {
         switch (this.stateParams.fromModule) {
             case "RI":
+            case "GT_PROCESS":
             case "GT_REPAIR":
                 this.initializeDataToCreateNcFromRI();
                 break;
@@ -5865,6 +5866,7 @@ class NcIdentificationController extends NonconformanceController {
             case "RI":
                 this.handleCreatedNcRecordFromRI(this.ncRecord);
                 break;
+            case "GT_PROCESS":
             case "GT_REPAIR":
                 this.handleCreatedNcRecordFromGTRepair(this.ncRecord);
                 break;
@@ -5893,6 +5895,7 @@ class NcIdentificationController extends NonconformanceController {
     assignDatafromOtherModToNc() {
         switch (this.stateParams.fromModule) {
             case "RI":
+            case "GT_PROCESS":
             case "GT_REPAIR":
                 this.setRiDataToNc();
                 break;

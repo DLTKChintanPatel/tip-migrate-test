@@ -23,7 +23,12 @@ let GtProcessPmResults = angular.module('gtProcessPmResults', [
         $stateProvider
             .state('app.gtprocess.gtprocesspmresults', {
                 "url":      '/gtprocesspmresults',
-                "template": '<gtprocesspmresults></gtprocesspmresults>'
+                "template": '<gtprocesspmresults></gtprocesspmresults>',
+                "params":   {
+                    "ncStatus": null,
+                    "ncNumber": null,
+                    "ncsn":     null
+                },
             });
     })
     .directive('gtprocesspmresults', gtProcessPmResultsComponent)
