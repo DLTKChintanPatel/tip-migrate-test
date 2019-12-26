@@ -12,6 +12,7 @@ import {
     gridGetRowIndexByKey,
     gridDeleteRow
 } from '../../../grid/grid.controller';
+import { openPersonApprovalGroupModal } from '../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openLocationFindForm } from '../../../common/locationFindForm/locationFindForm.controller';
 import { openSupplierFindForm } from '../../../common/supplierFindForm/supplierFindForm.controller';
 import { openStandardTextFindForm } from '../../../common/standardTextFindForm/standardTextFindForm.controller';
@@ -37,6 +38,7 @@ class GtProcessCaliResultsController extends GtResultController {
         this.historyListGridContainer = this.enums.GT_CALIB_STD_TOOL_NUM_HISTORY_LIST_GRID_CONTAINER;
         this.historyListGenericName = this.enums.GT_CALIB_STD_TOOL_NUM_HISTORY_LIST_GENERIC_NAME;
         this.historyList = [];
+        this.findFormLoaded = {};
 
         let self = this;
         this.userData =  this.dataService.getUser().getUserData();
@@ -474,13 +476,14 @@ class GtProcessCaliResultsController extends GtResultController {
         },
         {
             "id":                "endLogin",
-            "elementType":       "input",
+            "elementType":       "mixedcasesearchableinput",
             "displayLabelID":    "COMPLETED_BY",
             "isVisible":         true,
             "isReadOnly":        false,
             "dataSourceName":    "currentCalibRec",
             "bindValue":         "endLogin",
             "ngChangeEventName": "screenDataModified",
+            "ngClickEventName":  "openAssignedToFindForm",
 
         },
         {
@@ -1557,6 +1560,18 @@ class GtProcessCaliResultsController extends GtResultController {
                 showInfoDrilldown(this, caption, params);
             }, 0);
         }
+    }
+
+    openAssignedToFindForm() {
+        this.findFormLoaded.reassign = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            openPersonApprovalGroupModal(this, "GT_PROCESS");
+        }, 0);
+    }
+
+    setValueFromAssigneeFindForm(newWhoResp) {
+        this.currentCalibRec.endLogin = newWhoResp;
+        this.screenDataModified();
     }
 }
 

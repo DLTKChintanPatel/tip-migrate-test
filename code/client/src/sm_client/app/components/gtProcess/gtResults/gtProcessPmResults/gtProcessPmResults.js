@@ -12,9 +12,8 @@ import assetNumberFindForm from '../../../common/assetNumberFindForm/assetNumber
 import locationFindForm from '../../../common/locationFindForm/locationFindForm';
 import maintenanceDetailsModule from '../../../gageAndTool/common/maintenanceDetails/maintenanceDetails';
 
-
 let GtProcessPmResults = angular.module('gtProcessPmResults', [
-	'ui.router','dx','ngSanitize','app.common', 'grid', 'standardtextfindform','assetnumberfindform','locationfindform',maintenanceDetailsModule.name,
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'standardtextfindform', 'assetnumberfindform', 'locationfindform', maintenanceDetailsModule.name,
     infoDrilldownForm.name,
     LinkedNcCreationPrompt.name
 ])
@@ -23,11 +22,11 @@ let GtProcessPmResults = angular.module('gtProcessPmResults', [
 
         $stateProvider
             .state('app.gtprocess.gtprocesspmresults', {
-                url: '/gtprocesspmresults',
-                template: '<gtprocesspmresults></gtprocesspmresults>'
+                "url":      '/gtprocesspmresults',
+                "template": '<gtprocesspmresults></gtprocesspmresults>'
             });
     })
-.directive('gtprocesspmresults', gtProcessPmResultsComponent)
-.factory('gtProcessPmResultsService', gtProcessPmResultsService.factory);
+    .directive('gtprocesspmresults', gtProcessPmResultsComponent)
+    .factory('gtProcessPmResultsService', gtProcessPmResultsService.factory);
 
 export default GtProcessPmResults;
