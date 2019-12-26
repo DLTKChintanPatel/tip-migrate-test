@@ -26,10 +26,10 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 
 		Execute Immediate
-		'ALTER TABLE IM_MATERIAL_ALLOCATION ADD SUPPRESS_MAT_ALLOC_TO_HOST VARCHAR2(1 CHAR) DEFAULT ''F''';
+		'ALTER TABLE G_ITEM_MASTER_EXT ADD SUPPRESS_MAT_ALLOC_TO_HOST VARCHAR2(1 CHAR) DEFAULT ''F''';
 		
 		Execute Immediate
-		'UPDATE IM_MATERIAL_ALLOCATION SET SUPPRESS_MAT_ALLOC_TO_HOST = ''F'' WHERE SUPPRESS_MAT_ALLOC_TO_HOST IS NULL';
+		'UPDATE G_ITEM_MASTER_EXT SET SUPPRESS_MAT_ALLOC_TO_HOST = ''F'' WHERE SUPPRESS_MAT_ALLOC_TO_HOST IS NULL';
 		
 		
 	  -- ----------------------------------------------------------------------

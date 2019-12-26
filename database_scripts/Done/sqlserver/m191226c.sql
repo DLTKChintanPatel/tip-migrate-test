@@ -3,7 +3,8 @@
    Copyright (C) TIP Technologies, Inc. 1989-2019
     mods by: Enosis
        date: 12/22/2019
-      issue: 1587
+	version: 10.0.0.09
+      issue: TQ-1587
        desc: N/A
 */
 
@@ -23,7 +24,7 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE IM_MATERIAL_ALLOCATION ADD SUPPRESS_MAT_ALLOC_TO_HOST NVARCHAR(1) DEFAULT 'F';
+	ALTER TABLE G_ITEM_MASTER_EXT ADD SUPPRESS_MAT_ALLOC_TO_HOST NVARCHAR(1) DEFAULT 'F';
 	
 end
 go
@@ -39,7 +40,7 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	UPDATE IM_MATERIAL_ALLOCATION SET SUPPRESS_MAT_ALLOC_TO_HOST = 'F' WHERE SUPPRESS_MAT_ALLOC_TO_HOST IS NULL;
+	UPDATE G_ITEM_MASTER_EXT SET SUPPRESS_MAT_ALLOC_TO_HOST = 'F' WHERE SUPPRESS_MAT_ALLOC_TO_HOST IS NULL;
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

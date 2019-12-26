@@ -1,10 +1,10 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2019
-    mods by: Enosis Solutions
+    mods by: Enosis
        date: 12/22/2019
-      issue: 1597
-       desc: Make OPERATION_CODE uppercase in G_ROUTE_OPERATION_STEPS, G_OPERATION, G_OPERATION_HIST, G_OPERATION_EXT, SN_SPEC_INSTRUCTIONS, G_WORK_ORDER_OPERATION_STEPS
+      issue: 1587
+       desc: N/A
 */
 
 DECLARE @filename varchar(10)
@@ -20,58 +20,30 @@ End
 Else
 Begin
 	PRINT 'execute ' + @filename
-	
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	UPDATE G_ROUTE_OPERATION_STEPS
-	SET OPERATION_CODE = UPPER(OPERATION_CODE)
-	WHERE G_ROUTE_OPERATION_STEPS_PK IN(
-	Select G_ROUTE_OPERATION_STEPS_PK from G_ROUTE_OPERATION_STEPS
-	WHERE HOST_MRP_TYPE = 'ORACLE' AND OPERATION_CODE != UPPER(OPERATION_CODE) COLLATE SQL_Latin1_General_CP1_CS_AS
-	);
-
-	UPDATE G_OPERATION
-	SET OPERATION_CODE = UPPER(OPERATION_CODE)
-	WHERE G_OPERATION_PK IN(
-	Select G_OPERATION_PK from G_OPERATION
-	WHERE HOST_MRP_TYPE = 'ORACLE' AND OPERATION_CODE != UPPER(OPERATION_CODE) COLLATE SQL_Latin1_General_CP1_CS_AS
-	);
-
-	UPDATE G_OPERATION_HIST
-	SET OPERATION_CODE = UPPER(OPERATION_CODE)
-	WHERE G_OPERATION_HIST_PK IN(
-	Select G_OPERATION_HIST_PK from G_OPERATION_HIST
-	WHERE HOST_MRP_TYPE = 'ORACLE' AND OPERATION_CODE != UPPER(OPERATION_CODE) COLLATE SQL_Latin1_General_CP1_CS_AS
-	);
-
-	UPDATE G_OPERATION_EXT
-	SET OPERATION_CODE = UPPER(OPERATION_CODE)
-	WHERE G_OPERATION_PK IN(
-	Select ext.G_OPERATION_PK from G_OPERATION_EXT ext
-	INNER JOIN G_OPERATION op ON op.G_OPERATION_PK = ext.G_OPERATION_PK
-	WHERE  op.G_OPERATION_PK = ext.G_OPERATION_PK AND op.HOST_MRP_TYPE = 'ORACLE' AND ext.OPERATION_CODE != UPPER(ext.OPERATION_CODE) COLLATE SQL_Latin1_General_CP1_CS_AS
-	);
-
-	UPDATE SN_SPEC_INSTRUCTIONS
-	SET OPERATION_CODE = UPPER(OPERATION_CODE)
-	WHERE SN_SPEC_INSTRUCTIONS_PK IN(
-	Select sn.SN_SPEC_INSTRUCTIONS_PK from SN_SPEC_INSTRUCTIONS sn
-	INNER JOIN SN_SPEC_INSTRUCTIONS_EXT snExt ON sn.SN_SPEC_INSTRUCTIONS_PK = snExt.SN_SPEC_INSTRUCTIONS_PK
-	INNER JOIN G_ROUTE_OPERATION_STEPS op
-	ON op.OPERATION_CODE = sn.OPERATION_CODE AND op.PLAN_NUMBER = snExt.PLAN_NUMBER AND op.PLAN_REVISION = snExt.PLAN_REVISION
-	WHERE HOST_MRP_TYPE = 'ORACLE' AND sn.OPERATION_CODE != UPPER(sn.OPERATION_CODE) COLLATE SQL_Latin1_General_CP1_CS_AS
-	);
-
-	UPDATE G_WORK_ORDER_OPERATION_STEPS
-	SET OPERATION_CODE = UPPER(OPERATION_CODE)
-	WHERE G_WORK_ORDER_OPER_STEPS_PK IN(
-	Select G_WORK_ORDER_OPER_STEPS_PK from G_WORK_ORDER_OPERATION_STEPS
-	WHERE HOST_MRP_TYPE = 'ORACLE' AND OPERATION_CODE != UPPER(OPERATION_CODE) COLLATE SQL_Latin1_General_CP1_CS_AS
-	);
-
-	execute update_end_step @p_update_filename = @filename;
+	ALTER TABLE IM_MATERIAL_ALLOCATION ADD SUPPRESS_MAT_ALLOC_TO_HOST NVARCHAR(1) DEFAULT 'F';
+	
 end
 go
 
+DECLARE @filename varchar(10)
+DECLARE @res int
+select @filename = 'm191226b'
 
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.09';
+if @res = 0
+Begin
+	PRINT 'execute ' + @filename
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+	UPDATE IM_MATERIAL_ALLOCATION SET SUPPRESS_MAT_ALLOC_TO_HOST = 'F' WHERE SUPPRESS_MAT_ALLOC_TO_HOST IS NULL;
+	
+	-- ----------------------------------------------------------------------
+	-- This EXECUTE MUST be here to prevent this batch from running again
+	-- ----------------------------------------------------------------------
+  execute update_end_step @p_update_filename = @filename;
+end
+go
