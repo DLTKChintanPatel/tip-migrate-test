@@ -418,6 +418,9 @@ public class GageAndToolService {
                 case "SHAND_GTAT.TOOL_NUM_STATUS":
                     String[] parts = crit.split("[.]");
                     String fieldName = tableName + "." + parts[1];
+                    if(curr.getRelation().equals(sql.toString().trim())) {
+                        curr.setRelation("");
+                    }
                     sql.append("(");
                     sql.append(queryService.processSpecific(fieldName, qOptions, curr, "SF" + Integer.toString(specIdx), "GT_AT", today));
                     sql.append(")");

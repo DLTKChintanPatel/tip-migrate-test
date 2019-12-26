@@ -1332,31 +1332,6 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         return response;
     }
 
-    public GWarehouse convertToGWareHouse(AgentInfoDTO agentInfo, List<Object[]> queryResult, Long logId, List<AgentLogDTO> logs) {
-        GWarehouse gWarehouse = new GWarehouse();
-        try {
-            if (queryResult.size() > 0) {
-                Object[] result = queryResult.get(0);
-
-                gWarehouse.setLocationAccept((String) result[0]);
-                gWarehouse.setLocationReject((String) result[1]);
-                gWarehouse.setLocationScrap((String) result[2]);
-                gWarehouse.setLocationMrb((String) result[3]);
-                gWarehouse.setLocationDit((String) result[4]);
-
-                gWarehouse.setLocationAcceptBin((String) result[5]);
-                gWarehouse.setLocationRejectBin((String) result[6]);
-                gWarehouse.setLocationScrapBin((String) result[7]);
-                gWarehouse.setLocationMrbBin((String) result[8]);
-                gWarehouse.setLocationDitBin((String) result[9]);
-            }
-        } catch (Exception e) {
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Exception in receiverOut: " + e.getMessage(), logs);
-        }
-        return gWarehouse;
-    }
-
     public List<Object[]> getRiPoDistributions(AgentInfoDTO agentInfo, GHostTrans gHostTrans, Long logId, List<AgentLogDTO> logs) throws Exception {
         List<Object[]> queryResult = new ArrayList<>();
         Session session = null;
