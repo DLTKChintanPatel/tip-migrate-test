@@ -57,7 +57,9 @@ public class GVendorSurveyDAO {
        Criteria cr = session.createCriteria(GVendorSurvey.class);
        cr.add(Restrictions.eq("businessUnit", businessUnit));
        cr.add(Restrictions.eq("supplier", supplier));
-       cr.add(Restrictions.eq("siteCode", siteCode));
+       if(siteCode != null && !siteCode.isEmpty()) {
+        cr.add(Restrictions.eq("siteCode", siteCode));
+       }
        
        List<GVendorSurvey> surveyList = cr.list();
        
