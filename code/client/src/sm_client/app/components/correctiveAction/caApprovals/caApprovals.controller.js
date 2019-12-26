@@ -1,4 +1,4 @@
-// LINT_TAG BFE58F27A24EB2C0211136790438ACC256CE86A824DA1691B4659AA31438365A
+// LINT_TAG 7C5560A3A58C6585BC68E6864C4357961EBE716C4041CF85BB58901EA4502F0C
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -264,7 +264,7 @@ class CaApprovalsController extends CorrectiveActionController {
         this.findFormLoaded.reassign = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
             this.addApprovalGrp = true;
-            openPersonApprovalGroupModal( this, "CA_APPROVALS" );
+            openPersonApprovalGroupModal( this, "CA_APPROVALS_NO_DEFAULT" );
         }, 0);
     }
 

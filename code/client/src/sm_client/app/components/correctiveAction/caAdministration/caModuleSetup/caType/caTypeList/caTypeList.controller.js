@@ -38,32 +38,28 @@ class CaTypeListController extends CaTypeController {
 
     loadData() {
         this.caTypeListCurrentGridConfig = this.getCaTypeListCurrentGridConfig(this);
-        if (!this.domain.caTypeGridOriginalData || this.domain.caTypeGridOriginalData.length < 1) {
-            let params = {
-                businessUnit: this.userData.businessUnit
-            }
-            this.caTypeListService.getCaTypeCurrentList(params).then(data => {
-                if(data.message) {
-                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                    if(data.caTypeList) {
-                        let dateModifiedData = data.caTypeList.map(row => {
-                            this.domain.convertDataForUi(row);
-                            
-                            return row;
-                        });
-                        this.domain.caTypeGridOriginalData = dateModifiedData;
-                    } else {
-                        this.domain.caTypeGridData = [];
-                    }
-                    this.caTypeFilter();
-                    this.domain.firstLoad = true;
-                }
-            });
-        } else {
-            this.caTypeFilter();
+        let params = {
+            businessUnit: this.userData.businessUnit
         }
+        this.caTypeListService.getCaTypeCurrentList(params).then(data => {
+            if(data.message) {
+                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                if(data.caTypeList) {
+                    let dateModifiedData = data.caTypeList.map(row => {
+                        this.domain.convertDataForUi(row);
+                            
+                        return row;
+                    });
+                    this.domain.caTypeGridOriginalData = dateModifiedData;
+                } else {
+                    this.domain.caTypeGridData = [];
+                }
+                this.caTypeFilter();
+                this.domain.firstLoad = true;
+            }
+        });
     }
 
     getCaTypeListCurrentGridConfig(self) {

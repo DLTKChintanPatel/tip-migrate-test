@@ -1,4 +1,4 @@
-// LINT_TAG 4748F767655D506ADA55CA7EC6C5D3A9F0170E31B3AF872127C2DF10ED6AF115
+// LINT_TAG 8ECBE9E0FEC45D1619B78997A95459083E09AD2CD2563337534FFCD7CAC8A173
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -320,7 +320,7 @@ class NcApprovalsController extends NonconformanceController {
         this.addApprovalGrp = true;
         this.findFormLoaded.reassign = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            openPersonApprovalGroupModal( this, "NC_APPROVALS" );
+            openPersonApprovalGroupModal( this, "NC_APPROVALS_NO_DEFAULT" );
         }, 0);
     }
 
