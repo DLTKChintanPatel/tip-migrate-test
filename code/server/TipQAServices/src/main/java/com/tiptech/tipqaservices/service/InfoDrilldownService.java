@@ -1,4 +1,4 @@
-// LINT_TAG A3D86DABFC3BE2145193B474988902AD124A62E5ED3DEE0543AC40E4C80A3451
+// LINT_TAG 940CDCB63317FD46917562D8359442702CDAFD2C9B4E747F5EEC704289A87370
 package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.CustomerDAO;
@@ -344,7 +344,7 @@ public class InfoDrilldownService {
             response.put("DESIGN_AUTHORITY", item.getDesignAuthority());
             response.put("PART_GROUP", item.getPartGroup());
             response.put("INVENTORY_CODE", item.getInvCode());
-            response.put("PART_COST", item.getPartStdCost() != null ? item.getPartStdCost().toString() : "");
+            response.put("PART_STANDARD_COST", item.getPartStdCost() != null ?  "$" + item.getPartStdCost().toString() : "");
             response.put("CONFIGURATION_RECORD_REQUIRED", item.getConfigurationRequired());
             response.put("SOFTWARE_REQUIRED", item.getSoftwareRequired());
             response.put("LINE_REPLACEABLE_UNIT", item.getLineReplaceableUnit());
