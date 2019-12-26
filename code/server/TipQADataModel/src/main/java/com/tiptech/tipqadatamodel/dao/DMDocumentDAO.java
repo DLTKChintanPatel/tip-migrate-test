@@ -117,7 +117,9 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( "    AND G_DM_VENDOR_REL.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n" );
         sql.append( "WHERE G_DM_VENDOR_REL.BUSINESS_UNIT = :businessUnit \n" );
         sql.append( "AND G_DM_VENDOR_REL.SUPPLIER = :supplier \n" );
-        sql.append( "AND G_DM_VENDOR_REL.SITE_CODE = :siteCode\n" );
+        if(siteCode != null && !siteCode.isEmpty()) {
+            sql.append( "AND G_DM_VENDOR_REL.SITE_CODE = :siteCode\n" );
+        }
         sql.append( "UNION \n" );
         sql.append( "SELECT DM_DOCUMENT.DMSN, \n" );
         sql.append( "  DM_DOCUMENT.DOCUMENT_IDENTIFIER, \n" );
@@ -142,7 +144,10 @@ public class DMDocumentDAO extends BaseDAO {
         SQLQuery query = session.createSQLQuery( sql.toString() );
         query.setParameter( "businessUnit", businessUnit );
         query.setParameter( "supplier", supplier );
-        query.setParameter( "siteCode", siteCode );
+        
+        if(siteCode != null && !siteCode.isEmpty()) {
+            query.setParameter( "siteCode", siteCode );
+        }
 
         List<Object[]> queryResponse = query.list();
         List<DmDocumentResultDTO> response = new ArrayList();
