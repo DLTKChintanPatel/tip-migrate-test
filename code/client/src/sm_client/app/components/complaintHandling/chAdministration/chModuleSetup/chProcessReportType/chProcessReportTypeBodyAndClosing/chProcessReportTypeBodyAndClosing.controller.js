@@ -14,17 +14,9 @@ class ChProcessReportTypeBodyAndClosingController extends ChProcessReportTypeCon
         this.parentScope = $scope.$parent.$parent;
         let self = this;
         this.pageFooterLoading = false;
-        let pageFooterEditable = document.getElementById('pageFooterMemo');
-        pageFooterEditable.addEventListener('input', () => {
-            this.updateChProcessReportTypePageFooterText();
-        });
         this.loadChProcessReportTypePageFooter();
 
         this.closeLoading = false;
-        let closeEditable = document.getElementById('closeMemo');
-        closeEditable.addEventListener('input', () => {
-            this.updateChProcessReportTypeCloseText();
-        });
         this.loadChProcessReportTypeClose();
 
         this.scope.$on('CA_PROCESS_REPORT_TYPE_RECORD_CHANGED', (event, arg) => {
@@ -33,18 +25,7 @@ class ChProcessReportTypeBodyAndClosingController extends ChProcessReportTypeCon
         });
     }
 
-    updateChProcessReportTypeCloseText() {
-        if (!this.closeLoading && $('#closeMemo').html() != this.domain.currentSelectedRecord.closingText) {
-            this.domain.currentSelectedRecord.closingTextUpdated = true;
-            this.domain.currentSelectedRecord.closingText = $('#closeMemo').html();
-            setTimeout(() => {
-                this.dataModified();
-            }, 0);
-        }
-    }
-
     loadChProcessReportTypeClose() {
-        $('#closeMemo').attr('contenteditable', !this.domain.isScreenReadOnly);
         if (this.domain.currentSelectedRecord && !this.domain.currentSelectedRecord.closingTextUpdated) {
             let chProcessReportTypeCloseRequestDto = {
                 "moduleType":   "CH",
@@ -61,7 +42,6 @@ class ChProcessReportTypeBodyAndClosingController extends ChProcessReportTypeCon
                         this.closeLoading = true;
                         this.domain.currentSelectedRecord.closingTextUpdated = false;
                         this.domain.currentSelectedRecord.closingText = data.memoHtml;
-                        $('#closeMemo').html(data.memoHtml);
                         setTimeout(() => {
                             this.closeLoading = false;
                         }, 300);
@@ -70,23 +50,11 @@ class ChProcessReportTypeBodyAndClosingController extends ChProcessReportTypeCon
             } else {
                 this.domain.currentSelectedRecord.closingTextUpdated = false;
                 this.domain.currentSelectedRecord.closingText = '';
-                $('#closeMemo').html('');
             }
         }
     }
 
-    updateChProcessReportTypePageFooterText() {
-        if (!this.pageFooterLoading && $('#pageFooterMemo').html() != this.domain.currentSelectedRecord.pageFooterText) {
-            this.domain.currentSelectedRecord.pageFooterTextUpdated = true;
-            this.domain.currentSelectedRecord.pageFooterText = $('#pageFooterMemo').html();
-            setTimeout(() => {
-                this.dataModified();
-            }, 0);
-        }
-    }
-
     loadChProcessReportTypePageFooter() {
-        $('#pageFooterMemo').attr('contenteditable', !this.domain.isScreenReadOnly);
         if (this.domain.currentSelectedRecord && !this.domain.currentSelectedRecord.pageFooterTextUpdated) {
             let chProcessReportTypePageFooterRequestDto = {
                 "moduleType":   "CH",
@@ -103,7 +71,6 @@ class ChProcessReportTypeBodyAndClosingController extends ChProcessReportTypeCon
                         this.pageFooterLoading = true;
                         this.domain.currentSelectedRecord.pageFooterTextUpdated = false;
                         this.domain.currentSelectedRecord.pageFooterText = data.memoHtml;
-                        $('#pageFooterMemo').html(data.memoHtml);
                         setTimeout(() => {
                             this.pageFooterLoading = false;
                         }, 300);
@@ -112,7 +79,6 @@ class ChProcessReportTypeBodyAndClosingController extends ChProcessReportTypeCon
             } else {
                 this.domain.currentSelectedRecord.pageFooterTextUpdated = false;
                 this.domain.currentSelectedRecord.pageFooterText = '';
-                $('#pageFooterMemo').html('');
             }
         }
     }
@@ -121,7 +87,6 @@ class ChProcessReportTypeBodyAndClosingController extends ChProcessReportTypeCon
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
-        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
         editorConfig.onContentReady = (e) => {
             let instance = e.component;
             let quillInstane = instance.getQuillInstance();
@@ -145,7 +110,6 @@ class ChProcessReportTypeBodyAndClosingController extends ChProcessReportTypeCon
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
-        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
         editorConfig.onContentReady = (e) => {
             let instance = e.component;
             let quillInstane = instance.getQuillInstance();
