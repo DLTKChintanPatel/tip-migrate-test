@@ -5168,6 +5168,9 @@ public class NonconformanceService {
         Session session = sessionFactory.getCurrentSession();
         ReassignNcResponseDTO response = new ReassignNcResponseDTO();
         Nonconform ncRecord = nonconformanceDAO.getNonconformance(session, req.getNcsn(), req.getBusinessUnit());
+        if(ncRecord != null) {
+            session.detach(ncRecord);  
+        }
         NcTypeHistDTO ncTypeObj = ncTypeDAO.getNcTypeHistForBu(session, ncRecord.getNcType(), ncRecord.getNcTypeRev(), ncRecord.getBusinessUnit());
         if( StringUtils.isBlank(req.getNewNcWhoResp()) ) {
             GVendor gVendor = gVendorDAO.getGVendor(session, req.getSupplierNumber(), req.getBusinessUnit());
