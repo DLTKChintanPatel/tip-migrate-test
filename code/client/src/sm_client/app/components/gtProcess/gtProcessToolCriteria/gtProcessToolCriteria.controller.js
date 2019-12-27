@@ -1,4 +1,4 @@
-// LINT_TAG 47AE0458E3F8F40155C7E7E8AE47DCA77771A1359A2B6BE7D8B6A1F97FF0910
+// LINT_TAG 863C06D937C191BCB667A3191D4A535D13E560A5857E433ECC587B21440912B1
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -408,10 +408,13 @@ class GtProcessToolCriteriaController extends GtProcessController {
                                         e.row.data.passFail = 'F';
                                     }
                                 }
+                            } else {
+                                //Per Jim Criteria with Target only(without min and max) always PASS
+                                if (e.row.data.target && e.row.data.measure) {
+                                    e.row.data.passFail = 'P';
+                                }
                             }
-                            if (e.row.data.target && e.row.data.measure) {
-                                e.row.data.passFail = 'P';
-                            }
+
                             e.row.data.isEdited = true;
                             self.setHasChanged();
                         }
