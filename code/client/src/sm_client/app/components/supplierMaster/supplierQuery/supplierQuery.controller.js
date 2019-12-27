@@ -375,7 +375,7 @@ class SupplierQueryController extends SupplierMasterController {
 
     loadSupplierList(query, qsource) {
         if (qsource == 'QF') {
-            this.domain.qfQuery = angular.copy(params);
+            this.domain.qfQuery = angular.copy(query);
         }
         //query = ( query? query:" AND  G_VENDOR.V_NUMBER  IN ('')" );
         $log.info("loadSupplierList: " + query);
