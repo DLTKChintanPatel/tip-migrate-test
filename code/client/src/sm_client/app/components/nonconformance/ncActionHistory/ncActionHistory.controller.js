@@ -113,19 +113,19 @@ class NcActionHistoryController extends NonconformanceController {
             let self = this;
             $log.info( 'onEditorPreparing', e );
             // if (e.dataField) {
-            if (e.jQueryEvent.keyCode == 38 || e.jQueryEvent.keyCode == 40) {
+            if (e.event.keyCode == 38 || e.event.keyCode == 40) {
                 let selKey = e.component.getSelectedRowKeys();
                 if (selKey.length) {
                     let currentKey = selKey[0];
                     let index = e.component.getRowIndexByKey(currentKey);
-                    if (e.jQueryEvent.keyCode == 38) {
+                    if (e.event.keyCode == 38) {
                         index--;
                         if (index >= 0) {
                             e.component.selectRowsByIndexes([ index ]);
                             selKey = e.component.getSelectedRowKeys()[0];
                             self.loadComments(selKey);
                         }
-                    } else if (e.jQueryEvent.keyCode == 40 ) {
+                    } else if (e.event.keyCode == 40 ) {
                         index++;
                         if (index < self.ncActionHistoryData.length) {
                             e.component.selectRowsByIndexes([ index ]);
@@ -134,8 +134,8 @@ class NcActionHistoryController extends NonconformanceController {
                         }
                     }
                 }
-                e.jQueryEvent.preventDefault();
-                e.jQueryEvent.stopPropagation();
+                e.event.preventDefault();
+                e.event.stopPropagation();
             }
             // }
         };
