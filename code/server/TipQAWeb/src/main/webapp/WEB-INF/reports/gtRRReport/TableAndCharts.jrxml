@@ -23,7 +23,7 @@
 		<band splitType="Stretch"/>
 	</title>
 	<detail>
-		<band height="48">
+		<band height="95" splitType="Prevent">
 			<textField isBlankWhenNull="true">
 				<reportElement positionType="Float" mode="Opaque" x="197" y="5" width="160" height="16" backcolor="#A1A1A1" uuid="0b420800-4486-452b-bb33-0d01de62695e"/>
 				<textElement textAlignment="Center" markup="none">
@@ -59,13 +59,11 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{partNumber}]]></textFieldExpression>
 			</textField>
-		</band>
-		<band height="46" splitType="Prevent">
 			<rectangle>
-				<reportElement stretchType="RelativeToBandHeight" x="0" y="0" width="555" height="46" isPrintWhenDetailOverflows="true" uuid="a2d4fceb-542d-4d87-87ea-665a657c0582"/>
+				<reportElement stretchType="RelativeToBandHeight" x="0" y="48" width="555" height="46" isPrintWhenDetailOverflows="true" uuid="a2d4fceb-542d-4d87-87ea-665a657c0582"/>
 			</rectangle>
 			<staticText>
-				<reportElement x="0" y="0" width="56" height="20" uuid="1857cb07-bc3b-4fce-97d1-4ac55c46bf29"/>
+				<reportElement x="0" y="48" width="56" height="20" uuid="1857cb07-bc3b-4fce-97d1-4ac55c46bf29"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 					<rightPen lineWidth="1.0"/>
@@ -74,7 +72,7 @@
 				<text><![CDATA[]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="56" y="0" width="45" height="20" uuid="c22f06b2-2f25-4c34-bc28-2714d0a5cd5b"/>
+				<reportElement x="56" y="48" width="45" height="20" uuid="c22f06b2-2f25-4c34-bc28-2714d0a5cd5b"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 					<rightPen lineWidth="1.0"/>
@@ -85,7 +83,7 @@
 				<text><![CDATA[1]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="506" y="0" width="49" height="20" uuid="12848203-cb42-4b23-b012-8a216e42095a"/>
+				<reportElement x="506" y="48" width="49" height="20" uuid="12848203-cb42-4b23-b012-8a216e42095a"/>
 				<box>
 					<leftPen lineWidth="1.0"/>
 					<bottomPen lineWidth="1.0"/>
@@ -97,7 +95,7 @@
 				<text><![CDATA[Average]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="101" y="0" width="45" height="20" uuid="a3006540-552e-49b8-8db1-b091a9e620bd"/>
+				<reportElement x="101" y="48" width="45" height="20" uuid="a3006540-552e-49b8-8db1-b091a9e620bd"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 					<rightPen lineWidth="1.0"/>
@@ -108,7 +106,7 @@
 				<text><![CDATA[2]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="146" y="0" width="45" height="20" uuid="66bde1e7-b451-4274-bcd7-390b0f09dec0"/>
+				<reportElement x="146" y="48" width="45" height="20" uuid="66bde1e7-b451-4274-bcd7-390b0f09dec0"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 					<rightPen lineWidth="1.0"/>
@@ -119,7 +117,7 @@
 				<text><![CDATA[3]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="191" y="0" width="45" height="20" uuid="754a777f-c828-4278-b5f7-a536a037e2d9"/>
+				<reportElement x="191" y="48" width="45" height="20" uuid="754a777f-c828-4278-b5f7-a536a037e2d9"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 					<rightPen lineWidth="1.0"/>
@@ -130,7 +128,7 @@
 				<text><![CDATA[4]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="236" y="0" width="45" height="20" uuid="f9bab148-7231-4721-86f4-841496a399c8"/>
+				<reportElement x="236" y="48" width="45" height="20" uuid="f9bab148-7231-4721-86f4-841496a399c8"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 					<rightPen lineWidth="1.0"/>
@@ -141,7 +139,7 @@
 				<text><![CDATA[5]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="281" y="0" width="45" height="20" uuid="ca03c2e4-96dc-46b6-a940-e2e1d3420eb2"/>
+				<reportElement x="281" y="48" width="45" height="20" uuid="ca03c2e4-96dc-46b6-a940-e2e1d3420eb2"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 					<rightPen lineWidth="1.0"/>
@@ -152,7 +150,7 @@
 				<text><![CDATA[6]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="326" y="0" width="45" height="20" uuid="06497759-2fde-42cc-a22e-c09cc7586c63"/>
+				<reportElement x="326" y="48" width="45" height="20" uuid="06497759-2fde-42cc-a22e-c09cc7586c63"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 					<rightPen lineWidth="1.0"/>
@@ -163,7 +161,7 @@
 				<text><![CDATA[7]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="371" y="0" width="45" height="20" uuid="93a20a5c-2d60-4c9a-9dfb-23baca4790f6"/>
+				<reportElement x="371" y="48" width="45" height="20" uuid="93a20a5c-2d60-4c9a-9dfb-23baca4790f6"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 					<rightPen lineWidth="1.0"/>
@@ -174,7 +172,7 @@
 				<text><![CDATA[8]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="416" y="0" width="45" height="20" uuid="950ce090-be6b-4644-aecd-71b51fd715ee"/>
+				<reportElement x="416" y="48" width="45" height="20" uuid="950ce090-be6b-4644-aecd-71b51fd715ee"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 					<rightPen lineWidth="1.0"/>
@@ -185,7 +183,7 @@
 				<text><![CDATA[9]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="461" y="0" width="45" height="20" uuid="3c77d9ea-be9a-4974-bcbd-8da02fdc1053"/>
+				<reportElement x="461" y="48" width="45" height="20" uuid="3c77d9ea-be9a-4974-bcbd-8da02fdc1053"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 					<rightPen lineWidth="0.0"/>
@@ -196,7 +194,7 @@
 				<text><![CDATA[10]]></text>
 			</staticText>
 			<subreport>
-				<reportElement positionType="Float" x="0" y="20" width="555" height="26" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" uuid="2da28784-3ae9-4778-8a56-6a8551aadcea">
+				<reportElement positionType="Float" x="0" y="68" width="555" height="26" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" uuid="2da28784-3ae9-4778-8a56-6a8551aadcea">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
