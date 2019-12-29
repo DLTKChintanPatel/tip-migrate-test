@@ -1,8 +1,9 @@
-// LINT_TAG F3A7C67BF438455D7294517261F4F39784AD3BCA6D35796F5546269F76E421EE
+// LINT_TAG 6C6858766911541A3C134515F9227BEB39FE4B32BE7502DC1674DC01E05DA6A1
 package com.tiptech.tipqaservices.dto;
 
 import java.math.BigDecimal;
 import java.util.List;
+import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 
 public class GtRRReportTableChartDTO {
     private String loginid;
@@ -14,6 +15,9 @@ public class GtRRReportTableChartDTO {
     private List<GtRRReportTableDTO> tableData;
     private List<GtRRReportXYChartDTO> averageData;
     private List<GtRRReportXYChartDTO> rangeData;
+    private JRBeanCollectionDataSource tableDataSource;
+    private JRBeanCollectionDataSource averageDataSource;
+    private JRBeanCollectionDataSource rangeDataSource;
 
     public String getLoginid() {
         return loginid;
@@ -73,6 +77,7 @@ public class GtRRReportTableChartDTO {
 
     public void setTableData(List<GtRRReportTableDTO> tableData) {
         this.tableData = tableData;
+        setTableDataSource(new JRBeanCollectionDataSource(tableData));
     }
 
     public List<GtRRReportXYChartDTO> getAverageData() {
@@ -81,6 +86,7 @@ public class GtRRReportTableChartDTO {
 
     public void setAverageData(List<GtRRReportXYChartDTO> averageData) {
         this.averageData = averageData;
+        setAverageDataSource(new JRBeanCollectionDataSource(averageData));
     }
 
     public List<GtRRReportXYChartDTO> getRangeData() {
@@ -89,6 +95,31 @@ public class GtRRReportTableChartDTO {
 
     public void setRangeData(List<GtRRReportXYChartDTO> rangeData) {
         this.rangeData = rangeData;
+        setRangeDataSource(new JRBeanCollectionDataSource(rangeData));
+    }
+
+    public JRBeanCollectionDataSource getTableDataSource() {
+        return tableDataSource;
+    }
+
+    public void setTableDataSource(JRBeanCollectionDataSource tableDataSource) {
+        this.tableDataSource = tableDataSource;
+    }
+
+    public JRBeanCollectionDataSource getAverageDataSource() {
+        return averageDataSource;
+    }
+
+    public void setAverageDataSource(JRBeanCollectionDataSource averageDataSource) {
+        this.averageDataSource = averageDataSource;
+    }
+
+    public JRBeanCollectionDataSource getRangeDataSource() {
+        return rangeDataSource;
+    }
+
+    public void setRangeDataSource(JRBeanCollectionDataSource rangeDataSource) {
+        this.rangeDataSource = rangeDataSource;
     }
     
 }

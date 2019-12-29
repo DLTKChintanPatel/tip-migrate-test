@@ -6,18 +6,19 @@
 	<property name="ireport.y" value="0"/>
 	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<style name="BoldFont" isBold="true"/>
+	<parameter name="OneEmptyRecord" class="java.util.List"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
 	<field name="loginid" class="java.lang.String"/>
 	<field name="partNumber" class="java.lang.String"/>
-	<field name="tableData" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<field name="tableDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<field name="appraiser" class="java.lang.String"/>
 	<field name="appraiserLower" class="java.lang.String"/>
 	<field name="xbar" class="java.math.BigDecimal"/>
 	<field name="rbar" class="java.math.BigDecimal"/>
-	<field name="averageData" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
-	<field name="rangeData" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<field name="averageDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<field name="rangeDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<title>
 		<band splitType="Stretch"/>
 	</title>
@@ -59,9 +60,9 @@
 				<textFieldExpression><![CDATA[$F{partNumber}]]></textFieldExpression>
 			</textField>
 		</band>
-		<band height="46" splitType="Immediate">
+		<band height="46" splitType="Prevent">
 			<rectangle>
-				<reportElement stretchType="RelativeToBandHeight" x="0" y="0" width="555" height="46" uuid="a2d4fceb-542d-4d87-87ea-665a657c0582"/>
+				<reportElement stretchType="RelativeToBandHeight" x="0" y="0" width="555" height="46" isPrintWhenDetailOverflows="true" uuid="a2d4fceb-542d-4d87-87ea-665a657c0582"/>
 			</rectangle>
 			<staticText>
 				<reportElement x="0" y="0" width="56" height="20" uuid="1857cb07-bc3b-4fce-97d1-4ac55c46bf29"/>
@@ -195,15 +196,15 @@
 				<text><![CDATA[10]]></text>
 			</staticText>
 			<subreport>
-				<reportElement positionType="Float" x="0" y="20" width="555" height="26" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="2da28784-3ae9-4778-8a56-6a8551aadcea">
+				<reportElement positionType="Float" x="0" y="20" width="555" height="26" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" uuid="2da28784-3ae9-4778-8a56-6a8551aadcea">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<dataSourceExpression><![CDATA[$F{tableData}]]></dataSourceExpression>
+				<dataSourceExpression><![CDATA[$F{tableDataSource}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["TableRow.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
-		<band height="40">
+		<band height="40" splitType="Immediate">
 			<rectangle>
 				<reportElement stretchType="RelativeToBandHeight" x="416" y="2" width="139" height="36" uuid="968dbaef-0be5-41fa-a4b0-5531a142200f"/>
 			</rectangle>
@@ -228,6 +229,7 @@
 					<font isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{xbar}]]></textFieldExpression>
+				<patternExpression><![CDATA["0.###"]]></patternExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="461" y="20" width="94" height="18" uuid="2e2b4201-6881-4dab-a3c7-9e692c267573"/>
@@ -239,6 +241,7 @@
 					<font isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{rbar}]]></textFieldExpression>
+				<patternExpression><![CDATA["0.###"]]></patternExpression>
 			</textField>
 			<textField>
 				<reportElement x="416" y="20" width="45" height="18" uuid="aeffb7ee-b93e-4791-881f-148837c41e21"/>
@@ -258,14 +261,15 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<subreportParameter name="averageData">
-					<subreportParameterExpression><![CDATA[$F{averageData}]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="valueLabel">
-					<subreportParameterExpression><![CDATA["Average"]]></subreportParameterExpression>
+					<subreportParameterExpression><![CDATA[$F{averageDataSource}]]></subreportParameterExpression>
 				</subreportParameter>
 				<subreportParameter name="appraiser">
 					<subreportParameterExpression><![CDATA[$F{appraiser}]]></subreportParameterExpression>
 				</subreportParameter>
+				<subreportParameter name="valueLabel">
+					<subreportParameterExpression><![CDATA["Average"]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[new JRBeanCollectionDataSource($P{OneEmptyRecord})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["XYChart.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
@@ -276,14 +280,15 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<subreportParameter name="averageData">
-					<subreportParameterExpression><![CDATA[$F{rangeData}]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="valueLabel">
-					<subreportParameterExpression><![CDATA["Range"]]></subreportParameterExpression>
+					<subreportParameterExpression><![CDATA[$F{rangeDataSource}]]></subreportParameterExpression>
 				</subreportParameter>
 				<subreportParameter name="appraiser">
 					<subreportParameterExpression><![CDATA[$F{appraiser}]]></subreportParameterExpression>
 				</subreportParameter>
+				<subreportParameter name="valueLabel">
+					<subreportParameterExpression><![CDATA["Range"]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[new JRBeanCollectionDataSource($P{OneEmptyRecord})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["XYChart.jasper"]]></subreportExpression>
 			</subreport>
 		</band>

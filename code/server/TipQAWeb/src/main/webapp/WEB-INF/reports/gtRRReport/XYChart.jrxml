@@ -58,7 +58,7 @@
 						<yValueExpression><![CDATA[$F{value}]]></yValueExpression>
 					</xySeries>
 				</xyDataset>
-				<linePlot>
+				<linePlot isShowShapes="false">
 					<plot/>
 					<categoryAxisFormat>
 						<axisFormat/>

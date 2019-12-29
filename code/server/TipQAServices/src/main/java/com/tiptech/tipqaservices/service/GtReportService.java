@@ -1,4 +1,4 @@
-// LINT_TAG 72243695F9CF86BA45556DAB8E6A8F0ED9741AC522504D5265F4E201BA9E25D6
+// LINT_TAG 226B7C6928894544B0A864031EA523917D5312856B2D08CBB11B940D4357603F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -795,6 +795,10 @@ public class GtReportService {
         }
         
         parameters.put("tableChartsData", new JRBeanCollectionDataSource(tableChartData));
+        
+        List<GtRRReportTableChartDTO> oneEmptyRecord = new ArrayList<>();
+        oneEmptyRecord.add(new GtRRReportTableChartDTO());
+        parameters.put("OneEmptyRecord", oneEmptyRecord);
 
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager
@@ -944,7 +948,9 @@ public class GtReportService {
             point.setTestNo(i);
             BigDecimal value = xbarData.getTestValueByIndex(i);
             point.setValue(value == null ? null :value.doubleValue());
-            points.add(point);
+            if(value != null) {
+                points.add(point);
+            }
         }
         
         return points;
@@ -956,7 +962,7 @@ public class GtReportService {
             GtRRReportXYChartDTO point = new GtRRReportXYChartDTO();
             point.setSeries(series);
             point.setTestNo(i);
-            point.setValue(value == null ? null :value.doubleValue());
+            point.setValue(value == null ? 0.0 :value.doubleValue());
             points.add(point);
         }
     }
