@@ -1,4 +1,4 @@
-// LINT_TAG 226B7C6928894544B0A864031EA523917D5312856B2D08CBB11B940D4357603F
+// LINT_TAG 6254A576D4E01AEA852A0833524B3D87BD006EA961E79B9500515D059F417714
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -582,6 +582,7 @@ public class GtReportService {
         gtPreventRequestDTO.setToolNum(request.getToolNum());
         List<GtPreventMaintenance> gtPreventMaintList = gtPreventMaintenanceDAO.getGtPreventMaintenance(buList, gtPreventRequestDTO);
         JRBeanCollectionDataSource gtPreventMaintDataSource = new JRBeanCollectionDataSource(gtPreventMaintList);
+        parameters.put("showPreventMaintData", (gtPreventMaintList != null) && (!gtPreventMaintList.isEmpty()));
         parameters.put("preventMaintData", gtPreventMaintDataSource);
         
         long start = System.currentTimeMillis();

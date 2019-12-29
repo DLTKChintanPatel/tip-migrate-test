@@ -3,7 +3,7 @@
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.4641000000000006"/>
 	<property name="ireport.x" value="0"/>
-	<property name="ireport.y" value="96"/>
+	<property name="ireport.y" value="329"/>
 	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<style name="BoldFont" isBold="true"/>
 	<subDataset name="dataset1" uuid="b963828b-54ab-4c82-a5c1-0a54735d0949"/>
@@ -37,6 +37,9 @@
 	</parameter>
 	<parameter name="commentsMemo" class="java.lang.String"/>
 	<parameter name="commentAttachments" class="java.lang.String"/>
+	<parameter name="showPreventMaintData" class="java.lang.Boolean">
+		<defaultValueExpression><![CDATA[false]]></defaultValueExpression>
+	</parameter>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -242,6 +245,7 @@
 			</subreport>
 		</band>
 		<band height="54">
+			<printWhenExpression><![CDATA[new Boolean($P{showPreventMaintData})]]></printWhenExpression>
 			<rectangle>
 				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="0" y="1" width="555" height="51" isPrintWhenDetailOverflows="true" uuid="13917f8d-e180-403f-86b3-de8e1f28deec"/>
 			</rectangle>

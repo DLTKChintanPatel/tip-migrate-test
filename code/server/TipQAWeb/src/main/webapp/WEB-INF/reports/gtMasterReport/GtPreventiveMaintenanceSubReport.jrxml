@@ -25,7 +25,10 @@
 		<band splitType="Stretch"/>
 	</background>
 	<detail>
-		<band height="210" splitType="Stretch">
+		<band height="181" splitType="Stretch">
+			<rectangle>
+				<reportElement x="4" y="0" width="546" height="170" uuid="57d22908-bb52-4af6-a200-0bf4e8ecf2d4"/>
+			</rectangle>
 			<staticText>
 				<reportElement x="4" y="3" width="120" height="15" uuid="2bfd335a-a713-4695-bdaf-02200bec1f49"/>
 				<textElement textAlignment="Right">
