@@ -333,7 +333,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
                     };
                 } else if (e.dataField == "measure") {
                     e.editorOptions.onKeyDown = (args) => {
-                        if (args.event.keyCode == 38 || args.event.keyCode == 40 || args.event.keyCode == 13) {
+                        if (args.event.keyCode == 9 || args.event.keyCode == 38 || args.event.keyCode == 40 || args.event.keyCode == 13) {
                             var selKey = e.component.getSelectedRowKeys();
                             e.setValue(args.event.target.value);
                             e.component.saveEditData().done(() => {
