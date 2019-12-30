@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="gtMasterReport" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
-	<property name="ireport.zoom" value="1.4641000000000006"/>
+	<property name="ireport.zoom" value="1.2100000000000006"/>
 	<property name="ireport.x" value="0"/>
-	<property name="ireport.y" value="425"/>
+	<property name="ireport.y" value="571"/>
 	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<style name="BoldFont" isBold="true"/>
 	<subDataset name="dataset1" uuid="b963828b-54ab-4c82-a5c1-0a54735d0949"/>
@@ -41,6 +41,10 @@
 		<defaultValueExpression><![CDATA[false]]></defaultValueExpression>
 	</parameter>
 	<parameter name="AssetStatusData" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="OneEmptyRecord" class="java.util.List"/>
+	<parameter name="showToolLimitAttachments" class="java.lang.Boolean">
+		<defaultValueExpression><![CDATA[false]]></defaultValueExpression>
+	</parameter>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -320,8 +324,11 @@
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<dataSourceExpression><![CDATA[$P{toolUsageData}]]></dataSourceExpression>
-				<subreportExpression><![CDATA["BlankSubreport.jasper"]]></subreportExpression>
+				<subreportParameter name="toolUsageList">
+					<subreportParameterExpression><![CDATA[$P{toolUsageData}]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[new JRBeanCollectionDataSource($P{OneEmptyRecord})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["GtMasterAssetUsageSubReport.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
 		<band height="53">
@@ -343,6 +350,7 @@
 			</staticText>
 		</band>
 		<band height="26">
+			<printWhenExpression><![CDATA[new Boolean($P{showToolLimitAttachments})]]></printWhenExpression>
 			<rectangle>
 				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="0" y="2" width="555" height="21" isPrintWhenDetailOverflows="true" uuid="d318a79b-99c8-4539-a65a-13f3c69d537c"/>
 			</rectangle>

@@ -1,4 +1,4 @@
-// LINT_TAG B6EFB97B5DFD88A199572F7BDE3AE9BEA9F0B91D3A37EC3F8C58D51C0EB7658F
+// LINT_TAG 6DEA17FF3B09DED9B35F301C826B1C3F1BF8721FEEB860A0E1E601CDB14686E0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dao.GtCalCriteriaSpecificCalibrationDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalRecordDAO;
 import com.tiptech.tipqadatamodel.dao.GtCommCritDAO;
 import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
+import com.tiptech.tipqadatamodel.dao.GtMasterUsageDAO;
 import com.tiptech.tipqadatamodel.dao.GtPreventMaintenanceDAO;
 import com.tiptech.tipqadatamodel.dao.GtProcessDAO;
 import com.tiptech.tipqadatamodel.dao.GtReportsDAO;
@@ -23,6 +24,7 @@ import com.tiptech.tipqadatamodel.domain.GtCalRecord;
 import com.tiptech.tipqadatamodel.domain.GtCommCrit;
 import com.tiptech.tipqadatamodel.domain.GtCommCritHist;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
+import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
 import com.tiptech.tipqadatamodel.domain.GtRrDetail;
 import com.tiptech.tipqadatamodel.domain.GtRrResults;
 import com.tiptech.tipqadatamodel.domain.GtPreventMaintenance;
@@ -40,6 +42,7 @@ import com.tiptech.tipqadatamodel.dto.PmScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.PmScheduleListDTO;
 import com.tiptech.tipqadatamodel.dto.PmScheduleObjDTO;
 import com.tiptech.tipqadatamodel.dto.GtLabelDTO;
+import com.tiptech.tipqadatamodel.dto.GtMasterUsageRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtPreventMaintenanceRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcCalibResultsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessItemDTO;
@@ -161,6 +164,9 @@ public class GtReportService {
 
     @Autowired
     private GtPreventMaintenanceDAO gtPreventMaintenanceDAO;
+    
+    @Autowired
+    private GtMasterUsageDAO gtMasterUsageDAO;
 
     public ReportResponseDTO generateCalibrationSchedule(GtCalibrationScheduleDTO req) throws JRException {
         ReportResponseDTO response = new ReportResponseDTO();
@@ -585,10 +591,26 @@ public class GtReportService {
         JRBeanCollectionDataSource gtPreventMaintDataSource = new JRBeanCollectionDataSource(gtPreventMaintList);
         parameters.put("showPreventMaintData", (gtPreventMaintList != null) && (!gtPreventMaintList.isEmpty()));
         parameters.put("preventMaintData", gtPreventMaintDataSource);
-        
+
         // Asset Status
         List<GtMasterReportToolsStatusDTO> toolStatusList = gageAndToolService.getGtMasterToolsStatus(gtMaster, request.getBusinessUnit());
         parameters.put("AssetStatusData", new JRBeanCollectionDataSource(toolStatusList));
+        
+        //Asset Usage
+        GtMasterUsageRequestDTO gtMasterUsageReqDTO = new GtMasterUsageRequestDTO();
+        gtMasterUsageReqDTO.setToolNum(request.getToolNum());
+        List<GtMasterUsage> gtToolUsageList = gtMasterUsageDAO.getGtMasterUsage(buList, gtMasterUsageReqDTO);
+        JRBeanCollectionDataSource gtToolUsageDataSource = new JRBeanCollectionDataSource(gtToolUsageList);
+        parameters.put("toolUsageData", gtToolUsageDataSource);
+        List<GtMasterUsage> oneEmptyRecord = new ArrayList<>();
+        oneEmptyRecord.add(new GtMasterUsage());
+        parameters.put("OneEmptyRecord", oneEmptyRecord);
+        
+        //Tool Limitaiton Comments
+        String toolLimitAttachments = getAttachmentFileNames(businessUnit, gtMaster.getToolLimitationAttachGrp());
+        parameters.put("toolLimitationMemo", getMemoHtmlForModule(gtMaster.getToolLimitationMtsn(), businessUnit));
+        parameters.put("toolLimitAttachments", toolLimitAttachments);
+        parameters.put("showToolLimitAttachments", !StringHelper.isNullorEmpty(toolLimitAttachments));
         
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
