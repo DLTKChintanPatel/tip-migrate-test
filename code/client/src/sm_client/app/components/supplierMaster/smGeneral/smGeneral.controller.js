@@ -1,4 +1,4 @@
-// LINT_TAG DCF475B5A81D453ADC48E640A704988B73F044E1717A0F2CDE8A1B3D7F1D4B86
+// LINT_TAG 2F6FF058D53D20B1025256C812C81A6F1C9FA4CF14F625238E3BE9C9D5B8B849
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -970,7 +970,7 @@ class SmGeneralController extends SupplierMasterController {
     loadMemoText() {
         $log.info("loadMemoText: ", this.smRecord.supplierMtsn);
         let memoRequestDto = {
-            "moduleType":   "SR",
+            "moduleType":   "G",
             "rStatus":      "A",
             "mtsn":         this.smRecord.supplierMtsn,
             "businessUnit": this.smRecord.businessUnit
