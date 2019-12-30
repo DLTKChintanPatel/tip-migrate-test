@@ -4,7 +4,7 @@
         <div class="row margin-btn-rows">
             <div class="col-md-3">
                 <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].SPECIFIC_CRIT_CODE}}">{{vm.vari[0].SPECIFIC_CRITERIA_CODE}}</label>
-                <input type="text" id="critCode" ng-disabled="vm.critRecord.critSn != 0" ng-model="vm.critRecord.critCode" class="form-control"
+                <input type="text" id="critCode" ng-disabled="!vm.domain.recordCreationInProcess" ng-model="vm.critRecord.critCode" class="form-control"
                     ng-change="vm.dataChanged()" capitalize="true" maxlength="20" ng-class="{'required-field': vm.element.drawRedBorder}"  name="critCode" autocomplete="off"/>
             </div>
             <div class="col-md-3">
