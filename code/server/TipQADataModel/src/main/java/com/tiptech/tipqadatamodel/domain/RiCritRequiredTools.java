@@ -11,10 +11,11 @@ public class RiCritRequiredTools extends DomainBase  {
     private String assetType;
 
     public RiCritRequiredTools() {
-
+        super();
     }
 
     public RiCritRequiredTools(Long critSn, String critCode, Long critRev, String businessUnit) {
+        super();
         this.critSn = critSn;
         this.critCode = critCode;
         this.critRev = critRev;
@@ -22,6 +23,7 @@ public class RiCritRequiredTools extends DomainBase  {
     }
 
     public RiCritRequiredTools(long riCritReqToolsPk, Long critSn, String critCode, Long critRev, String businessUnit, String assetName, String assetType) {
+        super();
         this.riCritReqToolsPk = riCritReqToolsPk;
         this.critSn = critSn;
         this.critCode = critCode;
