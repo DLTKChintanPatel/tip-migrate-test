@@ -1,4 +1,4 @@
-// LINT_TAG 78C8B487DD23F5F0EF08FCFBF5F02AAF3AA4C498E95D07CC60062B31CF0E1B16
+// LINT_TAG 2225FAB8DA88B139793556A275DC06CAE10B0ACCD4084BE6C576B9C26E1CCD7C
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -630,7 +630,7 @@ class GTMasterController extends CodeMaintenanceController {
 
     downloadReport() {
         if (this.validateRequestData()) {
-            let { form, allowPrint } = this.constructDownloadForm('GtReport');
+            let { form, allowPrint } = this.constructDownloadForm('GtMasterReport');
             if (allowPrint) {
                 form.submit();
             }
