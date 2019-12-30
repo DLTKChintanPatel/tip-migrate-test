@@ -1,4 +1,4 @@
-// LINT_TAG 21BC00155C02111F613EA9671390468C0FBC57519F014B21369D13C766CD5867
+// LINT_TAG 960BEECF91866B6C1811A0CFEDB4890857641C0E6A9615AAB197AB5FC67884EF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -157,6 +157,7 @@ import com.tiptech.tipqaservices.dto.GtCalResultResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCalibStdToolSaveUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.GtCheckoutPreventValidInfo;
 import com.tiptech.tipqaservices.dto.GtIntervalResultResponseListDTO;
+import com.tiptech.tipqaservices.dto.GtMasterReportToolsStatusDTO;
 import com.tiptech.tipqaservices.dto.GtMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.GtPrevMaintSchedulingResponseDTO;
 import com.tiptech.tipqaservices.dto.GtProcCalibPmResultsRequestDTO;
@@ -4590,5 +4591,27 @@ public class GageAndToolService {
             responseList.add(response);
         }
         return responseList;
+    }
+    
+    public List<GtMasterReportToolsStatusDTO> getGtMasterToolsStatus(GtMaster gtMaster, String businessUnit) {
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
+        GtStatus gtStatus = gtStatusDAO.getAssetStatus(gtMaster.getGtStatusCode(), "A", businessUnits);
+        
+        List<GtMasterReportToolsStatusDTO> toolStatusList = new ArrayList<>();
+        GtMasterReportToolsStatusDTO toolStatus = new GtMasterReportToolsStatusDTO();
+        
+        toolStatus.setGtStatusCode(gtStatus.getGtStatusCode());
+        toolStatus.setDateRevised(gtStatus.getDateRevised());
+        toolStatus.setRevisedBy(gtStatus.getRevisedBy());
+        toolStatus.setRecalcCalDueTransOut(gtStatus.getRecalcCalDueTransOut());
+        toolStatus.setLocationCode(gtMaster.getLocationCode());
+        toolStatus.setPriority(gtMaster.getPriority());
+        toolStatus.setToolCriticalityCode(gtMaster.getToolCriticalityCode());
+        toolStatus.setToolLimitationCode(gtMaster.getToolLimitationCode());
+        toolStatus.setRecalcCalStatusDate(gtMaster.getRecalcCalStatusDate());
+        toolStatus.setDueDate(gtMaster.getDueDate());
+        
+        toolStatusList.add(toolStatus);
+        return toolStatusList;
     }
 }

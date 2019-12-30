@@ -1,4 +1,4 @@
-// LINT_TAG 6254A576D4E01AEA852A0833524B3D87BD006EA961E79B9500515D059F417714
+// LINT_TAG 24FF4DBB58AB8788302BDA8A6CFB6A7672ED67645B4EF0DF6691867DC5EDF382
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -54,6 +54,7 @@ import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.GtCalResultRequestDTO;
 import com.tiptech.tipqaservices.dto.GtMasterReportRequestDTO;
+import com.tiptech.tipqaservices.dto.GtMasterReportToolsStatusDTO;
 import com.tiptech.tipqaservices.dto.GtProcCalibPmResultsRequestDTO;
 import com.tiptech.tipqaservices.dto.GtProcessReportRequestDTO;
 import com.tiptech.tipqaservices.dto.GtRRAnalysisReportRequestDTO;
@@ -584,6 +585,10 @@ public class GtReportService {
         JRBeanCollectionDataSource gtPreventMaintDataSource = new JRBeanCollectionDataSource(gtPreventMaintList);
         parameters.put("showPreventMaintData", (gtPreventMaintList != null) && (!gtPreventMaintList.isEmpty()));
         parameters.put("preventMaintData", gtPreventMaintDataSource);
+        
+        // Asset Status
+        List<GtMasterReportToolsStatusDTO> toolStatusList = gageAndToolService.getGtMasterToolsStatus(gtMaster, request.getBusinessUnit());
+        parameters.put("AssetStatusData", new JRBeanCollectionDataSource(toolStatusList));
         
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());

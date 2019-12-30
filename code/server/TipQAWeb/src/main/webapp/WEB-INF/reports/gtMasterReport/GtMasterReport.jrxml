@@ -3,7 +3,7 @@
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.4641000000000006"/>
 	<property name="ireport.x" value="0"/>
-	<property name="ireport.y" value="329"/>
+	<property name="ireport.y" value="425"/>
 	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<style name="BoldFont" isBold="true"/>
 	<subDataset name="dataset1" uuid="b963828b-54ab-4c82-a5c1-0a54735d0949"/>
@@ -40,6 +40,7 @@
 	<parameter name="showPreventMaintData" class="java.lang.Boolean">
 		<defaultValueExpression><![CDATA[false]]></defaultValueExpression>
 	</parameter>
+	<parameter name="AssetStatusData" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -281,8 +282,8 @@
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<dataSourceExpression><![CDATA[$P{toolStatusData}]]></dataSourceExpression>
-				<subreportExpression><![CDATA["BlankSubreport.jasper"]]></subreportExpression>
+				<dataSourceExpression><![CDATA[$P{AssetStatusData}]]></dataSourceExpression>
+				<subreportExpression><![CDATA["GtMasterAssetStatusSubReport.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
 		<band height="54">
