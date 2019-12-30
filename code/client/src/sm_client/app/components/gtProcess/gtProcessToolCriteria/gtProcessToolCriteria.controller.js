@@ -1,4 +1,4 @@
-// LINT_TAG 863C06D937C191BCB667A3191D4A535D13E560A5857E433ECC587B21440912B1
+// LINT_TAG 256515589834ED4ACBAD0894633D6BFC9F3F800110DE7DC289C3B238FF1EE06A
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -332,7 +332,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
                     };
                 } else if (e.dataField == "measure") {
                     e.editorOptions.onKeyDown = (args) => {
-                        if (args.event.keyCode == 38 || args.event.keyCode == 40 || args.event.keyCode == 13) {
+                        if (args.event.keyCode == 9 || args.event.keyCode == 38 || args.event.keyCode == 40 || args.event.keyCode == 13) {
                             var selKey = e.component.getSelectedRowKeys();
                             e.setValue(args.event.target.value);
                             e.component.saveEditData().done(() => {
