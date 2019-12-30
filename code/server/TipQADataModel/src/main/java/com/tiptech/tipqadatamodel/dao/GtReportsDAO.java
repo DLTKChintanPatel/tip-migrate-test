@@ -1,4 +1,4 @@
-// LINT_TAG 45BEF6C8C95AA264325DFCA243113D2B9ADE0BF75DD96D87A691F15EBE0D6EC1
+// LINT_TAG 94B1AD4B26EC9F4BA1CCCE2FBC99BD486096161F6CC8FF0B1F3C030CB004C1BD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -621,5 +621,12 @@ public class GtReportsDAO {
             sql.append(" AND GT_MASTER.CAL_INT_OR_EXT = 'I' \n");
         }
         return sql;
+    }
+    
+    public static String getSQLQueryForGtRRAnalysis(long gtrrsn, String businessUnit) {
+        return new StringBuilder().append("SELECT * FROM GT_RR_HEADER\n")
+                .append("where GTRRSN =").append(gtrrsn).append("\n")
+                .append("and business_unit = ").append(businessUnit).append("\n")
+                .append("order by GTRRSN").toString();
     }
 }

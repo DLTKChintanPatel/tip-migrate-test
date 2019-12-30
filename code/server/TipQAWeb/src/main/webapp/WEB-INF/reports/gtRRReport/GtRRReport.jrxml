@@ -2,13 +2,17 @@
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="gtRRReport" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.7715610000000015"/>
-	<property name="ireport.x" value="14"/>
-	<property name="ireport.y" value="41"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="14"/>
 	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<style name="BoldFont" isBold="true"/>
 	<subDataset name="dataset1" uuid="b963828b-54ab-4c82-a5c1-0a54735d0949"/>
 	<parameter name="tableChartsData" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource" isForPrompting="false"/>
 	<parameter name="OneEmptyRecord" class="java.util.List"/>
+	<parameter name="showSqlQuery" class="java.lang.Boolean">
+		<defaultValueExpression><![CDATA[false]]></defaultValueExpression>
+	</parameter>
+	<parameter name="sqlQuery" class="java.lang.String"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -462,6 +466,28 @@
 			<line>
 				<reportElement x="23" y="268" width="509" height="1" uuid="2c1877a3-5314-467f-b39c-93494dad9c07"/>
 			</line>
+		</band>
+		<band height="38" splitType="Immediate">
+			<printWhenExpression><![CDATA[new Boolean($P{showSqlQuery})]]></printWhenExpression>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="21" y="5" width="512" height="33" isPrintWhenDetailOverflows="true" uuid="e1878695-44fb-4c40-b54a-218ce038f209"/>
+				<box topPadding="15" leftPadding="1" bottomPadding="1" rightPadding="1">
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" markup="none"/>
+				<textFieldExpression><![CDATA[$P{sqlQuery}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="23" y="5" width="100" height="20" uuid="28076101-995a-4b76-9a6a-eaa3fce95707"/>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[QUERY]]></text>
+			</staticText>
 		</band>
 	</detail>
 	<pageFooter>

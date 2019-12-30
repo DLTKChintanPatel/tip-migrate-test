@@ -1,4 +1,4 @@
-// LINT_TAG 6254A576D4E01AEA852A0833524B3D87BD006EA961E79B9500515D059F417714
+// LINT_TAG B6EFB97B5DFD88A199572F7BDE3AE9BEA9F0B91D3A37EC3F8C58D51C0EB7658F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -800,6 +800,12 @@ public class GtReportService {
         List<GtRRReportTableChartDTO> oneEmptyRecord = new ArrayList<>();
         oneEmptyRecord.add(new GtRRReportTableChartDTO());
         parameters.put("OneEmptyRecord", oneEmptyRecord);
+        if(request.isShowSqlQueryOnReport()) {
+            parameters.put("showSqlQuery", Boolean.TRUE);
+            parameters.put("sqlQuery", GtReportsDAO.getSQLQueryForGtRRAnalysis(
+                    gtRrDetailList.get(0).getGtrrsn(),
+                    gtRrDetailList.get(0).getBusinessUnit()));
+        }
 
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager
