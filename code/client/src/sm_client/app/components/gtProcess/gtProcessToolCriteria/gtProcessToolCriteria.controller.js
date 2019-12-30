@@ -1,4 +1,4 @@
-// LINT_TAG 863C06D937C191BCB667A3191D4A535D13E560A5857E433ECC587B21440912B1
+// LINT_TAG 7B34B04A03A4D315E8964722547FC122B40A300A132E2FAEC02DFF5E4122C810
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -7,7 +7,7 @@ import { openCommonCriteriaFindForm } from '../../common/commonCriteriaFindForm/
 import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
 import { checkSkillValidation } from '../../common/skillValidation/skillValidation.controller';
 import { openSkillLevelOverride } from '../../common/skillLevelOverride/skillLevelOverride.controller';
-import GridController, { getGridInstance } from '../../grid/grid.controller';
+import GridController, { getGridInstance, initGridStateStoring, getToolBarConfig } from '../../grid/grid.controller';
 import GtProcessController from '../gtProcess.controller';
 
 class GtProcessToolCriteriaController extends GtProcessController {
@@ -18,6 +18,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
 
         this.gtProcessToolCriteriaService = gtProcessToolCriteriaService;
         this.gtToolCriteriaGridContainer = this.enums.GT_TOOL_CRITERIA_GRID_CONTAINER;
+        this.gtToolCriteriaGenericName = this.enums.GT_TOOL_CRITERIA_GENERIC_NAME;
         this.gtToolCriteriaGridData = this.domain.toolCriteria ? this.domain.toolCriteria : [];
         this.transparentImage = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
         this.inspectionImage = this.transparentImage;
@@ -456,6 +457,10 @@ class GtProcessToolCriteriaController extends GtProcessController {
                     }
                 };
             }
+        };
+        gridConfig.stateStoring = initGridStateStoring(self, self.gtToolCriteriaGridContainer, self.gtToolCriteriaGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.gtToolCriteriaGridContainer, self.gtToolCriteriaGenericName, self.gtToolCriteriaGridConfig, self.vari[0]);
         };
         return gridConfig;
     }
