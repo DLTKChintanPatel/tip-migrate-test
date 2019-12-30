@@ -273,20 +273,20 @@
                         <div class="col-md-3 col-sm-3 col-xs-6">
                             <label ng-attr-title="{{vm.vari[0].BI_LATETERAL }}">
                                 <input type="radio" ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.toleranceControlDisable"
-                                    ng-model="vm.Tolerance" value="B"> {{ vm.vari[0].BI_LATETERAL }}
+                                    ng-model="vm.critRecord.toleranceType" value="B"> {{ vm.vari[0].BI_LATETERAL }}
                             </label>
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">
                             <label ng-attr-title="{{vm.vari[0].UNILATERAL }}">
                                 <input type="radio" ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.toleranceControlDisable"
-                                    ng-model="vm.Tolerance" value="U"> {{ vm.vari[0].UNILATERAL }}
+                                    ng-model="vm.critRecord.toleranceType" value="U"> {{ vm.vari[0].UNILATERAL }}
                             </label>
 
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">
                             <label ng-attr-title="{{vm.vari[0].UNILATERAL_MAX_ONLY }}">
                                 <input type="radio" ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.toleranceControlDisable"
-                                    ng-model="vm.Tolerance" value="X"> {{ vm.vari[0].UNILATERAL_MAX_ONLY
+                                    ng-model="vm.critRecord.toleranceType" value="X"> {{ vm.vari[0].UNILATERAL_MAX_ONLY
                                 }}
                             </label>
                         </div>
@@ -295,27 +295,27 @@
                         <div class="col-md-3 col-sm-3 col-xs-6">
                             <label ng-attr-title="{{vm.vari[0].UNILATERAL_MIN_ONLY }}">
                                 <input type="radio" ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.toleranceControlDisable"
-                                    ng-model="vm.Tolerance" value="N"> {{ vm.vari[0].UNILATERAL_MIN_ONLY
+                                    ng-model="vm.critRecord.toleranceType" value="N"> {{ vm.vari[0].UNILATERAL_MIN_ONLY
                                 }}
                             </label>
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">
                             <label ng-attr-title="{{vm.vari[0].UNILATERAL_MIN_MAX }}">
                                 <input type="radio" ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.toleranceControlDisable"
-                                    ng-model="vm.Tolerance" value="M"> {{ vm.vari[0].UNILATERAL_MIN_MAX
+                                    ng-model="vm.critRecord.toleranceType" value="M"> {{ vm.vari[0].UNILATERAL_MIN_MAX
                                 }}
                             </label>
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">
                             <label ng-attr-title="{{vm.vari[0].TARGET_ONLY }}">
                                 <input type="radio" ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.toleranceControlDisable"
-                                    ng-model="vm.Tolerance" value="T"> {{ vm.vari[0].TARGET_ONLY }}
+                                    ng-model="vm.critRecord.toleranceType" value="T"> {{ vm.vari[0].TARGET_ONLY }}
                             </label>
                         </div>
                         <div class="col-md-3 col-sm-3 col-xs-6">
                             <label ng-attr-title="{{vm.vari[0].DATA_COLLECTION }}">
                                 <input type="radio" ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.toleranceControlDisable"
-                                    ng-model="vm.Tolerance" value="D"> {{ vm.vari[0].DATA_COLLECTION }}
+                                    ng-model="vm.critRecord.toleranceType" value="D"> {{ vm.vari[0].DATA_COLLECTION }}
                             </label>
                         </div>
                     </div>

@@ -1,4 +1,4 @@
-// LINT_TAG ADBEEEEAAB331BA39315525F23DA142E4D2A761A5594E30C49AC2D405FD76D9
+// LINT_TAG 78DCDD057BA580072066EE6624A505876CAAA685236CCDD54DC9F2B4B16C4EEF
 'use strict';
 import $log from 'hlog';
 import SpecificCalibrationController from '../specificCalibration.controller';
@@ -915,56 +915,49 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
     }
 
     handleTolearenceTypeSelection () {
-        //if ( this.critRecord.toleranceType == "T" ) {
-        if (this.Tolerance == "T") {
+        if (this.critRecord.toleranceType == "T") {
             this.specMinDisable = true;
             this.specMaxDisable = true;
             this.bilateralToleranceDisable = true;
             this.positiveToleranceDisable = true;
             this.negativeToleranceDisable = true;
             this.targetDisable = false;
-        //} else if ( this.critRecord.toleranceType == "D" ) {
-        } else if ( this.Tolerance == "D" ) {
+        } else if ( this.critRecord.toleranceType == "D" ) {
             this.specMinDisable = true;
             this.specMaxDisable = true;
             this.bilateralToleranceDisable = true;
             this.positiveToleranceDisable = true;
             this.negativeToleranceDisable = true;
             this.targetDisable = true;
-        //} else if ( this.critRecord.toleranceType == "B" ) {
-        } else if ( this.Tolerance == "B" ) {
+        } else if ( this.critRecord.toleranceType == "B" ) {
             this.specMinDisable = true;
             this.specMaxDisable = true;
             this.bilateralToleranceDisable = false;
             this.positiveToleranceDisable = true;
             this.negativeToleranceDisable = true;
             this.targetDisable = false;
-        //} else if ( this.critRecord.toleranceType == "U" ) {
-        } else if ( this.Tolerance == "U" ) {
+        } else if ( this.critRecord.toleranceType == "U" ) {
             this.specMinDisable = true;
             this.specMaxDisable = true;
             this.bilateralToleranceDisable = true;
             this.positiveToleranceDisable = false;
             this.negativeToleranceDisable = false;
             this.targetDisable = false;
-        //} else if ( this.critRecord.toleranceType == "N" ) {
-        } else if ( this.Tolerance == "N" ) {
+        } else if ( this.critRecord.toleranceType == "N" ) {
             this.specMinDisable = false;
             this.specMaxDisable = true;
             this.bilateralToleranceDisable = true;
             this.positiveToleranceDisable = true;
             this.negativeToleranceDisable = true;
             this.targetDisable = true;
-        //} else if ( this.critRecord.toleranceType == "X" ) {
-        } else if ( this.Tolerance == "X" ) {
+        } else if ( this.critRecord.toleranceType == "X" ) {
             this.specMinDisable = true;
             this.specMaxDisable = false;
             this.bilateralToleranceDisable = true;
             this.positiveToleranceDisable = true;
             this.negativeToleranceDisable = true;
             this.targetDisable = true;
-        //} else if ( this.critRecord.toleranceType == "M" ) {
-        } else if ( this.Tolerance == "M" ) {
+        } else if ( this.critRecord.toleranceType == "M" ) {
             this.specMinDisable = false;
             this.specMaxDisable = false;
             this.bilateralToleranceDisable = true;
