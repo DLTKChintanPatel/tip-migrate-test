@@ -3,7 +3,7 @@
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.2100000000000006"/>
 	<property name="ireport.x" value="0"/>
-	<property name="ireport.y" value="571"/>
+	<property name="ireport.y" value="500"/>
 	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<style name="BoldFont" isBold="true"/>
 	<subDataset name="dataset1" uuid="b963828b-54ab-4c82-a5c1-0a54735d0949"/>
@@ -369,6 +369,7 @@
 			</textField>
 		</band>
 		<band height="36">
+			<printWhenExpression><![CDATA[new Boolean($P{showSqlQuery})]]></printWhenExpression>
 			<staticText>
 				<reportElement x="28" y="1" width="100" height="20" uuid="2d74e3a3-9553-4d7b-aa75-4fed84ab38ba"/>
 				<textElement>
@@ -385,7 +386,10 @@
 					<bottomPen lineWidth="1.0"/>
 					<rightPen lineWidth="1.0"/>
 				</box>
-				<textElement textAlignment="Center" markup="none"/>
+				<textElement textAlignment="Left" markup="none">
+					<font size="9"/>
+					<paragraph leftIndent="2"/>
+				</textElement>
 				<textFieldExpression><![CDATA[$P{sqlQuery}]]></textFieldExpression>
 			</textField>
 		</band>

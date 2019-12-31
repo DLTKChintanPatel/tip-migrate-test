@@ -1,4 +1,4 @@
-// LINT_TAG 8D712145B0762676EBBCCDF4D75EF790145EF17DA2507F5C73D1A77F8DEF17B5
+// LINT_TAG 7E897D96E8973C0E395E68695942C6B7777E6977DBC4631CF00967792C063118
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -611,6 +611,11 @@ public class GtReportService {
         parameters.put("toolLimitationMemo", getMemoHtmlForModule(gtMaster.getToolLimitationMtsn(), businessUnit));
         parameters.put("toolLimitAttachments", toolLimitAttachments);
         parameters.put("showToolLimitAttachments", !StringHelper.isNullorEmpty(toolLimitAttachments));
+        
+        if(request.isShowSqlQueryOnReport()) {
+            parameters.put("showSqlQuery", Boolean.TRUE);
+            parameters.put("sqlQuery", GtReportsDAO.getSQLQueryForGtMasterReport(gtMaster.getGtype(), gtMaster.getStockRoom(), request.getBusinessUnit(), buList));
+        }
         
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
