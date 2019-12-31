@@ -1,4 +1,4 @@
-// LINT_TAG 6C63A410D47CD6BA4E31723EA05780EC5FA717A2511BD3C19923185028888EBC
+// LINT_TAG 7508E3C73194E2A0AB8FCC6239F3CC0C23D0FECD4CA8A13815FE9B41BA89F7C3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -134,6 +134,7 @@ import org.hibernate.persister.entity.AbstractEntityPersister;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 
 import java.io.IOException;
 
@@ -2959,24 +2960,36 @@ public class InterfaceToTipQaDAO {
                             continue;
                         }
 
-                        Integer configExist = woInfo.get("DOES_CONFIG_EXIST") != null ? ((Integer)woInfo.get("DOES_CONFIG_EXIST")).intValue() : 0;
-
+                        Integer configExist = null;//  woInfo.get("DOES_CONFIG_EXIST") != null ? ((Integer)woInfo.get("DOES_CONFIG_EXIST")).intValue() : 0;
+                        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                            configExist =  woInfo.get("DOES_CONFIG_EXIST") != null ? ((BigDecimal)woInfo.get("DOES_CONFIG_EXIST")).intValue() : 0;
+                        } else {
+                            configExist =  woInfo.get("DOES_CONFIG_EXIST") != null ? ((Integer)woInfo.get("DOES_CONFIG_EXIST")).intValue() : 0;
+                        }    
                         if ( configExist > 0 ) {
                             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, String.format("This serial number <%s> is already part of either an active or inactive Configuration", transTmp.getSerialnum()));
                             response = changeIntSnTransTmpRStatus(transTmp, logId, agentInfo, false);
                             continue;
                         }
 
-                        Integer bomUpperExist = woInfo.get("DOES_BOM_UPPER_EXIST") != null ? ((Integer)woInfo.get("DOES_BOM_UPPER_EXIST")).intValue() : 0;
-
+                        Integer bomUpperExist = null;
+                        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                            bomUpperExist = woInfo.get("DOES_BOM_UPPER_EXIST") != null ? ((BigDecimal)woInfo.get("DOES_BOM_UPPER_EXIST")).intValue() : 0;
+                        } else {
+                            bomUpperExist = woInfo.get("DOES_BOM_UPPER_EXIST") != null ? ((Integer)woInfo.get("DOES_BOM_UPPER_EXIST")).intValue() : 0;
+                        }  
                         if (bomUpperExist < 1) {
                             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, String.format("No BOM with an exact match was found for this Part Number <%s>, Work Order <%s> and Part Revision <%s>", transTmp.getPartNumber(), transTmp.getWorkOrder(), partRev));
                             response = changeIntSnTransTmpRStatus(transTmp, logId, agentInfo, false);
                             continue;
                         }
 
-                        Integer bomLowerExist = woInfo.get("DOES_BOM_LOWER_EXIST") != null ? ((Integer)woInfo.get("DOES_BOM_LOWER_EXIST")).intValue() : 0;
-
+                        Integer bomLowerExist = null;
+                        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                            bomLowerExist = woInfo.get("DOES_BOM_LOWER_EXIST") != null ? ((BigDecimal)woInfo.get("DOES_BOM_LOWER_EXIST")).intValue() : 0;
+                        } else {
+                            bomLowerExist = woInfo.get("DOES_BOM_LOWER_EXIST") != null ? ((Integer)woInfo.get("DOES_BOM_LOWER_EXIST")).intValue() : 0;
+                        }  
                         if (bomLowerExist < 1) {
                             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, String.format("No Lower Level BOM was found for this Part Number <%s>, Work Order <%s> and Part Revision <%s>", transTmp.getPartNumber(), transTmp.getWorkOrder(), partRev));
                             response = changeIntSnTransTmpRStatus(transTmp, logId, agentInfo, false);
@@ -2986,7 +2999,12 @@ public class InterfaceToTipQaDAO {
                         if (!Objects.isNull(buObject.getAutoCreateLotConfiguration()) &&
                                 !Objects.isNull(transTmp.getLotCode()) &&
                                 Objects.isNull(transTmp.getSerialnum())) {
-                            Integer orderQty = woInfo.get("ORDER_QRY") != null ? ((Integer)woInfo.get("ORDER_QRY")).intValue() : 0;
+                            Integer orderQty = null;
+                            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                                orderQty = woInfo.get("ORDER_QTY") != null ? ((BigDecimal)woInfo.get("ORDER_QTY")).intValue() : 0;
+                            } else {
+                                orderQty = woInfo.get("ORDER_QTY") != null ? ((Integer)woInfo.get("ORDER_QTY")).intValue() : 0;
+                            }  
                             if (orderQty > 0) {
                                 lotQty = BigDecimal.valueOf(orderQty);
                             } else {
