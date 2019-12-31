@@ -1,4 +1,4 @@
-// LINT_TAG 94B1AD4B26EC9F4BA1CCCE2FBC99BD486096161F6CC8FF0B1F3C030CB004C1BD
+// LINT_TAG 1C9944D0F5C746407673BCC2C6118F5B04AEC57EC7D28E8B7E3175C124BB1A69
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -625,8 +625,8 @@ public class GtReportsDAO {
     
     public static String getSQLQueryForGtRRAnalysis(long gtrrsn, String businessUnit) {
         return new StringBuilder().append("SELECT * FROM GT_RR_HEADER\n")
-                .append("where GTRRSN =").append(gtrrsn).append("\n")
-                .append("and business_unit = ").append(businessUnit).append("\n")
+                .append("where GTRRSN ='").append(gtrrsn).append("'\n")
+                .append("and business_unit = '").append(businessUnit).append("'\n")
                 .append("order by GTRRSN").toString();
     }
 }
