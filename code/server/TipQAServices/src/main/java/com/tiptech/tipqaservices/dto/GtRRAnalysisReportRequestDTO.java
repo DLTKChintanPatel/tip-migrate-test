@@ -1,11 +1,10 @@
-// LINT_TAG 192EFDA21255ABD7F50E4536F1727BD347665C62E809492610EE4FA3F8E107A5
+// LINT_TAG 305A7EB0E5C8AACB6D80EAD579B94FB5153BCDAEA3B15940DACF0273716684F9
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 
 public class GtRRAnalysisReportRequestDTO extends BaseRequestDTO{
     private long gtrrsn;
-    private String businessUnit;
     private boolean showSqlQueryOnReport;
 
     public long getGtrrsn() {
@@ -14,14 +13,6 @@ public class GtRRAnalysisReportRequestDTO extends BaseRequestDTO{
 
     public void setGtrrsn(long gtrrsn) {
         this.gtrrsn = gtrrsn;
-    }
-
-    public String getBusinessUnit() {
-        return businessUnit;
-    }
-
-    public void setBusinessUnit(String businessUnit) {
-        this.businessUnit = businessUnit;
     }
 
     public boolean isShowSqlQueryOnReport() {
