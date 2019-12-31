@@ -1,4 +1,4 @@
-// LINT_TAG 6DEA17FF3B09DED9B35F301C826B1C3F1BF8721FEEB860A0E1E601CDB14686E0
+// LINT_TAG 8D712145B0762676EBBCCDF4D75EF790145EF17DA2507F5C73D1A77F8DEF17B5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -701,14 +701,22 @@ public class GtReportService {
         }
         
         List <GtProcCalibResultsResponseDTO> gtProcCalibResultList = new ArrayList<>();
+        List <GtPreventMaintenance> gtPmMaintenanceResultList = new ArrayList<>();
         if (!isNull(gtProcessItem.getGtsn())) {
             GtProcCalibPmResultsRequestDTO gtResultRequestDTO = new GtProcCalibPmResultsRequestDTO();
             gtResultRequestDTO.setGtsn(gtProcessItem.getGtsn());
             gtResultRequestDTO.setToolNum(request.getToolNum());
             gtResultRequestDTO.setBusinessUnit(request.getBusinessUnit());
             gtProcCalibResultList.add(gageAndToolService.getGtCalibrationRecord(gtResultRequestDTO));
+            if ("P".equals(request.getCalType())) {
+                gtPmMaintenanceResultList =  gtPreventMaintenanceDAO.getGtPreventMaintenance(request.getBusinessUnit(), gtProcessItem.getToolNum(), gtProcessItem.getGtsn());
+            }
+        }
+        else {
+            gtProcCalibResultList.add(new GtProcCalibResultsResponseDTO());
         }
         JRBeanCollectionDataSource gtProcCalibResultData = new JRBeanCollectionDataSource(gtProcCalibResultList);
+        JRBeanCollectionDataSource gtPmMaintenanceResultData = new JRBeanCollectionDataSource(gtPmMaintenanceResultList);
         
         parameters.put("includeCriteria", request.isIncludeInspectionCriteria());
         parameters.put("measurementDetailsWithCriteria", "printWithCriteria".equals(request.getMeasurements()));
@@ -719,6 +727,8 @@ public class GtReportService {
         parameters.put("gtProcessResult", gtProcCalibResultData);
         parameters.put("gtInspectionCriteriaRecords", null);
         parameters.put("associatedToolRecords", null);
+        parameters.put("gtPreventMaintRecords", gtPmMaintenanceResultData);
+        parameters.put("calType", request.getCalType());
         
         JRBeanCollectionDataSource gtProcessReportDataSource = new JRBeanCollectionDataSource(gtProcessReportData);
         long start = System.currentTimeMillis();

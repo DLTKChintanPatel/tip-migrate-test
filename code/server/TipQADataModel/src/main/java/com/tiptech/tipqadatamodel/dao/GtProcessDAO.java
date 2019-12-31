@@ -1,4 +1,4 @@
-// LINT_TAG CE3A968A9E0A227650C0A0474537A32F4BADA01E9963695BA49D6C0EF65D7DC0
+// LINT_TAG 90E82F9F6F45AF8814C8355AD4352CC2E2336CAD13971AB4548EB91185A5E319
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -469,8 +469,6 @@ public class GtProcessDAO extends BaseDAO {
         idx++;
         dto.setCalCommRefNum((String)item[idx]);
         idx++;
-        dto.setCalType((String)item[idx]);
-        idx++;
         return dto;
     }
     
@@ -504,8 +502,7 @@ public class GtProcessDAO extends BaseDAO {
         sql.append("GT_CAL_RECORD.DATE_MODIFIED AS CAL_DATE_MODIFIED, \n");
         sql.append("GT_CAL_RECORD.TEMPERATURE, \n");
         sql.append("GT_CAL_RECORD.HUMIDITY, \n");
-        sql.append("GT_CAL_RECORD.COMM_REF_NUM AS CAL_COMM_REF_NUM, \n");
-        sql.append("GT_CAL_RECORD.CAL_TYPE \n");
+        sql.append("GT_CAL_RECORD.COMM_REF_NUM AS CAL_COMM_REF_NUM \n");
         sql.append("FROM GT_MASTER \n" );
         sql.append("LEFT JOIN GT_CAL_RECORD ON (GT_MASTER.TOOL_NUM = GT_CAL_RECORD.TOOL_NUM) ");
         sql.append("WHERE GT_MASTER.TOOL_NUM = :toolNum \n");
