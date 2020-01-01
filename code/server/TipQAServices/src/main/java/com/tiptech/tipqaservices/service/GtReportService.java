@@ -1,4 +1,4 @@
-// LINT_TAG B383D4945FAD4937D94E07C43EF63B4659FDBB8F3A17DE386D3D49B099A9B327
+// LINT_TAG F930D1CE2E5D95CA4B0BCB1DD5A2D2EE62854D8DDA2E77601BA2C62B06FDDBE6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -598,6 +598,7 @@ public class GtReportService {
         // Asset Status
         List<GtMasterReportToolsStatusDTO> toolStatusList = gageAndToolService.getGtMasterToolsStatus(gtMaster, request.getBusinessUnit());
         parameters.put("AssetStatusData", new JRBeanCollectionDataSource(toolStatusList));
+        parameters.put("displayCheckOutMemo", gtMaster.getTransOutDisplayMessage());
         
         //Asset Usage
         GtMasterUsageRequestDTO gtMasterUsageReqDTO = new GtMasterUsageRequestDTO();

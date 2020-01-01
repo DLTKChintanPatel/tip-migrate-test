@@ -1,4 +1,4 @@
-// LINT_TAG FC2818FAE0C55379E48AE303FBC4DFDD94F17A63BC9090646E0A476AC9E1BF3B
+// LINT_TAG 5737B2328C8700021C3ED8AE1CFD5316433136826E5F48B9CDD497F99E528711
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4629,9 +4629,9 @@ public class GageAndToolService {
         GtMasterReportToolsStatusDTO toolStatus = new GtMasterReportToolsStatusDTO();
         
         toolStatus.setGtStatusCode(gtStatus.getGtStatusCode());
-        toolStatus.setDateRevised(gtStatus.getDateRevised());
-        toolStatus.setRevisedBy(gtStatus.getRevisedBy());
-        toolStatus.setRecalcCalDueTransOut(gtStatus.getRecalcCalDueTransOut());
+        toolStatus.setDateRevised(gtMaster.getStatusCodeDate());
+        toolStatus.setRevisedBy(gtMaster.getStatusCodeLogin());
+        toolStatus.setRecalcCalDueTransOut(gtMaster.getRecalcCalDue());
         toolStatus.setLocationCode(gtMaster.getLocationCode());
         toolStatus.setPriority(gtMaster.getPriority());
         toolStatus.setToolCriticalityCode(gtMaster.getToolCriticalityCode());
