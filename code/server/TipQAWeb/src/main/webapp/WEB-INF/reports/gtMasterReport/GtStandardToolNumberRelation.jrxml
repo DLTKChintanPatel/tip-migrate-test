@@ -92,7 +92,7 @@
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font size="10" isBold="true"/>
 				</textElement>
-				<text><![CDATA[Standard Tool Number Option]]></text>
+				<text><![CDATA[Standard Asset Number Option]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="13" y="43" width="155" height="20" uuid="b68b4672-72e4-471a-96d8-7e37424079cd"/>

@@ -33,7 +33,7 @@
 				<textElement textAlignment="Right">
 					<font isBold="true"/>
 				</textElement>
-				<text><![CDATA[Tool Number]]></text>
+				<text><![CDATA[Asset Number]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
 				<reportElement x="134" y="3" width="120" height="15" uuid="00eb590a-127c-4fd2-97a0-1d5a2699148a"/>
