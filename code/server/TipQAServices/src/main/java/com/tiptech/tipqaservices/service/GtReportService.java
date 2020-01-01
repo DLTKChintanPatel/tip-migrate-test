@@ -1,4 +1,4 @@
-// LINT_TAG 7E897D96E8973C0E395E68695942C6B7777E6977DBC4631CF00967792C063118
+// LINT_TAG B383D4945FAD4937D94E07C43EF63B4659FDBB8F3A17DE386D3D49B099A9B327
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GtCalCriteriaSpecificCalibrationDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalRecordDAO;
+import com.tiptech.tipqadatamodel.dao.GtCalStdUsedDAO;
 import com.tiptech.tipqadatamodel.dao.GtCommCritDAO;
 import com.tiptech.tipqadatamodel.dao.GtMasterDAO;
 import com.tiptech.tipqadatamodel.dao.GtMasterUsageDAO;
@@ -51,6 +52,8 @@ import com.tiptech.tipqadatamodel.dto.GtTestStationReportResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsListDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionAttachmentReportDTO;
+import com.tiptech.tipqadatamodel.dto.StandardToolUsedObj;
+import com.tiptech.tipqadatamodel.dto.StandardToolUsedResponseList;
 import com.tiptech.tipqadatamodel.dto.gtToolCriteriaDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
@@ -167,6 +170,9 @@ public class GtReportService {
     
     @Autowired
     private GtMasterUsageDAO gtMasterUsageDAO;
+    
+    @Autowired
+    private GtCalStdUsedDAO gtCalStdUsedDAO;
 
     public ReportResponseDTO generateCalibrationSchedule(GtCalibrationScheduleDTO req) throws JRException {
         ReportResponseDTO response = new ReportResponseDTO();
@@ -704,6 +710,8 @@ public class GtReportService {
         
         List <GtProcCalibResultsResponseDTO> gtProcCalibResultList = new ArrayList<>();
         List <GtPreventMaintenance> gtPmMaintenanceResultList = new ArrayList<>();
+        List<StandardToolUsedObj> standardToolUsedList = new ArrayList<>();
+        JRBeanCollectionDataSource standardToolUsedListData = null;
         if (!isNull(gtProcessItem.getGtsn())) {
             GtProcCalibPmResultsRequestDTO gtResultRequestDTO = new GtProcCalibPmResultsRequestDTO();
             gtResultRequestDTO.setGtsn(gtProcessItem.getGtsn());
@@ -712,6 +720,11 @@ public class GtReportService {
             gtProcCalibResultList.add(gageAndToolService.getGtCalibrationRecord(gtResultRequestDTO));
             if ("P".equals(request.getCalType())) {
                 gtPmMaintenanceResultList =  gtPreventMaintenanceDAO.getGtPreventMaintenance(request.getBusinessUnit(), gtProcessItem.getToolNum(), gtProcessItem.getGtsn());
+            }
+            StandardToolUsedResponseList standardToolUsedListResponse = gtCalStdUsedDAO.getGtStdToolUsed(request.getBusinessUnit(), gtProcessItem.getGtsn().longValue());
+            if (!isNull(standardToolUsedListResponse) && !isNull(standardToolUsedListResponse.getStandardToolUsedList()) && standardToolUsedListResponse.getStandardToolUsedList().size() > 0) {
+                standardToolUsedList = standardToolUsedListResponse.getStandardToolUsedList();
+                standardToolUsedListData = new JRBeanCollectionDataSource(standardToolUsedList);
             }
         }
         else {
@@ -728,9 +741,9 @@ public class GtReportService {
         parameters.put("showResultBeforeCriteria", request.isPrintResGrpBoxBeforeInspectionCriteria());
         parameters.put("gtProcessResult", gtProcCalibResultData);
         parameters.put("gtInspectionCriteriaRecords", null);
-        parameters.put("associatedToolRecords", null);
         parameters.put("gtPreventMaintRecords", gtPmMaintenanceResultData);
         parameters.put("calType", request.getCalType());
+        parameters.put("standardToolUsedList", standardToolUsedListData);
         
         JRBeanCollectionDataSource gtProcessReportDataSource = new JRBeanCollectionDataSource(gtProcessReportData);
         long start = System.currentTimeMillis();

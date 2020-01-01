@@ -25,7 +25,7 @@
 	<columnHeader>
 		<band height="219" splitType="Stretch">
 			<textField>
-				<reportElement positionType="Float" mode="Opaque" x="129" y="10" width="278" height="16" backcolor="#A1A1A1" uuid="1ddf4a27-dba4-405a-961c-2ce27921a88c"/>
+				<reportElement positionType="Float" mode="Opaque" x="143" y="6" width="263" height="16" backcolor="#A1A1A1" uuid="1ddf4a27-dba4-405a-961c-2ce27921a88c"/>
 				<textElement textAlignment="Center">
 					<font size="12" isBold="true" pdfFontName="Helvetica-Bold"/>
 				</textElement>
