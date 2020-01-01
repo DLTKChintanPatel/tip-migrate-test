@@ -1,4 +1,4 @@
-// LINT_TAG 4FFD4D268E7C4B278566CABA28EF5AF735510ACB1D8979F229D0E2CABE2B64CD
+// LINT_TAG 71CAEEC53224D403421C6F0FFD766F19CC2EABAA0D14837AED4BB2B1AF8235D9
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -32,6 +32,7 @@ class DataSegmentDetailController extends DataSegmentController {
         this.methods = [ '%', 'F' ];
         this.methodDescs = { '%': this.vari[0].PERCENTAGE, 'F': this.vari[0].FIXED_SIZE };
         this.methodDesc = '';
+        this.initializedAppliesTo = false;
         super.activate();
         this.segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
         this.redirectToState = $stateParams.redirectToState;
@@ -311,7 +312,7 @@ class DataSegmentDetailController extends DataSegmentController {
     initializeAppliesTo() {
         if (this.selectedElementType && this.selectedElementType.id == "customDataCalculation") {
             this.segmentRecord.appliesToOperation = true;
-        } else {
+        } else if (!this.initializedAppliesTo) {
             this.segmentRecord.appliesToOperation = false;
             this.segmentRecord.appliesToAM = false;
             this.segmentRecord.appliesToDM = false;
@@ -323,6 +324,7 @@ class DataSegmentDetailController extends DataSegmentController {
             this.segmentRecord.appliesToRI = false;
             this.segmentRecord.appliesToIP = false;
         }
+        this.initializedAppliesTo = true;
     }
 
     dataModified() {
@@ -1386,7 +1388,7 @@ class DataSegmentDetailController extends DataSegmentController {
         let rowKeys = this.customDataCalcGridInstance.getSelectedRowKeys();
         let self = this;
         if (rowKeys.length > 0) {
-            let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+            let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

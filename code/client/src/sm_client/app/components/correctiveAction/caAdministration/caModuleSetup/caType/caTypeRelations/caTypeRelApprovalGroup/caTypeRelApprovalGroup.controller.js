@@ -1,4 +1,4 @@
-// LINT_TAG 86992B3F44399B72780B25349EBF2B6690A59EFA0F3E492EEFBFA330784A1A91
+// LINT_TAG 879A18494389E4409E4AD9C57CA0BAD480B1701F6ED310516848C42437B1C1D3
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -281,14 +281,14 @@ class CaTypeRelApprovalGroupController extends CaTypeController {
         this.selectMultipleRelation = false;
         this.isAddingApprovalGroupRelation = true;
         if (!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
-            openPersonApprovalGroupModal(this, "CA_APPROVALS", true, this.selectMultipleRelation);
+            openPersonApprovalGroupModal(this, "CA_APPROVALS_NO_DEFAULT", true, this.selectMultipleRelation);
         }
     }
 
     insertMultipleRelation() {
         this.selectMultipleRelation = true;
         this.isAddingApprovalGroupRelation = true;
-        openPersonApprovalGroupModal(this, "CA_APPROVALS", true, this.selectMultipleRelation);
+        openPersonApprovalGroupModal(this, "CA_APPROVALS_NO_DEFAULT", true, this.selectMultipleRelation);
     }
 
     approvalGroupFindFormGridClickOK(selectedRows) {
@@ -405,7 +405,7 @@ class CaTypeRelApprovalGroupController extends CaTypeController {
     }
 
     openDeleteRelationConfirmation() {
-        this.messageDialogBoxService.show(this.vari[0].DELETE_REC_YES_NO, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteRelation();

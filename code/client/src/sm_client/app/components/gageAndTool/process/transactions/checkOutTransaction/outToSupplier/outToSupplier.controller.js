@@ -1,11 +1,10 @@
-// LINT_TAG 63C71C8F173D17588DFA356E202552D30AA3E251679E283E1BADFC3B8BF9EC23
+// LINT_TAG EB18F64AFB060356073F31EBE71F07A09B601B9E833DC40D8509C7BBFF2228C3
 'use strict';
 import CheckOutTransactionController from '../checkOutTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
 import { openSupplierFindForm } from '../../../../../common/supplierFindForm/supplierFindForm.controller';
 import { openPoNumberFindForm } from '../../../../../common/poNumberFindForm/poNumberFindForm.controller';
 import { showInfoDrilldown } from '../../../../../common/infoDrilldownForm/infoDrilldownForm.controller';
-
 
 class OutToSupplierController extends CheckOutTransactionController {
     constructor(checkOutTransactionService, dataService, $state, checkOutTransactionDomain,
@@ -69,7 +68,7 @@ class OutToSupplierController extends CheckOutTransactionController {
 
     saveChanges() {
         let treeList = getTreeListInstance(this.domain.treeListContainer);
-        let gridRow = treeList.getNodeByKey(this.currentSelectedKey).data;
+        let gridRow = treeList.getNodeByKey(this.currentSelectedRecord).data;
 
         // gridRow.calDueDate = this.currentSelectedRecord.calDueDate;
         // gridRow.location = this.currentSelectedRecord.location;
@@ -136,7 +135,7 @@ class OutToSupplierController extends CheckOutTransactionController {
     getEditorConfig() {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
-        editorConfig.height = 350;
+        editorConfig.height = 200;
         editorConfig.readOnly = '!vm.domain.bySuppCommentEditable';
         editorConfig.bindingOptions = {
             "value":    'vm.domain.outToSupplierInfo.commentsText',

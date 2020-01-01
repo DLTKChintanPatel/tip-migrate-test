@@ -727,14 +727,14 @@ class GTMasterIdentificationController extends GTMasterController {
     /**When user click on validation icons for GtType setup, it doesn't update the actual value in GtType object. So we have to manualy update the GtType in domain object */
     updateGtType(scope) {
         let self = scope;
-        self.gtType.locValidate = self.lookUpUIElementById.stockRoom.validationType;
-        self.gtType.categoryValidate = self.lookUpUIElementById.category.validationType;
-        self.gtType.pnValidate = self.lookUpUIElementById.partNumber.validationType;
-        self.gtType.fedSupplyCodeValidate = self.lookUpUIElementById.fedSupplyCode.validationType;
-        self.gtType.fedSupplyClassValidate = self.lookUpUIElementById.fedSupplyClass.validationType;
-        self.gtType.manufacturerValidate = self.lookUpUIElementById.manufacturer.validationType;
-        self.gtType.toolClassValidate = self.lookUpUIElementById.toolClass.validationType;
-        self.gtType.poValidate = self.lookUpUIElementById.poNumber.validationType;
+        self.gttypedomain.gtType.locValidate = self.lookUpUIElementById.location.validationType;
+        self.gttypedomain.gtType.categoryValidate = self.lookUpUIElementById.category.validationType;
+        self.gttypedomain.gtType.pnValidate = self.lookUpUIElementById.partNumber.validationType;
+        self.gttypedomain.gtType.fedSupplyCodeValidate = self.lookUpUIElementById.fedSupplyCode.validationType;
+        self.gttypedomain.gtType.fedSupplyClassValidate = self.lookUpUIElementById.fedSupplyClass.validationType;
+        self.gttypedomain.gtType.manufacturerValidate = self.lookUpUIElementById.manufacturer.validationType;
+        self.gttypedomain.gtType.toolClassValidate = self.lookUpUIElementById.toolClass.validationType;
+        self.gttypedomain.gtType.poValidate = self.lookUpUIElementById.poNumber.validationType;
 
         self.gttypedomain.setRecordEdited();
     }
@@ -966,7 +966,7 @@ class GTMasterIdentificationController extends GTMasterController {
                 "ngChangeEventName":       "dataModified",
                 "drawRedBorder":           false,
                 "isLockIconVisible":       false,
-                "isRequiredIconVisible":   true,
+                "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true
@@ -1001,7 +1001,7 @@ class GTMasterIdentificationController extends GTMasterController {
                 "ngChangeEventName":       "dataModified",
                 "drawRedBorder":           false,
                 "isLockIconVisible":       false,
-                "isRequiredIconVisible":   true,
+                "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true
@@ -1255,7 +1255,7 @@ class GTMasterIdentificationController extends GTMasterController {
                 "descriptionPropertyName": "fedSupplyCodeDesc",
                 "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
-                "isRequiredIconVisible":   true,
+                "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true
@@ -1274,7 +1274,7 @@ class GTMasterIdentificationController extends GTMasterController {
                 "descriptionPropertyName": "fedSupplyClassDesc",
                 "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
-                "isRequiredIconVisible":   true,
+                "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true
@@ -1291,7 +1291,7 @@ class GTMasterIdentificationController extends GTMasterController {
                 "ngChangeEventName":       "dataModified",
                 "ngClickEventName":        "openManufacturerFindForm",
                 "isLockIconVisible":       false,
-                "isRequiredIconVisible":   true,
+                "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true
@@ -1508,7 +1508,7 @@ class GTMasterIdentificationController extends GTMasterController {
                 "isValidationIconVisible": false
             },
             {
-                "id":                      "toolClass",
+                "id":                      "industrialSecClass",
                 "elementType":             "codeWithDescription",
                 "displayLabelID":          "INDUSTRIAL_SECURITY_CLASSIFICATION",
                 "isVisible":               this.gtType.maintScreen == 5,

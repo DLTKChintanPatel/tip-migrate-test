@@ -1,4 +1,4 @@
-// LINT_TAG B96C11628DE0DD3EDB6E68CF47A57D6025B6A3126B89C60260CD2907CD0D277D
+// LINT_TAG C2E3DA457FF036112ACB43C218DDC1AAFC6FC5119DE183A55A93A752A3146D85
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -484,7 +484,7 @@ class DmParentDocumentController extends dmEvaluationController {
             this.domain.dmData.dmRecord.keywordsUpdated = true;
             this.recordEdited();
         } else {
-            let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+            let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -1128,7 +1128,7 @@ class DmParentDocumentController extends dmEvaluationController {
     allowUndoCheckout() {
         return (
             !this.screenIsViewOnly &&
-                this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dateCheckedout && this.domain.dmData.dmRecord.checkedoutBy == this.userData.loginId &&
+                this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dateCheckedout &&
                 this.domain.pwAdmin && this.domain.pwAdmin.allowUndochkout == 'T' &&
                 !this.domain.screenViewOnly);
     }

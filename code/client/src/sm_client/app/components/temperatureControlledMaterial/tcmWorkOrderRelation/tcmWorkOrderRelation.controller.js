@@ -1,4 +1,4 @@
-// LINT_TAG AF1A6D53E6ADAF89A99F399C1325464F3EC0C8D8F142D989C50BC272FEC06CA6
+// LINT_TAG 44E16868260F16CBB230F9A30C4975464BE93C089A6C24A50E6AF48BA13E405E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -100,7 +100,7 @@ class TcmWorkOrderRelationController extends ComponentController {
     }
 
     openDeleteConfirmModal() {
-        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

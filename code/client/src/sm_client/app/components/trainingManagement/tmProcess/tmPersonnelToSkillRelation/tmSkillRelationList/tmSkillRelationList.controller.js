@@ -1,9 +1,9 @@
-// LINT_TAG DDA0EA613F837B2A6559FBEDB4EB9B3DCC0E814072CFCACA3A86FFA481DBEBA
+// LINT_TAG CF63A0C248261125AF6EBF9B4A90DB463B332403AD99C9E9BD9F98228ED34E13
 'use strict';
 import $log from 'hlog';
 import TmPersonnelToSkillRelController from '../tmPersonnelToSkillRelation.controller';
 import GridController from '../../../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, gridGetSelectedRowsDataAll, gridGetRowIndexByKey } from '../../../../grid/grid.controller';
+import { getGridInstance, gridCellDoubleClick, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, gridGetSelectedRowsDataAll, gridGetRowIndexByKey } from '../../../../grid/grid.controller';
 import { openSkillLevelFindForm }  from '../../../../common/skillLevelFindForm/skillLevelFindForm.controller';
 
 class TmSkillRelationListController extends TmPersonnelToSkillRelController {
@@ -237,8 +237,11 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
             $log.info('onRowUpdated', e);
             self.dataChanged();
         };
+
+        let superOnCellClick = gridConfig.onCellClick;
         gridConfig.onCellClick = (e) => {
             $log.info('onCellClick', e);
+            superOnCellClick(e);
             if (e.data) {
                 e.component.columnOption("origBusinessUnit", "allowEditing", false);
                 e.component.columnOption("skillDesc", "allowEditing", false);
@@ -392,7 +395,7 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
         let dataGrid = getGridInstance( container );
         let selectedRows = dataGrid.getSelectedRowsData();
         if ( selectedRows && selectedRows[0]) {
-            this.warningYesNoMessage = this.vari[0].DELETE_RECORD_QUESTION;
+            this.warningYesNoMessage = this.vari[0].DELETE_RECORD_CONFIRM;
             this.softWarningMessageClickYes = deleteFunction;
             this.softWarningMessageClickNo = null;
             angular.element("#tmSkillRelationListByPersonnelYesNoParentWarningModal").modal("show");

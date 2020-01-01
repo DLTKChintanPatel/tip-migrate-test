@@ -2735,6 +2735,11 @@ legend.scheduler-border {
     height: 20px !important;
 }
 
+.dx-scrollbar-vertical .dx-scrollable-scroll {
+  height: 50px !important;
+  width: 20px !important;
+}
+
 .dx-selection td[role=gridcell].readonly {
   color: $tipweb-normal-clr;
   background-color: $tipweb-normal-bg-clr;
@@ -4693,4 +4698,13 @@ div.camera-modal > div.modal-dialog {
   max-height: 80vh;
   overflow-y: scroll;
   overflow-x: auto;
+}
+
+.bold-main-menu{
+  font-weight: bolder !important;
+  font-size: 16px !important;
+}
+
+a.title, a > span.title {
+  color: white !important;
 }

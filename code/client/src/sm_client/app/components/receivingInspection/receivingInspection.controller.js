@@ -1,4 +1,4 @@
-// LINT_TAG B3AE3E1C927A65A9B907A5D8CE616F4E7D9A59D58BA60985D5B0F4C196750100
+// LINT_TAG A0F6F5D6A49DA2030131C00E0164C96A41B946C8888362E899ED3D71629FE548
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -40,6 +40,11 @@ class ReceivingInspectionController extends ComponentController {
                 this.springlogout();
             }
         });
+
+        if (!this.$state.previousState.name.includes('receivinginspection')) {
+            this.domain.clear();
+            this.domain.setRiSetup({});
+        }
 
         this.loading = false;
         this.domain.isScreenReadOnly = true;
@@ -642,14 +647,15 @@ class ReceivingInspectionController extends ComponentController {
         return this.isSerialized() || (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.isLotControlled);
     }
 
-    saveRITransactList(serialOnly = false) {
+    saveRITransactList(serialOnly = false, deleteMissing = false) {
         return this.$q((resolve, reject) => {
             let params = {
                 "serialOnly":           !!serialOnly,
                 "businessUnit":         this.domain.modifiedRiIdentRec.riRecord.businessUnit,
                 "risn":                 this.domain.modifiedRiIdentRec.riRecord.risn,
                 "transactList":         this.transactList,
-                "userAcceptedWarnings": this.userAcceptedWarnings ? this.userAcceptedWarnings : []
+                "userAcceptedWarnings": this.userAcceptedWarnings ? this.userAcceptedWarnings : [],
+                "deleteMissing":        deleteMissing
             };
             this.receivingInspectionService.saveRITransactList(params).then(data => {
                 if (data.message) {
@@ -761,12 +767,20 @@ class ReceivingInspectionController extends ComponentController {
     }
 
     isTraceControlled() {
-        if (!this.domain.currentSelectedRI && !this.domain.modifiedRiIdentRec) return false;
-        return ((this.domain.currentSelectedRI && (this.domain.currentSelectedRI.isSerialized == 'T' || this.domain.currentSelectedRI.isLotControlled == 'T')) || (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length > 0));
-    }
-
-    showWarningMessage(msg, decision) {
-        return this.messageDialogBoxService.show(this.getVariMessage(msg), decision);
+        let isTracebleRI = false;
+        if (this.domain.modifiedRiIdentRec) {
+            isTracebleRI = (this.domain.modifiedRiIdentRec.isSerialized == 'T' ||
+                            (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.isSerialized == 'T') ||
+                            this.domain.modifiedRiIdentRec.isLotControlled == 'T' ||
+                            (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.isLotControlled == 'T') ||
+                            (this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length > 0));
+        }
+        if (!isTracebleRI && this.domain.currentSelectedRI) {
+            isTracebleRI = (this.domain.currentSelectedRI.isSerialized == 'T' ||
+                            this.domain.currentSelectedRI.isLotControlled == 'T' ||
+                            (this.domain.currentSelectedRI.transactList && this.domain.currentSelectedRI.transactList.length > 0));
+        }
+        return isTracebleRI;
     }
 
     openReportModal() {
@@ -862,6 +876,39 @@ class ReceivingInspectionController extends ComponentController {
             params.risnList = this.domain.receivingInspectionListData.map(item => item.risn);
         }
         return params;
+    }
+
+    validateAssociatedSubTierSuppliers() {
+        let partStatusRequestDTO = {
+            "partNumber":     this.domain.currentSelectedRI.partNumber,
+            "businessUnit":   this.userData.businessUnit,
+            "supplierNumber": this.domain.currentSelectedRI.supplier,
+            "siteCode":       this.domain.currentSelectedRI.siteCode,
+        };
+        return this.dataService.getPartStatusRecord(partStatusRequestDTO)
+            .then(data => {
+                if (data.data.message) {
+                    let msg = data.data.message;
+                    this.showWarningMessage(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.srPartStatusData = data.data;
+                    if (this.domain.currentSelectedRI.inspStatus == "C" ||
+                        this.srPartStatusData.usesSubTierSuppliers == 'F' ||
+                        (this.domain.riSetup.activateSubTierSupplier == "R" &&
+                        this.domain.currentSelectedAssociatedSubTierSuppliers.length == 0)) {
+                        let msg = this.vari[0].PART_RECEIVED_IS_FLAGED_FOR_USING_SUB_TIER_SUPPLIER_AND_SYSTEM_IS_SETUP_TO_REQUIRE_SUB_TIRE_ENTRY;
+                        msg = msg.replace("%1%", this.domain.currentSelectedRI.partNumber);
+                        this.showWarningMessage(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        return false;
+                    } else {
+                        return true;
+                    }
+                }
+            });
+    }
+
+    showWarningMessage(msg, decision) {
+        return this.messageDialogBoxService.show(this.getVariMessage(msg), decision);
     }
 }
 

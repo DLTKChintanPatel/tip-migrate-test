@@ -1,10 +1,10 @@
-// LINT_TAG 2225FAB8DA88B139793556A275DC06CAE10B0ACCD4084BE6C576B9C26E1CCD7C
+// LINT_TAG EAF2DF4DA29F79B70DE370A58936ED2026F88BD2A23BE0EC0FBFAE61AB335AD0
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 
 class GTMasterController extends CodeMaintenanceController {
-    constructor(gtmasterservice, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain) {
+    constructor(gtmasterservice, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain, messageDialogBoxService) {
         super('gtMaster', dataService, gtmasterdomain, $state, $stateParams, $q, $scope);
         this.domain = gtmasterdomain;
         this.Scope = $scope.vm;
@@ -13,6 +13,8 @@ class GTMasterController extends CodeMaintenanceController {
         this.userData = this.dataService.getUser().getUserData();
         this.gtMasterService = gtmasterservice;
         this.vari = this.dataService.returnLanguage();
+        this.focusId = "";
+        this.messageDialogBoxService = messageDialogBoxService;
 
         if (!this.vari) {
             this.initLanguage($timeout);
@@ -430,8 +432,23 @@ class GTMasterController extends CodeMaintenanceController {
                                 this.focusId = key;
                             }
                         } else {
-                            str = this.vari[0].ENTER_VALID_VARIABLE;
-                            errorMsg += str.replace("%1%", key) + '\n';
+                            let itemValidateElement = this.validateLookupElementbyId();
+                            if(itemValidateElement[key]) {
+                                key = itemValidateElement[key];
+                                str = this.vari[0].ENTER_VALID_VARIABLE;
+                                if(errorMsg != "") {
+                                    errorMsg += ', ' +  str.replace("%1%", key) ;
+                                } else {
+                                     errorMsg += str.replace("%1%", key);
+                                }  
+                            } else {
+                                str = this.vari[0].ENTER_VALID_VARIABLE;
+                                if(errorMsg != "") {
+                                    errorMsg += ', ' +  str.replace("%1%", key) ;
+                                } else {
+                                    errorMsg += str.replace("%1%", key);
+                                } 
+                            }                           
                         }
                     }
                 } else {
@@ -453,6 +470,17 @@ class GTMasterController extends CodeMaintenanceController {
         }
     }
 
+    validateLookupElementbyId () {
+        let elementDisplayId = {
+            "fedSupplyCode" :   this.vari[0].FEDERAL_SUPPLY_CODE,
+            "fedSupplyClass"    :   this.vari[0].FEDERAL_SUPPLY_CLASSIFICATION,
+            "commRefNum"    :   this.vari[0].PROCEDURE_CODE,
+            "partNumber"    :   this.vari[0].PART_NUMBER,
+            "toolClass" :   this.vari[0].ASSET_CLASSIFICATION,
+        }
+        return elementDisplayId;
+    }
+    
     clickWarningYes() {
         // if (this.addingAssociatedWO) {
         //     this.deleteAssocWOClickYes();
@@ -618,6 +646,97 @@ class GTMasterController extends CodeMaintenanceController {
             }
         }
         this.domain.isGtMasterRecReadOnly = readOnly;
+    }
+
+    triggerCopy() {
+        angular.element('#copyWizardFormView').modal('show');
+    }
+
+    warningClickOk() {
+        this.doFocus();
+    }
+
+    doFocus() {
+        if (this.focusId) { //set focus for validation.
+            angular.element('#' + this.focusId).focus();
+            // $('#' + this.focusId).focus();
+            $('#newAssetNumberInput').focus();
+            this.focusId = "";
+        }
+    }
+
+    validNewGtMasterRecord() {
+        let warningMessage = null;
+        if (this.domain.copyWizardNewRecordAssetNumber.toUpperCase() === "") {
+            warningMessage = this.vari[0].EMPTY_ASSET_NUMBER_WARNING_MESSAGE;
+        }
+        this.domain.originalGridData.forEach(element => {
+            if (element.toolNum === this.domain.copyWizardNewRecordAssetNumber.toUpperCase()) {
+                warningMessage = this.vari[0].DUPLICATE;
+            }
+        });
+        this.domain.copyWizardNewRecordList.forEach(element => {
+            if (element.toolNum === this.domain.copyWizardNewRecordAssetNumber.toUpperCase()) {
+                warningMessage = this.vari[0].DUPLICATE;
+            }
+        });
+        if (warningMessage) {
+            this.focusId = 'newAssetNumberInput';
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                this.doFocus();
+            });
+            return false;
+        } else {
+            return true;
+        }
+    }
+
+    storeNewCopy() {
+        if (this.validNewGtMasterRecord()) {
+            let newGtMasterRecord = angular.copy(this.domain.currentSelectedRecord);
+            newGtMasterRecord.toolNum = this.domain.copyWizardNewRecordAssetNumber.toUpperCase();
+            newGtMasterRecord.isNew = true;
+            this.domain.copyWizardNewRecordAssetNumber = "";
+            this.domain.copyWizardNewRecordList.push(newGtMasterRecord);
+        }
+    }
+
+    discardAllCopy() {
+        this.domain.copyWizardNewRecordList = [];
+        this.domain.copyWizardNewRecordAssetNumber = "";
+    }
+
+    saveAllNewCopy() {
+        let params = {
+            'copyWizardGtMasterRecordList': this.domain.copyWizardNewRecordList,
+            'businessUnit':                 this.userData.businessUnit
+        };
+        let warningMessage = this.vari[0].GT_MASTER_COPY_WIZARD_END_SESSION_WARNING_MESSAGE;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                this.gtMasterService.saveCopyWizardGtMasterRecords(params).then(data => {
+                    if (data.message) {
+                        let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        this.domain.copyWizardNewRecordList = [];
+                        let params = {
+                            'businessUnit': this.userData.businessUnit
+                        };
+                        this.gtMasterService.getGtMaster(params).then(data => {
+                            if (data.message) {
+                                let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            } else {
+                                this.domain.originalGridData = data.gtMasterResponseList;
+                                this.domain.currentRecordIndex = null;
+                                this.domain.currentSelectedRecord = null;
+                            }
+                        });
+                    }
+                });
+            }
+        });
     }
 
     openReportModal() {

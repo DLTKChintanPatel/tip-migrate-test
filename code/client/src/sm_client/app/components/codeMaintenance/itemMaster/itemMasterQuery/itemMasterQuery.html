@@ -108,6 +108,17 @@
                                 <label>{{vm.vari[0].LIFE_CYCLE_DURATION }} </label> <span><input type="number" class="form-control" ng-model="vm.itemmasterdomain.queryObj.lifeCycleDuration"></span>
                             </div>
                         </div>
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-12">
+                                <label>
+                                    <div id="suppressMatAllocToHost" 
+                                        dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  
+                                        ng-model="vm.itemmasterdomain.queryObj.suppressMatAllocToHost">
+                                    </div>
+                                    {{vm.vari[0].SUPPRESS_MATERIAL_ALLOCATION_TO_HOST}}
+			                    </label>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>

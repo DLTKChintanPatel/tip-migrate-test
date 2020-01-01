@@ -67,8 +67,10 @@
                 <div class="container-fluid white-bk">
                     <div class="row">
                         <div class="col-xs-12">
-                            <tipgrid gridcontainer="vm.RTraceabilityGridContainer" gridconfig="vm.ipTraceGridConfig"
-                                results="vm.riTraceGridData" gridcanedit="vm.riTraceGridCanEdit" lang="vm.vari[0]"
+                            <tipgrid gridcontainer="vm.RTraceabilityGridContainer" gridconfig="vm.ipTraceGridConfig" results="vm.riTraceGridData"
+                                gridcanedit="vm.riTraceGridCanEdit" stategenericname="vm.RIAddRemoveTraceabilityGridGenericNameNonSerialized"
+                                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.RTraceabilityGridContainer]" lang="vm.vari[0]"
+                                securitygroups="vm.securityGroups" savestate="vm.saveGridConfigOkClick" deletestate="vm.onGridConfigDeleteClick"
                                 pagescope="vm">
                             </tipgrid>
                         </div>

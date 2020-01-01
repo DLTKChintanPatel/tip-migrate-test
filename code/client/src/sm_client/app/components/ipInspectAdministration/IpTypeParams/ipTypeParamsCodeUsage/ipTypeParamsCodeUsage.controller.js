@@ -4,8 +4,8 @@ import $log from 'hlog';
 import IpTypeParamsController from '../ipTypeParams.controller';
 
 class IpTypeParamsCodeUsageController extends IpTypeParamsController {
-    constructor(ipTypeParamsCodeUsageService, dataService, $state, iptypeparamsdomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('ipTypeParamsCodeUsage', dataService, iptypeparamsdomain, ipTypeParamsCodeUsageService, $state, $stateParams, $q, $scope, $timeout, $location);
+    constructor(ipTypeParamsCodeUsageService, dataService, $state, iptypeparamsdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super('ipTypeParamsCodeUsage', dataService, iptypeparamsdomain, ipTypeParamsCodeUsageService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;

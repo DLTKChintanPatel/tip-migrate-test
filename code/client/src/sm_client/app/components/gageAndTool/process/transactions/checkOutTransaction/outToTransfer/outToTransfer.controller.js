@@ -1,4 +1,4 @@
-// LINT_TAG 50263FAFD1892448B8B760492D75E5EFCE23624FDE654456AE2909DF4768B500
+// LINT_TAG F708A59C551787FE2C0041EB342E1C2CBFC40DE4DC12ED1281309896BBF127CD
 'use strict';
 import CheckOutTransactionController from '../checkOutTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
@@ -63,7 +63,7 @@ class OutToTransferController extends CheckOutTransactionController {
 
     saveChanges() {
         let treeList = getTreeListInstance(this.domain.treeListContainer);
-        let gridRow = treeList.getNodeByKey(this.currentSelectedKey).data;
+        let gridRow = treeList.getNodeByKey(this.currentSelectedRecord).data;
 
         // gridRow.calDueDate = this.currentSelectedRecord.calDueDate;
         // gridRow.location = this.currentSelectedRecord.location;
@@ -102,7 +102,7 @@ class OutToTransferController extends CheckOutTransactionController {
     getEditorConfig() {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
-        editorConfig.height = 350;
+        editorConfig.height = 200;
         editorConfig.readOnly = '!vm.domain.byTransCommentEditable';
         editorConfig.bindingOptions = {
             "value":    'vm.domain.outToTransferInfo.commentsText',

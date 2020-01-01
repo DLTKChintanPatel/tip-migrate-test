@@ -44,6 +44,9 @@
                     ng-click="vm.reverseIP()">
                     {{ vm.vari[0].REVERSE }}
                 </button>
+                <button class="btn" title="Report" ng-click="vm.openReportModal()">
+                    <i class="glyphicon glyphicon-download-alt noMargin"></i>
+                </button>
             </div>
         </h4>
     </div>
@@ -349,6 +352,25 @@
     </div>
 </div>
 
+<div class="modal2" id="ipInspectWarnWithGrid" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.getIpInspectMessage()}}
+                <label><u>{{vm.vari[0].INCOMPLETE_OPERATIONS}}</u></label>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <tipgrid id="incompOpGridContainerIpInspect"></tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.warningClickOk()" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <!-- Yes/No Warning Modal -->
 <div class="modal2" id="warningMessYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
@@ -501,6 +523,7 @@
                                 <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].ADD_SERIALS_FROM_FILE}}" ng-click="vm.addSerialsFromFile()">
                                     <div class="fixed-length" style="width: 160px;">{{vm.vari[0].ADD_SERIALS_FROM_FILE}}</div>
                                 </button>
+                                <label class="smallText" ng-attr-title="{{vm.vari[0].TXT_FILES_ONLY}}">{{vm.vari[0].TXT_FILES_ONLY}}</label>
                             </div>
                         </div>
                     </div>
@@ -553,6 +576,167 @@
                 <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.warningMessForSerialRequiredClickOk()">
                     <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
                 </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- IP Inspection Report Modal -->
+
+<div class="modal" id="processReport" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width: 1000px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h5 class="modal-title text-center">{{vm.vari[0].IP_PROCESS}}</h5>
+                <div class="modal-title text-right">
+                    <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                    <button type="button" class="btn-sm btn-primary" ng-click="vm.downloadReport('Report')"><i
+                            class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border">{{vm.vari[0].REPORT_OPTION}}</legend>
+                            <div class="row" style="margin-bottom:10px">
+                                <div class="col-sm-12">
+                                    <input type="radio" ng-model="vm.processReport.reportOption"
+                                        ng-change="" value="selectedCurIp" />
+                                    <label>{{vm.vari[0].PRINT_CURRENTLY_SELECTED_IN_PROCESS_INSPECTION}}</label>
+                                </div>
+                            </div>
+                            <div class="row" style="margin-bottom:10px">
+                                <div class="col-sm-12">
+                                    <input type="radio" ng-model="vm.processReport.reportOption"
+                                        ng-change="vm.printAll()" value="listOfAllIp" />
+                                    <label>{{vm.vari[0].PRINT_LIST_OF_ALL_IN_PROCESS_INSPECTIONS_IN_CURRENT_QUERY}}</label>
+                                </div>
+                            </div>
+                            <div class="row" style="margin-bottom:10px">
+                                <div class="col-sm-12">
+                                    <input type="radio" ng-model="vm.processReport.reportOption"
+                                        ng-change="" value="allIpInCq" />
+                                    <label>{{vm.vari[0].PRINT_ALL_IN_PROCESS_INSPECTIONS_IN_CURRENT_QUERY}}</label>
+                                </div>
+                            </div>
+                            <div class="row" style="margin-bottom:10px">
+                                <div class="col-sm-12">
+                                    <input type="radio" ng-model="vm.processReport.reportOption"
+                                        ng-change="" value="selectedIp" />
+                                    <label>{{vm.vari[0].PRINT_SELECTED_IN_PROCESS_INSPECTIONS}}</label>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                    <div class="col-sm-6">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border">{{vm.vari[0].CRITERIA_OPTIONS}}</legend>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div class="pull-right">
+                                        <label>{{vm.vari[0].INCLUDE_INSPECTION_CRITERIA_ON_REPORT}}</label>
+                                        <input type="checkbox" ng-model="vm.processReport.includeInspectionCriteria"
+                                            ng-disabled="vm.processReport.reportOption == 'listOfAllIp' || vm.processReport.reportLayout =='abbreviatedSummeryReport'"
+                                            ng-change="vm.criteriaCheckboxChnage()"
+                                        />
+                                    </div>
+                                    <div class="pull-right">
+                                        <label>{{vm.vari[0].INCLUDE_DETAILED_MEASUREMENT_RESULTS}}</label>
+                                        <input type="checkbox"
+                                            ng-model="vm.processReport.includeDetailedManagementResult"
+                                            ng-disabled="vm.processReport.includeInspectionCriteria == false || vm.processReport.reportOption == 'listOfAllIp'" />
+                                    </div>
+                                </div>
+                                <div class="row" style="margin-bottom:60px">
+                                    <div class="col-sm-12">
+                                        <fieldset class="scheduler-border">
+                                            <legend class="scheduler-border">{{vm.vari[0].MEASUREMENTS}}</legend>
+                                            <div class="row" style="margin-bottom:30px">
+                                                <div class="col-sm-12">
+                                                    <input type="radio" ng-model="vm.processReport.measurements"
+                                                        ng-change="vm.measurementOptionChange('criteria')" value="printWithCriteria"
+                                                        ng-disabled="vm.processReport.includeDetailedManagementResult == false || vm.processReport.reportOption == 'listOfAllIp'" />
+                                                    <label>{{vm.vari[0].PRINT_WITH_CRITERIA}}</label>
+                                                </div>
+                                            </div>
+                                            <div class="row" style="margin-bottom:30px">
+                                                <div class="col-sm-12">
+                                                    <input type="radio" ng-model="vm.processReport.measurements"
+                                                        ng-change="vm.measurementOptionChange('completeList')" value="printAsComplete"
+                                                        ng-disabled="vm.processReport.includeDetailedManagementResult == false || vm.processReport.reportOption == 'listOfAllIp'" />
+                                                    <label>{{vm.vari[0].PRINT_AS_A_COMPLETE_LIST_AT_END_OF_REPORT}}</label>
+                                                </div>
+                                            </div>
+                                        </fieldset>
+                                    </div>
+                                </div>
+                        </fieldset>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-sm-6">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border">{{vm.vari[0].REPORT_LAYOUT}}</legend>
+                            <div class="row" style="margin-bottom:30px">
+                                <div class="col-sm-12">
+                                    <input type="radio" ng-model="vm.processReport.reportLayout"
+                                        ng-change="vm.reportLayoutSet()" value="standardInspectionReport"
+                                        ng-disabled="vm.processReport.reportOption == 'listOfAllIp'" />
+                                    <label>{{vm.vari[0].STANDARD_INSPECTION_REPORT}}</label>
+                                </div>
+                            </div>
+                            <div class="row" style="margin-bottom:30px">
+                                <div class="col-sm-12">
+                                    <input type="radio" ng-model="vm.processReport.reportLayout"
+                                        ng-change="vm.reportLayoutSet()" value="abbreviatedSummeryReport"
+                                        ng-disabled="vm.processReport.reportOption == 'listOfAllIp'" />
+                                    <label>{{vm.vari[0].ABBREVIATED_SUMMERY_REPORT}}</label>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                    <div class="col-sm-6">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border"></legend>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div class="pull-right">
+                                        <div class="row">
+                                            <div class="pull-right">
+                                                <label>{{vm.vari[0].PRINT_RELATED_ATTACHMENTS}}</label>
+                                                <input type="checkbox"
+                                                    ng-model="vm.processReport.printRelatedAttachments"
+                                                    ng-disabled="vm.processReport.reportOption == 'listOfAllIp'" />
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="pull-right">
+                                                <label>{{vm.vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER}}</label>
+                                                <input type="checkbox"
+                                                    ng-model="vm.processReport.includeGraphicImageOnHeader" />
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="pull-right">
+                                                <label>{{vm.vari[0].INCLUDE_TOOL_NUMBER_LIST}}</label>
+                                                <input type="checkbox" ng-model="vm.processReport.includeToolNumberList"
+                                                    ng-disabled="vm.processReport.reportOption == 'listOfAllIp'" />
+                                            </div>
+                                        </div>
+                                        <div class="row">
+                                            <div class="pull-right">
+                                                <label>{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
+                                                <input type="checkbox" ng-model="vm.processReport.showSqlQueryOnReport" />
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
             </div>
         </div>
     </div>

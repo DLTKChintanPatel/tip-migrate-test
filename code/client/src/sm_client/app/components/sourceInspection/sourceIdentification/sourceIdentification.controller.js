@@ -1,4 +1,4 @@
-// LINT_TAG 616A1F5BFD2276D3B076833F4D5DBC3B53A548405DC825FDEB1C04340197809D
+// LINT_TAG 6DD4F602B0E8CE929A312B2510AEABABE561ED615074A438E77E31443EA64EA6
 'use strict';
 import $log from 'hlog';
 import SourceInspectionController from '../sourceInspection.controller';
@@ -485,6 +485,7 @@ class SourceIdentificationController extends SourceInspectionController {
                     "serialNumbers":         serials,
                     "preexistSerialNumbers": this.serialsList,
                     "quantity":              this.domain.currentSelectedRI.lotQty,
+                    "serialPattern":         this.serialPattern,
                     "moduleType":            'RI',
                     "partNumber":            this.domain.currentSelectedRI.partNumber,
                     "checkDupPnSn":          this.domain.riSetup.checkDupPnSn,
@@ -509,6 +510,12 @@ class SourceIdentificationController extends SourceInspectionController {
                             default:
                                 this.invalidSerialRange = true;
                                 this.invalidSerialRangeMessage = this.getVariMessage(data.data.message);
+                                if (data.data.message == 'SERIAL_IS_TOO_LONG') {
+                                    this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%1%', data.data.errorSerial);
+                                } else if (data.data.message == 'SERIAL_DOES_NOT_MATCH_PATTERN') {
+                                    this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%1%', data.data.errorSerial);
+                                    this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%2%', data.data.errorPattern);
+                                }
                         }
                     } else {
                         for (let serial of data.data.serialNumbers) {
@@ -518,6 +525,9 @@ class SourceIdentificationController extends SourceInspectionController {
                     }
                 });
             }
+        }, (message) => {
+            this.invalidSerialRange = true;
+            this.invalidSerialRangeMessage = this.getVariMessage(message);
         });
     }
 
@@ -605,7 +615,7 @@ class SourceIdentificationController extends SourceInspectionController {
             this.errorMessage = this.siConfigData.dfltContact1;
         }
         if ( this.siConfigData.dfltContact2 ) {
-            this.errorMessage = this.errorMessage + this.siConfigData.dfltContact2;
+            this.errorMessage = this.errorMessage + " " + this.siConfigData.dfltContact2;
         }
         angular.element( "#warnMess" ).modal( 'show' );
     }

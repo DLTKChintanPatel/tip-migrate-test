@@ -1,4 +1,4 @@
-// LINT_TAG 74DFECAC2541AF011E415B8C039A37A6C90B0F4B1EBF8D722302E11855E3DEC5
+// LINT_TAG C73994F5203DA8689E08262BB50D04D27A4B1A140AE570538B0791F86F067268
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -499,6 +499,7 @@ class NonconformanceController extends ComponentController {
         } else {
             params.ncsnList = this.domain.ncResults.map(item => item.ncsn);
         }
+        params.ncsn = this.ncsn;
         return params;
     }
 
@@ -1456,6 +1457,20 @@ class NonconformanceController extends ComponentController {
         }
     }
 
+    typeSelectOkDisabled(containerName) {
+        let retval = false;
+        if (!this.ncTypeListGridData || this.ncTypeListGridData.length < 1) {
+            retval = true;
+        } else {
+            let dataGrid = getGridInstance(containerName);
+            let selectedRows = dataGrid.getSelectedRowsData();
+            if (!selectedRows || selectedRows.length < 1) {
+                retval = true;
+            }
+        }
+        return retval;
+    }
+
     ncTypeSelectCreate() {
         this.ncTypeListGridConfig = this.getNcTypeListGridConfigs(this.ncTypeListGridContainer);
         let typeSrClass = this.domain.isShopFloorNc ? "P" : ""; // rjw: may or may not need to be assigned, depending on where/how we're creating NC.
@@ -1846,12 +1861,15 @@ class NonconformanceController extends ComponentController {
     onDoneClick() {
         let ncRec = this.domain.getNcData();
         if (this.domain.previousState) {
-            let params = { "ncsn": ncRec.ncsn };
+            let params = { "ncsn": ncRec.ncsn, "ncNumber": ncRec.ncnumber, "ncStatus": ncRec.ncStatus };
+            if (ncRec.modLinkFrom == "RI" && ncRec.modLinkSn) {
+                params.risn = ncRec.modLinkSn;
+            }
             let stateToGo = this.domain.previousState.name;
             this.$state.go(stateToGo, params);
             this.domain.previousState = null;
         } else if (this.domain.stateToReturn) {
-            let params = { "ncsn": ncRec.ncsn };
+            let params = { "ncsn": ncRec.ncsn,  "ncNumber": ncRec.ncnumber, "ncStatus": ncRec.ncStatus };
             let stateToGo = this.domain.stateToReturn;
             this.$state.go(stateToGo, params);
             this.domain.stateToReturn = null;

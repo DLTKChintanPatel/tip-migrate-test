@@ -1,4 +1,4 @@
-// LINT_TAG 18947C70CE7C9652F99ACAFB2265B8484879CDE5748BFB6D4188368D1192BDE6
+// LINT_TAG 2988425E37A797498EC9A71445B5EFABB665CDA9FF966F32A8A71E97AC00871A
 'use strict';
 import $log from 'hlog';
 import IpTypeParamsController from '../ipTypeParams.controller';
@@ -6,8 +6,8 @@ import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from '../../../grid/grid.controller';
 
 class IpTypeParamsListController extends IpTypeParamsController {
-    constructor(ipTypeParamsListService, dataService, $state, iptypeparamsdomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('ipTypeParamsList', dataService, iptypeparamsdomain,ipTypeParamsListService, $state, $stateParams, $q, $scope, $timeout, $location);
+    constructor(ipTypeParamsListService, dataService, $state, iptypeparamsdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
+        super('ipTypeParamsList', dataService, iptypeparamsdomain, ipTypeParamsListService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
@@ -16,11 +16,11 @@ class IpTypeParamsListController extends IpTypeParamsController {
         this.ipTypeParamsListService = ipTypeParamsListService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
-        this.dataService = dataService
+        this.dataService = dataService;
 
         this.parentScope = $scope.$parent.$parent.vm;
-        if($stateParams && $stateParams.accessType){
-            this.domain.accessType = $stateParams.accessType
+        if ($stateParams && $stateParams.accessType) {
+            this.domain.accessType = $stateParams.accessType;
         }
 
         this.ipTypeParamsListGridContainer = this.enums.IP_SETUP_TYPE_LIST_GRID_CONTAINER;
@@ -56,37 +56,33 @@ class IpTypeParamsListController extends IpTypeParamsController {
             } );
         }
 
-        $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
+        $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event, arg) {
             self.changeSelectedRow();
-         });
+        });
 
-         $scope.$on('NAV_TO_ACTIVATION', function(event,arg){
+        $scope.$on('NAV_TO_ACTIVATION', function(event, arg) {
             self.navigateToActivationPage();
-         });
+        });
 
         // this.domain.createNewDisable = true;
         // this.domain.deleteDisable = true;
-        this.loadListData()
-        
-
+        this.loadListData();
     }
 
-    loadListData(){
-        if(this.domain.ipTypeParamsGridData && this.domain.ipTypeParamsGridData.length > 0 && this.$state.previousState.name.includes("iptypeparams")){
-            this.ipTypeParamsList = this.domain.ipTypeParamsGridData? this.domain.ipTypeParamsGridData: [];
+    loadListData() {
+        if (this.domain.ipTypeParamsGridData && this.domain.ipTypeParamsGridData.length > 0 && this.$state.previousState.name.includes("iptypeparams")) {
+            this.ipTypeParamsList = this.domain.ipTypeParamsGridData ? this.domain.ipTypeParamsGridData : [];
             this.resetGridSettings();
-        }
-        else{
+        } else {
             this.ipTypeParamsListService.getIPTypeList().then(data =>{
-                if(data.message){
+                if (data.message) {
                     this.warningMessage = data.message;
                     angular.element("#ipTypeParamsListWarningModal").modal("show");
-                }
-                else{
-                    for(let type of data.types) {
-                        if(type.labelSn === 0) {
+                } else {
+                    for (let type of data.types) {
+                        if (type.labelSn === 0) {
                             type.labelSn = '0';
-                        } else if(type.labelSn === 1) {
+                        } else if (type.labelSn === 1) {
                             type.labelSn = '1';
                         }
                     }
@@ -94,21 +90,21 @@ class IpTypeParamsListController extends IpTypeParamsController {
                     this.ipTypeParamsList = this.domain.ipTypeParamsGridData;
                     this.resetGridSettings();
                 }
-            })
+            });
         }
     }
 
-    resetGridSettings(){
+    resetGridSettings() {
         this.pivotGridConfig = updatePivotGridConfig( this.ipTypeParamsList );
-        let self_ = this
+        let self_ = this;
         this.mapSource = new DevExpress.data.DataSource( {
             "store":    self_.ipTypeParamsList,
             "paginate": false
         } );
-        if(this.domain.newQueryExecuted){
+        if (this.domain.newQueryExecuted) {
             this.firstLoad = true;
             this.repaintGrid = true;
-            this.domain.newQueryExecuted = false
+            this.domain.newQueryExecuted = false;
             this.domain.currentRecordIndex = 0;
         }
     }
@@ -138,9 +134,10 @@ class IpTypeParamsListController extends IpTypeParamsController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
 
             if ( this.domain.ipTypeParamsGridData && this.domain.ipTypeParamsGridData.length > 0 && this.firstLoad ) {
+                self.domain.setCurrentGridResults( self.mapSource.store()._array );
                 this.firstLoad = false;
                 var dataGrid = getGridInstance( self.ipTypeParamsListGridContainer );
                 let filter = dataGrid.getCombinedFilter();
@@ -161,8 +158,6 @@ class IpTypeParamsListController extends IpTypeParamsController {
                 self.mapSource.filter( filter ? filter : null );
                 self.mapSource.sort( sortOptions ? sortOptions : null );
 
-                self.domain.setCurrentGridResults( self.mapSource.store()._array );
-
                 let self_ = this;
                 if ( filter || sortOptions ) {
                     self_.mapSource.load()
@@ -173,7 +168,7 @@ class IpTypeParamsListController extends IpTypeParamsController {
                                 self_.domain.currentRecordIndex = 0;
                                 self_.setRecord( ( self.domain.getCurrentGridResults()[self_.domain.currentRecordIndex] ), self.parentScope );
                                 self_.changeSelectedRow();
-                                self_.domain.createNewDisable = true
+                                self_.domain.createNewDisable = true;
                             // } else {
                             //     self_.firstLoad = false;
                             }
@@ -194,23 +189,20 @@ class IpTypeParamsListController extends IpTypeParamsController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if(!this.domain.dataChanged){
+            if (!this.domain.dataChanged) {
                 if (gridDoubleClick(e)) {
                     this.navigateToActivationPage();
                 } else {
                     this.domain.currentIpTypeParamsRecordIndex = this.domain.currentGridResults.indexOf( e.data );
                     this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentIpTypeParamsRecordIndex];
                     this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
-                    this.changeSelectedRow()
+                    this.changeSelectedRow();
                 }
-            }
-            else{
+            } else {
                 this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                 angular.element( '#ipTypeParamsListWarningModal' ).modal( 'show' );
                 e.preventDefault();
             }
-
-
         };
         gridConfig.onRowRemoving = ( e ) => {
             $log.info( 'onRowRemoving', e );
@@ -244,11 +236,9 @@ class IpTypeParamsListController extends IpTypeParamsController {
         }
     }
 
-    
-    navigateToActivationPage(){
-        this.$state.go( 'app.iptypeparams.iptypeparamsactivation' ); 
+    navigateToActivationPage() {
+        this.$state.go( 'app.iptypeparams.iptypeparamsactivation' );
     }
-  
 }
 
 export default IpTypeParamsListController;

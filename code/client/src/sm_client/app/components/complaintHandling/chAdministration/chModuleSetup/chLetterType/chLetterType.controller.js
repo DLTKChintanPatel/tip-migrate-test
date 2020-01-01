@@ -1,4 +1,4 @@
-// LINT_TAG 58495B566BB4731511FB46BAB67C98F0453ACD1E8B256D9199DE6185DC0A9C2C
+// LINT_TAG 47D141CD41201A68D38F49AA8C580A36DD02B026979883A1FB64A3165C5AA774
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -118,9 +118,8 @@ class ChLetterTypeController extends ComponentController {
         return !this.domain.recordEdited && this.domain.currentChLetterTypeGridResults.length && this.domain.currentRecordIndex;
     }
 
-
     openDeleteConfirmModal() {
-        this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
             if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteSelectedRecord();
@@ -130,12 +129,12 @@ class ChLetterTypeController extends ComponentController {
 
     deleteSelectedRecord() {
         let params = {
-            chLetterType: {
+            "chLetterType": {
                 ...this.domain.currentSelectedRecord,
             },
-            isNew: false,
-            isDeleting: true,
-            businessUnit: this.userData.businessUnit,
+            "isNew":        false,
+            "isDeleting":   true,
+            "businessUnit": this.userData.businessUnit,
         };
         params.chLetterType = this.convertBooleanToString(params.chLetterType);
         this.chLetterTypeService.saveOrUpdateRecord(params).then(data => {
@@ -190,14 +189,14 @@ class ChLetterTypeController extends ComponentController {
     }
 
     saveChanges() {
-        if(this.validationCheck()){
+        if (this.validationCheck()) {
             return;
         }
         let params = {
-            chLetterType: this.convertBooleanToString({...this.domain.modifiedRecord}),
-            isNew: this.domain.newRecord ? true : false,
-            isDeleting: false,
-            businessUnit: this.userData.businessUnit
+            "chLetterType": this.convertBooleanToString({ ...this.domain.modifiedRecord }),
+            "isNew":        this.domain.newRecord ? true : false,
+            "isDeleting":   false,
+            "businessUnit": this.userData.businessUnit
         };
 
         if (this.domain.newRecord) {
@@ -250,7 +249,7 @@ class ChLetterTypeController extends ComponentController {
                     this.segmentScope.$broadcast('CH_LETTER_TYPE_RECORD_CHANGED');
                 }, 0);
             }
-        })
+        });
     }
 
     valueChanged() {
@@ -295,7 +294,7 @@ class ChLetterTypeController extends ComponentController {
             );
     }
 
-    validationCheck(){
+    validationCheck() {
         if (!this.domain.modifiedRecord.chLetterType || this.domain.modifiedRecord.chLetterType == '') {
             this.warningMessage = this.getVariMessage('PLEASE_ENTER_A_STANDARD_LETTER_TYPE_BEFORE_CONTINUING');
             this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -311,7 +310,7 @@ class ChLetterTypeController extends ComponentController {
 
     loadMemoText(mtsn, modifiedName, originalName, chLetterType) {
         this.getMemoText(mtsn).then(res => {
-            if (this.domain.modifiedRecord.chLetterType == chLetterType){
+            if (this.domain.modifiedRecord.chLetterType == chLetterType) {
                 this.timeout(() => {
                     this.domain[modifiedName] = res;
                     this.domain[originalName] = res;
@@ -331,9 +330,9 @@ class ChLetterTypeController extends ComponentController {
         return new Promise((res, rej) => {
             if (this.domain.currentSelectedRecord) {
                 let chMemoTextRequestDTO = {
-                    "moduleType": "CH",
-                    "rStatus": "A",
-                    "mtsn": mtsn,
+                    "moduleType":   "CH",
+                    "rStatus":      "A",
+                    "mtsn":         mtsn,
                     "businessUnit": this.domain.currentSelectedRecord.businessUnit
                 };
                 if (chMemoTextRequestDTO.mtsn != null && chMemoTextRequestDTO.mtsn != 0) {
@@ -355,9 +354,9 @@ class ChLetterTypeController extends ComponentController {
 
     defaultValues() {
         let newLetterType =  {
-            dfltLinesHeader: 0,
-            dfltLinesFooter: 0,
-            businessUnit: this.userData.businessUnit
+            "dfltLinesHeader": 0,
+            "dfltLinesFooter": 0,
+            "businessUnit":    this.userData.businessUnit
         };
         return this.convertStringToBoolean(newLetterType);
     }
@@ -386,7 +385,6 @@ class ChLetterTypeController extends ComponentController {
         }
         return doLogout;
     }
-
 }
 
 export default ChLetterTypeController;

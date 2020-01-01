@@ -1,4 +1,4 @@
-// LINT_TAG 50D7CBE710465987528D73DE4E29C567B85FD0AE2507EEAF135DA9F5D43B0AF
+// LINT_TAG B6532327585A2075D38161802F269158B329DEA0140AC2F4F7C957BBEF12C802
 'use strict';
 import $log from 'hlog';
 import IpCommodityToCommonRelationController from '../ipCommodityToCommonRelation.controller';
@@ -143,6 +143,14 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
                 e.component.selectRowsByIndexes( 0 );
             }
         };
+        gridConfig.onCellClick = (e) => {
+            if (self.relationDataEdited == false) {
+                let newRec = self.ipCommodityToCommonCriteriaGridData.indexOf(e.data);
+                e.component.selectRowsByIndexes(newRec);
+            } else {
+                e.cancel = true;
+            }
+        };
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
             superCustomizeColumns(columns);
@@ -180,7 +188,7 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openCommonCriteriaForm(true, ${options.rowIndex})">`;
                             template += `</i>`;
-                            cellElement.append(self.$compile(template)(self.scope));
+                            cellElement.append(self.$compile(template)(self.$scope));
                         }
                     };
                 } else if (col.dataField === 'operationCode') {
@@ -210,7 +218,7 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
                         template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openOperationFind(${options.rowIndex})">`;
                         template += `</i>`;
-                        cellElement.append(self.$compile(template)(self.scope));
+                        cellElement.append(self.$compile(template)(self.$scope));
                     };
                 }
             });
@@ -352,7 +360,7 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
     }
 
     openDeleteConfirmationModal() {
-        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

@@ -1,4 +1,4 @@
-// LINT_TAG 516E98DFBDD37AB64914DC283EBA8BC284E84FA6ACC55E6CBEE0D27DBFFAEF37
+// LINT_TAG 21F7E7110A97D56DA4EF185740FBC3A180B8E86702CD2E1E7921D55389E21529
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -613,11 +613,12 @@ class ChIdentificationController extends ComplaintHandlingController {
                         this.updateViews();
                         this.domain.isChUpdating = false;
                         this.isChUpdating = false;
-                        this.isChCreating = false;
+                        this.domain.isChCreating = false;
                         this.paDateCheckedStatus = null;
                         this.isPaCommentsUpdating = false;
                         this.paUpdatedComments = null;
                     } else {
+                        this.domain.isChCreating = false;
                         this.domain.setChType({});
                         super.navigateToPage('chproductcomplaint');
                     }
@@ -976,6 +977,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                 let params = {
                     "serialNumbers":         serials,
                     "preexistSerialNumbers": this.traceBySerialGridData.map(item => item.serialNumber),
+                    "serialPattern":         this.serialPattern,
                     "quantity":              this.chRecord.chLotQty,
                     "moduleType":            'CH',
                     "businessUnit":          this.userData.businessUnit
@@ -984,6 +986,12 @@ class ChIdentificationController extends ComplaintHandlingController {
                     if (data.data.message) {
                         this.invalidSerialRange = true;
                         this.invalidSerialRangeMessage = this.getVariMessage(data.data.message);
+                        if (data.data.message == 'SERIAL_IS_TOO_LONG') {
+                            this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%1%', data.data.errorSerial);
+                        } else if (data.data.message == 'SERIAL_DOES_NOT_MATCH_PATTERN') {
+                            this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%1%', data.data.errorSerial);
+                            this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%2%', data.data.errorPattern);
+                        }
                     } else {
                         for (let serial of data.data.serialNumbers) {
                             this.traceBySerialGridData.push({
@@ -995,6 +1003,9 @@ class ChIdentificationController extends ComplaintHandlingController {
                     }
                 });
             }
+        }, (message) => {
+            this.invalidSerialRange = true;
+            this.invalidSerialRangeMessage = this.getVariMessage(message);
         });
     }
 
@@ -2316,7 +2327,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                 case "stateChange":
                     if (event) {
                         //Need to show warning when user wants to navigate to different screen without creating a CH
-                        if (!this.isFromChUIConfig && !this.chRecord.chsn && !this.continueWithoutSaving) {
+                        if (!super.getGoingToState().includes('chidentification') && !this.isFromChUIConfig && (this.domain.isChUpdating || (this.domain.isChCreating && (this.chRecord.chsn === null || this.chRecord.chsn === undefined))) && !this.continueWithoutSaving) {
                             this.goingToStateWithoutSaving = super.getGoingToState();
                             event.preventDefault();
                             doLogout = false;
@@ -2332,8 +2343,16 @@ class ChIdentificationController extends ComplaintHandlingController {
                         super.unlockCh(this.chRecord.chsn);
                         this.domain.stateToReturn = null;
                     }
+                    if (!super.getGoingToState().includes('chidentification') && this.domain.isChCreating) {
+                        this.domain.clear();
+                        this.domain.isChUpdating = false;
+                        this.domain.isChCreating = false;
+                        super.emptyHeaderInfo(this.parentScope);
+                    }
                     this.domain.lockedByOther = false;
-                    this.notificationService.unsubscribe("CH" + this.chRecord.chsn + this.userData.businessUnit, this);
+                    if (this.chRecord && this.chRecord.chsn) {
+                        this.notificationService.unsubscribe("CH" + this.chRecord.chsn + this.userData.businessUnit, this);
+                    }
                     doLogout = false;
                     break;
                 case "tip:download":

@@ -1918,6 +1918,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
 
     valueChanged() {
         this.domain.isIdentificationTabEdited = true;
+        this.domain.modifiedRiIdentRec.riRecord.qtyOpen = this.domain.modifiedRiIdentRec.riRecord.lotQty;
         super.valueChanged();
     }
 

@@ -179,7 +179,7 @@ class AssetTransactionController extends CodeMaintenanceController {
                 }
             });
     }
-
+    
     prevRecord() {
         if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;

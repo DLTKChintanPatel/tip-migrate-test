@@ -1,5 +1,5 @@
 'use strict';
-// LINT_TAG 694C95278C3022EFA746CC6743EF0B53391C6617AA1F056402537DA1E3A23A31
+// LINT_TAG 36EB64181945503FB3E735AB63717DF505720146EB46F33B8E8A12E8A6FD7AB8
 'use strict';
 import $log from 'hlog';
 import GridController from './../../../grid/grid.controller';
@@ -81,9 +81,12 @@ class MdManufacturingPlanListController extends MdManufacturingPlanController {
         });
     }
 
-    queryData(params) {
+    queryData(params, qsource) {
         if (!params) {
             params = {};
+        }
+        if (qsource == 'QF') {
+            this.domain.qfQuery = angular.copy(params);
         }
 
         params.businessUnit = this.userData.businessUnit;
@@ -138,6 +141,8 @@ class MdManufacturingPlanListController extends MdManufacturingPlanController {
                     self.domain.currentRecordIndex = 0;
                     self.domain.currentSelectedRecordOriginalData = e.component.getSelectedRowsData()[0];
                     self.domain.currentSelectedRecord = angular.copy(self.domain.currentSelectedRecordOriginalData);
+                    self.domain.isScreenReadOnly = self.domain.isScreenReadOnly
+                    || self.domain.currentSelectedRecord.rStatus == 'I';
                 } else {
                     self.domain.currentSelectedRecord = angular.copy(self.domain.currentSelectedRecordOriginalData);
                     self.setRecord();
@@ -204,6 +209,11 @@ class MdManufacturingPlanListController extends MdManufacturingPlanController {
             },
             {
                 "alignment": 'center',
+                "dataField": 'planRevision',
+                "caption":   lang.PLAN_REVISION
+            },
+            {
+                "alignment": 'center',
                 "dataField": 'planApprovalStatus',
                 "caption":   lang.PLAN_APPROVAL_STATUS
             },
@@ -216,6 +226,11 @@ class MdManufacturingPlanListController extends MdManufacturingPlanController {
                 "alignment": 'center',
                 "dataField": 'planningApprovalType',
                 "caption":   lang.PLAN_APPROVAL_TYPE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'alternate',
+                "caption":   lang.ALTERNATE
             },
             {
                 "alignment": 'center',

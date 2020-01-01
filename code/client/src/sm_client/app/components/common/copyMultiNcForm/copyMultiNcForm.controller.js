@@ -1,4 +1,4 @@
-// LINT_TAG 454FC2109951BDDE9B69FB3787A6B915F43D0323E72D9F426C7A711FDBE31090
+// LINT_TAG AC97A123D9F756371A26DD5DB31C50B062B42E33BF369CB92EF638D08E752A3B
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -1064,14 +1064,16 @@ class CopyMultiNcFormController {
         if (!this.typeCode) {
             this.warningMessage = this.vari[0].PLEASE_ENTER_NC_TYPE;
             angular.element('#copyMultiNcWarningMess').modal('show');
+        } else {
+            let params = {
+                "useProgramToProject": this.typeCode.useProgramToProject,
+                "programCode":         this.newNc.ncProgramcode
+            };
+            openProjectFindForm(this, params, false);
+            angular.element('#projectQuery').modal('show');
         }
-        let params = {
-            "useProgramToProject": this.typeCode.useProgramToProject,
-            "programCode":         this.newNc.ncProgramcode
-        };
-        openProjectFindForm(this, params, false);
-        angular.element('#projectQuery').modal('show');
     }
+
     projectFindFormGridClickOK(rows) {
         angular.element('#projectQuery').modal('hide');
         if (this.newNc.ncProject != rows[0].project) {

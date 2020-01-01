@@ -14,7 +14,7 @@
                                     </div>
                                     <div class="col-md-6 col-sm-6">
                                         <input type="radio" id="showNodeView" name="switchView" ng-model="vm.showChartView"
-                                            value="false">
+                                            value="false" ng-change="vm.viewChanged()" ng-disabled="!vm.releasedRow.dmsn">
                                         <label for="showNodeView">{{vm.vari[0].SHOW_NODE_VIEW}}</label>
                                     </div>
                                 </div>

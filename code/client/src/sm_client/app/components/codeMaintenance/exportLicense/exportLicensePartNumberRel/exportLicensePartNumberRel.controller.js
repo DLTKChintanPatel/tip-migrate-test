@@ -1,4 +1,4 @@
-// LINT_TAG 77389DB1B59B2821127038C9F884CF31A62F2FE0AC7CFE168AA9A66BA8243E5E
+// LINT_TAG 5FA59E38F203020F357287359017626DDCB460AB7C8DEDA3FA8036ADBD64D2FA
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from '../exportLicense.controller';
@@ -333,7 +333,7 @@ class ExportLicensePartNumberRelController extends ExportLicenseController {
         let dataGrid = getGridInstance( this.partNumberRelationListGridContainer );
         let selectedRows = dataGrid.getSelectedRowsData();
         if ( selectedRows && selectedRows[0]) {
-            this.warningYesNoMessage = this.vari[0].DELETE_RECORD_QUESTION;
+            this.warningYesNoMessage = this.vari[0].DELETE_RECORD_CONFIRM;
             this.clickYesSoftWarning = this.deleteRow;
             this.clickNoSoftWarning = null;
             angular.element("#partNumberRelWarningYesNoMess").modal("show");
@@ -840,7 +840,7 @@ class ExportLicensePartNumberRelController extends ExportLicenseController {
         let dataGrid = getGridInstance( this.lowerPartNumberRelationListGridContainer );
         let selectedRows = dataGrid.getSelectedRowsData();
         if ( selectedRows && selectedRows[0]) {
-            this.warningYesNoMessage = this.vari[0].DELETE_RECORD_QUESTION;
+            this.warningYesNoMessage = this.vari[0].DELETE_RECORD_CONFIRM;
             this.clickYesSoftWarning = this.deleteLowerRow;
             this.clickNoSoftWarning = null;
             angular.element("#partNumberRelWarningYesNoMess").modal("show");

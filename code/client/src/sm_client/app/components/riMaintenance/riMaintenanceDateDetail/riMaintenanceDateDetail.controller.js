@@ -1,4 +1,4 @@
-// LINT_TAG 4A8E2E71026E2B5F9A254C4AE619533013BB877231A3915D7F05BE9AB3474A61
+// LINT_TAG 9529233F64B36D95D5A3A224A4A8C1424C5931F0A59EA45CE498C9C647BDACC1
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -61,6 +61,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
         this.editedDateDetail = null;
         this.domain.subrecordIsEdited = false;
         this.origDateDetail = null;
+        this.usedLotQty = null;
         this.isFromRiUIConfig = false;
         if (this.$state.current.name.includes('uiconfiguration')) {
             this.isFromRiUIConfig = true;
@@ -151,6 +152,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                 dateDetail.dateOrgPromised = new Date(dateDetail.dateOrgPromised);
             }
         }
+        this.getUsedLotQty();
         this.initializeUILayout();
     }
 
@@ -363,6 +365,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                 this.domain.subrecordIsEdited = true;
                 this.origDateDetail = angular.copy(e.key);
                 this.setDateDetail(this.editedDateDetail);
+                this.usedLotQty = this.usedLotQty - this.editedDateDetail.lotQty;
                 this.currentDateDetailIndex = e.component.getRowIndexByKey(e.key);
             }
         };
@@ -439,15 +442,22 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
     }
 
     canCreateDateDetail() {
-        return !this.editedDateDetail && this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.risn != 0;
+        return !this.editedDateDetail && this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.risn > 0;
     }
 
     createDateDetail() {
         if (this.canCreateDateDetail()) {
+            if (!this.usedLotQty) {
+                this.lotQty = this.domain.modifiedRiIdentRec.riRecord.lotQty;
+            } else {
+                this.lotQty = this.domain.modifiedRiIdentRec.riRecord.lotQty - this.usedLotQty;
+            }
             let dateDetail = {
                 "businessUnit": this.domain.modifiedRiIdentRec.riRecord.businessUnit,
                 "receiverNum":  this.domain.modifiedRiIdentRec.riRecord.receiverNum,
-                "rstatus":      'A'
+                "lotQty":       this.lotQty,
+                "rstatus":      'A',
+                "srReceiverPk": 0
             };
             this.riMaintenanceDateDetailListData.push(dateDetail);
             this.currentDateDetailIndex = this.currentDateDetailGridResults.length - 1;
@@ -464,15 +474,15 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
 
     deleteDateDetail() {
         if (this.canDeleteDateDetail()) {
-            this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params = {
                         "srReceiverRecord": this.currentSelectedDateDetail,
                         "isNew":            false,
                         "businessUnit":     this.userData.businessUnit
                     };
-                    params.srReceiverRecord.scheduleDate = params.srReceiverRecord.scheduleDate ? this.dateToFrmtDate(params.srReceiverRecord.scheduleDate) : null;
-                    params.srReceiverRecord.dateOrgPromised = params.srReceiverRecord.dateOrgPromised ? this.dateToFrmtDate(params.srReceiverRecord.dateOrgPromised) : null;
+                    params.srReceiverRecord.scheduleDate = params.srReceiverRecord.scheduleDate ? this.dateToFrmtDateDetailed(params.srReceiverRecord.scheduleDate) : null;
+                    params.srReceiverRecord.dateOrgPromised = params.srReceiverRecord.dateOrgPromised ? this.dateToFrmtDateDetailed(params.srReceiverRecord.dateOrgPromised) : null;
                     params.srReceiverRecord.rstatus = 'I';
                     this.riMaintenanceDateDetailService.updateSaveSrReceiver(params).then(data => {
                         if (data.message) {
@@ -483,6 +493,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                                     this.riMaintenanceDateDetailListData.splice(i, 1);
                                 }
                             }
+                            this.getUsedLotQty();
                             this.timeout(() => {
                                 if (this.currentDateDetailIndex > 0) {
                                     this.currentDateDetailIndex--;
@@ -508,39 +519,65 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
     saveDateDetailChanges() {
         gridSaveEditData(this.riMaintenanceDateDetailListGridContainer).then(() => {
             if (this.canSaveDateDetail()) {
+                let rowIndex = this.riMaintenanceDateDetailListData.indexOf(this.editedDateDetail);
                 let params = {
                     "srReceiverRecord": angular.copy(this.editedDateDetail),
-                    "isNew":            !this.domain.modifiedRiIdentRec.riRecord.riRecordPk,
+                    "isNew":            !this.editedDateDetail.srReceiverPk,
                     "businessUnit":     this.userData.businessUnit
                 };
-                params.srReceiverRecord.scheduleDate = params.srReceiverRecord.scheduleDate ? this.dateToFrmtDate(params.srReceiverRecord.scheduleDate) : null;
-                params.srReceiverRecord.dateOrgPromised = params.srReceiverRecord.dateOrgPromised ? this.dateToFrmtDate(params.srReceiverRecord.dateOrgPromised) : null;
-                this.riMaintenanceDateDetailService.updateSaveSrReceiver(params).then(data => {
-                    if (data.message) {
-                        this.handleSaveError(data.message);
-                    } else if (data.srReceiverRecord) {
-                        if (Object.prototype.toString.call(data.srReceiverRecord.scheduleDate) !== "[object Date]") {
-                            data.srReceiverRecord.scheduleDate = new Date(data.srReceiverRecord.scheduleDate);
-                        }
-                        if (Object.prototype.toString.call(data.srReceiverRecord.dateOrgPromised) !== "[object Date]") {
-                            data.srReceiverRecord.dateOrgPromised = new Date(data.srReceiverRecord.dateOrgPromised);
-                        }
-                        for (let i = 0; i < this.riMaintenanceDateDetailListData.length; i++) {
-                            if (this.riMaintenanceDateDetailListData[i].srReceiverId == data.srReceiverRecord.srReceiverId) {
-                                this.riMaintenanceDateDetailListData.splice(i, 1, data.srReceiverRecord);
+                params.srReceiverRecord.scheduleDate = params.srReceiverRecord.scheduleDate ? this.dateToFrmtDateDetailed(params.srReceiverRecord.scheduleDate) : null;
+                params.srReceiverRecord.dateOrgPromised = params.srReceiverRecord.dateOrgPromised ? this.dateToFrmtDateDetailed(params.srReceiverRecord.dateOrgPromised) : null;
+                if (!this.validateLotQty(params.srReceiverRecord.lotQty)) {
+                    this.riMaintenanceDateDetailService.updateSaveSrReceiver(params).then(data => {
+                        if (data.message) {
+                            this.handleSaveError(data.message);
+                        } else if (data.srReceiverRecord) {
+                            if (Object.prototype.toString.call(data.srReceiverRecord.scheduleDate) !== "[object Date]") {
+                                data.srReceiverRecord.scheduleDate = new Date(data.srReceiverRecord.scheduleDate);
                             }
+                            if (Object.prototype.toString.call(data.srReceiverRecord.dateOrgPromised) !== "[object Date]") {
+                                data.srReceiverRecord.dateOrgPromised = new Date(data.srReceiverRecord.dateOrgPromised);
+                            }
+                            // if(params.isNew){
+                            this.riMaintenanceDateDetailListData[rowIndex] = data.srReceiverRecord;
+                            // }
+                            // else{
+                            //     for (let i = 0; i < this.riMaintenanceDateDetailListData.length; i++) {
+                            //         if (this.riMaintenanceDateDetailListData[i].srReceiverId == data.srReceiverRecord.srReceiverId) {
+                            //             this.riMaintenanceDateDetailListData.splice(i, 1, data.srReceiverRecord);
+                            //         }
+                            //     }
+                            // }
+                            this.getUsedLotQty();
+                            this.timeout(() => {
+                                this.createMapSource();
+                                this.setDateDetail(this.currentDateDetailGridResults[this.currentDateDetailIndex]);
+                                this.editedDateDetail = null;
+                                this.domain.subrecordIsEdited = false;
+                                this.origDateDetail = null;
+                            }, 0);
                         }
-                        this.timeout(() => {
-                            this.createMapSource();
-                            this.setDateDetail(this.currentDateDetailGridResults[this.currentDateDetailIndex]);
-                            this.editedDateDetail = null;
-                            this.domain.subrecordIsEdited = false;
-                            this.origDateDetail = null;
-                        }, 0);
-                    }
-                });
+                    });
+                }
             }
         });
+    }
+
+    validateLotQty(lotQty) {
+        if (lotQty + this.usedLotQty > this.domain.modifiedRiIdentRec.riRecord.lotQty) {
+            this.warningMessage = this.vari[0].LOT_QUANTITY_SUM_WARNING;
+            angular.element('#RIDateDetailWarningModal').modal('show');
+            return true;
+        }
+    }
+
+    getUsedLotQty() {
+        let tempLotQty = null;
+        for (let i = 0; i < this.riMaintenanceDateDetailListData.length; i++ ) {
+            tempLotQty += this.riMaintenanceDateDetailListData[i].lotQty;
+        }
+        this.usedLotQty = tempLotQty;
+        tempLotQty = null;
     }
 
     handleSaveError(message) {
@@ -575,6 +612,7 @@ class ReceivingInspectionDateDetailController extends RiMaintenanceController {
                         this.riMaintenanceDateDetailListData.splice(i, 1, this.origDateDetail);
                     }
                 }
+                this.usedLotQty = this.usedLotQty + this.origDateDetail.lotQty;
             } else {
                 for (let i = 0; i < this.riMaintenanceDateDetailListData.length; i++) {
                     if (!this.riMaintenanceDateDetailListData[i].srReceiverId) {

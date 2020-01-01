@@ -1,4 +1,4 @@
-// LINT_TAG AB6B46F378E872DD5B1179F419DFD994A9F49F485D87648813E0D41AC62CACE5
+// LINT_TAG DB8592B1FB922827CBBED75BE859F0C5D6E3E6D29B9D7DAA5C001A8489A76012
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -12,6 +12,7 @@ import {
     gridGetRowIndexByKey,
     gridDeleteRow
 } from '../../../grid/grid.controller';
+import { openPersonApprovalGroupModal } from '../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openLocationFindForm } from '../../../common/locationFindForm/locationFindForm.controller';
 import { openSupplierFindForm } from '../../../common/supplierFindForm/supplierFindForm.controller';
 import { openStandardTextFindForm } from '../../../common/standardTextFindForm/standardTextFindForm.controller';
@@ -37,6 +38,9 @@ class GtProcessCaliResultsController extends GtResultController {
         this.historyListGridContainer = this.enums.GT_CALIB_STD_TOOL_NUM_HISTORY_LIST_GRID_CONTAINER;
         this.historyListGenericName = this.enums.GT_CALIB_STD_TOOL_NUM_HISTORY_LIST_GENERIC_NAME;
         this.historyList = [];
+        this.findFormLoaded = {};
+        this.$stateParams = $stateParams;
+        this.loadDataFlag = true;
 
         let self = this;
         this.userData =  this.dataService.getUser().getUserData();
@@ -96,7 +100,6 @@ class GtProcessCaliResultsController extends GtResultController {
         this.calibResultDataModified = false;
         this.domain.recordEdited = false;
         this.completeLabel = this.domain.gtType.calScreenDesc ?  (this.domain.gtType.calScreenDesc + " " + this.vari[0].COMPLETE) : this.vari[0].COMPLETE;
-        this.getNcPwadmin();
         this.loadData();
         this.getStandardToolNumbers();
         this.getAttachmentSettings();
@@ -134,6 +137,7 @@ class GtProcessCaliResultsController extends GtResultController {
                     angular.element("#gtCalibResultsWarningModal").modal("show");
                 } else {
                     this.currentCalibRec = data;
+                    this.currentCalibRec.siteCodeList = [];
                     this.orignalCalibRec = angular.copy(data);
                     this.gtMaster = data.gtMasterRec ? data.gtMasterRec : {};
                     this.checkSupplier();
@@ -142,6 +146,10 @@ class GtProcessCaliResultsController extends GtResultController {
                     this.loadCalResults();
                     this.loadUILayout();
                     this.loadResultRemarks();
+                    if (this.$stateParams.ncNumber && this.$stateParams.ncStatus && this.loadDataFlag) {
+                        this.loadDataFlag = false;
+                        this.createLinkedNcCallback({ "ncNumber": this.$stateParams.ncNumber, "ncStatus": this.$stateParams.ncStatus, "ncsn": this.$stateParams.ncsn });
+                    }
                 }
             });
         } else {
@@ -474,13 +482,14 @@ class GtProcessCaliResultsController extends GtResultController {
         },
         {
             "id":                "endLogin",
-            "elementType":       "input",
+            "elementType":       "mixedcasesearchableinput",
             "displayLabelID":    "COMPLETED_BY",
             "isVisible":         true,
             "isReadOnly":        false,
             "dataSourceName":    "currentCalibRec",
             "bindValue":         "endLogin",
             "ngChangeEventName": "screenDataModified",
+            "ngClickEventName":  "openAssignedToFindForm",
 
         },
         {
@@ -862,7 +871,7 @@ class GtProcessCaliResultsController extends GtResultController {
         }
     }
 
-    saveOrCompleteCalibration(isComplete, isNavToNC = false) {
+    saveOrCompleteCalibration(isComplete) {
         let currentCalibRec = angular.copy(this.currentCalibRec);
         this.covertDateFieldsForDB(currentCalibRec);
         currentCalibRec.remarkText = this.removeHeadAndBodyTagsFromHTML(currentCalibRec.remarkText);
@@ -896,11 +905,7 @@ class GtProcessCaliResultsController extends GtResultController {
                 if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
                     this.unlockRecord(this.domain.gtSelectRow.gtsn);
                 }
-                if (isNavToNC) {
-                    this.$state.go('app.nonconformance.ncidentification', { "ncsn": this.currentCalibRec.ncsn, "stateToReturn": this.$state.current.name });
-                } else {
-                    this.loadData();
-                }
+                this.loadData();
             }
         });
     }
@@ -1066,18 +1071,18 @@ class GtProcessCaliResultsController extends GtResultController {
 
     allowGenerateNc() {
         let allowNcCreate = true;
-        let haveFail = false;
-        if (this.gtCalResultList) {
-            for (let i = 0; i < this.gtCalResultList.length; i++) {
-                let item = this.gtCalResultList[i];
-                if (item.passFail == 'F') {
-                    haveFail = true;
-                }
-            }
-        }
+        // let haveFail = false;
+        // if (this.gtCalResultList) {
+        //     for (let i = 0; i < this.gtCalResultList.length; i++) {
+        //         let item = this.gtCalResultList[i];
+        //         if (item.passFail == 'F') {
+        //             haveFail = true;
+        //         }
+        //     }
+        // }
 
-        if (!this.currentCalibRec || this.currentCalibRec.passOrFail != 'F' || !this.currentCalibRec.passOrFail || !this.domain.gtSelectRow ||
-                !this.domain.gtSelectRow.businessUnit || this.domain.gtType.usingNcTrace != 'T' || this.domain.ncPwadmin.allowDocumentCreation != 'T' || !haveFail) {
+        if (!this.currentCalibRec || /* this.currentCalibRec.passOrFail != 'F' || !this.currentCalibRec.passOrFail || */ !this.domain.gtSelectRow ||
+                !this.domain.gtSelectRow.businessUnit || this.domain.gtType.usingNcTrace != 'T' || this.domain.ncPwadmin.allowDocumentCreation != 'T' /* || !haveFail */) {
             allowNcCreate = false;
         }
         return allowNcCreate;
@@ -1130,10 +1135,10 @@ class GtProcessCaliResultsController extends GtResultController {
 
     generateNcInfo(record) {
         let propertyMap = {
-            "ncRecNum":      "toolNum",
-            "ncPn":          "partNumber",
+            // "ncRecNum":      "toolNum",
+            "ncPn":          "toolNum",
             "ncPnRev":       "partRevision",
-            "ncSupplier":    "vNumber",
+            "ncSupplier":    "supplier",
             "siteCode":      "siteCode",
             "ncContract":    "owningContract",
             "ncModelNumber": "modelNum",
@@ -1179,7 +1184,7 @@ class GtProcessCaliResultsController extends GtResultController {
                 "parentLines":                 evaluations, //Object(s) from where you want to copy data to NC Discrepancy
                 "propertyMap":                 propertyMap, //Map which map properties of two module
                 "currentModule":               'GT', //Module in which you are currently in
-                "screenName":                  'GT_REPAIR',
+                "screenName":                  'GT_PROCESS',
                 //letterFieldName: 'ncLetter',    //Filled name of letter eg: ncLetter, chLetter
                 "allowLetterSelect":           false, //If you want to create CA using multiple letter then true, else false
                 "defaultLine":                 evaluations[0], //allowLetterSelect is false than set the current line as default line
@@ -1192,13 +1197,13 @@ class GtProcessCaliResultsController extends GtResultController {
         });
     }
 
-    createLinkedNcCallback(ncRecord, selectedRecords) {
+    createLinkedNcCallback(ncRecordInfo) {
         // this.info("createLinkedNcCallback ncRecord: ", ncRecord);
-        this.currentCalibRec.ncsn = ncRecord.ncsn;
-        this.currentCalibRec.ncnumber = ncRecord.ncnumber;
-        this.currentCalibRec.ncStatus = ncRecord.ncStatus;
+        this.currentCalibRec.ncsn = ncRecordInfo.ncsn;
+        this.currentCalibRec.ncnumber = ncRecordInfo.ncNumber;
+        this.currentCalibRec.ncStatus = ncRecordInfo.ncStatus;
 
-        this.saveOrCompleteCalibration(false, true);
+        this.saveOrCompleteCalibration(false);
         // this.loadData();
     }
 
@@ -1557,6 +1562,18 @@ class GtProcessCaliResultsController extends GtResultController {
                 showInfoDrilldown(this, caption, params);
             }, 0);
         }
+    }
+
+    openAssignedToFindForm() {
+        this.findFormLoaded.reassign = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            openPersonApprovalGroupModal(this, "GT_PROCESS");
+        }, 0);
+    }
+
+    setValueFromAssigneeFindForm(newWhoResp) {
+        this.currentCalibRec.endLogin = newWhoResp;
+        this.screenDataModified();
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG BB2F037C6849750782AC0716864AF308708F6C592CF830167A765E18C01EF5F0
+// LINT_TAG BF48368F0DD19CE763A1FB817BBF45425C53FD8F5F6E6B2B1060F0F1336D612B
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -9,8 +9,8 @@ import { setupConditionFormat, openConditionFormat } from '../../common/conditio
 import { hideFirstPane } from '../../splitter/splitter';
 import moment from 'moment';
 class SfeListController extends ShopFloorExecutionController {
-    constructor(sfeListService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout, tcDetailService, $compile, $interval) {
-        super('sfeList', dataService, shopfloorexecutiondomain, sfeListService, $state, $stateParams, $q, $scope, $timeout, tcDetailService);
+    constructor(sfeListService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout, tcDetailService, notificationService, $compile, $interval) {
+        super('sfeList', dataService, shopfloorexecutiondomain, sfeListService, $state, $stateParams, $q, $scope, $timeout, tcDetailService, notificationService);
         $log.info("sfeList");
         this.myScope = $scope;
         this.scope = $scope;
@@ -522,41 +522,39 @@ class SfeListController extends ShopFloorExecutionController {
     startStampClick(row) {
         let self = this;
         let selectedRow = this.domain.current.gridData[row];
-        if (this.priorStepOrdersIncomplete()) {
-            self.performValidationForSelectedRow(selectedRow, self, true).then(cont => {
-                if (cont) {
-                    let customElementDataDTO = [];
-                    let startTime = null;
-                    //Get current db time
-                    self.dataService.getCurrentDBTime().then(result => {
-                        //Create dto to save
-                        startTime = self.frmtDateToDate(result.data.currentDate, true);
-                        let data = {};
-                        data.elementId = selectedRow.customDataSegments.startTime.timeControlElementId;
-                        data.elapsedTime = "";
-                        if (startTime instanceof Date) {
-                            data.startTime = self.frmtDateDetailedToDate(startTime, true);
+        self.performValidationForSelectedRow(selectedRow, self, true).then(cont => {
+            if (cont) {
+                let customElementDataDTO = [];
+                let startTime = null;
+                //Get current db time
+                self.dataService.getCurrentDBTime().then(result => {
+                    //Create dto to save
+                    startTime = self.frmtDateToDate(result.data.currentDate, true);
+                    let data = {};
+                    data.elementId = selectedRow.customDataSegments.startTime.timeControlElementId;
+                    data.elapsedTime = "";
+                    if (startTime instanceof Date) {
+                        data.startTime = self.frmtDateDetailedToDate(startTime, true);
+                    }
+                    customElementDataDTO.push(data);
+                    self.saveCustomElementData(customElementDataDTO, selectedRow).then(resp => {
+                        if (resp.success) {
+                            //Update the 'Start Time' in sfeList grid row
+                            selectedRow.customDataSegments.startTime.elementValue = data.startTime;
+                            selectedRow.customDataSegments.elapsedTime.elementValue = 0;
+                            //Start incrementing elapsed time every minute
+                            selectedRow.customDataSegments.elapsedTime.timer = self.$interval(function () {
+                                selectedRow.customDataSegments.elapsedTime.elementValue++;
+                            }, 60000);
+                            self.domain.current.intervals.push(selectedRow.customDataSegments.elapsedTime.timer);
+                            self.startOperationIfNotStarted(selectedRow).then(response => {
+                                selectedRow.operationStatus = 'S';
+                            });
                         }
-                        customElementDataDTO.push(data);
-                        self.saveCustomElementData(customElementDataDTO, selectedRow).then(resp => {
-                            if (resp.success) {
-                                //Update the 'Start Time' in sfeList grid row
-                                selectedRow.customDataSegments.startTime.elementValue = data.startTime;
-                                selectedRow.customDataSegments.elapsedTime.elementValue = 0;
-                                //Start incrementing elapsed time every minute
-                                selectedRow.customDataSegments.elapsedTime.timer = self.$interval(function () {
-                                    selectedRow.customDataSegments.elapsedTime.elementValue++;
-                                }, 60000);
-                                self.domain.current.intervals.push(selectedRow.customDataSegments.elapsedTime.timer);
-                                self.startOperationIfNotStarted(selectedRow).then(response => {
-                                    selectedRow.operationStatus = 'S';
-                                });
-                            }
-                        });
                     });
-                }
-            });
-        }
+                });
+            }
+        });
     }
 
     stopStampClick(row) {

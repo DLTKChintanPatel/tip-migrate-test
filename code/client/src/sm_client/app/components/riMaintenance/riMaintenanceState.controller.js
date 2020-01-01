@@ -1,4 +1,4 @@
-// LINT_TAG F8BA864D9952518C756A1F6BDD05FCF6930AEBF77ED125D5D80E02E6E14763EB
+// LINT_TAG AD43B89A4DFFF236204E2A85E6B969E74259399A3BACBE8DAE46E1EC759F6C69
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from './riMaintenance.controller';
@@ -206,6 +206,8 @@ class RiMaintenanceStateController extends RiMaintenanceController {
                     }
                 });
             } else {
+                params.riRecord.dateRec = !params.riRecord.dateRec ? this.dateToFrmtDate(new Date()) : params.riRecord.dateRec;
+                params.riRecord.dueDate = !params.riRecord.dueDate ? this.dateToFrmtDate(new Date()) : params.riRecord.dueDate;
                 promise = this.riMaintenanceService.createRiIdentificationRecord(params).then(data => {
                     if (data.message) {
                         this.handleSaveError(data);

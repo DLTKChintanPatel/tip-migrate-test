@@ -1,4 +1,4 @@
-// LINT_TAG 29970AF58E1F33E0B983AA6934889041E562BB1EBD2397D07B9A661D6420330B
+// LINT_TAG F6C7BC2D0F7B4ABBEA960FD644735A103AF551A51C77B4096E4C1AB5E2D67995
 'use strict';
 import $log from 'hlog';
 import RoutingController from '../mdManufacturingPlanRouting.controller';
@@ -12,7 +12,9 @@ class RoutingApprovalsController extends RoutingController {
             $scope.$broadcast('APPROVAL_PARENT_RECORD_CHANGED');
         });
         if (!this.objectIsEmpty(this.domain.currentSelectedRecord)) {
-            this.domain.routeScreenReadOnly = this.domain.routeScreenReadOnly && this.domain.currentSelectedRecord.planApprovalStatus == "APPROVED";
+            this.domain.routeScreenReadOnly = this.domain.routeScreenReadOnly
+            || this.domain.currentSelectedRecord.planApprovalStatus == "APPROVED"
+            || this.domain.currentSelectedRecord.rStatus == 'I';
         } else {
             this.domain.routeScreenReadOnly = true;
         }

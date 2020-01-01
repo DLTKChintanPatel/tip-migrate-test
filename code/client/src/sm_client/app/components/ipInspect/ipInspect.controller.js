@@ -1,4 +1,4 @@
-// LINT_TAG AB26FA2346943F7FFDC73935C5C4C7F197F8FB346716B3C5A7191C2987743ADA
+// LINT_TAG 5A3661D6398CD0EC0B27938D174FBC8B9A0473B6233C920DD775A9466B05E9E9
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -47,6 +47,9 @@ class IpInspectController extends ComponentController {
         this.findFormLoaded = {};
         this.scope = $scope;
         this.domain.IPAccess = this.userData.menuAccessMap.IPfrmIpInspect4.accessType;
+        this.disableIncludeInspectionCriteria = false;
+        this.disableIncludeDetailedManagementResult = false;
+        this.disableMeasurements = false;
         $log.info( "IPAccess: ", this.domain.IPAccess );
 
         if (!this.vari) {
@@ -1536,12 +1539,14 @@ class IpInspectController extends ComponentController {
 
     priorStepOrdersIncomplete ( row, gridData ) {
         let response = null;
+        this.failedOpCodeList = [];
         if ( row && gridData && gridData.length > 1 && row.preventIfPriorIncomplete == "T" ) {
             let selectedRowIndex = gridData.indexOf( row );
             for ( let i = 0;i < selectedRowIndex;i++ ) {
                 if ( gridData[i].operationStatus != "C" ) {
                     response = gridData[i].operationCode;
-                    break;
+                    this.failedOpCodeList.push(this.buildfailedOpCode(gridData[i]));
+                    // break;
                 }
             }
         }
@@ -1559,8 +1564,16 @@ class IpInspectController extends ComponentController {
             step = this.domain.step;
             let priorOpCompleted = this.priorStepOrdersIncomplete( this.domain.externalDomain.currentOperationInfo.woOperationStepRecord, this.domain.externalDomain.originalOperationGridData );
             if ( priorOpCompleted ) {
-                this.setIpInspectMessage( this.vari[0].WARN_PREVENT_PRIOR_NON_SERIALIZED.replace( "%1%", priorOpCompleted ) );
-                angular.element( '#ipInspectWarn' ).modal( 'show' );
+                this.setIpInspectMessage( this.vari[0].WARN_COMPLETE_PRIOR_OPERATION_SIMPLE );
+                this.getOpCodeFailiedDataGridConfig("incompOpGridContainerIpInspect");
+                $("#incompOpGridContainerIpInspect").dxDataGrid({
+                    "dataSource": {
+                        "store": {
+                            "data": this.failedOpCodeList
+                        }
+                    }
+                });
+                angular.element( '#ipInspectWarnWithGrid' ).modal( 'show' );
                 return;
             }
 
@@ -3072,6 +3085,7 @@ class IpInspectController extends ComponentController {
                 let params = {
                     "serialNumbers":         serials,
                     "preexistSerialNumbers": this.traceBySerialGridData.map(item => item.serialNum),
+                    "serialPattern":         this.serialPattern,
                     "quantity":              this.newRec.lotQty,
                     "moduleType":            'IP',
                     "businessUnit":          this.userData.businessUnit
@@ -3080,6 +3094,12 @@ class IpInspectController extends ComponentController {
                     if (data.data.message) {
                         this.invalidSerialRange = true;
                         this.invalidSerialRangeMessage = this.getVariMessage(data.data.message);
+                        if (data.data.message == 'SERIAL_IS_TOO_LONG') {
+                            this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%1%', data.data.errorSerial);
+                        } else if (data.data.message == 'SERIAL_DOES_NOT_MATCH_PATTERN') {
+                            this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%1%', data.data.errorSerial);
+                            this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%2%', data.data.errorPattern);
+                        }
                     } else {
                         for (let serial of data.data.serialNumbers) {
                             this.traceBySerialGridData.push({
@@ -3091,6 +3111,9 @@ class IpInspectController extends ComponentController {
                     }
                 });
             }
+        }, (message) => {
+            this.invalidSerialRange = true;
+            this.invalidSerialRangeMessage = this.getVariMessage(message);
         });
     }
 
@@ -3725,6 +3748,107 @@ class IpInspectController extends ComponentController {
 
             var addNcTypeList = store.add(ncTypeList, "ncTypeList");
         };
+    }
+
+    reportLayoutSet() {
+        if (this.processReport.reportLayout == 'abbreviatedSummeryReport') {
+            this.processReport.includeInspectionCriteria = false;
+            this.processReport.includeDetailedManagementResult = false;
+        } else {
+            this.processReport.includeInspectionCriteria = true;
+        }
+    }
+
+    measurementOptionChange(printOption) {
+        if (printOption == 'criteria') {
+            this.processReport.printAsCompleteList = false;
+            this.processReport.printWithCriteria = true;
+        } else if (printOption == 'completeList') {
+            this.processReport.printAsCompleteList = true;
+            this.processReport.printWithCriteria = false;
+        }
+    }
+
+    printAll() {
+        this.processReport.includeInspectionCriteria = false;
+        this.processReport.includeDetailedManagementResult = false;
+        this.processReport.includeGraphicImageOnHeader = false;
+        this.processReport.includeToolNumberList = false;
+        this.processReport.showSqlQueryOnReport = false;
+    }
+
+    criteriaCheckboxChnage() {
+        if (!this.processReport.includeInspectionCriteria) {
+            this.processReport.includeDetailedManagementResult = false;
+        }
+    }
+
+    openReportModal() {
+        this.disableIncludeInspectionCriteria = false;
+        this.disableIncludeDetailedManagementResult = false;
+        this.disableMeasurements = true;
+        this.processReport = {
+            'reportOption':                    'selectedCurIp',
+            'reportLayout':                    'standardInspectionReport',
+            'includeInspectionCriteria':       true,
+            'includeDetailedManagementResult': true,
+            'measurements':                    'printWithCriteria',
+            'printWithCriteria':               true,
+            'printAsCompleteList':             false,
+            'includePopUpInformation':         false,
+            'printRelatedAttachments':         false,
+            'includeGraphicImageOnHeader':     true,
+            'includeToolNumberList':           true,
+            'showSqlQueryOnReport':            false
+        };
+        angular.element('#processReport').modal('show');
+    }
+
+    downloadReport(type) {
+        if (type == 'Report') {
+            let ipsnList = [];
+            if (this.processReport.reportOption === "selectedCurIp") {
+                if (!this.domain.ipSelectRow) {
+                    return;
+                }
+                ipsnList.push(this.domain.ipSelectRow.ipsn);
+            } else if ( this.processReport.reportOption === "selectedIp") {
+                ipsnList = this.domain.allSelectedListRows.map( ipRecord => {
+                    return ipRecord.ipsn;
+                });
+            } else {
+                ipsnList = this.domain.ipInspectListGridData.map( ipRecord => {
+                    return ipRecord.ipsn;
+                });
+            }
+            let params = {
+                'businessUnit':          this.userData.businessUnit,
+                'reportOption':          this.processReport.reportOption,
+                'reportLayout':          this.processReport.reportLayout,
+                'includeCriteria':       this.processReport.includeInspectionCriteria,
+                'includeMeasurement':    this.processReport.includeDetailedManagementResult,
+                'measurementInCriteria': this.processReport.printWithCriteria,
+                'printAttachment':       this.processReport.printRelatedAttachments,
+                'includeGraphicImage':   this.processReport.includeGraphicImageOnHeader,
+                'includeToolNumberList': this.processReport.includeToolNumberList,
+                'showSqlQuery':          this.processReport.showSqlQueryOnReport,
+                'ipsnList':              ipsnList
+            };
+
+            this.dataService.printIpInspectionReport(params).then(result => {
+                var contentDispositionHeader = result.headers('Content-Disposition');
+                var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
+                var file = new Blob([ result.data ], { "type": 'octet/stream' });
+                let dllink = document.createElement('a');
+                dllink.href = window.URL.createObjectURL(file);
+                dllink.setAttribute("download", fileName);
+                document.body.appendChild(dllink);
+                dllink.click();
+                document.body.removeChild(dllink);
+                this.domain.downloadReportScope = undefined;
+                angular.element('#downloadCommentsModel').modal('hide');
+            });
+        }
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 2EABC600A27D06C91CC12002F3845B3065A1793613F96BD3C10C01DA30A8DCAB
+// LINT_TAG DFC9F9ED969830F7262220365F1397384C25B1679D8995A6DED3BE88138B10EF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -136,7 +136,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             });
         });
         $scope.$on('CANCEL_RECEIVING_INSPECTION_CHANGES', function () {
-            self.dataModified();
+            // self.dataModified();
             self.domain.RICriteriaListData = angular.copy(self.domain.actualCriteriaGridData);
             self.domain.currentSelectedRICriteria = self.domain.RICriteriaListData[0];
             self.domain.currentRICriteriaIndex = 0;
@@ -2524,11 +2524,21 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 }
             } else { //one row per criteria
                 if (data.attribute == "PASS") {
-                    data.passQty = data.sampleSize;
-                    data.failQty = 0;
+                    if (data.passQty) {
+                        //Don't do anything to passQty
+                        data.failQty = data.sampleSize - data.passQty;
+                    } else {
+                        data.passQty = data.sampleSize;
+                        data.failQty = 0;
+                    }
                 } else if (data.attribute == "FAIL") {
-                    data.passQty = 0;
-                    data.failQty = data.sampleSize;
+                    if (data.failQty) {
+                        //Don't do anything to failQty
+                        data.passQty = data.sampleSize - data.failQty;
+                    } else {
+                        data.passQty = 0;
+                        data.failQty = data.sampleSize;
+                    }
                 } else {
                     // data.passQty = 0;
                     // data.failQty = 0;

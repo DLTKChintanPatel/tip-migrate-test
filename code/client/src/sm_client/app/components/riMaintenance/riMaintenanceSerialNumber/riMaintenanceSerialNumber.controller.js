@@ -1,4 +1,4 @@
-// LINT_TAG 644AC2A247EC301D5F7C5E4310CEDD6A54DF4E700F1684F25B46DA35BF79CF80
+// LINT_TAG C4D3F0BC9BD5DE307831F056CEB2BA255E778501338ACC2F1601C6E6FFDA4365
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -55,6 +55,7 @@ class RiMaintenanceSerialNumberController extends RiMaintenanceController {
                     "serialNumbers":         serials,
                     "preexistSerialNumbers": this.RISerialData.map(item => item.beginningSn),
                     "quantity":              this.domain.currentSelectedRI.lotQty,
+                    "serialPattern":         this.serialNumberParams.serialPattern,
                     "moduleType":            'RI',
                     "partNumber":            this.domain.riIdentRec.riRecord ? this.domain.riIdentRec.riRecord.partNumber : this.domain.currentSelectedRI.partNumber,
                     "checkDupPnSn":          this.domain.riSetup.checkDupPnSn,
@@ -79,6 +80,12 @@ class RiMaintenanceSerialNumberController extends RiMaintenanceController {
                             default:
                                 this.invalidSerialRange = true;
                                 this.invalidSerialRangeMessage = this.getVariMessage(data.data.message);
+                                if (data.data.message == 'SERIAL_IS_TOO_LONG') {
+                                    this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%1%', data.data.errorSerial);
+                                } else if (data.data.message == 'SERIAL_DOES_NOT_MATCH_PATTERN') {
+                                    this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%1%', data.data.errorSerial);
+                                    this.invalidSerialRangeMessage = this.invalidSerialRangeMessage.replace('%2%', data.data.errorPattern);
+                                }
                         }
                     } else {
                         for (let serial of data.data.serialNumbers) {
@@ -88,11 +95,14 @@ class RiMaintenanceSerialNumberController extends RiMaintenanceController {
                                 "businessUnit": this.domain.riIdentRec.riRecord ? this.domain.riIdentRec.riRecord.businessUnit : this.domain.currentSelectedRI.businessUnit
                             });
                         }
-                        this.numberOfSn = this.RISerialData.length;
+                        this.serialNumberParams.numberOfSn = this.RISerialData.length;
                         this.invalidInput = false;
                     }
                 });
             }
+        }, (message) => {
+            this.invalidSerialRange = true;
+            this.invalidSerialRangeMessage = this.getVariMessage(message);
         });
     }
 

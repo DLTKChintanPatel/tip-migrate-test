@@ -1,4 +1,4 @@
-// LINT_TAG 2D0F32A1611B627739824734012F0588DEE35A6E841336A4AE9D981D6F525C00
+// LINT_TAG EDDF43EC69868AF0287761E2CC9D374350C8F71763A66D2ED530A6F7BA057C6D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -69,12 +69,8 @@ class SFEClockController extends ComponentController {
             let self = this;
             this.serverClockOn().then(data => {
                 if (data.data.message) {
-                    if (data.data.message == 'WARN_COMPLETE_PRIOR_OPERATION') {
-                        this.warningMessage = this.getVariMessage(data.data.message).replace('%1%', this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode);
-                    } else {
-                        this.warningMessage = this.getVariMessage(data.data.message);
-                    }
-                    this.failOnWarn = true;
+                    self.warningMessage = self.getVariMessage(data.data.message);
+                    self.failOnWarn = true;
                     angular.element('#sfeClockWarning').modal('show');
                 } else {
                     if (data.data.clockedOnOperationStatusChanged && data.data.clockedOnOperationStatus && ( data.data.clockedOnOperation == this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode )) {
@@ -140,14 +136,23 @@ class SFEClockController extends ComponentController {
                 } else {
                     let priorOpCompleted = self.priorStepOrdersIncomplete(self.sfeDomain.currentOperationInfo.woOperationStepRecord, this.sfeDomain.originalOperationGridData);
                     if (self.sfeDomain.currentOperationInfo.operation && self.sfeDomain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && priorOpCompleted != null) {
-                        self.warningMessage = self.vari[0].WARN_PREVENT_PRIOR_NON_SERIALIZED.replace("%1%", priorOpCompleted);
+                        // self.warningMessage = self.vari[0].WARN_PREVENT_PRIOR_NON_SERIALIZED.replace("%1%", priorOpCompleted);
+                        self.warningMessage = self.vari[0].WARN_COMPLETE_PRIOR_OPERATION_SIMPLE;
                         self.failOnWarn = true;
                         if (this.multiFlag) {
                             angular.element("#sfeClockMultiModal").modal("hide");
                         } else {
                             angular.element("#sfeClockOnModal").modal("hide");
                         }
-                        angular.element('#sfeClockWarning').modal('show');
+                        this.getOpCodeFailiedDataGridConfig("incompOpGridContainerSfeClock");
+                        $("#incompOpGridContainerSfeClock").dxDataGrid({
+                            "dataSource": {
+                                "store": {
+                                    "data": this.failedOpCodeList
+                                }
+                            }
+                        });
+                        angular.element('#sfeClockWarningWithGrid').modal('show');
                     } else {
                         this.doExtendChecks = false;
                         if (this.multiFlag) {
@@ -198,10 +203,19 @@ class SFEClockController extends ComponentController {
                 angular.element('#sfeClockWarning').modal('show');
             } else {
                 self.sfeDomain.currentOperationInfo.operation.serialValidate = data.data;
-                if (self.sfeDomain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && data.data.compPriorSerial.length > 0) {
-                    self.warningMessage = self.vari[0].WARN_PREVENT_PRIOR_SERIALIZED.replace("%1%", data.data.compPriorSerial.toString());
+                if (self.sfeDomain.currentOperationInfo.operation.preventIfPriorIncomplete == "T" && data.data.failedOpList.length > 0) {
+                    // self.warningMessage = self.vari[0].WARN_PREVENT_PRIOR_SERIALIZED.replace("%1%", data.data.compPriorSerial.toString());
+                    self.warningMessage = self.vari[0].WARN_PREVENT_PRIOR_SERIALIZED_SIMPLE;
                     self.failOnWarn = true;
-                    angular.element('#sfeClockWarning').modal('show');
+                    this.getOpCodeFailiedDataGridConfig("incompOpGridContainerSfeClock");
+                    $("#incompOpGridContainerSfeClock").dxDataGrid({
+                        "dataSource": {
+                            "store": {
+                                "data": data.data.failedOpList
+                            }
+                        }
+                    });
+                    angular.element('#sfeClockWarningWithGrid').modal('show');
                 } else {
                     if (self.sfeDomain.currentOperationInfo.operation.warnOfOpenNc == "T" && (data.data.openNcList.length > 0)) {
                         self.warningMessage = self.vari[0].WARN_MSG_WHEN_OPEN_NC.replace("%1%", data.data.openNcList.toString());
@@ -227,12 +241,14 @@ class SFEClockController extends ComponentController {
 
     priorStepOrdersIncomplete(row, gridData) {
         let response = null;
+        this.failedOpCodeList = [];
         if (row && gridData && gridData.length > 1) {
             let selectedRowIndex = gridData.indexOf(row);
             for (let i = 0; i < selectedRowIndex; i++) {
                 if (gridData[i].operationStatus != "C") {
                     response = gridData[i].operationCode;
-                    break;
+                    this.failedOpCodeList.push(this.buildfailedOpCode(gridData[i]));
+                    // break;
                 }
             }
         }
@@ -463,11 +479,7 @@ class SFEClockController extends ComponentController {
                     } else {
                         self.serverClockOn().then(data => {
                             if (data.data.message) {
-                                if (data.data.message == 'WARN_COMPLETE_PRIOR_OPERATION') {
-                                    self.warningMessage = self.getVariMessage(data.data.message).replace('%1%', this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode);
-                                } else {
-                                    self.warningMessage = self.getVariMessage(data.data.message);
-                                }
+                                self.warningMessage = self.getVariMessage(data.data.message);
                                 self.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                                     // after OK actions
                                     let val = {
@@ -571,19 +583,15 @@ class SFEClockController extends ComponentController {
                     } else {
                         this.serverClockOn().then(data => {
                             if (data.data.message) {
-                                if (data.data.message == 'WARN_COMPLETE_PRIOR_OPERATION') {
-                                    this.warningMessage = this.getVariMessage(data.data.message).replace('%1%', this.sfeDomain.currentOperationInfo.woOperationStepRecord.operationCode);
-                                } else {
-                                    this.warningMessage = this.getVariMessage(data.data.message);
-                                }
-                                this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                                self.warningMessage = self.getVariMessage(data.data.message);
+                                self.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                                     // after OK actions
                                     let val = {
-                                        "userId":    this.userId,
-                                        "message":   this.warningMessage,
+                                        "userId":    self.userId,
+                                        "message":   self.warningMessage,
                                         "clockedOn": false
                                     };
-                                    this.deferred.resolve(val);
+                                    self.deferred.resolve(val);
                                     angular.element('#sfeClockMultiModal').modal('hide');
                                 });
                             } else {
@@ -607,8 +615,8 @@ class SFEClockController extends ComponentController {
                     // clock off
                     this.serverClockOff().then(data => {
                         if (data.data.message) {
-                            this.warningMessage = this.getVariMessage(data.data.message);
-                            this.failOnWarn = true;
+                            self.warningMessage = self.getVariMessage(data.data.message);
+                            self.failOnWarn = true;
                             angular.element('#sfeClockWarning').modal('show');
                         } else {
                             let val = {
@@ -635,6 +643,7 @@ class SFEClockController extends ComponentController {
     }
 
     sfeClockHideWarning() {
+        angular.element('#sfeClockWarningWithGrid').modal('hide');
         angular.element('#sfeClockWarning').modal('hide');
         if (this.failOnWarn) {
             let val = {

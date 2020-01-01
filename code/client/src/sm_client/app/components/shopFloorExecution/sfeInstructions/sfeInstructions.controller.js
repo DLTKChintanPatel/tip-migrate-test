@@ -1,11 +1,11 @@
-// LINT_TAG 70250C3EEBA1DE04E3C489A582B7AAD5A2317251BAE0671E177976A95873676
+// LINT_TAG A32BC3A405234B27C8FB7F469D2D9C6D19BCB75D84C690BA642C159A8A39A52A
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
 
 class SfeInstructionsController extends ShopFloorExecutionController {
-    constructor ( sfeInstructionsService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout, tcDetailService, $compile ) {
-        super( 'sfeInstructions', dataService, shopfloorexecutiondomain, sfeInstructionsService, $state, $stateParams, $q, $scope, $timeout, tcDetailService );
+    constructor ( sfeInstructionsService, dataService, $state, shopfloorexecutiondomain, $stateParams, $q, $scope, $location, $timeout, tcDetailService, notificationService, $compile ) {
+        super( 'sfeInstructions', dataService, shopfloorexecutiondomain, sfeInstructionsService, $state, $stateParams, $q, $scope, $timeout, tcDetailService, notificationService);
 
         this.instructionService = sfeInstructionsService;
 

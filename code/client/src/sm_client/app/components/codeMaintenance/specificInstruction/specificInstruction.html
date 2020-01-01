@@ -13,101 +13,104 @@
 <!-- Header -->
 <div class="white-bk">
     <div class="row margin-btn-rows">
-        <div class="col-md-3 col-sm-3">
+        <div class="col-md-2 col-sm-2">
             <h4>{{ vm.vari[0].SPECIFIC_INSTRUCTIONS}}</h4>
         </div>
-        <div class="col-md-4 col-sm-4">
+        <div class="col-md-6 col-sm-6">
+            <button class="btn btn-md" ng-if="vm.isInMfgPlanSpecificInstruction()" ng-class="{'btn-default': vm.displayDetail == false, 'btn-primary': vm.displayDetail == true}" ng-click="vm.toggleHeader()">{{vm.vari[0].HEADER}}</button>
             <button class="btn btn-md btn-primary" ng-disabled = "vm.disableAddToPlan()"  ng-click="vm.addSpecificInstructionToPlan()" ng-hide = "vm.hideAddToPlan">{{vm.vari[0].ADD_TO_PLAN}}</button>
             <button class="btn btn-md btn-primary" ng-disabled="vm.domain.isCopyHeaderDisable" ng-click="vm.copyHeader()">{{vm.vari[0].COPY_HEADER}}</button>
             <button class="btn btn-md btn-primary" ng-hide="vm.domain.reactivateDisable || !vm.domain.currentSelectedSpecificInstructionRecord || vm.domain.currentSelectedSpecificInstructionRecord.RStatus != 'I'" ng-click="vm.reactivateSpecificInstruction()">{{vm.vari[0].REACTIVATE}}</button>
             <button class="btn btn-md btn-primary" ng-click="vm.openOperationCodeDetails()">{{vm.vari[0].OPERATION_CODE}}</button>
             <button class="btn btn-md btn-primary" ng-hide="!vm.isFromMfgPlan" ng-click="vm.goToRoutingOperationSteps()">{{vm.vari[0].ROUTING}}</button>
+            <!-- <div ng-hide = "vm.hideCurrentOpFilter"> -->
+                <label ng-hide = "vm.hideCurrentOpFilter">{{vm.vari[0].CURRENT_OPERATION}}</label>
+                <label class="switch" ng-hide = "vm.hideCurrentOpFilter">
+                    <input id="showCurrentOp" type="checkbox" ng-click="vm.toggleShowCurrentOperation()" ng-checked="vm.domain.showCurrentOperationSelected" />
+                    <span class="slider round"></span>
+                </label>
+            <!-- </div> -->
         </div>
-        <div class="col-md-5 col-sm-5">
+        <div class="col-md-4 col-sm-4">
             <button class="btn" title="Refresh" ng-click="vm.refreshSpecificInstructionsList()" ng-disabled="vm.domain.isDataModified" ng-hide="{{vm.hideRefreshBtn}}"><i class="glyphicon glyphicon-refresh noMargin"></i></button>
             <button class="btn" title="Beginning" ng-click="vm.firstRecord()" ng-disabled="!vm.prevEnabled()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
             <button class="btn" title="Back" ng-click="vm.prevRecord()" ng-disabled="!vm.prevEnabled()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
             <button class="btn" title="Forward" ng-click="vm.nextRecord()"  ng-disabled="!vm.nextEnabled()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
             <button class="btn" title="End"  ng-click="vm.lastRecord()" ng-disabled="!vm.nextEnabled()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-            <button class="btn" title="New" ng-disabled="vm.domain.createNewDisable || (vm.isFromMfgPlan && vm.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != 'NEW')" ng-click="vm.createNewSpecificInstruction()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-            <button class="btn" title="Delete" ng-disabled="vm.domain.deleteDisable || (vm.isFromMfgPlan && vm.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != 'NEW')" ng-click="vm.triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+            <button class="btn" title="New" ng-disabled="vm.domain.createNewDisable || (vm.isFromMfgPlan && (vm.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != 'NEW'
+            || vm.mdManufacturingPlanDomain.currentSelectedRecord.rStatus == 'I'))" ng-click="vm.createNewSpecificInstruction()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+            <button class="btn" title="Delete" ng-disabled="vm.domain.deleteDisable || (vm.isFromMfgPlan && (vm.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != 'NEW'
+            || vm.mdManufacturingPlanDomain.currentSelectedRecord.rStatus == 'I'))" ng-click="vm.triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
             <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable" ng-click="vm.saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
             <button class="btn" title="Cancel" ng-disabled="vm.domain.saveDataDisable" ng-click="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             <button class="btn" title="Audit Trail" ng-disabled="vm.domain.auditTrailDisable || !vm.domain.currentSelectedSpecificInstructionRecord" ng-click="vm.auditTrail()"><i class="fa fa-history noMargin"></i></button>                      
         </div>
     </div>
-    <div class="row margin-btn-rows">
-        <div class="col-md-4 col-sm-4">
-            <div class="equal-margin has-feedback">
-                <label>{{ vm.vari[0].OPERATION_CODE}}</label><span class="required" ng-show="vm.domain.isCreatingNewSpecificInstruction">*</span>
-                <input id="operationCodeField" type="text" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.operationCode" capitalize="true" class="form-control  uppercase" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction" name="operationCodeField" autocomplete="off"><span ng-click="vm.openOperationFindForm()" ng-hide="!vm.domain.isCreatingNewSpecificInstruction" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+    <div ng-if="vm.displayDetail">
+        <div class="row margin-btn-rows">
+            <div class="col-md-4 col-sm-4">
+                <div class="equal-margin has-feedback">
+                    <label>{{ vm.vari[0].OPERATION_CODE}}</label><span class="required" ng-show="vm.domain.isCreatingNewSpecificInstruction">*</span>
+                    <input id="operationCodeField" type="text" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.operationCode" capitalize="true" class="form-control  uppercase" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction" name="operationCodeField" autocomplete="off"><span ng-click="vm.openOperationFindForm()" ng-hide="!vm.domain.isCreatingNewSpecificInstruction" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+                <div class="equal-margin has-feedback" >
+                    <label>{{ vm.vari[0].PART_NUMBER}}</label>
+                    <input type="text" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.partNumber" class="form-control" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction || vm.domain.isSpecficInstructionAddToPlan == true"><span ng-click="vm.openPartNumber()" ng-hide="!vm.domain.isCreatingNewSpecificInstruction" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+                <div ng-hide="vm.domain.hideField.routeCode" class="equal-margin has-feedback" >
+                    <label>{{ vm.vari[0].ROUTE_CODE}}</label>
+                    <input type="text" id="specificInstructionRouteCodeTextField" maxlength="32" ng-change="vm.domain.dataModified()" capitalize="true" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.routeCode" class="form-control" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction">
+                </div>
+                <div ng-hide="vm.domain.hideField.planNumber" class="equal-margin has-feedback" >
+                    <label>{{ vm.vari[0].PLAN_NUMBER}}</label>
+                    <input type="number" class="form-control" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.planNumber" readonly>
+                </div>
             </div>
-            <div class="equal-margin has-feedback" >
-                <label>{{ vm.vari[0].PART_NUMBER}}</label>
-                <input type="text" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.partNumber" class="form-control" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction || vm.domain.isSpecficInstructionAddToPlan == true"><span ng-click="vm.openPartNumber()" ng-hide="!vm.domain.isCreatingNewSpecificInstruction" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-            </div>
-            <div ng-hide="vm.domain.hideField.routeCode" class="equal-margin has-feedback" >
-                <label>{{ vm.vari[0].ROUTE_CODE}}</label>
-                <input type="text" id="specificInstructionRouteCodeTextField" maxlength="32" ng-change="vm.domain.dataModified()" capitalize="true" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.routeCode" class="form-control" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction">
-            </div>
-            <div ng-hide="vm.domain.hideField.planNumber" class="equal-margin has-feedback" >
-                <label>{{ vm.vari[0].PLAN_NUMBER}}</label>
-                <input type="number" class="form-control" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.planNumber" readonly>
-            </div>
-        </div>
 
-        <div class="col-md-4 col-sm-4">
-            <div class="equal-margin has-feedback">
-                <label>{{ vm.vari[0].STEP_ORDER}}</label>
-                <input type="number" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.stepOrder" class="form-control" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction">
+            <div class="col-md-4 col-sm-4">
+                <div class="equal-margin has-feedback">
+                    <label>{{ vm.vari[0].STEP_ORDER}}</label>
+                    <input type="number" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.stepOrder" class="form-control" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction">
+                </div>
+                <div class="equal-margin has-feedback">
+                    <label>{{ vm.vari[0].PART_REVISION}}</label>
+                    <input type="text" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.partRevision" class="form-control" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction || vm.domain.snSetupObj.turnOffPartRevSpecInst == 'T' || vm.domain.isSpecficInstructionAddToPlan == true" capitalize="true">
+                </div>
+                <div ng-hide="vm.domain.hideField.routingNumber" class="equal-margin has-feedback">
+                    <label>{{vm.vari[0].ROUTING_NUMBER}}</label>
+                    <input type="number" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.routeNumber" class="form-control" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction">
+                </div>
+                <div ng-hide="vm.domain.hideField.approvalStatus" class="equal-margin has-feedback" >
+                    <label>{{ vm.vari[0].APPROVAL_STATUS}}</label>
+                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.planApprovalStatus" readonly>
+                </div>
+                <div ng-hide="vm.domain.hideField.approvalType" class="equal-margin has-feedback" >
+                    <label>{{ vm.vari[0].APPROVAL_TYPE}}</label>
+                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.planningApprovalType" readonly>
+                </div> 
             </div>
-            <div class="equal-margin has-feedback">
-                <label>{{ vm.vari[0].PART_REVISION}}</label>
-                <input type="text" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.partRevision" class="form-control" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction || vm.domain.snSetupObj.turnOffPartRevSpecInst == 'T' || vm.domain.isSpecficInstructionAddToPlan == true" capitalize="true">
-            </div>
-            <div ng-hide="vm.domain.hideField.routingNumber" class="equal-margin has-feedback">
-                <label>{{vm.vari[0].ROUTING_NUMBER}}</label>
-                <input type="number" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.routeNumber" class="form-control" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction">
-            </div>
-            <div ng-hide="vm.domain.hideField.approvalStatus" class="equal-margin has-feedback" >
-                <label>{{ vm.vari[0].APPROVAL_STATUS}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.planApprovalStatus" readonly>
-            </div>
-            <div ng-hide="vm.domain.hideField.approvalType" class="equal-margin has-feedback" >
-                <label>{{ vm.vari[0].APPROVAL_TYPE}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.planningApprovalType" readonly>
-            </div> 
-            <div ng-hide = "vm.hideCurrentOpFilter">
-                <label>{{vm.vari[0].CURRENT_OPERATION}}</label>
-                <label class="switch">
-                    <input id="showCurrentOp" type="checkbox" ng-click="vm.toggleShowCurrentOperation()" ng-checked="vm.domain.showCurrentOperationSelected" />
-                    <span class="slider round"></span>
-                </label>
-            </div>
-        </div>
 
-        <div class="col-md-4 col-sm-4">
-            <div class="equal-margin has-feedback">
-                <label>{{ vm.vari[0].SUB_STEP_ORDER}}</label>
-                <input type="number" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.stepOrderSub" class="form-control" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction">
-            </div>
-            <div class="equal-margin has-feedback" >
-                <label>{{ vm.vari[0].ROUTE_CODE}}</label>
-                <input type="text" id="specificInstructionRouteCodeTextField" maxlength="32" ng-change="vm.domain.dataModified()" capitalize="true" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.routeCode" class="form-control" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction || vm.isFromMfgPlan" name="specificInstructionRouteCodeTextField" autocomplete="off">
-                <span ng-click="vm.openRouteCodeFindForm()" ng-hide="!vm.domain.isCreatingNewSpecificInstruction || vm.isFromMfgPlan" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-            </div>
-            <div class="equal-margin has-feedback">
-                <label>{{ vm.vari[0].WORK_ORDER}}</label>
-                <input type="text" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.workOrder" class="form-control" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction || vm.isFromMfgPlan == true"><span ng-click="vm.openWorkOrderFindForm()" ng-hide="!vm.domain.isCreatingNewSpecificInstruction" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-            </div>
-            <div ng-hide="vm.domain.hideField.planRevision" class="equal-margin has-feedback" >
-                <label>{{ vm.vari[0].PLAN_REVISION}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.planRevision" readonly>
+            <div class="col-md-4 col-sm-4">
+                <div class="equal-margin has-feedback">
+                    <label>{{ vm.vari[0].SUB_STEP_ORDER}}</label>
+                    <input type="number" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.stepOrderSub" class="form-control" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction">
+                </div>
+                <div class="equal-margin has-feedback" >
+                    <label>{{ vm.vari[0].ROUTE_CODE}}</label>
+                    <input type="text" id="specificInstructionRouteCodeTextField" maxlength="32" ng-change="vm.domain.dataModified()" capitalize="true" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.routeCode" class="form-control" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction || vm.isFromMfgPlan" name="specificInstructionRouteCodeTextField" autocomplete="off">
+                    <span ng-click="vm.openRouteCodeFindForm()" ng-hide="!vm.domain.isCreatingNewSpecificInstruction || vm.isFromMfgPlan" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+                <div class="equal-margin has-feedback">
+                    <label>{{ vm.vari[0].WORK_ORDER}}</label>
+                    <input type="text" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.workOrder" class="form-control" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction || vm.isFromMfgPlan == true"><span ng-click="vm.openWorkOrderFindForm()" ng-hide="!vm.domain.isCreatingNewSpecificInstruction" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                </div>
+                <div ng-hide="vm.domain.hideField.planRevision" class="equal-margin has-feedback" >
+                    <label>{{ vm.vari[0].PLAN_REVISION}}</label>
+                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.planRevision" readonly>
+                </div>
             </div>
         </div>
     </div>
-
-
     
 </div>
 

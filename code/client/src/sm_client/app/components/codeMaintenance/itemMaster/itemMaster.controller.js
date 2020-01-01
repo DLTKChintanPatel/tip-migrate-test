@@ -1,4 +1,4 @@
-// LINT_TAG D11316A6670D5175D0359D27646CEA09D7944F70CFC1221F281977E2DC8646E8
+// LINT_TAG 69BC783494D81753899EFAC2906E6ACAC950A23BB2D2748F6DF71A8EC9C286E2
 
 'use strict';
 import $log from 'hlog';
@@ -150,7 +150,7 @@ class ItemMasterController extends ComponentController {
     }
 
     deleteRecord() {
-        this.warningYesNoMessage = this.vari[0].DELETE_RECORD;
+        this.warningYesNoMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element( "#itemMasterYesNoParentWarningModal" ).modal( "show" );
         this.softWarningMessageClickYes = this.deleteData;
     }
@@ -231,7 +231,9 @@ class ItemMasterController extends ComponentController {
                         this.warningMessage = this.vari[0][data.data.message];
                         angular.element( "#itemMasterParentWarningModal" ).modal( "show" );
                     } else if ( data.data.message.includes("SN_MATCH_PATTERN") ) {
-                        this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', data.data.message );
+                        this.messageDialogBoxService.show(this.vari[0][data.data.message], this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
+                            this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', data.data.message );
+                        });
                     } else {
                         this.warningMessage = data.data.message;
                         angular.element( "#itemMasterParentWarningModal" ).modal( "show" );
@@ -1070,6 +1072,16 @@ class ItemMasterController extends ComponentController {
                 "alignment": 'center',
                 "dataField": 'recevingOpportunityCount',
                 "caption":   lang.RECEIVING_OPPORUNITY_COUNT
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'suppressMatAllocToHost',
+                "caption":            lang.SUPPRESS_MATERIAL_ALLOCATION_TO_HOST,
+                "dataType":           'boolean',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.suppressMatAllocToHost == 'T' || data.suppressMatAllocToHost == true ) ? true : false;
+                    return cellvalue;
+                },
             },
 
         ];

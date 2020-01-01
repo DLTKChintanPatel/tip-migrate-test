@@ -1,4 +1,4 @@
-// LINT_TAG 3B0DDB9AD60EC2F31C41C4C75863C32BCF39870E5142675DEEBBEB3794A8A430
+// LINT_TAG F54AF930D5EEEE4223252F04FB0DDC3150A7BF0876DF976A30CD7835716CE65
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -50,11 +50,13 @@ class GTMasterCalibrationController extends GTMasterController {
 
         $scope.$on( 'CANCEL_DATA', function ( ) {
             self.domain.gtMaster = angular.copy(self.domain.currentSelectedRecord);
+            self.formatFrequencyType();
             self.domain.gtMaster.siteCodeList = [];
             self.loadGtMasterIdentificationData();
         });
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.domain.gtMaster = angular.copy(self.domain.currentSelectedRecord);
+            self.formatFrequencyType();
             self.domain.gtMaster.siteCodeList = [];
             self.loadGtMasterIdentificationData();
         } );
@@ -91,6 +93,7 @@ class GTMasterCalibrationController extends GTMasterController {
         super.activate();
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.domain.gtMaster = angular.copy(this.domain.currentSelectedRecord);
+            this.formatFrequencyType();
             this.domain.gtMaster.siteCodeList = [];
             // this.updateSiteCode();
         } else if (this.domain.newRecord == true && (!this.domain.gtMaster || !this.domain.gtMaster.isInitilized)) {
@@ -104,6 +107,29 @@ class GTMasterCalibrationController extends GTMasterController {
             this.initUISortingOptions();
             this.loadGtMasterIdentificationData();
         });
+    }
+
+    formatFrequencyType () {
+        //Some records have frequency type in all upper case. If we don't conver it than it  will be displayed blank in screen
+        if (this.domain.gtMaster) {
+            this.domain.gtMaster.frequencyType = this.capitalizeFirstLetter(this.domain.gtMaster.frequencyType);
+        }
+    }
+
+    capitalizeFirstLetter (s) {
+        if (typeof s !== 'string') {
+            return '';
+        }
+        if (s) {
+            s = s.toLowerCase();
+            if (s.length > 1) {
+                return s.charAt(0).toUpperCase() + s.slice(1);
+            } else {
+                return s.charAt(0).toUpperCase();
+            }
+        } else {
+            return s;
+        }
     }
 
     /* initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
@@ -170,6 +196,7 @@ class GTMasterCalibrationController extends GTMasterController {
 
     cancelData() {
         this.domain.gtMaster = angular.copy(this.domain.gtMasterOrig);
+        this.formatFrequencyType();
         this.domain.isGtMasterUpdating = false;
         this.domain.newRecord = false;
         this.domain.gtMaster.siteCodeList = [];
@@ -367,8 +394,9 @@ class GTMasterCalibrationController extends GTMasterController {
 
     enableDisableFields() {
         let gtPwadmin = this.userData.gtData.gtPwadmin || {};
-        this.setElementState("commRefNum", "F", this.gtType.procedureValidate, "F");
-        this.setElementState("toolFamily", "F", this.gtType.toolFamilyValidate, "F");
+        let gtType =  this.isFromGtMasterUIConfig ? this.gttypedomain.gtType : this.gtType;
+        this.setElementState("commRefNum", "F", gtType.procedureValidate, "F");
+        this.setElementState("toolFamily", "F", gtType.toolFamilyValidate, "F");
         this.setElementState("passFail", gtPwadmin.allowEditCalPf == 'T' ? "F" : "T", "O", "F");
     }
 
@@ -381,7 +409,8 @@ class GTMasterCalibrationController extends GTMasterController {
     /**When user click on validation icons for GtType setup, it doesn't update the actual value in GtType object. So we have to manualy update the GtType in domain object */
     updateGtType(scope) {
         let self = scope;
-        self.gttypedomain.gtType.supValidate = self.lookUpUIElementById.vnumber.validationType;
+        self.gttypedomain.gtType.toolFamilyValidate = self.lookUpUIElementById.toolFamily.validationType;
+        self.gttypedomain.gtType.procedureValidate = self.lookUpUIElementById.commRefNum.validationType;
         self.gttypedomain.setRecordEdited();
     }
 
@@ -427,9 +456,9 @@ class GTMasterCalibrationController extends GTMasterController {
                 "ngClickEventName":        "openProcedureCodeFindForm",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isLookupIconVisible":     true,
+                "isNullIconVisible":       true,
+                "isValidationIconVisible": true
             },
             {
                 "id":                      "calIntOrExt",
@@ -605,10 +634,10 @@ class GTMasterCalibrationController extends GTMasterController {
                 "ngChangeEventName":       "supplierUpdated",
                 "ngClickEventName":        "openSupplierFindForm",
                 "isLockIconVisible":       false,
-                "isRequiredIconVisible":   true,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
-                "isValidationIconVisible": true,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false,
                 "isDrilldown":             true,
                 "drilldownClickEventName": "supplierDrillDownOpen"
             },
@@ -658,9 +687,9 @@ class GTMasterCalibrationController extends GTMasterController {
                 "ngClickEventName":        "openAssetFamilyFindForm",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
-                "isValidationIconVisible": false,
+                "isLookupIconVisible":     true,
+                "isNullIconVisible":       true,
+                "isValidationIconVisible": true,
                 "maxlength":               80,
             },
             {
@@ -712,9 +741,13 @@ class GTMasterCalibrationController extends GTMasterController {
             this.getDefaultContacts();
         }
         this.formatDate();
-        this.validateSupplierAndGetSiteCodes().then(()=>{
+        if (this.domain.gtMaster.vnumber) {
+            this.validateSupplierAndGetSiteCodes().then(() => {
+                this.loadUILayout();
+            });
+        } else {
             this.loadUILayout();
-        });
+        }
     }
 
     /** Convert all string date into javascript object to display in UI*/

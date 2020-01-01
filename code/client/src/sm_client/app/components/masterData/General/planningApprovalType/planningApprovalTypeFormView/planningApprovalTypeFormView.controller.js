@@ -1,4 +1,4 @@
-// LINT_TAG 3E367AF7402358E63905764007FAA29829CBEA7FF301DB6AD785E7A30A45FF69
+// LINT_TAG 2FDE2C59A6D291566D18777D16060662215D1AA7E236EB64CEC379EEDB7BDDED
 'use strict';
 import $log from 'hlog';
 import PlanningApprovalTypeController from './../planningApprovalType.controller';
@@ -250,17 +250,44 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
                 return;
             }
             //TODO change datafields accordingly
-            $.each(columns, function (index, col) {
+            $.each(columns, (index, col) => {
                 if (col.dataField === 'approvalGroup') {
+                    // col.cellTemplate = (container, options) => {
+                    //     if (options.data.approvalGroup) {
+                    //         container.append(`${options.data.approvalGroup} `);
+                    //     } else {
+                    //         container.append(`${""} `);
+                    //     }
+                    //     container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openFindForm(${options.rowIndex})"></i>`)(self.scope));
+                    // };
                     col.editCellTemplate = (container, options) => {
-                        let templtet = `<div class="row"><div class="col-sm-10"><input type="text" id="approvalGroup" class="form-control"`;
-                        templtet += `class="form-control input-sm" ng-change="vm.gridValueChanged()" capitalize="true"`;
-                        templtet += `ng-model="vm.customEditField.approvalGroup"/>`;
-                        templtet += `</div><div class="col-sm-2" text-center">`;
-                        templtet += `<i class="fa fa-ellipsis-v text-center cell-findform" ng-click="vm.openFindForm(${options.rowIndex})">`;
-                        templtet += `</i></div>`;
-                        container.append(self.$compile(templtet)(self.scope));
+                        $('<div>')
+                            .appendTo(container)
+                            .dxTextBox({
+                                "value":     self.customEditField.approvalGroup,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    self.customEditField.approvalGroup = e.value.toUpperCase();
+                                    self.gridValueChanged('approvalGroup', self.customEditField.approvalGroup);
+                                }
+                            });
+                        let template = "";
+                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                       style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click = "vm.openFindForm(${options.rowIndex})">`;
+                        template += `</i>`;
+                        container.append(self.$compile(template)(self.scope));
                     };
+                    // col.editCellTemplate = (container, options) => {
+                    //     let templtet = `<div class="row"><div class="col-sm-10"><input type="text" id="approvalGroup" class="form-control"`;
+                    //     templtet += `class="form-control input-sm" ng-change="vm.gridValueChanged()" capitalize="true"`;
+                    //     templtet += `ng-model="vm.customEditField.approvalGroup"/>`;
+                    //     templtet += `</div><div class="col-sm-2" text-center">`;
+                    //     templtet += `<i class="fa fa-ellipsis-v text-center cell-findform" ng-click="vm.openFindForm(${options.rowIndex})">`;
+                    //     templtet += `</i></div>`;
+                    //     container.append(self.$compile(templtet)(self.scope));
+                    // };
                 }
             });
         };
@@ -423,6 +450,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
 
     delete() {
         let record = this.currentSelectedRecord;
+        record.dateModified = this.dateToFrmtDateDetailedWithoutAmPm(this.currentSelectedRecord.dateModified);
         this.planningApprovalTypeFormViewService
             .deleteApprovalGroup(record).then(response => {
                 if (response.message && response.message != 'RECORD_DELETED') {
@@ -683,8 +711,12 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
     }
 
     gridValueChanged(field, value) {
-        if (this.formMode == this.enums.FROM_MODE_BROWSE)
+        if (this.formMode == this.enums.FROM_MODE_BROWSE) {
             this.formMode = this.enums.FROM_MODE_EDIT;
+        }
+        if (this.currentSelectedRecord) {
+            this.currentSelectedRecord[field] = value;
+        }
         this.timeout(() => {
             this.setApprovalsEditModeBtnState();
         }, 0);
@@ -699,12 +731,27 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
     }
 
     openFindForm(index) {
+        this.openFindFormIndex = index;
         openPersonApprovalGroupModal(this, "PLANNING_APPROVAL_TYPE", true, false);
     }
 
     approvalGroupClickOk(data) {
-        this.customEditField.approvalGroup = data;
-        this.gridValueChanged('approvalGroup', data);
+        if (data) {
+            let dxdatagrid = getGridInstance(this.gridParameters.containerName);
+            // dxdatagrid.saveEditData(() => {
+            this.currentSelectedRecord = dxdatagrid.getKeyByRowIndex(this.openFindFormIndex);
+            this.currentRecordIndex = this.openFindFormIndex;
+            this.currentSelectedRecord.approvalGroup = data;
+            this.customEditField.approvalGroup = data;
+            dxdatagrid.cellValue(this.currentRecordIndex, 'approvalGroup', data);
+            if (this.formMode == this.enums.FROM_MODE_BROWSE) {
+                this.formMode = this.enums.FROM_MODE_EDIT;
+            }
+            this.timeout(() => {
+                this.setApprovalsEditModeBtnState();
+            }, 0);
+            // });
+        }
     }
 
     focusGridApprovalGroupField() {

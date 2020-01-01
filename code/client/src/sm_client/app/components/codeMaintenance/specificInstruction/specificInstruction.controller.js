@@ -1,4 +1,4 @@
-// LINT_TAG 938D7C531F77D1A8C1725E3361C2D44EEC4E637811395A2BC00BCA5F349AA758
+// LINT_TAG C9A2A3092568131D5171BBD1289C8341D849395CE3DD1000117EE307FC9136DE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -8,6 +8,7 @@ import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderF
 import { openRouteCodeFindForm } from '../../common/routeCodeFindForm/routeCodeFindForm.controller';
 import { hideFirstPane, showFirstPane } from '../../splitter/splitter';
 import GridController, { getGridInstance } from '../../grid/grid.controller';
+import lodash from 'lodash';
 
 class SpecificInstructionController extends ComponentController {
     constructor(name, dataService, specificInstructionDomain, specificInstructionService, $state, $stateParams, $q, $scope, mdManufacturingPlanDomain, messageDialogBoxService) {
@@ -21,6 +22,9 @@ class SpecificInstructionController extends ComponentController {
         this.specificInstructionService = specificInstructionService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        if (this.displayDetail == null) {
+            this.displayDetail = true;
+        }
         if (!this.userData.menuAccessMap.SNfrmSnSpecInstruct218) {
             this.warningMessage = this.vari[0].NOT_AUTHORIZED_SPECIFIC_INSTRUCTIONS;
             this.$state.go('error', { "data": this.warningMessage });
@@ -47,9 +51,16 @@ class SpecificInstructionController extends ComponentController {
             this.mdManufacturingPlanDomain = {};
             this.hideCurrentOpFilter = true;
             hideFirstPane('specificInstructionSplitter');
+        } else {
+            this.displayDetail = false;
         }
 
         this.initStateForManufacturingPlan();
+
+        let self = this;
+        $scope.$on('HIDE_HEADER', function (event, data) {
+            self.displayDetail = false;
+        });
     }
 
     refreshSpecificInstructionsList() {
@@ -89,6 +100,18 @@ class SpecificInstructionController extends ComponentController {
             this.urlNavigateToList = "app.codemaintenance.specificinstruction.specificinstructionlist";
             this.urlNavigateToDetails = "app.codemaintenance.specificinstruction.specificinstructiondetails";
         }
+        this.domain.createNewDisable = !this.canCreateSpecificInstruction();
+    }
+
+    canCreateSpecificInstruction() {
+        return !(
+            !this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType ||
+            this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == "V" ||
+            lodash.get(this.domain, 'currentSelectedSpecificInstructionRecord.RStatus', 'A') == 'I' ||
+            (this.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus', 'NEW') != 'NEW') ||
+            (this.isFromMfgPlan && this.userData.menuAccessMap.SFEfrmManufacturingPlan822 != 'E') ||
+            (this.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.latest', false) === false)
+        );
     }
 
     setRecord(record) {
@@ -150,6 +173,9 @@ class SpecificInstructionController extends ComponentController {
     }
 
     createNewSpecificInstruction() {
+        if (this.isInMfgPlanSpecificInstruction()) {
+            this.displayDetail = true;
+        }
         this.specificInstructionScope.$broadcast('CREATE_SPECIFIC_INSTRUCTION');
     }
 
@@ -162,18 +188,14 @@ class SpecificInstructionController extends ComponentController {
     }
 
     cancelData() {
+        if (this.isInMfgPlanSpecificInstruction()) {
+            this.displayDetail = false;
+        }
         this.specificInstructionScope.$broadcast('CANCEL_CHANGES');
     }
 
     reactivateSpecificInstruction() {
-        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
-        warningMessage = warningMessage.replace("%1%", this.vari[0].SPECIFIC_INSTRUCTIONS);
-        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-            .then(response => {
-                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                    this.specificInstructionScope.$broadcast('REACTIVATE_SPECIFIC_INSTRUCTION');
-                }
-            });
+        this.specificInstructionScope.$broadcast('REACTIVATE_SPECIFIC_INSTRUCTION');
     }
 
     openPartNumber() {
@@ -410,6 +432,10 @@ class SpecificInstructionController extends ComponentController {
                 this.deleteSpecificInstruction();
             }
         });
+    }
+
+    toggleHeader() {
+        this.displayDetail = !this.displayDetail;
     }
 }
 

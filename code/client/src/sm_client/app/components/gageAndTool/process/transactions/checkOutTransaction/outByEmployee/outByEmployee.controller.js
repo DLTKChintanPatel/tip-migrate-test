@@ -1,4 +1,4 @@
-// LINT_TAG AB37DF2DD0175FD57217CA7CE2FEC62E7501BE2BB8F4ACE3922D34225D2C2A5A
+// LINT_TAG BBC82971FCF72D8A8DB5C9CD620B7B32411549AAE6F9045D64C2CB39C1741CE5
 'use strict';
 import CheckOutTransactionController from '../checkOutTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
@@ -80,7 +80,7 @@ class OutByEmployeeController extends CheckOutTransactionController {
 
     saveChanges() {
         let treeList = getTreeListInstance(this.domain.treeListContainer);
-        let gridRow = treeList.getNodeByKey(this.currentSelectedKey).data;
+        let gridRow = treeList.getNodeByKey(this.currentSelectedRecord).data;
 
         // gridRow.calDueDate = this.currentSelectedRecord.calDueDate;
         // gridRow.location = this.currentSelectedRecord.location;
@@ -424,7 +424,7 @@ class OutByEmployeeController extends CheckOutTransactionController {
     getEditorConfig() {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
-        editorConfig.height = 350;
+        editorConfig.height = 200;
         editorConfig.readOnly = '!vm.domain.byEmpCommentEditable';
         editorConfig.bindingOptions = {
             "value":    'vm.domain.outByEmployeeInfo.commentsText',

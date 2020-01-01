@@ -67,7 +67,7 @@
                             {{vm.vari[0].QUERY}}
                         </a>
                     </li>
-                    <li id="findAssigneeQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'findAssigneeQueryResult')">
+                    <li id="findAssigneeQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'findAssigneeQueryResult'); setTimeout(() => { $('#assigneeListGridContainer').dxDataGrid('instance').updateDimensions(); }, 0)">
                         <a id="approvalGroupListTab" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.vari[0].LIST}}
                         </a>
@@ -124,8 +124,11 @@
                                     <label ng-attr-title="{{vm.vari[0].LOGIN_ID }}" class="fixed-length">{{vm.vari[0].LOGIN_ID }}</label>
                                 </div>
                                 <div class="col-sm-8 input-group add-on">
-                                    <input type="text" class="form-control" ng-model="vm.assigneeFindForm.loginId"  name="none" autocomplete="off"/>
-                                    <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px);"
+                                    <input type="text" class="form-control" list="loginIdMRUList" ng-model="vm.assigneeFindForm.loginId"  name="none" autocomplete="off"/>
+                                    <datalist id="loginIdMRUList">
+                                        <option ng-repeat="mruData in vm.loginIdMRUValues" value="{{mruData}}"></option>
+                                    </datalist>
+                                    <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 28px);"
                                         ng-click="vm.drilldownFormLoginId()">
                                         <i class="glyphicon glyphicon-info-sign" />
                                     </span>
@@ -171,10 +174,13 @@
                                     <div class="col-sm-4">
                                         <label ng-attr-title="{{vm.vari[0].APPROVAL_GROUP }}" class="fixed-length">{{vm.vari[0].APPROVAL_GROUP
                                             }}</label>
-                                    </div>
+                                    </div> 
                                     <div class="col-sm-7 input-group add-on">
-                                        <input type="text" class="form-control uppercase" ng-model="vm.assigneeFindForm.apprGrp"  name="none" autocomplete="off"/>
-                                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 35px);"
+                                        <input type="text" class="form-control uppercase" list="approvalGroupMRUList" ng-model="vm.assigneeFindForm.apprGrp"  name="none" autocomplete="off"/>
+                                        <datalist id="approvalGroupMRUList">
+                                            <option ng-repeat="mruData in vm.approvalGroupMRUValues" value="{{mruData}}"></option>
+                                        </datalist>
+                                        <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 28px);"
                                             ng-click="vm.drilldownFormApprovalGroup()">
                                             <i class="glyphicon glyphicon-info-sign" />
                                         </span>
@@ -196,7 +202,10 @@
                                     <label ng-attr-title="{{vm.vari[0].COMMODITY_CODE }}" class="fixed-length">{{vm.vari[0].COMMODITY_CODE }}</label>
                                 </div>
                                 <div class="col-sm-8">
-                                    <input type="text" class="form-control" ng-model="vm.assigneeFindForm.commodityCode"  name="none" autocomplete="off"><span ng-click="vm.clickFindCommodity()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>                                  
+                                    <input type="text" class="form-control" list="commodityCodeMRUList" ng-model="vm.assigneeFindForm.commodityCode"  name="none" autocomplete="off"><span ng-click="vm.clickFindCommodity()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>                       
+                                    <datalist id="commodityCodeMRUList">
+                                        <option ng-repeat="mruData in vm.commodityCodeMRUValues" value="{{mruData}}"></option>
+                                    </datalist>
                                 </div>
                             </div>
                         </div>
@@ -206,7 +215,10 @@
                                     <label ng-attr-title="{{vm.vari[0].END_USE_PART_MODEL_NUMBER }}" class="fixed-length">{{vm.vari[0].END_USE_PART_MODEL_NUMBER }}</label>
                                 </div>
                                 <div class="col-sm-8">
-                                    <input type="text" class="form-control" ng-model="vm.assigneeFindForm.endUsePartNum"  name="none" autocomplete="off"><span ng-click="vm.clickFindModel()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>                                    
+                                    <input type="text" class="form-control input-sm " list="endUsePartNumMRUList" ng-model="vm.assigneeFindForm.endUsePartNum"  name="none" autocomplete="off"><span ng-click="vm.clickFindModel()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>                                    
+                                    <datalist id="endUsePartNumMRUList">
+                                        <option ng-repeat="mruData in vm.endUsePartNumMRUValues" value="{{mruData}}"></option>
+                                    </datalist>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">

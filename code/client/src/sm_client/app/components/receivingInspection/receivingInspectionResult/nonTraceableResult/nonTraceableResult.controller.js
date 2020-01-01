@@ -1,4 +1,4 @@
-// LINT_TAG 46D0169825CD636C5F98270A214DA1FE71B814203683B924016DE1305F195261
+// LINT_TAG D26388BE4C68079A7763A5B9EE161B12BEC06505DD2614A091146028F8C1671E
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -617,95 +617,28 @@ class NonTraceableResultController extends RIResultController {
     }
 
     openRIAssociatedSubTierModal() {
-        let associatedSubtiersRequestDTO = {
-            "businessUnit":   this.userData.businessUnit,
-            "supplierNumber": this.domain.currentSelectedRI.supplier,
-            "siteCode":       this.domain.currentSelectedRI.siteCode
-        };
-
         let prevAssociatedSubtiersRequestDTO = {
             "businessUnit": this.userData.businessUnit,
             "riRecordPk":   this.domain.currentSelectedRI.riRecordPk
         };
-
-        this.dataService.getSupplierSubtiersList(associatedSubtiersRequestDTO)
+        this.dataService.getAssociatedSupplierSubtiersList(prevAssociatedSubtiersRequestDTO)
             .then(data => {
-                $log.info('Received: ', data);
-                if (data.data.message) {
-                    this.$state.go('error', { "data": data.data.message });
+                if (data.message) {
+                    this.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     this.domain.riAssociatedSubTierSuppliersGridData = data.data.subtiers ? data.data.subtiers : [];
-                    this.dataService.getAssociatedSupplierSubtiersList(prevAssociatedSubtiersRequestDTO)
-                        .then(data => {
-                            $log.info('Received: ', data);
-                            if (data.message) {
-                                this.$state.go('error', { "data": data.message });
-                            } else {
-                                this.domain.associatedSubtiers = data.data.subtiers;
-                                this.domain.associatedSubtiersIndices = [];
-                                for (var i = 0; i < this.domain.riAssociatedSubTierSuppliersGridData.length; i++) {
-                                    let findIndex = this.domain.associatedSubtiers.findIndex((record) => {
-                                        return record.subTierNumber === this.domain.riAssociatedSubTierSuppliersGridData[i].supplierNumber;
-                                    });
-                                    if (findIndex == -1) {
-                                        this.domain.riAssociatedSubTierSuppliersGridData[i].associatedToReceipt = false;
-                                    } else {
-                                        this.domain.associatedSubtiersIndices.push(i);
-                                        this.domain.riAssociatedSubTierSuppliersGridData[i].associatedToReceipt = true;
-                                    }
-                                }
-                                for (let i = 0; i < this.domain.associatedSubtiers.length; i++) {
-                                    let findIndex = this.domain.riAssociatedSubTierSuppliersGridData.findIndex((record) => {
-                                        return record.supplierNumber === this.domain.associatedSubtiers[i].subTierNumber;
-                                    });
-                                    if (findIndex == -1) {
-                                        this.domain.associatedSubtiers[i].associatedToReceipt = true;
-                                        this.domain.associatedSubtiers[i].supplierNumber = this.domain.associatedSubtiers[i].subTierNumber;
-                                        this.domain.associatedSubtiers[i].supplierName = this.domain.associatedSubtiers[i].subTierName;
-                                        //this.domain.associatedSubtiers[i].businessUnit = this.userData.businessUnit;
-                                        this.domain.associatedSubtiers[i].siteCode = this.domain.currentSelectedRI.siteCode;
-                                        this.domain.riAssociatedSubTierSuppliersGridData.push(this.domain.associatedSubtiers[i]);
-                                        this.domain.associatedSubtiersIndices.push(this.domain.riAssociatedSubTierSuppliersGridData.length - 1);
-                                    }
-                                }
-                            }
-                            this.findFormLoaded.riassociatedsubtiersupplierslistingmodal = true;
-                            this.timeout(() => {
-                                openRIAssociatedSubTierSuppliersListingModal();
-                            }, 0);
-                        });
-                }
-            });
-    }
-
-    validateAssociatedSubTierSuppliers() {
-        let partStatusRequestDTO = {
-            "partNumber":     this.domain.currentSelectedRI.partNumber,
-            "businessUnit":   this.userData.businessUnit,
-            "supplierNumber": this.domain.currentSelectedRI.supplier,
-            "siteCode":       this.domain.currentSelectedRI.siteCode,
-        };
-        return this.dataService.getPartStatusRecord(partStatusRequestDTO)
-            .then(data => {
-                $log.info('Received: ', data);
-                if (data.data.message) {
-                    this.showWarningMessage(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else {
-                // this.smPartStatusGridData = data.data;
-                    this.smPartStatusData = data.data;
-                    // countOfRecords += 1;
-                    if (this.domain.currentSelectedRI.inspStatus == "C" ||
-                        this.smPartStatusData.usesSubTierSuppliers == 'F' ||
-                        (this.domain.riSetup.activateSubTierSupplier == "R" &&
-                        this.domain.currentSelectedAssociatedSubTierSuppliers.length == 0)) {
-                        let msg = this.vari[0].PART_RECEIVED_IS_FLAGED_FOR_USING_SUB_TIER_SUPPLIER_AND_SYSTEM_IS_SETUP_TO_REQUIRE_SUB_TIRE_ENTRY;
-                        msg = msg.replace("%1%", this.domain.currentSelectedRI.partNumber);
-                        this.showWarningMessage(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        return false;
-                    } else {
-                        return true;
+                    this.domain.associatedSubtiersIndices = [];
+                    for (var i = 0; i < this.domain.riAssociatedSubTierSuppliersGridData.length; i++) {
+                        this.domain.associatedSubtiersIndices.push(i);
+                        this.domain.riAssociatedSubTierSuppliersGridData[i].associatedToReceipt = true;
+                        this.domain.riAssociatedSubTierSuppliersGridData[i].supplierNumber = this.domain.riAssociatedSubTierSuppliersGridData[i].subTierNumber;
+                        this.domain.riAssociatedSubTierSuppliersGridData[i].supplierName = this.domain.riAssociatedSubTierSuppliersGridData[i].subTierName;
                     }
                 }
+                this.findFormLoaded.riassociatedsubtiersupplierslistingmodal = true;
+                this.timeout(() => {
+                    openRIAssociatedSubTierSuppliersListingModal();
+                }, 0);
             });
     }
 
@@ -746,7 +679,7 @@ class NonTraceableResultController extends RIResultController {
     }
 
     disableAddToSupplier() {
-        return (this.domain.queryCheckBoxData.completedInspection == 'T' && this.domain.riPwAdmin.editClosedInspection == 'F');
+        return (this.domain.currentSelectedRI.inspStatus == "C" && this.domain.riPwAdmin.editClosedInsp == 'F');
     }
 
     getEditorConfigForLotRes() {

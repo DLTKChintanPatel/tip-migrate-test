@@ -1,4 +1,4 @@
-// LINT_TAG 87FC1458BD6113C7997D06C1D179CBA909F1480C0CAF6224DAEA23F0F235E65C
+// LINT_TAG 4F0FC744E74572147A471AF99AA1D0FDF79769678E5857E7FEAAFC9229CE3989
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -236,6 +236,7 @@ class IpInspectListController extends IpInspectController {
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
+            this.domain.allSelectedListRows = e.selectedRowsData;
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
@@ -293,9 +294,12 @@ class IpInspectListController extends IpInspectController {
         }
     }
 
-    loadIPListGrid(params) {
+    loadIPListGrid(params, qsource) {
         if (!params) {
             params = {};
+        }
+        if (qsource == 'QF') {
+            this.domain.qfQuery = angular.copy(params);
         }
         this.domain.lastQuery = params;
         // 871 is the inspection status field

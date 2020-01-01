@@ -1,4 +1,4 @@
-// LINT_TAG 2C7891F748F3355DFE482EDBBBE0D8266CEB16F6E114F77EF5F474401B382E29
+// LINT_TAG 59605A4F9664306F5204FE1E82ADABF038EE3D7CE8085229065BF6C107C7D19A
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -2102,7 +2102,7 @@ class IpInspectResultController extends IpInspectController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady();
+            superOnContentReady(e);
             var dataGrid = getGridInstance( this.ncTypeListGridContainer );
             var keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 ) {
@@ -2322,7 +2322,7 @@ class IpInspectResultController extends IpInspectController {
             let serials_ = null;
             serials_ = row.serials; //Pass serials for A or V measurementType.
             var critHeader = "";
-            if ( row.measurementType === 'V' && row.measurementRequired) {
+            if (this.inspectionData.ipTypeObj.critRmrkToNc === 'T' && row.measurementType === 'V' && row.measurementRequired) {
                 //                serials = row.serials;
                 critHeader = "<p>Criteria Measurements: \n</p>";
                 critHeader = critHeader.concat("<p>Criteria Code: ").concat( row.critCode ).concat( " | Criteria Description: " )

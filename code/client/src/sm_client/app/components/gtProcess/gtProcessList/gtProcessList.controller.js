@@ -1,4 +1,4 @@
-// LINT_TAG A196C5E05D9CE9093CFEE3679A7714DDC91AA42DE3992119F9CAE5104C8A7B45
+// LINT_TAG 8AF68367AF7A6566D325F8347B03624EC4F0FE08C17B6705D16755CD72FAC585
 'use strict';
 import $log from 'hlog';
 import GtProcessController from '../gtProcess.controller';
@@ -48,7 +48,7 @@ class GtProcessListController extends GtProcessController {
             self.changeSelectedRow();
         } );
 
-        $scope.$on('SEND_QB_PREP', function (event, arg) {
+        $scope.$on('SEND_QB_PREP', function () {
             $log.info("Broadcast for prep_querybuilder");
             $scope.$broadcast("PREP_QUERYBUILDER", self.queryArg);
         });
@@ -311,7 +311,10 @@ class GtProcessListController extends GtProcessController {
         return gridConfig;
     }
 
-    loadGTProcessGrid(params) {
+    loadGTProcessGrid(params, qsource) {
+        if (qsource == 'QF') {
+            this.domain.qfQuery = angular.copy(params);
+        }
         params.radioChoice = this.domain.processChoice;
         if (this.domain.processChoice == 'C') {
             params.status = this.domain.calStatus;
@@ -323,6 +326,7 @@ class GtProcessListController extends GtProcessController {
         params.type = this.userData.gtData.gtype;
         params.skippable = this.userData.gtData.stockRoom;
         this.domain.lastQuery = params;
+
         let self = this;
         this.gtProcessListService.queryGtProcessList(params).then( data => {
             $log.info("queryGtProcess", data);

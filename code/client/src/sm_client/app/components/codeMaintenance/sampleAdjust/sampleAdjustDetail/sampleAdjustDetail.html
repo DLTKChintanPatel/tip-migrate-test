@@ -1,0 +1,115 @@
+<div class=" white-bk" style="padding:20px">
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SAMPLING_TYPE}}">{{vm.vari[0].SAMPLING_TYPE}}</label>
+                <input type="text" ng-model="vm.currentRecord.sampleType" ng-disabled="true">
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AUTOMATIC_LEVEL}}">{{vm.vari[0].AUTOMATIC_LEVEL}}</label><span ng-show="vm.domain.newRecord" class="required">*</span>
+                <input id="autoLevel" type="text" maxlength="20" ng-disabled="vm.recordViewOnly() || !vm.domain.newRecord" ng-change="vm.markChanged()" class="form-control uppercase" ng-model="vm.currentRecord.autoLevel">
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                <input type="text" maxlength="60" ng-disabled="vm.recordViewOnly()" class="form-control" ng-change="vm.markChanged()" ng-model="vm.currentRecord.autoLevelDesc">
+            </div>
+        </div>
+    </div>
+    <div class="row" ng-hide="vm.currentRecord.sampleType != 'AUTO'">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SAMPLE_METHOD}}">{{vm.vari[0].SAMPLE_METHOD}}</label>
+                <select id="planCode" class="form-control" ng-disabled="vm.recordViewOnly()" ng-model="vm.currentRecord.planCode" ng-change="vm.methodChanged()" ng-options="x.id as x.name for x in vm.domain.sampleMethod"></select>
+            </div>
+        </div>
+    </div>
+    <div class="row" ng-hide="vm.currentRecord.sampleType == 'AUTO'">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SAMPLE_METHOD}}">{{vm.vari[0].SAMPLE_METHOD}}</label>
+                <input type="text" class="form-control" ng-disabled="true" ng-model="vm.currentRecord.planCode"/>
+            </div>
+        </div>
+    </div>
+    <div class="row" ng-hide="vm.levelViewOnly()">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INSPECTION_LEVEL}}">{{vm.vari[0].INSPECTION_LEVEL}}</label>
+                <select class="form-control" ng-model="vm.currentRecord.inspectionLevel" ng-change="vm.markChanged()" ng-options="x.id as x.name for x in vm.domain.levelChoices"></select>
+            </div>
+        </div>
+    </div>
+    <div class="row" ng-hide="!vm.levelViewOnly()">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].INSPECTION_LEVEL}}">{{vm.vari[0].INSPECTION_LEVEL}}</label>
+                <input type="text" class="form-control" ng-disabled="true" ng-model="vm.currentRecord.inspectionLevel">
+            </div>
+        </div>
+    </div>
+    <div class="row" ng-hide="vm.levelViewOnly()">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AQL}}">{{vm.vari[0].AQL}}</label>
+                <select class="form-control" ng-model="vm.currentRecord.aql" ng-change="vm.markChanged()" ng-options="x for x in vm.domain.aqlChoices"></select>
+            </div>
+        </div>
+    </div>
+    <div class="row" ng-hide="!vm.levelViewOnly()">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AQL}}">{{vm.vari[0].AQL}}</label>
+                <input type="text" class="form-control" ng-disabled="true" ng-model="vm.currentRecord.aql">
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].QUANTITY_OR_PERCENT}}">{{vm.vari[0].QUANTITY_OR_PERCENT}}</label><span ng-show="vm.hasQtyPerc()" class="required">*</span>
+                <input id="percentQty" type="number" ng-disabled="vm.qtyViewOnly()" step="1" onkeypress="return event.charCode >= 48 && event.charCode <= 57" class="form-control" ng-model="vm.currentRecord.percentQty">
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}">{{vm.vari[0].DISPLAY_ORDER}}</label><span ng-show="!vm.recordViewOnly()" class="required">*</span>
+                <input id="autoLevelOrder" type="number" ng-disabled="vm.recordViewOnly()" step="1" onkeypress="return event.charCode >= 48 && event.charCode <= 57" class="form-control" ng-model="vm.currentRecord.autoLevelOrder">
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
+                <input type="text" ng-model="vm.currentRecord.revisedBy" ng-disabled="true">
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED}}</label>
+                <input type="datetime" ng-model="vm.currentRecord.dateRevised" ng-disabled="true">
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin has-feedback">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT}}</label>
+                <input type="text" ng-model="vm.currentRecord.businessUnit" ng-disabled="true">
+            </div>
+        </div>
+    </div>
+    
+</div>

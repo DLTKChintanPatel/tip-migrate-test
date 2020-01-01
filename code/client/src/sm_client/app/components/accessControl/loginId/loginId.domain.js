@@ -1,4 +1,4 @@
-// LINT_TAG E93F5F8A6C15C0E2E3616CB9BA078477219A4AA7003CCB1C865B9A28F7BD370B
+// LINT_TAG 9F5BC6FDD22A1A88FEDE7FDDF063CB994AE57397D24A76CCED84BA61F40BE021
 'use strict';
 import $log from 'hlog';
 
@@ -33,8 +33,27 @@ class LoginIdDomain {
         this.showingInactiveRecords = false;
         this.currentRecordIndex = 0;
         this.loginIdQuery = {
-            activeRecords: true
+            "activeRecords": true
         };
+        this.loginIdAssociationGridData = [];
+        this.preserveLoginIdAssociationGridData = [];
+        this.addedAssociationList = [];
+        this.deletedAssociationList = [];
+        this.associationDataModified = false;
+    }
+
+    validateAssociationRowData() {
+        if (this.addedAssociationList.length < 1 || this.loginIdAssociationGridData < 1) {
+            return null;
+        }
+        var lastRow = this.loginIdAssociationGridData[this.loginIdAssociationGridData.length - 1];
+        if (!lastRow.association) {
+            return "ENTER_ASSOCIATION";
+        } else if (!lastRow.associationType) {
+            return "ENTER_ASSOCIATION_TYPE";
+        } else {
+            return null;
+        }
     }
 
     dumpToLog () {

@@ -1,4 +1,4 @@
-// LINT_TAG 69064C69C8ACFE868988C3C2CF923AC409B0A3CCF777F2BED9B6B74290B2C9DF
+// LINT_TAG 2E390ED9456E25CB2824B8479BD0BD15EC05025B278560E4479FDA1974BE768
 'use strict';
 
 class dmReleasedDocumentService {
@@ -12,6 +12,10 @@ class dmReleasedDocumentService {
 
     getDMFamilyViewerList(request) {
         return this.dataService.getDMFamilyViewerList(request).then(result => result.data);
+    }
+
+    getDMFamilyViewerListAll(request) {
+        return this.dataService.getDMFamilyViewerListAll(request).then(result => result.data);
     }
 
     getIndentureGridColumns(lang) {

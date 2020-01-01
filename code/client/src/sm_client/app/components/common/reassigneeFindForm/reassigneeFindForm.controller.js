@@ -1,4 +1,4 @@
-// LINT_TAG C4C8E035522CAE2BF10A403BD95BDE83C3FD9442F0B916972851489067366BA3
+// LINT_TAG D40F6CDB703FC269F62FCEC17EDF076CFA10BF11F2F1AF1D7A5EAB0656CBF439
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -40,6 +40,10 @@ class ReassigneeFindFormController {
 
     initialize() {
         this.assigneeListGridConfig = this.getAssigneeListGridConfig();
+        this.loginIdMRUValues = this.dataService.getMRUList("loginIdMRU");
+        this.approvalGroupMRUValues = this.dataService.getMRUList("approvalGroupMRU");
+        this.commodityCodeMRUValues = this.dataService.getMRUList("commodityCodeMRU");
+        this.endUsePartNumMRUValues = this.dataService.getMRUList("endUsePartNumMRU");
         this.assigneeListGridData = [];
         this.assigneeFindForm = {};
         this.searchBy = 'person';
@@ -76,8 +80,14 @@ class ReassigneeFindFormController {
             (fromModuleScreen == "CA_APPROVALS") || (fromModuleScreen == "NC_TYPE_APPR") || (fromModuleScreen == "APPROVAL_FIND_FORM") ||
             (fromModuleScreen == "DM_VOID_DOCUMENT") || (fromModuleScreen == "CH_APPROVALS") || (fromModuleScreen == "MASS_DOC_REASSIGNMENT") ||
             (fromModuleScreen == "PLANNING_APPROVAL_TYPE") ||
-            (fromModuleScreen == "LOGIN_ID") || (fromModuleScreen == "DM_TYPE_APPR") || (fromModuleScreen == "NC_TYPE_FIELD") || (fromModuleScreen == "DM_CATEGORY_APPROVALS_NOTIFICATION")) {
+            (fromModuleScreen == "LOGIN_ID") || (fromModuleScreen == "DM_TYPE_APPR") || (fromModuleScreen == "NC_TYPE_FIELD") || (fromModuleScreen == "DM_CATEGORY_APPROVALS_NOTIFICATION") ||
+            (fromModuleScreen == "NC_APPROVALS_NO_DEFAULT") || (fromModuleScreen == "CA_APPROVALS_NO_DEFAULT")) {
             angular.element('#reassignModel').modal('hide');
+            if (fromModuleScreen == "CA_APPROVALS") {
+                parentScope.createCAApprovalGroup(this.userData.loginId);
+            } else if (fromModuleScreen == "NC_APPROVALS") {
+                parentScope.createNCApprovalGroup(this.userData.loginId);
+            }
         } else {
             angular.element('#reassignModel').modal('show');
         }
@@ -88,8 +98,18 @@ class ReassigneeFindFormController {
         angular.element('#approvalGroupListTab').trigger('click');
         this.assigneeRowData = {};
         let apprGroup;
-        if (this.assigneeFindForm.apprGrp) {
+        if ( this.assigneeFindForm.loginId ) {
+            this.dataService.addMRUEntry( "loginIdMRU", this.assigneeFindForm.loginId  );
+        }
+        if (this.assigneeFindForm.apprGrp ) {
+            this.dataService.addMRUEntry( "approvalGroupMRU", this.assigneeFindForm.apprGrp  );
             apprGroup = this.assigneeFindForm.apprGrp.toUpperCase();
+        }
+        if ( this.assigneeFindForm.commodityCode ) {
+            this.dataService.addMRUEntry( "commodityCodeMRU", this.assigneeFindForm.commodityCode  );
+        }
+        if ( this.assigneeFindForm.endUsePartNum ) {
+            this.dataService.addMRUEntry( "endUsePartNumMRU", this.assigneeFindForm.endUsePartNum  );
         }
         let params = {
             "isSearchByPerson":                this.searchBy == 'person' ? true : false,
@@ -462,6 +482,7 @@ class ReassigneeFindFormController {
             this.newWhoResp = assigneeRowData.loginid;
             switch (fromModuleScreen) {
                 case "NC_APPROVALS":
+                case "NC_APPROVALS_NO_DEFAULT":
                     if (parentScope.addApprovalGrp || parentScope.isCreateApprovalGroup) {
                         parentScope.createNCApprovalGroup(this.newWhoResp, this.appGroup.approvalGroup);
                     }
@@ -472,6 +493,7 @@ class ReassigneeFindFormController {
                     }
                     break;
                 case "CA_APPROVALS":
+                case "CA_APPROVALS_NO_DEFAULT":
                     if (parentScope.addApprovalGrp || parentScope.isCreateApprovalGroup) {
                         parentScope.createCAApprovalGroup(this.newWhoResp, this.appGroup.approvalGroup);
                     }
@@ -572,7 +594,7 @@ class ReassigneeFindFormController {
             this.validateAssignee().then( () => {
                 $("#newAssigneeId").css("border-color", "");
                 this.errorShow = false;
-                if (fromModuleScreen == "AM_IDENTIFICATION") {
+                if (fromModuleScreen == "AM_IDENTIFICATION" || fromModuleScreen == "GT_PROCESS") {
                     parentScope.setValueFromAssigneeFindForm(this.newWhoResp);
                     angular.element('#findAssigneeModel').modal('hide');
                 } else if (fromModuleScreen == 'LOGIN_OR_APPROVAL_GROUP' || parentScope.isAddingApprovalGroupRelation) {
@@ -580,13 +602,13 @@ class ReassigneeFindFormController {
                     let selectedRows = dataGridApp.getSelectedRowsData();
                     parentScope.approvalGroupFindFormGridClickOK(selectedRows);
                 } else if (parentScope.isCreateApprovalGroup) {
-                    if (fromModuleScreen == "CA_APPROVALS") {
+                    if (fromModuleScreen == "CA_APPROVALS" || fromModuleScreen == "CA_APPROVALS_NO_DEFAULT") {
                         if (this.appGroup && this.appGroup.forceLoginidUse === 'T') {
                             this.getAppIds();
                         } else {
                             parentScope.createCAApprovalGroup(this.newWhoResp);
                         }
-                    } else if (fromModuleScreen == "NC_APPROVALS") {
+                    } else if (fromModuleScreen == "NC_APPROVALS" || fromModuleScreen == "NC_APPROVALS_NO_DEFAULT") {
                         if (this.appGroup && this.appGroup.forceLoginidUse === 'T') {
                             this.getAppIds();
                         } else {
@@ -596,9 +618,9 @@ class ReassigneeFindFormController {
                         parentScope.createCHApprovalGroup(this.newWhoResp);
                     }
                 } else if (parentScope.addApprovalGrp) {
-                    if (fromModuleScreen == "CA_APPROVALS") {
+                    if (fromModuleScreen == "CA_APPROVALS" || fromModuleScreen == "CA_APPROVALS_NO_DEFAULT") {
                         parentScope.createCAApprovalGroup(this.newWhoResp);
-                    } else if (fromModuleScreen == "NC_APPROVALS") {
+                    } else if (fromModuleScreen == "NC_APPROVALS" || fromModuleScreen == "NC_APPROVALS_NO_DEFAULT") {
                         if (this.appGroup && this.appGroup.forceLoginidUse === 'T') {
                             this.getAppIds();
                         } else {
@@ -657,6 +679,7 @@ class ReassigneeFindFormController {
         switch (fromModuleScreen) {
             case "NC":
             case "NC_APPROVALS":
+            case "NC_APPROVALS_NO_DEFAULT":
                 parentScope.reassignNc(this.newWhoResp, this.reassignComntText, this.ccLoginId);
                 break;
             case "CH":
@@ -869,12 +892,14 @@ export function openPersonApprovalGroupModal(pageScope, fromModule, approvalOnly
     isApproval = true;
     switch (fromModule) {
         case "NC_APPROVALS":
+        case "NC_APPROVALS_NO_DEFAULT":
             funcModule = "NC";
             break;
         case "CH_APPROVALS":
             funcModule = "CH";
             break;
         case "CA_APPROVALS":
+        case "CA_APPROVALS_NO_DEFAULT":
             funcModule = "CA";
             break;
         default:

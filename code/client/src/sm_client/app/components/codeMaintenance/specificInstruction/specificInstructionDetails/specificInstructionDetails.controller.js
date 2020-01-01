@@ -1,4 +1,4 @@
-// LINT_TAG 3C473A028EA9410688CF2E9E1DE23B8E28628A7D7077E7AAA1648DC1EBA90839
+// LINT_TAG 24A61FAC83FE9F39FAE661D802DDABE2B99F3072CDAA61DCF312D44FDD760B24
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -277,9 +277,15 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         if (!this.isNullOrEmpty(this.domain.isSpecficInstructionAddToPlan) && this.domain.isSpecficInstructionAddToPlan == true) {
             this.domain.isDataModified = true;
             this.visibleAttachmentSettings.attachmentGrp = this.specificInstructionRecord.attachmentGrpViewable;
+            //if adding to plan save instruction right away
+            this.saveData();
         } else {
             this.specificInstructionRecord.specificInstruction = '';
         }
+        setTimeout( function () {
+            $('.note-editable').attr('contenteditable', true);
+            $('#summernote').summernote('enable');
+        }, 500 );
     }
 
     cancelChanges () {
@@ -320,7 +326,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             !this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType ||
             this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == "V" ||
             lodash.get(this.domain, 'currentSelectedSpecificInstructionRecord.RStatus', 'A') == 'I' ||
-            (this.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus', 'NEW') != 'NEW')
+            (this.isFromMfgPlan && lodash.get(this, 'mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus', 'NEW') != 'NEW') ||
+            (this.isFromMfgPlan && this.userData.menuAccessMap.SFEfrmManufacturingPlan822 && this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E') ||
+            (this.isFromMfgPlan && !this.mdManufacturingPlanDomain.latest)
         );
     }
 
@@ -336,7 +344,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 || this.objectIsEmpty(this.domain.currentSelectedSpecificInstructionRecord)
                 || this.isNullOrEmpty(this.domain.currentSelectedSpecificInstructionRecord.operationCode)
                 || (this.domain.currentSelectedSpecificInstructionRecord.planNumber != null && !this.isFromMfgPlan && this.domain.currentSelectedSpecificInstructionRecord.planNumber > 0)
-                || (this.isFromMfgPlan && this.domain.currentSelectedSpecificInstructionRecord.planNumber != this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber);
+                || (this.isFromMfgPlan && this.domain.currentSelectedSpecificInstructionRecord.planNumber != this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber)
+                || (this.isFromMfgPlan && this.userData.menuAccessMap.SFEfrmManufacturingPlan822 && this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E')
+                || (this.isFromMfgPlan && !this.mdManufacturingPlanDomain.latest);
             $('#specificInstructionsText').attr('contenteditable', !this.screenIsViewOnly);
             this.domain.deleteDisable = this.screenIsViewOnly;
             this.domain.recreateDisable = !this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType || this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == "V" || this.screenIsViewOnly;
@@ -347,7 +357,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             let planApprovalStatus = this.domain.currentSelectedSpecificInstructionRecord.planApprovalStatus;
             let manufacturingPlansPlanNumber = this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber;
             let specificInstructionsPlanNumber = this.domain.currentSelectedSpecificInstructionRecord.planNumber;
-            let condition = planApprovalStatus != 'NEW' || manufacturingPlansPlanNumber != specificInstructionsPlanNumber;
+            let condition = planApprovalStatus != 'NEW'
+            || manufacturingPlansPlanNumber != specificInstructionsPlanNumber
+            || this.mdManufacturingPlanDomain.currentSelectedRecord.rStatus != 'A';
             this.screenIsViewOnly |= condition;
         }
         this.visibleAttachmentSettings.isViewOnly = this.screenIsViewOnly;
@@ -626,6 +638,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                         this.warningMessage = this.getVariMessage(data.message);
                         angular.element( "#specificInstructionDetailsWarningModal" ).modal( "show" );
                     } else {
+                        if (this.isInMfgPlanSpecificInstruction() && this.domain.isCreatingNewSpecificInstruction == true) {
+                            this.$scope.$emit("HIDE_HEADER", "HIDE_HEADER");
+                        }
                         this.domain.isCreatingNewSpecificInstruction = false;
                         this.domain.isDataModified = false;
                         this.domain.saveDataDisable = true;
@@ -760,7 +775,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     updateSpecificInstructionGridData () {
         if ( this.specificInstructionRecord.specInstRev > 1 ) {
             if ( this.domain.specificInstructionGridData && this.domain.specificInstructionGridData.length > 0 ) {
-                let rowIndex = this.domain.specificInstructionGridData.indexOf( this.domain.currentSelectedSpecificInstructionRecord );
+                let rowIndex = this.domain.specificInstructionGridData.findIndex(rec => rec.snSpecInstructionsPk == this.domain.currentSelectedSpecificInstructionRecord.snSpecInstructionsPk);
                 if ( rowIndex > -1 ) {
                     if ( this.specificInstructionRecord.RStatus == this.originalRStatus ) {
                         this.domain.specificInstructionGridData[rowIndex] = this.specificInstructionRecord;
@@ -774,7 +789,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 this.domain.specificInstructionGridData.push(this.specificInstructionRecord);
             }
             if ( this.domain.currentSpecificInstructionGridResults && this.domain.currentSpecificInstructionGridResults.length > 0 ) {
-                let rowIndex = this.domain.currentSpecificInstructionGridResults.indexOf( this.domain.currentSelectedSpecificInstructionRecord );
+                let rowIndex = this.domain.currentSpecificInstructionGridResults.findIndex(rec => rec.snSpecInstructionsPk == this.domain.currentSelectedSpecificInstructionRecord.snSpecInstructionsPk);
                 if ( rowIndex > -1 ) {
                     if ( this.specificInstructionRecord.RStatus == this.originalRStatus ) {
                         this.domain.currentSpecificInstructionGridResults[rowIndex] = this.specificInstructionRecord;
@@ -842,7 +857,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         let findFormParams = {
             "appliesTo": "OPERATION"
         };
-        openDataSegmentFindForm(this, true, findFormParams, this.$timeout);
+        openDataSegmentFindForm(this, true, findFormParams, this.$timeout, true);
     }
 
     dataSegmentFindFormGridClickOK(row) {

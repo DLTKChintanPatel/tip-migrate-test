@@ -1,4 +1,4 @@
-// LINT_TAG F48F8AB84942944328A31E379B3145ED4EA7B9A19283C535B0E252C2ABB1577
+// LINT_TAG 2F6FF058D53D20B1025256C812C81A6F1C9FA4CF14F625238E3BE9C9D5B8B849
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -164,6 +164,7 @@ class SmGeneralController extends SupplierMasterController {
         this.sortableOptionsSMDrawer = {
             "connectWith": '#SMGeneralParentId .tipitem',
             'ui-floating': true,
+            "disabled":    true,
             "stop":        (e, ui) => {
                 var logEntry = this.adminDrawerView.map(function (i) {
                     return i.id;
@@ -173,6 +174,7 @@ class SmGeneralController extends SupplierMasterController {
         this.sortableOptionsCriticalView = {
             "connectWith": '#SMGeneralParentId .tipitem',
             'ui-floating': true,
+            "disabled":    true,
             "stop":        (e, ui) => {
                 var logEntry = this.criticalView.map(function (i) {
                     return i.id;
@@ -182,6 +184,7 @@ class SmGeneralController extends SupplierMasterController {
         this.sortableOptionsQuantityView = {
             "connectWith": '#SMGeneralParentId .tipitem',
             'ui-floating': true,
+            "disabled":    true,
             "stop":        (e, ui) => {
                 var logEntry = this.quantityView.map(function (i) {
                     return i.id;
@@ -967,7 +970,7 @@ class SmGeneralController extends SupplierMasterController {
     loadMemoText() {
         $log.info("loadMemoText: ", this.smRecord.supplierMtsn);
         let memoRequestDto = {
-            "moduleType":   "SR",
+            "moduleType":   "G",
             "rStatus":      "A",
             "mtsn":         this.smRecord.supplierMtsn,
             "businessUnit": this.smRecord.businessUnit

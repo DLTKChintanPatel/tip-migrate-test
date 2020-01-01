@@ -1,4 +1,4 @@
-// LINT_TAG 2F775B2532B7ABFF15967A6D31ADBEDA07739B9684FCD46CD5243AF1C001177F
+// LINT_TAG 2C04B9C530C4635AF446B62F7BF8C4287E3F933E07080E5B8A2E76B6D29792D6
 'use strict';
 import $log from 'hlog';
 import caTaskPlanTemplateController from '../caTaskPlanTemplate.controller';
@@ -73,7 +73,7 @@ class caTaskPlanTemplateQueryController extends caTaskPlanTemplateController {
     }
 
     deleteTaskPlanUpper() {
-        this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element('#yesNoCaCodeWarningModal').modal('show');
         this.DeleteCaCodeUpperData = true;
     }

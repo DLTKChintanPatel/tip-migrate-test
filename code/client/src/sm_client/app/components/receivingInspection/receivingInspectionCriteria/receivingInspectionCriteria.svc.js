@@ -1,4 +1,4 @@
-// LINT_TAG 5B1670EE76B659D9E87846E4DEE8548D6F16FE97A3F3214426557BEDF4B07D0F
+// LINT_TAG 3501F92A9BA1E7CB170B6BE995BAA337E74A1CDC08450B8798F5D6EBDA7339E6
 'use strict';
 
 class ReceivingInspectionCriteriaService {
@@ -147,44 +147,6 @@ class ReceivingInspectionCriteriaService {
         },
         {
             "alignment":    'center',
-            "dataField":    'planCode',
-            "caption":      lang.METHOD,
-            "allowEditing": false,
-            "cssClass":     'readonly',
-        },
-        {
-            "alignment":          'center',
-            "dataField":          'faiComplete',
-            "caption":            lang.FAI_COMPLETE,
-            "visible":            (riSetup.activateFirstArticle == 'T') ? true : false,
-            "calculateCellValue": (data) => {
-                let cellValue = (data.faiComplete == 'T') ? true : false;
-                return cellValue;
-            },
-        },
-        {
-            "alignment":    'center',
-            "dataField":    'currentLevel',
-            "caption":      lang.CURRENT_LEVEL,
-            "allowEditing": false,
-            "cssClass":     'readonly',
-        },
-        {
-            "alignment":    'center',
-            "dataField":    'inspectionLevel',
-            "caption":      lang.INSPECTION_LEVEL,
-            "allowEditing": false,
-            "cssClass":     'readonly',
-        },
-        {
-            "alignment":    'center',
-            "dataField":    'aql',
-            "caption":      lang.AQL,
-            "allowEditing": false,
-            "cssClass":     'readonly',
-        },
-        {
-            "alignment":    'center',
             "dataField":    'sampleSize',
             "caption":      lang.SAMPLE_SIZE,
             "allowEditing": false,
@@ -192,8 +154,34 @@ class ReceivingInspectionCriteriaService {
         },
         {
             "alignment":    'center',
-            "dataField":    'rejectQty',
-            "caption":      lang.C,
+            "dataField":    'specMin',
+            "caption":      lang.MIN_FOR_CRITERIA_COLUMN,
+            "allowEditing": false,
+            "cssClass":     'readonly',
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'measure',
+            "caption":      lang.VARIABLE_ACTUAL,
+            "cellTemplate": function ( container, options ) {
+                container[0].innerText = options.data.measure;
+                if ( options.data.measurementType == 'A' ) {
+                    container.addClass('readonly');
+                } else if (options.data.measurementType == 'V') {
+                    if (options.data.measure !== null && options.data.measure !== undefined) {
+                        if (!options.data.aurementFailed) {
+                            container.css('background-color', '#01FF33' );
+                        } else {
+                            container.css('background-color', 'red');
+                        }
+                    }
+                }
+            }
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'specMax',
+            "caption":      lang.MAX_FOR_CRITERIA_COLUMN,
             "allowEditing": false,
             "cssClass":     'readonly',
         },
@@ -221,13 +209,18 @@ class ReceivingInspectionCriteriaService {
         },
         {
             "alignment":    'center',
-            "dataField":    'operationStatus',
-            "caption":      lang.CRITERIA_STATUS,
-            "cellTemplate": function (container, options) {
-                if (options.data && (options.data.attribute || (options.data.measure !== null && options.data.measure !== undefined))) {
-                    container[0].innerText = options.data.operationStatus ? options.data.operationStatus : "";
+            "dataField":    'attribute',
+            "caption":      lang.ATTRIBUTE,
+            "cellTemplate": function ( container, options ) {
+                container[0].innerText = options.data.attribute;
+                if ( options.data.measurementType != 'A' ) {
+                    container.addClass('readonly');
                 } else {
-                    container[0].innerText = '';
+                    if (options.data.attribute == 'PASS') {
+                        container.css('background-color', '#01FF33' );
+                    } else if (options.data.attribute == 'FAIL') {
+                        container.css('background-color', 'red');
+                    }
                 }
             }
         },
@@ -243,6 +236,69 @@ class ReceivingInspectionCriteriaService {
                     container[0].innerText = '';
                 }
             }
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'operationStatus',
+            "caption":      lang.CRITERIA_STATUS,
+            "cellTemplate": function (container, options) {
+                if (options.data && (options.data.attribute || (options.data.measure !== null && options.data.measure !== undefined))) {
+                    container[0].innerText = options.data.operationStatus ? options.data.operationStatus : "";
+                } else {
+                    container[0].innerText = '';
+                }
+            }
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'serialNum',
+            "visible":   riRecord.isSerialized == 'T' ? true : false,
+            "caption":   lang.SERIAL_NUMBER
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'currentLevel',
+            "caption":      lang.CURRENT_LEVEL,
+            "allowEditing": false,
+            "cssClass":     'readonly',
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'inspectionLevel',
+            "caption":      lang.INSPECTION_LEVEL,
+            "allowEditing": false,
+            "cssClass":     'readonly',
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'planCode',
+            "caption":      lang.METHOD,
+            "allowEditing": false,
+            "cssClass":     'readonly',
+        },
+        {
+            "alignment":          'center',
+            "dataField":          'faiComplete',
+            "caption":            lang.FAI_COMPLETE,
+            "visible":            (riSetup.activateFirstArticle == 'T') ? true : false,
+            "calculateCellValue": (data) => {
+                let cellValue = (data.faiComplete == 'T') ? true : false;
+                return cellValue;
+            },
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'aql',
+            "caption":      lang.AQL,
+            "allowEditing": false,
+            "cssClass":     'readonly',
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'rejectQty',
+            "caption":      lang.C,
+            "allowEditing": false,
+            "cssClass":     'readonly',
         },
         {
             "alignment":    'center',
@@ -343,52 +399,13 @@ class ReceivingInspectionCriteriaService {
         },
         {
             "alignment": 'center',
-            "dataField": 'serialNum',
-            "visible":   riRecord.isSerialized == 'T' ? true : false,
-            "caption":   lang.SERIAL_NUMBER
-        },
-        {
-            "alignment": 'center',
             "dataField": 'piece',
             "caption":   lang.PIECE,
         },
         {
             "alignment":    'center',
-            "dataField":    'measure',
-            "caption":      lang.VARIABLE_ACTUAL,
-            "cellTemplate": function ( container, options ) {
-                container[0].innerText = options.data.measure;
-                if ( options.data.measurementType == 'A' ) {
-                    container.addClass('readonly');
-                } else if (options.data.measurementType == 'V') {
-                    if (options.data.measure !== null && options.data.measure !== undefined) {
-                        if (!options.data.aurementFailed) {
-                            container.css('background-color', '#01FF33' );
-                        } else {
-                            container.css('background-color', 'red');
-                        }
-                    }
-                }
-            }
-        },
-        {
-            "alignment":    'center',
-            "dataField":    'specMin',
-            "caption":      lang.MIN_FOR_CRITERIA_COLUMN,
-            "allowEditing": false,
-            "cssClass":     'readonly',
-        },
-        {
-            "alignment":    'center',
             "dataField":    'target',
             "caption":      lang.TARGET,
-            "allowEditing": false,
-            "cssClass":     'readonly',
-        },
-        {
-            "alignment":    'center',
-            "dataField":    'specMax',
-            "caption":      lang.MAX_FOR_CRITERIA_COLUMN,
             "allowEditing": false,
             "cssClass":     'readonly',
         },
@@ -412,23 +429,6 @@ class ReceivingInspectionCriteriaService {
             "caption":      lang.AV_TYPE,
             "allowEditing": false,
             "cssClass":     'readonly',
-        },
-        {
-            "alignment":    'center',
-            "dataField":    'attribute',
-            "caption":      lang.ATTRIBUTE,
-            "cellTemplate": function ( container, options ) {
-                container[0].innerText = options.data.attribute;
-                if ( options.data.measurementType != 'A' ) {
-                    container.addClass('readonly');
-                } else {
-                    if (options.data.attribute == 'PASS') {
-                        container.css('background-color', '#01FF33' );
-                    } else if (options.data.attribute == 'FAIL') {
-                        container.css('background-color', 'red');
-                    }
-                }
-            }
         },
         {
             "alignment": 'center',

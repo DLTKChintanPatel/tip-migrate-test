@@ -1,4 +1,4 @@
-// LINT_TAG 3BDB96EC44B8942920A3713560DFE4EB98D26920961FE199A6A4A89014A5D567
+// LINT_TAG 3E40921F8354CF9E772E4C4F1D27050371240DED8C5E3716FF25FFA7C8B9CD24
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -169,6 +169,7 @@ class ItemMasterQueryController extends ItemMasterController {
         this.itemmasterdomain.queryObj.businessUnit = this.userData.businessUnit;
         this.itemmasterdomain.queryObj.RStatus = "A";
         this.itemmasterdomain.queryObj.rStatus = "A";
+        this.itemmasterdomain.queryObj.suppressMatAllocToHost = undefined;
     }
 
     performQuery() {
@@ -261,6 +262,7 @@ class ItemMasterQueryController extends ItemMasterController {
         queryParam.lineReplaceableUnit = (this.itemmasterdomain.queryObj.lineReplaceableUnit == true || this.itemmasterdomain.queryObj.lineReplaceableUnit == false) ? ((this.itemmasterdomain.queryObj.lineReplaceableUnit == true) ? "T" : "F") : undefined;
         queryParam.RStatus = this.itemmasterdomain.queryObj.activeDeactive ? "A" : "I";
         queryParam.rStatus = this.itemmasterdomain.queryObj.activeDeactive ? "A" : "I";
+        queryParam.suppressMatAllocToHost = (this.itemmasterdomain.queryObj.suppressMatAllocToHost == true || this.itemmasterdomain.queryObj.suppressMatAllocToHost == false) ? ((this.itemmasterdomain.queryObj.suppressMatAllocToHost == true) ? "T" : "F") : undefined;
     }
 
     clear() {

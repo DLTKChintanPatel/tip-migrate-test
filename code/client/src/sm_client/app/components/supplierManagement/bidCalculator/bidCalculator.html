@@ -17,31 +17,29 @@
 <div>
     <div class="row">
         <div class="col-sm-12">
-            <div class="col-sm-4">
+            <div class="col-sm-3">
                 <label for="">{{vm.vari[0].PART_NUMBER}}</label>
             </div>
-            <div class="col-sm-5">
+            <div class="col-sm-4">
             </div>
             <div class="col-sm-3">
                 <label for="">{{vm.vari[0].COMMODITY_CODE}}</label>
             </div>
         </div>
         <div class="col-sm-12">
-            <div class="col-sm-4">
-                <input type="text" class="form-control input-sm" id="partnumber" placeholder="" ng-model="vm.partNumber" ng-disabled="vm.isBidCalcViewOnly" capitalize="true" name="partnumber" autocomplete="off">
+            <div class="col-sm-3">
+                <input type="text" class="form-control input-sm" id="partnumber" placeholder="" ng-model="vm.partNumber" ng-disabled="vm.isBidCalcViewOnly" ng-blur="vm.findPart()" capitalize="true" name="partnumber" autocomplete="off">
                 <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                     ng-click="vm.loadPartNumber()"><i class="fa fa-ellipsis-v" /></span>
             </div>
-            <div class="col-sm-5 ">
-                <!-- <div class="col-sm-2" style="margin: 0; padding: 0px">
-                    <button class="btn" ng-click="vm.loadPartNumber()"><i class="fa fa-ellipsis-v noMargin"></i></button>
-                </div> -->
-                <div class="col-sm-12" style="margin: 0; padding: 0px">
-                    <input type="text" style="width:100%" class="form-control input-sm" id="pndescription" placeholder="" readonly ng-model="vm.partNumberDescription" name="pndescription" name="pndescription" autocomplete="off">
-                </div>
+            <div class="col-sm-4">
+                <input type="text" style="width:100%" class="form-control input-sm" id="pndescription" placeholder="" readonly ng-model="vm.partNumberDescription" name="pndescription" name="pndescription" autocomplete="off">
             </div>
             <div class="col-sm-3">
                 <input type="text" size="25" class="form-control input-sm" id="commoditycode" placeholder="" readonly ng-model="vm.commodityCode" name="commoditycode" name="commoditycode" autocomplete="off">
+            </div>
+            <div class="col-sm-2">
+                <button type="button" class="btn-sm btn-primary" ng-click="vm.clearGrid()" ng-disabled="vm.isBidCalcViewOnly">{{vm.vari[0].CLEAR_GRID}}</button>
             </div>
         </div>
     </div>
@@ -64,15 +62,7 @@
             </tipgrid>
         </div>
     </div>
-    <tipadminuidrawer sortable-obptions="vm.sortableOptions" elements-array="vm.adminDrawerElements" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
 </div>
-<div class="col-sm-12 right">
-    <div class="col-sm-10">
-    </div>
-    <div class="col-sm-2">
-        <button class="btn" ng-click="vm.clearGrid()" ng-disabled="vm.isBidCalcViewOnly">Clear Grid</button>
-    </div>
-</div>
-</div>
+
 <tippartnumberfindform></tippartnumberfindform>
 <tipsupplierfindform></tipsupplierfindform>

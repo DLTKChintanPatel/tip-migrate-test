@@ -5,6 +5,8 @@
         </div>
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
+                    <button class="btn btn-md  btn-primary" ng-attr-title="{{vm.vari[0].COPY_WIZARD}}" ng-disabled="!(vm.domain.currentSelectedRecord && vm.domain.currentSelectedRecord.toolNum) || vm.domain.viewOnly"
+                     ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'" ng-click="vm.triggerCopy()">{{ vm.vari[0].COPY_WIZARD }}</button>
                 <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
                 <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                 <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
@@ -192,3 +194,26 @@
 
 <!-- audit trail -->
 <div ng-include="'./app/common/html/global/auditTrail.html'"></div>
+
+<!-- Copy Wizard modal -->
+<div class="modal" id="copyWizardFormView" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div>{{vm.vari[0].CURRENT_ASSET_NUMBER}} : {{vm.domain.currentSelectedRecord.toolNum}}</div>
+                <div>
+                    {{vm.vari[0].NEW_ASSET_NUMBER}} : 
+                    <input style="text-transform: uppercase" id="newAssetNumberInput" type="text" ng-model=vm.domain.copyWizardNewRecordAssetNumber>
+                </div>
+                
+            </div>
+            <div class="modal-footer">
+                <button type="button" ng-click="vm.discardAllCopy()" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" ng-click="vm.storeNewCopy()" class="btn-sm btn-primary" >{{vm.vari[0].OK}}</button>
+                <button type="button" ng-disable="vm.domain.copyWizardNewRecordList.length === 0" ng-click="vm.saveAllNewCopy()" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].END_SESSION}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+</div>

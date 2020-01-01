@@ -134,7 +134,7 @@ class QueryBuilderController extends ComponentController {
         query.name = 'quickFind';
         query.details = crit;
 
-        this.runQuery(query);
+        this.runQuery(query, 'QF');
     }
 
     clearQuickFind() {
@@ -292,12 +292,25 @@ class QueryBuilderController extends ComponentController {
                 break;
         }
 
+        this.columns = [];
+        this.quickFields = [];
+        this.colsrc.columns = this.columns;
+        this.colsrc.quickFields = this.quickFields;
+        this.ops = new Map();
+
         this.dataService.getQuerySetup(params).then(data => {
             $log.info('querySetup Received: ', data);
             if (data.message) {
                 this.$state.go('error', { "data": data.message });
             } else {
                 this.setup = data.data;
+
+                let qfQuery = this.qbContext.ctx.domain.qfQuery;
+                this.qfDetails = null;
+                if (qfQuery) {
+                    this.qfDetails = JSON.parse(qfQuery.conditions);
+                }
+                $log.info("qfDetails: ", this.qfDetails);
 
                 for ( let item of this.setup.fields ) {
                     if ( "SUPPLIER_NUMBER" == item.displayKey || "SUPPLIER" == item.displayKey ) {
@@ -317,7 +330,7 @@ class QueryBuilderController extends ComponentController {
                 for ( let item of this.setup.quickFields ) {
                     let newc = {
                         "id":         item.id,
-                        "name":       this.lang[item.displayKey],
+                        "name":       this.getVariMessage(item.displayKey),
                         "opGroup":    item.qOpGroupName,
                         "forceUpper": item.forceUpper
                     };
@@ -326,7 +339,11 @@ class QueryBuilderController extends ComponentController {
                         firstQuick = item.id;
                     }
                 }
-                this.colsrc["column-1"] = firstQuick;
+                if (this.qfDetails && this.qfDetails.conditions && this.qfDetails.conditions.length > 0) {
+                    this.colsrc["column-1"] = this.qfDetails.conditions[0].columnValue;
+                } else {
+                    this.colsrc["column-1"] = firstQuick;
+                }
 
                 for ( let item2 of this.setup.operations ) {
                     let newo = {
@@ -405,7 +422,7 @@ class QueryBuilderController extends ComponentController {
                     if ( this.qbContext.useDefault ) {
                         this.waitForDefaultQuery(this.$timeout, 1);
                     } else if (this.defaultQuery) {
-                        this.runQuery(this.defaultQuery);
+                        this.runQuery(this.defaultQuery, 'QB');
                     }
                 }
             }
@@ -481,6 +498,49 @@ class QueryBuilderController extends ComponentController {
         if (column.dataSource[column.bindValue]) {
             this.onColumnChange("column", -3);
         }
+        if (this.qfDetails && this.qfDetails.conditions && this.qfDetails.conditions.length > 0) {
+            let item = this.qfDetails.conditions[0];
+            let oid = item.operationValue;
+            operation.dataSource[operation.bindValue] = oid;
+            this.onOperationChange("operation", -2);
+            let op = this.getOpById(oid);
+            switch ( op.valType ) {
+                case "listtext":
+                    criteria.defaultValue = item.criteriaValue.join(',');
+                    criteria.dataSource[criteria.bindValue] = criteria.defaultValue;
+                    break;
+                case "date":
+                    criteria.defaultValue = new Date(item.criteriaValue[0]);
+                    criteria.dataSource[criteria.bindValue] = criteria.defaultValue;
+                    break;
+                case "doubledate":
+                    criteria.defaultValue2 = new Date(item.criteriaValue[1]);
+                    criteria.bindValue2 = criteria.bindValue + "-2";
+                    criteria.dataSource[criteria.bindValue2] = criteria.defaultValue2;
+                    criteria.defaultValue = new Date(item.criteriaValue[0]);
+                    criteria.dataSource[criteria.bindValue] = criteria.defaultValue;
+                    break;
+                case "doublenumber":
+                    criteria.defaultValue2 = item.criteriaValue[1];
+                    criteria.bindValue2 = criteria.bindValue + "-2";
+                    criteria.dataSource[criteria.bindValue2] = criteria.defaultValue2;
+                    criteria.defaultValue = item.criteriaValue[0];
+                    criteria.dataSource[criteria.bindValue] = criteria.defaultValue;
+                    break;
+                case "choicemulti":
+                    criteria.defaultValue = item.criteriaValue;
+                    criteria.dataSource[criteria.bindValue] = criteria.defaultValue;
+                    break;
+                default:
+                    if ( op.valAllowed == "T") {
+                        criteria.defaultValue = item.criteriaValue[0];
+                    } else {
+                        criteria.defaultValue = "";
+                    }
+                    criteria.dataSource[criteria.bindValue] = criteria.defaultValue;
+                    break;
+            }
+        }
     }
 
     waitForDefaultQuery($timeout, loop) {
@@ -492,7 +552,7 @@ class QueryBuilderController extends ComponentController {
         } else {
             $log.info("defaultQueryId: " + this.defaultQueryId);
             if (this.defaultQuery) {
-                this.runQuery(this.defaultQuery);
+                this.runQuery(this.defaultQuery, 'QB');
             } else {
                 this.loadData();
             }
@@ -542,7 +602,7 @@ class QueryBuilderController extends ComponentController {
                     this.currentQuery = this.getSavedQueryById(eid);
                     this.currentQueryId = eid;
                     this.isDefault = this.currentQuery.isDefault;
-                    this.runQuery(this.currentQuery);
+                    this.runQuery(this.currentQuery, 'QB');
                 }
             }
         });
@@ -561,12 +621,12 @@ class QueryBuilderController extends ComponentController {
                 params.rStatus = this.isStatusActive;
             }
             params.conditions = JSON.stringify(crit);
-            this.loadData(params);
+            this.loadData(params, 'QB');
             this.selectQueryId = 0;
         }
     }
 
-    runQuery(query) {
+    runQuery(query, qsource) {
         var params = { "queryType": this.qbContext.queryType };
         params.conditions = JSON.stringify(query.details);
         if ( this.qbContext.addCol ) {
@@ -583,13 +643,13 @@ class QueryBuilderController extends ComponentController {
                 params.radioChoice = this.qbContext.addCol.radio.model;
             }
         }
-        this.loadData(params);
+        this.loadData(params, qsource);
     }
 
-    loadData(params) {
+    loadData(params, qsource) {
         $log.info("loadData called");
         $log.info("loadFunction: " + typeof this.qbContext.loadFunction);
-        this.qbContext.loadFunction.call(this.qbContext.ctx, params);
+        this.qbContext.loadFunction.call(this.qbContext.ctx, params, qsource);
     }
 
     getSupplierQuery() {
@@ -885,7 +945,7 @@ class QueryBuilderController extends ComponentController {
         $log.info("onChangeOfSavedQueryDropdown", this.selectQueryId);
         if (this.selectQueryId != 0) {
             let query = this.getSavedQueryById(this.selectQueryId);
-            this.runQuery(query);
+            this.runQuery(query, 'QB');
         }
     }
 

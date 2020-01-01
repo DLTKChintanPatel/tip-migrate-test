@@ -1,4 +1,4 @@
-// LINT_TAG 6CD6FD7993E58F69DFB693B8B62844C4CEC4CFAA39F93F5A0432EDA42EB6B0C9
+// LINT_TAG A6CE90910CF33C0407BB1365772C52E1D2CAE8E6FA5E9337060486F852BE2E64
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -86,7 +86,7 @@ class ExportClassificationController extends ComponentController {
     }
 
     openDeleteConfirmModal() {
-        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -152,8 +152,10 @@ class ExportClassificationController extends ComponentController {
         } else if (this.domain.currentRecordIndex == this.domain.currentExportClassificationGridResults.length) {
             this.domain.currentRecordIndex--;
             this.setRecord(this.domain.currentExportClassificationGridResults[this.domain.currentRecordIndex]);
+            this.segmentScope.$broadcast('DELETE_EXPORT_CLASSIFICATION_RECORD');
         } else {
             this.setRecord(this.domain.currentExportClassificationGridResults[this.domain.currentRecordIndex]);
+            this.segmentScope.$broadcast('DELETE_EXPORT_CLASSIFICATION_RECORD');
         }
     }
 

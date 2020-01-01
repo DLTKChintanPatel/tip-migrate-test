@@ -1,4 +1,4 @@
-// LINT_TAG 84867A4AC9C1BEF5152E8988ABA39E709255D143171F3D01B1CF09E5C479E3D8
+// LINT_TAG 4CC9BF6AC2A0400C4A28CA404C3A0D23B2A7DE341586C5F55C613C863CABD541
 'use strict';
 import $log from 'hlog';
 import JsBarcode from 'jsbarcode';
@@ -194,6 +194,14 @@ class ViewAllocationsController extends ComponentController {
                     });
             }
         });
+    }
+
+    allowViewOverride() {
+        return this.domain.viewAllocationsListGridData && this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.imMaterialAllocationPk;
+    }
+
+    showViewOverrideList() {
+        this.segmentScope.$broadcast('VIEW_OVERRIDE');
     }
 }
 

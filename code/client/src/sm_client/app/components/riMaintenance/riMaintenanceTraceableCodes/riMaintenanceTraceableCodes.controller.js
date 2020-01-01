@@ -1,4 +1,4 @@
-// LINT_TAG 75ADD574DD8A48CF8C9DEF5CFD58B7CA3297D6AE9018056DF9698F13AC6687FC
+// LINT_TAG 4CF312197BFC4B2AE147918B0374C4B6AA5A8596EED8BEB2B34B0B2D0046C6A0
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -310,7 +310,7 @@ class ReceivingInspectionTraceableCodesController extends RiMaintenanceControlle
 
     deleteTraceableCode() {
         if (this.canDeleteTraceableCode()) {
-            this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     let params = {
                         "riTransactRecord": this.currentSelectedTraceableCode,

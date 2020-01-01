@@ -1,4 +1,4 @@
-// LINT_TAG 2BC96D54213E73048D7863811D84882F1520082E5BF9EFBBE6390D7CA46BA6F4
+// LINT_TAG D6DD9EB0BB4E7E60D55DF616BE89B41DF875D9B078FFD9802644CB1B88E0FDC0
 'use strict';
 import $log from 'hlog';
 import ViewAllocationsController from '../viewAllocations.controller';
@@ -21,6 +21,12 @@ class ViewAllocationsListController extends ViewAllocationsController {
         this.gridListContainer = this.enums.VIEW_ALLOCATIONS_GRID_LIST_CONTAINER;
         this.gridListGenericName = this.enums.VIEW_ALLOCATIONS_GRID_LIST_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
+        this.materialExpirViewOverrideGridContainer = this.enums.SFE_MATERIAL_EXPIR_VIEW_OVERRIDE_GRID_CONTAINER;
+        this.materialExpirViewOverrideGridGenericName = this.enums.SFE_MATERIAL_EXPIR_VIEW_OVERRIDE_GRID_GENERIC_NAME;
+        this.materialExpirViewOverrideGridConfig = this.getMaterialExpirViewOverrideGridConfig(this);
+        this.materialExpirViewOverrideGridData = [];
+        this.currentSelectedViewOverrideRecord = null;
+        this.initViewOverrideAttachmentBar();
 
         this.queryArg = {
             "queryType":    'IM_VIEW_ALLOC',
@@ -44,6 +50,10 @@ class ViewAllocationsListController extends ViewAllocationsController {
         $scope.$on('CONDITIONFORMAT_READY', function (event, val) {
             setupConditionFormat(self, "SN");
         });
+
+        $scope.$on( 'VIEW_OVERRIDE', function ( ) {
+            self.getMaterialExpirViewOverrideList();
+        } );
         this.getCurrentDate();
     }
 
@@ -248,7 +258,10 @@ class ViewAllocationsListController extends ViewAllocationsController {
         return gridConfig;
     }
 
-    queryData(params) {
+    queryData(params, qsource) {
+        if (qsource == 'QF') {
+            this.domain.qfQuery = angular.copy(params);
+        }
         params.rStatus = this.domain.active == true ? "A" : "I";
         $log.info('queryData: ', params);
         this.domain.lastQuery = angular.copy(params);
@@ -469,8 +482,116 @@ class ViewAllocationsListController extends ViewAllocationsController {
                 "dataType":  'date',
                 "caption":   lang.SHELF_LIFE_WIP_EXPIRATION_DATE
             },
+            {
+                "alignment":          'center',
+                "dataField":          'suppressMatAllocToHost',
+                "caption":            lang.SUPPRESS_MATERIAL_ALLOCATION_TO_HOST,
+                "dataType":           'boolean',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.suppressMatAllocToHost == 'T' || data.suppressMatAllocToHost == true ) ? true : false;
+                    return cellvalue;
+                },
+            }
         ];
         return columns;
+    }
+
+    initViewOverrideAttachmentBar() {
+        this.viewOverrideAttachSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "G",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        this.setupAttachBars(this.viewOverrideAttachSettings);
+    }
+
+    getMaterialExpirViewOverrideGridConfig(self) {
+        if (!self) {
+            self = this;
+        }
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = self.getMaterialExpirViewOverrideGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+
+        gridConfig.scrolling = {
+            "mode": 'infinite'
+        };
+        gridConfig.height = 200;
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results'
+        };
+
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            let veiwOverrideGridData = e.component.getVisibleRows().map(row => row.data);
+            if (veiwOverrideGridData.length > 0) {
+                let keys = e.component.getSelectedRowKeys();
+                if (keys.length == 0) {
+                    e.component.selectRowsByIndexes(0);
+                }
+            }
+        };
+
+        gridConfig.onSelectionChanged = (e) => {
+            this.viewOverrideAttachSettings.attachmentGrp = e.selectedRowsData[0].overrideAttachmentGrp;
+            this.currentSelectedViewOverrideRecord = e.selectedRowsData[0];
+        };
+
+        return gridConfig;
+    }
+
+    getMaterialExpirViewOverrideGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'whoApproved',
+                "caption":   lang.WHO_APPROVED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateApproved',
+                "dataType":  'datetime',
+                "caption":   lang.DATE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'comments',
+                "caption":   lang.COMMENTS
+            },
+        ];
+        return columns;
+    }
+
+    getMaterialExpirViewOverrideList() {
+        this.materialExpirViewOverrideGridData = [];
+        this.viewOverrideAttachSettings.attachmentGrp = 0;
+        let params = {
+            "modLinkFrom":  "TCM_MAT_ALLOC",
+            "businessUnit": this.userData.businessUnit
+        };
+        params.matAllocSnsnList = this.domain.currentSelectedRecordList.map(row => {
+            return row.imMaterialAllocationPk;
+        });
+        this.viewAllocationsListService.getMaterialExpirViewOverrideList(params).then(res => {
+            if (res.message) {
+                this.warningMessage = this.getVariMessage(res.message);
+                angular.element('#warningMessViewAllocationsList').modal('show');
+            } else {
+                this.materialExpirViewOverrideGridData = res.materialExpirSupOverrideList ? res.materialExpirSupOverrideList : [];
+                if (this.materialExpirViewOverrideGridData.length > 0) {
+                    this.viewOverrideAttachSettings.attachmentGrp = this.materialExpirViewOverrideGridData[0].overrideAttachmentGrp;
+                    this.currentSelectedViewOverrideRecord = this.materialExpirViewOverrideGridData[0];
+                }
+                angular.element('#materialExpirViewOverrideModal').modal('show');
+            }
+        });
     }
 }
 

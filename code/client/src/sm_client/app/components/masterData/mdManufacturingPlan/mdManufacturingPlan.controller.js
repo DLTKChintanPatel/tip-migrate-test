@@ -1,4 +1,4 @@
-// LINT_TAG AD61FA53DC74AAECDB328E69DE494FE397C93FC25BD8C7D4FCCE887A3F2D02C8
+// LINT_TAG 590212FEEA9E58216B04C79D0A612E4E2EFBDC1EBD1E14882A6D2E4677FB6B6F
 'use strict';
 
 import masterDataController from '../masterData.controller';
@@ -17,6 +17,7 @@ class MdManufacturingPlanController extends masterDataController {
         this.vari = this.dataService.returnLanguage();
         this.operationCodeAccessType = this.userData.menuAccessMap.MDfrmOperation953 ? this.userData.menuAccessMap.MDfrmOperation953.accessType : "N";
         this.routingAccessType = this.userData.menuAccessMap.MDfrmRouting953 ? this.userData.menuAccessMap.MDfrmRouting953.accessType : "N";
+        this.planAccessType = this.userData.menuAccessMap.SFEfrmManufacturingPlan822 ? this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType : "N";
         this.hideRoutingTab = this.routingAccessType == "N";
 
         if (!this.$state.previousState.name.includes("app.masterdata.mdmanufacturingplan")) {
@@ -156,6 +157,11 @@ class MdManufacturingPlanController extends masterDataController {
     setRecord() {
         this.domain.currentSelectedRecordOriginalData = this.domain.manufacturingPlanListGridDataResult[this.domain.currentRecordIndex];
         this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
+
+        this.domain.latest = (this.domain.currentSelectedRecord.planRevision == this.domain.currentSelectedRecord.latestPlanRevision) ? true : false;
+
+        this.domain.isScreenReadOnly = this.domain.isScreenReadOnly
+        || this.domain.currentSelectedRecord.rStatus == 'I';
         this.scope.$broadcast('MANUFACTURING_PLAN_RECORD_CHANGED');
     }
 
@@ -207,7 +213,7 @@ class MdManufacturingPlanController extends masterDataController {
     }
 
     openDeleteConfirmModal() {
-        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteOrReactivateManufacturingPlan('I');
@@ -269,7 +275,8 @@ class MdManufacturingPlanController extends masterDataController {
     disabledPriorReleasedPlanCheckbox() {
         return this.objectIsEmpty(this.domain.currentSelectedRecord)
             || this.domain.currentSelectedRecord.planRevision < 2 || this.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED'
-            || this.objectIsEmpty(this.domain.sfeSetup) || this.domain.sfeSetup.alwRmvHold == 'F' || this.$state.current.name != 'app.masterdata.mdmanufacturingplan.mdmanufacturingplanformview';
+            || this.objectIsEmpty(this.domain.sfeSetup) || this.domain.sfeSetup.alwRmvHold == 'F' || !this.domain.latest
+            || this.$state.current.name != 'app.masterdata.mdmanufacturingplan.mdmanufacturingplanformview';
     }
 
     canUpdatePlan() {
@@ -278,6 +285,7 @@ class MdManufacturingPlanController extends masterDataController {
             && (!this.objectIsEmpty(this.domain.currentSelectedRecord))
             && this.domain.currentSelectedRecord.planRevision == this.domain.currentSelectedRecord.latestPlanRevision
             && this.domain.currentSelectedRecord.planApprovalStatus == "APPROVED"
+            && this.planAccessType == 'E' && this.domain.latest
         );
     }
 
@@ -362,19 +370,20 @@ class MdManufacturingPlanController extends masterDataController {
         let workOrders = [];
         if (selectedRows != null && selectedRows.length > 0) {
             workOrders = selectedRows.map(item => item.workOrder);
+            let params = {
+                "manufacturingPlan": this.domain.currentSelectedRecord,
+                "businessUnit":      this.userData.businessUnit,
+                "workOrders":        workOrders
+            };
+
+            this.mdManufacturingPlanService.applyPriorReleasedManufacturingPlan(params).then(data => {
+                if (data.message) {
+                    this.showWarningMessage(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                }
+            });
+        } else {
+            this.showWarningMessage(this.vari[0].SELECT_VALID_WORK_ORDERS, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
-
-        let params = {
-            "manufacturingPlan": this.domain.currentSelectedRecord,
-            "businessUnit":      this.userData.businessUnit,
-            "workOrders":        workOrders
-        };
-
-        this.mdManufacturingPlanService.applyPriorReleasedManufacturingPlan(params).then(data => {
-            if (data.message) {
-                this.showWarningMessage(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-            }
-        });
     }
 
     openWorkOrderFindForm() {
@@ -404,7 +413,7 @@ class MdManufacturingPlanController extends masterDataController {
                         // "disableRouteCodeUsed":  true
                     };
                     openWorkOrderFindForm(this, null, null, null, true, findForm, true);
-                    angular.element('WorkOrderFind').modal('show');
+                    angular.element('#WorkOrderFind').modal('show');
                 }
             });
         }
@@ -420,6 +429,14 @@ class MdManufacturingPlanController extends masterDataController {
 
     openAuditHistory() {
         this.scope.$broadcast('GET_MANUFACTURING_PLAN_AUDITS');
+    }
+
+    // Added not to change tabs but to warn user on create new who are trying to go to a differnt tab that they need to save first
+    tabChange() {
+        if (this.domain.newRecord == true) {
+            let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        }
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 406D94460D0BCBD145A65A8838C7C90D2ABAEB2DE77C73E0B990997B4539171D
+// LINT_TAG F70349DFDE9B04493FE6A15D08FFE568EB215089648ED1AC854E952DEBF150A9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -40,12 +40,16 @@ class BidCalculatorService {
             });
     }
 
-    getPartInfo(params) {
-        if (this.partNumber == "")
-            return;
+    getPartInfo(pn) {
         //sends a part number,
         // recieves if valid, and if valid gets part number description and commodity code
         // return {"partNumber": params.partNumber, "partNumberDescription" : "This is a test.", "commodityCode": "some code"}
+        let userData = this.dataService.getUser().getUserData();
+        let params = {
+            "partNumber":         pn,
+            "businessUnit":       userData.businessUnit,
+            "masterBusinessUnit": userData.masterBusinessUnit
+        }; 
         return this.dataService.getPartInfo(params).then(result => result.data);
     }
 
@@ -66,7 +70,7 @@ class BidCalculatorService {
                 "dataField":    'supplierName',
                 "caption":      lang.SUPPLIER_NAME,
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
@@ -74,28 +78,28 @@ class BidCalculatorService {
                 "caption":      lang.CERTIFIED,
                 "allowEditing": false,
                 "cssClass":     'readonly',
-                "dataType":     'boolean',
+                "dataType":     'boolean'
             },
             {
                 "alignment":    'center',
                 "dataField":    'ratingType',
                 "caption":      lang.RATING_TYPE,
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
                 "dataField":    'rating',
                 "caption":      lang.RATING,
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
                 "dataField":    'costFactor',
                 "caption":      lang.COST_FACTOR,
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass":     'readonly'
             },
             {
                 "alignment": 'center',
@@ -109,14 +113,30 @@ class BidCalculatorService {
                 "dataField":    'relativeCost',
                 "caption":      lang.RELATIVE_COST,
                 "allowEditing": false,
-                "cssClass":     'readonly',
+                "cssClass":     'readonly'
             },
             {
                 "alignment":    'center',
                 "dataField":    'adjustedCost',
                 "caption":      lang.ADJUSTED_COST,
                 "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'certCreditAmount',
+                "caption":      'certCreditAmount',
+                "allowEditing": false,
                 "cssClass":     'readonly',
+                "visible":      false
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'certCreditPercent',
+                "caption":      'certCreditPercent',
+                "allowEditing": false,
+                "cssClass":     'readonly',
+                "visible":      false
             },
         ];
         return columns;

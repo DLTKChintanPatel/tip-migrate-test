@@ -10,20 +10,21 @@
     </ul>
 </div>
 
-<h4 class="header-contents" style="margin: 0px;">
+<div class="header-contents" style="margin: 0px;">
     <div class="hidden-xs" style="display: inline-block;">
         <span class="left-menu-icon">
             <img src="images/icons/black_icons/receiving_inspection_black.png" title="{{vm.vari[0].RECEIVING_INSPECTION}}">
         </span>
     </div>
-    <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].RECEIVER_NUMBER}}">{{vm.vari[0].RECEIVER_NUMBER}}
+    
+    <!-- <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].RECEIVER_NUMBER}}">{{vm.vari[0].RECEIVER_NUMBER}}
         : &nbsp;</div>
     <div class="blue-text" style="max-width: 30em; display: inline-block;" ng-attr-title="{{vm.domain.currentSelectedRI.receiverNum}}">{{vm.domain.currentSelectedRI.receiverNum}}</div>
     <div class="header-contents fixed-length" style="display: inline-block;">&ensp;|&ensp;</div>
     <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].QUANTITY_RECEIVED}}">{{vm.vari[0].QUANTITY_RECEIVED}} :
         &nbsp;</div>
     <div class="blue-text" style="max-width: 4em; display: inline-block;" ng-attr-title="{{vm.domain.currentSelectedRI.lotQty}}">{{vm.domain.currentSelectedRI.lotQty}}</div>
-    <!-- <div class="hidden-xs" style="display: inline-block;">
+    <div class="hidden-xs" style="display: inline-block;">
         <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a>
     </div> -->
 
@@ -63,7 +64,81 @@
                 class="glyphicon glyphicon-remove noMargin"></i></button>
         <button class="btn" title="Report" ng-click="vm.openReportModal()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
     </div>
-</h4>
+
+    <div class="row" style="margin-top: 5px;">
+        <div class="col-sm-12">
+            <div class="row">
+                <div class="col-sm-2">
+                    <label class="pull-right" ng-attr-title="{{vm.vari[0].RECEIVER_NUMBER}}">{{vm.vari[0].RECEIVER_NUMBER}}</label>
+                </div>
+                <div class="col-sm-2">
+                    <input class="form-control" type="text" readonly ng-model="vm.domain.modifiedRiIdentRec.riRecord.receiverNum">
+
+                </div>
+                <div class="col-sm-2">
+                    <label class="pull-right" ng-attr-title="{{vm.vari[0].QUANTITY_RECEIVED}}">{{vm.vari[0].QUANTITY_RECEIVED}}</label>
+                </div>
+                <div class="col-sm-2">
+                    <input class="form-control" type="text" readonly ng-model="vm.domain.modifiedRiIdentRec.riRecord.lotQty">
+                </div>
+                <div class="col-sm-2">
+                    <label class="pull-right" ng-attr-title="{{vm.vari[0].QUANTITY_RECEIVED}}">{{vm.vari[0].PART_NUMBER}}</label>
+                </div>
+                <div class="col-sm-2">
+                    <input class="form-control" type="text" readonly ng-model="vm.domain.modifiedRiIdentRec.riRecord.partNumber">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-2">
+                    <label class="pull-right" ng-attr-title="{{vm.vari[0].CURRENT_OPERATION}}">{{vm.vari[0].CURRENT_OPERATION}}</label>
+                </div>
+                <div class="col-sm-2">
+                    <input class="form-control" type="text" readonly ng-model="vm.domain.modifiedRiIdentRec.riRecord.currentOperation">
+                </div>
+                <div class="col-sm-2">
+                    <label class="pull-right" ng-attr-title="{{vm.vari[0].OPERATION_STEP_ORDER}}">{{vm.vari[0].OPERATION_STEP_ORDER}}</label>
+                </div>
+                <div class="col-sm-2">
+                    <input class="form-control" type="text" readonly ng-model="vm.domain.modifiedRiIdentRec.riRecord.stepOrder">
+                </div>
+                <div class="col-sm-2">
+                    <label class="pull-right" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
+                </div>
+                <div class="col-sm-2">
+                    <input class="form-control" type="text" readonly ng-model="vm.domain.modifiedRiIdentRec.riRecord.supplier">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-2">
+                    <label class="pull-right" ng-attr-title="{{vm.vari[0].SITE_CODE}}">{{vm.vari[0].SITE_CODE}}</label>
+                </div>
+                <div class="col-sm-2">
+                    <input class="form-control" type="text" readonly ng-model="vm.domain.modifiedRiIdentRec.riRecord.siteCode">
+                </div>
+                <div class="col-sm-2">
+                    <label class="pull-right" ng-attr-title="{{vm.vari[0].OPERATION_STEP_ORDER}}">{{vm.vari[0].INSPECTION_STATUS}}</label>
+                </div>
+                <div class="col-sm-2">
+                    <input class="form-control" type="text" readonly ng-model="vm.domain.modifiedRiIdentRec.riRecord.inspStatus">
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-sm-2">
+                    <label class="pull-right" ng-attr-title="{{vm.vari[0].PO_NUMBER}}">{{vm.vari[0].PO_NUMBER}}</label>
+                </div>
+                <div class="col-sm-2">
+                    <input class="form-control" type="text" readonly ng-model="vm.domain.modifiedRiIdentRec.riRecord.poNumber">
+                </div>
+                <div class="col-sm-2">
+                    <label class="pull-right" ng-attr-title="{{vm.vari[0].PO_LINE_NUMBER}}">{{vm.vari[0].PO_LINE_NUMBER}}</label>
+                </div>
+                <div class="col-sm-2">
+                    <input class="form-control" type="text" readonly ng-model="vm.domain.modifiedRiIdentRec.riRecord.lineNumber">
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 <!-- <div style="clear:both;">
     <div class="header-menu detail-wrapper collapse" style="margin-bottom: 10px;">
         <p>{{vm.vari[0].RECEIVER_NUMBER}} <span class="blue-text">{{vm.domain.currentSelectedRI.receiverNum}}</span></p>
@@ -745,4 +820,4 @@
 <rinchistorymodal pagescope='vm' ng-if="vm.findFormLoaded.rinchistorymodal"></rinchistorymodal>
 
 <riinventorymaster lang="vm.vari[0]" parentscope="vm" okfunction="riInventoryMasterClickOk"
-                   cancelfunction="riInventoryMasterClickCancel" ng-if="vm.findFormLoaded.riinventorymaster"></riinventorymaster>
+                   cancelfunction="riInventoryMasterClickCancel"></riinventorymaster>

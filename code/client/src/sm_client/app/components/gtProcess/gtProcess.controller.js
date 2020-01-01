@@ -28,7 +28,7 @@ class GtProcessController extends ComponentController {
         // if (this.userData.gtData && (!this.domain.userData || (this.domain.userData.gtData.gtype != this.userData.gtData.gtype || this.domain.userData.gtData.stockRoom != this.userData.gtData.stockRoom))) {
         //     this.domain.userData = angular.copy(this.userData);
         // }
-
+        this.getNcPwadmin();
         this.activate();
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG BF35578B29252E6E7189FE26DDD4C5005724B91E7BBC79E273D2A08FD0442DD7
+// LINT_TAG 33E87E61BA59D90A3EEDEB03CF017032003996E2039FE51350DB10B69D28A493
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -108,7 +108,7 @@ class EnvironmentController extends ComponentController {
     }
 
     openDeleteConfirmModal() {
-        this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element("#cmWarningDelete").modal('show');
     }
 

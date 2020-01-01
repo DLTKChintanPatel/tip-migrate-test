@@ -1,4 +1,4 @@
-// LINT_TAG 47AE0458E3F8F40155C7E7E8AE47DCA77771A1359A2B6BE7D8B6A1F97FF0910
+// LINT_TAG 7B34B04A03A4D315E8964722547FC122B40A300A132E2FAEC02DFF5E4122C810
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -7,7 +7,7 @@ import { openCommonCriteriaFindForm } from '../../common/commonCriteriaFindForm/
 import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
 import { checkSkillValidation } from '../../common/skillValidation/skillValidation.controller';
 import { openSkillLevelOverride } from '../../common/skillLevelOverride/skillLevelOverride.controller';
-import GridController, { getGridInstance } from '../../grid/grid.controller';
+import GridController, { getGridInstance, initGridStateStoring, getToolBarConfig } from '../../grid/grid.controller';
 import GtProcessController from '../gtProcess.controller';
 
 class GtProcessToolCriteriaController extends GtProcessController {
@@ -18,6 +18,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
 
         this.gtProcessToolCriteriaService = gtProcessToolCriteriaService;
         this.gtToolCriteriaGridContainer = this.enums.GT_TOOL_CRITERIA_GRID_CONTAINER;
+        this.gtToolCriteriaGenericName = this.enums.GT_TOOL_CRITERIA_GENERIC_NAME;
         this.gtToolCriteriaGridData = this.domain.toolCriteria ? this.domain.toolCriteria : [];
         this.transparentImage = "R0lGODlhAQABAPAAAP///wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw==";
         this.inspectionImage = this.transparentImage;
@@ -332,7 +333,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
                     };
                 } else if (e.dataField == "measure") {
                     e.editorOptions.onKeyDown = (args) => {
-                        if (args.event.keyCode == 38 || args.event.keyCode == 40 || args.event.keyCode == 13) {
+                        if (args.event.keyCode == 9 || args.event.keyCode == 38 || args.event.keyCode == 40 || args.event.keyCode == 13) {
                             var selKey = e.component.getSelectedRowKeys();
                             e.setValue(args.event.target.value);
                             e.component.saveEditData().done(() => {
@@ -400,12 +401,34 @@ class GtProcessToolCriteriaController extends GtProcessController {
                         if (e.dataField == "measure") {
                             $log.info('onValueChanged', args);
                             e.row.data.measure = args.value;
+                            if ((e.row.data.specMin || e.row.data.specMin === 0) && (e.row.data.specMax || e.row.data.specMax === 0)) {
+                                if (e.row.data.measure || e.row.data.measure === 0) {
+                                    if ((e.row.data.measure >= e.row.data.specMin) && (e.row.data.measure <= e.row.data.specMax)) {
+                                        e.row.data.passFail = 'P';
+                                    } else {
+                                        e.row.data.passFail = 'F';
+                                    }
+                                }
+                            } else {
+                                //Per Jim Criteria with Target only(without min and max) always PASS
+                                if (e.row.data.target && e.row.data.measure) {
+                                    e.row.data.passFail = 'P';
+                                }
+                            }
+
                             e.row.data.isEdited = true;
                             self.setHasChanged();
                         }
                         if (e.dataField == "attribute") {
                             $log.info('onValueChanged', args);
                             e.row.data.attribute = args.value;
+                            if (e.row.data.attribute) {
+                                if (e.row.data.attribute == "PASS") {
+                                    e.row.data.passFail = 'P';
+                                } else {
+                                    e.row.data.passFail = 'F';
+                                }
+                            }
                             e.row.data.isEdited = true;
                             self.setHasChanged();
                         }
@@ -434,6 +457,10 @@ class GtProcessToolCriteriaController extends GtProcessController {
                     }
                 };
             }
+        };
+        gridConfig.stateStoring = initGridStateStoring(self, self.gtToolCriteriaGridContainer, self.gtToolCriteriaGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.gtToolCriteriaGridContainer, self.gtToolCriteriaGenericName, self.gtToolCriteriaGridConfig, self.vari[0]);
         };
         return gridConfig;
     }

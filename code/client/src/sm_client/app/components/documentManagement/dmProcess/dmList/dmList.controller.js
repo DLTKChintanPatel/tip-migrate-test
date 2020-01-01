@@ -1,4 +1,4 @@
-// LINT_TAG 3DF4E3720302C53D3E08F7CBDF7D05E7D76E993D795CD90094162F6531FE52D3
+// LINT_TAG FB0D46F2BFDDEF34F3619698741A44FF4ADF0705111D524ADC6D1B15F1A80719
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -15,7 +15,12 @@ class dmListController extends dmProcessController {
         this.qyeryButton = false;
         this.disObsoleteBtn(true);
         this.scope = $scope;
+        if ($stateParams.data) {
+            this.passedQuery = $stateParams.data.params;
+            $log.info("passedQuery: ", this.passedQuery);
+        }
         this.autoload = (this.domain.dmResults.length > 0 || this.passedQuery) ? false : true;
+        this.mapSource = null;
         this.queryArg = {
             "queryType":    'DM',
             "accessName":   '',
@@ -80,6 +85,9 @@ class dmListController extends dmProcessController {
 
                 this.loadDmListGrid(params);
             }
+        } else if (this.passedQuery) {
+            this.loadDmListGrid(this.passedQuery);
+            this.passedQuery = null;
         }
     }
 
@@ -146,27 +154,29 @@ class dmListController extends dmProcessController {
                     //self.scope.$emit("DM_Record_Selected", lastSelectedRow, false);
                 }
 
-                // self.mapSource.filter(filter ? filter : null);
-                // self.mapSource.sort(sortOptions ? sortOptions : null);
+                if (self.mapSource) {
+                    // self.mapSource.filter(filter ? filter : null);
+                    // self.mapSource.sort(sortOptions ? sortOptions : null);
 
-                // self.domain.setCurrentGridResults(self.mapSource.store() ? self.mapSource.store()._array : []);
+                    // self.domain.setCurrentGridResults(self.mapSource.store() ? self.mapSource.store()._array : []);
 
-                let self_ = this;
-                if (filter || sortOptions) {
-                    self_.mapSource.load()
-                        .done(function (items) {
-                            $log.info('My filtered datasource', items);
-                            self_.domain.setCurrentGridResults(items);
-                            if (!self_.firstLoad) {
-                                self_.domain.currentRecordIndex = 0;
-                                //self_.setRecord((self.domain.getCurrentGridResults()[self_.domain.currentRecordIndex]), self.parentScope);
-                                self_.changeSelectedRow();
-                                // } else {
-                                //     self_.firstLoad = false;
-                            }
-                        });
-                    // } else {
-                    //     self_.firstLoad = false;
+                    let self_ = this;
+                    if (filter || sortOptions) {
+                        self_.mapSource.load()
+                            .done(function (items) {
+                                $log.info('My filtered datasource', items);
+                                self_.domain.setCurrentGridResults(items);
+                                if (!self_.firstLoad) {
+                                    self_.domain.currentRecordIndex = 0;
+                                    //self_.setRecord((self.domain.getCurrentGridResults()[self_.domain.currentRecordIndex]), self.parentScope);
+                                    self_.changeSelectedRow();
+                                    // } else {
+                                    //     self_.firstLoad = false;
+                                }
+                            });
+                        // } else {
+                        //     self_.firstLoad = false;
+                    }
                 }
 
                 // if (Object.keys(self.domain.getChData()).length == 0) {
@@ -268,7 +278,10 @@ class dmListController extends dmProcessController {
         return config;
     }
 
-    loadDmListGrid(params) {
+    loadDmListGrid(params, qsource) {
+        if (qsource == 'QF') {
+            this.domain.qfQuery = angular.copy(params);
+        }
         this.domain.lastQuery = params;
         var self = this;
         //params = {}; //TODO - Remove

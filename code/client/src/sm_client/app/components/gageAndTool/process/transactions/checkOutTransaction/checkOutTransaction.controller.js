@@ -1,4 +1,4 @@
-// LINT_TAG 66CD7723E8C32A3E724E3A05F2A9B229DB173917B85F44A61C8CCE35A88559B7
+// LINT_TAG 60AA9B4D4BA58DCBEF393D8AB36EB5B446BE23553EEC8DFDF64438F3F63FBC90
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -907,14 +907,17 @@ class CheckOutTransactionController extends ComponentController {
 
     showNextWarningMessage(index, failList, acceptedWarnings = []) {
         if (index == failList.length) {
-            this.checkOutTransactionData(acceptedWarnings);
+            this.checkOutTransactionData(acceptedWarnings, true);
             return;
         }
         let field = failList[index];
-        let message = this.getVariMessage('YES_NO_VARIABLE');
-        message = message.replace('%1%', this.fieldLabels[field]);
+        let message = "";
         if (field == "recalculate") {
+            message = this.fieldLabels[field];
             message = message.replace('%1%', this.recalcList);
+        } else {
+            message = this.getVariMessage('YES_NO_VARIABLE');
+            message = message.replace('%1%', this.fieldLabels[field]);
         }
         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
             if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
@@ -1001,6 +1004,7 @@ class CheckOutTransactionController extends ComponentController {
             //     });
             // }
         } else {
+            this.domain.header.toolNum = dataList[0].toolNum;
             this.domain.transactionTreeData = dataList ? dataList : [];
             this.$scope.$broadcast('GT_TRANSACTION_DATA_FETCHED');
         }

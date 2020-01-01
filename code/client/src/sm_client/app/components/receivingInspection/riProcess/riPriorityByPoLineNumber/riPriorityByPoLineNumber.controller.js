@@ -1,4 +1,4 @@
-// LINT_TAG 2A633D4E68535C9BF54A67C70B6CE35B8E9BC48A08C353DF0E2F14387DEDDB6A
+// LINT_TAG ABB263CCA95797E960B2CECCE77059AD29258D9D2B0FDF93A2D8966BE4A8978
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -85,7 +85,7 @@ class RiPriorityByPoLineNumberController extends ComponentController {
     }
 
     openDeleteConfirmModal() {
-        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

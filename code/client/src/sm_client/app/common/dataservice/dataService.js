@@ -1,4 +1,4 @@
-// LINT_TAG E1F866563C5471993CB5F985C00C7C44D17284E29AD4AD401CDB88CFF5828E57
+// LINT_TAG 934C6C1F9567A2E111BA95B74226EAEEFBFAEA66C542CACB93CB56CAB023FB94
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1217,11 +1217,11 @@ class DataService {
         };
         let key = JSON.stringify(params);
         if (this.gridLayoutConfigCache[key]) {
-            d.resolve(this.gridLayoutConfigCache[key]);
+            d.resolve(angular.copy(this.gridLayoutConfigCache[key]));
         } else {
             this.doPut('getGridConfigList', params, true).then(result => {
                 this.gridLayoutConfigCache[key] = result.data.gridConfigs;
-                d.resolve(result.data.gridConfigs);
+                d.resolve(angular.copy(result.data.gridConfigs));
             });
         }
         return d.promise();
@@ -4567,6 +4567,10 @@ class DataService {
         return this.doPut('/dm/getDocumentFamilyView', params);
     }
 
+    getDMFamilyViewerListAll(params) {
+        return this.doPut('/dm/getDocumentFamilyViewAll', params);
+    }
+
     getWorkOrder(params) {
         return this.doPut('getWorkOrder', params);
     }
@@ -6839,6 +6843,22 @@ class DataService {
         return this.doPut('cm/getFullSampleMethodList', params);
     }
 
+    getSampleAdjustList(params) {
+        return this.doPut('cm/getSampleAdjustList', params);
+    }
+
+    getSampleAdjustSetup(params) {
+        return this.doPut('cm/getSampleAdjustSetup', params);
+    }
+
+    saveSampleAdjustDetail(params) {
+        return this.doPut('cm/saveSampleAdjustDetail', params);
+    }
+
+    deleteSampleAdjustDetail(params) {
+        return this.doPut('cm/deleteSampleAdjustDetail', params);
+    }
+
     saveOrUpdateSampleMethod(params) {
         return this.doPut('cm/updateSaveSampleMethod', params);
     }
@@ -8111,6 +8131,14 @@ class DataService {
         return this.doPut("ca/saveCa6MPopupData", params);
     }
 
+    getCaSupplierRecoveryPopupData(params) {
+        return this.doPut("ca/getCaSupplierRecoveryPopupData", params);
+    }
+
+    saveCaSupplierRecoveryPopupData(params) {
+        return this.doPut("ca/saveCaSupplierRecoveryPopupData", params);
+    }
+
     performSplitTraceability(params) {
         return this.doPut("nc/performSplitTraceability", params);
     }
@@ -8416,6 +8444,26 @@ class DataService {
 
     validateSerialNumbers(params) {
         return this.doPut('/validateSerialNumbers', params);
+    }
+
+    saveCopyWizardGtMasterRecord(params) {
+        return this.doPut('gt/saveOrUpdateCopyWizardGtmasterRecords', params);
+    }
+
+    validateGVendor(params) {
+        return this.doPut('sm/validateGVendors', params);
+    }
+
+    printIpInspectionReport(params) {
+        return this.doPut('/ip/generateReport', params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    updateDrillDownOperations (params) {
+        return this.doPut('/traceableConfiguration/updateDrillDownOperations', params);
+    }
+
+    getLoginIdAssociationAuditTrail(params) {
+        return this.doPut('/getloginidassociationaudittrail', params);
     }
 
     static factory($q, $http, restService) {

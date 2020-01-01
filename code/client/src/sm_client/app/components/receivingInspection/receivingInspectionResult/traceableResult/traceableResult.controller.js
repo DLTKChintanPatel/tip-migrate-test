@@ -56,6 +56,7 @@ class TraceableResultController extends RIResultController {
             this.initializeRiIdentificationFields().then(() =>{
                 this.loadGridData(this);
                 this.loadData();
+                this.setAccess();
             });
         } else {
             this.loadGridData(this);
@@ -109,7 +110,7 @@ class TraceableResultController extends RIResultController {
     }
 
     canSplit() {
-        if (this.domain.currentRITraceableResultRecord && this.domain.currentRITraceableResultRecord.action == 'O' && this.domain.currentRITraceableResultRecord.qtySn > 0) {
+        if (this.domain.currentRITraceableResultRecord && this.domain.currentRITraceableResultRecord.action == 'O' && this.domain.currentRITraceableResultRecord.qtySn > 1) {
             return true;
         } else {
             return false;
@@ -131,7 +132,7 @@ class TraceableResultController extends RIResultController {
         }
 
         angular.element("#riTraceableSplitModal").modal('hide');
-        if (this.splitQty == 0) {
+        if (!this.splitQty) {
             return;
         }
         let params = {};
@@ -146,7 +147,8 @@ class TraceableResultController extends RIResultController {
                 msg = msg.replace("%1%", this.domain.currentRITraceableResultRecord.qtySn);
                 this.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.domain.RITraceableResultData = data.transactList;
+                this.domain.modifiedRiIdentRec.transactList = data.transactList;
+                this.domain.RITraceableResultData = this.domain.modifiedRiIdentRec.transactList;
             }
         });
     }

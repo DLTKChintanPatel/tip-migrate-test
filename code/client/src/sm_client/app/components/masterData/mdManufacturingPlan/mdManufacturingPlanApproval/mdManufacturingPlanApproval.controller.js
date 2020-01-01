@@ -1,4 +1,4 @@
-// LINT_TAG BEEBE427BA352E8C866DADDE4945D535E6A9AA04B3D3AAFE33C66862AECB5B7A
+// LINT_TAG 9A96313578EAFC31DB486077563461A02C41B333D6B571B481E47BCB750A4A1A
 'use strict';
 import $log from 'hlog';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -26,9 +26,10 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
         this.gaApprovalsgridCanEdit = false;
         this.isAllApproved = false;
         this.isAllNotPlanItemSelected = false;
+        this.checkDisabled = true;
 
         $scope.$on('MANUFACTURING_PLAN_RECORD_CHANGED', () => {
-            this.activate();
+            self.activate(self);
         });
 
         if (this.objectIsEmpty(this.domain.sfeSetup)) {
@@ -36,7 +37,7 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
         } else {
             this.sfeSetup = this.domain.sfeSetup;
         }
-        this.activate();
+        this.activate(self);
     }
 
     refreshParentData() {
@@ -57,17 +58,17 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
 
     getSfeSetup() {
         let params = {
-            "moduleType":   "SFE",
-            "businessUnit": this.userData.businessUnit
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
         };
-        return this.dataService.getModuleSetupData(params)
+        return this.dataService.getSFEPwAdmin(params)
             .then(result => result.data)
             .then(data => {
-                this.sfeSetup = data.sfePwadmin;
+                this.sfeSetup = data.sfePwAdmin;
             });
     }
 
-    activate() {
+    activate(self) {
         super.activate();
         if (!this.objectIsEmpty(this.domain.currentSelectedRecord)) {
             this.planItem  = "PLAN HEADER";
@@ -115,6 +116,11 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
             this.setupAttachBars(this.updatecommentsAttachSettings);
             this.loadGAApprovalsGrid();
             this.loadCommentMemoText();
+            this.$timeout( () => {}, 0).then( () => {
+                $("#authToApprove").dxCheckBox({
+                    "disabled": self.isViewOnly()
+                });
+            });
         }
     }
 
@@ -129,7 +135,8 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
     }
 
     isViewOnly() {
-        return this.viewOnly || this.objectIsEmpty(this.parentObject) || this.planApprovalStatus == "APPROVED";
+        return this.viewOnly || this.objectIsEmpty(this.parentObject) || this.planApprovalStatus == "APPROVED" ||
+                this.planAccessType != 'E' || !this.domain.latest;
     }
 
     loadGAApprovalsGrid() {
@@ -174,6 +181,7 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
                             gridClearFilter(this.gaApprovalsGridContainer);
                         }
                         this.isAllApproved = this.doOtherApprovalsHasStatus();
+                        dataGrid.option('selection.mode', this.isViewOnly() ? 'none' : 'multiple');
                     }
                 });
         }
@@ -186,7 +194,7 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
         gridConfig.height = 300;
         let self = this;
         gridConfig.selection = {
-            "mode": 'multiple'
+            "mode": this.isViewOnly() ? 'none' : 'multiple'
         };
         gridConfig.bindingOptions = {
             "dataSource":            'vm.results',
@@ -294,7 +302,7 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
 
     addRequirement() {
         this.addApprovalGrp = true;
-        openPersonApprovalGroupModal(this, "CA_APPROVALS");
+        openPersonApprovalGroupModal(this, "CA_APPROVALS_NO_DEFAULT");
     }
 
     createCAApprovalGroup(newWhoResp) {
@@ -601,6 +609,10 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    toggleHeader() {
+        this.displayDetail = !this.displayDetail;
     }
 }
 

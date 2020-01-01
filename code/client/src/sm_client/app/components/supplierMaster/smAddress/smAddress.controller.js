@@ -1,4 +1,4 @@
-// LINT_TAG 4D919902A1992C5948498403827D8E021C08C297948F7406156D66C6306F1C7A
+// LINT_TAG 236F899C5EFC3B0ADE868938A8DB3E2F9DE4B12668CABAE209457F0B8F06A670
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -563,7 +563,7 @@ class SmAddressController extends SupplierMasterController {
             //shouldn't ever get here.
             this.messageDialogBoxService.show("CANNOT_DELETE_USE_FOR_REPORTS", this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
-            this.messageDialogBoxService.show("ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            this.messageDialogBoxService.show("DELETE_RECORD_CONFIRM", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteAddress();
                 }
@@ -655,13 +655,6 @@ class SmAddressController extends SupplierMasterController {
         } else {
             this.drawRedBorders();
         }
-    }
-
-    /**Set scrren in view only mode */
-    setScreenViewOnly() {
-        this.isSmAddressViewOnly = true;
-        let combinedArrayOfAllSection = [ this.criticalView, this.adminDrawerView ];
-        super.setScreenViewOnly(combinedArrayOfAllSection);
     }
 
     validateSiteCode() {
@@ -778,7 +771,7 @@ class SmAddressController extends SupplierMasterController {
             let combinedArrayOfAllSection = [ this.criticalView, this.adminDrawerView ];
             this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             this.enableDisableField();
-            /*             if(this.smRecord){
+            /*if(this.smRecord){
                 if(this.smRecord.smStatus && this.smRecord.smStatus !== 'NEW'){
                     this.setScreenViewOnly();
                 }
@@ -906,13 +899,88 @@ class SmAddressController extends SupplierMasterController {
     //         this.smRecord.useForReports = 'T';
     //     }
     // }
+
+    gotoAddress() {
+        this.smRecord = angular.copy(this.addressList[this.addressIdx]);
+        this.smRecord.isSmUpdating = "T";
+        this.smRecord.isSmCreating = "F";
+        this.domain.dataEdited = false;
+        this.addressEdited = false;
+        // if (this.smRecord.useForReports == 'T') {
+        //     this.lookUpUIElementById.useForReports.isReadOnly = true;
+        // } else {
+        //     this.lookUpUIElementById.useForReports.isReadOnly = false;
+        // }
+        // this.lookUpUIElementById.siteCode.isReadOnly = false;
+        //this.assignViewDataSources(this.criticalView, this.adminDrawerView);
+
+        if ((!this.activateBySiteCode) && (this.smRecord.siteCode == this.userData.businessUnitObj.defaultSiteCode)) {
+            this.setScreenViewOnly();
+        } else {
+            this.enableFields();
+        }
+    }
+
+    enableFields() {
+        this.isSmAddressViewOnly = false;
+        let enable = true;
+        let combinedArrayOfAllSection = [ this.criticalView, this.adminDrawerView ];
+        this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+        this.lookUpUIElementById.siteCode.isReadOnly = (this.smRecord && (this.smRecord.isSmUpdating == 'T'));
+        this.lookUpUIElementById.useForReports.isReadOnly = (this.smRecord && (this.smRecord.useForReports == "T" || this.smRecord.isOnlySiteCode));
+        this.lookUpUIElementById.hostSiteId.isReadOnly = !enable;
+        this.lookUpUIElementById.add1.isReadOnly = !enable;
+        this.lookUpUIElementById.add2.isReadOnly = !enable;
+        this.lookUpUIElementById.add3.isReadOnly = !enable;
+        this.lookUpUIElementById.city.isReadOnly = !enable;
+        this.lookUpUIElementById.state.isReadOnly = !enable;
+        this.lookUpUIElementById.zip.isReadOnly = !enable;
+        this.lookUpUIElementById.province.isReadOnly = !enable;
+        this.lookUpUIElementById.county.isReadOnly = !enable;
+        //this.lookUpUIElementById.country.isReadOnly = !enable;
+        this.lookUpUIElementById.phone.isReadOnly = !enable;
+        this.lookUpUIElementById.fax.isReadOnly = !enable;
+        this.lookUpUIElementById.www.isReadOnly = !enable;
+        this.lookUpUIElementById.internalContact.isReadOnly = !enable;
+        this.lookUpUIElementById.internalContact2.isReadOnly = !enable;
+        this.lookUpUIElementById.contact1.isReadOnly = !enable;
+        this.lookUpUIElementById.contact1Phone.isReadOnly = !enable;
+        this.lookUpUIElementById.contact1Email.isReadOnly = !enable;
+        this.lookUpUIElementById.qualityContact.isReadOnly = !enable;
+        this.lookUpUIElementById.contact2Phone.isReadOnly = !enable;
+        this.lookUpUIElementById.contact2Email.isReadOnly = !enable;
+        this.lookUpUIElementById.add4.isReadOnly = !enable;
+        this.lookUpUIElementById.add5.isReadOnly = !enable;
+        this.lookUpUIElementById.add6.isReadOnly = !enable;
+        this.lookUpUIElementById.entidDCageCode.isReadOnly = !enable;
+        this.lookUpUIElementById.entidLdDoDaac.isReadOnly = !enable;
+        this.lookUpUIElementById.entidUnDuns.isReadOnly = !enable;
+        this.assignViewDataSources(this.criticalView, this.adminDrawerView);
+
+        // this.defaultUiFields();
+        // this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+        // this.lookUpUIElementById.siteCode.isReadOnly = false;
+        // if (this.smRecord.useForReports == 'T') {
+        //     this.lookUpUIElementById.useForReports.isReadOnly = true;
+        // } else {
+        //     this.lookUpUIElementById.useForReports.isReadOnly = false;
+        // }
+    }
+
+    /**Set screen in view only mode */
+    setScreenViewOnly() {
+        this.isSmAddressViewOnly = true;
+        let combinedArrayOfAllSection = [ this.criticalView, this.adminDrawerView ];
+        this.assignViewDataSources(this.criticalView, this.adminDrawerView);
+        super.setScreenViewOnly(combinedArrayOfAllSection);
+    }
+
     createAddress() {
         this.emptySiteInfo();
         this.setDefaultValues();
         this.smRecord.isSmUpdating = "F";
         this.smRecord.isSmCreating = "T";
-        this.lookUpUIElementById["siteCode"].isReadOnly = false;
-        this.lookUpUIElementById["useForReports"].isReadOnly = false;
+        this.enableFields();
         this.dataModified();
     }
 
@@ -1033,21 +1101,6 @@ class SmAddressController extends SupplierMasterController {
     last() {
         this.addressIdx = this.addressList.length - 1;
         this.gotoAddress();
-    }
-
-    gotoAddress() {
-        this.smRecord = angular.copy(this.addressList[this.addressIdx]);
-        this.smRecord.isSmUpdating = "T";
-        this.smRecord.isSmCreating = "F";
-        this.domain.dataEdited = false;
-        this.addressEdited = false;
-        if (this.smRecord.useForReports == 'T') {
-            this.lookUpUIElementById.useForReports.isReadOnly = true;
-        } else {
-            this.lookUpUIElementById.useForReports.isReadOnly = false;
-        }
-        this.lookUpUIElementById.siteCode.isReadOnly = false;
-        this.assignViewDataSources(this.criticalView, this.adminDrawerView);
     }
 
     openLoginIdFindFormForPrimaryInternalContact() {

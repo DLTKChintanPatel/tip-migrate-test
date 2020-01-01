@@ -1,4 +1,4 @@
-// LINT_TAG 361011E5EC7793028C16DD4F6FD4E1CEC2CD37E6DA0A5649BCB4076641D7E221
+// LINT_TAG 8ECBE9E0FEC45D1619B78997A95459083E09AD2CD2563337534FFCD7CAC8A173
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -208,6 +208,9 @@ class NcApprovalsController extends NonconformanceController {
                     e.component.selectRowsByIndexes( 0 );
                     this.ncRowData = e.component.getSelectedRowsData( 0 )[0];
                     this.selectedRowData = this.ncRowData;
+                } else if (keys.length > 0) {
+                    this.ncRowData = e.component.getSelectedRowsData( 0 )[0];
+                    this.selectedRowData = this.ncRowData;
                 }
             }
             if ( ( this.ncPwAdmin.alwApprGroupAdd == "T" ) || ( this.ncData.recordAlreadyLocked ) ) {
@@ -317,7 +320,7 @@ class NcApprovalsController extends NonconformanceController {
         this.addApprovalGrp = true;
         this.findFormLoaded.reassign = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            openPersonApprovalGroupModal( this, "NC_APPROVALS" );
+            openPersonApprovalGroupModal( this, "NC_APPROVALS_NO_DEFAULT" );
         }, 0);
     }
 
@@ -1123,7 +1126,6 @@ class NcApprovalsController extends NonconformanceController {
     }
 
     getEditorConfig() {
-        let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
         editorConfig.height = 350;
         editorConfig.readOnly = 'true';
@@ -1136,7 +1138,6 @@ class NcApprovalsController extends NonconformanceController {
     }
 
     getEditorConfig2() {
-        let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
         editorConfig.readOnly = 'false';

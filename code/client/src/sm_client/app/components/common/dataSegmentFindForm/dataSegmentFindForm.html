@@ -28,7 +28,7 @@
                     </div>
                     </br>
                     <div class="row">   
-                        <div class="col-md-4 col-sm-4">
+                        <div class="col-md-10 col-sm-10">
                             <div class="equal-margin">
                                 <label>{{vm.vari[0].SEGMENT_TYPE }}</label>
                                 <select ng-model="vm.segmentType" class="form-control" ng-options="option.name for option in vm.segmentTypeList track by option.id" ng-disabled="vm.element.isReadOnly" ng-change="vm.operationMethodSet()"></select>
@@ -37,6 +37,72 @@
                                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SEGMENT_NAME}}">{{vm.vari[0].SEGMENT_NAME}}</label>
                                 <input type="text" class="form-control uppercase" ng-model="vm.segmentName" maxlength="15" name="none" autocomplete="off">
                             </div>
+                            <fieldset class="scheduler-border">
+                                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].APPLIES_TO}}">{{vm.vari[0].APPLIES_TO}}</legend>
+                                <div class="row">
+                                    <div class="col-sm-4 col-md-4">
+                                        <div id="appliesToAM" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToAM"></div>
+                                        <label>AM</label>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div id="appliesToCA" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToCA"></div>
+                                        <label>CA</label>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div id="appliesToCH" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToCH"></div>
+                                        <label>CH</label>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div id="appliesToDM" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToDM"></div>
+                                        <label>DM</label>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div id="appliesToGT" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToGT"></div>
+                                        <label>GT</label>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div id="appliesToIP" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToIP"></div>
+                                        <label>IP</label>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div id="appliesToNC" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToNC"></div>
+                                        <label>NC</label>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div id="appliesToOperation" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToOperation"></div>
+                                        <label>Operation</label>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div id="appliesToRI" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.appliesToRI"></div>
+                                        <label>RI</label>
+                                    </div>
+                                    <div class="col-sm-4 col-md-4">
+                                        <div id="appliesToSN" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled, disabled: true}' ng-model="vm.appliesToSN"></div>
+                                        <label>SN</label>
+                                    </div>
+                                </div>
+                            </fieldset>
+                            <fieldset class="scheduler-border">
+                                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATA_CAPTURE_LEVEL}}">{{vm.vari[0].DATA_CAPTURE_LEVEL}}<span class="required">*</span></legend>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <input type="radio" ng-model="vm.dataCaptureLevel" value="O"/>
+                                        <label>{{vm.vari[0].OPERATION}}</label>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <input type="radio" ng-model="vm.dataCaptureLevel" value="P"/>
+                                        <label>{{vm.vari[0].PIECE}}</label>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-12">
+                                        <input type="radio" ng-model="vm.dataCaptureLevel" value=""/>
+                                        <label>{{vm.vari[0].IGNORE}}</label>
+                                    </div>
+                                </div>
+                            </fieldset>
                         </div>
                     </div>
                 </div>

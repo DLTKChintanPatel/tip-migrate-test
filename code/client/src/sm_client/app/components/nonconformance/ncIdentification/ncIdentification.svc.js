@@ -1,4 +1,4 @@
-// LINT_TAG 188E47DBF013C9613D1B2F975E6B5157FA069088496FBBF3AE27E4D566131F3B
+// LINT_TAG 5DA1D6E3DEEA3A7D515DAC688D001C75A3FF8C902590C1CCD417930AB024B06
 'use strict';
 
 class ncIdentificationService {
@@ -308,25 +308,28 @@ class ncIdentificationService {
                 "alignment":    'center',
                 "dataField":    'lotCode',
                 "caption":      lang.LOT_CODE,
+                //"validationRules": [ { "type": "required", "message": lang.LOT_CODE_NOT_EMPTY } ],
                 "allowEditing": true
             },
             {
                 "alignment":    'center',
                 "dataField":    'heatCode',
                 "caption":      lang.HEAT_CODE,
+                //"validationRules": [ { "type": "required", "message": lang.HEAT_CODE_NOT_EMPTY } ],
                 "allowEditing": true
             },
             {
                 "alignment":    'center',
                 "dataField":    'dateCode',
                 "caption":      lang.DATE_CODE,
+                //"validationRules": [ { "type": "required", "message": lang.DATE_CODE_NOT_EMPTY } ],
                 "allowEditing": true
             },
             {
                 "alignment":       'center',
                 "dataField":       'quantity',
                 "caption":         lang.QUANTITY,
-                "validationRules": [ { "type": "required", "message": 'Quantity can not be empty' } ],
+                "validationRules": [ { "type": "required", "message": lang.QUANTITY_NOT_EMPTY } ],
                 "dataType":        'number',
                 "allowEditing":    !isTraceBySerial
             },

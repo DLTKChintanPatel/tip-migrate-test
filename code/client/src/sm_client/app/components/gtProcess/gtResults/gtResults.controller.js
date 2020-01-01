@@ -115,7 +115,7 @@ class GtResultsController extends GtProcessController {
                     angular.element("#gtCalibResultsWarningModal").modal("show");
                 } else {
                     mainRecord.siteCodeList = data.data.siteCodeList || [];
-                    mainRecord.siteCode = "";
+                    // mainRecord.siteCode = "";
                     if (mainRecord.siteCodeList && mainRecord.siteCode && mainRecord.siteCodeList.indexOf(mainRecord.siteCode) < 0) {
                         mainRecord.siteCode = "";
                     }

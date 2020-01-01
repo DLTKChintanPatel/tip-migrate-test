@@ -1,4 +1,4 @@
-// LINT_TAG ABEDD2EBE3A678B2145113C81ED5118D591125F87D3E3872D078901A275D58CF
+// LINT_TAG C885E12D975CFE077B79049EB97209C2591891449B279B0603E0B852808EBE98
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -118,7 +118,7 @@ class GageRRController extends ComponentController {
     }
 
     deleteWarning() {
-        let warningMessage = this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD;
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         this.dialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteRecord();

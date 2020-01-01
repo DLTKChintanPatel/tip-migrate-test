@@ -1,4 +1,4 @@
-// LINT_TAG 9278830D48BCEBFD93BC447069599B9A041EE70CE413E98070E544360218C5AE
+// LINT_TAG 91336410FD5624B1C25987D4EDED7EA541459D7D25F38C756D6A85BB03BD21C3
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -56,7 +56,11 @@ class AuditListController extends AuditProcessController {
             "ctx":          this
         };
 
-        if (this.domain.getAuditList().length > 0) {
+        if (this.passedQuery) {
+            this.mapSource = null;
+            this.loadAuditList(this.passedQuery);
+            this.passedQuery = null;
+        } else if (this.domain.getAuditList().length > 0) {
             this.auditListGridData = this.domain.getAuditList();
             if (this.auditListGridData && this.auditListGridData.length > 0) {
                 this.pivotGridConfig = updatePivotGridConfig(this.auditListGridData);
@@ -65,8 +69,6 @@ class AuditListController extends AuditProcessController {
                 "store":    this.auditListGridData,
                 "paginate": false
             });
-        } else if (this.passedQuery) {
-            this.loadAuditList(this.passedQuery);
         } else {
             this.refreshData();
         }
@@ -315,7 +317,10 @@ class AuditListController extends AuditProcessController {
         // var dataGrid = getGridInstance(this.gridContainer);
     }
 
-    loadAuditList(params) {
+    loadAuditList(params, qsource) {
+        if (qsource == 'QF') {
+            this.domain.qfQuery = angular.copy(params);
+        }
         this.domain.currentAuditRecordIndex = 0;
         this.domain.lastQuery = params;
         var self = this;

@@ -1,4 +1,4 @@
-// LINT_TAG 7E4CAE953FF0D8708091231A0B6ED6B2F9FA4C89EA91A2701AC16C05AC7FD06A
+// LINT_TAG A8AAD912E5DC0F53CEBE5A00856DEF6A220AC948BB76E173D3FDAC3E4F8E8689
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -252,32 +252,34 @@ class scheduleController extends configurationInterface {
 
     saveScheduleData() {
         let agentOptionsString = this.queryData.agentOptionsString;
-        let agentOptionsJson = JSON.parse(agentOptionsString);
-        agentOptionsJson["TInterfaceAgentOptions.Data"] = angular.copy(this.interfaceAgentOptionsData);
-        this.validateScheduleTime();
-        agentOptionsJson["TInterfaceAgentOptions.Data"].ScheduleInterval = this.convertScheduleTimeToString();
-        agentOptionsString = JSON.stringify(agentOptionsJson);
-        let params = {
-            "agentStatusPk":  this.queryData.agentStatusPk,
-            "businessUnit":   this.userData.businessUnit,
-            "agentOptions":   agentOptionsString,
-            "updateSchedule": true,
-            "updateOptions":  false,
-            "agentServer":    this.queryData.agentServer
-        };
-        this.dataService.saveAgentsInfo(params)
-            .then(result => result.data)
-            .then(data => {
-                if (data.message) {
-                    this.showWarningMessage(data.message);
-                } else {
-                    this.domain.recordEdited = false;
-                    lodash.merge(this.queryData, data.agentInfo);
-                    this.interfaceAgentOptionsData = angular.copy(this.queryData.agentOptions.interfaceAgentOptionsData);
-                    this.setScheduleTime();
-                    this.getResults();
-                }
-            });
+        if (agentOptionsString && this.interfaceAgentOptionsData) {
+            let agentOptionsJson = JSON.parse(agentOptionsString);
+            agentOptionsJson["TInterfaceAgentOptions.Data"] = angular.copy(this.interfaceAgentOptionsData);
+            this.validateScheduleTime();
+            agentOptionsJson["TInterfaceAgentOptions.Data"].ScheduleInterval = this.convertScheduleTimeToString();
+            agentOptionsString = JSON.stringify(agentOptionsJson);
+            let params = {
+                "agentStatusPk":  this.queryData.agentStatusPk,
+                "businessUnit":   this.userData.businessUnit,
+                "agentOptions":   agentOptionsString,
+                "updateSchedule": true,
+                "updateOptions":  false,
+                "agentServer":    this.queryData.agentServer
+            };
+            this.dataService.saveAgentsInfo(params)
+                .then(result => result.data)
+                .then(data => {
+                    if (data.message) {
+                        this.showWarningMessage(data.message);
+                    } else {
+                        this.domain.recordEdited = false;
+                        lodash.merge(this.queryData, data.agentInfo);
+                        this.interfaceAgentOptionsData = angular.copy(this.queryData.agentOptions.interfaceAgentOptionsData);
+                        this.setScheduleTime();
+                        this.getResults();
+                    }
+                });
+        }
     }
 
     getActiveRecords() {

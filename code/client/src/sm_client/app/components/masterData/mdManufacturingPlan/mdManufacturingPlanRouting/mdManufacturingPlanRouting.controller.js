@@ -1,4 +1,4 @@
-// LINT_TAG 136FC190E3E8165FCFFE3B4E739288DB71BA06BE5A8F73CC62EACA6C086E5602
+// LINT_TAG 4F86FB7182A4EA9CA10F032F9104D649F258C4EE64A8663BBFC5DAA6A917FAFA
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -15,7 +15,8 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
         this.selectRouteStepsGridContainer = "selectRouteStepsGridContainer";
         var self = this;
         this.domain.routeScreenReadOnly = false;
-        if ( this.userData.menuAccessMap.MDfrmRouting953.accessType == "V" || !this.userData.menuAccessMap.MDfrmRouting953 ) {
+        if ( this.userData.menuAccessMap.MDfrmRouting953.accessType == "V" || !this.userData.menuAccessMap.MDfrmRouting953 ||
+                !this.domain.latest || this.planAccessType != 'E') {
             this.domain.routeScreenReadOnly = true;
             if ( !this.userData.menuAccessMap.MDfrmRouting953 ) {
                 this.warningMessage = this.vari[0].NOT_AUTHORIZED_ROUTING;
@@ -23,12 +24,17 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
             }
         }
 
+        if (this.displayDetail == null) {
+            this.displayDetail = false;
+        }
+
         if (!this.objectIsEmpty(this.domain.currentSelectedRecord)) {
             if (this.name == "mdManufacturingPlanRouting") {
                 this.getManufacturingPlanRouteCodeData();
                 this.domain.findRoutingStart = false;
             }
-            this.domain.routeScreenReadOnly = this.domain.routeScreenReadOnly || this.domain.currentSelectedRecord.planApprovalStatus != "NEW";
+            this.domain.routeScreenReadOnly = this.domain.routeScreenReadOnly || this.domain.currentSelectedRecord.planApprovalStatus != "NEW"
+            || this.domain.currentSelectedRecord.rStatus == 'I';
         } else {
             this.domain.routeScreenReadOnly = true;
         }
@@ -36,7 +42,9 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
             this.getManufacturingPlanRouteCodeData();
             this.domain.findRoutingStart = false;
             this.domain.routeScreenReadOnly = this.userData.menuAccessMap.MDfrmRouting953.accessType == "V" || !this.userData.menuAccessMap.MDfrmRouting953;
-            this.domain.routeScreenReadOnly = this.domain.routeScreenReadOnly || this.domain.currentSelectedRecord.planApprovalStatus != "NEW";
+            this.domain.routeScreenReadOnly = this.domain.routeScreenReadOnly || this.domain.currentSelectedRecord.planApprovalStatus != "NEW"
+            || this.domain.currentSelectedRecord.rStatus == 'I';
+            this.domain.routeScreenReadOnly = this.domain.routeScreenReadOnly || this.planAccessType != 'E' || !this.domain.latest;
         } );
 
         $scope.$on("MASS_UPDATE_WORK_ORDER", () => {
@@ -710,6 +718,10 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
 
     goToMfgSpecificCriteria() {
         this.scope.$broadcast('GO_TO_MFG_SPECIFIC_INSTRUCTION');
+    }
+
+    toggleHeader() {
+        this.displayDetail = !this.displayDetail;
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG A0CC43B9D123E807B38C7E101CCA74507D570231400B450CDD10D9A8216C4715
+// LINT_TAG 515FCF97F8325CBC0715A7AC1EE83D4F00986C403C2218D23B95547B28BF8CCE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -27,6 +27,10 @@ class OperationCodeController extends ComponentController {
         // if (!this.vari) {
         //     this.initLanguage($timeout);
         // }
+
+        if (this.displayDetail == null) {
+            this.displayDetail = true;
+        }
 
         let self = this;
 
@@ -58,6 +62,8 @@ class OperationCodeController extends ComponentController {
         if (!this.isFromMfgPlan) {
             this.approvalStateUrl = "app.operationcode.operationcodeapprovals";
             this.mdManufacturingPlanDomain = {};
+        } else {
+            this.displayDetail = false;
         }
         this.initializeStateVariables();
     }
@@ -272,58 +278,19 @@ class OperationCodeController extends ComponentController {
     }
 
     initializeStateVariables() {
-        this.navigateToOperationCodeQueryTab();
-        this.navigateToOperationCodeListTab();
-        this.navigateToOperationCodeDetailsTab();
-        this.navigateToOperationCodeDataCaptureTab();
-        this.navigateToOperationCodeSkillLevelRelationTab();
-        this.navigateToOperationCodeDefectCodeRelationTab();
-    }
-
-    navigateToOperationCodeQueryTab() {
         if (this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
             this.queryState = "app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodequery";
-        } else {
-            this.queryState = "app.operationcode.operationcodequery";
-        }
-    }
-
-    navigateToOperationCodeListTab() {
-        if (this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
             this.listState = "app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodelist";
-        } else {
-            this.listState = "app.operationcode.operationcodelist";
-        }
-    }
-
-    navigateToOperationCodeDetailsTab() {
-        if (this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
             this.codeDetailsState = "app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodedetails";
-        } else {
-            this.codeDetailsState = "app.operationcode.operationcodedetails";
-        }
-    }
-
-    navigateToOperationCodeDataCaptureTab() {
-        if (this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
             this.dataCaptureState = "app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodedatacapture";
-        } else {
-            this.dataCaptureState = "app.operationcode.operationcustomdatacapture";
-        }
-    }
-
-    navigateToOperationCodeSkillLevelRelationTab() {
-        if (this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
             this.skillLevelRelationState = "app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodeskilllevelrelation";
-        } else {
-            this.skillLevelRelationState = "app.operationcode.operationcodeskilllevelrelation";
-        }
-    }
-
-    navigateToOperationCodeDefectCodeRelationTab() {
-        if (this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
             this.defectCodeRelationState = "app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodedefectcoderelation";
         } else {
+            this.queryState = "app.operationcode.operationcodequery";
+            this.listState = "app.operationcode.operationcodelist";
+            this.codeDetailsState = "app.operationcode.operationcodedetails";
+            this.dataCaptureState = "app.operationcode.operationcustomdatacapture";
+            this.skillLevelRelationState = "app.operationcode.operationcodeskilllevelrelation";
             this.defectCodeRelationState = "app.operationcode.operationcodedefectrelation";
         }
     }
@@ -368,14 +335,20 @@ class OperationCodeController extends ComponentController {
         || this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
         ||  this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != "NEW"
         || this.domain.currentSelectedOperationRecord.planNumber != 0
-        || this.domain.currentSelectedOperationRecord.commonOperation == "T";
+        || this.domain.currentSelectedOperationRecord.commonOperation == "T"
+        || (this.isFromMfgPlan && !this.mdManufacturingPlanDomain.latest)
+        || (this.isFromMfgPlan && (!this.userData.menuAccessMap.SFEfrmManufacturingPlan822 || this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E'))
+        ;
     }
 
     disabledCopyOperation() {
         return this.domain.accessType != 'E'
         || !this.domain.currentSelectedOperationRecord.operationCode
         || this.domain.currentSelectedOperationRecord.rstatus == 'I'
-        || (this.objectIsEmpty(this.mdManufacturingPlanDomain) ? false : this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != "NEW");
+        || (this.objectIsEmpty(this.mdManufacturingPlanDomain) ? false : this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != "NEW")
+        || (this.isFromMfgPlan && !this.mdManufacturingPlanDomain.latest)
+        || (this.isFromMfgPlan && (!this.userData.menuAccessMap.SFEfrmManufacturingPlan822 || this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E'))
+        ;
     }
 
     refreshList() {
@@ -385,6 +358,18 @@ class OperationCodeController extends ComponentController {
     toggleShowCurrentOperation() {
         this.domain.showCurrentOperationSelected = !this.domain.showCurrentOperationSelected;
         this.opCodeScope.$broadcast('CHANGE_CURRENT_PLAN');
+    }
+
+    toggleHeader() {
+        this.displayDetail = !this.displayDetail;
+    }
+
+    viewOnlyCheckForMfgPlan() {
+        return this.isFromMfgPlan
+        && !this.objectIsEmpty(this.mdManufacturingPlanDomain)
+        && !this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
+        && (this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != "NEW"
+        || this.mdManufacturingPlanDomain.currentSelectedRecord.rStatus == 'I');
     }
 }
 

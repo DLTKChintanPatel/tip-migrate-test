@@ -92,6 +92,9 @@ class NcActionHistoryController extends NonconformanceController {
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results',
         };
+        gridConfig.editing = {
+            "mode": 'cell',
+        };
         gridConfig.paging = {
             "enabled": false
         };
@@ -102,16 +105,56 @@ class NcActionHistoryController extends NonconformanceController {
             $log.info( 'onRowClick', e );
             let params = {
                 "mtsn":         e.data.agingMtsn,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": e.data.businessUnit
             };
             this.getActionHistoryComments( params );
         };
-
+        gridConfig.onKeyDown = ( e ) => {
+            let self = this;
+            $log.info( 'onEditorPreparing', e );
+            // if (e.dataField) {
+            if (e.event.keyCode == 38 || e.event.keyCode == 40) {
+                let selKey = e.component.getSelectedRowKeys();
+                if (selKey.length) {
+                    let currentKey = selKey[0];
+                    let index = e.component.getRowIndexByKey(currentKey);
+                    if (e.event.keyCode == 38) {
+                        index--;
+                        if (index >= 0) {
+                            e.component.selectRowsByIndexes([ index ]);
+                            selKey = e.component.getSelectedRowKeys()[0];
+                            self.loadComments(selKey);
+                        }
+                    } else if (e.event.keyCode == 40 ) {
+                        index++;
+                        if (index < self.ncActionHistoryData.length) {
+                            e.component.selectRowsByIndexes([ index ]);
+                            selKey = e.component.getSelectedRowKeys()[0];
+                            self.loadComments(selKey);
+                        }
+                    }
+                }
+                e.event.preventDefault();
+                e.event.stopPropagation();
+            }
+            // }
+        };
         gridConfig.stateStoring = initGridStateStoring( self, self.ncActionHistoryGridContainer, self.ncActionHistoryGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.ncActionHistoryGridContainer, self.ncActionHistoryGenericName, self.ncActionHistoryGridConfig, self.vari[0], self.qyeryButton );
         };
         return gridConfig;
+    }
+
+    loadComments(selKey) {
+        this.currentActionHistoryComments = '';
+        if (selKey && selKey.agingMtsn) {
+            let params = {
+                "mtsn":         selKey.agingMtsn,
+                "businessUnit": selKey.businessUnit
+            };
+            this.getActionHistoryComments( params );
+        }
     }
 
     getActionHistoryComments ( params ) {

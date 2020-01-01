@@ -1,4 +1,4 @@
-// LINT_TAG 3E36245771DDCDDD3753115CF8DE0D554367E8A8269CC82DCE7B630B80C80CB1
+// LINT_TAG 31BBCF5EE9DB97AE6B631B364F695AE5465EDAFA46CEF4B208A35BFB9AE1A78F
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../components/grid/grid.controller';
@@ -58,19 +58,19 @@ class GaApprovalsController extends ComponentController {
             }
         } );
 
-        this.getMdSetup();
+        this.getSfeSetup();
         this.activate();
     }
 
-    getMdSetup() {
+    getSfeSetup() {
         let params = {
-            "moduleType":   "MD",
-            "businessUnit": this.userData.businessUnit
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit,
         };
-        return this.dataService.getModuleSetupData(params)
+        return this.dataService.getSFEPwAdmin(params)
             .then(result => result.data)
             .then(data => {
-                this.mdSetup = data.mdPwadmin;
+                this.sfeSetup = data.sfePwAdmin;
             });
     }
 
@@ -119,6 +119,33 @@ class GaApprovalsController extends ComponentController {
             this.setupAttachBars(this.updatecommentsAttachSettings);
             this.loadGAApprovalsGrid();
             this.loadCommentMemoText();
+        } else {
+            this.commentsAttachSettings = {
+                "isViewOnly":          this.viewOnly,
+                "moduleType":          'G',
+                "canInsertAttachment": false,
+                "maxAttachmentSize":   0,
+                "allowProprietary":    false,
+                "canShowProprietary":  false,
+                "businessUnit":        "",
+                "attachmentGrp":       0,
+                "viewingDoc":          false
+            };
+
+            this.updatecommentsAttachSettings = {
+                "isViewOnly":          false,
+                "moduleType":          'G',
+                "canInsertAttachment": true,
+                "maxAttachmentSize":   0,
+                "allowProprietary":    false,
+                "canShowProprietary":  false,
+                "businessUnit":        "",
+                "attachmentGrp":       0,
+                "viewingDoc":          false
+            };
+            this.memoText = "";
+            this.setupAttachBars(this.commentsAttachSettings);
+            this.setupAttachBars(this.updatecommentsAttachSettings);
         }
 
         this.dateCompleted = null;
@@ -192,7 +219,7 @@ class GaApprovalsController extends ComponentController {
                     this.selectedRowData = this.gaRowData;
                 }
             }
-            if ((this.mdSetup.alwAddRequirement == "T") && (!this.isViewOnly())) {
+            if ((this.sfeSetup.alwAddRequirement == "T") && (!this.isViewOnly())) {
                 this.initDragging( e.element, this );
             }
         };
@@ -249,7 +276,7 @@ class GaApprovalsController extends ComponentController {
 
     addRequirement () {
         this.addApprovalGrp = true;
-        openPersonApprovalGroupModal( this, "CA_APPROVALS" );
+        openPersonApprovalGroupModal( this, "CA_APPROVALS_NO_DEFAULT" );
     }
 
     createCAApprovalGroup(newWhoResp) {

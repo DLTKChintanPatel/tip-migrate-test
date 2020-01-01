@@ -1,4 +1,4 @@
-// LINT_TAG 14D600C9BA39976B08716B889C2732958375F98CC14DC2364277D4355B632A62
+// LINT_TAG BE3C9F6065D74132162CE8C00FBE09119556DE9ED58B4D57AAFDAE00273D73EF
 'use strict';
 
 class Enums {
@@ -161,6 +161,7 @@ class Enums {
         this.GT_MASTER_REVISION_LIST_GENERIC_NAME = 'gtMasterRevisionHistoryList';
 
         this.GT_TOOL_CRITERIA_GRID_CONTAINER = 'gtToolCriteriaGridContainer';
+        this.GT_TOOL_CRITERIA_GENERIC_NAME = 'gtToolCriteriaGenericName';
         this.GT_REQUIRED_TOOL_LISTING_GRID_CONTAINER = 'gtRequiredToolListingGridContainer';
 
         this.GT_STD_TOOL_NUM_CONTAINER = "stdToolNumGridContainer";
@@ -484,8 +485,12 @@ class Enums {
         this.ACCESS_CONTROL_LOGIN_ID_LIST_GENERIC_NAME = "accessControlLoginIdListGenericName";
         this.LOGIN_ID_COUNTRY_CODE_LIST_GRID_CONTAINER = "loginIdCountryCodeListGridContainer";
         this.LOGIN_ID_COUNTRY_CODE_LIST_GENERIC_NAME = "loginIdCountryCodeList";
+        this.LOGIN_ID_ASSOCIATION_LIST_GRID_CONTAINER = "loginIdAssociationistGridContainer";
+        this.LOGIN_ID_ASSOCIATION_LIST_GENERIC_NAME = "loginIdAssociationList";
         this.LOGIN_ID_COUNTRY_CODE_AUDIT_TRAIL_LIST_GRID_CONTAINER = "loginIdCountryCodeAuditTrailListGridContainer";
         this.LOGIN_ID_COUNTRY_CODE_AUDIT_TRAIL_LIST_GENERIC_NAME = "loginIdCountryCodeAuditTrailList";
+        this.LOGIN_ID_ASSOCIATION_AUDIT_TRAIL_LIST_GRID_CONTAINER = "loginIdAssociationAuditTrailListGridContainer";
+        this.LOGIN_ID_ASSOCIATION_AUDIT_TRAIL_LIST_GENERIC_NAME = "loginIdAssociationAuditTrailList";
         this.LOGIN_ID_AUDIT_TRAIL_LIST_GRID_CONTAINER = "loginIdAuditTrailListGridContainer";
         this.LOGIN_ID_AUDIT_TRAIL_LIST_GENERIC_NAME = "loginIdAuditTrailList";
         this.CURRENT_BUSINESS_UNIT_AUDIT_TRAIL_LIST_GRID_CONTAINER = "currentBusinessUnitAuditTrailListGridContainer";
@@ -692,6 +697,8 @@ class Enums {
         this.RI_COMMON_CLAUSE_REL_LIST_GRID_CONTAINER = "riCommonClauseRelListGridContainer";
         this.RI_COMMON_CLAUSE_REL_LIST_GENERIC_NAME = "riCommonClauseRelListGenericName";
         this.RI_ADD_REMOVE_TRACEABILITY_GRID_CONTAINER = 'RIAddRemoveTraceabilityGridContainer';
+        this.RI_ADD_REMOVE_TRACEABILITY_SERIALIZED_GENERIC_NAME = 'RIAddRemoveTraceabilityGridGenericNameSerialized';
+        this.RI_ADD_REMOVE_TRACEABILITY_NONSERIALIZED_GENERIC_NAME = 'RIAddRemoveTraceabilityGridGenericNameNonSerialized';
         this.RECEIVING_INSPECTION_CRITERIA_RECORD_TOOL_GRID_CONTAINER = "receivingInspectionCriteriaRecordToolGridContainer";
         this.RECEIVING_INSPECTION_CRITERIA_FAI_GRID_CONTAINER = "receivingInspectionCriteriaFaiDetailsGridContainer";
         this.RI_HISTORY_LIST_GRID_CONTAINER = "RIHistoryListGridContainer";
@@ -1213,6 +1220,10 @@ class Enums {
         // TCM Filtered Work Order Grid Container
         this.TCM_FILTERED_WORK_ORDER_BOM_GRID_CONTAINER = "tcmFilteredWordOrderBomGridContainer";
         this.AVAILABLE_MATERIAL_GRID_CONTAINER = "availableMaterialGridContainer";
+
+        // Popup 78 - Supplier Recovery
+        this.POP_UP_78_SUPPLIER_RECOVERY_CONTAINER = "caSupplierRecoveryContainer";
+        this.POP_UP_78_SUPPLIER_RECOVERY_GENERIC_NAME = "caSupplierRecoveryGenericName";
     }
 }
 

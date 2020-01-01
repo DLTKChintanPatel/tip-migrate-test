@@ -1,4 +1,4 @@
-// LINT_TAG F2A59C35B7AC551B9CEFAA3023480463130FE68BB78B2820CA7DDCDFE2C0317A
+// LINT_TAG F18E93B68AF6FF993E2A3F8179EDAE9569F1A664CE0DC37C91B7C48C0D17188A
 'use strict';
 import $log from 'hlog';
 import ViewTransactionsController from '../viewTransactions.controller';
@@ -34,6 +34,12 @@ class ViewTransactionsListController extends ViewTransactionsController {
             //"addCol":              this.domain.addCol,
             "barCodeHandleMethod": this.barCodeHandleMethod
         };
+        this.materialExpirViewOverrideGridConfig = this.getMaterialExpirViewOverrideGridConfig(this);
+        this.materialExpirViewOverrideGridContainer = this.enums.SFE_MATERIAL_EXPIR_VIEW_OVERRIDE_GRID_CONTAINER;
+        this.materialExpirViewOverrideGridGenericName = this.enums.SFE_MATERIAL_EXPIR_VIEW_OVERRIDE_GRID_GENERIC_NAME;
+        this.materialExpirViewOverrideGridData = [];
+        this.currentSelectedViewOverrideRecord = null;
+        this.initViewOverrideAttachmentBar();
 
         $scope.$on('SEND_QB_PREP', function () {
             $log.info("Broadcast for prep_querybuilder");
@@ -50,6 +56,10 @@ class ViewTransactionsListController extends ViewTransactionsController {
         $scope.$on('CONDITIONFORMAT_READY', function (event, val) {
             setupConditionFormat(self, "SN");
         });
+
+        $scope.$on( 'VIEW_OVERRIDE', function ( ) {
+            self.getMaterialExpirViewOverrideList();
+        } );
         this.getCurrentDate();
     }
 
@@ -286,9 +296,12 @@ class ViewTransactionsListController extends ViewTransactionsController {
             });
     }
 
-    queryData(params) {
+    queryData(params, qsource) {
         if (!params) {
             params = {};
+        }
+        if (qsource == 'QF') {
+            this.domain.qfQuery = angular.copy(params);
         }
 
         params.businessUnit = this.userData.businessUnit;
@@ -524,6 +537,102 @@ class ViewTransactionsListController extends ViewTransactionsController {
             document.body.appendChild(dllink);
             dllink.click();
             document.body.removeChild(dllink);
+        });
+    }
+
+    initViewOverrideAttachmentBar() {
+        this.viewOverrideAttachSettings = {
+            "isViewOnly":          true,
+            "moduleType":          "G",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        this.setupAttachBars(this.viewOverrideAttachSettings);
+    }
+
+    getMaterialExpirViewOverrideGridConfig(self) {
+        if (!self) {
+            self = this;
+        }
+        let gridConfig = new GridController().getGridDefaultConfig();
+        gridConfig.columns = self.getMaterialExpirViewOverrideGridColumns(this.vari[0]);
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+
+        gridConfig.scrolling = {
+            "mode": 'infinite'
+        };
+        gridConfig.height = 200;
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results'
+        };
+
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            let veiwOverrideGridData = e.component.getVisibleRows().map(row => row.data);
+            if (veiwOverrideGridData.length > 0) {
+                let keys = e.component.getSelectedRowKeys();
+                if (keys.length == 0) {
+                    e.component.selectRowsByIndexes(0);
+                }
+            }
+        };
+
+        gridConfig.onSelectionChanged = (e) => {
+            this.viewOverrideAttachSettings.attachmentGrp = e.selectedRowsData[0].overrideAttachmentGrp;
+            this.currentSelectedViewOverrideRecord = e.selectedRowsData[0];
+        };
+
+        return gridConfig;
+    }
+
+    getMaterialExpirViewOverrideGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'whoApproved',
+                "caption":   lang.WHO_APPROVED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateApproved',
+                "dataType":  'datetime',
+                "caption":   lang.DATE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'comments',
+                "caption":   lang.COMMENTS
+            },
+        ];
+        return columns;
+    }
+
+    getMaterialExpirViewOverrideList() {
+        this.materialExpirViewOverrideGridData = [];
+        this.viewOverrideAttachSettings.attachmentGrp = 0;
+        let params = {
+            "modLinkFrom":      "TCM_INVENTORY",
+            "matAllocSnsnList": [ this.domain.currentSelectedRecord.tcmTransactionPk ],
+            "businessUnit":     this.userData.businessUnit
+        };
+        this.viewTransactionsListService.getMaterialExpirViewOverrideList(params).then(res => {
+            if (res.message) {
+                this.warningMessage = this.getVariMessage(res.message);
+                angular.element('#warningMessViewTransactionsList').modal('show');
+            } else {
+                this.materialExpirViewOverrideGridData = res.materialExpirSupOverrideList ? res.materialExpirSupOverrideList : [];
+                if (this.materialExpirViewOverrideGridData.length > 0) {
+                    this.viewOverrideAttachSettings.attachmentGrp = this.materialExpirViewOverrideGridData[0].overrideAttachmentGrp;
+                    this.currentSelectedViewOverrideRecord = this.materialExpirViewOverrideGridData[0];
+                }
+                angular.element('#materialExpirViewOverrideModal').modal('show');
+            }
         });
     }
 }

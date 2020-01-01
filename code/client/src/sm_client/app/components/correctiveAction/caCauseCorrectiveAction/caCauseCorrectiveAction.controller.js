@@ -1,4 +1,4 @@
-// LINT_TAG C1DFFF11A71287C0F17FC72003124D4CAA94321BAB2BE8DF4664717C74DF64EA
+// LINT_TAG C3FA30C8D2E04A9744E393CEDBAB528041128A87083F5A74FDC18D462FF6F029
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -6,6 +6,7 @@ import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/re
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import GridController from '../../grid/grid.controller';
 import CorrectiveActionController from '../correctiveAction.controller';
+import { openCaSupplierRecoveryPopUp } from '../caSupplierRecoveryPopUp/caSupplierRecoveryPopUp.controller';
 
 class caCauseCorrectiveActionController extends CorrectiveActionController {
     constructor ( caCauseCorrectiveActionService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, caTypeDomain, messageDialogBoxService, $compile, notificationService ) {
@@ -572,7 +573,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "isReadOnly":              false,
                 "dataSourceName":          "caLineItem",
                 "bindValue":               "detailTaskPlanReq",
-                "ngChangeEventName":       "activateTaskPlanning",
+                "ngChangeEventName":       "activateTaskPlanningWarning",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -1116,7 +1117,6 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         $log.info( 'updateViews' );
         this.caLineItemOrig = jQuery.extend( true, {}, this.caLineItem );
         this.loadCustomElementsData(this.caLineItem.caLetter);
-        this.activateTaskPlanning();
         this.formatDate();
         this.populateCodes();
         this.causeAttachSettings.attachmentGrp = this.caLineItem.attachGrpCause;
@@ -1124,6 +1124,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.preventiveActionAttachSettings.attachmentGrp = this.caLineItem.attachGrpPa;
         this.resetMemoTextFlags();
         this.loadMemoTextForLetter();
+        this.activateTaskPlanning();
         this.assingViewDataSources( this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.firstPassYieldView, this.permanentView, this.adminDrawerView );
     }
 
@@ -1267,18 +1268,44 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.dataModified();
     }
 
+    activateTaskPlanningWarning (confirm) {
+        if ( this.caLineItem.detailTaskPlanReq === 'T' ) { 
+            if (confirm) {
+                this.activateTaskPlanning();
+            } else {
+                let warningMessage = this.vari[0].CA_TASK_PLAN_WARNING;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+                    .then(response => {
+                        if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.activateTaskPlanningWarning(true);
+                        } else {
+                            this.caLineItem.detailTaskPlanReq = 'F';
+                        }
+                    });
+            }
+        } else {
+            this.enableDisableFields();
+        }
+    }
+
     activateTaskPlanning () {
         //Code to enable/disable corrective/preventive action description based on task planning will go here when we have requirements
         if ( this.caLineItem.detailTaskPlanReq === 'T' ) {
             this.caLineItem.correctCode = "";
             this.caLineItem.correctCodeDescription = "";
+            this.caLineItem.correctiveActionDescription = this.vari[0].CA_DESCRIPTION_TASK_PLAN_WARN;
+            this.caLineItem.preventiveActionDescription = this.vari[0].CA_DESCRIPTION_TASK_PLAN_WARN;
+            this.correctiveActionAttachSettings.attachmentGrp = null;
+            this.preventiveActionAttachSettings.attachmentGrp = null;
+            this.lookUpUIElementById["correctiveActionDescription"].isReadOnly = true;
+            this.lookUpUIElementById["preventiveActionDescription"].isReadOnly = true;
         //     this.lookUpUIElementById.correctCode.isReadOnly = true;
         // } else {
         //     this.lookUpUIElementById.correctCode.isReadOnly = this.isStatusViewOnly;
         }
         this.enableDisableFields();
     }
-
+    
     resetMemoTextFlags () {
         console.log( "resetMemoTextFlags" );
         if ( this.caData.calineCaCo ) {
@@ -1850,6 +1877,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                                         e.messagenum === standardText.shortDesc &&
                                         e.businessUnit === standardText.businessUnit))) {
                                         this.standardTextGridData.push({
+                                            "moduleType":             "G",
                                             "messagenum":             standardText.shortDesc,
                                             "standMessMtsn":          standardText.standardTextMtsn,
                                             "attachmentGrp":          standardText.attachmentGrp,
@@ -1894,7 +1922,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     getStandardTextMemo ( selectedRowData ) {
         $log.info( 'getStandardTextMemo()', angular.toJson( selectedRowData ) );
         let standardTextMemoReqDto = {
-            "moduleType":   "G",
+            "moduleType":   selectedRowData.moduleType || "CA",
             "rStatus":      "A",
             "mtsn":         selectedRowData.standMessMtsn,
             "businessUnit": selectedRowData.businessUnit
@@ -1908,6 +1936,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             this.standardTextModalValue = '';
         }
         this.standardTextAttachSettings.businessUnit = selectedRowData.businessUnit;
+        this.standardTextAttachSettings.moduleType = selectedRowData.moduleType || "CA";
         this.standardTextAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
     }
 
@@ -2017,7 +2046,6 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         angular.element( '#warningMessCaCause' ).modal( 'show' );
     }
 
-    /*
     showCAPopUp() {
         if (this.caData.caTypes.typeCaPopup != null && this.caData.caTypes.typeCaPopup > 0) {
             if (this.caData.caTypes.typeCaPopup == 81) {
@@ -2027,21 +2055,27 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                     openCa6mPopUp(this, false);
                 }, 0);
             }
+            if (this.caData.caTypes.typeCaPopup == 78) {
+                this.supplierRecoveryPopUpLoaded = true;
+                setTimeout(() => {
+                    angular.element('#caSupplierRecoveryPopUpForm').modal('show');
+                    openSupplierRecoveryPopUp(this, false);
+                }, 0);
+            }
         }
     }
-    */
-
-   getEditorConfigContent() {
-    let editorConfig = this.getDefaultHtmlEditorConfig();
-    editorConfig.height = 350;
-    editorConfig.readOnly = 'true';
-    editorConfig.bindingOptions = {
-        "value":    'vm.standardTextModalValue',
-        "readOnly": 'true',
-        "disabled": 'false'
-    };
-    return editorConfig;
-}
+    
+    getEditorConfigContent() {
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.standardTextModalValue',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
 }
 
 export default caCauseCorrectiveActionController;

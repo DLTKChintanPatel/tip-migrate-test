@@ -1,4 +1,4 @@
-// LINT_TAG 4FEBA09C0E7281501A9E69EE17BA60B018D48087209714AB6483471661FFBD2C
+// LINT_TAG 891CAF7C85CD868E4022DC8099989270C07DE7DC7B9A7471BBFE64BB7947E37E
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -74,6 +74,7 @@ import criteriaStatus from './criteriaStatus/criteriaStatus';
 import project from './project/project';
 import standardText from './standardText/standardText';
 import inspectionLevel from './inspectionLevel/inspectionLevel';
+import sampleAdjust from './sampleAdjust/sampleAdjust';
 import sampleMethod from './sampleMethod/sampleMethod';
 import sampleMethodToSampleSize from './sampleMethodToSampleSize/sampleMethodToSampleSize';
 import costWorkType from './costWorkType/costWorkType';
@@ -156,6 +157,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     project.name,
     standardText.name,
     inspectionLevel.name,
+    sampleAdjust.name,
     sampleMethod.name,
     sampleMethodToSampleSize.name,
     costWorkType.name,
