@@ -1,4 +1,4 @@
-// LINT_TAG F4ABF261D38262A4B058995FFB2224160C60DEA2D3C87B20669ABC8F525A7229
+// LINT_TAG B02510B67900CE7027049ACC9E964257F15A0805ECB2E41BD5D582A974DEAA5C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -627,6 +627,11 @@ public class GtReportService {
             parameters.put("showSqlQuery", Boolean.TRUE);
             parameters.put("sqlQuery", GtReportsDAO.getSQLQueryForGtMasterReport(gtMaster.getGtype(), gtMaster.getStockRoom(), request.getBusinessUnit(), buList));
         }
+        
+        //Property Record
+        List<GtMaster> propertyRecordList = new ArrayList<>();
+        propertyRecordList.add(gtMaster);
+        parameters.put("propertyRecordData", new JRBeanCollectionDataSource(propertyRecordList));
         
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());

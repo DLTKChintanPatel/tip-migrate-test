@@ -184,7 +184,7 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<dataSourceExpression><![CDATA[$P{propertyRecordData}]]></dataSourceExpression>
-				<subreportExpression><![CDATA["BlankSubreport.jasper"]]></subreportExpression>
+				<subreportExpression><![CDATA["GtMasterPropertyRecordSubReport.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
 		<band height="54">
