@@ -1,4 +1,4 @@
-// LINT_TAG D8E1A378C5BFD1B72AF9F1C11AEF308D8EF7F5C2678F3A6A2E294AF3E4F8E758
+// LINT_TAG 140772ABE4518EF4190050E866D10890DB895D76A0977AAD7F51A6F9B9DF390A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -687,6 +687,36 @@ public class GtReportsDAO {
         sql.append("                  AND AC.SECURITY_GROUP IN ( 'ADMIN', 'SUPERUSER' )) \n");
         sql.append("ORDER BY GT_MASTER.TOOL_NUM ASC \n");
         
+        return sql.toString();
+    }
+    
+    public static String getSqlQueryStringForAllGtProcessListReport(){
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("Query\n");
+        sql.append("SELECT gt_master.*, ");
+        sql.append("gt_cal_record.gtsn, ");
+        sql.append("gt_cal_record.start_date, ");
+        sql.append("gt_cal_record.complete_date, \n");
+        sql.append("gt_cal_record.cal_due_date as cr_cal_due_date, ");
+        sql.append("gt_cal_record.next_cal_date, ");
+        sql.append("gt_cal_record.V_NUMBER, \n");
+        sql.append("gt_cal_record.end_loginid, ");
+        sql.append("gt_cal_record.cal_complete, \n");
+        sql.append("gt_cal_record.certificate_num as cr_certificate_num, ");
+        sql.append("gt_cal_record.cal_adj_req, \n");
+        sql.append("gt_cal_record.ncsn, ");
+        sql.append("gt_cal_record.gtsn, ");
+        sql.append("gt_cal_record.cal_pass_fail, \n");
+        sql.append("gt_cal_record.cal_record_mtsn, ");
+        sql.append("gt_cal_record.attachment_grp as remark_grp, \n");
+        sql.append("gt_cal_record.started_by as Cal_Author, ");
+        sql.append("gt_cal_record.who_modified as Cal_Who_Modified, ");
+        sql.append("gt_cal_record.date_modified as Cal_Date_Modified \n");
+        sql.append("FROM gt_master, gt_cal_record \n");
+        sql.append("WHERE GTSN in (:gtsnList) \n");
+        sql.append("AND gt_master.Business_Unit = :businessUnit \n");
+        sql.append("AND gt_master.tool_num = gt_cal_record.tool_num \n");
+        sql.append("ORDER BY GT_CAL_RECORD.GTSN \n");
         return sql.toString();
     }
 }

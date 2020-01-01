@@ -1,4 +1,4 @@
-// LINT_TAG F930D1CE2E5D95CA4B0BCB1DD5A2D2EE62854D8DDA2E77601BA2C62B06FDDBE6
+// LINT_TAG B233566919AAA196667744DAB5A222710547478A19FAB3ABEC707F271EC05DC5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -81,6 +81,7 @@ import java.io.InputStream;
 import java.io.OutputStream;
 import java.math.BigDecimal;
 import java.nio.file.Files;
+import java.sql.SQLException;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.time.LocalDateTime;
@@ -632,53 +633,58 @@ public class GtReportService {
     
     public ReportResponseDTO generateGtProcessReport(GtProcessReportRequestDTO request) throws JRException, FileNotFoundException, IOException, Throwable {
         ReportResponseDTO response = new ReportResponseDTO();
-        String webAppContextPath = context.getRealPath("");
-        String compiledReportFilePath = webAppContextPath + File.separator
-                + "WEB-INF" + File.separator + "reports" + File.separator
-                + "gtProcessReport" + File.separator + "GtProcessReport.jasper";
         
-        String reportTempFolder = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "GTProcessReport";
-        File parentFolder = new File(webAppContextPath + "WEB-INF" + File.separator + "reports");
-        String strDate = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH-mm-ss-SSS"));
-        String zipFileName = "GtProcessReports";
-        String folderName = zipFileName + "_" + strDate;
-        String actualfolderPath = reportTempFolder + File.separator + folderName;
-        File file = new File(actualfolderPath);
-        if(request.getToolNumList()== null || request.getToolNumList().isEmpty()) {
-            throw new Throwable("No report to print");
-        } else if (file.mkdirs() && parentFolder.exists() && parentFolder.canWrite()) {
-            List<String> toolNumList = request.getToolNumList();
-            for (String toolNum : toolNumList) {
-                GtProcessReportRequestDTO req = new GtProcessReportRequestDTO();
-                copyProperties(request, req);
-                req.setToolNum(toolNum);
-                ReportResponseDTO responsePdf = this.fillGtProcessReport(compiledReportFilePath, req);
-
-                if (toolNumList.size() == 1) {
-                    response = responsePdf;
-                    return response;
-                }
-                OutputStream pdfOutStream = new FileOutputStream(actualfolderPath + File.separator + responsePdf.getFilename());
-                if(responsePdf.getAttachment() != null) {
-                    pdfOutStream.write(responsePdf.getAttachment());
-                }
-                pdfOutStream.close();
-            }
-            ZipOutputStream reportZip = new ZipOutputStream(new FileOutputStream(actualfolderPath + ".zip"));
-            reportService.convertToZipIncludingSubFolders(file, reportZip, actualfolderPath);
-            reportZip.close();
-            File zipFile = new File(actualfolderPath + ".zip");
-            byte[] zipByteArr = Files.readAllBytes(zipFile.toPath());
-            response.setAttachment(zipByteArr);
-            response.setFilename(zipFileName + ".zip");
-            if (file.exists()) {
-                FileUtils.forceDelete(file);
-            }
-            if (zipFile.exists()) {
-                FileUtils.forceDelete(zipFile);
-            }
+        if ("listOfAllToolNumbers".equals(request.getReportOption())) {
+            response = fillJasperReportForAllGtProcess(request);
         } else {
-            throw new IOException("No write permission");
+            String webAppContextPath = context.getRealPath("");
+            String compiledReportFilePath = webAppContextPath + File.separator
+                    + "WEB-INF" + File.separator + "reports" + File.separator
+                    + "gtProcessReport" + File.separator + "GtProcessReport.jasper";
+
+            String reportTempFolder = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "GTProcessReport";
+            File parentFolder = new File(webAppContextPath + "WEB-INF" + File.separator + "reports");
+            String strDate = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH-mm-ss-SSS"));
+            String zipFileName = "GtProcessReports";
+            String folderName = zipFileName + "_" + strDate;
+            String actualfolderPath = reportTempFolder + File.separator + folderName;
+            File file = new File(actualfolderPath);
+            if(request.getToolNumList()== null || request.getToolNumList().isEmpty()) {
+                throw new Throwable("No report to print");
+            } else if (file.mkdirs() && parentFolder.exists() && parentFolder.canWrite()) {
+                List<String> toolNumList = request.getToolNumList();
+                for (String toolNum : toolNumList) {
+                    GtProcessReportRequestDTO req = new GtProcessReportRequestDTO();
+                    copyProperties(request, req);
+                    req.setToolNum(toolNum);
+                    ReportResponseDTO responsePdf = this.fillGtProcessReport(compiledReportFilePath, req);
+
+                    if (toolNumList.size() == 1) {
+                        response = responsePdf;
+                        return response;
+                    }
+                    OutputStream pdfOutStream = new FileOutputStream(actualfolderPath + File.separator + responsePdf.getFilename());
+                    if(responsePdf.getAttachment() != null) {
+                        pdfOutStream.write(responsePdf.getAttachment());
+                    }
+                    pdfOutStream.close();
+                }
+                ZipOutputStream reportZip = new ZipOutputStream(new FileOutputStream(actualfolderPath + ".zip"));
+                reportService.convertToZipIncludingSubFolders(file, reportZip, actualfolderPath);
+                reportZip.close();
+                File zipFile = new File(actualfolderPath + ".zip");
+                byte[] zipByteArr = Files.readAllBytes(zipFile.toPath());
+                response.setAttachment(zipByteArr);
+                response.setFilename(zipFileName + ".zip");
+                if (file.exists()) {
+                    FileUtils.forceDelete(file);
+                }
+                if (zipFile.exists()) {
+                    FileUtils.forceDelete(zipFile);
+                }
+            } else {
+                throw new IOException("No write permission");
+            }
         }
         return response;
     }
@@ -1025,5 +1031,33 @@ public class GtReportService {
             point.setValue(value == null ? 0.0 :value.doubleValue());
             points.add(point);
         }
+    }
+    
+    public ReportResponseDTO fillJasperReportForAllGtProcess(GtProcessReportRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
+        List<GtCalRecord> gtCalRecords = gtProcessDAO.getGtCalRecordList(request.getToolNumList(), request.getBusinessUnit());
+
+        /* Convert List to JRBeanCollectionDataSource */
+        JRBeanCollectionDataSource itemsJRBean = new JRBeanCollectionDataSource(gtCalRecords);
+
+        /* Map to hold Jasper report Parameters */
+        Map<String, Object> parameters = new HashMap<String, Object>();
+        parameters.put("ItemDataSource", itemsJRBean);
+
+        if (request.isShowSqlQueryOnReport()) {
+            parameters.put("sqlQuery", GtReportsDAO.getSqlQueryStringForAllGtProcessListReport());
+        }
+        else {
+            parameters.put("sqlQuery", null);
+        }
+
+        /* Using compiled version(.jasper) of Jasper report to generate PDF */
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "gtProcessReport" + File.separator + "GtProcessListReport.jasper";
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, "GT Process Listing Report For All GT.pdf"); //TODO
+
+        return response;
     }
 }

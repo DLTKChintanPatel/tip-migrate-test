@@ -1,4 +1,4 @@
-// LINT_TAG 90E82F9F6F45AF8814C8355AD4352CC2E2336CAD13971AB4548EB91185A5E319
+// LINT_TAG 5BB2C8A2673F41989831E6D02B3E3109158EF52A79920D607F87926C2F495A20
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
+import com.tiptech.tipqadatamodel.domain.GtCalRecord;
 import com.tiptech.tipqadatamodel.domain.GtCalResult;
 import com.tiptech.tipqadatamodel.domain.GtCalResultHist;
 import com.tiptech.tipqadatamodel.domain.GtCommToCrit;
@@ -509,5 +510,12 @@ public class GtProcessDAO extends BaseDAO {
         sql.append("AND GT_MASTER.BUSINESS_UNIT = :businessUnit \n");
         
         return sql.toString();
+    }
+
+    public List<GtCalRecord> getGtCalRecordList(List<String> toolNum, String businessUnit){
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.IN, "toolNum", toolNum));
+        return queryList(GtCalRecord.class, conditions);
     }
 }
