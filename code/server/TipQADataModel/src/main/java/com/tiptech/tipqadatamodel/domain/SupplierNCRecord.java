@@ -55,7 +55,11 @@ public class SupplierNCRecord {
         this.ncPn = (String)queryResult[4];
         //this.lotsRated = BigDecimal.valueOf((int)queryResult[5]);  //field is not being used
         this.ncQtyNc = (BigDecimal)queryResult[6];
-        this.piecesRated = BigDecimal.valueOf((int)queryResult[7]);
+        if(queryResult[7] instanceof BigDecimal) {  //BigDecimal for oracle and Integer for MSSQL
+            this.piecesRated = (BigDecimal) queryResult[7];
+        } else {
+            this.piecesRated = BigDecimal.valueOf((int)queryResult[7]);
+        }
         this.ncLotQty = (BigDecimal)queryResult[8];
         this.ncDateDisp = (Date)queryResult[9];
         this.ncDateCLS = (Date)queryResult[10];

@@ -1,4 +1,4 @@
-// LINT_TAG 18813E8F2AC29885957FA635B2C35DC8136ED3E227FA1C4322544C9C6F24D6FC
+// LINT_TAG 320B35B222E1825147624896816E0BDD9F05837A6F354784A5200F91B5074AFA
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3460,7 +3460,7 @@ public class InspectionService {
         addThisFailure( fails, resultPair, validationType, "project", warningsAccepted );
         
         validationType = ValidationType.fromString( ipType.getContractValidate() );
-        resultPair = validationService.validateContract( rec.getContract(), businessUnitList, validationType );
+        resultPair = validationService.validateContract( rec.getContract(), businessUnit, businessUnitList, validationType );
         addThisFailure( fails, resultPair, validationType, "contract", warningsAccepted );
 
         //

@@ -1,5 +1,5 @@
 
-// LINT_TAG 3CDE9D54395956A44AD3824EB3F0205D95973554DEE133FD82CF570DAFE34C92
+// LINT_TAG 315F9E3B703BB4169F8237A09BB1ED69605EFA6454E6C8858B48AE202BF35FEE
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -82,7 +82,7 @@ import org.springframework.transaction.annotation.Transactional;
 @Scope("singleton")
 public class NotificationTemplateService {
 
-    final static Logger logger = LogManager.getLogger(InterfaceService.class);
+    final static Logger logger = LogManager.getLogger(NotificationTemplateService.class);
     
     final static String MAILSEP = ";";
 
@@ -1384,24 +1384,19 @@ public class NotificationTemplateService {
         String email = loginId.getEmail();
         if(!StringHelper.isNullorEmpty(email)) {
             try {
-                String smtpHost = PropertyUtil.getSystemPropertiesValue("SMTP_HOST");
-                String smtpPort = PropertyUtil.getSystemPropertiesValue("SMTP_PORT");
-                String smtpUserName = notificationTemplate.getFromEmail().equals("SMTP_USERNAME") ?
-                        PropertyUtil.getSystemPropertiesValue("SMTP_USERNAME") : notificationTemplate.getFromEmail();
-                String smtpPassword = PropertyUtil.getSystemPropertiesValue("SMTP_PASSWORD");
-                Properties props = new Properties();
-                props.put("mail.smtp.host", smtpHost); //SMTP Host
-                props.put("mail.smtp.port", smtpPort); //SMTP Port
-
-                //create Authenticator object to pass in Session.getInstance argument
-                Authenticator auth = new Authenticator() {
-                    //override the getPasswordAuthentication method
-                    protected PasswordAuthentication getPasswordAuthentication() {
-                        return new PasswordAuthentication(smtpUserName, smtpPassword);
-                            }
-                    };
-                Session session = Session.getInstance(props, auth);
-                NotificationService.sendHTMLEmail(session, smtpUserName, smtpUserName, email, notificationTemplate.getSubject(), notificationTemplate.getContentText(), dateUtils.getCurrentDBDate());
+                AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(notificationTemplate.getBusinessUnit(), "CRONS", "EMAIL", "CRONS");
+                TEmailOptions emailOptions = new TEmailOptions();
+                if(agentInfo != null && agentInfo.getAgentOptions() != null
+                        && agentInfo.getAgentOptions().tEmailOptions != null) {
+                    emailOptions = agentInfo.getAgentOptions().tEmailOptions;
+                }
+                NotificationService.sendHTMLEmail(NotificationService.createEmailSession(emailOptions.smtpServer,
+                        emailOptions.smtpPort == null ? "" : emailOptions.smtpPort.toString(),
+                        emailOptions.smtpUserName,
+                        emailOptions.decryptPassword(emailOptions.smtpPwd),
+                        Boolean.parseBoolean(emailOptions.smtpUserAuth),
+                        Boolean.parseBoolean(emailOptions.smtpUseTLS)),
+                        notificationTemplate.getFromEmail(), emailOptions.smtpUserName, email, "", notificationTemplate.getSubject(), notificationTemplate.getContentText(), dateUtils.getCurrentDBDate());
             } catch (Exception e) {
                 throw e;
             }

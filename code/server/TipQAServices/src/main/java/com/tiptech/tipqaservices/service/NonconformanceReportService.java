@@ -1,4 +1,4 @@
-// LINT_TAG 600D1E6B4A5B015841BAFD3AEFFA82C077223042FAFD3444EA01088683184869
+// LINT_TAG CE801B622D9921EF9F950B2533D897BE353037292E786DDFFD46FC56CDFDE811
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -83,7 +83,8 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.File;
@@ -142,6 +143,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Service(value = "NonconformanceReportService")
 @Scope("singleton")
 public class NonconformanceReportService {
+    
+    final static Logger logger = LogManager.getLogger(NonconformanceReportService.class);
     
     @Autowired
     private ServletContext context;
@@ -294,6 +297,7 @@ public class NonconformanceReportService {
                     NotificationService.sendMultiPart(msession, pr.getNcHeaderFrom(), "", toEmail, toUser, pr.getNcHeaderSubject(), body, today, attachments);
                 } catch (Exception e) {
                     e.printStackTrace();
+                    logger.error(e);
                     for (Triple<Nonconform, ReportResponseDTO, T> triple : entry.getValue()) {
                         unsent.add(ImmutableTriple.of(triple.getLeft().getNcsn(), triple.getMiddle(), triple.getRight()));
                     }

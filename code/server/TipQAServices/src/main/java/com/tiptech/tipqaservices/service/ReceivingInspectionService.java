@@ -1,4 +1,4 @@
-// LINT_TAG A0C082DCD1929815FF04355AFE2B21128D0D4DABC5AD43CE0E5B483B47690B39
+// LINT_TAG 65F469A62A141F2E13E6E82D85B860715FF6156D9BEBA77E7F7B6C74ABBB3B13
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2172,7 +2172,7 @@ public class ReceivingInspectionService {
 
         } else {
             // Pull from RI_RESULT
-            recList = receivingDAO.getRiCriteriaRecords(session, buList, req.getRisn());
+            recList = receivingDAO.getRiCriteriaRecords(session, buList, req.getRisn(), "T".equals(riSetup.getReqCritApproval()));
         }
 
         response.setRiCriteriaRecords(recList);
@@ -2961,7 +2961,7 @@ public class ReceivingInspectionService {
 
         if(!"S".equals(rec.getIitype()) || "T".equals(riSetup.getAppliesToSiContract())) {
             validationType = ValidationType.fromString(riSetup.getContractValidate());
-            resultPair = validationService.validateContract(session, rec.getContract(), buList, validationType);
+            resultPair = validationService.validateContract(session, rec.getContract(), businessUnit, buList, validationType);
             addThisFailure(fails, resultPair, validationType, "contract", warningsAccepted);
         }
 
@@ -5697,7 +5697,8 @@ public class ReceivingInspectionService {
         RiCritReqToolsValidationResponseDTO response = new RiCritReqToolsValidationResponseDTO();
         //RICriteriaListResponseDTO riCriteriaListResponse = null;
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        List<RICriteriaRecordDTO> riCriteriaRecordList = receivingDAO.getRiCriteriaRecords(businessUnitList, request.getRisn());
+        RiSetup riSetup = riSetupDAO.getSiConfig(request.getBusinessUnit());
+        List<RICriteriaRecordDTO> riCriteriaRecordList = receivingDAO.getRiCriteriaRecords(businessUnitList, request.getRisn(), "T".equals(riSetup.getReqCritApproval()));
         //riCriteriaListResponse = getRiCriteriaList(request);
         response.setRiCriteriaRecordList(riCriteriaRecordList);
 
@@ -5714,7 +5715,11 @@ public class ReceivingInspectionService {
                         && item.getBusinessUnit().equals(item2.getBusinessUnit()))
                         .collect(Collectors.toList())
                         .size() < 1) {
-                    criteriaRequiredTolsRequestDTO.add(new RiCritRequiredTools(item.getCritSn(), item.getCritCode(), item.getCritRev(), item.getBusinessUnit()));
+                    
+                    long critSn = ((item.getCritSn() != null) ? item.getCritSn().longValue() : 0L);
+                    long critRev = ((item.getCritRev() != null) ? item.getCritRev().longValue() : 0L);
+                    
+                    criteriaRequiredTolsRequestDTO.add(new RiCritRequiredTools(critSn, item.getCritCode(), critRev, item.getBusinessUnit()));
                 }
             }
 

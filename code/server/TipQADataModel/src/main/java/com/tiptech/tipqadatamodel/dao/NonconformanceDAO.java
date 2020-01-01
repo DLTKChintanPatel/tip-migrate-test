@@ -1204,9 +1204,11 @@ public class NonconformanceDAO extends BaseDAO {
             cr1.add(Restrictions.eq("businessUnit", ncSerialCreate.getBusinessUnit()));
             cr1.add(Restrictions.eq("ncTransactSn", ncSerialCreate.getNcTransactSn()));
             NcSerialMaster ncSerialMaster = (NcSerialMaster)cr1.uniqueResult();
-            session.detach(ncSerialMaster);
-            ncCreateMap.put(ncSerialCreate.getNcTransactSn(), ncSerialCreate);
-            response.add(ncSerialMaster);
+            if (ncSerialMaster != null) {
+                session.detach(ncSerialMaster);
+                ncCreateMap.put(ncSerialCreate.getNcTransactSn(), ncSerialCreate);
+                response.add(ncSerialMaster);
+            }
         }
         if(forAssigned && !StringHelper.isNullorEmpty(aLetter) && !isNull(response) && !response.isEmpty()){
             List<NcSerialDisp>  ncSerialDispList = getNcSerialDispListByLetterLine(ncsn, aLetter, lineNumber, businessUnit);

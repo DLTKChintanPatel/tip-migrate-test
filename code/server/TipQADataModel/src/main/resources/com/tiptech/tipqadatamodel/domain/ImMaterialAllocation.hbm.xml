@@ -49,6 +49,10 @@
         <property name="remainingCoolerMinutes" type="java.lang.Long">
           <column name="REMAINING_COOLER_MINUTES" precision="10" scale="0"/>
         </property>
+        
+        <property name="suppressMatAllocToHost" type="string">
+            <column name="SUPPRESS_MAT_ALLOC_TO_HOST" length="1" default="'F'"/>
+        </property>
     </class>
 
   <database-object>

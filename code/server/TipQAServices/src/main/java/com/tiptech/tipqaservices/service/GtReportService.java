@@ -195,12 +195,11 @@ public class GtReportService {
                 tmp.setGroupType("Stock Room Location");
             }
             List<CalibrationScheduleObjDTO> objList = gtReportsDAO.calibrationScheduleObj(req, businessUnitList, grp.getGroupBy(), grp.getgType(), grp.getStockRoom());
-            Long subCount = 0L;
             for(CalibrationScheduleObjDTO obj : objList) {
-                subCount = subCount + obj.getCount();
+                totalCount = totalCount + obj.getCount();
             }
-            tmp.setSubCount(subCount);
-            totalCount = totalCount + subCount;
+
+            tmp.setSubCount(totalCount);
             tmp.setCalibrationScheduleObj(objList);
             reportList.add(tmp);
         }
@@ -376,12 +375,10 @@ public class GtReportService {
         for(PmScheduleDTO grp : scheduleGroups){
             PmScheduleListDTO tmp = new PmScheduleListDTO(grp.getLocation(), grp.getLocationDesc(), grp.getgType(), grp.getStockRoom());
             List<PmScheduleObjDTO> objList = gtReportsDAO.pmScheduleObj(req, businessUnitList, grp.getLocation(), grp.getgType(), grp.getStockRoom());
-            Long subCount = 0L;
             for(PmScheduleObjDTO obj : objList) {
-                subCount = subCount + obj.getCount();
+                totalCount = totalCount + obj.getCount();
             }
-            tmp.setSubCount(subCount);
-            totalCount = totalCount + subCount;
+            tmp.setSubCount(totalCount);
             tmp.setPmScheduleObj(objList);
             reportList.add(tmp);
         }

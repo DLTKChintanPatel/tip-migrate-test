@@ -1,4 +1,4 @@
-// LINT_TAG 910731278EDEDDCAB95E788CC443CA2AE3F58864428BE48C60F08D16B3BE2F2C
+// LINT_TAG 6C63A410D47CD6BA4E31723EA05780EC5FA717A2511BD3C19923185028888EBC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.AcIdAssociation;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsAudit;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
@@ -412,6 +413,9 @@ public class InterfaceToTipQaDAO {
 
     @Autowired
     private GWorkOrderOperationStepsDAO gWorkOrderOperationStepsDAO;
+    
+    @Autowired
+    private AccessControlDAO accessControlDAO;
 
     public Boolean woRoutingOperationStepsChanged(StgWorkOrderOperationSteps stgOp, GWorkOrderOperationSteps gOp) {
         if (Objects.isNull(stgOp.getStepOrderDesc()) || Objects.isNull(stgOp.getOperationCode()) || Objects.isNull(stgOp.getDeptCode())) {
@@ -1833,6 +1837,7 @@ public class InterfaceToTipQaDAO {
                     Boolean warehouseExists = stgWorkOrderDAO.checkIfExistsWarehouse(businessUnit);
                     if (!warehouseExists) {
                         GWarehouse warehouse = new GWarehouse();
+                        warehouse.setBusinessUnit(businessUnit);
                         warehouse.setWarehouse(stgWorkOrder.getWarehouse());
                         warehouse.setRStatus("A");
                         warehouse.setReasonCdScrap(businessUnitObject.getReasonCdScrap());
@@ -5115,15 +5120,22 @@ public class InterfaceToTipQaDAO {
 
                     /*Update AcIds*/
                     if (acIds != null) {
-                        copyProperties(tmPersonnel, acIds, getNullPropertyNames(tmPersonnel));
+                        String[] properties = {"revision"};
+                        String[] defaultAcIdsProperties = Stream.concat(Arrays.stream(getNullPropertyNames(tmPersonnel)), Arrays.stream(properties)).toArray(String[]::new);
+                        
+                        copyProperties(tmPersonnel, acIds, defaultAcIdsProperties);
                         if (stgPersonnel.getrStatus().equals("I")) {
                             acIds.setRStatus("I");
                         }
+                        acIds.setRevision(acIds.getRevision() + 1);
                         acIdsDAO.saveOrUpdateAcIds(acIds, false, agentInfo, logId, logs);
-
+                        // TO-DO: implement same logic for AC_IDS insert
+                        insertNewAcIdAssociation(acIds.getLoginid(), stgPersonnel.getPartBuyer(), EnumTypes.ASSOCIATION_TYPE.BUYER, logId, agentInfo, logs);
+                        insertNewAcIdAssociation(acIds.getLoginid(), stgPersonnel.getPartPlanner(), EnumTypes.ASSOCIATION_TYPE.PLANNER, logId, agentInfo, logs);
+                        
                         /*Inserting into AcIdsAudit*/
                         AcIdsAudit acIdsAudit = new AcIdsAudit();
-                        copyProperties(tmPersonnel, acIdsAudit, getNullPropertyNames(tmPersonnel));
+                        copyProperties(acIds, acIdsAudit, getNullPropertyNames(acIds));
                         acIdsAuditDAO.saveOrUpdateAcIdsAudit(acIdsAudit, true, agentInfo, logId, logs);
                     }
 
@@ -5392,5 +5404,26 @@ public class InterfaceToTipQaDAO {
             }
         }
     }
-
+    
+    private void insertNewAcIdAssociation(String loginId, String association, EnumTypes.ASSOCIATION_TYPE associationType, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) {
+        if (!Objects.isNull(association)) {
+            AcIdAssociation acIdAssociation = accessControlDAO.getLoginAssociation(association, associationType.getValue());
+            if (acIdAssociation == null) {
+                acIdAssociation = new AcIdAssociation();
+                acIdAssociation.setLoginid(loginId);
+                acIdAssociation.setAssociation(association);
+                acIdAssociation.setAssociationType(associationType.getValue());
+                acIdAssociation.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                acIdAssociation.setDateModified(dateUtils.getDateTime());
+                accessControlDAO.addOrDeleteAcIdAssociation(acIdAssociation, true);
+            } else {
+                String errorMessage = "Duplicate Association value (" 
+                                    + association + ", " 
+                                    + associationType.getValue() + ", " 
+                                    + ") Association Type";
+                
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, errorMessage, logs);
+            }
+        }
+    }
 }

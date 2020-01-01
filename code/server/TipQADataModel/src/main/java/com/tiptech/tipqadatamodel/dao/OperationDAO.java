@@ -1,4 +1,4 @@
-// LINT_TAG 14D9F0B2261510821E13A1CC0E98C45B6244FCA6507ED21D2C76EFD6CA86942E
+// LINT_TAG 91338F8EBE0F4C32FF623B47F31308C2E2394598E60A76173E2F0B1F716A503A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -934,6 +934,7 @@ public class OperationDAO extends BaseDAO {
             GOperationExt extensionProperties = new GOperationExt();
             
             BeanUtils.copyProperties(operationRecord, extensionProperties);
+            GOperationExt OldExtProperties = getGRoutingExt(operationRecord);
             
             tx = session.beginTransaction();
             tx.setTimeout(1000);
@@ -952,6 +953,9 @@ public class OperationDAO extends BaseDAO {
             
             extensionProperties.setGOperationPk(newGOperation.getGOperationPk());
             BeanUtils.copyProperties(operationRecord, gOperationHist);
+            if(OldExtProperties != null){
+                extensionProperties.setOperationExtId(OldExtProperties.getOperationExtId());
+            }
             session.saveOrUpdate(extensionProperties);//changed to saveOrUpdate to handle sql exception where operation is not updating in revision
             session.save(gOperationHist);
             if(requiredToolList != null && requiredToolList.size() > 0) {

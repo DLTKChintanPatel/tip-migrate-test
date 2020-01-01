@@ -1,4 +1,4 @@
-// LINT_TAG 920B7344ECE3E093B0F46B339979E486E7D36A6AD880C409DF6352CD102784A1
+// LINT_TAG DA86855DF578DB4308FADF947848F6C6C61602918693DF7C23BF2A3FAC9FC8AE
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -16,7 +16,7 @@ public class ViewAllocationDTO {
     private String cureLoginId;
     private Date dateCured;
     private String ovenAutoclave;
-    
+    private String suppressMatAllocToHost;
     //TCM_INVENTORYTcm
     private String lotCode;
     private String container;
@@ -129,5 +129,6 @@ public class ViewAllocationDTO {
             this.requalificationsAllowed = (this.requalificationLimit - this.requalificationPerformed) > 0;
         }
         this.shelfLifeWipExpirationDate = (Date)element[i++];
+        this.suppressMatAllocToHost = element[i] == null ? "F" : (String)element[i];
     }
 }

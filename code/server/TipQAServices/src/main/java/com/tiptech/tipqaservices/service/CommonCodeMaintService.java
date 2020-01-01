@@ -1,4 +1,4 @@
-// LINT_TAG 7844978F0FB1E73FDEF16ADCC52B422F86EBC7430FCB12BB29D1283CBAB17630
+// LINT_TAG CC050498AF40D2DFD776CC7B7807D51ABE650663B3E132CEE8F8008075C236EC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4102,7 +4102,7 @@ public class CommonCodeMaintService {
         return responselist;
     }
 
-    public GtMasterUsageResponseDTO saveOrUpdateGtMasterUsage(GtMasterUsageRequestDTO req) {
+    public GtMasterUsageResponseDTO saveOrUpdateGtMasterUsage(GtMasterUsageRequestDTO req) throws Exception {
         GtMasterUsageResponseDTO response = new GtMasterUsageResponseDTO();
         GtMasterUsage gtMasterUsage = null;
         GtMasterUsage newGtMasterUsage = new GtMasterUsage();
@@ -4129,6 +4129,8 @@ public class CommonCodeMaintService {
             gtMaster.setLocationCode(req.getLocateCode());
             gtMaster.setDeptNumber(req.getDeptNumber());
             gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
+            gtMaster.setDateModified(dateUtils.getCurrentDBDate());
+            gtMaster.setWhoModified(userInfo.getLoginId());
             gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
 
         }
@@ -4154,7 +4156,7 @@ public class CommonCodeMaintService {
 
     }
 
-    public GtPreventMaintenanceResponseListDTO saveOrUpdateGtPreventMaintenance(GtPreventMaintenanceRequestDTO req) {
+    public GtPreventMaintenanceResponseListDTO saveOrUpdateGtPreventMaintenance(GtPreventMaintenanceRequestDTO req) throws Exception {
         GtPreventMaintenanceResponseListDTO response = new GtPreventMaintenanceResponseListDTO();
         GtPreventMaintenance newgtPreventMaintenance = gtPreventMaintenanceDAO.getGtPreventMaintenance(req.getBusinessUnit(),req.getToolNum(), req.getPmType(), req.getGtPmSn()); //new GtPreventMaintenance();
         if (newgtPreventMaintenance == null) {
@@ -4176,6 +4178,8 @@ public class CommonCodeMaintService {
             gtMaster.setCalUses(req.getPmCalUses());
             gtMaster.setTotalNumUses(req.getPmTotalNumUses());
             gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
+            gtMaster.setDateModified(dateUtils.getCurrentDBDate());
+            gtMaster.setWhoModified(userInfo.getLoginId());
             gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
         }    
 
@@ -4304,7 +4308,7 @@ public class CommonCodeMaintService {
         return response;
     }
 
-    public GtMasterCalibrationResponseDTO saveorupdateGtMasterCalibration(GtMasterCalibrationRequestDTO req) {
+    public GtMasterCalibrationResponseDTO saveorupdateGtMasterCalibration(GtMasterCalibrationRequestDTO req) throws Exception {
         GtMasterCalibrationResponseDTO response = new GtMasterCalibrationResponseDTO();
         //List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         GtMaster gtMaster = null;
@@ -4330,6 +4334,8 @@ public class CommonCodeMaintService {
             gtMaster.setCalibrationCost(req.getCalibrationCost());
             gtMaster.setToolFamily(req.getToolFamily());
             gtMaster.setPassFail(req.getPassFail());
+            gtMaster.setDateModified(dateUtils.getCurrentDBDate());
+            gtMaster.setWhoModified(userInfo.getLoginId());
             gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
 
             PropertyHelper.copyProperties(req, response);
@@ -4378,7 +4384,7 @@ public class CommonCodeMaintService {
         return response;
     }
 
-    public GtMasterPropertyRecordResponseDTO saveandupdateGtMasterPropertyRecord(GtMasterPropertyRecordRequestDTO req) {
+    public GtMasterPropertyRecordResponseDTO saveandupdateGtMasterPropertyRecord(GtMasterPropertyRecordRequestDTO req) throws Exception {
         GtMasterPropertyRecordResponseDTO response = new GtMasterPropertyRecordResponseDTO();
 
         //List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
@@ -4411,6 +4417,8 @@ public class CommonCodeMaintService {
             gtMaster.setExtendedCost(req.getExtendedCost());
             gtMaster.setFedSupplyCode(req.getFedSupplyCode());
             gtMaster.setFedSupplyClass(req.getFedSupplyClass());
+            gtMaster.setDateModified(dateUtils.getCurrentDBDate());
+            gtMaster.setWhoModified(userInfo.getLoginId());
             gtMasterDAO.saveOrUpdateGtMaster(gtMaster, false);
 
             PropertyHelper.copyProperties(req, response);

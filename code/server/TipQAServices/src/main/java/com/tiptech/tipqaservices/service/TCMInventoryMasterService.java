@@ -1,4 +1,4 @@
-// LINT_TAG A9EE913040F3CA031D5D648D3F7D5270D3ACD93A4DCB00F4E0F42B714A21F962
+// LINT_TAG 7E80169F9D5A28FDA4083B5609BCD8448153E7D5985B47051F8C12A1E5BE84A9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -536,6 +536,7 @@ public class TCMInventoryMasterService {
                 materialAllocation.setCoolerExpirationDate(null);
                 materialAllocation.setShelfLifeWipExpirationDate(inventory.getShelfLifeWipExpirationDate());
                 if(gItemMasterExtRecord != null) {
+		    materialAllocation.setSuppressMatAllocToHost(gItemMasterExtRecord.getSuppressMatAllocToHost());
                     materialAllocation.setRemainingCoolerMinutes(gItemMasterExtRecord.getCoolerLifeMinutes());
                 } else {
                     materialAllocation.setRemainingCoolerMinutes(null);
@@ -711,35 +712,37 @@ public class TCMInventoryMasterService {
                     snLowerLevel.setIssuedQuantity(snLowerLevel.getIssuedQuantity() - transactionQuantity);
                     traceableConfigurationListDAO.saveOrUpdateSnLowerLevel(snLowerLevel);
                 }
-                GHostTrans gHostTrans = new GHostTrans();
-                gHostTrans.setModuleCode("TCM");
-                gHostTrans.setQaOrderNumber(materialAllocation.getWorkOrder());
-                gHostTrans.setQtyAccepted(allocationStatus.getTransactionType().equals("P") ?
-                        new BigDecimal(-transactionQuantity) : new BigDecimal(transactionQuantity));
-                gHostTrans.setHostOrderNumber(allocationStatus.getHostTransactionTypeId());
-                gHostTrans.setInventoryUom(gLotTransResponse.gLotTransactions.getUnitOfMeasure());
-                gHostTrans.setPartRevision(gLotTransResponse.gLotTransactions.getPartRevision());
-                gHostTrans.setWarehouse(gLotTransResponse.gLotTransactions.getHostOrganization());
-                gHostTrans.setPartNumber(gLotTransResponse.gLotTransactions.getHostOrganization());
-                gHostTrans.setDateCompleted(dateUtils.getCurrentDBDate());
-                gHostTrans.setTranstat("R");
-                gHostTrans.setBusinessUnit(materialAllocation.getBusinessUnit());
-                gHostTrans.setProjectId(gLotTransResponse.gLotTransactions.getProjectId());
-                gHostTrans.setTaskId(gLotTransResponse.gLotTransactions.getTaskId());
-                gHostTrans.setLocatorId(gLotTransResponse.gLotTransactions.getLocatorId());
-                gHostTransDAO.saveOrUpdateGHostTrans(gHostTrans, true);
+                if("F".equals(materialAllocation.getSuppressMatAllocToHost()) || materialAllocation.getSuppressMatAllocToHost()==null) {
+                    GHostTrans gHostTrans = new GHostTrans();
+                    gHostTrans.setModuleCode("TCM");
+                    gHostTrans.setQaOrderNumber(materialAllocation.getWorkOrder());
+                    gHostTrans.setQtyAccepted(allocationStatus.getTransactionType().equals("P") ?
+                            new BigDecimal(-transactionQuantity) : new BigDecimal(transactionQuantity));
+                    gHostTrans.setHostOrderNumber(allocationStatus.getHostTransactionTypeId());
+                    gHostTrans.setInventoryUom(gLotTransResponse.gLotTransactions.getUnitOfMeasure());
+                    gHostTrans.setPartRevision(gLotTransResponse.gLotTransactions.getPartRevision());
+                    gHostTrans.setWarehouse(gLotTransResponse.gLotTransactions.getHostOrganization());
+                    gHostTrans.setPartNumber(gLotTransResponse.gLotTransactions.getHostOrganization());
+                    gHostTrans.setDateCompleted(dateUtils.getCurrentDBDate());
+                    gHostTrans.setTranstat("R");
+                    gHostTrans.setBusinessUnit(materialAllocation.getBusinessUnit());
+                    gHostTrans.setProjectId(gLotTransResponse.gLotTransactions.getProjectId());
+                    gHostTrans.setTaskId(gLotTransResponse.gLotTransactions.getTaskId());
+                    gHostTrans.setLocatorId(gLotTransResponse.gLotTransactions.getLocatorId());
+                    gHostTransDAO.saveOrUpdateGHostTrans(gHostTrans, true);
 
-                GHostTransDisp gHostTransDisp = new GHostTransDisp();
-                gHostTransDisp.setTranstat("R");
-                gHostTransDisp.setBusinessUnit(materialAllocation.getBusinessUnit());
-                gHostTransDisp.setModuleCode("TCM");
-                gHostTransDisp.setQaOrderNumber(materialAllocation.getWorkOrder());
-                gHostTransDisp.setQuantity(allocationStatus.getTransactionType().equals("P") ?
-                        new BigDecimal(-transactionQuantity) : new BigDecimal(transactionQuantity));
-                gHostTransDisp.setHostOrderNumber(allocationStatus.getHostTransactionTypeId());
-                gHostTransDisp.setLotCode(gLotTransResponse.gLotTransactions.getLotNumber());
-                gHostTransDisp.setShelfLifeExpire(gLotTransResponse.gLotTransactions.getExpirationDate());
-                gHostTransDispDAO.saveOrUpdateGHostTrans(gHostTransDisp, true);
+                    GHostTransDisp gHostTransDisp = new GHostTransDisp();
+                    gHostTransDisp.setTranstat("R");
+                    gHostTransDisp.setBusinessUnit(materialAllocation.getBusinessUnit());
+                    gHostTransDisp.setModuleCode("TCM");
+                    gHostTransDisp.setQaOrderNumber(materialAllocation.getWorkOrder());
+                    gHostTransDisp.setQuantity(allocationStatus.getTransactionType().equals("P") ?
+                            new BigDecimal(-transactionQuantity) : new BigDecimal(transactionQuantity));
+                    gHostTransDisp.setHostOrderNumber(allocationStatus.getHostTransactionTypeId());
+                    gHostTransDisp.setLotCode(gLotTransResponse.gLotTransactions.getLotNumber());
+                    gHostTransDisp.setShelfLifeExpire(gLotTransResponse.gLotTransactions.getExpirationDate());
+                    gHostTransDispDAO.saveOrUpdateGHostTrans(gHostTransDisp, true);
+                }
             }
             
             

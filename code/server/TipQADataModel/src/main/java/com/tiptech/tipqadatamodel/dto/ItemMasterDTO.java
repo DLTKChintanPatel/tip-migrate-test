@@ -1,4 +1,4 @@
-// LINT_TAG 8FB61F22F4AB0B0D87E297C14B1A93FF827F31C33873E99B83906B59600D029E
+// LINT_TAG 691E6C46300ACB8E88F9206F50715E089C7D1BC2F22A555E7E74E55C929CCC7C
 /*
  */
 package com.tiptech.tipqadatamodel.dto;
@@ -133,7 +133,10 @@ public class ItemMasterDTO {
     private String sendBuyerMatOverConsNotif;
     private String requireManufactureDate;
     private Long warnDaysPastManufacture;
-    
+    private String suppressMatAllocToHost;
+
+
+
     // non-db fields
     private boolean itemMakeBoolean;
     private boolean itemBuyBoolean;
@@ -141,6 +144,15 @@ public class ItemMasterDTO {
     private boolean riPlanningRequiredBoolean;
     private String itemTypeFullName;
     
+
+    public String getSuppressMatAllocToHost() {
+        return suppressMatAllocToHost;
+    }
+
+    public void setSuppressMatAllocToHost(String suppressMatAllocToHost) {
+        this.suppressMatAllocToHost = suppressMatAllocToHost;
+    }
+
     public ItemMasterDTO() {
     }
 

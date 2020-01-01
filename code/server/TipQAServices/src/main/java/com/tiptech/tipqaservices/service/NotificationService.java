@@ -1,4 +1,4 @@
-// LINT_TAG 57C555F54201190365830A5C4D5824571C1432A77F04B4B7BDB26E135E23EC2E
+// LINT_TAG 807825571F571EFEE31C8040A9BACCC9F00C91DDCC0F78B6B0C67DD00470DDB0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -275,39 +275,6 @@ public class NotificationService {
         return response;
     }
     
-    public SendNotificationResponseDTO sendEmailNotification(SendNotificationRequestDTO request) {
-        SendNotificationResponseDTO response = new SendNotificationResponseDTO();
-        AcIds loginIdObj = businessUnitDao.getAcIds(request.getRecipientTo());
-        String email = loginIdObj.getEmail();
-        if(!StringHelper.isNullorEmpty(email)) {
-            try {
-                String smtpHost = PropertyUtil.getSystemPropertiesValue("SMTP_HOST");
-                String smtpPort = PropertyUtil.getSystemPropertiesValue("SMTP_PORT");
-                String smtpUserName = PropertyUtil.getSystemPropertiesValue("SMTP_USERNAME");
-                String smtpPassword = PropertyUtil.getSystemPropertiesValue("SMTP_PASSWORD");
-                Properties props = new Properties();
-                props.put("mail.smtp.host", smtpHost); //SMTP Host
-                props.put("mail.smtp.port", smtpPort); //SMTP Port
-
-                //create Authenticator object to pass in Session.getInstance argument
-                Authenticator auth = new Authenticator() {
-                    //override the getPasswordAuthentication method
-                    protected PasswordAuthentication getPasswordAuthentication() {
-                        return new PasswordAuthentication(smtpUserName, smtpPassword);
-                            }
-                    };
-                Session session = Session.getInstance(props, auth);
-                sendEmail(session, smtpUserName, smtpUserName, email, "TIPQA Alert", request.getMessageText(), dateUtils.getCurrentDBDate());
-                response.setSuccess(true);
-            } catch (Exception e) {
-                logger.error("Email not sent", e);
-            }
-        } else {
-            response.setMessage("Email not on file");
-        }
-        return response;
-    }
-    
     private static void sendEmail(Session session, String fromEmail, String userName, String toEmail, String subject, String body, Date sentDate){
         try {
             MimeMessage msg = new MimeMessage(session);
@@ -407,22 +374,25 @@ public class NotificationService {
         return createEmailSession(smtpHost, smtpPort, smtpUserName, smtpPassword, true, true);
     }
     public static Session createEmailSession(String smtpHost, String smtpPort, String smtpUserName, String smtpPassword, boolean userAuth, boolean useTls) {
-       Properties props = new Properties();
-        // need to test first
-        props.put("mail.smtp.auth", userAuth);
-        props.put("mail.smtp.starttls.enable", useTls);
+
+        Properties props = new Properties();
         props.put("mail.smtp.host", smtpHost); //SMTP Host
         props.put("mail.smtp.port", smtpPort); //SMTP Port
 
-        //create Authenticator object to pass in Session.getInstance argument
+        if (userAuth) {
+            props.put("mail.smtp.auth", userAuth);
+            props.put("mail.smtp.starttls.enable", useTls);
+        }
+
         Authenticator auth = new Authenticator() {
             //override the getPasswordAuthentication method
             protected PasswordAuthentication getPasswordAuthentication() {
                 return new PasswordAuthentication(smtpUserName, smtpPassword);
             }
         };
-        Session session = Session.getInstance(props, auth);
-        return session; 
+        Session session = Session.getInstance(props, userAuth ? auth : null);
+
+        return session;
     }
     
     public static String testSmtpConnection(String smtpHost, String smtpPort, String smtpUserName, String smtpPassword) {
@@ -437,9 +407,15 @@ public class NotificationService {
             transport.connect(smtpHost, Integer.parseInt(smtpPort), smtpUserName, smtpPassword);
             transport.close();
         } catch (AuthenticationFailedException e) {
-            statusMessage = "PLEASE_ENTER_A_VALID_USERNAME_PASSWORD_COMBINATION";
+            e.printStackTrace();
+            if (userAuth) {
+                statusMessage = "PLEASE_ENTER_A_VALID_USERNAME_PASSWORD_COMBINATION";
+            }
+            logger.error(e);
         } catch (MessagingException ex) {
+            ex.printStackTrace();
             statusMessage = ex.toString();
+            logger.error(ex);
         }
         return statusMessage;
     }
@@ -449,52 +425,18 @@ public class NotificationService {
      * @param fromEmail alias for from email
      * @param userName SMTP user name
      * @param toEmail the email recipients email address
+     * @param ccEmail the email CC recipients email address
      * @param subject email subject
      * @param htmlBody the content of the email
      * @param sentDate date of sending email
      * @throws Exception when error occurred
      */
-    public static void sendHTMLEmail(Session session, String fromEmail, String userName, String toEmail, String subject, String htmlBody, Date sentDate) throws Exception {
-        try {
-            if(session == null) {
-                session = getDefaultEmailSession();
-            }
-            MimeMessage msg = new MimeMessage(session);
-            msg.addHeader("format", "flowed");
-//            msg.addHeader("Content-Transfer-Encoding", "8bit");
-            if (StringUtils.isBlank(fromEmail)) {
-                fromEmail = defaultFrom;
-            }
-            msg.setFrom(new InternetAddress(fromEmail));
-            msg.setSubject(subject, "UTF-8");
-            msg.setContent(
-                  htmlBody,
-                 "text/html");
-            msg.setSentDate(sentDate);
-            msg.setRecipients(Message.RecipientType.TO, InternetAddress.parse(toEmail, false));
-            Transport.send(msg);
-        } catch (SendFailedException ex) {
-            ex.printStackTrace();
-            if( ex.getClass() == SendFailedException.class && ex.getInvalidAddresses() != null && ex.getInvalidAddresses().length > 0) {
-                if(ExceptionUtils.getRootCauseMessage(ex) != null && ExceptionUtils.getRootCauseMessage(ex).indexOf("Spamhaus") != -1){
-                    throw new Exception (ExceptionUtils.getRootCauseMessage(ex));
-                }else{
-                    throw new Exception("INVALID_EMAIL_ADDRESS");
-                }               
-            }
-            throw ex;
-        }
-    }
-    
     public static void sendHTMLEmail(Session session, String fromEmail, String userName, String toEmail, String ccEmail, String subject, String htmlBody, Date sentDate) throws Exception {
         try {
-            if(session == null) {
-                session = getDefaultEmailSession();
-            }
-            session.getProperties().put("mail.smtp.starttls.enable", "true");
+            
             MimeMessage msg = new MimeMessage(session);
             msg.addHeader("format", "flowed");
-//            msg.addHeader("Content-Transfer-Encoding", "8bit");
+
             if (StringUtils.isBlank(fromEmail)) {
                 fromEmail = defaultFrom;
             }
@@ -511,17 +453,14 @@ public class NotificationService {
             Transport.send(msg);
         } catch (SendFailedException ex) {
             ex.printStackTrace();
+            logger.error(ex);
             if( ex.getClass() == SendFailedException.class && ex.getInvalidAddresses() != null && ex.getInvalidAddresses().length > 0) {
-                if(ExceptionUtils.getRootCauseMessage(ex) != null && ExceptionUtils.getRootCauseMessage(ex).indexOf("Spamhaus") != -1){
-                    throw new Exception (ExceptionUtils.getRootCauseMessage(ex));
-                }else{
-                    throw new Exception("INVALID_EMAIL_ADDRESS");
-                }               
+                throw new Exception("INVALID_EMAIL_ADDRESS : "+ExceptionUtils.getRootCauseMessage(ex));
             }
             throw ex;
         }
     }
-    
+   
     public void reinitializeNotifications() throws SQLException, Exception {
         Date timeNow = dateUtils.getCurrentDBDate();
         List<GNotification> gNotifications = gNotificationDao.getSavedNotificationRecord(timeNow);

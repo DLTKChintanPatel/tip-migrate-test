@@ -380,6 +380,11 @@ whenever sqlerror exit sql.sqlcode
 @o191209b.sql
 @o191210a.sql
 @o191217a.sql
+@o191220a.sql
+@o191226a.sql
+@o191226b.sql
+@o191226c.sql
+@o191230a.sql
 spool off
 SET FEEDBACK ON
 exit

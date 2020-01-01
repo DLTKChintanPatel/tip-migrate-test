@@ -1,20 +1,17 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2019
-    mods by: Paul
-       date: 12/17/2019
-   versions: 10.0.0.09
-      issue: 39027
-       desc: Make change to display_key to differentiate NC/CA assigned to and NC/CA task plan assigned to
- New Fields: 
+    mods by: Enosis
+       date: 12/22/2019
+      issue: 1587
+       desc: N/A
 */
 
 DECLARE 
   filename varchar(10);
   res NUMBER;
 BEGIN
-  filename := 'o191217a';
-  
+  filename := 'o191226c';
   res := update_begin_step(filename, '10.0.0.09');
   if res = 1 then
     Begin
@@ -28,9 +25,12 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 
+		Execute Immediate
+		'ALTER TABLE G_ITEM_MASTER_EXT ADD SUPPRESS_MAT_ALLOC_TO_HOST VARCHAR2(1 CHAR) DEFAULT ''F''';
 		
 		Execute Immediate
-        'UPDATE Q_FIELD SET DISPLAY_KEY = ''TASK_ASSIGNED_TO'' WHERE ID IN (840, 841)';
+		'UPDATE G_ITEM_MASTER_EXT SET SUPPRESS_MAT_ALLOC_TO_HOST = ''F'' WHERE SUPPRESS_MAT_ALLOC_TO_HOST IS NULL';
+		
 		
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
@@ -42,3 +42,5 @@ BEGIN
   End If;	 
 END;
 /
+
+

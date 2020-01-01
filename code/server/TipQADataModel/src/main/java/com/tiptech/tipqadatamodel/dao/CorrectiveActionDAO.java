@@ -1,4 +1,4 @@
-// LINT_TAG D6A210033B6CDC498B2D8831FB212FE77E6A867230A48E42D182FAB7A2F1645E
+// LINT_TAG BCD4EA0B6E42BA8F2262FE97691BE1A86B49CF412758215E581B9A369381E83B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -326,34 +326,34 @@ public class CorrectiveActionDAO extends BaseDAO {
                 sql.append("AND REL.NC_TYPE = :ncTypeToLimitTo) ");
             }
             if(req.getCaNumber() != null) {
-                sql.append("AND CORRECT.CANUMBER = :caNumber ");
+                sql.append("AND CORRECT.CANUMBER like :caNumber ");
             }
             if(req.getPartNumber() != null) {
-                sql.append("AND CORRECT.CA_PN = :partNumber ");
+                sql.append("AND CORRECT.CA_PN like :partNumber ");
             }
             if(req.getReceiverNumber() != null) {
-                sql.append("AND CORRECT.CA_REC_NUM = :receiverNumber ");
+                sql.append("AND CORRECT.CA_REC_NUM like :receiverNumber ");
             }
             if(req.getWorkOrder() != null) {
-                sql.append("AND CORRECT.WORK_ORDER = :workOrder ");
+                sql.append("AND CORRECT.WORK_ORDER like :workOrder ");
             }
             if(req.getSupplier() != null) {
-                sql.append("AND CORRECT.CA_SUPPLIER = :supplier ");
+                sql.append("AND CORRECT.CA_SUPPLIER like :supplier ");
             }
             if(req.getSummary() != null) {
-                sql.append("AND CORRECT.CA_SUMMARY + :summary ");
+                sql.append("AND CORRECT.CA_SUMMARY like :summary ");
             }
             if(req.getCommodityCode() != null) {
-                sql.append("AND CORRECT.CA_COMMODITY = :commodityCode ");
+                sql.append("AND CORRECT.CA_COMMODITY like :commodityCode ");
             }
             if(req.getFactoryCode() != null) {
-                sql.append("AND CORRECT.CA_FACTORY_CODE = :factoryCode ");
+                sql.append("AND CORRECT.CA_FACTORY_CODE like :factoryCode ");
             }
             if(req.getLocationCode() != null) {
-                sql.append("AND CORRECT.CA_LOCATION = :locationCode ");
+                sql.append("AND CORRECT.CA_LOCATION like :locationCode ");
             }
             if(req.getCustomer() != null) {
-                sql.append("AND CORRECT.CUSTOMER_NUMBER = :customer ");
+                sql.append("AND CORRECT.CUSTOMER_NUMBER like :customer ");
             }
             if(req.getDateCreated() != null) {
                 sql.append("AND CAST(CORRECT.CA_DATE_CREAT AS DATE) = :dateCreated ");
@@ -365,16 +365,16 @@ public class CorrectiveActionDAO extends BaseDAO {
                 sql.append("AND CAST(CORRECT.DATE_MODIFIED AS DATE) = :dateModified ");
             }
             if(req.getProject() != null) {
-                sql.append("AND CORRECT.CA_PROJECT = :project ");
+                sql.append("AND CORRECT.CA_PROJECT like :project ");
             }
             if(req.getProgramCode() != null) {
-                sql.append("AND CORRECT.CA_PROGRAMCODE = :programCode ");
+                sql.append("AND CORRECT.CA_PROGRAMCODE like :programCode ");
             }
             if(req.getPartCriticalityCode() != null) {
-                sql.append("AND CORRECT.CA_PART_CRITICALITY = :partCriticalityCode ");
+                sql.append("AND CORRECT.CA_PART_CRITICALITY like :partCriticalityCode ");
             }
             if(req.getProductGroup() != null) {
-                sql.append("AND CORRECT.PRODUCT_GROUP = :productGroup ");
+                sql.append("AND CORRECT.PRODUCT_GROUP like :productGroup ");
             }
                 
             sql.append("ORDER BY CORRECT.CASN \n");

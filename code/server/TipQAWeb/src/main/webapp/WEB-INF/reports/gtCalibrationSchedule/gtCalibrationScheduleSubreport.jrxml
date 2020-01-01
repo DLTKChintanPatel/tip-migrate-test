@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.3.1.final using JasperReports Library version 6.3.1  -->
-<!-- 2019-08-07T07:33:26 -->
+<!-- Created with Jaspersoft Studio version 6.4.3.final using JasperReports Library version 6.4.3  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="gtCalibrationScheduleSubreport" pageWidth="842" pageHeight="595" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="842" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="5" uuid="25e9e7a4-fea2-4296-9b0e-0452286e2858">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="com.jaspersoft.studio.unit." value="pixel"/>
@@ -28,7 +27,7 @@
 		<band splitType="Stretch"/>
 	</background>
 	<detail>
-		<band height="105" splitType="Immediate">
+		<band height="131" splitType="Immediate">
 			<textField>
 				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="210" height="15" backcolor="#CCCCCC" uuid="7066df54-7f62-46ef-b28a-eadcfe9337f4">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -288,6 +287,13 @@
 				</textElement>
 				<text><![CDATA[Standard]]></text>
 			</staticText>
+			<textField>
+				<reportElement positionType="Float" x="0" y="110" width="100" height="12" uuid="c0fd84b8-35f6-4843-91f1-e40f9ee3df9f"/>
+				<textElement>
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Sub Count: " + $F{subCount}]]></textFieldExpression>
+			</textField>
 		</band>
 	</detail>
 </jasperReport>

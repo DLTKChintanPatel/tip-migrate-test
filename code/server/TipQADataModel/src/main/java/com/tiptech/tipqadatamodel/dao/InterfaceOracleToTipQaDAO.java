@@ -1,4 +1,4 @@
-// LINT_TAG 975F52BC46D7E1DCCC0E019FC8FA0EA567DB5478B186F1FFFDB72A6939FBD4D0
+// LINT_TAG 47E3BB3F477F7E943291AB4BE819795F5EBFE013D4B8AA9CE6A16344971365F5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3669,7 +3669,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgRouting.setRouteDesc((String) queryResult[5]);
                         stgRouting.setMrpRouteRev((String) queryResult[6]);
                         stgRouting.setStepOrder((queryResult[7] != null)? ((BigDecimal)queryResult[7]).longValue() : 0L); // default not given
-                        stgRouting.setOperationCode((queryResult[8] != null)? (String) queryResult[8] : "  ");
+                        stgRouting.setOperationCode((queryResult[8] != null)? queryResult[8].toString().toUpperCase() : "  ");
                         stgRouting.setStepOrderDesc((String) queryResult[9]);
                         stgRouting.setDeptCode((queryResult[10] != null)? queryResult[10].toString() : "");
                         stgRouting.setRoutingSequenceId((queryResult[11] != null)? ((BigDecimal)queryResult[11]).longValue() : 1L);
@@ -3765,7 +3765,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgOperation.setBusinessUnit(agentInfo.getBusinessUnit());
 
                         stgOperation.setOrganizationId(queryResult[1].toString());
-                        stgOperation.setOperationCode((String) queryResult[2]);
+                        stgOperation.setOperationCode(queryResult[2].toString().toUpperCase());
                         stgOperation.setOperationDesc((queryResult[3] != null) ? queryResult[3].toString() : "");
                         stgOperation.setDepartmentCode((String) queryResult[4]);
                         stgOperation.setDepartmentId((queryResult[5] != null) ? ((BigDecimal) queryResult[5]).longValue() : 0L);  // default not given

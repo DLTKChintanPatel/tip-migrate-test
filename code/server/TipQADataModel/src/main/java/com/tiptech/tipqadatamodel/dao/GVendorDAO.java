@@ -267,25 +267,14 @@ public class GVendorDAO extends BaseDAO{
                         "   LEFT JOIN G_VENDOR_SITES \n" +
                         "     ON (G_VENDOR.V_NUMBER = G_VENDOR_SITES.V_NUMBER) \n" +
                         "         AND (G_VENDOR.BUSINESS_UNIT = G_VENDOR_SITES.BUSINESS_UNIT) \n" +
-                        "   FULL OUTER JOIN SR_STAT_CHANGE SSC \n" +
-                        "     ON (G_VENDOR.V_NUMBER = SSC.V_NUMBER) \n" +
-                        "         AND (G_VENDOR.BUSINESS_UNIT = SSC.BUSINESS_UNIT) \n" +
-                        " FULL OUTER JOIN ( \n" +
-                            "SELECT \n" +
-                                "MAX(sr_stat_change_pk) AS sscp, \n" +
-                                "v_number, \n" +
-                                "site_code, \n" +
-                                "business_unit \n" +
-                            "FROM \n" +
-                                "sr_stat_change \n" +
-                            "GROUP BY \n" +
-                                "v_number, \n" +
-                                "site_code, \n" +
-                                "business_unit \n" +
-                        ") sr_stat_change1 ON ( sr_stat_change1.sscp = ssc.sr_stat_change_pk \n" +
-                                               "AND sr_stat_change1.v_number = ssc.v_number \n" +
-                                               "AND sr_stat_change1.site_code = ssc.site_code \n" +
-                                               "AND sr_stat_change1.business_unit = ssc.business_unit ) \n" +
+                        " LEFT JOIN sr_stat_change SSC \n" +
+                        "	ON  (G_VENDOR.V_NUMBER = SSC.V_NUMBER) \n" +
+                        "           AND (G_VENDOR.BUSINESS_UNIT = SSC.BUSINESS_UNIT) \n" +
+                        "           AND (G_VENDOR_SITES.SITE_CODE = SSC.SITE_CODE)\n" +
+                        "           AND SSC.SR_STAT_CHANGE_PK  = (\n" +
+                        "               SELECT MAX(SR_STAT_CHANGE_PK) FROM sr_stat_change ssc1 WHERE ( (G_VENDOR.V_NUMBER = SSC1.V_NUMBER) \n" +
+                        "                   AND (G_VENDOR.BUSINESS_UNIT = SSC1.BUSINESS_UNIT) \n" +
+                        "                   AND (G_VENDOR_SITES.SITE_CODE = SSC1.SITE_CODE)))" +
                         "  WHERE G_VENDOR.R_STATUS = 'A' \n");
         
                         if (!StringHelper.isNullorEmpty(req.getSupplier())){

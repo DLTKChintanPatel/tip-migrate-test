@@ -1,4 +1,4 @@
-// LINT_TAG 1D56D5A88DC0A68AFFA4342FD8F271E31583BEAF7B88203430A64A543BAEAFED
+// LINT_TAG 183DF83EB539755F1C2F0760C9CFDB91527A5515699AFD4C0B7F6A5DA8C3BC82
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -226,6 +226,14 @@ public class SupplierPerformanceNonconformanceService {
         ncRate.setTrueRating(trueRating);
         ncRate.setFinalRating(finalRating);
         
+        logger.debug("TotalPieces: " + totalPieces);
+        logger.debug("TotalLots: " + totalLots);
+        logger.debug("WtPcs: " + wtPcs);
+        logger.debug("Wtlots: " + wtLots);
+        logger.debug("NcPcsEval: " + ncPcsEval);
+        logger.debug("NcLotsEval: " + ncLotsEval);
+        logger.debug("TrueRating: " + trueRating);
+        logger.debug("FinalRating: " + finalRating);
     }
     
     public SpNcRate getPriorMonthNcRating(SrVendorRateQm priorSrVendorRateQm) {
