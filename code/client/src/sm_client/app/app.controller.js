@@ -1,4 +1,4 @@
-// LINT_TAG D13AC3C172A99485B49F3FF52932B369C329592DDD979E89999981035880A345
+// LINT_TAG 6B0D5C3F1246923616982D2788402C521EF7076FC294409C746B0EFF407173D7
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3558,11 +3558,11 @@ class AppController extends ComponentController {
                                 "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmGtInactiveToolsRpt245 ? this.userData.gtData.gtAccessMap.GTfrmGtInactiveToolsRpt245.accessType : "N"
                             },
                             {
-                                "isVisible":  this.userCanViewPageForGt('GTfrmGtOverdueAssetsRpt245'),
+                                "isVisible":  this.userCanViewPageForGt('GTfrmGtOverdueToolsRpt245'),
                                 "name":       lang.OVERDUE_ASSETS,
                                 "url":        "app.codemaintenance.gtoverdueassets", // app.gageandtool.gtprocess
                                 "parentName": "app.codemaintenance.gtoverdueassets",
-                                "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmGtOverdueAssetsRpt245 ? this.userData.gtData.gtAccessMap.GTfrmGtOverdueAssetsRpt245.accessType : "N"
+                                "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmGtOverdueToolsRpt245 ? this.userData.gtData.gtAccessMap.GTfrmGtOverdueToolsRpt245.accessType : "N"
                             }
                         ]
                     }
