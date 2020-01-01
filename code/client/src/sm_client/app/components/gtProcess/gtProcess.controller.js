@@ -1,4 +1,4 @@
-// LINT_TAG DF7FEF624F83FA9C6FC2097EC5A48503A548BAAB35734C41D8CEBB6C751A9BEC
+// LINT_TAG FB6F953E7546E2AC106AB0FD8943E4740B868C548A20FE9A28A021D683761C4D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -691,11 +691,15 @@ class GtProcessController extends ComponentController {
         if (this.processReport.reportOption == "currentToolNumber") {
             params.toolNumList = [];
             params.toolNumList.push(this.domain.gtSelectRow.toolNum);
+            params.gtsnList = [];
+            params.gtsnList.push(this.domain.gtSelectRow.gtsn);
         } else if (this.processReport.reportOption == "selectedToolNumbers") {
             let selectedRows = this.domain.allSelectedListRows;
             params.toolNumList = selectedRows.map(item => item.toolNum);
+            params.gtsnList = selectedRows.map(item => item.gtsn);
         } else {
             params.toolNumList = this.domain.allSelectedListRows.map(item => item.toolNum);
+            params.gtsnList = this.domain.allSelectedListRows.map(item => item.gtsn);
         }
         return params;
     }
