@@ -9525,4 +9525,4 @@ CA_TASK_PLAN_WARNING = Any Corrective Action Code and Corrective or Preventive A
 CA_DESCRIPTION_TASK_PLAN_WARN = Please refer to the Task Planning window for all information associated with this Corrective Action Document.
 REMOVAL_FILTER_CAUSES_LONG_RUN_TIME = Removal of one these filters could result in a longer run time.
 OVERDUE_ASSETS=Overdue Assets
-
+TOOL = Tool
