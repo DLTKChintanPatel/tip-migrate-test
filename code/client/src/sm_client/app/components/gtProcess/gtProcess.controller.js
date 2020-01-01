@@ -1,4 +1,4 @@
-// LINT_TAG 8CC262131CB6E106D66B4F60F353B8A7AE897C954A77D4FB3E2AE9992286CB03
+// LINT_TAG DF7FEF624F83FA9C6FC2097EC5A48503A548BAAB35734C41D8CEBB6C751A9BEC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -695,7 +695,7 @@ class GtProcessController extends ComponentController {
             let selectedRows = this.domain.allSelectedListRows;
             params.toolNumList = selectedRows.map(item => item.toolNum);
         } else {
-            params.toolNumList = this.domain.GtListData.map(item => item.toolNum);
+            params.toolNumList = this.domain.allSelectedListRows.map(item => item.toolNum);
         }
         return params;
     }

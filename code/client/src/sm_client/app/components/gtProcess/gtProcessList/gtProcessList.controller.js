@@ -1,4 +1,4 @@
-// LINT_TAG 8AF68367AF7A6566D325F8347B03624EC4F0FE08C17B6705D16755CD72FAC585
+// LINT_TAG 17A47FE362F29ED0510D6C492D78F5942F8EFF4C04DD5577276CADDE671BF295
 'use strict';
 import $log from 'hlog';
 import GtProcessController from '../gtProcess.controller';
@@ -228,6 +228,9 @@ class GtProcessListController extends GtProcessController {
             'editing.allowDeleting': false,
             'editing.allowAdding':   false,
         };
+        gridConfig.selection = {
+            "mode": 'multiple'
+        };
         gridConfig.paginate = false;
         gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.scrolling.rowRenderingMode = 'virtual';
@@ -279,6 +282,7 @@ class GtProcessListController extends GtProcessController {
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
+            this.domain.allSelectedListRows = e.selectedRowsData;
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
