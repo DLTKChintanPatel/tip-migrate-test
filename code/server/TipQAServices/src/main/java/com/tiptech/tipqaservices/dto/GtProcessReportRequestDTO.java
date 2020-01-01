@@ -1,4 +1,4 @@
-// LINT_TAG B8D101A3DEF8D749BCD241B5FF6D63FA99D66AD6358BE0D93207BAB5405DEED0
+// LINT_TAG C50A2E62BB7CF200FAD47136AC2A697E056F3BF785579F7C469C2763DD1DE1A5
 
 package com.tiptech.tipqaservices.dto;
 
@@ -17,6 +17,8 @@ public class GtProcessReportRequestDTO extends BaseRequestDTO{
     private boolean printResGrpBoxBeforeInspectionCriteria;
     private List<String> toolNumList;
     private String calType;
+    private Long gtsn;
+    private List<Long> gtsnList;
 
     public String getToolNum() {
         return toolNum;
@@ -104,5 +106,21 @@ public class GtProcessReportRequestDTO extends BaseRequestDTO{
 
     public void setCalType(String calType) {
         this.calType = calType;
+    }
+
+    public Long getGtsn() {
+        return gtsn;
+    }
+
+    public void setGtsn(Long gtsn) {
+        this.gtsn = gtsn;
+    }
+
+    public List<Long> getGtsnList() {
+        return gtsnList;
+    }
+
+    public void setGtsnList(List<Long> gtsnList) {
+        this.gtsnList = gtsnList;
     }
 }

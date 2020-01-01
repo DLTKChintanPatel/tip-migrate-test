@@ -1,4 +1,4 @@
-// LINT_TAG B233566919AAA196667744DAB5A222710547478A19FAB3ABEC707F271EC05DC5
+// LINT_TAG F4ABF261D38262A4B058995FFB2224160C60DEA2D3C87B20669ABC8F525A7229
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalCriteriaSpecificCalibrationDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalRecordDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalStdUsedDAO;
@@ -31,6 +32,8 @@ import com.tiptech.tipqadatamodel.domain.GtRrResults;
 import com.tiptech.tipqadatamodel.domain.GtPreventMaintenance;
 import com.tiptech.tipqadatamodel.domain.GtStockRoom;
 import com.tiptech.tipqadatamodel.domain.GtType;
+import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CalibrationScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.CalibrationScheduleListDTO;
 import com.tiptech.tipqadatamodel.dto.CalibrationScheduleObjDTO;
@@ -174,6 +177,9 @@ public class GtReportService {
     
     @Autowired
     private GtCalStdUsedDAO gtCalStdUsedDAO;
+    
+    @Autowired
+    private AttachmentsDAO attachmentsDAO;
 
     public ReportResponseDTO generateCalibrationSchedule(GtCalibrationScheduleDTO req) throws JRException {
         ReportResponseDTO response = new ReportResponseDTO();
@@ -633,15 +639,13 @@ public class GtReportService {
     
     public ReportResponseDTO generateGtProcessReport(GtProcessReportRequestDTO request) throws JRException, FileNotFoundException, IOException, Throwable {
         ReportResponseDTO response = new ReportResponseDTO();
-        
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator
+                + "WEB-INF" + File.separator + "reports" + File.separator
+                + "gtProcessReport" + File.separator + "GtProcessReport.jasper";
         if ("listOfAllToolNumbers".equals(request.getReportOption())) {
             response = fillJasperReportForAllGtProcess(request);
         } else {
-            String webAppContextPath = context.getRealPath("");
-            String compiledReportFilePath = webAppContextPath + File.separator
-                    + "WEB-INF" + File.separator + "reports" + File.separator
-                    + "gtProcessReport" + File.separator + "GtProcessReport.jasper";
-
             String reportTempFolder = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "GTProcessReport";
             File parentFolder = new File(webAppContextPath + "WEB-INF" + File.separator + "reports");
             String strDate = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH-mm-ss-SSS"));
@@ -653,21 +657,49 @@ public class GtReportService {
                 throw new Throwable("No report to print");
             } else if (file.mkdirs() && parentFolder.exists() && parentFolder.canWrite()) {
                 List<String> toolNumList = request.getToolNumList();
-                for (String toolNum : toolNumList) {
+                List<Long> gtsnList = request.getGtsnList();
+                for (int i = 0; i < toolNumList.size(); i++) {
                     GtProcessReportRequestDTO req = new GtProcessReportRequestDTO();
                     copyProperties(request, req);
-                    req.setToolNum(toolNum);
-                    ReportResponseDTO responsePdf = this.fillGtProcessReport(compiledReportFilePath, req);
+                    req.setToolNum(toolNumList.get(i));
+                    req.setGtsn(gtsnList.get(i));
+                    List <AttachmentRequestDTO> attachmentList = new ArrayList<>();
+                    ReportResponseDTO responsePdf = this.fillGtProcessReport(compiledReportFilePath, req, attachmentList);
 
-                    if (toolNumList.size() == 1) {
+                    if (toolNumList.size() == 1 && (!request.isPrintRelatedAttachments() || (request.isPrintRelatedAttachments() && attachmentList.isEmpty()))) {
                         response = responsePdf;
                         return response;
                     }
-                    OutputStream pdfOutStream = new FileOutputStream(actualfolderPath + File.separator + responsePdf.getFilename());
-                    if(responsePdf.getAttachment() != null) {
-                        pdfOutStream.write(responsePdf.getAttachment());
+
+                    String insideFolderName = responsePdf.getFilename().replace(".pdf","");
+                    File insideFolder = new File(actualfolderPath + File.separator + insideFolderName);
+                    if(insideFolder.mkdir()) {
+                        OutputStream pdfOutStream = new FileOutputStream(actualfolderPath+ File.separator + insideFolderName
+                                +File.separator + responsePdf.getFilename());
+                        if(responsePdf.getAttachment() != null) {
+                            pdfOutStream.write(responsePdf.getAttachment());
+                        }
+                        pdfOutStream.close();
+                        if (request.isPrintRelatedAttachments()) {
+                            for (AttachmentRequestDTO attachmentGroup : attachmentList) {
+                                if(attachmentGroup.getAttachmentGrp() == 0) {
+                                    continue;
+                                }
+                                List <AttachmentResponseDTO> attachmentResponseList = getAttachmentListForReport(attachmentGroup.getAttachmentGrp(), request.getBusinessUnit(), attachmentGroup.getModuleType());
+                                for (AttachmentResponseDTO attachmentResponse : attachmentResponseList) {
+                                    OutputStream attachmentOutputStream = new FileOutputStream(actualfolderPath+ File.separator + insideFolderName
+                                        +File.separator + attachmentResponse.getFilename());
+                                    if(attachmentResponse.getAttachment() != null) {
+                                        attachmentOutputStream.write(attachmentResponse.getAttachment());
+                                    }
+                                    attachmentOutputStream.close();
+                                }
+                            }
+                        }
+
+                    } else {
+                        throw new IOException("No write permission");
                     }
-                    pdfOutStream.close();
                 }
                 ZipOutputStream reportZip = new ZipOutputStream(new FileOutputStream(actualfolderPath + ".zip"));
                 reportService.convertToZipIncludingSubFolders(file, reportZip, actualfolderPath);
@@ -689,10 +721,10 @@ public class GtReportService {
         return response;
     }
     
-    public ReportResponseDTO fillGtProcessReport(String compiledReportFilePath, GtProcessReportRequestDTO request) throws JRException, Throwable {
+    public ReportResponseDTO fillGtProcessReport(String compiledReportFilePath, GtProcessReportRequestDTO request, List <AttachmentRequestDTO> attachmentList) throws JRException, Throwable {
         ReportResponseDTO response = new ReportResponseDTO();
         List<GtProcessItemDTO> gtProcessReportData = new ArrayList<>();
-        GtProcessItemDTO gtProcessItem = gtProcessDAO.getGtProcessItemForReport(request.getBusinessUnit(), request.getToolNum());
+        GtProcessItemDTO gtProcessItem = gtProcessDAO.getGtProcessItemForReport(request.getBusinessUnit(), request.getToolNum(), request.getGtsn());
         if(gtProcessItem == null) {
             throw new Throwable("GtProcess record not found for asset number: "+ request.getToolNum());
         }
@@ -743,7 +775,7 @@ public class GtReportService {
         parameters.put("includeCriteria", request.isIncludeInspectionCriteria());
         parameters.put("measurementDetailsWithCriteria", "printWithCriteria".equals(request.getMeasurements()));
         parameters.put("includeMeasurement", request.isIncludeDetailedMeasurement());
-        parameters.put("sqlString", request.isShowSqlQueryOnReport()? gtProcessDAO.getGtProcessReportSql(true) : null );
+        parameters.put("sqlString", request.isShowSqlQueryOnReport()? gtProcessDAO.getGtProcessReportSql(true, !isNull(request.getGtsn())) : null );
         parameters.put("showGraphicHeader", request.isIncludeImageOnHeader());
         parameters.put("showResultBeforeCriteria", request.isPrintResGrpBoxBeforeInspectionCriteria());
         parameters.put("gtProcessResult", gtProcCalibResultData);
@@ -1059,5 +1091,37 @@ public class GtReportService {
         reportService.exportToPdf(jasperPrint, response, "GT Process Listing Report For All GT.pdf"); //TODO
 
         return response;
+    }
+    
+    public List<AttachmentResponseDTO> getAttachmentListForReport(Long grp, String businessUnit) throws SQLException {
+         return getAttachmentListForReport(grp, businessUnit, "RI");
+     }
+     public List<AttachmentResponseDTO> getAttachmentListForReport(Long grp, String businessUnit, String moduleType) throws SQLException {
+        List <AttachmentResponseDTO> responseList = new ArrayList<>();
+        AttachmentRequestDTO aRequest = new AttachmentRequestDTO();
+        aRequest.setAttachmentGrp(grp);
+        aRequest.setBusinessUnit(businessUnit);
+        aRequest.setrStatus("A");
+        aRequest.setModuleType(moduleType);
+        if (aRequest.getAtSn() == 0 && aRequest.getAttachmentGrp() > 0) {
+            List<AttachmentResponseDTO> responses = attachmentsDAO.getAttachmentList(aRequest);
+            
+            if (responses != null && responses.size() > 0) {
+                for (AttachmentResponseDTO response : responses) {
+                    AttachmentRequestDTO tempRequest = new AttachmentRequestDTO();
+                
+                    tempRequest.setAtSn(response.getAtSn());
+                    tempRequest.setAtRev(response.getAtRev());
+                    tempRequest.setAttachmentGrp(response.getAttachmentGrp());
+                    tempRequest.setBusinessUnit(response.getBusinessUnit());
+
+                    tempRequest.setModuleType(aRequest.getModuleType());
+                    tempRequest.setrStatus(aRequest.getrStatus());
+                    responseList.add(attachmentsDAO.getAttachment(tempRequest));
+                }
+                
+            } 
+        }        
+        return responseList;
     }
 }

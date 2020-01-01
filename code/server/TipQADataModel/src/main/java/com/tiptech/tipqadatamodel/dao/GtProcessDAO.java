@@ -1,4 +1,4 @@
-// LINT_TAG 5BB2C8A2673F41989831E6D02B3E3109158EF52A79920D607F87926C2F495A20
+// LINT_TAG 43FD89ED1E49ECB0DE9D2492C196E16E3807D1D5FE226D03EF084BD41DEAC81D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import static java.util.Objects.isNull;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
@@ -415,14 +416,18 @@ public class GtProcessDAO extends BaseDAO {
         session.save(skillOverride);
     }
     
-    public GtProcessItemDTO getGtProcessItemForReport(String businessUnit, String toolNum) {
+    public GtProcessItemDTO getGtProcessItemForReport(String businessUnit, String toolNum, Long gtsn) {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(4096);
-        sql.append(getGtProcessReportSql(false));
+        sql.append(getGtProcessReportSql(false, !isNull(gtsn)));
         
         NativeQuery query = session.createNativeQuery(sql.toString());
-
-        query.setParameter("toolNum", toolNum);
+        if (isNull(gtsn)) {
+            query.setParameter("toolNum", toolNum);
+        }
+        else {
+            query.setParameter("gtsn", gtsn);
+        }
         query.setParameter("businessUnit", businessUnit);
         
         Object[] item = (Object[]) query.uniqueResult();
@@ -475,7 +480,7 @@ public class GtProcessDAO extends BaseDAO {
     
     
     
-    public String getGtProcessReportSql(boolean isSelectAll) {
+    public String getGtProcessReportSql(boolean isSelectAll, boolean isGtsn) {
         StringBuilder sql = new StringBuilder(4096);
         
         if (isSelectAll) {
@@ -506,7 +511,12 @@ public class GtProcessDAO extends BaseDAO {
         sql.append("GT_CAL_RECORD.COMM_REF_NUM AS CAL_COMM_REF_NUM \n");
         sql.append("FROM GT_MASTER \n" );
         sql.append("LEFT JOIN GT_CAL_RECORD ON (GT_MASTER.TOOL_NUM = GT_CAL_RECORD.TOOL_NUM) ");
-        sql.append("WHERE GT_MASTER.TOOL_NUM = :toolNum \n");
+        if (isGtsn) {
+            sql.append("WHERE GT_CAL_RECORD.GTSN = :gtsn \n");
+        }
+        else {
+            sql.append("WHERE GT_MASTER.TOOL_NUM = :toolNum \n");    
+        }
         sql.append("AND GT_MASTER.BUSINESS_UNIT = :businessUnit \n");
         
         return sql.toString();
