@@ -1,4 +1,4 @@
-// LINT_TAG E939C06DF29FC4108E19175DE5D188DCDC70D6CDC802D37B5328407C816FB49E
+// LINT_TAG DF258898E08F638CD7FE503944E32EC9BD6154C524D451A1D6B9B7570A95C78D
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -123,7 +123,7 @@ class SmProcessCapabilityController extends SupplierMasterController {
     initAttachmentBars() {
         this.commentAttachSettings = {
             "isViewOnly":          false,
-            "moduleType":          "CA",
+            "moduleType":          "SR",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,

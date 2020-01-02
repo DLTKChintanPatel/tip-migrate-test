@@ -1,4 +1,4 @@
-// LINT_TAG F7A3C49A703E6F441C509E0542660C1C34F01299F3A36110747B64E19B541023
+// LINT_TAG 28405C76BECD15FDE129A53375C04D9622B994F182DFF7F0789FE47E14BB2F98
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -141,39 +141,99 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
 
         gridConfig.onCellClick = (e) => {
             if ((e.data && e.data.businessUnit != self.userData.businessUnit) || !this.gridCanEdit || this.domain.isGtMasterRecReadOnly) {
-                e.component.columnOption("pmType", "allowEditing", false);
-                e.component.columnOption("VNumber", "allowEditing", false);
-                e.component.columnOption("commRefNum", "allowEditing", false);
-                e.component.columnOption("maintainedIntOrExt", "allowEditing", false);
-                e.component.columnOption("certificateNum", "allowEditing", false);
-                e.component.columnOption("lastPmDate", "allowEditing", false);
-                e.component.columnOption("pmDueDate", "allowEditing", false);
-                e.component.columnOption("intervalType", "allowEditing", false);
-                e.component.columnOption("intervalsQtyToDate", "allowEditing", false);
-                e.component.columnOption("pmLastIntervalCompleted", "allowEditing", false);
-                e.component.columnOption("pmIntervalFrequency", "allowEditing", false);
-                e.component.columnOption("pmIntervalsDue", "allowEditing", false);
-                e.component.columnOption("pmFrequency", "allowEditing", false);
-                e.component.columnOption("pmCalUses", "allowEditing", false);
-                e.component.columnOption("pmTotalNumUses", "allowEditing", false);
+                if (e.rowType == 'data' && e.column.dataField == 'pmType') {
+                    e.component.columnOption("pmType", "allowEditing", false);
+                }
+                if (e.rowType == 'data' && e.column.dataField == 'VNumber') {
+                    e.component.columnOption("VNumber", "allowEditing", false);
+                }
+                if (e.rowType == 'data' && e.column.dataField == 'commRefNum') {
+                    e.component.columnOption("commRefNum", "allowEditing", false);
+                }
+                if (e.rowType == 'data' && e.column.dataField == 'maintainedIntOrExt') {
+                    e.component.columnOption("maintainedIntOrExt", "allowEditing", false);
+                }
+                if (e.rowType == 'data' && e.column.dataField == 'certificateNum') {
+                    e.component.columnOption("certificateNum", "allowEditing", false);
+                }
+                if (e.rowType == 'data' && e.column.dataField == 'lastPmDate') {
+                    e.component.columnOption("lastPmDate", "allowEditing", false);
+                }
+                if (e.rowType == 'data' && e.column.dataField == 'pmDueDate') {
+                    e.component.columnOption("pmDueDate", "allowEditing", false);
+                }
+                if (e.rowType == 'data' && e.column.dataField == 'intervalType') {
+                    e.component.columnOption("intervalType", "allowEditing", false);
+                }
+                if (e.rowType == 'data' && e.column.dataField == 'intervalsQtyToDate') {
+                    e.component.columnOption("intervalsQtyToDate", "allowEditing", false);
+                }
+                if (e.rowType == 'data' && e.column.dataField == 'pmLastIntervalCompleted') {
+                    e.component.columnOption("pmLastIntervalCompleted", "allowEditing", false);
+                }
+                if (e.rowType == 'data' && e.column.dataField == 'pmIntervalFrequency') {
+                    e.component.columnOption("pmIntervalFrequency", "allowEditing", false);
+                }
+                if (e.rowType == 'data' && e.column.dataField == 'pmIntervalsDue') {
+                    e.component.columnOption("pmIntervalsDue", "allowEditing", false);
+                }
+                if (e.rowType == 'data' && e.column.dataField == 'pmFrequency') {
+                    e.component.columnOption("pmFrequency", "allowEditing", false);
+                }
+                if (e.rowType == 'data' && e.column.dataField == 'pmCalUses') {
+                    e.component.columnOption("pmCalUses", "allowEditing", false);
+                }
+                if (e.rowType == 'data' && e.column.dataField == 'pmTotalNumUses') {
+                    e.component.columnOption("pmTotalNumUses", "allowEditing", false);
+                }
             } else {
-                e.component.columnOption("pmType", "allowEditing", true);
-                e.component.columnOption("VNumber", "allowEditing", true);
-                e.component.columnOption("commRefNum", "allowEditing", true);
-                e.component.columnOption("maintainedIntOrExt", "allowEditing", true);
-                e.component.columnOption("certificateNum", "allowEditing", true);
-                e.component.columnOption("lastPmDate", "allowEditing", true);
-                e.component.columnOption("lastPmDate", "dataType", "date");
-                e.component.columnOption("pmDueDate", "dataType", "date");
-                e.component.columnOption("pmDueDate", "allowEditing", true);
-                e.component.columnOption("intervalType", "allowEditing", e.data.pmType == 'Interval' ? true : false);
-                e.component.columnOption("intervalsQtyToDate", "allowEditing", e.data.pmType == 'Interval' ? true : false);
-                e.component.columnOption("pmLastIntervalCompleted", "allowEditing", e.data.pmType == 'Interval' ? true : false);
-                e.component.columnOption("pmIntervalFrequency", "allowEditing", e.data.pmType == 'Interval' ? true : false);
-                e.component.columnOption("pmIntervalsDue", "allowEditing", e.data.pmType == 'Interval' ? true : false);
-                e.component.columnOption("pmFrequency", "allowEditing", e.data.pmType == 'Uses' ? true : false);
-                e.component.columnOption("pmCalUses", "allowEditing", e.data.pmType == 'Uses' ? true : false);
-                e.component.columnOption("pmTotalNumUses", "allowEditing", e.data.pmType == 'Uses' ? true : false);
+                if (e.rowType == 'data' && e.column.dataField == 'pmType') {
+                    e.component.columnOption("pmType", "allowEditing", true);
+                }
+                if (e.rowType == 'data' && e.column.dataField == 'VNumber') {
+                    e.component.columnOption("VNumber", "allowEditing", true);
+                }
+                if (e.rowType == 'data' && e.column.dataField == 'commRefNum') {
+                    e.component.columnOption("commRefNum", "allowEditing", true);
+                }
+                if (e.rowType == 'data' && e.column.dataField == 'maintainedIntOrExt') {
+                    e.component.columnOption("maintainedIntOrExt", "allowEditing", true);
+                }
+                if (e.rowType == 'data' && e.column.dataField == 'certificateNum') {
+                    e.component.columnOption("certificateNum", "allowEditing", true);
+                }
+                if (e.rowType == 'data' && e.column.dataField == 'lastPmDate') {
+                    e.component.columnOption("lastPmDate", "allowEditing", true);
+                    e.component.columnOption("lastPmDate", "dataType", "date");
+                }
+                if (e.rowType == 'data' && e.column.dataField == 'pmDueDate') {
+                    e.component.columnOption("pmDueDate", "dataType", "date");
+                    e.component.columnOption("pmDueDate", "allowEditing", true);
+                }
+                if (e.rowType == 'data' && e.column.dataField == 'intervalType') {
+                    e.component.columnOption("intervalType", "allowEditing", e.data.pmType == 'Interval' ? true : false);
+                }
+                if (e.rowType == 'data' && e.column.dataField == 'intervalsQtyToDate') {
+                    e.component.columnOption("intervalsQtyToDate", "allowEditing", e.data.pmType == 'Interval' ? true : false);
+                }
+                if (e.rowType == 'data' && e.column.dataField == 'pmLastIntervalCompleted') {
+                    e.component.columnOption("pmLastIntervalCompleted", "allowEditing", e.data.pmType == 'Interval' ? true : false);
+                }
+                if (e.rowType == 'data' && e.column.dataField == 'pmIntervalFrequency') {
+                    e.component.columnOption("pmIntervalFrequency", "allowEditing", e.data.pmType == 'Interval' ? true : false);
+                }
+                if (e.rowType == 'data' && e.column.dataField == 'pmIntervalsDue') {
+                    e.component.columnOption("pmIntervalsDue", "allowEditing", e.data.pmType == 'Interval' ? true : false);
+                }
+                if (e.rowType == 'data' && e.column.dataField == 'pmFrequency') {
+                    e.component.columnOption("pmFrequency", "allowEditing", e.data.pmType == 'Uses' ? true : false);
+                }
+                if (e.rowType == 'data' && e.column.dataField == 'pmCalUses') {
+                    e.component.columnOption("pmCalUses", "allowEditing", e.data.pmType == 'Uses' ? true : false);
+                }
+                if (e.rowType == 'data' && e.column.dataField == 'pmTotalNumUses') {
+                    e.component.columnOption("pmTotalNumUses", "allowEditing", e.data.pmType == 'Uses' ? true : false);
+                }
             }
 
             if (self.preventiveMaintenanceDataEdited == true) {
