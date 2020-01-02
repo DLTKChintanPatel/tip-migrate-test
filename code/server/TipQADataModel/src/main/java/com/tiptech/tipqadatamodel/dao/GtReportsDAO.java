@@ -1,4 +1,4 @@
-// LINT_TAG 140772ABE4518EF4190050E866D10890DB895D76A0977AAD7F51A6F9B9DF390A
+// LINT_TAG 83DF61F4B1B1B1FB6A638E65A4F5F6721E18184DB36A92DA8D69EF9C5F5E433C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -623,26 +623,14 @@ public class GtReportsDAO {
         return sql;
     }
     
-    public static String getSQLQueryForGtRRAnalysis(long gtrrsn, String businessUnit) {
+    public static String getSQLQueryForGtRRAnalysis() {
         return new StringBuilder().append("SELECT * FROM GT_RR_HEADER\n")
-                .append("where GTRRSN ='").append(gtrrsn).append("'\n")
-                .append("and business_unit = '").append(businessUnit).append("'\n")
+                .append("where GTRRSN = :gtrrsn \n")
+                .append("and business_unit = :businessUnit\n")
                 .append("order by GTRRSN").toString();
     }
     
-    public static String getSQLQueryForGtMasterReport(String gType, String stockRoom, String businessUnit, List<String> buList) {
-        StringBuilder builder = new StringBuilder();
-        boolean addComma = false;
-        for (String s : buList) {
-            if (addComma) {
-                builder.append(", ");
-            }
-            builder.append("'");
-            builder.append(s);
-            builder.append("'");
-            addComma = true;
-        }
-        String businessUnitList = builder.toString();
+    public static String getSQLQueryForGtMasterReport() {
         
         StringBuilder sql = new StringBuilder(4096);
         
@@ -664,27 +652,27 @@ public class GtReportsDAO {
         sql.append("LEFT JOIN AC_IDS AC_IDS3 ON ( GT_MASTER.TECHNICIAN = AC_IDS3.LOGINID ) \n");
         sql.append("LEFT JOIN G_ITEM_MASTER G_ITEM_MASTER ON \n");
         sql.append("               ( GT_MASTER.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ) \n");
-        sql.append("       AND ( G_ITEM_MASTER.BUSINESS_UNIT IN (").append(businessUnitList).append(")) \n");
+        sql.append("       AND ( G_ITEM_MASTER.BUSINESS_UNIT IN (:buList )) \n");
         sql.append("LEFT JOIN G_LOCATION_CODES G_LOCATION_CODES ON \n");
         sql.append("               ( GT_MASTER.LOCATION_CODE = G_LOCATION_CODES.LOCATE_CODE )\n");
-        sql.append("       AND ( G_LOCATION_CODES.BUSINESS_UNIT IN (").append(businessUnitList).append(")) \n");
+        sql.append("       AND ( G_LOCATION_CODES.BUSINESS_UNIT IN (:buList )) \n");
         sql.append("LEFT JOIN GT_LOCATION GT_LOCATION ON \n");
         sql.append("               ( GT_MASTER.LOCATION = GT_LOCATION.LOCATION ) \n");
         sql.append("       AND ( GT_MASTER.STOCK_ROOM = GT_LOCATION.STOCK_ROOM ) \n");
         sql.append("       AND ( GT_MASTER.GTYPE = GT_LOCATION.GTYPE ) \n");
-        sql.append("       AND ( GT_LOCATION.BUSINESS_UNIT IN (").append(businessUnitList).append(")) \n");
+        sql.append("       AND ( GT_LOCATION.BUSINESS_UNIT IN (:buList )) \n");
         sql.append("WHERE 1 = 1 \n");
-        sql.append("       AND ( GT_MASTER.GTYPE = '").append(gType).append("' ) \n");
-        sql.append("       AND ( GT_MASTER.STOCK_ROOM = '").append(stockRoom).append("' ) \n");
-        sql.append("       AND ( GT_MASTER.BUSINESS_UNIT = '").append(businessUnit).append("' ) \n");
+        sql.append("       AND ( GT_MASTER.GTYPE = :gType ) \n");
+        sql.append("       AND ( GT_MASTER.STOCK_ROOM = :stockRoom ) \n");
+        sql.append("       AND ( GT_MASTER.BUSINESS_UNIT = :businessUnit ) \n");
         sql.append("       AND GT_MASTER.R_STATUS = 'A' \n");
         sql.append("       AND EXISTS ( \n");
         sql.append("              SELECT AC.*\n");
         sql.append("              FROM AC_GT_ACCESS AC \n");
-        sql.append("              WHERE AC.BUSINESS_UNIT = '").append(businessUnit).append("' \n");
+        sql.append("              WHERE AC.BUSINESS_UNIT = :businessUnit \n");
         sql.append("                  AND AC.GTYPE = GT_MASTER.GTYPE \n");
         sql.append("                  AND AC.STOCK_ROOM = GT_MASTER.STOCK_ROOM \n");
-        sql.append("                  AND AC.SECURITY_GROUP IN ( 'ADMIN', 'SUPERUSER' )) \n");
+        sql.append("                  AND AC.SECURITY_GROUP IN ( :securityGroupList )) \n");
         sql.append("ORDER BY GT_MASTER.TOOL_NUM ASC \n");
         
         return sql.toString();

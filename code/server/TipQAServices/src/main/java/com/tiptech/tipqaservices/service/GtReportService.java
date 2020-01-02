@@ -1,4 +1,4 @@
-// LINT_TAG 30F3DDBEAD7AB2DAFD1331B1D86102B5C5313129E9C29FE8C645DCC9298ECDCA
+// LINT_TAG CE7365AFECCBB0979D2D7F69DC99C7B158EE0971B4DB2A8F95EECE362DD2AD6A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -640,7 +640,7 @@ public class GtReportService {
         
         if(request.isShowSqlQueryOnReport()) {
             parameters.put("showSqlQuery", Boolean.TRUE);
-            parameters.put("sqlQuery", GtReportsDAO.getSQLQueryForGtMasterReport(gtMaster.getGtype(), gtMaster.getStockRoom(), request.getBusinessUnit(), buList));
+            parameters.put("sqlQuery", GtReportsDAO.getSQLQueryForGtMasterReport());
         }
         
         //Property Record
@@ -932,9 +932,7 @@ public class GtReportService {
         parameters.put("OneEmptyRecord", oneEmptyRecord);
         if(request.isShowSqlQueryOnReport()) {
             parameters.put("showSqlQuery", Boolean.TRUE);
-            parameters.put("sqlQuery", GtReportsDAO.getSQLQueryForGtRRAnalysis(
-                    gtRrDetailList.get(0).getGtrrsn(),
-                    gtRrDetailList.get(0).getBusinessUnit()));
+            parameters.put("sqlQuery", GtReportsDAO.getSQLQueryForGtRRAnalysis());
         }
 
         long start = System.currentTimeMillis();
