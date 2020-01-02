@@ -1,4 +1,4 @@
-// LINT_TAG 29C99DA5B02E9A894F53B5B30FDB8ADD79DCB62A9E1AA13045D0DC71FC0F3F22
+// LINT_TAG FF6C3D50CFFB01DAA0E3CB5105D1075B833C0D08BE122459F3F93E11870312B1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -618,6 +618,7 @@ class GtProcessController extends ComponentController {
             'printResGrpBoxBeforeInspectionCriteria': false,
             'calType':                                this.domain.currentProcessChoice
         };
+        this.includeInspectionCriteriaChanged();
         angular.element('#GtProcessReportModal').modal('show');
     }
 

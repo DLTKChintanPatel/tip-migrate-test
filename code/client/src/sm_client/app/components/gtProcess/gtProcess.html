@@ -36,7 +36,7 @@
                 ng-hide="vm.domain.gtSelectRow.status == 'I'" ng-click="vm.triggerSave()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
             <button class="btn" title="Cancel" ng-disabled="!vm.domain.recordEdited || (vm.domain.gtSelectRow.businessUnit != vm.userData.businessUnit)"
                 ng-hide="vm.domain.gtSelectRow.status == 'I'" ng-click="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-            <button class="btn" title="Report" ng-click="vm.openReportModal()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+            <button class="btn" title="Report" ng-click="vm.openReportModal()" ng-disabled="!vm.domain.gtSelectRow.toolNum"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
         </div>
     </h4>
 </div>
