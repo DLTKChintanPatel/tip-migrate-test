@@ -1,4 +1,4 @@
-// LINT_TAG 45BEF6C8C95AA264325DFCA243113D2B9ADE0BF75DD96D87A691F15EBE0D6EC1
+// LINT_TAG D0A587E341833FB9F6BEAF679ECBC25A49D3A94E6972A238D98D0ED1BDFA21F3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,18 +9,24 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.dto.CalibrationScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.CalibrationScheduleObjDTO;
 import com.tiptech.tipqadatamodel.dto.CertificationLetterDTO;
+import com.tiptech.tipqadatamodel.dto.GtCalibrationHistoryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtCalibrationHistorySubReportDTO;
+import com.tiptech.tipqadatamodel.dto.GtCalibrationHistorySubSubReportDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalibrationScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.GtCertificationLetterDTO;
 import com.tiptech.tipqadatamodel.dto.GtPmScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.PmScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.PmScheduleObjDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import static java.util.Objects.isNull;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -39,6 +45,9 @@ public class GtReportsDAO {
     
     @Autowired
     private SessionFactory sessionFactory;
+    
+    @Autowired
+    DateUtils dateUtils;
     
     public List<CalibrationScheduleDTO> calibrationScheduleGroup(GtCalibrationScheduleDTO req, List<String> businuessUnitList){
         StringBuilder sql = new StringBuilder(2048);
@@ -621,5 +630,294 @@ public class GtReportsDAO {
             sql.append(" AND GT_MASTER.CAL_INT_OR_EXT = 'I' \n");
         }
         return sql;
+    }
+    
+    public List<GtCalibrationHistorySubReportDTO> getCalibrationHistoryReportData(GtCalibrationHistoryRequestDTO req) {
+        List<GtCalibrationHistorySubReportDTO> calibrationHistorySubReports = new ArrayList();
+        Session session = sessionFactory.getCurrentSession();
+        String sb = getCalibrationHistoryReportSql(req);
+        
+        NativeQuery query = session.createNativeQuery(sb);
+        query.setParameter("businessUnit", req.getBusinessUnit());
+        if(!isNull(req.getDateCreatedFrom())){
+            query.setParameter("dateCompletedFrom", req.getDateCreatedFrom());
+        }
+        if(!isNull(req.getDateCreatedTo())){
+            query.setParameter("dateCompletedTo", dateUtils.addDay(req.getDateCreatedTo(), 1));
+        }
+        if(!isNullorEmpty(req.getStockRoom())) {
+            query.setParameter("stockRoom", req.getStockRoom());
+        }
+        if(!isNullorEmpty(req.getToolNum())) {
+            query.setParameter("toolNum", req.getToolNum());
+        }
+        if(!isNullorEmpty(req.getCategory())) {
+            query.setParameter("category", req.getCategory());
+        }
+        if(!isNullorEmpty(req.getLocation())) {
+            query.setParameter("location", req.getLocation());
+        }
+        if(!isNullorEmpty(req.getLocationCode())) {
+            query.setParameter("locationCode", req.getLocationCode());
+        }
+        if(!isNullorEmpty(req.getGtStatusCode())) {
+            query.setParameter("statuCode", req.getLocationCode());
+        }
+        if(!isNullorEmpty(req.getGtype())) {
+            query.setParameter("gtype", req.getGtype());
+        }
+        if(!isNullorEmpty(req.getWorkCenter())) {
+            query.setParameter("workCenter", req.getWorkCenter());
+        }
+        
+        List<Object[]> results = query.list();
+                 
+        Map<String, GtCalibrationHistorySubReportDTO> gtCalibrationHistoryMap = new HashMap<>();
+        SimpleDateFormat formatter = new SimpleDateFormat("MM/DD/YYYY");
+        if(results != null && !results.isEmpty()) {
+            for(Object[] result : results) {
+                GtCalibrationHistorySubSubReportDTO subgroupDTO = new GtCalibrationHistorySubSubReportDTO();
+                subgroupDTO.setAssetNum((String) result[0]);
+                subgroupDTO.setDateLastCal(result[10] != null ? 
+                        formatter.format((Date) result[10])
+                        : "");
+                subgroupDTO.setDateNextCalDue(result[11] != null ? 
+                        formatter.format((Date) result[11])
+                        : "");
+                subgroupDTO.setDateStarted(result[5] != null ? 
+                        formatter.format((Date) result[5])
+                        : "");
+                subgroupDTO.setDateCompleted(result[8] != null ? 
+                        formatter.format((Date) result[8])
+                        : "");
+                subgroupDTO.setStartEmp((String) result[6]);
+                subgroupDTO.setFinishEmp((String) result[12]);
+                subgroupDTO.setCertNum((String) result[13]);
+                subgroupDTO.setStatus((String) result[16]);
+                subgroupDTO.setNcNumber((String) result[18]);
+                
+                String groupValue = null;
+                Date groupValueDate = null;
+                String groupDesc = null;
+                
+                int groupValueIndex = findGroupByValueIndexForCalibrationHistory(req.getGroupBy()!= null ? req.getGroupBy() : "");
+                if(groupValueIndex != -1) {
+                    if("AN".equals(req.getGroupBy()) || "WC".equals(req.getGroupBy())) {
+                        groupValue = (String) result[groupValueIndex];
+                    } else {
+                        groupValueDate = (Date) result[groupValueIndex];
+                    }
+                }
+                if("AN".equals(req.getGroupBy())) {
+                    groupDesc = (String)result[1];
+                }
+                
+                GtCalibrationHistorySubReportDTO groupDTO = gtCalibrationHistoryMap.get(groupValue);
+                if(groupDTO == null) {
+                    groupDTO = new GtCalibrationHistorySubReportDTO();
+                    groupDTO.setGroupBy(req.getGroupBy());
+                    groupDTO.setAssetDesc(groupDesc);
+                    groupDTO.setGroupByName(findGroupByNameForCalibrationHistory(
+                            req.getGroupBy() != null ? req.getGroupBy() : ""));
+                    groupDTO.setGroupByValue(groupValue);
+                    groupDTO.setGroupByValueDate(groupValueDate);
+                    groupDTO.setCalHistoryList(new ArrayList<GtCalibrationHistorySubSubReportDTO>());
+                    gtCalibrationHistoryMap.put(groupValue, groupDTO);
+                }
+                groupDTO.getCalHistoryList().add(subgroupDTO);
+            }
+        }
+        
+        for(Map.Entry<String, GtCalibrationHistorySubReportDTO> entry : gtCalibrationHistoryMap.entrySet()) {
+            GtCalibrationHistorySubReportDTO group = entry.getValue();
+            group.setSubTotal(new Long(group.getCalHistoryList().size()));
+        }
+        
+        calibrationHistorySubReports = new ArrayList<>(gtCalibrationHistoryMap.values());
+        if(calibrationHistorySubReports.isEmpty()){
+            GtCalibrationHistorySubReportDTO groupDTO = new GtCalibrationHistorySubReportDTO();
+            groupDTO.setGroupBy(req.getGroupBy());
+            groupDTO.setGroupByName(findGroupByNameForCalibrationHistory(
+                    req.getGroupBy() != null ? req.getGroupBy() : ""));
+            groupDTO.setSubTotal(0L);
+            
+            calibrationHistorySubReports.add(groupDTO);
+        }
+        return calibrationHistorySubReports;
+    }
+    
+    public String getCalibrationHistoryReportSql(GtCalibrationHistoryRequestDTO req) {
+        StringBuilder sb = new StringBuilder();
+        sb.append(" SELECT GT_MASTER.TOOL_NUM, ");
+        sb.append(" GT_MASTER.TOOL_NUM_DESC, ");
+        sb.append(" GT_MASTER.STOCK_ROOM, ");
+        sb.append(" GT_MASTER.LOCATION, ");
+        sb.append(" GT_MASTER.GT_STATUS_CODE, \n");
+        sb.append(" GT_CAL_RECORD.START_DATE, ");
+        sb.append(" GT_CAL_RECORD.STARTED_BY, ");
+        sb.append(" GT_MASTER.BUSINESS_UNIT, ");
+        sb.append(" GT_CAL_RECORD.COMPLETE_DATE,\n");
+        sb.append(" GT_CAL_RECORD.CAL_DUE_DATE, ");
+        sb.append(" GT_MASTER.LAST_CAL_DATE, ");
+        sb.append(" GT_CAL_RECORD.NEXT_CAL_DATE,");
+        sb.append(" GT_CAL_RECORD.END_LOGINID, ");
+        sb.append(" GT_CAL_RECORD.CERTIFICATE_NUM, \n");
+        sb.append(" GT_MASTER.LOCATION_CODE, ");
+        sb.append(" GT_CAL_RECORD.NCSN, ");
+        sb.append(" GT_CAL_RECORD.CAL_PASS_FAIL,");
+        sb.append(" GT_TOOL_USE.WORK_CENTER, ");
+        sb.append(" NONCONFORM.NCNUMBER \n");
+        sb.append(" FROM GT_MASTER ");
+        sb.append(" LEFT JOIN GT_CAL_RECORD ON ");
+        sb.append(" ( GT_MASTER.TOOL_NUM = GT_CAL_RECORD.TOOL_NUM ) ");
+        sb.append(" AND ( GT_MASTER.BUSINESS_UNIT = GT_CAL_RECORD.BUSINESS_UNIT ) \n");
+        sb.append(" LEFT JOIN NONCONFORM ON ");
+        sb.append(" ( GT_CAL_RECORD.NCSN = NONCONFORM.NCSN ) ");
+        sb.append(" AND ( NONCONFORM.BUSINESS_UNIT = GT_CAL_RECORD.BUSINESS_UNIT ) \n");
+        sb.append(" LEFT JOIN GT_TOOL_USE ON ");
+        sb.append(" ( GT_MASTER.TOOL_NUM = GT_TOOL_USE.TOOL_NUM ) ");
+        sb.append(" AND ( GT_MASTER.BUSINESS_UNIT = GT_TOOL_USE.BUSINESS_UNIT ) ");
+        sb.append(" AND ( GT_MASTER.GTYPE = GT_TOOL_USE.GTYPE ) \n");
+        sb.append(" WHERE ");
+        sb.append(" GT_MASTER.TOOL_NUM IS NOT NULL ");
+        sb.append(" AND GT_MASTER.BUSINESS_UNIT = :businessUnit");
+        if(!isNull(req.getDateCreatedFrom())){
+            sb.append(" AND (GT_CAL_RECORD.COMPLETE_DATE >= :dateCompletedFrom) \n");
+        }
+        if(!isNull(req.getDateCreatedTo())){
+            sb.append(" AND (GT_CAL_RECORD.COMPLETE_DATE < :dateCompletedTo) \n");
+        }
+        if(!isNullorEmpty(req.getStockRoom())) {
+            if(req.getStockRoom().contains("%")){
+                sb.append(" AND  (GT_MASTER.STOCK_ROOM LIKE (:stockRoom)) \n");
+            } else {
+                sb.append(" AND  (GT_MASTER.STOCK_ROOM = (:stockRoom)) \n");
+            }
+            
+        }
+        if(!isNullorEmpty(req.getToolNum())) {
+            if(req.getToolNum().contains("%")){
+                sb.append(" AND  (GT_MASTER.TOOL_NUM LIKE (:toolNum)) \n");
+            } else {
+                sb.append(" AND  (GT_MASTER.TOOL_NUM = (:toolNum)) \n");
+            }
+            
+        }
+        if(!isNullorEmpty(req.getCategory())) {
+            if(req.getCategory().contains("%")){
+                sb.append(" AND  (GT_MASTER.CATEGORY LIKE (:category)) \n");
+            } else {
+                sb.append(" AND  (GT_MASTER.CATEGORY = (:category)) \n");
+            }
+            
+        }
+        if(!isNullorEmpty(req.getLocation())) {
+            if(req.getLocation().contains("%")){
+                sb.append(" AND  (GT_MASTER.LOCATION LIKE (:location)) \n");
+            } else {
+                sb.append(" AND  (GT_MASTER.LOCATION = (:location)) \n");
+            }
+            
+        }
+        if(!isNullorEmpty(req.getLocationCode())) {
+            if(req.getLocationCode().contains("%")){
+                sb.append(" AND  (GT_MASTER.LOCATION_CODE LIKE (:locationCode)) \n");
+            } else {
+                sb.append(" AND  (GT_MASTER.LOCATION_CODE = (:locationCode)) \n");
+            }
+            
+        }
+        if(!isNullorEmpty(req.getGtStatusCode())) {
+            if(req.getGtStatusCode().contains("%")){
+                sb.append(" AND  (GT_MASTER.GT_STATUS_CODE LIKE (:statuCode)) \n");
+            } else {
+                sb.append(" AND  (GT_MASTER.GT_STATUS_CODE = (:statuCode)) \n");
+            }
+            
+        }
+        if(!isNullorEmpty(req.getGtype())) {
+            if(req.getGtype().contains("%")){
+                sb.append(" AND  (GT_MASTER.GTYPE LIKE (:gtype)) \n");
+            } else {
+                sb.append(" AND  (GT_MASTER.GTYPE = (:gtype)) \n");
+            }
+            
+        }
+        if(!isNullorEmpty(req.getWorkCenter())) {
+            if(req.getWorkCenter().contains("%")){
+                sb.append(" AND  (GT_TOOL_USE.WORK_CENTER LIKE (:workCenter)) \n");
+            } else {
+                sb.append(" AND  (GT_TOOL_USE.WORK_CENTER = (:workCenter)) \n");
+            }
+            
+        }
+        
+        sb.append("Group By ");
+        
+        sb.append("GT_MASTER.TOOL_NUM,");
+        sb.append("GT_MASTER.TOOL_NUM_DESC,");
+        sb.append("GT_MASTER.GT_STATUS_CODE,");
+        sb.append("GT_CAL_RECORD.START_DATE,\n");
+        sb.append("GT_MASTER.BUSINESS_UNIT,");
+        sb.append("GT_MASTER.STOCK_ROOM,");
+        sb.append("GT_MASTER.LOCATION,");
+        sb.append("GT_CAL_RECORD.COMPLETE_DATE,\n");
+        sb.append("GT_CAL_RECORD.CAL_DUE_DATE,");
+        sb.append("GT_CAL_RECORD.NEXT_CAL_DATE,");
+        sb.append("GT_MASTER.LAST_CAL_DATE,");
+        sb.append("GT_CAL_RECORD.END_LOGINID,\n");
+        sb.append("GT_CAL_RECORD.CERTIFICATE_NUM,");
+        sb.append("GT_MASTER.LOCATION_CODE,");
+        sb.append("GT_CAL_RECORD.NCSN,");
+        sb.append("GT_CAL_RECORD.CAL_PASS_FAIL,\n");
+        sb.append("GT_CAL_RECORD.STARTED_BY,");
+        sb.append("GT_TOOL_USE.WORK_CENTER,");
+        sb.append("NONCONFORM.NCNUMBER\n");
+        
+        sb.append("ORDER BY \n");
+        
+        sb.append("GT_MASTER.TOOL_NUM,");
+        sb.append("GT_MASTER.LAST_CAL_DATE ASC\n");
+        
+        
+        return sb.toString();
+    }
+    
+    public int findGroupByValueIndexForCalibrationHistory(String groupBy) {
+        switch (groupBy) {
+            case "AN":
+                return 0;
+            case "DLC":
+                return 10;
+            case "DC":
+                return 8;
+            case "WC":
+                return 17;
+            case "DS":
+                return 5;
+            case "DNC":
+                return 11;
+            default:
+                return -1;
+        }        
+    }
+    
+    public String findGroupByNameForCalibrationHistory(String groupBy) {
+        switch (groupBy) {
+            case "AN":
+                return "Asset Number";
+            case "DLC":
+                return "Date Last Calibrated";
+            case "DC":
+                return "Date Completed";
+            case "WC":
+                return "Work Center";
+            case "DS":
+                return "Date Started";
+            case "DNC":
+                return "Date Next Calibration";
+            default:
+                return "";
+        } 
     }
 }
