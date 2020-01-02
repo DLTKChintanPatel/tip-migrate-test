@@ -1,3 +1,4 @@
+// LINT_TAG 212F9058A65BF66C770C9283EAB44BA4051B399D7D3D3FEF4B905CB8A5BC98D3
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -13,20 +14,23 @@ import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 import TipqaUi from '../../common/tipqaUi/tipqaUi';
 import 'angular-ui-sortable';
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
+import supplierFindForm from '../../common/supplierFindForm/supplierFindForm';
+import customerFindForm from '../../common/customerFindForm/customerFindForm';
 
 let supplierRecovery = angular.module('supplierrecovery', [
-    'ui.router', 'ui.bootstrap', 'app.common', 'grid','dx','ui.bootstrap',
-    'ui.sortable','adminuidrawer','tipqauicomponent', 'infodrilldownform'
+    'ui.router', 'ui.bootstrap', 'app.common', 'grid', 'dx', 'ui.bootstrap',
+    'ui.sortable', 'adminuidrawer', 'tipqauicomponent', 'infodrilldownform',
+    supplierFindForm.name, customerFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.suppliermanagement.supplierrecovery', {
-                url: '/supplierrecovery',
-                template: '<supplierrecovery></supplierrecovery>'
+                "url":      '/supplierrecovery',
+                "template": '<supplierrecovery></supplierrecovery>'
             });
     })
-.directive('supplierrecovery', supplierRecoveryComponent)
-.factory('supplierRecoveryService', SupplierRecoveryService.factory)
+    .directive('supplierrecovery', supplierRecoveryComponent)
+    .factory('supplierRecoveryService', SupplierRecoveryService.factory);
 export default supplierRecovery;
