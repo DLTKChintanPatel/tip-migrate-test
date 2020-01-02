@@ -763,6 +763,14 @@ class GTMasterController extends CodeMaintenanceController {
         if (!this.userData.businessUnit) {
             isValid = false;
         }
+        if (this.processReport.reportOption == "currentRecord"
+            && (this.objectIsEmpty(this.domain.currentSelectedRecord)
+                || !this.domain.currentSelectedRecord.toolNum)) {
+            isValid = false;
+        }
+        if (this.processReport.reportOption != "currentRecord" && this.objectIsEmpty(this.domain.originalGridData)) {
+            isValid = false;
+        }
         return isValid;
     }
 
