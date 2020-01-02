@@ -40,12 +40,30 @@
                 <div id="collapseOne" class="panel-collapse collapse">
                     <div class="col-sm-12">
                         <div class="col-sm-6">
-                            <label for="supplier">{{vm.vari[0].SUPPLIER}}</label>
-                            <input type="text" size="25" class="form-control input-sm" ng-disabled="!vm.userCanEdit" id="supplier" placeholder="" ng-model="vm.supplier" name="supplier" autocomplete="off">
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <label for="supplier">{{vm.vari[0].SUPPLIER}}</label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <input type="text" size="25" class="form-control input-sm" ng-disabled="!vm.userCanEdit" id="supplier" placeholder="" ng-model="vm.supplier" name="supplier" autocomplete="off">
+                                    <span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                </div>
+                            </div>    
                         </div>
                         <div class="col-sm-6">
-                            <label for="canum">{{vm.vari[0].CA_NUMBER}}</label>
-                            <input type="text" size="25" class="form-control input-sm" ng-disabled="!vm.userCanEdit" id="canum" placeholder="" ng-model="vm.canumber" name="canum" autocomplete="off">
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <label for="canum">{{vm.vari[0].CA_NUMBER}}</label>
+                                </div>
+                            </div>    
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <input type="text" size="25" class="form-control input-sm" ng-disabled="!vm.userCanEdit" id="canum" placeholder="" ng-model="vm.canumber" name="canum" autocomplete="off">
+                                    <span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                </div>
+                            </div>   
                         </div>
                     </div>
                     <div class="col-sm-12">
@@ -95,3 +113,5 @@
 </div>
 
 <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
+<tipsupplierfindform lang='vm.vari[0]' pagescope='vm'></tipsupplierfindform>
+<tipcustomerfindform lang="vm.vari[0]" pagescope="vm"></tipcustomerfindform>
