@@ -1,4 +1,4 @@
-// LINT_TAG BB7EED1CD75EFC7DFA774634A84A751A2AF65756DB371693FA15F30798775C7C
+// LINT_TAG 30F3DDBEAD7AB2DAFD1331B1D86102B5C5313129E9C29FE8C645DCC9298ECDCA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -682,7 +682,9 @@ public class GtReportService {
                     GtProcessReportRequestDTO req = new GtProcessReportRequestDTO();
                     copyProperties(request, req);
                     req.setToolNum(toolNumList.get(i));
-                    req.setGtsn(gtsnList.get(i));
+                    if (!isNull(gtsnList) && gtsnList.size() > i) {
+                        req.setGtsn(gtsnList.get(i));
+                    }
                     List <AttachmentRequestDTO> attachmentList = new ArrayList<>();
                     ReportResponseDTO responsePdf = this.fillGtProcessReport(compiledReportFilePath, req, attachmentList);
 

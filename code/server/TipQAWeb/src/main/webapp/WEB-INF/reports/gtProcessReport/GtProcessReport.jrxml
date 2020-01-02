@@ -3,7 +3,7 @@
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.4641000000000113"/>
 	<property name="ireport.x" value="0"/>
-	<property name="ireport.y" value="632"/>
+	<property name="ireport.y" value="0"/>
 	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<style name="BoldFont" isBold="true"/>
 	<subDataset name="tableDataSource" uuid="2914f7c6-c2d7-448b-b0c1-090970e18ed6">
@@ -82,21 +82,21 @@
 			<staticText>
 				<reportElement x="258" y="21" width="71" height="20" uuid="d2c8931f-f026-4f37-85ac-cd27386727d9"/>
 				<textElement verticalAlignment="Middle">
-					<font size="8" isBold="true"/>
+					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Asset Number]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="329" y="21" width="69" height="20" uuid="5c71d690-7fe3-4645-8e0b-48d58aaa96de"/>
+				<reportElement x="335" y="21" width="69" height="20" uuid="5c71d690-7fe3-4645-8e0b-48d58aaa96de"/>
 				<textElement verticalAlignment="Middle">
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{toolNum}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="329" y="41" width="69" height="20" uuid="4211db4a-0d64-4620-886d-8b168c95a750"/>
+				<reportElement x="335" y="41" width="185" height="20" uuid="4211db4a-0d64-4620-886d-8b168c95a750"/>
 				<textElement verticalAlignment="Middle">
-					<font size="8"/>
+					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{toolNumDesc}]]></textFieldExpression>
 			</textField>
@@ -378,7 +378,7 @@
 				<textFieldExpression><![CDATA[$F{category}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="137" y="63" width="100" height="15" uuid="63741dba-c748-4c4c-8017-4e544fad63ec"/>
+				<reportElement x="137" y="63" width="134" height="15" uuid="63741dba-c748-4c4c-8017-4e544fad63ec"/>
 				<textElement verticalAlignment="Middle">
 					<font size="10"/>
 				</textElement>
