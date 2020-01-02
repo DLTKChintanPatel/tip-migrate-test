@@ -44,14 +44,14 @@
 					<reportElement x="-10" y="5" width="481" height="24" backcolor="#CCCCCC" uuid="ead205c8-8770-43f4-9d1d-f55c6b546762"/>
 				</rectangle>
 				<textField isBlankWhenNull="false">
-					<reportElement x="-10" y="10" width="90" height="15" uuid="7a9ef900-30e8-4df7-a905-251f6c01618e"/>
+					<reportElement x="-10" y="10" width="121" height="15" uuid="7a9ef900-30e8-4df7-a905-251f6c01618e"/>
 					<textElement textAlignment="Center">
 						<font isBold="true"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{groupByName}]]></textFieldExpression>
 				</textField>
 				<textField pattern="M/d/yy" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="80" y="10" width="80" height="15" uuid="11783002-ec77-4aa2-b480-ad4df1345b3a"/>
+					<reportElement positionType="Float" x="129" y="10" width="99" height="15" uuid="11783002-ec77-4aa2-b480-ad4df1345b3a"/>
 					<textElement textAlignment="Center">
 						<font size="10" isBold="true"/>
 					</textElement>
@@ -59,7 +59,7 @@
 ?  $F{groupByValue} : $F{groupByValueDate}]]></textFieldExpression>
 				</textField>
 				<textField pattern="M/d/yy" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="231" y="10" width="178" height="15" uuid="ba10cb28-50c6-4a68-ad1c-209f829013a7"/>
+					<reportElement positionType="Float" x="260" y="10" width="178" height="15" uuid="ba10cb28-50c6-4a68-ad1c-209f829013a7"/>
 					<textElement textAlignment="Left">
 						<font size="10" isBold="true"/>
 					</textElement>

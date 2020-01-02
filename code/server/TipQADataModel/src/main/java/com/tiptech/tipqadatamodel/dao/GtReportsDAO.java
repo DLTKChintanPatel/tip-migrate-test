@@ -1,4 +1,4 @@
-// LINT_TAG D0A587E341833FB9F6BEAF679ECBC25A49D3A94E6972A238D98D0ED1BDFA21F3
+// LINT_TAG 70490DD7F02FBCA0644E83980584A3BE7393C57E7B9B3449788D6B3DF2DB7974
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -673,7 +673,7 @@ public class GtReportsDAO {
         List<Object[]> results = query.list();
                  
         Map<String, GtCalibrationHistorySubReportDTO> gtCalibrationHistoryMap = new HashMap<>();
-        SimpleDateFormat formatter = new SimpleDateFormat("MM/DD/YYYY");
+        SimpleDateFormat formatter = new SimpleDateFormat("MM/dd/YYYY");
         if(results != null && !results.isEmpty()) {
             for(Object[] result : results) {
                 GtCalibrationHistorySubSubReportDTO subgroupDTO = new GtCalibrationHistorySubSubReportDTO();
