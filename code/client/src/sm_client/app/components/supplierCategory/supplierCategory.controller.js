@@ -1529,6 +1529,28 @@ class SupplierCategoryController extends ComponentController {
 
         angular.element('#' + this.selectedTab).trigger('click');
     }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.commentUpdated();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.isSrSetupReadOnly';
+        editorConfig.bindingOptions = {
+            "value":    'vm.comment',
+            "readOnly": 'vm.isSrSetupReadOnly',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
 }
 
 export default SupplierCategoryController;
