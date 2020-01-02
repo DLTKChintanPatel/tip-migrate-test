@@ -40,7 +40,7 @@ class FactoryFindFormController {
         let params = {
             "factoryCode":  this.findForm.factoryCode,
             "description":  this.findForm.description,
-            "module":       moduleType,
+            "moduleType":       moduleType,
             "businessUnit": this.userData.businessUnit,
         };
         this.dataService.getFactoryList( params ).then( data =>{
