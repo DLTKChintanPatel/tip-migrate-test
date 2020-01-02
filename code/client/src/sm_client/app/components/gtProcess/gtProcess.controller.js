@@ -1,4 +1,4 @@
-// LINT_TAG FB6F953E7546E2AC106AB0FD8943E4740B868C548A20FE9A28A021D683761C4D
+// LINT_TAG 29C99DA5B02E9A894F53B5B30FDB8ADD79DCB62A9E1AA13045D0DC71FC0F3F22
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -696,10 +696,14 @@ class GtProcessController extends ComponentController {
         } else if (this.processReport.reportOption == "selectedToolNumbers") {
             let selectedRows = this.domain.allSelectedListRows;
             params.toolNumList = selectedRows.map(item => item.toolNum);
-            params.gtsnList = selectedRows.map(item => item.gtsn);
+            if (this.domain.gtSelectRow.inspStatus != 'W') {
+                params.gtsnList = selectedRows.map(item => item.gtsn);
+            }
         } else {
             params.toolNumList = this.domain.allSelectedListRows.map(item => item.toolNum);
-            params.gtsnList = this.domain.allSelectedListRows.map(item => item.gtsn);
+            if (this.domain.gtSelectRow.inspStatus != 'W') {
+                params.gtsnList = this.domain.allSelectedListRows.map(item => item.gtsn);
+            }
         }
         return params;
     }
