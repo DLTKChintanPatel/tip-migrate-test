@@ -1659,6 +1659,7 @@ class CaIdentificationController extends CorrectiveActionController {
                                     let CaList = this.domain.getCurrentGridResults();
                                     CaList.push(this.caRecord);
                                     this.domain.setCurrentGridResults(CaList);
+                                    this.domain.allSelectedListRows = [ this.caRecord ];
                                     this.domain.currentCaRecordIndex = (this.domain.getCurrentGridResults().length - 1);
                                     this.domain.setCaRecord(this.caRecord);
                                     this.domain.setSelectedListRow(this.caRecord);

@@ -1929,10 +1929,15 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
     }
 
     openRITraceabilityModal() {
-        this.findFormLoaded.ritraceabilitymodal = true;
-        this.timeout(() => {
-            openRITraceabilityModal();
-        }, 0);
+        if (!this.isTraceable() && this.domain.modifiedRiIdentRec.riRecord.lotQty != this.domain.modifiedRiIdentRec.riRecord.qtyOpen) {
+            this.warningMessage = this.vari[0].TRACEABILITY_CANNOT_BE_ADDED_AFTER_RI_DISPOSITIONS;
+            angular.element('#warningMessRiIdent').modal('show');
+        } else {
+            this.findFormLoaded.ritraceabilitymodal = true;
+            this.timeout(() => {
+                openRITraceabilityModal();
+            }, 0);
+        }
     }
 
     updateTransactList(data) {
