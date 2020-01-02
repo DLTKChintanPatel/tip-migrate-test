@@ -810,9 +810,9 @@
 
         <div id="comments" class="tabcontent white-bk" style="padding:20px">
             <div class="row">
-                <div class="col-md-7 col-sm-12">
+                <div class="col-md-10 col-sm-12">
                     <label class="wrap-lablel" style="width:80px;" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</label>
-                    <textarea id="" class="form-control" rows="6" ng-model="vm.comment" placeholder="{{vm.vari[0].ENTER_COMMENTS}}" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.commentUpdated()"></textarea>
+                    <div id="commentsTextContainer" dx-html-editor="vm.getEditorConfig()"></div>
                     <attachmentbar class="dropdown" settings="vm.commentAttachSettings" save-parent="vm.saveCommentAttachments(attachmentGrp)"></attachmentbar>
                 </div>
             </div>

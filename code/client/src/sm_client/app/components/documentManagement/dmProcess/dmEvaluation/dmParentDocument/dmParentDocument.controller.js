@@ -1015,10 +1015,10 @@ class DmParentDocumentController extends dmEvaluationController {
         }
     }
 
-    preparedCheckInFile(fileInfo) {
+    preparedCheckInFile(fileInfo, originalName) {
         let attachmentUploadDTO = {};
 
-        attachmentUploadDTO.filename = fileInfo.name;
+        attachmentUploadDTO.filename = originalName || fileInfo.name;
         attachmentUploadDTO.businessUnit = this.userData.businessUnit;
         attachmentUploadDTO.documentStoredAs = "P";
         let self = this;
@@ -1047,7 +1047,7 @@ class DmParentDocumentController extends dmEvaluationController {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         //continue
                         // this.checkIn(true);
-                        this.preparedCheckInFile(this.fileRef);
+                        this.preparedCheckInFile(this.fileRef, this.domain.dmData.dmRecord.filename);
                     } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
                         //Open file chooser
                         this.selectFilesForCheckIn();
