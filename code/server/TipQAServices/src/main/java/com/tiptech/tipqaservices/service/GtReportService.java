@@ -1,4 +1,4 @@
-// LINT_TAG B02510B67900CE7027049ACC9E964257F15A0805ECB2E41BD5D582A974DEAA5C
+// LINT_TAG BB7EED1CD75EFC7DFA774634A84A751A2AF65756DB371693FA15F30798775C7C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
+import com.tiptech.tipqadatamodel.dao.GOperationStatusDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalCriteriaSpecificCalibrationDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalRecordDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalStdUsedDAO;
@@ -20,6 +21,7 @@ import com.tiptech.tipqadatamodel.dao.GtRrHeaderDAO;
 import com.tiptech.tipqadatamodel.dao.GtStockRoomDAO;
 import com.tiptech.tipqadatamodel.dao.GtToolCriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.GtTypeDOA;
+import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GtCalCriteria;
 import com.tiptech.tipqadatamodel.domain.GtCalCriteriahst;
 import com.tiptech.tipqadatamodel.domain.GtCalRecord;
@@ -27,9 +29,9 @@ import com.tiptech.tipqadatamodel.domain.GtCommCrit;
 import com.tiptech.tipqadatamodel.domain.GtCommCritHist;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
+import com.tiptech.tipqadatamodel.domain.GtPreventMaintenance;
 import com.tiptech.tipqadatamodel.domain.GtRrDetail;
 import com.tiptech.tipqadatamodel.domain.GtRrResults;
-import com.tiptech.tipqadatamodel.domain.GtPreventMaintenance;
 import com.tiptech.tipqadatamodel.domain.GtStockRoom;
 import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
@@ -41,19 +43,20 @@ import com.tiptech.tipqadatamodel.dto.CertificationLetterDTO;
 import com.tiptech.tipqadatamodel.dto.GageRRAnalysisObj;
 import com.tiptech.tipqadatamodel.dto.GtCalibrationScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.GtCertificationLetterDTO;
-import com.tiptech.tipqadatamodel.dto.GtPmScheduleDTO;
-import com.tiptech.tipqadatamodel.dto.PmScheduleDTO;
-import com.tiptech.tipqadatamodel.dto.PmScheduleListDTO;
-import com.tiptech.tipqadatamodel.dto.PmScheduleObjDTO;
 import com.tiptech.tipqadatamodel.dto.GtLabelDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterUsageRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtPmScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.GtPreventMaintenanceRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcCalibResultsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessItemDTO;
+import com.tiptech.tipqadatamodel.dto.GtProcessReportToolCriteriaDTO;
 import com.tiptech.tipqadatamodel.dto.GtStdUsedReportResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtTestStationReportResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsListDTO;
+import com.tiptech.tipqadatamodel.dto.PmScheduleDTO;
+import com.tiptech.tipqadatamodel.dto.PmScheduleListDTO;
+import com.tiptech.tipqadatamodel.dto.PmScheduleObjDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionAttachmentReportDTO;
 import com.tiptech.tipqadatamodel.dto.StandardToolUsedObj;
 import com.tiptech.tipqadatamodel.dto.StandardToolUsedResponseList;
@@ -94,6 +97,8 @@ import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import static java.util.Objects.isNull;
 import java.util.stream.Collectors;
 import java.util.zip.ZipOutputStream;
@@ -174,6 +179,16 @@ public class GtReportService {
     
     @Autowired
     private GtMasterUsageDAO gtMasterUsageDAO;
+    
+
+    @Autowired AttachmentsService attachmentService;
+
+
+    @Autowired
+    private GOperationStatusDAO operationStatusDAO;
+
+    @Autowired
+    private CommonCodeMaintService commonCodeMaintService;
     
     @Autowired
     private GtCalStdUsedDAO gtCalStdUsedDAO;
@@ -571,7 +586,7 @@ public class GtReportService {
         String commentAttachments = getAttachmentFileNames(businessUnit, gtMaster.getAttachmentGrp());
         parameters.put("commentsMemo", getMemoHtmlForModule(gtMaster.getGtMasterMtsn(), businessUnit));
         parameters.put("commentAttachments", commentAttachments);
-        parameters.put("showIdentAttachments", !StringHelper.isNullorEmpty(commentAttachments));
+        parameters.put("showIdentAttachments", !isNullorEmpty(commentAttachments));
         
 
         List<GtTestStationReportResponseDTO> gtTestStationList = gageAndToolService.getGtTestStationList(request.getToolNum(), request.getBusinessUnit());
@@ -621,7 +636,7 @@ public class GtReportService {
         String toolLimitAttachments = getAttachmentFileNames(businessUnit, gtMaster.getToolLimitationAttachGrp());
         parameters.put("toolLimitationMemo", getMemoHtmlForModule(gtMaster.getToolLimitationMtsn(), businessUnit));
         parameters.put("toolLimitAttachments", toolLimitAttachments);
-        parameters.put("showToolLimitAttachments", !StringHelper.isNullorEmpty(toolLimitAttachments));
+        parameters.put("showToolLimitAttachments", !isNullorEmpty(toolLimitAttachments));
         
         if(request.isShowSqlQueryOnReport()) {
             parameters.put("showSqlQuery", Boolean.TRUE);
@@ -642,7 +657,7 @@ public class GtReportService {
         return response;
     }
     
-    public ReportResponseDTO generateGtProcessReport(GtProcessReportRequestDTO request) throws JRException, FileNotFoundException, IOException, Throwable {
+    public ReportResponseDTO generateGtProcessReport(GtProcessReportRequestDTO request) throws  Throwable {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + File.separator
@@ -727,6 +742,8 @@ public class GtReportService {
     }
     
     public ReportResponseDTO fillGtProcessReport(String compiledReportFilePath, GtProcessReportRequestDTO request, List <AttachmentRequestDTO> attachmentList) throws JRException, Throwable {
+        List<String> businessUnits = new ArrayList<>(1);
+        businessUnits.add(request.getBusinessUnit());
         ReportResponseDTO response = new ReportResponseDTO();
         List<GtProcessItemDTO> gtProcessReportData = new ArrayList<>();
         GtProcessItemDTO gtProcessItem = gtProcessDAO.getGtProcessItemForReport(request.getBusinessUnit(), request.getToolNum(), request.getGtsn());
@@ -734,6 +751,19 @@ public class GtReportService {
             throw new Throwable("GtProcess record not found for asset number: "+ request.getToolNum());
         }
         gtProcessReportData.add(gtProcessItem);
+
+        List<GtProcessReportToolCriteriaDTO> gtToolCriteriaList = gtProcessCriteriaResults(businessUnits, gtProcessItem.getGtsn());
+        List<gtToolCriteriaDTO> measurementList = new ArrayList<>();
+        if("printAsCompletelist".equals(request.getMeasurements())) {
+            for(GtProcessReportToolCriteriaDTO measurement : gtToolCriteriaList) {
+                if (measurement.getMeasureList() != null) {
+                    measurementList.addAll(measurement.getMeasureList());
+                }
+            }
+        }
+
+        JRBeanCollectionDataSource gtToolCriteriaListResultData = new JRBeanCollectionDataSource(gtToolCriteriaList);
+        JRBeanCollectionDataSource measurementListData = new JRBeanCollectionDataSource(measurementList);
         Map parameters = new HashMap();
         String reportHeader = "GT Process Report";
         parameters.put("reportHeader", reportHeader);
@@ -784,10 +814,12 @@ public class GtReportService {
         parameters.put("showGraphicHeader", request.isIncludeImageOnHeader());
         parameters.put("showResultBeforeCriteria", request.isPrintResGrpBoxBeforeInspectionCriteria());
         parameters.put("gtProcessResult", gtProcCalibResultData);
+        parameters.put("gtToolCriteriaListResultData", gtToolCriteriaListResultData);
         parameters.put("gtInspectionCriteriaRecords", null);
         parameters.put("gtPreventMaintRecords", gtPmMaintenanceResultData);
         parameters.put("calType", request.getCalType());
         parameters.put("standardToolUsedList", standardToolUsedListData);
+        parameters.put("measurementListData", measurementListData);
         
         JRBeanCollectionDataSource gtProcessReportDataSource = new JRBeanCollectionDataSource(gtProcessReportData);
         long start = System.currentTimeMillis();
@@ -1097,11 +1129,11 @@ public class GtReportService {
 
         return response;
     }
-    
+
     public List<AttachmentResponseDTO> getAttachmentListForReport(Long grp, String businessUnit) throws SQLException {
          return getAttachmentListForReport(grp, businessUnit, "RI");
-     }
-     public List<AttachmentResponseDTO> getAttachmentListForReport(Long grp, String businessUnit, String moduleType) throws SQLException {
+    }
+    public List<AttachmentResponseDTO> getAttachmentListForReport(Long grp, String businessUnit, String moduleType) throws SQLException {
         List <AttachmentResponseDTO> responseList = new ArrayList<>();
         AttachmentRequestDTO aRequest = new AttachmentRequestDTO();
         aRequest.setAttachmentGrp(grp);
@@ -1110,11 +1142,11 @@ public class GtReportService {
         aRequest.setModuleType(moduleType);
         if (aRequest.getAtSn() == 0 && aRequest.getAttachmentGrp() > 0) {
             List<AttachmentResponseDTO> responses = attachmentsDAO.getAttachmentList(aRequest);
-            
+
             if (responses != null && responses.size() > 0) {
                 for (AttachmentResponseDTO response : responses) {
                     AttachmentRequestDTO tempRequest = new AttachmentRequestDTO();
-                
+
                     tempRequest.setAtSn(response.getAtSn());
                     tempRequest.setAtRev(response.getAtRev());
                     tempRequest.setAttachmentGrp(response.getAttachmentGrp());
@@ -1124,9 +1156,48 @@ public class GtReportService {
                     tempRequest.setrStatus(aRequest.getrStatus());
                     responseList.add(attachmentsDAO.getAttachment(tempRequest));
                 }
-                
-            } 
-        }        
+
+            }
+        }
         return responseList;
+    }
+
+    private List<GtProcessReportToolCriteriaDTO> gtProcessCriteriaResults(List<String> businessUnits, Long gtsn) throws Exception{
+        List<gtToolCriteriaDTO> critList = null;
+        List<GtProcessReportToolCriteriaDTO> gtProcessReportToolCriteriaList = new ArrayList<>();
+
+        if (!isNull(gtsn)) {
+            critList = commonCodeMaintService.transformToolCriteriaResults(businessUnits, gtsn, true);
+            Map<String, GtProcessReportToolCriteriaDTO> gtCalResultPkMap = new HashMap<>();
+            Map<String, GOperationStatus> operationStatusMap = new HashMap<>();
+            for(gtToolCriteriaDTO criteria : critList) {
+                if(!isNullorEmpty(criteria.getOperationStatus())) {
+                    GOperationStatus operationStatus = null;
+                    if(!operationStatusMap.containsKey(criteria.getOperationStatus())) {
+                        operationStatus = operationStatusDAO.getCriteriaStatus(criteria.getOperationStatus(), businessUnits);
+                        operationStatusMap.put(criteria.getOperationStatus(), operationStatus);
+                    } else {
+                        operationStatus = operationStatusMap.get(criteria.getOperationStatus());
+                    }
+                    if(!isNull(operationStatus) && "T".equals(operationStatus.getExcludeCriteriaReportsGt())) {
+                        // exclude this criteria from printing
+                        continue;
+                    }
+                }
+
+                String critCode =  criteria.getCritCode();
+                if(gtCalResultPkMap.containsKey(critCode)) {
+                    gtCalResultPkMap.get(critCode).addMeasure(criteria);
+                } else {
+                    GtProcessReportToolCriteriaDTO gtProcessReportTool = new GtProcessReportToolCriteriaDTO();
+                    copyProperties(criteria, gtProcessReportTool);
+                    gtProcessReportTool.addMeasure(criteria);
+                    gtProcessReportToolCriteriaList.add(gtProcessReportTool);
+                    gtCalResultPkMap.put(critCode, gtProcessReportTool);
+                }
+            }
+        }
+
+        return gtProcessReportToolCriteriaList;
     }
 }

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncDailyActivityLog" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
-	<property name="ireport.zoom" value="1.331000000000008"/>
+	<property name="ireport.zoom" value="1.4641000000000113"/>
 	<property name="ireport.x" value="0"/>
-	<property name="ireport.y" value="502"/>
+	<property name="ireport.y" value="632"/>
 	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<style name="BoldFont" isBold="true"/>
 	<subDataset name="tableDataSource" uuid="2914f7c6-c2d7-448b-b0c1-090970e18ed6">
@@ -30,6 +30,8 @@
 	<parameter name="gtPreventMaintRecords" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="calType" class="java.lang.String"/>
 	<parameter name="standardToolUsedList" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="gtToolCriteriaListResultData" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="measurementListData" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -422,7 +424,11 @@
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<subreportExpression><![CDATA["BlankSubreport.jasper"]]></subreportExpression>
+				<subreportParameter name="showMeasurement">
+					<subreportParameterExpression><![CDATA[$P{includeMeasurement} && $P{measurementDetailsWithCriteria}]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[$P{gtToolCriteriaListResultData}]]></dataSourceExpression>
+				<subreportExpression><![CDATA["GtProcessMeasureCriteriaSubReport.jasper"]]></subreportExpression>
 			</subreport>
 			<textField>
 				<reportElement positionType="Float" mode="Opaque" x="142" y="4" width="263" height="16" backcolor="#A1A1A1" uuid="980a0cda-7824-4d30-bdd8-2a74a053f0fe"/>
@@ -432,7 +438,7 @@
 				<textFieldExpression><![CDATA["Inspection Criteria"]]></textFieldExpression>
 			</textField>
 			<frame>
-				<reportElement x="0" y="2" width="555" height="71" uuid="c067c352-9823-4ba7-a6d6-d87786586fe0"/>
+				<reportElement stretchType="RelativeToBandHeight" x="0" y="2" width="555" height="71" isPrintWhenDetailOverflows="true" uuid="c067c352-9823-4ba7-a6d6-d87786586fe0"/>
 				<box>
 					<pen lineWidth="0.75"/>
 					<topPen lineWidth="0.75"/>
@@ -674,6 +680,102 @@
 				</reportElement>
 				<subreportExpression><![CDATA["BlankSubreport.jasper"]]></subreportExpression>
 			</subreport>
+		</band>
+		<band height="106">
+			<printWhenExpression><![CDATA[new Boolean($P{includeMeasurement} && !$P{measurementDetailsWithCriteria})]]></printWhenExpression>
+			<staticText>
+				<reportElement positionType="Float" mode="Opaque" x="131" y="5" width="262" height="17" isRemoveLineWhenBlank="true" backcolor="#A1A1A1" uuid="1ad49479-fe57-4e05-a0c2-3bf3bd99fec4"/>
+				<box>
+					<pen lineWidth="0.0"/>
+					<topPen lineWidth="0.0"/>
+					<leftPen lineWidth="0.0"/>
+					<bottomPen lineWidth="0.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Measurement Detail]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="87" y="31" width="91" height="21" uuid="e3821725-91a5-4c4a-aa44-91c8f3bc298e"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Piece]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="31" width="87" height="21" uuid="8f7aa5c6-2d4e-4996-83ac-90c5b284741a"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Criteria Code]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="459" y="31" width="91" height="21" uuid="415ae529-851d-44b9-96de-d84f5abf02a6"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Max]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="181" y="31" width="91" height="21" uuid="ec1584d9-930d-4f39-a31d-dce02801e7e3"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Variable Actual]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="274" y="31" width="91" height="21" uuid="f1215bda-a536-48d9-a86f-8ece5407b4fe"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Min]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="365" y="31" width="91" height="21" uuid="a69523eb-4412-4a4f-ae0b-ff69ec203d2d"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Target]]></text>
+			</staticText>
+			<subreport>
+				<reportElement positionType="Float" x="1" y="57" width="549" height="43" isRemoveLineWhenBlank="true" uuid="c8de4d7b-d297-40ff-8347-5fdd6acb6f8b">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<dataSourceExpression><![CDATA[$P{measurementListData}]]></dataSourceExpression>
+				<subreportExpression><![CDATA["GtProcessMeasurementDetailSubReport.jasper"]]></subreportExpression>
+			</subreport>
+			<line>
+				<reportElement x="1" y="50" width="84" height="1" uuid="ad8dee3e-913a-4d8f-a9d5-62b67bd52ff3"/>
+			</line>
+			<line>
+				<reportElement x="88" y="50" width="88" height="1" uuid="bfd717ba-7002-49e8-b94c-1d2a46cdef33"/>
+			</line>
+			<line>
+				<reportElement x="181" y="50" width="90" height="1" uuid="71ed59fc-4c86-4903-9f43-50aeaf63b717"/>
+			</line>
+			<line>
+				<reportElement x="275" y="50" width="89" height="1" uuid="ee63cd5e-cb07-4090-b341-1714cabbbe15"/>
+			</line>
+			<line>
+				<reportElement x="366" y="50" width="90" height="1" uuid="80147dbe-4d6f-4bbd-91ec-bfddbc5265d8"/>
+			</line>
+			<line>
+				<reportElement x="460" y="50" width="90" height="1" uuid="702c780a-361f-4b55-b3c2-ef961a81abcf"/>
+			</line>
+			<frame>
+				<reportElement stretchType="RelativeToBandHeight" x="0" y="2" width="555" height="98" isPrintWhenDetailOverflows="true" uuid="024fd454-a506-4500-8373-d8b56e11a166">
+					<printWhenExpression><![CDATA[$P{includeMeasurement} && !$P{measurementDetailsWithCriteria}]]></printWhenExpression>
+				</reportElement>
+				<box>
+					<pen lineWidth="0.75"/>
+					<topPen lineWidth="0.75"/>
+					<leftPen lineWidth="0.75"/>
+					<bottomPen lineWidth="0.75"/>
+					<rightPen lineWidth="0.75"/>
+				</box>
+			</frame>
 		</band>
 		<band height="56">
 			<printWhenExpression><![CDATA[new Boolean($P{sqlString} != null)]]></printWhenExpression>
