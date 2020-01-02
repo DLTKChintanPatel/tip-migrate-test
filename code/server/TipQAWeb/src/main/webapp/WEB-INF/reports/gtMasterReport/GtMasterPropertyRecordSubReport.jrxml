@@ -254,14 +254,14 @@
 				<textFieldExpression><![CDATA[$F{weight}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="13" y="279" width="165" height="20" uuid="eb551514-0a5b-4b47-989a-c6987f57a7e9"/>
+				<reportElement x="13" y="318" width="165" height="20" uuid="eb551514-0a5b-4b47-989a-c6987f57a7e9"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Custodian]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="185" y="279" width="90" height="20" uuid="98b77b18-4ba0-4a9e-bbfb-06f0a68a761c"/>
+				<reportElement x="185" y="318" width="90" height="20" uuid="98b77b18-4ba0-4a9e-bbfb-06f0a68a761c"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
@@ -282,14 +282,14 @@
 				<text><![CDATA[N. Stock Number]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="319" y="143" width="120" height="20" uuid="ad513e2b-d711-4f6d-b280-aef4bb5c5ddf"/>
+				<reportElement x="275" y="143" width="199" height="20" uuid="ad513e2b-d711-4f6d-b280-aef4bb5c5ddf"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font size="10" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Accounted for During Last Inventory]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="446" y="143" width="90" height="20" uuid="f33d9c89-f6fa-4c4d-945a-4c17af7cc24e"/>
+				<reportElement x="481" y="143" width="52" height="20" uuid="f33d9c89-f6fa-4c4d-945a-4c17af7cc24e"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
@@ -315,6 +315,7 @@
 					<font size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{extendedCost}]]></textFieldExpression>
+				<patternExpression><![CDATA["0.####"]]></patternExpression>
 			</textField>
 			<staticText>
 				<reportElement x="319" y="218" width="120" height="20" uuid="b96ae989-c339-4c91-a71a-b07dc51b6c8d"/>
@@ -329,6 +330,7 @@
 					<font size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{cost}]]></textFieldExpression>
+				<patternExpression><![CDATA["0.####"]]></patternExpression>
 			</textField>
 			<staticText>
 				<reportElement x="319" y="258" width="120" height="20" uuid="2efdf8ad-bcdb-4b56-a00f-23355403ceab"/>
@@ -359,7 +361,7 @@
 				<text><![CDATA[Federal Supply Code]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="319" y="298" width="120" height="20" uuid="14110655-8722-4946-87ed-a329bdd6b758"/>
+				<reportElement x="286" y="298" width="153" height="20" uuid="14110655-8722-4946-87ed-a329bdd6b758"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font size="10" isBold="true"/>
 				</textElement>
