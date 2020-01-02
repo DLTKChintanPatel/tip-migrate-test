@@ -1,4 +1,4 @@
-// LINT_TAG CE7365AFECCBB0979D2D7F69DC99C7B158EE0971B4DB2A8F95EECE362DD2AD6A
+// LINT_TAG 991CE56A86D603F74E60EFEA337384090A8196220211E5425DCF0C8119A61FEB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -754,7 +754,7 @@ public class GtReportService {
         }
         gtProcessReportData.add(gtProcessItem);
 
-        List<GtProcessReportToolCriteriaDTO> gtToolCriteriaList = gtProcessCriteriaResults(businessUnits, gtProcessItem.getGtsn());
+        List<GtProcessReportToolCriteriaDTO> gtToolCriteriaList = gtProcessCriteriaResults(businessUnits, gtProcessItem.getGtsn(), attachmentList);
         List<gtToolCriteriaDTO> measurementList = new ArrayList<>();
         if("printAsCompletelist".equals(request.getMeasurements())) {
             for(GtProcessReportToolCriteriaDTO measurement : gtToolCriteriaList) {
@@ -1103,7 +1103,7 @@ public class GtReportService {
     }
     
     public ReportResponseDTO fillJasperReportForAllGtProcess(GtProcessReportRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
-        List<GtCalRecord> gtCalRecords = gtProcessDAO.getGtCalRecordList(request.getToolNumList(), request.getBusinessUnit());
+        List<GtCalRecord> gtCalRecords = gtProcessDAO.getGtCalRecordList(request.getToolNumList(), request.getGtsnList(), request.getBusinessUnit());
 
         /* Convert List to JRBeanCollectionDataSource */
         JRBeanCollectionDataSource itemsJRBean = new JRBeanCollectionDataSource(gtCalRecords);
@@ -1162,7 +1162,7 @@ public class GtReportService {
         return responseList;
     }
 
-    private List<GtProcessReportToolCriteriaDTO> gtProcessCriteriaResults(List<String> businessUnits, Long gtsn) throws Exception{
+    private List<GtProcessReportToolCriteriaDTO> gtProcessCriteriaResults(List<String> businessUnits, Long gtsn, List <AttachmentRequestDTO> attachmentList) throws Exception{
         List<gtToolCriteriaDTO> critList = null;
         List<GtProcessReportToolCriteriaDTO> gtProcessReportToolCriteriaList = new ArrayList<>();
 
@@ -1194,6 +1194,12 @@ public class GtReportService {
                     gtProcessReportTool.addMeasure(criteria);
                     gtProcessReportToolCriteriaList.add(gtProcessReportTool);
                     gtCalResultPkMap.put(critCode, gtProcessReportTool);
+                }
+                if(!isNull(criteria.getResultAttachmentGrp()) && criteria.getResultAttachmentGrp() > 0) {
+                    AttachmentRequestDTO atReq = new AttachmentRequestDTO();
+                    atReq.setAttachmentGrp(criteria.getResultAttachmentGrp());
+                    atReq.setModuleType("GT");
+                    attachmentList.add(atReq);
                 }
             }
         }

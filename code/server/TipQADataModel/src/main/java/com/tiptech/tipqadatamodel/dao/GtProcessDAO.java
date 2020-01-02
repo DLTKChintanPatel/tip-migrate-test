@@ -1,4 +1,4 @@
-// LINT_TAG 43FD89ED1E49ECB0DE9D2492C196E16E3807D1D5FE226D03EF084BD41DEAC81D
+// LINT_TAG CD39DED2859B350E2F356AD9A3C03C7B117683814DE31D944FFE6F99883E6825
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.GtCalRecord;
 import com.tiptech.tipqadatamodel.domain.GtCalResult;
 import com.tiptech.tipqadatamodel.domain.GtCalResultHist;
 import com.tiptech.tipqadatamodel.domain.GtCommToCrit;
+import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.GtNumResult;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
@@ -522,10 +523,25 @@ public class GtProcessDAO extends BaseDAO {
         return sql.toString();
     }
 
-    public List<GtCalRecord> getGtCalRecordList(List<String> toolNum, String businessUnit){
-        List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
-        conditions.add(new QueryCondition(ConditionType.IN, "toolNum", toolNum));
-        return queryList(GtCalRecord.class, conditions);
+    public List<GtCalRecord> getGtCalRecordList(List<String> toolNum, List<Long> gtsn, String businessUnit){
+        if (!isNull(gtsn)) {
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+            conditions.add(new QueryCondition(ConditionType.IN, "gtsn", gtsn));
+            return queryList(GtCalRecord.class, conditions);
+        }
+        else {
+            List<GtCalRecord> response = new ArrayList<>();
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+            conditions.add(new QueryCondition(ConditionType.IN, "toolNum", toolNum));
+            List<GtMaster> gtMasterRecords = queryList(GtMaster.class, conditions);
+            for (GtMaster gtMaster : gtMasterRecords) {
+                GtCalRecord gtCalRecord = new GtCalRecord();
+                PropertyHelper.copyProperties( gtMaster, gtCalRecord);
+                response.add(gtCalRecord);
+            }
+            return response;
+        }
     }
 }
