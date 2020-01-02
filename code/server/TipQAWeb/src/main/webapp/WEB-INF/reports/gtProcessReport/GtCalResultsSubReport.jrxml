@@ -237,7 +237,7 @@
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font size="10" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Tool Status"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Asset Status"]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement positionType="Float" x="242" y="33" width="142" height="15" uuid="0d82ad06-7d2b-413e-9358-fba108afd778"/>
