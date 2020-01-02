@@ -1143,6 +1143,18 @@ class inventoryController extends InventoryMasterController {
         };
         return editorConfig;
     }
+
+    updateExpirationDate() {
+        if (this.record.shelfLife) {
+            if (this.record.manufactureDate) {
+                this.record.shelfLifeExpirationDate = new Date();
+                this.record.shelfLifeExpirationDate.setDate(this.record.manufactureDate.getDate() + this.record.shelfLife);
+            } else {
+                this.record.shelfLifeExpirationDate = angular.copy(this.record.dateOfInventory);
+                this.record.shelfLifeExpirationDate.setDate(this.record.shelfLifeExpirationDate.getDate() + this.record.shelfLife);
+            }
+        }
+    }
 }
 
 export default inventoryController;
