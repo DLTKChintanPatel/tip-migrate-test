@@ -1,8 +1,11 @@
+// LINT_TAG DC09E62B33B9AA86D1363014887C1B15258F92F857BBE3EF8C65883BB5B9858D
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
 import GridController from '../../grid/grid.controller';
 import { getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
+import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
 
 class SupplierRecoveryController extends SupplierManagementController {
     constructor(supplierRecoveryService, dataService, $state, suppliermanagementdomain, suppliermasterdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
@@ -67,7 +70,7 @@ class SupplierRecoveryController extends SupplierManagementController {
             $scope.$on('SUPPLIER_CHANGED', function(event, arg) {
                 self.createParamsAndLoadData();
             });
-        } else{
+        } else {
             this.isFromSupplierMaster = false;
             var params = {
                 "businessUnit": this.userData.businessUnit
@@ -299,6 +302,28 @@ class SupplierRecoveryController extends SupplierManagementController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    openCustomerFindForm() {
+        angular.element('#customerQuery').modal('show');
+        openCustomerFindForm(this);
+    }
+
+    customerFindFormGridClickOK(selectedRow) {
+        angular.element('#customerQuery').modal('hide');
+        if (selectedRow && selectedRow[0].customer) {
+            this.canumber = selectedRow[0].customer;
+        }
+    }
+
+    openSupplierFindForm () {
+        angular.element( '#supplierQuery' ).modal( 'show' );
+        openSupplierFindForm(this);
+    }
+
+    supplierFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#supplierQuery' ).modal( 'hide' );
+        this.supplier = selectedRow.supplierNumber;
     }
 }
 
