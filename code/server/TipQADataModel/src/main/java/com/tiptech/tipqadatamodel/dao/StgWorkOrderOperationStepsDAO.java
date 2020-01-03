@@ -70,14 +70,14 @@ public class StgWorkOrderOperationStepsDAO {
 
                 tx.commit();
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                        "Saved work order Operation Steps: " + stgWorkOrderOperationSteps.getWorkOrderOperationStepsId(), logs);
+                        "Saved work order Operation Steps: " + stgWorkOrderOperationSteps.getStepOrder() + "/" + stgWorkOrderOperationSteps.getOperationCode(), logs);
             }
             response = true;
         } 
         catch (Exception e) {
             stgWorkOrderOperationSteps.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Saved work order: " + stgWorkOrderOperationSteps.getWorkOrderOperationStepsId() + "; Exception: " + e.getMessage(), logs);
+                    "Saved work order: " + stgWorkOrderOperationSteps.getStepOrder()+ "/" + stgWorkOrderOperationSteps.getOperationCode() + "; Exception: " + e.getMessage(), logs);
             if (tx != null) {
                 tx.rollback();
             }
