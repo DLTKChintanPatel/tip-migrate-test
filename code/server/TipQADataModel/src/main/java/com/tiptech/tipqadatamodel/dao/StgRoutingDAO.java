@@ -107,7 +107,7 @@ public class StgRoutingDAO {
 
                 tx.commit();
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                        "Saved Routing: " + stgRouting.getRouteCodeId(), logs);
+                        "Saved Routing: " + stgRouting.getRouteCode(), logs);
 
             }
             response = true;
@@ -115,7 +115,7 @@ public class StgRoutingDAO {
         catch (Exception e) {
             stgRouting.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Saved Routing: " + stgRouting.getRouteCodeId() + "; Exception: " + e.getMessage(), logs);
+                    "Saved Routing: " + stgRouting.getRouteCode() + "; Exception: " + e.getMessage(), logs);
             if (tx != null) {
                 tx.rollback();
             }
