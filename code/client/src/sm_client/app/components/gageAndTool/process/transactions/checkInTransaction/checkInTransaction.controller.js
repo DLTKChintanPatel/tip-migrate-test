@@ -358,7 +358,7 @@ class CheckInTransactionController extends ComponentController {
         treeListConfig.onSelectionChanged = (event) => {
             let selectedRowKeys = event.selectedRowKeys;
             let selectedRows = [];
-            if (this.canCheckInPartialTransaction() && event.currentDeselectedRowKeys.length && event.currentSelectedRowKeys.length == 0) {
+            if (this.canCheckInPartialTransaction() && (event.currentDeselectedRowKeys.length && event.currentSelectedRowKeys.length == 0)) {
                 this.domain.selectedRows = event.selectedRowsData;
                 return;
             }
@@ -378,32 +378,42 @@ class CheckInTransactionController extends ComponentController {
             if (selectedRowKeys.length != this.domain.selectedRows.length) {
                 this.selectTreeListRows(this.domain.selectedRows);
             }
+            if (event.currentDeselectedRowKeys.length == 0 && event.selectedRowsData.length > 0) {
+                this.loadCheckOutComment(event.selectedRowsData[0]);
+            }
         };
         treeListConfig.onRowClick = (row) => {
             if (!this.domain.recordEdited) {
                 this.currentSelectedKey = row.data.toolNum;
                 this.currentSelectedRecord = angular.copy(row.data);
-
+                this.parentScope.scope.vm.commentsOutMemoText = "";
                 if (this.currentSelectedRecord && this.currentSelectedRecord.outMtsn) {
-                    let getOutMtsnParams = {
-                        "moduleType":   "GT",
-                        "rStatus":      "A",
-                        "mtsn":         this.currentSelectedRecord.outMtsn,
-                        "businessUnit": this.currentSelectedRecord.businessUnit
-                    };
-
-                    this.checkInTransactionService.getMemoText(getOutMtsnParams).then( data => {
-                        if (data.message) {
-                            let warningMessage = this.getVariMessage(data.message);
-                            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        } else {
-                            this.commentsOutMemoText = data.memoHtml;
-                        }
-                    });
+                    this.loadCheckOutComment(this.currentSelectedRecord);
                 }
             }
         };
         return treeListConfig;
+    }
+
+    loadCheckOutComment(record) {
+        this.parentScope.scope.vm.commentsOutMemoText = "";
+        if (record && record.outMtsn) {
+            let getOutMtsnParams = {
+                "moduleType":   "GT",
+                "rStatus":      "A",
+                "mtsn":         record.outMtsn,
+                "businessUnit": record.businessUnit
+            };
+
+            this.checkInTransactionService.getMemoText(getOutMtsnParams).then( data => {
+                if (data.message) {
+                    let warningMessage = this.getVariMessage(data.message);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.parentScope.scope.vm.commentsOutMemoText = data.memoHtml;
+                }
+            });
+        }
     }
 
     checkSameSelectedRows(gridSelectedRows) {
@@ -909,10 +919,10 @@ class CheckInTransactionController extends ComponentController {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
         editorConfig.height = 200;
-        editorConfig.readOnly = 'false';
+        editorConfig.readOnly = 'true';
         editorConfig.bindingOptions = {
             "value":    'vm.commentsOutMemoText',
-            "readOnly": 'false',
+            "readOnly": 'true',
             "disabled": 'false'
         };
         return editorConfig;
