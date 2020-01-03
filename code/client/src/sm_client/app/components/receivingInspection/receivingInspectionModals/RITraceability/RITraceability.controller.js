@@ -217,8 +217,10 @@ class RITraceabilityController extends ReceivingInspectionController {
         let idx = this.riTraceGridData.findIndex(function (tran) {
             return tran === selectedRows[0];
         });
-        this.riTraceGridData.splice(idx, 1);
-        dataGrid.refresh();
+        if (this.riTraceGridData[idx] && this.riTraceGridData[idx].action == 'O' && !this.riTraceGridData[idx].beginningSn) {
+            this.riTraceGridData.splice(idx, 1);
+            dataGrid.refresh();
+        }
     }
 
     openManufacturerFindForm(data) {

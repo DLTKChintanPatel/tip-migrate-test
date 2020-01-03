@@ -1,4 +1,4 @@
-// LINT_TAG 4D15B5D20AEEBA5C6043C87F2BE4A9C8E2BF0DC6CAB8AB0C6DD3B3D5FAE07DD5
+// LINT_TAG 3095F8B096042DEEEDD2511D67DDC17EBEB85623EEC2DF149EF0C067DE2A92D4
 'use strict';
 import $log from 'hlog';
 import { openFactoryFindForm } from '../../../common/factoryFindForm/factoryFindForm.controller';
@@ -434,7 +434,8 @@ class RIInitiationController extends ReceivingInspectionController {
     }
 
     canAddOrRemoveTraceability() {
-        return ((this.domain.riIdentRec && this.domain.riIdentRec.traceBySerialNumber == 'T') ? (this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length) : true);
+        return true;
+        // return ((this.domain.riIdentRec && this.domain.riIdentRec.traceBySerialNumber == 'T') ? (this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length) : true);
     }
 
     openRIAssociatedSubTierModal() {
