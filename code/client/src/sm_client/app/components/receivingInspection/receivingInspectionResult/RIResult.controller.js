@@ -706,10 +706,11 @@ class RIResultController extends ReceivingInspectionController {
             focusId = 'lotResult';
         }
 
-        if (this.domain.riSetup.reqInspectorAttach == 'T' && !this.domain.modifiedRiIdentRec.riRecord.attachmentGrp) {
-            message += this.getVariMessage('REQ_ONE_ATTACHMENT') + '\n';
-            focusId = 'lotResult';
-        }
+        // this is validated on the server side. does not need to be validated on both
+        // if (this.domain.riSetup.reqInspectorAttach == 'T' && !this.domain.modifiedRiIdentRec.riRecord.attachmentGrp) {
+        //     message += this.getVariMessage('REQ_ONE_ATTACHMENT') + '\n';
+        //     focusId = 'lotResult';
+        // }
 
         if (message) {
             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(res => {
