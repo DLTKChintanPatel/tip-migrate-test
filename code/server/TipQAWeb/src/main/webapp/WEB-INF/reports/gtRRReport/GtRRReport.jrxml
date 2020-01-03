@@ -1,0 +1,514 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="gtRRReport" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<property name="ireport.zoom" value="1.7715610000000015"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="14"/>
+	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<style name="BoldFont" isBold="true"/>
+	<subDataset name="dataset1" uuid="b963828b-54ab-4c82-a5c1-0a54735d0949"/>
+	<parameter name="tableChartsData" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource" isForPrompting="false"/>
+	<parameter name="OneEmptyRecord" class="java.util.List"/>
+	<parameter name="showSqlQuery" class="java.lang.Boolean">
+		<defaultValueExpression><![CDATA[false]]></defaultValueExpression>
+	</parameter>
+	<parameter name="sqlQuery" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="gtrrsn" class="java.lang.Long"/>
+	<field name="whoModified" class="java.lang.String"/>
+	<field name="customerName" class="java.lang.String"/>
+	<field name="partNumber" class="java.lang.String"/>
+	<field name="characteristic" class="java.lang.String"/>
+	<field name="nominal" class="java.math.BigDecimal"/>
+	<field name="tolerancePlus" class="java.math.BigDecimal"/>
+	<field name="toleranceMinus" class="java.math.BigDecimal"/>
+	<field name="toolType" class="java.lang.String"/>
+	<field name="dateModified" class="java.util.Date"/>
+	<field name="toolFamily" class="java.lang.String"/>
+	<field name="toolNum" class="java.lang.String"/>
+	<field name="toolDesc" class="java.lang.String"/>
+	<field name="repEv" class="java.math.BigDecimal"/>
+	<field name="repAv" class="java.math.BigDecimal"/>
+	<field name="rr" class="java.math.BigDecimal"/>
+	<field name="partPv" class="java.math.BigDecimal"/>
+	<field name="totalTv" class="java.math.BigDecimal"/>
+	<field name="eqpvar" class="java.math.BigDecimal"/>
+	<field name="apprvari" class="java.math.BigDecimal"/>
+	<field name="rrpercent" class="java.math.BigDecimal"/>
+	<field name="partvari" class="java.math.BigDecimal"/>
+	<field name="eqptol" class="java.math.BigDecimal"/>
+	<field name="apprtol" class="java.math.BigDecimal"/>
+	<field name="rrpercenttol" class="java.math.BigDecimal"/>
+	<field name="partvartol" class="java.math.BigDecimal"/>
+	<group name="ReportContents" isReprintHeaderOnEachPage="true">
+		<groupFooter>
+			<band/>
+		</groupFooter>
+	</group>
+	<title>
+		<band splitType="Stretch"/>
+	</title>
+	<columnHeader>
+		<band height="162" splitType="Stretch">
+			<rectangle>
+				<reportElement x="0" y="59" width="555" height="96" uuid="0877f28f-d7ef-4c7c-890a-c2771a10b953"/>
+			</rectangle>
+			<rectangle>
+				<reportElement x="0" y="3" width="555" height="49" uuid="c26c9dec-8861-4821-ad88-bebac96073f6"/>
+			</rectangle>
+			<staticText>
+				<reportElement positionType="Float" mode="Opaque" x="126" y="8" width="300" height="20" backcolor="#A1A1A1" uuid="fe16bf61-110f-467e-8157-abdf87d3dfb1"/>
+				<textElement textAlignment="Center" markup="none">
+					<font size="14" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Gage R & R Analysis Report]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="60" y="31" width="114" height="16" backcolor="#CCCCCC" uuid="e815442c-5f8e-4baf-9364-e0638bdad496"/>
+				<box leftPadding="5"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Gage R & R Session]]></text>
+			</staticText>
+			<staticText>
+				<reportElement mode="Opaque" x="300" y="31" width="73" height="16" backcolor="#CCCCCC" uuid="7c37a362-2de2-4455-b6b3-f928667b3ca5"/>
+				<box leftPadding="5"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Performed By]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement mode="Opaque" x="179" y="31" width="110" height="16" backcolor="#CCCCCC" uuid="a49d0902-a35a-4ff4-8609-ef9c2b61e5fe"/>
+				<box leftPadding="5"/>
+				<textFieldExpression><![CDATA[$F{gtrrsn}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement mode="Opaque" x="377" y="31" width="100" height="16" backcolor="#CCCCCC" uuid="4885a18d-b3d7-449f-95ac-f808a0b112d9"/>
+				<box leftPadding="5"/>
+				<textFieldExpression><![CDATA[$F{whoModified}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="6" y="62" width="94" height="18" uuid="0fefb882-9d98-4b3f-830b-9c4cf5bf037b"/>
+				<textElement textAlignment="Right" markup="none">
+					<font fontName="SansSerif" size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Customer]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="6" y="77" width="94" height="18" uuid="5cb0fb0f-d742-4f47-ad0a-680a44c0a22b"/>
+				<textElement textAlignment="Right" markup="none">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Part Number]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="6" y="92" width="94" height="18" uuid="c9012711-8f4f-4794-aef6-bdfcf559fdbf"/>
+				<textElement textAlignment="Right" markup="none">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Characteristic]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="6" y="107" width="94" height="18" uuid="b83c2680-b165-4588-b574-343c5e5c90a8"/>
+				<textElement textAlignment="Right" markup="none">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Nominal]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="6" y="122" width="94" height="18" uuid="2908e323-341b-4310-8d6e-d0a80fb34213"/>
+				<textElement textAlignment="Right" markup="none">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Tol(+)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="6" y="137" width="94" height="18" uuid="1bb19d48-9116-4be1-9324-4d18aa31e114"/>
+				<textElement textAlignment="Right" markup="none">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Tol(-)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="216" y="122" width="70" height="18" uuid="07e97940-2526-49fa-af64-f5eb4b4d4ef2"/>
+				<textElement textAlignment="Right" markup="none">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Gage No.]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="216" y="137" width="70" height="18" uuid="050f88d9-b37f-4732-b8ed-beef432797b2"/>
+				<textElement textAlignment="Right" markup="none">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Gage Name]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="244" y="107" width="94" height="18" uuid="6c4d84e7-3b27-4a2d-b071-4133083942c2"/>
+				<textElement textAlignment="Right" markup="none">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Asset Family]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="244" y="92" width="94" height="18" uuid="2bf16db1-6048-44a9-9dda-8609ce0d084f"/>
+				<textElement textAlignment="Right" markup="none">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Gage Type]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="408" y="92" width="36" height="18" uuid="970cb507-b6c5-42e6-8aca-6faa4b66c95d"/>
+				<textElement textAlignment="Right" markup="none">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Date]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="110" y="62" width="94" height="18" uuid="69dc2f5a-9aa6-4bdb-9fae-9ef48b7467b5"/>
+				<textElement markup="none"/>
+				<textFieldExpression><![CDATA[$F{customerName}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="110" y="77" width="94" height="18" uuid="8efb4fae-1aab-4f81-ac11-ba664bdcb6e2"/>
+				<textElement markup="none"/>
+				<textFieldExpression><![CDATA[$F{partNumber}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="110" y="92" width="134" height="18" uuid="7bc49dc2-f4c2-462a-afb4-f12b2d49c00c"/>
+				<textElement markup="none"/>
+				<textFieldExpression><![CDATA[$F{characteristic}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="110" y="107" width="94" height="18" uuid="1984e7b4-8530-4f62-938c-e1da8303a008"/>
+				<textElement markup="none"/>
+				<textFieldExpression><![CDATA[$F{nominal}]]></textFieldExpression>
+				<patternExpression><![CDATA["0.####"]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="110" y="122" width="94" height="18" uuid="dab2f84a-9479-42c8-b83b-25c30b3579ea"/>
+				<textElement markup="none"/>
+				<textFieldExpression><![CDATA[$F{tolerancePlus}]]></textFieldExpression>
+				<patternExpression><![CDATA["0.####"]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="110" y="137" width="94" height="18" uuid="a64149f3-3673-4673-b2ec-7bae3bd60f40"/>
+				<textElement markup="none"/>
+				<textFieldExpression><![CDATA[$F{toleranceMinus}]]></textFieldExpression>
+				<patternExpression><![CDATA["0.####"]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="349" y="92" width="51" height="18" uuid="89aae4b0-a2f9-4a01-9d1e-4ec2e2ce7180"/>
+				<textElement markup="none"/>
+				<textFieldExpression><![CDATA[$F{toolType}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="450" y="92" width="105" height="18" uuid="849e9301-871f-4e11-bbae-519997d596a1"/>
+				<textElement markup="none"/>
+				<textFieldExpression><![CDATA[$F{dateModified}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="350" y="107" width="94" height="18" uuid="31c4ee5e-15b7-404d-b25e-90ade618d8f1"/>
+				<textElement markup="none"/>
+				<textFieldExpression><![CDATA[$F{toolFamily}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="293" y="122" width="115" height="18" uuid="ba888f51-64b8-4ed9-9b6d-52362e2d4cc4"/>
+				<textElement markup="none"/>
+				<textFieldExpression><![CDATA[$F{toolNum}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="293" y="137" width="133" height="18" uuid="a25c1ce5-7fce-4ec1-8cf9-67f3691f5d07"/>
+				<textElement markup="none"/>
+				<textFieldExpression><![CDATA[$F{toolDesc}]]></textFieldExpression>
+			</textField>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="31">
+			<subreport>
+				<reportElement positionType="Float" x="0" y="0" width="555" height="30" isRemoveLineWhenBlank="true" uuid="3f17d72e-cc41-476c-b17e-d518680f60c0">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<subreportParameter name="OneEmptyRecord">
+					<subreportParameterExpression><![CDATA[$P{OneEmptyRecord}]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[$P{tableChartsData}]]></dataSourceExpression>
+				<subreportExpression><![CDATA["TableAndCharts.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="274" splitType="Prevent">
+			<rectangle>
+				<reportElement x="0" y="0" width="555" height="274" isPrintWhenDetailOverflows="true" uuid="ddc675c3-12b9-4941-867a-ef65fda40c48"/>
+			</rectangle>
+			<staticText>
+				<reportElement positionType="Float" mode="Opaque" x="157" y="3" width="240" height="16" backcolor="#A1A1A1" uuid="3999aea4-cf1c-45d5-a902-7ada50819389"/>
+				<textElement textAlignment="Center" markup="none">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Gage R & R Summary]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="23" y="29" width="210" height="18" uuid="27a3425a-3756-463c-8b31-3b96645c1d06"/>
+				<textElement textAlignment="Right" markup="none">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[REPEATABILITY (EV)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="23" y="42" width="210" height="18" uuid="0765772a-b701-4dcc-bc28-026b8018f7a8"/>
+				<textElement textAlignment="Right" markup="none">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[(EQUIPMENT VARIATION)]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="242" y="42" width="94" height="18" uuid="3a845e6a-71bb-4988-abf5-c02f86b68eaf"/>
+				<textElement markup="none"/>
+				<textFieldExpression><![CDATA[$F{repEv}]]></textFieldExpression>
+				<patternExpression><![CDATA["0.####"]]></patternExpression>
+			</textField>
+			<line>
+				<reportElement x="23" y="60" width="509" height="1" uuid="0aba8c2b-0896-47ad-9ac3-5d25f4d243f8"/>
+			</line>
+			<staticText>
+				<reportElement x="23" y="63" width="210" height="18" uuid="3278aed7-0cc3-489a-a7fe-7238a806b7a8"/>
+				<textElement textAlignment="Right" markup="none">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[REPRODUCIBILITY (AV)]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="242" y="76" width="94" height="18" uuid="773fdc0e-b18e-4251-8503-d0ffab67f802"/>
+				<textElement markup="none"/>
+				<textFieldExpression><![CDATA[$F{repAv}]]></textFieldExpression>
+				<patternExpression><![CDATA["0.####"]]></patternExpression>
+			</textField>
+			<staticText>
+				<reportElement x="23" y="76" width="210" height="18" uuid="3dd3ddd0-6b13-4cff-a73e-1273470f469b"/>
+				<textElement textAlignment="Right" markup="none">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[(APPRAISER VARIATION)]]></text>
+			</staticText>
+			<line>
+				<reportElement x="23" y="93" width="509" height="1" uuid="e0f1e3b6-af69-40aa-8a15-e13331f51f5e"/>
+			</line>
+			<staticText>
+				<reportElement x="23" y="97" width="210" height="18" uuid="e110cab6-e68b-439a-be09-737c1712003b"/>
+				<textElement textAlignment="Right" markup="none">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[R & R]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="23" y="110" width="210" height="18" uuid="b7dde9c1-cd3b-44ee-91c8-8cd75fd32fc8"/>
+				<textElement textAlignment="Right" markup="none">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[(REPEATABILITY &&  REPRODUCIBILITY)]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="242" y="110" width="94" height="18" uuid="b6d1075a-7129-4fb5-9a4c-fd164b5a4232"/>
+				<textElement markup="none"/>
+				<textFieldExpression><![CDATA[$F{rr}]]></textFieldExpression>
+				<patternExpression><![CDATA["0.####"]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="242" y="124" width="94" height="18" uuid="698d9fdc-ae69-41e8-8cc4-56694a84a683"/>
+				<textElement markup="none"/>
+				<textFieldExpression><![CDATA[$F{partPv}]]></textFieldExpression>
+				<patternExpression><![CDATA["0.####"]]></patternExpression>
+			</textField>
+			<staticText>
+				<reportElement x="23" y="124" width="210" height="18" uuid="8fff07ed-bd17-4edb-8a81-d44d5609dcb7"/>
+				<textElement textAlignment="Right" markup="none">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[PART VARIATION (PV)]]></text>
+			</staticText>
+			<line>
+				<reportElement x="23" y="142" width="509" height="1" uuid="653cf051-8b82-4cd8-93b8-cac0a0e09301"/>
+			</line>
+			<textField isBlankWhenNull="true">
+				<reportElement x="242" y="145" width="94" height="18" uuid="62c45d8c-ddb4-4e37-a36a-5c81ab3af859"/>
+				<textElement markup="none"/>
+				<textFieldExpression><![CDATA[$F{totalTv}]]></textFieldExpression>
+				<patternExpression><![CDATA["0.####"]]></patternExpression>
+			</textField>
+			<line>
+				<reportElement x="23" y="163" width="509" height="1" uuid="1005ede7-8419-40fa-ac75-07a050f1dd13"/>
+			</line>
+			<staticText>
+				<reportElement x="23" y="145" width="210" height="18" uuid="3d832f23-bdbe-4221-8aa2-9c0cc2fbb599"/>
+				<textElement textAlignment="Right" markup="none">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[TOTAL VARIATION (TV)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="88" y="167" width="145" height="18" uuid="3d6dc67f-6020-43d9-bbbc-a5bdae40c100"/>
+				<textElement textAlignment="Right" markup="none">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[% PROCESS VARIATION (TV)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="346" y="167" width="174" height="18" uuid="bead9080-cb79-4b60-81e8-49888f073caf"/>
+				<textElement markup="none">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[% TOLERANCE VARIATION  (TOL)]]></text>
+			</staticText>
+			<line>
+				<reportElement x="88" y="185" width="232" height="1" uuid="2042274a-4dec-4330-a113-daab9e0c92fb"/>
+			</line>
+			<line>
+				<reportElement x="346" y="185" width="186" height="1" uuid="9199790b-b0aa-44cd-a391-54b6f1e530db"/>
+			</line>
+			<staticText>
+				<reportElement x="23" y="192" width="210" height="18" uuid="3c637da8-aa25-4e90-bd9c-39c02a8a2c3c"/>
+				<textElement textAlignment="Right" markup="none">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[ % EQUIPMENT VARIATION]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="242" y="192" width="94" height="18" uuid="fb0c33a1-e12d-442f-a231-4f12dd43653d"/>
+				<textElement markup="none"/>
+				<textFieldExpression><![CDATA[$F{eqpvar}]]></textFieldExpression>
+				<patternExpression><![CDATA["0.####"]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="346" y="192" width="94" height="18" uuid="36dbbfac-9f35-41bc-8fbe-a9b4b01f2b12"/>
+				<textElement markup="none"/>
+				<textFieldExpression><![CDATA[$F{eqptol}]]></textFieldExpression>
+				<patternExpression><![CDATA["0.####"]]></patternExpression>
+			</textField>
+			<line>
+				<reportElement x="23" y="210" width="509" height="1" uuid="bd329080-90d7-44e0-955e-72849fa10c4f"/>
+			</line>
+			<textField isBlankWhenNull="true">
+				<reportElement x="346" y="212" width="94" height="18" uuid="87567649-2904-4220-9fa4-fdbe6005587f"/>
+				<textElement markup="none"/>
+				<textFieldExpression><![CDATA[$F{apprtol}]]></textFieldExpression>
+				<patternExpression><![CDATA["0.####"]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="242" y="212" width="94" height="18" uuid="9ac2a09c-ff4e-44bc-b450-17350afed6a2"/>
+				<textElement markup="none"/>
+				<textFieldExpression><![CDATA[$F{apprvari}]]></textFieldExpression>
+				<patternExpression><![CDATA["0.####"]]></patternExpression>
+			</textField>
+			<staticText>
+				<reportElement x="23" y="212" width="210" height="18" uuid="2fc044b7-ad77-4ce1-af3b-4a52e4345ec9"/>
+				<textElement textAlignment="Right" markup="none">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[% APPRAISER VARIATION]]></text>
+			</staticText>
+			<line>
+				<reportElement x="23" y="230" width="509" height="1" uuid="9d91d7ba-c546-40df-ab4c-56e905316629"/>
+			</line>
+			<staticText>
+				<reportElement x="23" y="231" width="210" height="18" uuid="d575cd00-6d05-4332-a974-baa4dc1868f1"/>
+				<textElement textAlignment="Right" markup="none">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[% R &  R]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="346" y="231" width="94" height="18" uuid="ab0762aa-841b-4137-a73d-64cd935b3aba"/>
+				<textElement markup="none"/>
+				<textFieldExpression><![CDATA[$F{rrpercenttol}]]></textFieldExpression>
+				<patternExpression><![CDATA["0.####"]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="242" y="231" width="94" height="18" uuid="26026a20-37ad-48b5-95e2-4316360757e8"/>
+				<textElement markup="none"/>
+				<textFieldExpression><![CDATA[$F{rrpercent}]]></textFieldExpression>
+				<patternExpression><![CDATA["0.####"]]></patternExpression>
+			</textField>
+			<line>
+				<reportElement x="23" y="249" width="509" height="1" uuid="27deeb53-d006-48cf-9145-39ad45a0bcd9"/>
+			</line>
+			<staticText>
+				<reportElement x="466" y="232" width="64" height="18" uuid="d9f38a7b-4780-4dfd-8627-d9ffd2760513"/>
+				<textElement textAlignment="Right" markup="none">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[(P/T Ratio)]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="23" y="250" width="210" height="18" uuid="9e853def-baab-4793-8b16-06d3a6ca704a"/>
+				<textElement textAlignment="Right" markup="none">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[% PART VARIATION]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="346" y="250" width="94" height="18" uuid="9b56171a-de99-47c6-b593-abed72835f06"/>
+				<textElement markup="none"/>
+				<textFieldExpression><![CDATA[$F{partvartol}]]></textFieldExpression>
+				<patternExpression><![CDATA["0.####"]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="242" y="250" width="94" height="18" uuid="9aea5b27-cd1c-4ef1-beb8-73aa661309fc"/>
+				<textElement markup="none"/>
+				<textFieldExpression><![CDATA[$F{partvari}]]></textFieldExpression>
+				<patternExpression><![CDATA["0.####"]]></patternExpression>
+			</textField>
+			<line>
+				<reportElement x="23" y="268" width="509" height="1" uuid="2c1877a3-5314-467f-b39c-93494dad9c07"/>
+			</line>
+		</band>
+		<band height="38" splitType="Immediate">
+			<printWhenExpression><![CDATA[new Boolean($P{showSqlQuery})]]></printWhenExpression>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="21" y="5" width="512" height="33" isPrintWhenDetailOverflows="true" uuid="e1878695-44fb-4c40-b54a-218ce038f209"/>
+				<box topPadding="15" leftPadding="1" bottomPadding="1" rightPadding="1">
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" markup="none"/>
+				<textFieldExpression><![CDATA[$P{sqlQuery}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="23" y="5" width="100" height="20" uuid="28076101-995a-4b76-9a6a-eaa3fce95707"/>
+				<textElement>
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[QUERY]]></text>
+			</staticText>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="39">
+			<textField>
+				<reportElement x="450" y="14" width="57" height="17" uuid="2f366461-4ef3-470c-a0c7-681585624ed3"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement x="507" y="14" width="48" height="17" uuid="49bac4c0-639b-43cc-bf67-217fe0925a55"/>
+				<textElement textAlignment="Left"/>
+				<textFieldExpression><![CDATA[" of " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="0" y="7" width="555" height="1" uuid="5ffbe8e7-e2bc-4153-983f-02cfdea768d1"/>
+			</line>
+			<textField pattern="MMMMM dd, yyyy HH:mm">
+				<reportElement x="6" y="11" width="130" height="18" uuid="e2322631-7fba-4e4d-b4f5-3e9858585f8c"/>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+</jasperReport>
