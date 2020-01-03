@@ -1,4 +1,4 @@
-// LINT_TAG C887E85543AF273E71631751C6F2A4DBAB6A0F20911CF842EC0E078276F7B77E
+// LINT_TAG 6AAD543EA564F1794007C9C9E831292AF0892E4A6ECEE92EC86FAF40D062C53E
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -28,11 +28,31 @@ class RITraceabilityController extends ReceivingInspectionController {
     }
 
     loadTraceableGrid() {
+        let self = this;
         this.traceability();
         this.riTraceGridData = this.objectIsEmpty(this.domain.modifiedRiIdentRec.transactList) ? [] : angular.copy(this.domain.modifiedRiIdentRec.transactList);
-        let dataGrid = getGridInstance(this.RTraceabilityGridContainer);
-        dataGrid.refresh();
-        this.clearTraceableFields();
+        setTimeout(function () {
+            let dataGrid = getGridInstance(self.RTraceabilityGridContainer);
+            if (self.isSerialized()) {
+                dataGrid.beginUpdate();
+                dataGrid.columnOption("beginningSn", "visible", true);
+                dataGrid.columnOption("manufacturer", "visible", false);
+                dataGrid.columnOption("manufacturerDesc", "visible", false);
+                dataGrid.columnOption("systemLot", "visible", false);
+                dataGrid.columnOption("traceCode", "visible", false);
+                dataGrid.endUpdate();
+            } else {
+                dataGrid.beginUpdate();
+                dataGrid.columnOption("beginningSn", "visible", false);
+                dataGrid.columnOption("manufacturer", "visible", true);
+                dataGrid.columnOption("manufacturerDesc", "visible", true);
+                dataGrid.columnOption("systemLot", "visible", true);
+                dataGrid.columnOption("traceCode", "visible", true);
+                dataGrid.endUpdate();
+            }
+            dataGrid.refresh();
+        }, 500);
+        self.clearTraceableFields();
     }
 
     clearTraceableFields() {
@@ -96,11 +116,12 @@ class RITraceabilityController extends ReceivingInspectionController {
     getTraceGridConfig(lang, isSerialized) {
         let gridConfig = new GridController().getGridDefaultConfig();
 
-        if (isSerialized) {
-            gridConfig.columns = this.RITraceabilityService.getSerializedColumns(lang);
-        } else {
-            gridConfig.columns = this.RITraceabilityService.getNonSerialColumns(lang);
-        }
+        // if (isSerialized) {
+        //     gridConfig.columns = this.RITraceabilityService.getSerializedColumns(lang);
+        // } else {
+        //     gridConfig.columns = this.RITraceabilityService.getNonSerialColumns(lang);
+        // }
+        gridConfig.columns = this.RITraceabilityService.getAllColumns(lang);
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode": 'cell',

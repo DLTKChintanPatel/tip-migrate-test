@@ -51,6 +51,10 @@ class SnParamsHistListController extends SnParamsController {
             } );
         }
 
+        $scope.$on('RECORD_EDITABLE', function(event, arg) {
+            self.$state.go( "app.snparams.snparamsvalidation");
+        });
+
         $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event, arg) {
             self.changeSelectedRow();
         });
@@ -128,7 +132,7 @@ class SnParamsHistListController extends SnParamsController {
             if ( this.domain.snParamsGridData && this.domain.snParamsGridData.length > 0 && this.firstLoad) {
                 this.firstLoad = false;
                 var lastSelectedRow = self.domain.getSelectedListRow();
-                if (lastSelectedRow == null ) {
+                if (!lastSelectedRow  || !lastSelectedRow.businessUnit) {
                     e.component.selectRowsByIndexes( 0 );
                     self.snParamsRowData = e.component.getSelectedRowsData( 0 )[0];
                     self.domain.setSelectedListRow( self.snParamsRowData );
@@ -167,7 +171,7 @@ class SnParamsHistListController extends SnParamsController {
 
     changeSelectedRow () {
         let dataGrid = getGridInstance( this.snParamsHistListGridContainer );
-        dataGrid.selectRows( this.domain.selectedListRow, false );
+        dataGrid.selectRows( [ this.domain.selectedListRow ], false );
         this.scrollToSelectedListRow( dataGrid, this.domain.currentSnParamsRecordIndex );
         this.domain.selectedListRow.revisionDateString = this.dateToFrmtDateDetailed(this.domain.selectedListRow.revisionDate);
     }

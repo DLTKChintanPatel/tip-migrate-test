@@ -148,10 +148,10 @@ class SnParamsCommentsController extends SnParamsController {
                 }
             });
         };
-        editorConfig.readOnly = 'vm.domain.setScreenAccess()';
+        editorConfig.readOnly = '!vm.domain.setScreenAccess()';
         editorConfig.bindingOptions = {
             "value":    'vm.snComments',
-            "readOnly": 'vm.domain.setScreenAccess()',
+            "readOnly": '!vm.domain.setScreenAccess()',
             "disabled": 'false'
         };
         return editorConfig;
