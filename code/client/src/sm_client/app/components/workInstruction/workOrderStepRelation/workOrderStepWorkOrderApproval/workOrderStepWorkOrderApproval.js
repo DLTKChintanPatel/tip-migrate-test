@@ -1,4 +1,4 @@
-// LINT_TAG CA34AB24EB77961E378995A58C26A2B426C1186E921B8506938651E27219DD26
+// LINT_TAG 2AFC98B16D32C4447C6C1AC2387AA4FDDCD6D6BC20D6D3468CA5C2264EC0EBBB
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -14,7 +14,7 @@ let workOrderApproval = angular.module('workorderstepworkorderapproval', [
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
-            .state('app.workinstruction.workordersteprelation.workorderstepspecificinstructions.workorderworkorderapproval', {
+            .state('app.workinstruction.workordersteprelation.workorderworkorderapproval', {
                 "url":      '/workorderstepworkorderapproval',
                 "template": '<workorderstepworkorderapproval></workorderstepworkorderapproval>'
             });
