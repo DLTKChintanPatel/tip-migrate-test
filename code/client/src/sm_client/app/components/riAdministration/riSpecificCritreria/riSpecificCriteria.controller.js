@@ -1108,7 +1108,7 @@ class RiSpecificCriteriaController extends ComponentController {
             },
             {
                 "alignment": 'center',
-                "dataField": 'attrVar',
+                "dataField": 'measurementType',
                 "caption":   lang.ATTRIBUTE_VARIABLE
             },
             {
