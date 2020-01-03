@@ -316,7 +316,9 @@ public class GtMasterDAO extends BaseDAO {
 
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("toolNum", toolNum));
-        cr.add(Restrictions.eq("RStatus", rStatus));
+        if (!StringHelper.isNullorEmpty(rStatus)) {
+            cr.add(Restrictions.eq("RStatus", rStatus));
+        }
         logger.log(Level.INFO, "03. About to check GTMaster uniqueness");
         GtMaster gtMaster = (GtMaster) cr.uniqueResult();
         logger.log(Level.INFO, "04. Finished checking GTMaster uniqueness :\n"+gtMaster);

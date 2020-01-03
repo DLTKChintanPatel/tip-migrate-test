@@ -1,4 +1,4 @@
-// LINT_TAG 1079A645791EFF0E5F64BA77BDA9996F29DF63707A84888EAC6EFC6156EE464B
+// LINT_TAG C1AC06476E21CC9CD1D6266FEBE50E3581A7574339D156AFFEDA50572EB8F311
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,20 +12,27 @@ import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.ReportRequestToWriteDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileNotFoundException;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.OutputStream;
 import java.lang.reflect.Field;
+import java.nio.file.Files;
 import java.sql.SQLException;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Enumeration;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import static java.util.Objects.isNull;
 import java.util.Properties;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipOutputStream;
@@ -41,6 +48,7 @@ import net.sf.jasperreports.export.SimpleExporterInput;
 import net.sf.jasperreports.export.SimpleOutputStreamExporterOutput;
 import net.sf.jasperreports.export.SimplePdfExporterConfiguration;
 import net.sf.jasperreports.export.SimpleXlsReportConfiguration;
+import org.apache.commons.io.FileUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -253,4 +261,105 @@ public class ReportService {
         }
     }
    
+    public ReportResponseDTO generateZipReport(List<ReportRequestToWriteDTO> reportToWriteList, String reportName, String businessUnit) throws  Throwable  {
+        if (reportToWriteList.size() == 1 && isNull(reportToWriteList.get(0).getAttachmentList())) {
+            return reportToWriteList.get(0).getReportResponse();
+        }
+        else {
+            ReportResponseDTO response = new ReportResponseDTO();
+            String webAppContextPath = context.getRealPath("");
+            String reportTempFolder = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + reportName;
+            File parentFolder = new File(webAppContextPath + "WEB-INF" + File.separator + "reports");
+            String strDate = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH-mm-ss-SSS"));
+            String zipFileName = reportName + "s";
+            String folderName = zipFileName + "_" + strDate;
+            String actualfolderPath = reportTempFolder + File.separator + folderName;
+            File file = new File(actualfolderPath);
+            if (file.mkdirs() && parentFolder.exists() && parentFolder.canWrite()) {
+                for (ReportRequestToWriteDTO report: reportToWriteList) {
+                    ReportResponseDTO responsePdf = report.getReportResponse();
+                    List<AttachmentRequestDTO> attachmentList = report.getAttachmentList();
+                    String insideFolderName = responsePdf.getFilename().replace(".pdf","");
+                    File insideFolder = new File(actualfolderPath + File.separator + insideFolderName);
+                    if(insideFolder.mkdir()) {
+                        OutputStream pdfOutStream = new FileOutputStream(actualfolderPath+ File.separator + insideFolderName
+                                    +File.separator + responsePdf.getFilename());
+                        if(responsePdf.getAttachment() != null) {
+                            pdfOutStream.write(responsePdf.getAttachment());
+                        }
+                        pdfOutStream.close();
+                        if (!isNull(attachmentList)) {
+                            for (AttachmentRequestDTO attachmentGroup : attachmentList) {
+                                if(attachmentGroup.getAttachmentGrp() == 0) {
+                                    continue;
+                                }
+                                List <AttachmentResponseDTO> attachmentResponseList = getAttachmentListForReport(attachmentGroup.getAttachmentGrp(), businessUnit, attachmentGroup.getModuleType());
+                                for (AttachmentResponseDTO attachmentResponse : attachmentResponseList) {
+                                    OutputStream attachmentOutputStream = new FileOutputStream(actualfolderPath+ File.separator + insideFolderName
+                                        +File.separator + attachmentResponse.getFilename());
+                                    if(attachmentResponse.getAttachment() != null) {
+                                        attachmentOutputStream.write(attachmentResponse.getAttachment());
+                                    }
+                                    attachmentOutputStream.close();
+                                }
+                            }
+                        }
+
+                        } else {
+                            throw new IOException("No write permission");
+                        }
+                }
+                ZipOutputStream reportZip = new ZipOutputStream(new FileOutputStream(actualfolderPath + ".zip"));
+                convertToZipIncludingSubFolders(file, reportZip, actualfolderPath);
+                reportZip.close();
+                File zipFile = new File(actualfolderPath + ".zip");
+                byte[] zipByteArr = Files.readAllBytes(zipFile.toPath());
+                response.setAttachment(zipByteArr);
+                response.setFilename(zipFileName + ".zip");
+                if (file.exists()) {
+                    FileUtils.forceDelete(file);
+                }
+                if (zipFile.exists()) {
+                    FileUtils.forceDelete(zipFile);
+                }
+            } 
+            else {
+                throw new IOException("No write permission");
+            }
+            return response;
+        }
+    }
+    
+    
+    public List<AttachmentResponseDTO> getAttachmentListForReport(Long grp, String businessUnit) throws SQLException {
+         return getAttachmentListForReport(grp, businessUnit, "RI");
+    }
+    public List<AttachmentResponseDTO> getAttachmentListForReport(Long grp, String businessUnit, String moduleType) throws SQLException {
+        List <AttachmentResponseDTO> responseList = new ArrayList<>();
+        AttachmentRequestDTO aRequest = new AttachmentRequestDTO();
+        aRequest.setAttachmentGrp(grp);
+        aRequest.setBusinessUnit(businessUnit);
+        aRequest.setrStatus("A");
+        aRequest.setModuleType(moduleType);
+        if (aRequest.getAtSn() == 0 && aRequest.getAttachmentGrp() > 0) {
+            List<AttachmentResponseDTO> responses = attachmentsDAO.getAttachmentList(aRequest);
+
+            if (responses != null && responses.size() > 0) {
+                for (AttachmentResponseDTO response : responses) {
+                    AttachmentRequestDTO tempRequest = new AttachmentRequestDTO();
+
+                    tempRequest.setAtSn(response.getAtSn());
+                    tempRequest.setAtRev(response.getAtRev());
+                    tempRequest.setAttachmentGrp(response.getAttachmentGrp());
+                    tempRequest.setBusinessUnit(response.getBusinessUnit());
+
+                    tempRequest.setModuleType(aRequest.getModuleType());
+                    tempRequest.setrStatus(aRequest.getrStatus());
+                    responseList.add(attachmentsDAO.getAttachment(tempRequest));
+                }
+
+            }
+        }
+        return responseList;
+    }
 }

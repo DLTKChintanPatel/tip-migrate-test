@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="GtMasterAssetStatusSubReport" pageWidth="550" pageHeight="110" columnWidth="550" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="d4804a95-e4b5-463c-9236-52e4701982f0">
+	<property name="ireport.zoom" value="1.7715610000000017"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<field name="gtStatusCode" class="java.lang.String"/>
+	<field name="revisedBy" class="java.lang.String"/>
+	<field name="dateRevised" class="java.util.Date"/>
+	<field name="toolCriticalityCode" class="java.lang.String"/>
+	<field name="toolLimitationCode" class="java.lang.String"/>
+	<field name="locationCode" class="java.lang.String"/>
+	<field name="recalcCalDueTransOut" class="java.lang.String"/>
+	<field name="recalcCalStatusDate" class="java.util.Date"/>
+	<field name="dueDate" class="java.util.Date"/>
+	<field name="priority" class="java.lang.Long"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="106" splitType="Stretch">
+			<staticText>
+				<reportElement x="4" y="3" width="107" height="15" uuid="2bfd335a-a713-4695-bdaf-02200bec1f49"/>
+				<textElement textAlignment="Right">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Asset Status]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="120" y="3" width="65" height="15" uuid="00eb590a-127c-4fd2-97a0-1d5a2699148a"/>
+				<textElement>
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{gtStatusCode}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="4" y="20" width="107" height="15" uuid="c7707c7a-44e6-4c0c-ad34-302a3700de97"/>
+				<textElement textAlignment="Right">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Revised By]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="120" y="20" width="120" height="15" uuid="26b5453c-8cd4-4758-a775-7902687467f1"/>
+				<textElement>
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{revisedBy}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="4" y="37" width="107" height="15" uuid="894b5f86-9a47-4534-95c2-d20007011516"/>
+				<textElement textAlignment="Right">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Date Revised]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="120" y="37" width="120" height="15" uuid="b0105cb1-7f0c-4b1b-a825-51ab1a257974"/>
+				<textElement>
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{dateRevised}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="4" y="54" width="107" height="15" uuid="fedd1f3c-9ef0-4e80-83de-08eca3c847dc"/>
+				<textElement textAlignment="Right">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Asset Criticality Code]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="120" y="54" width="120" height="15" uuid="dcc4c496-1a29-4199-a426-14d8516ba581"/>
+				<textElement>
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{toolCriticalityCode}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="4" y="71" width="107" height="15" uuid="59328dda-7d68-41c0-87b8-15a711a0047c"/>
+				<textElement textAlignment="Right">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Asset Limitation]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="120" y="71" width="120" height="15" uuid="5463e13f-eddf-4567-b758-3c23e4566dec"/>
+				<textElement>
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{toolLimitationCode}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="4" y="86" width="107" height="15" uuid="230527f4-fcaf-43db-9451-5f7624d10d90"/>
+				<textElement textAlignment="Right">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Location Code]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="120" y="86" width="193" height="15" uuid="07f51bd1-9cfb-485b-9c93-4acea541489a"/>
+				<textElement>
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{locationCode}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="189" y="3" width="265" height="15" uuid="6cdccb5e-d02e-4f70-a511-337a343a09ca"/>
+				<textElement textAlignment="Right">
+					<font size="10" isBold="true" isStrikeThrough="false"/>
+					<paragraph lineSpacing="Single"/>
+				</textElement>
+				<text><![CDATA[Recalculate Calibration Due Date on Out Transactions]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="464" y="3" width="84" height="15" uuid="cda8494a-2dd6-47e7-861f-626e528a45bb"/>
+				<textElement>
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{recalcCalDueTransOut}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="272" y="20" width="182" height="15" uuid="de329ecb-cd6c-4836-b159-b3bcd7def314"/>
+				<textElement textAlignment="Right">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Recalculate Calibration Status Date]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="464" y="20" width="84" height="15" uuid="71da014d-de30-43db-a47c-75b1c5923279"/>
+				<textElement>
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{recalcCalStatusDate}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="329" y="37" width="125" height="15" uuid="9a6354b2-6f00-4081-a1c5-98cb04570651"/>
+				<textElement textAlignment="Right">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Date Of Expected Return]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="464" y="37" width="84" height="15" uuid="7e84830f-75e6-463a-9f67-54f843046eb3"/>
+				<textElement>
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{dueDate}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="329" y="54" width="125" height="15" uuid="bdbdb213-b63b-4260-b99a-56d81b827eb3"/>
+				<textElement textAlignment="Right">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Priority]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="464" y="54" width="84" height="15" uuid="0a97edd4-f89c-4ded-9b61-9c2d36b03a5b"/>
+				<textElement>
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{priority}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

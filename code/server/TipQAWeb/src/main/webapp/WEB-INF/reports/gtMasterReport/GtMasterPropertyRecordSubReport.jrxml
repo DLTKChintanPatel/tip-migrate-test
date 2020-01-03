@@ -1,0 +1,418 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="GtMasterPropertyRecordSubReport" pageWidth="550" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="550" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<property name="ireport.zoom" value="1.5026296018031613"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="48"/>
+	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<style name="BoldFont" isBold="true"/>
+	<style name="table">
+		<box>
+			<pen lineWidth="1.0" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_TH" mode="Opaque" backcolor="#F0F8FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_CH" mode="Opaque" backcolor="#BFE1FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="contractAuthDoc" class="java.lang.String"/>
+	<field name="contractAuthDate" class="java.util.Date"/>
+	<field name="contractPostDate" class="java.util.Date"/>
+	<field name="owningOrganization" class="java.lang.String"/>
+	<field name="owningDepartment" class="java.lang.String"/>
+	<field name="loantype" class="java.lang.String"/>
+	<field name="owningContract" class="java.lang.String"/>
+	<field name="industrialSecClass" class="java.lang.String"/>
+	<field name="unitOfMeasure" class="java.lang.String"/>
+	<field name="toolClass" class="java.lang.String"/>
+	<field name="weight" class="java.lang.String"/>
+	<field name="custodian" class="java.lang.String"/>
+	<field name="invDate" class="java.util.Date"/>
+	<field name="invRefDoc" class="java.lang.String"/>
+	<field name="invRefDocDate" class="java.util.Date"/>
+	<field name="invPostDate" class="java.util.Date"/>
+	<field name="natoStockroomNumber" class="java.lang.String"/>
+	<field name="invLastAccounted" class="java.lang.String"/>
+	<field name="toolQuantity" class="java.lang.Long"/>
+	<field name="cost" class="java.math.BigDecimal"/>
+	<field name="extendedCost" class="java.math.BigDecimal"/>
+	<field name="fedSupplyCode" class="java.lang.String"/>
+	<field name="fedSupplyClass" class="java.lang.String"/>
+	<title>
+		<band splitType="Stretch"/>
+	</title>
+	<detail>
+		<band height="514" splitType="Immediate">
+			<staticText>
+				<reportElement x="319" y="63" width="120" height="20" uuid="f6d22043-d9cb-46c1-ab0c-a9c6b862c9c6"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Authorizing Document Number]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="319" y="43" width="120" height="20" uuid="6afc9fa1-df55-413f-b0a7-51ae16bb6369"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Inventory Date]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="13" y="43" width="165" height="20" uuid="b68b4672-72e4-471a-96d8-7e37424079cd"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Authorizing Document Number]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="319" y="83" width="120" height="20" uuid="77a1cf38-5d18-4a6e-b8b7-b2e343bf1c2e"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Date of Authorizing Document]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="185" y="43" width="90" height="20" uuid="7cbac164-e05e-4a77-9c07-54346556d045"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{contractAuthDoc}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="446" y="83" width="90" height="20" uuid="8ffef131-47df-493f-b501-bf77c3e27003"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{invRefDocDate}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="446" y="63" width="90" height="20" uuid="cce79c6b-1b01-42fd-a97d-c3b10c723e62"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{invRefDoc}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="446" y="43" width="90" height="20" uuid="388129db-5b4e-401f-8cbc-b7f5e815b969"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{invDate}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="13" y="102" width="165" height="20" uuid="c380c6c1-7415-450a-a822-13bee4f63de8"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Customer]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="185" y="63" width="90" height="20" uuid="0ff483ee-b0eb-40b3-bcbc-9cb0af939398"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{contractAuthDate}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="185" y="103" width="90" height="20" uuid="6ec7ee05-8bdf-4670-bd13-be2b992525ac"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{owningOrganization}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="185" y="82" width="90" height="20" uuid="ae3f4792-d5d8-448e-9a49-b02df5564dc0"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{contractPostDate}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="13" y="82" width="165" height="20" uuid="0cf2af61-9a45-4433-903b-c8fd97deb7be"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Date Contract Posted]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="13" y="63" width="165" height="20" uuid="f9b8d6a1-ccef-4aad-8c70-8b1cca8145be"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Date of Authorizing Document]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="185" y="122" width="90" height="20" uuid="37a91bbd-3118-47fe-8142-b9f05ea54a65"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{owningDepartment}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="13" y="122" width="165" height="20" uuid="eb0ab6c1-58c5-451b-bb5a-a28fae10b75d"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Owning Department]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="13" y="142" width="165" height="20" uuid="a3e5eb7b-4f51-4b24-bcce-31fd31d63c59"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[UK MD Loan Type]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="185" y="142" width="90" height="20" uuid="bb30bcb9-03fd-48e6-91c8-c9178e397d69"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{loantype}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="13" y="180" width="165" height="20" uuid="d7d0aea2-095a-419a-a741-a0068f9baf1e"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Industrial Security Classification]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="185" y="160" width="90" height="20" uuid="314d93ca-3ed7-467f-820c-775813a3ebfa"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{owningContract}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="185" y="180" width="90" height="20" uuid="cc0ec445-9502-4050-a90f-179eddf566c5"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{industrialSecClass}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="13" y="160" width="165" height="20" uuid="6ff6491d-c19d-43d6-b9e5-1566a7cd7900"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Owning Contract]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="13" y="238" width="165" height="20" uuid="74971805-6bd2-4189-a368-73a864630bb6"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Asset Classification]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="185" y="238" width="90" height="20" uuid="68322ca3-8522-42e2-a484-a58ed61f8733"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{toolClass}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="185" y="218" width="90" height="20" uuid="7a187fde-b8aa-433b-aa28-d10ca25dc40f"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{unitOfMeasure}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="13" y="218" width="165" height="20" uuid="4156d719-f13d-4a26-adb8-5bbb8fea7988"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Unit of Measure]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="13" y="258" width="165" height="20" uuid="1d47bceb-41aa-4a7e-abde-97688588c317"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Weight]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="185" y="258" width="90" height="20" uuid="20ae6905-b338-43a2-a8e7-4e0bbd04ea0b"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{weight}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="13" y="318" width="165" height="20" uuid="eb551514-0a5b-4b47-989a-c6987f57a7e9"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Custodian]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="185" y="318" width="90" height="20" uuid="98b77b18-4ba0-4a9e-bbfb-06f0a68a761c"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{custodian}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="446" y="103" width="90" height="20" uuid="355209f3-e0b0-41a6-ba11-4db9f53ae944"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{invPostDate}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="319" y="123" width="120" height="20" uuid="590f4caa-c635-46f8-889a-56df99913b13"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[N. Stock Number]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="275" y="143" width="199" height="20" uuid="ad513e2b-d711-4f6d-b280-aef4bb5c5ddf"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Accounted for During Last Inventory]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="481" y="143" width="52" height="20" uuid="f33d9c89-f6fa-4c4d-945a-4c17af7cc24e"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{invLastAccounted}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="319" y="103" width="120" height="20" uuid="13113a35-0139-478d-bf9c-c52562b4973c"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Date Inventory Posted]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="446" y="123" width="90" height="20" uuid="f6f33968-e0f3-4161-892f-c63fd091e97f"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{natoStockroomNumber}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="446" y="258" width="90" height="20" uuid="37069ad8-cd02-43e8-ae45-7363a5e73698"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{extendedCost}]]></textFieldExpression>
+				<patternExpression><![CDATA["0.####"]]></patternExpression>
+			</textField>
+			<staticText>
+				<reportElement x="319" y="218" width="120" height="20" uuid="b96ae989-c339-4c91-a71a-b07dc51b6c8d"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Quantity]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="446" y="238" width="90" height="20" uuid="06b19e37-0efe-4a16-824e-a734556b5235"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{cost}]]></textFieldExpression>
+				<patternExpression><![CDATA["0.####"]]></patternExpression>
+			</textField>
+			<staticText>
+				<reportElement x="319" y="258" width="120" height="20" uuid="2efdf8ad-bcdb-4b56-a00f-23355403ceab"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Extended Cost]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="319" y="238" width="120" height="20" uuid="d7a9abba-c7f6-4854-9530-1527711abed9"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Cost]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="446" y="218" width="90" height="20" uuid="d1f442d0-6eea-458e-b66f-1091216b103e"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{toolQuantity}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="319" y="279" width="120" height="20" uuid="e6d6e74f-831a-4c15-92ee-0d6ff7cbe636"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Federal Supply Code]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="286" y="298" width="153" height="20" uuid="14110655-8722-4946-87ed-a329bdd6b758"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Federal Supply Classification]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="446" y="298" width="90" height="20" uuid="ba24e5c3-21f2-4829-b7a7-7c689bc11fe9"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{fedSupplyClass}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="446" y="279" width="90" height="20" uuid="2d0aa013-45bf-44c9-a1e0-ff72432650bd"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{fedSupplyCode}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="84" y="13" width="155" height="20" uuid="46dce1f8-3d5a-475e-8c92-07e37464833a"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Contract]]></text>
+			</staticText>
+			<line>
+				<reportElement x="110" y="32" width="100" height="1" uuid="68aaca68-296a-4ca9-b2fc-140a87b8840f"/>
+				<graphicElement>
+					<pen lineWidth="2.0"/>
+				</graphicElement>
+			</line>
+			<staticText>
+				<reportElement x="354" y="12" width="155" height="20" uuid="2f09ae51-c37f-4194-b7f2-c929ec71743b"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="10" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Inventory]]></text>
+			</staticText>
+			<line>
+				<reportElement x="384" y="31" width="100" height="1" uuid="73ae9930-8077-49c5-859b-c37b754b37ab"/>
+				<graphicElement>
+					<pen lineWidth="2.0"/>
+				</graphicElement>
+			</line>
+			<line>
+				<reportElement x="13" y="210" width="523" height="1" uuid="cc44587c-1020-4895-8b18-e0bf2c92ee48"/>
+				<graphicElement>
+					<pen lineWidth="2.0"/>
+				</graphicElement>
+			</line>
+		</band>
+	</detail>
+</jasperReport>
