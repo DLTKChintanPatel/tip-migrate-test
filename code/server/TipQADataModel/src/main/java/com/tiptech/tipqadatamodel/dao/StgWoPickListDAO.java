@@ -1,4 +1,4 @@
-// LINT_TAG 99C400EC1A9D25BCB7947B4423115520A5E64346F41DD20E8F0E25DD6D2A5CC5
+// LINT_TAG AE91A9C6D7C5C1112B69BCCE40F17014892C9C8DF48D9A69070167B623A9795A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.domain.StgWoPickList;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import java.io.IOException;
@@ -372,8 +373,14 @@ public class StgWoPickListDAO {
         SQLQuery query = session.createSQLQuery(sql);
         query.setParameter("workOrder", workOrder);
         query.setParameter("businessUnit", businessUnit);
-        Integer totalRow =  (Integer) query.uniqueResult();
-        return  BigDecimal.valueOf(totalRow);
+        BigDecimal rowCount ;
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            rowCount = (BigDecimal) query.uniqueResult();
+        } else {
+            Integer totalRow =  (Integer) query.uniqueResult();
+            rowCount = BigDecimal.valueOf(totalRow);
+        }
+        return  rowCount;
     }
 
     /*
@@ -450,7 +457,15 @@ public class StgWoPickListDAO {
         query.setParameter("BU", businessUnit);
         query.setParameter("PN", partNumber);
         query.setParameter("BATCH_LOT_CODE", batchLotCode);
-        return (Integer) query.uniqueResult();
+       
+        Integer totalRow ;
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+          BigDecimal  rowCount = (BigDecimal) query.uniqueResult();
+          totalRow = rowCount.intValue();
+        } else {
+           totalRow =  (Integer) query.uniqueResult();
+        }
+        return totalRow;
 
     }
 
