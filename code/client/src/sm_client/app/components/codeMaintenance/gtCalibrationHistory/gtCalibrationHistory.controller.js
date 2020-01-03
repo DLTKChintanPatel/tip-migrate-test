@@ -1,4 +1,4 @@
-// LINT_TAG C572F27FA23311280D8401C57F7DC988220C6F18AC5FF19B7487483E65154A21
+// LINT_TAG 4A54E0257E2B6750D7E13DC743E243B86D659CFACAD2E9C4B59091DB39230300
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -9,6 +9,7 @@ import { openWorkCenterFindForm } from '../../common/workCenterFindForm/workCent
 import { openAssetStatusFindForm } from '../../common/assetStatusFindForm/assetStatusFindForm.controller';
 import { openStockRoomLocFindForm } from '../../common/stockRoomLocFindForm/stockRoomLocFindForm.controller';
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
+import { openAssetCategoryFindForm } from '../../common/assetCategoryFindForm/assetCategoryFindForm.controller';
 
 class gtCalibrationScheduleController extends CodeMaintenanceController {
     constructor(gtcalibrationhistoryservice, dataService, $state, codemaintenancedomain, $stateParams, $q, $scope) {
@@ -28,10 +29,10 @@ class gtCalibrationScheduleController extends CodeMaintenanceController {
             this.record.gtype = this.userData.gtData.gtype;
             this.record.stockRoom = this.userData.gtData.stockRoom;
             this.record.groupBy = "AN";
-            this.record.dateCreatedFrom = new Date();
+            this.record.dateCreatedTo = new Date();
             let toDate = new Date();
-            toDate.setDate(toDate.getDate() + 30);
-            this.record.dateCreatedTo = toDate;
+            toDate.setDate(toDate.getDate() - 30);
+            this.record.dateCreatedFrom = toDate;
         }
     }
 
@@ -61,9 +62,9 @@ class gtCalibrationScheduleController extends CodeMaintenanceController {
         return;
     }
 
-    constructDownloadForm () { //TODO:
+    constructDownloadForm () {
         this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + 'gt/gtCalibrationSchedule';
+        var url = this.API_BASE_URL + 'gt/gtCalibrationHistory';
         var form = document.createElement( "form" );
         form.method = "POST";
         form.action = url;
@@ -91,7 +92,7 @@ class gtCalibrationScheduleController extends CodeMaintenanceController {
         } );
     }
 
-    prepParamsForReport () { //TODO:
+    prepParamsForReport () {
         let params = {
             "dateCreatedFrom": this.record.dateCreatedFrom,
             "dateCreatedTo":   this.record.dateCreatedTo,
@@ -99,20 +100,13 @@ class gtCalibrationScheduleController extends CodeMaintenanceController {
             "category":        this.record.category ? this.record.category : "",
             "location":        this.record.location ? this.record.location : "",
             "gtStatusCode":    this.record.gtStatusCode ? this.record.gtStatusCode : "",
-            "commRefNum":      this.record.commRefNum ? this.record.commRefNum : "",
             "workCenter":      this.record.workCenter ? this.record.workCenter : "",
             "locationCode":    this.record.locationCode ? this.record.locationCode : "",
-            "technician":      this.record.technician ? this.record.technician : "",
-            "supplier":        this.record.supplier ? this.record.supplier : "",
-            "siteCode":        this.record.siteCode ? this.record.siteCode : "",
             "gtype":           this.record.gtype ? this.record.gtype : "",
             "stockRoom":       this.record.stockRoom ? this.record.stockRoom : "",
-            "useToolFilter":   this.record.useToolFilter,
             "groupBy":         this.record.groupBy,
-            "reportSelection": this.record.reportSelection,
-            "reportOption":    this.record.reportOption,
-            "orderBy":         this.record.orderBy,
             "businessUnit":    this.userData.businessUnit,
+            "showSql":         this.record.showSqlQuery ? "T" : "F",
         };
 
         return params;
@@ -127,7 +121,9 @@ class gtCalibrationScheduleController extends CodeMaintenanceController {
 
     locationFindFormGridClickOK(data) {
         angular.element('#locationQuery').modal('hide');
-        this.record.locationCode = data[0].locateCode;
+        if (data && data.length > 0) {
+            this.record.locationCode = data[0].locateCode;
+        }
     }
 
     openAssetTypeFindForm() {
@@ -137,7 +133,7 @@ class gtCalibrationScheduleController extends CodeMaintenanceController {
 
     toolTypeFindFormGridClickOK(row) {
         angular.element( '#toolTypeFindFormQuery' ).modal( 'hide' );
-        if (row.length > 0) {
+        if (row && row.length > 0) {
             this.record.gtype = row[0].gtype;
         }
     }
@@ -149,7 +145,7 @@ class gtCalibrationScheduleController extends CodeMaintenanceController {
 
     stockRoomFindFormGridClickOK(row) {
         angular.element( '#stockRoomFindFormQuery' ).modal( 'hide' );
-        if (row.length > 0) {
+        if (row && row.length > 0) {
             this.record.stockRoom = row[0].stockRoom;
         }
     }
@@ -170,7 +166,7 @@ class gtCalibrationScheduleController extends CodeMaintenanceController {
     }
 
     assetStatusFindFormGridMutipleClickOK(rows) {
-        if (rows.length > 0) {
+        if (rows && rows.length > 0) {
             this.record.gtStatusCode = rows[0].gtStatusCode;
         }
         angular.element( '#assetStatusQuery' ).modal( 'hide' );
@@ -182,7 +178,7 @@ class gtCalibrationScheduleController extends CodeMaintenanceController {
     }
 
     stockRoomLocFindFormGridClickOK(rows) {
-        if (rows.length > 0) {
+        if (rows && rows.length > 0) {
             this.record.location = rows[0].location;
         }
         angular.element( '#stockRoomFamilyQuery' ).modal( 'hide' );
@@ -194,10 +190,21 @@ class gtCalibrationScheduleController extends CodeMaintenanceController {
     }
 
     assetNumberFindFormGridClickOK(rows) {
-        if (rows.length > 0) {
+        if (rows && rows.length > 0) {
             this.record.toolNum = rows[0].toolNum;
         }
         angular.element( '#assetNumberQuery' ).modal( 'hide' );
+    }
+
+    openAssetCatagoryFindForm() {
+        openAssetCategoryFindForm(this, false);
+    }
+
+    assetCategoryFindFormGridClickOK(row) {
+        if (row) {
+            this.record.category = row.caCategory;
+        }
+        angular.element('#assetCategoryQuery').modal('hide');
     }
 }
 
