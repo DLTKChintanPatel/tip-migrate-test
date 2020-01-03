@@ -1,4 +1,4 @@
-// LINT_TAG C0BC06C612E92C280B531CEC5C4EF6F50E46A3C63E6778A72790766D8D274E84
+// LINT_TAG 6DD5F7366DC9546237166ABBE45038A273E4B5165D2C5B7561BB94A7541A315F
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -1894,11 +1894,16 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
     // Other modals
 
     openAddOrRemoveSerialModal() {
-        this.findFormLoaded.riserialnumbermodal = true;
-        this.timeout(() => {
-            openRISerialNumberModal();
-            this.scope.$broadcast('INITIALIZE_SERIAL_MODAL');
-        }, 0);
+        if (!this.isTraceable() && this.domain.modifiedRiIdentRec.riRecord.lotQty != this.domain.modifiedRiIdentRec.riRecord.qtyOpen) {
+            this.warningMessage = this.vari[0].TRACEABILITY_CANNOT_BE_ADDED_AFTER_RI_DISPOSITIONS;
+            angular.element('#warningMessRiIdent').modal('show');
+        } else {
+            this.findFormLoaded.riserialnumbermodal = true;
+            this.timeout(() => {
+                openRISerialNumberModal();
+                this.scope.$broadcast('INITIALIZE_SERIAL_MODAL');
+            }, 0);
+        }
     }
 
     updateSerialList(data) {
@@ -1956,8 +1961,9 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
     }
 
     canAddOrRemoveTraceability() {
+        //nontraceable button should always be avaliable
         return (this.isSerialized() && this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length)
-            || (!this.isTraceable() && this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length);
+            || (this.isTraceable() === "F");
     }
 
     // Change size based on Admin UI Pan open/close

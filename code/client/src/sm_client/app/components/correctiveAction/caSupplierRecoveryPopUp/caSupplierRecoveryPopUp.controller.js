@@ -1,4 +1,4 @@
-// LINT_TAG FDC897645733D7AE17F20E211C712BE92791DAE31202D828D3949524F7EE3CFE
+// LINT_TAG BA95FF4D0E54C07247B53CF0BA52F3347D51E06494C0E82DF7773621B8DCA9FD
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -303,7 +303,7 @@ class CaSupplierRecoveryPopUpController {
                     this.selectedRecord = this.caSupplierRecoveryDetailGridData[this.selectedRecordIndex];
                 }
                 let dataGrid = getGridInstance(this.caSupplierRecoveryContainer);
-                dataGrid.selectRows(this.selectedRecord, false); 
+                dataGrid.selectRows(this.selectedRecord, false);
             }
         } else {
             this.selectedRecord = this.selectedRecordCopy;
@@ -493,6 +493,7 @@ class CaSupplierRecoveryPopUpController {
                 };
             }
         };
+        return gridConfig;
     }
 }
 

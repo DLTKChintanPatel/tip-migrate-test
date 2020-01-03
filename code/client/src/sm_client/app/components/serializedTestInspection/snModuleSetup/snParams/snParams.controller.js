@@ -1,4 +1,4 @@
-// LINT_TAG 675ECD014F860086CE661EA782C4D443C53C17C477C3372265A7B202DA684683
+// LINT_TAG 93137E71E40E052D9314FA5B19FD83858A29331BFA77BE2E993D5483F7CA0D99
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -100,11 +100,11 @@ class SnParamsController extends ComponentController {
     }
 
     allowPrev () {
-        return ( this.domain.snParamsGridData && this.domain.currentViewDpmResultsRecordIndex > 0 ) ? true : false;
+        return ( this.domain.snParamsGridData && this.domain.currentSnParamsRecordIndex > 0 ) ? true : false;
     }
 
     allowNext () {
-        return ( this.domain.snParamsGridData && this.domain.currentViewDpmResultsRecordIndex < ( this.domain.snParamsGridData.length - 1 ) ) ? true : false;
+        return ( this.domain.snParamsGridData && this.domain.currentSnParamsRecordIndex < ( this.domain.snParamsGridData.length - 1 ) ) ? true : false;
     }
 
     createNewRevision() {
@@ -116,9 +116,11 @@ class SnParamsController extends ComponentController {
                 this.softWarningMessageClickNo = null;
             } else {
                 this.dataChanged();
+                this.$state.go( "app.snparams.snparamsvalidation");
             }
         } else {
             this.domain.selectedListRow = {
+                "snsetupSn":                   0,
                 "snValidate":                  "V",
                 "pnValidate":                  "O",
                 "woValidate":                  "O",
@@ -162,14 +164,12 @@ class SnParamsController extends ComponentController {
                 "useSnFromRi":                 "T",
                 "lockPartRev":                 "F",
                 "revFromBomRecv":              "R",
-                "businessUnit":                "PRD",
                 "lockUlConfgCmnt":             "F",
                 "substPartRev":                "N/A",
                 "usingSpecInstructions":       "T",
                 "invokeTraceControl":          "P",
                 "invokeTraceControlDevice":    "T",
                 "clearAllTiFields":            "F",
-                "commentsMtsn":                null,
                 "attachmentGrp":               0,
                 "receiverValidate":            "O",
                 "dateCodeValidate":            "O",
@@ -250,22 +250,32 @@ class SnParamsController extends ComponentController {
                 "prvntDevApprIncompWoRoute":   null,
                 "evalLlLotCodeAsWo":           null,
                 "isActive":                    "T",
+                "commentsMtsn":                0,
                 "commentsText":                null,
                 "isCommentRevised":            null,
                 "rnmbrValidate":               "M",
                 "shelfLifeWipExpireValidate":  "O",
-                "shelfLifeExpireValidate":     "O"
+                "shelfLifeExpireValidate":     "O",
+                "inventoryItemNumberValidate": "O",
+                "enableLowerTraceConfEmail":   "F",
+                "notifyTemplate":              null,
+                "businessUnit":                this.userData.businessUnit
             };
             this.dataChanged();
+            this.$state.go( "app.snparams.snparamsvalidation");
         }
     }
 
     saveWarningPrompt() {
-        if (this.domain.selectedListRow && this.domain.selectedListRow.snsetupSn > 0) {
-            this.warningYesNoMessage = this.vari[0].DO_YOU_WISH_TO_UPDATE_SNSETUP;
-            angular.element("#snParamsYesNoParentWarningModal").modal("show");
-            this.softWarningMessageClickYes = this.saveDataToDb;
-            this.softWarningMessageClickNo = null;
+        if (this.domain.selectedListRow ) {
+            if (this.domain.selectedListRow.snsetupSn > 0) {
+                this.warningYesNoMessage = this.vari[0].DO_YOU_WISH_TO_UPDATE_SNSETUP;
+                angular.element("#snParamsYesNoParentWarningModal").modal("show");
+                this.softWarningMessageClickYes = this.saveDataToDb;
+                this.softWarningMessageClickNo = null;
+            } else if (this.domain.selectedListRow.snsetupSn == 0) {
+                this.saveDataToDb();
+            }
         } else {
             this.warningMessage = this.vari[0].PLEASER_SELECT_A_RECORD_BEFORE_SAVING;
             angular.element("#snParamsParentWarningModal").modal("show");
@@ -273,7 +283,7 @@ class SnParamsController extends ComponentController {
     }
 
     saveDataToDb() {
-        if (this.domain.selectedListRow && this.domain.selectedListRow.snsetupSn > 0) {
+        if (this.domain.selectedListRow && this.domain.selectedListRow.businessUnit) {
             this.domain.selectedListRow.commentsText = this.removeHeadAndBodyTagsFromHTML(this.domain.selectedListRow.commentsText);
             let params = {
                 "snSetupRecord": this.domain.selectedListRow,
@@ -287,6 +297,13 @@ class SnParamsController extends ComponentController {
                     if (data.data.snSetupRecord) {
                         this.resetFlags();
                         this.domain.selectedListRow.isActive = "F";
+                        if (this.domain.snParamsGridData.length > 0) {
+                            let snList = this.domain.snParamsGridData.map(ele => ele.snsetupSn);
+                            let index = snList.indexOf(Math.max(...snList));
+                            if (index > -1) {
+                                this.domain.snParamsGridData[index].isActive = "F";
+                            }
+                        }
                         data.data.snSetupRecord.isActive = "T";
                         this.domain.currentSnParamsRecordIndex = 0;
                         this.domain.selectedListRow = {};
