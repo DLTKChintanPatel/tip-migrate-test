@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="tableAndCharts" pageWidth="555" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<property name="ireport.zoom" value="1.464100000000007"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<style name="BoldFont" isBold="true"/>
+	<subDataset name="dataset1" uuid="b963828b-54ab-4c82-a5c1-0a54735d0949">
+		<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+		<parameter name="averageData" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+		<queryString>
+			<![CDATA[]]>
+		</queryString>
+		<field name="testNo" class="java.lang.Integer"/>
+		<field name="value" class="java.lang.Double"/>
+		<field name="series" class="java.lang.String"/>
+	</subDataset>
+	<parameter name="averageData" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="appraiser" class="java.lang.String"/>
+	<parameter name="valueLabel" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<title>
+		<band splitType="Stretch"/>
+	</title>
+	<detail>
+		<band height="226" splitType="Immediate">
+			<xyLineChart>
+				<chart customizerClass="com.tiptech.tipqaservices.util.GtRRXYChartCustomizer">
+					<reportElement x="0" y="0" width="555" height="226" isPrintWhenDetailOverflows="true" uuid="d86fbe37-f302-4658-95da-9c0abfd645a4">
+						<property name="net.sf.jasperreports.chart.domain.axis.integer.unit" value="true"/>
+					</reportElement>
+					<box topPadding="5" leftPadding="5" bottomPadding="5" rightPadding="5">
+						<pen lineWidth="1.0"/>
+						<topPen lineWidth="1.0"/>
+						<leftPen lineWidth="1.0"/>
+						<bottomPen lineWidth="1.0"/>
+						<rightPen lineWidth="1.0"/>
+					</box>
+					<chartTitle position="Top" color="#FF0000">
+						<font size="14" isBold="true"/>
+						<titleExpression><![CDATA[$P{valueLabel} + " Chart Appraiser " + $P{appraiser}]]></titleExpression>
+					</chartTitle>
+					<chartSubtitle/>
+					<chartLegend position="Right"/>
+				</chart>
+				<xyDataset>
+					<dataset>
+						<datasetRun subDataset="dataset1" uuid="b1275f38-b5df-4ecd-9d29-d44cdcc2bfa9">
+							<dataSourceExpression><![CDATA[$P{averageData}]]></dataSourceExpression>
+						</datasetRun>
+					</dataset>
+					<xySeries>
+						<seriesExpression><![CDATA[$F{series}]]></seriesExpression>
+						<xValueExpression><![CDATA[$F{testNo}]]></xValueExpression>
+						<yValueExpression><![CDATA[$F{value}]]></yValueExpression>
+					</xySeries>
+				</xyDataset>
+				<linePlot isShowShapes="false">
+					<plot/>
+					<categoryAxisFormat>
+						<axisFormat/>
+					</categoryAxisFormat>
+					<valueAxisLabelExpression><![CDATA[$P{valueLabel}]]></valueAxisLabelExpression>
+					<valueAxisFormat>
+						<axisFormat/>
+					</valueAxisFormat>
+				</linePlot>
+			</xyLineChart>
+		</band>
+	</detail>
+</jasperReport>
