@@ -1,4 +1,4 @@
-// LINT_TAG EDD128D93FE5B49D35850C66FCBC379C19A5695E460412FA0F716A3212979A2B
+// LINT_TAG 886DF87FF71423D8CC772BCF2E66DE12476430BB4EC113D77BFA990E1CEC4279
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -367,33 +367,26 @@ public class RoutingCodeService {
         Date now = dateUtils.getCurrentDBDate();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         
-        GRouteCode routeOld = routeCodeDAO.getRouteCodeDetail(
+         GRouteCode routeRelatedToUpdatingPlan = routeCodeDAO.getLatestRouteCode(
                 req.getRouteCode().getRouteCode(),
-                req.getRouteCode().getRouteRev(),
-                req.getRouteCode().getRoutingSequenceId(),
-                businessUnitList,
-                "A",
-                planNumber,
-                planRevision);
-        
-        if(!cloneRouteCode) {
-            routeOld.setRStatus("I");
-            saveObjectList.add(routeOld);
-        }
-        
-        GRouteCode routeLatest = routeCodeDAO.getLatestRouteCode(req.getRouteCode().getRouteCode(),
                 req.getRouteCode().getRouteNumber(),
                 businessUnitList,
                 req.getRouteCode().getRoutingSequenceId(),
-                planNumber,
-                planRevision);
+                req.getRouteCode().getPlanNumber(),
+                req.getRouteCode().getPlanRevision());
+        
+        if (routeRelatedToUpdatingPlan != null) {
+            cloneRouteCode = false;
+        }
         
         GRouteCode routeNew = req.getRouteCode();
         routeNew.setDateModified(now);
         if(cloneRouteCode) {
             routeNew.setRouteRev(1);
-        } else {
-            routeNew.setRouteRev(routeLatest.getRouteRev() + 1);
+        } else if (routeRelatedToUpdatingPlan != null) {
+            routeRelatedToUpdatingPlan.setRStatus("I");
+            saveObjectList.add(routeRelatedToUpdatingPlan);
+            routeNew.setRouteRev(routeRelatedToUpdatingPlan.getRouteRev() + 1);
         }
         routeNew.setGRouteCodePk(0);
         saveObjectList.add(routeNew);

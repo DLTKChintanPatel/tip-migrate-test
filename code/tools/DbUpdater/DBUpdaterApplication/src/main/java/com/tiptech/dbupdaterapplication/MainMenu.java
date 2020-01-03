@@ -155,11 +155,9 @@ public class MainMenu extends JFrame {
     public void checkVersion() {
         String databaseVersion = getDatabaseVersion();
         String tipqaVersion = getTipQaVersion();
-        if(tipqaVersion == null) {
-            return;
-        }
-        if(databaseVersion == null || Utils.compareVersion(databaseVersion, tipqaVersion) < 0) {
+        if( tipqaVersion != null && (databaseVersion == null || Utils.compareVersion(databaseVersion, tipqaVersion) < 0)) {
             updateDatabaseButton.setText("Update To Version "+ tipqaVersion);
+            updateDatabaseButton.setEnabled(true);
         } else {
             updateDatabaseButton.setEnabled(false);
         }

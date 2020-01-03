@@ -1,4 +1,4 @@
-// LINT_TAG A33DF2747AFD0EF64A27D6EDCC75B4FD58A74804ABD1042135BFD0EE1AC01D42
+// LINT_TAG 7C5F97508721F928933D887117EEB67BDCB907932855BB2805656C7851BC2A12
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -355,5 +355,4 @@ public class GtProcessItemDTO extends GtMaster implements GtMasterIF {
     public void setAdditionalFields(List<CustomDataDTO> additionalFields) {
         this.additionalFields = additionalFields;
     }
-
 }

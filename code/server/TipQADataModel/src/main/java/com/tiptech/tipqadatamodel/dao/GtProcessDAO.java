@@ -1,4 +1,4 @@
-// LINT_TAG D68B3834194C914E454C1F167BCBAC4ACD564DA36DE7C4182938ED8FCE204FE6
+// LINT_TAG CD39DED2859B350E2F356AD9A3C03C7B117683814DE31D944FFE6F99883E6825
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,9 +7,11 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
+import com.tiptech.tipqadatamodel.domain.GtCalRecord;
 import com.tiptech.tipqadatamodel.domain.GtCalResult;
 import com.tiptech.tipqadatamodel.domain.GtCalResultHist;
 import com.tiptech.tipqadatamodel.domain.GtCommToCrit;
+import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.GtNumResult;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
@@ -22,6 +24,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import static java.util.Objects.isNull;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
@@ -412,5 +415,133 @@ public class GtProcessDAO extends BaseDAO {
     public void saveGtCalResultSkillOverride(GSkillLevelOverride skillOverride) throws Exception {
         Session session = sessionFactory.getCurrentSession();
         session.save(skillOverride);
+    }
+    
+    public GtProcessItemDTO getGtProcessItemForReport(String businessUnit, String toolNum, Long gtsn) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(4096);
+        sql.append(getGtProcessReportSql(false, !isNull(gtsn)));
+        
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        if (isNull(gtsn)) {
+            query.setParameter("toolNum", toolNum);
+        }
+        else {
+            query.setParameter("gtsn", gtsn);
+        }
+        query.setParameter("businessUnit", businessUnit);
+        
+        Object[] item = (Object[]) query.uniqueResult();
+        
+        GtProcessItemDTO dto = new GtProcessItemDTO();
+        int idx = gtMasterDAO.masterLoad(item, 0, dto);
+        idx++;
+        dto.setGtsn(item[idx] != null ? ((BigDecimal)item[idx]).longValue() : null);
+        idx++;
+        dto.setStartDate(item[idx] != null ? (Date)item[idx] : null);
+        idx++;
+        dto.setCompleteDate(item[idx] != null ? (Date)item[idx] : null);
+        idx++;
+        dto.setvNumber((String)item[idx]);
+        idx++;
+        dto.setCrSiteCode((String)item[idx]);
+        idx++;
+        dto.setCrCalDueDate(item[idx] != null ? (Date)item[idx] : null);
+        idx++;
+        dto.setNextCalDate(item[idx] != null ? (Date)item[idx] : null);
+        idx++;
+        dto.setCrCertificateNum((String)item[idx]);
+        idx++;
+        dto.setCalAdjReq((String)item[idx]);
+        idx++;
+        dto.setCrCalibrationCost(item[idx] != null ? (BigDecimal)item[idx] : null);
+        idx++;
+        dto.setNcsn(item[idx] != null ? ((BigDecimal)item[idx]).longValue() : null);
+        idx++;
+        dto.setCalPassFail((String)item[idx]);
+        idx++;
+        dto.setCalRecordMtsn(item[idx] != null ? ((BigDecimal)item[idx]).longValue() : null);
+        idx++;
+        dto.setRemarkGrp(item[idx] != null ? ((BigDecimal)item[idx]).longValue() : null);
+        idx++;
+        dto.setCalAuthor((String)item[idx]);
+        idx++;
+        dto.setCalWhoModified((String)item[idx]);
+        idx++;
+        dto.setCalDateModified(item[idx] != null ? (Date)item[idx] : null);
+        idx++;
+        dto.setTemperature(item[idx] != null ? (BigDecimal)item[idx] : null);
+        idx++;
+        dto.setHumidity(item[idx] != null ? (BigDecimal)item[idx] : null);
+        idx++;
+        dto.setCalCommRefNum((String)item[idx]);
+        idx++;
+        return dto;
+    }
+    
+    
+    
+    public String getGtProcessReportSql(boolean isSelectAll, boolean isGtsn) {
+        StringBuilder sql = new StringBuilder(4096);
+        
+        if (isSelectAll) {
+            sql.append("SELECT GT_MASTER.*");
+        } else {
+            gtMasterDAO.gtMasterSelect(sql);
+        }
+        sql.append(", \n");
+        sql.append("GT_CAL_RECORD.GTSN, \n");
+        sql.append("GT_CAL_RECORD.START_DATE, \n");
+        sql.append("GT_CAL_RECORD.COMPLETE_DATE, \n");
+        sql.append("GT_CAL_RECORD.V_NUMBER AS CR_V_NUMBER, \n");
+        sql.append("GT_CAL_RECORD.SITE_CODE AS CR_SITE_CODE, \n");
+        sql.append("GT_CAL_RECORD.CAL_DUE_DATE AS CR_CAL_DUE_DATE, \n");
+        sql.append("GT_CAL_RECORD.NEXT_CAL_DATE, \n");
+        sql.append("GT_CAL_RECORD.CERTIFICATE_NUM AS CR_CERTIFICATE_NUM, \n");
+        sql.append("GT_CAL_RECORD.CAL_ADJ_REQ, \n");
+        sql.append("GT_CAL_RECORD.CALIBRATION_COST AS CR_CALIBRATION_COST, \n");
+        sql.append("GT_CAL_RECORD.NCSN, \n");
+        sql.append("GT_CAL_RECORD.CAL_PASS_FAIL, \n");
+        sql.append("GT_CAL_RECORD.CAL_RECORD_MTSN, \n");
+        sql.append("GT_CAL_RECORD.ATTACHMENT_GRP AS REMARK_GRP, \n");
+        sql.append("GT_CAL_RECORD.STARTED_BY AS CAL_AUTHOR, \n");
+        sql.append("GT_CAL_RECORD.WHO_MODIFIED AS CAL_WHO_MODIFIED, \n");
+        sql.append("GT_CAL_RECORD.DATE_MODIFIED AS CAL_DATE_MODIFIED, \n");
+        sql.append("GT_CAL_RECORD.TEMPERATURE, \n");
+        sql.append("GT_CAL_RECORD.HUMIDITY, \n");
+        sql.append("GT_CAL_RECORD.COMM_REF_NUM AS CAL_COMM_REF_NUM \n");
+        sql.append("FROM GT_MASTER \n" );
+        sql.append("LEFT JOIN GT_CAL_RECORD ON (GT_MASTER.TOOL_NUM = GT_CAL_RECORD.TOOL_NUM) ");
+        if (isGtsn) {
+            sql.append("WHERE GT_CAL_RECORD.GTSN = :gtsn \n");
+        }
+        else {
+            sql.append("WHERE GT_MASTER.TOOL_NUM = :toolNum \n");    
+        }
+        sql.append("AND GT_MASTER.BUSINESS_UNIT = :businessUnit \n");
+        
+        return sql.toString();
+    }
+
+    public List<GtCalRecord> getGtCalRecordList(List<String> toolNum, List<Long> gtsn, String businessUnit){
+        if (!isNull(gtsn)) {
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+            conditions.add(new QueryCondition(ConditionType.IN, "gtsn", gtsn));
+            return queryList(GtCalRecord.class, conditions);
+        }
+        else {
+            List<GtCalRecord> response = new ArrayList<>();
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+            conditions.add(new QueryCondition(ConditionType.IN, "toolNum", toolNum));
+            List<GtMaster> gtMasterRecords = queryList(GtMaster.class, conditions);
+            for (GtMaster gtMaster : gtMasterRecords) {
+                GtCalRecord gtCalRecord = new GtCalRecord();
+                PropertyHelper.copyProperties( gtMaster, gtCalRecord);
+                response.add(gtCalRecord);
+            }
+            return response;
+        }
     }
 }
