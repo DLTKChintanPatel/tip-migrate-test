@@ -1573,6 +1573,18 @@ public class ReceivingInspectionService {
                     fkey.append((fkey.length() > 0 ? ", " : "")).append("HEAT_CODE");
                 }
             }
+            if("T".equals(part.getTraceByShelfLife())) {
+                found = true;
+                for(RiTransact rt : tList) {
+                    if(isNull(rt.getShelfLifeExpire())) {
+                        found = false;
+                        break;
+                    }
+                }
+                if(!found) {
+                    fkey.append((fkey.length() > 0 ? ", " : "")).append("SHELF_LIFE_EXPIRATION");
+                }
+            }
         }
         return fkey.toString();
     }
