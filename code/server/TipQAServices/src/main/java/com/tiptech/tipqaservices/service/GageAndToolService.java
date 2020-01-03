@@ -2104,10 +2104,11 @@ public class GageAndToolService {
             GtCommonTransactionInDataDTO commonData = new GtCommonTransactionInDataDTO();
             BeanUtils.copyProperties(transaction, commonData);
             commonData.setStockRoom(request.getStockRoom());
-            Map<String, String> fails = validateTransactionInCommon(gtType, request.getWarningAccepted(), businessUnitList, commonData);
-            if(!fails.isEmpty()){
-                failsList.put(transaction.getToolNum(), fails);
-            }
+// Commented Stock room Location validation as per 39118
+//            Map<String, String> fails = validateTransactionInCommon(gtType, request.getWarningAccepted(), businessUnitList, commonData);
+//            if(!fails.isEmpty()){
+//                failsList.put(transaction.getToolNum(), fails);
+//            }
         }
         
         if(failsList.isEmpty()){

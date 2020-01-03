@@ -97,8 +97,15 @@ public class DatabaseConnection {
                 serverName = connectionUrl[0] + "\\" + connectionUrl[1];
             }
         } else {
-            String[] connectionUrl = connectionSettings.getConnectionUrl().split(":");
-            serverName = "//" + connectionUrl[3].substring(1) + "/" + connectionUrl[5];
+            String connectionUrl = connectionSettings.getConnectionUrl();
+            if(!connectionUrl.contains("jdbc:oracle:thin:@")) {
+                connectionUrl = "jdbc:oracle:thin:@" + connectionUrl;
+            }
+            String[] splittedConnectionUrl = connectionUrl.split(":");
+            serverName = "//" + splittedConnectionUrl[3].substring(1)+":" + splittedConnectionUrl[4];
+            if(splittedConnectionUrl.length == 6) {
+                serverName+= "/" + splittedConnectionUrl[5];
+            }
         }
 
         String currentDirectory = Settings.directory;
@@ -187,6 +194,7 @@ public class DatabaseConnection {
                 }
             }
         }
+        Log.appendLog("Done");
     }
 
     public static ResultSet runSqlQuery(Connection connection, String sql) throws SQLException {
