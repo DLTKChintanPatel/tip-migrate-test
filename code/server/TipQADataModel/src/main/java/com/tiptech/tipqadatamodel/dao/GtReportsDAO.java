@@ -1,4 +1,4 @@
-// LINT_TAG 70490DD7F02FBCA0644E83980584A3BE7393C57E7B9B3449788D6B3DF2DB7974
+// LINT_TAG FF9044F9811BE76858F25A178C89DEC1EACA2C9EC5251D1187DA5C5319034CAD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -705,7 +705,10 @@ public class GtReportsDAO {
                     if("AN".equals(req.getGroupBy()) || "WC".equals(req.getGroupBy())) {
                         groupValue = (String) result[groupValueIndex];
                     } else {
-                        groupValueDate = (Date) result[groupValueIndex];
+                        if(result[groupValueIndex] != null) {
+                            groupValueDate = (Date) result[groupValueIndex];
+                            groupValue = formatter.format(groupValueDate);
+                        }
                     }
                 }
                 if("AN".equals(req.getGroupBy())) {
