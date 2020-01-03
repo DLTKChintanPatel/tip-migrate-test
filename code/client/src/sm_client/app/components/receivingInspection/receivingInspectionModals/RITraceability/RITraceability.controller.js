@@ -1,4 +1,4 @@
-// LINT_TAG C887E85543AF273E71631751C6F2A4DBAB6A0F20911CF842EC0E078276F7B77E
+// LINT_TAG FBF1D2A58F13713BCCA3AC7CC49C6A811FC97D40314797C7DD18D3E038B430CA
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -196,8 +196,10 @@ class RITraceabilityController extends ReceivingInspectionController {
         let idx = this.riTraceGridData.findIndex(function (tran) {
             return tran === selectedRows[0];
         });
-        this.riTraceGridData.splice(idx, 1);
-        dataGrid.refresh();
+        if (this.riTraceGridData[idx] && this.riTraceGridData[idx].action == 'O' && !this.riTraceGridData[idx].beginningSn) {
+            this.riTraceGridData.splice(idx, 1);
+            dataGrid.refresh();
+        }
     }
 
     openManufacturerFindForm(data) {

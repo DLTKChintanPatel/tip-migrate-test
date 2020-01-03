@@ -1,4 +1,4 @@
-// LINT_TAG A0F6F5D6A49DA2030131C00E0164C96A41B946C8888362E899ED3D71629FE548
+// LINT_TAG 2C3883402047D76F893DC48CCAF564C907D2DB679494B9975A0653B693A7260B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -648,6 +648,7 @@ class ReceivingInspectionController extends ComponentController {
     }
 
     saveRITransactList(serialOnly = false, deleteMissing = false) {
+        this.saveFunction = this.saveRITransactList;
         return this.$q((resolve, reject) => {
             let params = {
                 "serialOnly":           !!serialOnly,
@@ -756,7 +757,7 @@ class ReceivingInspectionController extends ComponentController {
                         reject(response);
                     } else {
                         this.userAcceptedWarnings.push(this.domain.focusId);
-                        this.domain.savedDataConfirmMsgs.slice(0, 1);
+                        this.domain.savedDataConfirmMsgs.splice(0, 1);
                         this.showNextTransactionWarningMessage(serialOnly).then(res => resolve(res).catch(err => reject(err)));
                     }
                 });

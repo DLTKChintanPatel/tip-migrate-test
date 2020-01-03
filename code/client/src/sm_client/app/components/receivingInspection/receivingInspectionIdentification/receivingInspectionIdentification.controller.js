@@ -1,4 +1,4 @@
-// LINT_TAG F56A973494E1643C7523A289D82EE9ADAFB389B392A56A225BBF2E0835D9B488
+// LINT_TAG C0BC06C612E92C280B531CEC5C4EF6F50E46A3C63E6778A72790766D8D274E84
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -1948,9 +1948,9 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             angular.element('#riTraceabilityModal').modal('hide');
         }).catch(err => {
             if (err == this.enums.MESSAGE_DIALOG_BOX.NO) {
-                angular.element('#riTraceabilityModal').modal('hide');
+                // angular.element('#riTraceabilityModal').modal('hide');
             } else if (err == this.enums.MESSAGE_DIALOG_BOX.OK) {
-                angular.element('#riTraceabilityModal').modal('hide');
+                // angular.element('#riTraceabilityModal').modal('hide');
             }
         });
     }
