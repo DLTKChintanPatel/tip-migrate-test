@@ -15,11 +15,8 @@ class SnParamsDomain {
 
         this.mapSource = [];
         this.snParamsGridData = [];
-        this.selectedListRow = {
-            "notifyTemplate":            'Default SN Notification Template',
-            "enableLowerTraceConfEmail": 'F'
-        };
-        this.originalRecord = null;
+        this.selectedListRow = {};
+        this.originalRecord = {};
         this.currentSnParamsRecordIndex = 0;
         this.currentRecordIndex = 0;
         this.currentGridResults = [];
@@ -30,11 +27,8 @@ class SnParamsDomain {
     clear () {
         this.mapSource = [];
         this.snParamsGridData = [];
-        this.selectedListRow = {
-            "notifyTemplate":            'Default SN Notification Template',
-            "enableLowerTraceConfEmail": 'F'
-        };
-        this.originalRecord = null;
+        this.selectedListRow = {};
+        this.originalRecord = {};
         this.currentSnParamsRecordIndex = 0;
         this.currentRecordIndex = 0;
         this.currentGridResults = [];
