@@ -493,6 +493,7 @@ class CaSupplierRecoveryPopUpController {
                 };
             }
         };
+        return gridConfig;
     }
 }
 
