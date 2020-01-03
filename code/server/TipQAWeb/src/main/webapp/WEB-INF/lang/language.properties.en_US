@@ -9531,3 +9531,4 @@ TO = to
 INACTIVE_ASSETS = Inactive Assets
 ASSET = Asset
 ASSET_HISTORY = Asset History
+DATE_NEXT_CALIBRATION = Date Next Calibration

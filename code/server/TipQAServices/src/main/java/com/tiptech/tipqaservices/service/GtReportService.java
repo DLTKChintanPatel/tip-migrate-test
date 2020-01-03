@@ -1,4 +1,4 @@
-// LINT_TAG 439C7A3EEE1A45E91742BF50DED6F19514CB3E20C61375C2E8626DEF48C61B31
+// LINT_TAG 7921E1E764E088729FBCF9D1C9BAA4D7964B1653E91EA38EF0BBA29BBB124298
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,9 @@ import com.tiptech.tipqadatamodel.dto.CalibrationScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.CalibrationScheduleListDTO;
 import com.tiptech.tipqadatamodel.dto.CalibrationScheduleObjDTO;
 import com.tiptech.tipqadatamodel.dto.CertificationLetterDTO;
+import com.tiptech.tipqadatamodel.dto.GtCalibrationHistoryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtCalibrationHistorySubReportDTO;
+import com.tiptech.tipqadatamodel.dto.GtCalibrationHistorySubSubReportDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalibrationScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.GtCertificationLetterDTO;
 import com.tiptech.tipqadatamodel.dto.GtInactiveToolsRequestDTO;
@@ -486,6 +489,62 @@ public class GtReportService {
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, gtOverdueAssetSource);
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         reportService.exportToPdf(jasperPrint, response, "Overdue Assets.pdf");
+        return response;
+    }
+    public ReportResponseDTO generateCalibrationHistory(GtCalibrationHistoryRequestDTO req) throws JRException {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+
+        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"gtCalibrationHistory" + File.separator + "gtCalibrationHistory.jasper";
+        response = this.fillCalibrationHistory(compiledReportFilePath, req);
+
+        return response;
+    }
+    
+    public ReportResponseDTO fillCalibrationHistory(String compiledReportFilePath, GtCalibrationHistoryRequestDTO request) throws JRException {
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(request.getBusinessUnit());
+        businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        List<GtCalibrationHistorySubReportDTO> gtCalHistSubReports = gtReportsDAO.getCalibrationHistoryReportData(request);
+        JRBeanCollectionDataSource assetNumberGroupByDataSource = new JRBeanCollectionDataSource(gtCalHistSubReports);
+        JRBeanCollectionDataSource groupByDataSource = new JRBeanCollectionDataSource(gtCalHistSubReports);
+        
+        int totalCount = 0;
+        if(gtCalHistSubReports != null && gtCalHistSubReports.size() > 0) {
+            for(GtCalibrationHistorySubReportDTO groupDTO : gtCalHistSubReports) {
+                List<GtCalibrationHistorySubSubReportDTO> subGroupDTOs = groupDTO.getCalHistoryList();
+                if(subGroupDTOs != null && subGroupDTOs.size() > 0) {
+                    totalCount += subGroupDTOs.size();
+                }
+            }
+        }
+        
+        Map parameters = new HashMap();
+
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("M/d/yyyy");
+        
+        parameters.put("dateRange", simpleDateFormat.format(request.getDateCreatedFrom()) + " to "
+                + simpleDateFormat.format(request.getDateCreatedTo()));
+        parameters.put("reportHeader", "Calibration History");
+        parameters.put("assetNumberGroupByDataSource", assetNumberGroupByDataSource);
+        parameters.put("groupByDataSource", groupByDataSource);
+        parameters.put("total", new Long(totalCount));
+        parameters.put("groupByName", gtReportsDAO.findGroupByNameForCalibrationHistory(
+                request.getGroupBy() != null ? request.getGroupBy() : ""));
+        if("T".equals(request.getShowSql())) {
+            parameters.put("sqlString", gtReportsDAO.getCalibrationHistoryReportSql(request));
+            parameters.put("hasSqlString", true);            
+        }else{
+             parameters.put("hasSqlString", false); 
+        }
+        
+        long start = System.currentTimeMillis();
+
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,  new JREmptyDataSource());
+        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        
+        reportService.exportToPdf(jasperPrint, response, "Calibration History.pdf");
         return response;
     }
 }

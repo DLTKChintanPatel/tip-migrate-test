@@ -1,4 +1,4 @@
-// LINT_TAG 65F469A62A141F2E13E6E82D85B860715FF6156D9BEBA77E7F7B6C74ABBB3B13
+// LINT_TAG 2957D0FB101598D54DD1C735C719B53F122A61A5C7B7D04EA8A12CF1BD838891
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2172,7 +2172,7 @@ public class ReceivingInspectionService {
 
         } else {
             // Pull from RI_RESULT
-            recList = receivingDAO.getRiCriteriaRecords(session, buList, req.getRisn());
+            recList = receivingDAO.getRiCriteriaRecords(session, buList, req.getRisn(), "T".equals(riSetup.getReqCritApproval()));
         }
 
         response.setRiCriteriaRecords(recList);
@@ -5697,7 +5697,8 @@ public class ReceivingInspectionService {
         RiCritReqToolsValidationResponseDTO response = new RiCritReqToolsValidationResponseDTO();
         //RICriteriaListResponseDTO riCriteriaListResponse = null;
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        List<RICriteriaRecordDTO> riCriteriaRecordList = receivingDAO.getRiCriteriaRecords(businessUnitList, request.getRisn());
+        RiSetup riSetup = riSetupDAO.getSiConfig(request.getBusinessUnit());
+        List<RICriteriaRecordDTO> riCriteriaRecordList = receivingDAO.getRiCriteriaRecords(businessUnitList, request.getRisn(), "T".equals(riSetup.getReqCritApproval()));
         //riCriteriaListResponse = getRiCriteriaList(request);
         response.setRiCriteriaRecordList(riCriteriaRecordList);
 

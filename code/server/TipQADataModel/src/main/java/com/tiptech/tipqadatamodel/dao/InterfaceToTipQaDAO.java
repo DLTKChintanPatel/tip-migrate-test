@@ -1,4 +1,4 @@
-// LINT_TAG 6C63A410D47CD6BA4E31723EA05780EC5FA717A2511BD3C19923185028888EBC
+// LINT_TAG 7D1BCC4ACDB8CEE561F6E24AAE76F5E8A872A92F58A7B208C462EC0BC0794A57
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1837,6 +1837,7 @@ public class InterfaceToTipQaDAO {
                     Boolean warehouseExists = stgWorkOrderDAO.checkIfExistsWarehouse(businessUnit);
                     if (!warehouseExists) {
                         GWarehouse warehouse = new GWarehouse();
+                        warehouse.setBusinessUnit(businessUnit);
                         warehouse.setWarehouse(stgWorkOrder.getWarehouse());
                         warehouse.setRStatus("A");
                         warehouse.setReasonCdScrap(businessUnitObject.getReasonCdScrap());

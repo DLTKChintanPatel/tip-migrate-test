@@ -1,4 +1,4 @@
-// LINT_TAG 20BB138BA738FDC540B2AEA6DDD156791573CAA7DEE3555BC9D18DCC580F8602
+// LINT_TAG E4D45A04CBC40F382F55BEC0B26C8121822F75959359A10597577B226DA1CD53
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -121,7 +121,7 @@ public class NonconformanceTaskService {
         //TODO: check for null/empty values and set to known value.
         Long resultMtsn = 0L;
         if ("T".equals(isResultTextRevised)){
-            resultMtsn = memosDAO.updateMemo("NC", resultsText, businessUnit, ncsn);
+            resultMtsn = memosDAO.updateMemo("NC", resultsText, businessUnit, 0L);
         }
         Long attachGrpResult = request.getAttachGrpResult();
         int recordsUpdated = nonconformanceTaskDAO.updateTaskPlan(getNcTaskPlanPk, isResultTextRevised, taskComplete, completedBy, inspectComplete, inspectedBy, userInfo.getLoginId(), updateDateCompleted, updateDateInspected, resultMtsn, attachGrpResult, modifyDateCompleted, modifyDateInspected);

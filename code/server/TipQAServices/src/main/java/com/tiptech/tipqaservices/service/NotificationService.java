@@ -1,4 +1,4 @@
-// LINT_TAG 807825571F571EFEE31C8040A9BACCC9F00C91DDCC0F78B6B0C67DD00470DDB0
+// LINT_TAG 44E48360EBB4B8DB77B898BA0838DE1BDB4DD93293C2F8BA56401F5BD5E56F9D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -425,6 +425,7 @@ public class NotificationService {
      * @param fromEmail alias for from email
      * @param userName SMTP user name
      * @param toEmail the email recipients email address
+     * @param ccEmail the email CC recipients email address
      * @param subject email subject
      * @param htmlBody the content of the email
      * @param sentDate date of sending email
