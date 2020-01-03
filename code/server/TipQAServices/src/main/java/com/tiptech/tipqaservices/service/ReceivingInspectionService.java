@@ -5715,7 +5715,11 @@ public class ReceivingInspectionService {
                         && item.getBusinessUnit().equals(item2.getBusinessUnit()))
                         .collect(Collectors.toList())
                         .size() < 1) {
-                    criteriaRequiredTolsRequestDTO.add(new RiCritRequiredTools(item.getCritSn(), item.getCritCode(), item.getCritRev(), item.getBusinessUnit()));
+                    
+                    long critSn = ((item.getCritSn() != null) ? item.getCritSn().longValue() : 0L);
+                    long critRev = ((item.getCritRev() != null) ? item.getCritRev().longValue() : 0L);
+                    
+                    criteriaRequiredTolsRequestDTO.add(new RiCritRequiredTools(critSn, item.getCritCode(), critRev, item.getBusinessUnit()));
                 }
             }
 

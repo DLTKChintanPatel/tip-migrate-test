@@ -1,4 +1,4 @@
-// LINT_TAG A78718FAC50A9F20E81D845BBCE28D5AA6EFDF80A1359210FB0CA32A3D7D25D7
+// LINT_TAG 16ECC91CCE607371EE5D42046788BFFF1A60EDB5AAFCBC857B0E84016463A35A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1057,7 +1057,7 @@ public class NcTypeDAO extends BaseDAO {
                     " ON ca.TYPE = cc.TYPE \n" +
                     " AND ca.TYPE_REV = cc.max_rev \n" +
                     " WHERE ca.BUSINESS_UNIT in :businessUnitList \n" +
-                    " AND ca.TYPE IN ( SELECT CA_TYPE FROM NC_TYPE_CA_TYPE_REL WHERE NC_TYPE = :ncType ) \n" );
+                    " AND ca.TYPE IN ( SELECT CA_TYPE FROM NC_TYPE_CA_TYPE_REL WHERE NC_TYPE = :ncType AND BUSINESS_UNIT in :businessUnitList) \n" );
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
