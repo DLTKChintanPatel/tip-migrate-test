@@ -3,7 +3,7 @@
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.4641000000000113"/>
 	<property name="ireport.x" value="0"/>
-	<property name="ireport.y" value="631"/>
+	<property name="ireport.y" value="144"/>
 	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<style name="BoldFont" isBold="true"/>
 	<subDataset name="tableDataSource" uuid="2914f7c6-c2d7-448b-b0c1-090970e18ed6">
@@ -20,7 +20,6 @@
 	<parameter name="showGraphicHeader" class="java.lang.Boolean"/>
 	<parameter name="sqlString" class="java.lang.String"/>
 	<parameter name="gtProcessResult" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
-	<parameter name="gtInspectionCriteriaRecords" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="companyLogo" class="java.awt.Image"/>
 	<parameter name="includeCriteria" class="java.lang.Boolean"/>
 	<parameter name="includeMeasurement" class="java.lang.Boolean"/>

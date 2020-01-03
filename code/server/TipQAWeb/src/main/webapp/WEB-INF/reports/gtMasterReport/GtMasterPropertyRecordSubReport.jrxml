@@ -3,7 +3,7 @@
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.5026296018031613"/>
 	<property name="ireport.x" value="0"/>
-	<property name="ireport.y" value="0"/>
+	<property name="ireport.y" value="48"/>
 	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<style name="BoldFont" isBold="true"/>
 	<style name="table">
@@ -216,7 +216,7 @@
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font size="10" isBold="true"/>
 				</textElement>
-				<text><![CDATA[Tool Classification]]></text>
+				<text><![CDATA[Asset Classification]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
 				<reportElement x="185" y="238" width="90" height="20" uuid="68322ca3-8522-42e2-a484-a58ed61f8733"/>

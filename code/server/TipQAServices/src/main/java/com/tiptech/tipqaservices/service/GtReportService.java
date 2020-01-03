@@ -1,4 +1,4 @@
-// LINT_TAG 991CE56A86D603F74E60EFEA337384090A8196220211E5425DCF0C8119A61FEB
+// LINT_TAG 2EC90F34826D6E621775A24C03999ED7700FAB1F133171FECAB7B6E034CBC352
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,6 @@
  */
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.GOperationStatusDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalCriteriaSpecificCalibrationDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalRecordDAO;
@@ -35,7 +34,6 @@ import com.tiptech.tipqadatamodel.domain.GtRrResults;
 import com.tiptech.tipqadatamodel.domain.GtStockRoom;
 import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
-import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CalibrationScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.CalibrationScheduleListDTO;
 import com.tiptech.tipqadatamodel.dto.CalibrationScheduleObjDTO;
@@ -81,17 +79,12 @@ import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.FileNotFoundException;
-import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.OutputStream;
 import java.math.BigDecimal;
-import java.nio.file.Files;
 import java.sql.SQLException;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -99,9 +92,9 @@ import java.util.List;
 import java.util.Map;
 
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import com.tiptech.tipqaservices.dto.ReportRequestToWriteDTO;
 import static java.util.Objects.isNull;
 import java.util.stream.Collectors;
-import java.util.zip.ZipOutputStream;
 import javax.imageio.ImageIO;
 import javax.servlet.ServletContext;
 import net.sf.jasperreports.engine.JREmptyDataSource;
@@ -109,7 +102,6 @@ import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
-import org.apache.commons.io.FileUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -192,9 +184,6 @@ public class GtReportService {
     
     @Autowired
     private GtCalStdUsedDAO gtCalStdUsedDAO;
-    
-    @Autowired
-    private AttachmentsDAO attachmentsDAO;
 
     public ReportResponseDTO generateCalibrationSchedule(GtCalibrationScheduleDTO req) throws JRException {
         ReportResponseDTO response = new ReportResponseDTO();
@@ -507,49 +496,21 @@ public class GtReportService {
         String compiledReportFilePath = webAppContextPath + File.separator
                 + "WEB-INF" + File.separator + "reports" + File.separator
                 + "gtMasterReport" + File.separator + "GtMasterReport.jasper";
-        
-        String reportTempFolder = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "GTMasterReport";
-        File parentFolder = new File(webAppContextPath + "WEB-INF" + File.separator + "reports");
-        String strDate = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH-mm-ss-SSS"));
-        String zipFileName = "GtMasterReports";
-        String folderName = zipFileName + "_" + strDate;
-        String actualfolderPath = reportTempFolder + File.separator + folderName;
-        File file = new File(actualfolderPath);
         if(request.getToolNumList()== null || request.getToolNumList().isEmpty()) {
             throw new Throwable("No report to print");
-        } else if (file.mkdirs() && parentFolder.exists() && parentFolder.canWrite()) {
+        } else {
             List<String> toolNumList = request.getToolNumList();
+            List<ReportRequestToWriteDTO> reportToWriteList = new ArrayList<>();
             for (String toolNum : toolNumList) {
                 GtMasterReportRequestDTO req = new GtMasterReportRequestDTO();
                 copyProperties(request, req);
                 req.setToolNum(toolNum);
                 ReportResponseDTO responsePdf = this.fillGtMasterReport(compiledReportFilePath, req);
-
-                if (toolNumList.size() == 1) {
-                    response = responsePdf;
-                    return response;
-                }
-                OutputStream pdfOutStream = new FileOutputStream(actualfolderPath + File.separator + responsePdf.getFilename());
-                if(responsePdf.getAttachment() != null) {
-                    pdfOutStream.write(responsePdf.getAttachment());
-                }
-                pdfOutStream.close();
+                ReportRequestToWriteDTO reportToWrite = new ReportRequestToWriteDTO();
+                reportToWrite.setReportResponse(responsePdf);
+                reportToWriteList.add(reportToWrite);
             }
-            ZipOutputStream reportZip = new ZipOutputStream(new FileOutputStream(actualfolderPath + ".zip"));
-            reportService.convertToZipIncludingSubFolders(file, reportZip, actualfolderPath);
-            reportZip.close();
-            File zipFile = new File(actualfolderPath + ".zip");
-            byte[] zipByteArr = Files.readAllBytes(zipFile.toPath());
-            response.setAttachment(zipByteArr);
-            response.setFilename(zipFileName + ".zip");
-            if (file.exists()) {
-                FileUtils.forceDelete(file);
-            }
-            if (zipFile.exists()) {
-                FileUtils.forceDelete(zipFile);
-            }
-        } else {
-            throw new IOException("No write permission");
+            response = reportService.generateZipReport(reportToWriteList, "GtMasterReport", request.getBusinessUnit());
         }
         return response;
     }
@@ -666,18 +627,12 @@ public class GtReportService {
         if ("listOfAllToolNumbers".equals(request.getReportOption())) {
             response = fillJasperReportForAllGtProcess(request);
         } else {
-            String reportTempFolder = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "GTProcessReport";
-            File parentFolder = new File(webAppContextPath + "WEB-INF" + File.separator + "reports");
-            String strDate = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH-mm-ss-SSS"));
-            String zipFileName = "GtProcessReports";
-            String folderName = zipFileName + "_" + strDate;
-            String actualfolderPath = reportTempFolder + File.separator + folderName;
-            File file = new File(actualfolderPath);
             if(request.getToolNumList()== null || request.getToolNumList().isEmpty()) {
                 throw new Throwable("No report to print");
-            } else if (file.mkdirs() && parentFolder.exists() && parentFolder.canWrite()) {
+            } else {
                 List<String> toolNumList = request.getToolNumList();
                 List<Long> gtsnList = request.getGtsnList();
+                List<ReportRequestToWriteDTO> reportToWriteList = new ArrayList<>();
                 for (int i = 0; i < toolNumList.size(); i++) {
                     GtProcessReportRequestDTO req = new GtProcessReportRequestDTO();
                     copyProperties(request, req);
@@ -687,57 +642,14 @@ public class GtReportService {
                     }
                     List <AttachmentRequestDTO> attachmentList = new ArrayList<>();
                     ReportResponseDTO responsePdf = this.fillGtProcessReport(compiledReportFilePath, req, attachmentList);
-
-                    if (toolNumList.size() == 1 && (!request.isPrintRelatedAttachments() || (request.isPrintRelatedAttachments() && attachmentList.isEmpty()))) {
-                        response = responsePdf;
-                        return response;
+                    ReportRequestToWriteDTO reportToWrite = new ReportRequestToWriteDTO();
+                    reportToWrite.setReportResponse(responsePdf);
+                    if (request.isPrintRelatedAttachments() && attachmentList.size() > 0) {
+                        reportToWrite.setAttachmentList(attachmentList);
                     }
-
-                    String insideFolderName = responsePdf.getFilename().replace(".pdf","");
-                    File insideFolder = new File(actualfolderPath + File.separator + insideFolderName);
-                    if(insideFolder.mkdir()) {
-                        OutputStream pdfOutStream = new FileOutputStream(actualfolderPath+ File.separator + insideFolderName
-                                +File.separator + responsePdf.getFilename());
-                        if(responsePdf.getAttachment() != null) {
-                            pdfOutStream.write(responsePdf.getAttachment());
-                        }
-                        pdfOutStream.close();
-                        if (request.isPrintRelatedAttachments()) {
-                            for (AttachmentRequestDTO attachmentGroup : attachmentList) {
-                                if(attachmentGroup.getAttachmentGrp() == 0) {
-                                    continue;
-                                }
-                                List <AttachmentResponseDTO> attachmentResponseList = getAttachmentListForReport(attachmentGroup.getAttachmentGrp(), request.getBusinessUnit(), attachmentGroup.getModuleType());
-                                for (AttachmentResponseDTO attachmentResponse : attachmentResponseList) {
-                                    OutputStream attachmentOutputStream = new FileOutputStream(actualfolderPath+ File.separator + insideFolderName
-                                        +File.separator + attachmentResponse.getFilename());
-                                    if(attachmentResponse.getAttachment() != null) {
-                                        attachmentOutputStream.write(attachmentResponse.getAttachment());
-                                    }
-                                    attachmentOutputStream.close();
-                                }
-                            }
-                        }
-
-                    } else {
-                        throw new IOException("No write permission");
-                    }
+                    reportToWriteList.add(reportToWrite);
                 }
-                ZipOutputStream reportZip = new ZipOutputStream(new FileOutputStream(actualfolderPath + ".zip"));
-                reportService.convertToZipIncludingSubFolders(file, reportZip, actualfolderPath);
-                reportZip.close();
-                File zipFile = new File(actualfolderPath + ".zip");
-                byte[] zipByteArr = Files.readAllBytes(zipFile.toPath());
-                response.setAttachment(zipByteArr);
-                response.setFilename(zipFileName + ".zip");
-                if (file.exists()) {
-                    FileUtils.forceDelete(file);
-                }
-                if (zipFile.exists()) {
-                    FileUtils.forceDelete(zipFile);
-                }
-            } else {
-                throw new IOException("No write permission");
+                response = reportService.generateZipReport(reportToWriteList, "GtProcessReport", request.getBusinessUnit());
             }
         }
         return response;
@@ -753,17 +665,20 @@ public class GtReportService {
             throw new Throwable("GtProcess record not found for asset number: "+ request.getToolNum());
         }
         gtProcessReportData.add(gtProcessItem);
-
-        List<GtProcessReportToolCriteriaDTO> gtToolCriteriaList = gtProcessCriteriaResults(businessUnits, gtProcessItem.getGtsn(), attachmentList);
+        
+        List<GtProcessReportToolCriteriaDTO> gtToolCriteriaList = new ArrayList<>();
         List<gtToolCriteriaDTO> measurementList = new ArrayList<>();
-        if("printAsCompletelist".equals(request.getMeasurements())) {
-            for(GtProcessReportToolCriteriaDTO measurement : gtToolCriteriaList) {
-                if (measurement.getMeasureList() != null) {
-                    measurementList.addAll(measurement.getMeasureList());
+        if (request.isIncludeInspectionCriteria()) {
+            gtToolCriteriaList = gtProcessCriteriaResults(businessUnits, gtProcessItem.getGtsn(), attachmentList);
+            if("printAsCompletelist".equals(request.getMeasurements())) {
+                for(GtProcessReportToolCriteriaDTO measurement : gtToolCriteriaList) {
+                    if (measurement.getMeasureList() != null) {
+                        measurementList.addAll(measurement.getMeasureList());
+                    }
                 }
             }
         }
-
+        
         JRBeanCollectionDataSource gtToolCriteriaListResultData = new JRBeanCollectionDataSource(gtToolCriteriaList);
         JRBeanCollectionDataSource measurementListData = new JRBeanCollectionDataSource(measurementList);
         Map parameters = new HashMap();
@@ -817,7 +732,6 @@ public class GtReportService {
         parameters.put("showResultBeforeCriteria", request.isPrintResGrpBoxBeforeInspectionCriteria());
         parameters.put("gtProcessResult", gtProcCalibResultData);
         parameters.put("gtToolCriteriaListResultData", gtToolCriteriaListResultData);
-        parameters.put("gtInspectionCriteriaRecords", null);
         parameters.put("gtPreventMaintRecords", gtPmMaintenanceResultData);
         parameters.put("calType", request.getCalType());
         parameters.put("standardToolUsedList", standardToolUsedListData);
@@ -1130,38 +1044,6 @@ public class GtReportService {
         return response;
     }
 
-    public List<AttachmentResponseDTO> getAttachmentListForReport(Long grp, String businessUnit) throws SQLException {
-         return getAttachmentListForReport(grp, businessUnit, "RI");
-    }
-    public List<AttachmentResponseDTO> getAttachmentListForReport(Long grp, String businessUnit, String moduleType) throws SQLException {
-        List <AttachmentResponseDTO> responseList = new ArrayList<>();
-        AttachmentRequestDTO aRequest = new AttachmentRequestDTO();
-        aRequest.setAttachmentGrp(grp);
-        aRequest.setBusinessUnit(businessUnit);
-        aRequest.setrStatus("A");
-        aRequest.setModuleType(moduleType);
-        if (aRequest.getAtSn() == 0 && aRequest.getAttachmentGrp() > 0) {
-            List<AttachmentResponseDTO> responses = attachmentsDAO.getAttachmentList(aRequest);
-
-            if (responses != null && responses.size() > 0) {
-                for (AttachmentResponseDTO response : responses) {
-                    AttachmentRequestDTO tempRequest = new AttachmentRequestDTO();
-
-                    tempRequest.setAtSn(response.getAtSn());
-                    tempRequest.setAtRev(response.getAtRev());
-                    tempRequest.setAttachmentGrp(response.getAttachmentGrp());
-                    tempRequest.setBusinessUnit(response.getBusinessUnit());
-
-                    tempRequest.setModuleType(aRequest.getModuleType());
-                    tempRequest.setrStatus(aRequest.getrStatus());
-                    responseList.add(attachmentsDAO.getAttachment(tempRequest));
-                }
-
-            }
-        }
-        return responseList;
-    }
-
     private List<GtProcessReportToolCriteriaDTO> gtProcessCriteriaResults(List<String> businessUnits, Long gtsn, List <AttachmentRequestDTO> attachmentList) throws Exception{
         List<gtToolCriteriaDTO> critList = null;
         List<GtProcessReportToolCriteriaDTO> gtProcessReportToolCriteriaList = new ArrayList<>();
@@ -1206,4 +1088,5 @@ public class GtReportService {
 
         return gtProcessReportToolCriteriaList;
     }
+
 }
