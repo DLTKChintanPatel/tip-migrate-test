@@ -213,7 +213,7 @@ class CaSupplierRecoveryPopUpController {
         this.selectedRecord = this.caSupplierRecoveryDetailGridData[this.selectedRecordIndex];
         this.newRec = this.selectedRecordIndex;
         let dataGrid = getGridInstance(this.caSupplierRecoveryContainer);
-        dataGrid.selecteRowsByIndexes(this.selectedRecordIndex);
+        dataGrid.selectRowsByIndexes(this.selectedRecordIndex);
     }
 
     confirmDeleteSupplierRecoveryRecord() {
@@ -350,7 +350,7 @@ class CaSupplierRecoveryPopUpController {
                     };
                 }
                 if (this.caSupplierRecoveryPopupCodes.length == 0) {
-                    this.showMarningMessage("NO_DOCUMENT_TYPE_CODES_EXIST");
+                    this.showWarningMessage("NO_DOCUMENT_TYPE_CODES_EXIST");
                     this.isRecordReadOnly = true;
                 }
             }
