@@ -1,4 +1,4 @@
-// LINT_TAG 32E74D0F12DE6212A661A7D114359A8953D1BCA5C7E05DA653EFBDBB5EF7B618
+// LINT_TAG 93FD94CFB802F2F29E0AED8B22040E8E22599F6CFADDC46B0E20C2949C0E9DCA
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -281,14 +281,14 @@ class CaTypeRelApprovalGroupController extends CaTypeController {
         this.selectMultipleRelation = false;
         this.isAddingApprovalGroupRelation = true;
         if (!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
-            openPersonApprovalGroupModal(this, "CA_APPROVALS", true, this.selectMultipleRelation);
+            openPersonApprovalGroupModal(this, "CA_APPROVALS_NO_DEFAULT", true, this.selectMultipleRelation);
         }
     }
 
     insertMultipleRelation() {
         this.selectMultipleRelation = true;
         this.isAddingApprovalGroupRelation = true;
-        openPersonApprovalGroupModal(this, "CA_APPROVALS", true, this.selectMultipleRelation);
+        openPersonApprovalGroupModal(this, "CA_APPROVALS_NO_DEFAULT", true, this.selectMultipleRelation);
     }
 
     approvalGroupFindFormGridClickOK(selectedRows) {

@@ -1,23 +1,24 @@
+// LINT_TAG 7C30C56A24CF9FFE0DF409CD3ABF73A4529736FAB9A4CAA3C123612C65C93EA
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
 import GridController from '../../grid/grid.controller';
 import { getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 
-class SupplierRecoveryController extends SupplierManagementController{
+class SupplierRecoveryController extends SupplierManagementController {
     constructor(supplierRecoveryService, dataService, $state, suppliermanagementdomain, suppliermasterdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
         super('supplierRecovery', dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout, $location);
-        this.domain = suppliermanagementdomain;        
-        this.supplierMasterDomain = suppliermasterdomain;     
-        this.currentState = $state.current.name;   
-        this.dataService = dataService;   
+        this.domain = suppliermanagementdomain;
+        this.supplierMasterDomain = suppliermasterdomain;
+        this.currentState = $state.current.name;
+        this.dataService = dataService;
         this.parent = SupplierManagementController;
-        this.supplierRecoveryService = supplierRecoveryService;   
-        this.vari = this.dataService.returnLanguage();  
+        this.supplierRecoveryService = supplierRecoveryService;
+        this.vari = this.dataService.returnLanguage();
         this.supplier = "";
         this.canumber = "";
         this.refNumber = "";
-        this.docTypes = ""      
+        this.docTypes = "";
         this.sqmData = [];
         this.lineRemarks = "";
         this.availableDocTypes = [];
@@ -25,7 +26,7 @@ class SupplierRecoveryController extends SupplierManagementController{
         this.supplierRecoveryListGenericName = this.enums.SUPPLIER_RECOVERY_GRID_GENERIC_NAME;
         this.$scope = $scope;
         this.$compile = $compile;
-        
+
         if (this.vari) {
             this.gridConfig = this.listGridConfig(this.vari);
         } else {
@@ -35,51 +36,50 @@ class SupplierRecoveryController extends SupplierManagementController{
                 self.gridConfig = self.listGridConfig(self.vari);
             });
         }
-        this.gridcanedit = false;   
-        this.delimiter = this.supplierRecoveryService.getDelimiter(); 
+        this.gridcanedit = false;
+        this.delimiter = this.supplierRecoveryService.getDelimiter();
         this.specificRemarksAttachSettings = {};
         this.initAttachmentBar();
 
         if (!this.userData.menuAccessMap.SRfrmSrSupplierRecovery3) {
             this.userCanEdit = false;
             this.warningMessage = "You are not authorized to access Supplier Recovery";
-            this.$state.go('error', { data: this.warningMessage });  
+            this.$state.go('error', { "data": this.warningMessage });
         } else if (this.userData.menuAccessMap.SRfrmSrSupplierRecovery3.accessType == "E") {
             this.userCanEdit = true;
         } else {
             this.userCanEdit = false;
         }
         $log.info("SRfrmSrSupplierRecovery3: " + this.userData.menuAccessMap.SRfrmSrSupplierRecovery3.accessType);
-        
+
         if (this.userData.restrictSupplier) {
             this.userCanEdit = false;
         }
 
         //If user open screen from supplier master then hide header and query fields
-        if(this.currentState === "app.suppliermaster.smsupplierrecovery"){
+        if (this.currentState === "app.suppliermaster.smsupplierrecovery") {
             let self = this;
             this.isFromSupplierMaster = true;
             this.createParamsAndLoadData();
-            $scope.$on('SITE_CODE_CHANGED',function(event,arg){
+            $scope.$on('SITE_CODE_CHANGED', function(event, arg) {
                 self.createParamsAndLoadData();
             });
 
-            $scope.$on('SUPPLIER_CHANGED',function(event,arg){
+            $scope.$on('SUPPLIER_CHANGED', function(event, arg) {
                 self.createParamsAndLoadData();
             });
-
-        }else{
+        } else {
             this.isFromSupplierMaster = false;
             var params = {
                 "businessUnit": this.userData.businessUnit
-            }
+            };
             this.supplierRecoveryService.getSupplierRecoveryDocumentTypeList(params).then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
-                    this.$state.go('error', { data: data.message });
+                    this.$state.go('error', { "data": data.message });
                 }
                 this.availableDocTypes.push("");
-                for (var i=0; i < data.length; i++) {
+                for (var i = 0; i < data.length; i++) {
                     this.availableDocTypes.push(data[i]);
                 }
             });
@@ -87,28 +87,26 @@ class SupplierRecoveryController extends SupplierManagementController{
             if ( !this.userCanEdit ) {
                 this.createDefaultDataLoad();
             }
-            
         }
     }
 
     initAttachmentBar() {
         this.specificRemarksAttachSettings = {
-            isViewOnly: true,
-            moduleType: "CA",
-            canInsertAttachment: false,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: false,
-            businessUnit: "",
-            attachmentGrp: 0,
-            viewingDoc: false
+            "isViewOnly":          true,
+            "moduleType":          "CA",
+            "canInsertAttachment": false,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
         };
 
         super.setupAttachBars(this.specificRemarksAttachSettings);
-
     }
 
-    listGridConfig(){
+    listGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.supplierRecoveryService.getGridColumns(this.vari[0], this.$scope, this.$compile);
         gridConfig['columnAutoWidth'] = true;
@@ -116,62 +114,62 @@ class SupplierRecoveryController extends SupplierManagementController{
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
             this.gridInstance = e.component;
-            e.component.selectRowsByIndexes(0);        
-        }
-        gridConfig['onSelectionChanged'] = (e) => {    
+            e.component.selectRowsByIndexes(0);
+        };
+        gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
-            if(e.selectedRowsData.length){
+            if (e.selectedRowsData.length) {
                 this.currentIndex = this.sqmData.indexOf(e.selectedRowsData[0]);
                 this.getItemSpecificRemarks(e.selectedRowsData[0].itemMtsn);
-                this.specificRemarksAttachSettings.attachmentGrp = e.selectedRowsData[0].itemAttachmentGrp; 
+                this.specificRemarksAttachSettings.attachmentGrp = e.selectedRowsData[0].itemAttachmentGrp;
             }
-        }
-        gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.supplierRecoveryListGenericName);                                                    
+        };
+        gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.supplierRecoveryListGenericName);
         gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainer, this.supplierRecoveryListGenericName, this.gridConfigList, this.vari[0]);
 
-        return gridConfig;   
+        return gridConfig;
     }
 
-    getItemSpecificRemarks(mtsn){
+    getItemSpecificRemarks(mtsn) {
         let params = this.getParamBase();
         params.mtsn = mtsn;
         this.lineRemarks = '';
         this.supplierRecoveryService.getSpecificRemarks(params)
-           .then(data => {
-               $log.info('Received: ', data);
-               if (data.message) {
-                   this.$state.go('error', { data: data.message });                    
-               }
-               this.lineRemarks = data.text;
-               $log.info('RESULTS: ', this.lineRemarks);
-           });
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.$state.go('error', { "data": data.message });
+                }
+                this.lineRemarks = data.text;
+                $log.info('RESULTS: ', this.lineRemarks);
+            });
     }
 
-    applyFilters(){
+    applyFilters() {
         let params = this.getParamBase();
-        if (this.supplier.length > 0){
-            params.supplierList = [this.supplier];
+        if (this.supplier.length > 0) {
+            params.supplierList = [ this.supplier ];
         }
-        if (this.canumber.length > 0){
-            params.caNumberList = [this.canumber];
+        if (this.canumber.length > 0) {
+            params.caNumberList = [ this.canumber ];
         }
-        if (this.refNumber.length > 0){
-            params.referenceDocumentList = [this.refNumber];
+        if (this.refNumber.length > 0) {
+            params.referenceDocumentList = [ this.refNumber ];
         }
-        if (this.docTypes.length > 0){
-            params.docTypeList = [this.docTypes];
+        if (this.docTypes.length > 0) {
+            params.docTypeList = [ this.docTypes ];
         }
 
         this.sqmData = this.supplierRecoveryService.getSQMData(params)
-           .then(data => {
-               $log.info('Received: ', data);
-               if (data.message) {
-                   this.$state.go('error', { data: data.message });                    
-               }
-               this.sqmData = data.supplierRecovery;
-           });
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.$state.go('error', { "data": data.message });
+                }
+                this.sqmData = data.supplierRecovery;
+            });
     }
 
     createParamsAndLoadData() {
@@ -185,13 +183,13 @@ class SupplierRecoveryController extends SupplierManagementController{
         let supplier = this.supplierMasterDomain.getCurrentSupplierNumber();
         $log.info("createParamsAndLoadData-supplier: " + supplier);
         let smRecord = this.supplierMasterDomain.getSmRecord();
-        if( supplier ) {
-            params.supplierList = [supplier];
+        if ( supplier ) {
+            params.supplierList = [ supplier ];
             haveSupplier = true;
-        } else if(smRecord && smRecord.supplier){
-            params.supplierList = [smRecord.supplier];  
-            haveSupplier = true; 
-        } 
+        } else if (smRecord && smRecord.supplier) {
+            params.supplierList = [ smRecord.supplier ];
+            haveSupplier = true;
+        }
         if ( haveSupplier ) {
             this.loadData(params);
         }
@@ -206,37 +204,37 @@ class SupplierRecoveryController extends SupplierManagementController{
         }
     }
 
-    loadData(params){
+    loadData(params) {
         this.sqmData = this.supplierRecoveryService.getSQMData(params)
-        .then(data => {
-            $log.info('Received: ', data);
-            if (data.message) {
-                this.$state.go('error', { data: data.message });                    
-            }
-            this.sqmData = data.supplierRecovery;
-        });
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.$state.go('error', { "data": data.message });
+                }
+                this.sqmData = data.supplierRecovery;
+            });
     }
 
-    clearFilters(){
+    clearFilters() {
         this.supplier = "";
         this.canumber = "";
         this.refNumber = "";
-        this.docTypes = ""      
+        this.docTypes = "";
         //Not sure if we need to clear the grid on clearing filter
         //this.sqmData = [];
     }
 
-    getParamBase(){
+    getParamBase() {
         let userData = this.dataService.getUser().getUserData();
         return {
-                "loginId" : userData.loginId,
-                "businessUnit" : userData.businessUnit,
-                "masterBusinessUnit" : userData.masterBusinessUnit,
-                "supplierList" : [],
-                "caNumberList" : [],
-                "referenceDocumentList": [],
-                "docTypeList" : []
-        } 
+            "loginId":               userData.loginId,
+            "businessUnit":          userData.businessUnit,
+            "masterBusinessUnit":    userData.masterBusinessUnit,
+            "supplierList":          [],
+            "caNumberList":          [],
+            "referenceDocumentList": [],
+            "docTypeList":           []
+        };
     }
 
     clickPrevious() {
@@ -246,31 +244,31 @@ class SupplierRecoveryController extends SupplierManagementController{
         }
         this.gridInstance.selectRowsByIndexes(--this.currentIndex);
     }
-    
+
     clickNext() {
         $log.info('clickNext');
-        if (this.currentIndex < 0 || this.currentIndex >= (this.sqmData.length-1)) {
+        if (this.currentIndex < 0 || this.currentIndex >= (this.sqmData.length - 1)) {
             return;
         }
         this.gridInstance.selectRowsByIndexes(++this.currentIndex);
     }
-    
+
     clickFirst() {
         $log.info('clickFirst');
         if (this.currentIndex <= 0) {
             return;
         }
-        this.gridInstance.selectRowsByIndexes(0);     
+        this.gridInstance.selectRowsByIndexes(0);
     }
 
     clickLast() {
         $log.info('clickLast');
-        if (this.currentIndex < 0 || this.currentIndex == (this.sqmData.length-1)) {
+        if (this.currentIndex < 0 || this.currentIndex == (this.sqmData.length - 1)) {
             return;
         }
-        this.gridInstance.selectRowsByIndexes(this.sqmData.length-1);     
+        this.gridInstance.selectRowsByIndexes(this.sqmData.length - 1);
     }
-    
+
     drilldownEnteredBy(index) {
         let datagrid = getGridInstance(this.gridContainer);
         let key = datagrid.getKeyByRowIndex(index);
@@ -289,7 +287,20 @@ class SupplierRecoveryController extends SupplierManagementController{
                 this.viewInfoDrilldown(data.processedBy, this.vari[0].PROCESSED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
             });
         }
-    }    
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.lineRemarks',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
 }
 
 export default SupplierRecoveryController;

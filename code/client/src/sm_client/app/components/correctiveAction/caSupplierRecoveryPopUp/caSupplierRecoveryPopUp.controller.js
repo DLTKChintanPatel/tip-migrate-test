@@ -1,4 +1,4 @@
-// LINT_TAG FDC897645733D7AE17F20E211C712BE92791DAE31202D828D3949524F7EE3CFE
+// LINT_TAG 83B3AB0F53D68C607259B2CD6B723712B6CE09C51F5B5C95FED2D84CD854C94C
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -303,7 +303,7 @@ class CaSupplierRecoveryPopUpController {
                     this.selectedRecord = this.caSupplierRecoveryDetailGridData[this.selectedRecordIndex];
                 }
                 let dataGrid = getGridInstance(this.caSupplierRecoveryContainer);
-                dataGrid.selectRows(this.selectedRecord, false); 
+                dataGrid.selectRows(this.selectedRecord, false);
             }
         } else {
             this.selectedRecord = this.selectedRecordCopy;
@@ -349,7 +349,7 @@ class CaSupplierRecoveryPopUpController {
                         "totalOther":         0
                     };
                 }
-                if (caSupplierRecoveryPopupCodes.length == 0) {
+                if (this.caSupplierRecoveryPopupCodes.length == 0) {
                     this.showMarningMessage("NO_DOCUMENT_TYPE_CODES_EXIST");
                     this.isRecordReadOnly = true;
                 }

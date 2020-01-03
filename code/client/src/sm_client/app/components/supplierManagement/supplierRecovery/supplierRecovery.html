@@ -87,7 +87,7 @@
         </div>
         <div class="row">
             <div class="col-sm-12">
-                <textarea class="form-control" rows="6" ng-model="vm.lineRemarks" readonly></textarea>
+                <div id="specRemarkTextContainer" dx-html-editor="vm.getEditorConfig()"></div>
                 <attachmentbar class="dropdown" settings="vm.specificRemarksAttachSettings"></attachmentbar>
             </div>
         </div>

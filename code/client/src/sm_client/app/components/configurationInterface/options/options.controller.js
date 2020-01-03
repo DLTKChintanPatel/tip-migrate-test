@@ -1,4 +1,4 @@
-// LINT_TAG 1FDA08BCD39A71E959D09B0E627202856E907CBC902B2415FCD895D76BF030F4
+// LINT_TAG E05BDA9CBCFB5B3CC0C80CD21392B8810D75F6D81BC48E37375F3BB73B865B3E
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -26,21 +26,23 @@ class optionsController extends configurationInterface {
             this.outboundOptionsDataKey = 'TQAToOracleOptions.Data';
             this.isOra = false;
             this.isDeltek = false;
-            switch (this.queryData.mrpType) {
-                case 'ORACLE':
-                    this.inboundOptionsDataKey = 'TOracleToQAOptions.Data';
-                    this.outboundOptionsDataKey = 'TQAToOracleOptions.Data';
-                    this.isOra = true;
-                    break;
-                case 'DELTEK':
-                    this.inboundOptionsDataKey = 'TDeltekToQAOptions.Data';
-                    this.outboundOptionsDataKey = 'TQAToDeltekOptions.Data';
-                    this.isDeltek = true;
-                    break;
-                default:
-                    break;
+            if (this.queryData) {
+                switch (this.queryData.mrpType) {
+                    case 'ORACLE':
+                        this.inboundOptionsDataKey = 'TOracleToQAOptions.Data';
+                        this.outboundOptionsDataKey = 'TQAToOracleOptions.Data';
+                        this.isOra = true;
+                        break;
+                    case 'DELTEK':
+                        this.inboundOptionsDataKey = 'TDeltekToQAOptions.Data';
+                        this.outboundOptionsDataKey = 'TQAToDeltekOptions.Data';
+                        this.isDeltek = true;
+                        break;
+                    default:
+                        break;
+                }
+                console.log(JSON.stringify(this.queryData));
             }
-            console.log(JSON.stringify(this.queryData));
             if ((this.queryData) && (this.queryData.interfaceOptions)  && (this.queryData.interfaceOptions[this.inboundOptionsDataKey])) {
                 this.interfaceAgentOptionsData = angular.copy(this.queryData.interfaceOptions[this.inboundOptionsDataKey]);
             }
