@@ -1,4 +1,4 @@
-// LINT_TAG 2999002A6B2DB78D212533565A85E098EC60B404D51AA61D72B53C27B61E6196
+// LINT_TAG 19B12CDE1C18FFA45DB1222773731D1F7C7F8D9B480A4F9228F1C7F72598764D
 'use strict';
 
 import $log from 'hlog';
@@ -137,6 +137,7 @@ class AssetFamilyController extends ComponentController {
         let params = {
             ...this.domain.currentSelectedRecord
         };
+        params.isNew = false;
         this.assetFamilyService.deleteOrReactivateAssetFamilyRecord(params).then(data => {
             if (data.message) {
                 let warningMessage = data.message;
