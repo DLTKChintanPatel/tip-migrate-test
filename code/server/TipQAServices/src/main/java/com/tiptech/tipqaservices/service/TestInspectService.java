@@ -576,21 +576,29 @@ public class TestInspectService {
 
         SnSetupDTO reqSnSetup = request.getSnSetupRecord();
 
-        SnSetupDTO snSetupFromDb = snSetupDAO.getSnSetup(session, request.getBusinessUnit());
+        SnSetupDTO snSetupFromDb = null;
+        boolean isUpdated = false;
+        long snsetupSn = 0;
+        if(isNull(snSetupFromDb) && reqSnSetup.getSnsetupSn() == 0 ){
+            isUpdated = true;
+        }
+        else{
+            snSetupFromDb = snSetupDAO.getSnSetup(session, request.getBusinessUnit());
+            String[] excludedProperties = {"isCommentRevised", "commentsText", "isActive", "snSetupPk", "snsetupSn"};
 
-        String[] excludedProperties = {"isCommentRevised", "commentsText", "isActive", "snSetupPk", "snsetupSn"};
-
-        boolean isUpdated = (PropertyHelper.isModified(snSetupFromDb, reqSnSetup, false, excludedProperties)
+            isUpdated = (PropertyHelper.isModified(snSetupFromDb, reqSnSetup, false, excludedProperties)
                 || ("T".equalsIgnoreCase(reqSnSetup.getIsCommentRevised())));
+            snsetupSn = snSetupFromDb.getSnsetupSn();
+        }
         if(isUpdated) {
             if("T".equalsIgnoreCase(reqSnSetup.getIsCommentRevised())) {
-                long mtsn = memosDAO.updateMemo(session, "SN", reqSnSetup.getCommentsText(), reqSnSetup.getBusinessUnit(), reqSnSetup.getCommentsMtsn());
+                long mtsn = memosDAO.updateMemo(session, "SN", reqSnSetup.getCommentsText(), reqSnSetup.getBusinessUnit(), isNull(reqSnSetup.getCommentsMtsn()) ? 0 : reqSnSetup.getCommentsMtsn());
                 reqSnSetup.setCommentsMtsn(mtsn);
                 //potentiallyUpdatedSnSetup.setCommentsMtsn(memoService.saveMemoHtml("SN", reqSnSetup.getBusinessUnit(), reqSnSetup.getCommentsText(), reqSnSetup.getCommentsMtsn()));
             }
 
             reqSnSetup.setRevisedBy(userInfo.getLoginId());
-            reqSnSetup.setSnsetupSn(reqSnSetup.getSnsetupSn() + 1);
+            reqSnSetup.setSnsetupSn(snsetupSn + 1);
             snSetupDAO.saveSnSetup(session, reqSnSetup);
             response.setSnSetupRecord(reqSnSetup);
         }
