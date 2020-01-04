@@ -1,4 +1,4 @@
-// LINT_TAG DFC9F9ED969830F7262220365F1397384C25B1679D8995A6DED3BE88138B10EF
+// LINT_TAG 3B425A9B33DACC38EA37972B325B9793308CD3F88F8F740482F89D1C0BB00429
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -990,7 +990,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     openInsertCriteria() {
         this.insertCriteriaObj = [];
         if (this.domain.currentSelectedRICriteria && this.domain.currentSelectedRICriteria.critType == 'X' && this.domain.currentSelectedRICriteria.instMtsn) {
-            this.getMemoText(this.domain.currentSelectedRICriteria.instMtsn).then(data => {
+            this.getMemoText(this.domain.currentSelectedRICriteria.instMtsn, this.domain.currentSelectedRICriteria.critCode, this.domain.currentSelectedRICriteria.critRev, this.domain.currentSelectedRICriteria.critType, this.domain.currentSelectedRICriteria.critSn).then(data => {
                 this.actualInstructionsEditMemo = data;
                 this.instructionsEditMemo = data;
             }).catch(err => {
@@ -1841,7 +1841,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             }).catch(err => {
                 this.messageDialogBoxService.show(err, this.enums.MESSAGE_DIALOG_BOX.OK);
             });
-            this.getMemoText(this.domain.currentSelectedRICriteria.instMtsn).then(data => {
+            this.getInstructionMemoText(this.domain.currentSelectedRICriteria.instMtsn, this.domain.currentSelectedRICriteria.critCode, this.domain.currentSelectedRICriteria.critRev, this.domain.currentSelectedRICriteria.critType, this.domain.currentSelectedRICriteria.critSn).then(data => {
                 this.timeout(() => {
                     this.domain.currentSelectedRICriteria.instructionsText = data;
                     $('#instructions').html(this.domain.currentSelectedRICriteria.instructionsText);
@@ -1853,6 +1853,41 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             $('#resultRemarks').html(this.domain.currentSelectedRICriteria.resultText);
             $('#instructions').html(this.domain.currentSelectedRICriteria.instructionsText);
         }
+    }
+
+    getInstructionMemoText(mtsn, critCode, critRev, critType, critSN) {
+        if (!mtsn || mtsn == 0) {
+            return new Promise((resolve, reject) => {
+                resolve('');
+            });
+        }
+        return new Promise((res, rej) => {
+            if (this.userData) {
+                let riMemoTextRequestDTO = {
+                    "critType":        critType,
+                    "critSN":          critSN,
+                    "critCode":        critCode,
+                    "critRev":         critRev,
+                    "businessUnit":    this.userData.businessUnit,
+                    "reqCritApproval": this.domain.riSetup.reqCritApproval,
+                    "memoRequestDTO":  {
+                        "moduleType":   "RI",
+                        "rStatus":      "A",
+                        "mtsn":         mtsn,
+                        "businessUnit": this.userData.businessUnit
+                    }
+                };
+                this.receivingInspectionService.getRiInstructionMemoText(riMemoTextRequestDTO).then(data => {
+                    if (data.message) {
+                        rej(this.getVariMessage(data.message));
+                    } else {
+                        res(data.memoHtml);
+                    }
+                });
+            } else {
+                res('');
+            }
+        });
     }
 
     getMemoText(mtsn) {
