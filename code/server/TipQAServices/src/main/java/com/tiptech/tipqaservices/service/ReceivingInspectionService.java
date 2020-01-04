@@ -2090,11 +2090,6 @@ public class ReceivingInspectionService {
                     partGroup = itemMaster.getPartGroup();
                 }
             }
-            /**
-             * 11/08: Refactored code to ensure PO Clauses and Part Group Clause relations
-             * are respected and loaded during Initiation.
-             * Still needs a TABster review.
-             */
             Set<String> clauses = new HashSet<>();
             List<PoLineClauseCodeRelationDTO> poClauses = null;
             List<PartGroupClauseCodeRelationDTO> pgrpClauses = null;
