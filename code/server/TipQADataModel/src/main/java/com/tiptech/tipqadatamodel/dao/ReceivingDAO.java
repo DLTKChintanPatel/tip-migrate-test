@@ -1,4 +1,4 @@
-// LINT_TAG 60B95EE1F7BD9B049EA7973CF41648F38F670B1E24E86F513427329151CEE5E6
+// LINT_TAG 47B6DC5C4501B9465FC0253E7069DD71BB1DA43258F587B00FB90637D0CC060D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -840,9 +840,9 @@ public class ReceivingDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(2560);
         List<RICriteriaRecordDTO> response = new ArrayList<>();
         String riCommCritTable = "RI_COMM_CRIT";
-        if(useHistory) {
+//        if(useHistory) {
             riCommCritTable = "RI_COMM_CRIT_HIST";
-        }
+//        }
         
         sql.append("SELECT DISTINCT RI_RESULT.RI_RESULT_PK,  \n");          // 0
         sql.append("  RI_RESULT.AQL,  \n");
@@ -2852,6 +2852,16 @@ public class ReceivingDAO extends BaseDAO {
     public RiCommCrit getRiCommCriteriaRecord(String critCode, String businessUnit){
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.EQ, "critCode", critCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        RiCommCrit response = querySingle(RiCommCrit.class, conditions);
+        return response;
+    }
+    
+    @Transactional
+    public RiCommCrit getRiCriteriaRecord(String critCode, long critRev, String businessUnit){
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "critCode", critCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "critRev", critRev));
         conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
         RiCommCrit response = querySingle(RiCommCrit.class, conditions);
         return response;
