@@ -1,4 +1,4 @@
-// LINT_TAG 46804EE07F6F9B31BAE2E2E6126C90F09AF383ED38708C7A62B00490C9D25469
+// LINT_TAG C948849448553D8EC084361713C15ABACDBBB121759CD5E62A4BC7E336381F88
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4054,7 +4054,7 @@ public class ReceivingInspectionService {
         
         long critSn = -1L;
         for(RICriteriaRecordDTO dto : riCriteriaRecordList) {
-            if (dto.getCritSn() < critSn) {
+            if (dto.getCritSn() <= critSn) {
                 critSn = dto.getCritSn() - 1L;
             }
         }
@@ -4085,7 +4085,7 @@ public class ReceivingInspectionService {
         riResult.setBlankCritDesc(req.getBlankCritDesc());
         riResult.setInstAttachmentGrp(req.getInstAttachmentGrp());
 
-        RiNumResult riNumResult = buildNumResult(req.getRisn(), req.getBusinessUnit(), null, null, riResult.getCritSn(), "X", "A", null);
+        RiNumResult riNumResult = buildNumResult(req.getRisn(), req.getBusinessUnit(), null, "", riResult.getCritSn(), "X", "A", null);
         
         Transaction tx = null;
         try(Session session = sessionFactory.openSession()) {
