@@ -1,4 +1,4 @@
-// LINT_TAG 60B95EE1F7BD9B049EA7973CF41648F38F670B1E24E86F513427329151CEE5E6
+// LINT_TAG A8BAA992F9CE6D8A16DFA25B3603A39ECBD5D6A6F65500825E2958BC69C0E0F7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2988,6 +2988,7 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("RI_TRANSACT.RI_TRANSACT_PK, \n");
         sql.append("RI_TRANSACT.SHELF_LIFE_EXPIRE, \n");
         sql.append("G_MANUFACTURER.MANUFACTURER_DESC, \n");  // 35
+        sql.append("NONCONFORM.NCNUMBER, \n");
         sql.append("(SELECT\n");
         sql.append("    CASE\n");
         sql.append("      WHEN COUNT (*) = 0\n");
@@ -3002,6 +3003,7 @@ public class ReceivingDAO extends BaseDAO {
         sql.append(") AS CONFIG_CREATED\n");
         sql.append("FROM RI_TRANSACT \n");
         sql.append("LEFT JOIN G_MANUFACTURER ON G_MANUFACTURER.MANUFACTURER = RI_TRANSACT.MANUFACTURER AND G_MANUFACTURER.BUSINESS_UNIT IN ( :buList ) \n");
+        sql.append("LEFT JOIN NONCONFORM ON NONCONFORM.NCSN = RI_TRANSACT.RI_NCSN AND NONCONFORM.BUSINESS_UNIT = RI_TRANSACT.BUSINESS_UNIT \n");
         sql.append("WHERE RI_TRANSACT.BUSINESS_UNIT = :businessUnit \n");
         sql.append("  AND RI_TRANSACT.RECEIVER_NUM = :receiveNum \n");
         sql.append("  AND RI_TRANSACT.R_STATUS = 'A' \n");
@@ -3085,7 +3087,8 @@ public class ReceivingDAO extends BaseDAO {
                 dto.setShelfLifeExpire((Date)item[34]);
             }
             dto.setManufacturerDesc((String)item[35]);
-            dto.setConfigCreated(!isNull(item[36]) ? item[36].toString() : null);
+            dto.setNcnumber((String)item[36]);
+            dto.setConfigCreated(!isNull(item[37]) ? item[37].toString() : null);
 
             result.add(dto);
         }
