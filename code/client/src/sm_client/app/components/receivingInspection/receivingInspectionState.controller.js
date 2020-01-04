@@ -1,4 +1,4 @@
-// LINT_TAG BF97682E6A84F55C7952C3791BEB69211183F2DDE798467ED8AB2DEBA528951C
+// LINT_TAG AC802531AF1443B6D9B252A6A272F04490E0BA28097348F876864ABDAD22F367
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -198,6 +198,25 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     }
 
     openInitiationModal() {
+        if (this.state.current.name.includes('receivinginspectionlist')) {
+            let params = {};
+            params.risn = this.domain.currentSelectedRI.risn;
+            params.businessUnit = this.userData.businessUnit;
+            this.dataService.getRIIdent(params).then(result => {
+                $log.info("getRIIdent results: ", result);
+                let data = result.data;
+                if (data.message) {
+                    this.warningMessage = this.getVariMessage(data.message);
+                    angular.element('#warningMessRiIdent').modal('show');
+                } else {
+                    let riRecord = data.riRecord;
+                    riRecord.dateInsp = riRecord.dateInsp ? new Date(riRecord.dateInsp) : null;
+                    riRecord.dateCreated = riRecord.dateCreated ? new Date(riRecord.dateCreated) : null;
+                    this.domain.riIdentRec = data;
+                    this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
+                }
+            });
+        }
         this.domain.riAssociatedSubTierSuppliersGridData = [];
         this.findFormLoaded.riinitiationmodal = true;
         this.timeout(() => {

@@ -1,4 +1,4 @@
-// LINT_TAG 2C3883402047D76F893DC48CCAF564C907D2DB679494B9975A0653B693A7260B
+// LINT_TAG 118E5C1B9FF6DCDC518FCEF21ACD8E936DA88A7C366A9C7131CA73DF3FD1BE1D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -14,6 +14,7 @@ class ReceivingInspectionController extends ComponentController {
         this.Scope = $scope.vm;
         this.segmentScope = $scope;
         this.dataService = dataService;
+        this.state = $state;
         this.userData = this.dataService.getUser().getUserData();
         this.receivingInspectionService = receivingInspectionService;
         this.vari = this.dataService.returnLanguage();
