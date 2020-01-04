@@ -1,4 +1,4 @@
-// LINT_TAG BE30817E3B7136B062D638ED7E8E23CA8679B7FCBBF30104F7CAE2906B58129B
+// LINT_TAG F09C87CDA0B9498CA0BB23B204F4F20E3A6A47CAFC6047B61C03486E88DAA32E
 'use strict';
 
 class TraceableResultService {
@@ -88,7 +88,7 @@ class TraceableResultService {
         },
         {
             "alignment": 'center',
-            "dataField": 'riNcsn',
+            "dataField": 'ncnumber',
             "caption":   lang.NC_NUMBER
         },
         {

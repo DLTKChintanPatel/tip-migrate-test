@@ -29,7 +29,7 @@
                 <button class="btn" title="Back" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                 <button class="btn" title="Forward" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                 <button class="btn" title="End"  ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                <button class="btn" title="New" ng-click="vm.createNewRevision()" ng-disabled="!vm.checkSaveDataFlag()  || vm.domain.accessType != 'E' || !vm.domain.selectedListRow" ><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                <button class="btn" title="New" ng-click="vm.createNewRevision()" ng-disabled="!vm.checkSaveDataFlag()  || vm.domain.accessType != 'E' || !vm.domain.selectedListRow " ><i class="glyphicon glyphicon-plus noMargin"></i></button>
                 <button class="btn" title="Save" ng-click="vm.saveWarningPrompt()" ng-disabled="vm.checkSaveDataFlag() || vm.domain.accessType != 'E'" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button class="btn" title="Cancel" ng-click="vm.cancelEdit()" ng-disabled="vm.checkSaveDataFlag() || vm.domain.accessType != 'E'" ><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
             </div>

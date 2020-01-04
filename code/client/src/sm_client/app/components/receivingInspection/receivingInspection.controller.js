@@ -1,4 +1,4 @@
-// LINT_TAG A0F6F5D6A49DA2030131C00E0164C96A41B946C8888362E899ED3D71629FE548
+// LINT_TAG 118E5C1B9FF6DCDC518FCEF21ACD8E936DA88A7C366A9C7131CA73DF3FD1BE1D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -14,6 +14,7 @@ class ReceivingInspectionController extends ComponentController {
         this.Scope = $scope.vm;
         this.segmentScope = $scope;
         this.dataService = dataService;
+        this.state = $state;
         this.userData = this.dataService.getUser().getUserData();
         this.receivingInspectionService = receivingInspectionService;
         this.vari = this.dataService.returnLanguage();
@@ -648,6 +649,7 @@ class ReceivingInspectionController extends ComponentController {
     }
 
     saveRITransactList(serialOnly = false, deleteMissing = false) {
+        this.saveFunction = this.saveRITransactList;
         return this.$q((resolve, reject) => {
             let params = {
                 "serialOnly":           !!serialOnly,
@@ -756,7 +758,7 @@ class ReceivingInspectionController extends ComponentController {
                         reject(response);
                     } else {
                         this.userAcceptedWarnings.push(this.domain.focusId);
-                        this.domain.savedDataConfirmMsgs.slice(0, 1);
+                        this.domain.savedDataConfirmMsgs.splice(0, 1);
                         this.showNextTransactionWarningMessage(serialOnly).then(res => resolve(res).catch(err => reject(err)));
                     }
                 });

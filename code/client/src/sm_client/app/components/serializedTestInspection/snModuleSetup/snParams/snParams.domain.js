@@ -1,4 +1,4 @@
-// LINT_TAG FF9BC798203D324E06DD2324A05D3B5DF90813F029BEDDC8DB9635FE5898D9EB
+// LINT_TAG B9113F4140798C2BA62F266ECF1233C3BA6DCDA2456972CC2DC4E3E998B64E1A
 'use strict';
 import $log from 'hlog';
 
@@ -15,11 +15,8 @@ class SnParamsDomain {
 
         this.mapSource = [];
         this.snParamsGridData = [];
-        this.selectedListRow = {
-            "notifyTemplate":            'Default SN Notification Template',
-            "enableLowerTraceConfEmail": 'F'
-        };
-        this.originalRecord = null;
+        this.selectedListRow = {};
+        this.originalRecord = {};
         this.currentSnParamsRecordIndex = 0;
         this.currentRecordIndex = 0;
         this.currentGridResults = [];
@@ -30,11 +27,8 @@ class SnParamsDomain {
     clear () {
         this.mapSource = [];
         this.snParamsGridData = [];
-        this.selectedListRow = {
-            "notifyTemplate":            'Default SN Notification Template',
-            "enableLowerTraceConfEmail": 'F'
-        };
-        this.originalRecord = null;
+        this.selectedListRow = {};
+        this.originalRecord = {};
         this.currentSnParamsRecordIndex = 0;
         this.currentRecordIndex = 0;
         this.currentGridResults = [];

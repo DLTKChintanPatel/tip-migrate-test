@@ -1,4 +1,4 @@
-// LINT_TAG 959B68AD792BB90662E2F0C14E3A52EC860B437D84127965F7CBF8B8B8B63A45
+// LINT_TAG 9BBE07B3BA3CD5E937F7EBFFCDE8B2C8726730C1CC98EED0608C30769A45C1BE
 'use strict';
 import $log from 'hlog';
 import InventoryMasterController from './../inventoryMaster.controller';
@@ -33,7 +33,7 @@ class inventoryController extends InventoryMasterController {
         this.memoText = '';
         this.findFormLoaded = {};
         this.poNumChanged = false;
-       
+
         this.partNumberMRUValues = this.dataService.getMRUList('partNumberMRU');
         const self = this;
 
@@ -61,10 +61,10 @@ class inventoryController extends InventoryMasterController {
             self.getMemoText();
 
             self.updateQRImage(this.domain.currentSelectedIM);
-            
-            if(!self.record.workOrder && !self.record.receiverNumber && !self.record.poNumber && self.record.partNumber) {
+
+            if (!self.record.workOrder && !self.record.receiverNumber && !self.record.poNumber && self.record.partNumber) {
                 self.partNumberOnly = true;
-            } 
+            }
         }
 
         $scope.$on('INVENTORY_MASTER_RECORD_CHANGED', (event) => {
@@ -234,7 +234,7 @@ class inventoryController extends InventoryMasterController {
     }
 
     clearWorkOrderFields() {
-        if(!this.record.workOrder) {
+        if (!this.record.workOrder) {
             this.record.partNumber = "";
             this.record.partDesc = "";
             this.record.partBuyer = "";
@@ -253,7 +253,7 @@ class inventoryController extends InventoryMasterController {
     }
 
     clearReveiverFields() {
-        if(!this.record.receiverNumber) {
+        if (!this.record.receiverNumber) {
             this.record.partNumber = "";
             this.record.partDesc = "";
             this.record.partBuyer = "";
@@ -278,7 +278,7 @@ class inventoryController extends InventoryMasterController {
     }
 
     clearPoNumberFields() {
-        if(!this.record.poNumber) {
+        if (!this.record.poNumber) {
             this.record.partNumber = "";
             this.record.partDesc = "";
             this.record.partBuyer = "";
@@ -302,7 +302,7 @@ class inventoryController extends InventoryMasterController {
     }
 
     clearPartNumberFields() {
-        if(!this.record.partNumber) {
+        if (!this.record.partNumber) {
             this.record.partNumber = "";
             this.record.partDesc = "";
             this.record.partPlanner = "";
@@ -894,11 +894,11 @@ class inventoryController extends InventoryMasterController {
     findPartNumberOnBlur() {
         if (this.record && this.record.partNumber) {
             let params = {
-                "partNumber":    this.record.partNumber,
+                "partNumber":   this.record.partNumber,
                 "businessUnit": this.userData.businessUnit
             };
             this.dataService.getPartNumberList(params).then(data => {
-                if ( data.data.gItemMasterList && data.data.gItemMasterList.length>0 ) {
+                if ( data.data.gItemMasterList && data.data.gItemMasterList.length > 0 ) {
                     let partNumberData = data.data.gItemMasterList ? data.data.gItemMasterList[0] : {};
                     this.record.partNumber = partNumberData.partNumber;
                     if (this.record.partNumber) {
