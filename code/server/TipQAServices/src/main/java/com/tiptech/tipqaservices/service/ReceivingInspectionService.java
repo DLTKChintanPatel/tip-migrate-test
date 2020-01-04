@@ -1,4 +1,4 @@
-// LINT_TAG 65F469A62A141F2E13E6E82D85B860715FF6156D9BEBA77E7F7B6C74ABBB3B13
+// LINT_TAG FFC6BFCCBFCE4C2041484CED1D4BF28CBACFEB55C65AD29114A3EB4EB5F03CCE
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2046,11 +2046,6 @@ public class ReceivingInspectionService {
                     partGroup = itemMaster.getPartGroup();
                 }
             }
-            /**
-             * 11/08: Refactored code to ensure PO Clauses and Part Group Clause relations
-             * are respected and loaded during Initiation.
-             * Still needs a TABster review.
-             */
             Set<String> clauses = new HashSet<>();
             List<PoLineClauseCodeRelationDTO> poClauses = null;
             List<PartGroupClauseCodeRelationDTO> pgrpClauses = null;
