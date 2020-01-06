@@ -1,4 +1,4 @@
-// LINT_TAG FFC6BFCCBFCE4C2041484CED1D4BF28CBACFEB55C65AD29114A3EB4EB5F03CCE
+// LINT_TAG F401D148A7E5734D41818E7346A11818AF765AD16AEEA4CB4D13BDE515488D9C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -224,6 +224,7 @@ import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataResponseDTO;
+import com.tiptech.tipqaservices.dto.InspectionMemoRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterRequestDTO;
 import com.tiptech.tipqaservices.dto.ItemMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.QIFMeasurementDataDTO;
@@ -1321,6 +1322,49 @@ public class ReceivingInspectionService {
         dto.setManufacturer(riSetup.getDfltKeyRelVal());
         dto.setPartFamily(riSetup.getDfltKeyRelVal());
     }
+    
+    public MemoResponseDTO getMemoText ( InspectionMemoRequestDTO inspectionMemoRequestDTO ) {
+        RiCriteria riCriteria = null;
+        RiCommCrit riCommCrit = null;
+        MemoResponseDTO memoResponseDTO = null;
+        
+        if ( "X".equals( inspectionMemoRequestDTO.getCritType() ) ) {
+            memoResponseDTO = memoService.getMemoText( inspectionMemoRequestDTO.getMemoRequestDTO(), inspectionMemoRequestDTO.getBusinessUnit(), false );
+        } else {
+            boolean useHistory = false;
+//            if ( "T".equalsIgnoreCase( inspectionMemoRequestDTO.getReqCritApproval() ) && ( !"D".equalsIgnoreCase( inspectionMemoRequestDTO.getCritType() ) ) ) {
+//                if ( "S".equals( inspectionMemoRequestDTO.getCritType() ) ) {
+//                    riCriteria = receivingDAO.getRiCriteriaRecord( inspectionMemoRequestDTO.getCritSN(), inspectionMemoRequestDTO.getCritRev(), inspectionMemoRequestDTO.getBusinessUnit() );
+//                    if(riCriteria != null && riCriteria.getRStatus().equals("A")) {
+//                        useHistory = false;
+//                    } else if (riCriteria != null && !riCriteria.getRStatus().equals("A")) {
+//                        useHistory = true;
+//                    } 
+//                } 
+//            } else {
+                if ( "S".equals( inspectionMemoRequestDTO.getCritType() ) || "D".equals( inspectionMemoRequestDTO.getCritType() ) ) {
+                    riCriteria = receivingDAO.getRiCriteriaRecord( inspectionMemoRequestDTO.getCritRev(), inspectionMemoRequestDTO.getCritSN(), inspectionMemoRequestDTO.getBusinessUnit() );
+                } else {
+                    riCommCrit = receivingDAO.getRiCriteriaRecord( inspectionMemoRequestDTO.getCritCode(), inspectionMemoRequestDTO.getCritRev(), inspectionMemoRequestDTO.getBusinessUnit() );
+                }
+                if ( riCriteria == null && riCommCrit == null ) {
+                    useHistory = true;
+                } else {
+                    if(riCriteria != null && riCriteria.getRStatus().equals("A")) {
+                        useHistory = false;
+                        inspectionMemoRequestDTO.getMemoRequestDTO().setMtsn(riCriteria.getInstMtsn());
+                    } else if (riCriteria != null && !riCriteria.getRStatus().equals("A")) {
+                        useHistory = true;
+                    } else {
+                        useHistory = false;
+                        inspectionMemoRequestDTO.getMemoRequestDTO().setMtsn(riCommCrit.getInstMtsn());
+                    }
+                }
+//            }
+            memoResponseDTO = memoService.getMemoText( inspectionMemoRequestDTO.getMemoRequestDTO(), inspectionMemoRequestDTO.getBusinessUnit(), useHistory );
+        }
+        return memoResponseDTO;
+    }
 
     private void setMasterKeyRequest(RiRecord riRecord, String keyRel, String ignorePartRev, String busUnit, String useSiteCode, MasterKeySelectIF dto) {
         dto.setBusinessUnit(busUnit);
@@ -1533,6 +1577,9 @@ public class ReceivingInspectionService {
                         break;
                     }
                 }
+                if(tList == null || tList.isEmpty()) {
+                    found = false;
+                }
                 if(!found) {
                     fkey.append((fkey.length() > 0 ? ", " : "")).append("SERIAL_NUMBER");
                 }
@@ -1544,6 +1591,9 @@ public class ReceivingInspectionService {
                         found = false;
                         break;
                     }
+                }
+                if(tList == null || tList.isEmpty()) {
+                    found = false;
                 }
                 if(!found) {
                     fkey.append((fkey.length() > 0 ? ", " : "")).append("LOT_CODE");
@@ -1557,6 +1607,9 @@ public class ReceivingInspectionService {
                         break;
                     }
                 }
+                if(tList == null || tList.isEmpty()) {
+                    found = false;
+                }
                 if(!found) {
                     fkey.append((fkey.length() > 0 ? ", " : "")).append("DATE_CODE");
                 }
@@ -1569,6 +1622,9 @@ public class ReceivingInspectionService {
                         break;
                     }
                 }
+                if(tList == null || tList.isEmpty()) {
+                    found = false;
+                }
                 if(!found) {
                     fkey.append((fkey.length() > 0 ? ", " : "")).append("HEAT_CODE");
                 }
@@ -1580,6 +1636,9 @@ public class ReceivingInspectionService {
                         found = false;
                         break;
                     }
+                }
+                if(tList == null || tList.isEmpty()) {
+                    found = false;
                 }
                 if(!found) {
                     fkey.append((fkey.length() > 0 ? ", " : "")).append("SHELF_LIFE_EXPIRATION");
@@ -4199,7 +4258,7 @@ public class ReceivingInspectionService {
             critRec.setCritDesc(dto.getCritDesc());
             critRec.setCritSn(dto.getCritSn());
             critRec.setNumResultSn(numRes.getNumResultSn());
-
+            critRec.setInstMtsn(dto.getInstMtsn());
             recList.add(critRec);
         }
 

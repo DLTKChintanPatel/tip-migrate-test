@@ -1,4 +1,4 @@
-// LINT_TAG D0D46CAA3AD403933311C031961CBB341F34828080E1D3919DE221C06C021B6B
+// LINT_TAG AA303E080C3755BA6B6839223DAD138F0596565A8DDA974B10E3B2D215F1D856
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -87,6 +87,8 @@ import com.tiptech.tipqadatamodel.dto.UpdateAssociatedInventoriesRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataRequestDTO;
 import com.tiptech.tipqaservices.dto.GetCustomDataCalcRunTimeDataResponseDTO;
+import com.tiptech.tipqaservices.dto.InspectionMemoRequestDTO;
+import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.RiCritReqToolsValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveRiNumCustomDataCalcHistRequestDTO;
 import com.tiptech.tipqaservices.dto.QIFUploadDTO;
@@ -1139,6 +1141,22 @@ public class ReceivingInspectionController {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
+    }
+    
+    @RequestMapping(value = "/RIInspection/memotext", method = RequestMethod.PUT)
+    public MemoResponseDTO ipInspectionMemoText(@RequestBody InspectionMemoRequestDTO req) {
+        MemoResponseDTO memoResponseDTO = null;
+        try {
+            if (req != null && req.validate()) {
+                memoResponseDTO = receivingInspectionService.getMemoText(req);
+            }
+        } catch (Throwable th) {
+            logger.error(th.getMessage(), th);
+            memoResponseDTO = new MemoResponseDTO();
+            memoResponseDTO.setMessage(th.getMessage());
+            memoResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return memoResponseDTO;
     }
 }
 

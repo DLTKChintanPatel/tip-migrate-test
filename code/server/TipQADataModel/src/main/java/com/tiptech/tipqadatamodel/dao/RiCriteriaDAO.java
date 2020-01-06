@@ -1,4 +1,4 @@
-// LINT_TAG 3DE76FAA10F6BE061CF1EC87AC36BD1277999E1A791F28FB4582D337D6F2BEBF
+// LINT_TAG 5942154E688E9D02C2E18835D3E5DE1EC7DB336BABD93AB481815DF43BE43EC1
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
@@ -299,7 +299,7 @@ public class RiCriteriaDAO extends BaseDAO{
     
     public void saveUpdateRiSpecCriteria( RiCriteria riSpecCriteria, boolean isNew, List<RiCritRequiredTools> requiredToolsList) throws Exception {
         ZNextId zNextIdRiCrit = null;
-        if (isNew) {
+        if (isNew && (riSpecCriteria.getCritSn() == null || riSpecCriteria.getCritSn().equals(0L))) {
             zNextIdRiCrit = getNext("RI_CRITERIA", riSpecCriteria.getBusinessUnit(), "CRIT_SN");
             riSpecCriteria.setCritSn(zNextIdRiCrit.getNextId());
         }
@@ -584,6 +584,8 @@ public class RiCriteriaDAO extends BaseDAO{
         List<RiCriteria> critList = session.createQuery(criteria).getResultList();
         
         if(!critList.isEmpty()) {
+            RiCriteria riCriteria = critList.get(0);
+            session.evict(riCriteria);
             return critList.get(0);
         }
         return null;
