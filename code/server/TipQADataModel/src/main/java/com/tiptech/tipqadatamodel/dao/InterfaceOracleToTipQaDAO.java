@@ -3645,8 +3645,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     List<Object[]> hostRouting = query.list();
                     for (Object[] queryResult : hostRouting) {
+                        
+                        String operationCodeValue = (queryResult[8] != null)? queryResult[8].toString().toUpperCase() : "  ";
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                "Routing record: " + (String) queryResult[4], logs);
+                                "Routing record: " + operationCodeValue, logs);
 
                         hostRecordDate = (Date) queryResult[0];
                         
@@ -3669,7 +3671,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgRouting.setRouteDesc((String) queryResult[5]);
                         stgRouting.setMrpRouteRev((String) queryResult[6]);
                         stgRouting.setStepOrder((queryResult[7] != null)? ((BigDecimal)queryResult[7]).longValue() : 0L); // default not given
-                        stgRouting.setOperationCode((queryResult[8] != null)? queryResult[8].toString().toUpperCase() : "  ");
+                        stgRouting.setOperationCode(operationCodeValue);
                         stgRouting.setStepOrderDesc((String) queryResult[9]);
                         stgRouting.setDeptCode((queryResult[10] != null)? queryResult[10].toString() : "");
                         stgRouting.setRoutingSequenceId((queryResult[11] != null)? ((BigDecimal)queryResult[11]).longValue() : 1L);
