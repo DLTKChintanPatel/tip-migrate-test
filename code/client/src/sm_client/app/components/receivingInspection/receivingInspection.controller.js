@@ -1,4 +1,4 @@
-// LINT_TAG 118E5C1B9FF6DCDC518FCEF21ACD8E936DA88A7C366A9C7131CA73DF3FD1BE1D
+// LINT_TAG FCBDAA68673610CE6E9460887D06824437EEBCAD1D86002CCC7D0B93C1C36A29
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -648,7 +648,8 @@ class ReceivingInspectionController extends ComponentController {
         return this.isSerialized() || (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.isLotControlled);
     }
 
-    saveRITransactList(serialOnly = false, deleteMissing = false) {
+    saveRITransactList(serialOnly = false, deleteMissing) {
+        deleteMissing == null ? deleteMissing = false : deleteMissing;
         this.saveFunction = this.saveRITransactList;
         return this.$q((resolve, reject) => {
             let params = {
