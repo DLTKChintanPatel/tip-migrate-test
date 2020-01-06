@@ -1,4 +1,4 @@
-// LINT_TAG F401D148A7E5734D41818E7346A11818AF765AD16AEEA4CB4D13BDE515488D9C
+// LINT_TAG C948849448553D8EC084361713C15ABACDBBB121759CD5E62A4BC7E336381F88
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -475,7 +475,7 @@ public class ReceivingInspectionService {
         nr.setRStatus("A");
         nr.setPiece(piece);
         nr.setCritCode(critCode);
-        nr.setCritSn(critSn);
+        nr.setCritSn(!isNull(critSn) ? critSn : 0L);
         nr.setCritType(critType);
         nr.setMeasurementType(measureType);
         nr.setSerialNum(serial);
@@ -1828,8 +1828,8 @@ public class ReceivingInspectionService {
         logger.debug(" RiResult manual update start");
         logger.debug(" RiResult manual update 1");
         riResult.setCritCode(dto.getCritCode());
-        riResult.setCritRev(dto.getCritRev());
-        riResult.setCritSn(dto.getCritSn());
+        riResult.setCritRev(!isNull(dto.getCritRev()) ? dto.getCritRev() : 0L);
+        riResult.setCritSn(!isNull(dto.getCritSn()) ? dto.getCritSn() : 0L);
         riResult.setCritCodeOrder(ordCnt);
         riResult.setBusinessUnit(riRecord.getBusinessUnit());
         riResult.setRisn(riRecord.getRisn());
@@ -2533,9 +2533,7 @@ public class ReceivingInspectionService {
         List<RICriteriaRecordDTO> data = req.getRiCriteriaRecords();
 
         Set<String> processed = new HashSet<>();
-        long blankCounter = 0;
-        long currentBlankCounter = 0;
-
+        
         // process list, criteria at a time, generally just one
         RICriteriaRecordDTO first = ((data == null || data.isEmpty()) ? null : data.get(0));
 
@@ -2547,29 +2545,21 @@ public class ReceivingInspectionService {
             
             while(first != null) {
                 first = null;
-                currentBlankCounter = 0;
                 List<RICriteriaRecordDTO> critData = new ArrayList<>();
+                List<RICriteriaRecordDTO> validationData = new ArrayList<>();
                 // find unprocessed and pull the set for the next unprocessed
                 for(RICriteriaRecordDTO item : data) {
-                    if("X".equals(item.getCritType())) {
-                        if(currentBlankCounter++ < blankCounter) {
-                            continue;
-                        } else {
-                            blankCounter = currentBlankCounter;
-                            first = item;
-                            critData.add(item);
-                            break;
-                        }
-                    } else {
-                        if(processed.contains(item.getCritCode() + ":" + item.getCritSn())) {
-                            continue;
-                        }
+                    if (processed.contains(item.getCritCode() + ":" + item.getCritSn())) {
+                        continue;
                     }
 
                     first = (first == null ? item : first);
 
-                    if(StringUtils.equals(first.getCritCode(), item.getCritCode()) && StringUtils.equals(first.getOriginatingBusinessUnit(), item.getOriginatingBusinessUnit()) && TipUtils.longEqual(first.getCritSn(), item.getCritSn())) {
+                    if (StringUtils.equals(first.getCritCode(), item.getCritCode()) && StringUtils.equals(first.getOriginatingBusinessUnit(), item.getOriginatingBusinessUnit()) && TipUtils.longEqual(first.getCritSn(), item.getCritSn())) {
                         critData.add(item);
+                        if (!"X".equals(item.getCritType())) {
+                            validationData.add(item);
+                        }
                     }
                 }
                 if(first == null) {
@@ -2578,9 +2568,10 @@ public class ReceivingInspectionService {
 
                 String message = "";
 
+                processed.add(first.getCritCode() + ":" + first.getCritSn());
+
                 if(!"X".equals(first.getCritType())) {
-                    processed.add(first.getCritCode() + ":" + first.getCritSn());
-                    message = validateCriteriaList(critData, buList, riSetup, riRecord, req.getUserAcceptedWarnings());
+                    message = validateCriteriaList(validationData, buList, riSetup, riRecord, req.getUserAcceptedWarnings());
 
                     if(StringUtils.isNotEmpty(message)) {
                         response.setMessage(message);
@@ -2611,8 +2602,8 @@ public class ReceivingInspectionService {
                     riResult.setRisn(req.getRisn());
                     riResult.setRevision(0L);
                     riResult.setCritCode(first.getCritCode());
-                    riResult.setCritRev(first.getCritRev());
-                    riResult.setCritSn(first.getCritSn());
+                    riResult.setCritRev(!isNull(first.getCritRev()) ? first.getCritRev() : 0L);
+                    riResult.setCritSn(!isNull(first.getCritSn()) ? first.getCritSn() : 0L);
                     riResult.setFaiComplete(first.getFaiComplete());
                     riResult.setInstAttachmentGrp(0L);
                     riResult.setIntCritType("N");
@@ -2748,7 +2739,7 @@ public class ReceivingInspectionService {
                 }
 
                 for(RICriteriaRecordDTO rec : critData) {
-                    if(!"X".equals(first.getCritType())) {
+//                    if(!"X".equals(first.getCritType())) {
                         boolean numResChanged = false;
                         long riNumResultPk = rec.getRiNumResultPk();
                         RiNumResult riNumResult;
@@ -2758,7 +2749,7 @@ public class ReceivingInspectionService {
                             riNumResult.setRStatus("A");
                             riNumResult.setBusinessUnit(req.getBusinessUnit());
                             riNumResult.setCritCode(rec.getCritCode());
-                            riNumResult.setCritSn(rec.getCritSn());
+                            riNumResult.setCritSn(!isNull(rec.getCritSn()) ? rec.getCritSn() : 0L);
                             riNumResult.setCritType(rec.getCritType());
                             riNumResult.setPiece(rec.getPiece());
                             riNumResult.setMeasurementType(rec.getMeasurementType());
@@ -2810,7 +2801,7 @@ public class ReceivingInspectionService {
                             session.flush();
                             session.clear();
                             riResultDAO.saveRiNumResult(session, riNumResult);
-                        }
+//                        }
 
                         rec.setRiNumResultPk(riNumResult.getRiNumResultPk());
                         rec.setNumResultSn(riNumResult.getNumResultSn());
@@ -4122,7 +4113,18 @@ public class ReceivingInspectionService {
 
     public RICriteriaListResponseDTO addBlankCriteria(RIBlankCritInsertRequestDTO req) throws Throwable {
         RICriteriaListResponseDTO response = new RICriteriaListResponseDTO();
-
+        
+        RiSetup riSetup = riSetupDAO.getSiConfig(req.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        List<RICriteriaRecordDTO> riCriteriaRecordList = receivingDAO.getRiCriteriaRecords(businessUnitList, req.getRisn(), "T".equals(riSetup.getReqCritApproval()));
+        
+        long critSn = -1L;
+        for(RICriteriaRecordDTO dto : riCriteriaRecordList) {
+            if (dto.getCritSn() <= critSn) {
+                critSn = dto.getCritSn() - 1L;
+            }
+        }
+        
         RiResult exist = riResultDAO.getRiResult(req.getAddAfter());
         long order = 0;
         if(exist != null) {
@@ -4131,6 +4133,9 @@ public class ReceivingInspectionService {
         order++;
 
         RiResult riResult = new RiResult();
+        riResult.setCritCode("");
+        riResult.setCritSn(critSn);
+        riResult.setCritRev(1L);
         riResult.setRisn(req.getRisn());
         riResult.setBusinessUnit(req.getBusinessUnit());
         riResult.setCritCodeOrder(order);
@@ -4140,10 +4145,14 @@ public class ReceivingInspectionService {
         riResult.setResultAttachmentGrp(0L);
         riResult.setRevision(1L);
         riResult.setCritType("X");
+        riResult.setSampleSize(BigDecimal.ONE);
+        riResult.setRejectQty(BigDecimal.ZERO);
 
         riResult.setBlankCritDesc(req.getBlankCritDesc());
         riResult.setInstAttachmentGrp(req.getInstAttachmentGrp());
 
+        RiNumResult riNumResult = buildNumResult(req.getRisn(), req.getBusinessUnit(), null, "", riResult.getCritSn(), "X", "A", null);
+        
         Transaction tx = null;
         try(Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();
@@ -4153,6 +4162,7 @@ public class ReceivingInspectionService {
             riResult.setBlankInstMtsn(newInstMtsn);
 
             riResultDAO.saveRiResult(session, riResult);
+            riResultDAO.saveRiNumResult(session, riNumResult);
 
             tx.commit();
         } catch (Throwable e) {
@@ -4161,9 +4171,10 @@ public class ReceivingInspectionService {
             }
             throw (e);
         }
-
+        
         RICriteriaRecordDTO dto = new RICriteriaRecordDTO();
         copyProperties(riResult, dto);
+        copyProperties(riNumResult, dto);
         dto.setAttachmentGrp(riResult.getInstAttachmentGrp());
         dto.setInstMtsn(riResult.getBlankInstMtsn());
         dto.setCritDesc(riResult.getBlankCritDesc());
@@ -4225,10 +4236,10 @@ public class ReceivingInspectionService {
         riResult.setRevision(1L);
         if(!isNull(newSpecCrit)) {
             riResult.setCritType("S");
-            riResult.setCritSn(req.getSpecificCriteria().getCritSn());
+            riResult.setCritSn(!isNull(req.getCommonCriteria().getCritSn()) ? req.getCommonCriteria().getCritSn() : 0L);
         } else {
         riResult.setCritType("I");
-        riResult.setCritSn(req.getCommonCriteria().getCritSn());
+        riResult.setCritSn(!isNull(req.getCommonCriteria().getCritSn()) ? req.getCommonCriteria().getCritSn() : 0L);
         }
     
         List<RiNumResult> numList = new ArrayList<>();
@@ -4256,7 +4267,7 @@ public class ReceivingInspectionService {
             critRec.setRiNumResultPk(numRes.getRiNumResultPk());
             critRec.setNumCritType(numRes.getCritType());
             critRec.setCritDesc(dto.getCritDesc());
-            critRec.setCritSn(dto.getCritSn());
+            critRec.setCritSn(!isNull(dto.getCritSn()) ? dto.getCritSn() : 0L);
             critRec.setNumResultSn(numRes.getNumResultSn());
             critRec.setInstMtsn(dto.getInstMtsn());
             recList.add(critRec);
@@ -5775,9 +5786,10 @@ public class ReceivingInspectionService {
             List<RiCritRequiredTools> criteriaRequiredTolsRequestDTO = new ArrayList();
             List<RiCritRequiredTools> critRequiredTools = new ArrayList<>();
             for(RICriteriaRecordDTO item : riCriteriaRecordList) {
-                if(criteriaRequiredTolsRequestDTO.stream().filter(item2 -> item.getCritCode().equals(item2.getCritCode())
-                        && item.getCritSn() == item2.getCritSn()
-                        && item.getCritRev().equals(item2.getCritRev())
+                if(criteriaRequiredTolsRequestDTO.stream().filter(item2 ->
+                        (!isNull(item.getCritCode()) ? item.getCritCode() : "").equals(!isNull(item2.getCritCode()) ? item2.getCritCode() : "")
+                        && (!isNull(item.getCritSn()) ? item.getCritSn().longValue() : 0L) == item2.getCritSn()
+                        && (!isNull(item.getCritRev()) ? item.getCritRev().longValue() : 0L) == item2.getCritRev()
                         && item.getBusinessUnit().equals(item2.getBusinessUnit()))
                         .collect(Collectors.toList())
                         .size() < 1) {
@@ -6153,7 +6165,7 @@ public class ReceivingInspectionService {
                         
             riNumResultRequest.setRisn(riRecord.getRisn());
             riNumResultRequest.setCritCode(measurementData.getCritCode());
-            riNumResultRequest.setCritSn(critSn);
+            riNumResultRequest.setCritSn(!isNull(critSn) ? critSn : 0L);
             if ( !isNullorEmpty(measurementData.getSerialNumber())) {
                 riNumResultRequest.setSerialNum(measurementData.getSerialNumber());
             }
