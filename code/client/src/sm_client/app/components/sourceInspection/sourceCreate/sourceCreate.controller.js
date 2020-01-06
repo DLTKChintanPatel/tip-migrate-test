@@ -1,4 +1,4 @@
-// LINT_TAG 28BB3524E41FCBB195E0A0C189085E995D458EC199B6337AABE771FCFFCF49B1
+// LINT_TAG 2C74FEEE6BBEA6FF324D3C3FD9D8B1331DDDAA926EA8DE4B4AC49FD3C849AE37
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -268,7 +268,7 @@ class SourceCreateController extends ComponentController {
     }
 
     setSerialization() {
-        if (this.siPartRecord.traceBySerialNumber == "T") {
+        if (this.siPartRecord && this.siPartRecord.traceBySerialNumber == "T") {
             switch (this.siConfigData.invokeTraceControl.toUpperCase()) {
                 case "M":
                     this.siPartTraceBySerialNumber = this.siPartRecord.traceBySerialNumber;
@@ -372,7 +372,7 @@ class SourceCreateController extends ComponentController {
         this.siCreated = this.setSICreateData(params).then(data => {
             $log.info('Received: ', data);
             if (data.message) {
-                this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.isSuccess) {
                     angular.element("#siCreate").modal('hide');
