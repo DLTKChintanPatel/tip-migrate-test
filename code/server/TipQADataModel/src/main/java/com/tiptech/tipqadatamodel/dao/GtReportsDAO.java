@@ -1,4 +1,4 @@
-// LINT_TAG 11F247EA3EBA6E8077EA148FAFC4E4C44CC25EB7C7ED2FA207817C85B5B1F5B2
+// LINT_TAG D162019631E6267003D91F97F50E817331B0F55D1CC1B571BD27969465EABD62
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,6 +21,8 @@ import com.tiptech.tipqadatamodel.dto.GtOverdueAssetsEmployeeTransactionReportPr
 import com.tiptech.tipqadatamodel.dto.GtOverdueAssetsReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtOverdueAssetsSupplierTransactionReportPrintDTO;
 import com.tiptech.tipqadatamodel.dto.GtPmScheduleDTO;
+import com.tiptech.tipqadatamodel.dto.GtReprintReceiptsByEmployeeDTO;
+import com.tiptech.tipqadatamodel.dto.GtReprintReceiptsByTransferDTO;
 import com.tiptech.tipqadatamodel.dto.PmScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.PmScheduleObjDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -1364,5 +1366,124 @@ public class GtReportsDAO {
             default:
                 return "";
         } 
+    }
+    
+    public StringBuilder getReprintReceiptsByTransferSql(String toolNum, String loginId, String gType, String toolNumStatus, String businessUnit) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT GT_TRANS_USE.TOOL_NUM, GT_TRANS_USE.OUT_EMPLOYEE, GT_TRANS_USE.OUT_DATE, GT_TRANS_USE.OUT_LOCATION, \n");
+        sql.append(" GT_TRANS_USE.BUSINESS_UNIT, GT_TRANS_USE.OUT_STOCK_ROOM, GT_TRANS_USE.IN_STOCK_ROOM, GT_TRANS_USE.TRANS_USE_OUT_MTSN, \n");
+        sql.append(" AC_IDS.FIRSTNAME, AC_IDS.LASTNAME, GT_MASTER.TOOL_NUM_DESC, AC_IDS_BUM.WORK_SHIFT, GT_TRANS_USE.TOOL_USE_GROUP, \n");
+        sql.append(" GT_MASTER.CAL_DUE_DATE, GT_MASTER.PART_NUMBER, GT_MASTER.PART_REVISION, GT_MASTER.TRANS_OUT_DISPLAY_MESSAGE \n");
+        sql.append(" FROM GT_TRANS_USE LEFT JOIN AC_IDS ON ( GT_TRANS_USE.OUT_EMPLOYEE = AC_IDS.LOGINID ) \n");
+        sql.append(" LEFT JOIN AC_IDS_BUM ON ( GT_TRANS_USE.OUT_EMPLOYEE = AC_IDS_BUM.LOGINID ) \n");
+        sql.append(" AND ( GT_TRANS_USE.BUSINESS_UNIT = AC_IDS_BUM.BUSINESS_UNIT ), GT_MASTER \n");
+        sql.append(" WHERE GT_TRANS_USE.TOOL_NUM_STATUS <> 'I' \n");
+        if (!isNullorEmpty(toolNum)) {
+            sql.append(" AND ( GT_TRANS_USE.TOOL_USE_GROUP = ( \n");
+            sql.append(" SELECT TOOL_USE_GROUP FROM GT_TRANS_USE \n"); 
+            sql.append(" WHERE TOOL_NUM = :toolNum AND TOOL_NUM_STATUS = :toolNumStatus )) \n");
+        } else {
+            sql.append(" AND ( GT_TRANS_USE.TOOL_USE_GROUP > 0 ) \n");
+        }
+        sql.append(" AND ( GT_TRANS_USE.TOOL_NUM = GT_MASTER.TOOL_NUM ) \n");
+        sql.append(" AND ( GT_TRANS_USE.GTYPE = GT_MASTER.GTYPE ) \n");
+        if (!isNullorEmpty(loginId)) {
+            sql.append(" AND ( GT_TRANS_USE.OUT_EMPLOYEE = :loginId ) \n");
+        }   
+        if (!isNullorEmpty(gType)) {
+            sql.append(" AND ( GT_TRANS_USE.GTYPE = :gtype ) \n");
+        }
+        if (!isNullorEmpty(businessUnit)) {
+            sql.append(" AND ( GT_TRANS_USE.BUSINESS_UNIT = :businessUnit ) \n");
+        }
+        sql.append(" AND ( GT_TRANS_USE.BUSINESS_UNIT = GT_MASTER.BUSINESS_UNIT ) \n");
+        sql.append(" ORDER BY GT_TRANS_USE.TOOL_USE_GROUP ASC,  GT_TRANS_USE.GTYPE ASC, GT_TRANS_USE.OUT_EMPLOYEE ASC \n");
+        return sql;
+    }
+    
+    public List<GtReprintReceiptsByTransferDTO> getReprintReceiptsByTransfer(String toolNum, String loginId, String gType, String toolNumStatus, String businessUnit) {
+        StringBuilder sql = getReprintReceiptsByTransferSql(toolNum, loginId, gType, toolNumStatus, businessUnit);
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        if (!isNullorEmpty(businessUnit)) {
+            query.setParameter("businessUnit", businessUnit);
+        }
+        if (!isNullorEmpty(toolNum)) {
+            query.setParameter("toolNum", toolNum);
+            query.setParameter("toolNumStatus", toolNumStatus);
+        }
+        if (!isNullorEmpty(loginId)) {
+            query.setParameter("loginId", loginId);
+        }
+        if (!isNullorEmpty(gType)) {
+            query.setParameter("gtype", gType);
+        }
+        List<Object[]> queryResponse = query.list();
+        List<GtReprintReceiptsByTransferDTO> response = new ArrayList<>();
+        for (Object item[] : queryResponse) {
+            GtReprintReceiptsByTransferDTO tmp = new GtReprintReceiptsByTransferDTO(item);
+            response.add(tmp);
+        }
+        return response;
+    }
+    
+    public StringBuilder getReprintReceiptsByEmployeeSql(String toolNum, String loginId, String gType, String toolNumStatus, String businessUnit) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT GT_TOOL_USE.TOOL_NUM, GT_TOOL_USE.OUT_EMPLOYEE, GT_TOOL_USE.BUSINESS_UNIT, GT_TOOL_USE.OUT_DATE, \n");
+        sql.append(" GT_TOOL_USE.DUE_DATE, GT_TOOL_USE.TOOL_USE_OUT_MTSN, GT_TOOL_USE.PARENT_TOOL_NUM, GT_TOOL_USE.WORK_ORDER, \n");
+        sql.append(" GT_TOOL_USE.OUT_LOCATION, GT_TOOL_USE.PROJECT, GT_TOOL_USE.DEPT_NUM, GT_TOOL_USE.ISSUED_TO_LOCATION, GT_TOOL_USE.TOOL_USE_GROUP, \n");
+        sql.append(" AC_IDS.FIRSTNAME, AC_IDS.LASTNAME, AC_IDS_BUM.WORK_SHIFT, GT_MASTER.TOOL_NUM_DESC, GT_MASTER.CAL_DUE_DATE, GT_MASTER.PART_NUMBER, \n");
+        sql.append(" GT_MASTER.PART_REVISION, GT_MASTER.USE_AS_TST_STATION, GT_MASTER.TRANS_OUT_DISPLAY_MESSAGE \n");
+        sql.append(" FROM GT_TOOL_USE LEFT JOIN AC_IDS ON ( GT_TOOL_USE.OUT_EMPLOYEE = AC_IDS.LOGINID ) \n");
+        sql.append(" LEFT JOIN AC_IDS_BUM ON ( GT_TOOL_USE.OUT_EMPLOYEE = AC_IDS_BUM.LOGINID ) AND ( GT_TOOL_USE.BUSINESS_UNIT = AC_IDS_BUM.BUSINESS_UNIT ), \n");
+        sql.append(" GT_MASTER WHERE GT_TOOL_USE.TOOL_NUM_STATUS <> 'I' \n");
+        if (!isNullorEmpty(toolNum)) {
+            sql.append(" AND ( GT_TOOL_USE.TOOL_USE_GROUP = ( \n");
+            sql.append(" SELECT TOOL_USE_GROUP FROM GT_TOOL_USE \n");
+            sql.append(" WHERE TOOL_NUM = :toolNum AND TOOL_NUM_STATUS = :toolNumStatus )) \n");
+        } else {
+            sql.append(" AND ( GT_TOOL_USE.TOOL_USE_GROUP > 0 ) \n");
+        }
+        sql.append(" AND ( GT_TOOL_USE.TOOL_NUM = GT_MASTER.TOOL_NUM ) \n");
+        sql.append(" AND ( GT_TOOL_USE.GTYPE = GT_MASTER.GTYPE ) \n");
+        if (!isNullorEmpty(loginId)) {
+            sql.append(" AND ( GT_TOOL_USE.OUT_EMPLOYEE = :loginId ) \n");
+        }
+        if (!isNullorEmpty(gType)) {
+            sql.append(" AND ( GT_TOOL_USE.GTYPE = :gtype) \n");
+        }
+        if (!isNullorEmpty(businessUnit)) {
+            sql.append(" AND ( GT_TOOL_USE.BUSINESS_UNIT = :businessUnit ) \n");
+        }
+        sql.append(" AND ( GT_TOOL_USE.BUSINESS_UNIT = GT_MASTER.BUSINESS_UNIT ) \n");
+        sql.append(" ORDER BY GT_TOOL_USE.TOOL_USE_GROUP ASC, GT_TOOL_USE.GTYPE ASC, \n");
+        sql.append(" GT_TOOL_USE.OUT_EMPLOYEE, GT_TOOL_USE.PARENT_TOOL_NUM, GT_TOOL_USE.TOOL_NUM ASC \n");
+        return sql;
+    }
+    
+    public List<GtReprintReceiptsByEmployeeDTO> getReprintReceiptsByEmployee(String toolNum, String loginId, String gType, String toolNumStatus, String businessUnit) {
+        StringBuilder sql = getReprintReceiptsByEmployeeSql(toolNum, loginId, gType, toolNumStatus, businessUnit);
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        if (!isNullorEmpty(businessUnit)) {
+            query.setParameter("businessUnit", businessUnit);
+        }
+        if (!isNullorEmpty(toolNum)) {
+            query.setParameter("toolNum", toolNum);
+            query.setParameter("toolNumStatus", toolNumStatus);
+        }
+        if (!isNullorEmpty(loginId)) {
+            query.setParameter("loginId", loginId);
+        }
+        if (!isNullorEmpty(gType)) {
+            query.setParameter("gtype", gType);
+        }
+        List<Object[]> queryResponse = query.list();
+        List<GtReprintReceiptsByEmployeeDTO> response = new ArrayList<>();
+        for (Object item[] : queryResponse) {
+            GtReprintReceiptsByEmployeeDTO tmp = new GtReprintReceiptsByEmployeeDTO(item);
+            response.add(tmp);
+        }
+        return response;
     }
 }

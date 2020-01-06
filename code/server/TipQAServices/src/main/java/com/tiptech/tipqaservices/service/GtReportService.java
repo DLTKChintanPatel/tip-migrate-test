@@ -1,4 +1,4 @@
-// LINT_TAG 7921E1E764E088729FBCF9D1C9BAA4D7964B1653E91EA38EF0BBA29BBB124298
+// LINT_TAG 91F66B4A2A474BF4426A65275C1D004BFC30DF588DB98517F9DEF7EF1EDC5A15
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -37,12 +37,17 @@ import com.tiptech.tipqadatamodel.dto.GtLabelDTO;
 import com.tiptech.tipqadatamodel.dto.GtOverdueAssetsEmployeeTransactionReportPrintDTO;
 import com.tiptech.tipqadatamodel.dto.GtOverdueAssetsReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtOverdueAssetsSupplierTransactionReportPrintDTO;
+import com.tiptech.tipqadatamodel.dto.GtReprintReceiptsByEmployeeDTO;
+import com.tiptech.tipqadatamodel.dto.GtReprintReceiptsByTransferDTO;
+import com.tiptech.tipqadatamodel.dto.GtReprintReceiptsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsListDTO;
 import com.tiptech.tipqadatamodel.dto.gtToolCriteriaDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.GtCalResultRequestDTO;
+import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
@@ -109,6 +114,9 @@ public class GtReportService {
     
     @Autowired
     private GtMasterDAO gtMasterDAO;
+    
+    @Autowired
+    private MemoService memoService;
     
     public ReportResponseDTO generateCalibrationSchedule(GtCalibrationScheduleDTO req) throws JRException {
         ReportResponseDTO response = new ReportResponseDTO();
@@ -545,6 +553,71 @@ public class GtReportService {
         ReportResponseDTO response = new ReportResponseDTO();
         
         reportService.exportToPdf(jasperPrint, response, "Calibration History.pdf");
+        return response;
+    }
+    
+    public ReportResponseDTO gtReprintReceipts(GtReprintReceiptsRequestDTO req) throws JRException {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        if (req.getTransaction().equals("T")) {
+            String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "gtReprintReceipts" + File.separator + "gtReprintReceiptsByTransfer.jasper";
+            response = this.fillReprintReceiptsByTransfer(compiledReportFilePath, req);
+        } else {
+            String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "gtReprintReceipts" + File.separator + "gtReprintReceiptsByEmployee.jasper";
+            response = this.fillReprintReceiptsByEmployee(compiledReportFilePath, req);
+        }
+        return response;
+    }
+
+    public ReportResponseDTO fillReprintReceiptsByEmployee(String compiledReportFilePath, GtReprintReceiptsRequestDTO request) throws JRException {
+        List<GtReprintReceiptsByEmployeeDTO> reportList = gtReportsDAO.getReprintReceiptsByEmployee(request.getToolNum(), request.getLoginId(),
+                request.getGtype(), "O", request.getBusinessUnit());
+        for (GtReprintReceiptsByEmployeeDTO rep : reportList) {
+            if (rep.getToolUseOutMtsn() != null) {
+                String comment = memoService.getMemoText(new MemoRequestDTO("GT", "A", rep.getToolUseOutMtsn()), rep.getBusinessUnit()).getText();
+                comment = StringHelper.filterMemoTextForPdf(comment);
+                rep.setComments(comment);
+            }
+        }
+        JRBeanCollectionDataSource relationDataSource = new JRBeanCollectionDataSource(reportList);
+        Map parameters = new HashMap();
+        parameters.put("reportOption", "Gage and Asset");
+        parameters.put("relationData", relationDataSource);
+        if (request.getShowSqlQuery()) {
+            parameters.put("sqlString", gtReportsDAO.getReprintReceiptsByEmployeeSql(request.getToolNum(), request.getLoginId(),
+                    request.getGtype(), "O", request.getBusinessUnit()).toString());
+        }
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, "Reprint Receipt By Employee.pdf");
+        return response;
+    }
+
+    public ReportResponseDTO fillReprintReceiptsByTransfer(String compiledReportFilePath, GtReprintReceiptsRequestDTO request) throws JRException {
+        List<GtReprintReceiptsByTransferDTO> reportList = gtReportsDAO.getReprintReceiptsByTransfer(request.getToolNum(), request.getLoginId(),
+                request.getGtype(), "O", request.getBusinessUnit());
+        for (GtReprintReceiptsByTransferDTO rep : reportList) {
+            if (rep.getTransUseOutMtsn() != null) {
+                String comment = memoService.getMemoText(new MemoRequestDTO("GT", "A", rep.getTransUseOutMtsn()), rep.getBusinessUnit()).getText();
+                comment = StringHelper.filterMemoTextForPdf(comment);
+                rep.setComments(comment);
+            }
+        }
+        JRBeanCollectionDataSource relationDataSource = new JRBeanCollectionDataSource(reportList);
+        Map parameters = new HashMap();
+        parameters.put("reportOption", "Gage and Asset");
+        parameters.put("relationData", relationDataSource);
+        if (request.getShowSqlQuery()) {
+            parameters.put("sqlString", gtReportsDAO.getReprintReceiptsByTransferSql(request.getToolNum(), request.getLoginId(),
+                    request.getGtype(), "O", request.getBusinessUnit()).toString());
+        }
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, "Reprint Receipt By Transfer.pdf");
         return response;
     }
 }
