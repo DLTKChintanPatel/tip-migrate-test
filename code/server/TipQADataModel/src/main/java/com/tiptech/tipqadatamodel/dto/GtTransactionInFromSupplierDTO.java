@@ -33,6 +33,7 @@ public class GtTransactionInFromSupplierDTO {
     private Date supplierAuthDate;
     private Date calDueDate;
     private Date inDateCompleted; // GT_VEND_USE
+    private Long outMtsn;
     private String location;
     
     // Additional Fields
@@ -105,6 +106,8 @@ public class GtTransactionInFromSupplierDTO {
         this.usesCount = element[i] == null ? null : ((Number) element[i]).longValue();
         i++;
         this.businessUnit = (String) element[i++];
+        this.outMtsn = element[i] == null ? null : ((Number) element[i]).longValue();
+        i++;
     }
 
     public String getToolNum() {
@@ -410,5 +413,15 @@ public class GtTransactionInFromSupplierDTO {
     public long getUsesCount() {
         return usesCount;
     }
+
+    public Long getOutMtsn() {
+        return outMtsn;
+    }
+
+    public void setOutMtsn(Long outMtsn) {
+        this.outMtsn = outMtsn;
+    }
+    
+    
     
 }
