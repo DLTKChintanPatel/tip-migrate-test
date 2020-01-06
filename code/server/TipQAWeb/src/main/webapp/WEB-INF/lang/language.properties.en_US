@@ -9536,3 +9536,4 @@ ROOT_CAUSE_TEXT=Root Cause Text
 TRACEABILITY_CANNOT_BE_ADDED_AFTER_RI_DISPOSITIONS = Traceability cannot be added to a previously dispositioned receiver. All dispositions need to be returned to open before continuing.
 LIST_OF_SELECTED_ASSET_NUMBERS = List of Selected Asset Numbers
 SELECTED_ASSET_NUMBERS = Selected Asset Numbers
+SUPPRESS_MAT_ALLOC_TO_HOST = Suppress Material Allocation to Host
