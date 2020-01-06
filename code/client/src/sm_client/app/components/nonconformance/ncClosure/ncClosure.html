@@ -171,7 +171,15 @@
                 <h5 class="modal-title text-center">{{vm.vari[0].STANDARD_CLOSURE}}</h5>
             </div>
             <div class="modal-body">
-                <div class="row">
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-offset-8 col-sm-4">
+                        <div style="float: right">
+                            <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                            <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.appendStandardClosure()">{{vm.vari[0].OK}}</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row  margin-btn-rows">
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-12">
@@ -187,7 +195,8 @@
                             <label class="wrap-lablel" style="width:95px">{{vm.vari[0].CONTENT}}</label>
                             <label ng-click="vm.openZoomMemoForm(vm.closureTextElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                             </span>
-                            <div id="taclosuretext" ng-model="vm.standardClosureModalValue" class="form-control form-control-static" style="height:250px; overflow: auto;" contenteditable="false"></div>
+                            <!-- <div id="taclosuretext" ng-model="vm.standardClosureModalValue" class="form-control form-control-static" style="height:250px; overflow: auto;" contenteditable="false"></div> -->
+                            <div id="stdClosureContainer" dx-html-editor="vm.getEditorConfigForStandardCls()"></div>
                             <!-- <textarea class="form-control form-control-static" resize="none" rows="4" readonly ng-model="vm.standardClosureModalValue"></textarea> -->
                         </div>
                     </div>
@@ -198,10 +207,10 @@
                     </div>
                 </div>
             </div>
-            <div class="modal-footer">
+            <!-- <div class="modal-footer">
                 <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
                 <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.appendStandardClosure()">{{vm.vari[0].OK}}</button>
-            </div>
+            </div> -->
         </div>
     </div>
 </div>
