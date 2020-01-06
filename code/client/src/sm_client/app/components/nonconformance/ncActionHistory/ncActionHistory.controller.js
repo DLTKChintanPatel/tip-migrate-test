@@ -101,6 +101,16 @@ class NcActionHistoryController extends NonconformanceController {
         gridConfig.scrolling = {
             "mode": "virtual"
         };
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            let self = this;
+            var keys = e.component.getSelectedRowKeys();
+            if ( !keys.length ) {
+                e.component.selectRowsByIndexes( 0 );
+                let selKey = e.component.getSelectedRowKeys()[0];
+                self.loadComments(selKey);
+            }
+        };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             let params = {
