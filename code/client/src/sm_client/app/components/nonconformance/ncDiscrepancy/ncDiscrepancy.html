@@ -240,6 +240,14 @@
                 <h5 class="modal-title text-center">{{vm.vari[0].STANDARD_DISPOSITION}}</h5>
             </div>
             <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-offset-8 col-sm-4">
+                        <div style="float: right">
+                            <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                            <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.appendStandardDispo()">{{vm.vari[0].OK}}</button>
+                        </div>
+                    </div>
+                </div>
                 <div class="row">
                     <div class="col-sm-12">
                         <div class="row">
@@ -269,10 +277,10 @@
                     </div>
                 </div>
             </div>
-            <div class="modal-footer">
+            <!-- <div class="modal-footer">
                 <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
                 <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.appendStandardDispo()">{{vm.vari[0].OK}}</button>
-            </div>
+            </div> -->
         </div>
     </div>
 </div>

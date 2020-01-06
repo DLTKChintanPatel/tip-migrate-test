@@ -1394,7 +1394,7 @@ class ncClosureController extends NonconformanceController {
         } else {
             this.standardClosureModalValue = '';
         }
-        this.standardDispoAttachSettings.businessUnit = selectedRowData.businessUnit;
+        this.standardClosureAttachSettings.businessUnit = selectedRowData.businessUnit;
         this.standardClosureAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
     }
 
@@ -1661,6 +1661,19 @@ class ncClosureController extends NonconformanceController {
 
     closeLetterListModal() {
         angular.element( "#selectClosureNcLetterModal" ).modal( 'hide' );
+    }
+
+    getEditorConfigForStandardCls() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.standardClosureModalValue',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 
