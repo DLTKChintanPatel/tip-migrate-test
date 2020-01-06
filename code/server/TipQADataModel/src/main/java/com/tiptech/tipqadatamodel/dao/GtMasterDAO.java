@@ -981,7 +981,8 @@ public class GtMasterDAO extends BaseDAO {
             sql.append("         WHERE  TOOL_NUM = GT_MASTER.TOOL_NUM ");
             sql.append("                AND PM_TYPE = 'Uses' ");
             sql.append("                AND BUSINESS_UNIT = :businessUnit ) AS USES_COUNT, ");
-            sql.append("        GT_MASTER.BUSINESS_UNIT ");
+            sql.append("        GT_MASTER.BUSINESS_UNIT, ");
+            sql.append("        GT_VEND_USE.VEND_USE_MTSN ");
             sql.append(" FROM   GT_MASTER ");
             sql.append("        LEFT JOIN GT_VEND_USE ");
             sql.append("               ON ( GT_MASTER.TOOL_NUM = GT_VEND_USE.TOOL_NUM ) ");
