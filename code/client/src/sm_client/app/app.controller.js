@@ -1,4 +1,4 @@
-// LINT_TAG 64484A4232F60986FDB82ECC55F8199635CC2841DDC38877B668AC5F45EFF9EF
+// LINT_TAG D4A1DEA53CEBCD2E3F964589DE1F84C64BCBC1634A7B3F7F84FFB350562DF306
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3587,7 +3587,14 @@ class AppController extends ComponentController {
                                 "parentName": "app.codemaintenance.gtcalibrationhistory",
                                 "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmGtCalibHistRpt239 ? this.userData.gtData.gtAccessMap.GTfrmGtCalibHistRpt239.accessType : "N"
 
-                            }
+                            },
+                            {
+                                "isVisible":  this.userCanViewPageForGt('GTfrmReprintRpt245'),
+                                "name":       lang.REPRINT_RECEIPTS,
+                                "url":        "app.codemaintenance.gtreprintreceipts",
+                                "parentName": "app.codemaintenance.gtpmschedule",
+                                "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmReprintRpt245 ? this.userData.gtData.gtAccessMap.GTfrmReprintRpt245.accessType : "N"
+                            },
                         ]
                     }
                 ]

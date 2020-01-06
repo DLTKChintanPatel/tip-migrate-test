@@ -1,4 +1,4 @@
-// LINT_TAG 5E470028ACF3E4F4836DACE77A341EDCBA55D4496DC821D377F15E4B5DF2EF26
+// LINT_TAG 8812FBAC30FA85EDF2CDA859095094C5F3194E1DE436227E2A6AAF85275A8913
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -134,6 +134,7 @@ import './codeMaintenance/gtCalibrationSchedule/gtCalibrationSchedule';
 import './codeMaintenance/gtinactivetools/gtinactivetools';
 import './codeMaintenance/gtOverdueAssets/gtOverdueAssets';
 import './codeMaintenance/gtCalibrationHistory/gtCalibrationHistory';
+import './codeMaintenance/gtReprintReceipts/gtReprintReceipts';
 //import './codeMaintenance/assetFamily/assetFamily';
 //import './codeMaintenance/sessionVariables/sessionVariables';
 import './codeMaintenance/gtType/gtType';
@@ -299,6 +300,7 @@ export default angular.module('app.components', [
     'app.gtinactivetools',
     'app.gtoverdueassets',
     'app.gtcalibrationhistory',
+    'app.gtreprintreceipts',
     'app.defaultcalibration',
     'app.gttype',
     'app.documentmanagement',
