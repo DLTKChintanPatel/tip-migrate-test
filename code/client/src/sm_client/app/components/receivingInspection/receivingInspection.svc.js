@@ -1,4 +1,4 @@
-// LINT_TAG 9F08B1A69116F2B744F3A91C79695405DAEFAC91B0A2BDD4D334223C7C7ED9FC
+// LINT_TAG 9234DE0DE66DA8E769ED083A6B49F2A6DB3703C4AF70E1075B256F5645361695
 'use strict';
 
 class ReceivingInspectionService {
@@ -20,6 +20,10 @@ class ReceivingInspectionService {
 
     getMemoText(params) {
         return this.dataService.getMemo(params).then(result => result.data);
+    }
+
+    getRiInstructionMemoText(params) {
+        return this.dataService.getRiInstructionMemoText(params).then(result => result.data);
     }
 
     getRIIdent(params) {

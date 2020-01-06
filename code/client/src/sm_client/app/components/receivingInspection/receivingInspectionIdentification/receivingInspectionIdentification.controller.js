@@ -1953,9 +1953,9 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             angular.element('#riTraceabilityModal').modal('hide');
         }).catch(err => {
             if (err == this.enums.MESSAGE_DIALOG_BOX.NO) {
-                angular.element('#riTraceabilityModal').modal('hide');
+                // angular.element('#riTraceabilityModal').modal('hide');
             } else if (err == this.enums.MESSAGE_DIALOG_BOX.OK) {
-                angular.element('#riTraceabilityModal').modal('hide');
+                // angular.element('#riTraceabilityModal').modal('hide');
             }
         });
     }
