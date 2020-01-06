@@ -1,4 +1,4 @@
-// LINT_TAG EEA33A8C0D6A50ACB810632BE361B26EF326F5F52251B0F925B74E67BAEC7ECA
+// LINT_TAG F401D148A7E5734D41818E7346A11818AF765AD16AEEA4CB4D13BDE515488D9C
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1577,6 +1577,9 @@ public class ReceivingInspectionService {
                         break;
                     }
                 }
+                if(tList == null || tList.isEmpty()) {
+                    found = false;
+                }
                 if(!found) {
                     fkey.append((fkey.length() > 0 ? ", " : "")).append("SERIAL_NUMBER");
                 }
@@ -1588,6 +1591,9 @@ public class ReceivingInspectionService {
                         found = false;
                         break;
                     }
+                }
+                if(tList == null || tList.isEmpty()) {
+                    found = false;
                 }
                 if(!found) {
                     fkey.append((fkey.length() > 0 ? ", " : "")).append("LOT_CODE");
@@ -1601,6 +1607,9 @@ public class ReceivingInspectionService {
                         break;
                     }
                 }
+                if(tList == null || tList.isEmpty()) {
+                    found = false;
+                }
                 if(!found) {
                     fkey.append((fkey.length() > 0 ? ", " : "")).append("DATE_CODE");
                 }
@@ -1613,6 +1622,9 @@ public class ReceivingInspectionService {
                         break;
                     }
                 }
+                if(tList == null || tList.isEmpty()) {
+                    found = false;
+                }
                 if(!found) {
                     fkey.append((fkey.length() > 0 ? ", " : "")).append("HEAT_CODE");
                 }
@@ -1624,6 +1636,9 @@ public class ReceivingInspectionService {
                         found = false;
                         break;
                     }
+                }
+                if(tList == null || tList.isEmpty()) {
+                    found = false;
                 }
                 if(!found) {
                     fkey.append((fkey.length() > 0 ? ", " : "")).append("SHELF_LIFE_EXPIRATION");
