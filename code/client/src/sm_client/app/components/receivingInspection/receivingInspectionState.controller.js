@@ -1,4 +1,4 @@
-// LINT_TAG 6CDC67677818E8EE4C7EA403B22DD8DB993DCA0177CB703F65ED93EA5ED752C2
+// LINT_TAG 58E77BBCC01BA0D54CE5ECFD622968010BBB9EA2B738DEAE31A10507F1D233AF
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -488,7 +488,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                     self.domain.drawRedBorderRiIdent[key] = true;
                     ekey = errors[key][1];
                     str = self.vari[0][ekey];
-                    dkey = self.domain.displayLabelID[key];
+                    dkey = self.domain.displayLabelID[key] ? self.domain.displayLabelID[key] : key;
                     if (str) {
                         errorMsg += (str.replace("%1%", self.vari[0][dkey]) + '\n');
                     } else {
@@ -523,7 +523,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         if (this.domain.savedDataConfirmMsgs.length) {
             let key = this.domain.savedDataConfirmMsgs[0][0];
             let ekey = this.domain.savedDataConfirmMsgs[0][1];
-            let dkey = this.domain.displayLabelID[key];
+            let dkey = this.domain.displayLabelID[key] ? this.domain.displayLabelID[key] : key;
 
             this.domain.focusId = key;
             let createWarningMessage;
