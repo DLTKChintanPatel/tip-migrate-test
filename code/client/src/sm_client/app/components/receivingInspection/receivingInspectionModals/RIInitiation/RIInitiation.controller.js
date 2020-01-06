@@ -1,4 +1,4 @@
-// LINT_TAG 3095F8B096042DEEEDD2511D67DDC17EBEB85623EEC2DF149EF0C067DE2A92D4
+// LINT_TAG 5C3E48FFED28ABB4C74CA7F99DEF126345CC4259618AFAD4073F8DB6CE0D5576
 'use strict';
 import $log from 'hlog';
 import { openFactoryFindForm } from '../../../common/factoryFindForm/factoryFindForm.controller';
@@ -373,7 +373,7 @@ class RIInitiationController extends ReceivingInspectionController {
 
     updateSerialList(data) {
         this.transactList = angular.copy(data);
-        this.saveRITransactList(true).then(res => {
+        this.saveRITransactList(true, true).then(res => {
             if (res.yes) {
                 this.reinspectRecord();
             }
