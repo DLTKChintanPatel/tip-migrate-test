@@ -1,4 +1,4 @@
-// LINT_TAG 60AA9B4D4BA58DCBEF393D8AB36EB5B446BE23553EEC8DFDF64438F3F63FBC90
+// LINT_TAG D70E22D5EB1AA0074D24A6A730AE0598AA20FDD4FF500A786AC8DACAE3918C43
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -816,6 +816,9 @@ class CheckOutTransactionController extends ComponentController {
 
     validateCustomerScreenInfo() {
         if (!this.validateLoginIdFieldWhenCheckingOut()) {
+            return false;
+        } else if (!this.domain.outToCustomerInfo.customer) {
+            this.showWarningMessage(this.vari[0].WARRING_PLEASE_ENTER_CUSTOMER);
             return false;
         }
         this.domain.outToCustomerInfo.dateOfShipperDocument = this.dateToFrmtDate(this.domain.outToCustomerInfo.dateOfShipperDocumentForUI);
