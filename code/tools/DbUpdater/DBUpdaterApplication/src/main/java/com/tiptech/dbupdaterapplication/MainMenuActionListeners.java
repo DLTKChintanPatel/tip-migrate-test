@@ -21,7 +21,12 @@ import java.sql.Connection;
 import java.sql.DatabaseMetaData;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Enumeration;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Objects;
+import java.util.StringJoiner;
 import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
 import java.util.logging.Level;
@@ -30,6 +35,7 @@ import java.util.logging.Logger;
 
 public class MainMenuActionListeners implements ActionListener {
     private MainMenu mainMenu;
+    private Thread compareDatabaseThread =  null;
 
     public MainMenuActionListeners(MainMenu mainMenu) {
         this.mainMenu = mainMenu;
@@ -42,8 +48,10 @@ public class MainMenuActionListeners implements ActionListener {
                 new CreateNewDatabase(mainMenu);
                 break;
             case "update":
-                update();
-                mainMenu.checkVersion();
+                boolean successfullyUpdated = update();
+                if(successfullyUpdated) {
+                    mainMenu.checkVersion();
+                }
                 break;
             case "connect":
                 new ConnectToDatabase(mainMenu);
@@ -53,11 +61,23 @@ public class MainMenuActionListeners implements ActionListener {
                 break;
             case "compare":
             {
-                try {
-                    compareDatabase();
-                } catch (Throwable ex) {
-                    Logger.getLogger(MainMenuActionListeners.class.getName()).log(Level.SEVERE, null, ex);
+                if(compareDatabaseThread != null) {
+                    showError("Database Comparing is already in progress. Please Wait for it to finish");
+                    return;
                 }
+                compareDatabaseThread = new Thread() {
+                    public void run() {
+                        try {
+                            compareDatabase();
+                        } catch (Throwable ex) {
+                            Logger.getLogger(MainMenuActionListeners.class.getName()).log(Level.SEVERE, null, ex);
+                        } finally {
+                            compareDatabaseThread = null;
+                        }
+
+                    }
+                };
+                compareDatabaseThread.start();
             }
                 break;
 
@@ -97,7 +117,6 @@ public class MainMenuActionListeners implements ActionListener {
                 } else{
                     showError(ex.getMessage());
                 }
-
             }
         }
     }
@@ -535,10 +554,11 @@ public class MainMenuActionListeners implements ActionListener {
         }
     }
 
-    private void update() {
+    private boolean update() {
         ConnectionSettings connectionSettings = DatabaseConnection.generateConnection();
         try {
             DatabaseConnection.runSQLScripts(connectionSettings,connectionSettings.getDatabaseType(),"Update");
+            return true;
         } catch (Exception ex) {
             if("Directory Not Found".equals(ex.getMessage())) {
                 JOptionPane.showMessageDialog(mainMenu,
@@ -546,9 +566,11 @@ public class MainMenuActionListeners implements ActionListener {
                         "Error",
                         JOptionPane.ERROR_MESSAGE);
                 Log.appendLog("Error Updating ");
-                return;
+
+            } else if(!"SQL error".equals(ex.getMessage())) {
+                Log.appendLog("Connection Rejected");
             }
-            Log.appendLog("Connection Rejected");
+            return false;
         }
     }
 

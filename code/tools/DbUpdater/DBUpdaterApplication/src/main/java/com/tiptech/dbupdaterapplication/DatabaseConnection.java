@@ -174,7 +174,7 @@ public class DatabaseConnection {
                             break;
                         } else if(s.toLowerCase().contains("error")) {
                             Log.appendLog(file.getName() + " : Error");
-                            return;
+                            throw new Exception("SQL error");
                         } else if(s.toLowerCase().contains("execute")) {
                             Log.appendLog(file.getName() + ": Executing");
                         }
@@ -183,14 +183,14 @@ public class DatabaseConnection {
                     while ((s = stdError.readLine()) != null) {
                         if(!s.isEmpty()) {
                             Log.appendLog(file.getName() + " : Error");
-                            return;
+                            throw new Exception("Error running SQL");
                         }
                     }
 
                 } catch (Exception e) {
                     Log.appendLog("Error : "+ e.getMessage());
                     e.printStackTrace();
-                    return;
+                    throw e;
                 }
             }
         }
