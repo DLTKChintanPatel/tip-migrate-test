@@ -1,4 +1,4 @@
-// LINT_TAG AC802531AF1443B6D9B252A6A272F04490E0BA28097348F876864ABDAD22F367
+// LINT_TAG 6CDC67677818E8EE4C7EA403B22DD8DB993DCA0177CB703F65ED93EA5ED752C2
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -318,7 +318,21 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                     "businessUnit": self.userData.businessUnit,
                     "inspectedBy":  self.domain.currentSelectedRI.inspBy
                 };
-                self.dataService.updateAssociatedInventories(params);
+                self.dataService.updateAssociatedInventories(params).then(data=> {
+                    //For fetching updated RI transacts
+                    let paramsForRefetchingRiIdent = {};
+                    paramsForRefetchingRiIdent.risn = self.domain.currentSelectedRI.risn;
+                    paramsForRefetchingRiIdent.businessUnit = self.userData.businessUnit;
+                    self.dataService.getRIIdent(paramsForRefetchingRiIdent).then(data => {
+                        $log.info("getRIIdent results: ", data);
+                        if (data.data.message) {
+                            self.warningMessage = self.getVariMessage(data.data.message);
+                            angular.element('#warningMessRiIdent').modal('show');
+                        } else {
+                            self.domain.modifiedRiIdentRec.transactList = angular.copy(data.data.transactList);
+                        }
+                    });
+                });
                 angular.element('#riinventorymastermodal').modal('hide');
                 self.resolveInventoryPromise();
             });
