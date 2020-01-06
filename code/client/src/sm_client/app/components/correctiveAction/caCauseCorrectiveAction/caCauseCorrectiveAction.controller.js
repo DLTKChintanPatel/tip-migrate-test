@@ -1295,6 +1295,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             this.caLineItem.correctCodeDescription = "";
             this.caLineItem.correctiveActionDescription = this.vari[0].CA_DESCRIPTION_TASK_PLAN_WARN;
             this.caLineItem.preventiveActionDescription = this.vari[0].CA_DESCRIPTION_TASK_PLAN_WARN;
+            this.caLineItem.isCaTextRevised = 'T';
+            this.caLineItem.isPreventTextRevised = 'T';
             this.correctiveActionAttachSettings.attachmentGrp = null;
             this.preventiveActionAttachSettings.attachmentGrp = null;
             this.lookUpUIElementById["correctiveActionDescription"].isReadOnly = true;
