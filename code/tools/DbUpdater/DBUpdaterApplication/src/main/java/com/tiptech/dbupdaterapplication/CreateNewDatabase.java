@@ -75,7 +75,7 @@ public class CreateNewDatabase extends ConnectionGUI {
         CreateDatabaseActionListeners createDatabaseActionListeners = new CreateDatabaseActionListeners(this, mainMenu);
 
         JPanel connectionTab = createConnectionPanel();
-        JPanel databaseOptionsTab = createDatabaseOptionsPanel();
+        JPanel databaseOptionsTab = createDatabaseOptionsPanel(createDatabaseActionListeners);
         JPanel summaryTab = createSummaryPanel();
         tabs = new JTabbedPane();
         tabs.setBounds(5,1,485,430);
@@ -124,14 +124,14 @@ public class CreateNewDatabase extends ConnectionGUI {
         setResizable(false);
     }
 
-    private JPanel createDatabaseOptionsPanel() {
+    private JPanel createDatabaseOptionsPanel(CreateDatabaseActionListeners createDatabaseActionListeners) {
         JPanel optionsPanel = new JPanel(null);
 
 //        JLabel schemaTypeLabel = new JLabel("Schema Type", SwingConstants.RIGHT);
 //        schemaTypeLabel.setBounds(20,60,150,30);
 //        optionsPanel.add(schemaTypeLabel);
 
-        String  [] labels = {"Schema Type", "Save Connection","New Database User","Username", "Password"};
+        String  [] labels = {"Schema Type", "Save Connection","New Database User"};
         addLabels(optionsPanel, labels);
 
         String [] schemaTypeList = {"Default", "Demo", "Archives"};
@@ -155,6 +155,8 @@ public class CreateNewDatabase extends ConnectionGUI {
 
         newUserCheckBox = new JCheckBox();
         newUserCheckBox.setBounds(180,120,150,30);
+        newUserCheckBox.addActionListener(createDatabaseActionListeners);
+        newUserCheckBox.setActionCommand("newUser");
         optionsPanel.add(newUserCheckBox);
 
 //        JLabel usernameLabel = new JLabel("Username",SwingConstants.RIGHT);

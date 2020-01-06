@@ -2,6 +2,7 @@ package com.tiptech.dbupdaterapplication;
 
 
 import javax.swing.JButton;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
@@ -36,16 +37,22 @@ public class ConnectToDatabase extends ConnectionGUI {
         saveButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                ConnectionSettings connectionSettings = new ConnectionSettings(getHostName().getText(),getDbaUsername().getText(),
-                        String.valueOf(getDbaPasswordField().getPassword()),getDatabaseName().getText(), String.valueOf(getDatabaseType().getSelectedItem()));
-                try {
-                    DatabaseConnection.saveConnection(connectionSettings);
-                    mainMenu.checkConnection();
-                    dispose();
+                int input = JOptionPane.showConfirmDialog(null,
+                        "Resetting the Database Connection will disconnect any active users. Do you wish to continue ?",
+                        "Warning!", JOptionPane.OK_CANCEL_OPTION);
 
-                }catch (Exception ex) {
-                    System.out.println(ex.getMessage());
-                    return;
+                if(input ==  0) {
+                    ConnectionSettings connectionSettings = new ConnectionSettings(getHostName().getText(), getDbaUsername().getText(),
+                            String.valueOf(getDbaPasswordField().getPassword()), getDatabaseName().getText(), String.valueOf(getDatabaseType().getSelectedItem()));
+                    try {
+                        DatabaseConnection.saveConnection(connectionSettings);
+                        mainMenu.checkConnection();
+                        dispose();
+
+                    } catch (Exception ex) {
+                        System.out.println(ex.getMessage());
+                        return;
+                    }
                 }
             }
         });

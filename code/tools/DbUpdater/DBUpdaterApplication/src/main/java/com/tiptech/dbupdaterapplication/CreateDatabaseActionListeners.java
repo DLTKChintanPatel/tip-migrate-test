@@ -51,9 +51,20 @@ public class CreateDatabaseActionListeners implements ActionListener {
             case "finish":
                 performFinishButtonClick();
                 break;
+            case "newuser":
+                perFormNewUserCheckboxClick();
+                break;
             default:
                 break;
         }
+    }
+
+    private void perFormNewUserCheckboxClick() {
+        boolean isNewUser = createNewDatabaseGUI.getNewUserCheckBox().isSelected();
+        createNewDatabaseGUI.getUsernameTextField().setVisible(isNewUser);
+        createNewDatabaseGUI.getPasswordField().setVisible(isNewUser);
+        createNewDatabaseGUI.getDbaPassWordLable().setVisible(isNewUser);
+        createNewDatabaseGUI.getDbaUsernameLabel().setVisible(isNewUser);
     }
 
     private void performNextButtonClick (ActionEvent e) {
@@ -70,7 +81,13 @@ public class CreateDatabaseActionListeners implements ActionListener {
                 createNewDatabaseGUI.getUsernameTextField().setEditable(false);
                 createNewDatabaseGUI.getNewUserCheckBox().setSelected(true);
                 createNewDatabaseGUI.getNewUserCheckBox().setEnabled(false);
+            } else {
+                createNewDatabaseGUI.getUsernameTextField().setText("");
+                createNewDatabaseGUI.getUsernameTextField().setEditable(true);
+                createNewDatabaseGUI.getNewUserCheckBox().setSelected(false);
+                createNewDatabaseGUI.getNewUserCheckBox().setEnabled(true);
             }
+            perFormNewUserCheckboxClick();
         }
 
         if(selectedTab ==  1) {
@@ -99,12 +116,12 @@ public class CreateDatabaseActionListeners implements ActionListener {
             button.setEnabled(false);
             createNewDatabaseGUI.getFinishButton().setEnabled(true);
             JTextArea summary = createNewDatabaseGUI.getSummaryTextArea();
-            summary.setText("A new " + createNewDatabaseGUI.getDatabaseName().getText() + " Will be created");
+            summary.setText("A new TIPQA " + createNewDatabaseGUI.getDatabaseName().getText()  );
             String user = createNewDatabaseGUI.getDbaUsername().getText();
             if(createNewDatabaseGUI.getNewUserCheckBox().isSelected()) {
                 user = createNewDatabaseGUI.getUsernameTextField().getText();
             }
-            summary.append(" for user " + user);
+            summary.append("  owned by the user " + user+"  will be created. ");
         }
     }
 
@@ -173,7 +190,7 @@ public class CreateDatabaseActionListeners implements ActionListener {
                 }
             }
             else {
-                //DatabaseConnection.runSql(connection,"alter session set \"_ORACLE_SCRIPT\"=true");
+                DatabaseConnection.runSql(connection,"alter session set \"_ORACLE_SCRIPT\"=true");
                 DatabaseConnection.runSql(connection,userSql);
                 DatabaseConnection.runSql(connection,"grant create session, create table, create view, CONNECT, RESOURCE, alter session TO  " + username);
                 DatabaseConnection.runSql(connection,"alter user " + username + " default role ALL");
@@ -220,7 +237,9 @@ public class CreateDatabaseActionListeners implements ActionListener {
             Log.appendLog("Error Running Sql : "+ e.getMessage());
         } catch (Exception e) {
             if(e.getMessage().equals("Directory Not Found")) showError(e.getMessage());
-            else Log.appendLog("Connection Error");
+            else if(!"SQL error".equals(e.getMessage())) {
+                Log.appendLog("Connection Error");
+            }
         }
         createNewDatabaseGUI.dispose();
     }
