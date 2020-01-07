@@ -17,13 +17,13 @@ class GtTypeActivationController extends GtTypeController {
         this.manageScreenAccess();
         this.alwChkoutLtZeroList = [ {
             "id":   'N',
-            "name": 'No Message'
+            "name": this.vari[0].NMP_NO_MESSAGE 
         }, {
             "id":   'M',
-            "name": 'Message'
+            "name": this.vari[0].NMP_MESSAGE 
         }, {
             "id":   'P',
-            "name": 'Prevent'
+            "name": this.vari[0].NMP_PREVENT
         } ];
         let self = this;
         if (this.domain.currentSelectedRecord) {// && this.domain.recordEdited == false) {

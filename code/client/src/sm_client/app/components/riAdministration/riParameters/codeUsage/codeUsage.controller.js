@@ -15,7 +15,16 @@ class CodeUsageController extends RiParametersController {
         this.riParametersService = riParametersService;
 
         let self = this;
-        this.frcDefectCodeFailCritOptions = ['N','M','P'];
+        this.frcDefectCodeFailCritOptions = [ {
+            "id":   'N',
+            "name": this.vari[0].NMP_NO_MESSAGE 
+        }, {
+            "id":   'M',
+            "name": this.vari[0].NMP_MESSAGE 
+        }, {
+            "id":   'P',
+            "name": this.vari[0].NMP_PREVENT
+        } ];
     }
 
 }

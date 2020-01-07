@@ -15,13 +15,13 @@ class ncTypeSetupIntegrationModuleController extends ncTypeSetupController {
         this.vari = this.dataService.returnLanguage();
         this.nmpOptions = [ {
             "id":   'N',
-            "name": 'No Message'
+            "name": this.vari[0].NMP_NO_MESSAGE 
         }, {
             "id":   'M',
-            "name": 'Message'
+            "name": this.vari[0].NMP_MESSAGE 
         }, {
             "id":   'P',
-            "name": 'Prevent'
+            "name": this.vari[0].NMP_PREVENT
         } ];
         this.statusOptions = ['NEW','SPR','WCA','WPD','WD','WA','WCL'];
         this.manageScreenAccess();

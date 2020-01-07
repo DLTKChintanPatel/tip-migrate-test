@@ -15,13 +15,13 @@ class gtTypeCalibrationController extends gtTypeController {
         this.validationTypes = [ 'T', 'C', 'D' ];
         this.nmpOptions = [ {
             "id":   'N',
-            "name": 'No Message'
+            "name": this.vari[0].NMP_NO_MESSAGE 
         }, {
             "id":   'M',
-            "name": 'Message'
+            "name": this.vari[0].NMP_MESSAGE 
         }, {
             "id":   'P',
-            "name": 'Prevent'
+            "name": this.vari[0].NMP_PREVENT
         } ];
         //this.cdbOptions = ['C','D','B'];
         this.cdbOptions = [ {

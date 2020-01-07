@@ -16,7 +16,7 @@
                     <div class="col-md-12">
                         <label>{{vm.vari[0].FORCE_USE_OF_DEFECT_CODE_ON_FAILED_CRITERIA}}</label>
                         <select ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.frcDefectCodeFailCrit" class="form-control" ng-disabled="vm.isFieldReadOnly() || vm.domain.currentSelectedRevision.allowDefectCode == 'F'"
-                            ng-options="type for type in vm.frcDefectCodeFailCritOptions"></select>
+                            ng-options="type.id as type.name for type in vm.frcDefectCodeFailCritOptions"></select>
                     </div>
                 </div>
                 <div class="row" style="">

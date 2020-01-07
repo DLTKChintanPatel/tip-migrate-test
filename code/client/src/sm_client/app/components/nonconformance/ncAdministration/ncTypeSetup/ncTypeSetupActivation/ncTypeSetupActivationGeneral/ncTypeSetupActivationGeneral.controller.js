@@ -16,13 +16,13 @@ class ncTypeSetupActivationGeneralController extends ncTypeSetupController {
         this.prcOptions = ['P','R','C'];
         this.nmpOptions = [ {
             "id":   'N',
-            "name": 'No Message'
+            "name": this.vari[0].NMP_NO_MESSAGE 
         }, {
             "id":   'M',
-            "name": 'Message'
+            "name": this.vari[0].NMP_MESSAGE 
         }, {
             "id":   'P',
-            "name": 'Prevent'
+            "name": this.vari[0].NMP_PREVENT
         } ];
         this.findFormField = "";
         this.manageScreenAccess();
