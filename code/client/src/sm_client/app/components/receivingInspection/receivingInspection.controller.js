@@ -1,4 +1,4 @@
-// LINT_TAG 5CDDCCBE9BD1E8BBA0DD3E3560DA93A5649E155C248730C8EFF51A5EF2D36888
+// LINT_TAG B2DA20C95CB63ADD04703D9A68E54B0E4DFF075156D9F7781E66E4F5ED7DA8C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -714,7 +714,11 @@ class ReceivingInspectionController extends ComponentController {
                         ekey = errors[key][1];
                         str = self.vari[0][ekey];
                         dkey = key;
-                        errorMsg += (str.replace("%1%", self.vari[0][dkey]) + '\n');
+                        if (self.vari[0][dkey]) {
+                            errorMsg += (str.replace("%1%", self.vari[0][dkey]) + '\n');
+                        } else {
+                            errorMsg += (str.replace("%1%", dkey.split(', ').map(part => self.vari[0][part]).join(', ')) + '\n');
+                        }
                     } else {
                         ekey = errors[key][1];
                         let pair = [ key, ekey ];
