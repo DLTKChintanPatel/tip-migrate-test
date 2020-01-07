@@ -3,6 +3,7 @@ package com.tiptech.dbupdaterapplication;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 import java.awt.Cursor;
@@ -32,9 +33,9 @@ public class MainMenu extends JFrame {
         actionListeners = new MainMenuActionListeners(this);
         this.createGui();
         repaint();
+        Log.log = this.logs;
         checkConnection();
         checkVersion();
-        Log.log = this.logs;
     }
 
     private void createGui() {
@@ -155,11 +156,17 @@ public class MainMenu extends JFrame {
     public void checkVersion() {
         String databaseVersion = getDatabaseVersion();
         String tipqaVersion = getTipQaVersion();
-        if(tipqaVersion == null) {
-            return;
-        }
-        if(databaseVersion == null || Utils.compareVersion(databaseVersion, tipqaVersion) < 0) {
+
+        if( tipqaVersion != null && (databaseVersion == null || Utils.compareVersion(databaseVersion, tipqaVersion) < 0)) {
+            int input = JOptionPane.showConfirmDialog(null,
+                    "The Connected Database is a lower version than the TIPQA Application. Would you like to Update the Database to "+ tipqaVersion,
+                    "Warning!", JOptionPane.OK_CANCEL_OPTION);
+
             updateDatabaseButton.setText("Update To Version "+ tipqaVersion);
+            updateDatabaseButton.setEnabled(true);
+            if(input == 0) {
+                updateDatabaseButton.doClick();
+            }
         } else {
             updateDatabaseButton.setEnabled(false);
         }

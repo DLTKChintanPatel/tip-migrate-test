@@ -1,4 +1,4 @@
-// LINT_TAG 6D773464928DECB0111F91EA06B1139BBB9AB72F644E9BB49589D396D9D8E5E5
+// LINT_TAG 697D0906FDE64EB145B4C209BC413F436C8C947152FF16E13FDABCC0AB232A7D
 package com.tiptech.tipqaservices.service;
 
 import com.habarisoft.scroogexhtml.ScroogeXHTML;
@@ -341,6 +341,17 @@ public class MemoService {
         //TODO lgh: check to see if memo text is already the same?
         long mtsn = memosDAO.updateMemo(moduleType, instTextInRtf, businessUnit, tempMtsn);
         return mtsn;
+    }
+    
+    public long copyMemoForHistRecord(String moduleType, String businessUnit, long memoMtsn) throws InvalidParameterException, IOException {
+        MemoRequestDTO memoRequest = new MemoRequestDTO();
+        memoRequest.setModuleType(moduleType);
+        memoRequest.setMtsn(memoMtsn);
+        memoRequest.setrStatus("A");
+        memoRequest.setBusinessUnit(businessUnit);
+        MemoResponseDTO memoResponseDTO = this.getMemoText( memoRequest, businessUnit, false );
+        String memoText = memoResponseDTO.getMemoHtml();
+        return this.saveMemoHistHtml(moduleType, businessUnit, memoText, false);
     }
     
     public long saveMemoHistHtml(String moduleType, String businessUnit,String htmlStringMemo) throws InvalidParameterException, IOException {

@@ -1,4 +1,4 @@
-// LINT_TAG CC050498AF40D2DFD776CC7B7807D51ABE650663B3E132CEE8F8008075C236EC
+// LINT_TAG 173579A0C29F8A385F50A2B901E4D9307C2CC2E3404B5BC0130A31AEBB8BBB2A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3132,7 +3132,7 @@ public class CommonCodeMaintService {
         GtToolFamilyResponseDTO response = new GtToolFamilyResponseDTO();
         GtToolFamily gtToolFamily = null;
         List<String> busineesUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        gtToolFamily = gtToolFamilyDAO.getGtToolFamily(req.getToolFamily(), req.getStatus(), busineesUnits);
+        gtToolFamily = gtToolFamilyDAO.getGtToolFamily(req.getToolFamily(), busineesUnits);
         if(gtToolFamily != null && req.isIsNew()) {
 
             response.setMessage("DUPLICATE_ASSET_FAMILY");

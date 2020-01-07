@@ -1,4 +1,4 @@
-// LINT_TAG 8F60EE1D8D58D91493325E9CC6A86EE045D97A7CB328A4115CAB5530A3517F69
+// LINT_TAG 456DDCA70207FE492F2C8326C5AD93D5C2B5C98E3C3DF44EA74E7892E9D1EDBE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -397,6 +397,7 @@ public class RiTransactDAO extends BaseDAO {
         return resList;
     }
 
+    @Transactional
     public RiTransact saveRiTransact(RiTransact riTransact) {
         Session session = sessionFactory.getCurrentSession();
         return saveRiTransact(session, riTransact);

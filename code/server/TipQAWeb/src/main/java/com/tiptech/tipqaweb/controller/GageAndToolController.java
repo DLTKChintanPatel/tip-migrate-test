@@ -1,4 +1,4 @@
-// LINT_TAG 907BD8090A084DFF7DF6FAF1EFC7E5692112C568DD52E7FD07181AB5641F2B06
+// LINT_TAG C7908ADF8B534296CD5B09FFCEF6688537FC3E798B4CCE075F4AC8C6202C4991
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -79,8 +79,11 @@ import com.tiptech.tipqaservices.dto.GtCriteriaReqToolListResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCalResultRequestDTO;
 import com.tiptech.tipqaservices.dto.GtCalResultResponseDTO;
 import com.tiptech.tipqaservices.dto.GtCalibStdToolSaveUpdateRequestDTO;
+import com.tiptech.tipqaservices.dto.GtMasterReportRequestDTO;
 import com.tiptech.tipqaservices.dto.GtPrevMaintSchedulingResponseDTO;
 import com.tiptech.tipqaservices.dto.GtProcCalibPmResultsRequestDTO;
+import com.tiptech.tipqaservices.dto.GtProcessReportRequestDTO;
+import com.tiptech.tipqaservices.dto.GtRRAnalysisReportRequestDTO;
 import com.tiptech.tipqaservices.dto.GtRRValuesDTO;
 import com.tiptech.tipqaservices.dto.GtToolFamilyListResponseDTO;
 import com.tiptech.tipqaservices.dto.GtTransactionOutByEmployeeResponseDTO;
@@ -1020,6 +1023,96 @@ public class GageAndToolController {
         return response;
     }
     
+     @RequestMapping(value = "/gt/getGtMasterReport", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
+    public ResponseEntity<byte[]> getGtMasterReport(@ModelAttribute GtMasterReportRequestDTO req) {
+        ResponseEntity<byte[]> response = null;
+        try {
+            if (req != null && req.validate()) {
+
+                ReportResponseDTO attachment = gtReportService.generateGtMasterReport(req);
+
+                byte[] contents = attachment.getAttachment();
+
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                String filename = attachment.getFilename();
+                headers.setContentDispositionFormData("attachment", filename);
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }
+
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+            //response.setMessage("Service failed due to unexpected exception.");
+
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/gt/getGtProcessReport", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
+    public ResponseEntity<byte[]> getGtProcessReport(@ModelAttribute GtProcessReportRequestDTO req) {
+        ResponseEntity<byte[]> response = null;
+        try {
+            if (req != null && req.validate()) {
+
+                ReportResponseDTO attachment = gtReportService.generateGtProcessReport(req);
+
+                byte[] contents = attachment.getAttachment();
+
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                String filename = attachment.getFilename();
+                headers.setContentDispositionFormData("attachment", filename);
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }
+
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+            //response.setMessage("Service failed due to unexpected exception.");
+
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/gt/getGtRRAnalysisReport", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
+    public ResponseEntity<byte[]> getGtRRAnalysisReport(@ModelAttribute GtRRAnalysisReportRequestDTO req) {
+        ResponseEntity<byte[]> response = null;
+        try {
+            if (req != null && req.validate()) {
+
+                ReportResponseDTO attachment = gtReportService.generateGtRRAnalysisReport(req);
+
+                byte[] contents = attachment.getAttachment();
+
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                String filename = attachment.getFilename();
+                headers.setContentDispositionFormData("attachment", filename);
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }
+
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+            //response.setMessage("Service failed due to unexpected exception.");
+
+        }
+        return response;
+    }
+
     @RequestMapping(value = "/gt/gtInactiveTools", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> downloadGtInactiveToolsReport(@RequestBody GtInactiveToolsRequestDTO req) {
         ResponseEntity<byte[]> response = null;

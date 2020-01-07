@@ -97,8 +97,15 @@ public class DatabaseConnection {
                 serverName = connectionUrl[0] + "\\" + connectionUrl[1];
             }
         } else {
-            String[] connectionUrl = connectionSettings.getConnectionUrl().split(":");
-            serverName = "//" + connectionUrl[3].substring(1) + "/" + connectionUrl[5];
+            String connectionUrl = connectionSettings.getConnectionUrl();
+            if(!connectionUrl.contains("jdbc:oracle:thin:@")) {
+                connectionUrl = "jdbc:oracle:thin:@" + connectionUrl;
+            }
+            String[] splittedConnectionUrl = connectionUrl.split(":");
+            serverName = "//" + splittedConnectionUrl[3].substring(1)+":" + splittedConnectionUrl[4];
+            if(splittedConnectionUrl.length == 6) {
+                serverName+= "/" + splittedConnectionUrl[5];
+            }
         }
 
         String currentDirectory = Settings.directory;
@@ -167,7 +174,7 @@ public class DatabaseConnection {
                             break;
                         } else if(s.toLowerCase().contains("error")) {
                             Log.appendLog(file.getName() + " : Error");
-                            return;
+                            throw new Exception("SQL error");
                         } else if(s.toLowerCase().contains("execute")) {
                             Log.appendLog(file.getName() + ": Executing");
                         }
@@ -176,17 +183,18 @@ public class DatabaseConnection {
                     while ((s = stdError.readLine()) != null) {
                         if(!s.isEmpty()) {
                             Log.appendLog(file.getName() + " : Error");
-                            return;
+                            throw new Exception("Error running SQL");
                         }
                     }
 
                 } catch (Exception e) {
                     Log.appendLog("Error : "+ e.getMessage());
                     e.printStackTrace();
-                    return;
+                    throw e;
                 }
             }
         }
+        Log.appendLog("Done");
     }
 
     public static ResultSet runSqlQuery(Connection connection, String sql) throws SQLException {

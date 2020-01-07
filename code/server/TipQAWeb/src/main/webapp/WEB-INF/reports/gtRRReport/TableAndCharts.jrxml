@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="tableAndCharts" pageWidth="555" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<property name="ireport.zoom" value="1.464100000000007"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<style name="BoldFont" isBold="true"/>
+	<parameter name="OneEmptyRecord" class="java.util.List"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="loginid" class="java.lang.String"/>
+	<field name="partNumber" class="java.lang.String"/>
+	<field name="tableDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<field name="appraiser" class="java.lang.String"/>
+	<field name="appraiserLower" class="java.lang.String"/>
+	<field name="xbar" class="java.math.BigDecimal"/>
+	<field name="rbar" class="java.math.BigDecimal"/>
+	<field name="averageDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<field name="rangeDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<title>
+		<band splitType="Stretch"/>
+	</title>
+	<detail>
+		<band height="95" splitType="Prevent">
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" mode="Opaque" x="197" y="5" width="160" height="16" backcolor="#A1A1A1" uuid="0b420800-4486-452b-bb33-0d01de62695e"/>
+				<textElement textAlignment="Center" markup="none">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Appraiser " + $F{appraiser}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="174" y="26" width="94" height="18" uuid="3a9f870d-28d3-4b1b-bcde-a5198a10fce4"/>
+				<textElement markup="none">
+					<font isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{loginid}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="70" y="26" width="94" height="18" uuid="63f74169-030b-44a8-a295-710121c0c6bd"/>
+				<textElement textAlignment="Right" markup="none">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Appraiser " + $F{appraiser}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="273" y="26" width="94" height="18" uuid="fdc8f1f1-d4d9-48ac-8379-d8e34d3706d4"/>
+				<textElement textAlignment="Right" markup="none">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Part"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="377" y="26" width="94" height="18" uuid="ab461edd-1a8a-4207-9edd-c1cd0b9d1d53"/>
+				<textElement markup="none">
+					<font isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{partNumber}]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement stretchType="RelativeToBandHeight" x="0" y="48" width="555" height="46" isPrintWhenDetailOverflows="true" uuid="a2d4fceb-542d-4d87-87ea-665a657c0582"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="0" y="48" width="56" height="20" uuid="1857cb07-bc3b-4fce-97d1-4ac55c46bf29"/>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="56" y="48" width="45" height="20" uuid="c22f06b2-2f25-4c34-bc28-2714d0a5cd5b"/>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[1]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="506" y="48" width="49" height="20" uuid="12848203-cb42-4b23-b012-8a216e42095a"/>
+				<box>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="0.0" lineStyle="Dashed"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Average]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="101" y="48" width="45" height="20" uuid="a3006540-552e-49b8-8db1-b091a9e620bd"/>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[2]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="146" y="48" width="45" height="20" uuid="66bde1e7-b451-4274-bcd7-390b0f09dec0"/>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[3]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="191" y="48" width="45" height="20" uuid="754a777f-c828-4278-b5f7-a536a037e2d9"/>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[4]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="236" y="48" width="45" height="20" uuid="f9bab148-7231-4721-86f4-841496a399c8"/>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[5]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="281" y="48" width="45" height="20" uuid="ca03c2e4-96dc-46b6-a940-e2e1d3420eb2"/>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[6]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="326" y="48" width="45" height="20" uuid="06497759-2fde-42cc-a22e-c09cc7586c63"/>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[7]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="371" y="48" width="45" height="20" uuid="93a20a5c-2d60-4c9a-9dfb-23baca4790f6"/>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[8]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="416" y="48" width="45" height="20" uuid="950ce090-be6b-4644-aecd-71b51fd715ee"/>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[9]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="461" y="48" width="45" height="20" uuid="3c77d9ea-be9a-4974-bcbd-8da02fdc1053"/>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[10]]></text>
+			</staticText>
+			<subreport>
+				<reportElement positionType="Float" x="0" y="68" width="555" height="26" isRemoveLineWhenBlank="true" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" uuid="2da28784-3ae9-4778-8a56-6a8551aadcea">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<dataSourceExpression><![CDATA[$F{tableDataSource}]]></dataSourceExpression>
+				<subreportExpression><![CDATA["TableRow.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="40" splitType="Immediate">
+			<rectangle>
+				<reportElement stretchType="RelativeToBandHeight" x="416" y="2" width="139" height="36" uuid="968dbaef-0be5-41fa-a4b0-5531a142200f"/>
+			</rectangle>
+			<textField>
+				<reportElement x="416" y="2" width="45" height="18" uuid="1e276f1d-69a0-4b40-ab14-0ba0aa140acb"/>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["xbar"+$F{appraiserLower}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="461" y="2" width="94" height="18" uuid="62fcc44b-dece-4fc3-b04c-f65f65606a59"/>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="0.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
+					<font isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{xbar}]]></textFieldExpression>
+				<patternExpression><![CDATA["0.###"]]></patternExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="461" y="20" width="94" height="18" uuid="2e2b4201-6881-4dab-a3c7-9e692c267573"/>
+				<box>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="0.0" lineStyle="Solid"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
+					<font isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{rbar}]]></textFieldExpression>
+				<patternExpression><![CDATA["0.###"]]></patternExpression>
+			</textField>
+			<textField>
+				<reportElement x="416" y="20" width="45" height="18" uuid="aeffb7ee-b93e-4791-881f-148837c41e21"/>
+				<box>
+					<bottomPen lineWidth="0.0" lineStyle="Solid"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Middle" markup="none">
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Rbar"+$F{appraiserLower}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="44" splitType="Immediate">
+			<subreport>
+				<reportElement positionType="Float" x="0" y="9" width="555" height="26" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="4e5c84b4-20b0-439d-a45c-a489c4176041">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<subreportParameter name="averageData">
+					<subreportParameterExpression><![CDATA[$F{averageDataSource}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="appraiser">
+					<subreportParameterExpression><![CDATA[$F{appraiser}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="valueLabel">
+					<subreportParameterExpression><![CDATA["Average"]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[new JRBeanCollectionDataSource($P{OneEmptyRecord})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["XYChart.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="44" splitType="Immediate">
+			<subreport>
+				<reportElement positionType="Float" x="0" y="9" width="555" height="26" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="8e29cb4e-68cf-4208-ae9f-c65eec66735e">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<subreportParameter name="averageData">
+					<subreportParameterExpression><![CDATA[$F{rangeDataSource}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="appraiser">
+					<subreportParameterExpression><![CDATA[$F{appraiser}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="valueLabel">
+					<subreportParameterExpression><![CDATA["Range"]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[new JRBeanCollectionDataSource($P{OneEmptyRecord})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["XYChart.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+</jasperReport>

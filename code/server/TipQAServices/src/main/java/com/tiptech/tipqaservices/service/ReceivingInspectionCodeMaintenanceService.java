@@ -1,4 +1,4 @@
-// LINT_TAG 402069067CD2E926EA1AF7947B0A2C978B82A615699D078310953862BCE48C20
+// LINT_TAG 1746D62DE8789567D6FD641B6FB04356790E533CF9DED60AC396B97C41BD91E7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -388,10 +388,13 @@ public class ReceivingInspectionCodeMaintenanceService {
             RiSetup riSetup = riSetupDao.getSiConfig(requestData.getBusinessUnit());
             riCriteria.setCritDate(now);
             riCriteria.setWhoModified(userInfo.getLoginId());
+            long instMtsnHist = 0;
             if(riCriteria.getInstMtsn() == null){
                 riCriteria.setInstMtsn(0L);
+            } else {
+                instMtsnHist = memoService.copyMemoForHistRecord("RI", riCriteria.getBusinessUnit(), riCriteria.getInstMtsn());
             }
-
+            
             if("F".equals(riSetup.getReqCritApproval())){
                 riCriteria.setDateApproved(now);
                 riCriteria.setCritStatus("A");
@@ -445,9 +448,9 @@ public class ReceivingInspectionCodeMaintenanceService {
             }
             
             if(request.isIsCreating() || request.isIsReactivating()){
-                riCommCritDAO.saveRiCommonCriteriaAndHist(riCriteria, true, request.getRequiredToolsList());
+                riCommCritDAO.saveRiCommonCriteriaAndHist(riCriteria, true, request.getRequiredToolsList(), instMtsnHist);
             } else if(request.isIsUpdating() || request.isIsReactivating()){
-                riCommCritDAO.saveRiCommonCriteriaAndHist(riCriteria, false, request.getRequiredToolsList());
+                riCommCritDAO.saveRiCommonCriteriaAndHist(riCriteria, false, request.getRequiredToolsList(), instMtsnHist);
             }
             riCriteria.setIsInstTextRevised("F");
             
@@ -533,6 +536,7 @@ public class ReceivingInspectionCodeMaintenanceService {
         Date now = dateUtils.getCurrentDBDate();
         RiCriteria requestData = request.getCritRecord();
         RiCriteria riCriteria = null;
+        RiCriteria riCriteriaHist = null;
         long riCriteriaPk = 0;
 //        RiCommCritHist maxRevCritHist = null;
         if(request.isIsDeleting()){
@@ -554,6 +558,9 @@ public class ReceivingInspectionCodeMaintenanceService {
         } else if(request.isIsUpdating()){
             riCriteria = riCriteriaDAO.getRiSpecCriteria(requestData.getCritCode(), requestData.getBusinessUnit(), requestData.getRiCriteriaPk());
             if(!isNull(riCriteria)){
+                riCriteriaHist = riCriteria.clone();
+                riCriteriaHist.setRiCriteriaPk(0);
+                riCriteriaHist.setRStatus("I");
                 riCriteriaPk = riCriteria.getRiCriteriaPk();
                 requestData.setCritRev(riCriteria.getCritRev()+1);
             } else {
@@ -595,6 +602,15 @@ public class ReceivingInspectionCodeMaintenanceService {
             this.initializeOrUpdateRiCrit(request, riCriteria, riSetup);
             if(riCriteriaPk != 0){
                 riCriteria.setRiCriteriaPk(riCriteriaPk);
+            }
+            
+            if(riCriteriaHist != null) {
+                if(riCriteriaHist.getInstMtsn() == null){
+                    riCriteriaHist.setInstMtsn(0L);
+                } else {
+                    Long instMtsnHist = memoService.copyMemoForHistRecord("RI", riCriteria.getBusinessUnit(), riCriteriaHist.getInstMtsn());
+                    riCriteriaHist.setInstMtsn(instMtsnHist);
+                }
             }
             
             if(!isNull(riCriteria.getIsInstTextRevised()) && riCriteria.getIsInstTextRevised().equals("T")){
@@ -664,6 +680,7 @@ public class ReceivingInspectionCodeMaintenanceService {
             }
             else if(request.isIsUpdating()){
                 riCriteriaDAO.saveUpdateRiSpecCriteria(riCriteria, false, request.getRequiredToolsList());
+                riCriteriaDAO.saveUpdateRiSpecCriteria(riCriteriaHist, true, null);  //Update RStatus and Mtsn in old record
             }
             riCriteria.setIsInstTextRevised("F");
             

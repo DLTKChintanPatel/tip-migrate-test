@@ -1,4 +1,4 @@
-// LINT_TAG 2E6E126FF9E55EF2E93C6065E0B4F30A64C94C63674917A27336997320842E40
+// LINT_TAG EA05C98F2F8F3FCC55B2757B24D193C72B62B4C632A3CA1C94D6EE94BBA331FB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -316,7 +316,9 @@ public class GtMasterDAO extends BaseDAO {
 
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("toolNum", toolNum));
-        cr.add(Restrictions.eq("RStatus", rStatus));
+        if (!StringHelper.isNullorEmpty(rStatus)) {
+            cr.add(Restrictions.eq("RStatus", rStatus));
+        }
         logger.log(Level.INFO, "03. About to check GTMaster uniqueness");
         GtMaster gtMaster = (GtMaster) cr.uniqueResult();
         logger.log(Level.INFO, "04. Finished checking GTMaster uniqueness :\n"+gtMaster);
@@ -979,7 +981,8 @@ public class GtMasterDAO extends BaseDAO {
             sql.append("         WHERE  TOOL_NUM = GT_MASTER.TOOL_NUM ");
             sql.append("                AND PM_TYPE = 'Uses' ");
             sql.append("                AND BUSINESS_UNIT = :businessUnit ) AS USES_COUNT, ");
-            sql.append("        GT_MASTER.BUSINESS_UNIT ");
+            sql.append("        GT_MASTER.BUSINESS_UNIT, ");
+            sql.append("        GT_VEND_USE.VEND_USE_MTSN ");
             sql.append(" FROM   GT_MASTER ");
             sql.append("        LEFT JOIN GT_VEND_USE ");
             sql.append("               ON ( GT_MASTER.TOOL_NUM = GT_VEND_USE.TOOL_NUM ) ");

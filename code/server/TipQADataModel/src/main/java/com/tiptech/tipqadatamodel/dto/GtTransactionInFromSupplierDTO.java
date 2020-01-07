@@ -1,4 +1,4 @@
-// LINT_TAG 2F80DD14AE925926E2AC988F7FD971AEDFC656A9EED37DE9F36602B16D189524
+// LINT_TAG A5C777839D97D8132A8559CC986840C540A86C8D4C2462CE0D73AAE26853E34D
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -33,6 +33,7 @@ public class GtTransactionInFromSupplierDTO {
     private Date supplierAuthDate;
     private Date calDueDate;
     private Date inDateCompleted; // GT_VEND_USE
+    private Long outMtsn;
     private String location;
     
     // Additional Fields
@@ -105,6 +106,8 @@ public class GtTransactionInFromSupplierDTO {
         this.usesCount = element[i] == null ? null : ((Number) element[i]).longValue();
         i++;
         this.businessUnit = (String) element[i++];
+        this.outMtsn = element[i] == null ? null : ((Number) element[i]).longValue();
+        i++;
     }
 
     public String getToolNum() {
@@ -410,5 +413,15 @@ public class GtTransactionInFromSupplierDTO {
     public long getUsesCount() {
         return usesCount;
     }
+
+    public Long getOutMtsn() {
+        return outMtsn;
+    }
+
+    public void setOutMtsn(Long outMtsn) {
+        this.outMtsn = outMtsn;
+    }
+    
+    
     
 }

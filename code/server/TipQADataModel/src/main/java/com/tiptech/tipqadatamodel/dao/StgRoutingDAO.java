@@ -1,4 +1,4 @@
-// LINT_TAG 77AFDBDF31A7733F32CCEC7E486F8513F22AFCCC3E30D2D58F67F8E3140C5B34
+// LINT_TAG 99B7AB8649656F95FB35C62CEE60A3B8559DF3675C4D5B81DCC3EF743DA2A12A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -107,7 +107,7 @@ public class StgRoutingDAO {
 
                 tx.commit();
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                        "Saved Routing: " + stgRouting.getRouteCodeId(), logs);
+                        "Saved Routing: " + stgRouting.getRouteCode(), logs);
 
             }
             response = true;
@@ -115,7 +115,7 @@ public class StgRoutingDAO {
         catch (Exception e) {
             stgRouting.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Saved Routing: " + stgRouting.getRouteCodeId() + "; Exception: " + e.getMessage(), logs);
+                    "Saved Routing: " + stgRouting.getRouteCode() + "; Exception: " + e.getMessage(), logs);
             if (tx != null) {
                 tx.rollback();
             }

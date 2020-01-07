@@ -1,4 +1,4 @@
-// LINT_TAG FEF3B564650D13AAFCAA470FD7B477BCFC44C7C1AE0985692E0CDFD99C67A389
+// LINT_TAG 4A75BD3BE96D1AA55F346E00FD2A5A1E2FB5D2E615A93AF758A1743E62BB532C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -232,7 +232,7 @@ public class RiCommCritDAO {
     }
     
         // This method saves the RI Common Criteria and it's history record for maintenance screen
-    public void saveRiCommonCriteriaAndHist ( RiCommCrit riCommonCriteria, boolean isNew, List<RiCritRequiredTools> requiredToolsList) throws Exception {
+    public void saveRiCommonCriteriaAndHist ( RiCommCrit riCommonCriteria, boolean isNew, List<RiCritRequiredTools> requiredToolsList, Long instMtsnHist) throws Exception {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         try {
@@ -240,6 +240,7 @@ public class RiCommCritDAO {
             tx.setTimeout( 1000 );
             RiCommCritHist riCommCritHist = new RiCommCritHist();
             PropertyHelper.copyProperties( riCommonCriteria, riCommCritHist, PropertyHelper.getNullPropertyNames( riCommonCriteria ) );
+            riCommCritHist.setInstMtsn(instMtsnHist);   //38948 - HIST record should have mtsn of *_MEMO_HIST table
             if(isNew){
                 session.save( riCommonCriteria );
             }

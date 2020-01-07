@@ -1,4 +1,4 @@
-// LINT_TAG D162019631E6267003D91F97F50E817331B0F55D1CC1B571BD27969465EABD62
+// LINT_TAG 439E9CF503492817AFFDE3C8D76A117C2CF2253FEDEFE8D4431D8E9055A87123
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -642,6 +642,91 @@ public class GtReportsDAO {
         return sql;
     }
     
+    public static String getSQLQueryForGtRRAnalysis() {
+        return new StringBuilder().append("SELECT * FROM GT_RR_HEADER\n")
+                .append("where GTRRSN = :gtrrsn \n")
+                .append("and business_unit = :businessUnit\n")
+                .append("order by GTRRSN").toString();
+    }
+    
+    public static String getSQLQueryForGtMasterReport() {
+        
+        StringBuilder sql = new StringBuilder(4096);
+        
+        sql.append("SELECT GT_MASTER.*, \n");
+        sql.append("       G_ITEM_MASTER.PROPRIETARY, \n");
+        sql.append("       AC_IDS1.FIRSTNAME + ' ' + AC_IDS1.LASTNAME AS REVISED_BY_FULLNAME, \n");
+        sql.append("       AC_IDS2.FIRSTNAME + ' ' + AC_IDS2.LASTNAME AS STATUS_REVISED_BY_FULLNAME, \n");
+        sql.append("       AC_IDS3.FIRSTNAME + ' ' + AC_IDS3.LASTNAME AS TechnicianFullName, \n");
+        sql.append("       G_LOCATION_CODES.PRIMARY_LOCATION_CONTACT, \n");
+        sql.append("       G_LOCATION_CODES.SECONDARY_LOCATION_CONTACT, \n");
+        sql.append("       G_LOCATION_CODES.ALTERNATE_LOCATION_CONTACT, \n");
+        sql.append("       GT_LOCATION.PRIMARY_GT_LOCATION_CONTACT, \n");
+        sql.append("       GT_LOCATION.SECONDARY_GT_LOCATION_CONTACT, \n");
+        sql.append("       GT_LOCATION.ALTERNATE_GT_LOCATION_CONTACT, \n");
+        sql.append("       G_ITEM_MASTER.PART_DESC \n");
+        sql.append("FROM GT_MASTER GT_MASTER \n");
+        sql.append("LEFT JOIN AC_IDS AC_IDS1 ON ( GT_MASTER.WHO_MODIFIED = AC_IDS1.LOGINID ) \n");
+        sql.append("LEFT JOIN AC_IDS AC_IDS2 ON ( GT_MASTER.STATUS_CODE_LOGIN = AC_IDS2.LOGINID ) \n");
+        sql.append("LEFT JOIN AC_IDS AC_IDS3 ON ( GT_MASTER.TECHNICIAN = AC_IDS3.LOGINID ) \n");
+        sql.append("LEFT JOIN G_ITEM_MASTER G_ITEM_MASTER ON \n");
+        sql.append("               ( GT_MASTER.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ) \n");
+        sql.append("       AND ( G_ITEM_MASTER.BUSINESS_UNIT IN (:buList )) \n");
+        sql.append("LEFT JOIN G_LOCATION_CODES G_LOCATION_CODES ON \n");
+        sql.append("               ( GT_MASTER.LOCATION_CODE = G_LOCATION_CODES.LOCATE_CODE )\n");
+        sql.append("       AND ( G_LOCATION_CODES.BUSINESS_UNIT IN (:buList )) \n");
+        sql.append("LEFT JOIN GT_LOCATION GT_LOCATION ON \n");
+        sql.append("               ( GT_MASTER.LOCATION = GT_LOCATION.LOCATION ) \n");
+        sql.append("       AND ( GT_MASTER.STOCK_ROOM = GT_LOCATION.STOCK_ROOM ) \n");
+        sql.append("       AND ( GT_MASTER.GTYPE = GT_LOCATION.GTYPE ) \n");
+        sql.append("       AND ( GT_LOCATION.BUSINESS_UNIT IN (:buList )) \n");
+        sql.append("WHERE 1 = 1 \n");
+        sql.append("       AND ( GT_MASTER.GTYPE = :gType ) \n");
+        sql.append("       AND ( GT_MASTER.STOCK_ROOM = :stockRoom ) \n");
+        sql.append("       AND ( GT_MASTER.BUSINESS_UNIT = :businessUnit ) \n");
+        sql.append("       AND GT_MASTER.R_STATUS = 'A' \n");
+        sql.append("       AND EXISTS ( \n");
+        sql.append("              SELECT AC.*\n");
+        sql.append("              FROM AC_GT_ACCESS AC \n");
+        sql.append("              WHERE AC.BUSINESS_UNIT = :businessUnit \n");
+        sql.append("                  AND AC.GTYPE = GT_MASTER.GTYPE \n");
+        sql.append("                  AND AC.STOCK_ROOM = GT_MASTER.STOCK_ROOM \n");
+        sql.append("                  AND AC.SECURITY_GROUP IN ( :securityGroupList )) \n");
+        sql.append("ORDER BY GT_MASTER.TOOL_NUM ASC \n");
+        
+        return sql.toString();
+    }
+    
+    public static String getSqlQueryStringForAllGtProcessListReport(){
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("Query\n");
+        sql.append("SELECT gt_master.*, ");
+        sql.append("gt_cal_record.gtsn, ");
+        sql.append("gt_cal_record.start_date, ");
+        sql.append("gt_cal_record.complete_date, \n");
+        sql.append("gt_cal_record.cal_due_date as cr_cal_due_date, ");
+        sql.append("gt_cal_record.next_cal_date, ");
+        sql.append("gt_cal_record.V_NUMBER, \n");
+        sql.append("gt_cal_record.end_loginid, ");
+        sql.append("gt_cal_record.cal_complete, \n");
+        sql.append("gt_cal_record.certificate_num as cr_certificate_num, ");
+        sql.append("gt_cal_record.cal_adj_req, \n");
+        sql.append("gt_cal_record.ncsn, ");
+        sql.append("gt_cal_record.gtsn, ");
+        sql.append("gt_cal_record.cal_pass_fail, \n");
+        sql.append("gt_cal_record.cal_record_mtsn, ");
+        sql.append("gt_cal_record.attachment_grp as remark_grp, \n");
+        sql.append("gt_cal_record.started_by as Cal_Author, ");
+        sql.append("gt_cal_record.who_modified as Cal_Who_Modified, ");
+        sql.append("gt_cal_record.date_modified as Cal_Date_Modified \n");
+        sql.append("FROM gt_master, gt_cal_record \n");
+        sql.append("WHERE GTSN in (:gtsnList) \n");
+        sql.append("AND gt_master.Business_Unit = :businessUnit \n");
+        sql.append("AND gt_master.tool_num = gt_cal_record.tool_num \n");
+        sql.append("ORDER BY GT_CAL_RECORD.GTSN \n");
+        return sql.toString();
+    }
+
     public List<GtInactiveToolsResponseDTO> getGtInactiveToolsList(GtInactiveToolsRequestDTO req) {
         String sql = getGtInactiveToolsQueryString(req);
         Session session = sessionFactory.getCurrentSession();

@@ -1,4 +1,4 @@
-// LINT_TAG 86DEB4C8EACE1AE1FB54FC83B2F0A9773DA1709B15EB857FDA4687F26F26E2AA
+// LINT_TAG 2A58B83E4AD2B139B1BAF1E1BA5F00398C8E2E8DE26D3A76A1A099CC1B755954
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -51,6 +51,7 @@ public class RiTransactDTO {
     // non-riTransact fields
     private String manufacturerDesc;
     private String configCreated;
+    private String ncnumber;
 
     public RiTransactDTO() {
     }
@@ -357,6 +358,14 @@ public class RiTransactDTO {
     
     public void setConfigCreated(String configCreated) {
         this.configCreated = configCreated;
+    }
+
+    public String getNcnumber() {
+        return ncnumber;
+    }
+
+    public void setNcnumber(String ncnumber) {
+        this.ncnumber = ncnumber;
     }
 
     @Override

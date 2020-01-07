@@ -1,4 +1,4 @@
-// LINT_TAG 7D1BCC4ACDB8CEE561F6E24AAE76F5E8A872A92F58A7B208C462EC0BC0794A57
+// LINT_TAG 1AA4FC7F94E1251B256C5A1631552C0EA040FCB8133F9B65F9E3ED019B04DC2C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -134,6 +134,7 @@ import org.hibernate.persister.entity.AbstractEntityPersister;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 
 import java.io.IOException;
 
@@ -2959,24 +2960,36 @@ public class InterfaceToTipQaDAO {
                             continue;
                         }
 
-                        Integer configExist = woInfo.get("DOES_CONFIG_EXIST") != null ? ((Integer)woInfo.get("DOES_CONFIG_EXIST")).intValue() : 0;
-
+                        Integer configExist = null;//  woInfo.get("DOES_CONFIG_EXIST") != null ? ((Integer)woInfo.get("DOES_CONFIG_EXIST")).intValue() : 0;
+                        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                            configExist =  woInfo.get("DOES_CONFIG_EXIST") != null ? ((BigDecimal)woInfo.get("DOES_CONFIG_EXIST")).intValue() : 0;
+                        } else {
+                            configExist =  woInfo.get("DOES_CONFIG_EXIST") != null ? ((Integer)woInfo.get("DOES_CONFIG_EXIST")).intValue() : 0;
+                        }    
                         if ( configExist > 0 ) {
                             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, String.format("This serial number <%s> is already part of either an active or inactive Configuration", transTmp.getSerialnum()));
                             response = changeIntSnTransTmpRStatus(transTmp, logId, agentInfo, false);
                             continue;
                         }
 
-                        Integer bomUpperExist = woInfo.get("DOES_BOM_UPPER_EXIST") != null ? ((Integer)woInfo.get("DOES_BOM_UPPER_EXIST")).intValue() : 0;
-
+                        Integer bomUpperExist = null;
+                        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                            bomUpperExist = woInfo.get("DOES_BOM_UPPER_EXIST") != null ? ((BigDecimal)woInfo.get("DOES_BOM_UPPER_EXIST")).intValue() : 0;
+                        } else {
+                            bomUpperExist = woInfo.get("DOES_BOM_UPPER_EXIST") != null ? ((Integer)woInfo.get("DOES_BOM_UPPER_EXIST")).intValue() : 0;
+                        }  
                         if (bomUpperExist < 1) {
                             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, String.format("No BOM with an exact match was found for this Part Number <%s>, Work Order <%s> and Part Revision <%s>", transTmp.getPartNumber(), transTmp.getWorkOrder(), partRev));
                             response = changeIntSnTransTmpRStatus(transTmp, logId, agentInfo, false);
                             continue;
                         }
 
-                        Integer bomLowerExist = woInfo.get("DOES_BOM_LOWER_EXIST") != null ? ((Integer)woInfo.get("DOES_BOM_LOWER_EXIST")).intValue() : 0;
-
+                        Integer bomLowerExist = null;
+                        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                            bomLowerExist = woInfo.get("DOES_BOM_LOWER_EXIST") != null ? ((BigDecimal)woInfo.get("DOES_BOM_LOWER_EXIST")).intValue() : 0;
+                        } else {
+                            bomLowerExist = woInfo.get("DOES_BOM_LOWER_EXIST") != null ? ((Integer)woInfo.get("DOES_BOM_LOWER_EXIST")).intValue() : 0;
+                        }  
                         if (bomLowerExist < 1) {
                             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, String.format("No Lower Level BOM was found for this Part Number <%s>, Work Order <%s> and Part Revision <%s>", transTmp.getPartNumber(), transTmp.getWorkOrder(), partRev));
                             response = changeIntSnTransTmpRStatus(transTmp, logId, agentInfo, false);
@@ -2986,7 +2999,12 @@ public class InterfaceToTipQaDAO {
                         if (!Objects.isNull(buObject.getAutoCreateLotConfiguration()) &&
                                 !Objects.isNull(transTmp.getLotCode()) &&
                                 Objects.isNull(transTmp.getSerialnum())) {
-                            Integer orderQty = woInfo.get("ORDER_QRY") != null ? ((Integer)woInfo.get("ORDER_QRY")).intValue() : 0;
+                            Integer orderQty = null;
+                            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                                orderQty = woInfo.get("ORDER_QTY") != null ? ((BigDecimal)woInfo.get("ORDER_QTY")).intValue() : 0;
+                            } else {
+                                orderQty = woInfo.get("ORDER_QTY") != null ? ((Integer)woInfo.get("ORDER_QTY")).intValue() : 0;
+                            }  
                             if (orderQty > 0) {
                                 lotQty = BigDecimal.valueOf(orderQty);
                             } else {
@@ -3917,7 +3935,7 @@ public class InterfaceToTipQaDAO {
                 long newRouteRevision = 0;
                 long prevRouteRevision = 0;
                 
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Routing record: " + stgRouting.getRouteCodeId(), logs);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Routing record: " + stgRouting.getOperationCode(), logs);
                 GRouteCode gRouting = stgRoutingDAO.getGRouting(stgRouting.getRouteCode(), stgRouting.getRoutingSequenceId(), 1L, businessUnit );
                 List<GRouteOperationSteps> gRouteOperationStepsList = stgRoutingDAO.getRouteOperationStepsList(stgRouting.getRouteCode(), 1L, stgRouting.getStepOrder(), 1L, 0L, stgRouting.getRoutingSequenceId(), businessUnit);
 
@@ -3930,7 +3948,7 @@ public class InterfaceToTipQaDAO {
                      D=Delete
                      */
                     if ("A".equals(stgRouting.getTransType()) && "ROUTE".equals(stgRouting.getTypeRecord())) {
-                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Routing record: " + stgRouting.getRouteCodeId()+" Skip for Type Record 'ROUTE' ");
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Routing record: " + stgRouting.getOperationCode()+" Skip for Type Record 'ROUTE' ");
                         stgRouting.setrStatus("C");
                         stgRoutingDAO.saveRouting(stgRouting, false, logId, agentInfo, logs);
                         continue;

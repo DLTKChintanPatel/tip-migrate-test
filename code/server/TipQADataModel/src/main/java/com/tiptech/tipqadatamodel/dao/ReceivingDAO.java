@@ -1,4 +1,4 @@
-// LINT_TAG 363D68DD7CAF13C56EB1B976CDE1D8311A29BD502ACDCA5471D5193759559697
+// LINT_TAG B2A683AEA13CB4BD57F0AEFE27639696A33668CE24219F40D0AED0A3C6323140
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -840,9 +840,9 @@ public class ReceivingDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(2560);
         List<RICriteriaRecordDTO> response = new ArrayList<>();
         String riCommCritTable = "RI_COMM_CRIT";
-        if(useHistory) {
+//        if(useHistory) {
             riCommCritTable = "RI_COMM_CRIT_HIST";
-        }
+//        }
         
         sql.append("SELECT DISTINCT RI_RESULT.RI_RESULT_PK,  \n");          // 0
         sql.append("  RI_RESULT.AQL,  \n");
@@ -932,7 +932,7 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  " + riCommCritTable + ".CLASSIFICATION AS CLASSIFICATION2 \n");
 
         sql.append("FROM RI_RESULT \n");
-        sql.append("LEFT JOIN RI_NUM_RESULT ON RI_NUM_RESULT.RISN = RI_RESULT.RISN AND RI_NUM_RESULT.BUSINESS_UNIT = RI_RESULT.BUSINESS_UNIT AND RI_NUM_RESULT.CRIT_CODE = RI_RESULT.CRIT_CODE AND RI_NUM_RESULT.R_STATUS = 'A' AND (RI_NUM_RESULT.CRIT_SN = RI_RESULT.CRIT_SN OR RI_RESULT.CRIT_SN IS NULL) \n");
+        sql.append("LEFT JOIN RI_NUM_RESULT ON RI_NUM_RESULT.RISN = RI_RESULT.RISN AND RI_NUM_RESULT.BUSINESS_UNIT = RI_RESULT.BUSINESS_UNIT AND RI_NUM_RESULT.CRIT_CODE = RI_RESULT.CRIT_CODE AND RI_NUM_RESULT.R_STATUS = 'A' AND (RI_NUM_RESULT.CRIT_SN = RI_RESULT.CRIT_SN) \n");
         sql.append("LEFT JOIN RI_CRITERIA ON RI_CRITERIA.CRIT_SN = RI_RESULT.CRIT_SN AND RI_CRITERIA.CRIT_REV = RI_RESULT.CRIT_REV AND RI_CRITERIA.BUSINESS_UNIT = RI_RESULT.ORIGINATING_BUSINESS_UNIT \n");
         sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = RI_CRITERIA.COMPONENT_PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n");
         sql.append("LEFT JOIN " + riCommCritTable + " ON " + riCommCritTable + ".CRIT_CODE = RI_RESULT.CRIT_CODE AND " + riCommCritTable + ".CRIT_REV = RI_RESULT.CRIT_REV AND " + riCommCritTable + ".BUSINESS_UNIT = RI_RESULT.ORIGINATING_BUSINESS_UNIT \n");
@@ -2858,6 +2858,16 @@ public class ReceivingDAO extends BaseDAO {
     }
     
     @Transactional
+    public RiCommCrit getRiCriteriaRecord(String critCode, long critRev, String businessUnit){
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "critCode", critCode));
+        conditions.add(new QueryCondition(ConditionType.EQ, "critRev", critRev));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        RiCommCrit response = querySingle(RiCommCrit.class, conditions);
+        return response;
+    }
+    
+    @Transactional
     public RiNumCustDataCalcHist getLatestRiNumCustomDataCalcHist(long riNumResultFk) {
         Session session = sessionFactory.getCurrentSession();
         return getLatestRiNumCustomDataCalcHist(session, riNumResultFk);
@@ -2988,6 +2998,7 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("RI_TRANSACT.RI_TRANSACT_PK, \n");
         sql.append("RI_TRANSACT.SHELF_LIFE_EXPIRE, \n");
         sql.append("G_MANUFACTURER.MANUFACTURER_DESC, \n");  // 35
+        sql.append("NONCONFORM.NCNUMBER, \n");
         sql.append("(SELECT\n");
         sql.append("    CASE\n");
         sql.append("      WHEN COUNT (*) = 0\n");
@@ -3002,6 +3013,7 @@ public class ReceivingDAO extends BaseDAO {
         sql.append(") AS CONFIG_CREATED\n");
         sql.append("FROM RI_TRANSACT \n");
         sql.append("LEFT JOIN G_MANUFACTURER ON G_MANUFACTURER.MANUFACTURER = RI_TRANSACT.MANUFACTURER AND G_MANUFACTURER.BUSINESS_UNIT IN ( :buList ) \n");
+        sql.append("LEFT JOIN NONCONFORM ON NONCONFORM.NCSN = RI_TRANSACT.RI_NCSN AND NONCONFORM.BUSINESS_UNIT = RI_TRANSACT.BUSINESS_UNIT \n");
         sql.append("WHERE RI_TRANSACT.BUSINESS_UNIT = :businessUnit \n");
         sql.append("  AND RI_TRANSACT.RECEIVER_NUM = :receiveNum \n");
         sql.append("  AND RI_TRANSACT.R_STATUS = 'A' \n");
@@ -3085,7 +3097,8 @@ public class ReceivingDAO extends BaseDAO {
                 dto.setShelfLifeExpire((Date)item[34]);
             }
             dto.setManufacturerDesc((String)item[35]);
-            dto.setConfigCreated(!isNull(item[36]) ? item[36].toString() : null);
+            dto.setNcnumber((String)item[36]);
+            dto.setConfigCreated(!isNull(item[37]) ? item[37].toString() : null);
 
             result.add(dto);
         }

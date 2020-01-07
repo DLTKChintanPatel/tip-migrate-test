@@ -23,6 +23,8 @@ public class ConnectionGUI extends JFrame {
     private JButton testConnection;
     private JTextArea testConnectionStatus;
     private Boolean isNewDatabase;
+    private JLabel dbaUsernameLabel;
+    private JLabel dbaPassWordLable;
 
     public ConnectionGUI(String title) {
         setTitle(title);
@@ -49,32 +51,23 @@ public class ConnectionGUI extends JFrame {
         return dbaPasswordField;
     }
 
-//    public JButton getTestConnection() {
-//        return testConnection;
-//    }
-//
-//    public JTextArea getTestConnectionStatus() {
-//        return testConnectionStatus;
-//    }
+    public JLabel getDbaUsernameLabel() {
+        return dbaUsernameLabel;
+    }
 
+    public JLabel getDbaPassWordLable() {
+        return dbaPassWordLable;
+    }
 
 
     public JPanel createConnectionPanel() {
         JPanel connectionPanel = new JPanel(null);
-        String[] labels = { "", "Database Type", "Connection Url", "Database Name", "DBA Username", "DBA Password" };
+        String[] labels = { "", "Database Type", "Connection Url", "Database Name"};
 
         String[] databaseTypeList = {"Oracle","MSSQL"};
         final int xAxis = 183;
         final int width = 200;
         final int height = 20;
-
-//        if(connectionNameFieldActive) {
-//            connectionName = new JTextField();
-//            connectionName.setBounds(xAxis, 65, width, height);
-//            connectionPanel.add(connectionName);
-//        } else {
-//            labels[0] = "";
-//        }
 
         databaseType = new JComboBox(databaseTypeList);
         databaseType.setBounds(183,95,200,20);
@@ -157,5 +150,13 @@ public class ConnectionGUI extends JFrame {
             panel.add(jLabel);
             yAxis += 30;
         }
+
+        dbaUsernameLabel =  new JLabel(isNewDatabase ? "Username":"DBA Username", SwingConstants.RIGHT);
+        dbaUsernameLabel.setBounds(20,yAxis, 150,30);
+        panel.add(dbaUsernameLabel);
+        yAxis+=30;
+        dbaPassWordLable =  new JLabel(isNewDatabase? "Password" : "DBA Password", SwingConstants.RIGHT);
+        dbaPassWordLable.setBounds(20,yAxis , 150,30);
+        panel.add(dbaPassWordLable);
     }
 }

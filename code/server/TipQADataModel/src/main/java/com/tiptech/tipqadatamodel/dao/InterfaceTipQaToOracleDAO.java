@@ -1,4 +1,4 @@
-// LINT_TAG 44A4E7EE2AB83B3F94C67079D8D78DA7BE78498D06FD279EF0EA1ADE1530F708
+// LINT_TAG 610912FDAF744E52236ABFB55A70876A51561CE7D2A1228F86C45733D9E4738A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1330,31 +1330,6 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             }
         }
         return response;
-    }
-
-    public GWarehouse convertToGWareHouse(AgentInfoDTO agentInfo, List<Object[]> queryResult, Long logId, List<AgentLogDTO> logs) {
-        GWarehouse gWarehouse = new GWarehouse();
-        try {
-            if (queryResult.size() > 0) {
-                Object[] result = queryResult.get(0);
-
-                gWarehouse.setLocationAccept((String) result[0]);
-                gWarehouse.setLocationReject((String) result[1]);
-                gWarehouse.setLocationScrap((String) result[2]);
-                gWarehouse.setLocationMrb((String) result[3]);
-                gWarehouse.setLocationDit((String) result[4]);
-
-                gWarehouse.setLocationAcceptBin((String) result[5]);
-                gWarehouse.setLocationRejectBin((String) result[6]);
-                gWarehouse.setLocationScrapBin((String) result[7]);
-                gWarehouse.setLocationMrbBin((String) result[8]);
-                gWarehouse.setLocationDitBin((String) result[9]);
-            }
-        } catch (Exception e) {
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Exception in receiverOut: " + e.getMessage(), logs);
-        }
-        return gWarehouse;
     }
 
     public List<Object[]> getRiPoDistributions(AgentInfoDTO agentInfo, GHostTrans gHostTrans, Long logId, List<AgentLogDTO> logs) throws Exception {

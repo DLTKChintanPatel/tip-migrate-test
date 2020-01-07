@@ -1,4 +1,4 @@
-// LINT_TAG BC9EC36FC3A50E67FDB5423722199C09E07FA69F1849C2BAB7AA6458AEE02FD2
+// LINT_TAG 8231551EC8C469CEBE3E5441E6C0C6AAE8BEFDC863EDC1E512DA4035260AD149
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -34,6 +34,18 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository(value = "GtRrHeaderDAO")
 @Transactional
 public class GtRrHeaderDAO extends BaseDAO{
+    
+    public List<GageRRAnalysisObj> getGageRRAnalysisObjBySessionNumber(long gtrrsn, String businessUnit) {
+        GageRRAnalysisQueryResonseDTO response = getGageRRAnalysisQueryResult(businessUnit, gtrrsn,
+                null, null, null, null, null, null, null, null, null, null);
+        if(response != null) {
+            List<GageRRAnalysisObj> gageRRAnalysisObjList = response.getGageRRAnalysisList();
+            if(gageRRAnalysisObjList != null && !gageRRAnalysisObjList.isEmpty()) {
+                return gageRRAnalysisObjList;
+            }
+        }
+        return null;
+    }
     
     public GageRRAnalysisQueryResonseDTO getGageRRAnalysisQueryResult(String businessUnit, Number sessionNumber, String customer, String partNumber, BigDecimal nominal, BigDecimal tolerancePlus, BigDecimal toleranceMinus, String toolNum, Date dateStartedFrom, Date dateStartedTo, String performedBy, String toolFamily ){
         StringBuilder sql = new StringBuilder(256);
@@ -164,6 +176,10 @@ public class GtRrHeaderDAO extends BaseDAO{
         return response;
     }
     
+    public List<GtRrDetail> getRRDetail(long gtrrsn, String businessUnit) {
+        return getRRDetail(sessionFactory.getCurrentSession(), gtrrsn, businessUnit);
+    }
+    
     public List<GtRrDetail> getRRDetail(Session session, long gtrrsn, String businessUnit) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<GtRrDetail> criteria = builder.createQuery(GtRrDetail.class);
@@ -181,6 +197,10 @@ public class GtRrHeaderDAO extends BaseDAO{
         List<GtRrDetail> response = session.createQuery(criteria).getResultList();
         
         return response;
+    }
+    
+    public List<GtRrResults> getRRResults(long gtrrsn, String businessUnit) {
+        return getRRResults(sessionFactory.getCurrentSession(), gtrrsn, businessUnit);
     }
     
     public List<GtRrResults> getRRResults(Session session, long gtrrsn, String businessUnit) {

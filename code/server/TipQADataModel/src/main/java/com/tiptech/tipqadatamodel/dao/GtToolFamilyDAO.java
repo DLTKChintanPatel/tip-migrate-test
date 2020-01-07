@@ -1,4 +1,4 @@
-// LINT_TAG A832A403336095B35E94F91F69E586FA481D14229CD5CECFDB8D3BB76E881F3D
+// LINT_TAG E7E6710936B2EC0F19FB93EC4051AAEF833D3CDDABBA2B88F4C519E75CF2E3E1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -172,6 +172,14 @@ public class GtToolFamilyDAO extends BaseDAO {
             conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", rStatus));
         }
         List<GtToolFamily> response = queryList(GtToolFamily.class, conditions);
+        return response;
+    }
+    
+    public GtToolFamily getGtToolFamily(String toolFamily, List<String> businessUnits){
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "toolFamily", toolFamily));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnits));
+        GtToolFamily response = querySingle(GtToolFamily.class, conditions);
         return response;
     }
 }

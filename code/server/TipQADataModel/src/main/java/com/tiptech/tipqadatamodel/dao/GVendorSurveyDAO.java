@@ -1,4 +1,4 @@
-// LINT_TAG 922A5132B0BB0CA5D16BD93EA3C94403F8AB4E26BF2FE6904B7FF2AF969211B4
+// LINT_TAG 8321B5AEF5CC2D4E77FC49FD99F4497FB9AA14AEE381CDE5C040B29ECBFF6A4D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -57,7 +57,9 @@ public class GVendorSurveyDAO {
        Criteria cr = session.createCriteria(GVendorSurvey.class);
        cr.add(Restrictions.eq("businessUnit", businessUnit));
        cr.add(Restrictions.eq("supplier", supplier));
-       cr.add(Restrictions.eq("siteCode", siteCode));
+       if(siteCode != null && !siteCode.isEmpty()) {
+        cr.add(Restrictions.eq("siteCode", siteCode));
+       }
        
        List<GVendorSurvey> surveyList = cr.list();
        

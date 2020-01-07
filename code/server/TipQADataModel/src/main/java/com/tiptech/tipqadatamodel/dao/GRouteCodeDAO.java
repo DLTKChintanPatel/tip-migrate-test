@@ -1,4 +1,4 @@
-// LINT_TAG CF4051996F2727F3EE14F368BFB2A100CB923BC722C13EE969F6D453A77D1333
+// LINT_TAG BE4753E0B42715229E69DA626FC10023E0E14FB256FC0BC926A87974B2917F45
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -161,7 +161,7 @@ public class GRouteCodeDAO extends BaseDAO{
 
         if( req.getParentPlanNumber() != -1 ) {
             sql.append(" AND rc.PLAN_NUMBER = 0 ");
-        } else {
+        } else if(req.getPlanNumber() != null){
             sql.append(" AND rc.PLAN_NUMBER = :planNumber ");
         } 
 
@@ -172,7 +172,7 @@ public class GRouteCodeDAO extends BaseDAO{
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
 
-        query.setParameter("businessUnitList", businessUnitList);
+        query.setParameterList("businessUnitList", businessUnitList);
 
         if(!StringHelper.isNullorEmpty(req.getAlternate())){
             query.setParameter("alternate", req.getAlternate());
@@ -218,7 +218,7 @@ public class GRouteCodeDAO extends BaseDAO{
             query.setParameter("routeRev", req.getRouteRev());
         }
 
-        if( req.getParentPlanNumber() == -1 ){
+        if( req.getParentPlanNumber() == -1 && req.getPlanNumber() != null){
             query.setParameter("planNumber", req.getPlanNumber());
         }
 

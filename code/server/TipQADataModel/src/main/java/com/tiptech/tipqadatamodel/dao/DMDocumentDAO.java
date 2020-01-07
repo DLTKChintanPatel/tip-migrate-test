@@ -1,4 +1,4 @@
-// LINT_TAG 576AC05F2B25D1FB6FD717238BAF5BFDE07E34BB388520D8CC7DE4542F5B19C2
+// LINT_TAG 187FEEC0DBA1F8F9DE8761AB0033D660981A4E1CF7EDC4AAF018BB118282E6FD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -117,7 +117,9 @@ public class DMDocumentDAO extends BaseDAO {
         sql.append( "    AND G_DM_VENDOR_REL.BUSINESS_UNIT = DM_DOCUMENT.BUSINESS_UNIT \n" );
         sql.append( "WHERE G_DM_VENDOR_REL.BUSINESS_UNIT = :businessUnit \n" );
         sql.append( "AND G_DM_VENDOR_REL.SUPPLIER = :supplier \n" );
-        sql.append( "AND G_DM_VENDOR_REL.SITE_CODE = :siteCode\n" );
+        if(siteCode != null && !siteCode.isEmpty()) {
+            sql.append( "AND G_DM_VENDOR_REL.SITE_CODE = :siteCode\n" );
+        }
         sql.append( "UNION \n" );
         sql.append( "SELECT DM_DOCUMENT.DMSN, \n" );
         sql.append( "  DM_DOCUMENT.DOCUMENT_IDENTIFIER, \n" );
@@ -142,7 +144,10 @@ public class DMDocumentDAO extends BaseDAO {
         SQLQuery query = session.createSQLQuery( sql.toString() );
         query.setParameter( "businessUnit", businessUnit );
         query.setParameter( "supplier", supplier );
-        query.setParameter( "siteCode", siteCode );
+        
+        if(siteCode != null && !siteCode.isEmpty()) {
+            query.setParameter( "siteCode", siteCode );
+        }
 
         List<Object[]> queryResponse = query.list();
         List<DmDocumentResultDTO> response = new ArrayList();

@@ -1,4 +1,4 @@
-// LINT_TAG 54E0B3BC66B534D277249B490D5E4E3CDA6310BAA197C9332B65B8D71B89C069
+// LINT_TAG 661EE7066517FB68DD711814F30D9A0BFAD350993B55A3C7A1B590C66254D7AD
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -38,6 +38,8 @@ import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.dao.NcTracePopupDAO;
 import com.tiptech.tipqadatamodel.dao.RiFirstArticleDAO;
+import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
+import com.tiptech.tipqadatamodel.dao.RiMasterDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdAssociation;
 import com.tiptech.tipqadatamodel.domain.AcIds;
@@ -95,6 +97,8 @@ import com.tiptech.tipqadatamodel.domain.NclineD;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.RiFirstArticle;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
+import com.tiptech.tipqadatamodel.domain.RiMaster;
+import com.tiptech.tipqadatamodel.domain.RiSetup;
 import com.tiptech.tipqadatamodel.domain.RiSrcResult;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.SnTransHist;
@@ -436,6 +440,12 @@ public class NonconformanceService {
     
     @Autowired
     private AccessControlDAO accessControlDAO;
+    
+    @Autowired
+    private RiSetupDAO riSetupDAO;
+    
+    @Autowired
+    private RiMasterDAO riMasterDAO;
         
     //lgh - 12/3/2015: Portal nonconformance request is different than a standard nonconformance request in both the query and returned data.
     // please implement a new service method for standard nonconformances.
@@ -3767,7 +3777,8 @@ public class NonconformanceService {
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
         NcTypeHistDTO ncTypeHistObj = ncTypeDAO.getNcTypeHistRecord(nonconformObj.getNcType(), nonconformObj.getNcTypeRev().longValue(), businessUnitList);
         AcIdsBum acIdsBumObj = businessUnitDAO.getAcIdsBum(req.getLoginId(), req.getBusinessUnit());
-
+        List<GCauseCodes> ncCauseCodes = gCauseCodesDAO.getCauseCodesForNc(businessUnitList, ncTypeHistObj.getTypeCode(), ncTypeHistObj.getUseCcToTypeRel());
+        
         NonconformanceStatus originalStatus = NonconformanceStatus.valueOf(nonconformObj.getNcStatus().toUpperCase());
         if("WPD".equals(originalStatus.toString()) && !this.isPopup75valid(nonconformObj, response, ncTypeHistObj)){
             return response;
@@ -3782,6 +3793,7 @@ public class NonconformanceService {
                 break;
             case WCA:
                 nonconformObj = processNcToWCA(nonconformObj, acIdsBumObj, response, ncTypeHistObj);
+                this.resetRiMasterRelSkipLot(ncCauseCodes, nonconformObj, originalStatus.toString());
                 break;
             case WPD:
                 nonconformObj = processNcToWPD(nonconformObj, acIdsBumObj, response, ncTypeHistObj);
@@ -3800,6 +3812,7 @@ public class NonconformanceService {
                 break;
             case WCL:
                 nonconformObj = processNcToWCL(nonconformObj, acIdsBumObj, response, ncTypeHistObj);
+                this.resetRiMasterRelSkipLot(ncCauseCodes, nonconformObj, originalStatus.toString());
                 break;
             case CLS:
                 //do not allow lose if disposition codes prevent it.
@@ -3808,6 +3821,7 @@ public class NonconformanceService {
                     response.setMessage(validDispCode.getMessage());
                 } else {
                     nonconformObj = processNcToCLS(nonconformObj, acIdsBumObj, response, ncTypeHistObj, req);
+                    this.resetRiMasterRelSkipLot(ncCauseCodes, nonconformObj, originalStatus.toString());
                 }
                 break;
             default:
@@ -3852,6 +3866,82 @@ public class NonconformanceService {
             response.setNcRecord(nonconformRes);
         }
         return response;
+    }
+    
+    private void resetRiMasterRelSkipLot(List<GCauseCodes> ncCauseCodes, Nonconform ncRec, String oldStatus) throws Exception{
+        RiSetup riSetup = riSetupDAO.getSiConfig(ncRec.getBusinessUnit());
+        if(!isNull(riSetup) && "T".equals(riSetup.getSkipLotMrb()) && ("WCA".equals(ncRec.getNcStatus()) || "WCL".equals(ncRec.getNcStatus()) || "CLS".equals(ncRec.getNcStatus()))){
+            HashMap<String, GCauseCodes> causeCodeMap = new HashMap<>();
+            for(GCauseCodes gCauseCodes : ncCauseCodes){
+                if(isNull(causeCodeMap.get(gCauseCodes.getCauseCode()))){
+                    causeCodeMap.put(gCauseCodes.getCauseCode(), gCauseCodes);
+                }
+            }
+            List<Ncline> nclineList = null;
+            RiMaster riMaster = riMasterDAO.getRiMaster( ncRec.getNcPn(),  ncRec.getNcSupplier(),  ncRec.getNcPnRev(),  ncRec.getSiteCode(),  ncRec.getBusinessUnit());
+            if(!isNull(riMaster)){
+                if("WCA".equals(ncRec.getNcStatus())){
+                    nclineList = nonconformanceDAO.getNclines(ncRec.getNcsn(), ncRec.getBusinessUnit());
+                    for(Ncline ncline: nclineList){
+                        if(!isNullorEmpty(ncline.getCauseCode())){
+                            GCauseCodes gCauseCodes = causeCodeMap.get(ncline.getCauseCode());
+                            if(!isNull(gCauseCodes) && "T".equals(gCauseCodes.getResetSkipLot()) && "T".equals(gCauseCodes.getUpdateSkipLotWca())){
+                                riMaster.setLotsSkipped(0L);
+                                riMaster.setQualLotsCompl(0L);
+                                riMasterDAO.saveRiMaster(riMaster, userInfo.getLoginId());
+                                break;
+                            }
+                        }
+                    }
+                }
+                else if("WCL".equals(ncRec.getNcStatus()) || "CLS".equals(ncRec.getNcStatus())){
+                    switch (oldStatus) {
+                        case "WD":
+                        case "WA":
+                        case "WCL":
+                            List<NclineD> nclineDList = nonconformanceDAO.getNclinesD(ncRec.getNcsn(), ncRec.getBusinessUnit());
+                            for(NclineD nclineD: nclineDList){
+                                if(!isNullorEmpty(nclineD.getCauseCode())){
+                                    GCauseCodes gCauseCodes = causeCodeMap.get(nclineD.getCauseCode());
+                                    if(!isNull(gCauseCodes) && "T".equals(gCauseCodes.getResetSkipLot()) &&  "WCL".equals(ncRec.getNcStatus()) ? "T".equals(gCauseCodes.getUpdateSkipLotWcl()) : "T".equals(gCauseCodes.getUpdateSkipLotCls())){
+                                        riMaster.setLotsSkipped(0L);
+                                        riMaster.setQualLotsCompl(0L);
+                                        riMasterDAO.saveRiMaster(riMaster, userInfo.getLoginId());
+                                        break;
+                                    }
+                                }
+                            }   break;
+                        case "WCA":
+                            List<NclineC> nclineCList = nonconformanceDAO.getNclinesCaCo(ncRec.getNcsn(), ncRec.getBusinessUnit());
+                            for(NclineC nclineC: nclineCList){
+                                if(!isNullorEmpty(nclineC.getCaCode())){
+                                    GCauseCodes gCauseCodes = causeCodeMap.get(nclineC.getCaCode());
+                                    if(!isNull(gCauseCodes) && "T".equals(gCauseCodes.getResetSkipLot()) &&  "WCL".equals(ncRec.getNcStatus()) ? "T".equals(gCauseCodes.getUpdateSkipLotWcl()) : "T".equals(gCauseCodes.getUpdateSkipLotCls())){
+                                        riMaster.setLotsSkipped(0L);
+                                        riMaster.setQualLotsCompl(0L);
+                                        riMasterDAO.saveRiMaster(riMaster, userInfo.getLoginId());
+                                        break;
+                                    }
+                                }
+                            }   break;
+                        default:
+                            nclineList = nonconformanceDAO.getNclines(ncRec.getNcsn(), ncRec.getBusinessUnit());
+                            for(Ncline ncline: nclineList){
+                                if(!isNullorEmpty(ncline.getCauseCode())){
+                                    GCauseCodes gCauseCodes = causeCodeMap.get(ncline.getCauseCode());
+                                    if(!isNull(gCauseCodes) && "T".equals(gCauseCodes.getResetSkipLot()) && "WCL".equals(ncRec.getNcStatus()) ? "T".equals(gCauseCodes.getUpdateSkipLotWcl()) : "T".equals(gCauseCodes.getUpdateSkipLotCls())){
+                                        riMaster.setLotsSkipped(0L);
+                                        riMaster.setQualLotsCompl(0L);
+                                        riMasterDAO.saveRiMaster(riMaster, userInfo.getLoginId());
+                                        break;
+                                    }
+                                }
+                            }   
+                            break;
+                    } 
+                }
+            }
+        }
     }
     
     private boolean isPopup75valid(Nonconform ncRecord, NcProcessToNextStatusResponseDTO response, NcTypeHistDTO ncTypeHistObj){
@@ -5168,6 +5258,9 @@ public class NonconformanceService {
         Session session = sessionFactory.getCurrentSession();
         ReassignNcResponseDTO response = new ReassignNcResponseDTO();
         Nonconform ncRecord = nonconformanceDAO.getNonconformance(session, req.getNcsn(), req.getBusinessUnit());
+        if(ncRecord != null) {
+            session.detach(ncRecord);  
+        }
         NcTypeHistDTO ncTypeObj = ncTypeDAO.getNcTypeHistForBu(session, ncRecord.getNcType(), ncRecord.getNcTypeRev(), ncRecord.getBusinessUnit());
         if( StringUtils.isBlank(req.getNewNcWhoResp()) ) {
             GVendor gVendor = gVendorDAO.getGVendor(session, req.getSupplierNumber(), req.getBusinessUnit());
