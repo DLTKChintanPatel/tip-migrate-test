@@ -1,0 +1,57 @@
+/*
+   Quality Database Modification SQL Script
+   Copyright (C) TIP Technologies, Inc. 1989-2019
+    mods by: Enosis
+       date: 01/01/2019
+    versions: 10.0.0.09
+      issue: TQ-1251
+       desc: Adding GT Side report related menu items in  AC_MENU_WEB
+*/
+
+DECLARE @filename varchar(10)
+DECLARE @res int
+select @filename = 'm200107b'
+
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.09';
+if @res = 1
+Begin
+  PRINT 'skipped ' + @filename 
+  RETURN
+End
+Else
+Begin
+	PRINT 'execute ' + @filename
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+	
+	INSERT INTO AC_MENU_WEB (MENU_ID,MODULE_TYPE,MODULE_SEQ,PARENT_MENU_ID,MENU_TYPE,MENU_ITEM,MENU_ITEM_DESC)
+		VALUES (245,'GT',41,238,'S','','ASSET');
+
+	INSERT INTO AC_MENU_WEB (MENU_ID,MODULE_TYPE,MODULE_SEQ,PARENT_MENU_ID,MENU_TYPE,MENU_ITEM,MENU_ITEM_DESC)
+		VALUES (342,'GT',42,245,'F','frmGtInactiveToolsRpt','INACTIVE_ASSETS');
+
+	INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC)
+		VALUES(241, 'GT', 43, 245, 'F', 'frmGtOverdueToolsRpt', 'OVERDUE_TOOLS');
+
+	INSERT INTO AC_MENU_WEB (MENU_ID,MODULE_TYPE,MODULE_SEQ,PARENT_MENU_ID,MENU_TYPE,MENU_ITEM,MENU_ITEM_DESC)
+		VALUES (242,'GT',34,239,'F','frmGtCalibHistRpt','CALIBRATION_HISTORY');
+
+	INSERT INTO AC_MENU_WEB (MENU_ID,MODULE_TYPE,MODULE_SEQ,PARENT_MENU_ID,MENU_TYPE,MENU_ITEM,MENU_ITEM_DESC)
+		VALUES (280,'GT',46,245,'F','frmGtCurrInUseRpt','ASSETS_CURRENTLY_IN_USE');
+
+	INSERT INTO AC_MENU_WEB (MENU_ID,MODULE_TYPE,MODULE_SEQ,PARENT_MENU_ID,MENU_TYPE,MENU_ITEM,MENU_ITEM_DESC)
+		VALUES (459,'GT',44,245,'F','frmReprintRpt','REPRINT_RECEIPTS');
+
+	INSERT INTO AC_MENU_WEB (MENU_ID,MODULE_TYPE,MODULE_SEQ,PARENT_MENU_ID,MENU_TYPE,MENU_ITEM,MENU_ITEM_DESC)
+		VALUES (677,'GT',36,239,'F','frmGtPmHistRpt','PM History');
+
+	INSERT INTO AC_MENU_WEB (MENU_ID,MODULE_TYPE,MODULE_SEQ,PARENT_MENU_ID,MENU_TYPE,MENU_ITEM,MENU_ITEM_DESC)
+		VALUES (337,'GT',45,245,'F','frmGtHistInUseRpt','ASSET_HISTORY');
+		
+	-- ----------------------------------------------------------------------
+	-- This EXECUTE MUST be here to prevent this batch from running again
+	-- ----------------------------------------------------------------------
+  execute update_end_step @p_update_filename = @filename;
+end
+go
