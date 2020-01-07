@@ -1,4 +1,4 @@
-// LINT_TAG 91338F8EBE0F4C32FF623B47F31308C2E2394598E60A76173E2F0B1F716A503A
+// LINT_TAG B862E07CABDE6236E33445FA2D8C1660C06E690197DBCED05B6016080DCA77D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -28,7 +28,6 @@ import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Iterator;
 import java.util.List;
-import java.util.Objects;
 import java.util.Set;
 import java.util.stream.Collectors;
 import org.hibernate.Criteria;
@@ -1188,12 +1187,38 @@ public class OperationDAO extends BaseDAO {
         return cloneOperationCodeForPlan(operationStepMock, businessUnitList, planNumber, planRevision, whoModified, cloneRelations, saveObjectList, captureList);
     }
     
+    /**
+     * Clone an operation associated to step and populate the plan number plan revision with {@code planNumber, planRevision} of the cloned operation.
+     * If the associated operation is common then it will not clone the operation
+     * @see #cloneOperationCodeForPlan(com.tiptech.tipqadatamodel.domain.GRouteOperationSteps, java.util.List, java.lang.Long, java.lang.Long, java.lang.String, boolean, java.util.List, java.util.List, boolean) 
+     */
     public GOperation cloneOperationCodeForPlan(GRouteOperationSteps opStep, List<String> businessUnitList,
             Long planNumber, Long planRevision, String whoModified,
             boolean cloneRelations, List<Object> saveObjectList, List<GUiCustomRecords> captureList) throws SQLException {
         return cloneOperationCodeForPlan(opStep, businessUnitList, planNumber, planRevision, whoModified, cloneRelations, saveObjectList, captureList, false);
     }
     
+    /**
+     * Clone an operation associated to step and populate the plan number plan revision with {@code planNumber, planRevision} of the cloned operation.
+     * If such operation ({@code opStep.operationCode, planNumber, planRevision}) already exists, 
+     * then it will not clone the operation and return the existed operation with incremented revision (req# WR-2019-MFG-PLAN-0013.07).
+     * 
+     * @param opStep the operation step whose operation code need to be cloned (used properties: operationCode, planNumber, planRevision, businessUnit)
+     * @param businessUnitList
+     * @param planNumber plan number for the new cloned operation code
+     * @param planRevision plan revision for the new cloned operation code
+     * @param whoModified current logged in user
+     * @param cloneRelations if true, then will clone all the relations (skill level, defect code, custom element) of the operation code too
+     * @param saveObjectList list of all entities (excluding custom element) that needs to be saved
+     * @param captureList if cloneRelation true, then it will contain all the cloned custom element list
+     * @param cloneCommon if true, then operation will be cloned even if the step's operation is common, otherwise it will not clone common operation
+     * @return new cloned operation entity if the opStep operation code is not common operation and if the cloned operation does not exist in DB, or
+     *         new cloned operation entity if the opStep operation code is common operation but parameter cloneCommon is
+     *              true and if the cloned operation does not exist in DB, or
+     *         existed operation if the cloned operation already exists in DB, or
+     *         null otherwise
+     * @throws SQLException 
+     */
     public GOperation cloneOperationCodeForPlan(GRouteOperationSteps opStep, List<String> businessUnitList,
             Long planNumber, Long planRevision, String whoModified,
             boolean cloneRelations, List<Object> saveObjectList, List<GUiCustomRecords> captureList, boolean cloneCommon) throws SQLException {
@@ -1201,12 +1226,11 @@ public class OperationDAO extends BaseDAO {
         if("N/A".equals(opStep.getOperationCode())) {
             return null;
         }
-        GOperation gOp = new GOperation();
-        GOperation gOperationCode = getOperation(opStep.getOperationCode(), opStep.getPlanNumber(), opStep.getPlanRevision(), businessUnitList);
-        if(gOperationCode == null) {
-            gOperationCode = getOperation(opStep.getOperationCode(), 0L, 0L, businessUnitList);
+        GOperation sourceOperation = new GOperation();
+        GOperation sourceOperationEntity = getOperation(opStep.getOperationCode(), opStep.getPlanNumber(), opStep.getPlanRevision(), businessUnitList);
+        if(sourceOperationEntity == null) {
+            sourceOperationEntity = getOperation(opStep.getOperationCode(), 0L, 0L, businessUnitList);
         }
-        boolean isRequiredWithPlan = false;
         
         
         GOperation gOperationByPlanCheck = getOperation(opStep.getOperationCode(), planNumber, planRevision, businessUnitList);
@@ -1216,69 +1240,44 @@ public class OperationDAO extends BaseDAO {
             if(cloneCommon && "T".equals(gOperationByPlanCheck.getCommonOperation())) {
                 gOperationByPlanCheck.setCommonOperation("F");
             }
-            gOperationByPlanCheck.setRevision(1);
+            gOperationByPlanCheck.setRStatus("A");
+            gOperationByPlanCheck.setRevision(gOperationByPlanCheck.getRevision() + 1);
+            gOperationByPlanCheck.setWhoModified(whoModified);
+            gOperationByPlanCheck.setDateModified(dateUtils.getCurrentDBDate());
             return gOperationByPlanCheck;
         }
 
-        if(gOperationCode != null){
-            BeanUtils.copyProperties(gOperationCode, gOp);
-        } else{
-            GOperation gOperationByPlan = getOperation(opStep.getOperationCode(), planNumber, planRevision, businessUnitList);
-
-            if(gOperationByPlan != null){
-                isRequiredWithPlan = true;
-                BeanUtils.copyProperties(gOperationByPlan, gOp);
-            }else{
-                List<GOperation> commonOperationCodes = getCommonOperationCodeList(null, businessUnitList);
-                GOperation filteredOperationCode = commonOperationCodes.stream().filter(operation -> operation.getOperationCode().equals(opStep.getOperationCode())).findFirst().orElse(null);
-
-                if(filteredOperationCode != null){
-                    GOperation gOperationCodeFromFiltered = getOperation(filteredOperationCode.getOperationCode(), filteredOperationCode.getPlanNumber(), filteredOperationCode.getPlanRevision(), businessUnitList);
-                    if(gOperationCodeFromFiltered != null){
-                        BeanUtils.copyProperties(gOperationCodeFromFiltered, gOp);
-                    }
-                }
-            }
+        if(sourceOperationEntity != null){
+            BeanUtils.copyProperties(sourceOperationEntity, sourceOperation);
         }
 
-        Long oldOpPk = gOp.getGOperationPk();
-        Long oldRevision = gOp.getRevision();
+        Long oldOpPk = sourceOperation.getGOperationPk();
+        Long oldRevision = sourceOperation.getRevision();
+        
+        GOperation returnOperation = null;
+        
         // If the operation is already added to the planNumber(comes as parameter in this funciton), then we donot need to add this operation to plan (it will violates unique constraint)
-        if(gOp.getOperationCode() != null && (cloneCommon == true || !"T".equals(gOp.getCommonOperation())) && (!Objects.equals(gOp.getPlanNumber(), planNumber) || !Objects.equals(gOp.getPlanRevision(), planRevision))) {
-            if(!isRequiredWithPlan){
-                GOperation existingOp = getOperation(opStep.getOperationCode(), planNumber, planRevision, businessUnitList);
-                if(existingOp != null) {
-                    existingOp.setRevision(1);
-                    BeanUtils.copyProperties(existingOp, gOp);
-                    gOp.setWhoModified(whoModified);
-                    gOp.setDateModified(dateUtils.getCurrentDBDate());
-                    gOp.setRStatus("A");
-                    return gOp;
-                }
-            }
-            if("T".equals(gOp.getCommonOperation())){
-                gOp.setCommonOperation("F");
-                gOp.setRevision(1);
-            }else{
-                gOp.setRevision(1);
-            }
-            gOp.setPlanNumber(planNumber);
-            gOp.setPlanRevision(planRevision);
-            gOp.setPlanApprovalStatus("NEW");
-            gOp.setWhoModified(whoModified);
-            gOp.setDateModified(dateUtils.getCurrentDBDate());
-            gOp.setGOperationPk(0);
-            gOp.setRStatus("A");
+        if(sourceOperation.getOperationCode() != null 
+                && (cloneCommon == true || !"T".equals(sourceOperation.getCommonOperation()))) {
+            GOperation newOperation = sourceOperation;
+            newOperation.setCommonOperation("F");
+            newOperation.setRevision(1);
+            newOperation.setPlanNumber(planNumber);
+            newOperation.setPlanRevision(planRevision);
+            newOperation.setPlanApprovalStatus("NEW");
+            newOperation.setWhoModified(whoModified);
+            newOperation.setDateModified(dateUtils.getCurrentDBDate());
+            newOperation.setGOperationPk(0);
+            newOperation.setRStatus("A");
             if(captureList == null) {
                 captureList = new ArrayList<>();
             }
-            GOperation newOp = gOp;
             if(cloneRelations == true) {
                 List<GOperationToSkill> skillList = getOperationToSkillList(opStep.getOperationCode(), opStep.getPlanNumber(),  opStep.getPlanRevision(), businessUnitList);
                 skillList.forEach(skill -> {
                     GOperationToSkill newSkill = new GOperationToSkill();
                     BeanUtils.copyProperties(skill, newSkill);
-                    newSkill.setOperationCode(newOp.getOperationCode());
+                    newSkill.setOperationCode(newOperation.getOperationCode());
                     newSkill.setPlanNumber(planNumber);
                     newSkill.setPlanRevision(planRevision);
                     newSkill.setGOperationToSkillPk(0);
@@ -1288,7 +1287,7 @@ public class OperationDAO extends BaseDAO {
                 defectList.forEach(defect -> {
                     GOperationToSnDefect newDefect = new GOperationToSnDefect();
                     BeanUtils.copyProperties(defect, newDefect);
-                    newDefect.setOperationCode(newOp.getOperationCode());
+                    newDefect.setOperationCode(newOperation.getOperationCode());
                     newDefect.setPlanNumber(planNumber);
                     newDefect.setPlanRevision(planRevision);
                     newDefect.setGOperationToSnDefectPk(0);
@@ -1301,11 +1300,9 @@ public class OperationDAO extends BaseDAO {
                 customRecord.setModuleRev(oldRevision);
                 captureList.add(customRecord);
             }
-            gOp = newOp;
-        } else {
-            gOp = null;
+            returnOperation = newOperation;
         }
-        return gOp;
+        return returnOperation;
     }
     
     public boolean saveObjectListOfOperationWithCapture(List<Object> saveObjectList, List<GOperation> operationList, List<List<GUiCustomRecords> > captureList) {
