@@ -44,6 +44,16 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
         }
         this.defaultAccessType = "N";
         this.accessTypeOptions = [ "E", "V", "N" ];
+        this.accessTypeOptions = [ {
+            "id":   'E',
+            "name": this.vari[0].EDIT_ACCESS
+        }, {
+            "id":   'V',
+            "name": this.vari[0].VIEW_ONLY_ACCESS
+        }, {
+            "id":   'N',
+            "name": this.vari[0].NO_ACCESS
+        } ];
         this.domain.accessTypeChanged = false;
         if (!this.domain.currentSelectedModule) {
             $state.go('app.accesscontrol.menuitemaccess.securitygrouplist');
