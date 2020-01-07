@@ -1,4 +1,4 @@
-// LINT_TAG EE0FB37B40C235763FC218E4290AFA3C3BCD3EC8C9FE869B442D36E176EAC2AE
+// LINT_TAG 9EE0EA40856FBC911FE7A9AC80580DB8FDDDF062ADBC96B22EED9D343DE3E9C6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2327,6 +2327,11 @@ public class InterfaceToTipQaDAO {
                 "Before applying PickList records to configurations for Work Order, "+ workOrder, logs);
 
         for(Object[] upper : upperConfigs) {
+            BigDecimal newUlRev = (BigDecimal) upper[3];
+            BigDecimal oldUlRev = (BigDecimal) upper[5];
+            if(Objects.equals(newUlRev, oldUlRev)) {
+                continue;
+            }
             List<Object[]> filteredDataset = new ArrayList<>();
             for(Object[] lower : lowerConfigs) {
                 if(Objects.equals(upper[0], lower[3])) {
@@ -2404,11 +2409,12 @@ public class InterfaceToTipQaDAO {
                     for(Object[] upperConfig : upperConfigurations) {
                         BigDecimal ulsn = (BigDecimal) upperConfig[0];
                         if(Objects.equals(llUlsn, ulsn)) {
-                            BigDecimal ulRev = (BigDecimal) upperConfig[3];
-                            if(ulRev !=null) {
-                                ulRev = ulRev.add(new BigDecimal("0.001"));
+                            BigDecimal newUlRev = (BigDecimal) upperConfig[3];
+                            BigDecimal oldUlRev = (BigDecimal) upperConfig[5];
+                            if(newUlRev != null && Objects.equals(newUlRev, oldUlRev) ) {
+                                newUlRev = newUlRev.add(new BigDecimal("0.001"));
                             }
-                            upperConfig[3] = ulRev;
+                            upperConfig[3] = newUlRev;
                         }
                     }
                     if(canAdd) {
@@ -2467,7 +2473,7 @@ public class InterfaceToTipQaDAO {
         String logMessage = String.format("Exploded traceability from picklist item %s for work order %s, upper level configuration, %s, " +
                 "part, %s", String.valueOf(gWorkOrdersPickList.getPicklistSeqNo()), gWorkOrdersPickList.getWorkOrder(),String.valueOf(llUlsn), String.valueOf(lowerConfig[5]));
 
-        agentLog.addAgentLogDetails(agentInfo, logId,  EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, logMessage, logs);
+        agentLog.addAgentLogDetails(agentInfo, logId,  EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, logMessage, logs);
         addTracebility(agentInfo, lowerConfig, gWorkOrdersPickList, businessUnit, logId, logs);
     }
 
@@ -2482,7 +2488,7 @@ public class InterfaceToTipQaDAO {
         String logMessage = String.format("Exploded traceability from picklist item %s for work order %s, upper level configuration, %s, " +
                 "part, %s", String.valueOf(gWorkOrdersPickList.getPicklistSeqNo()), gWorkOrdersPickList.getWorkOrder(),String.valueOf(lowerConfig[3]), String.valueOf(lowerConfig[5]));
 
-        agentLog.addAgentLogDetails(agentInfo, logId,  EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, logMessage, logs);
+        agentLog.addAgentLogDetails(agentInfo, logId,  EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, logMessage, logs);
     }
 
     private void updateOrSaveLoweTracebility(Object[] lowerObject , String businessUnit,  boolean newRecord) throws Exception {
@@ -2516,7 +2522,7 @@ public class InterfaceToTipQaDAO {
         String logMessage = String.format("Exploded traceability from picklist item %s for work order %s, upper level configuration, %s, " +
                 "part, %s", String.valueOf(gWorkOrdersPickList.getPicklistSeqNo()), gWorkOrdersPickList.getWorkOrder(),String.valueOf(lowerConfig[3]), String.valueOf(lowerConfig[5]));
         updateOrSaveLoweTracebility(lowerConfig,businessUnit, false);
-        agentLog.addAgentLogDetails(agentInfo, logId,  EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, logMessage, logs);
+        agentLog.addAgentLogDetails(agentInfo, logId,  EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, logMessage, logs);
     }
 
     private boolean canUpdateTraceability(AgentInfoDTO agentInfo, GWorkOrdersPickList gWorkOrdersPickList, BigDecimal totalQtyIssued, Object[] lowerConfigObject,

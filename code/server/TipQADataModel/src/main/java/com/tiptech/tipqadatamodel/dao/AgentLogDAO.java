@@ -260,20 +260,49 @@ public class AgentLogDAO {
         query.setParameter("serviceType", serviceType);
         query.setParameter("processType", processType);
         query.setParameter("agentType", agentType);
-
+        
+        StringBuilder logMessage = new StringBuilder(1024);
+        logMessage.append("The Query to delete is :"+sql.toString());
+        logMessage.append(", and the runtime parameters are : D.LOG_DATE = ");
+        logMessage.append(deleteFromDate!=null ? deleteFromDate.toString() : "INPUT VALUE IS NULL");
+        logMessage.append("\n");
+        
+        logMessage.append(",BUSINESS_UNIT = ");
+        logMessage.append(businessUnit!=null ? businessUnit : "INPUT VALUE IS NULL");
+        logMessage.append("\n");
+        
+        logMessage.append(",SERVICE_TYPE = ");
+        logMessage.append(serviceType!=null ? serviceType : "INPUT VALUE IS NULL");
+        logMessage.append("\n");
+        
+        logMessage.append(",PROCESS_TYPE = ");
+        logMessage.append(processType!=null ? processType : "INPUT VALUE IS NULL");
+        logMessage.append("\n");
+        
+        logMessage.append(",AGENT_TYPE = ");
+        logMessage.append(agentType!=null ? agentType : "INPUT VALUE IS NULL");
+        logMessage.append("\n");
+        
+        
         List<Long> logIdToDelete = query.list();
-
+        logger.debug(logMessage.toString());
+        if (logIdToDelete != null) {
+            logger.debug("SIZE of items to delete is : "+logIdToDelete.size());
+        }
+        /*
+        Temporarily commenting so Muntasir can look into this issue where we cannot have in IN clause more than 2100 characters.
+        https://stackoverflow.com/questions/23045912/the-incoming-request-has-too-many-parameters-the-server-supports-a-maximum-of-2/29129807
         if (!logIdToDelete.isEmpty()) {
             // delete header
-            SQLQuery headerDeleteQuery = session.createSQLQuery("DELETE FROM G_AGENT_LOG_HEADER WHERE LOG_ID IN (:logIds)");
+            SQLQuery headerDeleteQuery = session.createSQLQuery(" DELETE FROM G_AGENT_LOG_HEADER WHERE LOG_ID IN (:logIds) ");
             headerDeleteQuery.setParameter("logIds", logIdToDelete);
             headerDeleteQuery.executeUpdate();
 
             // delete detail
-            SQLQuery detailDeleteQuery = session.createSQLQuery("DELETE FROM G_AGENT_LOG_DETAIL WHERE LOG_ID IN (:logIds)");
+            SQLQuery detailDeleteQuery = session.createSQLQuery(" DELETE FROM G_AGENT_LOG_DETAIL WHERE LOG_ID IN (:logIds) ");
             detailDeleteQuery.setParameter("logIds", logIdToDelete);
             detailDeleteQuery.executeUpdate();
-        }
+        }*/
     }
     
     public GAgentLogHeader getAgentLogHeader(long logId){

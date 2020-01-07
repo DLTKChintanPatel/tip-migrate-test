@@ -82,7 +82,7 @@ public class AgentLogPurgeExecutor implements Runnable {
                 agentLogDAO.deleteAgentLogFromDate(agent.getBusinessUnit(), agent.getMrpType(), 
                         agent.getInterfaceType(), agent.getAgentType(), removeBeforeDate);
             } catch (Exception ex) {
-                logger.error(String.format("%s: %s", AgentLogPurgeExecutor.class.getName(), ex));
+                logger.error(String.format("%s: %s", agent, ex));
                 logger.error(ex);
             }
         }
