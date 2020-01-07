@@ -1,4 +1,4 @@
-// LINT_TAG 7508E3C73194E2A0AB8FCC6239F3CC0C23D0FECD4CA8A13815FE9B41BA89F7C3
+// LINT_TAG 9EE0EA40856FBC911FE7A9AC80580DB8FDDDF062ADBC96B22EED9D343DE3E9C6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -584,6 +584,8 @@ public class InterfaceToTipQaDAO {
 
     private void updateHostVendorStatus(GVendor gVendor, String SiteCode, String masterBusinessUnit) throws Exception {
         GHostVendorStatus gHostVendorStatus = new GHostVendorStatus();
+        ZNextId zNextIdGHostVendorStatus = itemDAO.getNext("G_HOST_VENDOR_STATUS", masterBusinessUnit, "TRANS_ID");
+        gHostVendorStatus.setTransId(zNextIdGHostVendorStatus.getNextId());
         gHostVendorStatus.setVNumber(gVendor.getVNumber());
         gHostVendorStatus.setSiteCode(SiteCode);
         gHostVendorStatus.setVStatus("U");
@@ -2325,6 +2327,11 @@ public class InterfaceToTipQaDAO {
                 "Before applying PickList records to configurations for Work Order, "+ workOrder, logs);
 
         for(Object[] upper : upperConfigs) {
+            BigDecimal newUlRev = (BigDecimal) upper[3];
+            BigDecimal oldUlRev = (BigDecimal) upper[5];
+            if(Objects.equals(newUlRev, oldUlRev)) {
+                continue;
+            }
             List<Object[]> filteredDataset = new ArrayList<>();
             for(Object[] lower : lowerConfigs) {
                 if(Objects.equals(upper[0], lower[3])) {
@@ -2402,11 +2409,12 @@ public class InterfaceToTipQaDAO {
                     for(Object[] upperConfig : upperConfigurations) {
                         BigDecimal ulsn = (BigDecimal) upperConfig[0];
                         if(Objects.equals(llUlsn, ulsn)) {
-                            BigDecimal ulRev = (BigDecimal) upperConfig[3];
-                            if(ulRev !=null) {
-                                ulRev = ulRev.add(new BigDecimal("0.001"));
+                            BigDecimal newUlRev = (BigDecimal) upperConfig[3];
+                            BigDecimal oldUlRev = (BigDecimal) upperConfig[5];
+                            if(newUlRev != null && Objects.equals(newUlRev, oldUlRev) ) {
+                                newUlRev = newUlRev.add(new BigDecimal("0.001"));
                             }
-                            upperConfig[3] = ulRev;
+                            upperConfig[3] = newUlRev;
                         }
                     }
                     if(canAdd) {
@@ -2465,7 +2473,7 @@ public class InterfaceToTipQaDAO {
         String logMessage = String.format("Exploded traceability from picklist item %s for work order %s, upper level configuration, %s, " +
                 "part, %s", String.valueOf(gWorkOrdersPickList.getPicklistSeqNo()), gWorkOrdersPickList.getWorkOrder(),String.valueOf(llUlsn), String.valueOf(lowerConfig[5]));
 
-        agentLog.addAgentLogDetails(agentInfo, logId,  EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, logMessage, logs);
+        agentLog.addAgentLogDetails(agentInfo, logId,  EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, logMessage, logs);
         addTracebility(agentInfo, lowerConfig, gWorkOrdersPickList, businessUnit, logId, logs);
     }
 
@@ -2480,7 +2488,7 @@ public class InterfaceToTipQaDAO {
         String logMessage = String.format("Exploded traceability from picklist item %s for work order %s, upper level configuration, %s, " +
                 "part, %s", String.valueOf(gWorkOrdersPickList.getPicklistSeqNo()), gWorkOrdersPickList.getWorkOrder(),String.valueOf(lowerConfig[3]), String.valueOf(lowerConfig[5]));
 
-        agentLog.addAgentLogDetails(agentInfo, logId,  EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, logMessage, logs);
+        agentLog.addAgentLogDetails(agentInfo, logId,  EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, logMessage, logs);
     }
 
     private void updateOrSaveLoweTracebility(Object[] lowerObject , String businessUnit,  boolean newRecord) throws Exception {
@@ -2514,7 +2522,7 @@ public class InterfaceToTipQaDAO {
         String logMessage = String.format("Exploded traceability from picklist item %s for work order %s, upper level configuration, %s, " +
                 "part, %s", String.valueOf(gWorkOrdersPickList.getPicklistSeqNo()), gWorkOrdersPickList.getWorkOrder(),String.valueOf(lowerConfig[3]), String.valueOf(lowerConfig[5]));
         updateOrSaveLoweTracebility(lowerConfig,businessUnit, false);
-        agentLog.addAgentLogDetails(agentInfo, logId,  EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, logMessage, logs);
+        agentLog.addAgentLogDetails(agentInfo, logId,  EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, logMessage, logs);
     }
 
     private boolean canUpdateTraceability(AgentInfoDTO agentInfo, GWorkOrdersPickList gWorkOrdersPickList, BigDecimal totalQtyIssued, Object[] lowerConfigObject,
@@ -3935,7 +3943,7 @@ public class InterfaceToTipQaDAO {
                 long newRouteRevision = 0;
                 long prevRouteRevision = 0;
                 
-                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Routing record: " + stgRouting.getRouteCodeId(), logs);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Routing record: " + stgRouting.getOperationCode(), logs);
                 GRouteCode gRouting = stgRoutingDAO.getGRouting(stgRouting.getRouteCode(), stgRouting.getRoutingSequenceId(), 1L, businessUnit );
                 List<GRouteOperationSteps> gRouteOperationStepsList = stgRoutingDAO.getRouteOperationStepsList(stgRouting.getRouteCode(), 1L, stgRouting.getStepOrder(), 1L, 0L, stgRouting.getRoutingSequenceId(), businessUnit);
 
@@ -3948,7 +3956,7 @@ public class InterfaceToTipQaDAO {
                      D=Delete
                      */
                     if ("A".equals(stgRouting.getTransType()) && "ROUTE".equals(stgRouting.getTypeRecord())) {
-                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Routing record: " + stgRouting.getRouteCodeId()+" Skip for Type Record 'ROUTE' ");
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Routing record: " + stgRouting.getOperationCode()+" Skip for Type Record 'ROUTE' ");
                         stgRouting.setrStatus("C");
                         stgRoutingDAO.saveRouting(stgRouting, false, logId, agentInfo, logs);
                         continue;

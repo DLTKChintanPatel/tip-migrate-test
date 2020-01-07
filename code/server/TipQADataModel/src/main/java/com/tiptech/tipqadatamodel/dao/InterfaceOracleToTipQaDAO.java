@@ -1,4 +1,4 @@
-// LINT_TAG 47E3BB3F477F7E943291AB4BE819795F5EBFE013D4B8AA9CE6A16344971365F5
+// LINT_TAG 569B5D2D9E769F6968DAB4ADA9365B10C4DD18783837D0DB402902ED2EAD568C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -983,7 +983,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                     stgWoRouteHeader.setHostMrpType(agentInfo.getMrpType());
                                     stgWoRouteHeader.setBusinessUnit(agentInfo.getBusinessUnit());
                                     stgWoRouteHeader.setrStatus("A");
-                                    stgWoRouteHeader.setTransType((String) queryResult[1]);
+                                    stgWoRouteHeader.setTransType((String) (queryResult[1]+""));
 
                                     stgWoRouteHeader.setWorkOrder((String) queryResult[5]);
 
@@ -3645,8 +3645,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     List<Object[]> hostRouting = query.list();
                     for (Object[] queryResult : hostRouting) {
+                        
+                        String operationCodeValue = (queryResult[8] != null)? queryResult[8].toString().toUpperCase() : "  ";
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                "Routing record: " + (String) queryResult[4], logs);
+                                "Routing record: " + operationCodeValue, logs);
 
                         hostRecordDate = (Date) queryResult[0];
                         
@@ -3669,7 +3671,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgRouting.setRouteDesc((String) queryResult[5]);
                         stgRouting.setMrpRouteRev((String) queryResult[6]);
                         stgRouting.setStepOrder((queryResult[7] != null)? ((BigDecimal)queryResult[7]).longValue() : 0L); // default not given
-                        stgRouting.setOperationCode((queryResult[8] != null)? queryResult[8].toString().toUpperCase() : "  ");
+                        stgRouting.setOperationCode(operationCodeValue);
                         stgRouting.setStepOrderDesc((String) queryResult[9]);
                         stgRouting.setDeptCode((queryResult[10] != null)? queryResult[10].toString() : "");
                         stgRouting.setRoutingSequenceId((queryResult[11] != null)? ((BigDecimal)queryResult[11]).longValue() : 1L);

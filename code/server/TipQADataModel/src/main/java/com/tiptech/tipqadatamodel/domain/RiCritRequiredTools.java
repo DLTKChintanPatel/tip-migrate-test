@@ -1,5 +1,7 @@
-// LINT_TAG 770231AB8CCA5DF30553A9D36964593E1C4367ECD9BAEF1E758851FF75AA0331
+// LINT_TAG FECFDEA84E4B7AD3E59A7DFFE450CFF42A2B5432C8D9EBA9F0C94D044E347D91
 package com.tiptech.tipqadatamodel.domain;
+
+import static java.util.Objects.isNull;
 
 public class RiCritRequiredTools extends DomainBase  {
     private long riCritReqToolsPk;
@@ -16,6 +18,12 @@ public class RiCritRequiredTools extends DomainBase  {
 
     public RiCritRequiredTools(Long critSn, String critCode, Long critRev, String businessUnit) {
         super();
+        if (isNull(critSn)) {
+            critSn = 0L;
+        }
+        if (isNull(critRev)) {
+            critRev = 0L;
+        }
         this.critSn = critSn;
         this.critCode = critCode;
         this.critRev = critRev;
