@@ -9553,4 +9553,10 @@ DOWNLOAD = Download
 GAGE_AND_ASSET = Gage and Asset
 DATE_PREVENTIVE_MAINTENANCE_COMPLETED = Date Preventive Maintenance Completed
 DATE_LAST_PM = Date Last PM
-
+CHECKED_IN_BY_EMPLOYEE = Checked In by Employee
+CHECKED_OUT_BY_EMPLOYEE = Checked Out by Employee
+TRANSACTION = Transaction
+FACTORY_CODE_OR_WORK_CENTER = Factory Code / Work Center
+ISSUED_TO_LOCATION_CODE=Issued To Location Code
+DATE_OF_SHIPPER_DOCUMENT_FROM  = Date of Shipper Document From
+DATE_OF_SHIPPER_DOCUMENT_TO  = Date of Shipper Document To

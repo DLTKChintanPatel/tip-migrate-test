@@ -1,4 +1,4 @@
-// LINT_TAG EB4431AC1E78E27715CA08A6CF4DC5E7FB7EFD9CEEF0F59CD9FBCD72431B90F6
+// LINT_TAG 428156102E145A67E40F735BAC31F0953446601C5F41A1D1EEC0F73678E17905
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -34,6 +34,8 @@ import com.tiptech.tipqadatamodel.domain.GtRrResults;
 import com.tiptech.tipqadatamodel.domain.GtStockRoom;
 import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AssetHistoryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AssetHistoryResponseGroupDTO;
 import com.tiptech.tipqadatamodel.dto.CalibrationScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.CalibrationScheduleListDTO;
 import com.tiptech.tipqadatamodel.dto.CalibrationScheduleObjDTO;
@@ -42,6 +44,7 @@ import com.tiptech.tipqadatamodel.dto.GageRRAnalysisObj;
 import com.tiptech.tipqadatamodel.dto.GtCalibrationHistoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalibrationHistorySubReportDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalibrationHistorySubSubReportDTO;
+import com.tiptech.tipqadatamodel.dto.GtAssetHistoryDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalibrationScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.GtCertificationLetterDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterUsageRequestDTO;
@@ -207,6 +210,20 @@ public class GtReportService {
         return response;
     }
     
+    public ReportResponseDTO generateAssetHistory(GtAssetHistoryDTO req) throws JRException {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = "";
+        if(req.getGroupBy() && req.getTransaction().equals("E")){
+            compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"assetHistory" + File.separator + "assetHistoryWithGroupBy.jasper";
+        } else{
+            compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"assetHistory" + File.separator + "assetHistory.jasper";
+        }
+        
+        response = this.fillAssetHistory(compiledReportFilePath, req);
+        return response;
+    }
+    
     public ReportResponseDTO fillCalibrationSchedule(String compiledReportFilePath, GtCalibrationScheduleDTO req) throws JRException { 
         
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
@@ -266,6 +283,80 @@ public class GtReportService {
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
         reportService.exportToPdf(jasperPrint, response, "Calibration Schedule.pdf");
+        return response;
+    }
+    
+    public ReportResponseDTO fillAssetHistory(String compiledReportFilePath, GtAssetHistoryDTO req) throws JRException { 
+        
+        DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+        String dateTo = df.format(req.getDateCreatedTo());
+        String dateFrom = df.format(req.getDateCreatedFrom());
+        String dateRange = dateFrom + " TO " + dateTo;
+        String query = "";
+        
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        AssetHistoryResponseDTO assetHistoryResponseDTO = new AssetHistoryResponseDTO();
+        AssetHistoryResponseGroupDTO assetHistoryResponseGroupDTO = new  AssetHistoryResponseGroupDTO();
+        if(req.getTransaction().equals("E")){
+            
+            if(req.getGroupBy()){
+                assetHistoryResponseDTO = gtReportsDAO.assetHistoryResultByEmployee(req, businessUnitList);             
+            } else{
+                assetHistoryResponseGroupDTO = gtReportsDAO.assetHistoryResponseGroupByEmployee(req, businessUnitList);
+            }
+            if(req.getShowSqlQuery()){
+                StringBuilder sql = new StringBuilder(2048);
+                sql.append(gtReportsDAO.assetHistoryTransactionByEmployeeSql(req));
+                sql.append(gtReportsDAO.assetHistoryTransactionByEmployeeConditions(req, businessUnitList));
+                query = sql.toString();
+            }                      
+        } else if(req.getTransaction().equals("S")){           
+            assetHistoryResponseGroupDTO = gtReportsDAO.assetHistoryResponseGroupBySupplier(req, businessUnitList); 
+            query = assetHistoryResponseGroupDTO.getQuery();
+            
+        } else if(req.getTransaction().equals("T")){
+            assetHistoryResponseGroupDTO = gtReportsDAO.assetHistoryResponseGroupByTransfer(req, businessUnitList);      
+            query = assetHistoryResponseGroupDTO.getQuery();
+        }
+        
+        JRBeanCollectionDataSource relationDataSource;
+        
+        if(req.getTransaction().equals("E") && req.getGroupBy()){
+            relationDataSource = new JRBeanCollectionDataSource(assetHistoryResponseDTO.getgTypeListDto());
+        } else{
+            relationDataSource = new JRBeanCollectionDataSource(assetHistoryResponseGroupDTO.getAssetHistoryGTypeList());
+        }
+       
+        
+        Map parameters = new HashMap();
+        parameters.put("reportHeader", "Asset History");
+        parameters.put("relationData", relationDataSource);
+        parameters.put("dateRange", dateRange);
+        if(req.getShowSqlQuery()){
+            parameters.put("query", query);
+        } else{
+            parameters.put("query", null);
+        }       
+        if("E".equals(req.getTransaction())){
+            parameters.put("groupBy", "By Employee");
+            if(req.getGroupBy()){
+                parameters.put("reportType", "E");
+            } else{
+                parameters.put("reportType", "EW");
+            }
+        } else if("S".equals(req.getTransaction())){
+            parameters.put("groupBy", "By Supplier");
+            parameters.put("reportType", "S");
+        } else {
+            parameters.put("groupBy", "Transfer");
+            parameters.put("reportType", "T");
+        }
+
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, "Asset History.pdf");
         return response;
     }
     

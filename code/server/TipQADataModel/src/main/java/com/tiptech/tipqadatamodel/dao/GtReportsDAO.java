@@ -1,4 +1,4 @@
-// LINT_TAG 9000FE4A4CE6B0D8C1C0C8941B6B727867DD21CF455301C3CF09CF18BF2E8F54
+// LINT_TAG A9153DD61FC5A8D0AF6AFBB840C00B5A54732026ED63D137B42A768636B210DB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,12 +7,22 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtMaster;
+import com.tiptech.tipqadatamodel.dto.AssetHistoryGTypeDTO;
+import com.tiptech.tipqadatamodel.dto.AssetHistoryFactoryCodeDTO;
+import com.tiptech.tipqadatamodel.dto.AssetHistoryGTypeGroupDTO;
+import com.tiptech.tipqadatamodel.dto.AssetHistoryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AssetHistoryResponseGroupDTO;
+import com.tiptech.tipqadatamodel.dto.AssetHistoryTransactionDTO;
+import com.tiptech.tipqadatamodel.dto.AssetHistoryWorkCenterDTO;
+import com.tiptech.tipqadatamodel.dto.AssetHistoryResult;
+import com.tiptech.tipqadatamodel.dto.AssetHistoryTransactionGroupDTO;
 import com.tiptech.tipqadatamodel.dto.CalibrationScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.CalibrationScheduleObjDTO;
 import com.tiptech.tipqadatamodel.dto.CertificationLetterDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalibrationHistoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalibrationHistorySubReportDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalibrationHistorySubSubReportDTO;
+import com.tiptech.tipqadatamodel.dto.GtAssetHistoryDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalibrationScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.GtCertificationLetterDTO;
 import com.tiptech.tipqadatamodel.dto.GtInactiveToolsRequestDTO;
@@ -111,6 +121,932 @@ public class GtReportsDAO {
         }
         return response;
     }
+    
+    public StringBuilder assetHistoryTransactionByEmployeeSql(GtAssetHistoryDTO req){
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT GT_TOOL_USE.TOOL_NUM, GT_TOOL_USE.GTYPE, \n");
+        sql.append(" GT_TOOL_USE.OUT_EMPLOYEE,GT_TOOL_USE.ISSUED_TO_LOCATION,GT_TOOL_USE.IN_EMPLOYEE, \n");
+        sql.append(" GT_TOOL_USE.BUSINESS_UNIT, \n");
+        sql.append(" GT_MASTER.TOOL_NUM_DESC,GT_TOOL_USE.OUT_DATE, \n");
+        sql.append(" GT_TOOL_USE.IN_DATE, GT_TOOL_USE.WORK_CENTER, \n");
+        sql.append(" GT_TOOL_USE.DUE_DATE, GT_TOOL_USE.WORK_ORDER, \n");
+        sql.append(" GT_TOOL_USE.FACTORY_CODE,GT_TOOL_USE.OUT_LOCATION, \n");
+        sql.append(" GT_TOOL_USE.IN_LOCATION,GT_TOOL_USE.OUT_STOCK_ROOM,GT_TOOL_USE.IN_STOCK_ROOM, \n");
+        sql.append(" AC_IDS.FIRSTNAME, AC_IDS.LASTNAME FROM GT_TOOL_USE LEFT JOIN AC_IDS ON \n");
+        sql.append(" (GT_TOOL_USE.OUT_EMPLOYEE=AC_IDS.LOGINID) \n");
+        sql.append("  LEFT JOIN GT_MASTER ON \n");
+        sql.append(" (GT_TOOL_USE.TOOL_NUM=GT_MASTER.TOOL_NUM)  WHERE 1=1 \n");
+        
+        return sql;
+    }
+    
+    public StringBuilder assetHistoryTransactionBySupplierSql(GtAssetHistoryDTO req){
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT GT_VEND_USE.TOOL_NUM, GT_VEND_USE.GTYPE, \n");
+        sql.append(" GT_VEND_USE.V_NUMBER, GT_VEND_USE.SITE_CODE, \n");
+        sql.append(" GT_VEND_USE.OUT_EMPLOYEE, GT_VEND_USE.BUSINESS_UNIT, \n");
+        sql.append(" GT_VEND_USE.OUT_DATE, GT_VEND_USE.OUT_LOCATION, \n");
+        sql.append(" GT_VEND_USE.OUT_STOCK_ROOM, \n");
+        sql.append(" GT_VEND_USE.IN_EMPLOYEE,GT_VEND_USE.IN_DATE, \n");
+        sql.append(" GT_VEND_USE.IN_LOCATION, GT_MASTER.TOOL_NUM_DESC, \n");
+        sql.append(" GT_VEND_USE.IN_STOCK_ROOM,GT_VEND_USE.DUE_DATE,G_VENDOR.V_NAME, \n");
+        sql.append(" GT_VEND_USE.SHIPPER_NUMBER, GT_VEND_USE.SHIPPER_DATE FROM \n");
+        sql.append(" GT_VEND_USE LEFT JOIN G_VENDOR ON \n");
+        sql.append("(GT_VEND_USE.V_NUMBER=G_VENDOR.V_NUMBER) \n");
+        sql.append(" LEFT JOIN GT_MASTER ON \n");
+        sql.append("(GT_VEND_USE.TOOL_NUM=GT_MASTER.TOOL_NUM) \n");
+        sql.append(" WHERE 1=1 \n");
+        
+        return sql;
+    }
+    
+    public StringBuilder assetHistoryTransactionByTransferSql(GtAssetHistoryDTO req){
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT GT_TRANS_USE.TOOL_NUM, GT_TRANS_USE.GTYPE, \n");
+        sql.append(" GT_TRANS_USE.OUT_EMPLOYEE, GT_TRANS_USE.OUT_DATE, \n");
+        sql.append(" GT_TRANS_USE.BUSINESS_UNIT, GT_TRANS_USE.OUT_LOCATION, \n");
+        sql.append(" GT_TRANS_USE.OUT_STOCK_ROOM, GT_TRANS_USE.OUT_QTY, \n");
+        sql.append(" GT_TRANS_USE.IN_EMPLOYEE, GT_TRANS_USE.IN_DATE, \n");
+        sql.append(" GT_TRANS_USE.IN_LOCATION, GT_TRANS_USE.IN_STOCK_ROOM, \n");
+        sql.append(" GT_TRANS_USE.IN_QTY, GT_MASTER.TOOL_NUM_DESC, \n");
+        sql.append(" GT_TRANS_USE.OUT_TOOL_TYPE, GT_TRANS_USE.IN_TOOL_TYPE FROM GT_TRANS_USE \n");
+        sql.append(" LEFT JOIN GT_MASTER ON \n");
+        sql.append(" (GT_TRANS_USE.TOOL_NUM=GT_MASTER.TOOL_NUM) \n");
+        sql.append(" AND (GT_TRANS_USE.GTYPE=GT_MASTER.GTYPE) \n");
+        sql.append(" AND (GT_TRANS_USE.BUSINESS_UNIT=GT_MASTER.BUSINESS_UNIT) \n");
+        sql.append(" AND (GT_TRANS_USE.TOOL_NUM=GT_MASTER.TOOL_NUM) \n");
+        sql.append(" WHERE 1=1 \n");
+        
+        return sql;
+    }
+    
+    public List<AssetHistoryResult> assetHistoryResultListByEmployee(GtAssetHistoryDTO req, List<String> businuessUnitList){
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(assetHistoryTransactionByEmployeeSql(req));
+        sql.append(assetHistoryTransactionByEmployeeConditions(req, businuessUnitList));
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+            df = new SimpleDateFormat("dd/MM/yyyy");
+        }
+        if(!isNull(req.getDateCreatedFrom())){
+            query.setParameter("dateCreateFrom", df.format(req.getDateCreatedFrom()));          
+        }
+        if(!isNull(req.getDateCreatedTo())){
+            query.setParameter("dateCreateTo", df.format(req.getToAddedDate()));
+        }      
+                   
+        if(!isNullorEmpty(req.getToolNum())) {  
+             query.setParameter("toolNumber", req.getToolNum()); 
+        }
+
+        if(!isNullorEmpty(req.getWorkOrder())) {
+            query.setParameter("workOrder", req.getWorkOrder());            
+        }
+                
+        if(!isNullorEmpty(req.getCheckedInBy())) {
+            query.setParameter("checkedInBy", req.getCheckedInBy());           
+        }
+        
+        if(!isNullorEmpty(req.getCheckedOutBy())) {
+            query.setParameter("checkedOutBy", req.getCheckedOutBy());            
+        }
+        
+        if(!isNullorEmpty(req.getGtype())) {
+            query.setParameter("gType", req.getGtype());           
+        }
+        
+        query.setParameterList("businessUnitList", businuessUnitList);
+
+        if(!isNullorEmpty(req.getDescription())) {
+             query.setParameter("description", req.getDescription());
+        }
+        
+        if(!isNullorEmpty(req.getLocationCode())) {
+             query.setParameter("locationCode", req.getLocationCode());           
+        }
+        
+        if(!isNullorEmpty(req.getStockRoom())) {
+             query.setParameter("stockRoom", req.getStockRoom());            
+        }
+        
+        if(!isNullorEmpty(req.getLocation())) {
+             query.setParameter("location", req.getLocation());           
+        }
+                
+        if(!isNullorEmpty(req.getFactoryCode())) {
+             query.setParameter("factoryCode", req.getFactoryCode());           
+        }
+                
+        if(!isNullorEmpty(req.getWorkCenter())) {
+           query.setParameter("workCenter", req.getWorkCenter());           
+        }
+
+        if(!isNullorEmpty(req.getProject())) {
+            query.setParameter("project", req.getProject());           
+        }
+        
+        List<Object[]> queryResponse = query.list();
+        List<AssetHistoryResult> assetHistoryResultList = new ArrayList<>();
+        
+        for (Object item[] : queryResponse) {
+            AssetHistoryResult tmp = new AssetHistoryResult();
+            tmp.setToolNum((String) item[0]);
+            tmp.setgType((String) item[1]);
+            tmp.setOutEmployee((String) item[2]);
+            tmp.setIssuedToLocation((String) item[3]);
+            tmp.setInEmployee((String) item[4]);
+            tmp.setBusinessUnit((String) item[5]);
+            tmp.setToolNumDesc((String) item[6]);
+            tmp.setOutDate((Date)item[7]);
+            tmp.setInDate((Date)item[8]);
+            tmp.setWorkCenter(item[9] == null? "" : (String) item[9]);
+            tmp.setDueDate((Date)item[10]);
+            tmp.setWorkOrder((String) item[11]);
+            tmp.setFactoryCode(item[12] == null? "" : (String) item[12]);
+            tmp.setOutLocation((String) item[13]);
+            tmp.setInLocation((String) item[14]);
+            tmp.setOutStockRoom((String) item[15]);
+            tmp.setInStockRoom((String) item[16]);
+            tmp.setFirstName((String) item[17]);
+            tmp.setLastName((String) item[18]);
+            assetHistoryResultList.add(tmp);
+        }
+        
+        return assetHistoryResultList;
+    }
+    
+    public AssetHistoryResponseDTO assetHistoryResultByEmployee(GtAssetHistoryDTO req, List<String> businuessUnitList){
+        
+        AssetHistoryResponseDTO response = new AssetHistoryResponseDTO();
+        
+        List<AssetHistoryResult> assetHistoryResultList = assetHistoryResultListByEmployee(req, businuessUnitList);
+        
+        if(assetHistoryResultList.size() > 0){
+
+            Map<String, List<AssetHistoryResult>> map =
+             assetHistoryResultList.stream().collect(Collectors.groupingBy(w -> w.getgType()));
+
+             List<AssetHistoryGTypeDTO> assetHistoryGTypeDTOList = new ArrayList<>();
+             for (Map.Entry<String, List<AssetHistoryResult>> entry : map.entrySet()) {
+
+                 String gType = entry.getKey();
+                 List<AssetHistoryResult> groupByGType = entry.getValue();
+
+                 Map<String, List<AssetHistoryResult>> map2 = groupByGType.stream().collect(Collectors.groupingBy(w -> w.getFactoryCode())); 
+
+                 List<AssetHistoryFactoryCodeDTO> assetHistoryFactoryCodeDTOList = new ArrayList<>();
+
+                 for (Map.Entry<String, List<AssetHistoryResult>> entry2 : map2.entrySet()) {
+
+                    String factoryCode = entry2.getKey();
+                    List<AssetHistoryResult> groupByFactoryCode = entry2.getValue(); 
+
+                    Map<String, List<AssetHistoryResult>> map3 =
+                    groupByFactoryCode.stream().collect(Collectors.groupingBy(w -> w.getWorkCenter()));
+
+                    List<AssetHistoryWorkCenterDTO> assetHistoryWorkCenterDTOList = new ArrayList<>();
+
+                     for (Map.Entry<String, List<AssetHistoryResult>> entry3 : map3.entrySet()) {
+
+                         String workCenter = entry3.getKey();
+                         List<AssetHistoryResult> groupByWorkCenter = entry3.getValue();
+
+                         Map<String, List<AssetHistoryResult>> map4 =
+                         groupByWorkCenter.stream().collect(Collectors.groupingBy(w -> w.getOutEmployee()));
+
+                         List<AssetHistoryTransactionDTO> assetHistoryTransactionDTOList = new ArrayList<>();
+
+                         for (Map.Entry<String, List<AssetHistoryResult>> entry4 : map4.entrySet()) {
+
+                             String logInId = entry4.getKey();                            
+                             List<AssetHistoryResult> groupByLogInID = entry4.getValue();
+                             String fname = groupByLogInID.get(0).getFirstName();
+                             String lname = groupByLogInID.get(0).getLastName();
+
+                             List<AssetHistoryResult> assetHistoryResultArrayList = new ArrayList<>();
+
+                            for(AssetHistoryResult exp : groupByLogInID){
+                                AssetHistoryResult assetHistoryResult = new AssetHistoryResult(exp.getgType(), exp.getToolNum(), exp.getToolNumDesc(), exp.getOutEmployee(), exp.getIssuedToLocation(), exp.getInEmployee(), exp.getBusinessUnit(), exp.getOutDate(), exp.getDueDate(), exp.getWorkCenter(), exp.getWorkOrder(), exp.getFactoryCode(), exp.getOutLocation(), exp.getInLocation(), exp.getInStockRoom(), exp.getOutStockRoom(), exp.getFirstName(), exp.getLastName(), exp.getInDate());
+                                assetHistoryResultArrayList.add(assetHistoryResult);           
+                            }
+
+                             AssetHistoryTransactionDTO assetHistoryTransactionDTO = new AssetHistoryTransactionDTO(fname, lname, logInId, assetHistoryResultArrayList); 
+                             assetHistoryTransactionDTOList.add(assetHistoryTransactionDTO);
+                         }
+
+                         AssetHistoryWorkCenterDTO assetHistoryWorkCenterDTO = new AssetHistoryWorkCenterDTO(workCenter, assetHistoryTransactionDTOList);
+                         assetHistoryWorkCenterDTOList.add(assetHistoryWorkCenterDTO);
+                     }          
+
+                     AssetHistoryFactoryCodeDTO assetHistoryFactoryCodeDTO = new AssetHistoryFactoryCodeDTO(factoryCode, assetHistoryWorkCenterDTOList);
+                     assetHistoryFactoryCodeDTOList.add(assetHistoryFactoryCodeDTO);
+                 }
+
+                 AssetHistoryGTypeDTO assetHistoryGTypeDTO = new AssetHistoryGTypeDTO(gType, assetHistoryFactoryCodeDTOList);
+                 assetHistoryGTypeDTOList.add(assetHistoryGTypeDTO);
+             }
+
+            response.setgTypeListDto(assetHistoryGTypeDTOList);
+        } else{
+            List<AssetHistoryGTypeDTO> assetHistoryGTypeDTOList = new ArrayList<>();
+            List<AssetHistoryFactoryCodeDTO> assetHistoryFactoryCodeDTOList = new ArrayList<>();
+            List<AssetHistoryWorkCenterDTO> assetHistoryWorkCenterDTOList = new ArrayList<>();
+            List<AssetHistoryTransactionDTO> assetHistoryTransactionDTOList = new ArrayList<>();
+            List<AssetHistoryResult> assetHistoryResultArrayList = new ArrayList<>();
+            AssetHistoryResult assetHistoryResult = new AssetHistoryResult();
+            assetHistoryResultArrayList.add(assetHistoryResult);
+            AssetHistoryTransactionDTO assetHistoryTransactionDTO = new AssetHistoryTransactionDTO("", "", "", assetHistoryResultArrayList); 
+            assetHistoryTransactionDTOList.add(assetHistoryTransactionDTO);
+            AssetHistoryWorkCenterDTO assetHistoryWorkCenterDTO = new AssetHistoryWorkCenterDTO("", assetHistoryTransactionDTOList);
+            assetHistoryWorkCenterDTOList.add(assetHistoryWorkCenterDTO);
+            AssetHistoryFactoryCodeDTO assetHistoryFactoryCodeDTO = new AssetHistoryFactoryCodeDTO("", assetHistoryWorkCenterDTOList);
+            assetHistoryFactoryCodeDTOList.add(assetHistoryFactoryCodeDTO);
+            AssetHistoryGTypeDTO assetHistoryGTypeDTO = new AssetHistoryGTypeDTO("", assetHistoryFactoryCodeDTOList);
+            assetHistoryGTypeDTOList.add(assetHistoryGTypeDTO);
+            response.setgTypeListDto(assetHistoryGTypeDTOList);
+        }
+       
+        
+        return response;
+    }
+    
+    public AssetHistoryResponseGroupDTO assetHistoryResponseGroupByEmployee(GtAssetHistoryDTO req, List<String> businuessUnitList){
+
+        AssetHistoryResponseGroupDTO response = new AssetHistoryResponseGroupDTO();
+        
+        List<AssetHistoryResult> assetHistoryResultList = assetHistoryResultListByEmployee(req, businuessUnitList);
+        
+        if(assetHistoryResultList.size() > 0){
+
+            Map<String, List<AssetHistoryResult>> map =
+            assetHistoryResultList.stream().collect(Collectors.groupingBy(w -> w.getgType()));
+
+           List<AssetHistoryGTypeGroupDTO> assetHistoryGTypeGroupDTOList = new ArrayList<>();
+
+            for (Map.Entry<String, List<AssetHistoryResult>> entry : map.entrySet()) {
+                String gType = entry.getKey();
+                List<AssetHistoryResult> groupByGType = entry.getValue();
+
+                Map<String, List<AssetHistoryResult>> map2 =
+                groupByGType.stream().collect(Collectors.groupingBy(w -> w.getOutEmployee()));
+
+                List<AssetHistoryTransactionGroupDTO> assetHistoryTransactionGroupDTOList = new ArrayList<>();
+
+                 for (Map.Entry<String, List<AssetHistoryResult>> entry2 : map2.entrySet()) {
+
+                      String logInId = entry2.getKey();
+                      List<AssetHistoryResult> groupByLogInId = entry2.getValue();
+                      List<AssetHistoryResult> assetHistoryResultArrayList = new ArrayList<>();
+
+                      String fname = groupByLogInId.get(0).getFirstName();
+                      String lname = groupByLogInId.get(0).getLastName();
+
+                      for(AssetHistoryResult exp : groupByLogInId){
+                           AssetHistoryResult assetHistoryResult = new AssetHistoryResult(exp.getgType(), exp.getToolNum(), exp.getToolNumDesc(), exp.getOutEmployee(), exp.getIssuedToLocation(), exp.getInEmployee(), exp.getBusinessUnit(), exp.getOutDate(), exp.getDueDate(), exp.getWorkCenter(), exp.getWorkOrder(), exp.getFactoryCode(), exp.getOutLocation(), exp.getInLocation(), exp.getInStockRoom(), exp.getOutStockRoom(), exp.getFirstName(), exp.getLastName(), exp.getInDate());
+                           assetHistoryResultArrayList.add(assetHistoryResult);           
+                      }
+
+                      AssetHistoryTransactionGroupDTO assetHistoryTransactionGroupDTO = new AssetHistoryTransactionGroupDTO(fname, lname, logInId ,assetHistoryResultArrayList);
+                      assetHistoryTransactionGroupDTOList.add(assetHistoryTransactionGroupDTO);
+                 }
+
+                 AssetHistoryGTypeGroupDTO assetHistoryGTypeGroupDTO = new AssetHistoryGTypeGroupDTO(gType,assetHistoryTransactionGroupDTOList );
+                 assetHistoryGTypeGroupDTOList.add(assetHistoryGTypeGroupDTO);
+            }        
+
+            response.setAssetHistoryGTypeList(assetHistoryGTypeGroupDTOList);
+        } else{
+            
+             List<AssetHistoryGTypeGroupDTO> assetHistoryGTypeGroupDTOList = new ArrayList<>();
+             List<AssetHistoryTransactionGroupDTO> assetHistoryTransactionGroupDTOList = new ArrayList<>();
+             
+             List<AssetHistoryResult> assetHistoryResultArrayList = new ArrayList<>();             
+             AssetHistoryResult assetHistoryResult = new AssetHistoryResult();
+             assetHistoryResultArrayList.add(assetHistoryResult);       
+             
+             AssetHistoryTransactionGroupDTO assetHistoryTransactionGroupDTO = new AssetHistoryTransactionGroupDTO("", "", "" ,assetHistoryResultArrayList);             
+             assetHistoryTransactionGroupDTOList.add(assetHistoryTransactionGroupDTO);
+             
+             AssetHistoryGTypeGroupDTO assetHistoryGTypeGroupDTO = new AssetHistoryGTypeGroupDTO("",assetHistoryTransactionGroupDTOList );
+             assetHistoryGTypeGroupDTO.setAssetHistoryTransactionResult(assetHistoryTransactionGroupDTOList);
+             assetHistoryGTypeGroupDTOList.add(assetHistoryGTypeGroupDTO);
+             response.setAssetHistoryGTypeList(assetHistoryGTypeGroupDTOList);
+            
+        }
+         
+        return response;
+    }
+    
+    public AssetHistoryResponseGroupDTO assetHistoryResponseGroupBySupplier(GtAssetHistoryDTO req, List<String> businuessUnitList){
+
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(assetHistoryTransactionBySupplierSql(req));
+        sql.append(assetHistoryTransactionBySupplierConditions(req, businuessUnitList));
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        
+        DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+            df = new SimpleDateFormat("dd/MM/yyyy");
+        }
+        if(!isNull(req.getDateCreatedFrom())){
+        }  query.setParameter("dateCreatedFrom", df.format(req.getDateCreatedFrom())); 
+        if(!isNull(req.getDateCreatedTo())){
+        }  query.setParameter("dateCreatedTo", df.format(req.getToAddedDate())); 
+                   
+        if(!isNullorEmpty(req.getToolNum())) {
+          query.setParameter("toolNumber", req.getToolNum());             
+        } 
+     
+        if(!isNullorEmpty(req.getCheckedInBy())) {
+            query.setParameter("checkedInBy", req.getCheckedInBy());            
+        }
+        
+        if(!isNullorEmpty(req.getCheckedOutBy())) {
+           query.setParameter("checkedOutBy", req.getCheckedOutBy());            
+        }
+        
+        if(!isNullorEmpty(req.getGtype())) {
+            query.setParameter("gType", req.getGtype());            
+        }
+        
+        if(!isNullorEmpty(req.getDescription())) {
+          query.setParameter("description", req.getDescription());            
+        }
+        
+         query.setParameterList("businuessUnitList", businuessUnitList); 
+         
+        if(!isNullorEmpty(req.getStockRoom())) {
+           query.setParameter("stockRoom", req.getStockRoom());            
+        }
+        
+        if(!isNullorEmpty(req.getLocation())) {
+           query.setParameter("location", req.getLocation());            
+        }
+
+        if(!isNullorEmpty(req.getShipperNumber())) {
+            query.setParameter("shipperNumber", req.getShipperNumber()); 
+        }
+        
+        if(!isNull(req.getDateShipperFrom())){
+            query.setParameter("shipperDateFrom", df.format(req.getDateShipperFrom())); 
+        }
+        if(!isNull(req.getDateShipperTo())){
+            query.setParameter("shipperDateTo", df.format(req.getDateShipperTo())); 
+        }   
+                
+        if(!isNullorEmpty(req.getSupplier())) {
+            query.setParameter("supplier", req.getSupplier());            
+        }
+
+        if(!isNullorEmpty(req.getProject())) {
+            query.setParameter("project", req.getProject());   
+        }
+
+        List<Object[]> queryResponse = query.list();
+        List<AssetHistoryResult> assetHistoryResultList = new ArrayList<>();
+        
+        for (Object item[] : queryResponse) {
+            AssetHistoryResult tmp = new AssetHistoryResult();
+            tmp.setToolNum((String) item[0]);
+            tmp.setgType((String) item[1]);
+            tmp.setvNumber((String) item[2]);
+            tmp.setSiteCode((String) item[3]);            
+            tmp.setOutEmployee((String) item[4]);
+            tmp.setBusinessUnit((String) item[5]);
+            tmp.setOutDate((Date)item[6]);
+            tmp.setOutLocation((String) item[7]);
+            tmp.setOutStockRoom((String) item[8]);
+            tmp.setInEmployee((String) item[9]);
+            tmp.setInDate((Date)item[10]);
+            tmp.setInLocation((String) item[11]);
+            tmp.setToolNumDesc((String) item[12]);
+            tmp.setInStockRoom((String) item[13]);
+            tmp.setDueDate((Date)item[14]);
+            tmp.setvName((String) item[15]);
+            tmp.setShipperNumber((String) item[16]);
+            tmp.setShipperDate((Date)item[17]);
+            assetHistoryResultList.add(tmp);
+        }
+        
+        AssetHistoryResponseGroupDTO response = new AssetHistoryResponseGroupDTO();
+        response.setQuery(sql.toString());
+        
+        if(assetHistoryResultList.size() > 0){
+            
+            Map<String, List<AssetHistoryResult>> map =
+            assetHistoryResultList.stream().collect(Collectors.groupingBy(w -> w.getgType()));
+
+            List<AssetHistoryGTypeGroupDTO> assetHistoryGTypeGroupDTOList = new ArrayList<>();
+
+             for (Map.Entry<String, List<AssetHistoryResult>> entry : map.entrySet()) {
+                 String gType = entry.getKey();
+                 List<AssetHistoryResult> groupByGType = entry.getValue();
+
+                 Map<String, List<AssetHistoryResult>> map2 =
+                 groupByGType.stream().collect(Collectors.groupingBy(w -> w.getvNumber()));
+
+                 List<AssetHistoryTransactionGroupDTO> assetHistoryTransactionGroupDTOList = new ArrayList<>();
+
+                  for (Map.Entry<String, List<AssetHistoryResult>> entry2 : map2.entrySet()) {
+
+                       String vNumber = entry2.getKey();
+                       List<AssetHistoryResult> groupByVNumber = entry2.getValue();
+                       List<AssetHistoryResult> assetHistoryResultArrayList = new ArrayList<>();
+
+                       String vName = groupByVNumber.get(0).getvName();
+
+                       for(AssetHistoryResult exp : groupByVNumber){
+                            AssetHistoryResult assetHistoryResult = new AssetHistoryResult(exp.getgType(), exp.getToolNum(), exp.getToolNumDesc(), exp.getOutEmployee(), exp.getInEmployee(), exp.getBusinessUnit(), exp.getOutDate(), exp.getInDate(), exp.getDueDate(), exp.getOutLocation(), exp.getInLocation(), exp.getInStockRoom(), exp.getOutStockRoom(), exp.getvNumber(), exp.getSiteCode(), exp.getvName(), exp.getShipperNumber(), exp.getShipperDate());
+                            assetHistoryResultArrayList.add(assetHistoryResult);           
+                       }
+
+                       AssetHistoryTransactionGroupDTO assetHistoryTransactionGroupDTO = new AssetHistoryTransactionGroupDTO(vNumber, vName, assetHistoryResultArrayList);
+                       assetHistoryTransactionGroupDTOList.add(assetHistoryTransactionGroupDTO);
+                  }
+
+                  AssetHistoryGTypeGroupDTO assetHistoryGTypeGroupDTO = new AssetHistoryGTypeGroupDTO(gType,assetHistoryTransactionGroupDTOList );
+                  assetHistoryGTypeGroupDTOList.add(assetHistoryGTypeGroupDTO);
+             }        
+
+             response.setAssetHistoryGTypeList(assetHistoryGTypeGroupDTOList);
+        } else{
+            List<AssetHistoryGTypeGroupDTO> assetHistoryGTypeGroupDTOList = new ArrayList<>();
+            List<AssetHistoryTransactionGroupDTO> assetHistoryTransactionGroupDTOList = new ArrayList<>();
+            List<AssetHistoryResult> assetHistoryResultArrayList = new ArrayList<>();
+            AssetHistoryResult assetHistoryResult = new AssetHistoryResult();
+            assetHistoryResultArrayList.add(assetHistoryResult);  
+            AssetHistoryTransactionGroupDTO assetHistoryTransactionGroupDTO = new AssetHistoryTransactionGroupDTO("", "", assetHistoryResultArrayList);
+            assetHistoryTransactionGroupDTOList.add(assetHistoryTransactionGroupDTO);
+            AssetHistoryGTypeGroupDTO assetHistoryGTypeGroupDTO = new AssetHistoryGTypeGroupDTO("",assetHistoryTransactionGroupDTOList );
+            assetHistoryGTypeGroupDTOList.add(assetHistoryGTypeGroupDTO);
+            response.setAssetHistoryGTypeList(assetHistoryGTypeGroupDTOList);
+        }
+         
+        return response;
+    }
+    
+    public AssetHistoryResponseGroupDTO assetHistoryResponseGroupByTransfer(GtAssetHistoryDTO req, List<String> businuessUnitList){
+
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(assetHistoryTransactionByTransferSql(req));
+        sql.append(assetHistoryTransactionByTransactionConditions(req, businuessUnitList));
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        
+        DateFormat df = new SimpleDateFormat("MM/dd/yyyy");       
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+            df = new SimpleDateFormat("dd/MM/yyyy");        
+        }
+        if(!isNull(req.getDateCreatedFrom())){
+            query.setParameter("dateCreatedFrom", df.format(req.getDateCreatedFrom()));         
+        }
+        if(!isNull(req.getDateCreatedTo())){
+            query.setParameter("dateCreatedTo", df.format(req.getToAddedDate()));         
+        }      
+                   
+        if(!isNullorEmpty(req.getToolNum())) {
+            query.setParameter("toolNum", req.getToolNum());                     
+        }
+     
+        if(!isNullorEmpty(req.getCheckedInBy())) {
+           query.setParameter("checkedInBy", req.getCheckedInBy());                     
+        }
+        
+        if(!isNullorEmpty(req.getCheckedOutBy())) {
+            query.setParameter("checkedOutBy", req.getCheckedOutBy());                     
+        }
+        
+        if(!isNullorEmpty(req.getGtype())) {
+            query.setParameter("gType", req.getGtype());                     
+        }
+        
+        if(!isNullorEmpty(req.getDescription())) {
+            query.setParameter("description", req.getDescription());                     
+        }
+
+        query.setParameterList("businuessUnitList", businuessUnitList);         
+         
+        if(!isNullorEmpty(req.getStockRoom())) {
+           query.setParameter("stockRoom", req.getStockRoom());                    
+        }
+        
+        if(!isNullorEmpty(req.getLocation())) {
+           query.setParameter("location", req.getLocation());                     
+        }
+
+
+        List<Object[]> queryResponse = query.list();
+        List<AssetHistoryResult> assetHistoryResultList = new ArrayList<>();
+        
+        for (Object item[] : queryResponse) {
+            AssetHistoryResult tmp = new AssetHistoryResult();
+            tmp.setToolNum((String) item[0]);
+            tmp.setgType((String) item[1]);
+            tmp.setOutEmployee((String) item[2]);
+            tmp.setOutDate((Date)item[3]);
+            tmp.setBusinessUnit((String)item[4]);
+            tmp.setOutLocation((String) item[5]);
+            tmp.setOutStockRoom((String) item[6]);
+            tmp.setOutQty((String)item[7]);
+            tmp.setInEmployee((String) item[8]);
+            tmp.setInDate((Date)item[9]);
+            tmp.setInLocation((String) item[10]);
+            tmp.setInStockRoom((String) item[11]);
+            tmp.setInQty((String)item[12]);
+            tmp.setToolNumDesc((String) item[13]);
+            tmp.setOutToolType((String) item[14]);
+            tmp.setInToolType((String) item[15]);
+            assetHistoryResultList.add(tmp);
+        }
+        
+        AssetHistoryResponseGroupDTO response = new AssetHistoryResponseGroupDTO();
+        response.setQuery(sql.toString());
+        
+        if(assetHistoryResultList.size() > 0){
+            Map<String, List<AssetHistoryResult>> map =
+            assetHistoryResultList.stream().collect(Collectors.groupingBy(w -> w.getgType()));
+
+            List<AssetHistoryGTypeGroupDTO> assetHistoryGTypeGroupDTOList = new ArrayList<>();
+
+             for (Map.Entry<String, List<AssetHistoryResult>> entry : map.entrySet()) {
+                 String gType = entry.getKey();
+                 List<AssetHistoryResult> groupByGType = entry.getValue();
+
+                 Map<String, List<AssetHistoryResult>> map2 =
+                 groupByGType.stream().collect(Collectors.groupingBy(w -> w.getToolNum()));
+
+                 List<AssetHistoryTransactionGroupDTO> assetHistoryTransactionGroupDTOList = new ArrayList<>();
+
+                  for (Map.Entry<String, List<AssetHistoryResult>> entry2 : map2.entrySet()) {
+
+                       String toolNumber = entry2.getKey();
+                       List<AssetHistoryResult> groupByToolNumber = entry2.getValue();
+                       List<AssetHistoryResult> assetHistoryResultArrayList = new ArrayList<>();
+
+                       String toolDesc = groupByToolNumber.get(0).getToolNumDesc();
+
+                       for(AssetHistoryResult exp : groupByToolNumber){
+                            AssetHistoryResult assetHistoryResult = new AssetHistoryResult(exp.getgType(), exp.getToolNum(), exp.getToolNumDesc(), exp.getOutEmployee(), exp.getInEmployee(), exp.getBusinessUnit(), exp.getOutDate(), exp.getInDate(), exp.getOutLocation(), exp.getInLocation(), exp.getInStockRoom(), exp.getOutStockRoom(), exp.getOutQty(), exp.getInQty(), exp.getOutToolType(), exp.getInToolType());
+                            assetHistoryResultArrayList.add(assetHistoryResult);           
+                       }
+
+                       AssetHistoryTransactionGroupDTO assetHistoryTransactionGroupDTO = new AssetHistoryTransactionGroupDTO();
+                       assetHistoryTransactionGroupDTO.setToolNum(toolNumber);
+                       assetHistoryTransactionGroupDTO.setToolNumDesc(toolDesc);
+                       assetHistoryTransactionGroupDTO.setAssetHistoryResult(assetHistoryResultArrayList);
+                       assetHistoryTransactionGroupDTOList.add(assetHistoryTransactionGroupDTO);
+                  }
+
+                  AssetHistoryGTypeGroupDTO assetHistoryGTypeGroupDTO = new AssetHistoryGTypeGroupDTO(gType,assetHistoryTransactionGroupDTOList );
+                  assetHistoryGTypeGroupDTOList.add(assetHistoryGTypeGroupDTO);
+             }        
+
+             response.setAssetHistoryGTypeList(assetHistoryGTypeGroupDTOList);
+        } else{
+             List<AssetHistoryGTypeGroupDTO> assetHistoryGTypeGroupDTOList = new ArrayList<>();
+             List<AssetHistoryTransactionGroupDTO> assetHistoryTransactionGroupDTOList = new ArrayList<>();
+             List<AssetHistoryResult> assetHistoryResultArrayList = new ArrayList<>();
+             AssetHistoryResult assetHistoryResult = new AssetHistoryResult();
+             assetHistoryResultArrayList.add(assetHistoryResult); 
+             AssetHistoryTransactionGroupDTO assetHistoryTransactionGroupDTO = new AssetHistoryTransactionGroupDTO();
+             assetHistoryTransactionGroupDTO.setToolNum("");
+             assetHistoryTransactionGroupDTO.setToolNumDesc("");
+             assetHistoryTransactionGroupDTO.setAssetHistoryResult(assetHistoryResultArrayList);
+             assetHistoryTransactionGroupDTOList.add(assetHistoryTransactionGroupDTO);
+             AssetHistoryGTypeGroupDTO assetHistoryGTypeGroupDTO = new AssetHistoryGTypeGroupDTO("",assetHistoryTransactionGroupDTOList );
+             assetHistoryGTypeGroupDTOList.add(assetHistoryGTypeGroupDTO);
+             response.setAssetHistoryGTypeList(assetHistoryGTypeGroupDTOList);
+        }
+         
+        return response;
+    }
+    
+    public StringBuilder assetHistoryTransactionByEmployeeConditions(GtAssetHistoryDTO req, List<String> businuessUnitList) {
+        StringBuilder sql = new StringBuilder(1024);
+        if(!isNull(req.getDateCreatedFrom())){
+            sql.append(" AND (GT_TOOL_USE.OUT_DATE >= :dateCreateFrom) \n");
+        }
+        if(!isNull(req.getDateCreatedTo())){
+            sql.append(" AND (GT_TOOL_USE.OUT_DATE < :dateCreateTo) \n");
+        }      
+                   
+        if(!isNullorEmpty(req.getToolNum())) {
+            if(req.getToolNum().contains("%")){
+                sql.append(" AND  (GT_TOOL_USE.TOOL_NUM LIKE :toolNumber) \n");
+            } else {
+                sql.append(" AND  (GT_TOOL_USE.TOOL_NUM = :toolNumber) \n");
+            }
+            
+        }
+
+        if(!isNullorEmpty(req.getWorkOrder())) {
+            if(req.getWorkOrder().contains("%")){
+                sql.append(" AND  (GT_TOOL_USE.WORK_ORDER LIKE :workOrder) \n");
+            } else {
+                sql.append(" AND  (GT_TOOL_USE.WORK_ORDER = :workOrder) \n");
+            }
+            
+        }
+                
+        if(!isNullorEmpty(req.getCheckedInBy())) {
+            if(req.getCheckedInBy().contains("%")){
+                sql.append(" AND  (GT_TOOL_USE.IN_EMPLOYEE LIKE :checkedInBy) \n");
+            } else {
+                sql.append(" AND  (GT_TOOL_USE.IN_EMPLOYEE = :checkedInBy) \n");
+            }
+            
+        }
+        
+        if(!isNullorEmpty(req.getCheckedOutBy())) {
+            if(req.getCheckedOutBy().contains("%")){
+                sql.append(" AND  (GT_TOOL_USE.OUT_EMPLOYEE LIKE :checkedOutBy) \n");
+            } else {
+                sql.append(" AND  (GT_TOOL_USE.OUT_EMPLOYEE = :checkedOutBy) \n");
+            }
+            
+        }
+        
+        if(!isNullorEmpty(req.getGtype())) {
+            if(req.getGtype().contains("%")){
+                sql.append(" AND  (GT_TOOL_USE.GTYPE LIKE :gType) \n");
+            } else {
+                sql.append(" AND  (GT_TOOL_USE.GTYPE = :gType) \n");
+            }
+            
+        }
+        
+        sql.append(" AND  (GT_TOOL_USE.BUSINESS_UNIT IN (:businessUnitList)) \n");
+        
+        if(!isNullorEmpty(req.getDescription())) {
+            if(req.getDescription().contains("%")){
+                sql.append(" AND  (GT_MASTER.TOOL_NUM_DESC LIKE :description) \n");
+            } else {
+                sql.append(" AND  (GT_MASTER.TOOL_NUM_DESC = :description) \n");
+            }
+            
+        }
+        
+        if(!isNullorEmpty(req.getLocationCode())) {
+            if(req.getLocationCode().contains("%")){
+                sql.append(" AND  (GT_TOOL_USE.ISSUED_TO_LOCATION LIKE :locationCode) \n");
+            } else {
+                sql.append(" AND  (GT_TOOL_USE.ISSUED_TO_LOCATION = :locationCode) \n");
+            }
+            
+        }
+        
+        if(!isNullorEmpty(req.getStockRoom())) {
+            if(req.getStockRoom().contains("%")){
+                sql.append(" AND  (GT_TOOL_USE.OUT_STOCK_ROOM LIKE :stockRoom) \n");
+            } else {
+                sql.append(" AND  (GT_TOOL_USE.OUT_STOCK_ROOM = :stockRoom) \n");
+            }
+            
+        }
+        
+        if(!isNullorEmpty(req.getLocation())) {
+            if(req.getLocation().contains("%")){
+                sql.append(" AND  (GT_TOOL_USE.OUT_LOCATION LIKE :location) \n");
+            } else {
+                sql.append(" AND  (GT_TOOL_USE.OUT_LOCATION = :location) \n");
+            }
+            
+        }
+                
+        if(!isNullorEmpty(req.getFactoryCode())) {
+            if(req.getFactoryCode().contains("%")){
+                sql.append(" AND  (GT_TOOL_USE.FACTORY_CODE LIKE :factoryCode) \n");
+            } else {
+                sql.append(" AND  (GT_TOOL_USE.FACTORY_CODE = :factoryCode) \n");
+            }
+            
+        }
+                
+        if(!isNullorEmpty(req.getWorkCenter())) {
+            if(req.getWorkCenter().contains("%")){
+                sql.append(" AND  (GT_TOOL_USE.WORK_CENTER LIKE :workCenter) \n");
+            } else {
+                sql.append(" AND  (GT_TOOL_USE.WORK_CENTER = :workCenter) \n");
+            }
+            
+        }
+
+        if(!isNullorEmpty(req.getProject())) {
+            if(req.getProject().contains("%")){
+                sql.append(" AND  (GT_TOOL_USE.PROJECT LIKE :project) \n");
+            } else {
+                sql.append(" AND  (GT_TOOL_USE.PROJECT = :project) \n");
+            }
+            
+        }
+        
+        if(req.getGroupBy()){
+            sql.append(" ORDER BY GT_TOOL_USE.GTYPE ASC,GT_TOOL_USE.FACTORY_CODE ASC, \n ");
+            sql.append(" GT_TOOL_USE.WORK_CENTER ASC, GT_TOOL_USE.OUT_EMPLOYEE ASC, GT_TOOL_USE.TOOL_NUM ASC \n");
+        } else{
+            sql.append(" ORDER BY GT_TOOL_USE.GTYPE ASC, GT_TOOL_USE.OUT_EMPLOYEE ASC, GT_TOOL_USE.TOOL_NUM ASC \n ");
+        }
+        
+        
+        return sql;
+    }
+    
+    public StringBuilder assetHistoryTransactionBySupplierConditions(GtAssetHistoryDTO req, List<String> businuessUnitList) {
+        StringBuilder sql = new StringBuilder(1024);
+        if(!isNull(req.getDateCreatedFrom())){
+            sql.append(" AND (GT_VEND_USE.OUT_DATE >= :dateCreatedFrom) \n");
+        }
+        if(!isNull(req.getDateCreatedTo())){
+            sql.append(" AND (GT_VEND_USE.OUT_DATE < :dateCreatedTo) \n");
+        }      
+                   
+        if(!isNullorEmpty(req.getToolNum())) {
+            if(req.getToolNum().contains("%")){
+                sql.append(" AND  (GT_VEND_USE.TOOL_NUM LIKE :toolNumber) \n");
+            } else {
+                sql.append(" AND  (GT_VEND_USE.TOOL_NUM = :toolNumber) \n");
+            }
+            
+        }
+     
+        if(!isNullorEmpty(req.getCheckedInBy())) {
+            if(req.getCheckedInBy().contains("%")){
+                sql.append(" AND  (GT_VEND_USE.IN_EMPLOYEE LIKE :checkedInBy) \n");
+            } else {
+                sql.append(" AND  (GT_VEND_USE.IN_EMPLOYEE = :checkedInBy) \n");
+            }
+            
+        }
+        
+        if(!isNullorEmpty(req.getCheckedOutBy())) {
+            if(req.getCheckedOutBy().contains("%")){
+                sql.append(" AND  (GT_VEND_USE.OUT_EMPLOYEE LIKE :checkedOutBy) \n");
+            } else {
+                sql.append(" AND  (GT_VEND_USE.OUT_EMPLOYEE = :checkedOutBy) \n");
+            }
+            
+        }
+        
+        if(!isNullorEmpty(req.getGtype())) {
+            if(req.getGtype().contains("%")){
+                sql.append(" AND  (GT_VEND_USE.GTYPE LIKE :gType) \n");
+            } else {
+                sql.append(" AND  (GT_VEND_USE.GTYPE = :gType) \n");
+            }
+            
+        }
+        
+        if(!isNullorEmpty(req.getDescription())) {
+            if(req.getDescription().contains("%")){
+                sql.append(" AND  (GT_MASTER.TOOL_NUM_DESC LIKE :description) \n");
+            } else {
+                sql.append(" AND  (GT_MASTER.TOOL_NUM_DESC = :description) \n");
+            }
+            
+        }
+        
+        sql.append(" AND  (GT_VEND_USE.BUSINESS_UNIT IN (:businuessUnitList)) \n");
+         
+        if(!isNullorEmpty(req.getStockRoom())) {
+            if(req.getStockRoom().contains("%")){
+                sql.append(" AND  (GT_VEND_USE.OUT_STOCK_ROOM LIKE :stockRoom) \n");
+            } else {
+                sql.append(" AND  (GT_VEND_USE.OUT_STOCK_ROOM = :stockRoom) \n");
+            }
+            
+        }
+        
+        if(!isNullorEmpty(req.getLocation())) {
+            if(req.getLocation().contains("%")){
+                sql.append(" AND  (GT_VEND_USE.OUT_LOCATION LIKE :location) \n");
+            } else {
+                sql.append(" AND  (GT_VEND_USE.OUT_LOCATION = :location) \n");
+            }
+            
+        }
+
+     if(!isNullorEmpty(req.getShipperNumber())) {
+            if(req.getShipperNumber().contains("%")){
+                sql.append(" AND  (GT_VEND_USE.SHIPPER_NUMBER LIKE :shipperNumber) \n");
+            } else {
+                sql.append(" AND  (GT_VEND_USE.SHIPPER_NUMBER = :shipperNumber) \n");
+            }           
+        }
+        
+        if(!isNull(req.getDateShipperFrom())){
+            sql.append(" AND (GT_VEND_USE.SHIPPER_DATE >= :shipperDateFrom) \n");
+        }
+        if(!isNull(req.getDateShipperTo())){
+            sql.append(" AND (GT_VEND_USE.SHIPPER_DATE < :shipperDateTo) \n");
+        }   
+                
+        if(!isNullorEmpty(req.getSupplier())) {
+            if(req.getSupplier().contains("%")){
+                sql.append(" AND  (GT_VEND_USE.V_NUMBER LIKE :supplier) \n");
+            } else {
+                sql.append(" AND  (GT_VEND_USE.V_NUMBER = :supplier) \n");
+            }
+            
+        }
+
+        if(!isNullorEmpty(req.getProject())) {
+            if(req.getProject().contains("%")){
+                sql.append(" AND  (GT_VEND_USE.SITE_CODE LIKE :project) \n");
+            } else {
+                sql.append(" AND  (GT_VEND_USE.SITE_CODE = :project) \n");
+            }            
+        }
+
+        sql.append(" ORDER BY GT_VEND_USE.GTYPE ASC, GT_VEND_USE.V_NUMBER ASC \n ");
+
+        return sql;
+    }
+    
+    public StringBuilder assetHistoryTransactionByTransactionConditions(GtAssetHistoryDTO req, List<String> businuessUnitList) {
+        StringBuilder sql = new StringBuilder(1024);
+        if(!isNull(req.getDateCreatedFrom())){
+            sql.append(" AND (GT_TRANS_USE.OUT_DATE >= :dateCreatedFrom) \n");
+        }
+        if(!isNull(req.getDateCreatedTo())){
+            sql.append(" AND (GT_TRANS_USE.OUT_DATE < :dateCreatedTo) \n");
+        }      
+                   
+        if(!isNullorEmpty(req.getToolNum())) {
+            if(req.getToolNum().contains("%")){
+                sql.append(" AND  (GT_TRANS_USE.TOOL_NUM LIKE :toolNum) \n");
+            } else {
+                sql.append(" AND  (GT_TRANS_USE.TOOL_NUM = :toolNum) \n");
+            }
+            
+        }
+     
+        if(!isNullorEmpty(req.getCheckedInBy())) {
+            if(req.getCheckedInBy().contains("%")){
+                sql.append(" AND  (GT_TRANS_USE.IN_EMPLOYEE LIKE :checkedInBy) \n");
+            } else {
+                sql.append(" AND  (GT_TRANS_USE.IN_EMPLOYEE = :checkedInBy) \n");
+            }
+            
+        }
+        
+        if(!isNullorEmpty(req.getCheckedOutBy())) {
+            if(req.getCheckedOutBy().contains("%")){
+                sql.append(" AND  (GT_TRANS_USE.OUT_EMPLOYEE LIKE :checkedOutBy) \n");
+            } else {
+                sql.append(" AND  (GT_TRANS_USE.OUT_EMPLOYEE = :checkedOutBy) \n");
+            }
+            
+        }
+        
+        if(!isNullorEmpty(req.getGtype())) {
+            if(req.getGtype().contains("%")){
+                sql.append(" AND  (GT_TRANS_USE.GTYPE LIKE :gType) \n");
+            } else {
+                sql.append(" AND  (GT_TRANS_USE.GTYPE = :gType) \n");
+            }
+            
+        }
+        
+        if(!isNullorEmpty(req.getDescription())) {
+            if(req.getDescription().contains("%")){
+                sql.append(" AND  (GT_MASTER.TOOL_NUM_DESC LIKE :description) \n");
+            } else {
+                sql.append(" AND  (GT_MASTER.TOOL_NUM_DESC = :description) \n");
+            }
+            
+        }
+        
+        sql.append(" AND  (GT_TRANS_USE.BUSINESS_UNIT IN (:businuessUnitList)) \n");
+         
+        if(!isNullorEmpty(req.getStockRoom())) {
+            if(req.getStockRoom().contains("%")){
+                sql.append(" AND  (GT_TRANS_USE.OUT_STOCK_ROOM LIKE :stockRoom) \n");
+            } else {
+                sql.append(" AND  (GT_TRANS_USE.OUT_STOCK_ROOM = :stockRoom) \n");
+            }
+            
+        }
+        
+        if(!isNullorEmpty(req.getLocation())) {
+            if(req.getLocation().contains("%")){
+                sql.append(" AND  (GT_TRANS_USE.OUT_LOCATION LIKE :location) \n");
+            } else {
+                sql.append(" AND  (GT_TRANS_USE.OUT_LOCATION = :location) \n");
+            }
+            
+        }
+
+        sql.append(" ORDER BY GT_TRANS_USE.GTYPE ASC, GT_TRANS_USE.TOOL_NUM ASC \n ");
+
+        return sql;
+    }
+    
     
     public List<CalibrationScheduleObjDTO> calibrationScheduleObj(GtCalibrationScheduleDTO req, List<String> businuessUnitList, String groupBy, String groupByToolType, String groupByStockRoom){
         StringBuilder sql = new StringBuilder(2048);
