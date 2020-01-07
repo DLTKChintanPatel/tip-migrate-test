@@ -1,0 +1,164 @@
+// LINT_TAG BD2A6ACCBECF062A3F4A2E4FD87CD8550BAB0A5EC8CB02B521B8AB231D1279EF
+'use strict';
+import CodeMaintenanceController from '../codeMaintenance.controller';
+import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
+import { openToolTypeFindForm } from '../../common/toolTypeFindForm/toolTypeFindForm.controller';
+import { openStockRoomLocFindForm } from '../../common/stockRoomLocFindForm/stockRoomLocFindForm.controller';
+import { openStockRoomFindForm } from '../../common/stockRoomFindForm/stockRoomFindForm.controller';
+import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
+import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
+
+class gtOverdueAssetsController extends CodeMaintenanceController {
+    constructor(gtOverdueAssetsService, dataService, $state, codemaintenancedomain, $stateParams, $q, $scope) {
+        super('gtOverdueAssets', dataService, codemaintenancedomain, $state, $stateParams, $q, $scope);
+        this.dataService = dataService;
+        this.scope = $scope;
+        this.domain = codemaintenancedomain;
+        this.gtOverdueAssetsService = gtOverdueAssetsService;
+        this.record = {};
+        this.vari = this.dataService.returnLanguage();
+        this.userData = this.dataService.getUser().getUserData();
+        this.activate();
+    }
+
+    activate() {
+        if (this.userData.gtData) {
+            this.record.gtype = this.userData.gtData.gtype;
+            this.record.stockRoom = this.userData.gtData.stockRoom;
+            this.record.transactionBy = "E";
+            this.record.dateCreatedTo = new Date();
+            let toDate = new Date();
+            toDate.setDate(toDate.getDate() - 30);
+            this.record.dateCreatedFrom = toDate;
+        }
+    }
+
+    monthDiff(d1, d2) {
+        var months;
+        months = (d2.getFullYear() - d1.getFullYear()) * 12;
+        months -= d1.getMonth() + 1;
+        months += d2.getMonth();
+        return months <= 0 ? 0 : months;
+    }
+
+    triggerReport() {
+        let month = this.monthDiff(this.record.dateCreatedFrom, this.record.dateCreatedTo);
+        console.log(month);
+        if (month >= 0) {
+            let params = this.prepParamsForReport();
+            this.gtOverdueAssetsService.printgtOverdueAssetsReport(params).then(result => {
+                var contentDispositionHeader = result.headers('Content-Disposition');
+                var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
+                var file = new Blob([result.data], { "type": 'octet/stream' });
+                let dllink = document.createElement('a');
+                dllink.href = window.URL.createObjectURL(file);
+                dllink.setAttribute("download", fileName);
+                document.body.appendChild(dllink);
+                dllink.click();
+                document.body.removeChild(dllink);
+                this.domain.downloadReportScope = undefined;
+                angular.element('#downloadCommentsModel').modal('hide');
+            });
+        } else {
+            this.scope.$emit("SET_WARNING_MESS", "Enter valid date range");
+            angular.element('#warningMess').modal('show');
+        }
+    }
+
+    prepParamsForReport() {
+        let params = {
+            "dateCreatedFrom": this.record.dateCreatedFrom,
+            "dateCreatedTo": this.record.dateCreatedTo,
+            "locationCode": this.record.locationCode ? this.record.locationCode : "",
+            "employee": this.record.employee ? this.record.employee.toLowerCase() : "",
+            "supplier": this.record.supplier ? this.record.supplier : "",
+            "assetType": this.record.gtype ? this.record.gtype : "",
+            "stockRoomLocation": this.record.stockRoomlocation ? this.record.stockRoomlocation : "",
+            "stockRoom": this.record.stockRoom ? this.record.stockRoom : "",
+            "transactionBy": this.record.transactionBy,
+            "showSqlQuery": this.record.showSqlQuery,
+            "businessUnit": this.userData.businessUnit,
+        };
+
+        return params;
+    }
+
+    openSupplierFindForm() {
+        angular.element('#supplierQuery').modal('show');
+        openSupplierFindForm(this);
+    }
+
+    supplierFindFormGridClickOK(selectedRow) {
+        angular.element('#supplierQuery').modal('hide');
+        this.record.supplier = selectedRow.supplierNumber;
+    }
+
+    openLocationCodeFindForm() {
+        angular.element('#locationQuery').modal('show');
+        let findFormParams = {};
+        findFormParams.moduleType = "GT";
+        openLocationFindForm(this, findFormParams, false);
+    }
+
+    locationFindFormGridClickOK(data) {
+        angular.element('#locationQuery').modal('hide');
+        this.record.locationCode = data[0].locateCode;
+    }
+
+    openEmployeeFindForm() {
+        this.loginIdFind = "Employee";
+        angular.element('#loginIdQuery').modal('show');
+        openLoginIdFindForm(this, false);
+    }
+
+    loginIdFindFormGridClickOK(data) {
+        angular.element('#loginIdQuery').modal('hide');
+        this.record.employee = data[0].loginId;
+    }
+
+    openAssetTypeFindForm() {
+        angular.element('#toolTypeFindFormQuery').modal('show');
+        openToolTypeFindForm(this);
+    }
+
+    toolTypeFindFormGridClickOK(row) {
+        angular.element('#toolTypeFindFormQuery').modal('hide');
+        if (row.length > 0) {
+            this.record.gtype = row[0].gtype;
+        }
+    }
+
+    openStockRoomLocationFindForm() {
+        angular.element('#stockRoomFamilyQuery').modal('show');
+        openStockRoomLocFindForm(this);
+    }
+
+    stockRoomLocFindFormGridClickOK(rows) {
+        if (rows.length > 0) {
+            this.record.stockRoomlocation = rows[0].location;
+        }
+        angular.element('#stockRoomFamilyQuery').modal('hide');
+    }
+
+    openStockRoomForm() {
+        angular.element('#stockRoomFindFormQuery').modal('show');
+        openStockRoomFindForm(this);
+    }
+
+    stockRoomFindFormGridClickOK(row) {
+        angular.element('#stockRoomFindFormQuery').modal('hide');
+        if (row.length > 0) {
+            this.record.stockRoom = row[0].stockRoom;
+        }
+    }
+
+    changeReportOption(value) {
+        if (value == true) {
+            this.record.supplier = "";
+            this.record.siteCode = "";
+            this.siteCodeList = [];
+        }
+    }
+}
+
+export default gtOverdueAssetsController;
