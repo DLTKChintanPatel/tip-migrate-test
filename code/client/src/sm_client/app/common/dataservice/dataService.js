@@ -1,4 +1,4 @@
-// LINT_TAG C64E3A10771EF989D22A176328BE04CD4D4BF81BA52EF3B4651755653EE69DCB
+// LINT_TAG E6D33028D28DA6AEB8D8D669DCFE429DEF0A5BDAD550BBD6CD00D5A0874C0FCD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8476,6 +8476,10 @@ class DataService {
 
     printgtOverdueAssetsReport(params) {
         return this.doPut('/gt/generateOverdueAssetsReport', params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    printGtPmHistoryReport(params) {
+        return this.doPut('/gt/generatePmHistoryReport', params, undefined, { "responseType": "arraybuffer" });
     }
 
     static factory($q, $http, restService) {
