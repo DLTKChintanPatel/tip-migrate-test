@@ -7,6 +7,11 @@ class MenuItemAccessDetailsService {
     }
 
     getListGridColumns(lang) {
+        var accessTypes = [
+            { "dbValue": "E", "dispValue": "Edit Access" },
+            { "dbValue": "V", "dispValue": "View Only Access" },
+            { "dbValue": "N", "dispValue": "No Access" }
+        ].sort((x, y) => x.dbValue.localeCompare(y.dbValue));
         let defaultColumnConfig = {
             allowFiltering: false,
             allowGrouping: false,
@@ -29,7 +34,9 @@ class MenuItemAccessDetailsService {
             dataField: 'accessType',
             caption: lang.ACCESS_TYPE,
             lookup:{
-                dataSource: ['E','V','N'],
+                dataSource: accessTypes,
+                valueExpr:   'dbValue',
+                displayExpr: 'dispValue'
             },
             ...defaultColumnConfig
         }];

@@ -1,4 +1,4 @@
-// LINT_TAG F8613AED6A21981D9A8CCBADD1B6672D55BA1F875A124DF2BABD6D69AA9691FE
+// LINT_TAG 38A6E1409CAFA1DDCD5FE847859C776EF9D96A011E63B43F5A43105D2E3842EB
 'use strict';
 import $log from 'hlog';
 import IpTypeParamsController from '../ipTypeParams.controller';
@@ -105,10 +105,10 @@ class IpTypeParamsActivationController extends IpTypeParamsController {
                 }
             });
         };
-        editorConfig.readOnly = 'vm.domain.setScreenAccess()';
+        editorConfig.readOnly = '!vm.domain.setScreenAccess()';
         editorConfig.bindingOptions = {
             "value":    'vm.reportHeaderCommentsText',
-            "readOnly": 'vm.domain.setScreenAccess()',
+            "readOnly": '!vm.domain.setScreenAccess()',
             "disabled": 'false'
         };
         return editorConfig;
@@ -128,10 +128,10 @@ class IpTypeParamsActivationController extends IpTypeParamsController {
                 }
             });
         };
-        editorConfig.readOnly = 'vm.domain.setScreenAccess()';
+        editorConfig.readOnly = '!vm.domain.setScreenAccess()';
         editorConfig.bindingOptions = {
             "value":    'vm.reportFooterCommentsText',
-            "readOnly": 'vm.domain.setScreenAccess()',
+            "readOnly": '!vm.domain.setScreenAccess()',
             "disabled": 'false'
         };
         return editorConfig;

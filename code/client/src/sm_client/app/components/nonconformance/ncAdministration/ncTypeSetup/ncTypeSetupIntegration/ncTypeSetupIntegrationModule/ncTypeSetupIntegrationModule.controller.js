@@ -13,7 +13,16 @@ class ncTypeSetupIntegrationModuleController extends ncTypeSetupController {
         this.ncTypeSetupIntegrationModuleService = ncTypeSetupIntegrationModuleService;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-        this.nmpOptions = ['N','M','P'];
+        this.nmpOptions = [ {
+            "id":   'N',
+            "name": this.vari[0].NMP_NO_MESSAGE 
+        }, {
+            "id":   'M',
+            "name": this.vari[0].NMP_MESSAGE 
+        }, {
+            "id":   'P',
+            "name": this.vari[0].NMP_PREVENT
+        } ];
         this.statusOptions = ['NEW','SPR','WCA','WPD','WD','WA','WCL'];
         this.manageScreenAccess();
 

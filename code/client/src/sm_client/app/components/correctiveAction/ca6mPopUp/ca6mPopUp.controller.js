@@ -1,4 +1,4 @@
-// LINT_TAG 728F5A59B014421DB93D0FAE31034F3964CF5460A882257368291C905CE179B6
+// LINT_TAG FA1A3D5DADB6FBE7DA65D91F20393D39B024E7EF17736DDC16BE66B28A649BCE
 
 'use strict';
 import $log from 'hlog';
@@ -112,10 +112,14 @@ class Ca6mPopUpController {
 
     getPopupData() {
         let params = {
-            "casn":         parentScope.caLineItem.casn,
-            "caLetter":     parentScope.caLineItem.caLetter,
-            "businessUnit": parentScope.caLineItem.businessUnit
+            "casn":         parentScope.caRecord.casn,
+            "businessUnit": parentScope.caRecord.businessUnit
         };
+        if (parentScope.caLineItem) {
+            params.caLetter = parentScope.caLineItem.caLetter;
+        } else {
+            params.caLetter = " ";
+        }
         this.dataService.getCa6MPopupData(params).then(data => {
             if (data.data.message) {
                 this.showWarningMessage(data.data.message);
@@ -125,13 +129,17 @@ class Ca6mPopUpController {
                 this.ca6mPopupData = data.data.ca6MPopupData;
                 if (this.ca6mPopupData == null) {
                     this.ca6mPopupData = {
-                        "casn":           parentScope.caLineItem.casn,
-                        "caLetter":       parentScope.caLineItem.caLetter,
-                        "businessUnit":   parentScope.caLineItem.businessUnit,
-                        "priamryCause":   0,
+                        "casn":           parentScope.caRecord.casn,
+                        "businessUnit":   parentScope.caRecord.businessUnit,
+                        "primaryCause":   0,
                         "secondaryCause": 0,
                         "tertiaryCause":  0
                     };
+                    if (parentScope.caLineItem) {
+                        this.ca6mPopupData.caLetter = parentScope.caLineItem.caLetter;
+                    } else {
+                        this.ca6mPopupData.caLetter = " ";
+                    }
                 }
                 this.setupCauseSelections();
             }

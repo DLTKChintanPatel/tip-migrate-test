@@ -1,4 +1,4 @@
-// LINT_TAG C3FA30C8D2E04A9744E393CEDBAB528041128A87083F5A74FDC18D462FF6F029
+// LINT_TAG 4778AE49360843EAEB1351702444777B82A00F62A4A14EE31E2BCAFF64DCCC0F
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -6,6 +6,7 @@ import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/re
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import GridController from '../../grid/grid.controller';
 import CorrectiveActionController from '../correctiveAction.controller';
+import { openCa6mPopUp } from '../ca6mPopUp/ca6mPopUp.controller';
 import { openCaSupplierRecoveryPopUp } from '../caSupplierRecoveryPopUp/caSupplierRecoveryPopUp.controller';
 
 class caCauseCorrectiveActionController extends CorrectiveActionController {
