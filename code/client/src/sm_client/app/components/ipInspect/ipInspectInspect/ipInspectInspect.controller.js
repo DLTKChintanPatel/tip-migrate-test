@@ -1,4 +1,4 @@
-// LINT_TAG 378A068674499903F8BA5933DFECD8FCC69632982D3781981B408F04281A9320
+// LINT_TAG 923042B2E08E1D5F7E26366E8B6D0F42F91C6FA2657A3CC466E1159C544C40EA
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1080,7 +1080,7 @@ class IpInspectInspectController extends IpInspectController {
             "allowProprietary":    false,
             "canShowProprietary":  false,
             "businessUnit":        "",
-            "attachmentGrp":       0,
+            "attachmentGrp":       this.selectedCriteria ? this.selectedCriteria.resultAttachmentGrp : 0,
             "viewingDoc":          false
         };
         this.instructionEditAttachSettings = {
