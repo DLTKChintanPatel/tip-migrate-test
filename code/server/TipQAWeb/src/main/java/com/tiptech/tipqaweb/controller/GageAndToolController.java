@@ -1,4 +1,4 @@
-// LINT_TAG 17B53E288CFE8AC20907958FA0BC064C5033663FB85361DA92DF3726BED4082D
+// LINT_TAG C7908ADF8B534296CD5B09FFCEF6688537FC3E798B4CCE075F4AC8C6202C4991
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -46,13 +46,17 @@ import com.tiptech.tipqadatamodel.dto.DeleteGtProcessRowRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GageRRAnalysisQueryResonseDTO;
 import com.tiptech.tipqadatamodel.dto.GetCalRecordRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetCalRecordResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtCalibrationHistoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalibrationScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.GtCertificationLetterDTO;
+import com.tiptech.tipqadatamodel.dto.GtInactiveToolsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtOverdueAssetsReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtPmScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.GtPreviewCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtPreviewCritResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcCalibResultsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtReprintReceiptsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtResultToolUsageRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtResultToolUsageResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolFamilyRequestDTO;
@@ -99,6 +103,7 @@ import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -1104,6 +1109,116 @@ public class GageAndToolController {
             response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
             //response.setMessage("Service failed due to unexpected exception.");
 
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/gt/gtInactiveTools", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> downloadGtInactiveToolsReport(@RequestBody GtInactiveToolsRequestDTO req) {
+        ResponseEntity<byte[]> response = null;
+        try {
+            ReportResponseDTO attachment = gtReportService.generateInactiveToolsReport(req);
+            byte[] contents = attachment.getAttachment();
+
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+            ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                    .filename(attachment.getFilename())
+                    .build();
+            headers.setContentDisposition(contentDisposition);
+            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/gt/generateOverdueAssetsReport", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> downloadGtOverdueAssetsReport(@RequestBody GtOverdueAssetsReportRequestDTO request) {
+        ResponseEntity<byte[]> response = null;
+        try {
+            if (request.validate()) {
+                ReportResponseDTO attachment = gtReportService.generateGtOverdueAssetsReport(request);
+                byte[] contents = attachment.getAttachment();
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_PDF);
+                String filename = attachment.getFilename();
+                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                        .filename(filename)
+                        .build(); 
+                headers.setContentDisposition(contentDisposition);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }
+        } catch (Exception e) {
+            logger.error("Error in OverdueAssets Report generation: " + e.getCause().getMessage());
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/gt/gtCalibrationHistory", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
+    public ResponseEntity<byte[]> gtCalibrationHistory(@ModelAttribute GtCalibrationHistoryRequestDTO req) {
+        ResponseEntity<byte[]> response = null;
+        try {
+            if (req != null) {
+
+                ReportResponseDTO attachment = gtReportService.generateCalibrationHistory(req);
+
+                byte[] contents = attachment.getAttachment();
+
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                String filename = attachment.getFilename();
+                headers.setContentDispositionFormData("attachment", filename);
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }
+
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+            //response.setMessage("Service failed due to unexpected exception.");
+
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/gt/gtReprintReceipts", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
+    public ResponseEntity<byte[]> gtReprintReceipts(@ModelAttribute GtReprintReceiptsRequestDTO request) {
+        ResponseEntity<byte[]> response = null;
+        try {
+            if (request.validate()) {
+                ReportResponseDTO attachment = gtReportService.gtReprintReceipts(request);
+                byte[] contents = attachment.getAttachment();
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                String filename = attachment.getFilename();
+                headers.setContentDispositionFormData("attachment", filename);
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
         }
         return response;
     }
