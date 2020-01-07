@@ -226,12 +226,7 @@
                     </div>
                     <div class="col-md-5">
                         <select class="form-control" ng-disabled="vm.screenIsViewOnly" ng-change="vm.geMrpVersions()" ng-model="vm.queryData.mrpType">
-                            <option ng-hide=!vm.domain.currentSelectedRecord.licenseInfo.iDeltek value="DELTEK">DELTEK</option>
-                            <option ng-hide=!vm.domain.currentSelectedRecord.licenseInfo.iInfor value="INFOR">INFOR</option>
-                            <option ng-hide=!vm.domain.currentSelectedRecord.licenseInfo.iManu value="MANUGISTICS">MANUGISTICS</option>
-                            <option ng-hide=!vm.domain.currentSelectedRecord.licenseInfo.iOracle value="ORACLE">ORACLE</option>
-                            <option ng-hide=!vm.domain.currentSelectedRecord.licenseInfo.iSAP value="SAP">SAP</option>
-                            <option ng-hide=!vm.domain.currentSelectedRecord.licenseInfo.iGeneric value="TIPQA">TIPQA</option> 
+                            <option ng-repeat="select in vm.mrpTypes" value="{{select}}">{{vm.getVariMessage(select) ? vm.getVariMessage(select) : select}}</option>
                         </select>
                     </div>
                     <div class="col-md-3">

@@ -8470,6 +8470,14 @@ class DataService {
         return this.doPut('/getloginidassociationaudittrail', params);
     }
 
+    printInactiveTools(params) {
+        return this.doPut("gt/gtInactiveTools", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    printgtOverdueAssetsReport(params) {
+        return this.doPut('/gt/generateOverdueAssetsReport', params, undefined, { "responseType": "arraybuffer" });
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

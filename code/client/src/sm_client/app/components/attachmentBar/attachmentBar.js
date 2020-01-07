@@ -1,4 +1,4 @@
-// LINT_TAG 53E0AA9E951AB3295CE64C635F78220F38FAEFC54F4E4BF5C02EBA23E78E4148
+// LINT_TAG 940E73741D618FFB7CCAB7A0F44FE6E740D362102FDD2EC154D9B06C5A9DA01A
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -674,7 +674,11 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
     thisScope.copyToClipboard = function(aFile) {
         let textArea = document.createElement("textarea");
         document.body.appendChild(textArea);
-        textArea.value = aFile.filename;
+        let filename = aFile.filename;
+        if (!filename.includes('file:///')) {
+            filename = `file:///${filename}`;
+        }
+        textArea.value = filename;
         textArea.focus();
         textArea.select();
         document.execCommand("copy");

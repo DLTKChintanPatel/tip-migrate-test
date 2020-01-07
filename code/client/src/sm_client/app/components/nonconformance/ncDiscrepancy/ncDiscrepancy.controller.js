@@ -347,7 +347,7 @@ class ncDiscrepancyController extends NonconformanceController {
         };
 
         this.standardDispoAttachSettings = {
-            "isViewOnly":          false,
+            "isViewOnly":          true,
             "moduleType":          "NC",
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
