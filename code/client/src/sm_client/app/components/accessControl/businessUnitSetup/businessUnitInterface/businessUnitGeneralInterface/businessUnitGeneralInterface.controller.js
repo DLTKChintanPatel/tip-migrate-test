@@ -1,4 +1,4 @@
-// LINT_TAG A3257E82B6F693B8F778FF305D8901640663DA4ADAD13C7DA2642A4FD7336253
+// LINT_TAG D8B203F3371AFF427952EC15513A9F116EF931171E615B0F588921B7B136D714
 'use strict';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
 import { openSecurityGroupFindForm } from '../../../../common/securityGroupFindForm/securityGroupFindForm.controller';
@@ -38,22 +38,29 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
     listAllowedMRPTypes() {
         var allowedMrpTypes = [];
         console.log(this.mrpTypes);
-        var selectedMrps = this.interfaceProfiles.map(x => x.mrpType);
-        if (
-            selectedMrps.length == 0 ||
-            (selectedMrps.length == 1 && selectedMrps[0] == "TIPQA")
-        ) {
-            allowedMrpTypes = this.mrpTypes;
-        } else {
-            this.mrpTypes.forEach(x => {
-                if (selectedMrps.includes(x)) {
-                    allowedMrpTypes.push(x);
+        const mapForMrps = {
+            "ORACLE":      "iOracle",
+            "DELTEK":      "iDeltek",
+            "INFOR":       "iInfor",
+            "MANUGISTICS": "iManu",
+            "SAP":         "iSAP",
+            "TIPQA":       "iGeneric"
+        };
+        var selectedMrps = this.interfaceProfiles.map(currentMrpTypes => currentMrpTypes.mrpType);
+        var canCreateAnyMRP = (selectedMrps.length == 0 || (selectedMrps.length == 1 && selectedMrps[0] == "TIPQA"));
+        this.mrpTypes.forEach(currentMRPType => {
+            if (this.domain.currentSelectedRecord.licenseInfo[mapForMrps[currentMRPType]]) {
+                if (canCreateAnyMRP) {
+                    allowedMrpTypes.push(currentMRPType);
+                } else if (selectedMrps.includes(currentMRPType)) {
+                    allowedMrpTypes.push(currentMRPType);
                 }
-            });
-            if (!allowedMrpTypes.includes("TIPQA")) {
-                allowedMrpTypes.push("TIPQA");
             }
+        });
+        if (!allowedMrpTypes.includes("TIPQA") && this.domain.currentSelectedRecord.licenseInfo[mapForMrps["TIPQA"]]) {
+            allowedMrpTypes.push("TIPQA");
         }
+
         this.mrpTypes = allowedMrpTypes;
     }
 
