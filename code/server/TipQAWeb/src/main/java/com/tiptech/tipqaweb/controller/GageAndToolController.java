@@ -1,4 +1,4 @@
-// LINT_TAG C7908ADF8B534296CD5B09FFCEF6688537FC3E798B4CCE075F4AC8C6202C4991
+// LINT_TAG 319D3B132F5012346022BAA43F895ED4F52878367CD772B76FB7D40A06D8ADCA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -51,6 +51,7 @@ import com.tiptech.tipqadatamodel.dto.GtCalibrationScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.GtCertificationLetterDTO;
 import com.tiptech.tipqadatamodel.dto.GtInactiveToolsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtOverdueAssetsReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtPmHistoryReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtPmScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.GtPreviewCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtPreviewCritResponseDTO;
@@ -1215,6 +1216,34 @@ public class GageAndToolController {
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/gt/generatePmHistoryReport", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> downloadGtPmHistoryReport(@RequestBody GtPmHistoryReportRequestDTO request) {
+        ResponseEntity<byte[]> response = null;
+        try {
+            if (request.validate()) {
+                ReportResponseDTO attachment = gtReportService.generateGtPmHistoryReport(request);
+                byte[] contents = attachment.getAttachment();
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_PDF);
+                String filename = attachment.getFilename();
+                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                        .filename(filename)
+                        .build(); 
+                headers.setContentDisposition(contentDisposition);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }
+        } catch (Exception e) {
+            logger.error("Error in PmHistory Report generation: " + e.getMessage());
             HttpHeaders headers = new HttpHeaders();
             headers.setContentDispositionFormData("", "");
             byte[] contents = new byte[0];

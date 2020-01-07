@@ -1,4 +1,4 @@
-// LINT_TAG 2EC90F34826D6E621775A24C03999ED7700FAB1F133171FECAB7B6E034CBC352
+// LINT_TAG EB4431AC1E78E27715CA08A6CF4DC5E7FB7EFD9CEEF0F59CD9FBCD72431B90F6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -44,7 +44,6 @@ import com.tiptech.tipqadatamodel.dto.GtCalibrationHistorySubReportDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalibrationHistorySubSubReportDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalibrationScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.GtCertificationLetterDTO;
-import com.tiptech.tipqadatamodel.dto.GtLabelDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterUsageRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtPmScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.GtInactiveToolsRequestDTO;
@@ -55,8 +54,6 @@ import com.tiptech.tipqadatamodel.dto.GtProcessItemDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessReportToolCriteriaDTO;
 import com.tiptech.tipqadatamodel.dto.GtStdUsedReportResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtTestStationReportResponseDTO;
-import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsDTO;
-import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsListDTO;
 import com.tiptech.tipqadatamodel.dto.PmScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.PmScheduleListDTO;
 import com.tiptech.tipqadatamodel.dto.PmScheduleObjDTO;
@@ -67,6 +64,9 @@ import com.tiptech.tipqadatamodel.dto.GtOverdueAssetsSupplierTransactionReportPr
 import com.tiptech.tipqadatamodel.dto.GtReprintReceiptsByEmployeeDTO;
 import com.tiptech.tipqadatamodel.dto.GtReprintReceiptsByTransferDTO;
 import com.tiptech.tipqadatamodel.dto.GtReprintReceiptsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtPmHistoryGroupByDateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtPmHistoryNotGroupByDateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtPmHistoryReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsListDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionAttachmentReportDTO;
@@ -74,7 +74,6 @@ import com.tiptech.tipqadatamodel.dto.StandardToolUsedObj;
 import com.tiptech.tipqadatamodel.dto.StandardToolUsedResponseList;
 import com.tiptech.tipqadatamodel.dto.gtToolCriteriaDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import com.tiptech.tipqaservices.dto.GtCalResultRequestDTO;
@@ -1300,5 +1299,44 @@ public class GtReportService {
         }
 
         return gtProcessReportToolCriteriaList;
+    }
+    
+    public ReportResponseDTO generateGtPmHistoryReport(GtPmHistoryReportRequestDTO request) throws JRException, IOException, SQLException {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"gtPmHistory" + File.separator;
+        compiledReportFilePath += request.getGroupBy().contains("Date") ? "gtPMHistoryForDateGroupBy.jasper" : "gtPMHistoryForNotDateGroupBy.jasper";
+        response = this.fillPmHistoryReport(compiledReportFilePath, request);
+        return response;
+    }
+    
+    private ReportResponseDTO fillPmHistoryReport(String compiledReportFilePath, GtPmHistoryReportRequestDTO request) throws JRException, IOException, SQLException { 
+        Map parameters = new HashMap();
+        JRBeanCollectionDataSource pmHistoryDataSource = null;
+        if(request.getGroupBy().contains("Date")){
+            List<GtPmHistoryGroupByDateResponseDTO> pmHistoryList = new ArrayList<>();
+            pmHistoryList.add(gtReportsDAO.getGtPmHistoryWithDateGroupByList(request, parameters));
+            pmHistoryDataSource = new JRBeanCollectionDataSource(pmHistoryList);
+        }
+        else{
+            List<GtPmHistoryNotGroupByDateResponseDTO> pmHistoryList = new ArrayList<>();
+            pmHistoryList.add(gtReportsDAO.getGtPmHistoryWithoutDateGroupByList(request, parameters));
+            pmHistoryDataSource = new JRBeanCollectionDataSource(pmHistoryList);
+        }
+        DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+        String dateTo = df.format(request.getMaintenanceDateTo());
+        String dateFrom = df.format(request.getMaintenanceDateFrom());
+        String dateRange = dateFrom + " TO " + dateTo;
+        parameters.put("reportHeader", "Preventive Maintenance History");
+        parameters.put("dateRange", dateRange);
+        parameters.put("gtPmHistorySource", pmHistoryDataSource);
+        parameters.put("groupByName", request.getGroupBy());
+        
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, "PM History.pdf");
+        return response;
     }
 }

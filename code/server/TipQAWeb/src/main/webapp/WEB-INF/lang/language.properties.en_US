@@ -9553,3 +9553,6 @@ BY_EMPLOYEE = By Employee
 CONSUMABLE_ITEM_NUMBER = Consumable Item Number
 DOWNLOAD = Download
 GAGE_AND_ASSET = Gage and Asset
+DATE_PREVENTIVE_MAINTENANCE_COMPLETED = Date Preventive Maintenance Completed
+DATE_LAST_PM = Date Last PM
+

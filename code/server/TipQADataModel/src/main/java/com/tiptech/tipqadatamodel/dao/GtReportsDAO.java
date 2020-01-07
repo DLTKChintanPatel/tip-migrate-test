@@ -1,4 +1,4 @@
-// LINT_TAG 439E9CF503492817AFFDE3C8D76A117C2CF2253FEDEFE8D4431D8E9055A87123
+// LINT_TAG 9000FE4A4CE6B0D8C1C0C8941B6B727867DD21CF455301C3CF09CF18BF2E8F54
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +20,13 @@ import com.tiptech.tipqadatamodel.dto.GtInactiveToolsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtOverdueAssetsEmployeeTransactionReportPrintDTO;
 import com.tiptech.tipqadatamodel.dto.GtOverdueAssetsReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtOverdueAssetsSupplierTransactionReportPrintDTO;
+import com.tiptech.tipqadatamodel.dto.GtPmHistoryGroupByDataForDateDTO;
+import com.tiptech.tipqadatamodel.dto.GtPmHistoryGroupByDataNotForDateDTO;
+import com.tiptech.tipqadatamodel.dto.GtPmHistoryGroupByDateListDTO;
+import com.tiptech.tipqadatamodel.dto.GtPmHistoryGroupByDateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtPmHistoryNotGroupByDateListDTO;
+import com.tiptech.tipqadatamodel.dto.GtPmHistoryNotGroupByDateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtPmHistoryReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtPmScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.GtReprintReceiptsByEmployeeDTO;
 import com.tiptech.tipqadatamodel.dto.GtReprintReceiptsByTransferDTO;
@@ -36,6 +43,7 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 import static java.util.Objects.isNull;
 import java.util.stream.Collectors;
 import org.hibernate.Session;
@@ -1075,8 +1083,7 @@ public class GtReportsDAO {
         query.setParameterList("businessUnit", businessUnitList);
         query.setParameter("businessUnit", request.getBusinessUnit());
         
-        
-        if(!isNullorEmpty(request.getStockRoomLocation())){
+                if(!isNullorEmpty(request.getStockRoomLocation())){
             query.setParameter("stockRoomLocation", request.getStockRoomLocation());
         }
         
@@ -1570,5 +1577,304 @@ public class GtReportsDAO {
             response.add(tmp);
         }
         return response;
+    }
+    
+    public GtPmHistoryGroupByDateResponseDTO getGtPmHistoryWithDateGroupByList(GtPmHistoryReportRequestDTO request, Map parameters) throws SQLException{
+        GtPmHistoryGroupByDateResponseDTO response = null;
+        String querySQL = getGtPmHistorySQL(request, getPmHistoryGroupBy(request.getGroupBy()));
+        if(request.isShowSqlQuery()){
+            parameters.put("sqlString", "Query:\n" + querySQL);
+        }
+        NativeQuery query = getGtPmHistoryQuery(request, querySQL);
+        response = getGtPmHistoryWithDateGroupByList(query, request.getGroupBy());
+        return response;
+    }
+    
+    public GtPmHistoryNotGroupByDateResponseDTO getGtPmHistoryWithoutDateGroupByList(GtPmHistoryReportRequestDTO request, Map parameters) throws SQLException{
+        GtPmHistoryNotGroupByDateResponseDTO response = null;
+        String querySQL = getGtPmHistorySQL(request, getPmHistoryGroupBy(request.getGroupBy()));
+        if(request.isShowSqlQuery()){
+            parameters.put("sqlString", "Query:\n" + querySQL);
+        }
+        NativeQuery query = getGtPmHistoryQuery(request, querySQL);
+        response = getGtPmHistoryNotWithDateGroupByList(query, request.getGroupBy());
+        return response;
+    }
+    
+    private String getGtPmHistorySQL(GtPmHistoryReportRequestDTO request, Map<String, String> groupMap){
+        StringBuilder sql = new StringBuilder(2048);
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+            sql.append(" SELECT count(*) AS COUNT, \n");
+        } else {
+            sql.append(" SELECT cast(count(*) as numeric(32,8)) AS COUNT, \n");
+        }
+        sql.append("CONVERT(datetime,CONVERT(varchar,");
+        sql.append(groupMap.get("groupField1"));
+        sql.append(",101)) as Group_Field, \n");
+        sql.append(groupMap.get("groupField2"));
+        sql.append(" as Group_Field2, GT_MASTER.TOOL_NUM, GT_MASTER.TOOL_NUM_DESC, GT_MASTER.STOCK_ROOM, \n");
+        sql.append(" GT_MASTER.LOCATION_CODE, GT_MASTER.LOCATION, GT_MASTER.GT_STATUS_CODE, GT_PREVENT_MAINTENANCE_HIST.PM_TYPE, \n");
+        sql.append(" GT_CAL_RECORD.START_DATE, GT_CAL_RECORD.STARTED_BY, GT_MASTER.BUSINESS_UNIT, \n");
+        sql.append(" GT_PREVENT_MAINTENANCE_HIST.COMPLETE_DATE , GT_PREVENT_MAINTENANCE_HIST.PM_DUE_DATE, \n");
+        sql.append(" GT_PREVENT_MAINTENANCE_HIST.NEXT_PM_DATE, GT_PREVENT_MAINTENANCE_HIST.LAST_PM_DATE, \n");
+        sql.append(" GT_CAL_RECORD.END_LOGINID, GT_CAL_RECORD.CERTIFICATE_NUM, GT_PREVENT_MAINTENANCE_HIST.INTERVAL_TYPE, \n");
+        sql.append(" GT_PREVENT_MAINTENANCE_HIST.PM_FREQUENCY, GT_PREVENT_MAINTENANCE_HIST.PM_INTERVAL_FREQUENCY, \n");
+        sql.append(" GT_CAL_RECORD.NCSN, GT_CAL_RECORD.CAL_PASS_FAIL, GT_TOOL_USE.WORK_CENTER, NONCONFORM.NCNUMBER \n");
+        
+        sql.append(" FROM GT_MASTER LEFT JOIN GT_CAL_RECORD ON \n");
+        sql.append(" (GT_MASTER.TOOL_NUM = GT_CAL_RECORD.TOOL_NUM)  \n");
+        sql.append(" AND (GT_MASTER.BUSINESS_UNIT = GT_CAL_RECORD.BUSINESS_UNIT) \n");
+        
+        sql.append(" LEFT JOIN GT_PREVENT_MAINTENANCE_HIST ON \n");
+        sql.append(" (GT_CAL_RECORD.TOOL_NUM = GT_PREVENT_MAINTENANCE_HIST.TOOL_NUM) \n");
+        sql.append(" AND (GT_CAL_RECORD.GTSN = GT_PREVENT_MAINTENANCE_HIST.GTSN) \n");
+        
+        sql.append(" LEFT JOIN GT_TOOL_USE ON \n");
+        sql.append(" (GT_MASTER.TOOL_NUM = GT_TOOL_USE.TOOL_NUM)  \n");
+        sql.append(" AND (GT_MASTER.BUSINESS_UNIT = GT_TOOL_USE.BUSINESS_UNIT)\n");
+        sql.append(" AND (GT_MASTER.GTYPE = GT_TOOL_USE.GTYPE) \n");
+        
+        sql.append(" LEFT JOIN NONCONFORM ON ");
+        sql.append(" ( GT_CAL_RECORD.NCSN = NONCONFORM.NCSN ) ");
+        sql.append(" AND ( NONCONFORM.BUSINESS_UNIT = GT_CAL_RECORD.BUSINESS_UNIT ) \n");
+        //add in conditions
+        sql.append(" WHERE GT_MASTER.TOOL_NUM IS NOT NULL \n");
+        sql.append(" AND GT_CAL_RECORD.CAL_TYPE = 'P' \n");
+        sql.append(" AND (GT_MASTER.BUSINESS_UNIT = :businessUnit) \n");
+        if(request.getMaintenanceDateFrom()!= null){
+            sql.append(" AND ((GT_PREVENT_MAINTENANCE_HIST.COMPLETE_DATE >= :maintenanceDateFrom) \n");
+            if(request.getMaintenanceDateTo()!= null){
+                sql.append(" AND (GT_PREVENT_MAINTENANCE_HIST.COMPLETE_DATE < :maintenanceDateTo)) \n");
+            }
+            else{
+                sql.append(" AND (GT_PREVENT_MAINTENANCE_HIST.COMPLETE_DATE < :currentDate)) \n");
+            }
+        }
+        if(!isNullorEmpty(request.getAssetNumber())){
+            sql.append(" AND  (GT_MASTER.TOOL_NUM = :assetNumber)");
+        }
+        if(!isNullorEmpty(request.getDescription())){
+            sql.append(" AND  (GT_MASTER.TOOL_NUM_DESC = :description)");
+        }
+        if(!isNullorEmpty(request.getCategoryCode())){
+            sql.append(" AND  (GT_MASTER.CATEGORY = :categoryCode)");
+        }
+        if(!isNullorEmpty(request.getAssetType())){
+            sql.append(" AND (GT_MASTER.GTYPE = :gType) \n");
+        }
+        if(!isNullorEmpty(request.getStockRoom())){
+            sql.append(" AND (GT_MASTER.STOCK_ROOM = :stockRoom) \n");
+        }
+        if(!isNullorEmpty(request.getStockRoomLocation())){
+            sql.append(" AND  (GT_MASTER.LOCATION = :stockRoomLocation) ");
+        }
+        if(!isNullorEmpty(request.getLocationCode())){
+            sql.append(" AND (GT_MASTER.LOCATION_CODE = :locationCode) ");
+        }
+        if(!isNullorEmpty(request.getAssetStatusCode())){
+            sql.append(" AND (GT_MASTER.GT_STATUS_CODE = :assetStatusCode) ");
+        }
+        if(!isNullorEmpty(request.getWorkCenter())){
+            sql.append(" AND (GT_TOOL_USE.WORK_CENTER = :workCenter) ");
+        }
+        if(request.getPmTypes().size() > 0){
+            sql.append(" AND GT_PREVENT_MAINTENANCE_HIST.PM_TYPE in :pmTypes \n");
+        }
+        
+        //GroupBy
+        sql.append(" Group by GT_MASTER.TOOL_NUM, GT_MASTER.TOOL_NUM_DESC, GT_MASTER.STOCK_ROOM, GT_MASTER.LOCATION, \n");
+        sql.append(" GT_MASTER.GT_STATUS_CODE, GT_PREVENT_MAINTENANCE_HIST.PM_TYPE, GT_CAL_RECORD.START_DATE, \n");
+        sql.append(" GT_CAL_RECORD.STARTED_BY, GT_MASTER.LOCATION_CODE, GT_PREVENT_MAINTENANCE_HIST.INTERVAL_TYPE, \n");
+        sql.append(" GT_PREVENT_MAINTENANCE_HIST.PM_FREQUENCY, GT_PREVENT_MAINTENANCE_HIST.PM_INTERVAL_FREQUENCY,  \n");
+        sql.append(" GT_MASTER.BUSINESS_UNIT, GT_PREVENT_MAINTENANCE_HIST.COMPLETE_DATE, \n");
+        sql.append(" GT_PREVENT_MAINTENANCE_HIST.PM_DUE_DATE, GT_PREVENT_MAINTENANCE_HIST.NEXT_PM_DATE, \n");
+        sql.append(" GT_PREVENT_MAINTENANCE_HIST.LAST_PM_DATE, GT_CAL_RECORD.END_LOGINID, \n");
+        sql.append(" GT_CAL_RECORD.CERTIFICATE_NUM, GT_CAL_RECORD.NCSN,GT_CAL_RECORD.CAL_PASS_FAIL, GT_TOOL_USE.WORK_CENTER, NONCONFORM.NCNUMBER \n");
+        //Order
+        sql.append(" ORDER BY GT_MASTER.TOOL_NUM, \n");
+        sql.append(" GT_PREVENT_MAINTENANCE_HIST.LAST_PM_DATE, GT_PREVENT_MAINTENANCE_HIST.INTERVAL_TYPE ASC \n");  
+        
+        return sql.toString();
+    }
+    
+    private Map<String,String> getPmHistoryGroupBy(String groupBy){
+        Map<String,String> map = new HashMap<>();
+        switch(groupBy){
+            case "Asset Number":
+                map.put("groupField1", "GT_PREVENT_MAINTENANCE_HIST.LAST_PM_DATE");
+                map.put("groupField2", "GT_MASTER.TOOL_NUM");
+                break;
+            case "Date Started":
+                map.put("groupField1", "GT_CAL_RECORD.START_DATE");
+                map.put("groupField2", "GT_MASTER.TOOL_NUM");
+                break;
+            case "Work Center":
+                map.put("groupField1", "GT_PREVENT_MAINTENANCE_HIST.LAST_PM_DATE");
+                map.put("groupField2", "GT_TOOL_USE.WORK_CENTER");
+                break;
+            case "Date Completed":
+                map.put("groupField1", "GT_PREVENT_MAINTENANCE_HIST.COMPLETE_DATE");
+                map.put("groupField2", "GT_MASTER.TOOL_NUM");
+                break;
+            case "Date Last PM":
+                map.put("groupField1", "GT_PREVENT_MAINTENANCE_HIST.LAST_PM_DATE");
+                map.put("groupField2", "GT_MASTER.TOOL_NUM");
+                break;
+            case "Date Next PM Due":
+                map.put("groupField1", "GT_PREVENT_MAINTENANCE_HIST.NEXT_PM_DATE");
+                map.put("groupField2", "GT_MASTER.TOOL_NUM");
+                break;
+            default:
+                break;
+        }
+        
+        return map;
+    }
+    
+    private NativeQuery getGtPmHistoryQuery(GtPmHistoryReportRequestDTO request, String sql) throws SQLException{
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql);
+        query.setParameter("businessUnit", request.getBusinessUnit());
+        if(request.getMaintenanceDateFrom()!= null){
+            query.setParameter("maintenanceDateFrom", request.getMaintenanceDateFrom());
+            if(request.getMaintenanceDateTo()!= null){
+                query.setParameter("maintenanceDateTo", request.getMaintenanceDateTo());
+            }
+            else{
+                Date currentDate = dateUtils.getCurrentDBDate();
+                query.setParameter("currentDate", currentDate);
+            }
+        }
+        if(!isNullorEmpty(request.getAssetNumber())){
+            query.setParameter("assetNumber", request.getAssetNumber());
+        }
+        if(!isNullorEmpty(request.getDescription())){
+            query.setParameter("description", request.getDescription());
+        }
+        if(!isNullorEmpty(request.getCategoryCode())){
+            query.setParameter("categoryCode", request.getCategoryCode());
+        }
+        if(!isNullorEmpty(request.getAssetType())){
+            query.setParameter("gType", request.getAssetType());
+        }
+        if(!isNullorEmpty(request.getStockRoom())){
+            query.setParameter("stockRoom", request.getStockRoom());
+        }
+        if(!isNullorEmpty(request.getStockRoomLocation())){
+            query.setParameter("stockRoomLocation", request.getStockRoomLocation());
+        }
+        if(!isNullorEmpty(request.getLocationCode())){
+            query.setParameter("locationCode", request.getLocationCode());
+        }
+        if(!isNullorEmpty(request.getAssetStatusCode())){
+            query.setParameter("assetStatusCode", request.getAssetStatusCode());
+        }
+        if(!isNullorEmpty(request.getWorkCenter())){
+            query.setParameter("workCenter", request.getWorkCenter());
+        }
+        if(request.getPmTypes().size() > 0){
+            query.setParameterList("pmTypes", request.getPmTypes());
+        }
+        
+        return query;
+    }
+    
+    private GtPmHistoryGroupByDateResponseDTO getGtPmHistoryWithDateGroupByList(NativeQuery query, String groupBy){
+        GtPmHistoryGroupByDateResponseDTO gtPmHistorySource = new GtPmHistoryGroupByDateResponseDTO();
+        List<GtPmHistoryGroupByDateListDTO> gtPmHistoryList = new ArrayList<>();
+        DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+        List<Object[]> queryResponse = query.list();
+        
+        for(Object[] result: queryResponse){
+            GtPmHistoryGroupByDateListDTO pmHistory = new GtPmHistoryGroupByDateListDTO();
+            Date queriedDate = (Date) result[1];
+            String groupValue = queriedDate == null ? "" : df.format(queriedDate);
+            
+            pmHistory.setGroupByValue1((String) groupValue);
+            pmHistory.setGroupByValue2((String) result[2]);
+            pmHistory.setAssetNum((String) result[3]);
+            pmHistory.setStatus((String) result[8]);
+            pmHistory.setPmType((String) result[9]);
+            pmHistory.setDateStarted((Date) result[10]);
+            pmHistory.setStartEmployee((String) result[11]);
+            pmHistory.setDateCompleted((Date) result[13]);
+            pmHistory.setDateNextMaintenanceDue(((Date) result[14]));
+            pmHistory.setDateLastMaintained((Date) result[16]);
+            pmHistory.setFinishEmployee((String) result[17]);
+            pmHistory.setNcNumber((String) result[25]);
+            gtPmHistoryList.add(pmHistory);
+        }
+        
+        List<GtPmHistoryGroupByDataForDateDTO> groupedList = gtPmHistoryList.stream()
+                .collect(Collectors.groupingBy(GtPmHistoryGroupByDateListDTO::getGroupByValue1,
+                        Collectors.groupingBy(GtPmHistoryGroupByDateListDTO::getGroupByValue2)))
+                .entrySet().stream().flatMap(e1 -> e1.getValue()
+                    .entrySet()
+                    .stream()
+                    .map(e2 -> new GtPmHistoryGroupByDataForDateDTO(groupBy, e1.getKey(),e2.getKey(),e2.getValue())))
+                .collect(Collectors.toList());
+        
+        if(groupedList.size() <= 0){
+            GtPmHistoryGroupByDataForDateDTO emptyRecord = new GtPmHistoryGroupByDataForDateDTO();
+            emptyRecord.setSubTotal(Long.valueOf(0));
+            emptyRecord.setGroupBy(groupBy);
+            groupedList.add(emptyRecord);
+        }
+        
+        gtPmHistorySource.setGtPmHistoryDataSource(groupedList);
+        Long totalRecords = Objects.equals(gtPmHistorySource.getGtPmHistoryDataSource().get(0).getSubTotal(), Long.valueOf(0)) ? Long.valueOf(0) : Long.valueOf(groupedList.size());
+        gtPmHistorySource.setTotalRecords(totalRecords);
+        
+        return gtPmHistorySource;
+    }
+    
+    private GtPmHistoryNotGroupByDateResponseDTO getGtPmHistoryNotWithDateGroupByList(NativeQuery query, String groupBy){
+        GtPmHistoryNotGroupByDateResponseDTO gtPmHistorySource = new GtPmHistoryNotGroupByDateResponseDTO();
+        List<GtPmHistoryNotGroupByDateListDTO> gtPmHistoryList = new ArrayList<>();
+        DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+        List<Object[]> queryResponse = query.list();
+        
+        for(Object[] result: queryResponse){
+            GtPmHistoryNotGroupByDateListDTO pmHistory = new GtPmHistoryNotGroupByDateListDTO();
+            Date queriedDate = (Date) result[1];
+            String groupValue = queriedDate == null ? "" : df.format(queriedDate);
+            
+            pmHistory.setGroupByValue1(groupValue);
+            pmHistory.setGroupByValue2((String) result[2]);
+            pmHistory.setStatus((String) result[8]);
+            pmHistory.setPmType((String) result[9]);
+            pmHistory.setDateStarted((Date) result[10]);
+            pmHistory.setStartEmployee((String) result[11]);
+            pmHistory.setDateCompleted((Date) result[13]);
+            pmHistory.setDateNextMaintenanceDue(((Date) result[14]));
+            pmHistory.setDateLastMaintained((Date) result[16]);
+            pmHistory.setFinishEmployee((String) result[17]);
+            pmHistory.setInterval((String) result[19]);
+            pmHistory.setFrequency((String) result[20]);
+            pmHistory.setNcNumber((String) result[25]);
+            gtPmHistoryList.add(pmHistory);
+        }
+        
+        List<GtPmHistoryGroupByDataNotForDateDTO> groupedList = gtPmHistoryList.stream()
+                .collect(Collectors.groupingBy(GtPmHistoryNotGroupByDateListDTO::getGroupByValue2,
+                        Collectors.groupingBy(GtPmHistoryNotGroupByDateListDTO::getGroupByValue1)))
+                .entrySet().stream().flatMap(e1 -> e1.getValue()
+                    .entrySet()
+                    .stream()
+                    .map(e2 -> new GtPmHistoryGroupByDataNotForDateDTO(groupBy, e1.getKey(),e2.getKey(),e2.getValue())))
+                .collect(Collectors.toList());
+        
+        if(groupedList.size() <= 0){
+            GtPmHistoryGroupByDataNotForDateDTO emptyRecord = new GtPmHistoryGroupByDataNotForDateDTO();
+            emptyRecord.setSubTotal(Long.valueOf(0));
+            emptyRecord.setGroupBy(groupBy);
+            groupedList.add(emptyRecord);
+        }
+        
+        gtPmHistorySource.setGtPmHistoryDataSource(groupedList);
+        Long totalRecords = Objects.equals(gtPmHistorySource.getGtPmHistoryDataSource().get(0).getSubTotal(), Long.valueOf(0)) ? Long.valueOf(0) : Long.valueOf(groupedList.size());
+        gtPmHistorySource.setTotalRecords(totalRecords);
+        
+        return gtPmHistorySource;
     }
 }
