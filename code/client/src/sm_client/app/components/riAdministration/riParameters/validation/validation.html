@@ -36,7 +36,7 @@
                             <div class="col-md-12">
                                 <label>{{vm.vari[0].CHECK_PART_NUMBER_REVISION_AGAINST_ITEM_MASTER_ONLY_WHEN_ITS_PART_REVISION_IS_NOT_NULL}}</label>
                                 <select ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.checkPartRev" class="form-control"
-                                    ng-disabled="vm.isFieldReadOnly()" ng-options="type for type in vm.nmpOptions"></select>
+                                    ng-disabled="vm.isFieldReadOnly()" ng-options="type.id as type.name for type in vm.nmpOptions"></select>
                             </div>
                         </div>
                         <div class="row" style="">
@@ -52,14 +52,14 @@
                             <div class="col-md-12">
                                 <label>{{vm.vari[0].INVOKE_TRACEABILITY_CONTROL_IN_RECEIVING_INSPECTION}}</label>
                                 <select ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.invokeTraceControl" class="form-control"
-                                    ng-disabled="vm.isFieldReadOnly()" ng-options="type for type in vm.nmpOptions"></select>
+                                    ng-disabled="vm.isFieldReadOnly()" ng-options="type.id as type.name for type in vm.nmpOptions"></select>
                             </div>
                         </div>
                         <div class="row" style="">
                             <div class="col-md-12">
                                 <label>{{vm.vari[0].ALLOW_USER_TO_ENTER_DUPLICATE_SERIAL_NUMBER_PART_NUMBER_COMBINATIONS}}</label>
                                 <select ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.checkDupPnSn" class="form-control"
-                                    ng-disabled="vm.isFieldReadOnly()" ng-options="type for type in vm.nmpOptions"></select>
+                                    ng-disabled="vm.isFieldReadOnly()" ng-options="type.id as type.name for type in vm.nmpOptions"></select>
                             </div>
                         </div>
                         <div class="row" style="">
@@ -88,7 +88,7 @@
                                         <div class="col-md-12">
                                             <label>{{vm.vari[0].REQUIRE_INSPECTORS_REMARKS_TO_BE_ENTERED_PRIOR_TO_RECEIVER_COMPLETION}}</label>
                                             <select ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.reqInspectorRemarks"
-                                                class="form-control" ng-disabled="vm.isFieldReadOnly()" ng-options="type for type in vm.nmpOptions"></select>
+                                                class="form-control" ng-disabled="vm.isFieldReadOnly()" ng-options="type.id as type.name for type in vm.nmpOptions"></select>
                                         </div>
                                     </div>
                                 </fieldset>
@@ -98,7 +98,7 @@
                             <div class="col-md-12">
                                 <label>{{vm.vari[0].PURCHASING_DETAIL_INSPECTION_REQUIRED}}</label>
                                 <select ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.poInspRequiredValidate" class="form-control"
-                                    ng-disabled="vm.isFieldReadOnly()" ng-options="type for type in vm.nmpOptions"></select>
+                                    ng-disabled="vm.isFieldReadOnly()" ng-options="type.id as type.name for type in vm.nmpOptions"></select>
                             </div>
                         </div>
                         <div class="row" style="">
@@ -126,7 +126,7 @@
                                 <div class="col-md-12">
                                     <label>{{vm.vari[0].VALIDATE_NUMBER_OF_TOOLS_ENTERED}}</label>
                                     <select ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.toolNumbersEntered" class="form-control"
-                                        ng-disabled="vm.isFieldReadOnly()" ng-options="type for type in vm.nmpOptions"></select>
+                                        ng-disabled="vm.isFieldReadOnly()" ng-options="type.id as type.name for type in vm.nmpOptions"></select>
                                 </div>
                             </div>
                         </fieldset>
