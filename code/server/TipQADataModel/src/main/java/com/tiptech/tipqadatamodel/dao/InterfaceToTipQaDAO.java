@@ -1,4 +1,4 @@
-// LINT_TAG 1AA4FC7F94E1251B256C5A1631552C0EA040FCB8133F9B65F9E3ED019B04DC2C
+// LINT_TAG EE0FB37B40C235763FC218E4290AFA3C3BCD3EC8C9FE869B442D36E176EAC2AE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -584,6 +584,8 @@ public class InterfaceToTipQaDAO {
 
     private void updateHostVendorStatus(GVendor gVendor, String SiteCode, String masterBusinessUnit) throws Exception {
         GHostVendorStatus gHostVendorStatus = new GHostVendorStatus();
+        ZNextId zNextIdGHostVendorStatus = itemDAO.getNext("G_HOST_VENDOR_STATUS", masterBusinessUnit, "TRANS_ID");
+        gHostVendorStatus.setTransId(zNextIdGHostVendorStatus.getNextId());
         gHostVendorStatus.setVNumber(gVendor.getVNumber());
         gHostVendorStatus.setSiteCode(SiteCode);
         gHostVendorStatus.setVStatus("U");
