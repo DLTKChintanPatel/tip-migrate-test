@@ -1,4 +1,4 @@
-// LINT_TAG 2C1C8BB8BF2A509A7291A0C7B08061299CB79BC1214DFCB106D38DF72B3DE794
+// LINT_TAG 788CA2A864A99E42D5E1FF122F9B1A7E5C80C3471058D7705ED43D67BF279650
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -77,7 +77,8 @@ public class MaterialAllocationDTO {
         this.preReleaseNumber = (String)element[i++];
         this.roomTemperatureExpirationDate = (Date)element[i++];
         this.coolerExpirationDate = (Date) element[i++];
-        this.remainingCoolerMinutes = element[i++] != null ? ((BigDecimal)element[i]).longValue() : null;
+        this.remainingCoolerMinutes = element[i] != null ? ((BigDecimal)element[i]).longValue() : null;
+        i++;
         this.suppressMatAllocToHost = element[i] != null ? ((String)element[i]) : "F";
     }
 }
