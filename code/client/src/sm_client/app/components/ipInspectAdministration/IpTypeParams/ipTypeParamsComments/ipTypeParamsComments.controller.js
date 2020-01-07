@@ -1,4 +1,4 @@
-// LINT_TAG F8613AED6A21981D9A8CCBADD1B6672D55BA1F875A124DF2BABD6D69AA9691FE
+// LINT_TAG F6B085ADFD25B2A39BB590DC5D521FEE57A0BB35CB184EEB153513038347DC
 'use strict';
 import $log from 'hlog';
 import IpTypeParamsController from '../ipTypeParams.controller';
@@ -14,7 +14,7 @@ class IpTypeParamsCommentsController extends IpTypeParamsController {
         this.ipTypeParamsCommentsService = ipTypeParamsCommentsService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
-        this.dataService = dataService
+        this.dataService = dataService;
 
         var self = this;
 
@@ -32,20 +32,16 @@ class IpTypeParamsCommentsController extends IpTypeParamsController {
             }
         });
 
-
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         } );
 
-        $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
+        $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event, arg) {
             self.loadIpSetupCommentsData();
-         });
-        
+        });
+
         this.initAttachmentBars();
         this.loadIpSetupCommentsData();
-
-
-
     }
 
     initAttachmentBars () {
@@ -64,14 +60,14 @@ class IpTypeParamsCommentsController extends IpTypeParamsController {
         this.setupAttachBars( this.ipTypeAttachmentSettings );
     }
 
-    loadIpSetupCommentsData(){
-        if(this.domain.selectedListRow){
+    loadIpSetupCommentsData() {
+        if (this.domain.selectedListRow) {
             this.ipTypeAttachmentSettings.attachmentGrp = this.domain.selectedListRow.attachmentGrp;
             this.ipTypeAttachmentSettings.isViewOnly = !this.domain.setScreenAccess();
             let memoTextReqDto = {
-                "moduleType": "IP",
-                "rStatus": "A",
-                "mtsn": this.domain.selectedListRow.commentsMtsn,
+                "moduleType":   "IP",
+                "rStatus":      this.domain.selectedListRow.rstatus,
+                "mtsn":         this.domain.selectedListRow.commentsMtsn,
                 "businessUnit": this.domain.selectedListRow.businessUnit
             };
 
@@ -81,37 +77,33 @@ class IpTypeParamsCommentsController extends IpTypeParamsController {
                         if (data && data.memoHtml !== null && data.memoHtml !== "") {
                             this.ipTypeComments = data.memoHtml;
                             $("#ipTypeComments").html(this.ipTypeComments);
-                            this.domain.selectedListRow.commentsText = this.ipTypeComments
-                        }
-                        else{
+                            this.domain.selectedListRow.commentsText = this.ipTypeComments;
+                        } else {
                             this.ipTypeComments = "";
                         }
                     });
-            }
-            else{
+            } else {
                 this.ipTypeComments = "";
             }
         }
-        else{
-        }
     }
 
-    ipTypeAttachmentSaveEvent(attachmentGrp){
+    ipTypeAttachmentSaveEvent(attachmentGrp) {
         this.domain.selectedListRow.attachmentGrp = attachmentGrp;
-        this.dataChanged()
+        this.dataChanged();
     }
 
-    commentChanged(){
+    commentChanged() {
         this.domain.selectedListRow.commentsText = this.ipTypeComments;
         this.domain.selectedListRow.isCommentRevised = "T";
-        this.dataChanged()
+        this.dataChanged();
     }
 
     cleanup ( eventType, event ) {
         return this.cleanupHandlerEvent ( eventType, event ) ;
-     }
+    }
 
-     getEditorConfig() {
+    getEditorConfig() {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
         editorConfig.height = 550;
@@ -133,7 +125,6 @@ class IpTypeParamsCommentsController extends IpTypeParamsController {
         };
         return editorConfig;
     }
-  
 }
 
 export default IpTypeParamsCommentsController;
