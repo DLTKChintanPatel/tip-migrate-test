@@ -13,7 +13,16 @@ class gtTypeValidationController extends gtTypeController {
         this.gtTypeValidationService = gtTypeValidationService;
         this.validationTypes = [ 'O', 'L', 'V', 'N', 'D' ];
         this.validationTypes2 = [ 'O', 'L', 'V', 'N' ];
-        this.nmpOptions = [ 'N', 'M', 'P' ];
+        this.nmpOptions = [ {
+            "id":   'N',
+            "name": 'No Message'
+        }, {
+            "id":   'M',
+            "name": 'Message'
+        }, {
+            "id":   'P',
+            "name": 'Prevent'
+        } ];
         this.cdbOptions = [ 'C', 'D', 'B' ];
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();

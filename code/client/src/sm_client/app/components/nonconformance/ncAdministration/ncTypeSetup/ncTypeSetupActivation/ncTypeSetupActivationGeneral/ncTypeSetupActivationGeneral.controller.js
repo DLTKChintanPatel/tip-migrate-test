@@ -14,7 +14,16 @@ class ncTypeSetupActivationGeneralController extends ncTypeSetupController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.prcOptions = ['P','R','C'];
-        this.nmpOptions = ['N','M','P'];
+        this.nmpOptions = [ {
+            "id":   'N',
+            "name": 'No Message'
+        }, {
+            "id":   'M',
+            "name": 'Message'
+        }, {
+            "id":   'P',
+            "name": 'Prevent'
+        } ];
         this.findFormField = "";
         this.manageScreenAccess();
         this.$stateParams = $stateParams;

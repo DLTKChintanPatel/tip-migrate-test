@@ -155,7 +155,7 @@
                                     class="form-control" ng-model="vm.domain.gtType.alwChkoutLtZero" ng-change="vm.domain.setRecordEdited()"
                                     capitalize="true"> -->
                                 <select class="form-control" ng-model="vm.domain.gtType.alwChkoutLtZero" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly || vm.domain.currentSelecteddomain.gtType.status == 'I'"
-                                    ng-options="item for item in vm.alwChkoutLtZeroList">
+                                    ng-options="item.id as item.name for item in vm.alwChkoutLtZeroList">
                                     <option value="{{item}}">{{item}}</option>
                                 </select>
                             </div>

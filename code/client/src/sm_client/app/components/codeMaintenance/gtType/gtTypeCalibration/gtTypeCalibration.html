@@ -100,7 +100,7 @@
                         </label></label></div>
                     <div class="col-sm-2 col-md-2 col-lg-2">
                         <select class="form-control" ng-model="vm.domain.gtType.calculateToolUsage"
-                            ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly" ng-options="item for item in vm.cdbOptions">
+                            ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly" ng-options="item.id as item.name for item in vm.cdbOptions">
                             <option value="{{item}}">{{item}}</option>
                         </select>
                     </div>
@@ -188,20 +188,20 @@
                                 ng-attr-title="{{vm.vari[0].CALIBRATION_IS_DUE}}">{{vm.vari[0].CALIBRATION_IS_DUE}}</label>
                         </div>
                         <div class="col-md-12"> <select class="form-control" ng-model="vm.domain.gtType.calDueBfCkOut" ng-disabled="vm.domain.screenIsViewOnly"
-                                ng-change="vm.domain.setRecordEdited()" ng-options="item for item in vm.nmpOptions">
+                                ng-change="vm.domain.setRecordEdited()" ng-options="item.id as item.name for item in vm.nmpOptions">
                                 <option value="{{item}}">{{item}}</option>
                             </select></div>
                         <div class="col-md-12"><select class="form-control" ng-model="vm.domain.gtType.chkOutVCaldue" ng-disabled="vm.domain.screenIsViewOnly"
-                                ng-change="vm.domain.setRecordEdited()" ng-options="item for item in vm.nmpOptions">
+                                ng-change="vm.domain.setRecordEdited()" ng-options="item.id as item.name for item in vm.nmpOptions">
                                 <option value="{{item}}">{{item}}</option>
                             </select></div>
                         <div class="col-md-12"><select class="form-control" ng-model="vm.domain.gtType.transOutCaldue" ng-disabled="vm.domain.screenIsViewOnly"
-                                ng-change="vm.domain.setRecordEdited()" ng-options="item for item in vm.nmpOptions">
+                                ng-change="vm.domain.setRecordEdited()" ng-options="item.id as item.name for item in vm.nmpOptions">
                                 <option value="{{item}}">{{item}}</option>
                             </select></div>
                         <div class="col-md-12"><select class="form-control"
                                 ng-model="vm.domain.gtType.chkOutCustomerCalDue" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
-                                ng-options="item for item in vm.nmpOptions">
+                                ng-options="item.id as item.name for item in vm.nmpOptions">
                                 <option value="{{item}}">{{item}}</option>
                             </select></div>
                     </div>
@@ -211,20 +211,20 @@
                                 ng-attr-title="{{vm.vari[0].PM_IS_DUE}}">{{vm.vari[0].PM_IS_DUE}}</label>
                             <br></div>
                         <div class="col-md-12"><select class="form-control" ng-model="vm.domain.gtType.pmDueBfCkOut" ng-disabled="vm.domain.screenIsViewOnly"
-                                ng-change="vm.domain.setRecordEdited()" ng-options="item for item in vm.nmpOptions">
+                                ng-change="vm.domain.setRecordEdited()" ng-options="item.id as item.name for item in vm.nmpOptions">
                                 <option value="{{item}}">{{item}}</option>
                             </select></div>
                         <div class="col-md-12"><select class="form-control" ng-model="vm.domain.gtType.chkOutVPmdue" ng-disabled="vm.domain.screenIsViewOnly"
-                                ng-change="vm.domain.setRecordEdited()" ng-options="item for item in vm.nmpOptions">
+                                ng-change="vm.domain.setRecordEdited()" ng-options="item.id as item.name for item in vm.nmpOptions">
                                 <option value="{{item}}">{{item}}</option>
                             </select></div>
                         <div class="col-md-12"><select class="form-control" ng-model="vm.domain.gtType.transOutPmdue" ng-disabled="vm.domain.screenIsViewOnly"
-                                ng-change="vm.domain.setRecordEdited()" ng-options="item for item in vm.nmpOptions">
+                                ng-change="vm.domain.setRecordEdited()" ng-options="item.id as item.name for item in vm.nmpOptions">
                                 <option value="{{item}}">{{item}}</option>
                             </select></div>
                         <div class="col-md-12"><select class="form-control"
                                 ng-model="vm.domain.gtType.chkOutCustomerPmDue" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
-                                ng-options="item for item in vm.nmpOptions">
+                                ng-options="item.id as item.name for item in vm.nmpOptions">
                                 <option value="{{item}}">{{item}}</option>
                             </select></div>
                     </div>
@@ -256,7 +256,7 @@
                                 ng-attr-title="{{vm.vari[0].REQUIRE_TEXT_TO_BE_ENTERED_IN_RESULTS_FIELD}}">{{vm.vari[0].REQUIRE_TEXT_TO_BE_ENTERED_IN_RESULTS_FIELD}}</label>
                         </div>
                         <div class="col-md-4"> <select class="form-control" ng-model="vm.domain.gtType.reqResultText" ng-disabled="vm.domain.screenIsViewOnly"
-                                ng-change="vm.domain.setRecordEdited()" ng-options="item for item in vm.nmpOptions">
+                                ng-change="vm.domain.setRecordEdited()" ng-options="item.id as item.name for item in vm.nmpOptions">
                                 <option value="{{item}}">{{item}}</option>
                             </select></div>
                     </div>
@@ -266,7 +266,7 @@
                                 ng-attr-title="{{vm.vari[0].REQUIRE_PASS_FAIL_FIELD_TO_BE_FILLED}}">{{vm.vari[0].REQUIRE_PASS_FAIL_FIELD_TO_BE_FILLED}}</label>
                         </div>
                         <div class="col-md-4"><select class="form-control" ng-model="vm.domain.gtType.reqPassFail" ng-disabled="vm.domain.screenIsViewOnly"
-                                ng-change="vm.domain.setRecordEdited()" ng-options="item for item in vm.nmpOptions">
+                                ng-change="vm.domain.setRecordEdited()" ng-options="item.id as item.name for item in vm.nmpOptions">
                                 <option value="{{item}}">{{item}}</option>
                             </select></div>
                     </div>

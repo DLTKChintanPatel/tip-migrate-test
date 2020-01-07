@@ -16,7 +16,19 @@ class DmTypeActivationController extends DmTypeController {
         //this.manageScreenAccess();
         this.loadHeaderList();
         this.frequencyTypeList = [ "", "D", "W", "M", "Y" ];
-        this.allowTypeList = [ "", "N", "M", "P" ];
+        this.allowTypeList = [ {
+            "id":   '',
+            "name": ''
+        },{
+            "id":   'N',
+            "name": 'No Message'
+        }, {
+            "id":   'M',
+            "name": 'Message'
+        }, {
+            "id":   'P',
+            "name": 'Prevent'
+        } ];
         let self = this;
 
         $scope.$on('LANGUAGE_READY', function () {

@@ -135,10 +135,9 @@
                         <label class="wrap-lablel" style="width:160px;"
                             ng-attr-title="{{vm.vari[0].ALLOW_EDIT_OF_THE_DATE_PERIODIC_REVIEW_DUE_FIELD}}">{{vm.vari[0].ALLOW_EDIT_OF_THE_DATE_PERIODIC_REVIEW_DUE_FIELD
                             }}</label>
-                        <select class="form-control" style="width:100px;"
+                        <select class="form-control" style="width:130px;"
                             ng-model="vm.domain.dmType.alwEditPeriodicReview" ng-disabled="vm.isScreenReadOnly"
-                            ng-change="vm.domain.setEditedDMType('alwEditPeriodicReview', vm.domain.dmType.alwEditPeriodicReview);">
-                            <option ng-repeat="select in vm.allowTypeList" value="{{select}}">{{select}}</option>
+                            ng-change="vm.domain.setEditedDMType('alwEditPeriodicReview', vm.domain.dmType.alwEditPeriodicReview);" ng-options="x.id as x.name for x in vm.allowTypeList">
                         </select>
                     </div>
                 </div>
@@ -183,30 +182,27 @@
                     <div class="col-sm-12">
                         <label class="wrap-lablel" style="width:160px;"
                             ng-attr-title="{{vm.vari[0].ALLOW_DM_VIEWER_TO_DISPLAY_OBSOLETE_DOCUMENTS}}">{{vm.vari[0].ALLOW_DM_VIEWER_TO_DISPLAY_OBSOLETE_DOCUMENTS}}</label>
-                        <select class="form-control" style="width:100px;" ng-model="vm.domain.dmType.alwViewObsDoc"
-                            ng-disabled="vm.isScreenReadOnly"
-                            ng-change="vm.domain.setEditedDMType('alwViewObsDoc', vm.domain.dmType.alwViewObsDoc);">
-                            <option ng-repeat="select in vm.allowTypeList" value="{{select}}">{{select}}</option>
+                        <select class="form-control" style="width:130px;" ng-model="vm.domain.dmType.alwViewObsDoc"
+                            ng-disabled="vm.isScreenReadOnly" ng-options="x.id as x.name for x in vm.allowTypeList"
+                            ng-change="vm.domain.setEditedDMType('alwViewObsDoc', vm.domain.dmType.alwViewObsDoc);">    
                         </select>
                     </div>
                     <div class="col-sm-12">
                         <label class="wrap-lablel" style="width:160px;"
                             ng-attr-title="{{vm.vari[0].ALLOW_DM_VIEWER_TO_DISPLAY_DOCUMENTS_WITH_A_PAST_DUE_PERIODIC_REVIEW_DATE}}">{{vm.vari[0].ALLOW_DM_VIEWER_TO_DISPLAY_DOCUMENTS_WITH_A_PAST_DUE_PERIODIC_REVIEW_DATE}}</label>
-                        <select class="form-control" style="width:100px;"
+                        <select class="form-control" style="width:130px;"
                             ng-model="vm.domain.dmType.alwViewExpReviewDateDoc"
                             ng-change="vm.domain.setEditedDMType('alwViewExpReviewDateDoc', vm.domain.dmType.alwViewExpReviewDateDoc);"
-                            ng-disabled="vm.isScreenReadOnly">
-                            <option ng-repeat="select in vm.allowTypeList" value="{{select}}">{{select}}</option>
+                            ng-disabled="vm.isScreenReadOnly" ng-options="x.id as x.name for x in vm.allowTypeList">                          
                         </select>
                     </div>
                     <div class="col-sm-12">
                         <label class="wrap-lablel" style="width:160px;"
                             ng-attr-title="{{vm.vari[0].ALLOW_DM_VIEWER_TO_DISPLAY_SUPERSEDED_DOCUMENTS}}">{{vm.vari[0].ALLOW_DM_VIEWER_TO_DISPLAY_SUPERSEDED_DOCUMENTS}}</label>
-                        <select class="form-control" style="width:100px;"
+                        <select class="form-control" style="width:130px;"
                             ng-model="vm.domain.dmType.alwViewSupersededDoc"
                             ng-change="vm.domain.setEditedDMType('alwViewSupersededDoc', vm.domain.dmType.alwViewSupersededDoc);"
-                            ng-disabled="vm.isScreenReadOnly">
-                            <option ng-repeat="select in vm.allowTypeList" value="{{select}}">{{select}}</option>
+                            ng-disabled="vm.isScreenReadOnly" ng-options="x.id as x.name for x in vm.allowTypeList">                           
                         </select>
                     </div>
                     <div class="col-sm-12">
@@ -322,11 +318,10 @@
                     <div class="col-sm-12">
                         <label class="wrap-lablel" style="width:160px;"
                             ng-attr-title="{{vm.vari[0].ALLOW_A_DOCUMENT_TO_BE_PROCESSED_WITHOUT_A_SECONDARY_FILE}}">{{vm.vari[0].ALLOW_A_DOCUMENT_TO_BE_PROCESSED_WITHOUT_A_SECONDARY_FILE}}</label>
-                        <select class="form-control" style="width:100px;"
+                        <select class="form-control" style="width:130px;"
                             ng-model="vm.domain.dmType.alwProcessPrimaryOnly"
                             ng-change="vm.domain.setEditedDMType('alwProcessPrimaryOnly', vm.domain.dmType.alwProcessPrimaryOnly);"
-                            ng-disabled="vm.isScreenReadOnly">
-                            <option ng-repeat="select in vm.allowTypeList" value="{{select}}">{{select}}</option>
+                            ng-disabled="vm.isScreenReadOnly" ng-options="x.id as x.name for x in vm.allowTypeList">
                         </select>
                     </div>
                     <div class="col-sm-12">

@@ -167,7 +167,7 @@
             </div>
             <div class="equal-margin">
                 <label ng-attr-title="{{vm.vari[0].NCTYPE_PREV_CLOSE_NOT_CHECKED_IN}}">{{vm.vari[0].NCTYPE_PREV_CLOSE_NOT_CHECKED_IN}}</label>
-                <select class="form-control" ng-model="vm.domain.ncType.prevCloseNotCheckedIn" ng-disabled="vm.screenIsViewOnly" ng-change="vm.domain.setEditedNcType('prevCloseNotCheckedIn', vm.domain.ncType.prevCloseNotCheckedIn)" style="max-width:80px" ng-options="x for x in vm.nmpOptions"/>
+                <select class="form-control" ng-model="vm.domain.ncType.prevCloseNotCheckedIn" ng-disabled="vm.screenIsViewOnly" ng-change="vm.domain.setEditedNcType('prevCloseNotCheckedIn', vm.domain.ncType.prevCloseNotCheckedIn)" style="max-width:130px" ng-options="x.id as x.name for x in vm.nmpOptions"/>
             </div>
         </fieldset>
         <fieldset class="scheduler-border">
@@ -261,7 +261,7 @@
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NCTYPE_MUST_ENTER_TASK_RESULTS}}">{{vm.vari[0].NCTYPE_MUST_ENTER_TASK_RESULTS}}</label>
-                <select class="form-control" ng-model="vm.domain.ncType.mustEnterTaskResults" style="max-width:80px" ng-options="x for x in vm.nmpOptions" ng-disabled="vm.screenIsViewOnly"
+                <select class="form-control" ng-model="vm.domain.ncType.mustEnterTaskResults" style="max-width:130px" ng-options="x.id as x.name for x in vm.nmpOptions" ng-disabled="vm.screenIsViewOnly"
                 ng-change="vm.domain.setEditedNcType('mustEnterTaskResults', vm.domain.ncType.mustEnterTaskResults)"/>
             </div>
             <div>
@@ -276,7 +276,7 @@
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REQ_ASSIGN_BEFORE_COMPLETE}}">{{vm.vari[0].NCTYPE_REQ_ASSIGN_BEFORE_COMPLETE}}</label>
-                <select class="form-control" ng-model="vm.domain.ncType.reqAssignBeforeComplete" style="max-width:80px" ng-options="x for x in vm.nmpOptions" ng-disabled="vm.screenIsViewOnly"
+                <select class="form-control" ng-model="vm.domain.ncType.reqAssignBeforeComplete" style="max-width:130px" ng-options="x.id as x.name for x in vm.nmpOptions" ng-disabled="vm.screenIsViewOnly"
                 ng-change="vm.domain.setEditedNcType('reqAssignBeforeComplete', vm.domain.ncType.reqAssignBeforeComplete)"/>
             </div>
             <fieldset class="scheduler-border">
