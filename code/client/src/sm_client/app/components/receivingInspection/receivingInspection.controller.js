@@ -913,6 +913,42 @@ class ReceivingInspectionController extends ComponentController {
     showWarningMessage(msg, decision) {
         return this.messageDialogBoxService.show(this.getVariMessage(msg), decision);
     }
+
+    getInstructionMemoText(mtsn, critCode, critRev, critType, critSN) {
+        if (!mtsn || mtsn == 0) {
+            return new Promise((resolve, reject) => {
+                resolve('');
+            });
+        }
+        return new Promise((res, rej) => {
+            if (this.userData) {
+                let riMemoTextRequestDTO = {
+                    "critType":        critType,
+                    "critSN":          critSN,
+                    "critCode":        critCode,
+                    "critRev":         critRev,
+                    "businessUnit":    this.userData.businessUnit,
+                    "reqCritApproval": this.domain.riSetup.reqCritApproval,
+                    "memoRequestDTO":  {
+                        "moduleType":   "RI",
+                        "rStatus":      "A",
+                        "mtsn":         mtsn,
+                        "businessUnit": this.userData.businessUnit
+                    }
+                };
+                this.dataService.getRiInstructionMemoText(riMemoTextRequestDTO).then(data => {
+                    data = data.data;
+                    if (data.message) {
+                        rej(this.getVariMessage(data.message));
+                    } else {
+                        res(data.memoHtml);
+                    }
+                });
+            } else {
+                res('');
+            }
+        });
+    }
 }
 
 export default ReceivingInspectionController;
