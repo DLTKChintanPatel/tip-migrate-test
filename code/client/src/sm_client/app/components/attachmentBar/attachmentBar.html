@@ -103,11 +103,11 @@
         <div ng-if="attachment.storeDoc == 'T' && attachment.isDmTemplate">
           <button class="glyphicon glyphicon-link enabled noOutline largeText" ng-attr-title="{{attachment.filename}}" title="{{attachment.filename}}" ng-click="downloadFile(attachment)"></button>
         </div>
-        <div ng-if="attachment.storeFile != 'T' && attachment.storeDoc != 'T' && !attachment.filename.includes('file:///')">
+        <div ng-if="attachment.storeFile != 'T' && attachment.storeDoc != 'T' && !attachment.filename.includes('file:///') && attachment.filename.substring(1, 3) !== ':\\'">
           <button class="glyphicon glyphicon-globe enabled noOutline largeText" ng-attr-title="{{attachment.filename}}" title="{{attachment.filenameShort}}" ng-click="downloadFile(attachment)"></button>
         </div>
-        <div ng-if="attachment.storeFile != 'T' && attachment.storeDoc != 'T' && attachment.filename.includes('file:///')">
-          <button class="glyphicon glyphicon-copy enabled noOutline largeText" ng-attr-title="{{attachment.filename.substring('file:///'.length)}} - {{vari[0].CLICK_TO_COPY_A_LINK_TO_THIS_DOCUMENT}}" title="{{attachment.filenameShort}}" ng-click="copyToClipboard(attachment)"></button>
+        <div ng-if="attachment.storeFile != 'T' && attachment.storeDoc != 'T' && (attachment.filename.includes('file:///') || (!attachment.filename.includes('file:///') && attachment.filename.substring(1, 3) === ':\\'))">
+          <button class="glyphicon glyphicon-copy enabled noOutline largeText" ng-attr-title="{{attachment.filename.includes('file:///') ? attachment.filename.substring('file:///'.length) : attachment.filename}} - {{vari[0].CLICK_TO_COPY_A_LINK_TO_THIS_DOCUMENT}}" title="{{attachment.filenameShort}}" ng-click="copyToClipboard(attachment)"></button>
         </div>
       </a>
     </div>
