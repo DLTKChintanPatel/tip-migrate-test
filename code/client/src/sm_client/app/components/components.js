@@ -1,4 +1,4 @@
-// LINT_TAG D3946F62B1634E592D6CE6BD36DA9603CF68D86A49DB031B1A1268ED18707DDD
+// LINT_TAG 6FC25344949A14803F1EE4E3B378425256649A62CBBB98C6896BF0C8B9FAB615
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -184,7 +184,7 @@ import ncNotificationTemplate from "./nonconformance/ncAdministration/ncNotifica
 import chNotificationTemplate from "./complaintHandling/chNotificationTemplate/chNotificationTemplate";
 import dmNotificationTemplate from './documentManagement/dmNotificationTemplate/dmNotificationTemplate';
 import amNotificationTemplate from './auditAdministration/amNotificationTemplate/amNotificationTemplate';
-
+import './codeMaintenance/gtAssetHistory/gtAssetHistory';
 export default angular.module('app.components', [
     'app.nonconformance',
     'app.complainthandling',
@@ -305,6 +305,7 @@ export default angular.module('app.components', [
     'app.gtreprintreceipts',
     'app.gtpmhistory',
     'app.gtassetscurrentlyinuse',
+    'app.gtassethistory',
     'app.defaultcalibration',
     'app.gttype',
     'app.documentmanagement',

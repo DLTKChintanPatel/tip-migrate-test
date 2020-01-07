@@ -1,4 +1,4 @@
-// LINT_TAG 8F30908847CE2AC17A0F054305F4D3D08CBC26D9EBC571FC236899BDB78265CD
+// LINT_TAG 55A5687C06ADCE567E60320F4B44F88DEA8AFBF6E39D465BE0B8D7A9E4274D1D
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3608,6 +3608,13 @@ class AppController extends ComponentController {
                                 "url":        "app.codemaintenance.gtassetscurrentlyinuse",
                                 "parentName": "app.codemaintenance.gtassetscurrentlyinuse",
                                 "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmGtCurrInUseRpt245 ? this.userData.gtData.gtAccessMap.GTfrmGtCurrInUseRpt245.accessType : "N"
+                            },
+                            {
+                                "isVisible":  this.userCanViewPageForGt('GTfrmGtHistInUseRpt245'),
+                                "name":       lang.ASSET_HISTORY,
+                                "url":        "app.codemaintenance.gtassethistory", // app.gageandtool.gtprocess
+                                "parentName": "app.codemaintenance.gtassethistory",
+                                "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmGtHistInUseRpt245 ? this.userData.gtData.gtAccessMap.GTfrmGtHistInUseRpt245.accessType : "N"
                             }
                         ]
                     }
