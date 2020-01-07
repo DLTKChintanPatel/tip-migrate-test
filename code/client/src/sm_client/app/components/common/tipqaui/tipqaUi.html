@@ -44,6 +44,17 @@
 		</div>
 	</div>
 </div>
+<div ng-if="vm.element.elementType == 'lowercaseinput'" ng-show="vm.element.isVisible">
+	<div class="row has-feedback">
+		<div class="col-sm-12">
+			<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
+			<div style="float: right;" ng-if="vm.element.typeCodeSetup" ng-include="'./app/common/html/global/validationSetup.html'"></div>
+			<input id="{{vm.element.id}}" type="text" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" tolowercase="true" ng-model="vm.element.dataSource[vm.element.bindValue]" class="form-control {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()" autocomplete="off"  name="{{vm.element.id}}"/>
+			<span ng-hide="!vm.element.isDownload" ng-click="vm.element.ngDownloadEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-download-alt"></i></span>
+			<span ng-hide="!vm.element.isDrilldown" ng-click="vm.element.drilldownClickEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
+		</div>
+	</div>
+</div>
 <div ng-if="vm.element.elementType == 'mixedcaseinput'" ng-show="vm.element.isVisible">
 	<div class="row has-feedback">
 		<div class="col-sm-12">
@@ -420,6 +431,21 @@
 				<i class="fa fa-external-link"></i>
 			</span>
 			<span ng-click="!vm.element.isReadOnly && vm.element.ngClickEvent()" ng-if="vm.element.showSearch === undefined || vm.element.showSearch === null || vm.element.showSearch" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback icon-position-1">
+				<i class="fa fa-ellipsis-v"></i>
+			</span>
+		</div>
+	</div>
+</div>
+<div ng-if="vm.element.elementType == 'lowercasesearchableinput'" ng-show="vm.element.isVisible">
+	<div class="row">
+		<div class="col-sm-12 has-feedback">
+			<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
+			<div style="float: right;" ng-if="vm.element.typeCodeSetup" ng-include="'./app/common/html/global/validationSetup.html'"></div>
+			<input id="{{vm.element.id}}" type="text" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" tolowercase="true" class="form-control {{vm.element.cssClass}}" ng-class="[{'required-field': vm.element.drawRedBorder}, {'tip-red-background': vm.element.isImportant}]" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()" autocomplete="off" name="{{vm.element.id}}"/>
+			<span ng-hide="!vm.element.isDrilldown" ng-click="vm.element.drilldownClickEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px)" class="form-control-feedback">
+				<i class="glyphicon glyphicon-info-sign"></i>
+			</span>
+			<span ng-click="!vm.element.isReadOnly && vm.element.ngClickEvent()" ng-if="vm.element.showSearch === undefined || vm.element.showSearch === null || vm.element.showSearch" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
 				<i class="fa fa-ellipsis-v"></i>
 			</span>
 		</div>
