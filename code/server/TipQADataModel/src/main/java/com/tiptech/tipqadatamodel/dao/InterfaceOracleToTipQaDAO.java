@@ -983,7 +983,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                     stgWoRouteHeader.setHostMrpType(agentInfo.getMrpType());
                                     stgWoRouteHeader.setBusinessUnit(agentInfo.getBusinessUnit());
                                     stgWoRouteHeader.setrStatus("A");
-                                    stgWoRouteHeader.setTransType((String) queryResult[1]);
+                                    stgWoRouteHeader.setTransType((String) (queryResult[1]+""));
 
                                     stgWoRouteHeader.setWorkOrder((String) queryResult[5]);
 
