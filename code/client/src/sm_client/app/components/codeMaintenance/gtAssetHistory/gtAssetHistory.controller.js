@@ -1,4 +1,4 @@
-// LINT_TAG 60F9B0DC5174C908AD1B12813727455A3E83ECB0E3757568D951A4752FE353A3
+// LINT_TAG 5FBD31D87FD7B73578BF97D0AC3549B733E82C54D807BAC26117E0A4C36FC5A8
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -168,7 +168,7 @@ class gtAssetHistoryController extends CodeMaintenanceController {
 
     prepParamsForReport () {
         let toNextDate = new Date(this.record.dateCreatedTo.getFullYear(), this.record.dateCreatedTo.getMonth(), this.record.dateCreatedTo.getDate());
-        toNextDate.setDate(toDate.getDate() + 1);
+        toNextDate.setDate(toNextDate.getDate() + 1);
         this.dateTo = toNextDate;
         let params = {
             "dateCreatedFrom": this.record.dateCreatedFrom || "",
