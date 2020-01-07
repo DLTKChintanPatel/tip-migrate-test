@@ -1,4 +1,4 @@
-// LINT_TAG 4BC5B9DBB0B61410946FB234C7B3E3E702989FB8913A2FE81D4ED43FB3FDF907
+// LINT_TAG EF1EFE3014372D4EF9C7016F1F39BF84D71CC290033FA5C132A64108CA35A298
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -31,12 +31,15 @@ class gtInactiveToolsController extends CodeMaintenanceController {
     }
 
     monthDiff(fromDate, toDate) {
-        return (toDate - fromDate) / (1000 * 60 * 60 * 24);
+        if (!fromDate || !toDate) {
+            return -1;
+        } else {
+            return (toDate - fromDate) / (1000 * 60 * 60 * 24);
+        }
     }
 
     triggerReport() {
         let month = this.monthDiff(this.record.dateCreatedFrom, this.record.dateCreatedTo);
-        console.log(month);
         if (month >= 0) {
             this.downloadReport();
         } else {
