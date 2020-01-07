@@ -8,8 +8,8 @@
                 <div class="col-md-4">
                     <button class="btn" ng-click="vm.setDefaultAccessType()">{{vm.vari[0].DEFAULT_ALL}}</button>
                 </div>
-                <div class="col-md-4">
-                    <select class="form-control" ng-model="vm.defaultAccessType" ng-options="accessType for accessType in vm.accessTypeOptions"></select>
+                <div class="col-md-7">
+                    <select class="form-control" ng-model="vm.defaultAccessType" ng-options="accessType.id as accessType.name for accessType in vm.accessTypeOptions"></select>
                 </div>
             </div>
         </div>
