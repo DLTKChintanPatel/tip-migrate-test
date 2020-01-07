@@ -1861,7 +1861,7 @@ class NonconformanceController extends ComponentController {
     onDoneClick() {
         let ncRec = this.domain.getNcData();
         if (this.domain.previousState) {
-            let params = { "ncsn": ncRec.ncsn };
+            let params = { "ncsn": ncRec.ncsn, "ncNumber": ncRec.ncnumber, "ncStatus": ncRec.ncStatus };
             if (ncRec.modLinkFrom == "RI" && ncRec.modLinkSn) {
                 params.risn = ncRec.modLinkSn;
             }
@@ -1869,7 +1869,7 @@ class NonconformanceController extends ComponentController {
             this.$state.go(stateToGo, params);
             this.domain.previousState = null;
         } else if (this.domain.stateToReturn) {
-            let params = { "ncsn": ncRec.ncsn };
+            let params = { "ncsn": ncRec.ncsn,  "ncNumber": ncRec.ncnumber, "ncStatus": ncRec.ncStatus };
             let stateToGo = this.domain.stateToReturn;
             this.$state.go(stateToGo, params);
             this.domain.stateToReturn = null;

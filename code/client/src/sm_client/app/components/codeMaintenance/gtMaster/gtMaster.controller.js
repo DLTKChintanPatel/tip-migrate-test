@@ -1,4 +1,4 @@
-// LINT_TAG EAF2DF4DA29F79B70DE370A58936ED2026F88BD2A23BE0EC0FBFAE61AB335AD0
+// LINT_TAG 8FBB52479D0D796369EE2F970A68D53EE06BACD145ED91A9CF20E660155C6DED
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -433,22 +433,22 @@ class GTMasterController extends CodeMaintenanceController {
                             }
                         } else {
                             let itemValidateElement = this.validateLookupElementbyId();
-                            if(itemValidateElement[key]) {
+                            if (itemValidateElement[key]) {
                                 key = itemValidateElement[key];
                                 str = this.vari[0].ENTER_VALID_VARIABLE;
-                                if(errorMsg != "") {
-                                    errorMsg += ', ' +  str.replace("%1%", key) ;
-                                } else {
-                                     errorMsg += str.replace("%1%", key);
-                                }  
-                            } else {
-                                str = this.vari[0].ENTER_VALID_VARIABLE;
-                                if(errorMsg != "") {
+                                if (errorMsg != "") {
                                     errorMsg += ', ' +  str.replace("%1%", key) ;
                                 } else {
                                     errorMsg += str.replace("%1%", key);
-                                } 
-                            }                           
+                                }
+                            } else {
+                                str = this.vari[0].ENTER_VALID_VARIABLE;
+                                if (errorMsg != "") {
+                                    errorMsg += ', ' +  str.replace("%1%", key) ;
+                                } else {
+                                    errorMsg += str.replace("%1%", key);
+                                }
+                            }
                         }
                     }
                 } else {
@@ -472,15 +472,15 @@ class GTMasterController extends CodeMaintenanceController {
 
     validateLookupElementbyId () {
         let elementDisplayId = {
-            "fedSupplyCode" :   this.vari[0].FEDERAL_SUPPLY_CODE,
-            "fedSupplyClass"    :   this.vari[0].FEDERAL_SUPPLY_CLASSIFICATION,
-            "commRefNum"    :   this.vari[0].PROCEDURE_CODE,
-            "partNumber"    :   this.vari[0].PART_NUMBER,
-            "toolClass" :   this.vari[0].ASSET_CLASSIFICATION,
-        }
+            "fedSupplyCode":  this.vari[0].FEDERAL_SUPPLY_CODE,
+            "fedSupplyClass": this.vari[0].FEDERAL_SUPPLY_CLASSIFICATION,
+            "commRefNum":     this.vari[0].PROCEDURE_CODE,
+            "partNumber":     this.vari[0].PART_NUMBER,
+            "toolClass":      this.vari[0].ASSET_CLASSIFICATION,
+        };
         return elementDisplayId;
     }
-    
+
     clickWarningYes() {
         // if (this.addingAssociatedWO) {
         //     this.deleteAssocWOClickYes();
@@ -737,6 +737,89 @@ class GTMasterController extends CodeMaintenanceController {
                 });
             }
         });
+    }
+
+    openReportModal() {
+        this.processReport = {
+            'reportOption':         'currentRecord',
+            'showSqlQueryOnReport': false
+        };
+        angular.element('#GtMasterReportModal').modal('show');
+    }
+
+    downloadReport() {
+        if (this.validateRequestData()) {
+            let { form, allowPrint } = this.constructDownloadForm('GtMasterReport');
+            if (allowPrint) {
+                form.submit();
+            }
+            document.body.removeChild(form);
+        }
+        return;
+    }
+
+    validateRequestData() {
+        let isValid = true;
+        if (!this.userData.businessUnit) {
+            isValid = false;
+        }
+        if (this.processReport.reportOption == "currentRecord"
+            && (this.objectIsEmpty(this.domain.currentSelectedRecord)
+                || !this.domain.currentSelectedRecord.toolNum)) {
+            isValid = false;
+        }
+        if (this.processReport.reportOption != "currentRecord" && this.objectIsEmpty(this.domain.originalGridData)) {
+            isValid = false;
+        }
+        return isValid;
+    }
+
+    constructDownloadForm(reportType) {
+        this.API_BASE_URL = this.dataService.API_BASE_URL;
+        var url = this.API_BASE_URL + "gt/get" + reportType;
+        var form = document.createElement("form");
+        form.method = "POST";
+        form.action = url;
+        form.encoding = "application/x-www-form-urlencoded";
+
+        let allowPrint = this.addFieldsToDownloadForm(form);
+
+        document.body.appendChild(form);
+
+        return {
+            form,
+            allowPrint
+        };
+    }
+
+    addFieldsToDownloadForm(form) {
+        let params = this.prepParamsForReport();
+
+        Object.keys(params).forEach(function (key) {
+            var value = params[key];
+
+            var hiddenField = document.createElement("input");
+            hiddenField.setAttribute("type", "hidden");
+            hiddenField.setAttribute("name", key);
+            hiddenField.setAttribute("value", value);
+
+            form.appendChild(hiddenField);
+        });
+        return params && params.toolNumList && params.toolNumList.length;
+    }
+
+    prepParamsForReport() {
+        let params = {
+            ...this.processReport,
+            'businessUnit': this.userData.businessUnit
+        };
+        if (this.processReport.reportOption == "currentRecord") {
+            params.toolNumList = [];
+            params.toolNumList.push(this.domain.currentSelectedRecord.toolNum);
+        } else {
+            params.toolNumList = this.domain.originalGridData.map(item => item.toolNum);
+        }
+        return params;
     }
 }
 

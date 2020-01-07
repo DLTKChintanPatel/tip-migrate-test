@@ -1,4 +1,4 @@
-// LINT_TAG 914B490084CFC6D35A00DCE641CA5793DB12055E2C23EC369A5E6CFAF45E7D07
+// LINT_TAG 2C46CAF55B4C87EA907DF1176C39946BC2AE991031F84FD6360F633E61190C1B
 'use strict';
 import $log from 'hlog';
 import DefaultCalibrationController from '../defaultCalibration.controller';
@@ -30,13 +30,13 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
         //this.critRecord.preloadQtyType=true;
         var self = this;
         this.getValue = function() {
-            if (this.critRecord.TControl == "S")
+            if (this.critRecord.preloadQtyType == "S")
                 this.preloadQtyType = false;
             else
                 this.preloadQtyType = true;
         };
         this.EnableDataCapture = function() {
-            alert(this.DataCapture);
+            alert(this.critRecord.measurementType);
         };
         // this.critRecord.critCode="DFLT";
         // if(this.critRecord.critRev!=undefined)
@@ -247,15 +247,14 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
     }
 
     enableDisableMeasurmentReq () {
-        //if ( this.critRecord.measurementType == "A" ) {
-        if ( this.DataCapture == "A" ) {
+        if ( this.critRecord.measurementType == "A" ) {
             this.toleranceControlDisable = true;
             this.measurementReqDisable = true;
             this.measurementShowDisable = false;
             this.critRecord.measurementReq = "F";
             this.critRecord.allowAttributeSpecs = "F";
             this.emptyCharecteristicFields();
-        } else if (this.DataCapture == "V") {
+        } else if (this.critRecord.measurementType == "V") {
             this.measurementReqDisable = false;
             this.measurementShowDisable = true;
             this.critRecord.measurementReq = "F";
@@ -702,7 +701,7 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
 
     handleTolearenceTypeSelection () {
         //if ( this.critRecord.toleranceType == "T" ) {
-        if (this.Tolerance == "T") {
+        if (this.critRecord.toleranceType == "T") {
             this.specMinDisable = true;
             this.specMaxDisable = true;
             this.bilateralToleranceDisable = true;
@@ -710,7 +709,7 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
             this.negativeToleranceDisable = true;
             this.targetDisable = false;
         //} else if ( this.critRecord.toleranceType == "D" ) {
-        } else if ( this.Tolerance == "D" ) {
+        } else if ( this.critRecord.toleranceType == "D" ) {
             this.specMinDisable = true;
             this.specMaxDisable = true;
             this.bilateralToleranceDisable = true;
@@ -718,7 +717,7 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
             this.negativeToleranceDisable = true;
             this.targetDisable = true;
         //} else if ( this.critRecord.toleranceType == "B" ) {
-        } else if ( this.Tolerance == "B" ) {
+        } else if ( this.critRecord.toleranceType == "B" ) {
             this.specMinDisable = true;
             this.specMaxDisable = true;
             this.bilateralToleranceDisable = false;
@@ -726,7 +725,7 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
             this.negativeToleranceDisable = true;
             this.targetDisable = false;
         //} else if ( this.critRecord.toleranceType == "U" ) {
-        } else if ( this.Tolerance == "U" ) {
+        } else if ( this.critRecord.toleranceType == "U" ) {
             this.specMinDisable = true;
             this.specMaxDisable = true;
             this.bilateralToleranceDisable = true;
@@ -734,7 +733,7 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
             this.negativeToleranceDisable = false;
             this.targetDisable = false;
         //} else if ( this.critRecord.toleranceType == "N" ) {
-        } else if ( this.Tolerance == "N" ) {
+        } else if ( this.critRecord.toleranceType == "N" ) {
             this.specMinDisable = false;
             this.specMaxDisable = true;
             this.bilateralToleranceDisable = true;
@@ -742,7 +741,7 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
             this.negativeToleranceDisable = true;
             this.targetDisable = true;
         //} else if ( this.critRecord.toleranceType == "X" ) {
-        } else if ( this.Tolerance == "X" ) {
+        } else if ( this.critRecord.toleranceType == "X" ) {
             this.specMinDisable = true;
             this.specMaxDisable = false;
             this.bilateralToleranceDisable = true;
@@ -750,7 +749,7 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
             this.negativeToleranceDisable = true;
             this.targetDisable = true;
         //} else if ( this.critRecord.toleranceType == "M" ) {
-        } else if ( this.Tolerance == "M" ) {
+        } else if ( this.critRecord.toleranceType == "M" ) {
             this.specMinDisable = false;
             this.specMaxDisable = false;
             this.bilateralToleranceDisable = true;

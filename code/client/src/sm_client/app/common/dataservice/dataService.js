@@ -1,4 +1,4 @@
-// LINT_TAG 7C1177868948116618EDD5368CDCADD3926CEA47E7FCCED454E9A44234AF668
+// LINT_TAG C64E3A10771EF989D22A176328BE04CD4D4BF81BA52EF3B4651755653EE69DCB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -5615,6 +5615,10 @@ class DataService {
 
     getTcmInventoryListForRiTransacts(params) {
         return this.doPut("ri/getTcmInventoryListForRiTransacts", params);
+    }
+
+    getRiInstructionMemoText(params) {
+        return this.doPut('RIInspection/memotext', params);
     }
 
     //AC Business Unit Setup

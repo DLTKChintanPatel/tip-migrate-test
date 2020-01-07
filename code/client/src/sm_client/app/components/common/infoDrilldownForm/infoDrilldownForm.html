@@ -5,6 +5,11 @@
                 <h5 class="modal-title text-center">{{vm.formCaption}}</h5>
             </div>
             <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <button type="button" class="btn btn-primary btn-md" style="float: right;" data-dismiss="modal" ng-attr-title="{{vm.lang.OK}}">{{vm.lang.OK}}</button>
+                    </div>
+                </div>
                 <table class="table table-borderless">
                     <tr ng-repeat="items in vm.infoDrilldownData">
                         <th scope="row">{{vm.getLangTrans(items.key)}}</th>
@@ -12,13 +17,13 @@
                     </tr>
                 </table>
             </div>
-            <div class="modal-footer">
+            <!-- <div class="modal-footer">
                 <div class="row">
                     <div class="col-sm-11">
                         <button type="button" class="btn btn-primary btn-md" data-dismiss="modal" ng-attr-title="{{vm.lang.OK}}">{{vm.lang.OK}}</button>
                     </div>
                 </div>
-            </div>
+            </div> -->
         </div>
     </div>
 </div>

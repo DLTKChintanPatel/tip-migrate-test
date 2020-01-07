@@ -1,4 +1,4 @@
-// LINT_TAG 4D15B5D20AEEBA5C6043C87F2BE4A9C8E2BF0DC6CAB8AB0C6DD3B3D5FAE07DD5
+// LINT_TAG 5C3E48FFED28ABB4C74CA7F99DEF126345CC4259618AFAD4073F8DB6CE0D5576
 'use strict';
 import $log from 'hlog';
 import { openFactoryFindForm } from '../../../common/factoryFindForm/factoryFindForm.controller';
@@ -373,7 +373,7 @@ class RIInitiationController extends ReceivingInspectionController {
 
     updateSerialList(data) {
         this.transactList = angular.copy(data);
-        this.saveRITransactList(true).then(res => {
+        this.saveRITransactList(true, true).then(res => {
             if (res.yes) {
                 this.reinspectRecord();
             }
@@ -434,7 +434,8 @@ class RIInitiationController extends ReceivingInspectionController {
     }
 
     canAddOrRemoveTraceability() {
-        return ((this.domain.riIdentRec && this.domain.riIdentRec.traceBySerialNumber == 'T') ? (this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length) : true);
+        return true;
+        // return ((this.domain.riIdentRec && this.domain.riIdentRec.traceBySerialNumber == 'T') ? (this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length) : true);
     }
 
     openRIAssociatedSubTierModal() {

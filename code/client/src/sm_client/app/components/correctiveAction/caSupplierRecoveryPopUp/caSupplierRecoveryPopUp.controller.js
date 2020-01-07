@@ -1,4 +1,4 @@
-// LINT_TAG 83B3AB0F53D68C607259B2CD6B723712B6CE09C51F5B5C95FED2D84CD854C94C
+// LINT_TAG BA95FF4D0E54C07247B53CF0BA52F3347D51E06494C0E82DF7773621B8DCA9FD
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -213,7 +213,7 @@ class CaSupplierRecoveryPopUpController {
         this.selectedRecord = this.caSupplierRecoveryDetailGridData[this.selectedRecordIndex];
         this.newRec = this.selectedRecordIndex;
         let dataGrid = getGridInstance(this.caSupplierRecoveryContainer);
-        dataGrid.selecteRowsByIndexes(this.selectedRecordIndex);
+        dataGrid.selectRowsByIndexes(this.selectedRecordIndex);
     }
 
     confirmDeleteSupplierRecoveryRecord() {
@@ -350,7 +350,7 @@ class CaSupplierRecoveryPopUpController {
                     };
                 }
                 if (this.caSupplierRecoveryPopupCodes.length == 0) {
-                    this.showMarningMessage("NO_DOCUMENT_TYPE_CODES_EXIST");
+                    this.showWarningMessage("NO_DOCUMENT_TYPE_CODES_EXIST");
                     this.isRecordReadOnly = true;
                 }
             }
@@ -493,6 +493,7 @@ class CaSupplierRecoveryPopUpController {
                 };
             }
         };
+        return gridConfig;
     }
 }
 

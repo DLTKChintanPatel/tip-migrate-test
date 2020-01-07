@@ -19,6 +19,7 @@ class GageRRController extends ComponentController {
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.gagerrservice = gagerrservice;
+        this.processReport = {};
         this.vari = this.dataService.returnLanguage();
 
         if ( !this.vari ) {
@@ -302,6 +303,79 @@ class GageRRController extends ComponentController {
         if (selectedRows && selectedRows.length > 0) {
             this.domain.selectedListRow.toolFamily = selectedRows[0].toolFamily;
         }
+    }
+
+    disableDownloadReport() {
+        return this.objectIsEmpty(this.domain.selectedListRow) ||
+            this.domain.dataChanged ||
+            !this.domain.selectedListRow.gtrrsn;
+    }
+
+    downloadReport() {
+        if (this.validateRequestData()) {
+            let {
+                form,
+                allowPrint
+            } = this.constructDownloadForm('GtRRAnalysisReport');
+            if (allowPrint) {
+                form.submit();
+            }
+            document.body.removeChild(form);
+        }
+        return;
+    }
+
+    validateRequestData() {
+        let isValid = true;
+        if (!this.userData.businessUnit) {
+            isValid = false;
+        } else if (this.objectIsEmpty(this.domain.selectedListRow)) {
+            isValid = false;
+        }
+        return isValid;
+    }
+
+    constructDownloadForm(reportType) {
+        this.API_BASE_URL = this.dataService.API_BASE_URL;
+        var url = this.API_BASE_URL + "gt/get" + reportType;
+        var form = document.createElement("form");
+        form.method = "POST";
+        form.action = url;
+        form.encoding = "application/x-www-form-urlencoded";
+
+        let allowPrint = this.addFieldsToDownloadForm(form);
+
+        document.body.appendChild(form);
+
+        return {
+            form,
+            allowPrint
+        };
+    }
+
+    addFieldsToDownloadForm(form) {
+        let params = this.prepParamsForReport();
+
+        Object.keys(params).forEach(function (key) {
+            var value = params[key];
+
+            var hiddenField = document.createElement("input");
+            hiddenField.setAttribute("type", "hidden");
+            hiddenField.setAttribute("name", key);
+            hiddenField.setAttribute("value", value);
+
+            form.appendChild(hiddenField);
+        });
+        return params && params.gtrrsn;
+    }
+
+    prepParamsForReport() {
+        let params = {
+            ...this.processReport,
+            'businessUnit': this.userData.businessUnit,
+            'gtrrsn':       this.domain.selectedListRow.gtrrsn
+        };
+        return params;
     }
 }
 

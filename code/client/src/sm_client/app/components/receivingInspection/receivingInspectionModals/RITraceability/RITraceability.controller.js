@@ -1,4 +1,4 @@
-// LINT_TAG C887E85543AF273E71631751C6F2A4DBAB6A0F20911CF842EC0E078276F7B77E
+// LINT_TAG DEFAE1D518A00457B5E3F495C3C566FE161A91A14F8BAF67FF7D93C783F51350
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -28,18 +28,104 @@ class RITraceabilityController extends ReceivingInspectionController {
     }
 
     loadTraceableGrid() {
+        let self = this;
+        this.riTraceGridData = [];
+        this.loadTraceFromHost();
         this.traceability();
         this.riTraceGridData = this.objectIsEmpty(this.domain.modifiedRiIdentRec.transactList) ? [] : angular.copy(this.domain.modifiedRiIdentRec.transactList);
-        let dataGrid = getGridInstance(this.RTraceabilityGridContainer);
-        dataGrid.refresh();
-        this.clearTraceableFields();
+        if (this.domain.modifiedRiIdentRec.deliveryDateDetail && this.domain.modifiedRiIdentRec.deliveryDateDetail.length > 0) {
+            let idx = this.domain.modifiedRiIdentRec.deliveryDateDetail.findIndex( item => {
+                return item.hostOrderNumber ? true : false;
+            });
+            if (idx >= 0) {
+                let hostOrderNumber = this.domain.modifiedRiIdentRec.deliveryDateDetail[idx].hostOrderNumber;
+                this.riTraceGridData.forEach(element => {
+                    if (!element.hostOrderNumber) {
+                        element.hostOrderNumber = hostOrderNumber;
+                    }
+                });
+            }
+        }
+        this.timeout(function () {
+            let dataGrid = getGridInstance(self.RTraceabilityGridContainer);
+
+            dataGrid.beginUpdate();
+
+            if (self.isSerialized()) {
+                dataGrid.columnOption("beginningSn", "visible", true);
+                dataGrid.columnOption("manufacturer", "visible", false);
+                dataGrid.columnOption("manufacturerDesc", "visible", false);
+                dataGrid.columnOption("systemLot", "visible", false);
+                dataGrid.columnOption("traceCode", "visible", false);
+            } else {
+                dataGrid.columnOption("beginningSn", "visible", false);
+                dataGrid.columnOption("manufacturer", "visible", true);
+                dataGrid.columnOption("manufacturerDesc", "visible", true);
+                dataGrid.columnOption("systemLot", "visible", true);
+                dataGrid.columnOption("traceCode", "visible", true);
+            }
+            dataGrid.columnOption("dateCode", "allowEditing", !self.hostDate);
+            dataGrid.columnOption("heatCode", "allowEditing", !self.hostHeat);
+            dataGrid.columnOption("lotCode", "allowEditing", !self.hostLot);
+            dataGrid.columnOption("traceCode", "allowEditing", !self.hostTrace);
+            dataGrid.columnOption("shelfLifeExpire", "allowEditing", self.domain.riSetup.editExpirDate == 'T' ? true : false);
+
+            dataGrid.endUpdate();
+            dataGrid.refresh();
+
+            self.clearTraceableFields();
+        }, 500);
+    }
+
+    loadTraceFromHost() {
+        this.hostLot = false;
+        this.hostDate = false;
+        this.hostHeat = false;
+        this.hostTrace = false;
+        this.hostSerial = false;
+        this.hostSystem = false;
+        if (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.traceFromHost) {
+            let tfh = this.domain.modifiedRiIdentRec.riRecord.traceFromHost.split(',');
+            if ( tfh.find( item => {
+                return item.trim() === 'LOT';
+            })) {
+                this.hostLot = true;
+            }
+            if ( tfh.find( item => {
+                return item.trim() === 'DATE';
+            })) {
+                this.hostDate = true;
+            }
+            if ( tfh.find( item => {
+                return item.trim() === 'HEAT';
+            })) {
+                this.hostHeat = true;
+            }
+            if ( tfh.find( item => {
+                return item.trim() === 'TRACE';
+            })) {
+                this.hostTrace = true;
+            }
+            if ( tfh.find( item => {
+                return item.trim() === 'SERIAL';
+            })) {
+                this.hostSerial = true;
+            }
+            if ( tfh.find( item => {
+                return item.trim() === 'SYSTEM';
+            })) {
+                this.hostSystem = true;
+            }
+        }
     }
 
     clearTraceableFields() {
         this.dateCode =  '';
         this.lotCode =  '';
         this.heatCode =  '';
+        this.traceCode = '';
         this.shelfLifeExpire = null;
+        this.manufacturer = '';
     }
 
     clickOK() {
@@ -49,34 +135,46 @@ class RITraceabilityController extends ReceivingInspectionController {
         });
     }
 
+    clickCancel() {
+        this.riTraceGridData = [];
+        this.clearTraceableFields();
+        let dataGrid = getGridInstance(this.RTraceabilityGridContainer);
+        dataGrid.refresh();
+        angular.element('#riTraceabilityModal').modal('hide');
+    }
+
     defaultTraceable() {
         if (this.riTraceGridData) {
-            for (let i = 0; i < this.riTraceGridData.length; i++) {
-                if (this.dateCode) {
-                    this.riTraceGridData[i].dateCode = this.dateCode.toUpperCase();
-                } else {
-                    delete this.riTraceGridData[i].dateCode;
+            let dataGrid = getGridInstance(this.RTraceabilityGridContainer);
+            let rows = dataGrid.getSelectedRowsData();
+            for (let i = 0; i < rows.length; i++) {
+                let row = rows[i];
+                if ( !this.hostDate) {
+                    row.dateCode = this.dateCode ? this.dateCode.toUpperCase() : '';
                 }
-                if (this.lotCode) {
-                    this.riTraceGridData[i].lotCode = this.lotCode.toUpperCase();
-                } else {
-                    delete this.riTraceGridData[i].lotCode;
+                if (!this.hostLot) {
+                    row.lotCode = this.lotCode ? this.lotCode.toUpperCase() : '';
                 }
-                if (this.heatCode) {
-                    this.riTraceGridData[i].heatCode = this.heatCode.toUpperCase();
-                } else {
-                    delete this.riTraceGridData[i].heatCode;
+                if (!this.hostHeat) {
+                    row.heatCode = this.heatCode ? this.heatCode.toUpperCase() : '';
                 }
-                if (this.shelfLifeExpire) {
-                    this.riTraceGridData[i].shelfLifeExpire = this.shelfLifeExpire;
-                } else {
-                    delete this.riTraceGridData[i].shelfLifeExpire;
+                if (this.domain.riSetup.editExpirDate == 'T') {
+                    row.shelfLifeExpire = this.shelfLifeExpire ? this.shelfLifeExpire : null;
+                }
+                if (!this.isSerialized()) {
+                    if (this.manufacturer) {
+                        row.manufacturer = this.manufacturer;
+                        row.manufacturerDesc = this.manufacturerDesc;
+                    } else {
+                        row.manufacturer = '';
+                        row.manufacturerDesc = '';
+                    }
+                    if (!this.hostTrace) {
+                        row.traceCode = this.traceCode ? this.traceCode : '';
+                    }
                 }
             }
-            this.dateCode = null;
-            this.lotCode = null;
-            this.heatCode = null;
-            let dataGrid = getGridInstance(this.RTraceabilityGridContainer);
+            this.clearTraceableFields();
             dataGrid.refresh();
         }
     }
@@ -96,14 +194,20 @@ class RITraceabilityController extends ReceivingInspectionController {
     getTraceGridConfig(lang, isSerialized) {
         let gridConfig = new GridController().getGridDefaultConfig();
 
-        if (isSerialized) {
-            gridConfig.columns = this.RITraceabilityService.getSerializedColumns(lang);
-        } else {
-            gridConfig.columns = this.RITraceabilityService.getNonSerialColumns(lang);
-        }
+        // if (isSerialized) {
+        //     gridConfig.columns = this.RITraceabilityService.getSerializedColumns(lang);
+        // } else {
+        //     gridConfig.columns = this.RITraceabilityService.getNonSerialColumns(lang);
+        // }
+        gridConfig.columns = this.RITraceabilityService.getAllColumns(lang);
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode": 'cell',
+        };
+        gridConfig.selection = {
+            "mode":           'multiple',
+            "allowSelectAll": true,
+            "selectAllMode":  'allPages'
         };
         gridConfig.bindingOptions = {
             "dataSource":            'vm.results',
@@ -114,43 +218,43 @@ class RITraceabilityController extends ReceivingInspectionController {
             "mode": 'virtual'
         };
         let self = this;
-        let superCustomizeColumns = gridConfig.customizeColumns;
-        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
-            superCustomizeColumns(columns);
-            if (refreshColumnOnly) {
-                return;
-            }
-            $.each(columns, function (index, col) {
-                if (col.dataField === 'manufacturer') {
-                    col.cellTemplate = (container, options) => {
-                        if (options.data.manufacturer) {
-                            container.append(`${options.data.manufacturer} `);
-                        } else {
-                            container.append(`${""} `);
-                        }
-                        container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openManufacturerFindForm(${options.rowIndex})"></i>`)(self.scope));
-                    };
-                    col.editCellTemplate = (cellElement, options) => {
-                        $('<div>')
-                            .appendTo(cellElement)
-                            .dxTextBox({
-                                "value":     options.data.manufacturer,
-                                "inputAttr": {
-                                    'style': "text-transform: uppercase"
-                                },
-                                "onValueChanged": (e) => {
-                                    options.setValue(e.value ? e.value.toUpperCase() : '');
-                                }
-                            });
-                        let template = "";
-                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
-                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openManufacturerFindForm(${options.rowIndex})">`;
-                        template += `</i>`;
-                        cellElement.append(self.$compile(template)(self.scope));
-                    };
-                }
-            });
-        };
+        // let superCustomizeColumns = gridConfig.customizeColumns;
+        // gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+        //     superCustomizeColumns(columns);
+        //     if (refreshColumnOnly) {
+        //         return;
+        //     }
+        //     $.each(columns, function (index, col) {
+        //         if (col.dataField === 'manufacturer') {
+        //             col.cellTemplate = (container, options) => {
+        //                 if (options.data.manufacturer) {
+        //                     container.append(`${options.data.manufacturer} `);
+        //                 } else {
+        //                     container.append(`${""} `);
+        //                 }
+        //                 container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openManufacturerFindForm(${options.rowIndex})"></i>`)(self.scope));
+        //             };
+        //             col.editCellTemplate = (cellElement, options) => {
+        //                 $('<div>')
+        //                     .appendTo(cellElement)
+        //                     .dxTextBox({
+        //                         "value":     options.data.manufacturer,
+        //                         "inputAttr": {
+        //                             'style': "text-transform: uppercase"
+        //                         },
+        //                         "onValueChanged": (e) => {
+        //                             options.setValue(e.value ? e.value.toUpperCase() : '');
+        //                         }
+        //                     });
+        //                 let template = "";
+        //                 template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
+        //                     style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openManufacturerFindForm(${options.rowIndex})">`;
+        //                 template += `</i>`;
+        //                 cellElement.append(self.$compile(template)(self.scope));
+        //             };
+        //         }
+        //     });
+        // };
         gridConfig.onRowClick = (e) => {
             this.currentSelectedTrace = e.data;
             this.changeSelectedRow();
@@ -162,7 +266,15 @@ class RITraceabilityController extends ReceivingInspectionController {
                 row.cancel = true;
             }
         };
-
+        let superContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = (e) => {
+            superContentReady(e);
+            $log.debug('onContentReady', e);
+            var keys = e.component.getSelectedRowKeys();
+            if (keys.length == 0) {
+                e.component.selectAll();
+            }
+        };
         if (isSerialized) {
             gridConfig.stateStoring = initGridStateStoring( self, self.RTraceabilityGridContainer, self.RIAddRemoveTraceabilityGridGenericNameSerialized );
         } else {
@@ -196,19 +308,20 @@ class RITraceabilityController extends ReceivingInspectionController {
         let idx = this.riTraceGridData.findIndex(function (tran) {
             return tran === selectedRows[0];
         });
-        this.riTraceGridData.splice(idx, 1);
-        dataGrid.refresh();
+        if (this.riTraceGridData[idx] && this.riTraceGridData[idx].action == 'O' && !this.riTraceGridData[idx].beginningSn) {
+            this.riTraceGridData.splice(idx, 1);
+            dataGrid.refresh();
+        }
     }
 
-    openManufacturerFindForm(data) {
-        this.currentEditedRow = data;
+    openManufacturerFindForm() {
         openManufacturerFindForm(this);
         angular.element('#manufacturerQuery').modal('show');
     }
     manufacturerFindFormGridClickOK(data) {
         let record = data[0];
-        this.riTraceGridData[this.currentEditedRow].manufacturer = record.manufacturer;
-        this.riTraceGridData[this.currentEditedRow].manufacturerDesc = record.manufacturerDesc;
+        this.manufacturer = record.manufacturer;
+        this.manufacturerDesc = record.manufacturerDesc;
         angular.element('#manufacturerQuery').modal('hide');
     }
 
@@ -218,6 +331,7 @@ class RITraceabilityController extends ReceivingInspectionController {
 }
 
 export function openRITraceabilityModal() {
+    ritc.riTraceGridData = [];
     ritc.loadTraceableGrid();
     angular.element('#riTraceabilityModal').modal('show');
 }

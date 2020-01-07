@@ -1,4 +1,4 @@
-// LINT_TAG F56A973494E1643C7523A289D82EE9ADAFB389B392A56A225BBF2E0835D9B488
+// LINT_TAG 6DD5F7366DC9546237166ABBE45038A273E4B5165D2C5B7561BB94A7541A315F
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -1894,11 +1894,16 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
     // Other modals
 
     openAddOrRemoveSerialModal() {
-        this.findFormLoaded.riserialnumbermodal = true;
-        this.timeout(() => {
-            openRISerialNumberModal();
-            this.scope.$broadcast('INITIALIZE_SERIAL_MODAL');
-        }, 0);
+        if (!this.isTraceable() && this.domain.modifiedRiIdentRec.riRecord.lotQty != this.domain.modifiedRiIdentRec.riRecord.qtyOpen) {
+            this.warningMessage = this.vari[0].TRACEABILITY_CANNOT_BE_ADDED_AFTER_RI_DISPOSITIONS;
+            angular.element('#warningMessRiIdent').modal('show');
+        } else {
+            this.findFormLoaded.riserialnumbermodal = true;
+            this.timeout(() => {
+                openRISerialNumberModal();
+                this.scope.$broadcast('INITIALIZE_SERIAL_MODAL');
+            }, 0);
+        }
     }
 
     updateSerialList(data) {
@@ -1929,10 +1934,15 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
     }
 
     openRITraceabilityModal() {
-        this.findFormLoaded.ritraceabilitymodal = true;
-        this.timeout(() => {
-            openRITraceabilityModal();
-        }, 0);
+        if (!this.isTraceable() && this.domain.modifiedRiIdentRec.riRecord.lotQty != this.domain.modifiedRiIdentRec.riRecord.qtyOpen) {
+            this.warningMessage = this.vari[0].TRACEABILITY_CANNOT_BE_ADDED_AFTER_RI_DISPOSITIONS;
+            angular.element('#warningMessRiIdent').modal('show');
+        } else {
+            this.findFormLoaded.ritraceabilitymodal = true;
+            this.timeout(() => {
+                openRITraceabilityModal();
+            }, 0);
+        }
     }
 
     updateTransactList(data) {
@@ -1943,16 +1953,17 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             angular.element('#riTraceabilityModal').modal('hide');
         }).catch(err => {
             if (err == this.enums.MESSAGE_DIALOG_BOX.NO) {
-                angular.element('#riTraceabilityModal').modal('hide');
+                // angular.element('#riTraceabilityModal').modal('hide');
             } else if (err == this.enums.MESSAGE_DIALOG_BOX.OK) {
-                angular.element('#riTraceabilityModal').modal('hide');
+                // angular.element('#riTraceabilityModal').modal('hide');
             }
         });
     }
 
     canAddOrRemoveTraceability() {
+        //nontraceable button should always be avaliable
         return (this.isSerialized() && this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length)
-            || (!this.isTraceable() && this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length);
+            || (this.isTraceable() === "F");
     }
 
     // Change size based on Admin UI Pan open/close

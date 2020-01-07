@@ -1,4 +1,4 @@
-// LINT_TAG 291F639DFE7113DF186C60ED0C175C63D60892502D528B2B46EFD21AE99785B3
+// LINT_TAG E3394F2F3062C49F3299694830032B124812CC5FDE2B310119C15CF4BF1D75BF
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -375,7 +375,7 @@ class SupplierQueryController extends SupplierMasterController {
 
     loadSupplierList(query, qsource) {
         if (qsource == 'QF') {
-            this.domain.qfQuery = angular.copy(params);
+            this.domain.qfQuery = angular.copy(query);
         }
         //query = ( query? query:" AND  G_VENDOR.V_NUMBER  IN ('')" );
         $log.info("loadSupplierList: " + query);

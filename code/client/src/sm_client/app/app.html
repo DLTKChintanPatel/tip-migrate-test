@@ -386,11 +386,11 @@
                           <div id="collapseThree" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingThree">
                             <div class="">
                                 <li class="nav-item side_Menu">
-                                    <a ng-click="vm.manageFavorites()" class="nav-link nav-toggle"> &lt; {{vm.vari[0].MANAGE_FAVORITES}} &gt; </a>
+                                    <a ng-click="vm.manageFavorites()" class="nav-link nav-toggle title"> &lt; {{vm.vari[0].MANAGE_FAVORITES}} &gt; </a>
                                 </li>
                                 <li class="nav-item side_Menu" ng-repeat="fm in vm.selectedFavoriteMenu" ng-if="fm.isAMIAccess">
                                     <a ng-click="vm.updateDocumentTitle(fm);vm.isAccessForMenuItem(fm)" href="#"> 
-                                        {{fm.name}} 
+                                        <span class="title">{{fm.name}} </span>
                                     </a>
                                 </li>
                             </div>

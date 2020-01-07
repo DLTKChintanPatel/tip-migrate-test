@@ -237,9 +237,14 @@ class LinkedNcCreationPromptController {
                 this.$state.go('app.nonconformance.ncidentification', { "ncType": ncType, "stateToReturn": this.$state.current.name, "fromModule": "RI", "ncDataInfo": ncDataInfo, "isCreateFromOtherMod": true  });
             }, 0);
         } else if (this.parentModule == 'GT' && this.screenName == "GT_REPAIR") {
-            //For RI
+            //For GT REPAIR
             this.$timeout(() => {
                 this.$state.go('app.nonconformance.ncidentification', { "ncType": ncType, "stateToReturn": this.$state.current.name, "fromModule": "GT_REPAIR", "ncDataInfo": ncDataInfo, "isCreateFromOtherMod": true  });
+            }, 0);
+        } else if (this.parentModule == 'GT' && this.screenName == "GT_PROCESS") {
+            //For GT REPAIR
+            this.$timeout(() => {
+                this.$state.go('app.nonconformance.ncidentification', { "ncType": ncType, "stateToReturn": this.$state.current.name, "fromModule": "GT_PROCESS", "ncDataInfo": ncDataInfo, "isCreateFromOtherMod": true  });
             }, 0);
         } else {
             //TODO - Need to handle other module similar to RI

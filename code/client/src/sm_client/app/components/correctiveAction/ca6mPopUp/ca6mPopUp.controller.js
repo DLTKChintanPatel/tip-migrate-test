@@ -1,4 +1,4 @@
-// LINT_TAG 728F5A59B014421DB93D0FAE31034F3964CF5460A882257368291C905CE179B6
+// LINT_TAG D802A721AA40AB0E8203530276ACFF287864A3E72F6448BC5A9EDCC0CC783560
 
 'use strict';
 import $log from 'hlog';
@@ -112,10 +112,12 @@ class Ca6mPopUpController {
 
     getPopupData() {
         let params = {
-            "casn":         parentScope.caLineItem.casn,
-            "caLetter":     parentScope.caLineItem.caLetter,
-            "businessUnit": parentScope.caLineItem.businessUnit
+            "casn":         parentScope.caRecord.casn,
+            "businessUnit": parentScope.caRecord.businessUnit
         };
+        if (parentScope.caLineItem) {
+            params.caLetter = parentScope.caLineItem.caLetter;
+        }
         this.dataService.getCa6MPopupData(params).then(data => {
             if (data.data.message) {
                 this.showWarningMessage(data.data.message);
@@ -125,13 +127,15 @@ class Ca6mPopUpController {
                 this.ca6mPopupData = data.data.ca6MPopupData;
                 if (this.ca6mPopupData == null) {
                     this.ca6mPopupData = {
-                        "casn":           parentScope.caLineItem.casn,
-                        "caLetter":       parentScope.caLineItem.caLetter,
-                        "businessUnit":   parentScope.caLineItem.businessUnit,
-                        "priamryCause":   0,
+                        "casn":           parentScope.caRecord.casn,
+                        "businessUnit":   parentScope.caRecord.businessUnit,
+                        "primaryCause":   0,
                         "secondaryCause": 0,
                         "tertiaryCause":  0
                     };
+                    if (parentScope.caLineItem) {
+                        this.ca6mPopupData.caLetter = parentScope.caLineItem.caLetter;
+                    }
                 }
                 this.setupCauseSelections();
             }

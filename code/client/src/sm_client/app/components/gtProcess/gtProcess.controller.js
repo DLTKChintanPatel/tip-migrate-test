@@ -1,4 +1,4 @@
-// LINT_TAG 4067B2FB2754A18EF8B65F730440493AE9645516E790B9529316DD0391C8CAC
+// LINT_TAG FF6C3D50CFFB01DAA0E3CB5105D1075B833C0D08BE122459F3F93E11870312B1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -300,7 +300,7 @@ class GtProcessController extends ComponentController {
     }
 
     subscribeRecordLockUpdate(gtRecord) {
-        //GT process is implemented differently than other module. 
+        //GT process is implemented differently than other module.
         if (this.notificationService) {
             if (gtRecord && gtRecord.gtsn > 0) {
                 //First unsubscribe existing topics so we don't have user subscribed to duplicate topic.
@@ -604,6 +604,109 @@ class GtProcessController extends ComponentController {
                     self.scope.$broadcast('GT_PROCESS_CHANGED');
                 }
             });
+    }
+
+    openReportModal() {
+        this.processReport = {
+            'reportOption':                           'currentToolNumber',
+            'measurements':                           'printWithCriteria',
+            'includeDetailedMeasurement':             true,
+            'includeInspectionCriteria':              true,
+            'includeImageOnHeader':                   true,
+            'printRelatedAttachments':                false,
+            'showSqlQueryOnReport':                   false,
+            'printResGrpBoxBeforeInspectionCriteria': false,
+            'calType':                                this.domain.currentProcessChoice
+        };
+        this.includeInspectionCriteriaChanged();
+        angular.element('#GtProcessReportModal').modal('show');
+    }
+
+    includeInspectionCriteriaChanged() {
+        if (this.processReport.includeInspectionCriteria == false) {
+            this.processReport.includeDetailedMeasurement = false;
+            this.detailedMeasurementDisable = true;
+        } else {
+            this.detailedMeasurementDisable = false;
+        }
+    }
+
+    downloadReport() {
+        if (this.validateRequestData()) {
+            let { form, allowPrint } = this.constructDownloadForm('GtProcessReport');
+            if (allowPrint) {
+                form.submit();
+            }
+            document.body.removeChild(form);
+        }
+        return;
+    }
+
+    validateRequestData() {
+        let isValid = true;
+        if (!this.userData.businessUnit) {
+            isValid = false;
+        }
+        return isValid;
+    }
+
+    constructDownloadForm(reportType) {
+        this.API_BASE_URL = this.dataService.API_BASE_URL;
+        var url = this.API_BASE_URL + "gt/get" + reportType;
+        var form = document.createElement("form");
+        form.method = "POST";
+        form.action = url;
+        form.encoding = "application/x-www-form-urlencoded";
+
+        let allowPrint = this.addFieldsToDownloadForm(form);
+
+        document.body.appendChild(form);
+
+        return {
+            form,
+            allowPrint
+        };
+    }
+
+    addFieldsToDownloadForm(form) {
+        let params = this.prepParamsForReport();
+
+        Object.keys(params).forEach(function (key) {
+            var value = params[key];
+
+            var hiddenField = document.createElement("input");
+            hiddenField.setAttribute("type", "hidden");
+            hiddenField.setAttribute("name", key);
+            hiddenField.setAttribute("value", value);
+
+            form.appendChild(hiddenField);
+        });
+        return params && params.toolNumList && params.toolNumList.length;
+    }
+
+    prepParamsForReport() {
+        let params = {
+            ...this.processReport,
+            'businessUnit': this.userData.businessUnit
+        };
+        if (this.processReport.reportOption == "currentToolNumber") {
+            params.toolNumList = [];
+            params.toolNumList.push(this.domain.gtSelectRow.toolNum);
+            params.gtsnList = [];
+            params.gtsnList.push(this.domain.gtSelectRow.gtsn);
+        } else if (this.processReport.reportOption == "selectedToolNumbers") {
+            let selectedRows = this.domain.allSelectedListRows;
+            params.toolNumList = selectedRows.map(item => item.toolNum);
+            if (this.domain.gtSelectRow.inspStatus != 'W') {
+                params.gtsnList = selectedRows.map(item => item.gtsn);
+            }
+        } else {
+            params.toolNumList = this.domain.allSelectedListRows.map(item => item.toolNum);
+            if (this.domain.gtSelectRow.inspStatus != 'W') {
+                params.gtsnList = this.domain.allSelectedListRows.map(item => item.gtsn);
+            }
+        }
+        return params;
     }
 }
 export default GtProcessController;

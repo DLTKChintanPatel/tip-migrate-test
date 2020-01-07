@@ -1,4 +1,4 @@
-// LINT_TAG A5D5899242335F2495FFE280DCEDC942E32AF2C3FF89AD736A4E894F224B1D15
+// LINT_TAG D38BC19B438EB858196F2D3C8FF1F581E9ABBE3F61F733A279339006C574EECE
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1503,7 +1503,6 @@ class CaFollowUpController extends CorrectiveActionController {
         angular.element( '#warningMessCaFlw' ).modal( 'show' );
     }
 
-    /*
     showFlwPopUp() {
         if (this.caData.caTypes.typeFlwPopup != null && this.caData.caTypes.typeFlwPopup > 0) {
             if (this.caData.caTypes.typeFlwPopup == 81) {
@@ -1515,8 +1514,7 @@ class CaFollowUpController extends CorrectiveActionController {
             }
         }
     }
-    */
-
+    
     getEditorConfigContent() {
         let editorConfig = this.getDefaultHtmlEditorConfig();
         editorConfig.height = 350;

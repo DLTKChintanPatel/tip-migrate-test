@@ -226,14 +226,14 @@
             <div class="row">
                 <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                     <label for="templateRouteCodeUsed">{{vm.vari[0].ROUTING_TEMPLATE_USED}}</label>
-                    <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.templateRouteCodeUsed" capitalize="true">
+                    <input class="form-control input-sm" ng-disabled="true" ng-model="vm.workOrderData.templateRouteCodeUsed" capitalize="true">
                     <span ng-click="vm.openRouteCode()" ng-hide="vm.viewOnlyState" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
                     <label for="templateRouteRevUsed">{{vm.vari[0].ROUTE_TEMPLATE_REV}}</label>
-                    <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="true" ng-model="vm.workOrderData.templateRouteRevUsed" capitalize="true">
+                    <input class="form-control input-sm" ng-disabled="true" ng-model="vm.workOrderData.templateRouteRevUsed" capitalize="true">
 <!--                    <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-model="vm.workOrderData.templateRouteRevUsed" capitalize="true">-->
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
@@ -244,16 +244,16 @@
             <div class="row">
                 <div class="col-sm-12 col-md-4 col-lg-4">
                     <label for="templateRouteNumberUsed">{{vm.vari[0].ROUTING_NUMBER}}</label>
-                    <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="true" ng-model="vm.workOrderData.templateRouteNumberUsed" capitalize="true">
+                    <input class="form-control input-sm" ng-disabled="true" ng-model="vm.workOrderData.templateRouteNumberUsed" capitalize="true">
                     <!--<input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-model="vm.workOrderData.templateRouteNumberUsed" capitalize="true">-->
                 </div>
                 <div class="col-sm-12 col-md-2 col-lg-2">
                     <label for="mrpRouteRev">{{vm.vari[0].MRP_REVISION}}</label>
-                    <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="true" ng-model="vm.workOrderData.mrpRouteRev" capitalize="true">
+                    <input class="form-control input-sm" ng-disabled="true" ng-model="vm.workOrderData.mrpRouteRev" capitalize="true">
                 </div>
                 <div class="col-sm-12 col-md-2 col-lg-2">
                     <label for="mrpRouteRev">{{vm.vari[0].ROUTING_HEADER_REVISION}}</label>
-                    <input type="number" class="form-control input-sm" ng-change="vm.dataChanged()" ng-disabled="true" ng-model="vm.workOrderData.routeRev">
+                    <input type="number" class="form-control input-sm" ng-disabled="true" ng-model="vm.workOrderData.routeRev">
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
                 </div>
@@ -261,12 +261,12 @@
 
             <div class="row">
                 <div class="col-sm-12 col-md-4 col-lg-4">
-                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.routeReleased"/>
+                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="true" ng-model="vm.workOrderData.routeReleased"/>
                     <!-- <div dx-check-box="{value: undefined, disabled: vm.viewOnlyState || vm.domain.newRecord, onValueChanged: vm.checkBoxValueChanged }"  ng-model="vm.workOrderData.routeReleased"></div> -->
                     <label style="margin-left:5px;">{{vm.vari[0].ROUTING_RELEASED}}</label>
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
-                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.routingFromHost"/>
+                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="true" ng-model="vm.workOrderData.routingFromHost"/>
                     <!-- <div dx-check-box="{value: undefined, disabled: vm.viewOnlyState || vm.domain.newRecord, onValueChanged: vm.checkBoxValueChanged}"  ng-model="vm.workOrderData.routingFromHost"></div> -->
                     <label style="margin-left:5px;">{{vm.vari[0].FROM_HOST}}</label>
                 </div>
@@ -277,36 +277,31 @@
             <div class="row">
                 <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                     <label for="woRoutingTemplate">{{vm.vari[0].WORK_ORDER_TEMPLATE_USED}}</label>
-                    <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-model="vm.workOrderData.woRoutingTemplate" capitalize="true">
+                    <input class="form-control input-sm" ng-disabled="true" ng-model="vm.workOrderData.woRoutingTemplate" capitalize="true">
                     <span class="form-control-feedback" ng-hide="vm.viewOnlyState || vm.domain.newRecord" ng-click="vm.queryWorkOrderRouting()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)">
                         <i class="fa fa-ellipsis-v"></i>
                     </span>
                 </div>
                 <div class="col-sm-12 col-md-4 col-lg-4">
                     <label for="woRoutingTemplateRev">{{vm.vari[0].WO_TEMPLATE_REV}}</label>
-                    <input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="true" ng-model="vm.workOrderData.woRoutingTemplateRev" capitalize="true">
+                    <input class="form-control input-sm" ng-disabled="true" ng-model="vm.workOrderData.woRoutingTemplateRev" capitalize="true">
                     <!--<input class="form-control   input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState || vm.domain.newRecord" ng-model="vm.workOrderData.woRoutingTemplateRev" capitalize="true">-->
                 </div>
                 <!--planNumber-->
                 <div class="col-sm-12 col-md-4 col-lg-4">
                     <label for="planNumber">{{vm.vari[0].PLAN_NUMBER}}</label>
-                    <div id="planNumber" class="form-control" 
-                        dx-number-box="{min:1, max:9999999999 }" ng-change="vm.dataChanged()"
-                        ng-model="vm.workOrderData.planNumber"></div>
+                    <input class="form-control input-sm" ng-disabled="true" type="number" ng-model="vm.workOrderData.planNumber">
                 </div>
                 <!--planRevision-->
                 <div class="col-sm-12 col-md-4 col-lg-4">
                     <label for="planRevision">{{vm.vari[0].PLAN_REVISION}}</label>
-                    <div id="planNumber" class="form-control"
-                        dx-number-box="{min:1, max:9999999999 }" ng-change="vm.dataChanged()"
-                        ng-model="vm.workOrderData.planRevision"></div>
+                    <input class="form-control input-sm" ng-disabled="true" type="number" ng-model="vm.workOrderData.planRevision">
                 </div>
                 <!--alternate-->
                 <div class="row">
                     <div class="col-sm-12 col-md-4 col-lg-4">
                         <label for="alternate">{{vm.vari[0].ALTERNATE}}</label>
-                        <input id="alternate" class="form-control input-sm" ng-model="vm.workOrderData.alternate"
-                               capitalize="true">
+                        <input id="alternate" class="form-control input-sm" ng-model="vm.workOrderData.alternate" capitalize="true" ng-disabled="true">
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
                     </div>
@@ -325,11 +320,11 @@
             <form name="myForm" class="grooveBorder">
                 <div class="row">
                     <div class="col-sm-12 col-md-4 col-lg-4">
-                        <input type="radio" value="P" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.routeType" id="P">
+                        <input type="radio" value="P" ng-disabled="true" ng-model="vm.workOrderData.routeType" id="P">
                         <label class="smallText padLeft" for="P">{{vm.vari[0].PRIMARY}}</label>
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
-                        <input type="radio" value="S" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.routeType" id="S">
+                        <input type="radio" value="S" ng-disabled="true" ng-model="vm.workOrderData.routeType" id="S">
                         <label class="smallText padLeft" for="S">{{vm.vari[0].STANDARD}}</label>
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
@@ -338,11 +333,11 @@
 
                 <div class="row">
                     <div class="col-sm-12 col-md-4 col-lg-4">
-                        <input type="radio" value="R" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.routeType" id="R">
+                        <input type="radio" value="R" ng-disabled="true" ng-model="vm.workOrderData.routeType" id="R">
                         <label class="smallText padLeft" for="R">{{vm.vari[0].REWORK}}</label>
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">
-                        <input type="radio" value="O" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.routeType" id="O">
+                        <input type="radio" value="O" ng-disabled="true" ng-model="vm.workOrderData.routeType" id="O">
                         <label class="smallText padLeft" for="O">{{vm.vari[0].OTHER}}</label>
                     </div>
                     <div class="col-sm-12 col-md-4 col-lg-4">

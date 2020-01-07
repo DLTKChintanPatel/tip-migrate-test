@@ -1,4 +1,4 @@
-// LINT_TAG 1604C55BAD840851FE16656E05845FFC7CCD4DD429BC988F445AFE494CF2E212
+// LINT_TAG 4B0FD882AC353C97DD44CFEC5EFC3FCE5C39C6319406F97F7208FFC314E85E8A
 'use strict';
 import $log from 'hlog';
 import SnParamsController from '../snParams.controller';
@@ -50,6 +50,10 @@ class SnParamsHistListController extends SnParamsController {
                 self.snParamsHistListGridConfig = self.listGetGridConfig( self );
             } );
         }
+
+        $scope.$on('RECORD_EDITABLE', function(event, arg) {
+            self.$state.go( "app.snparams.snparamsvalidation");
+        });
 
         $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event, arg) {
             self.changeSelectedRow();
@@ -128,7 +132,7 @@ class SnParamsHistListController extends SnParamsController {
             if ( this.domain.snParamsGridData && this.domain.snParamsGridData.length > 0 && this.firstLoad) {
                 this.firstLoad = false;
                 var lastSelectedRow = self.domain.getSelectedListRow();
-                if (lastSelectedRow == null ) {
+                if (!lastSelectedRow  || !lastSelectedRow.businessUnit) {
                     e.component.selectRowsByIndexes( 0 );
                     self.snParamsRowData = e.component.getSelectedRowsData( 0 )[0];
                     self.domain.setSelectedListRow( self.snParamsRowData );
@@ -167,7 +171,7 @@ class SnParamsHistListController extends SnParamsController {
 
     changeSelectedRow () {
         let dataGrid = getGridInstance( this.snParamsHistListGridContainer );
-        dataGrid.selectRows( this.domain.selectedListRow, false );
+        dataGrid.selectRows( [ this.domain.selectedListRow ], false );
         this.scrollToSelectedListRow( dataGrid, this.domain.currentSnParamsRecordIndex );
         this.domain.selectedListRow.revisionDateString = this.dateToFrmtDateDetailed(this.domain.selectedListRow.revisionDate);
     }

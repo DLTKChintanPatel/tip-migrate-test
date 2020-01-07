@@ -21,7 +21,7 @@
             <div class="col-sm-8">
                 <div class="pull-right">
                     <button class="btn btn-primary btn-md has-feedback" type="button" name="button" ng-click="vm.showCAPopUp()" ng-class="{'required-field': vm.caData.caTypes.typeCaPopup != null && vm.caData.caTypes.typeCaPopup > 0 && vm.caData.caTypes.frcCmpltCaPop == 'T'}" ng-disabled="vm.caData.caTypes.typeCaPopup == null || (vm.caData.caTypes.typeCaPopup != null && vm.caData.caTypes.typeCaPopup == 0)" ng-if="!vm.isStatusViewOnly">{{vm.vari[0].POP_UP}}</button>
-                    <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.showStandardText()" ng-if="!vm.isStatusViewOnly">{{vm.vari[0].STANDARD_TEXT}}</button>
+                    <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.showStandardText()" ng-if="!vm.isStatusViewOnly">{{vm.vari[0].ROOT_CAUSE_TEXT}}</button>
                     <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.openTaskPlanning()" ng-if="vm.caType.disableTaskPlan == 'F' && !vm.isStatusViewOnly" ng-disabled="vm.caLineItem.detailTaskPlanReq == 'F'">{{vm.vari[0].TASK_PLANNING}}</button>
                     <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromCaUIConfig || !vm.userData.isWebAdmin || !vm.caTypeDomain || vm.caTypeDomain.isScreenReadOnly" ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
                 </div>
@@ -131,10 +131,18 @@
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].STANDARD_TEXT}}</h5>
+                <h5 class="modal-title text-center">{{vm.vari[0].ROOT_CAUSE_TEXT}}</h5>
             </div>
             <div class="modal-body">
-                <div class="row">
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-offset-8 col-sm-4">
+                        <div style="float: right">
+                            <button type="button" class="btn-sm" data-dismiss="modal">Cancel</button>
+                            <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.appendStandardText()">OK</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
                     <div class="col-sm-12">
                         <div class="row">
                             <div class="col-sm-12">
@@ -163,10 +171,10 @@
                 </div>
 
             </div>
-            <div class="modal-footer">
+            <!-- <div class="modal-footer">
                 <button type="button" class="btn-sm" data-dismiss="modal">Cancel</button>
                 <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.appendStandardText()">OK</button>
-            </div>
+            </div> -->
         </div>
     </div>
 </div>

@@ -594,7 +594,7 @@ class ReassigneeFindFormController {
             this.validateAssignee().then( () => {
                 $("#newAssigneeId").css("border-color", "");
                 this.errorShow = false;
-                if (fromModuleScreen == "AM_IDENTIFICATION") {
+                if (fromModuleScreen == "AM_IDENTIFICATION" || fromModuleScreen == "GT_PROCESS") {
                     parentScope.setValueFromAssigneeFindForm(this.newWhoResp);
                     angular.element('#findAssigneeModel').modal('hide');
                 } else if (fromModuleScreen == 'LOGIN_OR_APPROVAL_GROUP' || parentScope.isAddingApprovalGroupRelation) {

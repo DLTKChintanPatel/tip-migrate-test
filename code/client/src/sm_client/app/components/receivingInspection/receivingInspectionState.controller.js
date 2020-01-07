@@ -1,4 +1,4 @@
-// LINT_TAG BF97682E6A84F55C7952C3791BEB69211183F2DDE798467ED8AB2DEBA528951C
+// LINT_TAG 58E77BBCC01BA0D54CE5ECFD622968010BBB9EA2B738DEAE31A10507F1D233AF
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -198,6 +198,25 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     }
 
     openInitiationModal() {
+        if (this.state.current.name.includes('receivinginspectionlist')) {
+            let params = {};
+            params.risn = this.domain.currentSelectedRI.risn;
+            params.businessUnit = this.userData.businessUnit;
+            this.dataService.getRIIdent(params).then(result => {
+                $log.info("getRIIdent results: ", result);
+                let data = result.data;
+                if (data.message) {
+                    this.warningMessage = this.getVariMessage(data.message);
+                    angular.element('#warningMessRiIdent').modal('show');
+                } else {
+                    let riRecord = data.riRecord;
+                    riRecord.dateInsp = riRecord.dateInsp ? new Date(riRecord.dateInsp) : null;
+                    riRecord.dateCreated = riRecord.dateCreated ? new Date(riRecord.dateCreated) : null;
+                    this.domain.riIdentRec = data;
+                    this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
+                }
+            });
+        }
         this.domain.riAssociatedSubTierSuppliersGridData = [];
         this.findFormLoaded.riinitiationmodal = true;
         this.timeout(() => {
@@ -299,7 +318,21 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                     "businessUnit": self.userData.businessUnit,
                     "inspectedBy":  self.domain.currentSelectedRI.inspBy
                 };
-                self.dataService.updateAssociatedInventories(params);
+                self.dataService.updateAssociatedInventories(params).then(data=> {
+                    //For fetching updated RI transacts
+                    let paramsForRefetchingRiIdent = {};
+                    paramsForRefetchingRiIdent.risn = self.domain.currentSelectedRI.risn;
+                    paramsForRefetchingRiIdent.businessUnit = self.userData.businessUnit;
+                    self.dataService.getRIIdent(paramsForRefetchingRiIdent).then(data => {
+                        $log.info("getRIIdent results: ", data);
+                        if (data.data.message) {
+                            self.warningMessage = self.getVariMessage(data.data.message);
+                            angular.element('#warningMessRiIdent').modal('show');
+                        } else {
+                            self.domain.modifiedRiIdentRec.transactList = angular.copy(data.data.transactList);
+                        }
+                    });
+                });
                 angular.element('#riinventorymastermodal').modal('hide');
                 self.resolveInventoryPromise();
             });
@@ -455,7 +488,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                     self.domain.drawRedBorderRiIdent[key] = true;
                     ekey = errors[key][1];
                     str = self.vari[0][ekey];
-                    dkey = self.domain.displayLabelID[key];
+                    dkey = self.domain.displayLabelID[key] ? self.domain.displayLabelID[key] : key;
                     if (str) {
                         errorMsg += (str.replace("%1%", self.vari[0][dkey]) + '\n');
                     } else {
@@ -490,7 +523,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         if (this.domain.savedDataConfirmMsgs.length) {
             let key = this.domain.savedDataConfirmMsgs[0][0];
             let ekey = this.domain.savedDataConfirmMsgs[0][1];
-            let dkey = this.domain.displayLabelID[key];
+            let dkey = this.domain.displayLabelID[key] ? this.domain.displayLabelID[key] : key;
 
             this.domain.focusId = key;
             let createWarningMessage;
