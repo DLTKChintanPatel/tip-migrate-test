@@ -43,7 +43,7 @@
             <button class="btn" title="Cancel" ng-disabled="!vm.saveOrCancelData()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}"  ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.showAuditTrail('CA', vm.casn)"><i class="fa fa-history"></i></button>
             <!-- <button class="btn" title="Download" ng-click="vm.downloadReport()" ng-disabled="vm.domain.getCaPwadmin().alwProcessRptPrint != 'T'"><i class="glyphicon glyphicon-download-alt noMargin"></i></button> -->
-            <button class="btn" title="Download" ng-click="vm.toggleReport()" ng-disabled="vm.domain.getCaPwadmin().alwProcessRptPrint != 'T' || vm.domain.allSelectedListRows.length < 1"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+            <button class="btn" title="Download" ng-click="vm.toggleReport()" ng-disabled="vm.domain.getCaPwadmin().alwProcessRptPrint != 'T' "><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
         </div>
     </h4>
     <div>
