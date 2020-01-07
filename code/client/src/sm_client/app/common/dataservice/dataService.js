@@ -1,4 +1,4 @@
-// LINT_TAG E6D33028D28DA6AEB8D8D669DCFE429DEF0A5BDAD550BBD6CD00D5A0874C0FCD
+// LINT_TAG 5D4738FFC6C58EE33EF17FBC832F19A5A5C366E87C8C0B9A099BB7BCD545FF6C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8480,6 +8480,10 @@ class DataService {
 
     printGtPmHistoryReport(params) {
         return this.doPut('/gt/generatePmHistoryReport', params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    printGtAssetsCurrInUseReport(params) {
+        return this.doPut('/gt/generateAssetsCurrInUseReport', params, undefined, { "responseType": "arraybuffer" });
     }
 
     static factory($q, $http, restService) {

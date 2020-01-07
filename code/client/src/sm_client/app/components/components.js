@@ -1,4 +1,4 @@
-// LINT_TAG 1B2DA309730232F7DE1B4D9C65A83DABDBB79E1C44D9BE5CF5682334AEF69E42
+// LINT_TAG D3946F62B1634E592D6CE6BD36DA9603CF68D86A49DB031B1A1268ED18707DDD
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -131,11 +131,12 @@ import './codeMaintenance/assetRepair/assetRepair';
 import './codeMaintenance/gtPMSchedule/gtPMSchedule';
 import './codeMaintenance/gtCertificationLetter/gtCertificationLetter';
 import './codeMaintenance/gtCalibrationSchedule/gtCalibrationSchedule';
-import './codeMaintenance/gtinactivetools/gtinactivetools';
+import './codeMaintenance/gtInactiveTools/gtInactiveTools';
 import './codeMaintenance/gtOverdueAssets/gtOverdueAssets';
 import './codeMaintenance/gtCalibrationHistory/gtCalibrationHistory';
 import './codeMaintenance/gtReprintReceipts/gtReprintReceipts';
 import './codeMaintenance/gtPmhistory/gtPmHistory';
+import './codeMaintenance/gtAssetsCurrentlyInUse/gtAssetsCurrentlyInUse';
 //import './codeMaintenance/assetFamily/assetFamily';
 //import './codeMaintenance/sessionVariables/sessionVariables';
 import './codeMaintenance/gtType/gtType';
@@ -303,6 +304,7 @@ export default angular.module('app.components', [
     'app.gtcalibrationhistory',
     'app.gtreprintreceipts',
     'app.gtpmhistory',
+    'app.gtassetscurrentlyinuse',
     'app.defaultcalibration',
     'app.gttype',
     'app.documentmanagement',
