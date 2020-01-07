@@ -1,4 +1,4 @@
-// LINT_TAG A9153DD61FC5A8D0AF6AFBB840C00B5A54732026ED63D137B42A768636B210DB
+// LINT_TAG D1FA6198BB18CAD7DFEA04CABE516BF0E21C5D3215728BA800B88A21F3434373
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -49,6 +49,7 @@ import java.sql.SQLException;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -1691,9 +1692,13 @@ public class GtReportsDAO {
         
         if(req.getDateCreatedFrom() != null){
             query.setParameter("fromDate", req.getDateCreatedFrom());
-            if(req.getDateCreatedTo()!= null){
-                query.setParameter("toDate", req.getDateCreatedTo());
-            }
+        }
+        
+        if (req.getDateCreatedTo() != null) {
+            Calendar calendar = Calendar.getInstance();
+            calendar.setTime(req.getDateCreatedTo());
+            calendar.add(Calendar.DATE, 1);
+            query.setParameter("toDate", calendar.getTime());
         }
         
         List<Object[]> queryResponse = query.list();
@@ -1739,17 +1744,26 @@ public class GtReportsDAO {
         sql.append(" AND BUSINESS_UNIT = :businessUnit ");
         if (req.getDateCreatedFrom() != null) {
             sql.append(" AND STATUS_CODE_DATE >= :fromDate ");
-            if (req.getDateCreatedTo() != null) {
-                sql.append(" AND STATUS_CODE_DATE <= :toDate ");
+        }
+        
+        if (req.getDateCreatedTo() != null) {
+                sql.append(" AND STATUS_CODE_DATE < :toDate ");
+            }
+        
+        if (!isNullorEmpty(req.getGtype())) {
+            if(req.getStockRoom().contains("%")){
+                sql.append(" AND GTYPE LIKE :gType \n");
+            } else {
+                sql.append(" AND GTYPE = :gType \n");
             }
         }
         
-        if (!isNullorEmpty(req.getGtype())) {
-            sql.append(" AND GTYPE = :gType ");
-        }
-        
         if (!isNullorEmpty(req.getStockRoom())) {
-            sql.append(" AND STOCK_ROOM = :stockRoom ");
+            if(req.getStockRoom().contains("%")){
+                sql.append(" AND STOCK_ROOM LIKE :stockRoom \n");
+            } else {
+                sql.append(" AND STOCK_ROOM = :stockRoom \n");
+            }
         }
         
         if (!isNullorEmpty(req.getActiveStatus())) {

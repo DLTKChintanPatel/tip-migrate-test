@@ -1,4 +1,4 @@
-// LINT_TAG 428156102E145A67E40F735BAC31F0953446601C5F41A1D1EEC0F73678E17905
+// LINT_TAG 82F6C70F437080830445DDBF73FF2044DB574C953B99B3FA753A43B2F32E74CA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -611,7 +611,7 @@ public class GtReportService {
         String dateFrom = df.format(req.getDateCreatedFrom());
         String dateRange = dateFrom + " TO " + dateTo;
         Map parameters = new HashMap();
-        parameters.put("reportHeader", "Inactive Tools");
+        parameters.put("reportHeader", "Inactive Assets");
         parameters.put("dateRange", dateRange);
         parameters.put("gtInactiveToolsDataSource", inactiveToolsDataSource);
         if(req.isShowQuery()) {
