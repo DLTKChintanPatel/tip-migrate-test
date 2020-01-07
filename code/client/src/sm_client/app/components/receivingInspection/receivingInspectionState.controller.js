@@ -1,4 +1,4 @@
-// LINT_TAG 58E77BBCC01BA0D54CE5ECFD622968010BBB9EA2B738DEAE31A10507F1D233AF
+// LINT_TAG 4A3C20CE446BD531F53F3182FF82DEB40D809AB5612B758D9EA80DC3227B681B
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -367,7 +367,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     RIInitiationClickOK() {
         this.riAssocaitedSubTierSuppliersCLickOk().then(() => {
             this.integrateInventory().then(() => {
-                angular.element('#riinitiationmodal').modal('hide');
+                // angular.element('#riinitiationmodal').modal('hide');
                 if (this.domain.riSetup.skipactive == "T" && this.domain.modifiedRiIdentRec.riRecord.inspOrigin == "R"
                     && this.domain.skipMaster && this.domain.skipMaster.useAsSkipLot == "T"
                     && this.domain.skipMaster.qualLotsReq && this.domain.skipMaster.qualLotsReq > 0) {
@@ -386,15 +386,15 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                             "riMaster": this.domain.skipMaster
                         };
                         this.receivingInspectionService.saveRiMaster(params);
-                        this.openRiNcHistoryModal();
+                        // this.openRiNcHistoryModal();
                         this.doInitiation();
                     } else {
-                        this.openRiNcHistoryModal();
+                        // this.openRiNcHistoryModal();
                         this.doInitiation();
                     }
                 } else {
                     // need to inspect, initiate
-                    this.openRiNcHistoryModal();
+                    // this.openRiNcHistoryModal();
                     this.doInitiation();
                 }
             });
@@ -418,6 +418,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                 this.handleValidationErrors(data.message);
             } else {
                 angular.element('#riinitiationmodal').modal('hide');
+                this.openRiNcHistoryModal();
                 this.domain.initiationCriteria = true;
                 // this.domain.actualCriteriaGridData = data.riCriteriaRecords;
                 // this.domain.RICriteriaListData = angular.copy(data.riCriteriaRecords);
@@ -490,7 +491,11 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                     str = self.vari[0][ekey];
                     dkey = self.domain.displayLabelID[key] ? self.domain.displayLabelID[key] : key;
                     if (str) {
-                        errorMsg += (str.replace("%1%", self.vari[0][dkey]) + '\n');
+                        if (self.vari[0][dkey]) {
+                            errorMsg += (str.replace("%1%", self.vari[0][dkey]) + '\n');
+                        } else {
+                            errorMsg += (str.replace("%1%", dkey.split(', ').map(part => self.vari[0][part]).join(', ')) + '\n');
+                        }
                     } else {
                         errorMsg += `${ekey}\n`.replace("%1%", self.vari[0][dkey]);
                     }
