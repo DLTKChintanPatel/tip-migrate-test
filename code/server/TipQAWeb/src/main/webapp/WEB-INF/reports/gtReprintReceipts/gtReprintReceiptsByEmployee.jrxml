@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="gtCalibrationSchedule" pageWidth="595" pageHeight="1000" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<property name="ireport.zoom" value="1.2100000000000026"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<property name="com.jaspersoft.studio.unit." value="pixel"/>
+	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<style name="BoldFont" isBold="true"/>
+	<parameter name="relationData" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="reportOption" class="java.lang.String"/>
+	<parameter name="sqlString" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<group name="ReportContents" isReprintHeaderOnEachPage="true">
+		<groupHeader>
+			<band height="39">
+				<subreport overflowType="Stretch">
+					<reportElement positionType="Float" x="0" y="10" width="555" height="20" uuid="c8d669fb-85eb-42d5-8b00-b02e2bcd8e26">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<dataSourceExpression><![CDATA[$P{relationData}]]></dataSourceExpression>
+					<subreportExpression><![CDATA["gtReprintReceiptsByEmployeeSubreport.jasper"]]></subreportExpression>
+				</subreport>
+			</band>
+		</groupHeader>
+	</group>
+	<title>
+		<band splitType="Stretch"/>
+	</title>
+	<pageHeader>
+		<band height="67">
+			<frame>
+				<reportElement x="30" y="31" width="497" height="20" uuid="6da3af84-a78e-4db8-817e-507835bb3bbd"/>
+				<box>
+					<pen lineWidth="1.25"/>
+					<topPen lineWidth="1.25"/>
+					<leftPen lineWidth="1.25"/>
+					<bottomPen lineWidth="1.25"/>
+					<rightPen lineWidth="1.25"/>
+				</box>
+			</frame>
+			<rectangle>
+				<reportElement x="0" y="0" width="555" height="24" forecolor="#CCCCCC" backcolor="#CCCCCC" uuid="c0a38d58-cd41-4bcb-b7ae-8b233720f4a8"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="393" y="34" width="100" height="20" uuid="c6087528-bc6f-46f8-8c23-f09cbac4e4fc"/>
+				<textElement>
+					<font size="9" isBold="false"/>
+				</textElement>
+				<text><![CDATA[By Employee]]></text>
+			</staticText>
+			<line>
+				<reportElement x="0" y="58" width="552" height="1" uuid="7c7fa517-42a3-4555-82bb-7c1cf63c8373"/>
+				<graphicElement>
+					<pen lineWidth="1.75"/>
+				</graphicElement>
+			</line>
+			<staticText>
+				<reportElement style="BoldFont" x="64" y="33" width="100" height="20" uuid="45aaf963-a457-4911-94a6-ee856d0b4e4d"/>
+				<textElement textAlignment="Right">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Report Option]]></text>
+			</staticText>
+			<staticText>
+				<reportElement style="BoldFont" x="287" y="33" width="100" height="20" uuid="c99ff809-e8f7-4216-8a58-379a69f2b014"/>
+				<textElement textAlignment="Right">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Transaction]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="170" y="34" width="111" height="17" uuid="ba2fc0a7-e8a3-4425-a672-2d51793a0fa4"/>
+				<textElement>
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{reportOption}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="164" y="0" width="227" height="22" forecolor="#000000" uuid="eed3034f-77eb-4958-8919-d09e5234fc52"/>
+				<textElement textAlignment="Center">
+					<font size="15" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Reprint Receipts]]></text>
+			</staticText>
+		</band>
+	</pageHeader>
+	<detail>
+		<band height="58">
+			<printWhenExpression><![CDATA[new Boolean($P{sqlString} != "" && $P{sqlString} != null)]]></printWhenExpression>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="7" y="20" width="540" height="32" uuid="10913b5f-df23-46cd-af22-aec64ef7d289"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$P{sqlString}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="258" y="1" width="39" height="17" uuid="c1df047a-13d1-4a6a-bc77-2b7bb8502e86"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Query]]></text>
+			</staticText>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="27">
+			<textField>
+				<reportElement x="447" y="0" width="57" height="18" uuid="2f366461-4ef3-470c-a0c7-681585624ed3"/>
+				<box>
+					<topPen lineWidth="2.0"/>
+				</box>
+				<textElement textAlignment="Right" verticalAlignment="Bottom"/>
+				<textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement x="504" y="0" width="48" height="18" uuid="49bac4c0-639b-43cc-bf67-217fe0925a55"/>
+				<box>
+					<topPen lineWidth="2.0"/>
+				</box>
+				<textElement textAlignment="Left" verticalAlignment="Bottom"/>
+				<textFieldExpression><![CDATA[" of " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<textField pattern="MMMMM dd, yyyy HH:mm">
+				<reportElement x="0" y="0" width="467" height="18" uuid="08f30fa9-efb3-4215-bfc9-e7a82c503f5c"/>
+				<box>
+					<topPen lineWidth="2.0"/>
+				</box>
+				<textElement verticalAlignment="Bottom"/>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+</jasperReport>

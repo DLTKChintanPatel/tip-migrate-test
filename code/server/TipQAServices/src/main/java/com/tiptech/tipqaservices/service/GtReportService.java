@@ -39,11 +39,16 @@ import com.tiptech.tipqadatamodel.dto.CalibrationScheduleListDTO;
 import com.tiptech.tipqadatamodel.dto.CalibrationScheduleObjDTO;
 import com.tiptech.tipqadatamodel.dto.CertificationLetterDTO;
 import com.tiptech.tipqadatamodel.dto.GageRRAnalysisObj;
+import com.tiptech.tipqadatamodel.dto.GtCalibrationHistoryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtCalibrationHistorySubReportDTO;
+import com.tiptech.tipqadatamodel.dto.GtCalibrationHistorySubSubReportDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalibrationScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.GtCertificationLetterDTO;
 import com.tiptech.tipqadatamodel.dto.GtLabelDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterUsageRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtPmScheduleDTO;
+import com.tiptech.tipqadatamodel.dto.GtInactiveToolsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtInactiveToolsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtPreventMaintenanceRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcCalibResultsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessItemDTO;
@@ -55,13 +60,23 @@ import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsListDTO;
 import com.tiptech.tipqadatamodel.dto.PmScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.PmScheduleListDTO;
 import com.tiptech.tipqadatamodel.dto.PmScheduleObjDTO;
+import com.tiptech.tipqadatamodel.dto.GtLabelDTO;
+import com.tiptech.tipqadatamodel.dto.GtOverdueAssetsEmployeeTransactionReportPrintDTO;
+import com.tiptech.tipqadatamodel.dto.GtOverdueAssetsReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtOverdueAssetsSupplierTransactionReportPrintDTO;
+import com.tiptech.tipqadatamodel.dto.GtReprintReceiptsByEmployeeDTO;
+import com.tiptech.tipqadatamodel.dto.GtReprintReceiptsByTransferDTO;
+import com.tiptech.tipqadatamodel.dto.GtReprintReceiptsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsDTO;
+import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsListDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionAttachmentReportDTO;
 import com.tiptech.tipqadatamodel.dto.StandardToolUsedObj;
 import com.tiptech.tipqadatamodel.dto.StandardToolUsedResponseList;
 import com.tiptech.tipqadatamodel.dto.gtToolCriteriaDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import com.tiptech.tipqaservices.dto.GtCalResultRequestDTO;
 import com.tiptech.tipqaservices.dto.GtMasterReportRequestDTO;
 import com.tiptech.tipqaservices.dto.GtMasterReportToolsStatusDTO;
@@ -490,6 +505,204 @@ public class GtReportService {
         return response;
     }
     
+    public ReportResponseDTO generateInactiveToolsReport(GtInactiveToolsRequestDTO req) throws JRException, IOException {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"gtInactiveTools" + File.separator + "gtInactiveTools.jasper";
+        response = this.fillInactiveToolsReport(compiledReportFilePath, req);
+        return response;
+    }
+    
+    private ReportResponseDTO fillInactiveToolsReport(String compiledReportFilePath, GtInactiveToolsRequestDTO req) throws JRException, IOException { 
+        List<GtInactiveToolsResponseDTO> inactiveTools = gtReportsDAO.getGtInactiveToolsList(req);
+        JRBeanCollectionDataSource inactiveToolsDataSource = new JRBeanCollectionDataSource(inactiveTools);
+        DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+        String dateTo = df.format(req.getDateCreatedTo());
+        String dateFrom = df.format(req.getDateCreatedFrom());
+        String dateRange = dateFrom + " TO " + dateTo;
+        Map parameters = new HashMap();
+        parameters.put("reportHeader", "Inactive Tools");
+        parameters.put("dateRange", dateRange);
+        parameters.put("gtInactiveToolsDataSource", inactiveToolsDataSource);
+        if(req.isShowQuery()) {
+            String sqlString = gtReportsDAO.getGtInactiveToolsQueryString(req);
+            parameters.put("query", sqlString);
+        }   
+        
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, "Inactive Tools.pdf");
+        return response;
+    }
+    
+    public ReportResponseDTO generateGtOverdueAssetsReport(GtOverdueAssetsReportRequestDTO request) throws JRException, SQLException {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"gtOverdueAssets" + File.separator;
+        if("E".equals(request.getTransactionBy())){
+            response = fillJasperforEmployeeTransaction(request, compiledReportFilePath + "gtOverdueAssetsReportForEmployeeTransaction.jasper");
+        }
+        else if("S".equals(request.getTransactionBy())){
+            response = fillJasperforSupplierTransaction(request, compiledReportFilePath + "gtOverdueAssetsReportForSupplierTransaction.jasper");
+        }
+        return response;
+    }
+    
+    public ReportResponseDTO fillJasperforEmployeeTransaction(GtOverdueAssetsReportRequestDTO request, String compiledReportFilePath) throws JRException, SQLException{
+        ReportResponseDTO response = new ReportResponseDTO();
+        List<GtOverdueAssetsEmployeeTransactionReportPrintDTO> gtOverdueAssetList = new ArrayList<>();
+        Map parameters = new HashMap();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        gtOverdueAssetList.addAll(gtReportsDAO.getOverDueAssetsForEmployeeTransaction(request, parameters, businessUnits));
+        JRBeanCollectionDataSource gtOverdueAssetSource = new JRBeanCollectionDataSource(gtOverdueAssetList);
+        parameters.put("reportHeader", "Overdue Assets");
+        parameters.put("groupByName", "Employee");
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, gtOverdueAssetSource);
+        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        reportService.exportToPdf(jasperPrint, response, "Overdue Assets.pdf");
+        return response;
+    }
+    
+    public ReportResponseDTO fillJasperforSupplierTransaction(GtOverdueAssetsReportRequestDTO request, String compiledReportFilePath) throws JRException, SQLException{
+        ReportResponseDTO response = new ReportResponseDTO();
+        List<GtOverdueAssetsSupplierTransactionReportPrintDTO> gtOverdueAssetList = new ArrayList<>();
+        Map parameters = new HashMap();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        gtOverdueAssetList.addAll(gtReportsDAO.getOverDueAssetsForSupplierTransaction(request, parameters, businessUnits));
+        JRBeanCollectionDataSource gtOverdueAssetSource = new JRBeanCollectionDataSource(gtOverdueAssetList);
+        parameters.put("reportHeader", "Overdue Assets");
+        parameters.put("groupByName", "Supplier");
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, gtOverdueAssetSource);
+        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        reportService.exportToPdf(jasperPrint, response, "Overdue Assets.pdf");
+        return response;
+    }
+    public ReportResponseDTO generateCalibrationHistory(GtCalibrationHistoryRequestDTO req) throws JRException {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+
+        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"gtCalibrationHistory" + File.separator + "gtCalibrationHistory.jasper";
+        response = this.fillCalibrationHistory(compiledReportFilePath, req);
+
+        return response;
+    }
+    
+    public ReportResponseDTO fillCalibrationHistory(String compiledReportFilePath, GtCalibrationHistoryRequestDTO request) throws JRException {
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(request.getBusinessUnit());
+        businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        List<GtCalibrationHistorySubReportDTO> gtCalHistSubReports = gtReportsDAO.getCalibrationHistoryReportData(request);
+        JRBeanCollectionDataSource assetNumberGroupByDataSource = new JRBeanCollectionDataSource(gtCalHistSubReports);
+        JRBeanCollectionDataSource groupByDataSource = new JRBeanCollectionDataSource(gtCalHistSubReports);
+        
+        int totalCount = 0;
+        if(gtCalHistSubReports != null && gtCalHistSubReports.size() > 0) {
+            for(GtCalibrationHistorySubReportDTO groupDTO : gtCalHistSubReports) {
+                List<GtCalibrationHistorySubSubReportDTO> subGroupDTOs = groupDTO.getCalHistoryList();
+                if(subGroupDTOs != null && subGroupDTOs.size() > 0) {
+                    totalCount += subGroupDTOs.size();
+                }
+            }
+        }
+        
+        Map parameters = new HashMap();
+
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("M/d/yyyy");
+        
+        parameters.put("dateRange", simpleDateFormat.format(request.getDateCreatedFrom()) + " to "
+                + simpleDateFormat.format(request.getDateCreatedTo()));
+        parameters.put("reportHeader", "Calibration History");
+        parameters.put("assetNumberGroupByDataSource", assetNumberGroupByDataSource);
+        parameters.put("groupByDataSource", groupByDataSource);
+        parameters.put("total", new Long(totalCount));
+        parameters.put("groupByName", gtReportsDAO.findGroupByNameForCalibrationHistory(
+                request.getGroupBy() != null ? request.getGroupBy() : ""));
+        if("T".equals(request.getShowSql())) {
+            parameters.put("sqlString", gtReportsDAO.getCalibrationHistoryReportSql(request));
+            parameters.put("hasSqlString", true);            
+        }else{
+             parameters.put("hasSqlString", false); 
+        }
+        
+        long start = System.currentTimeMillis();
+
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,  new JREmptyDataSource());
+        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        
+        reportService.exportToPdf(jasperPrint, response, "Calibration History.pdf");
+        return response;
+    }
+    
+    public ReportResponseDTO gtReprintReceipts(GtReprintReceiptsRequestDTO req) throws JRException {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        if (req.getTransaction().equals("T")) {
+            String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "gtReprintReceipts" + File.separator + "gtReprintReceiptsByTransfer.jasper";
+            response = this.fillReprintReceiptsByTransfer(compiledReportFilePath, req);
+        } else {
+            String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "gtReprintReceipts" + File.separator + "gtReprintReceiptsByEmployee.jasper";
+            response = this.fillReprintReceiptsByEmployee(compiledReportFilePath, req);
+        }
+        return response;
+    }
+
+    public ReportResponseDTO fillReprintReceiptsByEmployee(String compiledReportFilePath, GtReprintReceiptsRequestDTO request) throws JRException {
+        List<GtReprintReceiptsByEmployeeDTO> reportList = gtReportsDAO.getReprintReceiptsByEmployee(request.getToolNum(), request.getLoginId(),
+                request.getGtype(), "O", request.getBusinessUnit());
+        for (GtReprintReceiptsByEmployeeDTO rep : reportList) {
+            if (rep.getToolUseOutMtsn() != null) {
+                String comment = memoService.getMemoText(new MemoRequestDTO("GT", "A", rep.getToolUseOutMtsn()), rep.getBusinessUnit()).getText();
+                comment = StringHelper.filterMemoTextForPdf(comment);
+                rep.setComments(comment);
+            }
+        }
+        JRBeanCollectionDataSource relationDataSource = new JRBeanCollectionDataSource(reportList);
+        Map parameters = new HashMap();
+        parameters.put("reportOption", "Gage and Asset");
+        parameters.put("relationData", relationDataSource);
+        if (request.getShowSqlQuery()) {
+            parameters.put("sqlString", gtReportsDAO.getReprintReceiptsByEmployeeSql(request.getToolNum(), request.getLoginId(),
+                    request.getGtype(), "O", request.getBusinessUnit()).toString());
+        }
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, "Reprint Receipt By Employee.pdf");
+        return response;
+    }
+
+    public ReportResponseDTO fillReprintReceiptsByTransfer(String compiledReportFilePath, GtReprintReceiptsRequestDTO request) throws JRException {
+        List<GtReprintReceiptsByTransferDTO> reportList = gtReportsDAO.getReprintReceiptsByTransfer(request.getToolNum(), request.getLoginId(),
+                request.getGtype(), "O", request.getBusinessUnit());
+        for (GtReprintReceiptsByTransferDTO rep : reportList) {
+            if (rep.getTransUseOutMtsn() != null) {
+                String comment = memoService.getMemoText(new MemoRequestDTO("GT", "A", rep.getTransUseOutMtsn()), rep.getBusinessUnit()).getText();
+                comment = StringHelper.filterMemoTextForPdf(comment);
+                rep.setComments(comment);
+            }
+        }
+        JRBeanCollectionDataSource relationDataSource = new JRBeanCollectionDataSource(reportList);
+        Map parameters = new HashMap();
+        parameters.put("reportOption", "Gage and Asset");
+        parameters.put("relationData", relationDataSource);
+        if (request.getShowSqlQuery()) {
+            parameters.put("sqlString", gtReportsDAO.getReprintReceiptsByTransferSql(request.getToolNum(), request.getLoginId(),
+                    request.getGtype(), "O", request.getBusinessUnit()).toString());
+        }
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+        System.out.println("Report filling time : " + (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, "Reprint Receipt By Transfer.pdf");
+        return response;
+    }
+
     public ReportResponseDTO generateGtMasterReport(GtMasterReportRequestDTO request) throws JRException, FileNotFoundException, IOException, Throwable {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
@@ -1088,5 +1301,4 @@ public class GtReportService {
 
         return gtProcessReportToolCriteriaList;
     }
-
 }
