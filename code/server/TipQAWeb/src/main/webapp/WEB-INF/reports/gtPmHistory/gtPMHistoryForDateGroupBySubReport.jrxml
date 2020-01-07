@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncDailyActivityLog" pageWidth="842" pageHeight="595" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="802" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<property name="com.jaspersoft.studio.unit." value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageHeight" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.pageWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.topMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.bottomMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.leftMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.rightMargin" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnWidth" value="pixel"/>
+	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
+	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<style name="BoldFont" isBold="true"/>
+	<style name="table">
+		<box>
+			<pen lineWidth="1.0" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_TH" mode="Opaque" backcolor="#F0F8FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_CH" mode="Opaque" backcolor="#BFE1FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<parameter name="reportHeader" class="java.lang.String"/>
+	<parameter name="sqlString" class="java.lang.String"/>
+	<parameter name="gtPmHistorySource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="groupByName" class="java.lang.String"/>
+	<parameter name="dateRange" class="java.lang.String"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["D:\\Project\\TipTech\\Repository\\server\\TipQABase\\TipQAWeb\\src\\main\\webapp\\WEB-INF\\reports\\gtPmHistory\\"]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="subTotal" class="java.lang.Long"/>
+	<field name="groupByValue1" class="java.lang.String"/>
+	<field name="gtPmHistoryList" class="java.util.ArrayList"/>
+	<field name="groupByValue2" class="java.lang.String"/>
+	<field name="groupBy" class="java.lang.String"/>
+	<detail>
+		<band height="54" splitType="Stretch">
+			<textField pattern="M/d/yy">
+				<reportElement positionType="Float" x="686" y="29" width="44" height="23" uuid="564872db-74e9-448e-98dd-cb14d3c195a3">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Status"]]></textFieldExpression>
+			</textField>
+			<textField pattern="M/d/yy">
+				<reportElement positionType="Float" x="733" y="29" width="69" height="23" uuid="08e36479-5e96-47e7-ae65-3a8acd468099">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["NC Number"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" mode="Transparent" x="0" y="30" width="205" height="22" uuid="45296151-26aa-4e5b-9892-964a5a3f984a"/>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Asset Number"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="464" y="29" width="60" height="23" uuid="8c6dcbed-9107-4335-8f00-675b36fbde27">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Start Employee"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="209" y="29" width="52" height="23" uuid="dc2ab46d-9adf-45e4-877b-a64dcea66031"/>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Date Last Maintained"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="270" y="29" width="43" height="23" uuid="94cbbe33-27df-4ff5-aed5-d6566eb96bfc"/>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Date Started"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="321" y="29" width="52" height="23" uuid="538a3146-92c3-4f3c-bd45-17982fdf1aec"/>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Date Completed"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="377" y="29" width="84" height="23" uuid="517b4776-c959-46fd-943e-b489f24a107a"/>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Date Next Maintenance Due"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="529" y="29" width="60" height="23" uuid="3388e466-f1fa-4194-9a58-79ce2262c78f">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Finish Employee"]]></textFieldExpression>
+			</textField>
+			<textField pattern="M/d/yy">
+				<reportElement positionType="Float" x="593" y="29" width="90" height="23" uuid="624bf091-e823-4c4b-8994-173331913448">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="9" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Pm Type"]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="2" y="0" width="802" height="25" backcolor="#CCCCCC" uuid="51ad91cc-537d-4b91-a166-e8e11f9cea02"/>
+			</rectangle>
+			<textField isBlankWhenNull="true">
+				<reportElement x="32" y="3" width="100" height="20" uuid="3594e405-ae5a-477e-afba-9d4e8bf8b23a"/>
+				<textFieldExpression><![CDATA[$F{groupBy}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="132" y="3" width="100" height="20" uuid="6e0f3df6-3d8d-4fb4-8bbd-f2990540af59"/>
+				<textFieldExpression><![CDATA[$F{groupByValue1}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="15">
+			<subreport>
+				<reportElement x="0" y="0" width="802" height="15" uuid="7c4dc00e-53b1-429c-b0fe-4f761741d3f4"/>
+				<subreportParameter name="reportHeader"/>
+				<subreportParameter name="sqlString"/>
+				<subreportParameter name="gtPmHistorySource"/>
+				<subreportParameter name="groupByName"/>
+				<subreportParameter name="dateRange"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{gtPmHistoryList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "gtPMHistoryForDateGroupBySubReportTable.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="34">
+			<textField isBlankWhenNull="true">
+				<reportElement x="63" y="14" width="37" height="20" uuid="a7cdd228-f0aa-42b9-8ee8-3c906cf3e188"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{subTotal}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="14" width="53" height="20" uuid="5ac66b4c-9604-44f6-8c94-df641320e124"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Sub Total]]></text>
+			</staticText>
+			<line>
+				<reportElement x="0" y="10" width="100" height="1" uuid="87aa93a8-507d-4ef0-858b-8e34dfca4f45"/>
+				<graphicElement>
+					<pen lineWidth="2.0"/>
+				</graphicElement>
+			</line>
+			<line>
+				<reportElement x="0" y="4" width="100" height="1" uuid="5fbcfcc1-17ed-4b4d-b361-16f3b55986f5"/>
+				<graphicElement>
+					<pen lineWidth="2.0"/>
+				</graphicElement>
+			</line>
+		</band>
+	</detail>
+</jasperReport>
