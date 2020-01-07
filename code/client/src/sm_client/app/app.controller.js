@@ -1,4 +1,4 @@
-// LINT_TAG BE47C27BA9E1DFD871E1D2735518885DA72D3A06A61813EFC42CB485D5F11343
+// LINT_TAG 8F30908847CE2AC17A0F054305F4D3D08CBC26D9EBC571FC236899BDB78265CD
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3568,7 +3568,7 @@ class AppController extends ComponentController {
                             },
                             {
                                 "isVisible":  this.userCanViewPageForGt('GTfrmGtInactiveToolsRpt245'),
-                                "name":       lang.INACTIVE_TOOLS,
+                                "name":       lang.INACTIVE_ASSETS,
                                 "url":        "app.codemaintenance.gtinactivetools",
                                 "parentName": "app.codemaintenance.gtinactivetools",
                                 "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmGtInactiveToolsRpt245 ? this.userData.gtData.gtAccessMap.GTfrmGtInactiveToolsRpt245.accessType : "N"
