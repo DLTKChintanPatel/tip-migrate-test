@@ -73,7 +73,7 @@
 		</band>
 		<band height="46">
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement isPrintRepeatedValues="false" x="95" y="0" width="545" height="19" uuid="486a6a7e-f99c-4b00-a7f6-46e5d49f4eb5">
+				<reportElement isPrintRepeatedValues="false" x="95" y="10" width="545" height="19" uuid="486a6a7e-f99c-4b00-a7f6-46e5d49f4eb5">
 					<printWhenExpression><![CDATA[new Boolean($P{query} != null)]]></printWhenExpression>
 				</reportElement>
 				<box>
@@ -86,7 +86,7 @@
 				<textFieldExpression><![CDATA[$P{query}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="49" y="0" width="46" height="19" uuid="9d6d16f4-35f8-441a-b671-5fd056c70b41">
+				<reportElement x="49" y="10" width="46" height="19" uuid="9d6d16f4-35f8-441a-b671-5fd056c70b41">
 					<printWhenExpression><![CDATA[new Boolean($P{query} != null)]]></printWhenExpression>
 				</reportElement>
 				<text><![CDATA[Query:]]></text>
