@@ -1,4 +1,4 @@
-// LINT_TAG 63CE36D92743D67B7517760E64C3C8044B27D645D8EFEDE701D4F6D1FA7534B2
+// LINT_TAG D867E96001020DB2036F6AC1062752A894ACF724E49834A16C92FB31451C56D7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,7 +24,6 @@ public class GtToolCurrentlyInUseReportRequestDTO extends BaseRequestDTO{
     private String stockRoomLocation;
     private String employee;
     private String shipperNumber;
-    private String shipperDocDate;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateDueFrom;
@@ -41,6 +40,12 @@ public class GtToolCurrentlyInUseReportRequestDTO extends BaseRequestDTO{
     private String transaction;
     private String groupByFactoryCode;
     private String showQuery;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date shipperDocFrom;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date shipperDocTo;
 
     public Date getDateTakenFrom() {
         return dateTakenFrom;
@@ -89,15 +94,7 @@ public class GtToolCurrentlyInUseReportRequestDTO extends BaseRequestDTO{
     public void setShipperNumber(String shipperNumber) {
         this.shipperNumber = shipperNumber;
     }
-
-    public String getShipperDocDate() {
-        return shipperDocDate;
-    }
-
-    public void setShipperDocDate(String shipperDocDate) {
-        this.shipperDocDate = shipperDocDate;
-    }
-
+    
     public Date getDateDueFrom() {
         return dateDueFrom;
     }
@@ -194,5 +191,20 @@ public class GtToolCurrentlyInUseReportRequestDTO extends BaseRequestDTO{
         this.showQuery = showQuery;
     }
     
+    public Date getShipperDocFrom() {
+        return shipperDocFrom;
+    }
+
+    public void setShipperDocFrom(Date shipperDocFrom) {
+        this.shipperDocFrom = shipperDocFrom;
+    }
     
+    public Date getShipperDocTo() {
+        return shipperDocTo;
+    }
+
+    public void setShipperDocTo(Date shipperDocTo) {
+        this.shipperDocTo = shipperDocTo;
+    }
+
 }
