@@ -150,7 +150,7 @@
 				<textFieldExpression><![CDATA["Asset Number"]]></textFieldExpression>
 			</textField>
 			<subreport>
-				<reportElement x="-25" y="71" width="580" height="47" uuid="3be3587d-7e97-48d3-b364-b03cf65b2da9"/>
+				<reportElement x="-25" y="63" width="580" height="47" uuid="3be3587d-7e97-48d3-b364-b03cf65b2da9"/>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{subGroupList})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["employeeGroupBySubSubReport.jasper"]]></subreportExpression>
 			</subreport>

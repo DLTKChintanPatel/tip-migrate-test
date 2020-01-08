@@ -68,7 +68,7 @@
 		</groupHeader>
 	</group>
 	<detail>
-		<band height="146" splitType="Stretch">
+		<band height="139" splitType="Stretch">
 			<textField>
 				<reportElement positionType="Float" x="75" y="45" width="41" height="47" uuid="8c6dcbed-9107-4335-8f00-675b36fbde27"/>
 				<box>
@@ -226,7 +226,7 @@
 				<reportElement x="272" y="30" width="277" height="1" uuid="6a4aa484-e109-45f6-99be-8fafbc3d2e0b"/>
 			</line>
 			<subreport>
-				<reportElement x="-20" y="104" width="575" height="42" uuid="b687ac61-2e22-49f5-a09a-e6beaaab9697"/>
+				<reportElement x="-20" y="92" width="575" height="42" uuid="b687ac61-2e22-49f5-a09a-e6beaaab9697"/>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{subGroupList})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["transferGroupBySubSubReport.jasper"]]></subreportExpression>
 			</subreport>
