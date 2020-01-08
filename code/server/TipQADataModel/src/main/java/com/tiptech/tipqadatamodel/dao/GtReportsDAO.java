@@ -1,4 +1,4 @@
-// LINT_TAG 98CD9B2E1E63035940033AFE9E3419FD23FE38E34A0200E12E66CBFD36D6D31B
+// LINT_TAG CBF65EEEA21ADEB3C7216E46D465AFE3481BBFC4BAA1BBF6CAE3D955033E076A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -51,7 +51,6 @@ import java.sql.SQLException;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Calendar;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -1697,10 +1696,7 @@ public class GtReportsDAO {
         }
         
         if (req.getDateCreatedTo() != null) {
-            Calendar calendar = Calendar.getInstance();
-            calendar.setTime(req.getDateCreatedTo());
-            calendar.add(Calendar.DATE, 1);
-            query.setParameter("toDate", calendar.getTime());
+            query.setParameter("toDate", dateUtils.addDay(req.getDateCreatedTo(), 1));
         }
         
         List<Object[]> queryResponse = query.list();
