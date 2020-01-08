@@ -107,8 +107,7 @@
                     <label style="float:right">{{ vm.vari[0].INVOKE_LL_TRACEABILITY_CONTROL_IN_CM}}</label>
                 </div>
                 <div class="col-md-2 col-sm-6 col-xs-6 ">
-                    <select class="form-control" ng-model="vm.domain.selectedListRow.invokeTraceControl" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
-                        <option ng-repeat="select in ['N','M','P']" value="{{select}}">{{select}}</option>
+                    <select class="form-control" ng-model="vm.domain.selectedListRow.invokeTraceControl" ng-disabled="!vm.domain.setScreenAccess()" ng-options="item.id as item.name for item in vm.nmpOptions" ng-change="vm.dataChanged()">
                     </select>
                 </div>
             </div>
@@ -137,8 +136,7 @@
                     <label style="float:right">{{ vm.vari[0].WHEN_COMPLETING_AN_UL_CONFIG_VERIFY_THAT_ALL_LL_CONFIG_ARE_COMPLETE}}</label>
                 </div>
                 <div class="col-md-2 col-sm-6 col-xs-6 ">
-                    <select class="form-control" ng-model="vm.domain.selectedListRow.validateLowerLevelComplete" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
-                        <option ng-repeat="select in ['N','M','P']" value="{{select}}">{{select}}</option>
+                    <select class="form-control" ng-model="vm.domain.selectedListRow.validateLowerLevelComplete" ng-disabled="!vm.domain.setScreenAccess()" ng-options="item.id as item.name for item in vm.nmpOptions" ng-change="vm.dataChanged()">
                     </select>
                 </div>
             </div>

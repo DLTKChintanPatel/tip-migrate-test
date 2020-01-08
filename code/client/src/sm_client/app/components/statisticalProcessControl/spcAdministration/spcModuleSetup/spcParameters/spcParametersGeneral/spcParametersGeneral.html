@@ -38,7 +38,7 @@
                                 <label>{{vm.vari[0].REMOVE_FROMRI_RESULTS_IF_FLOWED_RI_RECORD_IS_DELETED}}</label>
                             </div>
                             <div class="col-sm-4">
-                                <select class="form-control" ng-disabled="!vm.domain.creatingNewRecord" ng-model="vm.domain.currentSelectedRecord.removeRsltForFromri" ng-options="x for x in ['M', 'N', 'P']" style="width:auto; display:inline"></select>
+                                <select class="form-control" ng-disabled="!vm.domain.creatingNewRecord" ng-model="vm.domain.currentSelectedRecord.removeRsltForFromri" ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline"></select>
                             </div>
                         </div>
                         <div class="row equal-margin">
@@ -46,7 +46,7 @@
                                 <label>{{vm.vari[0].REMOVE_FROM_IP_RESULTS_IF_FLOWED_IS_DELETED}}</label>
                             </div>
                             <div class="col-sm-4">
-                                <select class="form-control" ng-disabled="!vm.domain.creatingNewRecord" ng-model="vm.domain.currentSelectedRecord.removeRsltForFromip" ng-options="x for x in ['M', 'N', 'P']" style="width:auto; display:inline"></select>
+                                <select class="form-control" ng-disabled="!vm.domain.creatingNewRecord" ng-model="vm.domain.currentSelectedRecord.removeRsltForFromip" ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline"></select>
                             </div>
                         </div>
                     </fieldset>
