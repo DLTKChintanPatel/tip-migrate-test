@@ -1,4 +1,4 @@
-// LINT_TAG 4A3C20CE446BD531F53F3182FF82DEB40D809AB5612B758D9EA80DC3227B681B
+// LINT_TAG 8E5843AB4436083E608E089C566B2E9347E72C4AD1217DA44348AA31DB5AC8E3
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -529,7 +529,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             let key = this.domain.savedDataConfirmMsgs[0][0];
             let ekey = this.domain.savedDataConfirmMsgs[0][1];
             let dkey = this.domain.displayLabelID[key] ? this.domain.displayLabelID[key] : key;
-
+            let messageToReplace = this.generateMessageUsingMultipleKeys(dkey);
             this.domain.focusId = key;
             let createWarningMessage;
             if (this.vari[0][ekey]) {
@@ -537,7 +537,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             } else {
                 createWarningMessage = ekey ? ekey : 'undefined';
             }
-            createWarningMessage = createWarningMessage.replace("%1%", this.vari[0][dkey]);
+            createWarningMessage = createWarningMessage.replace("%1%", messageToReplace);
             this.confirmMessage = createWarningMessage;
             angular.element('#riconfirmmodal').modal('show');
         } else {
