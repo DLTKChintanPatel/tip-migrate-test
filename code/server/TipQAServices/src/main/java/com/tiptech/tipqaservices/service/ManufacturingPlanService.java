@@ -1,4 +1,4 @@
-// LINT_TAG 8AFA842330B7B4E0999DB4893490520C89758680F897008D7B41F86ACFDFD71B
+// LINT_TAG 767903BAB905594F537E9919FE8C554A37794A5EDC5C55E549E9DD0E1469359B
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -81,6 +81,7 @@ import com.tiptech.tipqaservices.dto.GetSummeryChagesForPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.ManufacturingPlanAuditTrailRequestDTO;
 import com.tiptech.tipqaservices.dto.ManufacturingPlanAuditTrailResponseDTO;
 import com.tiptech.tipqaservices.dto.MfgPlanApplyRoutingStepsRequestDTO;
+import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingStepRelationResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.RoutingUpdateResponseDTO;
@@ -93,6 +94,7 @@ import com.tiptech.tipqaservices.dto.SaveUpdateManufacturingPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveUpdateManufacturingPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.UpdateReadyForApprovalStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateReadyForApprovalStatusResponseDTO;
+import java.io.File;
 import java.io.IOException;
 import java.security.InvalidParameterException;
 import java.sql.SQLException;
@@ -102,9 +104,16 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
 import java.util.Collections;
+import java.util.HashMap;
+import java.util.Map;
 import static java.util.Objects.isNull;
 import java.util.Set;
 import java.util.stream.Collectors;
+import javax.servlet.ServletContext;
+import net.sf.jasperreports.engine.JREmptyDataSource;
+import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -187,6 +196,12 @@ public class ManufacturingPlanService {
     
     @Autowired
     private SessionFactory sessionFactory;
+    
+    @Autowired
+    private ServletContext context;
+    
+    @Autowired
+    private ReportService reportService;
 
     public GdProgramToLoginListResponseDTO getGdProgramToLoginList(GdProgramToLoginListRequestDTO request) {
         GdProgramToLoginListResponseDTO response = new GdProgramToLoginListResponseDTO();
@@ -2240,5 +2255,37 @@ public class ManufacturingPlanService {
                 manufacturingPlanDAO.saveOrUpdateObjects(objectsToSaveOrUpdate);
             }
         }
+    }
+    
+    public ReportResponseDTO generateManufacturingPlanReport(GetSpecificInstructiosForPlanRequestDTO request) throws  Throwable {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator
+                + "WEB-INF" + File.separator + "reports" + File.separator
+                + "manufacturingPlanReport" + File.separator + "ManufacturingPlanReport.jasper";
+        response = this.fillManufacturingPlanReport(compiledReportFilePath, request);
+        return response;
+    }
+    
+    public ReportResponseDTO fillManufacturingPlanReport(String compiledReportFilePath, GetSpecificInstructiosForPlanRequestDTO request) throws JRException, Throwable {
+        ReportResponseDTO response = new ReportResponseDTO();
+        Map parameters = new HashMap();
+        
+        
+       
+        parameters.put("planData", null);
+        parameters.put("summaryChangeData", null);
+        parameters.put("approvalData", null);
+        parameters.put("routingData", null);
+        parameters.put("operationCodeData", null);
+        parameters.put("specificInstructionData", null);
+       
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+        System.out.println("GT Process Report filling time : " + (System.currentTimeMillis() - start));
+
+        reportService.exportToPdf(jasperPrint, response, "Manufacturing_Plan_" + request.getPlanNumber() + "_" + request.getPlanRevision() + ".pdf");
+
+        return response;
     }
 }
