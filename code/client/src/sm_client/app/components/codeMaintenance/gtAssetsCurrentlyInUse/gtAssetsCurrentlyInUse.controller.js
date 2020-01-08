@@ -1,4 +1,4 @@
-// LINT_TAG FBCD738C69475AA9BC027C16A2F1DB376806FC6D78EACEEF9F68C8841D01E104
+// LINT_TAG 5970D5D87ECE99FDE72619895E0AE9A6C483E02E46E0BB0660BCD339BCDCE1C5
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -114,8 +114,8 @@ class gtAssetsCurrentlyInUseController extends CodeMaintenanceController {
             "gtype":              this.record.gtype || "",
             "stockRoom":          this.record.stockRoom || "",
             "businessUnit":       this.userData.businessUnit,
-            "groupByFactoryCode": this.record.groupByFactoryCode,
-            "showQuery":          this.record.showQuery
+            "groupByFactoryCode": this.record.groupByFactoryCode ? "T" : "F",
+            "showQuery":          this.record.showQuery ? "T" : "F"
         };
 
         return params;
