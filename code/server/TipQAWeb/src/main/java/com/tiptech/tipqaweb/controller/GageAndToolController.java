@@ -1,4 +1,4 @@
-// LINT_TAG 3829F1A16FA3AF94568ACF115A44C28349A5298E52FFD67F471259D721805F52
+// LINT_TAG 86F502E31D21C261FA65425751106F8CDAD72C15E8CB783759A21E6B9A49B8CC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1287,7 +1287,7 @@ public class GageAndToolController {
         return response;
     }
     
-    @RequestMapping(value = "/gt/gtToolCurrentlyInUseReport", method = RequestMethod.PUT)
+    @RequestMapping(value = "/gt/generateAssetsCurrInUseReport", method = RequestMethod.PUT)
     public ResponseEntity<byte[]> downloadGtToolCurrentlyInUseReport(@RequestBody GtToolCurrentlyInUseReportRequestDTO request) {
         ResponseEntity<byte[]> response = null;
         try {

@@ -1,4 +1,4 @@
-// LINT_TAG D867E96001020DB2036F6AC1062752A894ACF724E49834A16C92FB31451C56D7
+// LINT_TAG 417AA690C8C6D125DF57BC549AC743F2B0004515599EBAE4656D987589C982C0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,7 +29,7 @@ public class GtToolCurrentlyInUseReportRequestDTO extends BaseRequestDTO{
     private Date dateDueFrom;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
-    private String dateDueTo;
+    private Date dateDueTo;
     private String factoryCode;
     private String workCenter;
     private String siteCode;
@@ -103,11 +103,11 @@ public class GtToolCurrentlyInUseReportRequestDTO extends BaseRequestDTO{
         this.dateDueFrom = dateDueFrom;
     }
 
-    public String getDateDueTo() {
+    public Date getDateDueTo() {
         return dateDueTo;
     }
 
-    public void setDateDueTo(String dateDueTo) {
+    public void setDateDueTo(Date dateDueTo) {
         this.dateDueTo = dateDueTo;
     }
 

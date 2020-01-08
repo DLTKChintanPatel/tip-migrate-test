@@ -1,4 +1,4 @@
-// LINT_TAG D84785B7CBB87D9A64654043266AF82ED78E8F16FDF3F9579DFFE7ACC2ABD2A2
+// LINT_TAG E43B5BCA5C9743F8E07E28EC2456FA21C1BFD096006CC201E8960DCF0EE13694
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1458,9 +1458,22 @@ public class GtReportService {
                 + simpleDateFormat.format(request.getDateTakenTo()));
         parameters.put("reportHeader", "Tools Currently In Use");
         parameters.put("toolTypeGroupByDataSource", toolTypeGroupByDataSource);
-        //TODO: add transaction parameter
+        String sqlString = "";
+        String transaction = "";
+        if("T".equals(request.getTransaction())) {
+            sqlString = gtReportsDAO.getToolCurrentlyInUseTransferSql(request);
+            transaction = "Transfer";
+        } else if("S".equals(request.getTransaction())) {
+            sqlString = gtReportsDAO.getToolCurrentlyInUseSupplierSql(request);
+            transaction = "Supplier";
+        } else if("E".equals(request.getTransaction())) {
+            //TODO: Add employee sql call
+            sqlString="";
+            transaction = "Employee";
+        }
+        parameters.put("transaction", transaction);
         if("T".equals(request.getShowQuery())) {
-            parameters.put("sqlString", ""); //TODO: 
+            parameters.put("sqlString",sqlString);
             parameters.put("hasSqlString", true);            
         }else{
              parameters.put("hasSqlString", false); 
@@ -1472,7 +1485,7 @@ public class GtReportService {
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
         
-        reportService.exportToPdf(jasperPrint, response, "Calibration History.pdf");
+        reportService.exportToPdf(jasperPrint, response, "Tools Currently In Use.pdf");
         return response;
     }
 }
