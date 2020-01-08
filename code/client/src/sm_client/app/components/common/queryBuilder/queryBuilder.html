@@ -1,103 +1,102 @@
-    <div class="panel-group" id="accordion" ng-if="vm.internalUser">
-        <div class="col-sm-12 ">
-            <div class="pull-right" style="width: 45%">
-                <div style="display:inline-block">{{vm.lang.SAVED_QUERIES}}&nbsp;</div>
-                <div style="display:inline-block;width: 75%" >
-                    <select ng-model="vm.selectQueryId" ng-change="vm.onChangeOfSavedQueryDropdown();" class="form-control current-query" ng-options="query.id as query.name for query in vm.queryDdList"></select>
+<div class="panel-group" id="accordion" ng-if="vm.internalUser">
+    <div class="col-sm-12 ">
+        <div class="pull-right" style="width: 45%">
+            <div style="display:inline-block">{{vm.lang.SAVED_QUERIES}}&nbsp;</div>
+            <div style="display:inline-block;width: 75%" >
+                <select ng-model="vm.selectQueryId" ng-change="vm.onChangeOfSavedQueryDropdown();" class="form-control current-query" ng-options="query.id as query.name for query in vm.queryDdList"></select>
+            </div>
+        </div>
+        
+        <div class="panel panel-default panel-border" id="panel1">
+            <ul class="nav nav-tabs" role="tablist">
+                <li id="QueryFinderTab" role="presentation" class="tablinks active" onclick="openTab(event, 'queryFind')">
+                    <a id="queryFindTab" ng-attr-title="{{vm.vari[0].FIND}}" class="inner_tab wrap-lablel " aria-controls="">
+                        {{vm.vari[0].FIND}}
+                    </a>
+                </li>
+                <li id="QueryBuilderTab" role="presentation" class="tablinks" onclick="openTab(event, 'queryBuilder')">
+                    <a id="queryBuildTab" ng-attr-title="{{vm.vari[0].QUERY_BUILDER}}" class="inner_tab wrap-lablel " aria-controls="">
+                        {{vm.vari[0].QUERY_BUILDER}}
+                    </a>
+                </li>
+            </ul>
+            <!-- Find Panel-->
+            <div id="queryFind" class="tabcontent white-bk" style="display: block;">
+                <div class="row">
+                    <div class="form-group {{element.width}}" ng-class="{'col-xs-3': element.width == null}" ng-repeat="element in vm.quickFindView">
+                        <tipqaui element="element" lang="vm.lang"></tipqaui>
+                    </div>
+                    <div class="col-xs-2">
+                        <div style="display:inline-block" ng-if="vm.qbContext.addCol.showLine.display">
+                            <input id="cb1" type="checkbox" ng-model="vm.qbContext.addCol.showLine.val" ng-change="vm.showLineClick()" />
+                            <label for="cb1">{{vm.lang[vm.qbContext.addCol.showLine.display]}}</label>
+                        </div>
+                        <div style="display:inline-block" ng-if="vm.qbContext.addCol.showTrace.display">
+                            <input id="cb2" type="checkbox" ng-model="vm.qbContext.addCol.showTrace.val" ng-disabled="!vm.qbContext.addCol.showLine.val" />
+                            <label for="cb2">{{vm.lang[vm.qbContext.addCol.showTrace.display]}}</label>
+                        </div>
+                        <div style="display:inline-block" ng-if="vm.qbContext.addCol.limitToLevelOne.display">
+                            <input id="cb3" type="checkbox" ng-model="vm.qbContext.addCol.limitToLevelOne.val"/>
+                            <label for="cb3">{{vm.lang[vm.qbContext.addCol.limitToLevelOne.display]}}</label>
+                        </div>
+                        <div style="display:inline-block" ng-if="vm.qbContext.addCol.radio.model">
+                            <label>
+                                <input type="radio" ng-model="vm.qbContext.addCol.radio.model" value={{vm.qbContext.addCol.radio.radio1.val}} ng-checked="vm.qbContext.addCol.radio.radio1.check"/>
+                                {{vm.lang[vm.qbContext.addCol.radio.radio1.display]}}
+                            </label>
+                            <label>
+                                <input type="radio" ng-model="vm.qbContext.addCol.radio.model" value={{vm.qbContext.addCol.radio.radio2.val}} ng-checked="vm.qbContext.addCol.radio.radio2.check"/>
+                                {{vm.lang[vm.qbContext.addCol.radio.radio2.display]}}
+                            </label>
+                        </div>
+                    </div>
+                    <div class="col-xs-2">
+                        <button id="queryBuilderQuickFind" class="btn btn-md" type="button" ng-click="vm.quickFind()" ng-disabled="vm.isQueryViewOnly">{{vm.lang.FIND}}</button>
+                        <button class="btn btn-md" type="button" ng-click="vm.clearQuickFind()" ng-disabled="vm.isQueryViewOnly">{{vm.lang.CLEAR}}</button>
+                    </div>
                 </div>
             </div>
-            
-            <div class="panel panel-default panel-border" id="panel1">
-                <ul class="nav nav-tabs" role="tablist">
-                    <li id="QueryFinderTab" role="presentation" class="tablinks active" onclick="openTab(event, 'queryFind')">
-                        <a id="queryFindTab" ng-attr-title="{{vm.vari[0].FIND}}" class="inner_tab wrap-lablel " aria-controls="">
-                            {{vm.vari[0].FIND}}
-                        </a>
-                    </li>
-                    <li id="QueryBuilderTab" role="presentation" class="tablinks" onclick="openTab(event, 'queryBuilder')">
-                        <a id="queryBuildTab" ng-attr-title="{{vm.vari[0].QUERY_BUILDER}}" class="inner_tab wrap-lablel " aria-controls="">
-                            {{vm.vari[0].QUERY_BUILDER}}
-                        </a>
-                    </li>
-                </ul>
-                <!-- Find Panel-->
-                <div id="queryFind" class="tabcontent white-bk" style="display: block;">
-                    <div class="row">
-                        <div class="form-group {{element.width}}" ng-class="{'col-xs-3': element.width == null}" ng-repeat="element in vm.quickFindView">
-                            <tipqaui element="element" lang="vm.lang"></tipqaui>
-                        </div>
-                        <div class="col-xs-2">
-                            <div style="display:inline-block" ng-if="vm.qbContext.addCol.showLine.display">
-                                <input id="cb1" type="checkbox" ng-model="vm.qbContext.addCol.showLine.val" ng-change="vm.showLineClick()" />
-                                <label for="cb1">{{vm.lang[vm.qbContext.addCol.showLine.display]}}</label>
+            <!-- Query Builder Panel-->
+            <div id="queryBuilder" class="tabcontent white-bk" style="display: block;">
+                <div>
+                    <button class="btn btn-md" type="button" ng-click="vm.addQuery()" ng-disabled="vm.isQueryViewOnly" ng-if="vm.showList">{{vm.lang.ADD_QUERY}}</button>
+                    <button class="btn btn-md" type="button" ng-click="vm.saveQuery()" ng-disabled="vm.isQueryViewOnly" ng-if="!vm.showList">{{vm.lang.SAVE}}</button>
+                    <button class="btn btn-md" type="button" ng-click="vm.cancelQuery()" ng-disabled="vm.isQueryViewOnly" ng-if="!vm.showList">{{vm.lang.CANCEL}}</button>
+                </div>
+                <!-- List of saved queries -->
+                <div class="row" ng-if="vm.showList" style="height: 100px; overflow: auto;">
+                    <div class="form-group" ng-class="{'col-xs-12 col-sm-12 col-md-8': element.width == null}" ng-repeat="query in vm.savedQueries">
+                        <div class="row" style="padding-top: 0; padding-bottom: 0;">
+                            <div class="col-xs-12 col-sm-12 col-md-6" style="padding-top: 0; padding-bottom: 0;">{{query.name}}</div>
+                            <!--<div class="col-xs-12 col-sm-6 col-md-3" style="padding-top: 0; padding-bottom: 0;"><input type="radio" ng-model="vm.newDefQueryId" ng-value="query.id" ng-click="vm.setDefaultQuery(query)"><label>{{vm.lang.DEFAULT}}</label></div>-->
+                            <div class="col-xs-12 col-sm-6 col-md-3" style="padding-top: 0; padding-bottom: 0;" ng-if="vm.qbContext.useDefault"> <input type="checkbox" ng-model="query.isDefault" ng-true-value="'T'" ng-false-value="'F'" ng-click="vm.setDefaultQuery(query)" class="sqm-checkbox"><span style="margin-left:5px;">{{vm.lang.DEFAULT}}</span></div>
+                            <div class="col-xs-12 col-sm-6 col-md-3" style="padding-top: 0; padding-bottom: 0;">
+                                <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.editQuery(query)" ng-attr-title="{{vm.lang.EDIT}}"><i class="fa fa-gears"></i></button>
+                                <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.cloneQuery(query)" ng-attr-title="{{vm.lang.CLONE}}"><i class="fa fa-clone"></i></button>
+                                <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.removeQuery(query)" ng-attr-title="{{vm.lang.DELETE}}"><i class="fa fa-remove"></i></button>
                             </div>
-                            <div style="display:inline-block" ng-if="vm.qbContext.addCol.showTrace.display">
-                                <input id="cb2" type="checkbox" ng-model="vm.qbContext.addCol.showTrace.val" ng-disabled="!vm.qbContext.addCol.showLine.val" />
-                                <label for="cb2">{{vm.lang[vm.qbContext.addCol.showTrace.display]}}</label>
-                            </div>
-                            <div style="display:inline-block" ng-if="vm.qbContext.addCol.limitToLevelOne.display">
-                                <input id="cb3" type="checkbox" ng-model="vm.qbContext.addCol.limitToLevelOne.val"/>
-                                <label for="cb3">{{vm.lang[vm.qbContext.addCol.limitToLevelOne.display]}}</label>
-                            </div>
-                            <div style="display:inline-block" ng-if="vm.qbContext.addCol.radio.model">
-                                <label>
-                                    <input type="radio" ng-model="vm.qbContext.addCol.radio.model" value={{vm.qbContext.addCol.radio.radio1.val}} ng-checked="vm.qbContext.addCol.radio.radio1.check"/>
-                                    {{vm.lang[vm.qbContext.addCol.radio.radio1.display]}}
-                                </label>
-                                <label>
-                                    <input type="radio" ng-model="vm.qbContext.addCol.radio.model" value={{vm.qbContext.addCol.radio.radio2.val}} ng-checked="vm.qbContext.addCol.radio.radio2.check"/>
-                                    {{vm.lang[vm.qbContext.addCol.radio.radio2.display]}}
-                                </label>
-                            </div>
-                        </div>
-                        <div class="col-xs-2">
-                            <button id="queryBuilderQuickFind" class="btn btn-md" type="button" ng-click="vm.quickFind()" ng-disabled="vm.isQueryViewOnly">{{vm.lang.FIND}}</button>
-                            <button class="btn btn-md" type="button" ng-click="vm.clearQuickFind()" ng-disabled="vm.isQueryViewOnly">{{vm.lang.CLEAR}}</button>
                         </div>
                     </div>
                 </div>
-                <!-- Query Builder Panel-->
-                <div id="queryBuilder" class="tabcontent white-bk" style="display: block;">
-                    <div>
-                        <button class="btn btn-md" type="button" ng-click="vm.addQuery()" ng-disabled="vm.isQueryViewOnly" ng-if="vm.showList">{{vm.lang.ADD_QUERY}}</button>
-                        <button class="btn btn-md" type="button" ng-click="vm.saveQuery()" ng-disabled="vm.isQueryViewOnly" ng-if="!vm.showList">{{vm.lang.SAVE}}</button>
-                        <button class="btn btn-md" type="button" ng-click="vm.cancelQuery()" ng-disabled="vm.isQueryViewOnly" ng-if="!vm.showList">{{vm.lang.CANCEL}}</button>
-                    </div>
-                    <!-- List of saved queries -->
-                    <div class="row" ng-if="vm.showList" style="height: 100px; overflow: auto;">
-                        <div class="form-group" ng-class="{'col-xs-12 col-sm-12 col-md-8': element.width == null}" ng-repeat="query in vm.savedQueries">
-                            <div class="row" style="padding-top: 0; padding-bottom: 0;">
-                                <div class="col-xs-12 col-sm-12 col-md-6" style="padding-top: 0; padding-bottom: 0;">{{query.name}}</div>
-                                <!--<div class="col-xs-12 col-sm-6 col-md-3" style="padding-top: 0; padding-bottom: 0;"><input type="radio" ng-model="vm.newDefQueryId" ng-value="query.id" ng-click="vm.setDefaultQuery(query)"><label>{{vm.lang.DEFAULT}}</label></div>-->
-                                <div class="col-xs-12 col-sm-6 col-md-3" style="padding-top: 0; padding-bottom: 0;" ng-if="vm.qbContext.useDefault"> <input type="checkbox" ng-model="query.isDefault" ng-true-value="'T'" ng-false-value="'F'" ng-click="vm.setDefaultQuery(query)" class="sqm-checkbox"><span style="margin-left:5px;">{{vm.lang.DEFAULT}}</span></div>
-                                <div class="col-xs-12 col-sm-6 col-md-3" style="padding-top: 0; padding-bottom: 0;">
-                                    <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.editQuery(query)" ng-attr-title="{{vm.lang.EDIT}}"><i class="fa fa-gears"></i></button>
-                                    <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.cloneQuery(query)" ng-attr-title="{{vm.lang.CLONE}}"><i class="fa fa-clone"></i></button>
-                                    <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.removeQuery(query)" ng-attr-title="{{vm.lang.DELETE}}"><i class="fa fa-remove"></i></button>
-                                </div>
-                            </div>
+                <!-- New/Edit query -->
+                <div class="row" ng-if="!vm.showList">
+                    <div class="form-group {{element.width}}" ng-class="{'col-xs-12': element.width == null}" >
+                        <div style="text-align:left;display:inline-block">{{vm.lang.QUERY_NAME}}: </div>
+                        <div style="text-align:left;display:inline-block"><input type="text" maxlength="50" ng-model="vm.newQuery.name" name="none" autocomplete="off"></div>
+                        <div class="pull-right">
+                                <button class="btn btn-md" type="button" ng-click="vm.applyQuery()">{{vm.lang.PREVIEW_QUERY}}</button>
                         </div>
                     </div>
-                    <!-- New/Edit query -->
-                    <div class="row" ng-if="!vm.showList">
-                        <div class="form-group {{element.width}}" ng-class="{'col-xs-12': element.width == null}" >
-                            <div style="text-align:left;display:inline-block">{{vm.lang.QUERY_NAME}}: </div>
-                            <div style="text-align:left;display:inline-block"><input type="text" maxlength="50" ng-model="vm.newQuery.name" name="none" autocomplete="off"></div>
-                            <div class="pull-right">
-                                    <button class="btn btn-md" type="button" ng-click="vm.applyQuery()">{{vm.lang.PREVIEW_QUERY}}</button>
+                    <div class="form-group" ng-class="{'col-xs-12': row.width == null}" ng-repeat="row in vm.rows">
+                        <div class="row" ng-style="{{vm.getSpace(row)}}">
+                            <hr ng-if="row.type == 'group'">
+                            <div class="form-group {{element.width}}" ng-repeat="element in row.elements">
+                                <tipqaui element="element" lang="vm.lang"></tipqaui>
                             </div>
-                        </div>
-                        <div class="form-group" ng-class="{'col-xs-12': row.width == null}" ng-repeat="row in vm.rows">
-                            <div class="row" ng-style="{{vm.getSpace(row)}}">
-                                <hr ng-if="row.type == 'group'">
-                                <div class="form-group {{element.width}}" ng-repeat="element in row.elements">
-                                    <tipqaui element="element" lang="vm.lang"></tipqaui>
-                                </div>
-                                <div class="col-xs-12 col-sm-6 col-md-3">
-                                    <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.addCriteria(row)" ng-attr-title="{{vm.lang.ADD_CRITERIA}}"><i class="fa fa-plus"></i></button>
-                                    <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.addGroup(row)" ng-attr-title="{{vm.lang.ADD_GROUP}}"><i class="fa fa-code"></i></button>
-                                    <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.removeCriteria(row)" ng-attr-title="{{vm.lang.DELETE}}" ng-if="row.type != 'group'"><i class="fa fa-minus"></i></button>
-                                </div>
+                            <div class="col-xs-12 col-sm-6 col-md-3">
+                                <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.addCriteria(row)" ng-attr-title="{{vm.lang.ADD_CRITERIA}}"><i class="fa fa-plus"></i></button>
+                                <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.addGroup(row)" ng-attr-title="{{vm.lang.ADD_GROUP}}"><i class="fa fa-code"></i></button>
+                                <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.removeCriteria(row)" ng-attr-title="{{vm.lang.DELETE}}" ng-if="row.type != 'group'"><i class="fa fa-minus"></i></button>
                             </div>
                         </div>
                     </div>
@@ -105,6 +104,15 @@
             </div>
         </div>
     </div>
+</div>
+
+<tiplocationfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.location"></tiplocationfindform>
+<tipdefectlocationfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.defectLocation"></tipdefectlocationfindform>
+<tipworkcenterfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.workCenter"></tipworkcenterfindform>
+<tipcausecodefindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.causeCode"></tipcausecodefindform>
+<tipcacodefindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.caCode"></tipcacodefindform>
+<tipcacategoryfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.caCategory"></tipcacategoryfindform>
+<tipprocesscodefindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.processCode"></tipprocesscodefindform>
 
 <div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">

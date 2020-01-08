@@ -1,4 +1,4 @@
-// LINT_TAG C2866D3AEE114947105E35AC72958DA6F1CBCCF09114B0CBD896778D494CA13B
+// LINT_TAG 8073B27FBB44A25D6C301E2BD264FFF67739C27235D5BDF57B6B71590657E0B1
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -10,7 +10,7 @@ import Grid from '../../../grid/grid';
 import woOpStepRelComponent from './woOpStepRel.component';
 import woOpStepRelService from './woOpStepRel.svc';
 import departmentFindFormModule from '../../../common/departmentFindForm/departmentFindForm';
-import workCenterFindFormModule from '../../../common/workCenterFind/workCenterFind';
+import workCenterFind from '../../../common/workCenterFind/workCenterFind';
 import processCodeFindForm from '../../../common/processCodeFindForm/processCodeFindForm';
 import assetNumberFindForm from '../../../common/assetNumberFindForm/assetNumberFindForm';
 import skillLevelFindForm from '../../../common/skillLevelFindForm/skillLevelFindForm';
@@ -18,7 +18,7 @@ import operationFindForm from '../../../common/operationFindForm/operationFindFo
 
 let woOpStepRel = angular.module('woOpStepRel', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
-    departmentFindFormModule.name, workCenterFindFormModule.name, processCodeFindForm.name, assetNumberFindForm.name, skillLevelFindForm.name, operationFindForm.name
+    departmentFindFormModule.name, workCenterFind.name, processCodeFindForm.name, assetNumberFindForm.name, skillLevelFindForm.name, operationFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

@@ -1,4 +1,4 @@
-// LINT_TAG DEFAE1D518A00457B5E3F495C3C566FE161A91A14F8BAF67FF7D93C783F51350
+// LINT_TAG AE33266A66FB5872D63C49261C3D80CAE95DC51C1AEC96B5B05DB84DC76646BA
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -326,7 +326,7 @@ class RITraceabilityController extends ReceivingInspectionController {
     }
 
     cantDeleteTrace() {
-        return (this.isSerialized()) || (this.currentSelectedTrace && this.currentSelectedTrace.action != 'O');
+        return (this.isSerialized()) || (this.currentSelectedTrace && this.currentSelectedTrace.action && this.currentSelectedTrace.action != 'O');
     }
 }
 

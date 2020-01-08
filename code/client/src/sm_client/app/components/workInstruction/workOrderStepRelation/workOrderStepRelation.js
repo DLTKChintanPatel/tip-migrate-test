@@ -1,4 +1,4 @@
-// LINT_TAG A0A93FD9A8E7E6BEA513583B1E89A71A3C9CA4BE48F2233E941A419DB4EF413A
+// LINT_TAG 71AE3716C0754EC3D4FF951728A62B80E11FB2E37AD16AEF1B06B39842C4DE4
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -10,7 +10,7 @@ import Grid from '../../grid/grid';
 import workOrderStepRelationComponent from './workOrderStepRelation.component';
 import workOrderStepRelationService from './workOrderStepRelation.svc';
 import operationFindForm from '../../common/operationFindForm/operationFindForm';
-import workCenterFindForm from '../../common/workCenterFindForm/workCenterFindForm';
+import workCenterFind from '../../common/workCenterFind/workCenterFind';
 import departmentFindForm from '../../common/departmentFindForm/departmentFindForm';
 import workOrderStepSpecificCriteria from './workOrderStepSpecificCriteria/workOrderStepSpecificCriteria';
 import workOrderStepSpecificInstructions from './workOrderStepSpecificInstructions/workOrderStepSpecificInstructions';
@@ -23,7 +23,7 @@ let workOrderStepRelation = angular.module('workOrderStepRelation', [
     'app.common',
     'grid',
     operationFindForm.name,
-    workCenterFindForm.name,
+    workCenterFind.name,
     departmentFindForm.name,
     workOrderStepSpecificCriteria.name,
     workOrderStepSpecificInstructions.name,

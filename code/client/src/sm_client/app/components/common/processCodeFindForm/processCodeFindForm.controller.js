@@ -1,4 +1,4 @@
-// LINT_TAG 7E84E3D6B7673874DBA1AAA3C44CB8BE499B7A60C58C3931C91603EBA021953B
+// LINT_TAG 7910CA84D21D0571D0944CF7825D6CB1CD7A3500A2675396EAEEB0D8265E975B
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -18,11 +18,11 @@ class ProcessCodeFindFormController {
         this.vari = this.dataService.returnLanguage();
         this.enums = new Enums();
         this.messageDialogBoxService = messageDialogBoxService;
+        childScope = this;
         this.initialize();
     }
 
     initialize() {
-        childScope = this;
         this.processCodeListGridData = [];
         this.findForm = {};
     }
@@ -79,12 +79,11 @@ class ProcessCodeFindFormController {
             $log.info('onContentReady');
             superOnContentReady(e);
             if (multiSelect) {
-                getGridInstance( this.processCodeListGridContainer ).option( 'selection.mode', 'multiple' );
+                e.component.option( 'selection.mode', 'multiple' );
             } else {
-                getGridInstance( this.processCodeListGridContainer ).option( 'selection.mode', 'single' );
+                e.component.option( 'selection.mode', 'single' );
             }
-            var dataGrid = getGridInstance(this.processCodeListGridContainer);
-            var keys = dataGrid.getSelectedRowKeys();
+            var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
                 this.processCodeRowData = e.component.getSelectedRowsData(0)[0];
@@ -243,7 +242,7 @@ export function openProcessCodeFindForm(pageScope, selectionModeMultiple) {
         }
     } else {
         angular.element( '#processCodeQuery' ).modal( 'hide' );
-        childScope.messageDialogBoxService.show(childScope.vari[0].SECURITY_GROUP_PREVILEGES_ITAR_RESTRICTED, childScope.enums.MESSAGE_DIALOG_BOX.OK);
+        childScope.messageDialogBoxService.show('SECURITY_GROUP_PREVILEGES_ITAR_RESTRICTED', childScope.enums.MESSAGE_DIALOG_BOX.OK);
     }
 }
 

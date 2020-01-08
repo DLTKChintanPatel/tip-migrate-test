@@ -1,4 +1,4 @@
-// LINT_TAG EC0BE19E6E9E2237F3BF0DB2713EFF4CB7E912B4E0E64D1F42E3EB124BFCC19F
+// LINT_TAG 23732CC6B9960B6B7E007BCEF982B88F7FC75061878F2C26BC5C28C5C56F058C
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -10,7 +10,7 @@ import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
 import mdManufacturingPlanRoutingOpStepService from './mdManufacturingPlanRoutingOpStep.svc';
 import operationFindForm from '../../../../common/operationFindForm/operationFindForm';
-import workCenterFindForm from '../../../../common/workCenterFindForm/workCenterFindForm';
+import workCenterFind from '../../../../common/workCenterFind/workCenterFind';
 import departmentFindForm from '../../../../common/departmentFindForm/departmentFindForm';
 
 import 'angular-ui-sortable';
@@ -19,7 +19,7 @@ let mdManufacturingPlanRoutingOpStep = angular.module('mdManufacturingPlanRoutin
     'ui.router',
     'ui.bootstrap',
     operationFindForm.name,
-    workCenterFindForm.name,
+    workCenterFind.name,
     departmentFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{

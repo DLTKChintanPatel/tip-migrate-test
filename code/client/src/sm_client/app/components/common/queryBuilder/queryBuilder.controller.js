@@ -1,16 +1,26 @@
-// LINT_TAG F350217F3AF60F3F9DBEC6741C8869768A32FBED51FF74A4786C7235D87E8ADA
+// LINT_TAG 292FB12E0F190673D69182596E57CC15ADD9F6E51DAF20DCD3CE35853771120D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 
+import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
+import { openDefectLocationFindForm } from '../../common/defectLocationFindForm/defectLocationFindForm.controller';
+import { openWorkCenterFindForm } from '../../common/workCenterFindForm/workCenterFindForm.controller';
+import { openCauseCodeFindForm } from '../../common/causeCodeFindForm/causeCodeFindForm.controller';
+import { openCaCodeFindForm } from '../../common/caCodeFindForm/caCodeFindForm.controller';
+import { openCaCategoryFindForm } from '../../common/caCategoryFindForm/caCategoryFindForm.controller';
+import { openProcessCodeFindForm } from '../../common/processCodeFindForm/processCodeFindForm.controller';
+
 // var qbContext;
+var qbc;
 
 class QueryBuilderController extends ComponentController {
-    constructor(dataService, $state, $q, $scope, $timeout) {
+    constructor(dataService, $state, $q, $scope, $timeout, messageDialogBoxService) {
         super('QueryBuilderController', dataService, $state, $q, $scope);
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.$timeout = $timeout;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.defaultQueryId = null;
         this.defQuery = null;
         this.isDefault = 'F';
@@ -35,6 +45,7 @@ class QueryBuilderController extends ComponentController {
         this.useDefault = true;
         this.showList = true;
         this.quickFindCol = null;
+        this.findFormLoaded = {};
         this.sortableOptionsQueryView = {
             "connectWith": '#QueryParentId .tipitem',
             'ui-floating': true,
@@ -47,25 +58,27 @@ class QueryBuilderController extends ComponentController {
 
         this.qbContext = {};
         var self1 = this;
+        qbc = this;
 
         this.vari = this.dataService.returnLanguage();
         if (this.vari) {
             this.lang = this.vari[0];
             this.buildRelations(this);
         } else {
-            $scope.$on('LANGUAGE_READY', function (event, arg) {
+            $scope.$on('LANGUAGE_READY', function () {
                 self1.vari = self1.dataService.returnLanguage();
                 self1.lang = self1.vari[0];
                 self1.buildRelations(self1);
             });
         }
-        $scope.$on('UPDATE_LANG', function(event, arg) {
+        $scope.$on('UPDATE_LANG', function() {
             self1.vari = self1.dataService.returnLanguage();
             self1.lang = self1.vari[0];
             self1.buildRelations(self1);
         });
 
         $scope.$on('PREP_QUERYBUILDER', function(event, arg) {
+            $log.info("PREP_QUERYBUILDER event: ", event);
             self1.qbContext = arg;
 
             if ( self1.qbContext.queryType ) {
@@ -321,6 +334,8 @@ class QueryBuilderController extends ComponentController {
                         "name":       this.getVariMessage(item.displayKey),
                         "group":      this.getVariMessage(item.groupingKey),
                         "opGroup":    item.qOpGroupName,
+                        "modalName":  item.modalName,
+                        "mruName":    item.mruName,
                         "forceUpper": item.forceUpper
                     };
                     this.columns.push(newc);
@@ -332,6 +347,8 @@ class QueryBuilderController extends ComponentController {
                         "id":         item.id,
                         "name":       this.getVariMessage(item.displayKey),
                         "opGroup":    item.qOpGroupName,
+                        "modalName":  item.modalName,
+                        "mruName":    item.mruName,
                         "forceUpper": item.forceUpper
                     };
                     this.quickFields.push(newc);
@@ -400,7 +417,7 @@ class QueryBuilderController extends ComponentController {
                 }
                 //push the maps into opsrc
                 let this_ = this;
-                this.ops.forEach(function(val, key, map) {
+                this.ops.forEach(function(val, key) {
                     let name = "op" + key;
                     this_.opsrc[name] = val;
                     // if only a single operation, default it
@@ -935,7 +952,6 @@ class QueryBuilderController extends ComponentController {
         this.rows = [];
         this.level = 0;
 
-        var self = this;
         this.processGroup(this, query.details, 0);
 
         this.lookUpUIElementById = super.createAndLoadLookUpMap([ this.queryView, this.quickFindView ]);
@@ -982,7 +998,7 @@ class QueryBuilderController extends ComponentController {
         $log.info("onOperationChange.oid = " + oid);
         if ( oid ) {
             let op = this.getOpById(oid);
-            var element = this.lookUpUIElementById[id + 1];
+            let element = this.lookUpUIElementById[id + 1];
             if ( op.valAllowed == "F" ) {
                 element.isReadOnly = true;
                 element.dataSource[element.bindValue] = "";
@@ -1010,6 +1026,27 @@ class QueryBuilderController extends ComponentController {
                         element.elementType = "QBchoicemulti";
                         element.dropdownselection = "op" + oid;
                         element.dataSource[element.bindValue] = this.valsrc["op" + oid].map(x => x.id);
+                        break;
+                    case "textfind":
+                    case "listtextfind":
+                        {
+                            if (op.valType == "listtextfind") {
+                                element.multi = true;
+                            } else {
+                                element.multi = false;
+                            }
+                            let cid = id - 1;  // this is the column choice field
+                            let cmenu = this.lookUpUIElementById[cid];
+                            let coid = cmenu.dataSource[cmenu.bindValue];
+                            let field = id >= 0 ? this.getColumnById(coid) : this.getQuickColumnById(coid);
+                            if (field.forceUpper) {
+                                element.elementType = "QBfindtextUpper";
+                            } else {
+                                element.elementType = "QBfindtext";
+                            }
+                            element.ngClickEvent2 = this[field.modalName];
+                        }
+                        $log.info(op.valType + ": ", element);
                         break;
                     default:
                         {
@@ -1075,7 +1112,10 @@ class QueryBuilderController extends ComponentController {
     captureValue(self, element, op) {
         let result = [];
         switch ( op.valType ) {
-            case "listtext": {
+            case "listtext":
+            case "listtextmru":
+            case "listtextfind":
+            case "listtextfindmru": {
                 let str = element.dataSource[element.bindValue];
                 $log.info("str: " + str);
                 let temp = str.split(self.sreg);
@@ -1342,7 +1382,7 @@ class QueryBuilderController extends ComponentController {
     }
 
     drawRedBorders() {
-        this.queryView.forEach(function (element, index) {
+        this.queryView.forEach(function (element) {
             if (element.isRequired && !element.dataSource[element.bindValue]) {
                 element.drawRedBorder = true;
             }
@@ -1350,7 +1390,7 @@ class QueryBuilderController extends ComponentController {
     }
 
     eraseRedBorders() {
-        this.queryView.forEach(function (element, index) {
+        this.queryView.forEach(function (element) {
             element.drawRedBorder = false;
         });
     }
@@ -1488,7 +1528,7 @@ class QueryBuilderController extends ComponentController {
                     }
                     break;
                 default:
-                // covers "text", "listtext", "choice", and "choicemulti"
+                // covers "text" (and find/mru variations), "listtext" (and find/mru variations), "choice", and "choicemulti"
                     if ( !criteriaValue[0] ) {
                         isValid = false;
                     // break validate;
@@ -1550,6 +1590,259 @@ class QueryBuilderController extends ComponentController {
                 }
             }
         }
+    }
+
+    setFindValue(res) {
+        let element = qbc.lookUpUIElementById[qbc.findElementId];
+        element.dataSource[element.bindValue] = res;
+        if (qbc.findElementId >= 0) {
+            angular.element('#queryBuildTab').trigger('click');
+        } else {
+            angular.element('#queryFindTab').trigger('click');
+        }
+    }
+
+    landCancel() {
+        if (qbc.findElementId >= 0) {
+            angular.element('#queryBuildTab').trigger('click');
+        } else {
+            angular.element('#queryFindTab').trigger('click');
+        }
+    }
+
+    locationFindForm(elementId, multi) {
+        qbc.findElementId = elementId;
+        qbc.findElementMulti = multi;
+        qbc.findFormLoaded.location = true;
+        qbc.$timeout( () => {
+            angular.element( '#locationQuery' ).modal( 'show' );
+            let modType = null;
+            switch (qbc.qbContext.queryType) {
+                case "AM":
+                case "CA":
+                case "CH":
+                case "DM":
+                case "IP":
+                case "NC":
+                case "RI":
+                    modType = qbc.qbContext.queryType;
+                    break;
+                case "SN_TC":
+                    modType = "SN";
+                    break;
+                case "TM_CLS":
+                case "TM_CTP":
+                case "TM_PM":
+                case "TM_PTS":
+                    modType = "TM";
+                    break;
+                case "GT_AT":
+                case "GT_MS":
+                case "GT_PR":
+                    modType = "GT";
+                    break;
+                case "SI":
+                    modType = "RI";
+                    break;
+                default:
+                    // no modType
+                    break;
+            }
+            let params = modType ? { "moduleType": modType } : null;
+            openLocationFindForm(qbc, params, multi);
+        });
+    }
+
+    locationFindFormGridClickOK(rows) {
+        angular.element( '#locationQuery' ).modal( 'hide' );
+        let res;
+        if (qbc.findElementMulti) {
+            res = rows.map(item => {
+                return item.locateCode;
+            }).join();
+        } else {
+            res = rows[0].locateCode;
+        }
+        qbc.setFindValue(res);
+    }
+    locationFindFormClickCancel() {
+        this.landCancel();
+    }
+
+    defectLocationFindForm(elementId, multi) {
+        qbc.findElementId = elementId;
+        qbc.findElementMulti = multi;
+        qbc.findFormLoaded.defectLocation = true;
+        qbc.$timeout( () => {
+            angular.element( '#defectLocationQuery' ).modal( 'show' );
+            let modType = null;
+            switch (qbc.qbContext.queryType) {
+                case "CA":
+                case "IP":
+                case "NC":
+                case "RI":
+                    modType = qbc.qbContext.queryType;
+                    break;
+                case "SFE_WO":
+                case "SFE_TI":
+                    modType = "SFE";
+                    break;
+                default:
+                    // no modType
+                    break;
+            }
+            openDefectLocationFindForm(qbc, modType, multi);
+        });
+    }
+
+    defectLocationFindFormGridMutipleClickOK(rows) {
+        let res = rows.map(item => {
+            return item.defectLocation;
+        }).join();
+        angular.element( '#defectLocationQuery' ).modal( 'hide' );
+        qbc.setFindValue(res);
+    }
+    defectLocationFindFormGridClickOK(row) {
+        let res = row.defectLocation;
+        angular.element( '#defectLocationQuery' ).modal( 'hide' );
+        qbc.setFindValue(res);
+    }
+    defectLocationFindFormGridClickCancel() {
+        this.landCancel();
+    }
+
+    workCenterFindForm(elementId, multi) {
+        qbc.findElementId = elementId;
+        qbc.findElementMulti = multi;
+        qbc.findFormLoaded.workCenter = true;
+        qbc.$timeout( () => {
+            openWorkCenterFindForm(qbc, multi);
+        });
+    }
+
+    workCenterFindFormGridClickOK(rows) {
+        let res;
+        if (qbc.findElementMulti) {
+            res = rows.map(item => {
+                return item.workCenter;
+            }).join();
+        } else {
+            res = rows[0].workCenter;
+        }
+        qbc.setFindValue(res);
+    }
+    workCenterFindFormClickCancel() {
+        this.landCancel();
+    }
+
+    causeCodeFindForm(elementId, multi) {
+        qbc.findElementId = elementId;
+        qbc.findElementMulti = multi;
+        qbc.findFormLoaded.causeCode = true;
+        qbc.$timeout( () => {
+            angular.element( '#causeCodeQuery' ).modal( 'show' );
+            let modType = null;
+            switch (qbc.qbContext.queryType) {
+                case "CA":
+                case "CH":
+                case "NC":
+                    modType = qbc.qbContext.queryType;
+                    break;
+                default:
+                    // no modType
+                    break;
+            }
+            openCauseCodeFindForm(qbc, modType, multi);
+        });
+    }
+
+    causeCodeFindFormGridClickOK(row) {
+        let res = row.causeCode;
+        angular.element( '#causeCodeQuery' ).modal( 'hide' );
+        qbc.setFindValue(res);
+    }
+    causeCodeFindFormGridMutipleClickOK(rows) {
+        let res = rows.map(item => {
+            return item.causeCode;
+        }).join();
+        angular.element( '#causeCodeQuery' ).modal( 'hide' );
+        qbc.setFindValue(res);
+    }
+    causeCodeFindFormGridClickCancel() {
+        this.landCancel();
+    }
+
+    caCodeFindForm(elementId, multi) {
+        qbc.findElementId = elementId;
+        qbc.findElementMulti = multi;
+        qbc.findFormLoaded.caCode = true;
+        qbc.$timeout( () => {
+            angular.element( '#caCodeQuery' ).modal( 'show' );
+            openCaCodeFindForm(qbc, multi);
+        });
+    }
+
+    caCodeFindFormGridClickOK(row) {
+        let res = row.correctCode;
+        angular.element( '#caCodeQuery' ).modal( 'hide' );
+        qbc.setFindValue(res);
+    }
+    caCodeFindFormGridMutipleClickOK(rows) {
+        let res = rows.map(item => {
+            return item.correctCode;
+        }).join();
+        angular.element( '#caCodeQuery' ).modal( 'hide' );
+        qbc.setFindValue(res);
+    }
+    caCodeFindFormGridClickCancel() {
+        this.landCancel();
+    }
+
+    caCategoryFindForm(elementId, multi) {
+        qbc.findElementId = elementId;
+        qbc.findElementMulti = multi;
+        qbc.findFormLoaded.caCategory = true;
+        qbc.$timeout( () => {
+            angular.element( '#caCategoryQuery' ).modal( 'show' );
+            openCaCategoryFindForm(qbc, multi);
+        });
+    }
+
+    caCategoryFindFormGridClickOK(row) {
+        let res = row.caCategory;
+        angular.element( '#caCategoryQuery' ).modal( 'hide' );
+        qbc.setFindValue(res);
+    }
+    caCategoryFindFormGridMutipleClickOK(rows) {
+        let res = rows.map(item => {
+            return item.caCategory;
+        }).join();
+        angular.element( '#caCategoryQuery' ).modal( 'hide' );
+        qbc.setFindValue(res);
+    }
+    caCategoryFindFormGridClickCancel() {
+        this.landCancel();
+    }
+
+    processCodeFindForm(elementId, multi) {
+        qbc.findElementId = elementId;
+        qbc.findElementMulti = multi;
+        qbc.findFormLoaded.processCode = true;
+        qbc.$timeout( () => {
+            angular.element( '#processCodeQuery' ).modal( 'show' );
+            openProcessCodeFindForm(qbc, multi);
+        });
+    }
+
+    processCodeFindFormGridClickOK(rows) {
+        let res = rows.map(item => {
+            return item.processCode;
+        }).join();
+        angular.element( '#processCodeQuery' ).modal( 'hide' );
+        qbc.setFindValue(res);
+    }
+    processCodeFindFormClickCancel() {
+        this.landCancel();
     }
 }
 
