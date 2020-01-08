@@ -1,4 +1,4 @@
-// LINT_TAG 4E9F1D6A3824C93049758534D5111ED8A79856FFBD2A5C0D629412E1B4CCC765
+// LINT_TAG 2CEF50B6AC96888FCA6F0BCEB978A1D9B912BF92E0E5199CAF222751E77D3911
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2831,26 +2831,42 @@ public class GtReportsDAO {
     }
     
     public List<ToolCurrentlyInUseSubReportDTO> getToolCurrentlyInUseReportData(GtToolCurrentlyInUseReportRequestDTO req) {
-        List<ToolCurrentlyInUseSubReportDTO> response = new ArrayList();
-        return response;
-    }
-    
-    public List<ToolCurrentlyInUseSubReportDTO> getToolCurrentlyInUseSubReportsForEmployeeTransaction(GtToolCurrentlyInUseReportRequestDTO req) {
-        List<ToolCurrentlyInUseSubReportDTO> response = new ArrayList();
-        if("T".equals(req.getGroupByFactoryCode())) {
-            
+        List<ToolCurrentlyInUseSubReportDTO> response;
+        if("E".equals(req.getTransaction())) {
+            if ("T".equals(req.getGroupByFactoryCode())) {
+                response = getToolCurrentlyInUseEmployeeGroupped(req);
+            } else {
+                response = getToolCurrentlyInUseEmployee(req);
+            }
+        } else if("S".equals(req.getTransaction())) {
+            response = getToolCurrentlyInUseSupplier(req);
+        } else if("T".equals(req.getTransaction())) {
+            response = getToolCurrentlyInUseTransfer(req);
         } else {
-            
+            response = new ArrayList<>();
         }
+        
         return response;
     }
     
-    public List<ToolCurrentlyInUseSubReportDTO> getToolCurrentlyInUseSubReportsForSupplierTransaction(GtToolCurrentlyInUseReportRequestDTO req) {
+    public List<ToolCurrentlyInUseSubReportDTO> getToolCurrentlyInUseEmployeeGroupped(GtToolCurrentlyInUseReportRequestDTO req) {
+        List<ToolCurrentlyInUseSubReportDTO> response = new ArrayList();
+        
+        return response;
+    }
+    
+    public List<ToolCurrentlyInUseSubReportDTO> getToolCurrentlyInUseEmployee(GtToolCurrentlyInUseReportRequestDTO req) {
+        List<ToolCurrentlyInUseSubReportDTO> response = new ArrayList();
+        
+        return response;
+    }
+    
+    public List<ToolCurrentlyInUseSubReportDTO> getToolCurrentlyInUseSupplier(GtToolCurrentlyInUseReportRequestDTO req) {
         List<ToolCurrentlyInUseSubReportDTO> response = new ArrayList();
         return response;
     }
     
-    public List<ToolCurrentlyInUseSubReportDTO> getToolCurrentlyInUseSubReportsForTransferTransaction(GtToolCurrentlyInUseReportRequestDTO req) {
+    public List<ToolCurrentlyInUseSubReportDTO> getToolCurrentlyInUseTransfer(GtToolCurrentlyInUseReportRequestDTO req) {
         List<ToolCurrentlyInUseSubReportDTO> response = new ArrayList();
         return response;
     }
