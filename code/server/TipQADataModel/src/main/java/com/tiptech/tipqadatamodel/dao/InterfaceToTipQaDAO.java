@@ -584,7 +584,7 @@ public class InterfaceToTipQaDAO {
 
     private void updateHostVendorStatus(GVendor gVendor, String SiteCode, String masterBusinessUnit) throws Exception {
         GHostVendorStatus gHostVendorStatus = new GHostVendorStatus();
-        ZNextId zNextIdGHostVendorStatus = itemDAO.getNext("G_HOST_VENDOR_STATUS", masterBusinessUnit, "TRANS_ID");
+        ZNextId zNextIdGHostVendorStatus = itemDAO.getNext("G_HOST_VENDOR_STATUS", gVendor.getBusinessUnit(), "TRANS_ID");
         gHostVendorStatus.setTransId(zNextIdGHostVendorStatus.getNextId());
         gHostVendorStatus.setVNumber(gVendor.getVNumber());
         gHostVendorStatus.setSiteCode(SiteCode);
