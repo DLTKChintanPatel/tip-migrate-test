@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="assetHistoryWithGroupByFactoryCodeSubreport" pageWidth="710" pageHeight="802" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="f3e3139d-6d79-4756-b72f-6fe90267f7cf">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="SUBREPORT_DIR" class="java.lang.String" isForPrompting="false">
+		<defaultValueExpression><![CDATA["D:\\Project\\TipTech\\Source\\TipGit\\server\\TipQABase\\TipQAWeb\\src\\main\\webapp\\WEB-INF\\reports\\assetHistory\\"]]></defaultValueExpression>
+	</parameter>
+	<field name="gfactoryCode" class="java.lang.String"/>
+	<field name="assetHistoryWorkCenterList" class="java.util.ArrayList"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="31" splitType="Stretch">
+			<textField isBlankWhenNull="true">
+				<reportElement mode="Opaque" x="12" y="5" width="637" height="22" backcolor="#A1A1A1" uuid="172796c8-2490-43ed-8e54-98a7c8543297"/>
+				<box leftPadding="5">
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textFieldExpression><![CDATA["Factory Code:  " + $F{gfactoryCode}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="29" splitType="Stretch">
+			<subreport runToBottom="false">
+				<reportElement x="2" y="4" width="706" height="19" uuid="aab6148b-5e0d-4ab4-a477-be88291b86dd">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{assetHistoryWorkCenterList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["assetHistoryWithGroupByWorkCenterSubreport.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+</jasperReport>

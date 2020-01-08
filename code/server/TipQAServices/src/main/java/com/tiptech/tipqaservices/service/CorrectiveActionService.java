@@ -1,4 +1,4 @@
-// LINT_TAG A502524D02535C0F8ABC914773B1508D80AD799DE1EB5AEC44085A484718AECB
+// LINT_TAG 9DFA15EF074DDF02F123BDD7E11743CB4458D7D56CB8C88F45F583CF9737DBB9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3397,15 +3397,15 @@ public class CorrectiveActionService extends BaseDAO {
     
     private boolean isPopup81Valid(String currentStatus, Correct caRecord, CaProcessResponseDTO response, CaTypeHistDTO caTypeRecord){
         boolean isValid = true;
+        Ca6MPopup ca6MPopupData;
         if (("NEW".equals(currentStatus) && "T".equals(caTypeRecord.getFrcCmpltDisPop()) && caTypeRecord.getTypeDisPopup() == 81) ||
-                ("WCA".equals(currentStatus) && "T".equals(caTypeRecord.getFrcCmpltCaPop()) && caTypeRecord.getTypeCaPopup() == 81) ||
-                ("WFL".equals(currentStatus) && "T".equals(caTypeRecord.getFrcCmpltFlwPop()) && caTypeRecord.getTypeFlwPopup() == 81)) {
+                ("WCA".equals(currentStatus) && "T".equals(caTypeRecord.getFrcCmpltCaPop()) && caTypeRecord.getTypeCaPopup() == 81)) {
             List<CalineD> calineDList = correctiveActionDAO.getCalineDList(caRecord.getCasn(), caRecord.getBusinessUnit());
             String currentLetter = "";
             for (CalineD calineD : calineDList) {
                 if (!calineD.getCaLetter().equals(currentLetter)) {
                     currentLetter = calineD.getCaLetter();
-                    Ca6MPopup ca6MPopupData = correctiveActionDAO.getCa6MPopupData(caRecord.getCasn(), caRecord.getBusinessUnit(), calineD.getCaLetter());
+                    ca6MPopupData = correctiveActionDAO.getCa6MPopupData(caRecord.getCasn(), caRecord.getBusinessUnit(), calineD.getCaLetter());
                     if (ca6MPopupData == null) { 
                         isValid = false;
                         response.setMessage("THE_CA_6M_POPUP_MUST_BE_COMPLETED");
@@ -3413,6 +3413,14 @@ public class CorrectiveActionService extends BaseDAO {
                 }
                 if (!isValid){
                     break;
+                }
+            }
+        } else {
+            if ("WFL".equals(currentStatus) && "T".equals(caTypeRecord.getFrcCmpltFlwPop()) && caTypeRecord.getTypeFlwPopup() == 81) {
+                ca6MPopupData = correctiveActionDAO.getCa6MPopupData(caRecord.getCasn(), caRecord.getBusinessUnit(), " ");
+                if (ca6MPopupData == null) {
+                    isValid = false;
+                    response.setMessage("THE_CA_6M_POPUP_MUST_BE_COMPLETED");
                 }
             }
         }
