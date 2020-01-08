@@ -1,4 +1,4 @@
-// LINT_TAG 2CEF50B6AC96888FCA6F0BCEB978A1D9B912BF92E0E5199CAF222751E77D3911
+// LINT_TAG 98CD9B2E1E63035940033AFE9E3419FD23FE38E34A0200E12E66CBFD36D6D31B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2830,7 +2830,7 @@ public class GtReportsDAO {
         return gtPmHistorySource;
     }
     
-    public List<ToolCurrentlyInUseSubReportDTO> getToolCurrentlyInUseReportData(GtToolCurrentlyInUseReportRequestDTO req) {
+    public List<ToolCurrentlyInUseSubReportDTO> getToolCurrentlyInUseReportData(GtToolCurrentlyInUseReportRequestDTO req, List<String> businessUnits) {
         List<ToolCurrentlyInUseSubReportDTO> response;
         if("E".equals(req.getTransaction())) {
             if ("T".equals(req.getGroupByFactoryCode())) {

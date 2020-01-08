@@ -1,4 +1,4 @@
-// LINT_TAG 35466A0026269176DD129B3AB7F7FDD654067325241A3148EC562B3ADB14B63F
+// LINT_TAG D84785B7CBB87D9A64654043266AF82ED78E8F16FDF3F9579DFFE7ACC2ABD2A2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1447,7 +1447,7 @@ public class GtReportService {
         List<String> businessUnits = new ArrayList<>();
         businessUnits.add(request.getBusinessUnit());
         businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
-        List<ToolCurrentlyInUseSubReportDTO> gtToolCurrentlyInUseSubReportData = gtReportsDAO.getToolCurrentlyInUseReportData(request);
+        List<ToolCurrentlyInUseSubReportDTO> gtToolCurrentlyInUseSubReportData = gtReportsDAO.getToolCurrentlyInUseReportData(request, businessUnits);
         JRBeanCollectionDataSource toolTypeGroupByDataSource = new JRBeanCollectionDataSource(gtToolCurrentlyInUseSubReportData);
         
         Map parameters = new HashMap();
