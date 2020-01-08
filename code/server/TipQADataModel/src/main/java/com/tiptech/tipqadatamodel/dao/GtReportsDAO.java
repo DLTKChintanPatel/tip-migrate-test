@@ -1,4 +1,4 @@
-// LINT_TAG CBF65EEEA21ADEB3C7216E46D465AFE3481BBFC4BAA1BBF6CAE3D955033E076A
+// LINT_TAG 651D572B479374C26F35F60133D14C374677D705DE725EB58793EB5FB0C76839
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -43,7 +43,10 @@ import com.tiptech.tipqadatamodel.dto.GtReprintReceiptsByTransferDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolCurrentlyInUseReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PmScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.PmScheduleObjDTO;
+import com.tiptech.tipqadatamodel.dto.ToolCurrentlyInUseFactoryCodeGroupByDTO;
+import com.tiptech.tipqadatamodel.dto.ToolCurrentlyInUseGenericSubReportDTO;
 import com.tiptech.tipqadatamodel.dto.ToolCurrentlyInUseSubReportDTO;
+import com.tiptech.tipqadatamodel.dto.ToolCurrentlyInUseSubSubReportDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -2835,7 +2838,7 @@ public class GtReportsDAO {
                 response = getToolCurrentlyInUseEmployee(req);
             }
         } else if("S".equals(req.getTransaction())) {
-            response = getToolCurrentlyInUseSupplier(req);
+            response = getToolCurrentlyInUseSupplier(req, businessUnits);
         } else if("T".equals(req.getTransaction())) {
             response = getToolCurrentlyInUseTransfer(req);
         } else {
@@ -2857,13 +2860,391 @@ public class GtReportsDAO {
         return response;
     }
     
-    public List<ToolCurrentlyInUseSubReportDTO> getToolCurrentlyInUseSupplier(GtToolCurrentlyInUseReportRequestDTO req) {
+    public List<ToolCurrentlyInUseSubReportDTO> getToolCurrentlyInUseSupplier(GtToolCurrentlyInUseReportRequestDTO req, List <String> businessUnits) {
         List<ToolCurrentlyInUseSubReportDTO> response = new ArrayList();
+        Session session = sessionFactory.getCurrentSession();
+        String sb = getToolCurrentlyInUseSupplierSql(req);
+        
+        NativeQuery query = session.createNativeQuery(sb);
+        query.setParameter("businessUnit", req.getBusinessUnit());
+        query.setParameterList("businessUnitList", businessUnits);
+        if(!isNull(req.getDateTakenFrom())){
+            query.setParameter("dateFrom", req.getDateTakenFrom());
+        }
+        if(!isNull(req.getDateTakenTo())){
+            query.setParameter("dateTo", dateUtils.addDay(req.getDateTakenTo(), 1));
+        }
+        if(!isNullorEmpty(req.getToolNum())) {
+            query.setParameter("toolNum", req.getToolNum());
+        }
+        if(!isNullorEmpty(req.getStockRoom())) {
+            query.setParameter("stockRoom", req.getStockRoom());
+        }
+        if(!isNullorEmpty(req.getStockRoomLocation())) {
+            query.setParameter("stockRoomLocation", req.getStockRoomLocation());
+        }
+        if(!isNull(req.getDateDueFrom())) {
+            query.setParameter("dateDueFrom", req.getDateDueFrom());
+        }
+        if(!isNull(req.getDateDueTo())) {
+            query.setParameter("dateDueTo", dateUtils.addDay(req.getDateDueTo(), 1));
+        }
+        if(!isNull(req.getShipperDocFrom())) {
+            query.setParameter("shipperDocFrom", req.getShipperDocFrom());
+        }
+        if(!isNull(req.getShipperDocTo())) {
+            query.setParameter("shipperDocTo", dateUtils.addDay(req.getShipperDocTo(), 1));
+        }
+        if(!isNullorEmpty(req.getShipperNumber())) {
+            query.setParameter("shipperNumber", req.getShipperNumber());
+        }
+        if(!isNullorEmpty(req.getSiteCode())) {
+            query.setParameter("siteCode", req.getSiteCode());
+        }
+        if(!isNullorEmpty(req.getEmployee())) {
+            query.setParameter("employee", req.getEmployee());
+        }
+        if(!isNullorEmpty(req.getSupplier())) {
+            query.setParameter("supplier", req.getSupplier());
+        }
+        if(!isNullorEmpty(req.getGtype())) {
+            query.setParameter("gtype", req.getGtype());
+        }
+        
+        
+        List<Object[]> results = query.list();
+                 
+        Map<String, ToolCurrentlyInUseSubReportDTO> toolCurrentlyInUseMap = new HashMap<>();
+        Map<String, ToolCurrentlyInUseGenericSubReportDTO> toolCurrentlyInUseSubMap = new HashMap();
+        if(results != null && !results.isEmpty()) {
+            for(Object[] result : results) {
+                ToolCurrentlyInUseSubSubReportDTO subSubGroupDTO = new ToolCurrentlyInUseSubSubReportDTO();
+                subSubGroupDTO.setAssetNum((String) result[0]);
+                subSubGroupDTO.setAssetDesc((String) result[11]);
+                subSubGroupDTO.setStockRoom((String) result[9]);
+                subSubGroupDTO.setStockRoomLocation((String) result[8]);
+                subSubGroupDTO.setEmployee((String) result[3]);
+                subSubGroupDTO.setShipperNumber((String) result[5]);
+                subSubGroupDTO.setDateShipperDoc((Date) result[6]);
+                subSubGroupDTO.setDateTaken((Date) result[7]);
+                
+                String subReportGroupValue = (String) result[2];
+                String subReportGroupDesc = (String) result[13];
+                
+                String groupValue = (String) result[1];
+                
+                ToolCurrentlyInUseGenericSubReportDTO subGroupDTO = toolCurrentlyInUseSubMap.get(subReportGroupValue);
+                if(subGroupDTO == null) {
+                    subGroupDTO = new ToolCurrentlyInUseGenericSubReportDTO();
+                    subGroupDTO.setGroupByName("Supplier");
+                    subGroupDTO.setGroupByValue(subReportGroupValue);
+                    subGroupDTO.setSupplierDesc(subReportGroupDesc);
+                    subGroupDTO.setSubGroupList(new ArrayList<ToolCurrentlyInUseSubSubReportDTO>());
+                    toolCurrentlyInUseSubMap.put(subReportGroupValue, subGroupDTO);
+                }
+                subGroupDTO.getSubGroupList().add(subSubGroupDTO);
+                
+                ToolCurrentlyInUseSubReportDTO groupDTO = toolCurrentlyInUseMap.get(groupValue);
+                if(groupDTO == null) {
+                    groupDTO = new ToolCurrentlyInUseSubReportDTO();
+                    groupDTO.setAssetType(groupValue);
+                    groupDTO.setGroupBy(null);
+                    groupDTO.setTransaction(req.getTransaction());
+                    groupDTO.setTransferredGroupByList(new ArrayList<ToolCurrentlyInUseGenericSubReportDTO>());
+                    groupDTO.setSubReportsWithOutGroupBy(new ArrayList<ToolCurrentlyInUseGenericSubReportDTO>());
+                    groupDTO.setSubReportsWithGroupBy(new ArrayList<ToolCurrentlyInUseFactoryCodeGroupByDTO> ());
+                    toolCurrentlyInUseMap.put(groupValue, groupDTO);
+                }
+                groupDTO.getSubReportsWithOutGroupBy().add(subGroupDTO);
+            }
+        }
+        response = new ArrayList<>(toolCurrentlyInUseMap.values());
+        if(response.isEmpty()){
+            ToolCurrentlyInUseSubReportDTO groupDTO = new ToolCurrentlyInUseSubReportDTO();
+            groupDTO.setGroupBy(null);
+            groupDTO.setTransaction("N/A");
+            response.add(groupDTO);
+        }
         return response;
     }
     
     public List<ToolCurrentlyInUseSubReportDTO> getToolCurrentlyInUseTransfer(GtToolCurrentlyInUseReportRequestDTO req) {
         List<ToolCurrentlyInUseSubReportDTO> response = new ArrayList();
+        Session session = sessionFactory.getCurrentSession();
+        String sb = getToolCurrentlyInUseTransferSql(req);
+        
+        NativeQuery query = session.createNativeQuery(sb);
+        query.setParameter("businessUnit", req.getBusinessUnit());
+        if(!isNull(req.getDateTakenFrom())){
+            query.setParameter("dateFrom", req.getDateTakenFrom());
+        }
+        if(!isNull(req.getDateTakenTo())){
+            query.setParameter("dateTo", dateUtils.addDay(req.getDateTakenTo(), 1));
+        }
+        if(!isNullorEmpty(req.getToolNum())) {
+            query.setParameter("toolNum", req.getToolNum());
+        }
+        if(!isNullorEmpty(req.getStockRoom())) {
+            query.setParameter("stockRoom", req.getStockRoom());
+        }
+        if(!isNullorEmpty(req.getStockRoomLocation())) {
+            query.setParameter("stockRoomLocation", req.getStockRoomLocation());
+        }
+        if(!isNullorEmpty(req.getEmployee())) {
+            query.setParameter("employee", req.getEmployee());
+        }
+        if(!isNullorEmpty(req.getGtype())) {
+            query.setParameter("gtype", req.getGtype());
+        }
+        
+        
+        List<Object[]> results = query.list();
+                 
+        Map<String, ToolCurrentlyInUseSubReportDTO> toolCurrentlyInUseMap = new HashMap<>();
+        Map<String, ToolCurrentlyInUseGenericSubReportDTO> toolCurrentlyInUseSubMap = new HashMap();
+        if(results != null && !results.isEmpty()) {
+            for(Object[] result : results) {
+                ToolCurrentlyInUseSubSubReportDTO subSubGroupDTO = new ToolCurrentlyInUseSubSubReportDTO();
+                subSubGroupDTO.setOutDateTaken((Date) result[3]);
+                subSubGroupDTO.setOutStockRoomLocation((String) result[5]);
+                subSubGroupDTO.setOutStockRoom((String) result[6]);
+                subSubGroupDTO.setOutEmployee((String) result[2]);
+                subSubGroupDTO.setOutQty((result[9] != null) ? ((Number)result[9]).longValue() : null);
+                subSubGroupDTO.setOutAssetType((String) result[14]);
+                subSubGroupDTO.setInDateTaken((Date) result[12]);
+                subSubGroupDTO.setInStockRoom((String) result[7]);
+                subSubGroupDTO.setInStockRoomLocation((String) result[13]);
+                subSubGroupDTO.setInEmployee((String) result[11]);
+                subSubGroupDTO.setInQty((result[10] != null) ? ((Number)result[10]).longValue() : null);
+                subSubGroupDTO.setInAssetType((String) result[15]);
+                
+                String subReportGroupValue = (String) result[0];
+                String subReportGroupDesc = (String) result[8];
+                
+                String groupValue = (String) result[1];
+                
+                ToolCurrentlyInUseGenericSubReportDTO subGroupDTO = toolCurrentlyInUseSubMap.get(subReportGroupValue);
+                if(subGroupDTO == null) {
+                    subGroupDTO = new ToolCurrentlyInUseGenericSubReportDTO();
+                    subGroupDTO.setGroupByName("Asset Number");
+                    subGroupDTO.setGroupByValue(subReportGroupValue);
+                    subGroupDTO.setAssetDesc(subReportGroupDesc);
+                    subGroupDTO.setSubGroupList(new ArrayList<ToolCurrentlyInUseSubSubReportDTO>());
+                    toolCurrentlyInUseSubMap.put(subReportGroupValue, subGroupDTO);
+                }
+                subGroupDTO.getSubGroupList().add(subSubGroupDTO);
+                
+                ToolCurrentlyInUseSubReportDTO groupDTO = toolCurrentlyInUseMap.get(groupValue);
+                if(groupDTO == null) {
+                    groupDTO = new ToolCurrentlyInUseSubReportDTO();
+                    groupDTO.setAssetType(groupValue);
+                    groupDTO.setGroupBy(null);
+                    groupDTO.setTransaction(req.getTransaction());
+                    groupDTO.setTransferredGroupByList(new ArrayList<ToolCurrentlyInUseGenericSubReportDTO>());
+                    groupDTO.setSubReportsWithOutGroupBy(new ArrayList<ToolCurrentlyInUseGenericSubReportDTO>());
+                    groupDTO.setSubReportsWithGroupBy(new ArrayList<ToolCurrentlyInUseFactoryCodeGroupByDTO> ());
+                    toolCurrentlyInUseMap.put(groupValue, groupDTO);
+                }
+                groupDTO.getTransferredGroupByList().add(subGroupDTO);
+            }
+        }
+        response = new ArrayList<>(toolCurrentlyInUseMap.values());
+        if(response.isEmpty()){
+            ToolCurrentlyInUseSubReportDTO groupDTO = new ToolCurrentlyInUseSubReportDTO();
+            groupDTO.setGroupBy(null);
+            groupDTO.setTransaction("N/A");
+            response.add(groupDTO);
+        }
         return response;
+    }
+    
+    public String getToolCurrentlyInUseSupplierSql(GtToolCurrentlyInUseReportRequestDTO req) {
+        StringBuilder sb = new StringBuilder();
+        sb.append("SELECT GT_VEND_USE.TOOL_NUM, GT_VEND_USE.GTYPE,\n");
+        sb.append("GT_VEND_USE.V_NUMBER, GT_VEND_USE.OUT_EMPLOYEE,\n");
+        sb.append("GT_VEND_USE.BUSINESS_UNIT,GT_VEND_USE.SHIPPER_NUMBER,\n");
+        sb.append("GT_VEND_USE.SHIPPER_DATE,GT_VEND_USE.OUT_DATE,\n");
+        sb.append("GT_VEND_USE.OUT_LOCATION, GT_VEND_USE.OUT_STOCK_ROOM,\n");
+        sb.append("GT_VEND_USE.DUE_DATE,\n");
+        sb.append("GT_MASTER.TOOL_NUM_DESC,GT_MASTER.LOCATION, G_VENDOR.V_NAME\n");
+        sb.append("FROM\n");
+        sb.append("GT_VEND_USE LEFT JOIN GT_MASTER ON\n");
+        sb.append("(GT_VEND_USE.TOOL_NUM=GT_MASTER.TOOL_NUM)\n");
+        sb.append("AND (GT_VEND_USE.GTYPE=GT_MASTER.GTYPE)\n");
+        sb.append("AND (GT_VEND_USE.BUSINESS_UNIT=GT_MASTER.BUSINESS_UNIT)\n");
+        sb.append("LEFT JOIN G_VENDOR ON (GT_VEND_USE.V_NUMBER=G_VENDOR.V_NUMBER)\n");
+        sb.append("AND (G_VENDOR.BUSINESS_UNIT IN :businessUnitList)\n");
+        sb.append("WHERE GT_VEND_USE.TOOL_NUM_STATUS = 'O' AND GT_MASTER.R_STATUS = 'A'\n");
+        if(!isNull(req.getDateTakenFrom())){
+            sb.append(" AND (GT_VEND_USE.OUT_DATE >= :dateFrom) \n");
+        }
+        if(!isNull(req.getDateTakenTo())){
+            sb.append(" AND (GT_VEND_USE.OUT_DATE < :dateTo) \n");
+        }
+        
+        if(!isNull(req.getDateDueFrom())){
+            sb.append(" AND (GT_VEND_USE.DUE_DATE >= :dateDueFrom) \n");
+        }
+        if(!isNull(req.getDateDueTo())){
+            sb.append(" AND (GT_VEND_USE.DUE_DATE < :dateDueTo) \n");
+        }
+        
+        if(!isNull(req.getShipperDocFrom())){
+            sb.append(" AND (GT_VEND_USE.SHIPPER_DATE >= :shipperDocFrom) \n");
+        }
+        if(!isNull(req.getShipperDocTo())){
+            sb.append(" AND (GT_VEND_USE.SHIPPER_DATE < :shipperDocTo) \n");
+        }
+        
+        if(!isNullorEmpty(req.getStockRoomLocation())) {
+            if(req.getStockRoomLocation().contains("%")){
+                sb.append(" AND  (GT_VEND_USE.OUT_LOCATION LIKE (:stockRoomLocation)) \n");
+            } else {
+                sb.append(" AND  (GT_VEND_USE.OUT_LOCATION = (:stockRoomLocation)) \n");
+            }
+            
+        }
+        if(!isNullorEmpty(req.getStockRoom())) {
+            if(req.getStockRoom().contains("%")){
+                sb.append(" AND  (GT_VEND_USE.OUT_STOCK_ROOM LIKE (:stockRoom)) \n");
+            } else {
+                sb.append(" AND  (GT_VEND_USE.OUT_STOCK_ROOM = (:stockRoom)) \n");
+            }
+            
+        }
+        if(!isNullorEmpty(req.getToolNum())) {
+            if(req.getToolNum().contains("%")){
+                sb.append(" AND  (GT_VEND_USE.TOOL_NUM LIKE (:toolNum)) \n");
+            } else {
+                sb.append(" AND  (GT_VEND_USE.TOOL_NUM = (:toolNum)) \n");
+            }
+            
+        }
+        
+        if(!isNullorEmpty(req.getShipperNumber())) {
+            if(req.getShipperNumber().contains("%")){
+                sb.append(" AND  (GT_VEND_USE.SHIPPER_NUMBER LIKE (:shipperNumber)) \n");
+            } else {
+                sb.append(" AND  (GT_VEND_USE.SHIPPER_NUMBER = (:shipperNumber)) \n");
+            }
+            
+        }
+        
+        if(!isNullorEmpty(req.getSiteCode())) {
+            if(req.getSiteCode().contains("%")){
+                sb.append(" AND  (GT_VEND_USE.SITE_CODE LIKE (:siteCode)) \n");
+            } else {
+                sb.append(" AND  (GT_VEND_USE.SITE_CODE = (:siteCode)) \n");
+            }
+            
+        }
+        
+        if(!isNullorEmpty(req.getEmployee())) {
+            if(req.getEmployee().contains("%")){
+                sb.append(" AND  (GT_VEND_USE.OUT_EMPLOYEE LIKE (:employee)) \n");
+            } else {
+                sb.append(" AND  (GT_VEND_USE.OUT_EMPLOYEE = (:employee)) \n");
+            }
+            
+        }
+        
+        if(!isNullorEmpty(req.getSupplier())) {
+            if(req.getSupplier().contains("%")){
+                sb.append(" AND  (GT_VEND_USE.V_NUMBER LIKE (:supplier)) \n");
+            } else {
+                sb.append(" AND  (GT_VEND_USE.V_NUMBER = (:supplier)) \n");
+            }
+            
+        }
+        
+        if(!isNullorEmpty(req.getGtype())) {
+            if(req.getGtype().contains("%")){
+                sb.append(" AND  (GT_VEND_USE.GTYPE LIKE (:gtype)) \n");
+            } else {
+                sb.append(" AND  (GT_VEND_USE.GTYPE = (:gtype)) \n");
+            }
+            
+        }
+        
+        sb.append("AND (GT_VEND_USE.BUSINESS_UNIT = :businessUnit)\n");
+        sb.append("ORDER BY GT_VEND_USE.GTYPE ASC, GT_VEND_USE.V_NUMBER ASC\n");
+        
+        return sb.toString();
+        
+    }
+    
+    
+    public String getToolCurrentlyInUseTransferSql(GtToolCurrentlyInUseReportRequestDTO req) {
+        StringBuilder sb = new StringBuilder();
+        sb.append(" SELECT GT_TRANS_USE.TOOL_NUM, GT_TRANS_USE.GTYPE,\n");
+        sb.append(" GT_TRANS_USE.OUT_EMPLOYEE, GT_TRANS_USE.OUT_DATE,\n");
+        sb.append(" GT_TRANS_USE.BUSINESS_UNIT, GT_TRANS_USE.OUT_LOCATION,\n");
+        sb.append(" GT_TRANS_USE.OUT_STOCK_ROOM, GT_TRANS_USE.IN_STOCK_ROOM,\n");
+        sb.append(" GT_MASTER.TOOL_NUM_DESC, GT_TRANS_USE.OUT_QTY,\n");
+        sb.append(" GT_TRANS_USE.IN_QTY, GT_TRANS_USE.IN_EMPLOYEE,\n");
+        sb.append(" GT_TRANS_USE.IN_DATE, GT_TRANS_USE.IN_LOCATION,\n");
+        sb.append(" GT_TRANS_USE.OUT_TOOL_TYPE,\n");
+        sb.append(" GT_TRANS_USE.IN_TOOL_TYPE,GT_MASTER.LOCATION\n");
+        sb.append(" FROM GT_TRANS_USE, GT_MASTER\n");
+        sb.append(" WHERE GT_TRANS_USE.TOOL_NUM = GT_MASTER.TOOL_NUM\n");
+        sb.append(" AND GT_TRANS_USE.GTYPE = GT_MASTER.GTYPE\n");
+        sb.append(" AND GT_TRANS_USE.BUSINESS_UNIT = GT_MASTER.BUSINESS_UNIT\n");
+        sb.append(" AND GT_TRANS_USE.TOOL_NUM_STATUS = 'O'\n");
+        sb.append(" AND GT_MASTER.R_STATUS = 'A'\n");
+        
+        if(!isNull(req.getDateTakenFrom())){
+            sb.append(" AND (GT_TRANS_USE.OUT_DATE >= :dateFrom) \n");
+        }
+        if(!isNull(req.getDateTakenTo())){
+            sb.append(" AND (GT_TRANS_USE.OUT_DATE < :dateTo) \n");
+        }
+        
+        if(!isNullorEmpty(req.getStockRoomLocation())) {
+            if(req.getStockRoomLocation().contains("%")){
+                sb.append(" AND  (GT_TRANS_USE.OUT_LOCATION LIKE (:stockRoomLocation)) \n");
+            } else {
+                sb.append(" AND  (GT_TRANS_USE.OUT_LOCATION = (:stockRoomLocation)) \n");
+            }
+            
+        }
+        if(!isNullorEmpty(req.getStockRoom())) {
+            if(req.getStockRoom().contains("%")){
+                sb.append(" AND  (GT_TRANS_USE.OUT_STOCK_ROOM LIKE (:stockRoom)) \n");
+            } else {
+                sb.append(" AND  (GT_TRANS_USE.OUT_STOCK_ROOM = (:stockRoom)) \n");
+            }
+            
+        }
+        if(!isNullorEmpty(req.getToolNum())) {
+            if(req.getToolNum().contains("%")){
+                sb.append(" AND  (GT_TRANS_USE.TOOL_NUM LIKE (:toolNum)) \n");
+            } else {
+                sb.append(" AND  (GT_TRANS_USE.TOOL_NUM = (:toolNum)) \n");
+            }
+            
+        }
+        
+        if(!isNullorEmpty(req.getEmployee())) {
+            if(req.getEmployee().contains("%")){
+                sb.append(" AND  (GT_TRANS_USE.OUT_EMPLOYEE LIKE (:employee)) \n");
+            } else {
+                sb.append(" AND  (GT_TRANS_USE.OUT_EMPLOYEE = (:employee)) \n");
+            }
+            
+        }
+        
+        if(!isNullorEmpty(req.getGtype())) {
+            if(req.getGtype().contains("%")){
+                sb.append(" AND  (GT_TRANS_USE.GTYPE LIKE (:gtype)) \n");
+            } else {
+                sb.append(" AND  (GT_TRANS_USE.GTYPE = (:gtype)) \n");
+            }
+            
+        }
+        
+        sb.append("AND (GT_TRANS_USE.BUSINESS_UNIT = :businessUnit)\n");
+        sb.append("ORDER BY GT_TRANS_USE.GTYPE ASC\n");
+        
+        return sb.toString();
     }
 }
