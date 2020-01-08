@@ -4864,11 +4864,11 @@ public class NonconformanceDAO extends BaseDAO {
     }
     
     public void moveNclineD(Session session, String busUnit, long oldNcsn, long newNcsn, String oldLetter, String newLetter, long oldLineNum, long newLineNum) {
-        moveLineDItems(session, "NC_LINE_D", busUnit, oldNcsn, newNcsn, oldLetter, newLetter, oldLineNum, newLineNum);
+        moveLineDItems(session, "NCLINE_D", busUnit, oldNcsn, newNcsn, oldLetter, newLetter, oldLineNum, newLineNum);
     }
     
     public void moveNclineDHist(Session session, String busUnit, long oldNcsn, long newNcsn, String oldLetter, String newLetter, long oldLineNum, long newLineNum) {
-        moveLineDItems(session, "NC_LINE_D_HIST", busUnit, oldNcsn, newNcsn, oldLetter, newLetter, oldLineNum, newLineNum);
+        moveLineDItems(session, "NCLINE_D_HIST", busUnit, oldNcsn, newNcsn, oldLetter, newLetter, oldLineNum, newLineNum);
     }
     
     public void moveNcDispManager(Session session, String busUnit, long oldNcsn, long newNcsn, String oldLetter, String newLetter, long oldLineNum, long newLineNum) {
