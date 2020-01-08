@@ -1078,7 +1078,7 @@ class RIResultController extends ReceivingInspectionController {
             }
             for (let criterion of this.failedCriteriaListGridData) {
                 promiseList.push(new Promise((resolve, reject) => {
-                    this.getMemoText(criterion.instMtsn).then(data => {
+                    this.getInstructionMemoText(criterion.instMtsn, criterion.critCode, criterion.critRev, criterion.critType, criterion.critSn).then(data => {
                         criterion.instructionText = data;
                         resolve([]);
                     }).catch(err => {
@@ -1087,7 +1087,7 @@ class RIResultController extends ReceivingInspectionController {
                     });
                 }));
                 promiseList.push(new Promise((resolve, reject) => {
-                    this.getMemoText(criterion.resultMtsn).then(data => {
+                    this.getInstructionMemoText(criterion.resultMtsn, criterion.critCode, criterion.critRev, criterion.critType, criterion.critSn).then(data => {
                         criterion.resultText = data;
                         resolve([]);
                     }).catch(err => {

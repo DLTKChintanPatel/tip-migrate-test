@@ -1,4 +1,4 @@
-// LINT_TAG BFFECDC20C3A2F9113329D1D58B1E052E61500EF69F8437CE70E89CC33B6294
+// LINT_TAG F746BCA6E129CF53F119073E82A057227C56EE2B4A723A2F4443A2A39843949E
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -38,7 +38,7 @@ class StockRoomLocFindFormController {
         return false;
     }
 
-    findAssetFamilyCodes() {
+    findStockRoomLocationCodes() {
         angular.element('#findStockLocResult').trigger('click');
         this.stockLocationListGridData = [];
         let params = {
@@ -51,7 +51,7 @@ class StockRoomLocFindFormController {
         this.dataService.listStockRoomLocation(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = data.data.message;
-                angular.element('#assetFamilyQuery').modal('hide');
+                angular.element('#stockRoomLocationQuery').modal('hide');
                 angular.element('#warningMess').modal('show');
             } else {
                 this.stockLocationListGridData = data.data.gtLocationList;
@@ -64,7 +64,7 @@ class StockRoomLocFindFormController {
 
     getstockLocationListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
-        gridConfig['columns'] = this.getAssetFamilyListGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.getStockRoomLocationListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] = {
@@ -84,22 +84,22 @@ class StockRoomLocFindFormController {
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
-                this.assetFamilyRowData = e.component.getSelectedRowsData(0)[0];
+                this.stockRoomLocationRowData = e.component.getSelectedRowsData(0)[0];
             }
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.assetFamilyRowData = e.data;
+            this.stockRoomLocationRowData = e.data;
             if (gridDoubleClick(e)) {
                 this.timeout(() => {
-                    this.clickAssetFamilyOkFunction();
+                    this.clickStockRoomLocationOkFunction();
                 }, 0);
             }
         };
         return gridConfig;
     }
 
-    getAssetFamilyListGridColumns(lang) {
+    getStockRoomLocationListGridColumns(lang) {
         let columns = [
             {
                 "alignment": 'center',
@@ -116,27 +116,27 @@ class StockRoomLocFindFormController {
         return columns;
     }
 
-    clickAssetFamilyOkFunction() {
+    clickStockRoomLocationOkFunction() {
         let dataGrid = getGridInstance(this.stockLocationListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
         parentScope.stockRoomLocFindFormGridClickOK(selectedRows);
     }
 
-    assetFamilyGridClickCancel() {
+    stockRoomLocationGridClickCancel() {
         this.clearFields();
     }
 
     clearFields() {
         this.findForm = {};
-        this.assetFamilyRowData = {};
+        this.stockRoomLocationRowData = {};
     }
 
-    drilldownAssetFamily(index) {
+    drilldownStockRoomLocation(index) {
         let datagrid = getGridInstance(this.stockLocationListGridContainer);
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.assetFamily, this.vari[0].LOGIN_ID, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                this.viewInfoDrilldown(data.stockRoomLocation, this.vari[0].LOGIN_ID, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
             });
         }
     }

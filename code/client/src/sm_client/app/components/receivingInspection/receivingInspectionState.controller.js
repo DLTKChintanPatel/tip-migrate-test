@@ -367,7 +367,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     RIInitiationClickOK() {
         this.riAssocaitedSubTierSuppliersCLickOk().then(() => {
             this.integrateInventory().then(() => {
-                angular.element('#riinitiationmodal').modal('hide');
+                // angular.element('#riinitiationmodal').modal('hide');
                 if (this.domain.riSetup.skipactive == "T" && this.domain.modifiedRiIdentRec.riRecord.inspOrigin == "R"
                     && this.domain.skipMaster && this.domain.skipMaster.useAsSkipLot == "T"
                     && this.domain.skipMaster.qualLotsReq && this.domain.skipMaster.qualLotsReq > 0) {
@@ -386,15 +386,15 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                             "riMaster": this.domain.skipMaster
                         };
                         this.receivingInspectionService.saveRiMaster(params);
-                        this.openRiNcHistoryModal();
+                        // this.openRiNcHistoryModal();
                         this.doInitiation();
                     } else {
-                        this.openRiNcHistoryModal();
+                        // this.openRiNcHistoryModal();
                         this.doInitiation();
                     }
                 } else {
                     // need to inspect, initiate
-                    this.openRiNcHistoryModal();
+                    // this.openRiNcHistoryModal();
                     this.doInitiation();
                 }
             });
@@ -418,6 +418,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                 this.handleValidationErrors(data.message);
             } else {
                 angular.element('#riinitiationmodal').modal('hide');
+                this.openRiNcHistoryModal();
                 this.domain.initiationCriteria = true;
                 // this.domain.actualCriteriaGridData = data.riCriteriaRecords;
                 // this.domain.RICriteriaListData = angular.copy(data.riCriteriaRecords);
@@ -489,11 +490,14 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                     ekey = errors[key][1];
                     str = self.vari[0][ekey];
                     dkey = self.domain.displayLabelID[key] ? self.domain.displayLabelID[key] : key;
-                    let messageToReplace = self.generateMessageUsingMultipleKeys(dkey);
                     if (str) {
-                        errorMsg += (str.replace("%1%", messageToReplace) + '\n');
+                        if (self.vari[0][dkey]) {
+                            errorMsg += (str.replace("%1%", self.vari[0][dkey]) + '\n');
+                        } else {
+                            errorMsg += (str.replace("%1%", dkey.split(', ').map(part => self.vari[0][part]).join(', ')) + '\n');
+                        }
                     } else {
-                        errorMsg += `${ekey}\n`.replace("%1%", messageToReplace);
+                        errorMsg += `${ekey}\n`.replace("%1%", self.vari[0][dkey]);
                     }
                     if (self.domain.focusId == "") {
                         self.domain.focusId = key;

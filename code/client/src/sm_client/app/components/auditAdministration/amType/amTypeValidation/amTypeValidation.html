@@ -47,7 +47,7 @@
                 <div class="row equal-margin">
                     <div class="col-md-12">
                         <label>{{vm.vari[0].REQUIRE_PASS_FAIL_FIELD_TO_BE_FILLED}}</label>
-                        <select class="form-control" ng-model="vm.domain.currentSelectedRecord.reqPassFail" ng-change="vm.dataChanged()" ng-options="x for x in ['N','M','P']" style="width:auto; display:inline"></select>
+                        <select class="form-control" ng-model="vm.domain.currentSelectedRecord.reqPassFail" ng-change="vm.dataChanged()" ng-options="x.id as x.name for x in vm.nmpOptions" style="width:auto; display:inline"></select>
                     </div>
                 </div> 
                 <div class="row margin-btn-rows">

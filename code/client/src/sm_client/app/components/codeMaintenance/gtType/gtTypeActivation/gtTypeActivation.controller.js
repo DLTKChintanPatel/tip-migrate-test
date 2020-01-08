@@ -15,8 +15,16 @@ class GtTypeActivationController extends GtTypeController {
         this.vari = this.dataService.returnLanguage();
         this.domain.gttypelistGridData;
         this.manageScreenAccess();
-        this.alwChkoutLtZeroList = [ 'N', 'M', 'P' ];
-
+        this.alwChkoutLtZeroList = [ {
+            "id":   'N',
+            "name": this.vari[0].NMP_NO_MESSAGE 
+        }, {
+            "id":   'M',
+            "name": this.vari[0].NMP_MESSAGE 
+        }, {
+            "id":   'P',
+            "name": this.vari[0].NMP_PREVENT
+        } ];
         let self = this;
         if (this.domain.currentSelectedRecord) {// && this.domain.recordEdited == false) {
             //this.record.priority = (this.domain.currentSelectedRecord.priority).toString();

@@ -39,7 +39,16 @@ class IpGlobalParamsValidationController extends IpGlobalParamsController {
         } );
         
         this.validationTypeArray = ["O","L","V","N"];
-        this.messageValidationArray = ["N","P","M"];
+        this.messageValidationArray = [ {
+            "id":   'N',
+            "name": this.vari[0].NMP_NO_MESSAGE 
+        }, {
+            "id":   'M',
+            "name": this.vari[0].NMP_MESSAGE 
+        }, {
+            "id":   'P',
+            "name": this.vari[0].NMP_PREVENT
+        } ];
         // $scope.$on('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
         //     self.changeSelectedRow();
         //  });

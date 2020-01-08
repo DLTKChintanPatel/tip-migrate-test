@@ -12,7 +12,16 @@ class ncTypeSetupValidationController extends ncTypeSetupController {
         this.domain = nctypesetupdomain;
         this.ncTypeSetupValidationService = ncTypeSetupValidationService;
         this.validationTypes = ['O','L','V', 'N', 'D'];
-        this.nmpOptions = ['N','M','P'];
+        this.nmpOptions = [ {
+            "id":   'N',
+            "name": this.vari[0].NMP_NO_MESSAGE 
+        }, {
+            "id":   'M',
+            "name": this.vari[0].NMP_MESSAGE 
+        }, {
+            "id":   'P',
+            "name": this.vari[0].NMP_PREVENT
+        } ];
         this.cdbOptions = ['C','D','B'];
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
