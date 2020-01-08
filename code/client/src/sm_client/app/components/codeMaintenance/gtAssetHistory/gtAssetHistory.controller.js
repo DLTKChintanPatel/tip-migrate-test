@@ -1,4 +1,4 @@
-// LINT_TAG 5C0E7EE22F6F1C0C3415F4139DCEE3DC22879C8382655D6C4E2CBF2B2CC490ED
+// LINT_TAG 9F7F2952566D853F344004591870B72590DF4DC85FB26052756F00C1A2680AEB
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -26,7 +26,7 @@ class gtAssetHistoryController extends CodeMaintenanceController {
         this.record = {};
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
-        this.screenIsViewOnly = !this.userData.menuAccessMap.GTfrmGtHistInUseRpt245 || this.userData.menuAccessMap.GTfrmGtHistInUseRpt245.accessType != 'E';
+        this.screenIsViewOnly = !this.userData.gtData.gtAccessMap.GTfrmGtHistInUseRpt245 || this.userData.gtData.gtAccessMap.GTfrmGtHistInUseRpt245 != 'E';
         this.initialization();
         this.activate();
     }
