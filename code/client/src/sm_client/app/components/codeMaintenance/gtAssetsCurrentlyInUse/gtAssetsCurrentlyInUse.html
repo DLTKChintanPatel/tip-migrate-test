@@ -51,14 +51,21 @@
                     <input type="text" ng-disabled="vm.record.transaction != 'S'" class="form-control uppercase" ng-model="vm.record.shipperNumber" autocomplete="off">
                 </div>
             </div>
-            <div class="row">
-                <div class="col-md-12 col-sm-12">
-                    <label class="wrap-lablel"
-                        ng-attr-title="{{vm.vari[0].DATE_OF_SHIPPER_DOCUMENT}}">{{vm.vari[0].DATE_OF_SHIPPER_DOCUMENT}}</label>
-                    <input type="date" ng-disabled="vm.record.transaction != 'S'" class="form-control"
-                        ng-model="vm.record.shipperDocDate" autocomplete="off">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATE_DUE}}">{{vm.vari[0].DATE_OF_SHIPPER_DOCUMENT}}</legend>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
+                        <input type="date" ng-disabled="vm.record.transaction != 'S'" class="form-control"
+                            ng-model="vm.record.shipperDocFrom">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
+                        <input type="date" ng-disabled="vm.record.transaction != 'S'" class="form-control"
+                            ng-model="vm.record.shipperDocTo">
+                    </div>
                 </div>
-            </div>
+            </fieldset>
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DATE_DUE}}">{{vm.vari[0].DATE_DUE}}</legend>
                 <div class="row">

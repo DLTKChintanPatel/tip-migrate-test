@@ -1,4 +1,4 @@
-// LINT_TAG 5970D5D87ECE99FDE72619895E0AE9A6C483E02E46E0BB0660BCD339BCDCE1C5
+// LINT_TAG D565DA65215A8649CCCCE4D9CB75F55885CE920CCA2E43BA482A501E8D20F410
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -48,7 +48,8 @@ class gtAssetsCurrentlyInUseController extends CodeMaintenanceController {
             this.record.locationCode = null;
             this.record.siteCode = null;
             this.record.supplier = null;
-            this.record.shipperDocDate = null;
+            this.record.shipperDocFrom = null;
+            this.record.shipperDocTo = null;
             this.record.shipperNumber = null;
             this.record.groupByFactoryCode = false;
             this.record.showQuery = false;
@@ -109,7 +110,8 @@ class gtAssetsCurrentlyInUseController extends CodeMaintenanceController {
             "locationCode":       this.record.locationCode || "",
             "siteCode":           this.record.siteCode || "",
             "supplier":           this.record.supplier || "",
-            "shipperDocDate":     this.record.shipperDocDate ? this.dateToFrmtDate(this.record.shipperDocDate) : null,
+            "shipperDocFrom":     this.record.shipperDocFrom ? this.dateToFrmtDate(this.record.shipperDocFrom) : null,
+            "shipperDocTo":       this.record.shipperDocTo ? this.dateToFrmtDate(this.record.shipperDocTo) : null,
             "shipperNumber":      this.record.shipperNumber || "",
             "gtype":              this.record.gtype || "",
             "stockRoom":          this.record.stockRoom || "",
@@ -227,13 +229,15 @@ class gtAssetsCurrentlyInUseController extends CodeMaintenanceController {
             this.record.siteCode = null;
             this.record.supplier = null;
             this.record.shipperNumber = null;
-            this.record.shipperDocDate = null;
+            this.record.shipperDocFrom = null;
+            this.record.shipperDocTo = null;
         } else {
             if (this.record.transaction == 'T') {
                 this.record.siteCode = null;
                 this.record.supplier = null;
                 this.record.shipperNumber = null;
-                this.record.shipperDocDate = null;
+                this.record.shipperDocFrom = null;
+                this.record.shipperDocTo = null;
                 this.record.dateDueFrom = null;
                 this.record.dateDueTo = null;
             }
