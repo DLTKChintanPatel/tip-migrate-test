@@ -167,7 +167,7 @@ class MemoTextFindFormController {
     }
 
     memoTextGridClickOK() {
-        parentScope.memoTextFindFormGridClickOK(this.memoTextTextArea, this.memoFindFormAttachSettings.attachmentGrp);
+        parentScope.memoTextFindFormGridClickOK(this.memoTextTextArea, this.memoFindFormAttachSettings.attachmentGrp, this.memoFindFormAttachSettings);
     }
 
     memoTextGridClickCancel() {
