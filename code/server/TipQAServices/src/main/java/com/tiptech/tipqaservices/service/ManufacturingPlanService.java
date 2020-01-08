@@ -1,4 +1,4 @@
-// LINT_TAG 767903BAB905594F537E9919FE8C554A37794A5EDC5C55E549E9DD0E1469359B
+// LINT_TAG FEFF423DD55BE159320BF86F2E176EB3B36FF1CD4A5CA877855656D3B794CC83
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -49,6 +49,7 @@ import com.tiptech.tipqadatamodel.dto.OperationCodeQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.AddOperationCodeToPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.AddOperationCodeToPlanResponseDTO;
@@ -80,6 +81,7 @@ import com.tiptech.tipqaservices.dto.GetSummeryChagesForPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.GetSummeryChagesForPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.ManufacturingPlanAuditTrailRequestDTO;
 import com.tiptech.tipqaservices.dto.ManufacturingPlanAuditTrailResponseDTO;
+import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MfgPlanApplyRoutingStepsRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingStepRelationResponseDTO;
@@ -114,6 +116,7 @@ import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -2268,17 +2271,53 @@ public class ManufacturingPlanService {
     }
     
     public ReportResponseDTO fillManufacturingPlanReport(String compiledReportFilePath, GetSpecificInstructiosForPlanRequestDTO request) throws JRException, Throwable {
+        List<String> businessUnits = new ArrayList<>(1);
+        businessUnits.add(request.getBusinessUnit());
+        
         ReportResponseDTO response = new ReportResponseDTO();
         Map parameters = new HashMap();
         
+        List <ManufacturingPlanDTO> manufacturingPlanData = new ArrayList<>();
+        ManufacturingPlanDTO manufacturingPlan = manufacturingPlanDAO.getManufacturingPlanForReport(request.getPlanNumber(), request.getPlanRevision(), request.getBusinessUnit(), businessUnits);
+        String planComments = null;
+        String changeComments = null;
+        if (!isNull(manufacturingPlan)) {
+            manufacturingPlanData.add(manufacturingPlan);
+            planComments = getMemoHtmlForModule(manufacturingPlan.getPlanCommentsMtsn(), manufacturingPlan.getBusinessUnit());
+            changeComments = getMemoHtmlForModule(manufacturingPlan.getChangeCommentsMtsn(), manufacturingPlan.getBusinessUnit());
+        }
+        JRBeanCollectionDataSource manufacturingPlanDataSource = new JRBeanCollectionDataSource(manufacturingPlanData);
         
-       
-        parameters.put("planData", null);
-        parameters.put("summaryChangeData", null);
+        List <GManufacturingChangeRecord> summaryChangeData = manufacturingPlanDAO.getSummaryChangeEventRecord(request.getPlanNumber(), request.getPlanRevision(), businessUnits, null);
+        if (!isNull(summaryChangeData) && summaryChangeData.size() > 0) {
+            for (GManufacturingChangeRecord summaryChangeRecord: summaryChangeData) {
+                switch (summaryChangeRecord.getChangeEvent()) {
+                    case "O":
+                        summaryChangeRecord.setChangeEvent("Operation Code");
+                        break;
+                    case "R":
+                        summaryChangeRecord.setChangeEvent("Routing");
+                        break;
+                    case "S":
+                        summaryChangeRecord.setChangeEvent("Specific Instruction");
+                        break;
+                    default:
+                        break;
+                }
+            }
+        }
+        
+        JRBeanCollectionDataSource summaryChangeDataSource = new JRBeanCollectionDataSource(summaryChangeData);
+        
+        
+        parameters.put("planData", manufacturingPlanDataSource);
+        parameters.put("summaryChangeData", summaryChangeDataSource);
         parameters.put("approvalData", null);
         parameters.put("routingData", null);
         parameters.put("operationCodeData", null);
         parameters.put("specificInstructionData", null);
+        parameters.put("planComments", planComments);
+        parameters.put("changeComments", changeComments);
        
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
@@ -2287,5 +2326,20 @@ public class ManufacturingPlanService {
         reportService.exportToPdf(jasperPrint, response, "Manufacturing_Plan_" + request.getPlanNumber() + "_" + request.getPlanRevision() + ".pdf");
 
         return response;
+    }
+    
+    private String getMemoHtmlForModule(Long mtsn, String businessUnit) {
+        return getMemoHtmlForModule(mtsn, businessUnit, "G");
+    }
+    
+    private String getMemoHtmlForModule(Long mtsn, String businessUnit, String moduleType) {
+        if(mtsn == null || mtsn == 0) {
+            return null;
+        }
+        String htmlText = memoService.getMemoText(new MemoRequestDTO(moduleType, "A", mtsn), businessUnit, false).getMemoHtml();
+        if(htmlText != null) {
+            htmlText = StringHelper.filterMemoTextForPdf(htmlText);
+        }
+        return htmlText;
     }
 }

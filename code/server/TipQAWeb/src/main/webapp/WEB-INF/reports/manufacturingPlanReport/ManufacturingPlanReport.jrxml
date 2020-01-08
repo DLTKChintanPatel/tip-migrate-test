@@ -8,12 +8,14 @@
 	<style name="BoldFont" isBold="true"/>
 	<subDataset name="dataset1" uuid="b963828b-54ab-4c82-a5c1-0a54735d0949"/>
 	<parameter name="reportHeader" class="java.lang.String"/>
-	<parameter name="planData" class="java.lang.String"/>
-	<parameter name="summaryChangeData" class="java.lang.String"/>
-	<parameter name="approvalData" class="java.lang.String"/>
-	<parameter name="routingData" class="java.lang.String"/>
-	<parameter name="operationCodeData" class="java.lang.String"/>
-	<parameter name="specificInstructionData" class="java.lang.String"/>
+	<parameter name="planData" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="summaryChangeData" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="approvalData" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="routingData" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="operationCodeData" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="specificInstructionData" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="planComments" class="java.lang.String"/>
+	<parameter name="changeComments" class="java.lang.String"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -33,23 +35,9 @@
 		</band>
 	</columnHeader>
 	<detail>
-		<band height="53">
-			<staticText>
-				<reportElement positionType="Float" mode="Opaque" x="190" y="0" width="160" height="16" backcolor="#A1A1A1" uuid="7b563da3-909c-422e-9158-9c4ed266f8c7"/>
-				<textElement textAlignment="Center" markup="none">
-					<font size="12" isBold="true"/>
-				</textElement>
-				<text><![CDATA[Plan]]></text>
-			</staticText>
-			<subreport>
-				<reportElement positionType="Float" x="0" y="19" width="555" height="30" isRemoveLineWhenBlank="true" uuid="3f17d72e-cc41-476c-b17e-d518680f60c0">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-				</reportElement>
-				<subreportExpression><![CDATA["BlankSubreport.jasper"]]></subreportExpression>
-			</subreport>
+		<band height="71">
 			<frame>
-				<reportElement x="0" y="0" width="555" height="53" uuid="63aaaa5c-0345-4ff3-946d-d50d289cd13e"/>
+				<reportElement x="0" y="0" width="555" height="61" uuid="a106ab93-3d35-426d-bece-8051f24e8232"/>
 				<box>
 					<pen lineWidth="0.75"/>
 					<topPen lineWidth="0.75"/>
@@ -57,6 +45,30 @@
 					<bottomPen lineWidth="0.75"/>
 					<rightPen lineWidth="0.75"/>
 				</box>
+				<subreport>
+					<reportElement positionType="Float" x="0" y="21" width="555" height="40" isRemoveLineWhenBlank="true" uuid="3f17d72e-cc41-476c-b17e-d518680f60c0">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<subreportParameter name="summaryChangeData">
+						<subreportParameterExpression><![CDATA[$P{summaryChangeData}]]></subreportParameterExpression>
+					</subreportParameter>
+					<subreportParameter name="changeComments">
+						<subreportParameterExpression><![CDATA[$P{changeComments}]]></subreportParameterExpression>
+					</subreportParameter>
+					<subreportParameter name="planComments">
+						<subreportParameterExpression><![CDATA[$P{planComments}]]></subreportParameterExpression>
+					</subreportParameter>
+					<dataSourceExpression><![CDATA[$P{planData}]]></dataSourceExpression>
+					<subreportExpression><![CDATA["MfgPlanSubReport.jasper"]]></subreportExpression>
+				</subreport>
+				<staticText>
+					<reportElement positionType="Float" mode="Opaque" x="189" y="3" width="160" height="16" backcolor="#A1A1A1" uuid="7b563da3-909c-422e-9158-9c4ed266f8c7"/>
+					<textElement textAlignment="Center" markup="none">
+						<font size="12" isBold="true"/>
+					</textElement>
+					<text><![CDATA[Plan]]></text>
+				</staticText>
 			</frame>
 		</band>
 		<band height="54">
