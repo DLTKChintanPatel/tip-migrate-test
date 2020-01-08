@@ -1,4 +1,4 @@
-// LINT_TAG BF4EB3B6F1E2AF34D8D4B155D671C37A369172E6EA89441C5A78BD413D9602C0
+// LINT_TAG 4BFA150F1B172F9CFCB22DA330DFE5D65937A6D56C02725DCCABACB7FC3745BC
 'use strict';
 
 class RITraceabilityService {
@@ -13,19 +13,33 @@ class RITraceabilityService {
                 "dataField":    "beginningSn",
                 "caption":      lang.SERIAL_NUMBER,
                 "allowEditing": false
-            }, {
+            },
+            {
                 "alignment":     "center",
-                "dataField":     "dateCode",
-                "caption":       lang.DATE_CODE,
+                "dataField":     "lotCode",
+                "caption":       lang.LOT_CODE,
                 "allowEditing":  true,
                 "customizeText": function (cell) {
                     return cell.valueText.toUpperCase();
                 }
             },
             {
+                "alignment":    "center",
+                "dataField":    "shelfLifeExpire",
+                "dataType":     "date",
+                "caption":      lang.SHELF_LIFE_EXPIRATION,
+                "allowEditing": true
+            },
+            {
+                "alignment":    "center",
+                "dataField":    "qtySn",
+                "caption":      lang.QUANTITY,
+                "allowEditing": true
+            },
+            {
                 "alignment":     "center",
-                "dataField":     "lotCode",
-                "caption":       lang.LOT_CODE,
+                "dataField":     "dateCode",
+                "caption":       lang.DATE_CODE,
                 "allowEditing":  true,
                 "customizeText": function (cell) {
                     return cell.valueText.toUpperCase();
@@ -42,13 +56,6 @@ class RITraceabilityService {
             },
             {
                 "alignment":    "center",
-                "dataField":    "shelfLifeExpire",
-                "dataType":     "date",
-                "caption":      lang.SHELF_LIFE_EXPIRATION,
-                "allowEditing": true
-            },
-            {
-                "alignment":    "center",
                 "dataField":    "manufacturer",
                 "caption":      lang.MANUFACTURER,
                 "allowEditing": true
@@ -58,12 +65,6 @@ class RITraceabilityService {
                 "dataField":    "manufacturerDesc",
                 "caption":      lang.MANUFACTURER_DESCRIPTION,
                 "allowEditing": false
-            },
-            {
-                "alignment":    "center",
-                "dataField":    "qtySn",
-                "caption":      lang.QUANTITY,
-                "allowEditing": true
             },
             {
                 "alignment":    "center",

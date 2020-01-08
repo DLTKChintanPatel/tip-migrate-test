@@ -1,4 +1,4 @@
-// LINT_TAG 106A3D983956E9C2005DF6B2B3B20491A87F66BC2FDFDD555AEF71F056639576
+// LINT_TAG DFDCA4AE4278330AD63CCE0C728729261FB00F0B34589FA7D06A8BC271834566
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -192,7 +192,7 @@ class SmListController extends SupplierMasterController {
             this.gridInstance = getGridInstance(this.smPartCertificationGridContainer);
             e.component.columnOption("skipLotApproved", "visible", this.isSkipLotEnabled);
             if (!this.isSkipLotEnabled) {
-                e.component.columnOption("skipLotApproved", "showInColumnChooser", !this.isSkipLotEnabled);
+                e.component.columnOption("skipLotApproved", "showInColumnChooser", this.isSkipLotEnabled);
             }
             var keys = this.gridInstance.getSelectedRowKeys();
             if (keys.length == 0) {

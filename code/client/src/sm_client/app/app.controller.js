@@ -3883,7 +3883,7 @@ class AppController extends ComponentController {
                                     "url":        "app.accesscontrol.loggedinusers.loggedinuserslist",
                                     "isVisible":  this.userCanViewPage('ACfrmLoggedInUser326'),
                                     "parentName": "app.accesscontrol.loggedinusers",
-                                    "accessType": "V",
+                                    "accessType": this.userData && this.userData.menuAccessMap.ACfrmLoggedInUser326 ? this.userData.menuAccessMap.ACfrmLoggedInUser326.accessType : "N"
                                 },
                                 {
                                     "name":       lang.MASS_DOCUMENT_REASSIGNMENT,
