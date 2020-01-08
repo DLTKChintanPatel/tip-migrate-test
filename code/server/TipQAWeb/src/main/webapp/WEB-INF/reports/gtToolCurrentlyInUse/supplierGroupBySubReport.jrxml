@@ -35,6 +35,7 @@
 	<field name="groupByValue" class="java.lang.String"/>
 	<field name="groupByName" class="java.lang.String"/>
 	<field name="subGroupList" class="java.util.List"/>
+	<field name="supplierDesc" class="java.lang.String"/>
 	<group name="dynamicGroup">
 		<groupExpression><![CDATA[$F{groupByValue}]]></groupExpression>
 		<groupHeader>
@@ -55,6 +56,13 @@
 						<font size="10" isBold="true"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{groupByValue}]]></textFieldExpression>
+				</textField>
+				<textField pattern="M/d/yy" isBlankWhenNull="true">
+					<reportElement positionType="Float" x="227" y="10" width="74" height="15" uuid="da6099f8-17cc-44de-ad06-765fdd28b6b7"/>
+					<textElement textAlignment="Center">
+						<font size="10" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{supplierDesc}]]></textFieldExpression>
 				</textField>
 			</band>
 		</groupHeader>
