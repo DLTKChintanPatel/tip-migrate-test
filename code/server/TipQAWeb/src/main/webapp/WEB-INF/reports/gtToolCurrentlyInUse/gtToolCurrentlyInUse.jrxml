@@ -53,39 +53,39 @@
 				<text><![CDATA[]]></text>
 			</staticText>
 			<rectangle>
-				<reportElement x="22" y="27" width="503" height="20" uuid="44e85508-093d-4864-a1a3-71fd1fe7294d"/>
+				<reportElement x="11" y="27" width="526" height="20" uuid="44e85508-093d-4864-a1a3-71fd1fe7294d"/>
 			</rectangle>
 			<staticText>
-				<reportElement x="33" y="27" width="59" height="20" uuid="7e10c343-5138-47a4-abac-c7dbbf5479cd"/>
+				<reportElement x="15" y="27" width="59" height="20" uuid="7e10c343-5138-47a4-abac-c7dbbf5479cd"/>
 				<textElement>
 					<font isBold="true"/>
 				</textElement>
 				<text><![CDATA[Date Range:]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="92" y="27" width="84" height="20" uuid="27575c8d-98fc-4dcc-9e07-8ee0e7487c45"/>
+				<reportElement x="78" y="27" width="111" height="20" uuid="27575c8d-98fc-4dcc-9e07-8ee0e7487c45"/>
 				<textFieldExpression><![CDATA[$P{dateRange}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="192" y="27" width="61" height="20" uuid="cd969478-c6b4-4b40-845f-8efd862607d8"/>
+				<reportElement x="200" y="27" width="61" height="20" uuid="cd969478-c6b4-4b40-845f-8efd862607d8"/>
 				<textElement>
 					<font isBold="true"/>
 				</textElement>
 				<text><![CDATA[Transaction:]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="263" y="27" width="82" height="20" uuid="650b0cf5-b298-4b91-a39b-119e94507326"/>
+				<reportElement x="272" y="27" width="82" height="20" uuid="650b0cf5-b298-4b91-a39b-119e94507326"/>
 				<textFieldExpression><![CDATA[$P{transaction}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="367" y="27" width="74" height="20" uuid="aebaf5c5-d4f9-4f74-9575-d34a21b71be1"/>
+				<reportElement x="370" y="27" width="74" height="20" uuid="aebaf5c5-d4f9-4f74-9575-d34a21b71be1"/>
 				<textElement>
 					<font isBold="true"/>
 				</textElement>
 				<text><![CDATA[Report Option:]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="443" y="27" width="82" height="20" uuid="8d16933a-4113-4ea6-a86c-fe8c0b635395"/>
+				<reportElement x="450" y="27" width="82" height="20" uuid="8d16933a-4113-4ea6-a86c-fe8c0b635395"/>
 				<textFieldExpression><![CDATA[$P{reportOption}]]></textFieldExpression>
 			</textField>
 		</band>
@@ -93,7 +93,7 @@
 	<detail>
 		<band height="65" splitType="Stretch">
 			<subreport>
-				<reportElement x="-18" y="0" width="555" height="62" uuid="83ea2176-f98d-42e1-b37a-0b269afe4595"/>
+				<reportElement x="-17" y="0" width="555" height="62" uuid="83ea2176-f98d-42e1-b37a-0b269afe4595"/>
 				<dataSourceExpression><![CDATA[$P{toolTypeGroupByDataSource}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["toolTypeGroupBySubReport.jasper"]]></subreportExpression>
 			</subreport>

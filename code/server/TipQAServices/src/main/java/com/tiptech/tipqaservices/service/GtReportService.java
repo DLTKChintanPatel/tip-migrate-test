@@ -1,4 +1,4 @@
-// LINT_TAG 4ADB482B96FA52250EBF1243F5FF0EC8EE543971B40473928F70B9D0B7434BEA
+// LINT_TAG 180717A9CE6909702EEAE0F666CEC07590C291DEC419973B41E8AA08EF085BA5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1456,7 +1456,7 @@ public class GtReportService {
         
         parameters.put("dateRange", simpleDateFormat.format(request.getDateTakenFrom()) + " to "
                 + simpleDateFormat.format(request.getDateTakenTo()));
-        parameters.put("reportHeader", "Tools Currently In Use");
+        parameters.put("reportHeader", "Assets Currently In Use");
         parameters.put("toolTypeGroupByDataSource", toolTypeGroupByDataSource);
         String sqlString = "";
         String transaction = "";
@@ -1467,8 +1467,7 @@ public class GtReportService {
             sqlString = gtReportsDAO.getToolCurrentlyInUseSupplierSql(request);
             transaction = "Supplier";
         } else if("E".equals(request.getTransaction())) {
-            //TODO: Add employee sql call
-            sqlString="";
+            sqlString= gtReportsDAO.getToolCurrentlyInUseEmployeeSqlString(request);
             transaction = "Employee";
         }
         parameters.put("transaction", transaction);
@@ -1487,7 +1486,7 @@ public class GtReportService {
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
         
-        reportService.exportToPdf(jasperPrint, response, "Tools Currently In Use.pdf");
+        reportService.exportToPdf(jasperPrint, response, "Assets Currently In Use.pdf");
         return response;
     }
 }

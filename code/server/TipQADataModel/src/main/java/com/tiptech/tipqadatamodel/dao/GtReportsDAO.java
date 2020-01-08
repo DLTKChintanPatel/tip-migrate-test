@@ -1,4 +1,4 @@
-// LINT_TAG 4FFB59CC0CC79FA4971BE0613444D095FEBDA74BDD2B71DC81A905371D77D06D
+// LINT_TAG 4C479006DA53EEF8A31016155FA79578C2C8ED2CE190DD95FEC9392C60ABD60E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -47,6 +47,7 @@ import com.tiptech.tipqadatamodel.dto.ToolCurrentlyInUseFactoryCodeGroupByDTO;
 import com.tiptech.tipqadatamodel.dto.ToolCurrentlyInUseGenericSubReportDTO;
 import com.tiptech.tipqadatamodel.dto.ToolCurrentlyInUseSubReportDTO;
 import com.tiptech.tipqadatamodel.dto.ToolCurrentlyInUseSubSubReportDTO;
+import com.tiptech.tipqadatamodel.dto.ToolCurrentlyInUseWorkCenterGroupByDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -2849,14 +2850,204 @@ public class GtReportsDAO {
     }
     
     public List<ToolCurrentlyInUseSubReportDTO> getToolCurrentlyInUseEmployeeGroupped(GtToolCurrentlyInUseReportRequestDTO req) {
-        List<ToolCurrentlyInUseSubReportDTO> response = new ArrayList();
+        String sql = getToolCurrentlyInUseEmployeeSqlString(req);
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("businessUnit", req.getBusinessUnit());
+        if (req.getDateTakenFrom() != null) {
+            query.setParameter("takenFromDate", req.getDateTakenFrom());
+        }
+
+        if (req.getDateTakenTo() != null) {
+            query.setParameter("takenToDate", dateUtils.addDay(req.getDateTakenTo(), 1));
+        }
+
+        if (!isNullorEmpty(req.getGtype())) {
+            query.setParameter("gType", req.getGtype());
+        }
+
+        if (!isNullorEmpty(req.getStockRoom())) {
+            query.setParameter("stockRoom", req.getStockRoom());
+        }
+
+        if (!isNullorEmpty(req.getStockRoomLocation())) {
+            query.setParameter("stockRoomLocation", req.getStockRoomLocation());
+        }
+
+        if (!isNullorEmpty(req.getToolNum())) {
+            query.setParameter("toolNum", req.getToolNum());
+        }
+
+        if (req.getDateDueFrom() != null) {
+            query.setParameter("dateDueFrom", req.getDateDueFrom());
+        }
+
+        if (req.getDateDueTo() != null) {
+            query.setParameter("dateDueTo", dateUtils.addDay(req.getDateDueTo(), 1));
+        }
+
+        if (!isNullorEmpty(req.getEmployee())) {
+            query.setParameter("employee", req.getEmployee());
+        }
+
+        if (!isNullorEmpty(req.getFactoryCode())) {
+            query.setParameter("factoryCode", req.getFactoryCode());
+        }
+
+        if (!isNullorEmpty(req.getWorkCenter())) {
+            query.setParameter("workCenter", req.getWorkCenter());
+        }
+
+        if (!isNullorEmpty(req.getLocationCode())) {
+            query.setParameter("issedToLocation", req.getLocationCode());
+        }
+        
+        List<Object[]> list = query.list();
+        List<ToolCurrentlyInUseSubReportDTO> response = 
+                list.stream()
+                    .collect(Collectors.groupingBy(x1 -> (String)x1[1],     // GTYPE
+                             Collectors.groupingBy(x2 -> (String)x2[12],    // FACTORY_CODE
+                             Collectors.groupingBy(x3 -> (String)x3[13],    // WORK_CENTER
+                             Collectors.groupingBy(x4 -> (String)x4[2],     // OUT_EMPLOYEE
+                             Collectors.groupingBy(x5 -> (String)x5[14],    // FIRSTNAME
+                             Collectors.groupingBy(x6 -> (String)x6[15]))))))) // LASTNAME
+                    .entrySet()
+                    .stream()
+                    .map(e1 -> new ToolCurrentlyInUseSubReportDTO(e1.getKey(), "T", "E", 
+                         e1.getValue()
+                            .entrySet()
+                            .stream()
+                            .map(e2 -> new ToolCurrentlyInUseFactoryCodeGroupByDTO(e2.getKey(),
+                                e2.getValue()
+                                  .entrySet()
+                                  .stream()
+                                  .map(e3 -> new ToolCurrentlyInUseWorkCenterGroupByDTO(e3.getKey(), 
+                                    e3.getValue()
+                                      .entrySet()
+                                      .stream()
+                                      .flatMap(e4 -> 
+                                        e4.getValue()
+                                          .entrySet()
+                                          .stream()
+                                          .flatMap(e5 -> 
+                                            e5.getValue()
+                                              .entrySet()
+                                              .stream()
+                                              .map(e6 -> new ToolCurrentlyInUseGenericSubReportDTO("Employee", 
+                                                      e4.getKey(), 
+                                                      e5.getKey(), 
+                                                      e6.getKey(), 
+                                                      e6.getValue()
+                                                        .stream()
+                                                        .map(x -> new ToolCurrentlyInUseSubSubReportDTO(
+                                                            (String)x[0],   // TOOL_NUM
+                                                            (String)x[9],   // TOOL_NUM_DESC
+                                                            (String)x[8],   // OUT_STOCK_ROOM
+                                                            (String)x[7],   // OUT_LOCATION
+                                                            (String)x[6],   // ISSUED_TO_LOCATION
+                                                            (String)x[5],   // WORK_ORDER
+                                                            (Date)x[3]))    // OUT_DATE 
+                                                        .collect(Collectors.toList())))))
+                                  .collect(Collectors.toList())))
+                            .collect(Collectors.toList())))
+                        .collect(Collectors.toList())))
+                    .collect(Collectors.toList());
         
         return response;
     }
     
     public List<ToolCurrentlyInUseSubReportDTO> getToolCurrentlyInUseEmployee(GtToolCurrentlyInUseReportRequestDTO req) {
-        List<ToolCurrentlyInUseSubReportDTO> response = new ArrayList();
+        String sql = getToolCurrentlyInUseEmployeeSqlString(req);
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("businessUnit", req.getBusinessUnit());
+        if (req.getDateTakenFrom() != null) {
+            query.setParameter("takenFromDate", req.getDateTakenFrom());
+        }
+
+        if (req.getDateTakenTo() != null) {
+            query.setParameter("takenToDate", dateUtils.addDay(req.getDateTakenTo(), 1));
+        }
+
+        if (!isNullorEmpty(req.getGtype())) {
+            query.setParameter("gType", req.getGtype());
+        }
+
+        if (!isNullorEmpty(req.getStockRoom())) {
+            query.setParameter("stockRoom", req.getStockRoom());
+        }
+
+        if (!isNullorEmpty(req.getStockRoomLocation())) {
+            query.setParameter("stockRoomLocation", req.getStockRoomLocation());
+        }
+
+        if (!isNullorEmpty(req.getToolNum())) {
+            query.setParameter("toolNum", req.getToolNum());
+        }
+
+        if (req.getDateDueFrom() != null) {
+            query.setParameter("dateDueFrom", req.getDateDueFrom());
+        }
+
+        if (req.getDateDueTo() != null) {
+            query.setParameter("dateDueTo",dateUtils.addDay(req.getDateDueTo(), 1));
+        }
+
+        if (!isNullorEmpty(req.getEmployee())) {
+            query.setParameter("employee", req.getEmployee());
+        }
+
+        if (!isNullorEmpty(req.getFactoryCode())) {
+            query.setParameter("factoryCode", req.getFactoryCode());
+        }
+
+        if (!isNullorEmpty(req.getWorkCenter())) {
+            query.setParameter("workCenter", req.getWorkCenter());
+        }
+
+        if (!isNullorEmpty(req.getLocationCode())) {
+            query.setParameter("issedToLocation", req.getLocationCode());
+        }
         
+        List<Object[]> list = query.list();
+        List<ToolCurrentlyInUseSubReportDTO> response = 
+                list.stream()
+                    .collect(Collectors.groupingBy(x1 -> (String)x1[1],     // GTYPE
+                             Collectors.groupingBy(x4 -> (String)x4[2],     // OUT_EMPLOYEE
+                             Collectors.groupingBy(x5 -> (String)x5[14],    // FIRSTNAME
+                             Collectors.groupingBy(x6 -> (String)x6[15])))))// LASTNAME
+                    .entrySet()
+                    .stream()
+                    .map(e1 -> new ToolCurrentlyInUseSubReportDTO(e1.getKey(), "E",
+                      e1.getValue()
+                        .entrySet()
+                        .stream()
+                        .flatMap(e4 -> 
+                            e4.getValue()
+                              .entrySet()
+                              .stream()
+                              .flatMap(e5 -> 
+                                e5.getValue()
+                                  .entrySet()
+                                  .stream()
+                                  .map(e6 -> new ToolCurrentlyInUseGenericSubReportDTO("Employee", 
+                                        e4.getKey(), 
+                                        e5.getKey(), 
+                                        e6.getKey(), 
+                                        e6.getValue()
+                                          .stream()
+                                          .map(x -> new ToolCurrentlyInUseSubSubReportDTO(
+                                              (String)x[0],   // TOOL_NUM
+                                              (String)x[9],   // TOOL_NUM_DESC
+                                              (String)x[8],   // OUT_STOCK_ROOM
+                                              (String)x[7],   // OUT_LOCATION
+                                              (String)x[6],   // ISSUED_TO_LOCATION
+                                              (String)x[5],   // WORK_ORDER
+                                              (Date)x[3]))    // OUT_DATE 
+                                          .collect(Collectors.toList())))))
+                      .collect(Collectors.toList())))
+                .collect(Collectors.toList());
+                
         return response;
     }
     
@@ -3258,5 +3449,112 @@ public class GtReportsDAO {
         sb.append("ORDER BY GT_TRANS_USE.GTYPE ASC\n");
         
         return sb.toString();
+    }
+
+    public String getToolCurrentlyInUseEmployeeSqlString(GtToolCurrentlyInUseReportRequestDTO req) {
+        StringBuilder sql = new StringBuilder();
+        sql.append(" SELECT GT_TOOL_USE.TOOL_NUM, GT_TOOL_USE.GTYPE, \n");
+        sql.append(" GT_TOOL_USE.OUT_EMPLOYEE, GT_TOOL_USE.OUT_DATE, \n");
+        sql.append(" GT_TOOL_USE.BUSINESS_UNIT, GT_TOOL_USE.WORK_ORDER, \n");
+        sql.append(" GT_TOOL_USE.ISSUED_TO_LOCATION, GT_TOOL_USE.OUT_LOCATION, \n");
+        sql.append(" GT_TOOL_USE.OUT_STOCK_ROOM, GT_MASTER.TOOL_NUM_DESC, GT_MASTER.LOCATION, \n");
+        sql.append(" GT_MASTER.R_STATUS, GT_TOOL_USE.FACTORY_CODE, \n");
+        sql.append(" GT_TOOL_USE.WORK_CENTER, AC_IDS.FIRSTNAME, AC_IDS.LASTNAME FROM GT_TOOL_USE  \n");
+        sql.append(" LEFT JOIN GT_MASTER  \n");
+        sql.append(" ON GT_TOOL_USE.TOOL_NUM = GT_MASTER.TOOL_NUM \n");
+        sql.append(" AND GT_TOOL_USE.GTYPE = GT_MASTER.GTYPE \n");
+        sql.append(" AND GT_TOOL_USE.BUSINESS_UNIT = GT_MASTER.BUSINESS_UNIT \n");
+        sql.append(" LEFT JOIN AC_IDS  \n");
+        sql.append(" ON GT_TOOL_USE.OUT_EMPLOYEE = AC_IDS.LOGINID \n");
+        sql.append(" WHERE GT_TOOL_USE.TOOL_NUM_STATUS = 'O' \n");
+        sql.append(" AND GT_MASTER.R_STATUS = 'A'\n");
+        sql.append(" AND GT_TOOL_USE.BUSINESS_UNIT = :businessUnit \n");
+        
+        if (req.getDateTakenFrom() != null) {
+            sql.append(" AND GT_TOOL_USE.OUT_DATE >= :takenFromDate \n");
+        }
+        
+        if (req.getDateTakenTo() != null) {
+            sql.append(" AND GT_TOOL_USE.OUT_DATE < :takenToDate \n");
+        }
+        
+        if (!isNullorEmpty(req.getGtype())) {
+            if(req.getGtype().contains("%")){
+                sql.append(" AND GT_TOOL_USE.GTYPE LIKE :gType \n");
+            } else {
+                sql.append(" AND GT_TOOL_USE.GTYPE = :gType \n");
+            }
+        }
+        
+        if (!isNullorEmpty(req.getStockRoom())) {
+            if(req.getStockRoom().contains("%")){
+                sql.append(" AND GT_TOOL_USE.OUT_STOCK_ROOM LIKE :stockRoom \n");
+            } else {
+                sql.append(" AND GT_TOOL_USE.OUT_STOCK_ROOM = :stockRoom \n");
+            }
+        }
+        
+        if (!isNullorEmpty(req.getStockRoomLocation())) {
+            if(req.getStockRoomLocation().contains("%")){
+                sql.append(" AND GT_TOOL_USE.OUT_LOCATION LIKE :stockRoomLocation \n");
+            } else {
+                sql.append(" AND GT_TOOL_USE.OUT_LOCATION = :stockRoomLocation \n");
+            }
+        }
+        
+        if (!isNullorEmpty(req.getToolNum())) {
+            if(req.getToolNum().contains("%")){
+                sql.append(" AND GT_TOOL_USE.TOOL_NUM LIKE :toolNum \n");
+            } else {
+                sql.append(" AND GT_TOOL_USE.TOOL_NUM = :toolNum \n");
+            }
+        }
+        
+         if (req.getDateDueFrom() != null) {
+            sql.append(" AND GT_TOOL_USE.DUE_DATE >= :dateDueFrom \n");
+        }
+        
+        if (req.getDateDueTo() != null) {
+            sql.append(" AND GT_TOOL_USE.DUE_DATE < :dateDueTo \n");
+        }
+        
+        if (!isNullorEmpty(req.getEmployee())) {
+            if(req.getEmployee().contains("%")){
+                sql.append(" AND GT_TOOL_USE.OUT_EMPLOYEE LIKE :employee \n");
+            } else {
+                sql.append(" AND GT_TOOL_USE.OUT_EMPLOYEE = :employee \n");
+            }
+        }
+        
+        if (!isNullorEmpty(req.getFactoryCode())) {
+            if(req.getFactoryCode().contains("%")){
+                sql.append(" AND GT_TOOL_USE.FACTORY_CODE LIKE :factoryCode \n");
+            } else {
+                sql.append(" AND GT_TOOL_USE.FACTORY_CODE = :factoryCode \n");
+            }
+        }
+        
+        if (!isNullorEmpty(req.getWorkCenter())) {
+            if(req.getStockRoom().contains("%")){
+                sql.append(" AND GT_TOOL_USE.WORK_CENTER LIKE :workCenter \n");
+            } else {
+                sql.append(" AND GT_TOOL_USE.WORK_CENTER = :workCenter \n");
+            }
+        }
+        
+        if (!isNullorEmpty(req.getLocationCode())) {
+            if(req.getLocationCode().contains("%")){
+                sql.append(" AND GT_TOOL_USE.ISSUED_TO_LOCATION LIKE :issedToLocation \n");
+            } else {
+                sql.append(" AND GT_TOOL_USE.ISSUED_TO_LOCATION = :issedToLocation \n");
+            }
+        }
+        
+        sql.append(" ORDER BY GT_TOOL_USE.GTYPE ASC, GT_TOOL_USE.OUT_EMPLOYEE ASC, GT_TOOL_USE.TOOL_NUM ASC");
+        if("T".equals(req.getGroupByFactoryCode())) {
+            sql.append(", GT_TOOL_USE.FACTORY_CODE ASC, GT_TOOL_USE.WORK_CENTER ASC");
+        }
+        
+        return sql.toString();
     }
 }

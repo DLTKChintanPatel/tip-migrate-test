@@ -1,4 +1,4 @@
-// LINT_TAG 1CD2ABA75829C0F86EFC093A29ACB86E37A0FC473216C27189311035ED5AAADB
+// LINT_TAG C395337EA9D47F2F8BCC2583D8DFF9C809DAB3406D7D98A45669736979FFF0F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,6 +33,19 @@ public class ToolCurrentlyInUseSubSubReportDTO {
     private Date inDateTaken;
     private Date outDateTaken;
 
+    public ToolCurrentlyInUseSubSubReportDTO(String assetNum, String assetDesc, String stockRoom, String stockRoomLocation, String issueToLocationCode, String workOrder, Date dateTaken) {
+        this.assetDesc = assetDesc;
+        this.assetNum = assetNum;
+        this.stockRoom = stockRoom;
+        this.stockRoomLocation = stockRoomLocation;
+        this.issueToLocationCode = issueToLocationCode;
+        this.workOrder = workOrder;
+        this.dateTaken = dateTaken;
+    }
+
+    public ToolCurrentlyInUseSubSubReportDTO() {
+    }
+    
     public String getAssetDesc() {
         return assetDesc;
     }

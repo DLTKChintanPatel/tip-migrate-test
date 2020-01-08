@@ -1,4 +1,4 @@
-// LINT_TAG C142983C9C6045B0646B15EA13952940FAA09C071D92D3FB0D17686589D723B5
+// LINT_TAG 4FFBCBEB67C2F928BF9AC844E617D69B5A653E0D9F300205D7D3603459FB952A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,6 +18,17 @@ public class ToolCurrentlyInUseGenericSubReportDTO {
     private String assetDesc;
     private List <ToolCurrentlyInUseSubSubReportDTO> subGroupList;
 
+    public ToolCurrentlyInUseGenericSubReportDTO() {
+    }
+
+    public ToolCurrentlyInUseGenericSubReportDTO(String groupByName, String groupByValue, String firstName, String lastName, List<ToolCurrentlyInUseSubSubReportDTO> subGroupList) {
+        this.groupByName = groupByName;
+        this.groupByValue = groupByValue;
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.subGroupList = subGroupList;
+    }
+    
     public String getGroupByName() {
         return groupByName;
     }
