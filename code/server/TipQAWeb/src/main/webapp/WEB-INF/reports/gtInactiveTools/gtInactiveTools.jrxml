@@ -27,9 +27,6 @@
 			</band>
 		</groupHeader>
 	</group>
-	<title>
-		<band height="11" splitType="Stretch"/>
-	</title>
 	<pageHeader>
 		<band height="78" splitType="Immediate">
 			<textField isBlankWhenNull="true">

@@ -1,4 +1,4 @@
-// LINT_TAG 423D83B240D86CEA65208F394FE34329B6B8283A738364E35ACBC825E5180460
+// LINT_TAG 82F6C70F437080830445DDBF73FF2044DB574C953B99B3FA753A43B2F32E74CA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -34,6 +34,8 @@ import com.tiptech.tipqadatamodel.domain.GtRrResults;
 import com.tiptech.tipqadatamodel.domain.GtStockRoom;
 import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AssetHistoryResponseDTO;
+import com.tiptech.tipqadatamodel.dto.AssetHistoryResponseGroupDTO;
 import com.tiptech.tipqadatamodel.dto.CalibrationScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.CalibrationScheduleListDTO;
 import com.tiptech.tipqadatamodel.dto.CalibrationScheduleObjDTO;
@@ -42,6 +44,7 @@ import com.tiptech.tipqadatamodel.dto.GageRRAnalysisObj;
 import com.tiptech.tipqadatamodel.dto.GtCalibrationHistoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalibrationHistorySubReportDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalibrationHistorySubSubReportDTO;
+import com.tiptech.tipqadatamodel.dto.GtAssetHistoryDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalibrationScheduleDTO;
 import com.tiptech.tipqadatamodel.dto.GtCertificationLetterDTO;
 import com.tiptech.tipqadatamodel.dto.GtLabelDTO;
@@ -67,6 +70,9 @@ import com.tiptech.tipqadatamodel.dto.GtOverdueAssetsSupplierTransactionReportPr
 import com.tiptech.tipqadatamodel.dto.GtReprintReceiptsByEmployeeDTO;
 import com.tiptech.tipqadatamodel.dto.GtReprintReceiptsByTransferDTO;
 import com.tiptech.tipqadatamodel.dto.GtReprintReceiptsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtPmHistoryGroupByDateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtPmHistoryNotGroupByDateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtPmHistoryReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsListDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionAttachmentReportDTO;
@@ -208,6 +214,20 @@ public class GtReportService {
         return response;
     }
     
+    public ReportResponseDTO generateAssetHistory(GtAssetHistoryDTO req) throws JRException {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = "";
+        if(req.getGroupBy() && req.getTransaction().equals("E")){
+            compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"assetHistory" + File.separator + "assetHistoryWithGroupBy.jasper";
+        } else{
+            compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"assetHistory" + File.separator + "assetHistory.jasper";
+        }
+        
+        response = this.fillAssetHistory(compiledReportFilePath, req);
+        return response;
+    }
+    
     public ReportResponseDTO fillCalibrationSchedule(String compiledReportFilePath, GtCalibrationScheduleDTO req) throws JRException { 
         
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
@@ -267,6 +287,80 @@ public class GtReportService {
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
         reportService.exportToPdf(jasperPrint, response, "Calibration Schedule.pdf");
+        return response;
+    }
+    
+    public ReportResponseDTO fillAssetHistory(String compiledReportFilePath, GtAssetHistoryDTO req) throws JRException { 
+        
+        DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+        String dateTo = df.format(req.getDateCreatedTo());
+        String dateFrom = df.format(req.getDateCreatedFrom());
+        String dateRange = dateFrom + " TO " + dateTo;
+        String query = "";
+        
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        AssetHistoryResponseDTO assetHistoryResponseDTO = new AssetHistoryResponseDTO();
+        AssetHistoryResponseGroupDTO assetHistoryResponseGroupDTO = new  AssetHistoryResponseGroupDTO();
+        if(req.getTransaction().equals("E")){
+            
+            if(req.getGroupBy()){
+                assetHistoryResponseDTO = gtReportsDAO.assetHistoryResultByEmployee(req, businessUnitList);             
+            } else{
+                assetHistoryResponseGroupDTO = gtReportsDAO.assetHistoryResponseGroupByEmployee(req, businessUnitList);
+            }
+            if(req.getShowSqlQuery()){
+                StringBuilder sql = new StringBuilder(2048);
+                sql.append(gtReportsDAO.assetHistoryTransactionByEmployeeSql(req));
+                sql.append(gtReportsDAO.assetHistoryTransactionByEmployeeConditions(req, businessUnitList));
+                query = sql.toString();
+            }                      
+        } else if(req.getTransaction().equals("S")){           
+            assetHistoryResponseGroupDTO = gtReportsDAO.assetHistoryResponseGroupBySupplier(req, businessUnitList); 
+            query = assetHistoryResponseGroupDTO.getQuery();
+            
+        } else if(req.getTransaction().equals("T")){
+            assetHistoryResponseGroupDTO = gtReportsDAO.assetHistoryResponseGroupByTransfer(req, businessUnitList);      
+            query = assetHistoryResponseGroupDTO.getQuery();
+        }
+        
+        JRBeanCollectionDataSource relationDataSource;
+        
+        if(req.getTransaction().equals("E") && req.getGroupBy()){
+            relationDataSource = new JRBeanCollectionDataSource(assetHistoryResponseDTO.getgTypeListDto());
+        } else{
+            relationDataSource = new JRBeanCollectionDataSource(assetHistoryResponseGroupDTO.getAssetHistoryGTypeList());
+        }
+       
+        
+        Map parameters = new HashMap();
+        parameters.put("reportHeader", "Asset History");
+        parameters.put("relationData", relationDataSource);
+        parameters.put("dateRange", dateRange);
+        if(req.getShowSqlQuery()){
+            parameters.put("query", query);
+        } else{
+            parameters.put("query", null);
+        }       
+        if("E".equals(req.getTransaction())){
+            parameters.put("groupBy", "By Employee");
+            if(req.getGroupBy()){
+                parameters.put("reportType", "E");
+            } else{
+                parameters.put("reportType", "EW");
+            }
+        } else if("S".equals(req.getTransaction())){
+            parameters.put("groupBy", "By Supplier");
+            parameters.put("reportType", "S");
+        } else {
+            parameters.put("groupBy", "Transfer");
+            parameters.put("reportType", "T");
+        }
+
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, "Asset History.pdf");
         return response;
     }
     
@@ -521,7 +615,7 @@ public class GtReportService {
         String dateFrom = df.format(req.getDateCreatedFrom());
         String dateRange = dateFrom + " TO " + dateTo;
         Map parameters = new HashMap();
-        parameters.put("reportHeader", "Inactive Tools");
+        parameters.put("reportHeader", "Inactive Assets");
         parameters.put("dateRange", dateRange);
         parameters.put("gtInactiveToolsDataSource", inactiveToolsDataSource);
         if(req.isShowQuery()) {
@@ -1300,5 +1394,44 @@ public class GtReportService {
         }
 
         return gtProcessReportToolCriteriaList;
+    }
+    
+    public ReportResponseDTO generateGtPmHistoryReport(GtPmHistoryReportRequestDTO request) throws JRException, IOException, SQLException {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"gtPmHistory" + File.separator;
+        compiledReportFilePath += request.getGroupBy().contains("Date") ? "gtPMHistoryForDateGroupBy.jasper" : "gtPMHistoryForNotDateGroupBy.jasper";
+        response = this.fillPmHistoryReport(compiledReportFilePath, request);
+        return response;
+    }
+    
+    private ReportResponseDTO fillPmHistoryReport(String compiledReportFilePath, GtPmHistoryReportRequestDTO request) throws JRException, IOException, SQLException { 
+        Map parameters = new HashMap();
+        JRBeanCollectionDataSource pmHistoryDataSource = null;
+        if(request.getGroupBy().contains("Date")){
+            List<GtPmHistoryGroupByDateResponseDTO> pmHistoryList = new ArrayList<>();
+            pmHistoryList.add(gtReportsDAO.getGtPmHistoryWithDateGroupByList(request, parameters));
+            pmHistoryDataSource = new JRBeanCollectionDataSource(pmHistoryList);
+        }
+        else{
+            List<GtPmHistoryNotGroupByDateResponseDTO> pmHistoryList = new ArrayList<>();
+            pmHistoryList.add(gtReportsDAO.getGtPmHistoryWithoutDateGroupByList(request, parameters));
+            pmHistoryDataSource = new JRBeanCollectionDataSource(pmHistoryList);
+        }
+        DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+        String dateTo = df.format(request.getMaintenanceDateTo());
+        String dateFrom = df.format(request.getMaintenanceDateFrom());
+        String dateRange = dateFrom + " TO " + dateTo;
+        parameters.put("reportHeader", "Preventive Maintenance History");
+        parameters.put("dateRange", dateRange);
+        parameters.put("gtPmHistorySource", pmHistoryDataSource);
+        parameters.put("groupByName", request.getGroupBy());
+        
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, "PM History.pdf");
+        return response;
     }
 }

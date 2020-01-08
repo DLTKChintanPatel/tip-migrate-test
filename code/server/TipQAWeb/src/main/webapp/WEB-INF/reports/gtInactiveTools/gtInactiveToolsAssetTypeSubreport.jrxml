@@ -1,6 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="caAgingGroupSubreport" pageWidth="555" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="5" uuid="25e9e7a4-fea2-4296-9b0e-0452286e2858">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -13,7 +16,7 @@
 		<band splitType="Stretch"/>
 	</background>
 	<detail>
-		<band height="159" splitType="Immediate">
+		<band height="139" splitType="Immediate">
 			<rectangle>
 				<reportElement x="10" y="10" width="402" height="21" backcolor="#BFBFBF" uuid="2c8bf345-daaa-466e-b900-bcc0c5521aab"/>
 			</rectangle>
@@ -22,7 +25,7 @@
 				<textElement>
 					<font isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Tool Type"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Asset Type"]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="80" y="13" width="60" height="18" uuid="6ebab01b-834c-456d-9728-341720110855"/>
@@ -32,12 +35,12 @@
 				<textFieldExpression><![CDATA[$F{toolType}]]></textFieldExpression>
 			</textField>
 			<subreport>
-				<reportElement positionType="Float" x="0" y="123" width="555" height="25" isRemoveLineWhenBlank="true" uuid="278a4acf-bc02-418a-b757-b28b2aec6571"/>
+				<reportElement positionType="Float" x="0" y="112" width="555" height="25" isRemoveLineWhenBlank="true" uuid="278a4acf-bc02-418a-b757-b28b2aec6571"/>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{gtList})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["gtInactiveToolsGtSubreport.jasper"]]></subreportExpression>
 			</subreport>
 			<rectangle>
-				<reportElement x="10" y="42" width="147" height="21" backcolor="#BFBFBF" uuid="05392edc-4381-44a5-a4d0-9cba537bfbb0"/>
+				<reportElement x="10" y="36" width="147" height="21" backcolor="#BFBFBF" uuid="05392edc-4381-44a5-a4d0-9cba537bfbb0"/>
 			</rectangle>
 			<textField>
 				<reportElement x="184" y="13" width="70" height="18" uuid="4631280a-42cc-426c-ac61-131269bae7cb"/>
@@ -54,31 +57,31 @@
 				<textFieldExpression><![CDATA[$F{stockRoom}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="10" y="45" width="70" height="18" uuid="526d7cfa-7274-4655-92bc-fa1b32fb5c82"/>
+				<reportElement x="10" y="39" width="70" height="18" uuid="526d7cfa-7274-4655-92bc-fa1b32fb5c82"/>
 				<textElement>
 					<font isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Tool Status"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Asset Status"]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="80" y="45" width="77" height="18" uuid="83bc727f-686e-4c57-b559-5d86efe64e3b"/>
+				<reportElement x="80" y="39" width="77" height="18" uuid="83bc727f-686e-4c57-b559-5d86efe64e3b"/>
 				<textElement>
 					<font isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{toolStatus}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="10" y="75" width="120" height="43" uuid="a1175acc-d132-4e27-b840-9a22c00cbb8d"/>
+				<reportElement x="10" y="63" width="120" height="43" uuid="a1175acc-d132-4e27-b840-9a22c00cbb8d"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement textAlignment="Center" verticalAlignment="Bottom">
 					<font isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Tool Number"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Asset Number"]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="140" y="75" width="125" height="43" uuid="a2e7f180-299a-4e26-9f27-bc21adde8e9d"/>
+				<reportElement x="140" y="63" width="125" height="43" uuid="a2e7f180-299a-4e26-9f27-bc21adde8e9d"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
@@ -88,7 +91,7 @@
 				<textFieldExpression><![CDATA["Description"]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="273" y="75" width="70" height="43" uuid="20048bcd-8339-4a72-96d6-246b73bf06ac"/>
+				<reportElement x="273" y="63" width="70" height="43" uuid="20048bcd-8339-4a72-96d6-246b73bf06ac"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
@@ -98,7 +101,7 @@
 				<textFieldExpression><![CDATA["Last Used"]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="479" y="75" width="70" height="43" uuid="9ec12154-9018-4443-b4c1-a873526bbb5b"/>
+				<reportElement x="479" y="63" width="70" height="43" uuid="9ec12154-9018-4443-b4c1-a873526bbb5b"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
@@ -108,7 +111,7 @@
 				<textFieldExpression><![CDATA["Stock Room Location"]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="348" y="75" width="120" height="43" uuid="516a9594-a745-4b41-bb6c-7d4f2036fd2b"/>
+				<reportElement x="348" y="63" width="120" height="43" uuid="516a9594-a745-4b41-bb6c-7d4f2036fd2b"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
