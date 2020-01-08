@@ -119,7 +119,7 @@ class agentLogController extends configurationInterface {
         gridConfig.height = 500;
         gridConfig.paging = {
             "enabled":  true,
-            "pageSize": 10
+            "pageSize": 20
         };
         gridConfig.pager = {
             "showPageSizeSelector": true,
