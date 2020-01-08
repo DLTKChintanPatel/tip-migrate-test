@@ -1,4 +1,4 @@
-// LINT_TAG D4A1DEA53CEBCD2E3F964589DE1F84C64BCBC1634A7B3F7F84FFB350562DF306
+// LINT_TAG 55A5687C06ADCE567E60320F4B44F88DEA8AFBF6E39D465BE0B8D7A9E4274D1D
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3568,7 +3568,7 @@ class AppController extends ComponentController {
                             },
                             {
                                 "isVisible":  this.userCanViewPageForGt('GTfrmGtInactiveToolsRpt245'),
-                                "name":       lang.INACTIVE_TOOLS,
+                                "name":       lang.INACTIVE_ASSETS,
                                 "url":        "app.codemaintenance.gtinactivetools",
                                 "parentName": "app.codemaintenance.gtinactivetools",
                                 "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmGtInactiveToolsRpt245 ? this.userData.gtData.gtAccessMap.GTfrmGtInactiveToolsRpt245.accessType : "N"
@@ -3595,6 +3595,27 @@ class AppController extends ComponentController {
                                 "parentName": "app.codemaintenance.gtpmschedule",
                                 "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmReprintRpt245 ? this.userData.gtData.gtAccessMap.GTfrmReprintRpt245.accessType : "N"
                             },
+                            {
+                                "isVisible":  this.userCanViewPageForGt('GTfrmGtPmHistRpt239'),
+                                "name":       lang.PM_HISTORY,
+                                "url":        "app.codemaintenance.gtpmhistory", // app.gageandtool.gtprocess
+                                "parentName": "app.codemaintenance.gtpmhistory",
+                                "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmGtPmHistRpt239 ? this.userData.gtData.gtAccessMap.GTfrmGtPmHistRpt239.accessType : "N"
+                            },
+                            {
+                                "isVisible":  this.userCanViewPageForGt('GTfrmGtCurrInUseRpt245'),
+                                "name":       lang.ASSETS_CURRENTLY_IN_USE,
+                                "url":        "app.codemaintenance.gtassetscurrentlyinuse",
+                                "parentName": "app.codemaintenance.gtassetscurrentlyinuse",
+                                "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmGtCurrInUseRpt245 ? this.userData.gtData.gtAccessMap.GTfrmGtCurrInUseRpt245.accessType : "N"
+                            },
+                            {
+                                "isVisible":  this.userCanViewPageForGt('GTfrmGtHistInUseRpt245'),
+                                "name":       lang.ASSET_HISTORY,
+                                "url":        "app.codemaintenance.gtassethistory", // app.gageandtool.gtprocess
+                                "parentName": "app.codemaintenance.gtassethistory",
+                                "accessType": !this.userData.gtData.gtAccessMap && isFromFav ? "E" : this.userData.gtData.gtAccessMap.GTfrmGtHistInUseRpt245 ? this.userData.gtData.gtAccessMap.GTfrmGtHistInUseRpt245.accessType : "N"
+                            }
                         ]
                     }
                 ]

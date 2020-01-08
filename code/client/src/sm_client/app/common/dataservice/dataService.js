@@ -1,4 +1,4 @@
-// LINT_TAG C64E3A10771EF989D22A176328BE04CD4D4BF81BA52EF3B4651755653EE69DCB
+// LINT_TAG C9C68399318D4A3115FD0BE76EB9A4A22867AF72228EFD3CDE23CEB7AA728986
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8382,6 +8382,10 @@ class DataService {
         return this.doPut("nc/aging", params, undefined, { "responseType": "arraybuffer" });
     }
 
+    printGTAssetHistory(params) {
+        return this.doPut("gt/gtAssetHistory", params, undefined, { "responseType": "arraybuffer" });
+    }
+
     printNcWorkOrderSpecificRouter(params) {
         return this.doPut("nc/ncWorkOrderSpecificRouter", params, undefined, { "responseType": "arraybuffer" });
     }
@@ -8476,6 +8480,14 @@ class DataService {
 
     printgtOverdueAssetsReport(params) {
         return this.doPut('/gt/generateOverdueAssetsReport', params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    printGtPmHistoryReport(params) {
+        return this.doPut('/gt/generatePmHistoryReport', params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    printGtAssetsCurrInUseReport(params) {
+        return this.doPut('/gt/generateAssetsCurrInUseReport', params, undefined, { "responseType": "arraybuffer" });
     }
 
     static factory($q, $http, restService) {

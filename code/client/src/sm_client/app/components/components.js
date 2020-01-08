@@ -1,4 +1,4 @@
-// LINT_TAG 8812FBAC30FA85EDF2CDA859095094C5F3194E1DE436227E2A6AAF85275A8913
+// LINT_TAG 6FC25344949A14803F1EE4E3B378425256649A62CBBB98C6896BF0C8B9FAB615
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -131,10 +131,12 @@ import './codeMaintenance/assetRepair/assetRepair';
 import './codeMaintenance/gtPMSchedule/gtPMSchedule';
 import './codeMaintenance/gtCertificationLetter/gtCertificationLetter';
 import './codeMaintenance/gtCalibrationSchedule/gtCalibrationSchedule';
-import './codeMaintenance/gtinactivetools/gtinactivetools';
+import './codeMaintenance/gtInactiveTools/gtInactiveTools';
 import './codeMaintenance/gtOverdueAssets/gtOverdueAssets';
 import './codeMaintenance/gtCalibrationHistory/gtCalibrationHistory';
 import './codeMaintenance/gtReprintReceipts/gtReprintReceipts';
+import './codeMaintenance/gtPmhistory/gtPmHistory';
+import './codeMaintenance/gtAssetsCurrentlyInUse/gtAssetsCurrentlyInUse';
 //import './codeMaintenance/assetFamily/assetFamily';
 //import './codeMaintenance/sessionVariables/sessionVariables';
 import './codeMaintenance/gtType/gtType';
@@ -182,7 +184,7 @@ import ncNotificationTemplate from "./nonconformance/ncAdministration/ncNotifica
 import chNotificationTemplate from "./complaintHandling/chNotificationTemplate/chNotificationTemplate";
 import dmNotificationTemplate from './documentManagement/dmNotificationTemplate/dmNotificationTemplate';
 import amNotificationTemplate from './auditAdministration/amNotificationTemplate/amNotificationTemplate';
-
+import './codeMaintenance/gtAssetHistory/gtAssetHistory';
 export default angular.module('app.components', [
     'app.nonconformance',
     'app.complainthandling',
@@ -301,6 +303,9 @@ export default angular.module('app.components', [
     'app.gtoverdueassets',
     'app.gtcalibrationhistory',
     'app.gtreprintreceipts',
+    'app.gtpmhistory',
+    'app.gtassetscurrentlyinuse',
+    'app.gtassethistory',
     'app.defaultcalibration',
     'app.gttype',
     'app.documentmanagement',
