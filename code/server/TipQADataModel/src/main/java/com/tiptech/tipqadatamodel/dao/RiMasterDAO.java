@@ -203,11 +203,13 @@ public class RiMasterDAO extends BaseDAO {
                 riMaster.setSkipDateMod(now);
                 riMaster.setSkipWhoMod(login);
             }
+            long pk = riMaster.getRiMasterPk();
             if(riMaster.getRiMasterPk() == orig.getRiMasterPk()){
                 orig.setRiMasterPk(0);
             }
             session.evict(orig);
             session.clear();
+            riMaster.setRiMasterPk(pk);
             session.update(riMaster);
         }
         if(firstHist) {

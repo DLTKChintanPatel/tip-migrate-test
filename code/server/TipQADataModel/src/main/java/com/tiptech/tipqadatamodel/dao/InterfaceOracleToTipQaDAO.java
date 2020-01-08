@@ -1,4 +1,4 @@
-// LINT_TAG 569B5D2D9E769F6968DAB4ADA9365B10C4DD18783837D0DB402902ED2EAD568C
+// LINT_TAG 2B8F0F4B8EDC854DD6074E46FF9FBE0FCB4E56EE186C51941C02B078AD067AAD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1005,7 +1005,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                 stgWorkOrderOperationSteps.setHostLastImportDate(dateUtils.getDateTime());
                                 stgWorkOrderOperationSteps.setBusinessUnit(agentInfo.getBusinessUnit());
                                 stgWorkOrderOperationSteps.setrStatus("A");
-                                stgWorkOrderOperationSteps.setTransType((String) queryResult[1]);
+                                stgWorkOrderOperationSteps.setTransType((String) queryResult[1] + "");
 
                                 stgWorkOrderOperationSteps.setStepOrder((queryResult[6] != null) ? ((BigDecimal) queryResult[6]).longValue() : 0L);
                                 stgWorkOrderOperationSteps.setStepOrderDesc((String) queryResult[7]);
