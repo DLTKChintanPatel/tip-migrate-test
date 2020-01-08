@@ -85,7 +85,7 @@
 				<text><![CDATA[Report Option:]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="443" y="24" width="82" height="20" uuid="8d16933a-4113-4ea6-a86c-fe8c0b635395"/>
+				<reportElement x="443" y="27" width="82" height="20" uuid="8d16933a-4113-4ea6-a86c-fe8c0b635395"/>
 				<textFieldExpression><![CDATA[$P{reportOption}]]></textFieldExpression>
 			</textField>
 		</band>
@@ -93,7 +93,7 @@
 	<detail>
 		<band height="65" splitType="Stretch">
 			<subreport>
-				<reportElement x="0" y="0" width="555" height="62" uuid="83ea2176-f98d-42e1-b37a-0b269afe4595"/>
+				<reportElement x="-18" y="0" width="555" height="62" uuid="83ea2176-f98d-42e1-b37a-0b269afe4595"/>
 				<dataSourceExpression><![CDATA[$P{toolTypeGroupByDataSource}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["toolTypeGroupBySubReport.jasper"]]></subreportExpression>
 			</subreport>

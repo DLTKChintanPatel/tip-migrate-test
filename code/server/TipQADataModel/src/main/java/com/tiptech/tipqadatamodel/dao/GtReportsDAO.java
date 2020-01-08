@@ -1,4 +1,4 @@
-// LINT_TAG 651D572B479374C26F35F60133D14C374677D705DE725EB58793EB5FB0C76839
+// LINT_TAG 4FFB59CC0CC79FA4971BE0613444D095FEBDA74BDD2B71DC81A905371D77D06D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2961,8 +2961,14 @@ public class GtReportsDAO {
         response = new ArrayList<>(toolCurrentlyInUseMap.values());
         if(response.isEmpty()){
             ToolCurrentlyInUseSubReportDTO groupDTO = new ToolCurrentlyInUseSubReportDTO();
+            ToolCurrentlyInUseGenericSubReportDTO subGroupDTO = new ToolCurrentlyInUseGenericSubReportDTO();
+            subGroupDTO.setGroupByName("Supplier");
+            groupDTO.setSubReportsWithGroupBy(new ArrayList<ToolCurrentlyInUseFactoryCodeGroupByDTO>());
+            groupDTO.setSubReportsWithOutGroupBy(new ArrayList<ToolCurrentlyInUseGenericSubReportDTO>());
+            groupDTO.setTransferredGroupByList(new ArrayList<ToolCurrentlyInUseGenericSubReportDTO>());
+            groupDTO.getSubReportsWithOutGroupBy().add(subGroupDTO);
             groupDTO.setGroupBy(null);
-            groupDTO.setTransaction("N/A");
+            groupDTO.setTransaction(req.getTransaction());
             response.add(groupDTO);
         }
         return response;
@@ -3051,8 +3057,14 @@ public class GtReportsDAO {
         response = new ArrayList<>(toolCurrentlyInUseMap.values());
         if(response.isEmpty()){
             ToolCurrentlyInUseSubReportDTO groupDTO = new ToolCurrentlyInUseSubReportDTO();
+            ToolCurrentlyInUseGenericSubReportDTO subGroupDTO = new ToolCurrentlyInUseGenericSubReportDTO();
+            subGroupDTO.setGroupByName("Asset Number");
+            groupDTO.setSubReportsWithGroupBy(new ArrayList<ToolCurrentlyInUseFactoryCodeGroupByDTO>());
+            groupDTO.setSubReportsWithOutGroupBy(new ArrayList<ToolCurrentlyInUseGenericSubReportDTO>());
+            groupDTO.setTransferredGroupByList(new ArrayList<ToolCurrentlyInUseGenericSubReportDTO>());
+            groupDTO.getTransferredGroupByList().add(subGroupDTO);
             groupDTO.setGroupBy(null);
-            groupDTO.setTransaction("N/A");
+            groupDTO.setTransaction(req.getTransaction());
             response.add(groupDTO);
         }
         return response;

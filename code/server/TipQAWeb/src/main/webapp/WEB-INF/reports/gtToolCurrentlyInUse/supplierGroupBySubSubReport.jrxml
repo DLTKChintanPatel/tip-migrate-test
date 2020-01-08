@@ -39,35 +39,35 @@
 	<field name="dateTaken" class="java.util.Date"/>
 	<detail>
 		<band height="26" splitType="Stretch">
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="504" y="0" width="67" height="20" uuid="4bc0c79c-aadb-46cb-ab97-2ffb289f3cc9"/>
 				<textFieldExpression><![CDATA[$F{dateTaken}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="347" y="0" width="74" height="20" uuid="3042c0d1-e1a2-438d-bb19-01e3c6e56871"/>
 				<textFieldExpression><![CDATA[$F{shipperNumber}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="278" y="0" width="59" height="20" uuid="4bae5abd-5d5b-4c36-b019-a8dfbc42365a"/>
 				<textFieldExpression><![CDATA[$F{employee}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="438" y="0" width="55" height="20" uuid="366c4972-4611-4ad9-83b6-28a908733676"/>
 				<textFieldExpression><![CDATA[$F{dateShipperDoc}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="58" y="0" width="63" height="20" uuid="16596f35-0a71-4079-bc9f-5eba4635b2d2"/>
 				<textFieldExpression><![CDATA[$F{assetDesc}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="-13" y="0" width="60" height="20" uuid="cfd0b7e9-d160-4d6e-91ca-95ec2d58ee3d"/>
 				<textFieldExpression><![CDATA[$F{assetNumber}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="198" y="0" width="66" height="20" uuid="fce9b795-21c5-4210-88fa-ce2424902a90"/>
 				<textFieldExpression><![CDATA[$F{stockRoomLocation}]]></textFieldExpression>
 			</textField>
-			<textField>
+			<textField isBlankWhenNull="true">
 				<reportElement x="139" y="0" width="43" height="20" uuid="aaa2b05a-a6e4-470e-92a5-1515c9061062"/>
 				<textFieldExpression><![CDATA[$F{stockRoom}]]></textFieldExpression>
 			</textField>

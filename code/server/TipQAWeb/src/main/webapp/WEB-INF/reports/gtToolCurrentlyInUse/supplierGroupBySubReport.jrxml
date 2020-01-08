@@ -43,7 +43,7 @@
 				<rectangle>
 					<reportElement x="-10" y="5" width="481" height="24" backcolor="#CCCCCC" uuid="ead205c8-8770-43f4-9d1d-f55c6b546762"/>
 				</rectangle>
-				<textField isBlankWhenNull="false">
+				<textField isBlankWhenNull="true">
 					<reportElement x="-10" y="10" width="96" height="15" uuid="7a9ef900-30e8-4df7-a905-251f6c01618e"/>
 					<textElement textAlignment="Center">
 						<font isBold="true"/>
@@ -153,7 +153,7 @@
 			</textField>
 			<subreport>
 				<reportElement x="-19" y="64" width="574" height="53" uuid="5e97debf-1896-4c27-8eb8-aaf84073de43"/>
-				<connectionExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{subGroupList})]]></connectionExpression>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{subGroupList})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["supplierGroupBySubSubReport.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
