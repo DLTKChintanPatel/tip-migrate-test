@@ -1,4 +1,4 @@
-// LINT_TAG DED64FA9FF6CD6590021B15F4EEE653F30ADD01C8365DDA0A5573B4EB19DDF3C
+// LINT_TAG D2667817B61315F8F4ECCE37E1C6CBA2544E161346A476125F39FEE2CCC1F3E8
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -94,8 +94,8 @@ class gtCalibrationScheduleController extends CodeMaintenanceController {
 
     prepParamsForReport () {
         let params = {
-            "dateCreatedFrom": this.record.dateCreatedFrom,
-            "dateCreatedTo":   this.record.dateCreatedTo,
+            "dateCreatedFrom": this.record.dateCreatedFrom ? this.dateToFrmtDate(this.record.dateCreatedFrom) : null,
+            "dateCreatedTo":   this.record.dateCreatedTo ? this.dateToFrmtDate(this.record.dateCreatedTo) : null,
             "toolNum":         this.record.toolNum ? this.record.toolNum : "",
             "category":        this.record.category ? this.record.category : "",
             "location":        this.record.location ? this.record.location : "",
