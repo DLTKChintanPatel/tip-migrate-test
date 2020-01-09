@@ -58,7 +58,7 @@
 				<subreportParameter name="groupByName"/>
 				<subreportParameter name="dateRange"/>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{gtPmHistoryDataSource})]]></dataSourceExpression>
-				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "gtPMHistoryForNotDateGroupBySubReport.jasper"]]></subreportExpression>
+				<subreportExpression><![CDATA["gtPMHistoryForNotDateGroupBySubReport.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
 		<band height="34">
