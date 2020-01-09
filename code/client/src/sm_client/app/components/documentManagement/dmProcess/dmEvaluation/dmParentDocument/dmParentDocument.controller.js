@@ -1039,19 +1039,21 @@ class DmParentDocumentController extends dmEvaluationController {
         // this.documentNames.push(attachmentUploadDTO.filename);
     }
 
+    // DDD: Made changes as Badri Asked in the validation to Prevent Message from Yes No message.
     validateDocument() {
         if (this.fileRef.name != this.domain.dmData.dmRecord.filename) {
-            let warningMessage = this.vari[0].CHECK_IN_DOCUMENT_WARN_ON_NEW_DOC;
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            let warningMessage = this.vari[0].CHECK_IN_DOCUMENT_ERROR_ON_NEW_DOC;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                 .then(response => {
-                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.OK) {
                         //continue
                         // this.checkIn(true);
-                        this.preparedCheckInFile(this.fileRef, this.domain.dmData.dmRecord.filename);
-                    } else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
-                        //Open file chooser
-                        this.selectFilesForCheckIn();
+                        // this.preparedCheckInFile(this.fileRef, this.domain.dmData.dmRecord.filename);
                     }
+                    // else if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                    //     //Open file chooser
+                    //     this.selectFilesForCheckIn();
+                    // }
                 });
         } else {
             // this.checkIn(true);
