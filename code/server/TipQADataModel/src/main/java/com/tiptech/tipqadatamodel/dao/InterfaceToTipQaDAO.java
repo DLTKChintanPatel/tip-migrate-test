@@ -1,4 +1,4 @@
-// LINT_TAG 8B764DA9108B88FBEFCE51E48838E403D79A3F128A4E11294FEFA1CECA788846
+// LINT_TAG 8295CC10FC89CA74A837B1CC26C6D0E12B152B29D3D891261F656871CFED7B23
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3177,6 +3177,9 @@ public class InterfaceToTipQaDAO {
 
                         Boolean saveResult = false;
                         String errorMessage = null;
+                        if(StringHelper.isNullorEmpty(gVendor.getSrCategory())){
+                            gVendor.setSrCategory(gBusinessUnit.getSrCategoryDefault());
+                        }
                         try {
                             saveResult = gVendorDAO.saveOrUpdateGVendor(gVendor);
                         } catch (Exception ex) {
