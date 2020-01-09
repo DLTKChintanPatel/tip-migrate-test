@@ -1,4 +1,4 @@
-// LINT_TAG C395337EA9D47F2F8BCC2583D8DFF9C809DAB3406D7D98A45669736979FFF0F
+// LINT_TAG EFC8548499238D4D7991B1F75E1F4ED09CA0734BC72E9E50AB1F857DC25758D9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,7 +11,7 @@ import java.util.Date;
 
 public class ToolCurrentlyInUseSubSubReportDTO {
     private String assetDesc;
-    private String assetNum;
+    private String assetNumber;
     private String stockRoom;
     private String stockRoomLocation;
     private String issueToLocationCode;
@@ -33,9 +33,9 @@ public class ToolCurrentlyInUseSubSubReportDTO {
     private Date inDateTaken;
     private Date outDateTaken;
 
-    public ToolCurrentlyInUseSubSubReportDTO(String assetNum, String assetDesc, String stockRoom, String stockRoomLocation, String issueToLocationCode, String workOrder, Date dateTaken) {
+    public ToolCurrentlyInUseSubSubReportDTO(String assetNumber, String assetDesc, String stockRoom, String stockRoomLocation, String issueToLocationCode, String workOrder, Date dateTaken) {
         this.assetDesc = assetDesc;
-        this.assetNum = assetNum;
+        this.assetNumber = assetNumber;
         this.stockRoom = stockRoom;
         this.stockRoomLocation = stockRoomLocation;
         this.issueToLocationCode = issueToLocationCode;
@@ -54,12 +54,12 @@ public class ToolCurrentlyInUseSubSubReportDTO {
         this.assetDesc = assetDesc;
     }
 
-    public String getAssetNum() {
-        return assetNum;
+    public String getAssetNumber() {
+        return assetNumber;
     }
 
-    public void setAssetNum(String assetNum) {
-        this.assetNum = assetNum;
+    public void setAssetNumber(String assetNumber) {
+        this.assetNumber = assetNumber;
     }
 
     public String getStockRoom() {

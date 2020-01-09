@@ -1,4 +1,4 @@
-// LINT_TAG 1DDEC739E82C8B05C2DD1DE7E48B6F08C71E7E50BCDF15667D1B28C81403510D
+// LINT_TAG E83B1E061716BE44D51A94FD4B3E21DCD408DE9195454E3A51825B9E05CE8E78
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2912,12 +2912,12 @@ public class GtReportsDAO {
         List<Object[]> list = query.list();
         List<ToolCurrentlyInUseSubReportDTO> response = 
                 list.stream()
-                    .collect(Collectors.groupingBy(x1 -> (String)x1[1],     // GTYPE
-                             Collectors.groupingBy(x2 -> (String)x2[12],    // FACTORY_CODE
-                             Collectors.groupingBy(x3 -> (String)x3[13],    // WORK_CENTER
-                             Collectors.groupingBy(x4 -> (String)x4[2],     // OUT_EMPLOYEE
-                             Collectors.groupingBy(x5 -> (String)x5[14],    // FIRSTNAME
-                             Collectors.groupingBy(x6 -> (String)x6[15]))))))) // LASTNAME
+                    .collect(Collectors.groupingBy(x1 -> x1[1] != null ? (String)x1[1] : "",     // GTYPE
+                             Collectors.groupingBy(x2 -> x2[12] != null ?(String)x2[12] : "",    // FACTORY_CODE
+                             Collectors.groupingBy(x3 -> x3[13] != null ?(String)x3[13] : "",    // WORK_CENTER
+                             Collectors.groupingBy(x4 -> x4[2] != null ?(String)x4[2] : "",     // OUT_EMPLOYEE
+                             Collectors.groupingBy(x5 -> x5[14] != null ?(String)x5[14] : "",    // FIRSTNAME
+                             Collectors.groupingBy(x6 -> x6[15] != null ?(String)x6[15] : ""))))))) // LASTNAME
                     .entrySet()
                     .stream()
                     .map(e1 -> new ToolCurrentlyInUseSubReportDTO(e1.getKey(), "T", "E", 
@@ -2959,6 +2959,27 @@ public class GtReportsDAO {
                             .collect(Collectors.toList())))
                         .collect(Collectors.toList())))
                     .collect(Collectors.toList());
+        
+        if(response.isEmpty()) {
+            ToolCurrentlyInUseGenericSubReportDTO genDto = new ToolCurrentlyInUseGenericSubReportDTO();
+            genDto.setGroupByName("Employee");
+            genDto.setSubGroupList(new ArrayList<>());
+            List<ToolCurrentlyInUseGenericSubReportDTO> genDtoList = new ArrayList<>();
+            genDtoList.add(genDto);
+            ToolCurrentlyInUseWorkCenterGroupByDTO wcDto = new ToolCurrentlyInUseWorkCenterGroupByDTO();
+            wcDto.setSubGroups(genDtoList);
+            List<ToolCurrentlyInUseWorkCenterGroupByDTO> wcDtoList = new ArrayList<>();
+            wcDtoList.add(wcDto);
+            ToolCurrentlyInUseFactoryCodeGroupByDTO fcDto = new ToolCurrentlyInUseFactoryCodeGroupByDTO();
+            fcDto.setWorkCenterSubGroups(wcDtoList);
+            List<ToolCurrentlyInUseFactoryCodeGroupByDTO> fcDtoList = new ArrayList<>();
+            fcDtoList.add(fcDto);
+            ToolCurrentlyInUseSubReportDTO mainDto = new ToolCurrentlyInUseSubReportDTO();
+            mainDto.setTransaction("E");
+            mainDto.setGroupBy("T");
+            mainDto.setSubReportsWithGroupBy(fcDtoList);
+            response.add(mainDto);
+        }
         
         return response;
     }
@@ -3019,10 +3040,10 @@ public class GtReportsDAO {
         List<Object[]> list = query.list();
         List<ToolCurrentlyInUseSubReportDTO> response = 
                 list.stream()
-                    .collect(Collectors.groupingBy(x1 -> (String)x1[1],     // GTYPE
-                             Collectors.groupingBy(x4 -> (String)x4[2],     // OUT_EMPLOYEE
-                             Collectors.groupingBy(x5 -> (String)x5[14],    // FIRSTNAME
-                             Collectors.groupingBy(x6 -> (String)x6[15])))))// LASTNAME
+                    .collect(Collectors.groupingBy(x1 -> x1[1] != null ? (String)x1[1] : "",     // GTYPE
+                             Collectors.groupingBy(x4 -> x4[2] != null ?(String)x4[2] : "",     // OUT_EMPLOYEE
+                             Collectors.groupingBy(x5 -> x5[14] != null ?(String)x5[14] : "",    // FIRSTNAME
+                             Collectors.groupingBy(x6 -> x6[15] != null ?(String)x6[15] : "")))))// LASTNAME
                     .entrySet()
                     .stream()
                     .map(e1 -> new ToolCurrentlyInUseSubReportDTO(e1.getKey(), "E",
@@ -3054,6 +3075,18 @@ public class GtReportsDAO {
                                           .collect(Collectors.toList())))))
                       .collect(Collectors.toList())))
                 .collect(Collectors.toList());
+        
+        if(response.isEmpty()) {
+            ToolCurrentlyInUseGenericSubReportDTO genDto = new ToolCurrentlyInUseGenericSubReportDTO();
+            genDto.setGroupByName("Employee");
+            genDto.setSubGroupList(new ArrayList<>());
+            List<ToolCurrentlyInUseGenericSubReportDTO> genDtoList = new ArrayList<>();
+            genDtoList.add(genDto);
+            ToolCurrentlyInUseSubReportDTO mainDto = new ToolCurrentlyInUseSubReportDTO();
+            mainDto.setTransaction("E");
+            mainDto.setSubReportsWithOutGroupBy(genDtoList);
+            response.add(mainDto);
+        }
                 
         return response;
     }
@@ -3117,7 +3150,7 @@ public class GtReportsDAO {
         if(results != null && !results.isEmpty()) {
             for(Object[] result : results) {
                 ToolCurrentlyInUseSubSubReportDTO subSubGroupDTO = new ToolCurrentlyInUseSubSubReportDTO();
-                subSubGroupDTO.setAssetNum((String) result[0]);
+                subSubGroupDTO.setAssetNumber((String) result[0]);
                 subSubGroupDTO.setAssetDesc((String) result[11]);
                 subSubGroupDTO.setStockRoom((String) result[9]);
                 subSubGroupDTO.setStockRoomLocation((String) result[8]);

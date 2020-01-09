@@ -1,4 +1,4 @@
-// LINT_TAG 86F502E31D21C261FA65425751106F8CDAD72C15E8CB783759A21E6B9A49B8CC
+// LINT_TAG 382AFC0F8E6F60644C84727AED9EEFF57CBB39BFEF2742D9A444D43E9D88729B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1306,7 +1306,7 @@ public class GageAndToolController {
                 response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
             }
         } catch (Exception e) {
-            logger.error("Error in Tool Currently In Use Report generation: " + e.getMessage());
+            logger.error("Error in Assets Currently In Use Report generation: " + e.getMessage());
             HttpHeaders headers = new HttpHeaders();
             headers.setContentDispositionFormData("", "");
             byte[] contents = new byte[0];
