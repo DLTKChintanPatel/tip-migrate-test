@@ -1,4 +1,4 @@
-// LINT_TAG A798B7506826D5FD84821E83EE5A5484FB7E65380C0A34032261F0CF768F1F2A
+// LINT_TAG 235E0D365200F4C6A84824AF838D414B3F4CE740DB0A7A03FB755BD55606572C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDepartments;
@@ -19,6 +19,7 @@ import org.springframework.stereotype.Repository;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
+import org.hibernate.Transaction;
 import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "StgDepartmentDAO")
@@ -70,25 +71,32 @@ public class StgDepartmentDAO {
                                      AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception {
         Boolean response = false;
         Session session = null;
+        Transaction tx = null;
         try {
-            session = sessionFactory.getCurrentSession();
+            session = sessionFactory.openSession();
             validateStgDepartment(stgDepartment, logId, agentInfo, logs);
             if (stgDepartment.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
+                tx = session.beginTransaction();
+                tx.setTimeout(10000);
                 if (isNewRecord) {
                     session.save(stgDepartment);
                 } else {
                     session.update(stgDepartment);
                 }
+                tx.commit();
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved Department record: " + stgDepartment.getDeptCode(), logs);
             }
             response = true;
         } catch (Exception e) {
+            if(tx != null){
+                tx.rollback();
+            }
             stgDepartment.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved Department record: " + stgDepartment.getDeptCode() + "; Exception: " + e.getMessage(), logs);
         } finally {
-
+            session.close();
         }
         return response;
     }
