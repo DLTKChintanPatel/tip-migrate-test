@@ -1,4 +1,4 @@
-// LINT_TAG 5FBD31D87FD7B73578BF97D0AC3549B733E82C54D807BAC26117E0A4C36FC5A8
+// LINT_TAG 2EE38F20E7B10AC6397533209D46CDC123D2854201092846E73B7BAC2F962AB3
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -26,6 +26,7 @@ class gtAssetHistoryController extends CodeMaintenanceController {
         this.record = {};
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
+        this.screenIsViewOnly = !this.userData.gtData.gtAccessMap.GTfrmGtHistInUseRpt245.accessType || this.userData.gtData.gtAccessMap.GTfrmGtHistInUseRpt245.accessType != 'E';
         this.initialization();
         this.activate();
     }
@@ -207,7 +208,7 @@ class gtAssetHistoryController extends CodeMaintenanceController {
 
     supplierFindFormGridClickOK ( selectedRow ) {
         angular.element( '#supplierQuery' ).modal( 'hide' );
-        if (!this.isEmployeeTransactionEnabled && !this.isTransferTransactionEnabled) {
+        if (!this.isEmployeeTransactionEnabled && !this.isTransferTransactionEnabled && !this.screenIsViewOnly) {
             this.record.supplier = selectedRow.supplierNumber;
         }
     }
@@ -222,7 +223,7 @@ class gtAssetHistoryController extends CodeMaintenanceController {
             $log.info("getSupplierName result: ", data);
             self.siteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
             if (self.siteCodeList) {
-                if (!this.isEmployeeTransactionEnabled && !this.isTransferTransactionEnabled) {
+                if (!this.isEmployeeTransactionEnabled && !this.isTransferTransactionEnabled && !this.screenIsViewOnly) {
                     this.record.siteCode = '';
                 }
             }
@@ -238,7 +239,7 @@ class gtAssetHistoryController extends CodeMaintenanceController {
 
     locationFindFormGridClickOK(data) {
         angular.element('#locationQuery').modal('hide');
-        if (!this.isSupplierTransactionEnabled && !this.isTransferTransactionEnabled) {
+        if (!this.isSupplierTransactionEnabled && !this.isTransferTransactionEnabled && !this.screenIsViewOnly) {
             this.record.locationCode = data[0].locateCode;
         }
     }
@@ -250,7 +251,7 @@ class gtAssetHistoryController extends CodeMaintenanceController {
 
     projectFindFormGridClickOK ( selectedRow ) {
         angular.element( '#projectQuery' ).modal( 'hide' );
-        if (!this.isSupplierTransactionEnabled && !this.isTransferTransactionEnabled) {
+        if (!this.isSupplierTransactionEnabled && !this.isTransferTransactionEnabled && !this.screenIsViewOnly) {
             this.record.project = selectedRow[0].project;
         }
     }
@@ -263,10 +264,12 @@ class gtAssetHistoryController extends CodeMaintenanceController {
 
     loginIdFindFormGridClickOK(data) {
         angular.element('#loginIdQuery').modal('hide');
-        if (this.isCheckedInEmployee == true) {
-            this.record.checkedInBy = data[0].loginId;
-        } else {
-            this.record.checkedOutBy = data[0].loginId;
+        if (!this.screenIsViewOnly) {
+            if (this.isCheckedInEmployee == true) {
+                this.record.checkedInBy = data[0].loginId;
+            } else {
+                this.record.checkedOutBy = data[0].loginId;
+            }
         }
     }
     openAssetTypeFindForm() {
@@ -277,7 +280,9 @@ class gtAssetHistoryController extends CodeMaintenanceController {
     toolTypeFindFormGridClickOK(row) {
         angular.element( '#toolTypeFindFormQuery' ).modal( 'hide' );
         if (row.length > 0) {
-            this.record.gtype = row[0].gtype;
+            if (!this.screenIsViewOnly) {
+                this.record.gtype = row[0].gtype;
+            }
         }
     }
 
@@ -289,7 +294,9 @@ class gtAssetHistoryController extends CodeMaintenanceController {
     stockRoomFindFormGridClickOK(row) {
         angular.element( '#stockRoomFindFormQuery' ).modal( 'hide' );
         if (row.length > 0) {
-            this.record.stockRoom = row[0].stockRoom;
+            if (!this.screenIsViewOnly) {
+                this.record.stockRoom = row[0].stockRoom;
+            }
         }
     }
 
@@ -299,9 +306,9 @@ class gtAssetHistoryController extends CodeMaintenanceController {
     }
 
     workCenterFindFormGridClickOK(row) {
-        this.record.workCenter = row.workCenter;
-        if (!this.isSupplierTransactionEnabled && !this.isTransferTransactionEnabled) {
-            angular.element( '#workCenterQuery' ).modal( 'hide' );
+        angular.element( '#workCenterQuery' ).modal( 'hide' );
+        if (!this.isSupplierTransactionEnabled && !this.isTransferTransactionEnabled && !this.screenIsViewOnly) {
+            this.record.workCenter = row.workCenter;
         }
     }
 
@@ -312,7 +319,7 @@ class gtAssetHistoryController extends CodeMaintenanceController {
 
     selectWorkOrderFind ( selectedRow ) {
         angular.element( '#WorkOrderFind' ).modal( 'hide' );
-        if (!this.isSupplierTransactionEnabled && !this.isTransferTransactionEnabled) {
+        if (!this.isSupplierTransactionEnabled && !this.isTransferTransactionEnabled && !this.screenIsViewOnly) {
             this.record.workOrder = selectedRow.workOrder;
         }
     }
@@ -324,7 +331,9 @@ class gtAssetHistoryController extends CodeMaintenanceController {
 
     stockRoomLocFindFormGridClickOK(rows) {
         if (rows.length > 0) {
-            this.record.location = rows[0].location;
+            if (!this.screenIsViewOnly) {
+                this.record.location = rows[0].location;
+            }
         }
         angular.element( '#stockRoomFamilyQuery' ).modal( 'hide' );
     }
@@ -336,7 +345,9 @@ class gtAssetHistoryController extends CodeMaintenanceController {
 
     assetNumberFindFormGridClickOK(rows) {
         if (rows.length > 0) {
-            this.record.toolNum = rows[0].toolNum;
+            if (!this.screenIsViewOnly) {
+                this.record.toolNum = rows[0].toolNum;
+            }
         }
         angular.element( '#assetNumberQuery' ).modal( 'hide' );
     }
@@ -348,7 +359,7 @@ class gtAssetHistoryController extends CodeMaintenanceController {
 
     factoryFindFormGridClickOK ( selectedRow ) {
         angular.element( '#factoryQuery' ).modal( 'hide' );
-        if (!this.isSupplierTransactionEnabled && !this.isTransferTransactionEnabled) {
+        if (!this.isSupplierTransactionEnabled && !this.isTransferTransactionEnabled && !this.screenIsViewOnly) {
             this.record.factoryCode = selectedRow[0].factoryCode;
         }
     }

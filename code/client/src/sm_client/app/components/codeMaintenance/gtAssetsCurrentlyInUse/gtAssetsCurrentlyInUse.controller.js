@@ -1,4 +1,4 @@
-// LINT_TAG FBCD738C69475AA9BC027C16A2F1DB376806FC6D78EACEEF9F68C8841D01E104
+// LINT_TAG B8113844F54DA36BE5E872D3516CB25C77099102088166616080D1242DE096FB
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -23,7 +23,7 @@ class gtAssetsCurrentlyInUseController extends CodeMaintenanceController {
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
         this.record = {};
-        //this.screenIsViewOnly = !this.userData.menuAccessMap.SFEfrmManufacturingPlan822 || this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType != 'E'
+        this.screenIsViewOnly = !this.userData.gtData.gtAccessMap.GTfrmGtCurrInUseRpt245 || this.userData.gtData.gtAccessMap.GTfrmGtCurrInUseRpt245.accessType != 'E';
         this.activate();
     }
 
@@ -48,28 +48,33 @@ class gtAssetsCurrentlyInUseController extends CodeMaintenanceController {
             this.record.locationCode = null;
             this.record.siteCode = null;
             this.record.supplier = null;
-            this.record.shipperDocDate = null;
+            this.record.shipperDocFrom = null;
+            this.record.shipperDocTo = null;
             this.record.shipperNumber = null;
             this.record.groupByFactoryCode = false;
             this.record.showQuery = false;
         }
     }
 
-    monthDiff(d1, d2) {
-        var months;
-        months = (d2.getFullYear() - d1.getFullYear()) * 12;
-        months -= d1.getMonth() + 1;
-        months += d2.getMonth();
-        return months;
+    monthDiff(fromDate, toDate) {
+        if (!fromDate || !toDate) {
+            return -1;
+        } else {
+            return (toDate - fromDate) / (1000 * 60 * 60 * 24);
+        }
     }
 
     triggerReport() {
         let dateTakenDiff = this.monthDiff(this.record.dateTakenFrom, this.record.dateTakenTo);
         var dateDueDiff = 1;
+        var shipperDocDiff = 1;
         if (this.record.dateDueFrom && this.record.dateDueTo) {
             dateDueDiff = this.monthDiff(this.record.dateDueFrom, this.record.dateDueTo);
         }
-        if (dateTakenDiff >= 0 && dateDueDiff >= 0) {
+        if (this.record.shipperDocFrom && this.record.shipperDocTo) {
+            shipperDocDiff = this.monthDiff(this.record.shipperDocFrom, this.record.shipperDocTo);
+        }
+        if (dateTakenDiff >= 0 && dateDueDiff >= 0 && shipperDocDiff >= 0) {
             this.downloadReport();
         } else {
             this.messageDialogBoxService.show(this.vari[0].ENTER_VALID_DATE_RANGE, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -102,20 +107,21 @@ class gtAssetsCurrentlyInUseController extends CodeMaintenanceController {
             "transaction":        this.record.transaction || "",
             "toolNum":            this.record.toolNum || "",
             "stockRoomLocation":  this.record.stockRoomLocation || "",
-            "employee":           this.record.employee || "",
+            "employee":           this.record.employee ? this.record.employee.toLowerCase() : "",
             "dateDueFrom":        this.record.dateDueFrom ? this.dateToFrmtDate(this.record.dateDueFrom) : null,
             "dateDueTo":          this.record.dateDueTo ? this.dateToFrmtDate(this.record.dateDueTo) : null,
             "factoryCode":        this.record.factoryCode || "",
             "locationCode":       this.record.locationCode || "",
             "siteCode":           this.record.siteCode || "",
             "supplier":           this.record.supplier || "",
-            "shipperDocDate":     this.record.shipperDocDate ? this.dateToFrmtDate(this.record.shipperDocDate) : null,
+            "shipperDocFrom":     this.record.shipperDocFrom ? this.dateToFrmtDate(this.record.shipperDocFrom) : null,
+            "shipperDocTo":       this.record.shipperDocTo ? this.dateToFrmtDate(this.record.shipperDocTo) : null,
             "shipperNumber":      this.record.shipperNumber || "",
             "gtype":              this.record.gtype || "",
             "stockRoom":          this.record.stockRoom || "",
             "businessUnit":       this.userData.businessUnit,
-            "groupByFactoryCode": this.record.groupByFactoryCode,
-            "showQuery":          this.record.showQuery
+            "groupByFactoryCode": this.record.groupByFactoryCode ? "T" : "F",
+            "showQuery":          this.record.showQuery ? "T" : "F"
         };
 
         return params;
@@ -128,7 +134,7 @@ class gtAssetsCurrentlyInUseController extends CodeMaintenanceController {
 
     toolTypeFindFormGridClickOK(row) {
         angular.element( '#toolTypeFindFormQuery' ).modal( 'hide' );
-        if (row && row.length > 0) {
+        if (row && row.length > 0 && !this.screenIsViewOnly) {
             this.record.gtype = row[0].gtype;
         }
     }
@@ -140,7 +146,7 @@ class gtAssetsCurrentlyInUseController extends CodeMaintenanceController {
 
     stockRoomFindFormGridClickOK(row) {
         angular.element( '#stockRoomFindFormQuery' ).modal( 'hide' );
-        if (row && row.length > 0) {
+        if (row && row.length > 0 && !this.screenIsViewOnly) {
             this.record.stockRoom = row[0].stockRoom;
         }
     }
@@ -152,7 +158,7 @@ class gtAssetsCurrentlyInUseController extends CodeMaintenanceController {
 
     loginIdFindFormGridClickOK(rows) {
         angular.element('#loginIdQuery').modal('hide');
-        if (rows && rows.length > 0) {
+        if (rows && rows.length > 0 && !this.screenIsViewOnly) {
             this.record.employee = rows[0].loginId;
         }
     }
@@ -163,7 +169,7 @@ class gtAssetsCurrentlyInUseController extends CodeMaintenanceController {
     }
 
     factoryFindFormGridClickOK ( selectedRow ) {
-        if (selectedRow && selectedRow.length > 0) {
+        if (selectedRow && selectedRow.length > 0 && !this.screenIsViewOnly) {
             this.record.factoryCode = selectedRow[0].factoryCode;
         }
         angular.element( '#factoryQuery' ).modal( 'hide' );
@@ -176,7 +182,7 @@ class gtAssetsCurrentlyInUseController extends CodeMaintenanceController {
 
     supplierFindFormGridClickOK ( selectedRow ) {
         angular.element( '#supplierQuery' ).modal( 'hide' );
-        if (selectedRow && selectedRow.supplierNumber) {
+        if (selectedRow && selectedRow.supplierNumber && !this.screenIsViewOnly) {
             this.record.supplier = selectedRow.supplierNumber;
         }
     }
@@ -205,7 +211,7 @@ class gtAssetsCurrentlyInUseController extends CodeMaintenanceController {
 
     locationFindFormGridClickOK(data) {
         angular.element('#locationQuery').modal('hide');
-        if (data && data.length > 0 && this.record.transaction == 'E') {
+        if (data && data.length > 0 && this.record.transaction == 'E' && !this.screenIsViewOnly) {
             this.record.locationCode = data[0].locateCode;
         }
     }
@@ -216,7 +222,7 @@ class gtAssetsCurrentlyInUseController extends CodeMaintenanceController {
     }
 
     stockRoomLocFindFormGridClickOK(rows) {
-        if (rows && rows.length > 0) {
+        if (rows && rows.length > 0 && !this.screenIsViewOnly) {
             this.record.stockRoomLocation = rows[0].location;
         }
         angular.element( '#stockRoomFamilyQuery' ).modal( 'hide' );
@@ -227,13 +233,15 @@ class gtAssetsCurrentlyInUseController extends CodeMaintenanceController {
             this.record.siteCode = null;
             this.record.supplier = null;
             this.record.shipperNumber = null;
-            this.record.shipperDocDate = null;
+            this.record.shipperDocFrom = null;
+            this.record.shipperDocTo = null;
         } else {
             if (this.record.transaction == 'T') {
                 this.record.siteCode = null;
                 this.record.supplier = null;
                 this.record.shipperNumber = null;
-                this.record.shipperDocDate = null;
+                this.record.shipperDocFrom = null;
+                this.record.shipperDocTo = null;
                 this.record.dateDueFrom = null;
                 this.record.dateDueTo = null;
             }
@@ -250,7 +258,7 @@ class gtAssetsCurrentlyInUseController extends CodeMaintenanceController {
     }
 
     assetNumberFindFormGridClickOK(rows) {
-        if (rows && rows.length > 0) {
+        if (rows && rows.length > 0 && !this.screenIsViewOnly) {
             this.record.toolNum = rows[0].toolNum;
         }
         angular.element( '#assetNumberQuery' ).modal( 'hide' );
@@ -262,7 +270,7 @@ class gtAssetsCurrentlyInUseController extends CodeMaintenanceController {
     }
 
     workCenterFindFormGridClickOK(row) {
-        if (row && this.record.transaction == 'E') {
+        if (row && this.record.transaction == 'E' && !this.screenIsViewOnly) {
             this.record.workCenter = row.workCenter;
         }
         angular.element( '#workCenterQuery' ).modal( 'hide' );
