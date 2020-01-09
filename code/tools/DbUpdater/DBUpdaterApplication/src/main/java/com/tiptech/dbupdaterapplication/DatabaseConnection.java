@@ -91,8 +91,14 @@ public class DatabaseConnection {
         if(connectionSettings == null) return;
         String serverName = null;
         if("mssql".equalsIgnoreCase(databaseType)) {
-            String[] connectionUrl = connectionSettings.getConnectionUrl().split(";instanceName=");
+            String connectionString = connectionSettings.getConnectionUrl();
+            connectionString = connectionString.replace("jdbc:sqlserver://","");
+            if(connectionString.contains("databaseName")) {
+                connectionString = connectionString.split(";databaseName")[0];
+            }
+            String [] connectionUrl = connectionString.split(";instanceName=");
             serverName = connectionSettings.getConnectionUrl();
+
             if (connectionUrl.length == 2) {
                 serverName = connectionUrl[0] + "\\" + connectionUrl[1];
             }
@@ -183,7 +189,7 @@ public class DatabaseConnection {
                     while ((s = stdError.readLine()) != null) {
                         if(!s.isEmpty()) {
                             Log.appendLog(file.getName() + " : Error");
-                            throw new Exception("Error running SQL");
+                            throw new Exception("SQL error");
                         }
                     }
 

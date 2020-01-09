@@ -13,6 +13,11 @@ public class ConnectionSettings implements Serializable {
     }
 
     public ConnectionSettings(String connectionUrl, String userName, String password, String databaseName, String databaseType) {
+        if(connectionUrl.contains("jdbc:sqlserver://")) {
+            connectionUrl = connectionUrl.replace("jdbc:sqlserver://","");
+        } else if(connectionUrl.contains("jdbc:oracle:thin:@")) {
+            connectionUrl = connectionUrl.replace("jdbc:oracle:thin:@","");
+        }
         this.connectionUrl = connectionUrl;
         this.userName = userName;
         this.password = password;
