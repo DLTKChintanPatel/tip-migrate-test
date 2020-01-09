@@ -200,8 +200,8 @@ public class MainMenu extends JFrame {
                 String input = scanner.nextLine();
                 String[] splittedLine = input.split(": ");
                 if(splittedLine.length != 2) continue;
-                if("TipQA-DB-Compatible-Version".equalsIgnoreCase(splittedLine[0])) {
-                    return splittedLine[1];
+                if("Build-Number".equalsIgnoreCase(splittedLine[0])) {
+                    return splittedLine[1].split("-")[0];
                 }
             }
             return  null;

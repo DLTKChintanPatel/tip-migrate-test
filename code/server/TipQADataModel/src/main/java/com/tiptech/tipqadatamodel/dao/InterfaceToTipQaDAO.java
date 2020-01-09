@@ -1,4 +1,4 @@
-// LINT_TAG 9EE0EA40856FBC911FE7A9AC80580DB8FDDDF062ADBC96B22EED9D343DE3E9C6
+// LINT_TAG 8295CC10FC89CA74A837B1CC26C6D0E12B152B29D3D891261F656871CFED7B23
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3177,6 +3177,9 @@ public class InterfaceToTipQaDAO {
 
                         Boolean saveResult = false;
                         String errorMessage = null;
+                        if(StringHelper.isNullorEmpty(gVendor.getSrCategory())){
+                            gVendor.setSrCategory(gBusinessUnit.getSrCategoryDefault());
+                        }
                         try {
                             saveResult = gVendorDAO.saveOrUpdateGVendor(gVendor);
                         } catch (Exception ex) {
@@ -3721,7 +3724,7 @@ public class InterfaceToTipQaDAO {
                             clauseText = w.toString();
                         }
 
-                        mtsn = memosDAO.updateMemo("G", clauseText, businessUnit, mtsn);
+                        mtsn = memosDAO.updateMemoUsingTransaction("G", clauseText, businessUnit, mtsn);//ToDO: Needs Testing. 
                         gClauseCode.setClauseMtsn(mtsn);
 
                         Blob attachment = stgClauseCode.getFileAttachment();
