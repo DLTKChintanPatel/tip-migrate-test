@@ -27,14 +27,14 @@
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
-                    <input type="text"  ng-disabled="vm.screenIsViewOnly" class="form-control uppercase" name="none" autocomplete="off" ng-model="vm.record.toolNum">
+                    <input type="text"  ng-disabled="vm.screenIsViewOnly" class="form-control" capitalize="true" name="none" autocomplete="off" ng-model="vm.record.toolNum">
                     <span ng-click="vm.openAssetNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM_LOCATION}}">{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
-                    <input type="text"  ng-disabled="vm.screenIsViewOnly" class="form-control uppercase" ng-model="vm.record.stockRoomLocation" name="none" autocomplete="off">
+                    <input type="text"  ng-disabled="vm.screenIsViewOnly" class="form-control" capitalize="true" ng-model="vm.record.stockRoomLocation" name="none" autocomplete="off">
                     <span ng-click="vm.openStockRoomLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
@@ -48,7 +48,7 @@
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SHIPPER_NUMBER}}">{{vm.vari[0].SHIPPER_NUMBER}}</label>
-                    <input type="text" ng-disabled="vm.record.transaction != 'S' || vm.screenIsViewOnly" class="form-control uppercase" ng-model="vm.record.shipperNumber" autocomplete="off">
+                    <input type="text" ng-disabled="vm.record.transaction != 'S' || vm.screenIsViewOnly" class="form-control" capitalize="true" ng-model="vm.record.shipperNumber" autocomplete="off">
                 </div>
             </div>
             <fieldset class="scheduler-border">
@@ -84,7 +84,7 @@
             <div class="row">
                 <div class="col-md-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FACTORY_CODE}}">{{vm.vari[0].FACTORY_CODE}}</label>
-                    <input ng-disabled="vm.record.transaction != 'E' || vm.screenIsViewOnly" type="text" class="form-control uppercase"
+                    <input ng-disabled="vm.record.transaction != 'E' || vm.screenIsViewOnly" type="text" class="form-control" capitalize="true"
                         ng-model="vm.record.factoryCode" name="none" autocomplete="off">
                     <span ng-click="vm.openFactoryCodeFindForm()"
                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
@@ -94,14 +94,14 @@
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_CENTER}}">{{vm.vari[0].WORK_CENTER}}</label>
-                    <input type="text" ng-disabled="vm.record.transaction != 'E' || vm.screenIsViewOnly" class="form-control uppercase" ng-model="vm.record.workCenter" name="none" autocomplete="off">
+                    <input type="text" ng-disabled="vm.record.transaction != 'E' || vm.screenIsViewOnly" class="form-control" capitalize="true" ng-model="vm.record.workCenter" name="none" autocomplete="off">
                     <span ng-click="vm.openWorkCenterFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
-                    <input type="text" ng-disabled="vm.record.transaction != 'S' || vm.screenIsViewOnly" class="form-control uppercase" list="supplierMRUList" ng-model="vm.record.supplier" ng-blur="vm.supplierChanged()" capitalize="true" name="none" autocomplete="off">
+                    <input type="text" ng-disabled="vm.record.transaction != 'S' || vm.screenIsViewOnly" class="form-control" capitalize="true" list="supplierMRUList" ng-model="vm.record.supplier" ng-blur="vm.supplierChanged()" capitalize="true" name="none" autocomplete="off">
                     <span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     <datalist id="supplierMRUList">
                         <option ng-repeat="mruData in vm.supplierMRUValues" value="{{mruData}}"></option>
@@ -111,7 +111,7 @@
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SITE_CODE}}">{{vm.vari[0].SITE_CODE}}</label>
-                    <select ng-disabled="vm.record.transaction != 'S' || !vm.record.supplier || vm.screenIsViewOnly" class="form-control uppercase" ng-model="vm.record.siteCode">
+                    <select ng-disabled="vm.record.transaction != 'S' || !vm.record.supplier || vm.screenIsViewOnly" class="form-control" capitalize="true" ng-model="vm.record.siteCode">
                         <option ng-repeat="select in vm.siteCodeList" value="{{select}}">{{select}}</option>
                     </select> 
                 </div>
@@ -119,7 +119,7 @@
             <div class="row">
                 <div class="col-md-12 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ISSUED_TO_LOCATION_CODE}}">{{vm.vari[0].ISSUED_TO_LOCATION_CODE}}</label>
-                    <input type="text" ng-disabled="vm.record.transaction != 'E' || vm.screenIsViewOnly" class="form-control uppercase" ng-model="vm.record.locationCode" name="none" autocomplete="off">
+                    <input type="text" ng-disabled="vm.record.transaction != 'E' || vm.screenIsViewOnly" class="form-control" capitalize="true" ng-model="vm.record.locationCode" name="none" autocomplete="off">
                     <span ng-click="vm.openLocationCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
@@ -129,7 +129,7 @@
                 <div class="row">
                     <div class="col-md-12 col-sm-12">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_TYPE}}">{{vm.vari[0].ASSET_TYPE}}</label>
-                        <input type="text" ng-disabled="vm.screenIsViewOnly" class="form-control uppercase" ng-model="vm.record.gtype" name="none" autocomplete="off">
+                        <input type="text" ng-disabled="vm.screenIsViewOnly" class="form-control" capitalize="true" ng-model="vm.record.gtype" name="none" autocomplete="off">
                         <span ng-click="vm.openAssetTypeFindForm()"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -138,7 +138,7 @@
                 <div class="row">
                     <div class="col-md-12 col-sm-12">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM}}">{{vm.vari[0].STOCK_ROOM}}</label>
-                        <input type="text" ng-disabled="vm.screenIsViewOnly" class="form-control uppercase" ng-model="vm.record.stockRoom" name="none" autocomplete="off" maxlength="2">
+                        <input type="text" ng-disabled="vm.screenIsViewOnly" class="form-control" capitalize="true" ng-model="vm.record.stockRoom" name="none" autocomplete="off" maxlength="2">
                         <span ng-click="vm.openStockRoomForm()"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -175,7 +175,7 @@
                 <div class="row">
                     <div class="col-md-12">
                         <input type="checkbox" ng-disabled="vm.record.transaction != 'E' || vm.screenIsViewOnly" ng-model="vm.record.groupByFactoryCode" />
-                        <label>{{vm.vari[0].GROUP_BY_FACTORY_CODE_WORK_CENTER}}</label>
+                        <label>{{vm.vari[0].FACTORY_CODE_OR_WORK_CENTER}}</label>
                     </div>
                 </div>
             </fieldset>

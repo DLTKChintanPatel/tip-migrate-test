@@ -1,4 +1,4 @@
-// LINT_TAG 77913C23C85AE8724030DA6F9EC37FBF80DF9D7EF76F5E93E2C563C83710B7D6
+// LINT_TAG B8113844F54DA36BE5E872D3516CB25C77099102088166616080D1242DE096FB
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -107,7 +107,7 @@ class gtAssetsCurrentlyInUseController extends CodeMaintenanceController {
             "transaction":        this.record.transaction || "",
             "toolNum":            this.record.toolNum || "",
             "stockRoomLocation":  this.record.stockRoomLocation || "",
-            "employee":           this.record.employee || "",
+            "employee":           this.record.employee ? this.record.employee.toLowerCase() : "",
             "dateDueFrom":        this.record.dateDueFrom ? this.dateToFrmtDate(this.record.dateDueFrom) : null,
             "dateDueTo":          this.record.dateDueTo ? this.dateToFrmtDate(this.record.dateDueTo) : null,
             "factoryCode":        this.record.factoryCode || "",
