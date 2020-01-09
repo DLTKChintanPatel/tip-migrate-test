@@ -1,4 +1,4 @@
-// LINT_TAG 292FB12E0F190673D69182596E57CC15ADD9F6E51DAF20DCD3CE35853771120D
+// LINT_TAG B3C6E95125FCE475DCBD5007C66E84B7E6A5426C29E3731D0228DEC19A47BF6E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -10,6 +10,11 @@ import { openCauseCodeFindForm } from '../../common/causeCodeFindForm/causeCodeF
 import { openCaCodeFindForm } from '../../common/caCodeFindForm/caCodeFindForm.controller';
 import { openCaCategoryFindForm } from '../../common/caCategoryFindForm/caCategoryFindForm.controller';
 import { openProcessCodeFindForm } from '../../common/processCodeFindForm/processCodeFindForm.controller';
+import { openBinLocationFindForm } from '../../common/binLocationFindForm/binLocationFindForm.controller';
+import { openDefectCodeFindForm } from '../../common/defectCodeFindForm/defectCodeFindForm.controller';
+import { openDispositionCodeFindForm } from '../../common/dispositionCodeFindForm/dispositionCodeFindForm.controller';
+import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindForm.controller';
+import { openProcedureCodeFindForm } from '../../common/procedureCodeFindForm/procedureCodeFindForm.controller';
 
 // var qbContext;
 var qbc;
@@ -45,7 +50,7 @@ class QueryBuilderController extends ComponentController {
         this.useDefault = true;
         this.showList = true;
         this.quickFindCol = null;
-        this.findFormLoaded = {};
+        this.findFormLoad = {};
         this.sortableOptionsQueryView = {
             "connectWith": '#QueryParentId .tipitem',
             'ui-floating': true,
@@ -1603,17 +1608,19 @@ class QueryBuilderController extends ComponentController {
     }
 
     landCancel() {
-        if (qbc.findElementId >= 0) {
-            angular.element('#queryBuildTab').trigger('click');
-        } else {
-            angular.element('#queryFindTab').trigger('click');
-        }
+        this.$timeout( () => {
+            if (qbc.findElementId >= 0) {
+                angular.element('#queryBuildTab').trigger('click');
+            } else {
+                angular.element('#queryFindTab').trigger('click');
+            }
+        }, 0);
     }
 
     locationFindForm(elementId, multi) {
         qbc.findElementId = elementId;
         qbc.findElementMulti = multi;
-        qbc.findFormLoaded.location = true;
+        qbc.findFormLoad.location = true;
         qbc.$timeout( () => {
             angular.element( '#locationQuery' ).modal( 'show' );
             let modType = null;
@@ -1666,13 +1673,14 @@ class QueryBuilderController extends ComponentController {
         qbc.setFindValue(res);
     }
     locationFindFormClickCancel() {
+        angular.element( '#locationQuery' ).modal( 'hide' );
         this.landCancel();
     }
 
     defectLocationFindForm(elementId, multi) {
         qbc.findElementId = elementId;
         qbc.findElementMulti = multi;
-        qbc.findFormLoaded.defectLocation = true;
+        qbc.findFormLoad.defectLocation = true;
         qbc.$timeout( () => {
             angular.element( '#defectLocationQuery' ).modal( 'show' );
             let modType = null;
@@ -1708,13 +1716,14 @@ class QueryBuilderController extends ComponentController {
         qbc.setFindValue(res);
     }
     defectLocationFindFormGridClickCancel() {
+        angular.element( '#defectLocationQuery' ).modal( 'hide' );
         this.landCancel();
     }
 
     workCenterFindForm(elementId, multi) {
         qbc.findElementId = elementId;
         qbc.findElementMulti = multi;
-        qbc.findFormLoaded.workCenter = true;
+        qbc.findFormLoad.workCenter = true;
         qbc.$timeout( () => {
             openWorkCenterFindForm(qbc, multi);
         });
@@ -1738,7 +1747,7 @@ class QueryBuilderController extends ComponentController {
     causeCodeFindForm(elementId, multi) {
         qbc.findElementId = elementId;
         qbc.findElementMulti = multi;
-        qbc.findFormLoaded.causeCode = true;
+        qbc.findFormLoad.causeCode = true;
         qbc.$timeout( () => {
             angular.element( '#causeCodeQuery' ).modal( 'show' );
             let modType = null;
@@ -1769,13 +1778,14 @@ class QueryBuilderController extends ComponentController {
         qbc.setFindValue(res);
     }
     causeCodeFindFormGridClickCancel() {
+        angular.element( '#causeCodeQuery' ).modal( 'hide' );
         this.landCancel();
     }
 
     caCodeFindForm(elementId, multi) {
         qbc.findElementId = elementId;
         qbc.findElementMulti = multi;
-        qbc.findFormLoaded.caCode = true;
+        qbc.findFormLoad.caCode = true;
         qbc.$timeout( () => {
             angular.element( '#caCodeQuery' ).modal( 'show' );
             openCaCodeFindForm(qbc, multi);
@@ -1795,13 +1805,14 @@ class QueryBuilderController extends ComponentController {
         qbc.setFindValue(res);
     }
     caCodeFindFormGridClickCancel() {
+        angular.element( '#caCodeQuery' ).modal( 'hide' );
         this.landCancel();
     }
 
     caCategoryFindForm(elementId, multi) {
         qbc.findElementId = elementId;
         qbc.findElementMulti = multi;
-        qbc.findFormLoaded.caCategory = true;
+        qbc.findFormLoad.caCategory = true;
         qbc.$timeout( () => {
             angular.element( '#caCategoryQuery' ).modal( 'show' );
             openCaCategoryFindForm(qbc, multi);
@@ -1821,13 +1832,14 @@ class QueryBuilderController extends ComponentController {
         qbc.setFindValue(res);
     }
     caCategoryFindFormGridClickCancel() {
+        angular.element( '#caCategoryQuery' ).modal( 'hide' );
         this.landCancel();
     }
 
     processCodeFindForm(elementId, multi) {
         qbc.findElementId = elementId;
         qbc.findElementMulti = multi;
-        qbc.findFormLoaded.processCode = true;
+        qbc.findFormLoad.processCode = true;
         qbc.$timeout( () => {
             angular.element( '#processCodeQuery' ).modal( 'show' );
             openProcessCodeFindForm(qbc, multi);
@@ -1842,6 +1854,151 @@ class QueryBuilderController extends ComponentController {
         qbc.setFindValue(res);
     }
     processCodeFindFormClickCancel() {
+        angular.element( '#processCodeQuery' ).modal( 'hide' );
+        this.landCancel();
+    }
+
+    binLocationFindForm(elementId, multi) {
+        qbc.findElementId = elementId;
+        qbc.findElementMulti = multi;
+        qbc.findFormLoad.binLocation = true;
+        qbc.$timeout( () => {
+            angular.element( '#binLocationQuery' ).modal( 'show' );
+            openBinLocationFindForm(qbc, null, multi);
+        });
+    }
+
+    binLocFindFormGridClickOK(rows) {
+        let res = rows.map(item => {
+            return item.binLocationCode;
+        }).join();
+        qbc.setFindValue(res);
+    }
+    binLocFindFormClickCancel() {
+        this.landCancel();
+    }
+
+    defectCodeFindForm(elementId, multi) {
+        qbc.findElementId = elementId;
+        qbc.findElementMulti = multi;
+        let modType = null;
+        switch (qbc.qbContext.queryType) {
+            case "IP":
+            case "CH":
+            case "NC":
+                modType = {
+                    "moduleType": qbc.qbContext.queryType
+                };
+                break;
+            case "SN":
+                modType = {
+                    "moduleType": "SN"
+                };
+                break;
+            default:
+                // no modType
+                break;
+        }
+        qbc.findFormLoad.defectCode = true;
+        qbc.$timeout( () => {
+            angular.element( '#defectCodeFindForm' ).modal( 'show' );
+            openDefectCodeFindForm(qbc, modType, multi);
+        });
+    }
+
+    defectCodeFindFormGridClickOK(rows) {
+        angular.element('#defectCodeFindForm').modal("hide");
+        let res = rows.map(item => {
+            return item.defectCode;
+        }).join();
+        qbc.setFindValue(res);
+    }
+    defectCodeFindFormGridClickCancel() {
+        angular.element('#defectCodeFindForm').modal("hide");
+        this.landCancel();
+    }
+
+    dispositionCodeFindForm(elementId, multi) {
+        qbc.findElementId = elementId;
+        qbc.findElementMulti = multi;
+        qbc.findFormLoad.dispositionCode = true;
+        qbc.$timeout( () => {
+            angular.element( '#dispositionCodeQuery' ).modal( 'show' );
+            openDispositionCodeFindForm(qbc, multi);
+        });
+    }
+
+    dispositionCodeFindFormGridClickOK(row) {
+        angular.element( '#dispositionCodeQuery' ).modal( 'show' );
+        let res = row.disCode;
+        qbc.setFindValue(res);
+    }
+    dispositionCodeFindFormMultipleGridClickOK(rows) {
+        angular.element( '#dispositionCodeQuery' ).modal( 'show' );
+        let res = rows.map(item => {
+            return item.disCode;
+        }).join();
+        qbc.setFindValue(res);
+    }
+    dispositionCodeFindFormGridClickCancel() {
+        angular.element( '#dispositionCodeQuery' ).modal( 'show' );
+        this.landCancel();
+    }
+
+    factoryFindForm(elementId, multi) {
+        qbc.findElementId = elementId;
+        qbc.findElementMulti = multi;
+        let modType = null;
+        switch (qbc.qbContext.queryType) {
+            case "AM":
+            case "CA":
+            case "DM":
+            case "IP":
+            case "RI":
+            case "NC":
+                modType = qbc.qbContext.queryType;
+                break;
+            default:
+                // no modType
+                break;
+        }
+        qbc.findFormLoad.factory = true;
+        qbc.$timeout( () => {
+            openFactoryFindForm(qbc, modType, multi);
+        });
+    }
+
+    factoryFindFormGridClickOK(rows) {
+        angular.element('#factoryQuery').modal("hide");
+        let res = rows.map(item => {
+            return item.factoryCode;
+        }).join();
+        qbc.setFindValue(res);
+    }
+    factoryFindFormClickCancel() {
+        angular.element('#factoryQuery').modal("hide");
+        this.landCancel();
+    }
+
+    procedureCodeFindForm(elementId, multi) {
+        qbc.findElementId = elementId;
+        qbc.findElementMulti = multi;
+        qbc.findFormLoad.procedureCode = true;
+        qbc.$timeout( () => {
+            angular.element( '#ProcedureCodeQuery' ).modal( 'show' );
+            openProcedureCodeFindForm(qbc, multi);
+        });
+    }
+
+    procedureCodeFindFormGridClickOK(rows) {
+        angular.element( '#ProcedureCodeQuery' ).modal( 'hide' );
+        let res = rows.map(item => {
+            return item.commRefNum;
+        }).join();
+        qbc.setFindValue(res);
+    }
+    procedureCodeFindFormGridClickCancel() {
+        angular.element( '#ProcedureCodeQuery' ).modal( 'hide' );
         this.landCancel();
     }
 }

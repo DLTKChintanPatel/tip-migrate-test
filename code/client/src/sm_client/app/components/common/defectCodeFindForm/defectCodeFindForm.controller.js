@@ -1,4 +1,4 @@
-// LINT_TAG 5B2BF02758ACA27AEA39651D04617B4ED870D22F4E265C825FD807A1902753C7
+// LINT_TAG 65FD852827BEC5C49E0FE6D6FF8B63AF374761386773784825761BC1DF9A7052
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -293,6 +293,9 @@ class DefectCodeFindFormController {
 
     defectCodeGridClickCancel() {
         this.clearFields();
+        if (parentScope.defectCodeFindFormGridClickCancel) {
+            parentScope.defectCodeFindFormGridClickCancel();
+        }
     }
 
     clearFields() {

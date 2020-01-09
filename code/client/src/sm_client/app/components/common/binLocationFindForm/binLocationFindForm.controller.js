@@ -1,11 +1,11 @@
-// LINT_TAG BEE0C14EF4B2627D4362796501ABAAC37CBB1162E2F3A72202C988D753E74F92
+// LINT_TAG 623CEEB682171ADB3EE3C1354857CF05612462FDD40BEAE030E51458139371CB
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 
 var parentScope = {};
-var location = "";
+var blffc;
 
 //TODO Not used as of 4/6/2018, remove this all if still not used in a year.
 
@@ -18,6 +18,8 @@ class BinLocationFindFormController {
         this.binLocListGridContainer = 'binLocListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        this.location = "";
+        blffc = this;
         this.initialize();
     }
 
@@ -40,7 +42,7 @@ class BinLocationFindFormController {
         let params = {
             "binLocationCode":     this.findForm.binLocationCode,
             "binLocationCodeDesc": this.findForm.binLocationCodeDesc,
-            "locationCode":        location
+            "locationCode":        this.location
         };
         this.dataService.findBinLocList( params ).then( data =>{
             if ( data.data.message ) {
@@ -72,22 +74,28 @@ class BinLocationFindFormController {
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady' );
             superOnContentReady( e );
-            var dataGrid = getGridInstance( this.binLocListGridContainer );
-            if ( dataGrid ) {
-                var keys = dataGrid.getSelectedRowKeys();
-                if ( keys.length == 0 ) {
-                    e.component.selectRowsByIndexes( 0 );
-                    this.binLocRowData = e.component.getSelectedRowsData( 0 )[0];
-                }
+            if (blffc.multi) {
+                e.component.option("selection.mode", 'multiple');
+                e.component.option("selection.allowSelectAll", true);
+                e.component.option("selection.selectAllMode", 'allPages');
+            } else {
+                e.component.option("selection.mode", 'single');
+            }
+            let keys = e.component.getSelectedRowKeys();
+            if ( keys.length == 0 ) {
+                e.component.selectRowsByIndexes( 0 );
+                this.binLocRowData = e.component.getSelectedRowsData( 0 )[0];
             }
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             this.binLocRowData = e.data;
-            if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.clickBinLocOkFunction();
-                }, 0);
+            if (!blffc.multi) {
+                if (gridDoubleClick(e)) {
+                    this.timeout(() => {
+                        this.clickBinLocOkFunction();
+                    }, 0);
+                }
             }
         };
         return gridConfig;
@@ -129,10 +137,11 @@ class BinLocationFindFormController {
     }
 }
 
-export function openBinLocationFindForm ( pageScope, locationCode ) {
+export function openBinLocationFindForm ( pageScope, locationCode, multiSelect ) {
     angular.element( '#bLocationQueryTab' ).trigger( 'click' );
     parentScope = pageScope;
-    location = locationCode;
+    blffc.location = locationCode;
+    blffc.multi = multiSelect;
 }
 
 export default BinLocationFindFormController;

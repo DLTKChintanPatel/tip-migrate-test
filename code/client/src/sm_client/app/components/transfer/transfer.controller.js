@@ -206,13 +206,34 @@ class TransferController extends ComponentController {
             return;
         }
         if ( this.userData.licenseInfo.ri && this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.RIfrmRIInspect2 ) {
-            this.$state.go('app.sourceinspection.sourcelist');
+            this.$state.go('app.receivinginspection.receivinginspectionlist');
+            return;
+        }
+        if ( this.userData.licenseInfo.ch && this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.CHfrmChProcess502 ) {
+            this.$state.go('app.complainthandling.chlist');
+            return;
+        }
+        if ( this.userData.licenseInfo.dm && this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.DMfrmDmProcess646 ) {
+            this.$state.go('app.documentmanagement.dmprocess.dmlist');
+            return;
+        }
+        if ( this.userData.licenseInfo.ip && this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.IPfrmIpInspect4 ) {
+            this.$state.go('app.ipinspect.ipinspectlist');
             return;
         }
         if ( this.userData.licenseInfo.sqm && this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmSupplier3 ) {
             this.$state.go('app.suppliermaster.supplierquery');
             return;
         }
+        if ( this.userData.licenseInfo.tm && this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.TMfrmTMClassSchedule571 ) {
+            this.$state.go('app.trainingmanagement.tmpersonnelmaster.tmpersonnelmasterlist');
+            return;
+        }
+        if ( this.userData.licenseInfo.tcm && this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.TCMfrmInventoryMaster998 ) {
+            this.$state.go('app.inventorymaster.inventorymasterlist');
+            return;
+        }
+
         if ( this.userData.licenseInfo.sqm && this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmSRMonthlyLetter35 ) {
             this.$state.go('app.suppliermanagement.letterdistribution');
             return;
