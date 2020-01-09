@@ -5,23 +5,31 @@
 	<property name="ireport.y" value="0"/>
 	<field name="assetHistoryTransactionList" class="java.util.ArrayList"/>
 	<field name="gWorkCenter" class="java.lang.String"/>
+	<group name="groupbyWorkCenter" isReprintHeaderOnEachPage="true">
+		<groupExpression><![CDATA[$F{gWorkCenter}]]></groupExpression>
+		<groupHeader>
+			<band height="29" splitType="Stretch">
+				<textField isBlankWhenNull="true">
+					<reportElement mode="Opaque" x="9" y="5" width="609" height="22" backcolor="#A1A1A1" uuid="172796c8-2490-43ed-8e54-98a7c8543297"/>
+					<box leftPadding="5">
+						<topPen lineWidth="1.0"/>
+						<leftPen lineWidth="1.0"/>
+						<bottomPen lineWidth="1.0"/>
+						<rightPen lineWidth="1.0"/>
+					</box>
+					<textFieldExpression><![CDATA["Work Center:  " + $F{gWorkCenter}]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band/>
+		</groupFooter>
+	</group>
 	<background>
 		<band splitType="Stretch"/>
 	</background>
 	<detail>
-		<band height="29" splitType="Stretch">
-			<textField isBlankWhenNull="true">
-				<reportElement mode="Opaque" x="9" y="5" width="609" height="22" backcolor="#A1A1A1" uuid="172796c8-2490-43ed-8e54-98a7c8543297"/>
-				<box leftPadding="5">
-					<topPen lineWidth="1.0"/>
-					<leftPen lineWidth="1.0"/>
-					<bottomPen lineWidth="1.0"/>
-					<rightPen lineWidth="1.0"/>
-				</box>
-				<textFieldExpression><![CDATA["Work Center:  " + $F{gWorkCenter}]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="30" splitType="Stretch">
+		<band height="25" splitType="Stretch">
 			<subreport runToBottom="false">
 				<reportElement x="2" y="4" width="701" height="19" uuid="38a56514-a525-491c-98f0-8810690883f4">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>

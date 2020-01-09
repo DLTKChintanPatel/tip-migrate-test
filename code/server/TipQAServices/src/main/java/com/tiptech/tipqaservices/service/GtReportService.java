@@ -1,4 +1,4 @@
-// LINT_TAG 82F6C70F437080830445DDBF73FF2044DB574C953B99B3FA753A43B2F32E74CA
+// LINT_TAG 180717A9CE6909702EEAE0F666CEC07590C291DEC419973B41E8AA08EF085BA5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -73,11 +73,13 @@ import com.tiptech.tipqadatamodel.dto.GtReprintReceiptsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtPmHistoryGroupByDateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtPmHistoryNotGroupByDateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtPmHistoryReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtToolCurrentlyInUseReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsDTO;
 import com.tiptech.tipqadatamodel.dto.GtTransactionOutCvsListDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionAttachmentReportDTO;
 import com.tiptech.tipqadatamodel.dto.StandardToolUsedObj;
 import com.tiptech.tipqadatamodel.dto.StandardToolUsedResponseList;
+import com.tiptech.tipqadatamodel.dto.ToolCurrentlyInUseSubReportDTO;
 import com.tiptech.tipqadatamodel.dto.gtToolCriteriaDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
@@ -1432,6 +1434,63 @@ public class GtReportService {
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
         reportService.exportToPdf(jasperPrint, response, "PM History.pdf");
+        return response;
+    }
+    
+    public ReportResponseDTO gennerateGtToolCurrentlyInUseReport(GtToolCurrentlyInUseReportRequestDTO req) throws JRException {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+
+        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"gtToolCurrentlyInUse" + File.separator + "gtToolCurrentlyInUse.jasper";
+        response = this.fillToolCurrentlyInUseReport(compiledReportFilePath, req);
+
+        return response;
+    }
+    
+    public ReportResponseDTO fillToolCurrentlyInUseReport(String compiledReportFilePath, GtToolCurrentlyInUseReportRequestDTO request) throws JRException {
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(request.getBusinessUnit());
+        businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
+        List<ToolCurrentlyInUseSubReportDTO> gtToolCurrentlyInUseSubReportData = gtReportsDAO.getToolCurrentlyInUseReportData(request, businessUnits);
+        JRBeanCollectionDataSource toolTypeGroupByDataSource = new JRBeanCollectionDataSource(gtToolCurrentlyInUseSubReportData);
+        
+        Map parameters = new HashMap();
+
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("M/d/yyyy");
+        
+        parameters.put("dateRange", simpleDateFormat.format(request.getDateTakenFrom()) + " to "
+                + simpleDateFormat.format(request.getDateTakenTo()));
+        parameters.put("reportHeader", "Assets Currently In Use");
+        parameters.put("toolTypeGroupByDataSource", toolTypeGroupByDataSource);
+        String sqlString = "";
+        String transaction = "";
+        if("T".equals(request.getTransaction())) {
+            sqlString = gtReportsDAO.getToolCurrentlyInUseTransferSql(request);
+            transaction = "Transfer";
+        } else if("S".equals(request.getTransaction())) {
+            sqlString = gtReportsDAO.getToolCurrentlyInUseSupplierSql(request);
+            transaction = "Supplier";
+        } else if("E".equals(request.getTransaction())) {
+            sqlString= gtReportsDAO.getToolCurrentlyInUseEmployeeSqlString(request);
+            transaction = "Employee";
+        }
+        parameters.put("transaction", transaction);
+        parameters.put("reportOption", "Gage And Tool");
+        if("T".equals(request.getShowQuery())) {
+            parameters.put("sqlString",sqlString);
+            parameters.put("hasSqlString", true);            
+        }else{
+             parameters.put("sqlString", "");
+             parameters.put("hasSqlString", false); 
+        }
+        
+        long start = System.currentTimeMillis();
+
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,  new JREmptyDataSource());
+        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        
+        reportService.exportToPdf(jasperPrint, response, "Assets Currently In Use.pdf");
         return response;
     }
 }

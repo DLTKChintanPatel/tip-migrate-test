@@ -116,7 +116,7 @@
 				<subreportParameter name="groupByName"/>
 				<subreportParameter name="dateRange"/>
 				<dataSourceExpression><![CDATA[$P{gtPmHistorySource}]]></dataSourceExpression>
-				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "gtPMHistoryForDateMasterSubReport.jasper"]]></subreportExpression>
+				<subreportExpression><![CDATA["gtPMHistoryForDateMasterSubReport.jasper"]]></subreportExpression>
 			</subreport>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="8" y="36" width="786" height="33" uuid="e1e4f55a-e5d6-4147-a84d-c40c13a083af">
