@@ -13,9 +13,27 @@ class gtTypeCalibrationController extends gtTypeController {
         this.gtTypeCalibrationService = gtTypeCalibrationService;
         //this.validationTypes = ['O','L','V', 'N', 'D'];
         this.validationTypes = [ 'T', 'C', 'D' ];
-        this.nmpOptions = [ 'N', 'M', 'P' ];
+        this.nmpOptions = [ {
+            "id":   'N',
+            "name": this.vari[0].NMP_NO_MESSAGE 
+        }, {
+            "id":   'M',
+            "name": this.vari[0].NMP_MESSAGE 
+        }, {
+            "id":   'P',
+            "name": this.vari[0].NMP_PREVENT
+        } ];
         //this.cdbOptions = ['C','D','B'];
-        this.cdbOptions = [ 'I', 'T', 'B' ];
+        this.cdbOptions = [ {
+            "id":   'I',
+            "name": 'Inspections'
+        }, {
+            "id":   'T',
+            "name": 'Transaction'
+        }, {
+            "id":   'B',
+            "name": 'Both'
+        } ];
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.manageScreenAccess();

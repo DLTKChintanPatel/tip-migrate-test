@@ -1,4 +1,4 @@
-// LINT_TAG FEA4C683C11A270534682BCDDD13D2B6F1AA44B61F31B8738F788426A3575D5D
+// LINT_TAG 18F893779B81A48188C20BF67BCD3732510F3FEF9B6A6D528FAEE8249185340F
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -513,6 +513,12 @@ class maintainenceController extends configurationInterface {
         for (let i = 0; i < this.agentGrids.length; i++) {
             let dataGrid = getGridInstance(this.gridAgentMaintenanceContainer[this.agentGrids[i].grid]);
             let rows = dataGrid.getSelectedRowsData();
+            let validationResult = this.getUpdatedRowsValidationResult(rows);
+            if (validationResult) {
+                let warningMessage = this.vari[0].INVALID_DATA_AGENT_MAINTENANCE.replace('%type%', validationResult.type).replace('%value%', validationResult.value).replace('%data%', validationResult.validData);
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return;
+            }
             if (fromResend || fromPurge) {
                 let updatedRows = [];
                 for (let j = 0; j < rows.length; j++) {
@@ -678,6 +684,34 @@ class maintainenceController extends configurationInterface {
     toggleShowErrorRecords() {
         this.showErrorRecords = !this.showErrorRecords;
         this.getAgentMaintenanceGridData();
+    }
+
+    getUpdatedRowsValidationResult(row) {
+        let validRStatus = [ 'A', 'E', 'C' ];
+        let validTranStat = [ 'R', 'E', 'C' ];
+        if (row.length <= 0) {
+            return null;
+        }
+        for (let j = 0; j < row.length; j++) {
+            if (row[j].rStatus) {
+                if (!validRStatus.includes(row[j].rStatus)) {
+                    return {
+                        "type":       'RStatus',
+                        "value":      row[j].rStatus,
+                        "validData":  validRStatus
+                    };
+                }
+            } else if (row[j].transtat) {
+                if (!validTranStat.includes(row[j].transtat)) {
+                    return {
+                        "type":       'Transtat',
+                        "value":      row[j].transtat,
+                        "validData":  validTranStat
+                    };
+                }
+            }
+        }
+        return null;
     }
 }
 

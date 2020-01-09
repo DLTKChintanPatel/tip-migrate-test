@@ -1,4 +1,4 @@
-// LINT_TAG 5CDDCCBE9BD1E8BBA0DD3E3560DA93A5649E155C248730C8EFF51A5EF2D36888
+// LINT_TAG 34880C9ED7D5DC51A8C15DFFC77BF435330082EB23CAF87B0ABC1FE27A791356
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -43,7 +43,7 @@ class ReceivingInspectionController extends ComponentController {
         });
 
         if (!this.$state.previousState.name.includes('receivinginspection')) {
-            this.domain.clear();
+            //this.domain.clear();  //Doing so RI doesn't work if user use MRU to come to RI screen
             this.domain.setRiSetup({});
         }
 
@@ -714,7 +714,11 @@ class ReceivingInspectionController extends ComponentController {
                         ekey = errors[key][1];
                         str = self.vari[0][ekey];
                         dkey = key;
-                        errorMsg += (str.replace("%1%", self.vari[0][dkey]) + '\n');
+                        if (self.vari[0][dkey]) {
+                            errorMsg += (str.replace("%1%", self.vari[0][dkey]) + '\n');
+                        } else {
+                            errorMsg += (str.replace("%1%", dkey.split(', ').map(part => self.vari[0][part]).join(', ')) + '\n');
+                        }
                     } else {
                         ekey = errors[key][1];
                         let pair = [ key, ekey ];
@@ -743,16 +747,31 @@ class ReceivingInspectionController extends ComponentController {
         });
     }
 
+    generateMessageUsingMultipleKeys(commaSeperatedKeys) {
+        if (commaSeperatedKeys.includes(",")) {
+            let str_array = commaSeperatedKeys.split(',');
+            for (var i = 0; i < str_array.length; i++) {
+                str_array[i] = str_array[i].replace(" ", "");
+                str_array[i] = this.vari[0][str_array[i]] ? this.vari[0][str_array[i]] : str_array[i];
+            }
+            let strValue = str_array.join();
+            return strValue;
+        } else {
+            let value = this.vari[0][commaSeperatedKeys] ? this.vari[0][commaSeperatedKeys] : commaSeperatedKeys;
+            return value;
+        }
+    }
+
     showNextTransactionWarningMessage(serialOnly) {
         return this.$q((resolve, reject) => {
             if (this.domain.savedDataConfirmMsgs.length) {
                 let key = this.domain.savedDataConfirmMsgs[0][0];
                 let ekey = this.domain.savedDataConfirmMsgs[0][1];
                 let dkey = key;
-
+                let messageToReplace = this.generateMessageUsingMultipleKeys(dkey);
                 this.domain.focusId = key;
                 let createWarningMessage = this.vari[0][ekey];
-                createWarningMessage = createWarningMessage.replace("%1%", this.vari[0][dkey]);
+                createWarningMessage = createWarningMessage.replace("%1%", messageToReplace);
                 this.confirmMessage = createWarningMessage;
                 this.messageDialogBoxService.show(this.confirmMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
@@ -912,6 +931,42 @@ class ReceivingInspectionController extends ComponentController {
 
     showWarningMessage(msg, decision) {
         return this.messageDialogBoxService.show(this.getVariMessage(msg), decision);
+    }
+
+    getInstructionMemoText(mtsn, critCode, critRev, critType, critSN) {
+        if (!mtsn || mtsn == 0) {
+            return new Promise((resolve, reject) => {
+                resolve('');
+            });
+        }
+        return new Promise((res, rej) => {
+            if (this.userData) {
+                let riMemoTextRequestDTO = {
+                    "critType":        critType,
+                    "critSN":          critSN,
+                    "critCode":        critCode,
+                    "critRev":         critRev,
+                    "businessUnit":    this.userData.businessUnit,
+                    "reqCritApproval": this.domain.riSetup.reqCritApproval,
+                    "memoRequestDTO":  {
+                        "moduleType":   "RI",
+                        "rStatus":      "A",
+                        "mtsn":         mtsn,
+                        "businessUnit": this.userData.businessUnit
+                    }
+                };
+                this.dataService.getRiInstructionMemoText(riMemoTextRequestDTO).then(data => {
+                    data = data.data;
+                    if (data.message) {
+                        rej(this.getVariMessage(data.message));
+                    } else {
+                        res(data.memoHtml);
+                    }
+                });
+            } else {
+                res('');
+            }
+        });
     }
 }
 

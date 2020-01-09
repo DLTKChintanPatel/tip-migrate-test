@@ -1,4 +1,4 @@
-// LINT_TAG FBCD738C69475AA9BC027C16A2F1DB376806FC6D78EACEEF9F68C8841D01E104
+// LINT_TAG 20E1BEEE5A16CC9B1DA28CBA266295C7DE95DA08A6C7C43AD79D1B07E02FC3DE
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -14,6 +14,7 @@ class gtInactiveToolsController extends CodeMaintenanceController {
         this.gtInactiveToolsService = gtInactiveToolsService;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
+        this.screenIsViewOnly = !this.userData.gtData.gtAccessMap.GTfrmGtInactiveToolsRpt245.accessType || this.userData.gtData.gtAccessMap.GTfrmGtInactiveToolsRpt245.accessType != 'E';
         this.record = {};
         this.activate();
     }
@@ -24,37 +25,31 @@ class gtInactiveToolsController extends CodeMaintenanceController {
             this.record.stockRoom = this.userData.gtData.stockRoom;
             this.record.dateCreatedTo = new Date();
             let toDate = new Date();
-            toDate.setDate(toDate.getDate() - 30);
+            toDate.setDate(this.record.dateCreatedTo.getDate() - 30);
             this.record.dateCreatedFrom = toDate;
             this.record.activeStatus = true;
         }
     }
 
-    monthDiff(d1, d2) {
-        var months;
-        months = (d2.getFullYear() - d1.getFullYear()) * 12;
-        months -= d1.getMonth() + 1;
-        months += d2.getMonth();
-        return months <= 0 ? 0 : months;
+    monthDiff(fromDate, toDate) {
+        if (!fromDate || !toDate) {
+            return -1;
+        } else {
+            return (toDate - fromDate) / (1000 * 60 * 60 * 24);
+        }
     }
 
     triggerReport() {
         let month = this.monthDiff(this.record.dateCreatedFrom, this.record.dateCreatedTo);
-        console.log(month);
         if (month >= 0) {
             this.downloadReport();
         } else {
-            this.scope.$emit("SET_WARNING_MESS", "Enter valid date range");
+            this.scope.$emit("SET_WARNING_MESS", this.vari[0].ENTER_VALID_DATE_RANGE);
             angular.element('#warningMess').modal('show');
         }
     }
 
     downloadReport () {
-        // let form = this.constructDownloadForm();
-        // form.submit();
-        // document.body.removeChild( form );
-        // return;
-
         var params = this.prepParamsForReport();
         if (params) {
             this.dataService.printInactiveTools(params).then(result => {
@@ -72,36 +67,6 @@ class gtInactiveToolsController extends CodeMaintenanceController {
             });
         }
     }
-
-    // constructDownloadForm () {
-    //     this.API_BASE_URL = this.dataService.API_BASE_URL;
-    //     var url = this.API_BASE_URL + 'gt/gtInactiveTools';
-    //     var form = document.createElement( "form" );
-    //     form.method = "POST";
-    //     form.action = url;
-    //     form.encoding = "application/x-www-form-urlencoded";
-
-    //     this.addFieldsToDownloadForm( form );
-
-    //     document.body.appendChild( form );
-
-    //     return form;
-    // }
-
-    // addFieldsToDownloadForm ( form ) {
-    //     let params = this.prepParamsForReport();
-
-    //     Object.keys( params ).forEach( function ( key ) {
-    //         var value = params[key];
-
-    //         var hiddenField = document.createElement( "input" );
-    //         hiddenField.setAttribute( "type", "hidden" );
-    //         hiddenField.setAttribute( "name", key );
-    //         hiddenField.setAttribute( "value", value );
-
-    //         form.appendChild( hiddenField );
-    //     } );
-    // }
 
     prepParamsForReport () {
         let params = {
@@ -124,7 +89,7 @@ class gtInactiveToolsController extends CodeMaintenanceController {
 
     toolTypeFindFormGridClickOK(row) {
         angular.element( '#toolTypeFindFormQuery' ).modal( 'hide' );
-        if (row.length > 0) {
+        if (row.length > 0 && !this.screenIsViewOnly) {
             this.record.gtype = row[0].gtype;
         }
     }
@@ -136,7 +101,7 @@ class gtInactiveToolsController extends CodeMaintenanceController {
 
     stockRoomFindFormGridClickOK(row) {
         angular.element( '#stockRoomFindFormQuery' ).modal( 'hide' );
-        if (row.length > 0) {
+        if (row.length > 0 && !this.screenIsViewOnly) {
             this.record.stockRoom = row[0].stockRoom;
         }
     }

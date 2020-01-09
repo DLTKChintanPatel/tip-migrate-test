@@ -219,14 +219,14 @@
                 <fieldset class="scheduler-border">
                     <div class="row">
                         <select class="form-control" ng-model="vm.domain.gtType.calDueReq" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
-                            ng-options="item for item in vm.nmpOptions">
+                            ng-options="item.id as item.name for item in vm.nmpOptions">
                             <option value="{{item}}">{{item}}</option>
                         </select>
                         <label>{{vm.vari[0].REQUIRED_DATE_NEXT_FROM_CALIBRATION_DUE}}</label>
                     </div>
                     <div class="row">
                         <select class="form-control" ng-model="vm.domain.gtType.certificateReq" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
-                            ng-options="item for item in vm.nmpOptions">
+                            ng-options="item.id as item.name for item in vm.nmpOptions">
                             <option value="{{item}}">{{item}}</option>
                         </select>
                         <label>{{vm.vari[0].REQUIRE_FROM_CERTIFICATION_NUMBER}}</label>
@@ -242,35 +242,35 @@
                         <div class="form-group">
                             <label> {{vm.vari[0].WARM_IF_TOOL_IS_PART}}</label>
                             <select class="form-control" ng-model="vm.domain.gtType.warnIfToolKitEmployee" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
-                                ng-options="item for item in vm.nmpOptions">
+                                ng-options="item.id as item.name for item in vm.nmpOptions">
                                 <option value="{{select}}">{{select}}</option>
                             </select>
                         </div>
                         <div class="form-group">
                             <label> {{vm.vari[0].TO_SUPPLIER}}</label>
                             <select class="form-control" ng-model="vm.domain.gtType.warnIfToolKitSupplier" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
-                                ng-options="item for item in vm.nmpOptions">
+                                ng-options="item.id as item.name for item in vm.nmpOptions">
                                 <option value="{{select}}">{{select}}</option>
                             </select>
                         </div>
                         <div class="form-group">
                             <label> {{vm.vari[0].TRANSFER_OUT}}</label>
                             <select class="form-control" ng-model="vm.domain.gtType.warnIfToolKitTransfer" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
-                                ng-options="item for item in vm.nmpOptions">
+                                ng-options="item.id as item.name for item in vm.nmpOptions">
                                 <option value="{{select}}">{{select}}</option>
                             </select>
                         </div>
                         <div class="form-group">
                             <label> {{vm.vari[0].CUSTOMER_OUT}}</label>
                             <select class="form-control" ng-model="vm.domain.gtType.warnIfToolKitCustomer" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
-                                ng-options="item for item in vm.nmpOptions">
+                                ng-options="item.id as item.name for item in vm.nmpOptions">
                                 <option value="{{select}}">{{select}}</option>
                             </select>
                         </div>
                         <br>
                         <div class="form-group">
                             <select class="form-control" ng-model="vm.domain.gtType.warnDeletingCheckedOut" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
-                                ng-options="item for item in vm.nmpOptions">
+                                ng-options="item.id as item.name for item in vm.nmpOptions">
                                 <option value="{{select}}">{{select}}</option>
                             </select>
                             <label> {{vm.vari[0].WARN_IF_TOOL_BEING_DELETED_IS_CHECKED_OUT_TRANSFERRED_OUT}}</label>
@@ -353,7 +353,7 @@
                     <div class="form-group">
                         <label> {{vm.vari[0].VALIDATE_NUMBER_OF_TOOL_ENTERED}}</label>
                         <select class="form-control" ng-model="vm.domain.gtType.toolNumbersEntered" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
-                            ng-options="item for item in vm.nmpOptions">
+                            ng-options="item.id as item.name for item in vm.nmpOptions">
                             <option value="{{select}}">{{select}}</option>
                         </select>
                     </div>
@@ -361,7 +361,7 @@
                     <div class="form-group">
                         <label> {{vm.vari[0].ALLOW_PARTIAL_TEST_STATION_TRANSACTION}} </label>
                         <select class="form-control" ng-model="vm.domain.gtType.alwPartialTstStationTrans" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
-                            ng-options="item for item in vm.nmpOptions">
+                            ng-options="item.id as item.name for item in vm.nmpOptions">
                             <option value="{{select}}">{{select}}</option>
                         </select>
                     </div>

@@ -1,4 +1,4 @@
-// LINT_TAG D802A721AA40AB0E8203530276ACFF287864A3E72F6448BC5A9EDCC0CC783560
+// LINT_TAG FA1A3D5DADB6FBE7DA65D91F20393D39B024E7EF17736DDC16BE66B28A649BCE
 
 'use strict';
 import $log from 'hlog';
@@ -117,6 +117,8 @@ class Ca6mPopUpController {
         };
         if (parentScope.caLineItem) {
             params.caLetter = parentScope.caLineItem.caLetter;
+        } else {
+            params.caLetter = " ";
         }
         this.dataService.getCa6MPopupData(params).then(data => {
             if (data.data.message) {
@@ -135,6 +137,8 @@ class Ca6mPopUpController {
                     };
                     if (parentScope.caLineItem) {
                         this.ca6mPopupData.caLetter = parentScope.caLineItem.caLetter;
+                    } else {
+                        this.ca6mPopupData.caLetter = " ";
                     }
                 }
                 this.setupCauseSelections();

@@ -1,4 +1,4 @@
-<!-- assetFamily Find Form -->
+<!-- s Find Form -->
 <div class="modal2" id="stockRoomFamilyQuery" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 90px;">
         <div class="modal-content">
@@ -7,27 +7,27 @@
             </div>
             <div class="modal-body">
                 <ul class="nav nav-tabs" role="tablist">
-                    <li id="findAssetFamilyQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'findAssetFamilyQuery')">
+                    <li id="findStockRoomLocationQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'findStockRoomLocationQuery')">
                         <a id="findStockLocQuery" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel "
                             aria-controls="">
                             {{vm.vari[0].QUERY}}
                         </a>
                     </li>
-                    <li id="findAssetFamilyQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'findAssetFamilyQueryResult')">
+                    <li id="findStockRoomLocationQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'findStockRoomLocationQueryResult')">
                         <a id="findStockLocResult" ng-attr-title="{{vm.vari[0].GENERAL}}" class="inner_tab wrap-lablel "
                             aria-controls="">
                             {{vm.vari[0].LIST}}
                         </a>
                     </li>
                 </ul>
-                <div id="findAssetFamilyQuery" class="tabcontent white-bk" style="display: block;">
+                <div id="findStockRoomLocationQuery" class="tabcontent white-bk" style="display: block;">
                     <div class="row">
                         <div class="pull-right">
                             <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}" ng-click="vm.clearFields()">{{vm.vari[0].CLEAR
                                 }}</button>
                             <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL
                                 }}</button>
-                            <button type="button" class="btn btn-primary" ng-click="vm.findAssetFamilyCodes()"
+                            <button type="button" class="btn btn-primary" ng-click="vm.findStockRoomLocationCodes()"
                                 ng-attr-title="{{vm.vari[0].QUERY}}">{{vm.vari[0].QUERY }}</button>
                         </div>
                     </div>
@@ -50,14 +50,14 @@
                         </div>
                     </div>
                 </div>
-                <div id="findAssetFamilyQueryResult" class="tabcontent white-bk">
+                <div id="findStockRoomLocationQueryResult" class="tabcontent white-bk">
                     <div class="row margin-btn-rows">
                         <div class="col-sm-offset-8 col-sm-4">
-                            <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.assetFamilyGridClickCancel()"
+                            <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.stockRoomLocationGridClickCancel()"
                                 ng-attr-title="{{vm.vari[0].CANCEL }}">
                                 <div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL }} </div>
                             </button>
-                            <button type="button" class="btn btn-primary" ng-click="vm.clickAssetFamilyOkFunction()"
+                            <button type="button" class="btn btn-primary" ng-click="vm.clickStockRoomLocationOkFunction()"
                                 ng-disabled="vm.isOKDisabled" ng-attr-title="{{vm.vari[0].OK }}">
                                 <div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div>
                             </button>

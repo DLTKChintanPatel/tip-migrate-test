@@ -1,4 +1,4 @@
-// LINT_TAG 71CAEEC53224D403421C6F0FFD766F19CC2EABAA0D14837AED4BB2B1AF8235D9
+// LINT_TAG EB739EACB27454BA162566143BA329B07DA5B2CEC4B6EB1B9F093FB12A2E18D7
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -335,6 +335,14 @@ class DataSegmentDetailController extends DataSegmentController {
         this.domain.createNewDisable = true;
     }
 
+    setDfltMachineDataTestName() {
+        if (this.segmentRecord && this.isNullOrEmpty(this.segmentRecord.machineDataTestName) && this.segmentRecord.machineCapable == "T") {
+            this.segmentRecord.machineDataTestName = this.segmentRecord.label;
+        }
+
+        this.dataModified();
+    }
+
     cancelChanges() {
         this.domain.saveDataDisable = true;
         this.selectedTimeLapseIndex = 0;
@@ -404,6 +412,7 @@ class DataSegmentDetailController extends DataSegmentController {
             newElement.machineCapable = this.segmentRecord.machineCapable;
             newElement.machineDataRetrievalMethod = this.segmentRecord.machineDataRetrievalMethod;
             newElement.machineDataDeviceId = this.segmentRecord.machineDataDeviceId;
+            newElement.machineDataTestName = this.segmentRecord.machineDataTestName;
             newElement.isVisible = true;
             newElement.canDelete = true;
             newElement.mruCapable = this.segmentRecord.mruCapable;
@@ -569,6 +578,7 @@ class DataSegmentDetailController extends DataSegmentController {
         newElement.machineCapable = this.segmentRecord.machineCapable;
         newElement.machineDataRetrievalMethod = this.segmentRecord.machineDataRetrievalMethod;
         newElement.machineDataDeviceId = this.segmentRecord.machineDataDeviceId;
+        newElement.machineDataTestName = this.segmentRecord.machineDataTestName;
         //Prepare data to send to server-- start
         let params = angular.copy(newElement);
         //create clob---Start
@@ -615,6 +625,7 @@ class DataSegmentDetailController extends DataSegmentController {
         //Attributes for custom data calculation
         if (this.selectedElementType.id == "customDataCalculation" && this.domain.customDataCalcGridData && this.domain.customDataCalcGridData.length > 0) {
             let index = 0;
+            let gridCustom = getGridInstance(this.customDataCalcGridContainer);
             for (; index < this.domain.customDataCalcGridData.length ;) {
                 let row = this.domain.customDataCalcGridData[index];
                 if (row.retrievalMethod == "Formula" && row.formula == "") {
@@ -623,6 +634,16 @@ class DataSegmentDetailController extends DataSegmentController {
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                         .then(response => {
                         });
+                    return;
+                } else if ((row.retrievalMethod == "Static" || row.retrievalMethod == "Polling") && !row.testName) {
+                    let warningMessage = this.vari[0].PLEASE_ENTER_A_TEST_NAME_BEFORE_CONTINUING;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                        let rowIndex = gridCustom.getRowIndexByKey(row);
+                        if (rowIndex != -1) {
+                            gridCustom.editRow(rowIndex);
+                            gridCustom.focus(gridCustom.getCellElement(rowIndex, 'testName'));
+                        }
+                    });
                     return;
                 } else {
                     index++;
@@ -1230,6 +1251,14 @@ class DataSegmentDetailController extends DataSegmentController {
                 "caption":      lang.DISPLAY_ORDER
             },
             {
+
+                "alignment":     'center',
+                "dataField":     'testName',
+                "allowEditing":  true,
+                "customizeText": (e) => e.value ? e.value.toUpperCase() : "",
+                "caption":       lang.TEST_NAME
+            },
+            {
                 "alignment":          'center',
                 "dataField":          'finalChekbox',
                 "dataType":           "boolean",
@@ -1381,6 +1410,7 @@ class DataSegmentDetailController extends DataSegmentController {
         this.newCustomRowData.valueDesc = "Custom Data Calculation";
         this.editCustomDataRow = true;
         this.newCustomRowData.formula = "";
+        this.newCustomRowData.testName = "";
         this.domain.customDataCalcGridData.push(this.newCustomRowData);
     }
 

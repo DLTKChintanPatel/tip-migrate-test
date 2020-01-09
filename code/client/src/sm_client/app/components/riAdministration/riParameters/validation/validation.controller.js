@@ -17,7 +17,16 @@ class ValidationController extends RiParametersController {
         let self = this;
 
         this.validateOptions = ['O','L','V','N'];
-        this.nmpOptions = ['N','M','P'];
+        this.nmpOptions = [ {
+            "id":   'N',
+            "name": this.vari[0].NMP_NO_MESSAGE 
+        }, {
+            "id":   'M',
+            "name": this.vari[0].NMP_MESSAGE 
+        }, {
+            "id":   'P',
+            "name": this.vari[0].NMP_PREVENT
+        } ];
     }
 
 }

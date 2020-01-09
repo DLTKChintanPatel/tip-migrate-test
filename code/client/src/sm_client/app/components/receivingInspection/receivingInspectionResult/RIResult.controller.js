@@ -1078,7 +1078,7 @@ class RIResultController extends ReceivingInspectionController {
             }
             for (let criterion of this.failedCriteriaListGridData) {
                 promiseList.push(new Promise((resolve, reject) => {
-                    this.getMemoText(criterion.instMtsn).then(data => {
+                    this.getInstructionMemoText(criterion.instMtsn, criterion.critCode, criterion.critRev, criterion.critType, criterion.critSn).then(data => {
                         criterion.instructionText = data;
                         resolve([]);
                     }).catch(err => {
@@ -1087,7 +1087,7 @@ class RIResultController extends ReceivingInspectionController {
                     });
                 }));
                 promiseList.push(new Promise((resolve, reject) => {
-                    this.getMemoText(criterion.resultMtsn).then(data => {
+                    this.getInstructionMemoText(criterion.resultMtsn, criterion.critCode, criterion.critRev, criterion.critType, criterion.critSn).then(data => {
                         criterion.resultText = data;
                         resolve([]);
                     }).catch(err => {
@@ -1458,17 +1458,40 @@ class RIResultController extends ReceivingInspectionController {
         }, 0);
     }
 
-    memoTextFindFormGridClickOK(data, attachmentGrp) {
+    memoTextFindFormGridClickOK(data, attachmentGrp, attachSetting) {
         angular.element("#memoTextQuery").modal("hide");
         if (this.domain.modifiedRiIdentRec.riRecord.resultText) {
             this.domain.modifiedRiIdentRec.riRecord.resultText = data + this.domain.modifiedRiIdentRec.riRecord.resultText;
         } else {
             this.domain.modifiedRiIdentRec.riRecord.resultText = data;
         }
-        this.inspectorsRemarksSettings.attachmentGrp = attachmentGrp;
         this.setupAttachBars(this.inspectorsRemarksSettings);
-        this.domain.modifiedRiIdentRec.riRecord.attachmentGrp = attachmentGrp;
+        this.appendStandardTextAttach(attachSetting);
         this.valueChanged();
+    }
+
+    appendStandardTextAttach (attachSetting) {
+        if ( attachSetting.attachmentGrp != 0 ) {
+            var copyAttachmentsDTO = {
+                "copyFromAttachmentDTO": {},
+                "copyToAttachmentDTO":   {}
+            };
+
+            copyAttachmentsDTO.copyFromAttachmentDTO.moduleType = attachSetting.moduleType;
+            copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
+            copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = attachSetting.businessUnit;
+            copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = attachSetting.attachmentGrp;
+
+            copyAttachmentsDTO.copyToAttachmentDTO.moduleType = this.inspectorsRemarksSettings.moduleType;
+            copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
+            copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.inspectorsRemarksSettings.businessUnit;
+            copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.inspectorsRemarksSettings.attachmentGrp;
+
+            this.dataService.copyAttachments( copyAttachmentsDTO )
+                .then( result => {
+                    this.domain.modifiedRiIdentRec.riRecord.attachmentGrp = this.inspectorsRemarksSettings.attachmentGrp = result.data;
+                } );
+        }
     }
 
     valueChanged() {

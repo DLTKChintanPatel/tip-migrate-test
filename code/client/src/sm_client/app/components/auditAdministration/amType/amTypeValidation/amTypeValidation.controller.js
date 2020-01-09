@@ -12,7 +12,17 @@ class AmTypeValidationController extends AmTypeController {
         this.domain = amTypeDomain;
         this.parentScope = $scope.$parent.$parent;
 		this.amTypeService = amTypeService;
-
+        this.nmpOptions = [ {
+            "id":   'N',
+            "name": this.vari[0].NMP_NO_MESSAGE 
+        }, {
+            "id":   'M',
+            "name": this.vari[0].NMP_MESSAGE 
+        }, {
+            "id":   'P',
+            "name": this.vari[0].NMP_PREVENT
+        } ];
+        
         $scope.$on( 'tip:logout', () => {
             $log.info( "amTypeValidation tip:logout" );
             self.removeOrAddListeners( false );

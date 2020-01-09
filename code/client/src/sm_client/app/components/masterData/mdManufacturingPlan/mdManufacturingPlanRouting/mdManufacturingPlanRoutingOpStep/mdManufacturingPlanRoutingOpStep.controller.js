@@ -1,9 +1,9 @@
-// LINT_TAG 7DBEE6E43F37683F4E1B2769EC784B8906B7B70643471949689BB9964CE7877A
+// LINT_TAG 1AF0CC0CA04D08F169A0C0D5BCD5BA3CDB247AF690DC4F6A4D2308D2952572A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { openOperationFindForm } from '../../../../common/operationFindForm/operationFindForm.controller';
-import { openWorkCenterFindForm } from '../../../../common/workCenterFindForm/workCenterFindForm.controller';
+import { openWorkCenterFindForm } from '../../../../common/workCenterFind/workCenterFind.controller';
 import { openDepartmentFindForm } from '../../../../common/departmentFindForm/departmentFindForm.controller';
 import GridController, { getGridInstance } from '../../../../grid/grid.controller';
 import MdManufacturingPlanRoutingController from '../mdManufacturingPlanRouting.controller';

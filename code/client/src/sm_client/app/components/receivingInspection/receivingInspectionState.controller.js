@@ -1,4 +1,4 @@
-// LINT_TAG 58E77BBCC01BA0D54CE5ECFD622968010BBB9EA2B738DEAE31A10507F1D233AF
+// LINT_TAG 8E5843AB4436083E608E089C566B2E9347E72C4AD1217DA44348AA31DB5AC8E3
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -367,7 +367,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     RIInitiationClickOK() {
         this.riAssocaitedSubTierSuppliersCLickOk().then(() => {
             this.integrateInventory().then(() => {
-                angular.element('#riinitiationmodal').modal('hide');
+                // angular.element('#riinitiationmodal').modal('hide');
                 if (this.domain.riSetup.skipactive == "T" && this.domain.modifiedRiIdentRec.riRecord.inspOrigin == "R"
                     && this.domain.skipMaster && this.domain.skipMaster.useAsSkipLot == "T"
                     && this.domain.skipMaster.qualLotsReq && this.domain.skipMaster.qualLotsReq > 0) {
@@ -386,15 +386,15 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                             "riMaster": this.domain.skipMaster
                         };
                         this.receivingInspectionService.saveRiMaster(params);
-                        this.openRiNcHistoryModal();
+                        // this.openRiNcHistoryModal();
                         this.doInitiation();
                     } else {
-                        this.openRiNcHistoryModal();
+                        // this.openRiNcHistoryModal();
                         this.doInitiation();
                     }
                 } else {
                     // need to inspect, initiate
-                    this.openRiNcHistoryModal();
+                    // this.openRiNcHistoryModal();
                     this.doInitiation();
                 }
             });
@@ -418,6 +418,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                 this.handleValidationErrors(data.message);
             } else {
                 angular.element('#riinitiationmodal').modal('hide');
+                this.openRiNcHistoryModal();
                 this.domain.initiationCriteria = true;
                 // this.domain.actualCriteriaGridData = data.riCriteriaRecords;
                 // this.domain.RICriteriaListData = angular.copy(data.riCriteriaRecords);
@@ -490,7 +491,11 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                     str = self.vari[0][ekey];
                     dkey = self.domain.displayLabelID[key] ? self.domain.displayLabelID[key] : key;
                     if (str) {
-                        errorMsg += (str.replace("%1%", self.vari[0][dkey]) + '\n');
+                        if (self.vari[0][dkey]) {
+                            errorMsg += (str.replace("%1%", self.vari[0][dkey]) + '\n');
+                        } else {
+                            errorMsg += (str.replace("%1%", dkey.split(', ').map(part => self.vari[0][part]).join(', ')) + '\n');
+                        }
                     } else {
                         errorMsg += `${ekey}\n`.replace("%1%", self.vari[0][dkey]);
                     }
@@ -524,7 +529,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             let key = this.domain.savedDataConfirmMsgs[0][0];
             let ekey = this.domain.savedDataConfirmMsgs[0][1];
             let dkey = this.domain.displayLabelID[key] ? this.domain.displayLabelID[key] : key;
-
+            let messageToReplace = this.generateMessageUsingMultipleKeys(dkey);
             this.domain.focusId = key;
             let createWarningMessage;
             if (this.vari[0][ekey]) {
@@ -532,7 +537,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             } else {
                 createWarningMessage = ekey ? ekey : 'undefined';
             }
-            createWarningMessage = createWarningMessage.replace("%1%", this.vari[0][dkey]);
+            createWarningMessage = createWarningMessage.replace("%1%", messageToReplace);
             this.confirmMessage = createWarningMessage;
             angular.element('#riconfirmmodal').modal('show');
         } else {

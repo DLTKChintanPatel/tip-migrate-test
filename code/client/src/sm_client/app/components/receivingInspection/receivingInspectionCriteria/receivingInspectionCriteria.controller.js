@@ -1,4 +1,4 @@
-// LINT_TAG 3B425A9B33DACC38EA37972B325B9793308CD3F88F8F740482F89D1C0BB00429
+// LINT_TAG C5F1901940B75E101A523CF8E398238117D4BF222185D32673FAF828169D673E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -156,6 +156,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             },
             {
                 "Method": "Static"
+            },
+            {
+                "Method": "Text"
             }
         ];
         this.customDataCalcGridContainer = "riInspectCustomDataCalcGridContainer";
@@ -990,7 +993,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     openInsertCriteria() {
         this.insertCriteriaObj = [];
         if (this.domain.currentSelectedRICriteria && this.domain.currentSelectedRICriteria.critType == 'X' && this.domain.currentSelectedRICriteria.instMtsn) {
-            this.getMemoText(this.domain.currentSelectedRICriteria.instMtsn, this.domain.currentSelectedRICriteria.critCode, this.domain.currentSelectedRICriteria.critRev, this.domain.currentSelectedRICriteria.critType, this.domain.currentSelectedRICriteria.critSn).then(data => {
+            this.getInstructionMemoText(this.domain.currentSelectedRICriteria.instMtsn, this.domain.currentSelectedRICriteria.critCode, this.domain.currentSelectedRICriteria.critRev, this.domain.currentSelectedRICriteria.critType, this.domain.currentSelectedRICriteria.critSn).then(data => {
                 this.actualInstructionsEditMemo = data;
                 this.instructionsEditMemo = data;
             }).catch(err => {
@@ -1833,7 +1836,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
     loadMemoTexts() {
         if (this.domain.currentSelectedRICriteria && !this.domain.currentSelectedRICriteria.isTextRevised) {
-            this.getMemoText(this.domain.currentSelectedRICriteria.resultMtsn).then(data => {
+            this.getInstructionMemoText(this.domain.currentSelectedRICriteria.resultMtsn, this.domain.currentSelectedRICriteria.critCode, this.domain.currentSelectedRICriteria.critRev, this.domain.currentSelectedRICriteria.critType, this.domain.currentSelectedRICriteria.critSn).then(data => {
                 this.timeout(() => {
                     this.domain.currentSelectedRICriteria.resultText = data;
                     $('#resultRemarks').html(this.domain.currentSelectedRICriteria.resultText);
@@ -1855,40 +1858,41 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         }
     }
 
-    getInstructionMemoText(mtsn, critCode, critRev, critType, critSN) {
-        if (!mtsn || mtsn == 0) {
-            return new Promise((resolve, reject) => {
-                resolve('');
-            });
-        }
-        return new Promise((res, rej) => {
-            if (this.userData) {
-                let riMemoTextRequestDTO = {
-                    "critType":        critType,
-                    "critSN":          critSN,
-                    "critCode":        critCode,
-                    "critRev":         critRev,
-                    "businessUnit":    this.userData.businessUnit,
-                    "reqCritApproval": this.domain.riSetup.reqCritApproval,
-                    "memoRequestDTO":  {
-                        "moduleType":   "RI",
-                        "rStatus":      "A",
-                        "mtsn":         mtsn,
-                        "businessUnit": this.userData.businessUnit
-                    }
-                };
-                this.receivingInspectionService.getRiInstructionMemoText(riMemoTextRequestDTO).then(data => {
-                    if (data.message) {
-                        rej(this.getVariMessage(data.message));
-                    } else {
-                        res(data.memoHtml);
-                    }
-                });
-            } else {
-                res('');
-            }
-        });
-    }
+    // getInstructionMemoText(mtsn, critCode, critRev, critType, critSN) {
+    //     if (!mtsn || mtsn == 0) {
+    //         return new Promise((resolve, reject) => {
+    //             resolve('');
+    //         });
+    //     }
+    //     return new Promise((res, rej) => {
+    //         if (this.userData) {
+    //             let riMemoTextRequestDTO = {
+    //                 "critType":        critType,
+    //                 "critSN":          critSN,
+    //                 "critCode":        critCode,
+    //                 "critRev":         critRev,
+    //                 "businessUnit":    this.userData.businessUnit,
+    //                 "reqCritApproval": this.domain.riSetup.reqCritApproval,
+    //                 "memoRequestDTO":  {
+    //                     "moduleType":   "RI",
+    //                     "rStatus":      "A",
+    //                     "mtsn":         mtsn,
+    //                     "businessUnit": this.userData.businessUnit
+    //                 }
+    //             };
+    //             this.receivingInspectionService.getRiInstructionMemoText(riMemoTextRequestDTO).then(data => {
+    //                 data = data.data;
+    //                 if (data.message) {
+    //                     rej(this.getVariMessage(data.message));
+    //                 } else {
+    //                     res(data.memoHtml);
+    //                 }
+    //             });
+    //         } else {
+    //             res('');
+    //         }
+    //     });
+    // }
 
     getMemoText(mtsn) {
         if (!mtsn || mtsn == 0) {
@@ -2680,6 +2684,13 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 "cssClass":     'readonly',
                 "allowEditing": false,
                 "caption":      lang.IDENTIFIER
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'testName',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.TEST_NAME
             },
             {
                 "alignment":          'center',

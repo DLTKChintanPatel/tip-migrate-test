@@ -1,4 +1,4 @@
-// LINT_TAG EC2A51B7C217489193A83A399B66E5099F12E6E76813CFE8E2A1BB70C5E9BC05
+// LINT_TAG 406445F2DFE1D3F0E2CCF0BDAB4022A6FF1A6C60DA051C2CC51FA3761141C95E
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -146,6 +146,9 @@ class CauseCodeFindFormController {
 
     causeCodeGridClickCancel() {
         this.clearFields();
+        if (parentScope.causeCodeFindFormGridClickCancel) {
+            parentScope.causeCodeFindFormGridClickCancel();
+        }
     }
 
     clearFields() {

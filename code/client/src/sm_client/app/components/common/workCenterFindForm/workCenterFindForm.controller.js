@@ -1,4 +1,4 @@
-// LINT_TAG D31119DF09435076EE31A195F892DDA156A22B2865CC4F0A7D9779DE42A12AAF
+// LINT_TAG 4B5765ECCC8BE4D8139FAF820A95DA1CE608BEF19D95C190F99A094F5D3F832F
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -7,6 +7,7 @@ import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '.
 //this is not working currently, an exact copy was made for work center so use the other one currenly
 
 var parentScope = {};
+var wcffc;
 
 class WorkCenterFindFormController {
     constructor($stateParams, $state, $q, $scope, dataService) {
@@ -16,7 +17,8 @@ class WorkCenterFindFormController {
         this.workCenterListGridContainer = 'workCenterListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-        this.initialize();
+        wcffc = this;
+        this.multi = false;
     }
 
     initialize() {
@@ -67,16 +69,18 @@ class WorkCenterFindFormController {
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
             superOnContentReady(e);
-            var dataGrid = getGridInstance(this.workCenterListGridContainer);
-            var keys = dataGrid.getSelectedRowKeys();
+            if ( wcffc.multi ) {
+                e.component.option("selection.mode", 'multiple');
+                e.component.option("selection.allowSelectAll", true);
+                e.component.option("selection.selectAllMode", 'allPages');
+            } else {
+                e.component.option("selection.mode", 'single');
+            }
+            let dataGrid = getGridInstance(this.workCenterListGridContainer);
+            let keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
-                this.workCenterRowData = e.component.getSelectedRowsData(0)[0];
             }
-        };
-        gridConfig['onRowClick'] = (e) => {
-            $log.info('onRowClick', e);
-            this.workCenterRowData = e.data;
         };
         return gridConfig;
     }
@@ -105,8 +109,12 @@ class WorkCenterFindFormController {
     }
 
     workCenterGridClickOK() {
-        angular.element('#workCenterQuery').modal('hide');
-        parentScope.workCenterFindFormGridClickOK(this.workCenterRowData);
+        let dataGrid = getGridInstance(this.workCenterListGridContainer);
+        let rows = dataGrid.getSelectedRowsData();
+        if (rows && rows.length > 0) {
+            angular.element('#workCenterQuery').modal('hide');
+            parentScope.workCenterFindFormGridClickOK(rows);
+        }
     }
 
     workCenterGridClickCancel() {
@@ -122,7 +130,9 @@ class WorkCenterFindFormController {
     }
 }
 
-export function openWorkCenterFindForm(pageScope) {
+export function openWorkCenterFindForm(pageScope, multiple) {
+    wcffc.multi = multiple ? true : false;
+    wcffc.initialize();
     angular.element('#workCenterQuery').modal('show');
     angular.element('#workCenterQueryTab').trigger('click');
     parentScope = pageScope;

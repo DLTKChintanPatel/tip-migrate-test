@@ -157,7 +157,15 @@
         <div class="col-md-4 col-sm-4" ng-hide="!(vm.selectedElementType.id == 'input' || vm.selectedElementType.id == 'number' || vm.selectedElementType.id == 'spcDataEntry')">
             <label class="section-font-size-header">{{ vm.vari[0].MACHINE_DATA }}</label>
             <div class="tipitem margin-betn-divs">
-                <label><input type="checkbox" ng-disabled="!(vm.selectedElementType.id == 'input' || vm.selectedElementType.id == 'number' || vm.selectedElementType.id == 'spcDataEntry')" ng-model="vm.segmentRecord.machineCapable" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified()"> {{ vm.vari[0].MACHINE_CAPABLE }}</label><br>
+                <div class="row">
+                    <div class="col-sm-6">
+                        <label><input type="checkbox" ng-disabled="!(vm.selectedElementType.id == 'input' || vm.selectedElementType.id == 'number' || vm.selectedElementType.id == 'spcDataEntry')" ng-model="vm.segmentRecord.machineCapable" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.setDfltMachineDataTestName()"> {{ vm.vari[0].MACHINE_CAPABLE }}</label><br>
+                    </div>
+                    <div class="col-sm-6">
+                        <label class="wrap-lablel">{{ vm.vari[0].TEST_NAME }}</label>
+                        <input type="text" ng-model="vm.segmentRecord.machineDataTestName" ng-disabled="vm.segmentRecord.machineCapable != 'T'" ng-change="vm.dataModified()" class="form-control"/>
+                    </div>
+                </div>
                 <label>{{ vm.vari[0].RETRIEVAL_METHOD }}</label>
                 <div class="tipitem margin-betn-divs">
                     <div class="col-sm-6" >

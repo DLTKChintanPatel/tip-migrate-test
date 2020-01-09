@@ -1,11 +1,18 @@
+<style>
+    .div-disabled
+    {
+    pointer-events: none;
+    opacity: 0.5;
+    }
+</style>
 <div class="white-bk">
     <div class="row">
         <div class="col-md-8 col-sm-6">
-            <h4>{{ vm.vari[0].INACTIVE_TOOLS}}</h4>
+            <h4>{{ vm.vari[0].INACTIVE_ASSETS}}</h4>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn" title="Download" ng-click="vm.triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                <button class="btn" title="Download" ng-disabled = "vm.screenIsViewOnly" ng-click="vm.triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
             </div>
         </div>
     </div>
@@ -17,11 +24,11 @@
                     <div class="row">
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
-                            <input type="date" class="form-control" ng-model="vm.record.dateCreatedFrom">
+                            <input type="date" class="form-control" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.dateCreatedFrom">
                         </div>
                         <div class="col-md-6">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
-                            <input type="date" class="form-control" ng-model="vm.record.dateCreatedTo">
+                            <input type="date" class="form-control" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.dateCreatedTo">
                         </div>
                     </div>
                 </fieldset>
@@ -34,14 +41,14 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_TYPE}}">{{vm.vari[0].ASSET_TYPE}}</label>
-                                <input type="text" class="form-control" ng-model="vm.record.gtype" name="none" autocomplete="off">
+                                <input type="text" class="form-control" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.gtype" capitalize="true" name="none" autocomplete="off">
                                 <span ng-click="vm.openAssetTypeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STOCK_ROOM}}">{{vm.vari[0].STOCK_ROOM}}</label>
-                                <input type="text" class="form-control" ng-model="vm.record.stockRoom" name="none" autocomplete="off">
+                                <input type="text" class="form-control" ng-disabled = "vm.screenIsViewOnly" capitalize="true" maxlength="2" ng-model="vm.record.stockRoom" name="none" autocomplete="off">
                                 <span ng-click="vm.openStockRoomForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
@@ -58,14 +65,14 @@
                     <div class="col-sm-12">
                         <div class="pull-right">
                             <label style="margin-left:5px;">{{vm.vari[0].ACTIVE_STATUS}}</label>
-                            <div id="activeStatus" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.record.activeStatus" style="padding-right: 10px;"></div>
+                            <div ng-class="{ 'div-disabled': vm.screenIsViewOnly}" id="activeStatus" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.record.activeStatus" style="padding-right: 10px;"></div>
                         </div>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-md-12">
                         <label>{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
-                        <input type="checkbox" ng-model="vm.record.showQuery" />
+                        <input type="checkbox" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.showQuery" />
                     </div>
                 </div>
             </div>

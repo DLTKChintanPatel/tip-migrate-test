@@ -1,4 +1,4 @@
-// LINT_TAG 457D30F35D1CE30D4B561256763D975C854D3D3395BDC5B858C72A1820119B91
+// LINT_TAG 48F7BEFEBEFAEAF158542DA7436B7079B84C5D32BD5737AB34D1DABA32410C77
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -10,7 +10,7 @@ import { openReceiverFindForm } from '../../common/receiverFindForm/receiverFind
 import { openCommodityFindForm } from '../commodityFindForm/commodityFindForm.controller';
 import { openFactoryFindForm } from '../factoryFindForm/factoryFindForm.controller';
 import { openCustomerFindForm } from '../customerFindForm/customerFindForm.controller';
-import { openWorkCenterFindForm } from '../workCenterFindForm/workCenterFindForm.controller';
+import { openWorkCenterFindForm } from '../workCenterFind/workCenterFind.controller';
 import { openProcessCodeFindForm } from '../../common/processCodeFindForm/processCodeFindForm.controller';
 import { openLocationFindForm } from '../locationFindForm/locationFindForm.controller';
 import { openProgramFindForm } from '../../common/programFindForm/programFindForm.controller';
