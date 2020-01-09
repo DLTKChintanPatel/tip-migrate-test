@@ -1036,8 +1036,8 @@ public class TCMInventoryMasterService {
     public ReportResponseDTO generateTcmLabel(TcmLabelDTO request) throws JRException, IOException, Exception {
 
         ReportResponseDTO response = new ReportResponseDTO();
-        request.getMaterialExpirationDate().setHours(23);
-        request.getMaterialExpirationDate().setMinutes(59);
+//        request.getMaterialExpirationDate().setHours(23);
+//        request.getMaterialExpirationDate().setMinutes(59);
         String webAppContextPath = context.getRealPath("");
         GBusinessUnit bu = businessUnitDao.getGBusinessUnit(request.getBusinessUnit());
         String compiledReportFilePath = "";
@@ -1070,7 +1070,7 @@ public class TCMInventoryMasterService {
         }
         label.setPartNumber(request.getPartNumber());
         label.setInventoryItemNumber(request.getInventoryItemNumber());
-        DateFormat df = new SimpleDateFormat("MM/dd/yyyy HH:mm");
+        DateFormat df = new SimpleDateFormat("MM/dd/yyyy HH:mm:ss");
         String expirationDate = df.format(request.getMaterialExpirationDate());
         label.setExpirationDate(expirationDate);
         df = new SimpleDateFormat("MM/dd/yyyy");
