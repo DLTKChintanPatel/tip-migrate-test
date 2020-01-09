@@ -3188,12 +3188,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     if(!isNull(agentOptions.attachmentOrganization)) {
                         organizationIds = getOrganizationIds(sessionFactoryORA,agentOptions.attachmentOrganization.split((";")));
                         operatingUnits = getOperatingUnits(sessionFactoryORA, agentOptions.attachmentOrganization.split(";"));
-                    }
-                    else{
+                    } else{
                         organizationIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
                         operatingUnits = getOperatingUnits(sessionFactoryORA, agentOptions.organizationID.split(";"));
                     }
-                    if(organizationIds.isEmpty() || operatingUnits.isEmpty()){
+                    if(organizationIds.isEmpty() && operatingUnits.isEmpty()){
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                            "PoLine agent Error: 'Organization Code' is invalid");
                         return false;
