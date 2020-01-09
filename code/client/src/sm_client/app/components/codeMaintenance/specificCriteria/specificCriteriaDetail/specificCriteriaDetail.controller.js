@@ -1,4 +1,4 @@
-// LINT_TAG E64105E0BBBD336D117865CAB88A5B30683419F15A9C77239BF2DC394C031E04
+// LINT_TAG 3F69446A230338198EBD11FEA2E1508302A024C2C7AF103D5ED69825F2FA4149
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -781,6 +781,13 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         }
     }
 
+    setDfltMachineDataTestName(){
+        if (this.critRecord && this.isNullOrEmpty(this.critRecord.machineDataTestName) && this.critRecord.machineCapable == "T"){
+            this.critRecord.machineDataTestName = ( !this.isNullOrEmpty(this.critRecord.critCode) && !this.isNullOrEmpty(this.critRecord.critSn) ) ? this.critRecord.critCode + " - " + this.critRecord.critSn : "";
+        }
+        this.dataChanged();
+    }
+
     createNewCrit (isFromCopyHeader) {
         this.specificcriteriadomain.recordCreationInProcess = true;
         if (isFromCopyHeader) {
@@ -1403,6 +1410,9 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             },
             {
                 "method": "Static"
+            },
+            {
+                "method": "Text"
             }
         ];
         this.customDataCalcGridData = [];
@@ -1492,6 +1502,13 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 "cssClass":     'readonly',
                 "allowEditing": false,
                 "caption":      lang.IDENTIFIER
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'testName',
+                "allowEditing": true,
+                "customizeText": (e) => e.value ? e.value.toUpperCase() : "",
+                "caption":      lang.TEST_NAME
             },
             {
                 "alignment":    'center',
@@ -1590,6 +1607,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.newCustomRowData.valueDesc = "Custom Data Calculation";
         this.editCustomDataRow = true;
         this.newCustomRowData.formula = "";
+        this.newCustomRowData.testName = "";
         this.customDataCalcGridData.push(this.newCustomRowData);
     }
 
@@ -1635,6 +1653,16 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                         let warningMessage = this.vari[0].A_FORMULA_IS_MISSING_ON_THE_CUSTOM_DATA_COLLECTION_RECORD;
                         warningMessage = warningMessage.replace("%1%", this.domain.segmentRecord.label);
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        return;
+                    } else if((row.retrievalMethod == "Static" || row.retrievalMethod == "Polling") && row.testName == "") {
+                        let warningMessage = this.vari[0].PLEASE_ENTER_A_TEST_NAME_BEFORE_CONTINUING;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                            let rowIndex = customDataCalcDataGrid.getRowIndexByKey(row);
+                            if (rowIndex != -1) {
+                                customDataCalcDataGrid.editRow(rowIndex);
+                                customDataCalcDataGrid.focus(customDataCalcDataGrid.getCellElement(rowIndex, 'testName'));
+                            }
+                        });
                         return;
                     } else {
                         index++;

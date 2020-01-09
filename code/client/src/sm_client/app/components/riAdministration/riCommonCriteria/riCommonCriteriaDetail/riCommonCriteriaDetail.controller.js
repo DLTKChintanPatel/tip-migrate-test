@@ -1,4 +1,4 @@
-// LINT_TAG 839132C7FE6AE6895644F09FC3154E00FF11CB6295D62B03C951C2A5331D4B04
+// LINT_TAG ED9E6A79A1F923FFD7C22D626859868BBB799CCED172B9744C691A0AA6BB741
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -265,6 +265,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             }
         }
         this.defaultPreloadDataCaptureInfo();
+        this.setDfltMachineDataTestName();
         this.dataChanged();
     }
 
@@ -694,6 +695,12 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
 
         if ( this.domain.selectedListRow && this.isDataModified && !this.isScreenReadOnly) {
             this.domain.requiredToolsList = this.requiredToolsList;
+        }
+    }
+
+    setDfltMachineDataTestName(){
+        if (this.domain.selectedListRow && this.isNullOrEmpty(this.domain.selectedListRow.machineDataTestName) && this.domain.selectedListRow.machineCapable == "T"){
+            this.domain.selectedListRow.machineDataTestName = ( !this.isNullOrEmpty(this.domain.selectedListRow.critCode) ) ? 'RI - ' + this.domain.selectedListRow.critCode : "";
         }
     }
 
@@ -1212,6 +1219,9 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             },
             {
                 "method": "Static"
+            },
+            {
+                "method": "Text"
             }
         ];
         this.customDataCalcGridData = [];
@@ -1231,6 +1241,13 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                 "cssClass":     'readonly',
                 "allowEditing": false,
                 "caption":      lang.IDENTIFIER
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'testName',
+                "allowEditing": true,
+                "customizeText": (e) => e.value ? e.value.toUpperCase() : "",
+                "caption":      lang.TEST_NAME
             },
             {
                 "alignment":    'center',
@@ -1390,6 +1407,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.newCustomRowData.valueDesc = "Custom Data Calculation";
         this.editCustomDataRow = true;
         this.newCustomRowData.formula = "";
+        this.newCustomRowData.testName = "";
         this.customDataCalcGridData.push(this.newCustomRowData);
     }
 
@@ -1505,6 +1523,16 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                         let warningMessage = this.vari[0].A_FORMULA_IS_MISSING_ON_THE_CUSTOM_DATA_COLLECTION_RECORD;
                         warningMessage = warningMessage.replace("%1%", this.domain.segmentRecord.label);
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        return;
+                    } else if((row.retrievalMethod == "Static" || row.retrievalMethod == "Polling") && row.testName == "") {
+                        let warningMessage = this.vari[0].PLEASE_ENTER_A_TEST_NAME_BEFORE_CONTINUING;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                            let rowIndex = customDataCalcDataGrid.getRowIndexByKey(row);
+                            if (rowIndex != -1) {
+                                customDataCalcDataGrid.editRow(rowIndex);
+                                customDataCalcDataGrid.focus(customDataCalcDataGrid.getCellElement(rowIndex, 'testName'));
+                            }
+                        });
                         return;
                     } else {
                         index++;

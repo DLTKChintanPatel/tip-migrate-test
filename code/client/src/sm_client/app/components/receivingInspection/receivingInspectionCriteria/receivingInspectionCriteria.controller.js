@@ -1,4 +1,4 @@
-// LINT_TAG 3B425A9B33DACC38EA37972B325B9793308CD3F88F8F740482F89D1C0BB00429
+// LINT_TAG C5F1901940B75E101A523CF8E398238117D4BF222185D32673FAF828169D673E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -156,6 +156,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             },
             {
                 "Method": "Static"
+            },
+            {
+                "Method": "Text"
             }
         ];
         this.customDataCalcGridContainer = "riInspectCustomDataCalcGridContainer";
@@ -2681,6 +2684,13 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 "cssClass":     'readonly',
                 "allowEditing": false,
                 "caption":      lang.IDENTIFIER
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'testName',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.TEST_NAME
             },
             {
                 "alignment":          'center',

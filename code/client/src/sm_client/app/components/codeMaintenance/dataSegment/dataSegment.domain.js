@@ -1,4 +1,4 @@
-// LINT_TAG 5238F33702AF6A14CF5CF15E7A4F9CFBA7004F86AD96F6747F6CD20565688923
+// LINT_TAG 6818501BACC1A8B036A68804769B2F342251E88E30F5306298478C946A515102
 'use strict';
 import $log from 'hlog';
 
@@ -21,6 +21,9 @@ class DataSegmentDomain {
             },
             {
                 "method": "Static"
+            },
+            {
+                "method": "Text"
             }
         ];
         this.customDataCalcGridData = [];

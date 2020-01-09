@@ -822,6 +822,10 @@
 
                                         </div>
                                         <div class="modal-body">
+                                            <div>
+                                                <label class="wrap-lablel">{{ vm.vari[0].TEST_NAME }}</label>
+                                                <input type="text" ng-model="vm.testName" class="form-control"/>
+                                            </div>
                                             <label>{{ vm.vari[0].RETRIEVAL_METHOD }}</label>
                                             <div class="tipitem margin-betn-divs">
                                                 <div class="col-sm-4" >
@@ -832,11 +836,6 @@
                                                 <div class="col-sm-4" >
                                                     <label class="fixed-length">
                                                         <input type="radio" ng-disabled="true" ng-model="vm.machineDataRetrievalMethod" value="P"> {{ vm.vari[0].POLLING }}
-                                                    </label>                
-                                                </div>
-                                                <div class="col-sm-4" >
-                                                    <label class="fixed-length">
-                                                        <input type="radio" ng-disabled="true" ng-model="vm.machineDataRetrievalMethod" value="A"> {{ vm.vari[0].AUTO_ACCEPT }}
                                                     </label>                
                                                 </div>
                                             </div>
