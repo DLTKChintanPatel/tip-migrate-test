@@ -1,4 +1,4 @@
-// LINT_TAG 2AA30DB9D3E3E1533049A48AD42BE1752CCDF6792C4AC20D837EAA293B1B5283
+// LINT_TAG EB739EACB27454BA162566143BA329B07DA5B2CEC4B6EB1B9F093FB12A2E18D7
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -335,8 +335,8 @@ class DataSegmentDetailController extends DataSegmentController {
         this.domain.createNewDisable = true;
     }
 
-    setDfltMachineDataTestName(){
-        if (this.segmentRecord && this.isNullOrEmpty(this.segmentRecord.machineDataTestName) && this.segmentRecord.machineCapable == "T"){
+    setDfltMachineDataTestName() {
+        if (this.segmentRecord && this.isNullOrEmpty(this.segmentRecord.machineDataTestName) && this.segmentRecord.machineCapable == "T") {
             this.segmentRecord.machineDataTestName = this.segmentRecord.label;
         }
 
@@ -625,7 +625,7 @@ class DataSegmentDetailController extends DataSegmentController {
         //Attributes for custom data calculation
         if (this.selectedElementType.id == "customDataCalculation" && this.domain.customDataCalcGridData && this.domain.customDataCalcGridData.length > 0) {
             let index = 0;
-            let gridCustom = getGridInstance(this.customDataCalcGridContainer); 
+            let gridCustom = getGridInstance(this.customDataCalcGridContainer);
             for (; index < this.domain.customDataCalcGridData.length ;) {
                 let row = this.domain.customDataCalcGridData[index];
                 if (row.retrievalMethod == "Formula" && row.formula == "") {
@@ -635,7 +635,7 @@ class DataSegmentDetailController extends DataSegmentController {
                         .then(response => {
                         });
                     return;
-                } else if((row.retrievalMethod == "Static" || row.retrievalMethod == "Polling") && !row.testName) {
+                } else if ((row.retrievalMethod == "Static" || row.retrievalMethod == "Polling") && !row.testName) {
                     let warningMessage = this.vari[0].PLEASE_ENTER_A_TEST_NAME_BEFORE_CONTINUING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                         let rowIndex = gridCustom.getRowIndexByKey(row);
@@ -1251,12 +1251,12 @@ class DataSegmentDetailController extends DataSegmentController {
                 "caption":      lang.DISPLAY_ORDER
             },
             {
-                
-                "alignment":    'center',
-                "dataField":    'testName',
-                "allowEditing": true,
+
+                "alignment":     'center',
+                "dataField":     'testName',
+                "allowEditing":  true,
                 "customizeText": (e) => e.value ? e.value.toUpperCase() : "",
-                "caption":      lang.TEST_NAME
+                "caption":       lang.TEST_NAME
             },
             {
                 "alignment":          'center',

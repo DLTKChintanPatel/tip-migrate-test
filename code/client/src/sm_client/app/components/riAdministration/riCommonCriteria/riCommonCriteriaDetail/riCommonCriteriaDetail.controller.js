@@ -1,4 +1,4 @@
-// LINT_TAG ED9E6A79A1F923FFD7C22D626859868BBB799CCED172B9744C691A0AA6BB741
+// LINT_TAG 71D41489097512EC8101AE98E70B7BAF02D367D6808234CFBEDE65E147EDE543
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -698,8 +698,8 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         }
     }
 
-    setDfltMachineDataTestName(){
-        if (this.domain.selectedListRow && this.isNullOrEmpty(this.domain.selectedListRow.machineDataTestName) && this.domain.selectedListRow.machineCapable == "T"){
+    setDfltMachineDataTestName() {
+        if (this.domain.selectedListRow && this.isNullOrEmpty(this.domain.selectedListRow.machineDataTestName) && this.domain.selectedListRow.machineCapable == "T") {
             this.domain.selectedListRow.machineDataTestName = ( !this.isNullOrEmpty(this.domain.selectedListRow.critCode) ) ? 'RI - ' + this.domain.selectedListRow.critCode : "";
         }
     }
@@ -1243,11 +1243,11 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                 "caption":      lang.IDENTIFIER
             },
             {
-                "alignment":    'center',
-                "dataField":    'testName',
-                "allowEditing": true,
+                "alignment":     'center',
+                "dataField":     'testName',
+                "allowEditing":  true,
                 "customizeText": (e) => e.value ? e.value.toUpperCase() : "",
-                "caption":      lang.TEST_NAME
+                "caption":       lang.TEST_NAME
             },
             {
                 "alignment":    'center',
@@ -1524,7 +1524,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                         warningMessage = warningMessage.replace("%1%", this.domain.segmentRecord.label);
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         return;
-                    } else if((row.retrievalMethod == "Static" || row.retrievalMethod == "Polling") && row.testName == "") {
+                    } else if ((row.retrievalMethod == "Static" || row.retrievalMethod == "Polling") && row.testName == "") {
                         let warningMessage = this.vari[0].PLEASE_ENTER_A_TEST_NAME_BEFORE_CONTINUING;
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                             let rowIndex = customDataCalcDataGrid.getRowIndexByKey(row);
