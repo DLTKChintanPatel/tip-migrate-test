@@ -83,7 +83,6 @@ import static java.util.Objects.isNull;
  * @author muntasir
  */
 @Repository(value = "InterfaceDeltekToTipQaDAO")
-@Transactional
 public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
 
     final static Logger logger = LogManager.getLogger(InterfaceDeltekToTipQaDAO.class);
