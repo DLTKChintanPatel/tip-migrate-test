@@ -1,4 +1,4 @@
-// LINT_TAG 99D7CEFEE64055EB0C88DC52BE21637344F41CC327C48F7FB8AD4230A034CFEF
+// LINT_TAG 3B88CA7BC12D9AC9E1F92374D6E4E7855942B85E8F4A208475E8FC23F1D00D20
 package com.tiptech.tipqaservices.dto;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -87,6 +87,7 @@ public class IpCommCritWithText  implements java.io.Serializable, IpCommCritIntf
     private String machineCapable;
     private String machineDataRetrievalMethod;
     private String machineDataDeviceId;
+    private String machineDataTestName;
     
     public IpCommCritWithText() {
         super();
@@ -700,6 +701,13 @@ public class IpCommCritWithText  implements java.io.Serializable, IpCommCritIntf
     public void setMachineDataDeviceId(String machineDataDeviceId) {
         this.machineDataDeviceId = machineDataDeviceId;
     }
-}
 
+    public String getMachineDataTestName() {
+        return machineDataTestName;
+    }
+
+    public void setMachineDataTestName(String machineDataTestName) {
+        this.machineDataTestName = machineDataTestName;
+    }
+}
 

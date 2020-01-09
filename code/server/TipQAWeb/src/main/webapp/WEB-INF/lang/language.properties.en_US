@@ -9563,3 +9563,5 @@ FACTORY_CODE_OR_WORK_CENTER = Factory Code / Work Center
 DATE_OF_SHIPPER_DOCUMENT_FROM = Date of Shipper Document From
 DATE_OF_SHIPPER_DOCUMENT_TO = Date of Shipper Document To
 INVALID_DATA_AGENT_MAINTENANCE = %type% value: %value% is invalid. Permitted values are: %data%;
+TEST_NAME = Test Name
+PLEASE_ENTER_A_TEST_NAME_BEFORE_CONTINUING = Please enter a test name before continuing.

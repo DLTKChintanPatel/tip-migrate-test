@@ -1,4 +1,4 @@
-// LINT_TAG DF1F33080AADEA3C14E49E49F24B96FAC8152109A320C6296AE2F3E3634CCB39
+// LINT_TAG C5D57AB2476501554A2BFAFB690C18AEC2BA85F54382570A47DC42C1C82128C1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,9 +11,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.LongNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
-import com.fasterxml.jackson.databind.util.JSONPObject;
 import com.google.gson.Gson;
-import com.google.gson.JsonObject;
 import com.tiptech.tipqadatamodel.dao.ConditionalFormatDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
@@ -1114,6 +1112,7 @@ public class CustomDataCaptureService {
         uiElement.setMachineCapable(request.getMachineCapable());
         uiElement.setMachineDataDeviceId(request.getMachineDataDeviceId());
         uiElement.setMachineDataRetrievalMethod(request.getMachineDataRetrievalMethod());
+        uiElement.setMachineDataTestName(request.getMachineDataTestName());
     }
     
     private boolean processFormatCriteria(QueryCriteria crit, List<SnCustomElementDataDTO> elementDataList, String workCenter, String operationCode, String operationStatus, String partNumber, List<QueryCriteria> timeCrit) {

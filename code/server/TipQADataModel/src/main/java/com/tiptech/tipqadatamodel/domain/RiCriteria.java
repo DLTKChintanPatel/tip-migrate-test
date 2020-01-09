@@ -1,4 +1,4 @@
-// LINT_TAG 6D93BC9F1CF6493AD146363E8E42C249C91D70B7A99EDCC81FFFCA37E6BF541D
+// LINT_TAG DCEDC90EF9A3103CF6FA711C273FE637689FBEB781C097DB58EC1E752CEB34A
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -109,6 +109,7 @@ public class RiCriteria  extends DomainBase implements CriteriaIntfc, Cloneable{
      private String machineCapable;
      private String machineDataRetrievalMethod;
      private String machineDataDeviceId;
+     private String machineDataTestName;
      
     public RiCriteria() {
     }
@@ -774,9 +775,15 @@ public class RiCriteria  extends DomainBase implements CriteriaIntfc, Cloneable{
     public void setMachineDataDeviceId(String machineDataDeviceId) {
         this.machineDataDeviceId = machineDataDeviceId;
     }
-    
-    
 
+    public String getMachineDataTestName() {
+        return machineDataTestName;
+    }
+
+    public void setMachineDataTestName(String machineDataTestName) {
+        this.machineDataTestName = machineDataTestName;
+    }
+    
     @Override
     public long getPk() {
         return this.riCriteriaPk;

@@ -1,4 +1,4 @@
-// LINT_TAG AE0CD9DA3DED7F5F432C5E66BEB312AD875765556BAA7166D3D2D037D2DE566B
+// LINT_TAG 4776B7E1728C1986AB6E3C348F405E26901002356E28D9E0334204B09AAB9B01
 package com.tiptech.tipqadatamodel.domain;
 // Generated May 16, 2018 8:49:42 AM by Hibernate Tools 4.3.1
 
@@ -53,6 +53,7 @@ public class GUiElements  extends DomainBase {
      private String machineCapable;
      private String machineDataRetrievalMethod;
      private String machineDataDeviceId;
+     private String machineDataTestName;
      
     public GUiElements() {
         super();
@@ -282,6 +283,14 @@ public class GUiElements  extends DomainBase {
 
     public void setMachineDataDeviceId(String machineDataDeviceId) {
         this.machineDataDeviceId = machineDataDeviceId;
+    }
+
+    public String getMachineDataTestName() {
+        return machineDataTestName;
+    }
+
+    public void setMachineDataTestName(String machineDataTestName) {
+        this.machineDataTestName = machineDataTestName;
     }
 
     @Override

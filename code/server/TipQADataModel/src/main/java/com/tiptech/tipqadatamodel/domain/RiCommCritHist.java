@@ -1,4 +1,4 @@
-// LINT_TAG 42C8708DCB2B8EA137F386B07F22EEC21A0F4281B45AC237C206AA74AFECA885
+// LINT_TAG 86F0DE47BFCD9E8137F4053A530BB40575C78975B583034CE995692CC45C7138
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -73,6 +73,7 @@ public class RiCommCritHist  extends DomainBase implements RiCommCritIntfc {
      private String machineCapable;
      private String machineDataRetrievalMethod;
      private String machineDataDeviceId;
+     private String machineDataTestName;
      
     public RiCommCritHist() {
     }
@@ -518,6 +519,14 @@ public class RiCommCritHist  extends DomainBase implements RiCommCritIntfc {
         this.machineDataDeviceId = machineDataDeviceId;
     }
 
+    public String getMachineDataTestName() {
+        return machineDataTestName;
+    }
+
+    public void setMachineDataTestName(String machineDataTestName) {
+        this.machineDataTestName = machineDataTestName;
+    }
+    
     @Override
     public long getPk() {
         return this.riCommCritHistPk;
