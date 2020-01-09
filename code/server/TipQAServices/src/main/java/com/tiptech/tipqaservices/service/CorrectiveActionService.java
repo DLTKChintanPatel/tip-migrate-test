@@ -3522,7 +3522,7 @@ public class CorrectiveActionService extends BaseDAO {
             } else {
                 popupHeaderData.setRevision(popupHeaderData.getRevision() + 1L);
             }
-            correctiveActionDAO.saveCaSupplierRecoveryPopupData(popupHeaderData);
+            //correctiveActionDAO.saveCaSupplierRecoveryPopupData(popupHeaderData);
         }
         
         CaSuprecPopDetailDTO caSupplierRecoveryDetailRecord = req.getSupplierRecoveryDataRecord();
@@ -3534,13 +3534,13 @@ public class CorrectiveActionService extends BaseDAO {
                 newCaSuprecPopHeaderRecord.setCaLetter(req.getCaLetter());
                 newCaSuprecPopHeaderRecord.setBusinessUnit(req.getBusinessUnit());
                 newCaSuprecPopHeaderRecord.setRevision(1L);
-                correctiveActionDAO.saveCaSupplierRecoveryPopupData(newCaSuprecPopHeaderRecord);
+                //correctiveActionDAO.saveCaSupplierRecoveryPopupData(newCaSuprecPopHeaderRecord);
             }
             
             if (req.isIsDeleting()) {
-                correctiveActionDAO.deleteCaSupplierRecoveryPopupDetailRecord(caSupplierRecoveryDetailRecord);
+               // correctiveActionDAO.deleteCaSupplierRecoveryPopupDetailRecord(caSupplierRecoveryDetailRecord);
             } else {
-                correctiveActionDAO.saveCaSupplierRecoveryPopupDetailRecord(caSupplierRecoveryDetailRecord);
+                //correctiveActionDAO.saveCaSupplierRecoveryPopupDetailRecord(caSupplierRecoveryDetailRecord);
             }
         };
         CaClsLetterRequestDTO caSupplierRecoveryDataRequest = new CaClsLetterRequestDTO();
