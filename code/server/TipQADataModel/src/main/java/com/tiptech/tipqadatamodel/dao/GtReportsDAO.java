@@ -1,4 +1,4 @@
-// LINT_TAG 4C479006DA53EEF8A31016155FA79578C2C8ED2CE190DD95FEC9392C60ABD60E
+// LINT_TAG 1DDEC739E82C8B05C2DD1DE7E48B6F08C71E7E50BCDF15667D1B28C81403510D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1721,18 +1721,25 @@ public class GtReportsDAO {
             masterList.add(gtMaster);
         }
         
-        List<GtInactiveToolsResponseDTO> response = masterList.stream()
-                .collect(Collectors.groupingBy(GtMaster::getGtype,
-                         Collectors.groupingBy(GtMaster::getStockRoom, 
-                         Collectors.groupingBy(GtMaster::getGtStatusCode))))
-                .entrySet().stream().flatMap(e1 -> e1.getValue()
-                    .entrySet()
-                    .stream()
-                    .flatMap(e2 -> e2.getValue()
+        List<GtInactiveToolsResponseDTO> response = new ArrayList<>();
+        
+        if(masterList.size() > 0){
+            response = masterList.stream()
+                    .collect(Collectors.groupingBy(GtMaster::getGtype,
+                             Collectors.groupingBy(GtMaster::getStockRoom, 
+                             Collectors.groupingBy(GtMaster::getGtStatusCode))))
+                    .entrySet().stream().flatMap(e1 -> e1.getValue()
                         .entrySet()
                         .stream()
-                        .map(e3 -> new GtInactiveToolsResponseDTO(e1.getKey(),e2.getKey(), e3.getKey(), e3.getValue()))))
-                .collect(Collectors.toList());
+                        .flatMap(e2 -> e2.getValue()
+                            .entrySet()
+                            .stream()
+                            .map(e3 -> new GtInactiveToolsResponseDTO(e1.getKey(),e2.getKey(), e3.getKey(), e3.getValue()))))
+                    .collect(Collectors.toList());
+        } else{
+            GtInactiveToolsResponseDTO gtInactiveToolsResponseDTO = new GtInactiveToolsResponseDTO("", "", "", masterList);
+            response.add(gtInactiveToolsResponseDTO);
+        }
                 
         return response;
     }
@@ -2032,10 +2039,10 @@ public class GtReportsDAO {
             query.setParameter("assetType", request.getAssetType());
         }
         
-        query.setParameterList("businessUnit", businessUnitList);
+        query.setParameterList("businessUnits", businessUnitList);
         query.setParameter("businessUnit", request.getBusinessUnit());
         
-                if(!isNullorEmpty(request.getStockRoomLocation())){
+        if(!isNullorEmpty(request.getStockRoomLocation())){
             query.setParameter("stockRoomLocation", request.getStockRoomLocation());
         }
         
