@@ -5,7 +5,7 @@
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn" title="Download" ng-click="vm.triggerReport()"><i
+                <button class="btn" ng-disabled = "vm.screenIsViewOnly" title="Download" ng-click="vm.triggerReport()"><i
                         class="glyphicon glyphicon-download-alt noMargin"></i></button>
             </div>
         </div>
@@ -18,11 +18,11 @@
                 <div class="row">
                     <div class="col-md-6">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FROM}}">{{vm.vari[0].FROM}}</label>
-                        <input type="date" class="form-control" ng-model="vm.record.maintenanceDateFrom">
+                        <input type="date" ng-disabled = "vm.screenIsViewOnly" class="form-control" ng-model="vm.record.maintenanceDateFrom">
                     </div>
                     <div class="col-md-6">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TO}}">{{vm.vari[0].TO}}</label>
-                        <input type="date" class="form-control" ng-model="vm.record.maintenanceDateTo">
+                        <input type="date" ng-disabled = "vm.screenIsViewOnly" class="form-control" ng-model="vm.record.maintenanceDateTo">
                     </div>
                 </div>
             </fieldset>
@@ -33,7 +33,7 @@
                         <label class="wrap-lablel"
                             ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
                         <input type="text" class="form-control" name="none" autocomplete="off"
-                            ng-model="vm.record.assetNumber" capitalize="true">
+                            ng-model="vm.record.assetNumber" ng-disabled = "vm.screenIsViewOnly" capitalize="true">
                         <span ng-click="vm.openAssetNumberFindForm()"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -43,7 +43,7 @@
                     <div class="col-md-6 col-sm-12">
                         <label class="wrap-lablel"
                             ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                        <input type="text" class="form-control" name="none" autocomplete="off"
+                        <input type="text" class="form-control" ng-disabled = "vm.screenIsViewOnly" name="none" autocomplete="off"
                             ng-model="vm.record.description">
                     </div>
                 </div>
@@ -51,7 +51,7 @@
                     <div class="col-md-6 col-sm-12">
                         <label class="wrap-lablel"
                             ng-attr-title="{{vm.vari[0].CATEGORY_CODE}}">{{vm.vari[0].CATEGORY_CODE}}</label>
-                        <input type="text" class="form-control" name="none" autocomplete="off"
+                        <input type="text" class="form-control" ng-disabled = "vm.screenIsViewOnly" name="none" autocomplete="off"
                             ng-model="vm.record.categoryCode"  capitalize="true">
                         <span ng-click="vm.openAssetCategoryFindForm()"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
@@ -62,7 +62,7 @@
                     <div class="col-md-6 col-sm-12">
                         <label class="wrap-lablel"
                             ng-attr-title="{{vm.vari[0].STOCK_ROOM_LOCATION}}">{{vm.vari[0].STOCK_ROOM_LOCATION}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.stockRoomlocation" name="none"
+                        <input type="text" ng-disabled = "vm.screenIsViewOnly" class="form-control" ng-model="vm.record.stockRoomlocation" name="none"
                              capitalize="true" capitalize="true" autocomplete="off">
                         <span ng-click="vm.openStockRoomLocationFindForm()"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
@@ -73,7 +73,7 @@
                     <div class="col-md-6 col-sm-12">
                         <label class="wrap-lablel"
                             ng-attr-title="{{vm.vari[0].ASSET_STATUS}}">{{vm.vari[0].ASSET_STATUS}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.gtStatusCode" 
+                        <input type="text" ng-disabled = "vm.screenIsViewOnly" class="form-control" ng-model="vm.record.gtStatusCode" 
                             capitalize="true" name="none" autocomplete="off">
                         <span ng-click="vm.openAssetStatusFindForm()"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
@@ -84,7 +84,7 @@
                     <div class="col-md-6 col-sm-12">
                         <label class="wrap-lablel"
                             ng-attr-title="{{vm.vari[0].WORK_CENTER}}">{{vm.vari[0].WORK_CENTER}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.workCenter" name="none"
+                        <input type="text" class="form-control" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.workCenter" name="none"
                             autocomplete="off" capitalize="true">
                         <span ng-click="vm.openWorkCenterFindForm()"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
@@ -95,7 +95,7 @@
                     <div class="col-md-6 col-sm-12">
                         <label class="wrap-lablel"
                             ng-attr-title="{{vm.vari[0].LOCATION_CODE}}">{{vm.vari[0].LOCATION_CODE}}</label>
-                        <input type="text" class="form-control"  capitalize="true"
+                        <input type="text" ng-disabled = "vm.screenIsViewOnly" class="form-control"  capitalize="true"
                             ng-model="vm.record.locationCode" name="none" autocomplete="off">
                         <span ng-click="vm.openLocationCodeFindForm()" ng-hide=""
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
@@ -112,7 +112,7 @@
                         <div class="col-md-6 col-sm-12">
                             <label class="wrap-lablel"
                                 ng-attr-title="{{vm.vari[0].ASSET_TYPE}}">{{vm.vari[0].ASSET_TYPE}}</label>
-                            <input type="text" class="form-control" ng-model="vm.record.gtype" name="none"
+                            <input type="text" ng-disabled = "vm.screenIsViewOnly" class="form-control" ng-model="vm.record.gtype" name="none"
                                 capitalize="true" autocomplete="off">
                             <span ng-click="vm.openAssetTypeFindForm()"
                                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
@@ -121,7 +121,7 @@
                         <div class="col-md-6 col-sm-12">
                             <label class="wrap-lablel"
                                 ng-attr-title="{{vm.vari[0].STOCK_ROOM}}">{{vm.vari[0].STOCK_ROOM}}</label>
-                            <input type="text" class="form-control" ng-model="vm.record.stockRoom" name="none"
+                            <input type="text" ng-disabled = "vm.screenIsViewOnly" class="form-control" ng-model="vm.record.stockRoom" name="none"
                                 capitalize="true" maxlength="2" autocomplete="off">
                             <span ng-click="vm.openStockRoomForm()"
                                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
@@ -135,31 +135,31 @@
                             {{vm.vari[0].GROUP_BY}}</legend>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="radio" ng-model="vm.record.groupBy" value="Asset Number" />
+                                <input type="radio" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.groupBy" value="Asset Number" />
                                 <label>{{vm.vari[0].ASSET_NUMBER}}</label>
                             </div>
                             <div class="col-md-12">
-                                <input type="radio" ng-model="vm.record.groupBy" value="Date Started" />
+                                <input type="radio" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.groupBy" value="Date Started" />
                                 <label>{{vm.vari[0].DATE_STARTED}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="radio" ng-model="vm.record.groupBy" value="Work Center" />
+                                <input type="radio" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.groupBy" value="Work Center" />
                                 <label>{{vm.vari[0].WORK_CENTER}}</label>
                             </div>
                             <div class="col-md-12">
-                                <input type="radio" ng-model="vm.record.groupBy" value="Date Completed" />
+                                <input type="radio" ng-model="vm.record.groupBy" ng-disabled = "vm.screenIsViewOnly" value="Date Completed" />
                                 <label>{{vm.vari[0].DATE_COMPLETED}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="radio" ng-model="vm.record.groupBy" value="Date Last PM" />
+                                <input type="radio" ng-model="vm.record.groupBy" ng-disabled = "vm.screenIsViewOnly" value="Date Last PM" />
                                 <label>{{vm.vari[0].DATE_LAST_PM}}</label>
                             </div>
                             <div class="col-md-12">
-                                <input type="radio" ng-model="vm.record.groupBy" value="Date Next PM Due" />
+                                <input type="radio" ng-model="vm.record.groupBy" ng-disabled = "vm.screenIsViewOnly" value="Date Next PM Due" />
                                 <label>{{vm.vari[0].DATE_NEXT_PM_DUE}}</label>
                             </div>
                         </div>
@@ -168,51 +168,54 @@
             </div>
         </div>
     </div>
-    <fieldset class="scheduler-border">
-        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].PM_TYPE}}">
-            {{vm.vari[0].PM_TYPE}}</legend>
-        <div class="col-md-4 col-sm-12">
-            <input type="checkbox" ng-model="vm.record.addNewArticle" />
-            <label>{{vm.vari[0].NEW_ARTICLE}}</label>
+    <div class="row">
+        <div class="col-md-12">
+            <fieldset class="scheduler-border">
+                <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].PM_TYPE}}">
+                    {{vm.vari[0].PM_TYPE}}</legend>
+                <div class="col-md-4 col-sm-12">
+                    <input type="checkbox" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.addNewArticle" />
+                    <label>{{vm.vari[0].NEW_ARTICLE}}</label>
+                </div>
+                <div class="col-md-4 col-sm-12">
+                    <input type="checkbox" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.addWeekly" />
+                    <label>{{vm.vari[0].WEEKLY}}</label>
+                </div>
+                <div class="col-md-4 col-sm-12">
+                    <input type="checkbox" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.addMonthLy" />
+                    <label>{{vm.vari[0].MONTHLY}}</label>
+                </div>
+                <div class="col-md-4 col-sm-12">
+                    <input type="checkbox" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.addQuarterly" />
+                    <label>{{vm.vari[0].QUARTERLY}}</label>
+                </div>
+                <div class="col-md-4 col-sm-12">
+                    <input type="checkbox" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.addSemiAnnual" />
+                    <label>{{vm.vari[0].SEMI_ANNUAL}}</label>
+                </div>
+                <div class="col-md-4 col-sm-12">
+                    <input type="checkbox" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.addAnnual" />
+                    <label>{{vm.vari[0].ANNUAL}}</label>
+                </div>
+                <div class="col-md-4 col-sm-12">
+                    <input type="checkbox" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.addUses" />
+                    <label>{{vm.vari[0].USES}}</label>
+                </div>
+                <div class="col-md-4 col-sm-12">
+                    <input type="checkbox" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.addInterval" />
+                    <label>{{vm.vari[0].INTERVAL}}</label>
+                </div>
+            </fieldset>
         </div>
         <div class="col-md-4 col-sm-12">
-            <input type="checkbox" ng-model="vm.record.addWeekly" />
-            <label>{{vm.vari[0].WEEKLY}}</label>
-        </div>
-        <div class="col-md-4 col-sm-12">
-            <input type="checkbox" ng-model="vm.record.addMonthLy" />
-            <label>{{vm.vari[0].MONTHLY}}</label>
-        </div>
-        <div class="col-md-4 col-sm-12">
-            <input type="checkbox" ng-model="vm.record.addQuarterly" />
-            <label>{{vm.vari[0].QUARTERLY}}</label>
-        </div>
-        <div class="col-md-4 col-sm-12">
-            <input type="checkbox" ng-model="vm.record.addSemiAnnual" />
-            <label>{{vm.vari[0].SEMI_ANNUAL}}</label>
-        </div>
-        <div class="col-md-4 col-sm-12">
-            <input type="checkbox" ng-model="vm.record.addAnnual" />
-            <label>{{vm.vari[0].ANNUAL}}</label>
-        </div>
-        <div class="col-md-4 col-sm-12">
-            <input type="checkbox" ng-model="vm.record.addUses" />
-            <label>{{vm.vari[0].USES}}</label>
-        </div>
-        <div class="col-md-4 col-sm-12">
-            <input type="checkbox" ng-model="vm.record.addInterval" />
-            <label>{{vm.vari[0].INTERVAL}}</label>
-        </div>
-    </fieldset>
-    <div class="col-md-4 col-sm-12">
-        <div class="row">
-            <div class="col-md-12">
-                <input type="checkbox" ng-model="vm.record.showSqlQuery" />
-                <label>{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
+            <div class="row">
+                <div class="col-md-12">
+                    <input type="checkbox" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.showSqlQuery" />
+                    <label>{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
+                </div>
             </div>
         </div>
     </div>
-    <div></div>
 </div>
 
 <!-- Find Form -->
