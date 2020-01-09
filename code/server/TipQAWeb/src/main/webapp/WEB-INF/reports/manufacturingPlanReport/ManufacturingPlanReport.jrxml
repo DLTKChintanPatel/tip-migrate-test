@@ -106,7 +106,8 @@
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<subreportExpression><![CDATA["BlankSubreport.jasper"]]></subreportExpression>
+				<dataSourceExpression><![CDATA[$P{routingData}]]></dataSourceExpression>
+				<subreportExpression><![CDATA["RouteSubReport.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
 		<band height="53">

@@ -1,4 +1,4 @@
-// LINT_TAG 3AAAC972A87B7706DD9A3C3191038C0793DE73DC7A8ECFF20F006AABBF8E256
+// LINT_TAG C740282751346DC086BAB1C7864F42A3AC2396A39C89512BBD4E8D417FE0A39E
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -82,6 +82,7 @@ import com.tiptech.tipqaservices.dto.GetSummeryChagesForPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.GetSummeryChagesForPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.ManufacturingPlanAuditTrailRequestDTO;
 import com.tiptech.tipqaservices.dto.ManufacturingPlanAuditTrailResponseDTO;
+import com.tiptech.tipqaservices.dto.ManufacturingPlanReportRouteDataDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MfgOperationCodeForReportDTO;
 import com.tiptech.tipqaservices.dto.MfgPlanApplyRoutingStepsRequestDTO;
@@ -359,6 +360,15 @@ public class ManufacturingPlanService {
         return response;
     }
 
+    public RoutingStepRelationResponseDTO getRouteCodeByManufacturingPlan(
+            long planNumber, long planRevision, String buesinessUnit) {
+        GetRouteCodeByPlanRequestDTO request = new GetRouteCodeByPlanRequestDTO();
+        request.setBusinessUnit(buesinessUnit);
+        request.setPlanNumber(planNumber);
+        request.setPlanRevision(planRevision);
+        return getRouteCodeByManufacturingPlan(request);
+    }
+    
     public RoutingStepRelationResponseDTO getRouteCodeByManufacturingPlan(GetRouteCodeByPlanRequestDTO request) {
         RoutingStepRelationResponseDTO response = new RoutingStepRelationResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
@@ -2323,7 +2333,7 @@ public class ManufacturingPlanService {
         parameters.put("planData", manufacturingPlanDataSource);
         parameters.put("summaryChangeData", summaryChangeDataSource);
         parameters.put("approvalData", null);
-        parameters.put("routingData", null);
+        parameters.put("routingData", fillManufacturingPlanRouteData(request));
         parameters.put("operationCodeData", operationCodeDataSource);
         parameters.put("specificInstructionData", null);
         parameters.put("planComments", planComments);
@@ -2353,6 +2363,19 @@ public class ManufacturingPlanService {
         return htmlText;
     }
     
+    private JRBeanCollectionDataSource fillManufacturingPlanRouteData(GetSpecificInstructiosForPlanRequestDTO request) {
+        RoutingStepRelationResponseDTO routeCodeDetails = getRouteCodeByManufacturingPlan(
+                request.getPlanNumber(), request.getPlanRevision(), request.getBusinessUnit());
+        ManufacturingPlanReportRouteDataDTO routeData = new ManufacturingPlanReportRouteDataDTO();
+        JRBeanCollectionDataSource routeDataSource = null;
+        if(routeCodeDetails.getgRouteCode() != null) {
+            PropertyHelper.copyProperties(routeCodeDetails.getgRouteCode(), routeData);
+            routeData.convertRouteTypeKeyToValue();
+            routeDataSource = reportService.convertSingleObjectToJRBeanCollection(routeData);
+        }
+        return routeDataSource;
+    }
+
     private List<MfgOperationCodeForReportDTO> getOperationCodeDataForReport(Long planNumber, Long planRevision, List<String> businessUnits) {
         List<GOperation> operationCodes = operationDAO.getOperationListByPlanNumber(planNumber, planRevision, businessUnits);
         List<MfgOperationCodeForReportDTO> operationCodeData = new ArrayList<>();

@@ -1,4 +1,4 @@
-// LINT_TAG 6355B879FDF771D5411A78CF69D3555B32AB4C496A6201D0B5DD098986C2B
+// LINT_TAG 9FB31261D51DE04C9A13CD255930FA7395E8BAAE5F0777E53CBCC7DF8F9B5D87
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -361,5 +361,11 @@ public class ReportService {
             }
         }
         return responseList;
+    }
+    
+    public <T> JRBeanCollectionDataSource convertSingleObjectToJRBeanCollection (T object) {
+        List<T> objectList = new ArrayList<>();
+        objectList.add(object);
+        return new JRBeanCollectionDataSource(objectList);
     }
 }
