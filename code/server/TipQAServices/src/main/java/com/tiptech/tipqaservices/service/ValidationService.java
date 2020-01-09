@@ -1,4 +1,4 @@
-// LINT_TAG 16ECAA6BB6EAF8A300BF0102B5DEE346B51124CF9FF3E5CFA75A2A74A2B444D5
+// LINT_TAG 27CF1FF29A6ECBD51DBA18E9AE08596A100DF1296A4ACAF98C9D1E6D3F5F1A9D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1766,7 +1766,7 @@ public class ValidationService {
 
     public ResultAndMessage validatePartAndMfgPart(String aPartNumber, String mfgPartNumber, String aBusinessUnit) {
         ResultAndMessage resultPair = new ResultAndMessage();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(aBusinessUnit);
+        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(aBusinessUnit);
 
         //Validate part number
         GItemMaster aPartRecord = itemDAO.getItemMaster(aPartNumber, businessUnits);
