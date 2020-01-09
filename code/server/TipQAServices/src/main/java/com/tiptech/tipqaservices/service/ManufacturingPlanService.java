@@ -1,8 +1,9 @@
-// LINT_TAG FEFF423DD55BE159320BF86F2E176EB3B36FF1CD4A5CA877855656D3B794CC83
+// LINT_TAG 3AAAC972A87B7706DD9A3C3191038C0793DE73DC7A8ECFF20F006AABBF8E256
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.ContractDAO;
+import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.GPlanningTypeDAO;
 import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GdProgramToLoginDAO;
@@ -82,6 +83,7 @@ import com.tiptech.tipqaservices.dto.GetSummeryChagesForPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.ManufacturingPlanAuditTrailRequestDTO;
 import com.tiptech.tipqaservices.dto.ManufacturingPlanAuditTrailResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
+import com.tiptech.tipqaservices.dto.MfgOperationCodeForReportDTO;
 import com.tiptech.tipqaservices.dto.MfgPlanApplyRoutingStepsRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.RoutingStepRelationResponseDTO;
@@ -205,6 +207,9 @@ public class ManufacturingPlanService {
     
     @Autowired
     private ReportService reportService;
+    
+    @Autowired
+    private CustomElementDAO customElementDAO;
 
     public GdProgramToLoginListResponseDTO getGdProgramToLoginList(GdProgramToLoginListRequestDTO request) {
         GdProgramToLoginListResponseDTO response = new GdProgramToLoginListResponseDTO();
@@ -2277,6 +2282,8 @@ public class ManufacturingPlanService {
         ReportResponseDTO response = new ReportResponseDTO();
         Map parameters = new HashMap();
         
+        
+        //Data for Plan Section
         List <ManufacturingPlanDTO> manufacturingPlanData = new ArrayList<>();
         ManufacturingPlanDTO manufacturingPlan = manufacturingPlanDAO.getManufacturingPlanForReport(request.getPlanNumber(), request.getPlanRevision(), request.getBusinessUnit(), businessUnits);
         String planComments = null;
@@ -2288,6 +2295,7 @@ public class ManufacturingPlanService {
         }
         JRBeanCollectionDataSource manufacturingPlanDataSource = new JRBeanCollectionDataSource(manufacturingPlanData);
         
+        //Data for Summary Change
         List <GManufacturingChangeRecord> summaryChangeData = manufacturingPlanDAO.getSummaryChangeEventRecord(request.getPlanNumber(), request.getPlanRevision(), businessUnits, null);
         if (!isNull(summaryChangeData) && summaryChangeData.size() > 0) {
             for (GManufacturingChangeRecord summaryChangeRecord: summaryChangeData) {
@@ -2306,15 +2314,17 @@ public class ManufacturingPlanService {
                 }
             }
         }
-        
         JRBeanCollectionDataSource summaryChangeDataSource = new JRBeanCollectionDataSource(summaryChangeData);
         
+        //Data for Operation Section
+        List<MfgOperationCodeForReportDTO> operationCodeData = getOperationCodeDataForReport(request.getPlanNumber(), request.getPlanRevision(), businessUnits);
+        JRBeanCollectionDataSource operationCodeDataSource = new JRBeanCollectionDataSource(operationCodeData);
         
         parameters.put("planData", manufacturingPlanDataSource);
         parameters.put("summaryChangeData", summaryChangeDataSource);
         parameters.put("approvalData", null);
         parameters.put("routingData", null);
-        parameters.put("operationCodeData", null);
+        parameters.put("operationCodeData", operationCodeDataSource);
         parameters.put("specificInstructionData", null);
         parameters.put("planComments", planComments);
         parameters.put("changeComments", changeComments);
@@ -2341,5 +2351,48 @@ public class ManufacturingPlanService {
             htmlText = StringHelper.filterMemoTextForPdf(htmlText);
         }
         return htmlText;
+    }
+    
+    private List<MfgOperationCodeForReportDTO> getOperationCodeDataForReport(Long planNumber, Long planRevision, List<String> businessUnits) {
+        List<GOperation> operationCodes = operationDAO.getOperationListByPlanNumber(planNumber, planRevision, businessUnits);
+        List<MfgOperationCodeForReportDTO> operationCodeData = new ArrayList<>();
+        for (GOperation operation: operationCodes) {
+            
+            MfgOperationCodeForReportDTO operationCodeForReport = new MfgOperationCodeForReportDTO();
+            BeanUtils.copyProperties(operation, operationCodeForReport);
+            
+            GUiCustomRecords latestCustomRecord = customElementDAO.getMaxVersionedCustomRecord(operation.getGOperationPk(), operation.getRevision(), "SN");
+            if (!isNull(latestCustomRecord)) {
+                operationCodeForReport.setDataCaptureAuditRevision(latestCustomRecord.getRevision());
+                operationCodeForReport.setDataCaptureDateModified(latestCustomRecord.getDateModified());
+                operationCodeForReport.setDataCaptureWhoModified(latestCustomRecord.getWhoModified());
+            }
+            
+//            List<OperationSkillRelationDTO> operationSkillRelationList = operationDAO.getOperationSkillRelationList(operation.getOperationCode(), planNumber, planRevision, businessUnits).getOpSkillRelationList();
+//            List<MfgOperationSkillDefectForReportDTO> skillRelationListForReport = new ArrayList<>();
+//            if (!isNull(operationSkillRelationList) && operationSkillRelationList.size() > 0) {
+//                for (OperationSkillRelationDTO skillRelation : operationSkillRelationList) {
+//                    MfgOperationSkillDefectForReportDTO skillRelationForReport = new MfgOperationSkillDefectForReportDTO(skillRelation.getgOperationToSkill().getSkillLevel(), skillRelation.getSkillDesc(), skillRelation.getgOperationToSkill().getBusinessUnit());
+//                    skillRelationListForReport.add(skillRelationForReport);
+//                }
+//            }
+//            operationCodeForReport.setSkillLevelRelationData(skillRelationListForReport);
+//            
+//            List<OperationDefectRelationDTO> defectRelationList = operationDAO.getOperationDefectRelationList(operation.getOperationCode(), planNumber, planRevision, businessUnits).getDefectRelationList();
+//            List<MfgOperationSkillDefectForReportDTO> defectRelationListForReport = new ArrayList<>();
+//            if (!isNull(defectRelationList) && defectRelationList.size() > 0) {
+//                for (OperationDefectRelationDTO defectRelation : defectRelationList) {
+//                    MfgOperationSkillDefectForReportDTO defectRelationForReport = new MfgOperationSkillDefectForReportDTO(defectRelation.getgOperationDefect().getDefectCode(), defectRelation.getDefectCodeDesc(), defectRelation.getgOperationDefect().getBusinessUnit());
+//                    defectRelationListForReport.add(defectRelationForReport);
+//                }
+//            }
+//            operationCodeForReport.setDefectCodeRelationData(defectRelationListForReport);
+            
+//            List<GPlanAppr> approvalList = manufacturingPlanDAO.getGPlanApprovalList("OPERATION CODE", planNumber, planRevision, 
+//                businessUnits, false, operation.getOperationCode(), null, null);
+
+            operationCodeData.add(operationCodeForReport);
+        }
+        return operationCodeData;
     }
 }

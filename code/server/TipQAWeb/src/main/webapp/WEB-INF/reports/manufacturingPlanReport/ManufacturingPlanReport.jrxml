@@ -118,7 +118,8 @@
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<subreportExpression><![CDATA["BlankSubreport.jasper"]]></subreportExpression>
+				<dataSourceExpression><![CDATA[$P{operationCodeData}]]></dataSourceExpression>
+				<subreportExpression><![CDATA["MfgOperationCodeSubReport.jasper"]]></subreportExpression>
 			</subreport>
 			<staticText>
 				<reportElement positionType="Float" mode="Opaque" x="190" y="4" width="160" height="16" backcolor="#A1A1A1" uuid="5cb6aac1-5623-4b74-9765-10bf883b76c0"/>
