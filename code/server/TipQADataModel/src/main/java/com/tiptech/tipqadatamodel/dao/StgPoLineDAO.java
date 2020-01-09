@@ -1,4 +1,4 @@
-// LINT_TAG 9EEC431A9D3EDC264C36AE28B3B5927DBFEAA95E266EFA7D72293DFD3343DCFD
+// LINT_TAG C0CFD91DF67CE56A9D2CDD42155C1EEC42606181B795DF51B0EE5681B84441FD
 package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GClauseCode;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
@@ -270,41 +270,27 @@ public class StgPoLineDAO {
    
     RiPoLineItemClause getPolineItemClause(String businessUnit, String poNumber, long poLine, String clauseCode ) {
         Session session = null;
-        Transaction tx = null;
         try {
-        session = sessionFactory.openSession();
-        tx = session.beginTransaction();
-        tx.setTimeout(1000);
-        Criteria cr  = session.createCriteria(RiPoLineItemClause.class);
-        cr.add(Restrictions.eq("businessUnit",businessUnit));
-        cr.add(Restrictions.eq("clauseCode",clauseCode));
-        cr.add(Restrictions.eq("poNumber",poNumber));
-        cr.add(Restrictions.eq("poLine", poLine));
+            session = sessionFactory.getCurrentSession();
+            Criteria cr  = session.createCriteria(RiPoLineItemClause.class);
+            cr.add(Restrictions.eq("businessUnit",businessUnit));
+            cr.add(Restrictions.eq("clauseCode",clauseCode));
+            cr.add(Restrictions.eq("poNumber",poNumber));
+            cr.add(Restrictions.eq("poLine", poLine));
 
-        RiPoLineItemClause riPoLineItemClause = (RiPoLineItemClause) cr.uniqueResult();
-        if(Objects.isNull(riPoLineItemClause)) {
-            riPoLineItemClause = new RiPoLineItemClause();
-            // riPoLineItemClause.setR("A");
-            riPoLineItemClause.setClauseCode(clauseCode);
-            riPoLineItemClause.setBusinessUnit(businessUnit);
-            riPoLineItemClause.setPoNumber(poNumber);
-            riPoLineItemClause.setPoLine(poLine);
-        }
-        tx.commit();
-        
-        return riPoLineItemClause;
+            RiPoLineItemClause riPoLineItemClause = (RiPoLineItemClause) cr.uniqueResult();
+            if(Objects.isNull(riPoLineItemClause)) {
+                riPoLineItemClause = new RiPoLineItemClause();
+                // riPoLineItemClause.setR("A");
+                riPoLineItemClause.setClauseCode(clauseCode);
+                riPoLineItemClause.setBusinessUnit(businessUnit);
+                riPoLineItemClause.setPoNumber(poNumber);
+                riPoLineItemClause.setPoLine(poLine);
+            }
+            return riPoLineItemClause;
         } catch (Exception e) {
-            if (tx!=null) {
-                tx.rollback();
-            }
             throw e;
-        } finally {
-            if (session != null) {
-                session.close();
-            }
-            
-        }
-        
+        } 
     }
 
 
