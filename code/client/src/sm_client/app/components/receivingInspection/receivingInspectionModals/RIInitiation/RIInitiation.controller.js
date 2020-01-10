@@ -1,4 +1,4 @@
-// LINT_TAG 5C3E48FFED28ABB4C74CA7F99DEF126345CC4259618AFAD4073F8DB6CE0D5576
+// LINT_TAG 6984D8182FF0E2BC5511D903872BCD5E281123D9173E7B2F434E4AA45BB1284A
 'use strict';
 import $log from 'hlog';
 import { openFactoryFindForm } from '../../../common/factoryFindForm/factoryFindForm.controller';
@@ -96,11 +96,11 @@ class RIInitiationController extends ReceivingInspectionController {
                 }
             });
         }
-        this.setInspectParams();
         this.updateSiteCode();
         this.getDefaultUIConfig();
         this.initUISortingOptions();
         this.assignUILayoutDataSources(this.criticalView);
+        this.setInspectParams();
     }
 
     getMaster() {
@@ -119,19 +119,83 @@ class RIInitiationController extends ReceivingInspectionController {
         });
     }
 
+    setDefaultInspectionType () {
+        this.inspectionParams.faiIncomplete = 'F';
+        if (this.criticalView) {
+            this.criticalView.forEach(obj => {
+                if (obj.bindValue == 'iitype') obj.isReadOnly = false;
+            });
+        }
+        this.assignUILayoutDataSources(this.criticalView);
+        if (this.domain.riSetup.deactivateFaiForCots == 'T') {
+            this.inspectionParams.iitype = this.domain.riSetup.inspTypeDflt ? this.domain.riSetup.inspTypeDflt : 'L';
+        } else if (this.domain.riSetup.activateFirstArticle == 'T') {
+            let params = {
+                "businessUnit": this.domain.currentSelectedRI.businessUnit ? this.domain.currentSelectedRI.businessUnit : this.userData.businessUnit,
+                "partNumber":   this.domain.currentSelectedRI.partNumber,
+                "partRevision": this.domain.riSetup.ignorePartRev != 'T' ? this.domain.currentSelectedRI.partRevision : null,
+                "vnumber":      this.domain.currentSelectedRI.supplier,
+                "siteCode":     this.domain.currentSelectedRI.siteCode,
+                "manufacturer": this.domain.currentSelectedRI.manufacturer,
+                "includeMbu":   false // this.userData.businessUnitObj.inspMbuLevel == 'T'
+            };
+            this.dataService.queryRiFai(params).then(data => {
+                this.inspectionParams.faiIncomplete = 'T';
+                this.inspectionParams.iitype = 'F';
+                if (data.data.riFaiList && data.data.riFaiList.length > 0) {
+                    for (let fai of data.data.riFaiList) {
+                        if (fai.faiComplete == 'T') {
+                            this.inspectionParams.faiIncomplete = 'F';
+                            if (this.domain.riSetup.newFaiMonthsNoReceipts) {
+                                if (fai.dateCompleted) {
+                                    let diff = Math.floor((new Date().getTime() - this.frmtDateToDate(fai.dateCompleted).getTime()) / (1000 * 60 * 60 * 24 * 30));
+                                    if (diff > intValue(this.domain.riSetup.newFaiMonthsNoReceipts)) {
+                                        this.inspectionParams.iitype = this.domain.riSetup.inspTypeDflt ? this.domain.riSetup.inspTypeDflt : 'L';
+                                    }
+                                }
+                            } else {
+                                this.inspectionParams.iitype = this.domain.riSetup.inspTypeDflt ? this.domain.riSetup.inspTypeDflt : 'L';
+                            }
+                        }
+                    }
+                } else {
+                    this.inspectionParams.faiIncomplete = 'F';
+                }
+                this.oldIitype = this.inspectionParams.iitype;
+                if (this.inspectionParams.iitype && this.domain.riSetup.forceFiIfFirstArticle == 'T') {
+                    if (this.criticalView) {
+                        this.criticalView.forEach(obj => {
+                            if (obj.bindValue == 'iitype') obj.isReadOnly = true;
+                        });
+                    }
+                    this.assignUILayoutDataSources(this.criticalView);
+                }
+                this.modalHeader = this.vari[0][this.headerList[this.inspectionParams.iitype]];
+            });
+            this.inspectionParams.iitype = this.domain.riSetup.inspTypeDflt ? this.domain.riSetup.inspTypeDflt : 'L';
+        } else {
+            this.inspectionParams.iitype = this.domain.riSetup.inspTypeDflt ? this.domain.riSetup.inspTypeDflt : 'L';
+        }
+        this.modalHeader = this.vari[0][this.headerList[this.inspectionParams.iitype]];
+    }
+
     setInspectParams() {
         if (!this.objectIsEmpty(this.domain.currentSelectedRI)) {
             this.inspectionParams = {
-                "partRevision": this.domain.currentSelectedRI.partRevision,
-                "manufacturer": this.domain.currentSelectedRI.manufacturer,
-                "factoryCode":  this.domain.currentSelectedRI.factoryCode,
-                "location":     this.domain.currentSelectedRI.location,
-                "supplier":     this.domain.currentSelectedRI.supplier,
-                "siteCode":     this.domain.currentSelectedRI.siteCode,
-                "iitype":       this.domain.currentSelectedRI.iitype ? this.domain.currentSelectedRI.iitype : this.domain.riSetup.inspTypeDflt,
-                "reinspect":    this.domain.currentSelectedRI.reinspect == 'T' ? true : false,
+                "partRevision":  this.domain.currentSelectedRI.partRevision,
+                "manufacturer":  this.domain.currentSelectedRI.manufacturer,
+                "factoryCode":   this.domain.currentSelectedRI.factoryCode,
+                "location":      this.domain.currentSelectedRI.location,
+                "supplier":      this.domain.currentSelectedRI.supplier,
+                "siteCode":      this.domain.currentSelectedRI.siteCode,
+                "iitype":        this.domain.currentSelectedRI.iitype ? this.domain.currentSelectedRI.iitype : (this.domain.riSetup.inspTypeDflt ? this.domain.riSetup.inspTypeDflt : 'L'),
+                "reinspect":     this.domain.currentSelectedRI.reinspect == 'T' ? true : false,
+                "faiIncomplete": 'F'
             };
-            this.inspectionTypeChanged();
+            this.oldIitype = this.inspectionParams.iitype;
+            this.setDefaultInspectionType();
+            this.modalHeader = this.vari[0][this.headerList[this.inspectionParams.iitype]];
+            // this.inspectionTypeChanged();
         }
     }
 
@@ -318,7 +382,23 @@ class RIInitiationController extends ReceivingInspectionController {
     }
 
     inspectionTypeChanged() {
-        this.modalHeader = this.vari[0][this.headerList[this.inspectionParams.iitype]];
+        if (this.oldIitype == 'F' && this.inspectionParams.iitype != 'F' && this.domain.riSetup.notifyFai == 'T') {
+            let msg = this.vari[0].FAI_NOT_ON_FILE.replace( "%1%", this.domain.modifiedRiIdentRec.riRecord.partNumber );
+            this.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.inspectionParams.iitype = 'F';
+                    this.oldIitype = 'F';
+                    this.modalHeader = this.vari[0][this.headerList['F']];
+                } else {
+                    this.oldIitype = this.inspectionParams.iitype;
+                    this.modalHeader = this.vari[0][this.headerList[this.inspectionParams.iitype]];
+                    $('#iitypeInitiation').focus();
+                }
+            });
+        } else {
+            this.oldIitype = this.inspectionParams.iitype;
+            this.modalHeader = this.vari[0][this.headerList[this.inspectionParams.iitype]];
+        }
     }
 
     // find forms

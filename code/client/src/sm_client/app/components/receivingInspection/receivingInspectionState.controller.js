@@ -1,4 +1,4 @@
-// LINT_TAG 4A3C20CE446BD531F53F3182FF82DEB40D809AB5612B758D9EA80DC3227B681B
+// LINT_TAG 8B7B77DF5E44B391650B7A29265DFABCEC95CD0DE72016CFBD9E01E54835F6FE
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -402,6 +402,19 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     }
 
     doInitiation() {
+        if (this.domain.initiationData.faiIncomplete == 'T') {
+            this.messageDialogBoxService.show(this.getVariMessage('FAI_ON_FILE'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                if (choice == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                    this.domain.initiationData.faiIncomplete = 'F';
+                }
+                this.actuallyDoInitiation();
+            });
+        } else {
+            this.actuallyDoInitiation();
+        }
+    }
+
+    actuallyDoInitiation () {
         this.domain.suffixFocusId = 'Initiation';
         let params = {
             ...this.domain.initiationData,

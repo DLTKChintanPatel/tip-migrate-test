@@ -1,4 +1,4 @@
-// LINT_TAG 70DAC9C242B79FF19DF96EF3FDB73E10E79617A38F900B4673D3D4C69A2AB35C
+// LINT_TAG 162D2652068550C69C2CA7B5E1DA13BA382236B98323E0889B2812D18BDDA384
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -268,6 +268,18 @@ class RIResultController extends ReceivingInspectionController {
         this.riFirstArticle.faiScopeAttachGrp = attachmentGrp;
     }
 
+    defaultFaiRecord () {
+        return {
+            "businessUnit": this.userData.businessUnit,
+            "risn":         this.domain.currentSelectedRI.risn,
+            "partNumber":   this.domain.currentSelectedRI.partNumber,
+            "partRevision": this.domain.currentSelectedRI.partRevision,
+            "vnumber":      this.domain.currentSelectedRI.supplier,
+            "siteCode":     this.domain.currentSelectedRI.siteCode,
+            "manufacturer": this.domain.currentSelectedRI.manufacturer
+        };
+    }
+
     openFaiCompletion() {
         let params = {
             "risn":         this.domain.currentSelectedRI.risn,
@@ -277,7 +289,7 @@ class RIResultController extends ReceivingInspectionController {
             if (data.message) {
                 this.showWarningMessages(data.message);
             } else {
-                this.riFirstArticle = data.riFirstArticle ? data.riFirstArticle : {};
+                this.riFirstArticle = data.riFirstArticle ? data.riFirstArticle : this.defaultFaiRecord();
                 this.riFaTrans = data.riFaTrans ? data.riFaTrans : [];
                 if (this.riFirstArticle.faiComplete == 'T') {
                     this.isInspectionComplete = true;
@@ -784,6 +796,7 @@ class RIResultController extends ReceivingInspectionController {
                 if (data.message) {
                     this.handleValidationErrors(data.message, fai);
                 } else {
+                    angular.element('#faiCompletionModal').modal('hide');
                     this.domain.setFlagChange(false);
                     this.scope.$broadcast('RELOAD_RI_RESULT');
                 }
