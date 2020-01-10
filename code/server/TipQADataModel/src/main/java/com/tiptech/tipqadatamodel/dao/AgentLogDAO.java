@@ -242,7 +242,7 @@ public class AgentLogDAO {
         return response;
     }
     
-    public void deleteAgentLogFromDate(String businessUnit, String serviceType, String processType, String agentType, Date deleteFromDate) {
+    public synchronized void deleteAgentLogFromDate(String businessUnit, String serviceType, String processType, String agentType, Date deleteFromDate) {
         StringBuilder logHeaderDeletionSql = new StringBuilder(1024);
         logHeaderDeletionSql.append(" DELETE FROM G_AGENT_LOG_HEADER ");
         logHeaderDeletionSql.append(" where LOG_ID IN  ");
