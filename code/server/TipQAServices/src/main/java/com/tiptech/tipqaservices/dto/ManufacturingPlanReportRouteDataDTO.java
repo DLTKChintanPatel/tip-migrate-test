@@ -1,4 +1,4 @@
-// LINT_TAG 641498BA5FD522A4EFCBB661A413884A3320C67D9B96AE981F75A05FF0244B06
+// LINT_TAG 9E806C9989ED3B653CC2E1B0E4AF118350A35797C668D3DFD12A49140B8141F7
 package com.tiptech.tipqaservices.dto;
 
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
@@ -18,6 +18,10 @@ public class ManufacturingPlanReportRouteDataDTO extends ManufacturingPlanReport
     private String planApprovalStatus;
     private String routeReleased;
     private JRBeanCollectionDataSource routingStep;
+
+    public ManufacturingPlanReportRouteDataDTO() {
+        super();
+    }
 
     public String getRouteCode() {
         return routeCode;

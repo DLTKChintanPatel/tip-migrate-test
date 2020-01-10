@@ -1,4 +1,4 @@
-// LINT_TAG 5811D969AAB02DA5B4725C892F5D1062D74C277AF6AFB0E70AA7D0B4865FB5B2
+// LINT_TAG 4715AA50B00F109BAF155952A3484DEC06E94743EACF8AC480A6471DAF7FB046
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -84,6 +84,7 @@ import com.tiptech.tipqaservices.dto.GetSummeryChagesForPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.GetSummeryChagesForPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.ManufacturingPlanAuditTrailRequestDTO;
 import com.tiptech.tipqaservices.dto.ManufacturingPlanAuditTrailResponseDTO;
+import com.tiptech.tipqaservices.dto.ManufacturingPlanReportApprovalDTO;
 import com.tiptech.tipqaservices.dto.ManufacturingPlanReportRouteDataDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.MfgOperationCodeForReportDTO;
@@ -2374,9 +2375,61 @@ public class ManufacturingPlanService {
         if(routeCodeDetails.getgRouteCode() != null) {
             PropertyHelper.copyProperties(routeCodeDetails.getgRouteCode(), routeData);
             routeData.convertRouteTypeKeyToValue();
+            fillManufacturingPlanGenericApprovalData(routeData, request, routeCodeDetails.getgRouteCode());
             routeDataSource = reportService.convertSingleObjectToJRBeanCollection(routeData);
         }
         return routeDataSource;
+    }
+    
+    private void fillManufacturingPlanGenericApprovalData(ManufacturingPlanReportApprovalDTO approvalData, GetSpecificInstructiosForPlanRequestDTO request, GRouteCode routeCode) {
+        fillManufacturingPlanGenericApprovalData(approvalData, request, routeCode, null, null, null);
+    }
+    // making this function public to avoid lint error, after using please change the access modifier to private
+    public void fillManufacturingPlanGenericApprovalData(ManufacturingPlanReportApprovalDTO approvalData, GetSpecificInstructiosForPlanRequestDTO request, SnSpecInstructions snSpecInstructions) {
+        fillManufacturingPlanGenericApprovalData(approvalData, request, null, snSpecInstructions, null, null);
+    }
+    // making this function public to avoid lint error, after using please change the access modifier to private
+    public void fillManufacturingPlanGenericApprovalData(ManufacturingPlanReportApprovalDTO approvalData, GetSpecificInstructiosForPlanRequestDTO request, GOperation operationCode) {
+        fillManufacturingPlanGenericApprovalData(approvalData, request, null, null, operationCode, null);
+    }
+    // making this function public to avoid lint error, after using please change the access modifier to private
+    public void fillManufacturingPlanGenericApprovalData(ManufacturingPlanReportApprovalDTO approvalData, GetSpecificInstructiosForPlanRequestDTO request, ManufacturingPlanDTO plan) {
+        fillManufacturingPlanGenericApprovalData(approvalData, request, null, null, null, plan);
+    }
+    
+    private void fillManufacturingPlanGenericApprovalData(ManufacturingPlanReportApprovalDTO approvalData, GetSpecificInstructiosForPlanRequestDTO request,
+            GRouteCode routeCode,
+            SnSpecInstructions snSpecInstructions,
+            GOperation operationCode,
+            ManufacturingPlanDTO plan
+    ) {
+        GPlanApprListRequestDTO apprRequestDTO = new GPlanApprListRequestDTO();
+        apprRequestDTO.setPlanNumber(request.getPlanNumber());
+        apprRequestDTO.setPlanRevision(request.getPlanRevision());
+        apprRequestDTO.setBusinessUnit(request.getBusinessUnit());
+        apprRequestDTO.setAuthorizedOnly(false);
+
+        if (routeCode != null) {
+            apprRequestDTO.setPlanItem("ROUTING");
+            apprRequestDTO.setItemValue(routeCode.getRouteCode());
+//            commented the following lines, since in the main screen these fields never populated
+//            approvalData.setDateCompleted(routeCode.getDateModified());
+//            approvalData.setCompletedBy(routeCode.getWhoModified());
+        } else if (snSpecInstructions != null) {
+            apprRequestDTO.setPlanItem("INSTRUCTIONS");
+            apprRequestDTO.setSpecInstSn(snSpecInstructions.getSpecInstSn());
+        } else if (operationCode != null) {
+            apprRequestDTO.setPlanItem("OPERATION CODE");
+            apprRequestDTO.setItemValue(operationCode.getOperationCode());
+        } else if (plan != null){
+            apprRequestDTO.setPlanItem(null);
+            approvalData.setDateCompleted(plan.getDateModified());
+            approvalData.setCompletedBy(plan.getWhoModified());
+        }
+
+        GPlanApprListResponseDTO apprResponseDTO = getGPlanApprovalList(apprRequestDTO);
+
+        approvalData.setApprovalList(apprResponseDTO.getGPlanApprList());
     }
 
     private List<MfgOperationCodeForReportDTO> getOperationCodeDataForReport(Long planNumber, Long planRevision, List<String> businessUnits) {
