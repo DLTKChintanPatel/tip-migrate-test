@@ -1,4 +1,4 @@
-// LINT_TAG 2EEBE53C7A596E1A35C82CF65E623C44ADDC4481826DC7E969C6458FCE652E66
+// LINT_TAG 4BC3DC18188547B0CF3180ABE573EA9DF2E35F2C19D6842D4F1DB3180D98F6C4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -485,7 +485,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     getListGridConfig(self) {
         self = this;
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = self.receivingInspectionCriteriaService.getListGridColumns(this.vari[0], this.domain.riSetup, this.domain.currentSelectedRI);
+        gridConfig.columns = self.receivingInspectionCriteriaService.getListGridColumns(this.vari[0], this.domain.riSetup, this.domain.currentSelectedRI, this.domain);
         gridConfig.columnAutoWidth = true;
         gridConfig.grouping = {
             "autoExpandAll": false
@@ -614,11 +614,11 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
-            if (e.dataField == 'defectCode' && e.parentType == 'dataRow' && !(e.row.data.isMeasurementFailed || (e.row.data.measurementType == 'A' && e.row.data.attribute == 'FAIL'))) {
+            if (e.dataField == 'defectCode' && e.parentType == 'dataRow' && !((e.row.data.sampleSize > 1 && e.row.data.measurementType == 'A' && self.countRIResultRows(e.row.data.riResultPk) == 1 && e.row.data.failQty > 0) || e.row.data.isMeasurementFailed || (e.row.data.measurementType == 'A' && e.row.data.attribute == 'FAIL'))) {
                 e.cancel = true;
                 return;
             }
-            if (e.dataField == 'operationStatus' && e.parentType == 'dataRow' && !(e.row.data.attribute || (e.row.data.measure !== null && e.row.data.measure !== undefined))) {
+            if (e.dataField == 'operationStatus' && e.parentType == 'dataRow' && !((e.row.data.sampleSize > 1 && e.row.data.measurementType == 'A' && self.countRIResultRows(e.row.data.riResultPk) == 1 && (e.row.data.passQty > 0 || e.row.data.failQty > 0)) || e.row.data.attribute || (e.row.data.measure !== null && e.row.data.measure !== undefined))) {
                 e.cancel = true;
                 return;
             }
@@ -661,6 +661,11 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                             e.row.data[e.dataField] = args.event.target.value;
                             self.dataModified();
                             self.processRIResultFields(e.dataField, args.event.target.value, e);
+                            for (let c = 0; c < self.domain.RICriteriaListData.length; c++) {
+                                if (self.domain.RICriteriaListData[c].riResultPk == e.row.data.riResultPk) {
+                                    self.criteriaStatusUpdate(self.domain.RICriteriaListData[c]);
+                                }
+                            }
                             self.handleKeys(e, args);
                         }
                     };
@@ -713,12 +718,22 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                             e.row.data.passQty = args.value;
                             self.dataModified();
                             self.processRIResultFields('passQty', args.value, e);
+                            for (let c = 0; c < self.domain.RICriteriaListData.length; c++) {
+                                if (self.domain.RICriteriaListData[c].riResultPk == e.row.data.riResultPk) {
+                                    self.criteriaStatusUpdate(self.domain.RICriteriaListData[c]);
+                                }
+                            }
                         }
                         if (e.dataField == "failQty") {
                             $log.info('onValueChanged', args);
                             e.row.data.failQty = args.value;
                             self.dataModified();
                             self.processRIResultFields('failQty', args.value, e);
+                            for (let c = 0; c < self.domain.RICriteriaListData.length; c++) {
+                                if (self.domain.RICriteriaListData[c].riResultPk == e.row.data.riResultPk) {
+                                    self.criteriaStatusUpdate(self.domain.RICriteriaListData[c]);
+                                }
+                            }
                         }
                         if (e.dataField == "operationStatus") {
                             $log.info('onValueChanged', args);
@@ -2329,7 +2344,8 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 } else {
                     this.userAcceptedWarnings.push(this.domain.focusId);
                     this.domain.savedDataConfirmMsgs.splice(0, 1); //Delete first record
-                    this.showNextCriteriaWarningMessage(rowData, deferred).then(res => resolve(res).catch(err => reject(err)));
+                    this.showNextCriteriaWarningMessage(rowData, deferred);
+                    deferred.then(res => resolve(res).catch(err => reject(err)));
                 }
             });
         } else {
