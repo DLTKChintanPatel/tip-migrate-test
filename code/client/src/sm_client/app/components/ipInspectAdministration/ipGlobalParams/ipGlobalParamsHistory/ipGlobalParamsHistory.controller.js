@@ -1,4 +1,4 @@
-// LINT_TAG 78B20DA819D3BE26EDD04EB7AA2C4504D68E01CA27B1A3D4C3418C9700DD0924
+// LINT_TAG 533CDF632410FE762A9539C06EFF4F6C8F4CF30039AA374B48222AC3E2B7448A
 'use strict';
 import $log from 'hlog';
 import IpGlobalParamsController from '../ipGlobalParams.controller';
@@ -7,7 +7,7 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotG
 
 class IpGlobalParamsHistoryController extends IpGlobalParamsController {
     constructor(ipGlobalParamsHistoryService, dataService, $state, ipglobalparamsdomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('ipGlobalParamsHistory', dataService, ipglobalparamsdomain,ipGlobalParamsHistoryService, $state, $stateParams, $q, $scope, $timeout, $location);
+        super('ipGlobalParamsHistory', dataService, ipglobalparamsdomain, ipGlobalParamsHistoryService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
@@ -16,16 +16,16 @@ class IpGlobalParamsHistoryController extends IpGlobalParamsController {
         this.ipGlobalParamsHistoryService = ipGlobalParamsHistoryService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
-        this.dataService = dataService
+        this.dataService = dataService;
 
         this.parentScope = $scope.$parent.$parent.vm;
-        if($stateParams && $stateParams.accessType){
-            this.domain.accessType = $stateParams.accessType
+        if ($stateParams && $stateParams.accessType) {
+            this.domain.accessType = $stateParams.accessType;
         }
 
-        this.ipGlobalParamsHistoryGridContainer = this.enums.IP_SETUP_HISTORY_LIST_GRID_CONTAINER
-        this.ipGlobalParamsHistoryGenericName = this.enums.IP_SETUP_HISTORY_LIST_GRID_GENERIC_NAME
-        this.ipGlobalParamsHistory = []
+        this.ipGlobalParamsHistoryGridContainer = this.enums.IP_SETUP_HISTORY_LIST_GRID_CONTAINER;
+        this.ipGlobalParamsHistoryGenericName = this.enums.IP_SETUP_HISTORY_LIST_GRID_GENERIC_NAME;
+        this.ipGlobalParamsHistory = [];
         this.gridCanEdit = false;
         this.qyeryButton = false;
         this.repaintGrid = false;
@@ -56,55 +56,51 @@ class IpGlobalParamsHistoryController extends IpGlobalParamsController {
             } );
         }
 
-        $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
+        $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event, arg) {
             self.changeSelectedRow();
-         });
+        });
 
-         $scope.$on('NAV_TO_ACTIVATION', function(event,arg){
+        $scope.$on('NAV_TO_ACTIVATION', function(event, arg) {
             self.navigateToActivationPage();
-         });
+        });
 
         // this.domain.createNewDisable = true;
         // this.domain.deleteDisable = true;
-        this.loadListData()
-        
-
+        this.loadListData();
     }
 
-    loadListData(){
-        if(this.domain.globalParamsGridData && this.domain.globalParamsGridData.length > 0 && this.$state.previousState.name.includes("ipglobalparams")){
-            this.ipGlobalParamsHistory = this.domain.globalParamsGridData? this.domain.globalParamsGridData: [];
+    loadListData() {
+        if (this.domain.globalParamsGridData && this.domain.globalParamsGridData.length > 0 && this.$state.previousState.name.includes("ipglobalparams")) {
+            this.ipGlobalParamsHistory = this.domain.globalParamsGridData ? this.domain.globalParamsGridData : [];
             this.resetGridSettings();
-        }
-        else{
-            let params ={
-                businessUnit: this.userData.businessUnit
-            }
+        } else {
+            let params = {
+                "businessUnit": this.userData.businessUnit
+            };
             this.ipGlobalParamsHistoryService.getIpGlobalParamsHistoryList(params).then(data =>{
-                if(data.message){
+                if (data.message) {
                     this.warningMessage = data.message;
                     angular.element("#ipGlobalParamsHistoryWarningModal").modal("show");
-                }
-                else{
+                } else {
                     this.domain.globalParamsGridData = data.ipSetupList;
                     this.ipGlobalParamsHistory = this.domain.globalParamsGridData;
                     this.resetGridSettings();
                 }
-            })
+            });
         }
     }
 
-    resetGridSettings(){
+    resetGridSettings() {
         this.pivotGridConfig = updatePivotGridConfig( this.ipGlobalParamsHistory );
-        let self_ = this
+        let self_ = this;
         this.mapSource = new DevExpress.data.DataSource( {
             "store":    self_.ipGlobalParamsHistory,
             "paginate": false
         } );
-        if(this.domain.newQueryExecuted){
+        if (this.domain.newQueryExecuted) {
             this.firstLoad = true;
             this.repaintGrid = true;
-            this.domain.newQueryExecuted = false
+            this.domain.newQueryExecuted = false;
             this.domain.currentRecordIndex = 0;
         }
     }
@@ -134,7 +130,7 @@ class IpGlobalParamsHistoryController extends IpGlobalParamsController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
 
             if ( this.domain.globalParamsGridData && this.domain.globalParamsGridData.length > 0 && this.firstLoad ) {
                 this.firstLoad = false;
@@ -169,7 +165,7 @@ class IpGlobalParamsHistoryController extends IpGlobalParamsController {
                                 self_.domain.currentRecordIndex = 0;
                                 self_.setRecord( ( self.domain.getCurrentGridResults()[self_.domain.currentRecordIndex] ), self.parentScope );
                                 self_.changeSelectedRow();
-                                self_.domain.createNewDisable = true
+                                self_.domain.createNewDisable = true;
                             // } else {
                             //     self_.firstLoad = false;
                             }
@@ -190,23 +186,20 @@ class IpGlobalParamsHistoryController extends IpGlobalParamsController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if(!this.domain.dataChanged){
+            if (!this.domain.dataChanged) {
                 if (gridDoubleClick(e)) {
                     this.navigateToActivationPage();
                 } else {
                     this.domain.currentIpGlobalParamsRecordIndex = this.domain.currentGridResults.indexOf( e.data );
                     this.domain.selectedListRow = this.domain.currentGridResults[this.domain.currentIpGlobalParamsRecordIndex];
                     this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
-                    this.changeSelectedRow()
+                    this.changeSelectedRow();
                 }
-            }
-            else{
+            } else {
                 this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                 angular.element( '#ipGlobalParamsHistoryWarningModal' ).modal( 'show' );
                 e.preventDefault();
             }
-
-
         };
         gridConfig.onRowRemoving = ( e ) => {
             $log.info( 'onRowRemoving', e );
@@ -240,11 +233,9 @@ class IpGlobalParamsHistoryController extends IpGlobalParamsController {
         }
     }
 
-    
-    navigateToActivationPage(){
-        this.$state.go( 'app.ipglobalparams.ipglobalparamsactivation' ); 
+    navigateToActivationPage() {
+        this.$state.go( 'app.ipglobalparams.ipglobalparamsactivation' );
     }
-  
 }
 
 export default IpGlobalParamsHistoryController;

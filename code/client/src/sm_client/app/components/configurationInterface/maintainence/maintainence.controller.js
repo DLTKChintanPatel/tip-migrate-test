@@ -1,4 +1,4 @@
-// LINT_TAG 18F893779B81A48188C20BF67BCD3732510F3FEF9B6A6D528FAEE8249185340F
+// LINT_TAG E99DEE9C81E1883CB8E5905D904B02401FFEBFD0B5CF7B94BC21574F0DD28C51
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -696,17 +696,17 @@ class maintainenceController extends configurationInterface {
             if (row[j].rStatus) {
                 if (!validRStatus.includes(row[j].rStatus)) {
                     return {
-                        "type":       'RStatus',
-                        "value":      row[j].rStatus,
-                        "validData":  validRStatus
+                        "type":      'RStatus',
+                        "value":     row[j].rStatus,
+                        "validData": validRStatus
                     };
                 }
             } else if (row[j].transtat) {
                 if (!validTranStat.includes(row[j].transtat)) {
                     return {
-                        "type":       'Transtat',
-                        "value":      row[j].transtat,
-                        "validData":  validTranStat
+                        "type":      'Transtat',
+                        "value":     row[j].transtat,
+                        "validData": validTranStat
                     };
                 }
             }

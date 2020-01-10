@@ -1,4 +1,4 @@
-// LINT_TAG EF8B8AC45E3210F0848A609B3798DCEAFFD73EFF53373D65D07C650B0530E2D7
+// LINT_TAG 244BC152728A4583927278AED6E8EF812E84E2A9BE162CDF65FB64040DE7DD3
 'use strict';
 import $log from 'hlog';
 import SnParamsController from '../snParams.controller';
@@ -14,7 +14,7 @@ class SnParamsValidationController extends SnParamsController {
         this.snParamsValidationService = snParamsValidationService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
-        this.dataService = dataService
+        this.dataService = dataService;
 
         var self = this;
 
@@ -32,23 +32,21 @@ class SnParamsValidationController extends SnParamsController {
             }
         });
 
-
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         } );
-        
-        this.validationTypeArray = ["O","L","V","N"]
+
+        this.validationTypeArray = [ "O", "L", "V", "N" ];
         this.nmpOptions = [ {
             "id":   'N',
-            "name": this.vari[0].NMP_NO_MESSAGE 
+            "name": this.vari[0].NMP_NO_MESSAGE
         }, {
             "id":   'M',
-            "name": this.vari[0].NMP_MESSAGE 
+            "name": this.vari[0].NMP_MESSAGE
         }, {
             "id":   'P',
             "name": this.vari[0].NMP_PREVENT
         } ];
-
     }
 
     cleanup ( eventType, event ) {
@@ -58,7 +56,7 @@ class SnParamsValidationController extends SnParamsController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                if(this.domain.selectedListRow){
+                if (this.domain.selectedListRow) {
                     if (this.domain.dataChanged && !super.getGoingToState().includes("snparams") ) {
                         event.preventDefault();
                         this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -78,8 +76,7 @@ class SnParamsValidationController extends SnParamsController {
                 break;
         }
         return doLogout;
-     }
-  
+    }
 }
 
 export default SnParamsValidationController;
