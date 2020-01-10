@@ -1,4 +1,4 @@
-// LINT_TAG 91C3B3ACE6A1E95CA1A3BC1B57E9F74471CD434573B72D67BCCD4BD50FC8D9
+// LINT_TAG A6578FDF1A70852C64F595E11AE66E58D2B875B6592913BB2F931FF9BC516CE4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -188,6 +188,7 @@ class IpGlobalParamsController extends ComponentController {
     }
 
     enableScreens(){
+        this.domain.originalRecord = (this.domain.selectedListRow) ? angular.copy(this.domain.selectedListRow) : null;
         this.dataChanged();
         this.domain.screenEditable = true;
         this.ipGlobalParamsScope.$broadcast( 'NAV_TO_ACTIVATION' ); 
@@ -214,10 +215,10 @@ class IpGlobalParamsController extends ComponentController {
                 this.warningMessage = data.data.message;
                 angular.element( "#ipGlobalParamsParentWarningModal" ).modal( "show" );
             } else {
-                if(data.data.message == "NO_MODIFICATION_MADE"){
-                    this.cancelEdit()
-                }
-                else{
+                if (data.data.message == "NO_MODIFICATION_MADE") {
+                    this.cancelEdit();
+                } else {
+                    this.domain.globalParamsGridData[this.domain.currentIpGlobalParamsRecordIndex] = angular.copy(this.domain.originalRecord);
                     this.domain.globalParamsGridData.unshift( data.data.ipSetup );
                     this.domain.currentIpGlobalParamsRecordIndex = 0;
                     this.domain.selectedListRow.isActive = "F";
