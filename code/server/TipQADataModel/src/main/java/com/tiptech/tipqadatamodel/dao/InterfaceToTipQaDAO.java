@@ -1,4 +1,4 @@
-// LINT_TAG 8295CC10FC89CA74A837B1CC26C6D0E12B152B29D3D891261F656871CFED7B23
+// LINT_TAG EEDEFDC2029B237B213C838CA864701A680FB5DE061A61C66FCE8D4675AC0300
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4439,7 +4439,7 @@ public class InterfaceToTipQaDAO {
         sql.append("and SR.BUSINESS_UNIT = :businessUnit ");
         sql.append("and RI.RECEIVER_NUM = SR.RECEIVER_NUM and RI.BUSINESS_UNIT = SR.BUSINESS_UNIT ");
         sql.append("and RI.HOST_ORGANIZATION = :hostOraganization ");
-        Session session = sessionFactory.openSession();
+        Session session = sessionFactory.getCurrentSession();
         try {
             SQLQuery query = session.createSQLQuery(sql.toString());
             query.setParameter("parentTransactionId", stgReceiver.getParentTransactionId());
@@ -4496,8 +4496,6 @@ public class InterfaceToTipQaDAO {
         } catch (Exception e) {
             logger.error(e);
             throw  e;
-        } finally {
-            session.close();
         }
     }
 
