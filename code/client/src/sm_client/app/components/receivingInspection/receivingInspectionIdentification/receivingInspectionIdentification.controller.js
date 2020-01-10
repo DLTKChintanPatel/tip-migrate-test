@@ -1894,7 +1894,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
     // Other modals
 
     openAddOrRemoveSerialModal() {
-        if (!this.isTraceable() && this.domain.modifiedRiIdentRec.riRecord.lotQty != this.domain.modifiedRiIdentRec.riRecord.qtyOpen) {
+        if (this.isTraceable() == "F" && this.domain.modifiedRiIdentRec.riRecord.lotQty != this.domain.modifiedRiIdentRec.riRecord.qtyOpen) {
             this.warningMessage = this.vari[0].TRACEABILITY_CANNOT_BE_ADDED_AFTER_RI_DISPOSITIONS;
             angular.element('#warningMessRiIdent').modal('show');
         } else {
@@ -1908,7 +1908,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
 
     updateSerialList(data) {
         this.transactList = angular.copy(data);
-        this.saveRITransactList(true).then(res => {
+        this.saveRITransactList(true, true).then(res => {
             if (res.yes) {
                 this.reinspectRecord();
             }
@@ -1934,7 +1934,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
     }
 
     openRITraceabilityModal() {
-        if (!this.isTraceable() && this.domain.modifiedRiIdentRec.riRecord.lotQty != this.domain.modifiedRiIdentRec.riRecord.qtyOpen) {
+        if (this.isTraceable() == "F" && this.domain.modifiedRiIdentRec.riRecord.lotQty != this.domain.modifiedRiIdentRec.riRecord.qtyOpen) {
             this.warningMessage = this.vari[0].TRACEABILITY_CANNOT_BE_ADDED_AFTER_RI_DISPOSITIONS;
             angular.element('#warningMessRiIdent').modal('show');
         } else {
@@ -1962,8 +1962,11 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
 
     canAddOrRemoveTraceability() {
         //nontraceable button should always be avaliable
-        return (this.isSerialized() && this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length)
-            || (this.isTraceable() === "F");
+        return ((this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.isSerialized == 'T') ? (this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length) : true);
+    }
+
+    canAddOrRemoveSerial() {
+        return true;
     }
 
     // Change size based on Admin UI Pan open/close
