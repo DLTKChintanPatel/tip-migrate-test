@@ -402,6 +402,19 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     }
 
     doInitiation() {
+        if (this.domain.initiationData.faiIncomplete == 'T') {
+            this.messageDialogBoxService.show(this.getVariMessage('FAI_ON_FILE'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                if (choice == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                    this.domain.initiationData.faiIncomplete = 'F';
+                }
+                this.actuallyDoInitiation();
+            });
+        } else {
+            this.actuallyDoInitiation();
+        }
+    }
+
+    actuallyDoInitiation () {
         this.domain.suffixFocusId = 'Initiation';
         let params = {
             ...this.domain.initiationData,

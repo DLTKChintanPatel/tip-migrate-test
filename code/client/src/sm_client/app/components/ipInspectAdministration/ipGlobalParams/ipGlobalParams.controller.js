@@ -1,4 +1,4 @@
-// LINT_TAG A6578FDF1A70852C64F595E11AE66E58D2B875B6592913BB2F931FF9BC516CE4
+// LINT_TAG A0352FB228CD8D64126DA0144FC0825211F9DFA8BA1D58D7C60D92DC68655178
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -23,7 +23,7 @@ class IpGlobalParamsController extends ComponentController {
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         } );
-        if(!this.domain.isAqlListDataLoaded){
+        if (!this.domain.isAqlListDataLoaded) {
             this.getAqlSampleListByPlanCode();
         }
         this.loadDefaultListsData();
@@ -43,8 +43,8 @@ class IpGlobalParamsController extends ComponentController {
                     deferred.reject();
                 } else {
                     this.domain.aqlArrayList = [];
-                    for(let item of data.data.aqlSampleList) {
-                        if(this.domain.aqlArrayList.indexOf(item.aql) == -1) {
+                    for (let item of data.data.aqlSampleList) {
+                        if (this.domain.aqlArrayList.indexOf(item.aql) == -1) {
                             this.domain.aqlArrayList.push(item.aql);
                         }
                     }
@@ -57,7 +57,7 @@ class IpGlobalParamsController extends ComponentController {
     }
 
     loadDefaultListsData () {
-        if(!this.domain.isDefaultListsLoaded){
+        if (!this.domain.isDefaultListsLoaded) {
             this.domain.classCodeElementArrayList = [];
             this.classCodeList = [];
             this.methodList = [];
@@ -87,7 +87,6 @@ class IpGlobalParamsController extends ComponentController {
             } );
             return deferred.promise;
         }
-
     }
 
     generateElementArrayFromObjects ( objectArrayToBeConverted, resultElementArrayList, fieldName ) {
@@ -159,42 +158,41 @@ class IpGlobalParamsController extends ComponentController {
         this.ipGlobalParamsScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
     }
 
-    dataChanged(){
-        this.domain.dataChanged = true
+    dataChanged() {
+        this.domain.dataChanged = true;
         this.domain.saveDataDisable = false;
     }
 
-    cancelEdit(){
-        this.domain.dataChanged = false
+    cancelEdit() {
+        this.domain.dataChanged = false;
         this.domain.saveDataDisable = true;
         this.domain.screenEditable = false;
         this.domain.selectedListRow = angular.copy(this.domain.originalRecord);
-        this.ipGlobalParamsScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' ); 
+        this.ipGlobalParamsScope.$broadcast( 'RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
     }
 
     checkSaveDataFlag () {
         return this.domain.saveDataDisable;
     }
 
-    createNewRevision(){
-        if(this.domain.selectedListRow.isActive != 'T'){
+    createNewRevision() {
+        if (this.domain.selectedListRow.isActive != 'T') {
             this.warningYesNoMessage =  this.vari[0].PREVIOUS_REVISION_WILL_REVERT_ALL_PARAMS_TO_MATCH_SETTINGS_OF_THE_HIGHLIGHTED_REVISION;
             angular.element( "#ipGlobalParamsYesNoParentWarningModal" ).modal( "show" );
             this.softWarningMessageClickYes = this.enableScreens;
-        }
-        else{
+        } else {
             this.enableScreens();
         }
     }
 
-    enableScreens(){
+    enableScreens() {
         this.domain.originalRecord = (this.domain.selectedListRow) ? angular.copy(this.domain.selectedListRow) : null;
         this.dataChanged();
         this.domain.screenEditable = true;
-        this.ipGlobalParamsScope.$broadcast( 'NAV_TO_ACTIVATION' ); 
+        this.ipGlobalParamsScope.$broadcast( 'NAV_TO_ACTIVATION' );
     }
 
-    saveRecord(){
+    saveRecord() {
         this.warningYesNoMessage =  this.vari[0].DO_YOU_WISH_TO_IMPLEMENT_THESE_CHANGES_TO_IP_SETUP;
         angular.element( "#ipGlobalParamsYesNoParentWarningModal" ).modal( "show" );
         this.softWarningMessageClickYes = this.saveDataToDb;
@@ -204,8 +202,8 @@ class IpGlobalParamsController extends ComponentController {
         $log.info( "saveDataToDb" );
         this.domain.selectedListRow.commentText = this.removeHeadAndBodyTagsFromHTML( this.domain.selectedListRow.commentText );
         let params = {
-             "ipSetup":          this.domain.selectedListRow,
-        "businessUnit":          this.domain.selectedListRow.businessUnit,
+            "ipSetup":      this.domain.selectedListRow,
+            "businessUnit": this.domain.selectedListRow.businessUnit,
         //     "isCreating":           ( this.domain.selectedListRow.ipSetupPk != 0 && this.domain.selectedListRow.ipSetupPk > 0 ) ? false : true,
         //     "isUpdating":            this.domain.selectedListRow.ipSetupPk > 0 ? true : false,
         };
@@ -265,7 +263,6 @@ class IpGlobalParamsController extends ComponentController {
         }
         return doLogout;
     }
-
 }
 
 export default IpGlobalParamsController;

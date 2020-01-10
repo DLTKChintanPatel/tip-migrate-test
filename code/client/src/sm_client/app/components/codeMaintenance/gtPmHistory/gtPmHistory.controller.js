@@ -1,4 +1,4 @@
-// LINT_TAG EA84419E3CA20EFCD61F74243002011BC37A94BF97C22741E286188E5D088916
+// LINT_TAG 4DC4BA44E4C58E7979DCEC00565413598AE1E8ACF96BEDBD97D060EAB1025A45
 'use strict';
 import { openAssetCategoryFindForm } from '../../common/assetCategoryFindForm/assetCategoryFindForm.controller';
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
@@ -68,7 +68,7 @@ class gtPmHistoryController extends CodeMaintenanceController {
                 this.gtPmHistoryService.printGtPmHistoryReport(params).then(result => {
                     var contentDispositionHeader = result.headers('Content-Disposition');
                     var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
-                    var file = new Blob([result.data], { "type": 'octet/stream' });
+                    var file = new Blob([ result.data ], { "type": 'octet/stream' });
                     let dllink = document.createElement('a');
                     dllink.href = window.URL.createObjectURL(file);
                     dllink.setAttribute("download", fileName);
@@ -89,46 +89,46 @@ class gtPmHistoryController extends CodeMaintenanceController {
 
     prepParamsForReport() {
         let pmTypes = [];
-        if(this.record.addNewArticle){
+        if (this.record.addNewArticle) {
             pmTypes.push('New Article');
-        };
-        if(this.record.addWeekly){
+        }
+        if (this.record.addWeekly) {
             pmTypes.push('Weekly');
-        };
-        if(this.record.addMonthLy){
+        }
+        if (this.record.addMonthLy) {
             pmTypes.push('Monthly');
-        };
-        if(this.record.addQuarterly){
+        }
+        if (this.record.addQuarterly) {
             pmTypes.push('Quarterly');
-        };
-        if(this.record.addSemiAnnual){
+        }
+        if (this.record.addSemiAnnual) {
             pmTypes.push('Semi-Annual');
-        };
-        if(this.record.addAnnual){
+        }
+        if (this.record.addAnnual) {
             pmTypes.push('Annual');
-        };
-        if(this.record.addUses){
+        }
+        if (this.record.addUses) {
             pmTypes.push('Uses');
-        };
-        if(this.record.addInterval){
+        }
+        if (this.record.addInterval) {
             pmTypes.push('Interval');
-        };
+        }
         let params = {
             "maintenanceDateFrom": this.record.maintenanceDateFrom,
-            "maintenanceDateTo": this.record.maintenanceDateTo,
-            "assetNumber": this.record.assetNumber || "",
-            "description": this.record.description || "",
-            "categoryCode": this.record.categoryCode || "",
-            "stockRoomLocation": this.record.stockRoomlocation  || "",
-            "assetStatusCode": this.record.gtStatusCode  || "",
-            "workCenter": this.record.workCenter  || "",
-            "locationCode": this.record.locationCode  || "",
-            "assetType": this.record.gtype  || "",
-            "stockRoom": this.record.stockRoom  || "",
-            "pmTypes": pmTypes,
-            "groupBy": this.record.groupBy,
-            "showSqlQuery": this.record.showSqlQuery,
-            "businessUnit": this.userData.businessUnit,
+            "maintenanceDateTo":   this.record.maintenanceDateTo,
+            "assetNumber":         this.record.assetNumber || "",
+            "description":         this.record.description || "",
+            "categoryCode":        this.record.categoryCode || "",
+            "stockRoomLocation":   this.record.stockRoomlocation  || "",
+            "assetStatusCode":     this.record.gtStatusCode  || "",
+            "workCenter":          this.record.workCenter  || "",
+            "locationCode":        this.record.locationCode  || "",
+            "assetType":           this.record.gtype  || "",
+            "stockRoom":           this.record.stockRoom  || "",
+            "pmTypes":             pmTypes,
+            "groupBy":             this.record.groupBy,
+            "showSqlQuery":        this.record.showSqlQuery,
+            "businessUnit":        this.userData.businessUnit,
         };
 
         return params;
@@ -164,9 +164,9 @@ class gtPmHistoryController extends CodeMaintenanceController {
     }
 
     workCenterFindFormGridClickOK(row) {
-        if(row){
-            if(!this.screenIsViewOnly){
-               this.record.workCenter = row.workCenter;
+        if (row) {
+            if (!this.screenIsViewOnly) {
+                this.record.workCenter = row.workCenter;
             }
             angular.element( '#workCenterQuery' ).modal( 'hide' );
         }
@@ -178,7 +178,7 @@ class gtPmHistoryController extends CodeMaintenanceController {
     }
 
     assetCategoryFindFormGridClickOK(data) {
-        if(data && !this.screenIsViewOnly){
+        if (data && !this.screenIsViewOnly) {
             this.record.categoryCode = data.caCategory;
         }
     }

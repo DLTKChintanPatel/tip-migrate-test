@@ -1,4 +1,4 @@
-// LINT_TAG B9FB8CFD4E5D731E57AC8ACC51DC6FF710E429D9D257368574BF91D333FAEF75
+// LINT_TAG 2BC67C24F6A789AE3C72C139F5BFC419E50B47579BFE1CF413392FCD40364F88
 'use strict';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
@@ -77,17 +77,17 @@ class gtOverdueAssetsController extends CodeMaintenanceController {
 
     prepParamsForReport() {
         let params = {
-            "dateCreatedFrom": this.record.dateCreatedFrom,
-            "dateCreatedTo": this.record.dateCreatedTo,
-            "locationCode": this.record.locationCode ? this.record.locationCode : "",
-            "employee": this.record.employee ? this.record.employee.toLowerCase() : "",
-            "supplier": this.record.supplier ? this.record.supplier : "",
-            "assetType": this.record.gtype ? this.record.gtype : "",
+            "dateCreatedFrom":   this.record.dateCreatedFrom,
+            "dateCreatedTo":     this.record.dateCreatedTo,
+            "locationCode":      this.record.locationCode ? this.record.locationCode : "",
+            "employee":          this.record.employee ? this.record.employee.toLowerCase() : "",
+            "supplier":          this.record.supplier ? this.record.supplier : "",
+            "assetType":         this.record.gtype ? this.record.gtype : "",
             "stockRoomLocation": this.record.stockRoomlocation ? this.record.stockRoomlocation : "",
-            "stockRoom": this.record.stockRoom ? this.record.stockRoom : "",
-            "transactionBy": this.record.transactionBy,
-            "showSqlQuery": this.record.showSqlQuery,
-            "businessUnit": this.userData.businessUnit,
+            "stockRoom":         this.record.stockRoom ? this.record.stockRoom : "",
+            "transactionBy":     this.record.transactionBy,
+            "showSqlQuery":      this.record.showSqlQuery,
+            "businessUnit":      this.userData.businessUnit,
         };
 
         return params;
