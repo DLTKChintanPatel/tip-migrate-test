@@ -9,23 +9,31 @@
 	<parameter name="reportType" class="java.lang.String"/>
 	<field name="gType" class="java.lang.String"/>
 	<field name="assetHistoryTransactionResult" class="java.util.ArrayList"/>
+	<group name="groupByEmployee" isReprintHeaderOnEachPage="true">
+		<groupExpression><![CDATA[$F{gType}]]></groupExpression>
+		<groupHeader>
+			<band height="24" splitType="Stretch">
+				<textField isBlankWhenNull="true">
+					<reportElement mode="Opaque" x="10" y="2" width="227" height="22" backcolor="#A1A1A1" uuid="172796c8-2490-43ed-8e54-98a7c8543297"/>
+					<box leftPadding="5">
+						<topPen lineWidth="1.0"/>
+						<leftPen lineWidth="1.0"/>
+						<bottomPen lineWidth="1.0"/>
+						<rightPen lineWidth="1.0"/>
+					</box>
+					<textFieldExpression><![CDATA["Asset Type:  " + $F{gType}]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band/>
+		</groupFooter>
+	</group>
 	<background>
 		<band splitType="Stretch"/>
 	</background>
 	<detail>
-		<band height="31" splitType="Stretch">
-			<textField isBlankWhenNull="true">
-				<reportElement mode="Opaque" x="10" y="5" width="227" height="22" backcolor="#A1A1A1" uuid="172796c8-2490-43ed-8e54-98a7c8543297"/>
-				<box leftPadding="5">
-					<topPen lineWidth="1.0"/>
-					<leftPen lineWidth="1.0"/>
-					<bottomPen lineWidth="1.0"/>
-					<rightPen lineWidth="1.0"/>
-				</box>
-				<textFieldExpression><![CDATA["Asset Type:  " + $F{gType}]]></textFieldExpression>
-			</textField>
-		</band>
-		<band height="19" splitType="Stretch">
+		<band height="23" splitType="Stretch">
 			<subreport runToBottom="false">
 				<reportElement x="2" y="0" width="718" height="5" uuid="38a56514-a525-491c-98f0-8810690883f4">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -36,7 +44,7 @@
 				<subreportExpression><![CDATA["employeeTransactionDetailSubReport.jasper"]]></subreportExpression>
 			</subreport>
 			<subreport runToBottom="false">
-				<reportElement x="2" y="6" width="718" height="5" uuid="bf032101-9949-4c89-a974-911fbaa1388e">
+				<reportElement x="2" y="7" width="718" height="6" uuid="bf032101-9949-4c89-a974-911fbaa1388e">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<printWhenExpression><![CDATA[$P{reportType}.equals("S")? Boolean.TRUE : Boolean.FALSE]]></printWhenExpression>
@@ -45,7 +53,7 @@
 				<subreportExpression><![CDATA["transactionBySupplierSubreport.jasper"]]></subreportExpression>
 			</subreport>
 			<subreport runToBottom="false">
-				<reportElement x="0" y="12" width="720" height="5" uuid="8f3ac4b4-59c6-4e74-bfb7-1898f7459683">
+				<reportElement x="0" y="15" width="720" height="6" uuid="8f3ac4b4-59c6-4e74-bfb7-1898f7459683">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<printWhenExpression><![CDATA[$P{reportType}.equals("T")? Boolean.TRUE : Boolean.FALSE]]></printWhenExpression>

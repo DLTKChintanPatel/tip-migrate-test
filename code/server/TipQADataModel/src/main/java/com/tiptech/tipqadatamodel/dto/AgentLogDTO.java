@@ -1,4 +1,4 @@
-// LINT_TAG 2963173267461CC902B03FCDFF4A231970FA37A871A81BE86A0AFD6557E2A77D
+// LINT_TAG D4C9AAB193329EBB7FED037517BA23741A9B124FE18F402A99E5F3ED576BB328
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,10 +33,31 @@ public class AgentLogDTO extends BaseDTO {
     private int logLevel;
     private String logTrace;
     private long agentLogDetailId;
+    private String logTraceDetailed;
+
+    public String getLogTraceDetailed() {
+        return logTraceDetailed;
+    }
+
+    public void setLogTraceDetailed(String logTraceDetailed) {
+        this.logTraceDetailed = logTraceDetailed;
+    }
 
     public AgentLogDTO() {
     }
-
+    
+    /* For Adding Detailed Message with Header*/
+    
+    public AgentLogDTO(String serviceType, String processType, String agentType, String businessUnit, int logLevel, String logTrace,String logTraceDetailed) {
+        this.serviceType = serviceType;
+        this.processType = processType;
+        this.agentType = agentType;
+        this.businessUnit = businessUnit;
+        this.logLevel = logLevel;
+        this.logTrace = (!StringHelper.isNullorEmpty(logTrace) && (logTrace.length() > 255)) ? logTrace.substring(0, 254) : logTrace;
+        this.logTraceDetailed = logTraceDetailed;
+    }
+    
     /* Header and Detail */
     public AgentLogDTO(String serviceType, String processType, String agentType, String businessUnit, int logLevel, String logTrace) {
         this.serviceType = serviceType;
@@ -53,12 +74,27 @@ public class AgentLogDTO extends BaseDTO {
         this.logLevel = logLevel;
         this.logTrace = (!StringHelper.isNullorEmpty(logTrace) && (logTrace.length() > 255)) ? logTrace.substring(0, 254) : logTrace;
     }
+    /* Only Details with LogTraceDetailed */
+    public AgentLogDTO(long logId, int logLevel, String logTrace,String logTraceDetailed) {
+        this.logId = logId;
+        this.logLevel = logLevel;
+        this.logTrace = (!StringHelper.isNullorEmpty(logTrace) && (logTrace.length() > 255)) ? logTrace.substring(0, 254) : logTrace;
+        this.logTraceDetailed = logTraceDetailed;
+    }
     
     public AgentLogDTO(long logId, int logLevel, String logTrace, Date logDate) {
         this.logId = logId;
         this.logLevel = logLevel;
         this.logTrace = (!StringHelper.isNullorEmpty(logTrace) && (logTrace.length() > 255)) ? logTrace.substring(0, 254) : logTrace;
         this.logDate = logDate;
+    }
+    // For LogTraceDetailed
+    public AgentLogDTO(long logId, int logLevel, String logTrace, Date logDate,String logTraceDetailed) {
+        this.logId = logId;
+        this.logLevel = logLevel;
+        this.logTrace = (!StringHelper.isNullorEmpty(logTrace) && (logTrace.length() > 255)) ? logTrace.substring(0, 254) : logTrace;
+        this.logDate = logDate;
+        this.logTraceDetailed = logTraceDetailed;
     }
     
     public AgentLogDTO(Object[] queryResult) throws SQLException, IOException {

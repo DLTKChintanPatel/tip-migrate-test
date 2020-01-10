@@ -1,4 +1,4 @@
-// LINT_TAG 4D469CA41FACBE992CE3E36A478B1E966BE25E0A4FF40B449525EBAADA4F7093
+// LINT_TAG 814EBCBEB1C5FFE39C05C44F48D05D97D254D3D554BEFF0F11DE40C1BD098723
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,6 +30,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Repository(value = "GVendorSitesDAO")
 @Transactional
 public class GVendorSitesDAO {
+    
+    final static Logger logger = LogManager.getLogger(GVendorSitesDAO.class);
     
     @Autowired
     private SessionFactory sessionFactory;
@@ -165,6 +167,7 @@ public class GVendorSitesDAO {
             if(tx != null) {
                 tx.rollback();
             }
+            logger.error("saveOrUpdateGVendorSites: " + gVendorSites, e);
             throw e;
         } finally {
             session.close();

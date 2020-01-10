@@ -1,3 +1,4 @@
+// LINT_TAG E2755E495ACB0809ED9B88723246C095862219CE792F035D5B04CD0483AC9469
 package com.tiptech.dbupdaterapplication;
 
 import org.hibernate.SessionFactory;
@@ -60,16 +61,15 @@ public class DatabaseConnection {
     }
 
     public static Connection makeConnection (ConnectionSettings connectionSettings) throws Exception {
-        if(connectionSettings == null) throw new Exception("no connection");
+        if(connectionSettings == null) {
+			throw new Exception("no connection");
+		}
         String dataBaseType = connectionSettings.getDatabaseType();
         String connectionUrl = connectionSettings.getConnectionUrl();
         String userName = connectionSettings.getUserName();
         String password = connectionSettings.getPassword();
-        if(!Objects.isNull(connectionSettings.getDatabaseName()) && !connectionSettings.getDatabaseName().isEmpty() ) {
-            if("mssql".equalsIgnoreCase(dataBaseType)) {
-                connectionUrl += ";databaseName=" + connectionSettings.getDatabaseName();
-            }
-
+        if(!Objects.isNull(connectionSettings.getDatabaseName()) && !connectionSettings.getDatabaseName().isEmpty() && "mssql".equalsIgnoreCase(dataBaseType)) {
+            connectionUrl += ";databaseName=" + connectionSettings.getDatabaseName();
         }
 
         if("ORACLE".equalsIgnoreCase(dataBaseType)) {
@@ -88,11 +88,19 @@ public class DatabaseConnection {
     }
 
     public static void runSQLScripts(ConnectionSettings connectionSettings,String databaseType, String directoryName) throws  Exception {
-        if(connectionSettings == null) return;
+        if(connectionSettings == null) {
+			return;
+		}
         String serverName = null;
         if("mssql".equalsIgnoreCase(databaseType)) {
-            String[] connectionUrl = connectionSettings.getConnectionUrl().split(";instanceName=");
+            String connectionString = connectionSettings.getConnectionUrl();
+            connectionString = connectionString.replace("jdbc:sqlserver://","");
+            if(connectionString.contains("databaseName")) {
+                connectionString = connectionString.split(";databaseName")[0];
+            }
+            String [] connectionUrl = connectionString.split(";instanceName=");
             serverName = connectionSettings.getConnectionUrl();
+
             if (connectionUrl.length == 2) {
                 serverName = connectionUrl[0] + "\\" + connectionUrl[1];
             }
@@ -183,7 +191,7 @@ public class DatabaseConnection {
                     while ((s = stdError.readLine()) != null) {
                         if(!s.isEmpty()) {
                             Log.appendLog(file.getName() + " : Error");
-                            throw new Exception("Error running SQL");
+                            throw new Exception("SQL error");
                         }
                     }
 
@@ -203,7 +211,9 @@ public class DatabaseConnection {
     }
 
     public static SessionFactory getSessionFactoryForConfiguration(ConnectionSettings connectionSettings) throws Exception {
-        if(connectionSettings == null) throw new Exception("no connection");
+        if(connectionSettings == null) {
+			throw new Exception("no connection");
+		}
 
         Properties prop = new Properties();
 

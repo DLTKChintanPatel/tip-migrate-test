@@ -1,4 +1,4 @@
-// LINT_TAG EBF55119931254CC32CC6AC509CF6905DC15F6BF283E5DE0450BE3DFC5022EA8
+// LINT_TAG A12201CD3BABB05D95DBDB5933712CD6D789515592662EA87737D7B7564B8119
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormLoginIdDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
+import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import java.io.File;
 import org.apache.logging.log4j.LogManager;
@@ -64,7 +65,8 @@ public class InterfaceReportsDAO extends InterfaceERPToTipQaDAO {
     }
 
     public void pushExceptionLog(AgentInfoDTO agentInfo, List<AgentLogDTO> logs, long logId, String agentName, Exception e) {
-        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceReportsDAO.processAgent" + agentName + " Exception: " + e.getMessage(), logs);
+        String stackTrace =  AgentUtil.getStackTraceMessage(e);
+        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceReportsDAO.processAgent" + agentName + " Exception: " + e.getMessage(), logs, stackTrace);
     }
 
     public Boolean processAgentRiWarning(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs, String agentName) throws Exception {

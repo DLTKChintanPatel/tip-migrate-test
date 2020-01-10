@@ -1,4 +1,4 @@
-// LINT_TAG 54B6F688142167D748CEBA96BFC507AAB6796E80F5C1C8E692F2875C3010C6B3
+// LINT_TAG FF0A329771D0987E7B2AA3AF79EACBBF75A545C738EC0DB580B7DD1680027F77
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,7 +9,6 @@ package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -47,6 +46,7 @@ public class CustomElementDTO extends BaseDTO{
     private String machineCapable;
     private String machineDataRetrievalMethod;
     private String machineDataDeviceId;
+    private String machineDataTestName;
     
     public long getElementId() {
         return elementId;
@@ -272,6 +272,14 @@ public class CustomElementDTO extends BaseDTO{
         this.machineDataDeviceId = machineDataDeviceId;
     }
 
+    public String getMachineDataTestName() {
+        return machineDataTestName;
+    }
+
+    public void setMachineDataTestName(String machineDataTestName) {
+        this.machineDataTestName = machineDataTestName;
+    }
+    
     @Override
     public String toString() {
         return "CustomElementDTO{" + "elementId=" + elementId + ", GUiElementsPk=" + GUiElementsPk + ", label=" + label + ", elementType=" + elementType + ", attributes=" + attributes + ", mruCapable=" + mruCapable + ", isRequired=" + isRequired + ", screenName=" + screenName + ", groupName=" + groupName + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", revision=" + revision + ", businessUnit=" + businessUnit + ", appliesToOperation=" + appliesToOperation + ", appliesToAM=" + appliesToAM + ", appliesToCA=" + appliesToCA + ", appliesToCH=" + appliesToCH + ", appliesToDM=" + appliesToDM + ", appliesToGT=" + appliesToGT + ", appliesToIP=" + appliesToIP + ", appliesToNC=" + appliesToNC + ", appliesToRI=" + appliesToRI + ", appliesToSN=" + appliesToSN + '}';

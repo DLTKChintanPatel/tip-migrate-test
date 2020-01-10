@@ -1,4 +1,4 @@
-// LINT_TAG BF2590735742C3180B829EB0AD37B86D23F708A083B010282A12757FFA56D772
+// LINT_TAG 73B45581BB775E1C5F20710C253B63FA59B752E22E15D8314035D74E388E9E0E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcMemoHist;
@@ -41,6 +41,7 @@ import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -362,5 +363,33 @@ public class MemosDAO extends BaseDAO {
             }
         }
         return dstMtsn;
+    }
+    
+    @Transactional
+    public long updateMemoUsingTransaction(String moduleType, String text, String businessUnit, long mtsn) {//Needs Testing
+        Session session = sessionFactory.openSession();
+        Transaction tx = null;
+        long memoSN = 0;
+        
+        try{
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            if(text != null && !text.isEmpty()) {
+                memoSN = getMemoSN(moduleType, businessUnit);
+                insertMemo(session, moduleType, businessUnit, text, memoSN);
+            }
+            if(mtsn > 0) {
+                deleteMemo(session, moduleType, businessUnit, mtsn);
+            }
+            tx.commit();
+        }catch(Exception e){
+            if(tx != null){
+                tx.rollback();
+            }
+            throw e;
+        }finally{
+            session.close();
+        }
+        return memoSN;
     }
 }

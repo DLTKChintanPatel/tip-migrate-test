@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncDailyActivityLog" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncDailyActivityLog" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="5" bottomMargin="5" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.2418426461183114"/>
 	<property name="ireport.x" value="0"/>
@@ -32,9 +32,9 @@
 	<field name="assetType" class="java.lang.String"/>
 	<field name="groupBy" class="java.lang.String"/>
 	<field name="transaction" class="java.lang.String"/>
-	<field name="subReportsWithGroupBy" class="java.util.List"/>
-	<field name="subReportsWithOutGroupBy" class="java.util.List"/>
-	<field name="transferredGroupByList" class="java.util.List"/>
+	<field name="subReportsWithGroupBy" class="java.util.ArrayList"/>
+	<field name="subReportsWithOutGroupBy" class="java.util.ArrayList"/>
+	<field name="transferredGroupByList" class="java.util.ArrayList"/>
 	<group name="dynamicGroup">
 		<groupHeader>
 			<band height="32">
@@ -42,7 +42,7 @@
 					<reportElement x="-10" y="1" width="481" height="24" backcolor="#CCCCCC" uuid="ead205c8-8770-43f4-9d1d-f55c6b546762"/>
 				</rectangle>
 				<textField pattern="M/d/yy" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="72" y="1" width="172" height="20" uuid="11783002-ec77-4aa2-b480-ad4df1345b3a"/>
+					<reportElement positionType="Float" x="91" y="5" width="172" height="20" uuid="11783002-ec77-4aa2-b480-ad4df1345b3a"/>
 					<textElement textAlignment="Center">
 						<font size="10" isBold="true"/>
 					</textElement>
@@ -65,10 +65,10 @@
 		</groupHeader>
 	</group>
 	<detail>
-		<band height="53" splitType="Stretch">
+		<band height="52" splitType="Stretch">
 			<printWhenExpression><![CDATA[new Boolean($F{groupBy}!= null)]]></printWhenExpression>
 			<subreport>
-				<reportElement x="0" y="0" width="555" height="50" uuid="83ea2176-f98d-42e1-b37a-0b269afe4595">
+				<reportElement x="-24" y="0" width="555" height="50" uuid="83ea2176-f98d-42e1-b37a-0b269afe4595">
 					<printWhenExpression><![CDATA[new Boolean($F{groupBy}!= null)]]></printWhenExpression>
 				</reportElement>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{subReportsWithGroupBy})]]></dataSourceExpression>
@@ -79,7 +79,7 @@
 			<printWhenExpression><![CDATA[new Boolean($F{groupBy} == null
     && "S".equals($F{transaction}))]]></printWhenExpression>
 			<subreport>
-				<reportElement x="0" y="0" width="555" height="50" uuid="b379124b-6548-4579-b2c2-55dce6751259">
+				<reportElement x="-24" y="2" width="555" height="50" uuid="b379124b-6548-4579-b2c2-55dce6751259">
 					<printWhenExpression><![CDATA[new Boolean($F{groupBy} == null
     && "S".equals($F{transaction}))]]></printWhenExpression>
 				</reportElement>
@@ -91,7 +91,7 @@
 			<printWhenExpression><![CDATA[new Boolean($F{groupBy} == null
     && "T".equals($F{transaction}))]]></printWhenExpression>
 			<subreport>
-				<reportElement x="0" y="0" width="555" height="50" uuid="e8a0532e-e3dc-4dab-a1d6-50e71828d582">
+				<reportElement x="-24" y="0" width="555" height="50" uuid="e8a0532e-e3dc-4dab-a1d6-50e71828d582">
 					<printWhenExpression><![CDATA[new Boolean($F{groupBy} == null
     && "T".equals($F{transaction}))]]></printWhenExpression>
 				</reportElement>
@@ -103,7 +103,7 @@
 			<printWhenExpression><![CDATA[new Boolean($F{groupBy} == null
     && "E".equals($F{transaction}))]]></printWhenExpression>
 			<subreport>
-				<reportElement x="0" y="0" width="555" height="50" uuid="5a095d72-152e-4efd-979e-d84d1deecb7d">
+				<reportElement x="-24" y="0" width="555" height="50" uuid="5a095d72-152e-4efd-979e-d84d1deecb7d">
 					<printWhenExpression><![CDATA[new Boolean($F{groupBy} == null
     && "E".equals($F{transaction}))]]></printWhenExpression>
 				</reportElement>

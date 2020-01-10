@@ -1,4 +1,4 @@
-// LINT_TAG B1FC7968FF239D1D70B791A6890F238C089B3B2B87DAA69722CEBA689001AC84
+// LINT_TAG 25AA7024FF23E6BE1F11518C79B5EB8EDDFF1DADEEDE1648E13EB12BA3B38519
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -115,4 +115,11 @@ public class SrQicRanks extends DomainBase {
     public void setCommentsMtsn(Long commentsMtsn) {
         this.commentsMtsn = commentsMtsn;
     }
+
+    @Override
+    public String toString() {
+        return "SrQicRanks{" + "supplierNumber=" + supplierNumber + ", qicCode=" + qicCode + ", qicWeight=" + qicWeight + ", rank=" + rank + ", businessUnit=" + businessUnit + ", srCategory=" + srCategory + ", siteCode=" + siteCode + ", score=" + score + ", attachmentGrp=" + attachmentGrp + ", commentsMtsn=" + commentsMtsn + '}';
+    }
+
+    
 }

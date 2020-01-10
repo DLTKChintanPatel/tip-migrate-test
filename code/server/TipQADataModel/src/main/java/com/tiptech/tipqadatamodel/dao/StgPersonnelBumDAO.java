@@ -1,10 +1,11 @@
-// LINT_TAG 72B241B9CAFEFD733CF83E8950895C2A5930896EC4C5C91DFC568969B3695E73
+// LINT_TAG BC55F827DE925DE456648ACE1D0ADCC9578D89BB533B57CAB36064C7A1001AA5
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.StgPersonnelBum;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
+import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.apache.logging.log4j.LogManager;
@@ -37,18 +38,26 @@ public class StgPersonnelBumDAO {
                                             AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception {
         Boolean response = false;
         Session session = null;
+        Transaction tx = null;
         try {
             session = sessionFactory.openSession();
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
             validateStgPersonnelBum(personnelBum, logId, agentInfo, logs);
             if (isNewRecord) {
                 session.save(personnelBum);
             } else {
                 session.update(personnelBum);
             }
+            tx.commit();
             response = true;
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
+            if(tx != null){
+                tx.rollback();
+            }
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Saved PersonnelBum record Dept Num: " + personnelBum.getDeptNum() + "; Exception: " + e.getMessage(), logs);
+                    "Saved PersonnelBum record Dept Num: " + personnelBum.getDeptNum() + "; Exception: " + e.getMessage(), logs, stackTrace);
         } finally {
             session.close();
         }

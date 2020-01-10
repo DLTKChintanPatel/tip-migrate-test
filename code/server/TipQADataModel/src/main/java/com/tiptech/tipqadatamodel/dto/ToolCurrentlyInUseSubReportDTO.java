@@ -1,4 +1,4 @@
-// LINT_TAG 1979822B7132C541FCB3945785C103A6C26258D90A3B09FAF831C73DF3FE96D
+// LINT_TAG 6142F9DCE72BE00304CEC654ABEFF957F6782FA840328484AB8DC5203664F999
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,8 +16,23 @@ public class ToolCurrentlyInUseSubReportDTO {
     private List <ToolCurrentlyInUseFactoryCodeGroupByDTO> subReportsWithGroupBy;
     private List <ToolCurrentlyInUseGenericSubReportDTO> subReportsWithOutGroupBy;
     private List <ToolCurrentlyInUseGenericSubReportDTO> transferredGroupByList;
-
     
+    public ToolCurrentlyInUseSubReportDTO() {
+    }
+
+    public ToolCurrentlyInUseSubReportDTO(String assetType, String groupBy, String transaction, List<ToolCurrentlyInUseFactoryCodeGroupByDTO> subReportsWithGroupBy) {
+        this.assetType = assetType;
+        this.groupBy = groupBy;
+        this.transaction = transaction;
+        this.subReportsWithGroupBy = subReportsWithGroupBy;
+    }
+
+    public ToolCurrentlyInUseSubReportDTO(String assetType, String transaction, List<ToolCurrentlyInUseGenericSubReportDTO> subReportsWithOutGroupBy) {
+        this.assetType = assetType;
+        this.transaction = transaction;
+        this.subReportsWithOutGroupBy = subReportsWithOutGroupBy;
+    }
+
     public String getAssetType() {
         return assetType;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG D4C5E211680353D45B1A25971F7E50A30A2EA31D85E44684E7F7F935E835A505
+// LINT_TAG 4DD1BE0800E59FE3082B165697E6E6DB98BC741807EBB20B05B2081C9D22B998
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -129,7 +129,6 @@ public class DepartmentDAO extends BaseDAO {
                 session.update(record);
             }
             tx.commit();
-            session.close();
         } catch (Exception e) {
             if ( tx != null ) {
                 tx.rollback();

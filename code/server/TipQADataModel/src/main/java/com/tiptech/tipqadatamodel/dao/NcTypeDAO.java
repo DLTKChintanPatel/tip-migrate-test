@@ -1,4 +1,4 @@
-// LINT_TAG EA85BC63520B5AF0468F6007EB46640209DCD27F33966D7585487819E82FB4AB
+// LINT_TAG 744F7CB0B702F779BF2D0C1B64EE377C73865F6F2CEA7265A6758740FA64D9CB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1053,6 +1053,7 @@ public class NcTypeDAO extends BaseDAO {
                     " INNER JOIN  \n" +
                     "     (SELECT TYPE, MAX(TYPE_REV) as max_rev \n" +
                     "     FROM CA_TYPE_HIST \n" +
+                    "     WHERE BUSINESS_UNIT in :businessUnitList \n"+
                     "     GROUP BY TYPE ) cc \n" +
                     " ON ca.TYPE = cc.TYPE \n" +
                     " AND ca.TYPE_REV = cc.max_rev \n" +

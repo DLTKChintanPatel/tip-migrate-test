@@ -1,4 +1,4 @@
-// LINT_TAG 628C39FB9391F808C6537359B8DC7F2C2F1B8DCE523E454FF40039D3FDAE3811
+// LINT_TAG 2C7A569569F059F0069A8282F6E99779F0CA63D32E55146CDAEF98CBF8AC15E2
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.StgLocationCodes;
@@ -70,30 +70,15 @@ public class StgLocationCodesDAO {
     }
 
     List<StgLocationCodes> getLocationCodes(String businessUnit) throws Exception{
-        Transaction tx = null;
         Session session = null;
         List<StgLocationCodes> response;
-        try{
-            session = sessionFactory.openSession();
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-            Criteria cr = session.createCriteria(StgLocationCodes.class);
-            cr.add(Restrictions.eq("businessUnit", businessUnit));
-            cr.add(Restrictions.eq("rStatus", "A"));
-            String transType[] = {"A", "U", "D"};
-            cr.add(Restrictions.in("transType", transType));
-            response =(List<StgLocationCodes>) cr.list();
-            tx.commit();
-        }catch(Exception e){
-            if (tx != null) {
-                tx.rollback();
-            }
-            throw e;
-        }finally{
-            if(session != null){
-                session.close();
-            } 
-        }
+        session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(StgLocationCodes.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("rStatus", "A"));
+        String transType[] = {"A", "U", "D"};
+        cr.add(Restrictions.in("transType", transType));
+        response =(List<StgLocationCodes>) cr.list();
         return  response;
     }
 

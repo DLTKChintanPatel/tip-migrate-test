@@ -1,4 +1,4 @@
-// LINT_TAG 19343EEEEF86E8AE50E4ABA22503EF60808C8F99C4667661CEEFBC2B5EB5EA6D
+// LINT_TAG 10743700195130CED0B0E9CEC2FA04B0DB1E6E426A87AD15DB9867DC732807FF
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -4714,19 +4714,22 @@ public class ReceivingInspectionService {
         }
         // skip lot check/process
         boolean resetSkipLot = false;
+        RiMaster riMaster = getRiMaster(session, riRecord, riSetup, busUnit, gBusinessUnit.getActivateSupplierBySiteCode(), "S");
         if(req.isCompleteInspection()) {
-            if("T".equals(riSetup.getSkipLotReject()) && BigDecimal.ZERO.compareTo(req.getRiRecord().getQtyRejected()) < 0) {
+            if(!isNull(riMaster.getSkipFrequency()) && !isNull(riMaster.getLotsSkipped()) && riMaster.getSkipFrequency() > 0 && riMaster.getLotsSkipped() >= riMaster.getSkipFrequency()){
                 resetSkipLot = true;
             }
-            if("T".equals(riSetup.getSkipLotScrap()) && BigDecimal.ZERO.compareTo(req.getRiRecord().getQtyScrap()) < 0) {
+            else if("T".equals(riSetup.getSkipLotReject()) && BigDecimal.ZERO.compareTo(req.getRiRecord().getQtyRejected()) < 0) {
+                resetSkipLot = true;
+            }
+            else if("T".equals(riSetup.getSkipLotScrap()) && BigDecimal.ZERO.compareTo(req.getRiRecord().getQtyScrap()) < 0) {
                 resetSkipLot = true;
             }
         }
 
-        RiMaster riMaster = getRiMaster(session, riRecord, riSetup, busUnit, gBusinessUnit.getActivateSupplierBySiteCode(), "S");
         if(req.isCompleteInspection() && resetSkipLot) {
             riMaster.setLotsSkipped(0L);
-            riMaster.setQualLotsCompl(0L);
+//            riMaster.setQualLotsCompl(0L);  DDD: Commented per JMW's message "Lots skipped resets for NC as well as a prompted skip. Qual lots only resets via NC"
             session.save(riMaster);
         }
 
@@ -5718,10 +5721,8 @@ public class ReceivingInspectionService {
         
         GItemMaster gItemMaster = itemDAO.getItemMaster(riRecord.getPartNumber(), riRecord.getBusinessUnit());
         boolean isDeltekInterface = isInterfaceBeingUsed(MRP_TYPE.DELTEK, webInterfaceProfiles, bu);
-        if(!isNullorEmpty(riRecord.getTraceFromHost()) && 
-                !(isDeltekInterface && 
-                "Receipt".equals(bu.getSerialLotAssignmentAt()) &&
-                "F".equals(riRecord.getTraceFromHost()))) {
+        if(!(isDeltekInterface && 
+                "Receipt".equals(bu.getSerialLotAssignmentAt()))) {
             boolean isOracleInterface = isInterfaceBeingUsed(MRP_TYPE.ORACLE, webInterfaceProfiles, bu);
             for (RiTransact riTransact : transactList) {
                 GHostTransDisp gHostTransDisp = null;
@@ -5740,21 +5741,42 @@ public class ReceivingInspectionService {
                         continue;
                     }
                 }
-                if(!isDeltekInterface || "Receipt".equals(bu.getSerialLotAssignmentAt()) || ("Accept".equals(bu.getSerialLotAssignmentAt()) && !"F".equals(riRecord.getTraceFromHost()))) {
-                    if(riRecord.getTraceFromHost().contains("SERIAL")) {
-                        gHostTransDisp.setSerialNum(riTransact.getBeginningSn());
-                    }
-                    if(riRecord.getTraceFromHost().contains("LOT")) {
-                        gHostTransDisp.setLotCode(riTransact.getLotCode());
-                    }
-                    if(riRecord.getTraceFromHost().contains("DATE")) {
-                        gHostTransDisp.setDateCode(riTransact.getDateCode());
-                    }
-                    if(riRecord.getTraceFromHost().contains("HEAT")) {
-                        gHostTransDisp.setHeatCode(riTransact.getHeatCode());
-                    }
-                    if(riRecord.getTraceFromHost().contains("TRACE")) {
-                        gHostTransDisp.setTraceCode(riTransact.getTraceCode());
+                if(!isDeltekInterface || "Receipt".equals(bu.getSerialLotAssignmentAt()) || "Accept".equals(bu.getSerialLotAssignmentAt())) {
+                    if(!isNullorEmpty(riRecord.getTraceFromHost())) {
+                        if(riRecord.getTraceFromHost().contains("SERIAL")) {
+                            gHostTransDisp.setSerialNum(riTransact.getBeginningSn());
+                        }
+                        if(riRecord.getTraceFromHost().contains("LOT")) {
+                            gHostTransDisp.setLotCode(riTransact.getLotCode());
+                        }
+                        if(riRecord.getTraceFromHost().contains("DATE")) {
+                            gHostTransDisp.setDateCode(riTransact.getDateCode());
+                        }
+                        if(riRecord.getTraceFromHost().contains("HEAT")) {
+                            gHostTransDisp.setHeatCode(riTransact.getHeatCode());
+                        }
+                        if(riRecord.getTraceFromHost().contains("TRACE")) {
+                            gHostTransDisp.setTraceCode(riTransact.getTraceCode());
+                        }
+                    } else {
+                        if("T".equals(gItemMaster.getTraceBySerialNumber())) {
+                            gHostTransDisp.setSerialNum(riTransact.getBeginningSn());
+                        }
+                        if("T".equals(gItemMaster.getTraceByLotCode())) {
+                            gHostTransDisp.setLotCode(riTransact.getLotCode());
+                        }
+                        if("T".equals(gItemMaster.getTraceByDateCode())) {
+                            gHostTransDisp.setDateCode(riTransact.getDateCode());
+                        }
+                        if("T".equals(gItemMaster.getTraceByHeatCode())) {
+                            gHostTransDisp.setHeatCode(riTransact.getHeatCode());
+                        }
+                        if("T".equals(gItemMaster.getTraceByTraceCode())) {
+                            gHostTransDisp.setTraceCode(riTransact.getTraceCode());
+                        }
+                        if("T".equals(gItemMaster.getTraceByShelfLife())) {
+                            gHostTransDisp.setShelfLifeExpire(riTransact.getShelfLifeExpire());
+                        }
                     }
                 } else {
                     if("T".equals(gItemMaster.getTraceBySerialNumber())) {

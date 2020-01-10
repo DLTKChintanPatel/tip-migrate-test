@@ -1,4 +1,4 @@
-// LINT_TAG 610912FDAF744E52236ABFB55A70876A51561CE7D2A1228F86C45733D9E4738A
+// LINT_TAG 9BD63BCAD9A04B8450A140E60B7BE7A1DF66D734DA570084D41079B9B0514183
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +20,7 @@ import com.tiptech.tipqadatamodel.domain.SrReceiver;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
+import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MRP_TYPE;
@@ -307,18 +308,20 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                             }
                             gHostTrans.setTranstat("E");
                             gHostTransDisp.setTranstat("E");
+                            String stackTrace =  AgentUtil.getStackTraceMessage(e);
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                 "TCM Material Allocation Record Failed: TCM Allocation Status used Transaction Type ID "+ gHostTrans.getHostOrderNumber() +" Interface Transaction ID "
                                         + id +" for Work Order  " + gHostTrans.getHostOrderNumber()
                                         + ",Component Part Number " + gHostTrans.getPartNumber() + " Quantity: " + gHostTrans.getQtyAccepted() +"Serial Number: "+ gHostTransDisp.getSerialNum() +" Lot Code: <LOT> Lot "
-                                        + "Expiration Date: " + gHostTransDisp.getShelfLifeExpire() + " " + e.getMessage() ,logs);
+                                        + "Expiration Date: " + gHostTransDisp.getShelfLifeExpire() + " " + e.getMessage() ,logs, stackTrace);
                         }
                         gHostTransDAO.updateGHostTrans(gHostTrans);
                         gHostTransDispDAO.updateGHostTransDisp(gHostTransDisp);
                     }
                 } catch(Exception e) {
+                    String stackTrace =  AgentUtil.getStackTraceMessage(e);
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                        "Exception in MaterialTransactions : " + e.getMessage(),logs);
+                        "Exception in MaterialTransactions : " + e.getMessage(),logs, stackTrace);
                     return false;
                 } finally {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed MaterialTransactions", logs);
@@ -326,8 +329,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 }
             }     
         } catch(Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                   "Exception in MaterialTransacations : " + e.getMessage(),logs);
+                   "Exception in MaterialTransacations : " + e.getMessage(),logs, stackTrace);
             return false;
         } finally {
             if (sessionOra != null) {
@@ -697,18 +701,20 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                             if(tx != null) {
                                 tx.rollback();
                             }
+                            String stackTrace =  AgentUtil.getStackTraceMessage(e);
                             status.setErrorMsg(e.getMessage());
                             status.setHostTransDate((Date) now);
                             status.setErrorCode(EnumTypes.AGENT_STAT.FAILURE.getValue());
                             status.setTranstat("E");
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                                    "Error in ASL Out Agent: " + e.getMessage(), logs);
+                                    "Error in ASL Out Agent: " + e.getMessage(), logs, stackTrace);
                         }
                         try {
                             updateHostVendorCommodityStatus(status);
                         } catch (Exception ex) {
+                            String stackTrace =  AgentUtil.getStackTraceMessage(ex);
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                                    "Error in ASL Out Agent: " + ex.getMessage(), logs);
+                                    "Error in ASL Out Agent: " + ex.getMessage(), logs, stackTrace);
                         }
                         
                     }
@@ -943,20 +949,23 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                             status.setHostTransDate((Date) now);
                             status.setErrorCode(EnumTypes.AGENT_STAT.FAILURE.getValue());
                             status.setTranstat("E");
+                            String stackTrace =  AgentUtil.getStackTraceMessage(e);
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                                    "Error in ASL Out Agent: " + e.getMessage(), logs);
+                                    "Error in ASL Out Agent: " + e.getMessage(), logs, stackTrace);
                         }
                         try {
                             updateHostVendorPartStatus(status);
                         } catch (Exception ex) {
+                            String stackTrace =  AgentUtil.getStackTraceMessage(ex);
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                                    "Error in ASL Out Agent: " + ex.getMessage(), logs);
+                                    "Error in ASL Out Agent: " + ex.getMessage(), logs, stackTrace);
                         }
                     }
 
                 } catch (Exception e) {
+                    String stackTrace =  AgentUtil.getStackTraceMessage(e);
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                            "Error in ASL Out Agent: " + e.getMessage(), logs);
+                            "Error in ASL Out Agent: " + e.getMessage(), logs, stackTrace);
                 } finally {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed ASL Out", logs);
                     session.close();
@@ -965,7 +974,8 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             }
         } catch (Exception ex) {
             isSuccessful = false;
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "Error in ASL Agent: " + ex.getMessage(), logs);
+            String stackTrace =  AgentUtil.getStackTraceMessage(ex);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "Error in ASL Agent: " + ex.getMessage(), logs, stackTrace);
         } finally {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed ASL Agent", logs);
             agentLog.pushAgentLog(logs, true);
@@ -1032,8 +1042,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             sqlQuery.addEntity(GHostTrans.class);
             gHostTrans = (List<GHostTrans>) sqlQuery.list();
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Error in receiverOut : " + e.getMessage(), logs);
+                    "Error in receiverOut : " + e.getMessage(), logs, stackTrace);
         } finally {
 
         }
@@ -1049,8 +1060,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             response |= (notNull(record.getQtyMrb()) && record.getQtyMrb().longValue() < 0L);
             response |= (notNull(record.getQtyDestroyed()) && record.getQtyDestroyed().longValue() < 0L);
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Exception in receiverOut: " + e.getMessage(), logs);
+                    "Exception in receiverOut: " + e.getMessage(), logs, stackTrace);
         }
         return response;
     }
@@ -1088,8 +1100,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             tx.commit();
             response = true;
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Exception in receiverOut: " + e.getMessage(), logs);
+                    "Exception in receiverOut: " + e.getMessage(), logs, stackTrace);
         } finally {
             if (session != null) {
                 session.close();
@@ -1106,8 +1119,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
             nextSequence = ((BigDecimal) sqlQuery.uniqueResult()).longValue();
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Exception in receiverOut: " + e.getMessage(), logs);
+                    "Exception in receiverOut: " + e.getMessage(), logs, stackTrace);
         } finally {
 
         }
@@ -1123,8 +1137,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             response.add(record.getQtyMrb());
             response.add(record.getQtyDestroyed());
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Exception in receiverOut: " + e.getMessage(), logs);
+                    "Exception in receiverOut: " + e.getMessage(), logs, stackTrace);
         }
         return response;
     }
@@ -1154,8 +1169,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             }
             tx.commit();
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Exception in receiverOut: " + e.getMessage(), logs);
+                    "Exception in receiverOut: " + e.getMessage(), logs, stackTrace);
         } finally {
             if (session != null) {
                 session.close();
@@ -1230,8 +1246,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 response.add(null);
             }
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Exception in receiverOut: " + e.getMessage(), logs);
+                    "Exception in receiverOut: " + e.getMessage(), logs, stackTrace);
         } finally {
             if (session != null) {
                 session.close();
@@ -1273,8 +1290,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             
             response = sqlQuery.list();
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Exception in receiverOut: " + e.getMessage(), logs);
+                    "Exception in receiverOut: " + e.getMessage(), logs, stackTrace);
         } finally {
 
         }
@@ -1322,8 +1340,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             response = sqlQuery.list();
 
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Exception in receiverOut: " + e.getMessage(), logs);
+                    "Exception in receiverOut: " + e.getMessage(), logs, stackTrace);
         } finally {
             if (session != null) {
                 session.close();
@@ -1348,8 +1367,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             queryResult = sqlQuery.list();
 
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Exception in receiverOut: " + e.getMessage(), logs);
+                    "Exception in receiverOut: " + e.getMessage(), logs, stackTrace);
         } finally {
             if (session != null) {
                 session.close();
@@ -1368,8 +1388,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 riPoDistributions.setPoDistributionId(((BigDecimal) result[2]).longValue());
             }
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Exception in receiverOut: " + e.getMessage(), logs);
+                    "Exception in receiverOut: " + e.getMessage(), logs, stackTrace);
         }
         return riPoDistributions;
     }
@@ -1407,8 +1428,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             response = sqlQuery.uniqueResult() != null ? ((BigDecimal) sqlQuery.uniqueResult()).longValue(): 0L;
             
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Exception in receiverOut: " + e.getMessage(), logs);
+                    "Exception in receiverOut: " + e.getMessage(), logs, stackTrace);
         } finally {
             if (session != null) {
                 session.close();
@@ -1482,10 +1504,11 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         } catch (Exception e) {
             record.setTranstat("E");
             gHostTransDAO.saveOrUpdateGHostTrans(record, false);
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                 "Receiver Number: " + record.getQaOrderNumber()+ ", Transaction Type: DELIVER"
                 + ", Host Order Number: " + record.getHostOrderNumber()
-                + ", Error Message: " + e.getMessage(), logs);
+                + ", Error Message: " + e.getMessage(), logs, stackTrace);
             if (tx != null) {
                 tx.rollback();
             }
@@ -1614,10 +1637,11 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         } catch (Exception e) {
             record.setTranstat("E");
             gHostTransDAO.saveOrUpdateGHostTrans(record, false);
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                 "Receiver Number: " + record.getQaOrderNumber()+ ", Transaction Type: " + status
                                         + ", Host Order Number: " + record.getHostOrderNumber()
-                                        + ", Error Message: " + e.getMessage(), logs);
+                                        + ", Error Message: " + e.getMessage(), logs, stackTrace);
         } finally {
             if (session != null) {
                 session.close();
@@ -1641,8 +1665,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             response = true;
             tx.commit();
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Exception in receiverOut: " + e.getMessage(), logs);
+                    "Exception in receiverOut: " + e.getMessage(), logs, stackTrace);
         } finally {
             if (session != null) {
                 session.close();
@@ -1661,8 +1686,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             }
             response = true;
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Exception in receiverOut: " + e.getMessage(), logs);
+                    "Exception in receiverOut: " + e.getMessage(), logs, stackTrace);
         }
 
         return response;
@@ -1694,8 +1720,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 response = queryResult.get(0);
             }
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Exception in receiverOut: " + e.getMessage(), logs);
+                    "Exception in receiverOut: " + e.getMessage(), logs, stackTrace);
         } finally {
             if (session != null) {
                 session.close();
@@ -1718,8 +1745,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             sqlQuery.addEntity(GHostTransDisp.class);
             gHostTransDisp = (GHostTransDisp) sqlQuery.uniqueResult();
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Exception in receiverOut: " + e.getMessage(), logs);
+                    "Exception in receiverOut: " + e.getMessage(), logs, stackTrace);
         } finally {
             if (session != null) {
                 session.close();
@@ -1939,10 +1967,11 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         } catch (Exception e) {
             gHostTransDisp.setTranstat("E");
             gHostTransDispDAO.saveOrUpdateGHostTrans(gHostTransDisp, false);
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                 "Receiver Number: " + gHostTrans.getQaOrderNumber()+ ", Transaction Type: DELIVER" 
                         + ", Host Order Number: " + gHostTrans.getHostOrderNumber()
-                        + ", Error Message: " + e.getMessage(), logs);
+                        + ", Error Message: " + e.getMessage(), logs, stackTrace);
             return response;
             
         } finally {
@@ -1971,8 +2000,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 response = queryResult.get(0);
             }
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Exception in receiverOut: " + e.getMessage(), logs);
+                    "Exception in receiverOut: " + e.getMessage(), logs, stackTrace);
         } finally {
             if (session != null) {
                 session.close();
@@ -1999,8 +2029,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 response = queryResult.get(0);
             }
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Exception in receiverOut: " + e.getMessage(), logs);
+                    "Exception in receiverOut: " + e.getMessage(), logs, stackTrace);
         } finally {
             if (session != null) {
                 session.close();
@@ -2032,8 +2063,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 response = ((BigDecimal) queryResult.get(0)[0]).longValue();
             }
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Exception in receiverOut: " + e.getMessage(), logs);
+                    "Exception in receiverOut: " + e.getMessage(), logs, stackTrace);
         } finally {
 
         }
@@ -2049,8 +2081,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             if (gHostTrans.getQtyMrb().longValue() < 0L) {response.add(gHostTrans.getQtyMrb());}
             if (gHostTrans.getQtyDestroyed().longValue() < 0L) {response.add(gHostTrans.getQtyDestroyed());}
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Exception in receiverOut: " + e.getMessage(), logs);
+                    "Exception in receiverOut: " + e.getMessage(), logs, stackTrace);
         }
         return response;
     }
@@ -2103,9 +2136,10 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                             + gHostTrans.getHostOrderNumber() + "Transaction Time: " + LocalDateTime.now(), logs);
         } catch (Exception e) {
             tx.rollback();
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "GHostTrans record: Transaction Type: CORRECT, Quantity: " + negativeValue + " Host Order Number: "
-                            + gHostTrans.getHostOrderNumber() + "Error: " + e.getMessage(), logs);
+                            + gHostTrans.getHostOrderNumber() + "Error: " + e.getMessage(), logs, stackTrace);
         } finally {
             if (session != null) {
                 session.close();
@@ -2131,8 +2165,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 response = queryResult.get(0);
             }
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Exception in receiverOut: " + e.getMessage(), logs);
+                    "Exception in receiverOut: " + e.getMessage(), logs, stackTrace);
         } finally {
 
         }
@@ -2151,8 +2186,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             }
             acceptOrReject = (accept ? "ACCEPT" : "REJECT");
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Exception in receiverOut: " + e.getMessage(), logs);
+                    "Exception in receiverOut: " + e.getMessage(), logs, stackTrace);
         }
         return acceptOrReject;
     }
@@ -2202,8 +2238,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             response = true;
         } catch (Exception e) {
             tx.rollback();
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Exception in receiverOut: " + e.getMessage(), logs);
+                    "Exception in receiverOut: " + e.getMessage(), logs, stackTrace);
         } finally {
             if (session != null) {
                 session.close();
@@ -2235,8 +2272,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 response = ((BigDecimal) queryResult.get(0)[0]).longValue();
             }
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo,logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Exception in receiverOut: " + e.getMessage(), logs);
+                    "Exception in receiverOut: " + e.getMessage(), logs, stackTrace);
         } finally {
 
         }
@@ -2289,8 +2327,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             tx.commit();
             response = nextSequence;
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Exception in receiverOut: " + e.getMessage(), logs);
+                    "Exception in receiverOut: " + e.getMessage(), logs, stackTrace);
         } finally {
             if (session != null) {
                 session.close();
@@ -2348,8 +2387,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             sqlQuery.executeUpdate();
             response = true;
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Exception in receiverOut: " + e.getMessage(), logs);
+                    "Exception in receiverOut: " + e.getMessage(), logs, stackTrace);
         } finally {
 
         }
@@ -2441,8 +2481,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             tx.commit();
         } catch (Exception e) {
             tx.rollback();
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Exception in receiverOut", logs);
+                    "Exception in receiverOut", logs, stackTrace);
         } finally {
 
             if (sessionOra != null) {
@@ -2510,8 +2551,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             agentLog.pushAgentLog(logs, true);
             response = true;
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Error in ReceiverOut: " + e.getMessage(), logs);
+                    "Error in ReceiverOut: " + e.getMessage(), logs, stackTrace);
         } finally {
             if (session != null) {
                 session.close();
@@ -2528,8 +2570,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             SQLQuery sqlQuery = sessionOra.createSQLQuery(sql.toString());
             response = ((BigDecimal) sqlQuery.uniqueResult()).longValue();
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Exception in operationOut: " + e.getMessage(), logs);
+                    "Exception in operationOut: " + e.getMessage(), logs, stackTrace);
         }
         return response;
     }
@@ -2585,8 +2628,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             if(tx != null) {
                 tx.rollback();
             }
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Exception in operationOut: " + e.getMessage(), logs);
+                    "Exception in operationOut: " + e.getMessage(), logs, stackTrace);
         }
         return response;
     }
@@ -2645,8 +2689,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 }
             }
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Exception in operationOut: " + e.getMessage(), logs);
+                    "Exception in operationOut: " + e.getMessage(), logs, stackTrace);
         } finally {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed operationOut");
@@ -2680,8 +2725,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             sqlQuery.addEntity(GHostTrans.class);
             gHostTrans = (List<GHostTrans>) sqlQuery.list();
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Error in receiverOut : " + e.getMessage(), logs);
+                    "Error in receiverOut : " + e.getMessage(), logs, stackTrace);
         } finally {
 
         }

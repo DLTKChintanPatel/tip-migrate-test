@@ -1,3 +1,4 @@
+// LINT_TAG A134861F72526C1C4E14491C1778656944EC3947515B39D29C485C3154C1CA69
 package com.tiptech.dbupdaterapplication;
 
 import javax.swing.JButton;
@@ -178,10 +179,14 @@ public class MainMenu extends JFrame {
             ConnectionSettings connectionSettings = DatabaseConnection.generateConnection();
             Connection connection = DatabaseConnection.makeConnection(connectionSettings);
             ResultSet sqlResult = DatabaseConnection.runSqlQuery(connection, sql);
-            sqlResult.next();
-            String maxVersion = sqlResult.getString(1);
-            connection.close();
-            return maxVersion;
+            if(sqlResult.next() != null) {
+				String maxVersion = sqlResult.getString(1);
+				connection.close();
+				return maxVersion;
+			} else {
+				connection.close();
+				return "";
+			}
         } catch (Exception e) {
             return null;
         }
@@ -199,9 +204,11 @@ public class MainMenu extends JFrame {
             while (scanner.hasNextLine()) {
                 String input = scanner.nextLine();
                 String[] splittedLine = input.split(": ");
-                if(splittedLine.length != 2) continue;
-                if("TipQA-DB-Compatible-Version".equalsIgnoreCase(splittedLine[0])) {
-                    return splittedLine[1];
+                if(splittedLine.length != 2) {
+					continue;
+				}
+                if("Build-Number".equalsIgnoreCase(splittedLine[0])) {
+                    return splittedLine[1].split("-")[0];
                 }
             }
             return  null;

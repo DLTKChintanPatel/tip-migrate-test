@@ -1,4 +1,4 @@
-// LINT_TAG 47549DCC60D4C538A4D5387A17B8C8E598463DF4A0EBAF06821CF2534EE4144D
+// LINT_TAG DC71916120B52DA35C765D261DF4D6A8B70024CAAF64B2CBB77E56BE16639E1A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -144,6 +144,28 @@ public class AgentLog {
         
         return response;
     }
+    public long pushAgentLogHeader(AgentInfoDTO agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL logLevel, String logTrace, String stackTraceDetailed) throws SQLException, IOException {
+            
+        long response = 0L;
+
+        BACKGROUND_AGENT_LOG_OPTION logOption = getLogOption(agentInfo);
+
+        
+        //Ignore the incoming log trace if higher than asked by agent
+        //Push the header log only if incoming log level is less than or equal to Agent Option's log setting 
+        if (logOption != null && ((logLevel.getValue() >= 0) && (logOption.getIntValue() >= 0)) && (logLevel.getValue() < logOption.getIntValue())) {
+            
+            AgentLogDTO agentLogDTO = new AgentLogDTO(agentInfo.getMrpType(), 
+                    agentInfo.getInterfaceType(), agentInfo.getAgentType(), 
+                    agentInfo.getBusinessUnit(), logLevel.getValue(), logTrace, stackTraceDetailed);
+
+            if (!Objects.isNull(agentLogDTO)) {
+                response = pushAgentLog(agentLogDTO, false);
+            }
+        }
+        
+        return response;
+    }
     
     public long pushAgentLogHeader(AgentInfoDTO agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL logLevel, String logTrace, Boolean forceLog) throws SQLException, IOException {
             
@@ -226,6 +248,27 @@ public class AgentLog {
         return response;
     }
     
+    public long pushAgentLogDetail(long logId, AgentInfoDTO agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL logLevel, String logTrace, String logTraceDetailed) throws SQLException, IOException {
+            
+        long response = 0L;
+        
+        //Push the detail log only if header exists
+        BACKGROUND_AGENT_LOG_OPTION logOption = getLogOption(agentInfo);
+        if (logId > 0L && logOption != null && (logOption.getIntValue() > logLevel.getValue()) ) {
+            AgentLogDTO agentLogDTO = new AgentLogDTO(logId, logLevel.getValue(), logTrace, logTraceDetailed); 
+            agentLogDTO.setBusinessUnit(agentInfo.getBusinessUnit());
+            agentLogDTO.setServiceType(agentInfo.getMrpType());
+            agentLogDTO.setProcessType(agentInfo.getInterfaceType());
+            agentLogDTO.setAgentType(agentInfo.getAgentType());
+            if (!Objects.isNull(agentLogDTO)) {
+                agentLogDTO.setLogId(logId);
+                response = pushAgentLog(agentLogDTO, true);
+            }    
+        }
+        
+        return response;
+    }
+    
     public long pushAgentLogDetail(long logId, AgentInfoDTO agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL logLevel, String logTrace,Boolean forceLog) throws SQLException, IOException {
             
         long response = 0L;
@@ -248,6 +291,7 @@ public class AgentLog {
         
         return response;
     }
+    
     
     public Boolean addAgentLogDetails(long logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL logLevel, String logTrace, List<AgentLogDTO> logs){
         Boolean response = true;
@@ -282,11 +326,42 @@ public class AgentLog {
         return response;
     }
     
+    public Boolean addAgentLogDetails(AgentInfoDTO agentInfo,long logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL logLevel, String logTrace, List<AgentLogDTO> logs,String logTraceDetailed){
+        /// Updated AgentLogDetails for DetailedLogTrace
+        Boolean response = true;
+        BACKGROUND_AGENT_LOG_OPTION logOption = getLogOption(agentInfo);
+        
+        try {
+            if (logOption != null && (logOption.getIntValue() > logLevel.getValue()) ) {
+                if("".equals(logTraceDetailed)){
+                    logs.add(new AgentLogDTO(logId, logLevel.getValue(), logTrace, dateUtils.getCurrentDBDate(),logTrace));
+                } else{
+                    logs.add(new AgentLogDTO(logId, logLevel.getValue(), logTrace, dateUtils.getCurrentDBDate(),logTraceDetailed));
+                }
+            }
+            if(logs.size()>100){
+               pushAgentLog(logs, true);
+               logs.clear();
+           }
+        } catch (Exception ex) {
+            response = false;
+        }
+        return response;
+    }
+    
      public List<AgentLogDTO> getAgentLogUpdates(String businessUnit, String serviceType, String processType, String agentType, long lastLogId) throws SQLException, IOException {        
         List<AgentLogDTO> agentLogs = agentLogDAO.getAgentLogUpdates(businessUnit, serviceType, processType, agentType, lastLogId);
         return agentLogs;
     }
-
+    String getLogTrace(AgentLogDTO agentLogDTO) {
+        String logTraceToPrint = "";    
+        if(agentLogDTO.getLogTraceDetailed() == null || "".equals(agentLogDTO.getLogTraceDetailed())){
+            logTraceToPrint = agentLogDTO.getLogTrace();
+        } else{
+            logTraceToPrint = agentLogDTO.getLogTraceDetailed();
+        }
+        return logTraceToPrint;
+    }
     public void writeAgentLog(AgentLogDTO agentLogDTO) {
 
         try {
@@ -295,10 +370,11 @@ public class AgentLog {
             if (logDate == null) {
                 logDate = new Date();
             }
+            String logTraceToPrint = getLogTrace(agentLogDTO);
 
             String log = formatter.format(logDate) + " " +
                     EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.getType(agentLogDTO.getLogLevel()).toString() + " " +
-                    agentLogDTO.getLogTrace() + "\r\n";
+                    logTraceToPrint + "\r\n";
 
             if (Objects.isNull(agentLogDTO.getBusinessUnit()) ||
                     Objects.isNull(agentLogDTO.getServiceType()) ||
@@ -354,9 +430,11 @@ public class AgentLog {
                 if (logDate == null) {
                     logDate = new Date();
                 }
+                String logTraceToPrint = getLogTrace(agentLogDTO);
+                
                 sb.append(formatter.format(logDate) + " " +
                         EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.getType(agentLogDTO.getLogLevel()).toString() + " " +
-                        agentLogDTO.getLogTrace() + "\r\n");
+                        logTraceToPrint + "\r\n");
             }
 
             AgentLogDTO agentLogDTO = agentLogDTOs.get(0);
