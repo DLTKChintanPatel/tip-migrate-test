@@ -1,4 +1,4 @@
-// LINT_TAG 40E85F7FE861876BB4D1A80F5711E64FB63AB6821FF58CE4D10FA4A09C7668F6
+// LINT_TAG CB3A6A8AD03377E3967A97722B593D59E323937BF3EFCBB08125FC7F3232F014
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
@@ -20,6 +20,7 @@ import org.springframework.stereotype.Repository;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
+import org.hibernate.Transaction;
 
 @Repository(value = "StgWorkCenterDAO")
 public class StgWorkCenterDAO {
@@ -70,25 +71,32 @@ public class StgWorkCenterDAO {
                                      AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception {
         Boolean response = false;
         Session session = null;
+        Transaction tx = null;
         try {
-            session = sessionFactory.getCurrentSession();
+            session = sessionFactory.openSession();
             validateStgWorkCenter(stgWorkCenter, logId, agentInfo, logs);
             if (stgWorkCenter.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
+                tx = session.beginTransaction();
+                tx.setTimeout(1000);
                 if (isNewRecord) {
                     session.save(stgWorkCenter);
                 } else {
                     session.update(stgWorkCenter);
                 }
+                tx.commit();
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved Work Center record: " + stgWorkCenter.getWorkCenter(), logs);
             }
             response = true;
         } catch (Exception e) {
             stgWorkCenter.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
+            if(tx != null){
+                tx.rollback();
+            }
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved Work Center record: " + stgWorkCenter.getWorkCenter() + "; Exception: " + e.getMessage(), logs);
         } finally {
-
+            session.close();
         }
         return response;
     }
