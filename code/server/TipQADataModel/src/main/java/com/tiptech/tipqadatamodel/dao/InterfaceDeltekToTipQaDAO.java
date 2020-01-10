@@ -1,4 +1,4 @@
-// LINT_TAG 810C9143BCA5CB3B176619E670616301786DD3E1B364547AA5983278474CD40B
+// LINT_TAG F4E92778EB3B250C82D05403B939783BA01EF0EA493967F12DEAA27D486A33A3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -329,8 +329,9 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             }
 
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceOracleToTipQaDAO.processAgentBom Exception: " + e.getMessage(), logs);
+                    "InterfaceOracleToTipQaDAO.processAgentBom Exception: " + e.getMessage(), logs, stackTrace);
         } finally {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Bom", logs);
             agentLog.pushAgentLog(logs, true);
@@ -428,8 +429,9 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             }
 
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceDeltekToTipQaDAO.processAgentCommodity Exception: " + e.getMessage(), logs);
+                    "InterfaceDeltekToTipQaDAO.processAgentCommodity Exception: " + e.getMessage(), logs, stackTrace);
         } finally {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Commodity");
@@ -582,8 +584,9 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                 }
             }
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceDeltekToTipQaDAO.processAgentItemMaster Exception: " + e.getMessage(), logs);
+                    "InterfaceDeltekToTipQaDAO.processAgentItemMaster Exception: " + e.getMessage(), logs, stackTrace);
         } finally {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Item Master");
@@ -742,8 +745,9 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                     }
                 } catch (Exception ex) {
                     ex.printStackTrace();
+                    String stackTrace =  AgentUtil.getStackTraceMessage(ex);
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                            "InterfaceOracleToTipQaDAO.processAgentWorkOrder Exception: " + ex.getMessage(), logs);
+                            "InterfaceOracleToTipQaDAO.processAgentWorkOrder Exception: " + ex.getMessage(), logs, stackTrace);
                 }  finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                     session.close();
@@ -765,8 +769,9 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                 processAgentWorkOrderBom(agentInfo, logId, agentOptions, logs);
             }
         } catch (Exception ex) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(ex);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceDeltekToTipQaDAO.processAgentWorkOrder Exception: " + ex.getMessage(), logs);
+                    "InterfaceDeltekToTipQaDAO.processAgentWorkOrder Exception: " + ex.getMessage(), logs, stackTrace);
         } finally {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order");
@@ -943,8 +948,9 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                 }
             }
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceDeltekToTipQaDAO.processAgentWorkOrderBom Exception: " + e.getMessage(), logs);
+                    "InterfaceDeltekToTipQaDAO.processAgentWorkOrderBom Exception: " + e.getMessage(), logs, stackTrace);
         } finally {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Completed Wo Bom", logs);
@@ -973,8 +979,9 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             autoAssignSerialToWorkOrder(agentInfo, workOrder, snSetup, itemMaster, buObject, logId, workOrderType);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order SN Assign", logs);
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceOracleToTipQaDAO.processSubAgentWoSNAssign Exception: " + e.getMessage(), logs);
+                    "InterfaceOracleToTipQaDAO.processSubAgentWoSNAssign Exception: " + e.getMessage(), logs, stackTrace);
         } finally {
             session.close();
         }
@@ -1398,8 +1405,9 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                 }
             }
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceDeltekToTipQaDAO.processSubagentWoPickList: " + e.getMessage(), logs);
+                    "InterfaceDeltekToTipQaDAO.processSubagentWoPickList: " + e.getMessage(), logs, stackTrace);
         } finally {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order PickList", logs);
         }
@@ -1446,8 +1454,9 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                 response = stgWorkOrderDAO.saveIntSnTransTmp(intSnTransTmp, true, logId, agentInfo);
             }
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceDeltekToTipQaDAO.processSubAgentWoAsLotCode Exception: " + e.getMessage(), logs);
+                    "InterfaceDeltekToTipQaDAO.processSubAgentWoAsLotCode Exception: " + e.getMessage(), logs, stackTrace);
         } finally {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order as LotCode", logs);
         }
@@ -1537,8 +1546,9 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                 }
             }
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceDeltekToTipQaDAO.processSubAgentWoOperation Exception: " + e.getMessage(), logs);
+                    "InterfaceDeltekToTipQaDAO.processSubAgentWoOperation Exception: " + e.getMessage(), logs, stackTrace);
         } finally {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order Operation", logs);
         }
@@ -1702,8 +1712,9 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                 }
             }
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceDeltekToTipQaDAO.processSubagentWoRouting Exception: " + e.getMessage(), logs);
+                    "InterfaceDeltekToTipQaDAO.processSubagentWoRouting Exception: " + e.getMessage(), logs, stackTrace);
         } finally {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Wo Routing", logs);
         }
@@ -1794,15 +1805,17 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                         }
                     }
                 } catch (Exception e) {
+                    String stackTrace =  AgentUtil.getStackTraceMessage(e);
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                            "Error in ASL Agent: " + e.getMessage(), logs);
+                            "Error in ASL Agent: " + e.getMessage(), logs, stackTrace);
                 } finally {
                     interfaceDAO.setAgentHostTableDate(hostDate, currentDate, lastRan);
                     session.close();
                 }
             }
         } catch (Exception ex) {
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "Error in ASL Agent: " + ex.getMessage(), logs);
+            String stackTrace =  AgentUtil.getStackTraceMessage(ex);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "Error in ASL Agent: " + ex.getMessage(), logs, stackTrace);
         } finally {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed ASL Agent", logs);
             agentLog.pushAgentLog(logs, true);
@@ -1829,8 +1842,9 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             response = processVendor(agentInfo, logId);
             response = processSubAgentVendorSites(agentInfo, logId) && response;
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceDeltekToTipQaDAO.processAgentVendor Exception: " + e.getMessage());
+                    "InterfaceDeltekToTipQaDAO.processAgentVendor Exception: " + e.getMessage(), stackTrace);
         }
         return response;
     }
@@ -2097,8 +2111,9 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             }
         }
         catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceDeltekToTipQaDAO.processAgentProject Exception: " + e.getMessage(), logs);
+                    "InterfaceDeltekToTipQaDAO.processAgentProject Exception: " + e.getMessage(), logs, stackTrace);
         }
         finally{
             agentLog.pushAgentLog(logs, true);
@@ -2195,8 +2210,9 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                         }
                     }
                 } catch (Exception e) {
+                    String stackTrace =  AgentUtil.getStackTraceMessage(e);
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                            "InterfaceOracleToTipQaDAO.processAgentCustomer Exception: " + e.getMessage(), logs);
+                            "InterfaceOracleToTipQaDAO.processAgentCustomer Exception: " + e.getMessage(), logs, stackTrace);
                 } finally {
                     interfaceDAO.setAgentHostTableDate(hostDate, currentDate, lastRan);
                     session.close();
@@ -2273,8 +2289,9 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                         }
                     }
                 } catch (Exception e) {
+                    String stackTrace =  AgentUtil.getStackTraceMessage(e);
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                            "InterfaceOracleToTipQaDAO.processAgentCustomer Exception: " + e.getMessage(), logs);
+                            "InterfaceOracleToTipQaDAO.processAgentCustomer Exception: " + e.getMessage(), logs, stackTrace);
                 } finally {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Customer Sites", logs);
 
@@ -2284,8 +2301,9 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             }
 
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceOracleToTipQaDAO.processAgentCustomer Exception: " + e.getMessage(), logs);
+                    "InterfaceOracleToTipQaDAO.processAgentCustomer Exception: " + e.getMessage(), logs, stackTrace);
         } finally {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
@@ -2528,8 +2546,9 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             }
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed PoLineItemClause");
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceOracleToTipQaDAO.processAgentPoLine Exception: " + e.getMessage());
+                    "InterfaceOracleToTipQaDAO.processAgentPoLine Exception: " + e.getMessage(), stackTrace);
         }
         return response;
     }
@@ -2645,8 +2664,9 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             processSubAgentOperations(agentInfo, logId, logs);
 
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceOracleToTipQaDAO.processAgentRouting Exception: " + e.getMessage(), logs);
+                    "InterfaceOracleToTipQaDAO.processAgentRouting Exception: " + e.getMessage(), logs, stackTrace);
         } finally {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Routing");
@@ -2729,8 +2749,9 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                 }
             }
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceOracleToTipQaDAO.processSubAgentOperation Exception: " + e.getMessage(), logs);
+                    "InterfaceOracleToTipQaDAO.processSubAgentOperation Exception: " + e.getMessage(), logs, stackTrace);
         } finally {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Operation", logs);
         }
@@ -2804,8 +2825,9 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                 }
             }
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceOracleToTipQaDAO.processAgentOperation Exception: " + e.getMessage(), logs);
+                    "InterfaceOracleToTipQaDAO.processAgentOperation Exception: " + e.getMessage(), logs, stackTrace);
         } finally {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Operation", logs);
         }
@@ -2961,8 +2983,9 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                     processSubAgentSerialNum(stgReceiver, agentInfo, sessionFactoryDel, logId, logs, unitOfMeasure);
                 }
             } catch (Exception e) {
+                String stackTrace =  AgentUtil.getStackTraceMessage(e);
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                        "InterfaceDeltekToTipQaDAO.processAgentReceiver Exception: " + e.getMessage(),logs);
+                        "InterfaceDeltekToTipQaDAO.processAgentReceiver Exception: " + e.getMessage(),logs, stackTrace);
             } finally {
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                 agentLog.pushAgentLog(logs, true);
@@ -3128,8 +3151,9 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                     }
                 }
             } catch (Exception e) {
+                String stackTrace =  AgentUtil.getStackTraceMessage(e);
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                        "InterfaceDeltekToTipQaDAO.processAgentDepartment Exception: " + e.getMessage(),logs);
+                        "InterfaceDeltekToTipQaDAO.processAgentDepartment Exception: " + e.getMessage(),logs, stackTrace);
             } finally {
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                 agentLog.pushAgentLog(logs, true);
@@ -3209,8 +3233,9 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                     }
                 }
             } catch (Exception e) {
+                String stackTrace =  AgentUtil.getStackTraceMessage(e);
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                        "InterfaceDeltekToTipQaDAO.processAgentWorkCenter Exception: " + e.getMessage(),logs);
+                        "InterfaceDeltekToTipQaDAO.processAgentWorkCenter Exception: " + e.getMessage(),logs, stackTrace);
             } finally {
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                 agentLog.pushAgentLog(logs, true);
@@ -3358,8 +3383,9 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                     }
                 }
             } catch (Exception e) {
+                String stackTrace =  AgentUtil.getStackTraceMessage(e);
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                        "InterfaceDeltekToTipQaDAO.processAgentPersonnel Exception: " + e.getMessage(),logs);
+                        "InterfaceDeltekToTipQaDAO.processAgentPersonnel Exception: " + e.getMessage(),logs, stackTrace);
             } finally {
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                 agentLog.pushAgentLog(logs, true);

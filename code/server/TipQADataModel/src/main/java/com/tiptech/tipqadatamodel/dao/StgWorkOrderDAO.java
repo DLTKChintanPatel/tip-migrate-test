@@ -1,4 +1,4 @@
-// LINT_TAG 21086C8B726E45957C1026E6A2FBE2B25B8CA23CF656E6D5C86609868F576784
+// LINT_TAG B361A7864AF945AEBA745B0B94071E112DF1DC1E2883D9FCCA10E1065E61376C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,6 +18,7 @@ import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
+import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import java.io.IOException;
@@ -219,6 +220,7 @@ public class StgWorkOrderDAO extends BaseDAO{
             if (tx != null) {
                 tx.rollback();
             }
+            throw e;
         } finally {
             session.close();
         }
@@ -312,8 +314,9 @@ public class StgWorkOrderDAO extends BaseDAO{
             response = true;
         } 
         catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
-                    "Saved Work as LotCode subagent: " + intSnTransTmp.getWorkOrder()+ "; Exception: " + e.getMessage());
+                    "Saved Work as LotCode subagent: " + intSnTransTmp.getWorkOrder()+ "; Exception: " + e.getMessage(), stackTrace);
             if (tx != null) {
                 tx.rollback();
             }

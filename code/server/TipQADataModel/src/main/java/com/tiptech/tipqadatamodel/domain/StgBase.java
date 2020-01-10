@@ -1,4 +1,4 @@
-// LINT_TAG AF5E67916FD17884C17790C4F6D03C169DA7968E87DA9597933306C5BE40BF69
+// LINT_TAG 402BE7D5B3005C90734610EC64E70FF88EB6FE863C20445CB816760CB39F4089
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
+import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.io.IOException;
@@ -99,8 +100,9 @@ public class StgBase extends DomainBase {
             }
         }
         catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
-                    "StgBase.validate Exception: " + e.getMessage());
+                    "StgBase.validate Exception: " + e.getMessage(), stackTrace);
         }
 
         return response;

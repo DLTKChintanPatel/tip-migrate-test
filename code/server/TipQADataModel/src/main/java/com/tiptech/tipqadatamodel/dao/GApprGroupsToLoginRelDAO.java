@@ -1,4 +1,4 @@
-// LINT_TAG 9FFFA543BF057693A2EB7404CDA412E87BEC6AB92EA329CA70DA4022DA8EDF14
+// LINT_TAG C3FCFEB11A38D8C5E5CE3573B7D6D53FA00E22F2FAF681F3602E24C42465E3F6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.ApprGroupsOverviewDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
+import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import java.util.ArrayList;
 import java.util.List;
@@ -152,8 +153,9 @@ public class GApprGroupsToLoginRelDAO extends BaseDAO {
             tx.commit();
             response = true;
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "deleteGApprGroupsToLoginRelByLoginId: Exception " + e.getMessage(), logs);
+                    "deleteGApprGroupsToLoginRelByLoginId: Exception " + e.getMessage(), logs, stackTrace);
             logger.error(e);
             if (tx != null) {
                 tx.rollback();

@@ -1,4 +1,4 @@
-// LINT_TAG 373CCBDC601464E750E230E0E36F7E0C0B365FAA56E95F2AB5AA952B1618E4B7
+// LINT_TAG B49189FD0896339F90A993C1C24F17EECECF361F067423D346DB0E236B8EA2E6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,6 +18,7 @@ import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.GPnToOperationForCronDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransHistForCronDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
+import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import org.apache.logging.log4j.LogManager;
@@ -71,7 +72,8 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
     }
 
     public void pushExceptionLog(AgentInfoDTO agentInfo, List<AgentLogDTO> logs, long logId, String agentName, Exception e) {
-        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceCronsDAO.processAgent" + agentName + " Exception: " + e.getMessage(), logs);
+        String stackTrace =  AgentUtil.getStackTraceMessage(e);
+        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceCronsDAO.processAgent" + agentName + " Exception: " + e.getMessage(), logs, stackTrace);
     }
 
     public Boolean processAgentRiRoutings(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs, String agentName) throws Exception {
@@ -109,7 +111,8 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
             SessionFactory interfaceSessionFactory = HostConnectionUtils.getSessionFactoryForConfiguration(dbType, connUrl, userName, password);
             sessionForInterface = interfaceSessionFactory.openSession();
         }catch(Exception e){
-            agentLog.addAgentLogDetails(agentInfo,logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Could not create connection. Please Check Connection profile Information", logs);
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
+            agentLog.addAgentLogDetails(agentInfo,logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "Could not create connection. Please Check Connection profile Information", logs, stackTrace);
             throw e;
         }
         return sessionForInterface;       
@@ -470,7 +473,8 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
             query.executeUpdate();
 
         } catch (Exception e) {
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "Saved PO detail: " + poNumber + "; Exception: " + e.getMessage(), logs);
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "Saved PO detail: " + poNumber + "; Exception: " + e.getMessage(), logs, stackTrace);
             return false;
         }
         return true;
@@ -642,20 +646,22 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
                                 logs);
                     }
                 } catch (Exception ex) {
+                    String stackTrace =  AgentUtil.getStackTraceMessage(ex);
                     agentLog.addAgentLogDetails(agentInfo, logId,
                             EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                             "InterfaceCronsDAO.processAgentPODetail Exception evaluating PO Line: "
                             + ex.getMessage(),
-                            logs);
+                            logs, stackTrace);
                 }
             }
             return true;
         } catch (Exception ex) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(ex);
             agentLog.addAgentLogDetails(agentInfo, logId,
                     EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceCronsDAO.processAgentPODetail Exception: "
                     + ex.getMessage(),
-                    logs);
+                    logs, stackTrace);
             return false;
         }
     }

@@ -1,4 +1,4 @@
-// LINT_TAG F2342816EE0115474152E726F37C857C358192DA0A9D138D25E7AC7B0C2CB09B
+// LINT_TAG 90F1A6F957A117A60420086D27EF523C47203A6439DE6F66B598763EA69475A5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -136,17 +136,31 @@ public class SrReceiverDAO extends BaseDAO {
 //        return true;
 //    }
     public void updateSrReceiverRecordWithReiptNum(String receiptNum, String receiverNum, String businessUnit) {
+        Session session = sessionFactory.openSession();;
+        Transaction tx = null;
         StringBuilder sql = new StringBuilder(1024);
         sql.append("UPDATE  SR_RECEIVER ");
         sql.append(" SET RECEIVER_NUM = :receiverNum ");
         sql.append("  WHERE  RECEIVER_NUM LIKE :receiptNum ");
         sql.append(" AND BUSINESS_UNIT = :businessUnit ");
-        Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
-        query.setParameter("receiverNum", receiverNum);
-        query.setParameter("receiptNum", receiptNum+"-%");
-        query.setParameter("businessUnit", businessUnit);
-        query.executeUpdate();
+        try{
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            SQLQuery query = session.createSQLQuery(sql.toString());
+            query.setParameter("receiverNum", receiverNum);
+            query.setParameter("receiptNum", receiptNum+"-%");
+            query.setParameter("businessUnit", businessUnit);
+            query.executeUpdate();
+            tx.commit();
+        }catch(Exception e){
+            if(tx != null){
+                tx.rollback();
+            }
+            throw e;
+        }
+        finally{
+            session.close();
+        }
     }
     
 }

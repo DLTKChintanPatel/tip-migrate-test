@@ -1,4 +1,4 @@
-// LINT_TAG 3D290344D6AD65B94622792F60D2110DD2DCE08C4CFCAA892F25F1D7074C885D
+// LINT_TAG C42D98DC4CACD83CB6D652316ADA72551AAABEEE5DDAF01C82E6AF6A3261EC56
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.StgCommCode;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
+import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import java.util.ArrayList;
@@ -66,8 +67,9 @@ public class InterfaceSAPToTipQaDAO {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Commodity");
 
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceSAPToTipQaDAO.processAgentCommodity Exception: " + e.getMessage());
+                    "InterfaceSAPToTipQaDAO.processAgentCommodity Exception: " + e.getMessage(), stackTrace);
         }
         return response;
     }
