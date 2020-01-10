@@ -1,4 +1,4 @@
-// LINT_TAG CE402EFFD45E697CBBE165AC68C76BC27443B413EC03663244DF8F10245A81B3
+// LINT_TAG E28D9E23D6BC6A1CA53FE25A492A20F176EF2200D2A2FC557AC51431FF88FF14
 'use strict';
 import $log from 'hlog';
 import { openFactoryFindForm } from '../../../common/factoryFindForm/factoryFindForm.controller';
@@ -30,7 +30,7 @@ class RIInitiationController extends ReceivingInspectionController {
         };
         let self = this;
         this.inspectionTypeList = [ 'F', 'L', 'P', 'E' ];
-        this.setInspectParams();
+        // this.setInspectParams();
         this.initializeUILayout();
         this.scope.$on('RECEIVING_INSPECTION_INITIALIZE_LAYOUT', () => {
             this.getDefaultUIConfig();
@@ -77,7 +77,7 @@ class RIInitiationController extends ReceivingInspectionController {
         }
     }
 
-    initializeUILayout() {
+    initializeUILayout(immediate = false) {
         if (this.objectIsEmpty(this.domain.modifiedRiIdentRec) && !this.objectIsEmpty(this.domain.currentSelectedRI)) {
             let params = {};
             params.risn = this.domain.currentSelectedRI.risn;
@@ -92,7 +92,7 @@ class RIInitiationController extends ReceivingInspectionController {
                     data.riRecord.dateInsp = data.riRecord.dateInsp ? new Date(data.riRecord.dateInsp) : null;
                     this.domain.riIdentRec = data;
                     this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
-                    this.initializeUILayout();
+                    this.initializeUILayout(true);
                 }
             });
         }
@@ -101,6 +101,17 @@ class RIInitiationController extends ReceivingInspectionController {
         this.initUISortingOptions();
         this.assignUILayoutDataSources(this.criticalView);
         this.setInspectParams();
+        if (immediate) {
+            this.defaultInspectionTypeSet = true;
+            this.setDefaultInspectionType();
+        } else {
+            this.timeout(() => {
+                if (!this.defaultInspectionTypeSet) {
+                    this.defaultInspectionTypeSet = true;
+                    this.setDefaultInspectionType();
+                }
+            }, 100);
+        }
     }
 
     getMaster() {
@@ -120,6 +131,7 @@ class RIInitiationController extends ReceivingInspectionController {
     }
 
     setDefaultInspectionType () {
+        this.oldIiType = this.domain.riSetup.inspTypeDflt ? this.domain.riSetup.inspTypeDflt : 'L';
         this.inspectionParams.faiIncomplete = 'F';
         if (this.criticalView) {
             this.criticalView.forEach(obj => {
@@ -161,14 +173,8 @@ class RIInitiationController extends ReceivingInspectionController {
                 } else {
                     this.inspectionParams.faiIncomplete = 'F';
                 }
-                this.oldIitype = this.inspectionParams.iitype;
-                if (this.inspectionParams.iitype && this.domain.riSetup.forceFiIfFirstArticle == 'T') {
-                    if (this.criticalView) {
-                        this.criticalView.forEach(obj => {
-                            if (obj.bindValue == 'iitype') obj.isReadOnly = true;
-                        });
-                    }
-                    this.assignUILayoutDataSources(this.criticalView);
+                if (this.inspectionParams.iitype == 'F') {
+                    this.initialFaiMessage();
                 }
                 this.modalHeader = this.vari[0][this.headerList[this.inspectionParams.iitype]];
             });
@@ -193,7 +199,6 @@ class RIInitiationController extends ReceivingInspectionController {
                 "faiIncomplete": 'F'
             };
             this.oldIitype = this.inspectionParams.iitype;
-            this.setDefaultInspectionType();
             this.modalHeader = this.vari[0][this.headerList[this.inspectionParams.iitype]];
             // this.inspectionTypeChanged();
         }
@@ -381,6 +386,31 @@ class RIInitiationController extends ReceivingInspectionController {
         }
     }
 
+    initialFaiMessage () {
+        if (this.domain.riSetup.notifyFai == 'T') {
+            let msg = this.vari[0].FAI_NOT_ON_FILE.replace( "%1%", this.domain.modifiedRiIdentRec.riRecord.partNumber );
+            this.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.inspectionParams.iitype = 'F';
+                    this.oldIitype = 'F';
+                    this.modalHeader = this.vari[0][this.headerList['F']];
+                    if (this.domain.riSetup.forceFiIfFirstArticle == 'T') {
+                        if (this.criticalView) {
+                            this.criticalView.forEach(obj => {
+                                if (obj.bindValue == 'iitype') obj.isReadOnly = true;
+                            });
+                        }
+                        this.assignUILayoutDataSources(this.criticalView);
+                    }
+                } else {
+                    this.inspectionParams.iitype = this.oldIiType;
+                    this.modalHeader = this.vari[0][this.headerList[this.oldIiType]];
+                    $('#iitypeInitiation').focus();
+                }
+            });
+        }
+    }
+
     inspectionTypeChanged() {
         if (this.oldIitype == 'F' && this.inspectionParams.iitype != 'F' && this.domain.riSetup.notifyFai == 'T') {
             let msg = this.vari[0].FAI_NOT_ON_FILE.replace( "%1%", this.domain.modifiedRiIdentRec.riRecord.partNumber );
@@ -528,6 +558,7 @@ class RIInitiationController extends ReceivingInspectionController {
 export function openRIInitiationModal() {
     angular.element('#riinitiationmodal').modal('show');
     riic.getMaster();
+    riic.defaultInspectionTypeSet = false;
     riic.initializeUILayout();
 }
 
