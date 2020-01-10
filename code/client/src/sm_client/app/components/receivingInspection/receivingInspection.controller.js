@@ -1,4 +1,4 @@
-// LINT_TAG 34880C9ED7D5DC51A8C15DFFC77BF435330082EB23CAF87B0ABC1FE27A791356
+// LINT_TAG 56B345E3788721CDD261EEA77D01E63E75329D61B98F454D1E7A11DF91C341A0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -652,6 +652,19 @@ class ReceivingInspectionController extends ComponentController {
         deleteMissing == null ? deleteMissing = false : deleteMissing;
         this.saveFunction = this.saveRITransactList;
         return this.$q((resolve, reject) => {
+            if (this.domain.modifiedRiIdentRec.deliveryDateDetail && this.domain.modifiedRiIdentRec.deliveryDateDetail.length > 0) {
+                let idx = this.domain.modifiedRiIdentRec.deliveryDateDetail.findIndex( item => {
+                    return item.hostOrderNumber ? true : false;
+                });
+                if (idx >= 0) {
+                    let hostOrderNumber = this.domain.modifiedRiIdentRec.deliveryDateDetail[idx].hostOrderNumber;
+                    this.transactList.forEach(element => {
+                        if (!element.hostOrderNumber) {
+                            element.hostOrderNumber = hostOrderNumber;
+                        }
+                    });
+                }
+            }
             let params = {
                 "serialOnly":           !!serialOnly,
                 "businessUnit":         this.domain.modifiedRiIdentRec.riRecord.businessUnit,
