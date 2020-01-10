@@ -63,6 +63,7 @@ class MotdPopUpController {
 
     loadMotdMemo(motdData, index) {
         if (motdData) {
+            this.userData = this.dataService.getUser().getUserData();
             let motdTextParams = {
                 "moduleType":   "G",
                 "rStatus":      "A",
