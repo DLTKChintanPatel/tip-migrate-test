@@ -1,4 +1,4 @@
-// LINT_TAG 4EE7C93DA8484867A02368161C3AD3B89A6DB3870CC92A9E3125EC03203DBB80
+// LINT_TAG 19343EEEEF86E8AE50E4ABA22503EF60808C8F99C4667661CEEFBC2B5EB5EA6D
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -120,6 +120,7 @@ import com.tiptech.tipqadatamodel.dto.ReceivingInspectionDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionRecordDTO;
 import com.tiptech.tipqadatamodel.dto.RiAuxIdentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.RiClauseDTO;
+import com.tiptech.tipqadatamodel.dto.RiFaiRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiMaintainLocByInspListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityByInspListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPriorityListRequestDTO;
@@ -1159,8 +1160,29 @@ public class ReceivingInspectionService {
             }
         }
     }
+    
+    private List<String> getFaiIncompleteCriteria(Session session, List<String> buList, RiSetup riSetup, RiRecord riRecord) throws Exception {
+        //GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(riRecord.getBusinessUnit(), session);
+        //boolean inspMbuLevel = "T".equals(gBusinessUnit.getInspMbuLevel());
+        List<String> buActualList = new ArrayList<>();
+        buActualList.add(riRecord.getBusinessUnit());
+        RiFaiRequestDTO req = new RiFaiRequestDTO();
+        req.setBusinessUnit(riRecord.getBusinessUnit());
+        req.setPartNumber(riRecord.getPartNumber());
+        req.setPartRevision("F".equals(riSetup.getIgnorePartRev()) ? riRecord.getPartRevision() : null);
+        req.setVNumber(riRecord.getSupplier());
+        req.setSiteCode(riRecord.getSiteCode());
+        req.setManufacturer(riRecord.getManufacturer());
+        req.setIncludeMbu(false);
+        List<RiFirstArticle> riFaiList = riFirstArticleDAO.getRiFaiQueryResult(session, req, buList);
+        if (!riFaiList.isEmpty()) {
+            return receivingDAO.getFaiIncompleteCritCodes(session, riRecord.getBusinessUnit(), riFaiList.get(0).getRisn());
+        } else {
+            return new ArrayList<>();
+        }
+    }
 
-    private List<InspectionPlanDTO> getCriteriaList(Session session, List<String> buList, RiSetup riSetup, RiRecord riRecord) {
+    private List<InspectionPlanDTO> getCriteriaList(Session session, List<String> buList, RiSetup riSetup, RiRecord riRecord, boolean faiIncomplete) throws Exception {
         // sort out order of criteria from setup
         Map<String, Long> orderMap = new HashMap<>();
         int index = 5; // UI only allows 1 - 5, if found null then put it last
@@ -1246,12 +1268,21 @@ public class ReceivingInspectionService {
                 }
             }
         }
+        
+        List<String> faiIncompleteCriteria;
+        
+        if (faiIncomplete && "F".equals(iiType)) {
+            faiIncompleteCriteria = getFaiIncompleteCriteria(session, buList, riSetup, riRecord);
+        } else {
+            faiIncompleteCriteria = null;
+        }
+        
         Long groupOrd;
         for(String key : sorted.keySet()) {
             switch(key) {
                 case "specOrd":
                     groupOrd = sorted.get(key);
-                    List<InspectionPlanDTO> t1 = purchasingDetailDAO.getInspectionPlanForSpecificCriteria(session, buList, riSetup.getIgnorePartRev(), riSetup.getReqCritApproval(), critReq, userInfo.getRestrictCustomer());
+                    List<InspectionPlanDTO> t1 = purchasingDetailDAO.getInspectionPlanForSpecificCriteria(session, buList, riSetup.getIgnorePartRev(), riSetup.getReqCritApproval(), critReq, userInfo.getRestrictCustomer(), faiIncompleteCriteria);
                     for(InspectionPlanDTO item : t1) {
                         item.setCritGroupOrder(groupOrd);
                         res.add(item);
@@ -1275,7 +1306,7 @@ public class ReceivingInspectionService {
                     }
                     List<InspectionPlanDTO> t2 = new LinkedList<>();
                     for(String clause : clauses) {
-                        List<InspectionPlanDTO> temp = purchasingDetailDAO.getInspectionPlanForClauseToCommonCriteria(session, buList, riSetup.getReqCritApproval(), critReq, clause);
+                        List<InspectionPlanDTO> temp = purchasingDetailDAO.getInspectionPlanForClauseToCommonCriteria(session, buList, riSetup.getReqCritApproval(), critReq, clause, faiIncompleteCriteria);
                         addInspectionPlanDTOList(t2, temp);
                     }
                     for(InspectionPlanDTO item : t2) {
@@ -1288,7 +1319,7 @@ public class ReceivingInspectionService {
                         break;
                     }
                     groupOrd = sorted.get(key);
-                    List<InspectionPlanDTO> t3 = purchasingDetailDAO.getInspectionPlanForPartGroupToCommonCriteria(session, buList, riSetup.getReqCritApproval(), critReq);
+                    List<InspectionPlanDTO> t3 = purchasingDetailDAO.getInspectionPlanForPartGroupToCommonCriteria(session, buList, riSetup.getReqCritApproval(), critReq, faiIncompleteCriteria);
                     for(InspectionPlanDTO item : t3) {
                         item.setCritGroupOrder(groupOrd);
                         res.add(item);
@@ -1299,7 +1330,7 @@ public class ReceivingInspectionService {
                         break;
                     }
                     groupOrd = sorted.get(key);
-                    List<InspectionPlanDTO> t4 = purchasingDetailDAO.getInspectionPlanForCommodityToCommonCriteria(session, buList, riSetup.getReqCritApproval(), critReq);
+                    List<InspectionPlanDTO> t4 = purchasingDetailDAO.getInspectionPlanForCommodityToCommonCriteria(session, buList, riSetup.getReqCritApproval(), critReq, faiIncompleteCriteria);
                     for(InspectionPlanDTO item : t4) {
                         item.setCritGroupOrder(groupOrd);
                         res.add(item);
@@ -2139,7 +2170,7 @@ public class ReceivingInspectionService {
             /**
              * 
              */
-            List<InspectionPlanDTO> res = getCriteriaList(session, buList, riSetup, riRecord);
+            List<InspectionPlanDTO> res = getCriteriaList(session, buList, riSetup, riRecord, "T".equals(req.getFaiIncomplete()));
             if(res == null || res.isEmpty()) {
                 // get default?
                 if("T".equals(riSetup.getUseDefIfnoCrit())) {

@@ -1,4 +1,4 @@
-// LINT_TAG 3233305BC537F65DFDD6F72E56215758E2DF6451C99297E8A0249E02A43FC8C8
+// LINT_TAG D4B8DF02E04F8A9978FC2B2F9F583062139E7691AF144770AA2D92DC81844BB0
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.RiSubTierAssociation;
@@ -26,6 +26,7 @@ public class RICriteriaRequestDTO extends RequestDTO {
     private String siteCode;
     private String iitype;
     private String reinspect;
+    private String faiIncomplete;
     private List<RiTransact> serialList;
 
     private String receiverNum;
@@ -115,6 +116,14 @@ public class RICriteriaRequestDTO extends RequestDTO {
 
     public void setIitype(String iitype) {
         this.iitype = iitype;
+    }
+
+    public String getFaiIncomplete() {
+        return faiIncomplete;
+    }
+
+    public void setFaiIncomplete(String faiIncomplete) {
+        this.faiIncomplete = faiIncomplete;
     }
 
     public String getPartNumber() {

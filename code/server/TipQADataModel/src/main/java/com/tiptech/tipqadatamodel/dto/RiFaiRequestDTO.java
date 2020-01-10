@@ -1,4 +1,4 @@
-// LINT_TAG 6776B2CCDA383A1993417208F5192F842EA629192313E8D45E17706E0413EDB7
+// LINT_TAG FF5A86627D0BCD8FFFBA11A9439F971BAB25E09900116269342C714DD1D7B3B2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -44,73 +44,142 @@ public class RiFaiRequestDTO extends BaseDTO{
     private Date dateCompleted;
     private String hardCopy;
      private String businessUnit;
+     private boolean includeMbu;
 
     public String getPartNumber() {
         return partNumber;
     }
+    
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
+    }
 
     public String getPartRevision() {
         return partRevision;
+    }
+    
+    public void setPartRevision(String partRevision) {
+        this.partRevision = partRevision;
     }
 
     public String getManufacturer() {
         return manufacturer;
     }
 
+    public void setManufacturer(String manufacturer) {
+        this.manufacturer = manufacturer;
+    }
+
     public String getVNumber() {
         return VNumber;
+    }
+
+    public void setVNumber(String VNumber) {
+        this.VNumber = VNumber;
     }
 
     public String getSiteCode() {
         return siteCode;
     }
 
+    public void setSiteCode(String siteCode) {
+        this.siteCode = siteCode;
+    }
+
     public Date getFirstDate() {
         return firstDate;
+    }
+
+    public void setFirstDate(Date firstDate) {
+        this.firstDate = firstDate;
     }
 
     public String getPartType() {
         return partType;
     }
 
+    public void setPartType(String partType) {
+        this.partType = partType;
+    }
+
     public String getFaiType() {
         return faiType;
+    }
+
+    public void setFaiType(String faiType) {
+        this.faiType = faiType;
     }
 
     public String getReviewedBy() {
         return reviewedBy;
     }
 
+    public void setReviewedBy(String reviewedBy) {
+        this.reviewedBy = reviewedBy;
+    }
+
     public Date getReviewDate() {
         return reviewDate;
+    }
+
+    public void setReviewDate(Date reviewDate) {
+        this.reviewDate = reviewDate;
     }
 
     public String getFaiOrgCode() {
         return faiOrgCode;
     }
 
+    public void setFaiOrgCode(String faiOrgCode) {
+        this.faiOrgCode = faiOrgCode;
+    }
+
     public String getPoNumber() {
         return poNumber;
+    }
+
+    public void setPoNumber(String poNumber) {
+        this.poNumber = poNumber;
     }
 
     public Long getRisn() {
         return risn;
     }
 
+    public void setRisn(Long risn) {
+        this.risn = risn;
+    }
+
     public String getFaiComplete() {
         return faiComplete;
+    }
+
+    public void setFaiComplete(String faiComplete) {
+        this.faiComplete = faiComplete;
     }
 
     public String getCompletedBy() {
         return completedBy;
     }
 
+    public void setCompletedBy(String completedBy) {
+        this.completedBy = completedBy;
+    }
+
     public Date getDateCompleted() {
         return dateCompleted;
     }
 
+    public void setDateCompleted(Date dateCompleted) {
+        this.dateCompleted = dateCompleted;
+    }
+
     public String getHardCopy() {
         return hardCopy;
+    }
+
+    public void setHardCopy(String hardCopy) {
+        this.hardCopy = hardCopy;
     }
 
     public String getBusinessUnit() {
@@ -119,6 +188,14 @@ public class RiFaiRequestDTO extends BaseDTO{
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public boolean isIncludeMbu() {
+        return includeMbu;
+    }
+
+    public void setIncludeMbu(boolean includeMbu) {
+        this.includeMbu = includeMbu;
     }
     
     
