@@ -1,4 +1,4 @@
-// LINT_TAG A7DAE7DAE4C58D6D5942D09E22A465459E3A91D48DE3B0C9296BD6530A9972D2
+// LINT_TAG 9F97AD78EF428E67B487D290B6E95EBBE92A7C8B0CCC42CC579DC527C340B454
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -40,7 +40,7 @@ class FactoryFindFormController {
         let params = {
             "factoryCode":  this.findForm.factoryCode,
             "description":  this.findForm.description,
-            "moduleType":       moduleType,
+            "moduleType":   moduleType,
             "businessUnit": this.userData.businessUnit,
         };
         this.dataService.getFactoryList( params ).then( data =>{

@@ -1,4 +1,4 @@
-// LINT_TAG 6DD5F7366DC9546237166ABBE45038A273E4B5165D2C5B7561BB94A7541A315F
+// LINT_TAG BA005B63BE8F2C4CA175DAFED7541D138A16135D7945F3B957881A741D7F50AF
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -1943,21 +1943,6 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 openRITraceabilityModal();
             }, 0);
         }
-    }
-
-    updateTransactList(data) {
-        this.transactList = angular.copy(data);
-        this.saveRITransactList(false).then(res => {
-            this.domain.modifiedRiIdentRec.transactList = res.transactList;
-            this.domain.modifiedRiIdentRec.riRecord.isLotControlled = (data.length) ? 'T' : 'F';
-            angular.element('#riTraceabilityModal').modal('hide');
-        }).catch(err => {
-            if (err == this.enums.MESSAGE_DIALOG_BOX.NO) {
-                // angular.element('#riTraceabilityModal').modal('hide');
-            } else if (err == this.enums.MESSAGE_DIALOG_BOX.OK) {
-                // angular.element('#riTraceabilityModal').modal('hide');
-            }
-        });
     }
 
     canAddOrRemoveTraceability() {
