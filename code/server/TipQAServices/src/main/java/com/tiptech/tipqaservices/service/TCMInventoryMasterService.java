@@ -1,4 +1,4 @@
-// LINT_TAG 7E80169F9D5A28FDA4083B5609BCD8448153E7D5985B47051F8C12A1E5BE84A9
+// LINT_TAG 2B3295609C4577E7BC0E6E26BDD249EE92EBC85949F8C039B41322202FDC6ACC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -633,6 +633,19 @@ public class TCMInventoryMasterService {
         return snLowerLevel;
     }
     
+    private List<SnLowerLevel> getSnLowerLevelListForMatAlloc(String workOrder, String partNumber, List<String> businessUnitList) throws Exception {
+        List<SnLowerLevel> snLowerLevels = new ArrayList<>();
+        List<SnUpperLevel> snUpperLevelDtos = traceableConfigurationListDAO.getSnUpperrLevelList(workOrder, businessUnitList);
+        for(SnUpperLevel snUpperLevelDto : snUpperLevelDtos) {
+            snLowerLevels = tcmInventoryDAO.getSnLowerLevelList(snUpperLevelDto.getUlsn(), snUpperLevelDto.getUlRev(), partNumber, businessUnitList);
+            if(snLowerLevels != null && snLowerLevels.size() > 0) {
+                break;
+            }
+        }
+        
+        return snLowerLevels;
+    }
+    
     private SnBomLower getSnBomLowerForMatAlloc(String workOrder, String partNumber, List<String> businessUnitList) throws Exception {
         SnBomLower snBomLower = null;
         List<SnBomUpper> snBomUpperList = traceableConfigurationListDAO.getSnBomUpperrList(workOrder, businessUnitList);
@@ -663,13 +676,15 @@ public class TCMInventoryMasterService {
             long transactionQuantity = request.getTransactionQuantity();
             for(ImMaterialAllocation materialAllocation: materialAllocations) {
                 TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, materialAllocation.getInventoryItemNumber(), null);
-                SnLowerLevel snLowerLevel = getSnLowerLevelForMatAlloc(materialAllocation.getWorkOrder(), inventory.getPartNumber(), businessUnitList);
+                List<SnLowerLevel> snLowerLevelList = getSnLowerLevelListForMatAlloc(materialAllocation.getWorkOrder(), inventory.getPartNumber(), businessUnitList);
+                SnLowerLevel snLowerLevel = snLowerLevelList.get(0);
+                
                 TCMAllocationStatus allocationStatus = tCMAllocationStatusDAO.getAllocationStatus(materialAllocation.getAllocationStatus(), businessUnitList);
                 ValidateGLotTransResponseDTO gLotTransResponse = gLotTransactionsDAO.validateGLotTransactions(
                     new ValidateGLotTransRequestDTO(snLowerLevel.getLlPartNumber(), snLowerLevel.getLotCode())
                 );
                 if (allocationStatus.getTransactionType().equals("P")) {
-                    SnLowerLevel insertSnLowerLevel = snLowerLevel;
+                    SnLowerLevel insertSnLowerLevel = snLowerLevelList.get(snLowerLevelList.size() - 1);
                     SnLowerLevel newSnLowerLevel = new SnLowerLevel();
                     SnLowerLevelExt newSnLowerLevelExt = new SnLowerLevelExt();
                     BeanUtils.copyProperties(insertSnLowerLevel, newSnLowerLevel);
@@ -689,8 +704,15 @@ public class TCMInventoryMasterService {
                     insertSnLowerLevel.getSnLowerLevelExt().setContainer(inventory.getContainer());
                     insertSnLowerLevel.getSnLowerLevelExt().setInventoryItemNumber(inventory.getInventoryItemNumber());
                     tcmInventoryDAO.saveSnLowerLevel(insertSnLowerLevel, false);
+                    
+                    long currentQuantity = transactionQuantity;
+                    for(int i=0; i< snLowerLevelList.size() - 1; i++) {
+                        if(snLowerLevelList.get(i).getIssuedQuantity() != null) {
+                            currentQuantity += snLowerLevelList.get(i).getIssuedQuantity();
+                        }
+                    }
 
-                    if(snLowerLevel.getTotalQuantity().compareTo(new BigDecimal(transactionQuantity)) > 0) {
+                    if(snLowerLevel.getTotalQuantity().compareTo(new BigDecimal(currentQuantity)) > 0) {
                         newSnLowerLevel.setLlsn(0);
                         newSnLowerLevel.setSnLowerLevelPk(0);
                         if(newSnLowerLevel.getSnLowerLevelExt() != null) {
