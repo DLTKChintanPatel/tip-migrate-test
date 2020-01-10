@@ -21,11 +21,12 @@
                                     <label style="float: right;">{{vm.vari[0].AQL}}</label>
                                 </div>
                                 <div class="col-md-6 col-sm-6 col-xs-6 ">
-                                    <span>
+                                    <!-- <span>
                                         <select class="form-control" ng-model="vm.domain.selectedListRow.aqlDflt" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
                                             <option ng-repeat="select in vm.domain.aqlArrayList" value="{{select}}">{{select}}</option>
                                         </select> 
-                                    </span>
+                                    </span> -->
+                                    <input type="number"class="form-control" ng-change="vm.dataChanged()" ng-model="vm.domain.selectedListRow.aqlDflt" ng-disabled="!vm.domain.setScreenAccess()"/>
                                 </div>
                             </div>
                             <div class="row margin-btn-rows">
