@@ -1,4 +1,4 @@
-// LINT_TAG 11E87B01A813888C0A2C5F9CA0B12659C6CEA51CDE0110B32B4413297EBD17A3
+// LINT_TAG 9E89F152F64FFC6BFCF7500BDD5633B8E74D3B2F6B314C0D060F83C1D0B866C5
 'use strict';
 
 class ReceivingInspectionCriteriaService {
@@ -130,7 +130,18 @@ class ReceivingInspectionCriteriaService {
         });
     }
 
-    getListGridColumns(lang, riSetup, riRecord) {
+    countRIResultRows(riResultPk, rows) {
+        let count = 0;
+        for (let i = 0; i < rows.length; i++) {
+            if (rows[i].riResultPk == riResultPk) {
+                count++;
+            }
+        }
+        return count;
+    }
+
+    getListGridColumns(lang, riSetup, riRecord, domain) {
+        let self = this;
         let columns = [ {
             "alignment":    'center',
             "dataField":    'critCode',
@@ -230,7 +241,7 @@ class ReceivingInspectionCriteriaService {
             "caption":      lang.DEFECT_CODE,
             "visible":      (riSetup.allowDefectCode == 'T') ? true : false,
             "cellTemplate": function (container, options) {
-                if (options.data && (options.data.isMeasurementFailed || (options.data.measurementType == 'A' && options.data.attribute == 'FAIL'))) {
+                if (options.data && ((options.data.sampleSize > 1 && options.data.measurementType == 'A' && self.countRIResultRows(options.data.riResultPk, domain.RICriteriaListData) == 1 && options.data.failQty > 0) || options.data.isMeasurementFailed || (options.data.measurementType == 'A' && options.data.attribute == 'FAIL'))) {
                     container[0].innerText = options.data.defectCode ? options.data.defectCode : "";
                 } else {
                     container[0].innerText = '';
@@ -242,7 +253,7 @@ class ReceivingInspectionCriteriaService {
             "dataField":    'operationStatus',
             "caption":      lang.CRITERIA_STATUS,
             "cellTemplate": function (container, options) {
-                if (options.data && (options.data.attribute || (options.data.measure !== null && options.data.measure !== undefined))) {
+                if (options.data && ((options.data.sampleSize > 1 && options.data.measurementType == 'A' && self.countRIResultRows(options.data.riResultPk, domain.RICriteriaListData) == 1 && (options.data.passQty > 0 || options.data.failQty > 0)) || options.data.attribute || (options.data.measure !== null && options.data.measure !== undefined))) {
                     container[0].innerText = options.data.operationStatus ? options.data.operationStatus : "";
                 } else {
                     container[0].innerText = '';
