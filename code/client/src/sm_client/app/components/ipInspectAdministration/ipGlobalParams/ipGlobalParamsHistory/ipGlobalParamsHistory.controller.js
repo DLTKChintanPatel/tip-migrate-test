@@ -1,4 +1,4 @@
-// LINT_TAG 63175107171059178B9895CA0B55FB6FAAE1BDF41929CFF5CF1AD02589D466DD
+// LINT_TAG 78B20DA819D3BE26EDD04EB7AA2C4504D68E01CA27B1A3D4C3418C9700DD0924
 'use strict';
 import $log from 'hlog';
 import IpGlobalParamsController from '../ipGlobalParams.controller';
@@ -148,7 +148,7 @@ class IpGlobalParamsHistoryController extends IpGlobalParamsController {
                     e.component.selectRowsByIndexes( 0 );
                     self.ipGlobalRowData = e.component.getSelectedRowsData( 0 )[0];
                     self.domain.setSelectedListRow( self.ipGlobalRowData );
-                    this.domain.currentIpGlobalParamsRecordIndex = this.domain.currentGridResults.indexOf( self.ipGlobalRowData );
+                    this.domain.currentIpGlobalParamsRecordIndex = this.domain.globalParamsGridData.indexOf( self.ipGlobalRowData );
                     // self.updateHeaderInfo(self.ipGlobalRowData);
                 } else if ( lastSelectedRow ) {
                     this.changeSelectedRow();
