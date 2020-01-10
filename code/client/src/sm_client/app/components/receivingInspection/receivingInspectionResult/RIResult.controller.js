@@ -1,4 +1,4 @@
-// LINT_TAG 162D2652068550C69C2CA7B5E1DA13BA382236B98323E0889B2812D18BDDA384
+// LINT_TAG 6197815AABE4B1873E5358C051E220E91446D6EF4C72BEAAD7AF73E938BEAD31
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1471,17 +1471,40 @@ class RIResultController extends ReceivingInspectionController {
         }, 0);
     }
 
-    memoTextFindFormGridClickOK(data, attachmentGrp) {
+    memoTextFindFormGridClickOK(data, attachmentGrp, attachSetting) {
         angular.element("#memoTextQuery").modal("hide");
         if (this.domain.modifiedRiIdentRec.riRecord.resultText) {
             this.domain.modifiedRiIdentRec.riRecord.resultText = data + this.domain.modifiedRiIdentRec.riRecord.resultText;
         } else {
             this.domain.modifiedRiIdentRec.riRecord.resultText = data;
         }
-        this.inspectorsRemarksSettings.attachmentGrp = attachmentGrp;
         this.setupAttachBars(this.inspectorsRemarksSettings);
-        this.domain.modifiedRiIdentRec.riRecord.attachmentGrp = attachmentGrp;
+        this.appendStandardTextAttach(attachSetting);
         this.valueChanged();
+    }
+
+    appendStandardTextAttach (attachSetting) {
+        if ( attachSetting.attachmentGrp != 0 ) {
+            var copyAttachmentsDTO = {
+                "copyFromAttachmentDTO": {},
+                "copyToAttachmentDTO":   {}
+            };
+
+            copyAttachmentsDTO.copyFromAttachmentDTO.moduleType = attachSetting.moduleType;
+            copyAttachmentsDTO.copyFromAttachmentDTO.rStatus = "A";
+            copyAttachmentsDTO.copyFromAttachmentDTO.businessUnit = attachSetting.businessUnit;
+            copyAttachmentsDTO.copyFromAttachmentDTO.attachmentGrp = attachSetting.attachmentGrp;
+
+            copyAttachmentsDTO.copyToAttachmentDTO.moduleType = this.inspectorsRemarksSettings.moduleType;
+            copyAttachmentsDTO.copyToAttachmentDTO.rStatus = "A";
+            copyAttachmentsDTO.copyToAttachmentDTO.businessUnit = this.inspectorsRemarksSettings.businessUnit;
+            copyAttachmentsDTO.copyToAttachmentDTO.attachmentGrp = this.inspectorsRemarksSettings.attachmentGrp;
+
+            this.dataService.copyAttachments( copyAttachmentsDTO )
+                .then( result => {
+                    this.domain.modifiedRiIdentRec.riRecord.attachmentGrp = this.inspectorsRemarksSettings.attachmentGrp = result.data;
+                } );
+        }
     }
 
     valueChanged() {

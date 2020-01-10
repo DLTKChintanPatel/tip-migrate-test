@@ -1,5 +1,4 @@
-
-// LINT_TAG 5DDA30314373BC4966C053BF2F66782D355CCE869460B206FFBDD5C04E6BAB5F
+// LINT_TAG 25F7C7AC463531794BDA4F00527ECDE625A1DFC8B0CEA1B741E4403C176A8B44
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -510,7 +509,7 @@ class CaIdentificationController extends CorrectiveActionController {
             },
             {
                 "id":                      "workSupervisor",
-                "elementType":             "lowercasesearchableinput",
+                "elementType":             "searchableinput",
                 "displayLabelID":          "WORK_SUPERVISOR",
                 "isVisible":               true,
                 "isReadOnly":              false,

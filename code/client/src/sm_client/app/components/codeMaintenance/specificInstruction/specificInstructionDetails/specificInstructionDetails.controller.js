@@ -1,4 +1,4 @@
-// LINT_TAG 24A61FAC83FE9F39FAE661D802DDABE2B99F3072CDAA61DCF312D44FDD760B24
+// LINT_TAG 72CEEB414D1B161BA85D78FFDDE10BD4698CA65DEA7AB5E790D0048BF71AFD63
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -281,6 +281,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             this.saveData();
         } else {
             this.specificInstructionRecord.specificInstruction = '';
+            this.isSpecificInstructionCommentUpdated = true;
         }
         setTimeout( function () {
             $('.note-editable').attr('contenteditable', true);

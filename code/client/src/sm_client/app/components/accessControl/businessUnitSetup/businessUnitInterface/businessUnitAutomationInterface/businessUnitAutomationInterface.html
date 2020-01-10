@@ -42,7 +42,15 @@
                             {{vm.vari[0].AUTO_PROCESS_RI_SKIP_CLOSE}}
                         </label>                                   
                     </div>
-                </div>    
+                </div>   
+                <div class="row">   
+                    <div class="col-sm-12">
+                        <label>
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.autoProcessSkipTraceable" ng-true-value="'T'" ng-false-value="'F'" > 
+                            {{vm.vari[0].AUTO_PROCESS_SKIP_TRACEABLE}}
+                        </label>                                   
+                    </div>
+                </div>
                 <div class="row">    
                     <div class="col-sm-12">
                         <label>

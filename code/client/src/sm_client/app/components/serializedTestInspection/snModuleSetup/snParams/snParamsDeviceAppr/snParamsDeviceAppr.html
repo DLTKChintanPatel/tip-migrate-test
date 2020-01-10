@@ -37,8 +37,7 @@
                                     <label style="float:right">{{ vm.vari[0].ALLOW_DEVICE_APPROVAL_FOR_NON_UNIQUE_NCS}}</label>
                                 </div>
                                 <div class="col-md-2 col-sm-6 col-xs-6 ">
-                                    <select class="form-control" ng-model="vm.domain.selectedListRow.allowDevApprOpenNc" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
-                                        <option ng-repeat="select in ['N','M','P']" value="{{select}}">{{select}}</option>
+                                    <select class="form-control" ng-model="vm.domain.selectedListRow.allowDevApprOpenNc" ng-disabled="!vm.domain.setScreenAccess()" ng-options="item.id as item.name for item in vm.nmpOptions" ng-change="vm.dataChanged()">
                                     </select>
                                 </div>
                             </div>

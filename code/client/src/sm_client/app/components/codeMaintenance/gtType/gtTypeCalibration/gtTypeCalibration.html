@@ -159,7 +159,7 @@
                         </div>
                     </div>
 
-                    <div class="col-sm-3 col-md-3 col-lg-3">
+                    <div class="col-sm-2 col-md-2 col-lg-2">
                         <center>
                             <div class="col-md-12"><label
                                     ng-attr-title="{{vm.vari[0].CALIBRATION_FAILED}}">{{vm.vari[0].CALIBRATION_FAILED}}</label>
@@ -206,7 +206,7 @@
                             </select></div>
                     </div>
 
-                    <div class="col-sm-2 col-md-2 col-lg-2">
+                    <div class="col-sm-3 col-md-3 col-lg-3">
                         <div class="col-md-12"><label
                                 ng-attr-title="{{vm.vari[0].PM_IS_DUE}}">{{vm.vari[0].PM_IS_DUE}}</label>
                             <br></div>
@@ -251,21 +251,21 @@
                     {{vm.vari[0].CHECK_OUT_TRANSFER_OUT}}</legend>
                 <div class="row">
                     <div class="col-md-12">
-                        <div class="col-md-8">
+                        <div class="col-md-7">
                             <label class="pull-right"
                                 ng-attr-title="{{vm.vari[0].REQUIRE_TEXT_TO_BE_ENTERED_IN_RESULTS_FIELD}}">{{vm.vari[0].REQUIRE_TEXT_TO_BE_ENTERED_IN_RESULTS_FIELD}}</label>
                         </div>
-                        <div class="col-md-4"> <select class="form-control" ng-model="vm.domain.gtType.reqResultText" ng-disabled="vm.domain.screenIsViewOnly"
+                        <div class="col-md-5"> <select class="form-control" ng-model="vm.domain.gtType.reqResultText" ng-disabled="vm.domain.screenIsViewOnly"
                                 ng-change="vm.domain.setRecordEdited()" ng-options="item.id as item.name for item in vm.nmpOptions">
                                 <option value="{{item}}">{{item}}</option>
                             </select></div>
                     </div>
                     <div class="col-md-12">
-                        <div class="col-md-8">
+                        <div class="col-md-7">
                             <label class="pull-right"
                                 ng-attr-title="{{vm.vari[0].REQUIRE_PASS_FAIL_FIELD_TO_BE_FILLED}}">{{vm.vari[0].REQUIRE_PASS_FAIL_FIELD_TO_BE_FILLED}}</label>
                         </div>
-                        <div class="col-md-4"><select class="form-control" ng-model="vm.domain.gtType.reqPassFail" ng-disabled="vm.domain.screenIsViewOnly"
+                        <div class="col-md-5"><select class="form-control" ng-model="vm.domain.gtType.reqPassFail" ng-disabled="vm.domain.screenIsViewOnly"
                                 ng-change="vm.domain.setRecordEdited()" ng-options="item.id as item.name for item in vm.nmpOptions">
                                 <option value="{{item}}">{{item}}</option>
                             </select></div>

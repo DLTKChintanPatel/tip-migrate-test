@@ -1,4 +1,4 @@
-// LINT_TAG BD2A6ACCBECF062A3F4A2E4FD87CD8550BAB0A5EC8CB02B521B8AB231D1279EF
+// LINT_TAG 2BC67C24F6A789AE3C72C139F5BFC419E50B47579BFE1CF413392FCD40364F88
 'use strict';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
@@ -18,6 +18,7 @@ class gtOverdueAssetsController extends CodeMaintenanceController {
         this.record = {};
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
+        this.screenIsViewOnly = !this.userData.gtData.gtAccessMap.GTfrmGtOverdueToolsRpt245.accessType || this.userData.gtData.gtAccessMap.GTfrmGtOverdueToolsRpt245.accessType != 'E';
         this.activate();
     }
 
@@ -33,51 +34,60 @@ class gtOverdueAssetsController extends CodeMaintenanceController {
         }
     }
 
-    monthDiff(d1, d2) {
-        var months;
-        months = (d2.getFullYear() - d1.getFullYear()) * 12;
-        months -= d1.getMonth() + 1;
-        months += d2.getMonth();
-        return months <= 0 ? 0 : months;
+    validateDates(a, b) {
+        const _MS_PER_DAY = 1000 * 60 * 60 * 24;
+        const utc1 = Date.UTC(a.getFullYear(), a.getMonth(), a.getDate());
+        const utc2 = Date.UTC(b.getFullYear(), b.getMonth(), b.getDate());
+
+        return Math.floor((utc2 - utc1) / _MS_PER_DAY);
     }
 
     triggerReport() {
-        let month = this.monthDiff(this.record.dateCreatedFrom, this.record.dateCreatedTo);
-        console.log(month);
-        if (month >= 0) {
-            let params = this.prepParamsForReport();
-            this.gtOverdueAssetsService.printgtOverdueAssetsReport(params).then(result => {
-                var contentDispositionHeader = result.headers('Content-Disposition');
-                var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
-                var file = new Blob([result.data], { "type": 'octet/stream' });
-                let dllink = document.createElement('a');
-                dllink.href = window.URL.createObjectURL(file);
-                dllink.setAttribute("download", fileName);
-                document.body.appendChild(dllink);
-                dllink.click();
-                document.body.removeChild(dllink);
-                this.domain.downloadReportScope = undefined;
-                angular.element('#downloadCommentsModel').modal('hide');
-            });
-        } else {
+        if ((this.record.dateCreatedFrom != null && this.record.dateCreatedTo == null) || (this.record.dateCreatedFrom == null && this.record.dateCreatedTo != null)) {
             this.scope.$emit("SET_WARNING_MESS", "Enter valid date range");
             angular.element('#warningMess').modal('show');
+        } else {
+            let days = 0;
+            if (this.record.dateCreatedFrom != null && this.record.dateCreatedTo != null) {
+                days = this.validateDates(this.record.dateCreatedFrom, this.record.dateCreatedTo);
+            } else {
+                days = -1;
+            }
+            if (days >= 0) {
+                let params = this.prepParamsForReport();
+                this.gtOverdueAssetsService.printgtOverdueAssetsReport(params).then(result => {
+                    var contentDispositionHeader = result.headers('Content-Disposition');
+                    var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
+                    var file = new Blob([ result.data ], { "type": 'octet/stream' });
+                    let dllink = document.createElement('a');
+                    dllink.href = window.URL.createObjectURL(file);
+                    dllink.setAttribute("download", fileName);
+                    document.body.appendChild(dllink);
+                    dllink.click();
+                    document.body.removeChild(dllink);
+                    this.domain.downloadReportScope = undefined;
+                    angular.element('#downloadCommentsModel').modal('hide');
+                });
+            } else {
+                this.scope.$emit("SET_WARNING_MESS", "Enter valid date range");
+                angular.element('#warningMess').modal('show');
+            }
         }
     }
 
     prepParamsForReport() {
         let params = {
-            "dateCreatedFrom": this.record.dateCreatedFrom,
-            "dateCreatedTo": this.record.dateCreatedTo,
-            "locationCode": this.record.locationCode ? this.record.locationCode : "",
-            "employee": this.record.employee ? this.record.employee.toLowerCase() : "",
-            "supplier": this.record.supplier ? this.record.supplier : "",
-            "assetType": this.record.gtype ? this.record.gtype : "",
+            "dateCreatedFrom":   this.record.dateCreatedFrom,
+            "dateCreatedTo":     this.record.dateCreatedTo,
+            "locationCode":      this.record.locationCode ? this.record.locationCode : "",
+            "employee":          this.record.employee ? this.record.employee.toLowerCase() : "",
+            "supplier":          this.record.supplier ? this.record.supplier : "",
+            "assetType":         this.record.gtype ? this.record.gtype : "",
             "stockRoomLocation": this.record.stockRoomlocation ? this.record.stockRoomlocation : "",
-            "stockRoom": this.record.stockRoom ? this.record.stockRoom : "",
-            "transactionBy": this.record.transactionBy,
-            "showSqlQuery": this.record.showSqlQuery,
-            "businessUnit": this.userData.businessUnit,
+            "stockRoom":         this.record.stockRoom ? this.record.stockRoom : "",
+            "transactionBy":     this.record.transactionBy,
+            "showSqlQuery":      this.record.showSqlQuery,
+            "businessUnit":      this.userData.businessUnit,
         };
 
         return params;
@@ -90,7 +100,9 @@ class gtOverdueAssetsController extends CodeMaintenanceController {
 
     supplierFindFormGridClickOK(selectedRow) {
         angular.element('#supplierQuery').modal('hide');
-        this.record.supplier = selectedRow.supplierNumber;
+        if (!this.screenIsViewOnly) {
+            this.record.supplier = selectedRow.supplierNumber;
+        }
     }
 
     openLocationCodeFindForm() {
@@ -102,7 +114,9 @@ class gtOverdueAssetsController extends CodeMaintenanceController {
 
     locationFindFormGridClickOK(data) {
         angular.element('#locationQuery').modal('hide');
-        this.record.locationCode = data[0].locateCode;
+        if (!this.screenIsViewOnly) {
+            this.record.locationCode = data[0].locateCode;
+        }
     }
 
     openEmployeeFindForm() {
@@ -113,7 +127,9 @@ class gtOverdueAssetsController extends CodeMaintenanceController {
 
     loginIdFindFormGridClickOK(data) {
         angular.element('#loginIdQuery').modal('hide');
-        this.record.employee = data[0].loginId;
+        if (!this.screenIsViewOnly) {
+            this.record.employee = data[0].loginId;
+        }
     }
 
     openAssetTypeFindForm() {
@@ -123,7 +139,7 @@ class gtOverdueAssetsController extends CodeMaintenanceController {
 
     toolTypeFindFormGridClickOK(row) {
         angular.element('#toolTypeFindFormQuery').modal('hide');
-        if (row.length > 0) {
+        if (row.length > 0 && !this.screenIsViewOnly) {
             this.record.gtype = row[0].gtype;
         }
     }
@@ -134,7 +150,7 @@ class gtOverdueAssetsController extends CodeMaintenanceController {
     }
 
     stockRoomLocFindFormGridClickOK(rows) {
-        if (rows.length > 0) {
+        if (rows.length > 0 && !this.screenIsViewOnly) {
             this.record.stockRoomlocation = rows[0].location;
         }
         angular.element('#stockRoomFamilyQuery').modal('hide');
@@ -147,7 +163,7 @@ class gtOverdueAssetsController extends CodeMaintenanceController {
 
     stockRoomFindFormGridClickOK(row) {
         angular.element('#stockRoomFindFormQuery').modal('hide');
-        if (row.length > 0) {
+        if (row.length > 0 && !this.screenIsViewOnly) {
             this.record.stockRoom = row[0].stockRoom;
         }
     }

@@ -1,4 +1,4 @@
-// LINT_TAG B2DA20C95CB63ADD04703D9A68E54B0E4DFF075156D9F7781E66E4F5ED7DA8C
+// LINT_TAG AD36F93C822F3F3A9DC04061588E5F3EBBBFDFB344691585CB012A2591DD117A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -43,7 +43,7 @@ class ReceivingInspectionController extends ComponentController {
         });
 
         if (!this.$state.previousState.name.includes('receivinginspection')) {
-            this.domain.clear();
+            //this.domain.clear();  //Doing so RI doesn't work if user use MRU to come to RI screen
             this.domain.setRiSetup({});
         }
 
@@ -652,6 +652,19 @@ class ReceivingInspectionController extends ComponentController {
         deleteMissing == null ? deleteMissing = false : deleteMissing;
         this.saveFunction = this.saveRITransactList;
         return this.$q((resolve, reject) => {
+            if (this.domain.modifiedRiIdentRec.deliveryDateDetail && this.domain.modifiedRiIdentRec.deliveryDateDetail.length > 0) {
+                let idx = this.domain.modifiedRiIdentRec.deliveryDateDetail.findIndex( item => {
+                    return item.hostOrderNumber ? true : false;
+                });
+                if (idx >= 0) {
+                    let hostOrderNumber = this.domain.modifiedRiIdentRec.deliveryDateDetail[idx].hostOrderNumber;
+                    this.transactList.forEach(element => {
+                        if (!element.hostOrderNumber) {
+                            element.hostOrderNumber = hostOrderNumber;
+                        }
+                    });
+                }
+            }
             let params = {
                 "serialOnly":           !!serialOnly,
                 "businessUnit":         this.domain.modifiedRiIdentRec.riRecord.businessUnit,
@@ -747,16 +760,31 @@ class ReceivingInspectionController extends ComponentController {
         });
     }
 
+    generateMessageUsingMultipleKeys(commaSeperatedKeys) {
+        if (commaSeperatedKeys.includes(",")) {
+            let str_array = commaSeperatedKeys.split(',');
+            for (var i = 0; i < str_array.length; i++) {
+                str_array[i] = str_array[i].replace(" ", "");
+                str_array[i] = this.vari[0][str_array[i]] ? this.vari[0][str_array[i]] : str_array[i];
+            }
+            let strValue = str_array.join();
+            return strValue;
+        } else {
+            let value = this.vari[0][commaSeperatedKeys] ? this.vari[0][commaSeperatedKeys] : commaSeperatedKeys;
+            return value;
+        }
+    }
+
     showNextTransactionWarningMessage(serialOnly) {
         return this.$q((resolve, reject) => {
             if (this.domain.savedDataConfirmMsgs.length) {
                 let key = this.domain.savedDataConfirmMsgs[0][0];
                 let ekey = this.domain.savedDataConfirmMsgs[0][1];
                 let dkey = key;
-
+                let messageToReplace = this.generateMessageUsingMultipleKeys(dkey);
                 this.domain.focusId = key;
                 let createWarningMessage = this.vari[0][ekey];
-                createWarningMessage = createWarningMessage.replace("%1%", this.vari[0][dkey]);
+                createWarningMessage = createWarningMessage.replace("%1%", messageToReplace);
                 this.confirmMessage = createWarningMessage;
                 this.messageDialogBoxService.show(this.confirmMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                     if (response == this.enums.MESSAGE_DIALOG_BOX.NO) {
@@ -950,6 +978,36 @@ class ReceivingInspectionController extends ComponentController {
                 });
             } else {
                 res('');
+            }
+        });
+    }
+
+    updateTransactList(data, deleteMissing) {
+        this.transactList = angular.copy(data);
+        this.saveRITransactList(false, deleteMissing).then(res => {
+            this.domain.modifiedRiIdentRec.transactList = res.transactList;
+            this.domain.modifiedRiIdentRec.riRecord.isLotControlled = (data.length) ? 'T' : 'F';
+            angular.element('#riTraceabilityModal').modal('hide');
+            this.saveRiRecord();
+        }).catch(err => {
+            if (err == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                angular.element('#riTraceabilityModal').modal('hide');
+            } else if (err == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                angular.element('#riTraceabilityModal').modal('hide');
+            }
+        });
+    }
+
+    saveRiRecord () {
+        let params = angular.copy(this.domain.modifiedRiIdentRec);
+        params.riRecord.dateInsp = this.dateToFrmtDateDetailed(new Date(params.riRecord.dateInsp));
+        params.riRecord.dateCreated = this.dateToFrmtDateDetailed(new Date(params.riRecord.dateCreated));
+        return this.receivingInspectionService.updateRiIdentificationRecord(params).then(data => {
+            if (data.message) {
+                return this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(result => false);
+            } else {
+                this.domain.riIdentRec = angular.copy(this.domain.modifiedRiIdentRec);
+                return true;
             }
         });
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 7A8E63C43FD3C4B7421F8CDC9D080A563F4B106DB2748BF8B3D2020C6AA411F9
+// LINT_TAG A586BFDA8225E6A3DC46769906469E9494E8A4E594DD22769B1F8C5761A649A2
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -11,7 +11,7 @@ import * as dx from 'DevExpress';
 import mdRoutingOpStepService from './mdRoutingOpStep.svc';
 import massUpdateWorkOrder from './massUpdateWorkOrder/massUpdateWorkOrder';
 import operationFindForm from '../../../common/operationFindForm/operationFindForm';
-import workCenterFindForm from '../../../common/workCenterFindForm/workCenterFindForm';
+import workCenterFind from '../../../common/workCenterFind/workCenterFind';
 import departmentFindForm from '../../../common/departmentFindForm/departmentFindForm';
 
 import 'angular-ui-sortable';
@@ -21,7 +21,7 @@ let mdRoutingOpStep = angular.module('mdroutingopstep', [
     'ui.bootstrap',
     massUpdateWorkOrder.name,
     operationFindForm.name,
-    workCenterFindForm.name,
+    workCenterFind.name,
     departmentFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{

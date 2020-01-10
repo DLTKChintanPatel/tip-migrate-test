@@ -1,4 +1,4 @@
-// LINT_TAG 923042B2E08E1D5F7E26366E8B6D0F42F91C6FA2657A3CC466E1159C544C40EA
+// LINT_TAG 82E0DB2F4E937F80A68412BB9217D9EBFF895C61095A80901F77CD822032EBC1
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -133,6 +133,9 @@ class IpInspectInspectController extends IpInspectController {
             },
             {
                 "Method": "Static"
+            },
+            {
+                "Method": "Text"
             }
         ];
         this.customDataCalcGridContainer = "ipInspectCustomDataCalcGridContainer";
@@ -2438,6 +2441,13 @@ class IpInspectInspectController extends IpInspectController {
                 "cssClass":     'readonly',
                 "allowEditing": false,
                 "caption":      lang.IDENTIFIER
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'testName',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.TEST_NAME
             },
             {
                 "alignment":          'center',

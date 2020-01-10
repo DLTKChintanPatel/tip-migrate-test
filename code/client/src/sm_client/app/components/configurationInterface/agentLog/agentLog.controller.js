@@ -1,4 +1,4 @@
-// LINT_TAG 3AC726F59ABB68BCFDEB22F45E6C81ADD7C3050A52EE03CFF9060B86E5C0E482
+// LINT_TAG EA180FA2B0E4AF94DE2FB3DDF50F25CC757C323584671ABB886140CC97D58D6E
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -119,7 +119,7 @@ class agentLogController extends configurationInterface {
         gridConfig.height = 500;
         gridConfig.paging = {
             "enabled":  true,
-            "pageSize": 10
+            "pageSize": 20
         };
         gridConfig.pager = {
             "showPageSizeSelector": true,

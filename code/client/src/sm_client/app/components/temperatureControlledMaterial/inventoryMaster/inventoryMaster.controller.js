@@ -1,4 +1,4 @@
-// LINT_TAG 7261B36900103C6D41782C2F896B553C3005F87662018947E0A3D85D69EBB9C
+// LINT_TAG 84C722F9F98FF8E0115AE5CB905ABDBC78811C3EE9E52DB2C3D8B0214F822F93
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -708,11 +708,14 @@ class InventoryMasterController extends ComponentController {
         let QRString = "";
         for (let i = 0; i < keys.length; i++) {
             let val = record[keys[i].recordKey];
-            if (val) {
+            if (val || keys[i].recordKey == 'remainingRoomMinutes') {
                 if (keys[i].recordKey != 'remainingRoomMinutes') {
+                    if (keys[i].recordKey == "shelfLifeExpirationDate") {
+                        val = this.dateToFrmtDateDetailedWithoutAmPm(val);
+                    }
                     QRString += keys[i].qrKey + ":" + val + "; ";
                 } else {
-                    QRString += keys[i].qrKey + ":" + val + " Min; ";
+                    QRString += keys[i].qrKey + ":" + val + " Min ";
                 }
             } else {
                 val = "";

@@ -1,4 +1,4 @@
-// LINT_TAG 9CD54AB404DA1D838C6112B468A361F8D44E77B40726FF0004697B734ECEB601
+// LINT_TAG B0AAF5F02F19DE31EBB00537C21AEF712008F7A21A6C558850E28175AA681382
 /**
  * Base controller class
  */
@@ -52,7 +52,6 @@ class ComponentController {
                 }
             }
         }
-
         var self = this;
         $scope.$on('$stateChangeStart', (event, toState, toParams, fromState, fromParams) => {
             console.log("STATECHANGE", fromState.name, toState.name);

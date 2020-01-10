@@ -6,7 +6,7 @@
         <div class="col-md-4">
             <div class="pull-right">
                 <!-- <button class="btn" title="{{vm.vari[0].CLEAR}}" ng-click="vm.resetFields()">{{vm.vari[0].CLEAR}}</button> -->
-                <button class="btn" title="{{vm.vari[0].DOWNLOAD}}" ng-click="vm.downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                <button class="btn" ng-disabled = "vm.screenIsViewOnly" title="{{vm.vari[0].DOWNLOAD}}" ng-click="vm.downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
             </div>
         </div>
     </div>
@@ -15,7 +15,7 @@
             <div class="row">
                 <div class="col-md-6 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
-                    <input type="text" class="form-control" name="none" autocomplete="off" ng-model="vm.record.toolNum" capitalize="true">
+                    <input ng-disabled = "vm.screenIsViewOnly" type="text" class="form-control" name="none" autocomplete="off" ng-model="vm.record.toolNum" capitalize="true">
                     <span ng-click="vm.openAssetNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-md-6 col-sm-12">
@@ -23,13 +23,13 @@
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].TRANSACTION}}">{{vm.vari[0].TRANSACTION}}</legend>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="radio" ng-model="vm.record.transaction" value="E"/>
+                                <input ng-disabled = "vm.screenIsViewOnly" type="radio" ng-model="vm.record.transaction" value="E"/>
                                 <label>{{vm.vari[0].BY_EMPLOYEE}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="radio" ng-model="vm.record.transaction" value="T"/>
+                                <input ng-disabled = "vm.screenIsViewOnly" type="radio" ng-model="vm.record.transaction" value="T"/>
                                 <label>{{vm.vari[0].TRANSFER}}</label>
                             </div>
                         </div>
@@ -39,14 +39,14 @@
             <div class="row">
                 <div class="col-md-6 col-sm-12">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].EMPLOYEE}}">{{vm.vari[0].EMPLOYEE}}</label>
-                    <input type="text" class="form-control" ng-model="vm.record.loginId" name="none" autocomplete="off"><span ng-click="vm.openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input ng-disabled = "vm.screenIsViewOnly" type="text" style="text-transform: lowercase" class="form-control" ng-model="vm.record.loginId" name="none" autocomplete="off"><span ng-click="vm.openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row">
                 <div class="col-md-12">
                     <div class="row">
                         <div class="col-md-6">
-                            <input type="checkbox" ng-model="vm.record.showSqlQuery"/>
+                            <input ng-disabled = "vm.screenIsViewOnly" type="checkbox" ng-model="vm.record.showSqlQuery"/>
                             <label>{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
                         </div>
                     </div>

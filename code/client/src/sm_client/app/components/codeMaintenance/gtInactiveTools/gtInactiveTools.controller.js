@@ -1,4 +1,4 @@
-// LINT_TAG EF1EFE3014372D4EF9C7016F1F39BF84D71CC290033FA5C132A64108CA35A298
+// LINT_TAG B441B1A62F2EAD21291B3D9A63A5069D1A9EF0DED9C6BAC976845ECA7973B7D6
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -14,6 +14,7 @@ class gtInactiveToolsController extends CodeMaintenanceController {
         this.gtInactiveToolsService = gtInactiveToolsService;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
+        this.screenIsViewOnly = !this.userData.gtData.gtAccessMap.GTfrmGtInactiveToolsRpt245.accessType || this.userData.gtData.gtAccessMap.GTfrmGtInactiveToolsRpt245.accessType != 'E';
         this.record = {};
         this.activate();
     }
@@ -88,7 +89,7 @@ class gtInactiveToolsController extends CodeMaintenanceController {
 
     toolTypeFindFormGridClickOK(row) {
         angular.element( '#toolTypeFindFormQuery' ).modal( 'hide' );
-        if (row.length > 0) {
+        if (row.length > 0 && !this.screenIsViewOnly) {
             this.record.gtype = row[0].gtype;
         }
     }
@@ -100,7 +101,7 @@ class gtInactiveToolsController extends CodeMaintenanceController {
 
     stockRoomFindFormGridClickOK(row) {
         angular.element( '#stockRoomFindFormQuery' ).modal( 'hide' );
-        if (row.length > 0) {
+        if (row.length > 0 && !this.screenIsViewOnly) {
             this.record.stockRoom = row[0].stockRoom;
         }
     }

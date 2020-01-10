@@ -1,4 +1,4 @@
-// LINT_TAG BB5F96C134C146228E409C087D0481A252458E09C6CEE017173B7190FF0AE30B
+// LINT_TAG 96E81D360927715194BD5E43D045CCB89AA743FD9065A54FB0B4CA71CE05BC94
 'use strict';
 import $log from 'hlog';
 import SnParamsController from '../snParams.controller';
@@ -15,8 +15,18 @@ class SnParamsOperationRoutesController extends SnParamsController {
         this.snParamsOperationRoutesService = snParamsOperationRoutesService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
-        this.dataService = dataService
+        this.dataService = dataService;
         this.opCodeFfFrom = "";
+        this.nmpOptions = [ {
+            "id":   'N',
+            "name": this.vari[0].NMP_NO_MESSAGE
+        }, {
+            "id":   'M',
+            "name": this.vari[0].NMP_MESSAGE
+        }, {
+            "id":   'P',
+            "name": this.vari[0].NMP_PREVENT
+        } ];
         var self = this;
 
         $scope.$on( 'tip:logout', () => {
@@ -33,36 +43,33 @@ class SnParamsOperationRoutesController extends SnParamsController {
             }
         });
 
-
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         } );
-        
-        
     }
 
-    openOperationFindFormModal(opCodeFfFrom){
+    openOperationFindFormModal(opCodeFfFrom) {
         this.opCodeFfFrom = opCodeFfFrom;
-        let params ={
-            appliesTo:[]
-        }
+        let params = {
+            "appliesTo": []
+        };
         openOperationFindForm(this, params, false);
     }
 
-    selectOperationFind(selectedRows){
-        if(selectedRows && selectedRows.length > 0){
-            switch(this.opCodeFfFrom){
+    selectOperationFind(selectedRows) {
+        if (selectedRows && selectedRows.length > 0) {
+            switch (this.opCodeFfFrom) {
                 case "A":
-                    this.domain.selectedListRow.dfltLabelOpCode = selectedRows[0].operationCode
+                    this.domain.selectedListRow.dfltLabelOpCode = selectedRows[0].operationCode;
                     break;
                 case "R":
-                    this.domain.selectedListRow.dfltReAsgnOpcde = selectedRows[0].operationCode
+                    this.domain.selectedListRow.dfltReAsgnOpcde = selectedRows[0].operationCode;
                     break;
                 case "U":
-                    this.domain.selectedListRow.dfltUnAsgnOpcde = selectedRows[0].operationCode
+                    this.domain.selectedListRow.dfltUnAsgnOpcde = selectedRows[0].operationCode;
                     break;
                 default:
-                    break
+                    break;
             }
         }
     }
@@ -74,7 +81,7 @@ class SnParamsOperationRoutesController extends SnParamsController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                if(this.domain.selectedListRow){
+                if (this.domain.selectedListRow) {
                     if (this.domain.dataChanged && !super.getGoingToState().includes("snparams") ) {
                         event.preventDefault();
                         this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -94,8 +101,7 @@ class SnParamsOperationRoutesController extends SnParamsController {
                 break;
         }
         return doLogout;
-     }
-  
+    }
 }
 
 export default SnParamsOperationRoutesController;

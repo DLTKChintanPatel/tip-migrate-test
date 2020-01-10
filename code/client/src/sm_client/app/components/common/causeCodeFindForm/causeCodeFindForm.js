@@ -1,3 +1,4 @@
+// LINT_TAG 5C8767AD40852EC74A5BC4D2FD27613138F38DB9CD90CC350EB413F995486B4C
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -13,6 +14,6 @@ import TipqaUi from '../../common/tipqaUi/tipqaUi';
 let causeCodeFindFormModule = angular.module('causecodefindform', [
     'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar'
 ])
-.directive('tipcausecodefindform', causeCodeFindFormComponent);
+    .directive('tipcausecodefindform', causeCodeFindFormComponent);
 
 export default causeCodeFindFormModule;

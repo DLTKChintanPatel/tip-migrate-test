@@ -1,4 +1,4 @@
-// LINT_TAG CDB3AFDBF2C1BA72B564FE6CDAAEC28C11928B557671751C57EEC6018DDB8308
+// LINT_TAG 1E364D30410A2069F6E4492D8FED36A9073E9BED89850BCC5B71D1EAE324FAB8
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -6,7 +6,7 @@ import WorkInstructionController from '../workInstruction.controller';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, gridDoubleClick, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
-import { openWorkCenterFindForm } from '../../common/workCenterFindForm/workCenterFindForm.controller';
+import { openWorkCenterFindForm } from '../../common/workCenterFind/workCenterFind.controller';
 import { openDepartmentFindForm } from '../../common/departmentFindForm/departmentFindForm.controller';
 import { hideFirstPane, showFirstPane, hideSecondPane, showSecondPane } from '../../splitter/splitter';
 

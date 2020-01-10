@@ -1,4 +1,4 @@
-// LINT_TAG 6984D8182FF0E2BC5511D903872BCD5E281123D9173E7B2F434E4AA45BB1284A
+// LINT_TAG CE402EFFD45E697CBBE165AC68C76BC27443B413EC03663244DF8F10245A81B3
 'use strict';
 import $log from 'hlog';
 import { openFactoryFindForm } from '../../../common/factoryFindForm/factoryFindForm.controller';
@@ -481,36 +481,6 @@ class RIInitiationController extends ReceivingInspectionController {
 
     openRITraceabilityModal() {
         openRITraceabilityModal();
-    }
-
-    updateTransactList(data, deleteMissing) {
-        this.transactList = angular.copy(data);
-        this.saveRITransactList(false, deleteMissing).then(res => {
-            this.domain.modifiedRiIdentRec.transactList = res.transactList;
-            this.domain.modifiedRiIdentRec.riRecord.isLotControlled = (data.length) ? 'T' : 'F';
-            angular.element('#riTraceabilityModal').modal('hide');
-            this.saveRiRecord();
-        }).catch(err => {
-            if (err == this.enums.MESSAGE_DIALOG_BOX.NO) {
-                angular.element('#riTraceabilityModal').modal('hide');
-            } else if (err == this.enums.MESSAGE_DIALOG_BOX.OK) {
-                angular.element('#riTraceabilityModal').modal('hide');
-            }
-        });
-    }
-
-    saveRiRecord () {
-        let params = angular.copy(this.domain.modifiedRiIdentRec);
-        params.riRecord.dateInsp = this.dateToFrmtDateDetailed(new Date(params.riRecord.dateInsp));
-        params.riRecord.dateCreated = this.dateToFrmtDateDetailed(new Date(params.riRecord.dateCreated));
-        return this.receivingInspectionService.updateRiIdentificationRecord(params).then(data => {
-            if (data.message) {
-                return this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(result => false);
-            } else {
-                this.domain.riIdentRec = angular.copy(this.domain.modifiedRiIdentRec);
-                return true;
-            }
-        });
     }
 
     canAddOrRemoveTraceability() {

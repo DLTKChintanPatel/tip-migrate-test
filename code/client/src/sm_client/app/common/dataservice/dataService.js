@@ -1,4 +1,4 @@
-// LINT_TAG C9C68399318D4A3115FD0BE76EB9A4A22867AF72228EFD3CDE23CEB7AA728986
+// LINT_TAG 59B684C09AC6AB8318348DFC150884ECF99D0B8CB087FA58631D649140C6E161
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -316,7 +316,7 @@ class DataService {
 
     updateLoggedInUsers(api) {
         // this.updateRequests(hideLoadPanel);
-        if (api === "ServiceCall" && (new Date().getTime() - this.lastUserActivityUpdated < this.userActivityCheckInterval)) {
+        if (new Date().getTime() - this.lastUserActivityUpdated < this.userActivityCheckInterval) {
             return;
         }
         if (this.getUser() == undefined) {

@@ -1,4 +1,4 @@
-// LINT_TAG F12454B00A12D0F1651B9FAF468AB2343CDBE4767E1D6302EF1F2BC54C583283
+// LINT_TAG 8E73ED1C2A4C9A1C7B9EA008E0E6BD696B307D2C27754A54FC93A483574DFD1F
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -15,6 +15,7 @@ class gtReprintReceiptsController extends CodeMaintenanceController {
         this.record = {};
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
+        this.screenIsViewOnly = !this.userData.gtData.gtAccessMap.GTfrmReprintRpt245.accessType || this.userData.gtData.gtAccessMap.GTfrmReprintRpt245.accessType != 'E';
         this.activate();
     }
 
@@ -39,7 +40,7 @@ class gtReprintReceiptsController extends CodeMaintenanceController {
     }
 
     assetNumberFindFormGridClickOK(rows) {
-        if (rows.length > 0) {
+        if (rows.length > 0 && !this.screenIsViewOnly) {
             this.record.toolNum = rows[0].toolNum;
         }
         angular.element('#assetNumberQuery').modal('hide');
@@ -52,7 +53,9 @@ class gtReprintReceiptsController extends CodeMaintenanceController {
 
     loginIdFindFormGridClickOK(data) {
         angular.element('#loginIdQuery').modal('hide');
-        this.record.loginId = data[0].loginId;
+        if (!this.screenIsViewOnly) {
+            this.record.loginId = data[0].loginId;
+        }
     }
 
     downloadReport() {
@@ -89,7 +92,7 @@ class gtReprintReceiptsController extends CodeMaintenanceController {
     prepParamsForReport() {
         let params = {
             "toolNum":      this.record.toolNum || "",
-            "loginId":      this.record.loginId || "",
+            "loginId":      this.record.loginId.toLowerCase() || "",
             "gtype":        this.record.gtype,
             "transaction":  this.record.transaction,
             "reportOption": this.record.reportOption,
