@@ -7189,7 +7189,7 @@
   .dx-datagrid-rowsview .dx-selection.dx-row > tr > td,
   .dx-datagrid-rowsview .dx-selection.dx-row:hover > tr > td {
     background-color: #307abb;
-    color: #0f2438;
+    color: white;
   }
   .dx-datagrid-rowsview .dx-selection.dx-row > td.dx-datagrid-group-space,
   .dx-datagrid-rowsview .dx-selection.dx-row:hover > td.dx-datagrid-group-space,
@@ -8216,7 +8216,7 @@
   .dx-treelist-rowsview .dx-selection.dx-row > tr > td,
   .dx-treelist-rowsview .dx-selection.dx-row:hover > tr > td {
     background-color: #307abb;
-    color: #0f2438;
+    color: white;
   }
   .dx-treelist-rowsview .dx-selection.dx-row > td.dx-treelist-group-space,
   .dx-treelist-rowsview .dx-selection.dx-row:hover > td.dx-treelist-group-space,

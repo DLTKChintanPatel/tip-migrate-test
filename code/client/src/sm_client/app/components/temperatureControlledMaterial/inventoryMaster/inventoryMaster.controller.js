@@ -708,11 +708,14 @@ class InventoryMasterController extends ComponentController {
         let QRString = "";
         for (let i = 0; i < keys.length; i++) {
             let val = record[keys[i].recordKey];
-            if (val) {
+            if (val || keys[i].recordKey == 'remainingRoomMinutes') {
                 if (keys[i].recordKey != 'remainingRoomMinutes') {
+                    if (keys[i].recordKey == "shelfLifeExpirationDate") {
+                        val = this.dateToFrmtDateDetailedWithoutAmPm(val);
+                    }
                     QRString += keys[i].qrKey + ":" + val + "; ";
                 } else {
-                    QRString += keys[i].qrKey + ":" + val + " Min; ";
+                    QRString += keys[i].qrKey + ":" + val + " Min ";
                 }
             } else {
                 val = "";
