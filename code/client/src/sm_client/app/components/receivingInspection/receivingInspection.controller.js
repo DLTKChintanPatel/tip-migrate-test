@@ -1,4 +1,4 @@
-// LINT_TAG 56B345E3788721CDD261EEA77D01E63E75329D61B98F454D1E7A11DF91C341A0
+// LINT_TAG 5A804A8717D543B68CA64612714A75A75CF4993DEE927D7C143C48228C18D2B2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -978,6 +978,36 @@ class ReceivingInspectionController extends ComponentController {
                 });
             } else {
                 res('');
+            }
+        });
+    }
+
+    updateTransactList(data, deleteMissing) {
+        this.transactList = angular.copy(data);
+        this.saveRITransactList(false, deleteMissing).then(res => {
+            this.domain.modifiedRiIdentRec.transactList = res.transactList;
+            this.domain.modifiedRiIdentRec.riRecord.isLotControlled = (data.length) ? 'T' : 'F';
+            angular.element('#riTraceabilityModal').modal('hide');
+            this.saveRiRecord();
+        }).catch(err => {
+            if (err == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                angular.element('#riTraceabilityModal').modal('hide');
+            } else if (err == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                angular.element('#riTraceabilityModal').modal('hide');
+            }
+        });
+    }
+
+    saveRiRecord () {
+        let params = angular.copy(this.domain.modifiedRiIdentRec);
+        params.riRecord.dateInsp = this.dateToFrmtDateDetailed(new Date(params.riRecord.dateInsp));
+        params.riRecord.dateCreated = this.dateToFrmtDateDetailed(new Date(params.riRecord.dateCreated));
+        return this.receivingInspectionService.updateRiIdentificationRecord(params).then(data => {
+            if (data.message) {
+                return this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(result => false);
+            } else {
+                this.domain.riIdentRec = angular.copy(this.domain.modifiedRiIdentRec);
+                return true;
             }
         });
     }

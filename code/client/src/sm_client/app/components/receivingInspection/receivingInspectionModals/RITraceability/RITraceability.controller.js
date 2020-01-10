@@ -1,4 +1,4 @@
-// LINT_TAG AE33266A66FB5872D63C49261C3D80CAE95DC51C1AEC96B5B05DB84DC76646BA
+// LINT_TAG 5B54DE2AADC164936D9C52E2FD7E92B8887C9E404890E088C27A9B6809247A64
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -294,7 +294,8 @@ class RITraceabilityController extends ReceivingInspectionController {
     addTraceRow() {
         let dataGrid = getGridInstance(this.RTraceabilityGridContainer);
         let newTrace = {
-            "tempKey": this.RiTraceCount++
+            "tempKey": this.RiTraceCount++,
+            "isNew":   true
         };
         this.riTraceGridData.push(newTrace);
         this.currentSelectedTrace = newTrace;
@@ -308,7 +309,9 @@ class RITraceabilityController extends ReceivingInspectionController {
         let idx = this.riTraceGridData.findIndex(function (tran) {
             return tran === selectedRows[0];
         });
-        if (this.riTraceGridData[idx] && this.riTraceGridData[idx].action == 'O' && !this.riTraceGridData[idx].beginningSn) {
+        if (this.riTraceGridData[idx]
+            && (this.riTraceGridData[idx].action == 'O' || this.riTraceGridData[idx].isNew)
+            && !this.riTraceGridData[idx].beginningSn) {
             this.riTraceGridData.splice(idx, 1);
             dataGrid.refresh();
         }
