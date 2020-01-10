@@ -514,8 +514,8 @@ class RIInitiationController extends ReceivingInspectionController {
     }
 
     canAddOrRemoveTraceability() {
-        return true;
-        // return ((this.domain.riIdentRec && this.domain.riIdentRec.traceBySerialNumber == 'T') ? (this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length) : true);
+        //return true;
+        return ((this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.isSerialized == 'T') ? (this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length) : true);
     }
 
     openRIAssociatedSubTierModal() {
