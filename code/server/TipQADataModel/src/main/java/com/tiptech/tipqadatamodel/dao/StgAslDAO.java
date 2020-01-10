@@ -1,4 +1,4 @@
-// LINT_TAG 4472876BE58D1C5760BF6B85748B725D750F19895377A42C23DA56AED6682F40
+// LINT_TAG 9C788C87F0BA8B8046C0DBBC593F4F36C5A75A7C5D43287DC06FC3EAAD6457E7
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.domain.StgAsl;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
+import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.hibernate.Criteria;
@@ -99,14 +100,14 @@ public class StgAslDAO  {
                 tx.rollback();
             }
             asl.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, String.format("Error in ASL Agent: (%s, %s, %s, %s); %s",
                                             asl.getSiteCode(),
                                             asl.getCommodityCode(),
                                             asl.getPartNumber(),
                                             asl.getSupplierNumber(),
                                             e.getMessage()
-                                    ));
+                                    ), stackTrace);
             
         } finally {
             session.close();

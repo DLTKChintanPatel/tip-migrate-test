@@ -1,4 +1,4 @@
-// LINT_TAG 5DBC1525B8E01219F3C64C1CC6B60AACEC681A01FF6C5E7101391CE2A3AEB40
+// LINT_TAG 5CE2D36CF368E082311B95254EF877420995E28D41373BF94633041A88DB6F67
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
+import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 
@@ -175,8 +176,9 @@ public class StgWorkOrderOperationStepsDAO {
             if (tx != null) {
                 tx.rollback();
             }
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Failed to save work order operation steps: " + gWorkOrderOperationSteps.getWorkOrder() + "; Exception: " + e.getMessage(), logs);
+                    "Failed to save work order operation steps: " + gWorkOrderOperationSteps.getWorkOrder() + "; Exception: " + e.getMessage(), logs, stackTrace);
         } finally {
             session.close();
         }

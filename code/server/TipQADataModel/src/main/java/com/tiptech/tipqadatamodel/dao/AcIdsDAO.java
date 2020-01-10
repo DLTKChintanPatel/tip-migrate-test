@@ -1,10 +1,11 @@
-// LINT_TAG 612F0E24B193E4720A8DAB6DCA577F84505773DE6535F226F455F84453EE3D2
+// LINT_TAG EC985B64714874AB65FD4D426B414199228A37B2D3C8E0BF9C9701376D40F31E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
+import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import java.util.List;
 import javax.transaction.Transactional;
@@ -37,8 +38,9 @@ public class AcIdsDAO {
             cr.add(Restrictions.eq("personnelId", personnelId));
             acIds = (AcIds) cr.uniqueResult();
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "getAcIdsByPersonnelId record: Exception " + e.getMessage(), logs);
+                    "getAcIdsByPersonnelId record: Exception " + e.getMessage(), logs, stackTrace);
             logger.error(e);
             throw e;
         } 
@@ -60,8 +62,9 @@ public class AcIdsDAO {
             tx.commit();
             response = true;
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "saveOrUpdateAcIds record: Exception " + e.getMessage(), logs);
+                    "saveOrUpdateAcIds record: Exception " + e.getMessage(), logs, stackTrace);
             logger.error(e);
             if(tx != null) {
                 tx.rollback();

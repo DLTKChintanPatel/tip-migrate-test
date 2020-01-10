@@ -1,4 +1,4 @@
-// LINT_TAG 235E0D365200F4C6A84824AF838D414B3F4CE740DB0A7A03FB755BD55606572C
+// LINT_TAG D9A1143DEC6A61E14004BB23B91C5FA3ECB2B7FA23374A7350C2A92D3023128E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDepartments;
@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.domain.StgDepartment;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
+import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.apache.logging.log4j.LogManager;
@@ -93,8 +94,9 @@ public class StgDepartmentDAO {
                 tx.rollback();
             }
             stgDepartment.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Saved Department record: " + stgDepartment.getDeptCode() + "; Exception: " + e.getMessage(), logs);
+                    "Saved Department record: " + stgDepartment.getDeptCode() + "; Exception: " + e.getMessage(), logs, stackTrace);
         } finally {
             session.close();
         }

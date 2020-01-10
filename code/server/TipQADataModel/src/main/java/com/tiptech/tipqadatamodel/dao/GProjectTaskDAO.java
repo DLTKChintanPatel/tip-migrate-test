@@ -1,4 +1,4 @@
-// LINT_TAG 921695B18118796EAD2A23193D94386DF7DEB2282CD2C623AC6BD131D7D1045D
+// LINT_TAG 9F140D5BD38705916FF65D91544F0CDD2C2C9BF565E015682667DCF4A780FCC8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GProjectTask;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
+import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import java.io.IOException;
 import java.sql.SQLException;
@@ -108,8 +109,9 @@ public class GProjectTaskDAO {
         } 
         catch (Exception e) {
             project.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, 
-                    "Saved project: " + "; Exception: " + e.getMessage());
+                    "Saved project: " + "; Exception: " + e.getMessage(), stackTrace);
             if (tx != null) {
                 tx.rollback();
             }
