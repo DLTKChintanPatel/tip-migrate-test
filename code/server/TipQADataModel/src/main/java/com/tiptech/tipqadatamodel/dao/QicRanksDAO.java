@@ -72,6 +72,7 @@ public class QicRanksDAO extends BaseDAO{
                 tx.rollback();
             }
             session.close();
+            logger.error("saveSrQICRanksRecord: " + rrQicRanksRecord, e);
             throw e;
         }
     }

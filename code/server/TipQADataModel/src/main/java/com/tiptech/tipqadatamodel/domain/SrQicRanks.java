@@ -115,4 +115,11 @@ public class SrQicRanks extends DomainBase {
     public void setCommentsMtsn(Long commentsMtsn) {
         this.commentsMtsn = commentsMtsn;
     }
+
+    @Override
+    public String toString() {
+        return "SrQicRanks{" + "supplierNumber=" + supplierNumber + ", qicCode=" + qicCode + ", qicWeight=" + qicWeight + ", rank=" + rank + ", businessUnit=" + businessUnit + ", srCategory=" + srCategory + ", siteCode=" + siteCode + ", score=" + score + ", attachmentGrp=" + attachmentGrp + ", commentsMtsn=" + commentsMtsn + '}';
+    }
+
+    
 }

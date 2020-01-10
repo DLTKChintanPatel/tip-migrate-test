@@ -647,8 +647,8 @@ public class InterfaceToTipQaDAO {
             gVendorReportSetupDAO.createOrUpdateVendorReportSetup(gVendorReportSetup);
         }
 
-        List<SrQicRanks> qicRanksList = qicRanksDAO.getSrQICRankList(srCategory,businessUnit,siteCode,vNumber);
-        if(qicRanksList.size() == 0) {
+        List<SrQicRanks> qicRanksList = qicRanksDAO.getSrQICRankList(srCategory, businessUnit, siteCode, vNumber);
+        if(qicRanksList.isEmpty()) {
             SrQicRanks qicRanks = new SrQicRanks();
             qicRanks.setBusinessUnit(businessUnit);
             qicRanks.setSiteCode(siteCode);
@@ -657,12 +657,11 @@ public class InterfaceToTipQaDAO {
             qicRanks.setRank(100);
             qicRanks.setAttachmentGrp(0);
 
-            List<SrQicWeights> qicWeights = srSetupDAO.getQicWeights(srCategory,businessUnit);
-            if(qicWeights.size() == 0) {
+            List<SrQicWeights> qicWeights = srSetupDAO.getQicWeights(srCategory, businessUnit);
+            if(qicWeights.isEmpty()) {
                 qicRanks.setQicWeight(0);
                 qicRanks.setQicCode("A");
-            }
-            else {
+            } else {
                 qicRanks.setQicCode(qicWeights.get(0).getQicCode());
                 qicRanks.setQicWeight(qicWeights.get(0).getQicWeight());
             }
@@ -3265,11 +3264,14 @@ public class InterfaceToTipQaDAO {
                     String origStatus = gVendor.getVStatus();
 
                     Boolean newRecord = !(vendorSites.getGVendorSitesPk() > 0L);
-
+                    
+                    if(StringHelper.isNullorEmpty(gVendor.getSrCategory())) {
+                        gVendor.setSrCategory(gBusinessUnit.getSrCategoryDefault());
+                    }
+                    
                     if (newRecord && "T".equals(ASBSC)) {
                         updateChildVendorsSites(businessUnit, vendorSites.getVNumber(), stgSites.getSiteCode(), gVendor.getSrCategory());
                     }
-
 
                     if ("T".equals(ASBSC) && (newRecord || checkVendorSiteFieldChange(vendorSites, stgSites))) {
                         supStatus = "U";
@@ -3284,7 +3286,6 @@ public class InterfaceToTipQaDAO {
                         updateSrStateChange(stgSites, newRecord, siteCode);
                         updateHostVendorStatus(gVendor, siteCode, gBusinessUnit.getParentBu());
                     }
-
 
                     if ("A".equals(vendorSites.getRStatus())) {
                         if ("D".equals(stgSites.getTransType()) && !newRecord) {
@@ -3346,6 +3347,8 @@ public class InterfaceToTipQaDAO {
                         }
                     }
                 }
+            } catch (Exception ex) {
+                logger.error("InterfaceToTipQaDAO.processAgentVendor Exception: [3348]", ex);
             } finally {
                 agentLog.pushAgentLog(logs, true);
                 logs.clear();

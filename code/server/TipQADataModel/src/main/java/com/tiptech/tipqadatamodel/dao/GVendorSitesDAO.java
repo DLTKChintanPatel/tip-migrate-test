@@ -31,6 +31,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Transactional
 public class GVendorSitesDAO {
     
+    final static Logger logger = LogManager.getLogger(GVendorSitesDAO.class);
+    
     @Autowired
     private SessionFactory sessionFactory;
     
@@ -165,6 +167,7 @@ public class GVendorSitesDAO {
             if(tx != null) {
                 tx.rollback();
             }
+            logger.error("saveOrUpdateGVendorSites: " + gVendorSites, e);
             throw e;
         } finally {
             session.close();
