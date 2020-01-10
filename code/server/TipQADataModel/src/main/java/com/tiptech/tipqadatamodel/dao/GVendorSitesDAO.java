@@ -1,4 +1,4 @@
-// LINT_TAG 814EBCBEB1C5FFE39C05C44F48D05D97D254D3D554BEFF0F11DE40C1BD098723
+// LINT_TAG 8E81EBACFC3EB5242A3CFA77D9E0A21A8E20763B4540A025A727798D63BDFB2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,8 @@ import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import org.apache.commons.lang3.StringUtils;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
