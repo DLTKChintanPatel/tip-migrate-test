@@ -1,4 +1,4 @@
-// LINT_TAG 72B241B9CAFEFD733CF83E8950895C2A5930896EC4C5C91DFC568969B3695E73
+// LINT_TAG FA7F328EF2EA82A55614542A76172E852D92FA014BBEF1674542770173D25CF6
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.StgPersonnelBum;
@@ -37,16 +37,23 @@ public class StgPersonnelBumDAO {
                                             AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception {
         Boolean response = false;
         Session session = null;
+        Transaction tx = null;
         try {
             session = sessionFactory.openSession();
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
             validateStgPersonnelBum(personnelBum, logId, agentInfo, logs);
             if (isNewRecord) {
                 session.save(personnelBum);
             } else {
                 session.update(personnelBum);
             }
+            tx.commit();
             response = true;
         } catch (Exception e) {
+            if(tx != null){
+                tx.rollback();
+            }
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved PersonnelBum record Dept Num: " + personnelBum.getDeptNum() + "; Exception: " + e.getMessage(), logs);
         } finally {
