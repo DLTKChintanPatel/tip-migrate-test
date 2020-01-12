@@ -1,4 +1,4 @@
-// LINT_TAG 478538DA1C2876B8AE0ADDA05BE9442B18B7005D4FA7BA0059CEAEA1C5842AB6
+// LINT_TAG D0236151560D5F5E36AB07DBDB6ED0A79B074F07932CC9B1C9FDC616C1669ED7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -201,14 +201,6 @@ class TransferController extends ComponentController {
             this.$state.go('app.correctiveaction.calist');
             return;
         }
-        if ( this.userData.licenseInfo.nc && this.userData.moduleId != this.enums.MODULE_NAME.SFE && (this.userData.menuAccessMap.NCfrmNcProcess65) ) {
-            this.$state.go('app.nonconformance.nclist');
-            return;
-        }
-        if ( this.userData.licenseInfo.ri && this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.RIfrmRIInspect2 ) {
-            this.$state.go('app.receivinginspection.receivinginspectionlist');
-            return;
-        }
         if ( this.userData.licenseInfo.ch && this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.CHfrmChProcess502 ) {
             this.$state.go('app.complainthandling.chlist');
             return;
@@ -221,19 +213,18 @@ class TransferController extends ComponentController {
             this.$state.go('app.ipinspect.ipinspectlist');
             return;
         }
+        if ( this.userData.licenseInfo.nc && this.userData.moduleId != this.enums.MODULE_NAME.SFE && (this.userData.menuAccessMap.NCfrmNcProcess65) ) {
+            this.$state.go('app.nonconformance.nclist');
+            return;
+        }
+        if ( this.userData.licenseInfo.ri && this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.RIfrmRIInspect2 ) {
+            this.$state.go('app.receivinginspection.receivinginspectionlist');
+            return;
+        }
         if ( this.userData.licenseInfo.sqm && this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmSupplier3 ) {
             this.$state.go('app.suppliermaster.supplierquery');
             return;
         }
-        if ( this.userData.licenseInfo.tm && this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.TMfrmTMClassSchedule571 ) {
-            this.$state.go('app.trainingmanagement.tmpersonnelmaster.tmpersonnelmasterlist');
-            return;
-        }
-        if ( this.userData.licenseInfo.tcm && this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.TCMfrmInventoryMaster998 ) {
-            this.$state.go('app.inventorymaster.inventorymasterlist');
-            return;
-        }
-
         if ( this.userData.licenseInfo.sqm && this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmSRMonthlyLetter35 ) {
             this.$state.go('app.suppliermanagement.letterdistribution');
             return;
@@ -252,6 +243,14 @@ class TransferController extends ComponentController {
         }
         if ( this.userData.licenseInfo.sqm && this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.SRfrmViewMonthly3) {
             this.$state.go('app.suppliermanagement.viewmonthlyresults.suppliergridview');
+            return;
+        }
+        if ( this.userData.licenseInfo.tm && this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.TMfrmTMClassSchedule571 ) {
+            this.$state.go('app.trainingmanagement.tmpersonnelmaster.tmpersonnelmasterlist');
+            return;
+        }
+        if ( this.userData.licenseInfo.tcm && this.userData.moduleId != this.enums.MODULE_NAME.SFE && this.userData.menuAccessMap.TCMfrmInventoryMaster998 ) {
+            this.$state.go('app.inventorymaster.inventorymasterlist');
             return;
         }
         if (this.userData.moduleId == this.enums.MODULE_NAME.SFE) {
