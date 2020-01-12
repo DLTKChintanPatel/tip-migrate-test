@@ -9566,5 +9566,5 @@ DATE_OF_SHIPPER_DOCUMENT_TO = Date of Shipper Document To
 INVALID_DATA_AGENT_MAINTENANCE = %type% value: %value% is invalid. Permitted values are: %data%;
 TEST_NAME = Test Name
 PLEASE_ENTER_A_TEST_NAME_BEFORE_CONTINUING = Please enter a test name before continuing.
-AUTO_PROCESS_SKIP_TRACEABLE = Do not Automatically Process Receivers that Have Traceability Flags set to True
+AUTO_PROCESS_SKIP_TRACEABLE = Do not Automatically Process Receivers eligible for Skip Lot that Have Traceability Flags set to True
 ASSIGN_SERIAL_TO_SI = Assign serial numbers to Source Inspection?
