@@ -1,4 +1,4 @@
-// LINT_TAG A50CD0DA3AB4CE627003F046AAF138C64062936FF68AF34DE4FBE8F70CFF90C2
+// LINT_TAG A1AEFC2D56B845C8ED4BBE71BFC4EB8158CEDF967D84DD586F40A1CE4031F9DA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -94,6 +94,17 @@ class QueryBuilderController extends ComponentController {
         $log.info("Broadcast for SEND_QB_PREP");
         $scope.$emit("SEND_QB_PREP", "ready");
         angular.element( '#queryFindTab' ).trigger( 'click' );
+
+        this.allowedSecurityGroups = [];
+        this.selectedSecurityGroups = [];
+        this.showSavePublicQueryOption = false;
+        this.dropdownSettings = {
+            "scrollableHeight": '150px',
+            "scrollable":       true,
+            "showCheckAll":     false,
+            "showUncheckAll":   false,
+            "checkBoxes":       true
+        };
     }
 
     buildRelations(self) {
@@ -107,6 +118,20 @@ class QueryBuilderController extends ComponentController {
         return "{'margin-left':'" + (row.level * 20) + "px'}";
     }
 
+    assignDefaultValues() {
+        this.selectedSecurityGroups = [];
+        this.newQuery.savePublic = false;
+        this.showSavePublicQueryOption = false;
+        this.newQuery.allowedSecurityGroups = angular.copy(this.allowedSecurityGroups);
+        if (this.newQuery.allowedSecurityGroups && this.newQuery.allowedSecurityGroups.length > 0) {
+            this.showSavePublicQueryOption = true;
+            if (this.newQuery.allowedSecurityGroups.length == 1) {
+                this.selectedSecurityGroups.push(this.newQuery.allowedSecurityGroups[0]);
+                this.newQuery.allowedSecurityGroups[0].disabled = true;
+            }
+        }
+    }
+
     addQuery() {
         $log.info("addQuery");
         this.newQuery = { "id":        0,
@@ -116,6 +141,13 @@ class QueryBuilderController extends ComponentController {
         };
         this.addGroup();
         this.showList = false;
+        this.assignDefaultValues();
+    }
+
+    clearSelectedGroups() {
+        if (this.newQuery.allowedSecurityGroups && this.newQuery.allowedSecurityGroups.length > 1) {
+            this.selectedSecurityGroups = [];
+        }
     }
 
     editQuery(query) {
@@ -123,6 +155,15 @@ class QueryBuilderController extends ComponentController {
         this.newQuery = angular.copy(query);
         this.prepareUIFields(this.newQuery);
         this.showList = false;
+        this.showSavePublicQueryOption = false;
+        this.newQuery.savePublic = query.savePublic;
+        this.newQuery.allowedSecurityGroups = angular.copy(this.allowedSecurityGroups);
+        this.selectedSecurityGroups = this.newQuery.allowedSecurityGroups.filter((row) => {
+            return query.securityGroups.some((elem) => elem.acSecurityGroupPk == row.acIdSecGrpPk);
+        });
+        if (this.allowedSecurityGroups && this.allowedSecurityGroups.length > 0) {
+            this.showSavePublicQueryOption = true;
+        }
     }
 
     quickFind() {
@@ -172,6 +213,7 @@ class QueryBuilderController extends ComponentController {
         this.newQuery.name = "";
         this.prepareUIFields(this.newQuery);
         this.showList = false;
+        this.assignDefaultValues();
     }
 
     removeQuery(query) {
@@ -601,10 +643,13 @@ class QueryBuilderController extends ComponentController {
                 if ( tempQueries && tempQueries.length > 0 ) {
                     for ( let item of tempQueries ) {
                         let queryDetails = JSON.parse(item.conditions);
-                        let newq = { "id":        item.id,
-                            "name":      item.name,
-                            "isDefault": item.qDefault,
-                            "details":   queryDetails
+                        let newq = { "id":             item.id,
+                            "name":           item.name,
+                            "isDefault":      item.qDefault,
+                            "details":        queryDetails,
+                            "ownerId":        item.ownerId,
+                            "savePublic":     item.savePublic == 'T',
+                            "securityGroups": item.securityGroups
                         };
                         this.savedQueries.push(newq);
                         this.queryDdList.push(newq);
@@ -625,6 +670,12 @@ class QueryBuilderController extends ComponentController {
                     this.currentQueryId = eid;
                     this.isDefault = this.currentQuery.isDefault;
                     this.runQuery(this.currentQuery, 'QB');
+                }
+                if (data.data.securityGroupList) {
+                    this.allowedSecurityGroups = data.data.securityGroupList.map(row => {
+                        row.label = row.securityGroup;
+                        return row;
+                    });
                 }
             }
         });
@@ -1308,6 +1359,11 @@ class QueryBuilderController extends ComponentController {
             return;
         }
 
+        if (this.newQuery.savePublic && this.selectedSecurityGroups && this.selectedSecurityGroups.length == 0) {
+            this.messageDialogBoxService.show(this.vari[0].PLEASE_SELECT_SECURITY_GROUP, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
+
         let crit = this.captureConditions();
 
         let qdef = this.newQuery.isDefault;
@@ -1330,11 +1386,13 @@ class QueryBuilderController extends ComponentController {
 
     saveQueryData(query) {
         var params = {
-            "id":         query.id,
-            "name":       query.name,
-            "queryType":  this.qbContext.queryType,
-            "qDefault":   query.isDefault,
-            "conditions": JSON.stringify(query.details)
+            "id":             query.id,
+            "name":           query.name,
+            "queryType":      this.qbContext.queryType,
+            "qDefault":       query.isDefault,
+            "conditions":     JSON.stringify(query.details),
+            "savePublic":     query.savePublic ? 'T' : 'F',
+            "securityGroups": this.selectedSecurityGroups ? this.selectedSecurityGroups.map(row => row.acIdSecGrpPk) : []
         };
 
         var self = this;

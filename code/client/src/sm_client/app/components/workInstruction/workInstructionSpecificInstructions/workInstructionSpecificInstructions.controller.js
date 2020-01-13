@@ -1,4 +1,4 @@
-// LINT_TAG DF7AF02DADC6B5CDC4E8BF132CCB18F00EFD094D415E5B1C03C9315EA22961AF
+// LINT_TAG 25F579F984C1084CCFF8A05EB867B9E21307F52C2AA7503C75290E8C5678CC46
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -176,8 +176,10 @@ class WorkInstructionSpecificInstructionsController extends WorkInstructionContr
         let header = this.domain.workInstructions.header;
         let clonedRecord = this.domain.workInstructions.specificInstructions;
         return !this.objectIsEmpty(record) && (record.snSpecInstructionsPk == 0
-        || (this.domain.workInstructions.queryType != 'routing')
-        || (clonedRecord.routeCode == header.routeCode && clonedRecord.routeNumber == header.routingNumber)
+        || (this.domain.workInstructions.queryType == 'routing'
+        && clonedRecord.routeCode == header.routeCode && clonedRecord.routeNumber == header.routingNumber)
+        || (this.domain.workInstructions.queryType == 'workOrder'
+        && record.workOrder == header.workOrder)
         );
     }
 
