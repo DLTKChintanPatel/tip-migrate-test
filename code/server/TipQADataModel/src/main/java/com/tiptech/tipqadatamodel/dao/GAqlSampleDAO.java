@@ -1,4 +1,4 @@
-// LINT_TAG EC9215831B176A37DD7575AB70B1F7F23C18E5F9393FECCC95DA60F0088DD29F
+// LINT_TAG 354D03E6691E77B80C97F071C9424EA3221375D7017278FC6C347DF66FEF7049
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -87,6 +87,9 @@ public class GAqlSampleDAO extends BaseDAO{
     }
 
     public List<GAqlSample> getAQLListByPlanCode(List<String> businessUnitList, String planCode) {
+        if ("%".equals(planCode)) {
+            return new ArrayList<>();
+        }
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(GAqlSample.class);
         if(!isNullorEmpty(planCode)) {
