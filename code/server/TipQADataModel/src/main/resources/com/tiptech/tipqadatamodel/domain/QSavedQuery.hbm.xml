@@ -72,6 +72,9 @@ Contributor(s):
         <comment>JSON text which defines the query params</comment>
       </column>
     </property>
+    <property name="savePublic" type="string">
+      <column length="1" name="SAVE_PUBLIC" not-null="true" default="'F'"/>
+    </property>
   </class>
 
   <database-object>

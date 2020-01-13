@@ -1,3 +1,4 @@
+// LINT_TAG 7B9F95C4716F4AC8A5DEB47CA705C98188B26AB73002B6013FBF29726FD22BCD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,8 +6,7 @@
  */
 package com.tiptech.tipqaservices.dto;
 
-import java.sql.Clob;
-import static java.util.Objects.isNull;
+import java.util.List;
 
 /**
  *
@@ -18,6 +18,8 @@ public class QuerySaveRequestDTO {
     private String queryType;
     private String qDefault;
     private String conditions;
+    private String savePublic;
+    private List<Long> securityGroups;
     
     public QuerySaveRequestDTO() {
     }
@@ -80,5 +82,20 @@ public class QuerySaveRequestDTO {
 //        
 //        return result;
 //    }
-    
+
+    public String getSavePublic() {
+        return savePublic;
+    }
+
+    public void setSavePublic(String savePublic) {
+        this.savePublic = savePublic;
+    }
+
+    public List<Long> getSecurityGroups() {
+        return securityGroups;
+    }
+
+    public void setSecurityGroups(List<Long> securityGroups) {
+        this.securityGroups = securityGroups;
+    }
 }

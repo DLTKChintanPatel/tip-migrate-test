@@ -1,3 +1,4 @@
+// LINT_TAG D522E3484A6753505CC363F607F1A9EAD4792AEF38D025895B345444360E65A4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +8,9 @@ package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.QSavedQuery;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdSecurityGroupDTO;
+import com.tiptech.tipqadatamodel.dto.QSavedQueryDTO;
+import java.util.ArrayList;
 import java.util.List;
 
 /**
@@ -14,20 +18,39 @@ import java.util.List;
  * @author Paul
  */
 public class QueryUserSavedResponseDTO extends BaseDTO {
-    private List<QSavedQuery> queries;
+    private List<QSavedQueryDTO> queries;
+    List<LoginIdSecurityGroupDTO> securityGroupList;
     
     public QueryUserSavedResponseDTO() {}
     
-    public QueryUserSavedResponseDTO(List<QSavedQuery> queries) {
-        this.queries = queries;
+    public QueryUserSavedResponseDTO(List<QSavedQuery> queryList) {
+        queries = new ArrayList<>();
+        for (QSavedQuery q : queryList) {
+            QSavedQueryDTO newQ = new QSavedQueryDTO();
+            newQ.setId(q.getId());
+            newQ.setConditions(q.getConditions());
+            newQ.setName(q.getName());
+            newQ.setOwnerId(q.getOwnerId());
+            newQ.setqDefault(q.getqDefault());
+            newQ.setqType(q.getqType());
+            newQ.setSavePublic(q.getSavePublic());
+            queries.add(newQ);
+        }
     }
 
-    public List<QSavedQuery> getQueries() {
+    public List<QSavedQueryDTO> getQueries() {
         return queries;
     }
 
-    public void setQueries(List<QSavedQuery> queries) {
+    public void setQueries(List<QSavedQueryDTO> queries) {
         this.queries = queries;
     }
-    
+
+    public List<LoginIdSecurityGroupDTO> getSecurityGroupList() {
+        return securityGroupList;
+    }
+
+    public void setSecurityGroupList(List<LoginIdSecurityGroupDTO> securityGroupList) {
+        this.securityGroupList = securityGroupList;
+    }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG BAC1300D0E3B5CF2916671327FC84343D438DB587EDC80FFB5804B22E42915CD
+// LINT_TAG 8C1D7C45E280F2EB259B4DEF8276E0837F4FB00D683E3CA9CAEC224F9068C3B9
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -14,6 +14,7 @@ public class LoginIdSecurityGroupDTO {
     private long acIdSecgrpRelPk;
     private String businessUnit;
     private String loginid;
+    private long acSecGrpPk;
 
     public long getAcIdSecgrpRelPk() {
         return acIdSecgrpRelPk;
@@ -76,6 +77,7 @@ public class LoginIdSecurityGroupDTO {
         this.acIdSecgrpRelPk = bd.longValue();
         this.businessUnit= (String) element[6];
         this.loginid= (String) element[7];
+        this.acSecGrpPk = ((BigDecimal) element[8]).longValue();
     }
 
     
@@ -94,5 +96,12 @@ public class LoginIdSecurityGroupDTO {
     public void setSecurityDesc(String securityDesc) {
         this.securityDesc = securityDesc;
     }
-    
+
+    public long getAcIdSecGrpPk() {
+        return acSecGrpPk;
+    }
+
+    public void setAcIdSecGrpPk(long acSecGrpPk) {
+        this.acSecGrpPk = acSecGrpPk;
+    }
 }
