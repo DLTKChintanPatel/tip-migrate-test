@@ -1,4 +1,4 @@
-// LINT_TAG 37F909C757E7A0D89F66F405FF35E253B46C2F4EF791083AA77F97E379EC2F11
+// LINT_TAG 90E3A08A14094BE98F3BE5149630B740091029E953EDA5DEBE1B89430FDFAB07
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -2302,16 +2302,22 @@ public class ManufacturingPlanService {
         ManufacturingPlanDTO manufacturingPlan = manufacturingPlanDAO.getManufacturingPlanForReport(request.getPlanNumber(), request.getPlanRevision(), request.getBusinessUnit(), businessUnits);
         String planComments = null;
         String changeComments = null;
-        Date dateModified = null;
-        String whoModified = null;
+        List<ManufacturingPlanReportApprovalDTO> planApprovalData = new ArrayList<>();
+        
         if (!isNull(manufacturingPlan)) {
             manufacturingPlanData.add(manufacturingPlan);
             planComments = getMemoHtmlForModule(manufacturingPlan.getPlanCommentsMtsn(), manufacturingPlan.getBusinessUnit());
             changeComments = getMemoHtmlForModule(manufacturingPlan.getChangeCommentsMtsn(), manufacturingPlan.getBusinessUnit());
-            dateModified = manufacturingPlan.getDateModified();
-            whoModified = manufacturingPlan.getWhoModified();
+            
+            //Data for plan Approval Section
+            ManufacturingPlanReportApprovalDTO planApproval = new ManufacturingPlanReportApprovalDTO();
+            fillManufacturingPlanGenericApprovalData(planApproval, request, manufacturingPlan);
+            if (!isNull(planApproval)) {
+                planApprovalData.add(planApproval);
+            }
         }
         JRBeanCollectionDataSource manufacturingPlanDataSource = new JRBeanCollectionDataSource(manufacturingPlanData);
+        JRBeanCollectionDataSource planApprovalDataSource = new JRBeanCollectionDataSource(planApprovalData);
         
         //Data for Summary Change
         List <GManufacturingChangeRecord> summaryChangeData = manufacturingPlanDAO.getSummaryChangeEventRecord(request.getPlanNumber(), request.getPlanRevision(), businessUnits, null);
@@ -2334,18 +2340,14 @@ public class ManufacturingPlanService {
         }
         JRBeanCollectionDataSource summaryChangeDataSource = new JRBeanCollectionDataSource(summaryChangeData);
         
-        //Data for plan Approval Section
-        GPlanApprListRequestDTO planApprovalRequest = new GPlanApprListRequestDTO();
-        planApprovalRequest.setPlanNumber(request.getPlanNumber());
-        planApprovalRequest.setPlanRevision(request.getPlanRevision());
-        planApprovalRequest.setAuthorizedOnly(false);
-        planApprovalRequest.setBusinessUnit(request.getBusinessUnit());
-        List<GPlanAppr> planApprovalData = getGPlanApprovalList(planApprovalRequest).getGPlanApprList();
-        JRBeanCollectionDataSource planApprovalDataSource = new JRBeanCollectionDataSource(planApprovalData);
+        
                
         //Data for Operation Section
         List<MfgOperationCodeForReportDTO> operationCodeData = getOperationCodeDataForReport(request.getPlanNumber(), request.getPlanRevision(), businessUnits);
         JRBeanCollectionDataSource operationCodeDataSource = new JRBeanCollectionDataSource(operationCodeData);
+        
+        //Data for Specific Instruction
+        JRBeanCollectionDataSource specificInstructionDataSource = new JRBeanCollectionDataSource(manufacturingPlanDAO.getSpecificInstructiosForPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnits));
         
         
         parameters.put("planData", manufacturingPlanDataSource);
@@ -2353,11 +2355,9 @@ public class ManufacturingPlanService {
         parameters.put("approvalData", planApprovalDataSource);
         parameters.put("routingData", fillManufacturingPlanRouteData(request));
         parameters.put("operationCodeData", operationCodeDataSource);
-        parameters.put("specificInstructionData", null);
+        parameters.put("specificInstructionData", specificInstructionDataSource);
         parameters.put("planComments", planComments);
         parameters.put("changeComments", changeComments);
-        parameters.put("dateModified", dateModified);
-        parameters.put("whoModified", whoModified);
        
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());

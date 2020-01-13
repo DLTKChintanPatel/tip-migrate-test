@@ -1,139 +1,257 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="MfgPlanApprovalSubReport" pageWidth="540" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="540" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ApprovalSubReport" pageWidth="550" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="550" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.026316236461415"/>
 	<property name="ireport.x" value="0"/>
 	<property name="ireport.y" value="0"/>
 	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<style name="BoldFont" isBold="true"/>
-	<style name="table">
-		<box>
-			<pen lineWidth="1.0" lineColor="#000000"/>
-		</box>
-	</style>
-	<style name="table_TH" mode="Opaque" backcolor="#F0F8FF">
-		<box>
-			<pen lineWidth="0.5" lineColor="#000000"/>
-		</box>
-	</style>
-	<style name="table_CH" mode="Opaque" backcolor="#BFE1FF">
-		<box>
-			<pen lineWidth="0.5" lineColor="#000000"/>
-		</box>
-	</style>
-	<style name="table_TD" mode="Opaque" backcolor="#FFFFFF">
-		<box>
-			<pen lineWidth="0.5" lineColor="#000000"/>
-		</box>
-	</style>
-	<parameter name="approvalData" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
-	<parameter name="dateModified" class="java.util.Date"/>
-	<parameter name="whoModified" class="java.lang.String"/>
+	<subDataset name="tableDataSource" uuid="292df8b7-a9bd-4abf-ab43-a9dad73b7e0a">
+		<queryString>
+			<![CDATA[]]>
+		</queryString>
+		<field name="revision" class="java.lang.String"/>
+		<field name="approvedBy" class="java.lang.String"/>
+		<field name="transactionCompleted" class="java.util.Date"/>
+		<field name="transactedBy" class="java.lang.String"/>
+		<field name="planApprovalStatus" class="java.lang.String"/>
+		<field name="planItem" class="java.lang.String"/>
+		<field name="itemValue" class="java.lang.String"/>
+		<field name="planRevision" class="java.lang.Long"/>
+	</subDataset>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
-	<field name="description" class="java.lang.String"/>
-	<field name="code" class="java.lang.String"/>
-	<field name="businessUnit" class="java.lang.String"/>
+	<field name="completedBy" class="java.lang.String"/>
+	<field name="dateCompleted" class="java.util.Date"/>
+	<field name="approvalList" class="java.util.List"/>
 	<title>
 		<band splitType="Stretch"/>
 	</title>
 	<detail>
-		<band height="105" splitType="Stretch">
+		<band height="31">
+			<textField isBlankWhenNull="true">
+				<reportElement x="191" y="6" width="82" height="15" uuid="6f1d2696-5db4-4859-a2ae-e6c9c2c0db88"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{dateCompleted}]]></textFieldExpression>
+			</textField>
 			<staticText>
-				<reportElement x="323" y="11" width="57" height="16" uuid="87938e3a-656a-43ec-b75e-fc35ce0753e1"/>
+				<reportElement x="84" y="6" width="100" height="15" uuid="1978d73e-abac-4637-b38d-33f04cd47805"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font fontName="SansSerif" size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Date Completed]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="359" y="6" width="133" height="15" uuid="2767e2c2-5983-45c4-8355-1cb274e06097"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{completedBy}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="276" y="6" width="75" height="15" uuid="15bd1874-d469-4ca7-83f5-641ea07fff1f"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font size="8" isBold="true"/>
 				</textElement>
 				<text><![CDATA[Completed By]]></text>
 			</staticText>
-			<staticText>
-				<reportElement x="99" y="11" width="73" height="16" uuid="b4bf9c2d-1d4e-429c-ad69-8b733ba02fe6"/>
-				<textElement textAlignment="Right" verticalAlignment="Middle">
-					<font size="8" isBold="true"/>
-				</textElement>
-				<text><![CDATA[Date Completed]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="-1" y="41" width="68" height="21" uuid="edc74d0d-9c07-43e7-8633-56234ee54c0f"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8" isBold="true"/>
-				</textElement>
-				<text><![CDATA[Plan Item]]></text>
-			</staticText>
-			<line>
-				<reportElement x="1" y="60" width="539" height="2" uuid="8078e32b-24ed-4092-afe3-8055b0b19684"/>
-			</line>
-			<subreport>
-				<reportElement positionType="Float" x="0" y="64" width="540" height="35" isRemoveLineWhenBlank="true" uuid="0dd50ddf-0c23-460f-b4e4-2483652e792f">
-					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-				</reportElement>
-				<dataSourceExpression><![CDATA[$P{approvalData}]]></dataSourceExpression>
-				<subreportExpression><![CDATA["MfgPlanApprovalListSubReport.jasper"]]></subreportExpression>
-			</subreport>
-			<staticText>
-				<reportElement x="66" y="41" width="68" height="21" uuid="65bd8998-e6f0-4acf-bf17-1f98a3d4940e"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8" isBold="true"/>
-				</textElement>
-				<text><![CDATA[Item Value]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="133" y="41" width="68" height="21" uuid="5ef03221-3fd7-40f9-a8c8-c98603adf890"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8" isBold="true"/>
-				</textElement>
-				<text><![CDATA[Record Revision]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="200" y="40" width="68" height="21" uuid="afc9299e-1d4e-4556-9b00-c1dee4279bfc"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8" isBold="true"/>
-				</textElement>
-				<text><![CDATA[Responsibel for Approval]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="267" y="41" width="68" height="21" uuid="698a4f94-457e-43e5-a8fb-c5eb1c808e04"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8" isBold="true"/>
-				</textElement>
-				<text><![CDATA[Plan Revision]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="334" y="40" width="69" height="21" uuid="c1e81d9f-173f-4d8b-bc14-36d4f467253a"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8" isBold="true"/>
-				</textElement>
-				<text><![CDATA[Transaction Completed]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="402" y="41" width="69" height="21" uuid="0377198a-ca52-4531-8831-ca2c83b53433"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8" isBold="true"/>
-				</textElement>
-				<text><![CDATA[Transacted By]]></text>
-			</staticText>
-			<staticText>
-				<reportElement x="471" y="41" width="69" height="21" uuid="6fb5fa07-c647-4057-9113-6a61c1f859cd"/>
-				<textElement textAlignment="Center" verticalAlignment="Middle">
-					<font size="8" isBold="true"/>
-				</textElement>
-				<text><![CDATA[Aproval Status]]></text>
-			</staticText>
-			<textField>
-				<reportElement x="175" y="11" width="100" height="16" uuid="82871ee7-29f6-4a50-b975-d9431a4ac0bf"/>
-				<textElement verticalAlignment="Middle">
-					<font size="8"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$P{dateModified}]]></textFieldExpression>
-			</textField>
-			<textField>
-				<reportElement x="386" y="11" width="100" height="16" uuid="2cf852d7-d28f-4d83-a81a-476d53d177a8"/>
-				<textElement verticalAlignment="Middle">
-					<font size="8"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$P{whoModified}]]></textFieldExpression>
-			</textField>
+		</band>
+		<band height="50">
+			<componentElement>
+				<reportElement key="table" x="0" y="0" width="550" height="50" uuid="da55e76a-2041-4ef9-9478-1d822c8f96d4"/>
+				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" whenNoDataType="AllSectionsNoDetail">
+					<datasetRun subDataset="tableDataSource" uuid="7f02fb67-7c93-4e78-8ce6-a19b8db37ff1">
+						<dataSourceExpression><![CDATA[new JRBeanCollectionDataSource($F{approvalList})]]></dataSourceExpression>
+					</datasetRun>
+					<jr:column width="68" uuid="0d8857d7-bdce-4bd3-8889-0a65cf81b00c">
+						<jr:columnHeader height="30" rowSpan="1">
+							<staticText>
+								<reportElement x="0" y="0" width="68" height="28" uuid="be6f87ee-d303-41b0-b0eb-b7b141f46e80"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="8" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Plan Item]]></text>
+							</staticText>
+							<line>
+								<reportElement x="0" y="28" width="68" height="1" uuid="f77efdd2-8aa2-46a0-96ab-c16ef6f2b20f"/>
+							</line>
+						</jr:columnHeader>
+						<jr:detailCell height="20" rowSpan="1">
+							<textField>
+								<reportElement x="0" y="0" width="68" height="20" uuid="f8d8e5c5-d0bb-46e9-9307-13f54b73f82c"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="8"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{planItem}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="74" uuid="e9a67202-4042-445e-be64-5cf542ae5912">
+						<jr:columnHeader height="30" rowSpan="1">
+							<staticText>
+								<reportElement x="0" y="0" width="74" height="28" uuid="d5bc263f-bf6a-4d94-b3c9-1f9ae82d12a9"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="8" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Item Value]]></text>
+							</staticText>
+							<line>
+								<reportElement x="0" y="28" width="74" height="1" uuid="7feafb1c-27dd-48f7-aaab-c9a62646a435"/>
+							</line>
+						</jr:columnHeader>
+						<jr:detailCell height="20" rowSpan="1">
+							<textField>
+								<reportElement x="0" y="0" width="74" height="20" uuid="ef185ec8-abb2-46fd-8c5f-99f36bb0dfc5"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="8"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{itemValue}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="68" uuid="07b3bf45-5e4f-4083-9687-a9501aabafac">
+						<jr:columnHeader height="30" rowSpan="1">
+							<staticText>
+								<reportElement x="0" y="0" width="68" height="28" uuid="c04ef980-7148-45fe-b302-58d28980a694"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="8" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Record Revision]]></text>
+							</staticText>
+							<line>
+								<reportElement x="0" y="28" width="68" height="1" uuid="70739fca-1783-4390-9582-d0f5afbc509d"/>
+							</line>
+						</jr:columnHeader>
+						<jr:detailCell height="20" rowSpan="1">
+							<textField>
+								<reportElement x="0" y="0" width="68" height="20" uuid="feb032a4-ec1c-4e37-b790-92419cf2cb98"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="8"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{revision}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="68" uuid="5762add9-fc88-45fd-abb7-474ab4263e36">
+						<jr:columnHeader height="30" rowSpan="1">
+							<staticText>
+								<reportElement x="0" y="0" width="68" height="28" uuid="be67af84-f97f-4e9d-8418-525076d7a709"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="8" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Responsible for Approval]]></text>
+							</staticText>
+							<line>
+								<reportElement x="0" y="28" width="68" height="1" uuid="f3b512a4-1c15-492a-86e6-fb44487c4847"/>
+							</line>
+						</jr:columnHeader>
+						<jr:detailCell height="20" rowSpan="1">
+							<textField>
+								<reportElement x="0" y="0" width="68" height="20" uuid="946fda4c-520e-4b72-bf38-8276de9bf439"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="8"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{approvedBy}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="57" uuid="4e94bf9d-1d6b-4e1c-94c6-51059d079f9e">
+						<jr:columnHeader height="30" rowSpan="1">
+							<staticText>
+								<reportElement x="0" y="0" width="57" height="28" uuid="95518f0d-091b-48ca-ae2a-9ced94f7af56"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="8" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Plan Revision]]></text>
+							</staticText>
+							<line>
+								<reportElement x="0" y="28" width="57" height="1" uuid="7b437e2c-b4fc-496d-9b0b-d63c18174da3"/>
+							</line>
+						</jr:columnHeader>
+						<jr:detailCell height="20" rowSpan="1">
+							<textField>
+								<reportElement x="0" y="0" width="56" height="20" uuid="0b5b772c-899b-4858-a5a6-405a26bc8efc"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="8"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{planRevision}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="78" uuid="327ef972-4e39-481c-8b41-c47965f60ea3">
+						<jr:columnHeader height="30" rowSpan="1">
+							<staticText>
+								<reportElement x="0" y="0" width="78" height="28" uuid="00ee9164-1bf4-47d8-87c5-b265185a1838"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="8" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Transaction Completed]]></text>
+							</staticText>
+							<line>
+								<reportElement x="0" y="28" width="78" height="1" uuid="218f4b68-8123-4168-a7cb-77fb6a0089ad"/>
+							</line>
+						</jr:columnHeader>
+						<jr:detailCell height="20" rowSpan="1">
+							<textField>
+								<reportElement x="0" y="0" width="78" height="20" uuid="b394ba13-52a2-4608-98c9-8803a53781d8"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="8"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{transactionCompleted}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="68" uuid="f36d09f1-72bd-48ba-a733-1a515aed876b">
+						<jr:columnHeader height="30" rowSpan="1">
+							<staticText>
+								<reportElement x="0" y="0" width="68" height="30" uuid="9a76586c-7a4a-4ec9-8037-20cae8f758c7"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="8" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Transacted By]]></text>
+							</staticText>
+							<line>
+								<reportElement x="0" y="28" width="68" height="1" uuid="a20cd942-126d-4a71-ba3f-a70a8d78cc96"/>
+							</line>
+						</jr:columnHeader>
+						<jr:detailCell height="20" rowSpan="1">
+							<textField>
+								<reportElement x="0" y="0" width="68" height="20" uuid="c2b18c37-ebb1-4d23-b878-b278453ca216"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="8"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{transactedBy}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+					<jr:column width="69" uuid="2607b70e-b280-46fb-b86a-42e48a3d0772">
+						<jr:columnHeader height="30" rowSpan="1">
+							<staticText>
+								<reportElement x="0" y="0" width="69" height="28" uuid="e43f19eb-4469-4722-ad02-fcc1742418e6"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="8" isBold="true"/>
+								</textElement>
+								<text><![CDATA[Approval Status]]></text>
+							</staticText>
+							<line>
+								<reportElement x="0" y="28" width="69" height="1" uuid="5e3cee03-105c-4458-9ca7-6b4648ad6664"/>
+							</line>
+						</jr:columnHeader>
+						<jr:detailCell height="20" rowSpan="1">
+							<textField>
+								<reportElement x="0" y="0" width="69" height="20" uuid="e04a751d-6c17-498b-8c04-a4d8e5b26027"/>
+								<textElement textAlignment="Center" verticalAlignment="Middle">
+									<font size="8"/>
+								</textElement>
+								<textFieldExpression><![CDATA[$F{planApprovalStatus}]]></textFieldExpression>
+							</textField>
+						</jr:detailCell>
+					</jr:column>
+				</jr:table>
+			</componentElement>
 		</band>
 	</detail>
 </jasperReport>
