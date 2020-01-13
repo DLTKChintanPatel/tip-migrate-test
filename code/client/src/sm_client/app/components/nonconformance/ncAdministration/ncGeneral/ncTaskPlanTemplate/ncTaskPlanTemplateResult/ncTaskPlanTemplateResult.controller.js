@@ -5,6 +5,9 @@ import ncTaskPlanTemplateController from '../ncTaskPlanTemplate.controller';
 import GridController from '../../../../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../../../../grid/grid.controller';
 import { openNcTaskCodeFindForm } from '../../../../../common/ncTaskCodeFindForm/ncTaskCodeFindForm.controller';
+import {
+    openPersonApprovalGroupModal
+} from '../../../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
     constructor(ncTaskPlanTemplateResultService, dataService, $state, nctaskplantemplatedomain, $stateParams, $q, $scope, $compile, $timeout) {
@@ -498,6 +501,37 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
                         },
                     ];
                 }
+                if (col.dataField === 'assignTo') {
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.assignTo) {
+                            container.append(`${options.data.assignTo} `);
+                        } else {
+                            container.append(`${""} `);
+                        }
+                        if (options.data.businessUnit == self.userData.businessUnit) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $("<div class='cell-findform-editbox'>")
+                            .dxTextBox({
+                                "value":          options.data.assignTo,
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                    self.taskCodeDataEdited = true;
+                                    options.data.assignTo = e.value;
+                                    self.refreshDataGrid();
+                                }
+                            }).appendTo(cellElement);
+                        if (options.data.businessUnit == self.userData.businessUnit ) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right cell-findform-edit" 
+                            style="pointer-events: auto;cursor: pointer;" ng-click = "vm.openPersonApprovalGroupModal(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
+                    };
+                }
             });
         };
 
@@ -535,6 +569,11 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
         };
 
         return gridConfig;
+    }
+
+    refreshDataGrid() {
+        let dataGrid = getGridInstance(this.gridListContainer);
+        dataGrid.refresh();
     }
 
     loadTaskCodeDetails(newRow) {
@@ -616,11 +655,31 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
             this.templateNameNewRecord = true;
         }
     }
+
+    openPersonApprovalGroupModal(index) {
+        let datagrid = getGridInstance(this.gridListContainer);
+        this.LocationGridkey = datagrid.getKeyByRowIndex(index);
+        //this.gridDataCopyBeforeInserting = angular.copy(this.templateTaskCodeGridData);
+        this.oldRecord = this.LocationGridkey;
+
+        openPersonApprovalGroupModal(this, 'LOGIN_OR_APPROVAL_GROUP', false, false);
+    }
+
+    approvalGroupFindFormGridClickOK(selectedRow) {
+        angular.element('#findAssigneeModel').modal('hide');
+        if (selectedRow && selectedRow[0]) {
+            if (selectedRow[0].apprGrp || selectedRow[0].description) {
+                this.LocationGridkey.assignTo = selectedRow[0].apprGrp;
+                this.taskCodeDataEdited = true;
+            } else if (selectedRow[0].loginId) {
+                this.LocationGridkey.assignTo = selectedRow[0].loginId;
+                this.taskCodeDataEdited = true;
+            }
+        }
+    }
     //Find Form End
 
     saveNctaskCodeTemplateData(data) {
-        this.taskCodeDataEdited = false;
-        this.templateNameNewRecord = false;
         this.newRec = this.selectedTaskCodeIndex;
 
         let params = {
@@ -687,17 +746,17 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
                         this.loadTaskCodeTemplateData();
                     }
                 } else {
-                    this.warningMessage = result.data.message;
+                    this.warningMessage = this.vari[0][result.data.message] || result.data.message;
                     angular.element('#taskCodeDataWarningModal').modal('show');
                 }
             } else {
                 if (this.multiSelectTaskCodeFindForm) {
-                    this.taskCodeDataEdited = false;
-                    this.templateNameNewRecord = false;
                     this.multiSelectTaskCodeFindForm = false;
                 }
                 this.templateTaskCodeGridData = result.data.taskPlanTemplateNameData;
                 this.domain.taskPlanTemplateNameData = result.data.taskPlanTemplateNameData;
+                this.taskCodeDataEdited = false;
+                this.templateNameNewRecord = false;
                 getGridInstance(this.gridListContainer).refresh();
             }
         });

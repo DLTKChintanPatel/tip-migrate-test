@@ -80,11 +80,9 @@ class caTaskPlanTemplateResultService {
                 "cssClass":     'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'assignTo',
-                "caption":      lang.ASSIGNED_TO,
-                "allowEditing": false,
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'assignTo',
+                "caption":   lang.ASSIGNED_TO
             },
         ];
         return columns;
