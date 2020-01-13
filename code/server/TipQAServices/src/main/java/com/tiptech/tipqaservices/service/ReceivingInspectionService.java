@@ -2099,7 +2099,9 @@ public class ReceivingInspectionService {
             riRecord.setStartedBy(userInfo.getLoginId());
             riRecord.setInspBy(userInfo.getLoginId());
             riRecord.setWhoModified(userInfo.getLoginId());
-
+            if("T".equals(riRecord.getFromHost())) {
+                riRecord.setHostInspId(riRecord.getHostInspId() == null ? 1L : riRecord.getHostInspId() + 1);
+            }
             receivingDAO.saveRiRecord(session, riRecord);
 
             List<RiSubTierAssociation> riSubTierAssociations = req.getRiSubTierAssociations();
@@ -3151,7 +3153,9 @@ public class ReceivingInspectionService {
             if(isNew) {
                 riRecord.setDateCreated(utilDAO.getDBCurrentDate());
             }
-
+            if("T".equals(riRecord.getFromHost())) {
+                riRecord.setHostInspId(riRecord.getHostInspId() == null ? 1L : riRecord.getHostInspId() + 1);
+            }
             receivingDAO.saveRiRecord(session, riRecord);
             if(isNew){
                 SrReceiver newSrRecRecord = new SrReceiver();
@@ -4674,7 +4678,9 @@ public class ReceivingInspectionService {
             updateInventoryOnInspectionComplete(riRecord, req.getTransactList(), businessUnit);
         }
         riRecord.setWhoModified(userInfo.getLoginId());
-        
+        if("T".equals(riRecord.getFromHost())) {
+            riRecord.setHostInspId(riRecord.getHostInspId() == null ? 1L : riRecord.getHostInspId() + 1);
+        }
         session.clear();
         receivingDAO.saveRiRecord(session, riRecord);
         response.setRiRecord(riRecord);

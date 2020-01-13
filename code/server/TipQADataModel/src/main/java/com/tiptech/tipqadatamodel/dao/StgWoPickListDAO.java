@@ -1,4 +1,4 @@
-// LINT_TAG 747E94D7ED9EDA81FDA1EDC3CF7426A4FA04D0CE1521CC59D8FB21E899F2BCAC
+// LINT_TAG D4F51416CE62CB7181F13DEA97C943C8534D1787908429CA135563C313DC678
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -407,7 +407,7 @@ public class StgWoPickListDAO {
                     "SN_LOWER_LEVEL.LLSN, " +
                     "SN_LOWER_LEVEL.UL_REV");
         }
-        sql.append(" ULSN, UL_SERIAL_NUMBER, UL_PART_NUMBER, SN_UPPER_LEVEL.UL_REV, UL_QUANTITY, SN_UPPER_LEVEL.UL_REV ");
+        sql.append(" ULSN, UL_SERIAL_NUMBER, UL_PART_NUMBER, SN_UPPER_LEVEL.UL_REV, UL_QUANTITY, SN_UPPER_LEVEL.UL_REV oldUlRev");
         sql.append(" FROM SN_UPPER_LEVEL, G_ITEM_MASTER, G_OPERATION ");
         if(isLower) {
             sql.append(" , SN_LOWER_LEVEL ");

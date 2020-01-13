@@ -1,3 +1,4 @@
+// LINT_TAG A7309EC718EB8F2ADB93F8882309AF4F9B27D1FC436909771D3A5A501BB78B51
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
@@ -55,7 +56,7 @@ public class SFEQueryService {
             logger.debug("saveUserQuery cleared: " + Integer.toString( cnt ) );
         }
         
-        QSavedQuery sq = queryDAO.saveQuery(userInfo.getLoginId(), req.getId(), req.getName(), req.getQueryType(), req.getqDefault(), req.getConditions());
+        QSavedQuery sq = queryDAO.saveQuery(userInfo.getLoginId(), req.getId(), req.getName(), req.getQueryType(), req.getqDefault(), req.getConditions(), req.getSavePublic());
         response.setId(sq.getId());
         
         return response;

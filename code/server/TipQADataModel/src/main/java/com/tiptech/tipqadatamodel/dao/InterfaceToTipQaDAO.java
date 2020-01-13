@@ -1,4 +1,4 @@
-// LINT_TAG 666EBE9DF37D9DCDDA854DD87D163E004C8D41DE1A8BF5DA6F7C240797D9E0A4
+// LINT_TAG CC567F3EE2AAC106587D51B8A4B7C7603B829354EB295A44C232307716A125F0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1952,6 +1952,8 @@ public class InterfaceToTipQaDAO {
 
                         gWorkOrder.setRoutingFromHost("T");
                         gWorkOrder.setRouteReleased("T");
+                        gWorkOrder.setDateModifiedRouting(dateUtils.getCurrentDBDate());
+                        gWorkOrder.setWhoModifiedRouting(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                         String mrpRouteRev = gRouteCodeDAO.getMaxMrpRouteRev(gWorkOrder.getWorkOrder(), gWorkOrder.getBusinessUnit());
                         gWorkOrder.setMrpRouteRev(mrpRouteRev);
                         Long routeRev =  gWorkOrder.getRouteRev();

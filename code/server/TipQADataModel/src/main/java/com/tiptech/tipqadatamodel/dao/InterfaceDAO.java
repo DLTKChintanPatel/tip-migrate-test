@@ -1,4 +1,4 @@
-// LINT_TAG FD4634D2E7F09A4FF70B369AFAB2C272424D2C43B411ABFD83CEADD5F5F8B1EC
+// LINT_TAG CE09275A7CCD43A2138CEC04DB00E876B313285EAFE28B4C4756BCB2FFF4D0F8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -558,6 +558,7 @@ public class InterfaceDAO {
             sql.append("from G_AGENT_STATUS_V V");
             sql.append("  where V.BUSINESS_UNIT = :businessUnit ");
             sql.append("  and V.SERVICE_TYPE = :serviceType ");
+            sql.append("  and V.INTERFACE_TYPE = :interfaceType ");
             sql.append("  and AGENT_TYPE = :agentType ");
         } else {
             sql.append("select V.*, P.MRP_VERSION ");
@@ -567,12 +568,14 @@ public class InterfaceDAO {
             sql.append("  and V.BUSINESS_UNIT = PB.BUSINESS_UNIT ");
             sql.append("  and V.BUSINESS_UNIT = :businessUnit ");
             sql.append("  and V.SERVICE_TYPE = :serviceType ");
+            sql.append("  and V.INTERFACE_TYPE = :interfaceType ");
             sql.append("  and AGENT_TYPE = :agentType ");
         }
 
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("serviceType", serviceType);
+        query.setParameter("interfaceType", interfaceType);
         query.setParameter("agentType", interfaceAgent);
 
         AgentInfoDTO response = null;

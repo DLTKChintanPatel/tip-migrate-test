@@ -1,4 +1,4 @@
-// LINT_TAG 3CE2CE82A852527E47E0E53AD9C3765075BFD0EE3AA613DE8EFDC47D84BF3B8B
+// LINT_TAG 48DCA26AE772B9B79530AD0B7651C13684BF88EE0276D9D0748B4B8C985F96D5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.QueryDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
 import com.tiptech.tipqadatamodel.dao.ZGlobalIdDAO;
@@ -17,10 +18,13 @@ import com.tiptech.tipqadatamodel.domain.QJoin;
 import com.tiptech.tipqadatamodel.domain.QOpGroup;
 import com.tiptech.tipqadatamodel.domain.QOperation;
 import com.tiptech.tipqadatamodel.domain.QSavedQuery;
+import com.tiptech.tipqadatamodel.domain.QSavedQuerySecGrpRel;
 import com.tiptech.tipqadatamodel.domain.QTypeFields;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.ChoicePairDTO;
+import com.tiptech.tipqadatamodel.dto.LoginIdSecurityGroupDTO;
 import com.tiptech.tipqadatamodel.dto.QFieldDTO;
+import com.tiptech.tipqadatamodel.dto.QSavedQueryDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOperationDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
@@ -47,6 +51,7 @@ import java.util.Map;
 import java.util.Set;
 import java.util.Stack;
 import java.util.TreeMap;
+import java.util.stream.Collectors;
 import org.apache.commons.lang.StringUtils;
 import org.apache.commons.lang3.time.DateUtils;
 import org.apache.logging.log4j.LogManager;
@@ -85,6 +90,12 @@ public class QueryService {
 
     @Autowired
     private ZGlobalIdDAO zGlobalIdDAO;
+    
+    @Autowired
+    AccessControlDAO accessControlDAO;
+    
+    @Autowired
+    private com.tiptech.tipqadatamodel.util.DateUtils dateUtils;
 
     public QuerySetupDTO getQuerySetup(String qType) throws Exception {
         if ("RI_M".equals(qType)) {
@@ -127,9 +138,21 @@ public class QueryService {
     }
 
     public QueryUserSavedResponseDTO getUserSavedQueries(QueryUserSavedRequestDTO req) throws Exception {
-        QueryUserSavedResponseDTO response = new QueryUserSavedResponseDTO();
-        List<QSavedQuery> tlist = queryDAO.getSavedQueries(userInfo.getLoginId(), req.getQueryType());
-        response.setQueries(tlist);
+        List<LoginIdSecurityGroupDTO> secGroups = accessControlDAO.getLoginIdSecurityGroupListData(userInfo.getLoginId(), userInfo.getBusinessUnit());
+        List<Long> secGroupPkList = new ArrayList<>();
+        for (LoginIdSecurityGroupDTO elem : secGroups) {
+            secGroupPkList.add(elem.getAcIdSecGrpPk());
+        }
+        List<QSavedQuery> tlist = queryDAO.getPrivateAndPublicQueries(userInfo.getLoginId(), req.getQueryType(), secGroupPkList);
+        QueryUserSavedResponseDTO response = new QueryUserSavedResponseDTO(tlist);
+        List<QSavedQueryDTO> queries = response.getQueries();
+        for (QSavedQueryDTO q : queries) {
+            q.setSecurityGroups(queryDAO.getActiveQSavedQuerySecGrpRelList(q.getId()));
+        }
+        response.setQueries(queries);
+       
+        secGroups = secGroups.stream().filter(s -> "T".equals(s.getAllowMaintainPublicGrids())).collect(Collectors.toList());
+        response.setSecurityGroupList(secGroups);
         return response;
     }
 
@@ -141,8 +164,51 @@ public class QueryService {
     public QuerySaveResponseDTO saveUserQuery(QuerySaveRequestDTO req) throws Exception {
         QuerySaveResponseDTO response = new QuerySaveResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
-
-        QSavedQuery sq = queryDAO.saveQuery(userInfo.getLoginId(), req.getId(), req.getName(), req.getQueryType(), req.getqDefault(), req.getConditions());
+        
+        QSavedQuery sq = queryDAO.saveQuery(userInfo.getLoginId(), req.getId(), req.getName(), req.getQueryType(), req.getqDefault(), req.getConditions(), req.getSavePublic());
+        List<QSavedQuerySecGrpRel> existingSecGroups = queryDAO.getActiveQSavedQuerySecGrpRelList(sq.getId());
+        List<Long> updatedSecGroups = req.getSecurityGroups();
+        if ("T".equals(req.getSavePublic())) {
+            // Deactivate secGroups
+            
+            List<QSavedQuerySecGrpRel> needUpdate = existingSecGroups.stream()
+                    .filter(item -> updatedSecGroups.stream().filter(item2 -> item2 == item.getAcSecurityGroupPk()).collect(Collectors.toList()).size() < 1)
+                    .collect(Collectors.toList());
+            
+            Date currentDate = dateUtils.getCurrentDBDate();
+            
+            needUpdate.forEach(item -> {
+                item.setrStatus("I");
+                item.setDateModified(currentDate);
+                item.setWhoModified(userInfo.getLoginId());
+            });
+            
+            for (int i = 0; i < updatedSecGroups.size(); i++) {
+                boolean found = false;
+                for (int j = 0; j < existingSecGroups.size(); j++) {
+                    if (updatedSecGroups.get(i) == existingSecGroups.get(j).getAcSecurityGroupPk()) {
+                        found = true;
+                        break;
+                    }
+                }
+                if (!found) {
+                    QSavedQuerySecGrpRel newSecGrpRel = new QSavedQuerySecGrpRel();
+                    newSecGrpRel.setqSavedQueryId(sq.getId());
+                    newSecGrpRel.setrStatus("A");
+                    newSecGrpRel.setAcSecurityGroupPk(updatedSecGroups.get(i));
+                    newSecGrpRel.setWhoModified(userInfo.getLoginId());
+                    newSecGrpRel.setDateModified(currentDate);
+                    needUpdate.add(newSecGrpRel);
+                }
+            }
+            
+            if(needUpdate.size() > 0) {
+                queryDAO.saveOrUpdateObjects(needUpdate);
+            }
+            
+        } else if (req.getId() != 0) {
+            queryDAO.saveOrUpdateObjects(existingSecGroups);
+        }
         if("SM".equals(req.getQueryType()) && "T".equals(req.getqDefault())) {
             // run VNumber and put into userInfo
             QueryOptionsDTO qOptions = processQuery(sq);
@@ -153,12 +219,13 @@ public class QueryService {
         return response;
     }
 
-    public QueryDeleteResponseDTO deleteUserQuery(QueryDeleteRequestDTO req) {
+    public QueryDeleteResponseDTO deleteUserQuery(QueryDeleteRequestDTO req) throws Exception {
         QueryDeleteResponseDTO response = new QueryDeleteResponseDTO();
         QSavedQuery userQuery = queryDAO.getQueryById(req.getId());
         boolean result = false;
         if(userQuery.getOwnerId().equals(userInfo.getLoginId()) && userQuery.getqType().equals(req.getQueryType())) {
             result = queryDAO.deleteUserQuery(userQuery);
+            queryDAO.deavtivateAllSecGrp(req.getId());
         }
         response.setSuccess(result);
         return response;
