@@ -30,6 +30,7 @@ import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.dto.CaTaskPlanTemplateNameResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ContractLocationRelDTO;
 import com.tiptech.tipqadatamodel.dto.ContractProgramRelDTO;
 import com.tiptech.tipqadatamodel.dto.ContractProgramRelDeleteRequestDTO;
@@ -65,9 +66,11 @@ import com.tiptech.tipqadatamodel.dto.ProjectProgramRelDTO;
 import com.tiptech.tipqadatamodel.dto.SaveNcTaskPlanTemplateUpperDTO;
 import com.tiptech.tipqadatamodel.dto.TaskPlanTemplateLowerDTO;
 import com.tiptech.tipqadatamodel.dto.TemplateNameListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.validationAssignToDataResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MESSAGE_TYPE;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.ContractListRequestDTO;
 import com.tiptech.tipqaservices.dto.ContractListResponseDTO;
 import com.tiptech.tipqaservices.dto.ContractLocationDataResponseDTO;
@@ -136,7 +139,7 @@ import org.springframework.context.annotation.Scope;
 @Scope("singleton")
 public class NonconformanceGeneralService extends BaseDAO {
 
-    final static Logger logger = LogManager.getLogger(NonconformanceService.class);
+    final static Logger logger = LogManager.getLogger(NonconformanceGeneralService.class);
 
     @Autowired
     BusinessUnitService businessUnitService;
@@ -158,6 +161,9 @@ public class NonconformanceGeneralService extends BaseDAO {
     
     @Autowired
     private DateUtils dateUtils;
+    
+    @Autowired
+    private NonconformanceService nonconformanceService;
 
     public ContractListResponseDTO getContractList(ContractListRequestDTO request) {
         ContractListResponseDTO response = new ContractListResponseDTO();
@@ -366,12 +372,19 @@ public class NonconformanceGeneralService extends BaseDAO {
         return response;
     }
 
-    public NcTaskPlanTemplateNameResponseDTO saveNcTaskPlanTaskCodeTemplate(NcTaskPlanTaskCodeTemplateSaveRequestDTO request) {
+    public NcTaskPlanTemplateNameResponseDTO saveNcTaskPlanTaskCodeTemplate(NcTaskPlanTaskCodeTemplateSaveRequestDTO request) throws Exception {
         NcTaskPlanTemplateNameResponseDTO response = new NcTaskPlanTemplateNameResponseDTO();
 
         for (int i = 0; i < request.getTaskPlanTemplateLowerData().size(); i++) {
             NcTaskCode ncTaskCodeData = nonconformanceGeneralDAO.getNcTaskCodeData(request.getTaskPlanTemplateLowerData().get(i).getTaskCode(), request.getTaskPlanTemplateLowerData().get(i).getBusinessUnit());
             if (!isNull(ncTaskCodeData)) {
+                if(!isNullorEmpty(request.getTaskPlanTemplateLowerData().get(i).getAssignTo())){
+                    validationAssignToDataResponseDTO validationResp = nonconformanceService.validateAssignToData(request.getTaskPlanTemplateLowerData().get(i).getAssignTo());
+                    if(!isNullorEmpty(validationResp.getMessage())){
+                       response.setMessage(validationResp.getMessage());
+                       return response;
+                    }
+                }
                 if (request.getOldRecordKey() != 0) {
                     nonconformanceGeneralDAO.deleteTaskCodeTemplateData(request.getOldRecordKey());
                 }
