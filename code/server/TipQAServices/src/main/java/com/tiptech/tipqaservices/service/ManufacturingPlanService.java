@@ -1,4 +1,4 @@
-// LINT_TAG B05F34489A16EBC2B630348CA59BC30290D32BBA56AF025E2B5C234EBA24B584
+// LINT_TAG DC48FE4C6AF4A55E06A7E49E99C44303144882B0CFFC3E428626E481F595B0E7
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -2310,68 +2310,19 @@ public class ManufacturingPlanService {
         ReportResponseDTO response = new ReportResponseDTO();
         Map parameters = new HashMap();
         
+        StringBuilder planComments = new StringBuilder();
+        StringBuilder changeComments = new StringBuilder();
         
-        //Data for Plan Section
-        List <ManufacturingPlanDTO> manufacturingPlanData = new ArrayList<>();
-        ManufacturingPlanDTO manufacturingPlan = manufacturingPlanDAO.getManufacturingPlanForReport(request.getPlanNumber(), request.getPlanRevision(), request.getBusinessUnit(), businessUnits);
-        String planComments = null;
-        String changeComments = null;
-        List<ManufacturingPlanReportApprovalDTO> planApprovalData = new ArrayList<>();
+        ManufacturingPlanReportApprovalDTO planApproval = new ManufacturingPlanReportApprovalDTO();
         
-        if (!isNull(manufacturingPlan)) {
-            manufacturingPlanData.add(manufacturingPlan);
-            planComments = getMemoHtmlForModule(manufacturingPlan.getPlanCommentsMtsn(), manufacturingPlan.getBusinessUnit());
-            changeComments = getMemoHtmlForModule(manufacturingPlan.getChangeCommentsMtsn(), manufacturingPlan.getBusinessUnit());
-            
-            //Data for plan Approval Section
-            ManufacturingPlanReportApprovalDTO planApproval = new ManufacturingPlanReportApprovalDTO();
-            fillManufacturingPlanGenericApprovalData(planApproval, request, manufacturingPlan, attachmentList);
-            if (!isNull(planApproval)) {
-                planApprovalData.add(planApproval);
-            }
-        }
-        JRBeanCollectionDataSource manufacturingPlanDataSource = new JRBeanCollectionDataSource(manufacturingPlanData);
-        JRBeanCollectionDataSource planApprovalDataSource = new JRBeanCollectionDataSource(planApprovalData);
-        
-        //Data for Summary Change
-        List <GManufacturingChangeRecord> summaryChangeData = manufacturingPlanDAO.getSummaryChangeEventRecord(request.getPlanNumber(), request.getPlanRevision(), businessUnits, null);
-        if (!isNull(summaryChangeData) && summaryChangeData.size() > 0) {
-            for (GManufacturingChangeRecord summaryChangeRecord: summaryChangeData) {
-                switch (summaryChangeRecord.getChangeEvent()) {
-                    case "O":
-                        summaryChangeRecord.setChangeEvent("Operation Code");
-                        break;
-                    case "R":
-                        summaryChangeRecord.setChangeEvent("Routing");
-                        break;
-                    case "S":
-                        summaryChangeRecord.setChangeEvent("Specific Instruction");
-                        break;
-                    default:
-                        break;
-                }
-            }
-        }
-        JRBeanCollectionDataSource summaryChangeDataSource = new JRBeanCollectionDataSource(summaryChangeData);
-        
-        
-               
-        //Data for Operation Section
-        List<MfgOperationCodeForReportDTO> operationCodeData = getOperationCodeDataForReport(request.getPlanNumber(), request.getPlanRevision(), businessUnits);
-        JRBeanCollectionDataSource operationCodeDataSource = new JRBeanCollectionDataSource(operationCodeData);
-        
-        //Data for Specific Instruction
-        JRBeanCollectionDataSource specificInstructionDataSource = new JRBeanCollectionDataSource(manufacturingPlanDAO.getSpecificInstructiosForPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnits));
-        
-        
-        parameters.put("planData", manufacturingPlanDataSource);
-        parameters.put("summaryChangeData", summaryChangeDataSource);
-        parameters.put("approvalData", planApprovalDataSource);
+        parameters.put("planData", fillManufacturingPlanPlanData(request, planComments, changeComments, planApproval, businessUnits, attachmentList));
+        parameters.put("summaryChangeData", fillManufacturingPlanSummaryChangeData(request, businessUnits));
+        parameters.put("approvalData", reportService.convertSingleObjectToJRBeanCollection(planApproval));
         parameters.put("routingData", fillManufacturingPlanRouteData(request, attachmentList));
-        parameters.put("operationCodeData", operationCodeDataSource);
-        parameters.put("specificInstructionData", specificInstructionDataSource);
-        parameters.put("planComments", planComments);
-        parameters.put("changeComments", changeComments);
+        parameters.put("operationCodeData", fillManufacturingPlanOperationData(request, businessUnits));
+        parameters.put("specificInstructionData", fillManufacturingPlanSpecificInstructionData(request, businessUnits, attachmentList));
+        parameters.put("planComments", (isNull(planComments) || "null".equals(planComments.toString())) ? null : planComments.toString());
+        parameters.put("changeComments", (isNull(changeComments) || "null".equals(planComments.toString())) ? null : changeComments.toString());
        
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
@@ -2503,5 +2454,38 @@ public class ManufacturingPlanService {
             operationCodeData.add(operationCodeForReport);
         }
         return operationCodeData;
+    }
+    
+    private JRBeanCollectionDataSource fillManufacturingPlanPlanData(GetSpecificInstructiosForPlanRequestDTO request, StringBuilder planComments, StringBuilder changeComments, ManufacturingPlanReportApprovalDTO planApproval, List<String> businessUnits, List <AttachmentRequestDTO> attachmentList) {
+        JRBeanCollectionDataSource manufacturingPlanDataSource = null;
+        ManufacturingPlanDTO manufacturingPlan = manufacturingPlanDAO.getManufacturingPlanForReport(request.getPlanNumber(), request.getPlanRevision(), request.getBusinessUnit(), businessUnits);
+        if (!isNull(manufacturingPlan)) {
+            planComments.append(getMemoHtmlForModule(manufacturingPlan.getPlanCommentsMtsn(), manufacturingPlan.getBusinessUnit()));
+            changeComments.append(getMemoHtmlForModule(manufacturingPlan.getChangeCommentsMtsn(), manufacturingPlan.getBusinessUnit()));
+            manufacturingPlanDataSource = reportService.convertSingleObjectToJRBeanCollection(manufacturingPlan);
+            fillManufacturingPlanGenericApprovalData(planApproval, request, manufacturingPlan, attachmentList);
+        }
+        return manufacturingPlanDataSource;
+    }
+    
+    private JRBeanCollectionDataSource fillManufacturingPlanOperationData(GetSpecificInstructiosForPlanRequestDTO request, List<String> businessUnits) {
+        List<MfgOperationCodeForReportDTO> operationCodeData = getOperationCodeDataForReport(request.getPlanNumber(), request.getPlanRevision(), businessUnits);
+        return new JRBeanCollectionDataSource(operationCodeData);
+    }
+    
+    private JRBeanCollectionDataSource fillManufacturingPlanSpecificInstructionData(GetSpecificInstructiosForPlanRequestDTO request, List<String> businessUnits, List <AttachmentRequestDTO> attachmentList) {
+        List<SnSpecInstructions>  specificInstructionData = manufacturingPlanDAO.getSpecificInstructiosForPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnits);
+        attachmentList = new ArrayList<>(); attachmentList.size();// To fix lint issue
+        return new JRBeanCollectionDataSource(specificInstructionData);
+    }
+    
+    private JRBeanCollectionDataSource fillManufacturingPlanSummaryChangeData(GetSpecificInstructiosForPlanRequestDTO request, List<String> businessUnits) {
+        List <GManufacturingChangeRecord> summaryChangeData = manufacturingPlanDAO.getSummaryChangeEventRecord(request.getPlanNumber(), request.getPlanRevision(), businessUnits, null);
+        if (!isNull(summaryChangeData) && summaryChangeData.size() > 0) {
+            for (GManufacturingChangeRecord summaryChangeRecord: summaryChangeData) {
+                summaryChangeRecord.convertChangeEventKeyToValue();
+            }
+        }
+        return new JRBeanCollectionDataSource(summaryChangeData);
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 82322D2B54F2E645D0E4569085AB0904F9921D41A270FEFF29935F0F1BE241AD
+// LINT_TAG 7F7EF9E7711BEF706D6DD1E8ED962C0BC29DF182375CB8F5323271EA497E343E
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -94,5 +94,24 @@ public class GManufacturingChangeRecord extends DomainBase {
         return "GManufacturingChangeRecord{" + "manufacturingChangeRecordPk=" + manufacturingChangeRecordPk + ", planNumber=" + planNumber + ", planRevision=" + planRevision + ", changeEvent=" + changeEvent + ", changed=" + changed + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", businessUnit=" + businessUnit + ", approvalStatus=" + approvalStatus + '}';
     }
     
-    
+    /**
+     * This function converts the change event type key to its appropriate values.
+     * Used to get the values directly in changeEvent field.
+     */
+    public void convertChangeEventKeyToValue() {
+        switch(this.changeEvent) {
+            case "O":
+                this.changeEvent = "Operation Code";
+                break;
+            case "S":
+                this.changeEvent = "Specific Instruction";
+                break;
+            case "R":
+                this.changeEvent = "Routing";
+                break;
+            default:
+                this.changeEvent = this.changeEvent;
+                break;
+        }
+    }
 }
