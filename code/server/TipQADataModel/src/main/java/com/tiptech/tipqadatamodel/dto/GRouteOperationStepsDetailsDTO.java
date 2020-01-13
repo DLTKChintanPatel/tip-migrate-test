@@ -1,4 +1,4 @@
-// LINT_TAG 8B0871B50E46862E1DCFEFCB00DF28C8FC4468EEF3C2DF6C3CD178960E5A8CB0
+// LINT_TAG D89F91D8DBA8E3F47DFBD65CA7E37C4E2343697E02B67871F000BE8C12F36DFC
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -22,6 +22,11 @@ public class GRouteOperationStepsDetailsDTO {
     private Long routeNumber;
     private BigDecimal operationHours;
     private String businessUnit;
+    private String commonOperation;
+    private String reworkType;
+    private String deptCode;
+    private String workCenter;
+    private String priorityOverrideType;
 
     public GRouteOperationStepsDetailsDTO() {
     }
@@ -51,6 +56,11 @@ public class GRouteOperationStepsDetailsDTO {
         this.operationHours = element[i] != null ? new BigDecimal(((Number)element[i]).toString()) : BigDecimal.ZERO;
         i++;
         this.businessUnit = (String) element[i++];
+        this.commonOperation = (String) element[i++];
+        this.reworkType = (String) element[i++];
+        this.deptCode = (String) element[i++];
+        this.workCenter = (String) element[i++];
+        this.priorityOverrideType = (String) element[i++];
 
     }
 
@@ -188,6 +198,46 @@ public class GRouteOperationStepsDetailsDTO {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public String getCommonOperation() {
+        return commonOperation;
+    }
+
+    public void setCommonOperation(String commonOperation) {
+        this.commonOperation = commonOperation;
+    }
+
+    public String getReworkType() {
+        return reworkType;
+    }
+
+    public void setReworkType(String reworkType) {
+        this.reworkType = reworkType;
+    }
+
+    public String getDeptCode() {
+        return deptCode;
+    }
+
+    public void setDeptCode(String deptCode) {
+        this.deptCode = deptCode;
+    }
+
+    public String getWorkCenter() {
+        return workCenter;
+    }
+
+    public void setWorkCenter(String workCenter) {
+        this.workCenter = workCenter;
+    }
+
+    public String getPriorityOverrideType() {
+        return priorityOverrideType;
+    }
+
+    public void setPriorityOverrideType(String priorityOverrideType) {
+        this.priorityOverrideType = priorityOverrideType;
     }
     
 }
