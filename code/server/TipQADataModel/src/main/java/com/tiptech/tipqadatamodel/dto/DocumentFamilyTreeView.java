@@ -162,8 +162,8 @@ public class DocumentFamilyTreeView {
         return dmDocumentPk;
     }
 
-    public void setDmDocumentPk(long dmDocumentPk) {
-        this.dmDocumentPk = dmDocumentPk;
+    public void setDmDocumentPk(Long dmDocumentPk) {
+        this.dmDocumentPk = (dmDocumentPk == null) ? 0L : dmDocumentPk;
     }
 
     public long getDmsn() {
