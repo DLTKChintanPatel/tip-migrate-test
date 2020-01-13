@@ -1,4 +1,4 @@
-// LINT_TAG 825E817038C4989864CAD2263E947BB67E3123571EC725F07085E93885EC2D6E
+// LINT_TAG F139AA8E48197EEC2BBDB1A6579470588DAB05172F57C6BAB86C0F0684958912
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -119,6 +119,15 @@ public class SnTransactionsDTO {
      private String itemType;
      private String genNcNumber;
      private String priority;
+     private String workShift;
+
+    public String getWorkShift() {
+        return workShift;
+    }
+
+    public void setWorkShift(String workShift) {
+        this.workShift = workShift;
+    }
 
     public long getSnTransHistPk() {
         return snTransHistPk;

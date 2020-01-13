@@ -1,4 +1,4 @@
-// LINT_TAG C143EDA09B0C78EB52B7AABE2B42172DE9B603B30F37538BC6D60382F709AE84
+// LINT_TAG 7648F1BC5FFBA352FC67AE2A432EB61E5B65F38151BF1AD23CEE690A5CC07A2B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2517,6 +2517,8 @@ public class ShopFloorService {
         snTransHistRecord.setWhoUidConfirmed(null);
         snTransHistRecord.setWorkCenter(request.getCurrentWoOperationStep().getWorkCenter());
         snTransHistRecord.setWorkOrder(request.getWorkOrderOperationStep().getWorkOrder());
+        AcIdsBum acIdsBum = accessControlDAO.getAcIdsBumByLoginIdAndBusinessUnit(userInfo.getLoginId(), request.getWorkOrderOperationStep().getBusinessUnit());
+        snTransHistRecord.setWorkShift(acIdsBum.getWorkShift());
         return snProcDAO.saveSnTransHist(snTransHistRecord);
     }
     
