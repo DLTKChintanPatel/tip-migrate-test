@@ -1,4 +1,4 @@
-// LINT_TAG 3FC7F422FE144DB9F8882F3C845162B04990E65BB7C8B8E6E4C94DE6AF15A1CA
+// LINT_TAG BABA227FCFF702885DBA26EDD115524210F7096409F6554E8A22B408155D2AE9
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -237,14 +237,14 @@ class TraceableResultController extends RIResultController {
         gridConfig.customizeColumns = (columns, index) => {
             superCustomizeColumns(columns, index);
             $.each(columns, (index_, col) => {
-                if (col.dataField === 'riNcsn') {
+                if (col.dataField === 'ncnumber') {
                     col.cellTemplate = (container, options) => {
-                        if (options.data.riNcsn) {
-                            container.append(`${options.data.riNcsn} `);
+                        if (options.data.ncnumber) {
+                            container.append(`${options.data.ncnumber} `);
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.riNcsn) {
+                        if (options.data.ncnumber) {
                             container.append(this.$compile(`<i class="fa fa-external-link pull-right cell-external-link" ng-click="vm.navigateToLinkedDocument(${options.rowIndex})"></i>`)(this.scope));
                         }
                     };
@@ -256,8 +256,9 @@ class TraceableResultController extends RIResultController {
 
     navigateToLinkedDocument(rowIndex) {
         let row = this.getFilteredCaLinkedDocumentData()[rowIndex];
-        if (row.riNcsn) {
-            this.$state.go('app.nonconformance.ncidentification', { "ncsn": row.riNcsn, "stateToReturn": this.$state.current.name });
+        let ncsn = this.getSnFromNumber(row.ncnumber);
+        if (ncsn) {
+            this.$state.go('app.nonconformance.ncidentification', { "ncsn": ncsn, "stateToReturn": this.$state.current.name });
         }
     }
 
