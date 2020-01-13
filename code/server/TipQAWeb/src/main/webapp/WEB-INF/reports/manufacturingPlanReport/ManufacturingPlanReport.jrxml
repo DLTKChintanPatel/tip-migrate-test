@@ -16,6 +16,8 @@
 	<parameter name="specificInstructionData" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="planComments" class="java.lang.String"/>
 	<parameter name="changeComments" class="java.lang.String"/>
+	<parameter name="dateModified" class="java.util.Date"/>
+	<parameter name="whoModified" class="java.lang.String"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -87,7 +89,17 @@
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<subreportExpression><![CDATA["BlankSubreport.jasper"]]></subreportExpression>
+				<subreportParameter name="dateModified">
+					<subreportParameterExpression><![CDATA[$P{dateModified}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="whoModified">
+					<subreportParameterExpression><![CDATA[$P{whoModified}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="approvalData">
+					<subreportParameterExpression><![CDATA[$P{approvalData}]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[new JREmptyDataSource()]]></dataSourceExpression>
+				<subreportExpression><![CDATA["MfgPlanApprovalSubReport.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
 		<band height="54">
