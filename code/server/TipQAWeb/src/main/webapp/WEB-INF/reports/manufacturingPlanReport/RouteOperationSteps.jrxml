@@ -111,7 +111,7 @@
 				<text><![CDATA[Inspection]]></text>
 			</staticText>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement x="384" y="79" width="160" height="15" isPrintWhenDetailOverflows="true" uuid="00ed7f14-5c49-4626-bdaa-f1fab7e7a183"/>
+				<reportElement x="387" y="79" width="158" height="15" isPrintWhenDetailOverflows="true" uuid="00ed7f14-5c49-4626-bdaa-f1fab7e7a183"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
@@ -125,7 +125,7 @@
 				<text><![CDATA[Manufacturing]]></text>
 			</staticText>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement x="384" y="94" width="160" height="15" isPrintWhenDetailOverflows="true" uuid="5ee39cc7-c490-44a1-b82a-8a32922c4828"/>
+				<reportElement x="387" y="94" width="158" height="15" isPrintWhenDetailOverflows="true" uuid="5ee39cc7-c490-44a1-b82a-8a32922c4828"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
@@ -139,7 +139,7 @@
 				<text><![CDATA[OSP]]></text>
 			</staticText>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement x="384" y="109" width="160" height="15" isPrintWhenDetailOverflows="true" uuid="7598d49e-5db1-4f2f-a852-380fdf9d8959"/>
+				<reportElement x="387" y="109" width="158" height="15" isPrintWhenDetailOverflows="true" uuid="7598d49e-5db1-4f2f-a852-380fdf9d8959"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
@@ -174,7 +174,7 @@
 				<textFieldExpression><![CDATA[$F{workCenter}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement x="384" y="4" width="160" height="15" isPrintWhenDetailOverflows="true" uuid="14b9f453-3cee-4d32-9d87-871a0517c378"/>
+				<reportElement x="387" y="4" width="158" height="15" isPrintWhenDetailOverflows="true" uuid="14b9f453-3cee-4d32-9d87-871a0517c378"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
@@ -195,7 +195,7 @@
 				<text><![CDATA[Operation Method]]></text>
 			</staticText>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement x="384" y="19" width="160" height="15" isPrintWhenDetailOverflows="true" uuid="f6f4a0ed-b899-459b-844b-36555321e306"/>
+				<reportElement x="387" y="19" width="158" height="15" isPrintWhenDetailOverflows="true" uuid="f6f4a0ed-b899-459b-844b-36555321e306"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
@@ -209,7 +209,7 @@
 				<text><![CDATA[Operation Code Description]]></text>
 			</staticText>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement x="384" y="34" width="160" height="15" isPrintWhenDetailOverflows="true" uuid="5eab0444-7f46-485c-912c-6bb7b0d5034f"/>
+				<reportElement x="387" y="34" width="158" height="15" isPrintWhenDetailOverflows="true" uuid="5eab0444-7f46-485c-912c-6bb7b0d5034f"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
@@ -223,7 +223,7 @@
 				<text><![CDATA[Operation Code Revision]]></text>
 			</staticText>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement x="384" y="49" width="160" height="15" isPrintWhenDetailOverflows="true" uuid="ff6a9573-bc93-4457-a715-d85453db025b"/>
+				<reportElement x="387" y="49" width="158" height="15" isPrintWhenDetailOverflows="true" uuid="ff6a9573-bc93-4457-a715-d85453db025b"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
@@ -265,7 +265,7 @@
 				<textFieldExpression><![CDATA[$F{reworkType}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement x="384" y="124" width="160" height="15" isPrintWhenDetailOverflows="true" uuid="eaff2c4c-aa69-469d-9a02-fcde48232901"/>
+				<reportElement x="387" y="124" width="158" height="15" isPrintWhenDetailOverflows="true" uuid="eaff2c4c-aa69-469d-9a02-fcde48232901"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
@@ -293,7 +293,7 @@
 				<text><![CDATA[Alternate Operation]]></text>
 			</staticText>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement x="384" y="64" width="160" height="15" isPrintWhenDetailOverflows="true" uuid="5b07a681-3f84-4e2b-9df8-7e7a0c2942bb"/>
+				<reportElement x="387" y="64" width="158" height="15" isPrintWhenDetailOverflows="true" uuid="5b07a681-3f84-4e2b-9df8-7e7a0c2942bb"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
