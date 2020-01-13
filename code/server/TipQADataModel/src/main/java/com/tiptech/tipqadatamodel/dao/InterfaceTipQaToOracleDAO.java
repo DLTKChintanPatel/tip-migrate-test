@@ -1,4 +1,4 @@
-// LINT_TAG 9BD63BCAD9A04B8450A140E60B7BE7A1DF66D734DA570084D41079B9B0514183
+// LINT_TAG E1A26DDBB0AF8D835E9FB8BF407A451AF03931F7AE17C49ED381C5F8D0DC8E7D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -298,8 +298,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                            response = true;
                            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                                 "Processed TCM Material Allocation Record: TCM Allocation Status used Transaction Type ID "+ gHostTrans.getHostOrderNumber() +" Interface Transaction ID"
-                                    + id + "  for Work "
-                                    + "Order " + gHostTrans.getHostOrderNumber() + ", Component Part Number " + gHostTrans.getPartNumber() + " Quantity:  "
+                                    + id + "  for Work Order " + gHostTrans.getQaOrderNumber() + ", Component Part Number " + gHostTrans.getPartNumber() + " Quantity:  "
                                     + gHostTrans.getQtyAccepted() +" Serial Number: "+ gHostTransDisp.getSerialNum() +" Lot Code: " ///Lot Code Naai...
                                     + " Lot Expiration Date:  " + gHostTransDisp.getShelfLifeExpire(),logs);
                         } catch (Exception e) {
@@ -311,7 +310,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                             String stackTrace =  AgentUtil.getStackTraceMessage(e);
                             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                 "TCM Material Allocation Record Failed: TCM Allocation Status used Transaction Type ID "+ gHostTrans.getHostOrderNumber() +" Interface Transaction ID "
-                                        + id +" for Work Order  " + gHostTrans.getHostOrderNumber()
+                                        + id +" for Work Order  " + gHostTrans.getQaOrderNumber()
                                         + ",Component Part Number " + gHostTrans.getPartNumber() + " Quantity: " + gHostTrans.getQtyAccepted() +"Serial Number: "+ gHostTransDisp.getSerialNum() +" Lot Code: <LOT> Lot "
                                         + "Expiration Date: " + gHostTransDisp.getShelfLifeExpire() + " " + e.getMessage() ,logs, stackTrace);
                         }
