@@ -1,4 +1,4 @@
-// LINT_TAG DA250196EFC5EF4FBA63C22979434874FD36B8AA44B39B85A527C7692013F51B
+// LINT_TAG 11C3D75D5BA17E6D04FDD06D4908E15B2D782A26FB93EF31739B80C9107E9D0A
 'use strict';
 import $log from 'hlog';
 import CommodityToCommonRelation from '../riCommodityToCommonRelation.controller';
@@ -227,6 +227,14 @@ class RiCommodityToCommonCritController extends CommodityToCommonRelation {
         dataGrid.selectRows(this.currentSelectedRecord, false);
     }
 
+    oneIfNull(x) {
+        if (x === null || x === undefined || x === '') {
+            return 1;
+        } else {
+            return x;
+        }
+    }
+
     initDragging($gridElement, self) {
         $gridElement.find('.myRow').draggable({
             "cursor": "move",
@@ -253,20 +261,27 @@ class RiCommodityToCommonCritController extends CommodityToCommonRelation {
                 targetIndex = self.riCommodityToCommonCritListGridData.indexOf(targetRowKey);
                 let draggingSequence = null;
                 let targetSequence = null;
-                draggingSequence = draggingRowKey.critCodeOrder;
-                targetSequence = targetRowKey.critCodeOrder;
+                draggingSequence = self.oneIfNull(draggingRowKey.critCodeOrder);
+                targetSequence = self.oneIfNull(targetRowKey.critCodeOrder);
                 var  draggingDirection = (targetSequence < draggingSequence) ? 1 : -1;
                 var moveTo = angular.copy(self.riCommodityToCommonCritListGridData[targetIndex]);
 
                 const changedCriterias = [];
                 for (var dataIndex = 0; dataIndex < self.riCommodityToCommonCritListGridData.length; dataIndex++) {
-                    if ((self.riCommodityToCommonCritListGridData[dataIndex].critCodeOrder > Math.min(targetSequence, draggingSequence)) && (self.riCommodityToCommonCritListGridData[dataIndex].critCodeOrder < Math.max(targetSequence, draggingSequence))) {
-                        self.riCommodityToCommonCritListGridData[dataIndex].critCodeOrder += draggingDirection;
-                        changedCriterias.push(self.riCommodityToCommonCritListGridData[dataIndex]);
+                    let item = self.riCommodityToCommonCritListGridData[dataIndex];
+                    let order = self.oneIfNull(item.critCodeOrder);
+                    if (order > Math.min(targetSequence, draggingSequence) && order < Math.max(targetSequence, draggingSequence)) {
+                        if (draggingDirection > 0 || order > 1) {
+                            item.critCodeOrder = order + draggingDirection;
+                        }
+                        changedCriterias.push(item);
                     }
                 }
-                self.riCommodityToCommonCritListGridData[targetIndex].critCodeOrder += draggingDirection;
-                self.riCommodityToCommonCritListGridData[draggingIndex].critCodeOrder = moveTo.critCodeOrder;
+                let moveToCritCodeOrder = self.oneIfNull(moveTo.critCodeOrder);
+                if (moveToCritCodeOrder > 1 || draggingDirection > 0) {
+                    self.riCommodityToCommonCritListGridData[targetIndex].critCodeOrder = moveToCritCodeOrder + draggingDirection;
+                }
+                self.riCommodityToCommonCritListGridData[draggingIndex].critCodeOrder = moveToCritCodeOrder;
                 changedCriterias.push(self.riCommodityToCommonCritListGridData[targetIndex]);
                 changedCriterias.push(self.riCommodityToCommonCritListGridData[draggingIndex]);
                 $gridElement.dxDataGrid("instance").refresh();
@@ -303,7 +318,7 @@ class RiCommodityToCommonCritController extends CommodityToCommonRelation {
             } else if (!this.multiSelectCommonCritFindForm) {
                 this.locationGridKey.critCode = selectedCriterias[0].critCode;
                 this.locationGridKey.critDesc = selectedCriterias[0].critDesc;
-                this.locationGridKey.critCodeOrder = selectedCriterias[0].critCodeOrder;
+                // this.locationGridKey.critCodeOrder = selectedCriterias[0].critCodeOrder;
                 this.locationGridKey.businessUnit = this.userData.businessUnit;
                 this.locationGridKey.origBusinessUnit = selectedCriterias[0].businessUnit;
                 this.locationGridKey.rStatus = 'A';
@@ -312,11 +327,12 @@ class RiCommodityToCommonCritController extends CommodityToCommonRelation {
                 this.relationDataEdited = true;
             } else {
                 const newCriterias = [];
+                const maxCritCodeOrder = this.getMaxCritCodeOrder();
                 for (let i = 0;i < selectedCriterias.length ; i++) {
                     let criteriaObj = {
                         "critCode":         selectedCriterias[i].critCode,
                         "critDesc":         selectedCriterias[i].critDesc,
-                        "critCodeOrder":    selectedCriterias[i].critCodeOrder,
+                        "critCodeOrder":    maxCritCodeOrder + 1 + i,
                         "origBusinessUnit": selectedCriterias[i].businessUnit,
                         "businessUnit":     this.userData.businessUnit,
                         "commRefNum":       this.domain.getCurrentCommodityCodeData().commRefNum,
@@ -446,11 +462,19 @@ class RiCommodityToCommonCritController extends CommodityToCommonRelation {
         }
     }
 
+    getMaxCritCodeOrder () {
+        let maxCritCodeOrder = 0;
+        for (let item of this.riCommodityToCommonCritListGridData) {
+            maxCritCodeOrder = Math.max(maxCritCodeOrder, this.oneIfNull(item.critCodeOrder));
+        }
+        return maxCritCodeOrder;
+    }
+
     addCommodityCommonCrit() {
         const newCommodityToCommonCrit = {
             "critCode":         '',
             "critDesc":         '',
-            "critCodeOrder":    '',
+            "critCodeOrder":    this.getMaxCritCodeOrder() + 1,
             "origBusinessUnit": this.userData.businessUnit,
             "businessUnit":     this.userData.businessUnit,
             "commRefNum":       this.domain.getCurrentCommodityCodeData().commRefNum,
