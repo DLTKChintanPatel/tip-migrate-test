@@ -27,6 +27,7 @@ class TcmTransactionOutController extends ComponentController {
         this.islocateMaterialDisabled = true;
         this.showInventoryItemNumber = false;
         this.visibleItems = [];
+        this.tcmSetup = {};
         if (!this.vari) {
             this.initLanguage($timeout);
         }
@@ -58,6 +59,7 @@ class TcmTransactionOutController extends ComponentController {
         this.getAllocationStatusList();
         this.resetScreen();
         this.initAttachmentBars();
+        this.getTcmSetup();
         this.tempInventoryGridData = [];
         this.materialExpirSupOverrides = [];
 
@@ -72,6 +74,15 @@ class TcmTransactionOutController extends ComponentController {
         this.currentSelectedAvailableMaterialRecord = {};
         this.availableMaterialList = [];
         this.availableMaterialAvailableQty = 0;
+    }
+
+    getTcmSetup() {
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.getTcmImSetup(params).then(data => {
+            this.tcmSetup = data.data.imSetup || {};
+        });
     }
 
     showLocateMaterialModal() {
@@ -515,7 +526,7 @@ class TcmTransactionOutController extends ComponentController {
                 if (data.message) {
                     this.showWarningMessage(data.message);
                 } else {
-                    if (data.transactionSnList) {
+                    if (data.transactionSnList && this.tcmSetup.autoGenLabel == 'T') {
                         this.printSheetList(data.transactionSnList);
                     }
                     this.resetScreen();

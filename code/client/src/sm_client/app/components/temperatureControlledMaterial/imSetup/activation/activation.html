@@ -1,0 +1,12 @@
+<div class="white-bk" style="padding:20px">
+	<div class="row">
+		<div class="col-md-5">
+			<label>{{vm.vari[0].AUTO_GENERATE_LABEL_FILE_WHEN_PERFORMING_A_TRANSACTION}}</label>
+		</div>
+		<div class="col-md-1">
+			<input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.currentSelectedRecord.autoGenLabel" ng-disabled="vm.isFieldReadOnly()" >
+		</div>
+	</div>
+</div>
+
+<tipnotificationtemplatefindform lang="vm.vari[0]" pagescope="vm"></tipnotificationtemplatefindform>

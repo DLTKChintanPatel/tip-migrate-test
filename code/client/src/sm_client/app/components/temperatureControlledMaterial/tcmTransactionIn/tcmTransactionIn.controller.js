@@ -26,6 +26,7 @@ class TcmTransactionInController extends ComponentController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.$timeout = $timeout;
         this.visibleItems = [];
+        this.tcmSetup = {};
         if (!this.vari) {
             this.initLanguage($timeout);
         }
@@ -57,8 +58,18 @@ class TcmTransactionInController extends ComponentController {
         this.getAllocationStatusList();
         this.resetScreen();
         this.initAttachmentBars();
+        this.getTcmSetup();
         this.tempInventoryGridData = [];
         this.materialExpirSupOverrides = [];
+    }
+
+    getTcmSetup() {
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.getTcmImSetup(params).then(data => {
+            this.tcmSetup = data.data.imSetup || {};
+        });
     }
 
     initAttachmentBars() {
@@ -323,7 +334,7 @@ class TcmTransactionInController extends ComponentController {
                         if (data.message) {
                             this.showWarningMessage(data.message);
                         } else {
-                            if (data.transactionPkList) {
+                            if (data.transactionPkList && this.tcmSetup.autoGenLabel == 'T') {
                                 this.printSheet(data.transactionPkList);
                             }
                             this.resetScreen();
