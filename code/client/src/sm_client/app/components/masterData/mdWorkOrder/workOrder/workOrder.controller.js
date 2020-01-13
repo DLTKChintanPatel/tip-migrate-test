@@ -1,4 +1,4 @@
-// LINT_TAG 681B3086B1B64F2D9E723FC3A175581015336E0640FE34D5128AFC3AB0DB689E
+// LINT_TAG 210117978D01D0CD3E33537EFA2419F5BFE10AFA42F088C1A3D5362DFFC7FAEA
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -193,7 +193,7 @@ class WorkOrderController extends MasterDataController {
                 "specificRoutingInit":  this.specificRoutingInit,
                 "skipSpecificRouting":  this.skipSpecificRouting,
                 "workOrderRecord":      this.convertDatesForServer(this.workOrderData),
-                "woOperationStepsList": this.opStepListGridDataS,
+                "woOperationStepsList": this.opStepListGridData,
                 "priority":             this.workOrderData.priority
             };
             var self = this;
