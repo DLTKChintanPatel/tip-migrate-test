@@ -103,6 +103,10 @@ public class MainMenuActionListeners implements ActionListener {
                 String content = new String(Files.readAllBytes(Paths.get(filePath)), StandardCharsets.UTF_8);
                 ConnectionSettings connectionSettings = DatabaseConnection.generateConnection();
                 Connection connection = DatabaseConnection.makeConnection(connectionSettings);
+
+                //Creating License related table if it is not exist in database.
+                DatabaseConnection.runSQLScripts(connectionSettings,connectionSettings.getDatabaseType(),"PostCreate");
+
                 DatabaseConnection.runSql(connection,content);
                 connection.close();
                 Log.appendLog("License  file " + fd.getFile() +  " applied sucessfully");

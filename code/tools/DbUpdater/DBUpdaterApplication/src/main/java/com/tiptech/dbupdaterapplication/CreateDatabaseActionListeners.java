@@ -205,7 +205,7 @@ public class CreateDatabaseActionListeners implements ActionListener {
             Log.appendLog("The database " + databaseName + " has been created successfully.\n");
 
             createDatabaseTablesFromHibernateFiles(connectionSettings);
-            DatabaseConnection.runSQLScripts(connectionSettings,databaseType,"PostCreate");
+
             if("default".equalsIgnoreCase(schemaType)) {
                 Log.appendLog("Executing scripts from default schema type.\n");
                 DatabaseConnection.runSQLScripts(connectionSettings,databaseType,"Default");
