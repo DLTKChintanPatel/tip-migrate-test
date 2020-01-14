@@ -1,4 +1,4 @@
-// LINT_TAG 7648F1BC5FFBA352FC67AE2A432EB61E5B65F38151BF1AD23CEE690A5CC07A2B
+// LINT_TAG B92BB8A280625A35F4F75EE884369F1C81C75033E8C641CA3B05A224C8136160
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2319,6 +2319,7 @@ public class ShopFloorService {
             }
             customDataCaptureService.performOperationCompletionTransaction(request.getCustomElementsData(), snTransHistSn, userInfo.getLoginId(), dateUtils.getCurrentDBDate(), clearFlag, null);
         }
+        this.updateSnTransToSpecificInstructionRelation(request);
         response = performCompletionUpdates(request);
         return response;
     }

@@ -17,6 +17,7 @@ public class ImSetup extends DomainBase {
     private String toolNumValidate;
     private String matlOverConsNotifTemplate;
     private Long imSetupPk;
+    private String autoGenLabel;
 
     public ImSetup() {
     }
@@ -116,4 +117,14 @@ public class ImSetup extends DomainBase {
     public String getMatlOverConsNotifTemplate() {
         return matlOverConsNotifTemplate;
     }
+
+    public String getAutoGenLabel() {
+        return autoGenLabel;
+    }
+
+    public void setAutoGenLabel(String autoGenLabel) {
+        this.autoGenLabel = autoGenLabel;
+    }
+    
+    
 }

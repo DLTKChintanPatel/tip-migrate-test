@@ -225,6 +225,8 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.beans.BeanUtils;
+import com.tiptech.tipqadatamodel.dto.validationAssignToDataResponseDTO;
+
 
 @Service(value = "CorrectiveActionService")
 @Scope("singleton")
@@ -378,6 +380,9 @@ public class CorrectiveActionService extends BaseDAO {
     
     @Autowired
     private GDllCodesDAO gDllCodesDao;
+    
+    @Autowired
+    private NonconformanceService nonconformanceService;
     
     public List<PortalCorrectiveActionResponseDTO> getPortalCorrectiveActionRecords(PortalRequestDTO dto) throws Exception {
 //        String businessUnit = null, custNum = null, supplier = null, supplierSite = null, caWhoResp = null;
@@ -2920,7 +2925,7 @@ public class CorrectiveActionService extends BaseDAO {
         return response;
     }
 
-    public CaTaskPlanTemplateNameResponseDTO saveCaTaskPlanCaCodeTemplate(CaTaskPlanCaCodeTemplateSaveRequestDTO request) {
+    public CaTaskPlanTemplateNameResponseDTO saveCaTaskPlanCaCodeTemplate(CaTaskPlanCaCodeTemplateSaveRequestDTO request) throws Exception {
         CaTaskPlanTemplateNameResponseDTO response = null;
 
         for (int i = 0; i < request.getTaskPlanTemplateLowerData().size() && isNull(response); i++) {
@@ -2932,6 +2937,14 @@ public class CorrectiveActionService extends BaseDAO {
                     response = new CaTaskPlanTemplateNameResponseDTO();
                     response.setMessage("DUPLICATE_CORRECTIVE_ACTION_CODE_EXIST");
                     return response;
+                }
+                if(!isNullorEmpty(request.getTaskPlanTemplateLowerData().get(i).getAssignTo())){
+                     validationAssignToDataResponseDTO validationResp = nonconformanceService.validateAssignToData(request.getTaskPlanTemplateLowerData().get(i).getAssignTo());
+                     if(!isNullorEmpty(validationResp.getMessage())){
+                         response = new CaTaskPlanTemplateNameResponseDTO();
+                        response.setMessage(validationResp.getMessage());
+                        return response;
+                     }
                 }
 //                if (request.getOldRecordKey() != 0) {
 //                    correctiveActionDAO.deleteCaCodeTemplateData(request.getOldRecordKey());

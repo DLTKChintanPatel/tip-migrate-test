@@ -1,9 +1,13 @@
+// LINT_TAG 8EDFC0231E92D4D184D366977044F08BD9D2A0E14DC4B8C92D94A22C4BB5566D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.dto;
+
+import com.tiptech.tipqadatamodel.domain.QSavedQuerySecGrpRel;
+import java.util.List;
 
 /**
  *
@@ -17,7 +21,9 @@ public class QSavedQueryDTO {
     private String qType;
     private String qDefault;
     private String qMachine;
+    private String savePublic;
     private String conditions;
+    private List<QSavedQuerySecGrpRel> securityGroups;
 
     public QSavedQueryDTO () {
     }
@@ -78,4 +84,19 @@ public class QSavedQueryDTO {
         this.conditions = conditions;
     }
 
+    public List<QSavedQuerySecGrpRel> getSecurityGroups() {
+        return securityGroups;
+    }
+
+    public void setSecurityGroups(List<QSavedQuerySecGrpRel> securityGroups) {
+        this.securityGroups = securityGroups;
+    }
+
+    public String getSavePublic() {
+        return savePublic;
+    }
+
+    public void setSavePublic(String savePublic) {
+        this.savePublic = savePublic;
+    }
 }

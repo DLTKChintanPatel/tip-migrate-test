@@ -1,4 +1,4 @@
-// LINT_TAG 395A8BFCDC5737DAA64D086F5DCC6C7D1C59FC5CBFE27136DA607D4819B1DA48
+// LINT_TAG 714CFC847F7528D24D975D478FBD2D50828AAB2E0D7F65BA479788DBE6DEE5DD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.domain.QJoin;
 import com.tiptech.tipqadatamodel.domain.QOpGroup;
 import com.tiptech.tipqadatamodel.domain.QOperation;
 import com.tiptech.tipqadatamodel.domain.QSavedQuery;
+import com.tiptech.tipqadatamodel.domain.QSavedQuerySecGrpRel;
 import com.tiptech.tipqadatamodel.domain.QTypeFields;
 import com.tiptech.tipqadatamodel.dto.QFieldDTO;
 import com.tiptech.tipqadatamodel.dto.QueryChoiceDTO;
@@ -46,7 +47,7 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Repository( value = "QueryDAO" )
 @Transactional
-public class QueryDAO {
+public class QueryDAO extends BaseDAO {
     
     final static Logger logger = LogManager.getLogger( QueryDAO.class );
     
@@ -464,7 +465,7 @@ public class QueryDAO {
         return changeCnt;
     }
     
-    public QSavedQuery saveQuery ( String login, Long id, String name, String qType, String qDefault, String conditions ) {
+    public QSavedQuery saveQuery ( String login, Long id, String name, String qType, String qDefault, String conditions, String savePublic ) {
         Session session = sessionFactory.getCurrentSession();
         if ( "T".equals( qDefault ) ) {
             int changeCnt = clearDefaultQuery( login, qType );
@@ -479,6 +480,7 @@ public class QueryDAO {
             newq.setqType( qType );
             newq.setqDefault( qDefault );
             newq.setConditions( conditions );
+            newq.setSavePublic(savePublic);
             session.save( newq );
             return newq;
         } else {
@@ -503,6 +505,7 @@ public class QueryDAO {
                 myq.setConditions(conditions);
                 myq.setName(name);
                 myq.setqDefault(qDefault);
+                myq.setSavePublic(savePublic);
                 //session.save(myq);
             } catch (NoResultException e) {
                 return null;
@@ -886,5 +889,55 @@ public class QueryDAO {
             throw(e);
         }
         return true;
+    }
+    
+    public List<QSavedQuerySecGrpRel> getActiveQSavedQuerySecGrpRelList(long id) throws Exception {
+	List<QueryCondition> conditions = new ArrayList<>();
+	conditions.add(new QueryCondition(ConditionType.EQ, "qSavedQueryId", id));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
+	return queryList(QSavedQuerySecGrpRel.class, conditions);
+    }
+    
+    public int deavtivateAllSecGrp(long id) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder( 2048 );
+        sql.append( "UPDATE Q_SAVED_QUERY_SEC_GRP_REL \n" );
+        sql.append( "SET R_STATUS = 'I' \n" );
+        sql.append( "WHERE Q_SAVED_QUERY_ID = :id \n" );
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("id", id);
+        int changeCnt = query.executeUpdate();
+        return changeCnt;
+    }
+    
+    public List<QSavedQuery> getPrivateAndPublicQueries(String login, String qType, List<Long> secGroupIdList) {
+        List<QSavedQuery> response = null;
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sb = new StringBuilder( 1024 );
+        sb.append(" SELECT DISTINCT a.ID, a.OWNER_ID, a.NAME, a.Q_TYPE, a.Q_DEFAULT, a.CONDITIONS, a.SAVE_PUBLIC \n");
+        sb.append(" FROM Q_SAVED_QUERY a \n");
+        sb.append(" LEFT JOIN Q_SAVED_QUERY_SEC_GRP_REL b ON \n");
+        sb.append(" ( a.ID = b.Q_SAVED_QUERY_ID ) \n");
+        sb.append(" WHERE a.Q_TYPE = :qType \n");
+        sb.append(" AND ((a.SAVE_PUBLIC = 'T' AND b.R_STATUS = 'A' AND b.AC_SECURITY_GROUP_PK IN :secGroupIdList \n)");
+        sb.append(" OR a.OWNER_ID = :login)");
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameter("qType", qType);
+        query.setParameterList("secGroupIdList", secGroupIdList);
+        query.setParameter("login", login);
+        List<Object[]> qlist = query.list();
+        response = new ArrayList<>();
+        for (Object item[] : qlist) {
+            QSavedQuery dto = new QSavedQuery();
+            dto.setId(((BigDecimal) item[0]).longValue());
+            dto.setOwnerId((String) item[1]);
+            dto.setName((String) item[2]);
+            dto.setqType((String) item[3]);
+            dto.setqDefault((String) item[4]);
+            dto.setConditions((String) item[5]);
+            dto.setSavePublic((String) item[6]);
+            response.add(dto);
+        }
+        return response;
     }
 }
