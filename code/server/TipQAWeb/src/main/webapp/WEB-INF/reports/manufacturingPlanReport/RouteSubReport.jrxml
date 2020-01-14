@@ -31,6 +31,17 @@
 	<title>
 		<band splitType="Stretch"/>
 	</title>
+	<columnHeader>
+		<band height="20">
+			<staticText>
+				<reportElement positionType="Float" mode="Opaque" x="195" y="3" width="160" height="16" backcolor="#A1A1A1" uuid="e3b48ffc-6a4d-4fc1-8843-9808fb79f0e5"/>
+				<textElement textAlignment="Center" markup="none">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Routing]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
 	<detail>
 		<band height="136">
 			<textField isBlankWhenNull="true">

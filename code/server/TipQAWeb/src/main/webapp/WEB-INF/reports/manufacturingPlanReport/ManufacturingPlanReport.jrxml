@@ -91,19 +91,12 @@
 				<subreportExpression><![CDATA["MfgPlanApprovalSubReport.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
-		<band height="54">
+		<band height="34">
 			<rectangle>
-				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="0" y="1" width="555" height="51" isPrintWhenDetailOverflows="true" uuid="49041bbb-e358-4267-8b78-402569a5e4b5"/>
+				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="0" y="0" width="555" height="34" isPrintWhenDetailOverflows="true" uuid="49041bbb-e358-4267-8b78-402569a5e4b5"/>
 			</rectangle>
-			<staticText>
-				<reportElement positionType="Float" mode="Opaque" x="189" y="3" width="160" height="16" backcolor="#A1A1A1" uuid="e3b48ffc-6a4d-4fc1-8843-9808fb79f0e5"/>
-				<textElement textAlignment="Center" markup="none">
-					<font size="12" isBold="true"/>
-				</textElement>
-				<text><![CDATA[Routing]]></text>
-			</staticText>
 			<subreport>
-				<reportElement positionType="Float" x="0" y="20" width="555" height="30" isRemoveLineWhenBlank="true" uuid="3cac14e3-0708-46cb-b48f-c804283f50ae">
+				<reportElement positionType="Float" x="0" y="2" width="555" height="30" isRemoveLineWhenBlank="true" uuid="3cac14e3-0708-46cb-b48f-c804283f50ae">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
