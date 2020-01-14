@@ -1,4 +1,4 @@
-// LINT_TAG 4BC3DC18188547B0CF3180ABE573EA9DF2E35F2C19D6842D4F1DB3180D98F6C4
+// LINT_TAG B56E868CC7E042F26797C146E497DABA1A91FA06DF87C7876A342A86867CDAA5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1719,11 +1719,14 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
         let userData = this.userData;
         let timeStamp = userData.firstName + ' ' + userData.lastName + ' ' + currentTime;
-        let input = document.getElementById( "resultRemarks" );
+        let input = document.getElementById( "resultRemarksContainer" );
 
-        if ( input == undefined ) {
+        if (!input) {
             return;
         }
+        // if ( this.domain.currentSelectedRICriteria && !this.domain.currentSelectedRICriteria.resultText ) {
+        //     return;
+        // }
         let scrollPos = input.scrollTop;
         let pos = 0; // holds current cursor position
         let browser = ( ( input.selectionStart || input.selectionStart == "0" ) ?
