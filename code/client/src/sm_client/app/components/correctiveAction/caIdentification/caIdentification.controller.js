@@ -1187,9 +1187,9 @@ class CaIdentificationController extends CorrectiveActionController {
                 "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isLookupIconVisible":     true,
+                "isNullIconVisible":       true,
+                "isValidationIconVisible": true
             },
             {
                 "id":                      "fracasIdentifier",
@@ -2099,7 +2099,7 @@ class CaIdentificationController extends CorrectiveActionController {
             this.setElementState("customerCanumber", "F", this.caType.custCaNumberValidate, (this.caType.requireCanumber == "P") ? "T" : "F");
             this.setElementState("customerDueDate", "F", this.caType.custDueDateValidate, "F", this.caType.editCustDueDateWoReverse);
             this.setElementState("customerNumber", !this.userData.restrictCustomer ? this.caType.lockCustomerNumber : "T", this.caType.customerNumberValidate, "F");
-            this.setElementState("dateSubmitToCust", "F", this.caType.dateSubmitToCustValidate, this.caType.forceCaDateIdentified, this.caType.editDateSubCustWoReverse);
+            this.setElementState("dateSubmitToCust", "F", this.caType.dateSubmitToCustValidate, 'F', this.caType.editDateSubCustWoReverse);
             this.setElementState("fracasIdentifier", "F'", this.caType.validateFracasIdentifier, "F", this.caType.editFracasWoReverse);
             this.setElementState("lotNumber", "F", this.caType.lotNumValidate, "F");
             this.setElementState("mfgPartNumber", "F", this.caType.manPartNumValidate, "F");
@@ -2117,7 +2117,7 @@ class CaIdentificationController extends CorrectiveActionController {
             this.setElementState("dateResponseReceived", "F", "F", "F", this.caType.editDateRespRecWoReverse);
             this.setElementState("caDateReq", this.domain.getCaPwadmin().allowDateResponseEdit == 'T' ? 'F' : 'T', "F", "F", this.caType.editDateRespDueWoReverse);
             this.setElementState("caExtension", this.domain.getCaPwadmin().allowDateExtendedEdit == 'T' ? 'F' : 'T', "F", "F", this.caType.editDateExtendedWoReverse);
-            this.setElementState("dateIdentified", "F", "F", "F");
+            this.setElementState("dateIdentified", "F", "F", this.caType.forceCaDateIdentified);
             let canViewCost = this.userData.showPartCost == "T" ? this.caType.costValidate : "D";
             this.setElementState("partStdCost", "F", canViewCost, "F");
             this.setElementState("workOrderCost", "F", canViewCost, "F");
@@ -2146,7 +2146,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 this.setElementState("caSupPn", "F", this.caType.supplierPartValidate, "F", "F");
                 this.setElementState("caPriority", "F", this.caType.priorityValidate, (this.caType.priorityRatingValidate == "P") ? "T" : "F", "F");
                 this.setElementState("customerDueDate", "F", this.caType.custDueDateValidate, "F", "F");
-                this.setElementState("dateSubmitToCust", "F", this.caType.dateSubmitToCustValidate, this.caType.forceCaDateIdentified, "F");
+                this.setElementState("dateSubmitToCust", "F", this.caType.dateSubmitToCustValidate, "F", "F");
                 this.setElementState("caProject", this.caType.lockProjectFld, this.caType.projectValidate, "F", "F");
             }
         }
@@ -2188,6 +2188,7 @@ class CaIdentificationController extends CorrectiveActionController {
             self.caType.validateFracasIdentifier = self.lookUpUIElementById.fracasIdentifier.validationType;
             self.caType.wcValidate = self.lookUpUIElementById.workCenter.validationType;
             self.caType.workSupervisorValidate = self.lookUpUIElementById.workSupervisor.validationType;
+            self.caType.dateSubmitToCustValidate = self.lookUpUIElementById.dateSubmitToCust.validationType;
             self.caTypeDomain.recordEdited = true;
             self.caTypeDomain.saveDataDisable = false;
         }
