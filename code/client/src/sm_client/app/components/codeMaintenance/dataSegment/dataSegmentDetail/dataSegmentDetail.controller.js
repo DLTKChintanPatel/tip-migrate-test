@@ -1,4 +1,4 @@
-// LINT_TAG 9F0C9A13DF2F528C77390DA125C41778D919B113C1EDD1336868B7822ABBBD17
+// LINT_TAG F83F55EAA1F7BB0082870E2F24FC197915AF9569BC85AFAB491E4ED2726CA584
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -149,19 +149,21 @@ class DataSegmentDetailController extends DataSegmentController {
     }
 
     filterSegmentTypeList() {
-        if ((this.segmentRecord.appliesToOperation == 'T' || this.segmentRecord.appliesToOperation == true) &&
-            (this.segmentRecord.appliesToAM != 'T' || this.segmentRecord.appliesToAM == false) &&
-            (this.segmentRecord.appliesToDM != 'T' || this.segmentRecord.appliesToDM == false) &&
-            (this.segmentRecord.appliesToGT != 'T' || this.segmentRecord.appliesToGT == false) &&
-            (this.segmentRecord.appliesToSN != 'T' || this.segmentRecord.appliesToSN == false) &&
-            (this.segmentRecord.appliesToCA != 'T' || this.segmentRecord.appliesToCA == false) &&
-            (this.segmentRecord.appliesToNC != 'T' || this.segmentRecord.appliesToNC == false) &&
-            (this.segmentRecord.appliesToRI != 'T' || this.segmentRecord.appliesToRI == false) &&
-            (this.segmentRecord.appliesToIP != 'T' || this.segmentRecord.appliesToIP == false) &&
-            (this.segmentRecord.appliesToCH != 'T' || this.segmentRecord.appliesToCH == false)) {
-            return this.segmentTypeList;
-        } else {
-            return this.segmentTypeList.filter(segmentType => segmentType.id != 'spcDataEntry');
+        if (this.segmentRecord) {
+            if ((this.segmentRecord.appliesToOperation == 'T' || this.segmentRecord.appliesToOperation == true) &&
+                (this.segmentRecord.appliesToAM != 'T' || this.segmentRecord.appliesToAM == false) &&
+                (this.segmentRecord.appliesToDM != 'T' || this.segmentRecord.appliesToDM == false) &&
+                (this.segmentRecord.appliesToGT != 'T' || this.segmentRecord.appliesToGT == false) &&
+                (this.segmentRecord.appliesToSN != 'T' || this.segmentRecord.appliesToSN == false) &&
+                (this.segmentRecord.appliesToCA != 'T' || this.segmentRecord.appliesToCA == false) &&
+                (this.segmentRecord.appliesToNC != 'T' || this.segmentRecord.appliesToNC == false) &&
+                (this.segmentRecord.appliesToRI != 'T' || this.segmentRecord.appliesToRI == false) &&
+                (this.segmentRecord.appliesToIP != 'T' || this.segmentRecord.appliesToIP == false) &&
+                (this.segmentRecord.appliesToCH != 'T' || this.segmentRecord.appliesToCH == false)) {
+                return this.segmentTypeList;
+            } else {
+                return this.segmentTypeList.filter(segmentType => segmentType.id != 'spcDataEntry' && segmentType.id != 'customDataCalculation' && segmentType.id != 'timeLapseEvent' && segmentType.id != 'timeControlled');
+            }
         }
     }
 
@@ -250,6 +252,23 @@ class DataSegmentDetailController extends DataSegmentController {
                 this.customDataCaptureView.push(this.previewElement);
             }
             this.loadPieceLevelDataCaptureGrid();
+        } else {
+            this.customDataCaptureView = [];
+            this.previewElement = {};
+            this.previewElement.elementType = null;
+
+            this.isCustomDataCalculation = false;
+            this.previewElement.isReadOnly = true;
+            this.previewElement.isVisible = false;
+            this.previewElement.canDelete = false;
+            /*
+                Badri 04/14 : Temporary solution to prevent the bad preview of radio group
+                till an engineer addresses it.
+            */
+            if ('radiogroup' != this.previewElement.elementType) {
+                this.customDataCaptureView.push(this.previewElement);
+            }
+            this.loadPieceLevelDataCaptureGrid();
         }
     }
 
@@ -327,10 +346,39 @@ class DataSegmentDetailController extends DataSegmentController {
         this.initializedAppliesTo = true;
     }
 
+    isAppliesToSelected () {
+        return this.segmentRecord &&
+                ((this.segmentRecord.appliesToAM != 'F' && this.segmentRecord.appliesToAM != false) ||
+                 (this.segmentRecord.appliesToCA != 'F' && this.segmentRecord.appliesToCA != false) ||
+                 (this.segmentRecord.appliesToCH != 'F' && this.segmentRecord.appliesToCH != false) ||
+                 (this.segmentRecord.appliesToDM != 'F' && this.segmentRecord.appliesToDM != false) ||
+                 (this.segmentRecord.appliesToGT != 'F' && this.segmentRecord.appliesToGT != false) ||
+                 (this.segmentRecord.appliesToIP != 'F' && this.segmentRecord.appliesToIP != false) ||
+                 (this.segmentRecord.appliesToNC != 'F' && this.segmentRecord.appliesToNC != false) ||
+                 (this.segmentRecord.appliesToOperation != 'F' && this.segmentRecord.appliesToOperation != false) ||
+                 (this.segmentRecord.appliesToRI != 'F' && this.segmentRecord.appliesToRI != false) ||
+                 (this.segmentRecord.appliesToSN != 'F' && this.segmentRecord.appliesToSN != false));
+    }
+
+    isNotAppliesToOperation () {
+        return this.segmentRecord &&
+                ((this.segmentRecord.appliesToAM != 'F' && this.segmentRecord.appliesToAM != false) ||
+                 (this.segmentRecord.appliesToCA != 'F' && this.segmentRecord.appliesToCA != false) ||
+                 (this.segmentRecord.appliesToCH != 'F' && this.segmentRecord.appliesToCH != false) ||
+                 (this.segmentRecord.appliesToDM != 'F' && this.segmentRecord.appliesToDM != false) ||
+                 (this.segmentRecord.appliesToGT != 'F' && this.segmentRecord.appliesToGT != false) ||
+                 (this.segmentRecord.appliesToIP != 'F' && this.segmentRecord.appliesToIP != false) ||
+                 (this.segmentRecord.appliesToNC != 'F' && this.segmentRecord.appliesToNC != false) ||
+                 (this.segmentRecord.appliesToRI != 'F' && this.segmentRecord.appliesToRI != false) ||
+                 (this.segmentRecord.appliesToSN != 'F' && this.segmentRecord.appliesToSN != false));
+    }
+
     dataModified() {
+        if (!this.isAppliesToSelected()) {
+            this.segmentElementType = null;
+        }
         this.domain.saveDataDisable = false;
-        this.segmentRecord.dataCaptureLevel =
-        (this.segmentRecord && this.selectedElementType && this.selectedElementType.id == 'customDataCalculation') ? 'O' : this.segmentRecord.dataCaptureLevel;
+        this.segmentRecord.dataCaptureLevel = (this.segmentRecord && this.selectedElementType && this.selectedElementType.id == 'customDataCalculation') ? 'O' : this.segmentRecord.dataCaptureLevel;
         this.domain.deleteDisable = true;
         this.domain.createNewDisable = true;
     }
@@ -813,24 +861,25 @@ class DataSegmentDetailController extends DataSegmentController {
     }
 
     canChangeDataCaptureLevel() {
-        return !(this.segmentRecord.appliesToOperation != true ||
-                                this.segmentRecord.appliesToAM == true ||
-                                this.segmentRecord.appliesToDM == true ||
-                                this.segmentRecord.appliesToGT == true ||
-                                this.segmentRecord.appliesToSN == true ||
-                                this.segmentRecord.appliesToCA == true ||
-                                this.segmentRecord.appliesToNC == true ||
-                                this.segmentRecord.appliesToCH == true ||
-                                this.segmentRecord.appliesToRI == true ||
-                                this.segmentRecord.appliesToIP == true ||
-                                this.selectedElementType.id == 'textarea' ||
-                                this.selectedElementType.id == 'attachmentbarWithTextarea' ||
-                                this.selectedElementType.id == 'timeControlled' ||
-                                this.selectedElementType.id == 'sectionHeader' ||
-                                this.selectedElementType.id == 'radiogroup' ||
-                                this.selectedElementType.id == 'spcDataEntry' ||
-                                this.selectedElementType.id == 'customDataCalculation' ||
-                                this.selectedElementType.id == 'timeLapseEvent');
+        return !(this.selectedElementType &&
+                    (this.segmentRecord.appliesToOperation != true ||
+                     this.segmentRecord.appliesToAM == true ||
+                     this.segmentRecord.appliesToDM == true ||
+                     this.segmentRecord.appliesToGT == true ||
+                     this.segmentRecord.appliesToSN == true ||
+                     this.segmentRecord.appliesToCA == true ||
+                     this.segmentRecord.appliesToNC == true ||
+                     this.segmentRecord.appliesToCH == true ||
+                     this.segmentRecord.appliesToRI == true ||
+                     this.segmentRecord.appliesToIP == true ||
+                     this.selectedElementType.id == 'textarea' ||
+                     this.selectedElementType.id == 'attachmentbarWithTextarea' ||
+                     this.selectedElementType.id == 'timeControlled' ||
+                     this.selectedElementType.id == 'sectionHeader' ||
+                     this.selectedElementType.id == 'radiogroup' ||
+                     this.selectedElementType.id == 'spcDataEntry' ||
+                     this.selectedElementType.id == 'customDataCalculation' ||
+                     this.selectedElementType.id == 'timeLapseEvent'));
     }
 
     openAuditTrailModal() {
