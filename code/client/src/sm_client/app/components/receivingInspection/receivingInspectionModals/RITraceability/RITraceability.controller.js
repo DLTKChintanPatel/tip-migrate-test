@@ -1,4 +1,4 @@
-// LINT_TAG DEFAE1D518A00457B5E3F495C3C566FE161A91A14F8BAF67FF7D93C783F51350
+// LINT_TAG 1317DDEA1A7A503ACD9756FA2E14991F1CC3FDCB5F136EAC6A47790B0B98F497
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -294,7 +294,8 @@ class RITraceabilityController extends ReceivingInspectionController {
     addTraceRow() {
         let dataGrid = getGridInstance(this.RTraceabilityGridContainer);
         let newTrace = {
-            "tempKey": this.RiTraceCount++
+            "tempKey": this.RiTraceCount++,
+            "isNew":   true
         };
         this.riTraceGridData.push(newTrace);
         this.currentSelectedTrace = newTrace;
@@ -308,7 +309,9 @@ class RITraceabilityController extends ReceivingInspectionController {
         let idx = this.riTraceGridData.findIndex(function (tran) {
             return tran === selectedRows[0];
         });
-        if (this.riTraceGridData[idx] && this.riTraceGridData[idx].action == 'O' && !this.riTraceGridData[idx].beginningSn) {
+        if (this.riTraceGridData[idx]
+            && (this.riTraceGridData[idx].action == 'O' || this.riTraceGridData[idx].isNew)
+            && !this.riTraceGridData[idx].beginningSn) {
             this.riTraceGridData.splice(idx, 1);
             dataGrid.refresh();
         }
@@ -326,7 +329,7 @@ class RITraceabilityController extends ReceivingInspectionController {
     }
 
     cantDeleteTrace() {
-        return (this.isSerialized()) || (this.currentSelectedTrace && this.currentSelectedTrace.action != 'O');
+        return (this.isSerialized()) || (this.currentSelectedTrace && this.currentSelectedTrace.action && this.currentSelectedTrace.action != 'O');
     }
 }
 

@@ -69,7 +69,7 @@ class caTaskPlanService {
                         container.append(`${options.data.assignTo} `);
                         container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownAssignedTo(${options.rowIndex})"></i>`)($scope));
                     }
-                    container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openLoginIdFindForm(${options.rowIndex})"></i>`)($scope));
+                    container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})"></i>`)($scope));
                 },
                 "editCellTemplate": (cellElement, options) => {
                     $('<div>')

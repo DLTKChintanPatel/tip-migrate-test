@@ -5,6 +5,9 @@ import caTaskPlanTemplateController from '../caTaskPlanTemplate.controller';
 import GridController from '../../../../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfig, getToolBarConfig, initGridStateStoring } from '../../../../../grid/grid.controller';
 import { openCaCodeFindForm } from '../../../../../common/caCodeFindForm/caCodeFindForm.controller';
+import {
+    openPersonApprovalGroupModal
+} from '../../../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
     constructor(caTaskPlanTemplateResultService, dataService, $state, cataskplantemplatedomain, $stateParams, $q, $scope, $compile, $timeout) {
@@ -552,6 +555,36 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
                         },
                     ];
                 }
+                if (col.dataField === 'assignTo') {
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.assignTo) {
+                            container.append(`${options.data.assignTo} `);
+                        } else {
+                            container.append(`${""} `);
+                        }
+                        if (options.data.businessUnit == self.userData.businessUnit) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $("<div class='cell-findform-editbox'>")
+                            .dxTextBox({
+                                "value":          options.data.assignTo,
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                    options.data.assignTo = e.value;
+                                    self.domain.caCodeDataEdited = true;
+                                }
+                            }).appendTo(cellElement);
+                        if (options.data.businessUnit == self.userData.businessUnit ) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right cell-findform-edit" 
+                            style="pointer-events: auto;cursor: pointer;" ng-click = "vm.openPersonApprovalGroupModal(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
+                    };
+                }
             });
         };
 
@@ -639,6 +672,28 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
         angular.element('#caCodeQuery').modal('hide');
         if (this.multiSelectCaCodeFindForm) {
             this.saveCaCodeTemplateData(data, true);
+        }
+    }
+
+    openPersonApprovalGroupModal(index) {
+        let datagrid = getGridInstance(this.caTaskPlanTemplateResultListGridContainer);
+        this.LocationGridkey = datagrid.getKeyByRowIndex(index);
+        //this.gridDataCopyBeforeInserting = angular.copy(this.templateTaskCodeGridData);
+        this.oldRecord = this.LocationGridkey;
+
+        openPersonApprovalGroupModal(this, 'LOGIN_OR_APPROVAL_GROUP', false, false);
+    }
+
+    approvalGroupFindFormGridClickOK(selectedRow) {
+        angular.element('#findAssigneeModel').modal('hide');
+        if (selectedRow && selectedRow[0]) {
+            if (selectedRow[0].apprGrp || selectedRow[0].description) {
+                this.LocationGridkey.assignTo = selectedRow[0].apprGrp;
+                this.domain.caCodeDataEdited = true;
+            } else if (selectedRow[0].loginId) {
+                this.LocationGridkey.assignTo = selectedRow[0].loginId;
+                this.domain.caCodeDataEdited = true;
+            }
         }
     }
 

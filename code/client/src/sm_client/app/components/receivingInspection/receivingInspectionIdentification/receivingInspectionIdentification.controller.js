@@ -1,4 +1,4 @@
-// LINT_TAG 6DD5F7366DC9546237166ABBE45038A273E4B5165D2C5B7561BB94A7541A315F
+// LINT_TAG BA005B63BE8F2C4CA175DAFED7541D138A16135D7945F3B957881A741D7F50AF
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -1894,7 +1894,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
     // Other modals
 
     openAddOrRemoveSerialModal() {
-        if (!this.isTraceable() && this.domain.modifiedRiIdentRec.riRecord.lotQty != this.domain.modifiedRiIdentRec.riRecord.qtyOpen) {
+        if (this.isTraceable() == "F" && this.domain.modifiedRiIdentRec.riRecord.lotQty != this.domain.modifiedRiIdentRec.riRecord.qtyOpen) {
             this.warningMessage = this.vari[0].TRACEABILITY_CANNOT_BE_ADDED_AFTER_RI_DISPOSITIONS;
             angular.element('#warningMessRiIdent').modal('show');
         } else {
@@ -1908,7 +1908,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
 
     updateSerialList(data) {
         this.transactList = angular.copy(data);
-        this.saveRITransactList(true).then(res => {
+        this.saveRITransactList(true, true).then(res => {
             if (res.yes) {
                 this.reinspectRecord();
             }
@@ -1934,7 +1934,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
     }
 
     openRITraceabilityModal() {
-        if (!this.isTraceable() && this.domain.modifiedRiIdentRec.riRecord.lotQty != this.domain.modifiedRiIdentRec.riRecord.qtyOpen) {
+        if (this.isTraceable() == "F" && this.domain.modifiedRiIdentRec.riRecord.lotQty != this.domain.modifiedRiIdentRec.riRecord.qtyOpen) {
             this.warningMessage = this.vari[0].TRACEABILITY_CANNOT_BE_ADDED_AFTER_RI_DISPOSITIONS;
             angular.element('#warningMessRiIdent').modal('show');
         } else {
@@ -1945,25 +1945,13 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         }
     }
 
-    updateTransactList(data) {
-        this.transactList = angular.copy(data);
-        this.saveRITransactList(false).then(res => {
-            this.domain.modifiedRiIdentRec.transactList = res.transactList;
-            this.domain.modifiedRiIdentRec.riRecord.isLotControlled = (data.length) ? 'T' : 'F';
-            angular.element('#riTraceabilityModal').modal('hide');
-        }).catch(err => {
-            if (err == this.enums.MESSAGE_DIALOG_BOX.NO) {
-                // angular.element('#riTraceabilityModal').modal('hide');
-            } else if (err == this.enums.MESSAGE_DIALOG_BOX.OK) {
-                // angular.element('#riTraceabilityModal').modal('hide');
-            }
-        });
-    }
-
     canAddOrRemoveTraceability() {
         //nontraceable button should always be avaliable
-        return (this.isSerialized() && this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length)
-            || (this.isTraceable() === "F");
+        return ((this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.isSerialized == 'T') ? (this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length) : true);
+    }
+
+    canAddOrRemoveSerial() {
+        return true;
     }
 
     // Change size based on Admin UI Pan open/close

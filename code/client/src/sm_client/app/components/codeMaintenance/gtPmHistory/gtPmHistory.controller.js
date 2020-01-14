@@ -1,4 +1,4 @@
-// LINT_TAG BD2A6ACCBECF062A3F4A2E4FD87CD8550BAB0A5EC8CB02B521B8AB231D1279EF
+// LINT_TAG 4DC4BA44E4C58E7979DCEC00565413598AE1E8ACF96BEDBD97D060EAB1025A45
 'use strict';
 import { openAssetCategoryFindForm } from '../../common/assetCategoryFindForm/assetCategoryFindForm.controller';
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
@@ -20,6 +20,7 @@ class gtPmHistoryController extends CodeMaintenanceController {
         this.record = {};
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
+        this.screenIsViewOnly = !this.userData.gtData.gtAccessMap.GTfrmGtPmHistRpt239.accessType || this.userData.gtData.gtAccessMap.GTfrmGtPmHistRpt239.accessType != 'E';
         this.activate();
     }
 
@@ -43,80 +44,91 @@ class gtPmHistoryController extends CodeMaintenanceController {
         }
     }
 
-    monthDiff(d1, d2) {
-        var months;
-        months = (d2.getFullYear() - d1.getFullYear()) * 12;
-        months -= d1.getMonth() + 1;
-        months += d2.getMonth();
-        return months <= 0 ? 0 : months;
+    validateDates(a, b) {
+        const _MS_PER_DAY = 1000 * 60 * 60 * 24;
+        const utc1 = Date.UTC(a.getFullYear(), a.getMonth(), a.getDate());
+        const utc2 = Date.UTC(b.getFullYear(), b.getMonth(), b.getDate());
+
+        return Math.floor((utc2 - utc1) / _MS_PER_DAY);
     }
 
     triggerReport() {
-        let month = this.monthDiff(this.record.maintenanceDateFrom, this.record.maintenanceDateTo);
-        console.log(month);
-        if (month >= 0) {
-            let params = this.prepParamsForReport();
-            this.gtPmHistoryService.printGtPmHistoryReport(params).then(result => {
-                var contentDispositionHeader = result.headers('Content-Disposition');
-                var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
-                var file = new Blob([result.data], { "type": 'octet/stream' });
-                let dllink = document.createElement('a');
-                dllink.href = window.URL.createObjectURL(file);
-                dllink.setAttribute("download", fileName);
-                document.body.appendChild(dllink);
-                dllink.click();
-                document.body.removeChild(dllink);
-                this.domain.downloadReportScope = undefined;
-                angular.element('#downloadCommentsModel').modal('hide');
-            });
-        } else {
+        if ((this.record.maintenanceDateFrom != null && this.record.maintenanceDateTo == null) || (this.record.maintenanceDateFrom == null && this.record.maintenanceDateTo != null)) {
             this.scope.$emit("SET_WARNING_MESS", "Enter valid date range");
             angular.element('#warningMess').modal('show');
+        } else {
+            let days = 0;
+            if (this.record.maintenanceDateFrom != null && this.record.maintenanceDateTo != null) {
+                days = this.validateDates(this.record.maintenanceDateFrom, this.record.maintenanceDateTo);
+            } else {
+                days = -1;
+            }
+            if (days >= 0) {
+                let params = this.prepParamsForReport();
+                this.gtPmHistoryService.printGtPmHistoryReport(params).then(result => {
+                    var contentDispositionHeader = result.headers('Content-Disposition');
+                    var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
+                    var file = new Blob([ result.data ], { "type": 'octet/stream' });
+                    let dllink = document.createElement('a');
+                    dllink.href = window.URL.createObjectURL(file);
+                    dllink.setAttribute("download", fileName);
+                    document.body.appendChild(dllink);
+                    dllink.click();
+                    document.body.removeChild(dllink);
+                    this.domain.downloadReportScope = undefined;
+                    angular.element('#downloadCommentsModel').modal('hide');
+                });
+            } else {
+                if (days < 0) {
+                    this.scope.$emit("SET_WARNING_MESS", "Enter valid date range");
+                    angular.element('#warningMess').modal('show');
+                }
+            }
         }
     }
 
     prepParamsForReport() {
         let pmTypes = [];
-        if(this.record.addNewArticle){
+        if (this.record.addNewArticle) {
             pmTypes.push('New Article');
-        };
-        if(this.record.addWeekly){
+        }
+        if (this.record.addWeekly) {
             pmTypes.push('Weekly');
-        };
-        if(this.record.addMonthLy){
+        }
+        if (this.record.addMonthLy) {
             pmTypes.push('Monthly');
-        };
-        if(this.record.addQuarterly){
+        }
+        if (this.record.addQuarterly) {
             pmTypes.push('Quarterly');
-        };
-        if(this.record.addSemiAnnual){
+        }
+        if (this.record.addSemiAnnual) {
             pmTypes.push('Semi-Annual');
-        };
-        if(this.record.addAnnual){
+        }
+        if (this.record.addAnnual) {
             pmTypes.push('Annual');
-        };
-        if(this.record.addUses){
+        }
+        if (this.record.addUses) {
             pmTypes.push('Uses');
-        };
-        if(this.record.addInterval){
+        }
+        if (this.record.addInterval) {
             pmTypes.push('Interval');
-        };
+        }
         let params = {
             "maintenanceDateFrom": this.record.maintenanceDateFrom,
-            "maintenanceDateTo": this.record.maintenanceDateTo,
-            "assetNumber": this.record.assetNumber || "",
-            "description": this.record.description || "",
-            "categoryCode": this.record.categoryCode || "",
-            "stockRoomLocation": this.record.stockRoomlocation  || "",
-            "assetStatusCode": this.record.gtStatusCode  || "",
-            "workCenter": this.record.workCenter  || "",
-            "locationCode": this.record.locationCode  || "",
-            "assetType": this.record.gtype  || "",
-            "stockRoom": this.record.stockRoom  || "",
-            "pmTypes": pmTypes,
-            "groupBy": this.record.groupBy,
-            "showSqlQuery": this.record.showSqlQuery,
-            "businessUnit": this.userData.businessUnit,
+            "maintenanceDateTo":   this.record.maintenanceDateTo,
+            "assetNumber":         this.record.assetNumber || "",
+            "description":         this.record.description || "",
+            "categoryCode":        this.record.categoryCode || "",
+            "stockRoomLocation":   this.record.stockRoomlocation  || "",
+            "assetStatusCode":     this.record.gtStatusCode  || "",
+            "workCenter":          this.record.workCenter  || "",
+            "locationCode":        this.record.locationCode  || "",
+            "assetType":           this.record.gtype  || "",
+            "stockRoom":           this.record.stockRoom  || "",
+            "pmTypes":             pmTypes,
+            "groupBy":             this.record.groupBy,
+            "showSqlQuery":        this.record.showSqlQuery,
+            "businessUnit":        this.userData.businessUnit,
         };
 
         return params;
@@ -128,7 +140,7 @@ class gtPmHistoryController extends CodeMaintenanceController {
     }
 
     assetNumberFindFormGridClickOK(rows) {
-        if (rows.length > 0) {
+        if (rows.length > 0 && !this.screenIsViewOnly) {
             this.record.assetNumber = rows[0].toolNum;
         }
         angular.element( '#assetNumberQuery' ).modal( 'hide' );
@@ -140,7 +152,7 @@ class gtPmHistoryController extends CodeMaintenanceController {
     }
 
     assetStatusFindFormGridMutipleClickOK(rows) {
-        if (rows.length > 0) {
+        if (rows.length > 0 && !this.screenIsViewOnly) {
             this.record.gtStatusCode = rows[0].gtStatusCode;
         }
         angular.element( '#assetStatusQuery' ).modal( 'hide' );
@@ -152,8 +164,10 @@ class gtPmHistoryController extends CodeMaintenanceController {
     }
 
     workCenterFindFormGridClickOK(row) {
-        if(row){
-            this.record.workCenter = row.workCenter;
+        if (row) {
+            if (!this.screenIsViewOnly) {
+                this.record.workCenter = row.workCenter;
+            }
             angular.element( '#workCenterQuery' ).modal( 'hide' );
         }
     }
@@ -164,7 +178,7 @@ class gtPmHistoryController extends CodeMaintenanceController {
     }
 
     assetCategoryFindFormGridClickOK(data) {
-        if(data){
+        if (data && !this.screenIsViewOnly) {
             this.record.categoryCode = data.caCategory;
         }
     }
@@ -178,7 +192,7 @@ class gtPmHistoryController extends CodeMaintenanceController {
 
     locationFindFormGridClickOK(data) {
         angular.element('#locationQuery').modal('hide');
-        if (data.length > 0) {
+        if (data.length > 0 && !this.screenIsViewOnly) {
             this.record.locationCode = data[0].locateCode;
         }
     }
@@ -190,7 +204,7 @@ class gtPmHistoryController extends CodeMaintenanceController {
 
     toolTypeFindFormGridClickOK(row) {
         angular.element('#toolTypeFindFormQuery').modal('hide');
-        if (row.length > 0) {
+        if (row.length > 0 && !this.screenIsViewOnly) {
             this.record.gtype = row[0].gtype;
         }
     }
@@ -201,7 +215,7 @@ class gtPmHistoryController extends CodeMaintenanceController {
     }
 
     stockRoomLocFindFormGridClickOK(rows) {
-        if (rows.length > 0) {
+        if (rows.length > 0 && !this.screenIsViewOnly) {
             this.record.stockRoomlocation = rows[0].location;
         }
         angular.element('#stockRoomFamilyQuery').modal('hide');
@@ -214,7 +228,7 @@ class gtPmHistoryController extends CodeMaintenanceController {
 
     stockRoomFindFormGridClickOK(row) {
         angular.element('#stockRoomFindFormQuery').modal('hide');
-        if (row.length > 0) {
+        if (row.length > 0 && !this.screenIsViewOnly) {
             this.record.stockRoom = row[0].stockRoom;
         }
     }

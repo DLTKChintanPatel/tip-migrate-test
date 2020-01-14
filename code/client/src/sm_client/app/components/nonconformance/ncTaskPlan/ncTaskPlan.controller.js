@@ -6,6 +6,9 @@ import GridController from '../../grid/grid.controller';
 import { getGridInstance, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
+import {
+    openPersonApprovalGroupModal
+} from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class NcTaskPlanController extends NonconformanceController {
     constructor ( ncTaskPlanService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $location, $filter, $compile, $timeout, messageDialogBoxService, notificationService ) {
@@ -232,7 +235,7 @@ class NcTaskPlanController extends NonconformanceController {
                             container.append(`${""} `);
                         }
                         if (options.data.isEditable == true) {
-                            container.append(self1.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openLoginIdFindForm(${options.rowIndex})"></i>`)(self1.ncscope));
+                            container.append(self1.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})"></i>`)(self1.ncscope));
                         }
                     };
                     col.editCellTemplate = (cellElement, options) => {
@@ -250,7 +253,7 @@ class NcTaskPlanController extends NonconformanceController {
                                 });
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
-                                style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openLoginIdFindForm(${options.rowIndex})">`;
+                                style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})">`;
                             template += `</i>`;
                             cellElement.append(self1.$compile(template)(self1.ncscope));
                         }
@@ -343,7 +346,7 @@ class NcTaskPlanController extends NonconformanceController {
                     if ( data.message ) {
                         if ( data.message.includes( "INVALID" ) ) {
                             e.component.cancelEditData();
-                            this.warningMessage = this.vari[0].ENTER_VALID_LOGINID;
+                            this.warningMessage = this.vari[0][data.message] || this.vari[0].ENTER_VALID_LOGINID;
                             angular.element( '#warningMessNcTask' ).modal( 'show' );
                             d.reject();
                         }
@@ -1510,6 +1513,27 @@ class NcTaskPlanController extends NonconformanceController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    openPersonApprovalGroupModal(rowIndex) {
+        this.findFormLoaded.loginId = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            let datagrid = getGridInstance( this.ncTaskPlanGridContainer );
+            let tpsn = datagrid.getKeyByRowIndex(rowIndex);
+            this.gridKey = this.ncTaskPlanGridData.find(x => (x.tpsn == tpsn));
+            openPersonApprovalGroupModal(this, 'LOGIN_OR_APPROVAL_GROUP', false, false);
+        }, 0);
+    }
+
+    approvalGroupFindFormGridClickOK(selectedRow) {
+        angular.element('#findAssigneeModel').modal('hide');
+        if (selectedRow && selectedRow[0]) {
+            if (selectedRow[0].apprGrp || selectedRow[0].description) {
+                this.gridKey.assignTo = selectedRow[0].apprGrp;
+            } else if (selectedRow[0].loginId) {
+                this.gridKey.assignTo = selectedRow[0].loginId;
+            }
+        }
     }
 }
 

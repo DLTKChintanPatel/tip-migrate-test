@@ -1,4 +1,4 @@
-// LINT_TAG 3BB0757572186CCFA5D27C83EF4ED73E561676AE0326361402EA9AB7BB2AEB13
+// LINT_TAG 9D5646C67E68B09FCEE048D2719831AF249F1B374D149464A60EA419E54225AE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -7533,6 +7533,9 @@ class ShopFloorExecutionController extends ComponentController {
             },
             {
                 "Method": "Static"
+            },
+            {
+                "Method": "Text"
             }
         ];
         this.customDataCalculationElements = [];
@@ -7554,6 +7557,13 @@ class ShopFloorExecutionController extends ComponentController {
                 "cssClass":     'readonly',
                 "allowEditing": false,
                 "caption":      lang.IDENTIFIER
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'testName',
+                "cssClass":     'readonly',
+                "allowEditing": false,
+                "caption":      lang.TEST_NAME
             },
             {
                 "alignment":          'center',
@@ -7914,6 +7924,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.selectedRowIndex = rows.findIndex(row => row.data.identifier == selectedRow.identifier);
         this.machineDataRetrievalMethod = '';
         this.deviceId = selectedRow.deviceId ? selectedRow.deviceId : (customCalcElement.machineDataDeviceId ? customCalcElement.machineDataDeviceId : "");
+        this.testName = selectedRow.testName ? selectedRow.testName : (customCalcElement.machineDataTestName ? customCalcElement.machineDataTestName : "");
 
         if (this.machineRetrievalMethods[selectedRow.retrievalMethod]) {
             this.machineDataRetrievalMethod = this.machineRetrievalMethods[selectedRow.retrievalMethod];
@@ -8419,7 +8430,7 @@ class ShopFloorExecutionController extends ComponentController {
             let url = this.vari[0].GET_REQUEST_URL_PREFIX;
             let params = {
                 "deviceId":      this.deviceId,
-                "testName":      element.label,
+                "testName":      this.testName,
                 "orderNumber":   this.domain.selectedWorkOrderData.workOrder,
                 "operationCode": element.label,
             };

@@ -1,4 +1,4 @@
-// LINT_TAG 55A5687C06ADCE567E60320F4B44F88DEA8AFBF6E39D465BE0B8D7A9E4274D1D
+// LINT_TAG 3C87172D078D9138168072F043014ACB1A2290E9C0AE1877445C571B1D905CE
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3883,7 +3883,7 @@ class AppController extends ComponentController {
                                     "url":        "app.accesscontrol.loggedinusers.loggedinuserslist",
                                     "isVisible":  this.userCanViewPage('ACfrmLoggedInUser326'),
                                     "parentName": "app.accesscontrol.loggedinusers",
-                                    "accessType": "V",
+                                    "accessType": this.userData && this.userData.menuAccessMap.ACfrmLoggedInUser326 ? this.userData.menuAccessMap.ACfrmLoggedInUser326.accessType : "N"
                                 },
                                 {
                                     "name":       lang.MASS_DOCUMENT_REASSIGNMENT,

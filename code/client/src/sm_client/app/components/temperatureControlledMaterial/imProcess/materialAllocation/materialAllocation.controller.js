@@ -28,6 +28,7 @@ class MaterialAllocationController extends ComponentController {
         this.timeout = $timeout;
         this.vari = this.dataService.returnLanguage();
         this.allocationStatusList = [];
+        this.tcmSetup = {};
         if (!this.vari) {
             this.initLanguage($timeout);
         }
@@ -38,10 +39,20 @@ class MaterialAllocationController extends ComponentController {
         });
         self.setAccess();
         self.init();
+        this.getTcmSetup();
         self.upperGridConfig = self.getListUpperGridConfig(this);
         self.lowerGridConfig = self.getListLowerGridConfig(this);
         self.tempInventoryGridData = {};
         self.materialExpirSupOverrides = [];
+    }
+
+    getTcmSetup() {
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.getTcmImSetup(params).then(data => {
+            this.tcmSetup = data.data.imSetup || {};
+        });
     }
 
     initAttachmentBars() {
@@ -555,11 +566,13 @@ class MaterialAllocationController extends ComponentController {
                     this.init();
                     this.focusId('workOrderMetarialAllocation');
                     this.domain.canSubmit = false;
-                    workOrders.forEach(workOrder => {
-                        this.printLabel({
-                            workOrder
+                    if (this.tcmSetup.autoGenLabel == 'T') {
+                        workOrders.forEach(workOrder => {
+                            this.printLabel({
+                                workOrder
+                            });
                         });
-                    });
+                    }
                 }
             });
         } else {

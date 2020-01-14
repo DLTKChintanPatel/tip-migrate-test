@@ -1,39 +1,24 @@
-// LINT_TAG 4A3C20CE446BD531F53F3182FF82DEB40D809AB5612B758D9EA80DC3227B681B
+// LINT_TAG 5BB4D296656D358BCB7A835DEE34DC6CB6D13763011007F019DCBCCA2B25D9F4
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
 import { openRIInitiationModal } from './receivingInspectionModals/RIInitiation/RIInitiation.controller';
 import { openRISkipLotModal } from './receivingInspectionModals/RISkipLot/RISkipLot.controller';
 import { openRiNcHistoryModal } from "./receivingInspectionModals/RiNcHistory/RiNcHistory.controller";
-import {
-    openPartNumberFindForm
-} from '../common/partNumberFindForm/partNumberFindForm.controller';
-import {
-    openPartGroupFindForm
-} from '../common/partGroupFindForm/partGroupFindForm.controller';
-import {
-    openCommodityFindForm
-} from '../common/commodityFindForm/commodityFindForm.controller';
-import {
-    openSupplierFindForm
-} from '../common/supplierFindForm/supplierFindForm.controller';
-import {
-    openManufacturerFindForm
-} from '../common/manufacturerFindForm/manufacturerFindForm.controller';
-import {
-    openCustomerFindForm
-} from '../common/customerFindForm/customerFindForm.controller';
-import {
-    openWarehouseFindForm
-} from '../common/warehouseFindForm/warehouseFindForm.controller';
-import {
-    openPartFamilyFindForm
-} from '../common/partFamilyFindForm/partFamilyFindForm.controller';
+import { openRISerialNumberModal } from './receivingInspectionModals/RISerialNumber/RISerialNumber.controller';
+
+import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
+import { openPartGroupFindForm } from '../common/partGroupFindForm/partGroupFindForm.controller';
+import { openCommodityFindForm } from '../common/commodityFindForm/commodityFindForm.controller';
+import { openSupplierFindForm } from '../common/supplierFindForm/supplierFindForm.controller';
+import { openManufacturerFindForm } from '../common/manufacturerFindForm/manufacturerFindForm.controller';
+import { openCustomerFindForm } from '../common/customerFindForm/customerFindForm.controller';
+import { openWarehouseFindForm } from '../common/warehouseFindForm/warehouseFindForm.controller';
+import { openPartFamilyFindForm } from '../common/partFamilyFindForm/partFamilyFindForm.controller';
+
 import { openSourceCreateModal } from '../sourceInspection/sourceCreate/sourceCreate.controller';
 import GridController from '../grid/grid.controller';
-import {
-    getGridInstance
-} from '../grid/grid.controller';
+import { getGridInstance } from '../grid/grid.controller';
 
 import { openRIInventoryMasterModal } from './receivingInspectionModals/RIInventoryMaster/RIInventoryMaster.controller';
 import moment from 'moment';
@@ -217,11 +202,52 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                 }
             });
         }
-        this.domain.riAssociatedSubTierSuppliersGridData = [];
-        this.findFormLoaded.riinitiationmodal = true;
-        this.timeout(() => {
-            openRIInitiationModal(this);
-        }, 0);
+        if (this.domain.currentSelectedRI.inspOrigin != 'R') {
+            this.messageDialogBoxService.show('ASSIGN_SERIAL_TO_SI', this.enums.MESSAGE_DIALOG_BOX.YESNOCANCEL).then( response => {
+                switch ( response ) {
+                    case this.enums.MESSAGE_DIALOG_BOX.YES:
+                        this.findFormLoaded.riserialmodal = true;
+                        this.timeout(() => {
+                            openRISerialNumberModal(this);
+                        }, 0);
+                        break;
+                    case this.enums.MESSAGE_DIALOG_BOX.NO:
+                        this.RIInitiationClickOK();
+                        break;
+                    default:
+                        break;
+                }
+            });
+        } else {
+            this.domain.riAssociatedSubTierSuppliersGridData = [];
+            this.findFormLoaded.riinitiationmodal = true;
+            this.timeout(() => {
+                openRIInitiationModal(this);
+            }, 0);
+        }
+    }
+
+    updateSiSerialList(data) {
+        $log.info("updateSiSerialList");
+        this.transactList = angular.copy(data);
+        this.saveRITransactList(true, true).then(res => {
+            if (res.yes) {
+                this.reinspectRecord();
+            }
+            this.domain.modifiedRiIdentRec.transactList = res.transactList;
+            this.domain.modifiedRiIdentRec.riRecord.isSerialized = (data.length) ? 'T' : 'F';
+            this.domain.modifiedRiIdentRec.riRecord.isLotSerial = (data.length) ? 'T' : 'F';
+            angular.element('#riserialnumber').modal('hide');
+            this.saveRiRecord().then( () => {
+                this.RIInitiationClickOK();
+            });
+        }).catch(err => {
+            if (err == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                angular.element('#riserialnumber').modal('hide');
+            } else if (err == this.enums.MESSAGE_DIALOG_BOX.OK) {
+                this.reinspectRecord();
+            }
+        });
     }
 
     openRiNcHistoryModal() {
@@ -402,6 +428,19 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     }
 
     doInitiation() {
+        if (this.domain.initiationData.faiIncomplete == 'T') {
+            this.messageDialogBoxService.show(this.getVariMessage('FAI_ON_FILE'), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                if (choice == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                    this.domain.initiationData.faiIncomplete = 'F';
+                }
+                this.actuallyDoInitiation();
+            });
+        } else {
+            this.actuallyDoInitiation();
+        }
+    }
+
+    actuallyDoInitiation () {
         this.domain.suffixFocusId = 'Initiation';
         let params = {
             ...this.domain.initiationData,
@@ -529,7 +568,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             let key = this.domain.savedDataConfirmMsgs[0][0];
             let ekey = this.domain.savedDataConfirmMsgs[0][1];
             let dkey = this.domain.displayLabelID[key] ? this.domain.displayLabelID[key] : key;
-
+            let messageToReplace = this.generateMessageUsingMultipleKeys(dkey);
             this.domain.focusId = key;
             let createWarningMessage;
             if (this.vari[0][ekey]) {
@@ -537,7 +576,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             } else {
                 createWarningMessage = ekey ? ekey : 'undefined';
             }
-            createWarningMessage = createWarningMessage.replace("%1%", this.vari[0][dkey]);
+            createWarningMessage = createWarningMessage.replace("%1%", messageToReplace);
             this.confirmMessage = createWarningMessage;
             angular.element('#riconfirmmodal').modal('show');
         } else {

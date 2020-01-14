@@ -23,7 +23,7 @@
             </div>
             <div class="tipitem margin-betn-divs">
                 <div class=" col-md-12">
-                    <button type="button" class="btn btn-primary" ng-disabled="!vm.canAddOrRemoveTraceability()"
+                    <button type="button" class="btn btn-primary" ng-disabled="!vm.canAddOrRemoveSerial()"
                         ng-click="vm.openAddOrRemoveSerialModal()">{{vm.vari[0].ADDREMOVE_SN}}</button>
                     <button type="button" class="btn btn-primary" ng-disabled="!vm.canAddOrRemoveTraceability()" ng-click="vm.openRITraceabilityModal()">{{vm.vari[0].ADDREMOVE_TRACEABILITY}}</button>
                 </div>
@@ -82,7 +82,6 @@
 <tipinfodrilldownform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;" ng-if="vm.findFormLoaded.tipinfodrilldownform"></tipinfodrilldownform>
 <riserialnumbermodal parentscope="vm" saveevent="updateSerialList" confirmModalYesEvent="reinspectRecord"
     confirmModalNoEvent="" warningModalOkEvent="reinspectRecord" ng-if="vm.findFormLoaded.riserialnumbermodal"></riserialnumbermodal>
-<ritraceabilitymodal parentscope="vm" saveevent="updateTransactList" ng-if="vm.findFormLoaded.ritraceabilitymodal"></ritraceabilitymodal>
 <riaudittrailmodal lang="vm.vari[0]" parentscope="vm" ng-if="vm.findFormLoaded.riaudittrailmodal"></riaudittrailmodal>
 <tiploginidfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.loginId"></tiploginidfindform>
 

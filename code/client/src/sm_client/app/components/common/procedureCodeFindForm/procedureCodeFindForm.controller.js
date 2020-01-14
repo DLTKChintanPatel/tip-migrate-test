@@ -1,4 +1,4 @@
-// LINT_TAG E851FB5A0EF8DAD982F83C6A6E030151F5DB473A477CA5EC9D37312D88DECFBE
+// LINT_TAG 541E11C9AAB8769FE20D997C896329646E4E2F8D30C5BBDFC1829432DCB9EBE4
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -86,9 +86,9 @@ class ProcedureCodeFindFormController {
             superOnContentReady(e);
             if ( multiSelect ) {
                 //getGridInstance( this.loginIdListGridContainer ).option( 'selection.mode', 'multiple' );
-                getGridInstance( this.procedureCodeListGridContainer ).option( 'selection.mode', 'multiple' );
+                e.component.option( 'selection.mode', 'multiple' );
             } else {
-                getGridInstance( this.procedureCodeListGridContainer ).option( 'selection.mode', 'single' );
+                e.component.option( 'selection.mode', 'single' );
             }
             var dataGrid = getGridInstance(this.procedureCodeListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
@@ -217,6 +217,9 @@ class ProcedureCodeFindFormController {
     //loginIdGridClickCancel(){
     procedureCodeGridClickCancel() {
         this.clearFields();
+        if (parentScope.procedureCodeFindFormGridClickCancel) {
+            parentScope.procedureCodeFindFormGridClickCancel();
+        }
     }
 
     clearFields() {

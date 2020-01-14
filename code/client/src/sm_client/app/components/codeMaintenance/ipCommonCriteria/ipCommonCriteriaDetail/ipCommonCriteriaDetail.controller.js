@@ -1,4 +1,4 @@
-// LINT_TAG C36178660333E079512D4704F64CDA389D780D9A96745E00FAC0B6A4F6D66419
+// LINT_TAG C8A6678F01DDEA0CB8553A335C5E713D91A4D48E7EC8B1A8C4BFF0259B336CEE
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -884,6 +884,13 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         }
     }
 
+    setDfltMachineDataTestName() {
+        if (this.critRecord && this.isNullOrEmpty(this.critRecord.machineDataTestName) && this.critRecord.machineCapable == "T") {
+            this.critRecord.machineDataTestName = ( !this.isNullOrEmpty(this.critRecord.critCode) ) ? 'IP - ' + this.critRecord.critCode : "";
+        }
+        this.dataChanged();
+    }
+
     createNewCrit () {
         this.ipcommoncriteriadomain.doCreateNew = false;
         this.ipcommoncriteriadomain.recordCreationInProcess = true;
@@ -1306,6 +1313,9 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             },
             {
                 "method": "Static"
+            },
+            {
+                "method": "Text"
             }
         ];
         this.customDataCalcGridData = [];
@@ -1324,6 +1334,13 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                 "cssClass":     'readonly',
                 "allowEditing": false,
                 "caption":      lang.IDENTIFIER
+            },
+            {
+                "alignment":     'center',
+                "dataField":     'testName',
+                "allowEditing":  true,
+                "customizeText": (e) => e.value ? e.value.toUpperCase() : "",
+                "caption":       lang.TEST_NAME
             },
             {
                 "alignment":    'center',
@@ -1564,6 +1581,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.newCustomRowData.valueDesc = "Custom Data Calculation";
         this.editCustomDataRow = true;
         this.newCustomRowData.formula = "";
+        this.newCustomRowData.testName = "";
         this.customDataCalcGridData.push(this.newCustomRowData);
     }
 
@@ -1609,6 +1627,16 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                         let warningMessage = this.vari[0].A_FORMULA_IS_MISSING_ON_THE_CUSTOM_DATA_COLLECTION_RECORD;
                         warningMessage = warningMessage.replace("%1%", this.domain.segmentRecord.label);
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        return;
+                    } else if ((row.retrievalMethod == "Static" || row.retrievalMethod == "Polling") && row.testName == "") {
+                        let warningMessage = this.vari[0].PLEASE_ENTER_A_TEST_NAME_BEFORE_CONTINUING;
+                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                            let rowIndex = customDataCalcDataGrid.getRowIndexByKey(row);
+                            if (rowIndex != -1) {
+                                customDataCalcDataGrid.editRow(rowIndex);
+                                customDataCalcDataGrid.focus(customDataCalcDataGrid.getCellElement(rowIndex, 'testName'));
+                            }
+                        });
                         return;
                     } else {
                         index++;

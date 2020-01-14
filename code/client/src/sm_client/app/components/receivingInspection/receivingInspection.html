@@ -43,7 +43,7 @@
 
     <div class="pull-right">
         <button class="btn btn-primary" type="button" title="{{vm.vari[0].INITIATE }}" ng-attr-title="{{vm.vari[0].INITIATE }}"
-            ng-disabled= "vm.domain.isScreenReadOnly || vm.domain.isIdentificationTabEdited || vm.getInspStatus() != 'W' || vm.domain.riIdentRec.riRecord.inspOrigin != 'R' || vm.domain.lockedByOther || vm.state.current.name == 'app.receivinginspection.receivinginspectionlist'"
+            ng-disabled= "vm.domain.isScreenReadOnly || vm.domain.isIdentificationTabEdited || vm.getInspStatus() != 'W' || vm.domain.lockedByOther || vm.state.current.name == 'app.receivinginspection.receivinginspectionlist'"
             ng-click="vm.openInitiationModal()">
             <div class="fixed-length" style="width: 100px;">{{vm.vari[0].INITIATE }}</div>
         </button>
@@ -818,6 +818,9 @@
 <riinitiationmodal parentscope="vm" okfunction="RIInitiationClickOK" ng-if="vm.findFormLoaded.riinitiationmodal"></riinitiationmodal>
 <riskiplotmodal parentscope="vm" lang="vm.vari[0]" ng-if="vm.findFormLoaded.riskiplotmodal"></riskiplotmodal>
 <rinchistorymodal pagescope='vm' ng-if="vm.findFormLoaded.rinchistorymodal"></rinchistorymodal>
+<riserialnumbermodal parentscope="vm" ng-if="vm.findFormLoaded.riserialmodal" saveevent="updateSiSerialList"></riserialnumbermodal>
 
 <riinventorymaster lang="vm.vari[0]" parentscope="vm" okfunction="riInventoryMasterClickOk"
                    cancelfunction="riInventoryMasterClickCancel"></riinventorymaster>
+
+<ritraceabilitymodal parentscope="vm" saveevent="updateTransactList" ></ritraceabilitymodal>

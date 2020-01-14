@@ -1,4 +1,4 @@
-// LINT_TAG 42D4F5F7205AF0F944885408775184B57FFA277D6EEA59C601BFBDDBFF665A8D
+// LINT_TAG 51E071CA048C10A59853933BABA7A2CB78C5A6E1BBB512C11508138A40CDA2B5
 'use strict';
 import $log from 'hlog';
 import SnParamsController from '../snParams.controller';
@@ -17,6 +17,16 @@ class SnParamsTraceableConfigController extends SnParamsController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
         this.dataService = dataService;
+        this.nmpOptions = [ {
+            "id":   'N',
+            "name": this.vari[0].NMP_NO_MESSAGE
+        }, {
+            "id":   'M',
+            "name": this.vari[0].NMP_MESSAGE
+        }, {
+            "id":   'P',
+            "name": this.vari[0].NMP_PREVENT
+        } ];
         var self = this;
 
         $scope.$on( 'tip:logout', () => {

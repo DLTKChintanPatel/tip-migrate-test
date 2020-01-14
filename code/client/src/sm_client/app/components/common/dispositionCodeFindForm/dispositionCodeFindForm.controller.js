@@ -1,4 +1,4 @@
-// LINT_TAG 3877B4F371B7AC78D91E859134DB9D5896CF1D1BB5B38E1320CB35411D6AC427
+// LINT_TAG 3BCD0632B5EA61F590616253BD6008868E82A7FC8B5A8E32E5D1AC07F2542292
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -203,6 +203,9 @@ class DispositionCodeFindFormController {
 
     dispositionCodeGridClickCancel() {
         this.clearFields();
+        if (parentScope.dispositionCodeFindFormGridClickCancel) {
+            parentScope.dispositionCodeFindFormGridClickCancel();
+        }
     }
 
     clearFields() {

@@ -1,4 +1,4 @@
-// LINT_TAG 98D74577CFCDA32110BC8EA3BBB6CC0397D24EAD4860E94A4558E0387A1CA5FE
+// LINT_TAG F9D64C475F39681F7915DC1258F40876C72BFF25F88935B43F10238EF521CD32
 'use strict';
 import $log from 'hlog';
 
@@ -63,6 +63,7 @@ class MotdPopUpController {
 
     loadMotdMemo(motdData, index) {
         if (motdData) {
+            this.userData = this.dataService.getUser().getUserData();
             let motdTextParams = {
                 "moduleType":   "G",
                 "rStatus":      "A",

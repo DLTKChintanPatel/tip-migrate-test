@@ -1,4 +1,4 @@
-// LINT_TAG EA6EB6C1A05243F9735AFFDA39602451630B27DE2E1A08DD2AB70B7307C69CC6
+// LINT_TAG DD908BA12FE5CE34A163CD47029607DD7BDDA4FA73F4A7874CAE253C3D64C3B7
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -6,7 +6,7 @@ import MasterDataController from '../../masterData.controller';
 import GridController from '../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 import { openDepartmentFindForm } from '../../../common/departmentFindForm/departmentFindForm.controller';
-import { openWorkCenterFindForm } from '../../../common/workCenterFindForm/workCenterFindForm.controller';
+import { openWorkCenterFindForm } from '../../../common/workCenterFind/workCenterFind.controller';
 import { openProcessCodeFindForm } from '../../../common/processCodeFindForm/processCodeFindForm.controller';
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { openSkillLevelFindForm } from '../../../common/skillLevelFindForm/skillLevelFindForm.controller';

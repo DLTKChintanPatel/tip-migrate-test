@@ -1,4 +1,4 @@
-// LINT_TAG E44B3FA687D69EACCC139380AE1E5074E9E8171C6A28CE0C36F8377C30EB2AE3
+// LINT_TAG C83DF966EA8009AF7CD3643670EE899BABE4813AFB4917FB5DDE508B72378F7A
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -9,7 +9,7 @@ import gtPMScheduleService from './gtPMSchedule.svc';
 
 import toolTypeFindForm  from '../../common/toolTypeFindForm/toolTypeFindForm';
 import stockRoomFindForm  from '../../common/stockRoomFindForm/stockRoomFindForm';
-import workCenterFindForm  from '../../common/workCenterFindForm/workCenterFindForm';
+import workCenterFind  from '../../common/workCenterFind/workCenterFind';
 import procedureCodeFindForm  from '../../common/procedureCodeFindForm/procedureCodeFindForm';
 import assetStatusFindForm  from '../../common/assetStatusFindForm/assetStatusFindForm';
 import assetNumberFindForm  from '../../common/assetNumberFindForm/assetNumberFindForm';
@@ -20,7 +20,7 @@ let gtPMSchedule = angular.module( 'app.gtpmschedule', [
     'ui.bootstrap',
     toolTypeFindForm.name,
     stockRoomFindForm.name,
-    workCenterFindForm.name,
+    workCenterFind.name,
     procedureCodeFindForm.name,
     assetStatusFindForm.name,
     assetNumberFindForm.name,

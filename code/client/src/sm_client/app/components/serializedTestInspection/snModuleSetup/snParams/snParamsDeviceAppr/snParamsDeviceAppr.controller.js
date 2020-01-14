@@ -1,9 +1,8 @@
-// LINT_TAG EBB59CDB6A505A64FACD20C4E59599490C02955AE4728275A31515BDCE7BA8B5
+// LINT_TAG FEAC3B1F3D1CBAE63B68A9018F1EBAE349511C65A684B7CE8FB9E3D1BABF2C6A
 'use strict';
 import $log from 'hlog';
 import SnParamsController from '../snParams.controller';
 import { openSkillLevelFindForm } from '../../../../common/skillLevelFindForm/skillLevelFindForm.controller';
-
 
 class SnParamsDeviceApprController extends SnParamsController {
     constructor(snParamsDeviceApprService, dataService, $state, snparamsdomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -16,7 +15,7 @@ class SnParamsDeviceApprController extends SnParamsController {
         this.snParamsDeviceApprService = snParamsDeviceApprService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
-        this.dataService = dataService
+        this.dataService = dataService;
 
         var self = this;
 
@@ -34,27 +33,34 @@ class SnParamsDeviceApprController extends SnParamsController {
             }
         });
 
-
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         } );
-        
 
+        this.nmpOptions = [ {
+            "id":   'N',
+            "name": this.vari[0].NMP_NO_MESSAGE
+        }, {
+            "id":   'M',
+            "name": this.vari[0].NMP_MESSAGE
+        }, {
+            "id":   'P',
+            "name": this.vari[0].NMP_PREVENT
+        } ];
     }
 
-    openSkillLevelFindFormModal(){
+    openSkillLevelFindFormModal() {
         angular.element("#skillLevelQuery").modal("show");
         openSkillLevelFindForm(this, "SN", false);
     }
 
-    skillLevelFindFormGridClickOK(selectedRow){
+    skillLevelFindFormGridClickOK(selectedRow) {
         angular.element("#skillLevelQuery").modal("hide");
-        if(selectedRow && selectedRow.skillLevel){
+        if (selectedRow && selectedRow.skillLevel) {
             this.domain.selectedListRow.deviceApprSkillLevel = selectedRow.skillLevel;
         }
     }
 
-    
     cleanup ( eventType, event ) {
         $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
@@ -62,7 +68,7 @@ class SnParamsDeviceApprController extends SnParamsController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                if(this.domain.selectedListRow){
+                if (this.domain.selectedListRow) {
                     if (this.domain.dataChanged && !super.getGoingToState().includes("snparams") ) {
                         event.preventDefault();
                         this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -82,8 +88,7 @@ class SnParamsDeviceApprController extends SnParamsController {
                 break;
         }
         return doLogout;
-     }
-  
+    }
 }
 
 export default SnParamsDeviceApprController;

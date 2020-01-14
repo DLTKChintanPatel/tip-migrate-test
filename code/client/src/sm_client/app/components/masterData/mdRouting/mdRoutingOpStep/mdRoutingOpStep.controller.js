@@ -1,11 +1,11 @@
-// LINT_TAG E8D082DB914F249831DF051929755BFAA70EBE272158BE923418B4E759700720
+// LINT_TAG C2B86102A8C6B8F841D430C82DB27B88FA0FB22117549F2E09532153EC4F6756
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
 import { gridAddRow, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 import { openMassUpdateWorkOrder } from './massUpdateWorkOrder/massUpdateWorkOrder.controller';
 import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
-import { openWorkCenterFindForm } from '../../../common/workCenterFindForm/workCenterFindForm.controller';
+import { openWorkCenterFindForm } from '../../../common/workCenterFind/workCenterFind.controller';
 import { openDepartmentFindForm } from '../../../common/departmentFindForm/departmentFindForm.controller';
 
 import $log from 'hlog';

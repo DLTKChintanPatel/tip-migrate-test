@@ -1,4 +1,4 @@
-// LINT_TAG 2C74FEEE6BBEA6FF324D3C3FD9D8B1331DDDAA926EA8DE4B4AC49FD3C849AE37
+// LINT_TAG E6A16AB4D64C719ED38CF7C8F14505180002B0566D27C04C4E413807DC8CBAA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -195,7 +195,7 @@ class SourceCreateController extends ComponentController {
             "poNumber":       angular.uppercase(this.poNumber),
             "poLineNumber":   this.poLineNumber,
             "releaseNum":     this.releaseNum,
-            "reqPoLineNumSi": this.poLineReq
+            "reqPoLineNumSi": ( this.poLineReq == 'T' && this.siPoLineLock ) ? "F" : this.poLineReq
         };
         this.siPoRecord = this.getSIRecordData(requestData)
             .then(data => {
@@ -215,6 +215,7 @@ class SourceCreateController extends ComponentController {
                     this.siPartRecord = data.siPartRecord;
                     this.setSerialization();
                     this.siPoPartNumber = this.siPoRecord.partNumber;
+                    this.poLineNumber = this.poLineNumber ? this.poLineNumber : this.siPoRecord.poLine;
                     this.shipmentList = data.shipmentList;
                     this.createdQty = data.createdQty;
                     this.siScheduleDate = this.siScheduleDate ? this.siScheduleDate : this.siPoRecord.scheduleDate;

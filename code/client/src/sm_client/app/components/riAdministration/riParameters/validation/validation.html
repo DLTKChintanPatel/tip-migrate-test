@@ -118,7 +118,7 @@
                                 <div class="col-md-12">
                                     <label>{{vm.vari[0].TOOL_NUMBER}}</label>
                                     <select ng-change="vm.valueChanged()" ng-model="vm.domain.currentSelectedRevision.gageValidate" class="form-control"
-                                        ng-disabled="vm.isFieldReadOnly()" ng-options="type for type in vm.validateOptions"></select>
+                                        ng-disabled="vm.isFieldReadOnly()" ng-options="type.id as type.name for type in vm.validateOptions"></select>
                                 </div>
                             </div>
 

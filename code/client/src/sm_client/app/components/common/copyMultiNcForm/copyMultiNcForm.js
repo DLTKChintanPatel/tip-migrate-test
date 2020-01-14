@@ -1,4 +1,4 @@
-// LINT_TAG B0C0CBC5A0544436078730A4CAC2C7EC92DBD94B25CB3024C7EC20E3B47FE4BD
+// LINT_TAG E54932DCB27279EA320D2E8538912365B511E8BF6A1C5B1A70C8FA55ECE250B1
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -18,7 +18,7 @@ import ReceiverFindForm from '../receiverFindForm/receiverFindForm';
 import PoNumberFindForm from '../poNumberFindForm/poNumberFindForm';
 import LocationFindForm from '../locationFindForm/locationFindForm';
 import BinLocationFindForm from '../binLocationFindForm/binLocationFindForm';
-import WorkCenterFindForm from '../workCenterFindForm/workCenterFindForm';
+import WorkCenterFind from '../workCenterFind/workCenterFind';
 import FactoryFindForm from '../factoryFindForm/factoryFindForm';
 import OperationFindForm from '../operationFindForm/operationFindForm';
 import ManufacturerFindForm from '../manufacturerFindForm/manufacturerFindForm';
@@ -29,10 +29,10 @@ import ProcessCodeFindForm from '../processCodeFindForm/processCodeFindForm';
 let copyMultiNcFormModule = angular.module('copymultincform', [
     'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar',
     'loginidfindform', 'workorderfindform', 'partnumberfindform', 'contractfindform',
-    'projectfindform','customerfindform','receiverfindform','ponumberfindform','locationfindform',
-    'binlocationfindform',WorkCenterFindForm.name,'factoryfindform', 'operationfindform',
-    'manufacturerfindform','supplierfindform','programfindform','processcodefindform'
+    'projectfindform', 'customerfindform', 'receiverfindform', 'ponumberfindform', 'locationfindform',
+    'binlocationfindform', WorkCenterFind.name, 'factoryfindform', 'operationfindform',
+    'manufacturerfindform', 'supplierfindform', 'programfindform', 'processcodefindform'
 ])
-.directive('tipcopymultincform', copyMultiNcFormComponent);
+    .directive('tipcopymultincform', copyMultiNcFormComponent);
 
 export default copyMultiNcFormModule;

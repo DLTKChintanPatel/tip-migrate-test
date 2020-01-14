@@ -1,4 +1,4 @@
-// LINT_TAG 62723B3437175E89FB7C4C69C3ADA5253CF0422C95F1E09554A74B190C9EDE4
+// LINT_TAG 47CB3A9459976B9F21E4C7D9F9C59668836F19A89481EBDB0C58A2F0BD695FAD
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -174,6 +174,9 @@ class GtProcessToolCriteriaController extends GtProcessController {
         gridConfig.onRowPrepared = ( e ) => {
             $log.info( 'onRowPrepared', e );
         };
+        gridConfig.sorting = {
+            "mode": 'none'
+        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
@@ -203,7 +206,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            if (e.selectedRowsData.length > 0 && e.selectedRowsData[0].critCode != this.selectedCriteria.critCode && this.selectedCriteria.critType != e.selectedRowsData[0].critType) {
+            if (e.selectedRowsData.length > 0 && (e.selectedRowsData[0].critCode != this.selectedCriteria.critCode || this.selectedCriteria.critType != e.selectedRowsData[0].critType)) {
                 if (this.domain.recordEdited) {
                     this.futureRowIndex = this.gtToolCriteriaGridData.indexOf( e.selectedRowsData[0] );
                     if (this.checkPassFail() && this.checkResultText()) {

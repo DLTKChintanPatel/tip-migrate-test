@@ -1,4 +1,4 @@
-// LINT_TAG 5E00CBC3CA858D270788878DC4BDE4D4383B7568B0EB6348BEC3E949F4003F74
+// LINT_TAG 2A1E5028C921F23B6695A7D6304A44242C9710B31AC6717D1478A8752013E7B2
 'use strict';
 import $log from 'hlog';
 import IpGlobalParamsController from '../ipGlobalParams.controller';
@@ -14,7 +14,7 @@ class IpGlobalParamsValidationController extends IpGlobalParamsController {
         this.ipGlobalParamsValidationService = ipGlobalParamsValidationService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
-        this.dataService = dataService
+        this.dataService = dataService;
         this.parentScope = $scope.$parent.$parent.vm;
 
         var self = this;
@@ -33,23 +33,29 @@ class IpGlobalParamsValidationController extends IpGlobalParamsController {
             }
         });
 
-
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         } );
-        
-        this.validationTypeArray = ["O","L","V","N"];
-        this.messageValidationArray = ["N","P","M"];
+
+        this.validationTypeArray = [ "O", "L", "V", "N" ];
+        this.messageValidationArray = [ {
+            "id":   'N',
+            "name": this.vari[0].NMP_NO_MESSAGE
+        }, {
+            "id":   'M',
+            "name": this.vari[0].NMP_MESSAGE
+        }, {
+            "id":   'P',
+            "name": this.vari[0].NMP_PREVENT
+        } ];
         // $scope.$on('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
         //     self.changeSelectedRow();
         //  });
-
     }
 
     cleanup ( eventType, event ) {
         return this.cleanupHandlerEvent ( eventType, event ) ;
-     }
-  
+    }
 }
 
 export default IpGlobalParamsValidationController;

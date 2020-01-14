@@ -5,7 +5,7 @@ import dmProcessController from '../dmProcess.controller';
 import GridController from '../../../grid/grid.controller';
 import { getGridInstance, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll } from '../../../grid/grid.controller';
 import { openZoomMemoForm } from '../../../common/zoomMemoForm/zoomMemoForm.controller';
-import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
+import { openPersonApprovalGroupModal } from '../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class DmTaskPlanController extends dmProcessController {
     constructor ( dmTaskPlanService, dmProcessService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $location, $filter, $compile, $timeout, messageDialogBoxService, $http ) {
@@ -216,7 +216,7 @@ class DmTaskPlanController extends dmProcessController {
                         } else {
                             container.append(`${""} `);
                         }
-                        container.append(self1.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openLoginIdFindForm(${options.rowIndex})"></i>`)(self1.dmscope));
+                        container.append(self1.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})"></i>`)(self1.dmscope));
                     };
                     col.editCellTemplate = (cellElement, options) => {
                         $('<div>')
@@ -230,7 +230,7 @@ class DmTaskPlanController extends dmProcessController {
                             });
                         let template = "";
                         template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
-                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openLoginIdFindForm(${options.rowIndex})">`;
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})">`;
                         template += `</i>`;
                         cellElement.append(self.$compile(template)(self.scope));
                     };
@@ -315,7 +315,7 @@ class DmTaskPlanController extends dmProcessController {
                     if ( data.message ) {
                         if ( data.message.includes( "INVALID" ) ) {
                             e.component.cancelEditData();
-                            this.warningMessage = this.vari[0].ENTER_VALID_LOGINID;
+                            this.warningMessage = this.vari[0][data.message] || this.vari[0].ENTER_VALID_LOGINID;
                             angular.element( '#warningMessDmTask' ).modal( 'show' );
                             d.reject();
                         }
@@ -1259,17 +1259,21 @@ class DmTaskPlanController extends dmProcessController {
         angular.element( "#zoomMemo" ).modal( "show" );
         openZoomMemoForm( this );
     }
-    openLoginIdFindForm (rowIndex) {
+
+    openPersonApprovalGroupModal(rowIndex) {
         let datagrid = getGridInstance( this.dmTaskPlanGridContainer );
         this.gridKey = datagrid.getKeyByRowIndex(rowIndex);
-        angular.element('#loginIdQuery').modal('show');
-        openLoginIdFindForm(this);
+        openPersonApprovalGroupModal(this, 'LOGIN_OR_APPROVAL_GROUP', false, false);
     }
 
-    loginIdFindFormGridClickOK (rows) {
-        angular.element('#loginIdQuery').modal('hide');
-        if (this.gridKey && rows && rows.length > 0) {
-            this.gridKey.assignTo = rows[0].loginId;
+    approvalGroupFindFormGridClickOK(selectedRow) {
+        angular.element('#findAssigneeModel').modal('hide');
+        if (selectedRow && selectedRow[0] && this.gridKey) {
+            if (selectedRow[0].apprGrp || selectedRow[0].description) {
+                this.gridKey.assignTo = selectedRow[0].apprGrp;
+            } else if (selectedRow[0].loginId) {
+                this.gridKey.assignTo = selectedRow[0].loginId;
+            }
         }
     }
 

@@ -10,27 +10,30 @@ import imSetupDomain from './imSetup.domain';
 import revisionHistory from './revisionHistory/revisionHistory';
 import validation from './validation/validation';
 import comments from './comments/comments';
+import activation from './activation/activation';
+
 import messageDialogBox from '../../messageDialogBox/messageDialogBox';
 import 'angular-ui-sortable';
 let imSetup = angular.module('imSetup', [
-        'ui.router',
-        'ui.bootstrap',
-        revisionHistory.name,
-        comments.name,
-        validation.name,
-        messageDialogBox.name
-    ])
+    'ui.router',
+    'ui.bootstrap',
+    revisionHistory.name,
+    comments.name,
+    validation.name,
+    messageDialogBox.name,
+    activation.name
+])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.imsetup', {
-                abstract: true,
-                url: '/imsetup',
-                template: '<imsetup></imsetup>'
+                "abstract": true,
+                "url":      '/imsetup',
+                "template": '<imsetup></imsetup>'
             });
     })
     .directive('imsetup', imSetupComponent)
     .factory('imSetupDomain', imSetupDomain.factory)
-    .factory('imSetupService', imSetupService.factory)
+    .factory('imSetupService', imSetupService.factory);
 export default imSetup;
