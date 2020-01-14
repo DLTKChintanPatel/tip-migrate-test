@@ -13,7 +13,7 @@
 	<field name="routeCode" class="java.lang.String"/>
 	<field name="routeDesc" class="java.lang.String"/>
 	<field name="whoModified" class="java.lang.String"/>
-	<field name="routeRev" class="java.lang.String"/>
+	<field name="routeRev" class="java.lang.Long"/>
 	<field name="dateModified" class="java.util.Date"/>
 	<field name="businessUnit" class="java.lang.String"/>
 	<field name="ncnumber" class="java.lang.String"/>

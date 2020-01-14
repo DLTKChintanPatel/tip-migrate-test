@@ -1,14 +1,15 @@
-// LINT_TAG 9E806C9989ED3B653CC2E1B0E4AF118350A35797C668D3DFD12A49140B8141F7
+// LINT_TAG 184436D6941DF6599913975C63608B7A3EDA2E2624886F7BB0EC32A17BCAF3E8
 package com.tiptech.tipqaservices.dto;
 
+import java.util.Date;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 
 public class ManufacturingPlanReportRouteDataDTO extends ManufacturingPlanReportApprovalDTO {
     private String routeCode;
     private String routeDesc;
     private String whoModified;
-    private String routeRev;
-    private String dateModified;
+    private long routeRev;
+    private Date dateModified;
     private String businessUnit;
     private String ncnumber;
     private String routeType;
@@ -47,19 +48,19 @@ public class ManufacturingPlanReportRouteDataDTO extends ManufacturingPlanReport
         this.whoModified = whoModified;
     }
 
-    public String getRouteRev() {
+    public long getRouteRev() {
         return routeRev;
     }
 
-    public void setRouteRev(String routeRev) {
+    public void setRouteRev(long routeRev) {
         this.routeRev = routeRev;
     }
 
-    public String getDateModified() {
+    public Date getDateModified() {
         return dateModified;
     }
 
-    public void setDateModified(String dateModified) {
+    public void setDateModified(Date dateModified) {
         this.dateModified = dateModified;
     }
 
