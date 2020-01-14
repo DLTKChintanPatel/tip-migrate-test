@@ -12,7 +12,7 @@
                 </div>
                 <div class="equal-margin">
                     <label>{{vm.vari[0].SEGMENT_TYPE }}</label>
-                    <select ng-model="vm.selectedElementType" class="form-control" ng-options="option.name for option in vm.filterSegmentTypeList() track by option.id" ng-disabled="vm.screenIsViewOnly || vm.segmentRecord.guiElementsPk" ng-change="vm.dataModified(); vm.updatePreviewElement();"></select>
+                    <select ng-model="vm.selectedElementType" class="form-control" ng-options="option.name for option in vm.filterSegmentTypeList() track by option.id" ng-disabled="vm.screenIsViewOnly || vm.segmentRecord.guiElementsPk || !vm.isAppliesToSelected()" ng-change="vm.dataModified(); vm.updatePreviewElement();"></select>
                 </div>  
                 <div class="equal-margin" ng-show="vm.selectedElementType.id == 'number'">
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NUMERIC_MINIMUM_VALUE}}">{{vm.vari[0].NUMERIC_MINIMUM_VALUE}}</label>
@@ -72,43 +72,43 @@
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].APPLIES_TO}}">{{vm.vari[0].APPLIES_TO}}</legend>
                     <div class="row">
                         <div class="col-sm-4 col-md-4">
-                            <div id="appliesToAM" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation'}}" ng-change="vm.s()" ng-model="vm.segmentRecord.appliesToAM"></div>
+                            <div id="appliesToAM" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation'}}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToAM"></div>
                             <label>AM</label>
                         </div>
                         <div class="col-sm-4 col-md-4">
-                            <div id="appliesToCA" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation'}}" ng-change="vm.dataModified()" ng-model="vm.segmentRecord.appliesToCA"></div>
+                            <div id="appliesToCA" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation'}}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToCA"></div>
                             <label>CA</label>
                         </div>
                         <div class="col-sm-4 col-md-4">
-                            <div id="appliesToCH" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation'}}" ng-change="vm.dataModified()" ng-model="vm.segmentRecord.appliesToCH"></div>
+                            <div id="appliesToCH" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation'}}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToCH"></div>
                             <label>CH</label>
                         </div>
                         <div class="col-sm-4 col-md-4">
-                            <div id="appliesToDM" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation'}}" ng-change="vm.dataModified()" ng-model="vm.segmentRecord.appliesToDM"></div>
+                            <div id="appliesToDM" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation'}}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToDM"></div>
                             <label>DM</label>
                         </div>
                         <div class="col-sm-4 col-md-4">
-                            <div id="appliesToGT" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation'}}" ng-change="vm.dataModified()" ng-model="vm.segmentRecord.appliesToGT"></div>
+                            <div id="appliesToGT" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation'}}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToGT"></div>
                             <label>GT</label>
                         </div>
                         <div class="col-sm-4 col-md-4">
-                            <div id="appliesToIP" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation'}}" ng-change="vm.dataModified()" ng-model="vm.segmentRecord.appliesToIP"></div>
+                            <div id="appliesToIP" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation'}}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToIP"></div>
                             <label>IP</label>
                         </div>
                         <div class="col-sm-4 col-md-4">
-                            <div id="appliesToNC" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation'}}" ng-change="vm.dataModified()" ng-model="vm.segmentRecord.appliesToNC"></div>
+                            <div id="appliesToNC" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation'}}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToNC"></div>
                             <label>NC</label>
                         </div>
                         <div class="col-sm-4 col-md-4">
-                            <div id="appliesToOperation" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation'}}" ng-change="vm.dataModified()" ng-model="vm.segmentRecord.appliesToOperation"></div>
+                            <div id="appliesToOperation" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isNotAppliesToOperation()'}}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToOperation"></div>
                             <label>Operation</label>
                         </div>
                         <div class="col-sm-4 col-md-4">
-                            <div id="appliesToRI" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation'}}" ng-change="vm.dataModified()" ng-model="vm.segmentRecord.appliesToRI"></div>
+                            <div id="appliesToRI" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation || vm.segmentRecord.appliesToOperation'}}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToRI"></div>
                             <label>RI</label>
                         </div>
                         <div class="col-sm-4 col-md-4">
-                            <div id="appliesToSN" dx-check-box="{bindingOptions: {disabled: 'true'}}" ng-change="vm.dataModified()" ng-model="vm.segmentRecord.appliesToSN"></div>
+                            <div id="appliesToSN" dx-check-box="{bindingOptions: {disabled: 'true'}}" ng-change="vm.dataModified(); vm.updatePreviewEvent;" ng-model="vm.segmentRecord.appliesToSN"></div>
                             <label>SN</label>
                         </div>
                     </div>
