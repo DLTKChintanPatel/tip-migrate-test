@@ -1,4 +1,4 @@
-// LINT_TAG 25C4466F6C0F3364ADA8A627C5CE9794E4660AEAD3B2663EB32E1402FE54D88E
+// LINT_TAG E7C482190DD2A72F6CC0F604A8624E7FADD8B802AA7B213F1BE715400F18B8F9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -363,7 +363,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             sql.append(viewName);
             sql.append(" where HOST_ORGANIZATION = :compId ");
             if (!isNull(lastRan)) {
-                sql.append(" WHERE (LAST_UPDATE_DATE > :lastRan)");
+                sql.append(" AND (LAST_UPDATE_DATE > :lastRan)");
             }
 
             Date hostRecordDate = null;
