@@ -1,4 +1,4 @@
-// LINT_TAG 21A77E2692FDDB324EA316D217287F3F0BD1C4534830E28B6310A1321504B6B8
+// LINT_TAG 5729197836520D69106BBEDA6E11D4485866D9157C389381655CF5A274F0ED17
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -1186,5 +1186,28 @@ public class ManufacturingPlanDAO extends BaseDAO{
         List<SnSpecInstructions> snSpecInstructions = query.list();
         
         return snSpecInstructions;       
+    }
+
+    public ManufacturingPlanDTO getManufacturingPlanForReport(Long planNumber, Long planRevision, String businessUnit, List <String> businessUnitList) {
+        StringBuilder sql = new StringBuilder(4096);
+        addManufacturingPlanQuerySelectString(sql);
+        sql.append(" \n");
+        sql.append("        FROM G_MANUFACTURING_PLAN");
+        addManufacturingPlanDTOAllRevJoinString(sql);
+        sql.append("WHERE G_MANUFACTURING_PLAN.PLAN_NUMBER = :planNumber \n");
+        sql.append("    AND G_MANUFACTURING_PLAN.PLAN_REVISION = :planRevision \n");
+        sql.append("    AND G_MANUFACTURING_PLAN.BUSINESS_UNIT = :businessUnit \n");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("planNumber", planNumber);
+        query.setParameter("planRevision", planRevision);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("businessUnitList", businessUnitList);
+        
+        Object[] element = (Object[]) query.uniqueResult();
+        
+        ManufacturingPlanDTO manufacturingPlan = new ManufacturingPlanDTO(element);
+        return manufacturingPlan;
     }
 }
