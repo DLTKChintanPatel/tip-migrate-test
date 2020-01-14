@@ -170,14 +170,15 @@ class RiCommodityToCommonCritController extends CommodityToCommonRelation {
                                 // }
                                 "onFocusOut": (e) => {
                                     let value = e.component.option('value').toUpperCase();
-                                    const currentCritCodes = this.riCommodityToCommonCritListGridData.map(crit => crit.critCode);
-                                    if (currentCritCodes.includes(value)) {
-                                        this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
-                                        angular.element('#commodityCritWarningModal').modal('show');
-                                    } else {
-                                        options.data.critCode = value;
-                                        self.relationDataEdited = true;
-                                    }
+                                    // const currentCritCodes = self.riCommodityToCommonCritListGridData.map(crit => crit.critCode);
+                                    // if (currentCritCodes.includes(value)) {
+                                    //     self.warningMessage = self.vari[0].DUPLICATE_CRITERIA_EXISTS;
+                                    //     angular.element('#commodityCritWarningModal').modal('show');
+                                    // }
+                                    //  else {
+                                    options.data.critCode = value;
+                                    self.relationDataEdited = true;
+                                    // }
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
