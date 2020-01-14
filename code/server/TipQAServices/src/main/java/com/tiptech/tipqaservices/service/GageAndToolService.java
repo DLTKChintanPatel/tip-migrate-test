@@ -1,4 +1,4 @@
-// LINT_TAG 41612088E4D3A6B79952BAEDCDEFF03CED5BEAE301C49087FABF421534B37571
+// LINT_TAG E14E32CF7FBEAED8B87E872ADB1906294F4EDA8CA04C4AF38276F9CEC43FB659
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2099,7 +2099,7 @@ public class GageAndToolService {
         Map<String, Map<String, String> > failsList = new HashMap();
         Date currentDbDate = dateUtils.getCurrentDBDate();
         List<GtTransactionInTransferInDTO> transactionList = request.getTransactionList();
-        GtType gtType = gtTypeDao.getGtType(request.getGtType(), request.getBusinessUnit(), businessUnitList);
+//        GtType gtType = gtTypeDao.getGtType(request.getGtType(), request.getBusinessUnit(), businessUnitList);
         for(GtTransactionInTransferInDTO transaction : transactionList){
             GtCommonTransactionInDataDTO commonData = new GtCommonTransactionInDataDTO();
             BeanUtils.copyProperties(transaction, commonData);
@@ -2633,6 +2633,7 @@ public class GageAndToolService {
                 gtCalRecordFromReq.setCompleteDate(today);
                 gtCalRecordFromReq.setEndLoginid(userInfo.getLoginId());
                 
+                gtMaster.setCertificateNum(gtCalRecordFromReq.getCertificateNum());
                 gtMaster.setEscCalibLoginid("");
                 gtMaster.setPassFail(gtCalRecordFromReq.getCalPassFail());
                 
