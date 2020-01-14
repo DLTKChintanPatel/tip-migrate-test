@@ -8,10 +8,12 @@ import com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateUpper;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.GTaskPlanTemplateLowerDetailsDTO;
 import com.tiptech.tipqadatamodel.dto.GTaskPlanTemplateUpperRequestDTO;
+import com.tiptech.tipqadatamodel.dto.validationAssignToDataResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.GTaskPlanTemplateListResponseDTO;
 import com.tiptech.tipqaservices.dto.GTaskPlanTemplateLowerListResponseDTO;
 import com.tiptech.tipqaservices.dto.GTaskPlanTemplateUpperResponseDTO;
@@ -58,6 +60,9 @@ public class GTaskPlanTemplateService {
     
     @Autowired
     private UserInfo userInfo;
+    
+    @Autowired
+    private NonconformanceService nonconformanceService;
 
     public ResultDTO saveOrUpdateGTaskPlanTempalte(GTaskPlanTemplateUpperRequestDTO req) throws Throwable {
         ResultDTO response = new ResultDTO();
@@ -193,7 +198,7 @@ public class GTaskPlanTemplateService {
         return response;
     }
     
-    public GTaskPlanTemplateLowerListResponseDTO saveOrUpdateOrDeleteGTaskPlanTemplateLowerList(GTaskPlanTemplateLowerListResponseDTO req) throws IllegalAccessException, InvocationTargetException, SQLException {
+    public GTaskPlanTemplateLowerListResponseDTO saveOrUpdateOrDeleteGTaskPlanTemplateLowerList(GTaskPlanTemplateLowerListResponseDTO req) throws IllegalAccessException, InvocationTargetException, SQLException, Exception {
         GTaskPlanTemplateLowerListResponseDTO response = new GTaskPlanTemplateLowerListResponseDTO();
         List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<GTaskPlanTemplateLowerDetailsDTO> relationList = req.getLowerTemplateList();
@@ -225,7 +230,13 @@ public class GTaskPlanTemplateService {
                     response.setIsDuplicate(true);
                     continue;
                 }
-                
+                if(!isNullorEmpty(lowerRecord.getAssignTo())){
+                   validationAssignToDataResponseDTO validationResp = nonconformanceService.validateAssignToData(lowerRecord.getAssignTo());
+                    if(!isNullorEmpty(validationResp.getMessage())){
+                       response.setMessage(validationResp.getMessage());
+                       continue;
+                    } 
+                }
                 lowerRecord.setDateModified(dateUtils.getCurrentDBDate());
                 lowerRecord.setWhoModified(userInfo.getLoginId());
                 lowerRecord.setTaskDesc(currentTaskCode.getTaskDesc());

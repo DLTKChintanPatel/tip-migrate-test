@@ -1,4 +1,4 @@
-// LINT_TAG 58EE9AF91FBDB0A183C98884F9AC714F0693BFE2D366233902E6C050A625AD9D
+// LINT_TAG 459754706E948C2F5620BB1C53BFA02463C8B541FB1DC42BD5B65B15409E0394
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AgentLogDAO;
@@ -13,7 +13,9 @@ import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.net.InetAddress;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.ScheduledExecutorService;
 import org.apache.logging.log4j.LogManager;
@@ -25,6 +27,8 @@ import org.springframework.stereotype.Service;
 @Service(value = "AgentLogPurgeExecutor")
 public class AgentLogPurgeExecutor implements Runnable {
     private final static Logger logger = LogManager.getLogger(AgentLogPurgeExecutor.class);
+
+    private static Map<String, Boolean> mapForPurgeLogAgent = new HashMap<>();
     
     @Autowired
     private DateUtils dateUtils;
@@ -79,13 +83,23 @@ public class AgentLogPurgeExecutor implements Runnable {
             try {
                 Date currentDate =  dateUtils.getCurrentDBDate();
                 Date removeBeforeDate = new Date(currentDate.getTime() - noOfDaysToPurgeLog * DAY_IN_MS);
-                agentLogDAO.deleteAgentLogFromDate(agent.getBusinessUnit(), agent.getMrpType(), 
-                        agent.getInterfaceType(), agent.getAgentType(), removeBeforeDate);
+                String key = agent.getBusinessUnit() + agent.getMrpType() + agent.getInterfaceType() + agent.getAgentType();
+
+                if (mapForPurgeLogAgent.get(key) == null) {
+                    mapForPurgeLogAgent.putIfAbsent(key, true);
+                    agentLogDAO.deleteAgentLogFromDate(agent.getBusinessUnit(), agent.getMrpType(),
+                            agent.getInterfaceType(), agent.getAgentType(), removeBeforeDate);
+
+                }
+
             } catch (Exception ex) {
                 logger.error(String.format("%s: %s", agent, ex));
                 logger.error(ex);
             }
         }
+
+        //clear map
+        mapForPurgeLogAgent = new HashMap<>();
     }   
     
     public static Long getNoOfDaysToPurgeLog (AgentInfoDTO agent){

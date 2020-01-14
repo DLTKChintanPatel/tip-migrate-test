@@ -31,7 +31,7 @@ public class CaTaskPlanTemplateLowerDTO {
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateModified;
     private Long taskSequence;
-    private String assignedTo;
+    private String assignTo;
     
     //CA Memo Text
     private long caMemoTextPk;
@@ -129,14 +129,6 @@ public class CaTaskPlanTemplateLowerDTO {
         this.taskSequence = taskSequence;
     }
 
-    public String getAssignedTo() {
-        return assignedTo;
-    }
-
-    public void setAssignedTo(String assignedTo) {
-        this.assignedTo = assignedTo;
-    }
-
     public long getCaMemoTextPk() {
         return caMemoTextPk;
     }
@@ -183,11 +175,21 @@ public class CaTaskPlanTemplateLowerDTO {
 
     public void setCodeEdited(boolean codeEdited) {
         this.codeEdited = codeEdited;
-    }    
+    }  
+
+    public String getAssignTo() {
+        return assignTo;
+    }
+
+    public void setAssignTo(String assignTo) {
+        this.assignTo = assignTo;
+    }
+    
+    
 
     @Override
     public String toString() {
-        return "CaTaskPlanTemplateLowerDTO{" + "caTaskPlanTemplateLowPk=" + caTaskPlanTemplateLowPk + ", templateLlsn=" + templateLlsn + ", businessUnit=" + businessUnit + ", templateUlsn=" + templateUlsn + ", correctCode=" + correctCode + ", correctLongDesc=" + correctLongDesc + ", taskPlanMtsn=" + taskPlanMtsn + ", attachGrpTaskPlan=" + attachGrpTaskPlan + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", taskSequence=" + taskSequence + ", assignedTo=" + assignedTo + ", caMemoTextPk=" + caMemoTextPk + ", mtsn=" + mtsn + ", RStatus=" + RStatus + ", memoText=" + memoText + '}';
+        return "CaTaskPlanTemplateLowerDTO{" + "caTaskPlanTemplateLowPk=" + caTaskPlanTemplateLowPk + ", templateLlsn=" + templateLlsn + ", businessUnit=" + businessUnit + ", templateUlsn=" + templateUlsn + ", correctCode=" + correctCode + ", correctLongDesc=" + correctLongDesc + ", taskPlanMtsn=" + taskPlanMtsn + ", attachGrpTaskPlan=" + attachGrpTaskPlan + ", whoModified=" + whoModified + ", dateModified=" + dateModified + ", taskSequence=" + taskSequence + ", assignTo=" + assignTo + ", caMemoTextPk=" + caMemoTextPk + ", mtsn=" + mtsn + ", RStatus=" + RStatus + ", memoText=" + memoText + '}';
     }
     
     

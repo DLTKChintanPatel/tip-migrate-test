@@ -1,3 +1,4 @@
+// LINT_TAG 39BA885DAC90130443FC1CE041792014D7F1B20B9A4CDAE26C8B731CA23E87BA
 package com.tiptech.dbupdaterapplication;
 
 import java.io.Serializable;
@@ -13,6 +14,11 @@ public class ConnectionSettings implements Serializable {
     }
 
     public ConnectionSettings(String connectionUrl, String userName, String password, String databaseName, String databaseType) {
+        if(connectionUrl.contains("jdbc:sqlserver://")) {
+            connectionUrl = connectionUrl.replace("jdbc:sqlserver://","");
+        } else if(connectionUrl.contains("jdbc:oracle:thin:@")) {
+            connectionUrl = connectionUrl.replace("jdbc:oracle:thin:@","");
+        }
         this.connectionUrl = connectionUrl;
         this.userName = userName;
         this.password = password;

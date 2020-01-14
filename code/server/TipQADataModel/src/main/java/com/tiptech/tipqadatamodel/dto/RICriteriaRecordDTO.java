@@ -1,4 +1,4 @@
-// LINT_TAG 5D9F2BF8167E59A3E12433EAA993450F29C57090B57587A893441ADB14C98D65
+// LINT_TAG C33052039EC9E33A444FA2A584C8A2DF511CEA7DAFF7F4D9F18D0A70F75B4209
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -71,6 +71,7 @@ public class RICriteriaRecordDTO {
     private Long numberRowsPerPiece;
     private String toleranceType;
     private Long spcCritSn;
+    private String firstarticle;
     
     //fields for validation 
     private boolean hasBeenOverridden;
@@ -572,6 +573,16 @@ public class RICriteriaRecordDTO {
     public void setSpcCritSn(Long spcCritSn) {
         this.spcCritSn = spcCritSn;
     }
+
+    public String getFirstarticle() {
+        return firstarticle;
+    }
+
+    public void setFirstarticle(String firstarticle) {
+        this.firstarticle = firstarticle;
+    }
+    
+    
 
     public String getBusinessUnit() {
         return businessUnit;

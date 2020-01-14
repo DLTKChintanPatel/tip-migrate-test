@@ -1,4 +1,4 @@
-// LINT_TAG 628C39FB9391F808C6537359B8DC7F2C2F1B8DCE523E454FF40039D3FDAE3811
+// LINT_TAG CA413A647886DD8EA0043815FBBF214F90452316B24B63B7F7F1F0C4B55B4C30
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.StgLocationCodes;
@@ -69,35 +69,20 @@ public class StgLocationCodesDAO {
         return  response;
     }
 
-    List<StgLocationCodes> getLocationCodes(String businessUnit) throws Exception{
-        Transaction tx = null;
+    public List<StgLocationCodes> getLocationCodes(String businessUnit) {
         Session session = null;
         List<StgLocationCodes> response;
-        try{
-            session = sessionFactory.openSession();
-            tx = session.beginTransaction();
-            tx.setTimeout(1000);
-            Criteria cr = session.createCriteria(StgLocationCodes.class);
-            cr.add(Restrictions.eq("businessUnit", businessUnit));
-            cr.add(Restrictions.eq("rStatus", "A"));
-            String transType[] = {"A", "U", "D"};
-            cr.add(Restrictions.in("transType", transType));
-            response =(List<StgLocationCodes>) cr.list();
-            tx.commit();
-        }catch(Exception e){
-            if (tx != null) {
-                tx.rollback();
-            }
-            throw e;
-        }finally{
-            if(session != null){
-                session.close();
-            } 
-        }
+        session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(StgLocationCodes.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("rStatus", "A"));
+        String transType[] = {"A", "U", "D"};
+        cr.add(Restrictions.in("transType", transType));
+        response = (List<StgLocationCodes>) cr.list();
         return  response;
     }
 
-    StgLocationCodes getLocationById(long locationId) throws Exception {
+    public StgLocationCodes getLocationById(long locationId) throws Exception {
         Transaction tx = null;
         Session session = null;
         StgLocationCodes stgLocationCode = null;

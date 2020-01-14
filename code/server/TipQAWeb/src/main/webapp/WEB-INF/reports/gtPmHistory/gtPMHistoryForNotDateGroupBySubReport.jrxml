@@ -195,7 +195,7 @@
 			<subreport>
 				<reportElement x="0" y="0" width="802" height="18" uuid="11bd85c2-5774-4964-9a97-3b23e996f7ed"/>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{gtPmHistoryList})]]></dataSourceExpression>
-				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "gtPMHistoryForNotDateGroupBySubReportTable.jasper"]]></subreportExpression>
+				<subreportExpression><![CDATA["gtPMHistoryForNotDateGroupBySubReportTable.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
 		<band height="33">

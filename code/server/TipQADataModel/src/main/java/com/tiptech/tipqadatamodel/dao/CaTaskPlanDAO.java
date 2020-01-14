@@ -99,7 +99,8 @@ public class CaTaskPlanDAO extends BaseDAO{
             task.setWhoModified((String)item[7]);
             task.setDateModified((Date)item[8]);
             task.setTaskSequence(!isNull(item[9]) ? Long.valueOf(((Number)item[9]).toString()) : null);
-            task.setAssignedTo((String)item[10]);
+//            task.setAssignedTo((String)item[10]);
+            task.setAssignTo((String)item[10]);
             response.add(task);
         }
         

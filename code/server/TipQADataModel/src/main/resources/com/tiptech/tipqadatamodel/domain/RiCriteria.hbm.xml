@@ -379,6 +379,9 @@
     <property name="machineDataDeviceId" type="string">
       <column length="40" name="MACHINE_DATA_DEVICE_ID"/>
     </property>
+    <property name="machineDataTestName" type="string">
+      <column length="40" name="MACHINE_DATA_TEST_NAME"/>
+    </property>
   </class>
 
   <database-object>

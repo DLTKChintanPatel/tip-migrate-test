@@ -1,4 +1,4 @@
-// LINT_TAG DAF3298C0D1B5CD452FBD65F00CD513B3B6770437C16AABC17190F9E2632453B
+// LINT_TAG A4CFA6B31D5E86DDA306C171552514F98EDC08D475E548BC8A50E3363E63EAD1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.dao.InterfaceToTipQaDAO;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
+import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.BACKGROUND_AGENT_LOG_LEVEL;
 import java.io.IOException;
@@ -27,7 +28,7 @@ import org.springframework.stereotype.Service;
  */
 @Service(value = "InterfaceToTipQaService")
 @Scope("singleton")
-public class InterfaceToTipQaService extends BaseBackgroundService {
+public class InterfaceToTipQaService extends InterfaceERPService {
 
     final static Logger logger = LogManager.getLogger(InterfaceToTipQaService.class);
     @Autowired
@@ -37,19 +38,6 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
     @Autowired
     private InterfaceToTipQaDAO interfaceToTipQaDAO;
 
-    public Boolean processAgent(AgentProcessRequestDTO request) throws Exception {
-
-        Boolean response = false;
-        AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(request.getBusinessUnit(),
-                request.getMrpType(), request.getAgentType(), request.getInterfaceType());
-
-
-        if (!(EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(agentInfo.getAgentStatus()))) {
-            response = processAgent(request, agentInfo);
-        }
-
-        return response;
-    }
 
     public Boolean processAgent(AgentProcessRequestDTO agentProcessRequest, AgentInfoDTO agentInfo) throws Exception {
 
@@ -125,8 +113,9 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
             response = interfaceToTipQaDAO.processAgentBom(businessUnit, agentInfo, logId);
             agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Bom interface staging to TipQa");
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaService.processAgentBom Exception: " + e.getMessage());
+                    "InterfaceToTipQaService.processAgentBom Exception: " + e.getMessage(), stackTrace);
             logger.error(e.getMessage());
         }
 
@@ -143,8 +132,9 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
             response = interfaceToTipQaDAO.processAgentCommodity(businessUnit, agentInfo, logId);
             agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Commodity interface staging to TipQa",true);
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaService.processAgentCommodity Exception: " + e.getMessage());
+                    "InterfaceToTipQaService.processAgentCommodity Exception: " + e.getMessage(), stackTrace);
             logger.error(e.getMessage());
         }
 
@@ -161,8 +151,9 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
             agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed ItemMaster interface staging to TipQa",true);
         }
         catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaService.processAgentItemMaster Exception: " + e.getMessage());
+                    "InterfaceToTipQaService.processAgentItemMaster Exception: " + e.getMessage(), stackTrace);
             logger.error(e.getMessage());
         }
 
@@ -205,8 +196,9 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
 
             return true;
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    String.format("InterfaceToTipQaService.processAgentASL Exception: %s", e.getMessage()));
+                    String.format("InterfaceToTipQaService.processAgentASL Exception: %s", e.getMessage()), stackTrace);
             logger.error(e.getMessage());
             return false;
         }
@@ -222,8 +214,9 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
             agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Vendor staging to TipQa",true);
         }
         catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaService.processAgentVendor Exception: " + e.getMessage());
+                    "InterfaceToTipQaService.processAgentVendor Exception: " + e.getMessage(), stackTrace);
             logger.error(e.getMessage());
         }
 
@@ -242,8 +235,9 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
             logId = agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Project interface staging to TipQa",true);
         }
         catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaService.processAgentProject Exception: " + e.getMessage());
+                    "InterfaceToTipQaService.processAgentProject Exception: " + e.getMessage(), stackTrace);
             logger.error(e.getMessage());
         }
 
@@ -261,8 +255,9 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
             logId = agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed RepairOrder interface staging to TipQa",true);
         }
         catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaService.processAgentRepairOrder Exception: " + e.getMessage());
+                    "InterfaceToTipQaService.processAgentRepairOrder Exception: " + e.getMessage(), stackTrace);
             logger.error(e.getMessage());
         }
 
@@ -279,8 +274,9 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
             agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Customer staging to TipQa",true);
         }
         catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaService.processAgentCustomer Exception: " + e.getMessage());
+                    "InterfaceToTipQaService.processAgentCustomer Exception: " + e.getMessage(), stackTrace);
             logger.error(e.getMessage());
         }
         return response;
@@ -296,8 +292,9 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
             agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Po Line staging to TipQa",true);
         }
         catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaService.processAgentPoLine Exception: " + e.getMessage());
+                    "InterfaceToTipQaService.processAgentPoLine Exception: " + e.getMessage(), stackTrace);
             logger.error(e.getMessage());
         }
         return response;
@@ -313,8 +310,9 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
             agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Routing staging to TipQa",true);
         }
         catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaService.processAgentRouting Exception: " + e.getMessage());
+                    "InterfaceToTipQaService.processAgentRouting Exception: " + e.getMessage(), stackTrace);
             logger.error(e.getMessage());
         }
         return response;
@@ -328,8 +326,9 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
             response = interfaceToTipQaDAO.processAgentOperations(businessUnit, agentInfo, logId);
             agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Operation staging to TipQa",true);
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaService.processAgentOperation Exception: " + e.getMessage());
+                    "InterfaceToTipQaService.processAgentOperation Exception: " + e.getMessage(), stackTrace);
             logger.error(e.getMessage());
         }
         return response;
@@ -344,8 +343,9 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
             agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Receiver staging to TipQa",true);
         }
         catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaService.processAgentReceiver Exception: " + e.getMessage());
+                    "InterfaceToTipQaService.processAgentReceiver Exception: " + e.getMessage(), stackTrace);
             logger.error(e.getMessage());
         }
         return response;
@@ -361,8 +361,9 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
             agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed Department staging to TipQa",true);
         }
         catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaService.processAgentDepartment Exception: " + e.getMessage());
+                    "InterfaceToTipQaService.processAgentDepartment Exception: " + e.getMessage(), stackTrace);
             logger.error(e.getMessage());
         }
         return response;
@@ -378,8 +379,9 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
             agentLog.pushAgentLogDetail(logId, agentInfo, BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Completed WorkCenter staging to TipQa",true);
         }
         catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaService.processAgentWorkCenter Exception: " + e.getMessage());
+                    "InterfaceToTipQaService.processAgentWorkCenter Exception: " + e.getMessage(), stackTrace);
             logger.error(e.getMessage());
         }
         return response;

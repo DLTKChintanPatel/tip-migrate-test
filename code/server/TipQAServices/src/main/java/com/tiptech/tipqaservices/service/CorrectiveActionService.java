@@ -1,4 +1,4 @@
-// LINT_TAG 9DFA15EF074DDF02F123BDD7E11743CB4458D7D56CB8C88F45F583CF9737DBB9
+// LINT_TAG 1774095B41CEE67DCD3471D6432F7093731E81A196C6BA8C7710876D11B16138
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -171,6 +171,7 @@ import com.tiptech.tipqadatamodel.dto.CaTypeHistDTO;
 import com.tiptech.tipqadatamodel.dto.ResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ExportItemDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierRecoveryDocTypeResponseDTO;
+import com.tiptech.tipqadatamodel.dto.caSupplierRecoverySaveRequestDTO;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -224,6 +225,8 @@ import org.springframework.context.annotation.Scope;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.beans.BeanUtils;
+import com.tiptech.tipqadatamodel.dto.validationAssignToDataResponseDTO;
+
 
 @Service(value = "CorrectiveActionService")
 @Scope("singleton")
@@ -377,6 +380,9 @@ public class CorrectiveActionService extends BaseDAO {
     
     @Autowired
     private GDllCodesDAO gDllCodesDao;
+    
+    @Autowired
+    private NonconformanceService nonconformanceService;
     
     public List<PortalCorrectiveActionResponseDTO> getPortalCorrectiveActionRecords(PortalRequestDTO dto) throws Exception {
 //        String businessUnit = null, custNum = null, supplier = null, supplierSite = null, caWhoResp = null;
@@ -2919,7 +2925,7 @@ public class CorrectiveActionService extends BaseDAO {
         return response;
     }
 
-    public CaTaskPlanTemplateNameResponseDTO saveCaTaskPlanCaCodeTemplate(CaTaskPlanCaCodeTemplateSaveRequestDTO request) {
+    public CaTaskPlanTemplateNameResponseDTO saveCaTaskPlanCaCodeTemplate(CaTaskPlanCaCodeTemplateSaveRequestDTO request) throws Exception {
         CaTaskPlanTemplateNameResponseDTO response = null;
 
         for (int i = 0; i < request.getTaskPlanTemplateLowerData().size() && isNull(response); i++) {
@@ -2931,6 +2937,14 @@ public class CorrectiveActionService extends BaseDAO {
                     response = new CaTaskPlanTemplateNameResponseDTO();
                     response.setMessage("DUPLICATE_CORRECTIVE_ACTION_CODE_EXIST");
                     return response;
+                }
+                if(!isNullorEmpty(request.getTaskPlanTemplateLowerData().get(i).getAssignTo())){
+                     validationAssignToDataResponseDTO validationResp = nonconformanceService.validateAssignToData(request.getTaskPlanTemplateLowerData().get(i).getAssignTo());
+                     if(!isNullorEmpty(validationResp.getMessage())){
+                         response = new CaTaskPlanTemplateNameResponseDTO();
+                        response.setMessage(validationResp.getMessage());
+                        return response;
+                     }
                 }
 //                if (request.getOldRecordKey() != 0) {
 //                    correctiveActionDAO.deleteCaCodeTemplateData(request.getOldRecordKey());
@@ -3507,6 +3521,47 @@ public class CorrectiveActionService extends BaseDAO {
         response.setCaSupplierRecoveryPopupDetailData(CaSuprecPopDetailData);
         response.setCaSupplierRecoveryPopupDetailAuditData(CaSuprecPopDetailAuditData);
         response.setDocumentTypeList(documentTypeList);
+        return response;
+    }
+    
+    public CaSupplierRecoveryDataDTO saveCaSupplierRecoveryPopupData(caSupplierRecoverySaveRequestDTO req) throws Exception {
+        CaSupplierRecoveryDataDTO response = new CaSupplierRecoveryDataDTO();
+        
+        CaSuprecPopHeader popupHeaderData = req.getCaSupplierRecoveryPopupData();
+        if (popupHeaderData != null) {
+            popupHeaderData.setDateModified(dateUtils.getCurrentDBDate());
+            if (popupHeaderData.getRevision() < 1) {
+                popupHeaderData.setRevision(1L);
+            } else {
+                popupHeaderData.setRevision(popupHeaderData.getRevision() + 1L);
+            }
+            //correctiveActionDAO.saveCaSupplierRecoveryPopupData(popupHeaderData);
+        }
+        
+        CaSuprecPopDetailDTO caSupplierRecoveryDetailRecord = req.getSupplierRecoveryDataRecord();
+        if (caSupplierRecoveryDetailRecord != null) {
+            CaSuprecPopHeader caSuprecPopHeaderData = correctiveActionDAO.getCaSupplierRecoveryPopupHeaderData(req.getCasn(), req.getBusinessUnit(), req.getCaLetter());
+            if (caSuprecPopHeaderData == null) {
+                CaSuprecPopHeader newCaSuprecPopHeaderRecord = new CaSuprecPopHeader();
+                newCaSuprecPopHeaderRecord.setCasn(req.getCasn());
+                newCaSuprecPopHeaderRecord.setCaLetter(req.getCaLetter());
+                newCaSuprecPopHeaderRecord.setBusinessUnit(req.getBusinessUnit());
+                newCaSuprecPopHeaderRecord.setRevision(1L);
+                //correctiveActionDAO.saveCaSupplierRecoveryPopupData(newCaSuprecPopHeaderRecord);
+            }
+            
+            if (req.isIsDeleting()) {
+               // correctiveActionDAO.deleteCaSupplierRecoveryPopupDetailRecord(caSupplierRecoveryDetailRecord);
+            } else {
+                //correctiveActionDAO.saveCaSupplierRecoveryPopupDetailRecord(caSupplierRecoveryDetailRecord);
+            }
+        };
+        CaClsLetterRequestDTO caSupplierRecoveryDataRequest = new CaClsLetterRequestDTO();
+        caSupplierRecoveryDataRequest.setCasn(req.getCasn());
+        caSupplierRecoveryDataRequest.setCaLetter(req.getCaLetter());
+        caSupplierRecoveryDataRequest.setBusinessUnit(req.getBusinessUnit());
+        
+        response = getCaSupplierRecoveryPopupData(caSupplierRecoveryDataRequest);
         return response;
     }
 

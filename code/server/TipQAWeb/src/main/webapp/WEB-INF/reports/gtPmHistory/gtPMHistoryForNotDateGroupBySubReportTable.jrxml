@@ -67,7 +67,7 @@
 				<textElement textAlignment="Center"/>
 				<textFieldExpression><![CDATA[$F{status}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
+			<textField pattern="M/d/yyyy" isBlankWhenNull="true">
 				<reportElement x="80" y="0" width="40" height="20" uuid="c026d112-4a0c-49ac-bf8d-afe962d0c6fe"/>
 				<textElement textAlignment="Center"/>
 				<textFieldExpression><![CDATA[$F{dateStarted}]]></textFieldExpression>
@@ -77,13 +77,13 @@
 				<textElement textAlignment="Center"/>
 				<textFieldExpression><![CDATA[$F{pmType}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
+			<textField pattern="M/d/yyyy" isBlankWhenNull="true">
 				<reportElement x="14" y="0" width="40" height="20" uuid="6a56d326-ce94-4902-b985-590ede1026ec"/>
 				<textElement textAlignment="Center"/>
 				<textFieldExpression><![CDATA[$F{dateLastMaintained}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="240" y="0" width="40" height="20" uuid="16fe690b-1b45-493d-8e32-8e8fa93f027a"/>
+			<textField pattern="M/d/yyyy" isBlankWhenNull="true">
+				<reportElement x="240" y="0" width="46" height="20" uuid="16fe690b-1b45-493d-8e32-8e8fa93f027a"/>
 				<textElement textAlignment="Center"/>
 				<textFieldExpression><![CDATA[$F{dateNextMaintenanceDue}]]></textFieldExpression>
 			</textField>
@@ -97,7 +97,7 @@
 				<textElement textAlignment="Center"/>
 				<textFieldExpression><![CDATA[$F{startEmployee}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
+			<textField pattern="M/d/yyyy" isBlankWhenNull="true">
 				<reportElement x="152" y="0" width="40" height="20" uuid="c23475a5-a61f-469b-9c3b-0254124e9f2a"/>
 				<textElement textAlignment="Center"/>
 				<textFieldExpression><![CDATA[$F{dateCompleted}]]></textFieldExpression>

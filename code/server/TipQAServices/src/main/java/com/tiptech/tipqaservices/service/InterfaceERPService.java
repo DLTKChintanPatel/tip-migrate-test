@@ -1,4 +1,4 @@
-// LINT_TAG 5844EB015F413C0197416BBACE31B29C4C60E7A7ED3ED47D6B0E73B6994F7C4D
+// LINT_TAG D474BEA750C99BD7BF3D7630767FFD65110AF73F0BF9543EDBCC5F8BDE2083F5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -249,8 +249,10 @@ public class InterfaceERPService extends BaseBackgroundService {
                 response = interfaceToTipQaService.processAgent(agentProcessRequest, agentInfo) && response;
             }
         } catch (Exception e) {
-            agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                    "Failed to process Agent " + agentInfo.getAgentType());
+            String stackTraceMessage = "";
+            stackTraceMessage = com.tiptech.tipqadatamodel.util.AgentUtil.getStackTraceMessage(e);           
+            agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "Failed to process Agent " + agentInfo.getAgentType(), stackTraceMessage);
         } finally {
             if (status != null && EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue().equals(status.getAgentStatus())) {
                 status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue());
@@ -378,7 +380,9 @@ public class InterfaceERPService extends BaseBackgroundService {
 
         } catch (Exception e) {
             String exceptionMessage = AgentUtil.getErrorLog(agentInfo) ;
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, exceptionMessage + "Exception: " + e.getMessage());
+            String stackTraceMessage = "";
+            stackTraceMessage = com.tiptech.tipqadatamodel.util.AgentUtil.getStackTraceMessage(e);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, exceptionMessage + "Exception: " + e.getMessage(), stackTraceMessage);
             logger.error(e.getMessage());
         }
 

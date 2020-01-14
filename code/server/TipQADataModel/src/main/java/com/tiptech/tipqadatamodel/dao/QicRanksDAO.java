@@ -1,4 +1,4 @@
-// LINT_TAG BE30F022639727B8AC369B92A8D10EC4368A77B21E0CF01BA133341462FEEF3A
+// LINT_TAG 38431CE0F12A3CD9BE72886B22A132289615E3AFBFABFB0790AEE4D62C1E9A59
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -72,6 +72,7 @@ public class QicRanksDAO extends BaseDAO{
                 tx.rollback();
             }
             session.close();
+            logger.error("saveSrQICRanksRecord: " + rrQicRanksRecord, e);
             throw e;
         }
     }

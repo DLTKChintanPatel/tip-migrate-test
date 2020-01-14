@@ -1,4 +1,4 @@
-// LINT_TAG 35D5E6A9847F4229860912CF12EA2B2EB06E0A6FC12AA25A16DA68CE3ED5570A
+// LINT_TAG 6676D32B254E11D22DA522297FE2EF70F6ACF1A0BD7B22A6AB94EC83043DFA0D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiFirstArticle;
@@ -21,6 +21,7 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.query.NativeQuery;
 import org.hibernate.type.StandardBasicTypes;
@@ -174,11 +175,19 @@ public class RiFirstArticleDAO extends BaseDAO {
             session.saveOrUpdate(t);
         }
     }
-	
-    public List<RiFirstArticle> getRiFaiQueryResult (RiFaiRequestDTO req) throws Exception {
+
+    public List<RiFirstArticle> getRiFaiQueryResult (RiFaiRequestDTO req, List<String> buList) throws Exception {
         Session session = sessionFactory.getCurrentSession();
+        return getRiFaiQueryResult(session, req, buList);
+    }
+    
+    public List<RiFirstArticle> getRiFaiQueryResult (Session session, RiFaiRequestDTO req, List<String> buList) throws Exception {
         Criteria cr = session.createCriteria( RiFirstArticle.class );
-        cr.add( Restrictions.eq( "businessUnit", req.getBusinessUnit() ) );
+        if (req.isIncludeMbu()) {
+            cr.add( Restrictions.in( "businessUnit", buList ) );
+        } else {
+            cr.add( Restrictions.eq( "businessUnit", req.getBusinessUnit() ) );
+        }
         if (!isNullorEmpty(req.getPartNumber())) {
             if (req.getPartNumber().contains("%") || req.getPartNumber().contains("_")) {
                 cr.add( Restrictions.like("partNumber", req.getPartNumber() ) );
@@ -258,13 +267,13 @@ public class RiFirstArticleDAO extends BaseDAO {
         if(req.getRisn() != null){
             cr.add( Restrictions.eq( "risn", req.getRisn() ) );
         }
-        if (!isNullorEmpty(req.getPartRevision())) {
-            if (req.getPartRevision().contains("%") || req.getPartRevision().contains("_")) {
-                cr.add( Restrictions.like("partRevision", req.getPartRevision() ) );
-            } else {
-                cr.add( Restrictions.eq( "partRevision", req.getPartRevision() ) );
-            }
-        }
+//        if (!isNullorEmpty(req.getPartRevision())) {
+//            if (req.getPartRevision().contains("%") || req.getPartRevision().contains("_")) {
+//                cr.add( Restrictions.like("partRevision", req.getPartRevision() ) );
+//            } else {
+//                cr.add( Restrictions.eq( "partRevision", req.getPartRevision() ) );
+//            }
+//        }
         if(req.getFaiComplete() != null){
             cr.add( Restrictions.eq( "faiComplete", req.getFaiComplete() ) );
         }
@@ -287,6 +296,8 @@ public class RiFirstArticleDAO extends BaseDAO {
                 cr.add( Restrictions.eq( "hardCopy", req.getHardCopy() ) );
             }
         }
+        cr.addOrder(Order.desc("riFirstArticleId"));
+        cr.addOrder(Order.desc("revision"));
 
         List<RiFirstArticle> riFirstArticleList = (List<RiFirstArticle>) cr.list();
         return riFirstArticleList;

@@ -1,4 +1,4 @@
-// LINT_TAG 9657D9EED401FE4ECF2D1D386E75CE99926B81ABE4471CE231ADD1D43B3678F1
+// LINT_TAG 5EEFF802CD53A2A0968023BE6D38F60A64CAC56CE81C7B9919732E7D39924385
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -345,23 +345,23 @@ public class PurchasingDetailService {
         RiSetup riSetup = riSetupDao.getSiConfig(request.getBusinessUnit());
         
         inspectionPlans.addAll(purchasingDetailDao.getInspectionPlanForSpecificCriteria(businessUnits, 
-                riSetup.getIgnorePartRev(), riSetup.getReqCritApproval(), request, userInfo.getRestrictCustomer()));
+                riSetup.getIgnorePartRev(), riSetup.getReqCritApproval(), request, userInfo.getRestrictCustomer(), null));
         
         if (!StringHelper.isNullorEmpty(request.getCommodity())) { 
             inspectionPlans.addAll(purchasingDetailDao.getInspectionPlanForCommodityToCommonCriteria(businessUnits, 
-                    riSetup.getReqCritApproval(), request));
+                    riSetup.getReqCritApproval(), request, null));
         }
 
         if (!StringHelper.isNullorEmpty(request.getPartGroup())) { 
             inspectionPlans.addAll(purchasingDetailDao.getInspectionPlanForPartGroupToCommonCriteria(businessUnits, 
-                    riSetup.getReqCritApproval(), request));
+                    riSetup.getReqCritApproval(), request, null));
         }
         
         List<String> clauseCodes = purchasingDetailDao.getClauseCodes(businessUnits, request.getPoNumber(), request.getPoLine(), null);
         
         clauseCodes.stream().filter((clauseCode) -> (!StringHelper.isNullorEmpty(clauseCode))).forEachOrdered((clauseCode) -> {
             inspectionPlans.addAll(purchasingDetailDao.getInspectionPlanForClauseToCommonCriteria(businessUnits,
-                    riSetup.getReqCritApproval(), request, clauseCode));
+                    riSetup.getReqCritApproval(), request, clauseCode, null));
         });
 
         response.setInspectionPlans(inspectionPlans);

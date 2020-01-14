@@ -1,10 +1,11 @@
-// LINT_TAG 502CDB20942CCDA82682BAFF24C0C6F8A49F9DA4AFFEEBD5A9F9CA988C14699
+// LINT_TAG F2613AA45EA672310541BA4C3DDD9232FBA3A08541247EC73534964A9A5DB0D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
+import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -36,8 +37,9 @@ public class AcIdsBumDAO {
             cr.add(Restrictions.eq("businessUnit", businessUnit));
             acIdsBum = (AcIdsBum) cr.uniqueResult();
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "getAcIdsBumByLoginId: Exception " + e.getMessage(), logs);
+                    "getAcIdsBumByLoginId: Exception " + e.getMessage(), logs, stackTrace);
             logger.error(e);
             throw e;
         } 
@@ -59,8 +61,9 @@ public class AcIdsBumDAO {
             tx.commit();
             response = true;
         } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "saveOrUpdateAcIdsBum: Exception " + e.getMessage(), logs);
+                    "saveOrUpdateAcIdsBum: Exception " + e.getMessage(), logs, stackTrace);
             logger.error(e);
             if(tx != null) {
                 tx.rollback();

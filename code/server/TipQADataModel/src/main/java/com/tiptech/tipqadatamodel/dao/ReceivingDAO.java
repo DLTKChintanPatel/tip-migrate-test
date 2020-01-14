@@ -1,4 +1,4 @@
-// LINT_TAG B2A683AEA13CB4BD57F0AEFE27639696A33668CE24219F40D0AED0A3C6323140
+// LINT_TAG F31075F278F3F7C6AE45D1B32D6CBF5CCBA92C22254A291D1A505E4F37D1153E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -830,6 +830,18 @@ public class ReceivingDAO extends BaseDAO {
     }
 
 
+    public List<String> getFaiIncompleteCritCodes(Session session, String businessUnit, long risn) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT CRIT_CODE FROM RI_RESULT WHERE RISN = :risn AND BUSINESS_UNIT = :businessUnit AND FAI_COMPLETE = 'F' ORDER BY CRIT_CODE_ORDER ASC ");
+
+        NativeQuery query = session.createNativeQuery(sql.toString());
+
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("risn", risn);
+        
+        return query.list();
+    }
+    
     @Transactional
     public List<RICriteriaRecordDTO> getRiCriteriaRecords(List<String> buList, Long risn, boolean useHistory) {
         Session session = sessionFactory.getCurrentSession();
@@ -929,7 +941,9 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  RI_CRITERIA.REFERENCE_LOCATION AS REFERENCE_LOCATION, \n"); // 82
         sql.append("  " + riCommCritTable + ".REFERENCE_LOCATION AS REFERENCE_LOCATION2, \n");
         sql.append("  RI_CRITERIA.CLASSIFICATION AS CLASSIFICATION, \n"); // 84
-        sql.append("  " + riCommCritTable + ".CLASSIFICATION AS CLASSIFICATION2 \n");
+        sql.append("  " + riCommCritTable + ".CLASSIFICATION AS CLASSIFICATION2, \n");
+        sql.append("  RI_CRITERIA.FIRSTARTICLE AS FIRSTARTICLE, \n"); // 86
+        sql.append("  " + riCommCritTable + ".FIRSTARTICLE AS FIRSTARTICLE2 \n");
 
         sql.append("FROM RI_RESULT \n");
         sql.append("LEFT JOIN RI_NUM_RESULT ON RI_NUM_RESULT.RISN = RI_RESULT.RISN AND RI_NUM_RESULT.BUSINESS_UNIT = RI_RESULT.BUSINESS_UNIT AND RI_NUM_RESULT.CRIT_CODE = RI_RESULT.CRIT_CODE AND RI_NUM_RESULT.R_STATUS = 'A' AND (RI_NUM_RESULT.CRIT_SN = RI_RESULT.CRIT_SN) \n");
@@ -1072,6 +1086,7 @@ public class ReceivingDAO extends BaseDAO {
                 dto.setMachineDataDeviceId((String)item[78]);
                 dto.setReferenceLocation((String) item[82]);
                 dto.setClassification((String) item[84]);
+                dto.setFirstarticle((String) item[86]);
             } else if(item[31] != null) {
                 // RI_COMM_CRIT
                 dto.setAttachmentGrp(((BigDecimal)item[31]).longValue());
@@ -1105,6 +1120,7 @@ public class ReceivingDAO extends BaseDAO {
                 dto.setMachineDataDeviceId((String)item[81]);
                 dto.setReferenceLocation((String) item[83]);
                 dto.setClassification((String) item[85]);
+                dto.setFirstarticle((String) item[87]);
             }
 
             response.add(dto);

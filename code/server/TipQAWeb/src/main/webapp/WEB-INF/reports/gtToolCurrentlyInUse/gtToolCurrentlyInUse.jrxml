@@ -3,7 +3,7 @@
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.2418426461183114"/>
 	<property name="ireport.x" value="0"/>
-	<property name="ireport.y" value="0"/>
+	<property name="ireport.y" value="123"/>
 	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<style name="BoldFont" isBold="true"/>
 	<style name="table">
@@ -37,7 +37,7 @@
 		<![CDATA[]]>
 	</queryString>
 	<pageHeader>
-		<band height="61">
+		<band height="51">
 			<textField>
 				<reportElement positionType="Float" mode="Opaque" x="11" y="0" width="526" height="24" backcolor="#999999" uuid="f424cc77-2f84-4874-af3e-22818b7d88ce"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
@@ -53,39 +53,53 @@
 				<text><![CDATA[]]></text>
 			</staticText>
 			<rectangle>
-				<reportElement x="22" y="27" width="503" height="20" uuid="44e85508-093d-4864-a1a3-71fd1fe7294d"/>
+				<reportElement x="11" y="27" width="526" height="20" uuid="44e85508-093d-4864-a1a3-71fd1fe7294d">
+					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1)]]></printWhenExpression>
+				</reportElement>
 			</rectangle>
 			<staticText>
-				<reportElement x="33" y="27" width="59" height="20" uuid="7e10c343-5138-47a4-abac-c7dbbf5479cd"/>
+				<reportElement x="15" y="27" width="59" height="20" uuid="7e10c343-5138-47a4-abac-c7dbbf5479cd">
+					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1)]]></printWhenExpression>
+				</reportElement>
 				<textElement>
 					<font isBold="true"/>
 				</textElement>
 				<text><![CDATA[Date Range:]]></text>
 			</staticText>
-			<textField>
-				<reportElement x="92" y="27" width="84" height="20" uuid="27575c8d-98fc-4dcc-9e07-8ee0e7487c45"/>
+			<textField isBlankWhenNull="true">
+				<reportElement x="78" y="27" width="111" height="20" uuid="27575c8d-98fc-4dcc-9e07-8ee0e7487c45">
+					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1)]]></printWhenExpression>
+				</reportElement>
 				<textFieldExpression><![CDATA[$P{dateRange}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="192" y="27" width="61" height="20" uuid="cd969478-c6b4-4b40-845f-8efd862607d8"/>
+				<reportElement x="200" y="27" width="61" height="20" uuid="cd969478-c6b4-4b40-845f-8efd862607d8">
+					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1)]]></printWhenExpression>
+				</reportElement>
 				<textElement>
 					<font isBold="true"/>
 				</textElement>
 				<text><![CDATA[Transaction:]]></text>
 			</staticText>
-			<textField>
-				<reportElement x="263" y="27" width="82" height="20" uuid="650b0cf5-b298-4b91-a39b-119e94507326"/>
+			<textField isBlankWhenNull="true">
+				<reportElement x="272" y="27" width="82" height="20" uuid="650b0cf5-b298-4b91-a39b-119e94507326">
+					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1)]]></printWhenExpression>
+				</reportElement>
 				<textFieldExpression><![CDATA[$P{transaction}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="367" y="27" width="74" height="20" uuid="aebaf5c5-d4f9-4f74-9575-d34a21b71be1"/>
+				<reportElement x="370" y="27" width="74" height="20" uuid="aebaf5c5-d4f9-4f74-9575-d34a21b71be1">
+					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1)]]></printWhenExpression>
+				</reportElement>
 				<textElement>
 					<font isBold="true"/>
 				</textElement>
 				<text><![CDATA[Report Option:]]></text>
 			</staticText>
-			<textField>
-				<reportElement x="443" y="24" width="82" height="20" uuid="8d16933a-4113-4ea6-a86c-fe8c0b635395"/>
+			<textField isBlankWhenNull="true">
+				<reportElement x="450" y="27" width="82" height="20" uuid="8d16933a-4113-4ea6-a86c-fe8c0b635395">
+					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1)]]></printWhenExpression>
+				</reportElement>
 				<textFieldExpression><![CDATA[$P{reportOption}]]></textFieldExpression>
 			</textField>
 		</band>
@@ -93,7 +107,7 @@
 	<detail>
 		<band height="65" splitType="Stretch">
 			<subreport>
-				<reportElement x="0" y="0" width="555" height="62" uuid="83ea2176-f98d-42e1-b37a-0b269afe4595"/>
+				<reportElement x="-17" y="3" width="555" height="62" uuid="83ea2176-f98d-42e1-b37a-0b269afe4595"/>
 				<dataSourceExpression><![CDATA[$P{toolTypeGroupByDataSource}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["toolTypeGroupBySubReport.jasper"]]></subreportExpression>
 			</subreport>
@@ -117,19 +131,19 @@
 		</band>
 	</pageFooter>
 	<summary>
-		<band height="160">
+		<band height="118">
 			<printWhenExpression><![CDATA[new Boolean($P{sqlString} != "" && $P{sqlString} != null)]]></printWhenExpression>
 			<rectangle>
-				<reportElement stretchType="RelativeToTallestObject" x="8" y="44" width="540" height="109" uuid="cdbc76ce-8b52-41a1-bddf-1dd47b2dda71"/>
+				<reportElement stretchType="RelativeToTallestObject" x="8" y="3" width="540" height="109" uuid="cdbc76ce-8b52-41a1-bddf-1dd47b2dda71"/>
 			</rectangle>
 			<staticText>
-				<reportElement x="11" y="44" width="68" height="15" uuid="18459a67-5bcd-4f17-b095-d48b4cbcbe41">
+				<reportElement x="11" y="3" width="68" height="15" uuid="18459a67-5bcd-4f17-b095-d48b4cbcbe41">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
 				<text><![CDATA[Query]]></text>
 			</staticText>
 			<textField isStretchWithOverflow="true">
-				<reportElement x="8" y="60" width="540" height="93" uuid="e1e4f55a-e5d6-4147-a84d-c40c13a083af"/>
+				<reportElement x="8" y="19" width="540" height="93" uuid="e1e4f55a-e5d6-4147-a84d-c40c13a083af"/>
 				<textElement>
 					<font size="8"/>
 				</textElement>

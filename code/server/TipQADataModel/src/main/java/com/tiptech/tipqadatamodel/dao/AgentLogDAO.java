@@ -1,4 +1,4 @@
-// LINT_TAG AA7C09487C4DB48FD899E14409384E243D6C3D9576710374BA629F231421612B
+// LINT_TAG 3D6F38B6C004AB82205BE26D5655814E664D9E169790DA3D1F2E6ED1E553153A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -242,69 +242,33 @@ public class AgentLogDAO {
         return response;
     }
     
-    public void deleteAgentLogFromDate(String businessUnit, String serviceType, String processType, String agentType, Date deleteFromDate) {
-        // select the logIds to delete
-        StringBuilder sql = new StringBuilder(1024);
-        sql.append(" select H.LOG_ID ");
-        sql.append(" from G_AGENT_LOG_HEADER H ");
-        sql.append(" where H.LOG_ID IN (SELECT D.LOG_ID FROM G_AGENT_LOG_DETAIL D WHERE D.LOG_DATE <= :deleteFrom) ");
-        sql.append("  and BUSINESS_UNIT = :businessUnit ");
-        sql.append("  and SERVICE_TYPE = :serviceType ");
-        sql.append("  and PROCESS_TYPE = :processType ");
-        sql.append("  and AGENT_TYPE = :agentType ");
+    public synchronized void deleteAgentLogFromDate(String businessUnit, String serviceType, String processType, String agentType, Date deleteFromDate) {
+        StringBuilder logHeaderDeletionSql = new StringBuilder(1024);
+        logHeaderDeletionSql.append(" DELETE FROM G_AGENT_LOG_HEADER ");
+        logHeaderDeletionSql.append(" where LOG_ID IN  ");
+        logHeaderDeletionSql.append(" ( SELECT LOG_ID FROM G_AGENT_LOG_DETAIL WHERE LOG_DATE <= :deleteFrom ) ");
+        logHeaderDeletionSql.append("  and BUSINESS_UNIT = :businessUnit ");
+        logHeaderDeletionSql.append("  and SERVICE_TYPE = :serviceType ");
+        logHeaderDeletionSql.append("  and PROCESS_TYPE = :processType ");
+        logHeaderDeletionSql.append("  and AGENT_TYPE = :agentType ");
 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
-        query.setParameter("deleteFrom", deleteFromDate);
-        query.setParameter("businessUnit", businessUnit);
-        query.setParameter("serviceType", serviceType);
-        query.setParameter("processType", processType);
-        query.setParameter("agentType", agentType);
-        
-        StringBuilder logMessage = new StringBuilder(1024);
-        logMessage.append("The Query to delete is :"+sql.toString());
-        logMessage.append(", and the runtime parameters are : D.LOG_DATE = ");
-        logMessage.append(deleteFromDate!=null ? deleteFromDate.toString() : "INPUT VALUE IS NULL");
-        logMessage.append("\n");
-        
-        logMessage.append(",BUSINESS_UNIT = ");
-        logMessage.append(businessUnit!=null ? businessUnit : "INPUT VALUE IS NULL");
-        logMessage.append("\n");
-        
-        logMessage.append(",SERVICE_TYPE = ");
-        logMessage.append(serviceType!=null ? serviceType : "INPUT VALUE IS NULL");
-        logMessage.append("\n");
-        
-        logMessage.append(",PROCESS_TYPE = ");
-        logMessage.append(processType!=null ? processType : "INPUT VALUE IS NULL");
-        logMessage.append("\n");
-        
-        logMessage.append(",AGENT_TYPE = ");
-        logMessage.append(agentType!=null ? agentType : "INPUT VALUE IS NULL");
-        logMessage.append("\n");
-        
-        
-        List<Long> logIdToDelete = query.list();
-        logger.debug(logMessage.toString());
-        if (logIdToDelete != null) {
-            logger.debug("SIZE of items to delete is : "+logIdToDelete.size());
-        }
-        /*
-        Temporarily commenting so Muntasir can look into this issue where we cannot have in IN clause more than 2100 characters.
-        https://stackoverflow.com/questions/23045912/the-incoming-request-has-too-many-parameters-the-server-supports-a-maximum-of-2/29129807
-        if (!logIdToDelete.isEmpty()) {
-            // delete header
-            SQLQuery headerDeleteQuery = session.createSQLQuery(" DELETE FROM G_AGENT_LOG_HEADER WHERE LOG_ID IN (:logIds) ");
-            headerDeleteQuery.setParameter("logIds", logIdToDelete);
-            headerDeleteQuery.executeUpdate();
+        SQLQuery logHeaderDeletionQuery = session.createSQLQuery(logHeaderDeletionSql.toString());
+        logHeaderDeletionQuery.setParameter("deleteFrom", deleteFromDate);
+        logHeaderDeletionQuery.setParameter("businessUnit", businessUnit);
+        logHeaderDeletionQuery.setParameter("serviceType", serviceType);
+        logHeaderDeletionQuery.setParameter("processType", processType);
+        logHeaderDeletionQuery.setParameter("agentType", agentType);
+        logHeaderDeletionQuery.executeUpdate();
 
-            // delete detail
-            SQLQuery detailDeleteQuery = session.createSQLQuery(" DELETE FROM G_AGENT_LOG_DETAIL WHERE LOG_ID IN (:logIds) ");
-            detailDeleteQuery.setParameter("logIds", logIdToDelete);
-            detailDeleteQuery.executeUpdate();
-        }*/
+        StringBuilder logDetailDeletionSql = new StringBuilder(1024);
+        logDetailDeletionSql.append("DELETE FROM G_AGENT_LOG_DETAIL  ");
+        logDetailDeletionSql.append(" where NOT EXISTS  ");
+        logDetailDeletionSql.append(" (SELECT 1 FROM G_AGENT_LOG_HEADER H WHERE H.LOG_ID = G_AGENT_LOG_DETAIL.LOG_ID) ");
+        SQLQuery logDetailDeletionQuery = session.createSQLQuery(logDetailDeletionSql.toString());
+        logDetailDeletionQuery.executeUpdate();
     }
-    
+
     public GAgentLogHeader getAgentLogHeader(long logId){
         Session session = sessionFactory.openSession();
         Criteria cr = session.createCriteria(GAgentLogHeader.class);

@@ -8,22 +8,30 @@
 	</parameter>
 	<field name="gfactoryCode" class="java.lang.String"/>
 	<field name="assetHistoryWorkCenterList" class="java.util.ArrayList"/>
+	<group name="groupByFactoryCode" isReprintHeaderOnEachPage="true">
+		<groupExpression><![CDATA[$F{gfactoryCode}]]></groupExpression>
+		<groupHeader>
+			<band height="31" splitType="Stretch">
+				<textField isBlankWhenNull="true">
+					<reportElement mode="Opaque" x="12" y="5" width="637" height="22" backcolor="#A1A1A1" uuid="172796c8-2490-43ed-8e54-98a7c8543297"/>
+					<box leftPadding="5">
+						<topPen lineWidth="1.0"/>
+						<leftPen lineWidth="1.0"/>
+						<bottomPen lineWidth="1.0"/>
+						<rightPen lineWidth="1.0"/>
+					</box>
+					<textFieldExpression><![CDATA["Factory Code:  " + $F{gfactoryCode}]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupHeader>
+		<groupFooter>
+			<band height="2"/>
+		</groupFooter>
+	</group>
 	<background>
 		<band splitType="Stretch"/>
 	</background>
 	<detail>
-		<band height="31" splitType="Stretch">
-			<textField isBlankWhenNull="true">
-				<reportElement mode="Opaque" x="12" y="5" width="637" height="22" backcolor="#A1A1A1" uuid="172796c8-2490-43ed-8e54-98a7c8543297"/>
-				<box leftPadding="5">
-					<topPen lineWidth="1.0"/>
-					<leftPen lineWidth="1.0"/>
-					<bottomPen lineWidth="1.0"/>
-					<rightPen lineWidth="1.0"/>
-				</box>
-				<textFieldExpression><![CDATA["Factory Code:  " + $F{gfactoryCode}]]></textFieldExpression>
-			</textField>
-		</band>
 		<band height="29" splitType="Stretch">
 			<subreport runToBottom="false">
 				<reportElement x="2" y="4" width="706" height="19" uuid="aab6148b-5e0d-4ab4-a477-be88291b86dd">

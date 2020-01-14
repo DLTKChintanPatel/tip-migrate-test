@@ -1,4 +1,4 @@
-// LINT_TAG C69F949A0485F2387AB9F422508FDD676B490C9A67147A07218A81A525B52585
+// LINT_TAG D1A4118A53AC93932097D63BA3BD6C683E21FFB54B5BB5F04A22EC46DEC35667
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -614,7 +614,7 @@ public class AccessControlDAO extends BaseDAO {
     public List<LoginIdSecurityGroupDTO> getLoginIdSecurityGroupListData(String loginid, String businessUnit){
         StringBuilder sql = new StringBuilder();
 
-        sql.append(" SELECT a.WHO_MODIFIED, a.DATE_MODIFIED, a.SECURITY_GROUP, s.SECURITY_DESC, a.ALLOW_MAINTAIN_PUBLIC_GRIDS, a.AC_ID_SECGRP_REL_PK, a.BUSINESS_UNIT, a.LOGINID ");
+        sql.append(" SELECT a.WHO_MODIFIED, a.DATE_MODIFIED, a.SECURITY_GROUP, s.SECURITY_DESC, a.ALLOW_MAINTAIN_PUBLIC_GRIDS, a.AC_ID_SECGRP_REL_PK, a.BUSINESS_UNIT, a.LOGINID, s.AC_SECURITY_GROUP_PK ");
         sql.append(" FROM AC_ID_SECGRP_REL a, AC_SECURITY_GROUP s ");
         sql.append(" WHERE a.SECURITY_GROUP = s.SECURITY_GROUP ");
         sql.append(" AND a.BUSINESS_UNIT = s.BUSINESS_UNIT ");

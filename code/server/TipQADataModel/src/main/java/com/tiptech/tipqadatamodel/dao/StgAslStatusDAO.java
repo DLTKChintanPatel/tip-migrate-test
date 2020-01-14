@@ -1,4 +1,4 @@
-// LINT_TAG 91D42E867C3E197D62B913594FD7334F3656064F1EABD668877B24FA39C3D847
+// LINT_TAG 3063952E988C04C7E778A7FD0279D70E6804E8366B2C9FE918F2994ADFC44FDD
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SrValidStatus;
@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.domain.StgAslStatus;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
+import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import java.io.IOException;
@@ -95,10 +96,11 @@ public class StgAslStatusDAO {
             }
 
             asl.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,String.format("Save stg asl status: (%s, %s); Exception: %s",
                             asl.getStatusCode(),
                             asl.getSupplierStatus(),
-                            e.getMessage()));
+                            e.getMessage()), stackTrace);
         } finally {
             session.close();
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 980941F1B2F4420A5C56A17EE5A825EB1BA5439152068432CA7D47C92CCFBB
+// LINT_TAG 5E5489A21A3ADCFF0045B075790B75761E8876603527C1318C8D3E2C2C96C83E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,14 @@ import java.util.List;
 public class ToolCurrentlyInUseFactoryCodeGroupByDTO {
     private String factoryCode;
     private List<ToolCurrentlyInUseWorkCenterGroupByDTO> workCenterSubGroups;
+
+    public ToolCurrentlyInUseFactoryCodeGroupByDTO() {
+    }
+    
+    public ToolCurrentlyInUseFactoryCodeGroupByDTO(String factoryCode, List<ToolCurrentlyInUseWorkCenterGroupByDTO> workCenterSubGroups) {
+        this.factoryCode = factoryCode;
+        this.workCenterSubGroups = workCenterSubGroups;
+    }
 
     public String getFactoryCode() {
         return factoryCode;

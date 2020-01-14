@@ -1,4 +1,4 @@
-// LINT_TAG 3859D83A0F899F2456F3F2BCAC13290B790C75A52EEF7B726F40EDA9335CA6CD
+// LINT_TAG 607477CAFD470B432637E802C2837505A3BE0EA791B4A71B441005DC1E28A0B8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -448,6 +448,9 @@ public class InterfaceController {
                     processHandlerService =  interfaceCronsService;
                 }  else if (request.getMrpType().equals(EnumTypes.MRP_TYPE.REPORTS.getValue())) {
                     processHandlerService = interfaceReportsService;
+                } else if (request.getMrpType().equals(EnumTypes.MRP_TYPE.TIPQA.getValue())
+                        && request.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.HOSTTOQA.getValue())) {
+                    processHandlerService = interfaceToTipQaService;
                 }
 
                 processAgentService.processAgentRunOnce(request, processHandlerService);
@@ -460,7 +463,7 @@ public class InterfaceController {
         }
         return response;
     }
-
+    
 
     @RequestMapping(value = "/interface/processAgentToTipQa", method = RequestMethod.PUT)
     public @ResponseBody

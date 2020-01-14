@@ -1,4 +1,4 @@
-// LINT_TAG 7E2E565B14BD5C072EEE5A88EF05F739C2CEC5B5662E3D5E0A5316C96FCA763
+// LINT_TAG D7E56E71863F8600A8E6A1A1285E83797C4BEEA6FF85A7E4DE2E965813D7C5DA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,14 @@ public class ToolCurrentlyInUseWorkCenterGroupByDTO {
     private String workCenter;
     private List<ToolCurrentlyInUseGenericSubReportDTO> subGroups;
 
+    public ToolCurrentlyInUseWorkCenterGroupByDTO() {
+    }
+
+    public ToolCurrentlyInUseWorkCenterGroupByDTO(String workCenter, List<ToolCurrentlyInUseGenericSubReportDTO> subGroups) {
+        this.workCenter = workCenter;
+        this.subGroups = subGroups;
+    }
+    
     public String getWorkCenter() {
         return workCenter;
     }

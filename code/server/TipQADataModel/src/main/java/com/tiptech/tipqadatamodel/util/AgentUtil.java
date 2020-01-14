@@ -1,4 +1,4 @@
-// LINT_TAG 1E1B5833AB7CD3D5989A6559630B4BB2FC4D9BDB6B243FA8C05DE6C4A7143B2F
+// LINT_TAG C778931139C06712BDCA5D916D8ECA9AB4785E85AA1E441F3379087CB642E76D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,8 @@
  */
 package com.tiptech.tipqadatamodel.util;
 
+import java.io.PrintWriter;
+import java.io.StringWriter;
 import org.hibernate.SQLQuery;
 
 import java.text.SimpleDateFormat;
@@ -124,5 +126,12 @@ public class AgentUtil {
             lastRan = DateUtils.getDateFromISOString(DEFAULT_LAST_RUN);
         }
         return lastRan;
+    }
+    public static String getStackTraceMessage(Exception e){
+        String stackTraceMessage = "";
+        StringWriter errors = new StringWriter();
+        e.printStackTrace(new PrintWriter(errors));
+        stackTraceMessage = errors.toString();
+        return stackTraceMessage;
     }
 }
