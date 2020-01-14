@@ -179,7 +179,7 @@ public class MainMenu extends JFrame {
             ConnectionSettings connectionSettings = DatabaseConnection.generateConnection();
             Connection connection = DatabaseConnection.makeConnection(connectionSettings);
             ResultSet sqlResult = DatabaseConnection.runSqlQuery(connection, sql);
-            if(sqlResult.next() != null) {
+            if(sqlResult.next()) {
 				String maxVersion = sqlResult.getString(1);
 				connection.close();
 				return maxVersion;
