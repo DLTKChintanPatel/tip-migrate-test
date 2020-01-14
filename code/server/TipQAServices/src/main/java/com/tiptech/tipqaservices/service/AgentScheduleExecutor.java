@@ -1,4 +1,4 @@
-// LINT_TAG 175586509DEEE78CAA1BAE649D69341366215C34B61E4D47DD574D7C5D74C001
+// LINT_TAG 72E8F8349AB5A70200761BE423175B33E6ADB19B5C9AB4C50189285E75EF249F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -47,6 +47,9 @@ public class AgentScheduleExecutor implements Runnable {
     
     @Autowired
     private InterfaceReportsService interfaceReportsService;
+    
+    @Autowired
+    private InterfaceToTipQaService interfaceToTipqaService;
 
     private final InterfaceDAO interfaceDAO;
 
@@ -134,6 +137,8 @@ public class AgentScheduleExecutor implements Runnable {
                     processAgent = new AgentETLScheduler(interfaceCronsService, agent, c);
                 } else if (EnumTypes.MRP_TYPE.REPORTS.getValue().equals(agent.getMrpType())) {
                     processAgent = new AgentETLScheduler(interfaceReportsService, agent, c);
+                } else if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agent.getMrpType())) {
+                    processAgent = new AgentETLScheduler(interfaceToTipqaService, agent, c);
                 } else {
                     continue;
                 }

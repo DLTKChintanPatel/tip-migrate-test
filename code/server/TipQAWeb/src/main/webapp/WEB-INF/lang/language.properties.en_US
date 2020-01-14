@@ -9569,3 +9569,5 @@ AUTO_PROCESS_SKIP_TRACEABLE = Do not Automatically Process Receivers eligible fo
 ASSIGN_SERIAL_TO_SI = Assign serial numbers to Source Inspection?
 MANAGE_PUBLIC_GRID_SETTINGS=Manage Public Grid/Query Settings
 PLEASE_SELECT_SECURITY_GROUP = Please select at least one Security Group when saving a Public Query
+AUTO_GENERATE_LABEL_FILE_WHEN_PERFORMING_A_TRANSACTION = Auto-Generate Label File When Performing a Transaction
+PRINT_MANUFACTURING_PLAN = Print Manufacturing Plan

@@ -1,4 +1,4 @@
-// LINT_TAG B57DDB9474983E135447921FA385A201B26A50BD24B1FA214241FF0EE48B7635
+// LINT_TAG A4CFA6B31D5E86DDA306C171552514F98EDC08D475E548BC8A50E3363E63EAD1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -28,7 +28,7 @@ import org.springframework.stereotype.Service;
  */
 @Service(value = "InterfaceToTipQaService")
 @Scope("singleton")
-public class InterfaceToTipQaService extends BaseBackgroundService {
+public class InterfaceToTipQaService extends InterfaceERPService {
 
     final static Logger logger = LogManager.getLogger(InterfaceToTipQaService.class);
     @Autowired
@@ -38,19 +38,6 @@ public class InterfaceToTipQaService extends BaseBackgroundService {
     @Autowired
     private InterfaceToTipQaDAO interfaceToTipQaDAO;
 
-    public Boolean processAgent(AgentProcessRequestDTO request) throws Exception {
-
-        Boolean response = false;
-        AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(request.getBusinessUnit(),
-                request.getMrpType(), request.getAgentType(), request.getInterfaceType());
-
-
-        if (!(EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(agentInfo.getAgentStatus()))) {
-            response = processAgent(request, agentInfo);
-        }
-
-        return response;
-    }
 
     public Boolean processAgent(AgentProcessRequestDTO agentProcessRequest, AgentInfoDTO agentInfo) throws Exception {
 

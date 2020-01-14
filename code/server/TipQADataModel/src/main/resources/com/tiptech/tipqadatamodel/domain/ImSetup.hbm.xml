@@ -43,6 +43,9 @@
         <property name="matlOverConsNotifTemplate" type="string">
             <column name="MATL_OVER_CONS_NOTIF_TEMPLATE" length="100"/>
         </property>
+        <property name="autoGenLabel" type="string">
+            <column name="AUTO_GEN_LABEL" length="1" not-null="true" default="'F'"/>
+        </property>
     </class>
 
   <database-object>
