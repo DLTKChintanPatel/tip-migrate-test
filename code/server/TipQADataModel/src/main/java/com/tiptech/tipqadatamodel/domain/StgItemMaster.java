@@ -1,4 +1,4 @@
-// LINT_TAG B6D91CC1D65BA6133E54472E3B4570CA62925C87C3D8B61246EC503B327E2032
+// LINT_TAG D8C946D3A29220FF93AC8F2A794F1A26F9A983C5E3AEA19554905133067C5770
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -18,7 +18,7 @@ public class StgItemMaster extends StgMasterBase {
     private String partBuyer;
     private String partPlanner;
     private String prodGroup;
-    private long shelfLife;
+    private Long shelfLife;
     private String patternNumber;
     private String partGroup;
     private String factoryCode;
@@ -56,7 +56,7 @@ public class StgItemMaster extends StgMasterBase {
     private String prvntWoCloseRoutedQty;
     private String endingSerialNumber;
     private String traceByShelfLife;
-    private long lifeCycleDuration;
+    private Long lifeCycleDuration;
     private String timeControlledItem;
     private String softwareRequired;
     private String hazmatControlled;
@@ -166,11 +166,11 @@ public class StgItemMaster extends StgMasterBase {
         this.prodGroup = prodGroup;
     }
 
-    public long getShelfLife() {
+    public Long getShelfLife() {
         return shelfLife;
     }
 
-    public void setShelfLife(long shelfLife) {
+    public void setShelfLife(Long shelfLife) {
         this.shelfLife = shelfLife;
     }
 
@@ -470,11 +470,11 @@ public class StgItemMaster extends StgMasterBase {
         this.traceByShelfLife = traceByShelfLife;
     }
 
-    public long getLifeCycleDuration() {
+    public Long getLifeCycleDuration() {
         return lifeCycleDuration;
     }
 
-    public void setLifeCycleDuration(long lifeCycleDuration) {
+    public void setLifeCycleDuration(Long lifeCycleDuration) {
         this.lifeCycleDuration = lifeCycleDuration;
     }
 
