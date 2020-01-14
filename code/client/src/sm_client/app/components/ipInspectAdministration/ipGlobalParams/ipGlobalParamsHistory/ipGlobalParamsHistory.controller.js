@@ -1,4 +1,4 @@
-// LINT_TAG 533CDF632410FE762A9539C06EFF4F6C8F4CF30039AA374B48222AC3E2B7448A
+// LINT_TAG 81EEF1F90EF138E3116A68B279C4DE6C8C621A7AA5B0A907E9968E4B1611D4D3
 'use strict';
 import $log from 'hlog';
 import IpGlobalParamsController from '../ipGlobalParams.controller';
@@ -82,6 +82,9 @@ class IpGlobalParamsHistoryController extends IpGlobalParamsController {
                     this.warningMessage = data.message;
                     angular.element("#ipGlobalParamsHistoryWarningModal").modal("show");
                 } else {
+                    for (let item of data.ipSetupList) {
+                        item.aqlDflt = `${item.aqlDflt}`;
+                    }
                     this.domain.globalParamsGridData = data.ipSetupList;
                     this.ipGlobalParamsHistory = this.domain.globalParamsGridData;
                     this.resetGridSettings();

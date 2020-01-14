@@ -1,4 +1,4 @@
-// LINT_TAG A0352FB228CD8D64126DA0144FC0825211F9DFA8BA1D58D7C60D92DC68655178
+// LINT_TAG 72DAB86CF41E9BEFC806F2A523D7932479C4C564F9391D082F9C9CF76A0FC56A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -201,6 +201,7 @@ class IpGlobalParamsController extends ComponentController {
     saveDataToDb () {
         $log.info( "saveDataToDb" );
         this.domain.selectedListRow.commentText = this.removeHeadAndBodyTagsFromHTML( this.domain.selectedListRow.commentText );
+        this.domain.selectedListRow.aqlDflt = parseFloat(this.domain.selectedListRow.aqlDflt);
         let params = {
             "ipSetup":      this.domain.selectedListRow,
             "businessUnit": this.domain.selectedListRow.businessUnit,
@@ -216,6 +217,7 @@ class IpGlobalParamsController extends ComponentController {
                 if (data.data.message == "NO_MODIFICATION_MADE") {
                     this.cancelEdit();
                 } else {
+                    data.data.ipSetup.aqlDflt = `${data.data.ipSetup.aqlDflt}`;
                     this.domain.globalParamsGridData[this.domain.currentIpGlobalParamsRecordIndex] = angular.copy(this.domain.originalRecord);
                     this.domain.globalParamsGridData.unshift( data.data.ipSetup );
                     this.domain.currentIpGlobalParamsRecordIndex = 0;
