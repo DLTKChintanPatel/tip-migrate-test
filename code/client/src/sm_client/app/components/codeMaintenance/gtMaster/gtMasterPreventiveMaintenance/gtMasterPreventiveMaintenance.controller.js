@@ -282,12 +282,12 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                             cellElement.append(self.$compile(template)(self.scope));
                         }
                     };
-                    col.validationRules = [
-                        {
-                            "type":    "required",
-                            "message": self.vari[0].ENTER_VALID_SUPPLIER
-                        },
-                    ];
+                    // col.validationRules = [
+                    //     {
+                    //         "type":    "required",
+                    //         "message": self.vari[0].ENTER_VALID_SUPPLIER
+                    //     },
+                    // ];
                 }
                 if (col.dataField === 'commRefNum') {
                     col.cellTemplate = (container, options) => {
@@ -321,12 +321,12 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                             cellElement.append(self.$compile(template)(self.scope));
                         }
                     };
-                    col.validationRules = [
-                        {
-                            "type":    "required",
-                            "message": self.vari[0].ENTER_VALID_PROCEDURE
-                        },
-                    ];
+                    // col.validationRules = [
+                    //     {
+                    //         "type":    "required",
+                    //         "message": self.vari[0].ENTER_VALID_PROCEDURE
+                    //     },
+                    // ];
                 }
                 if (col.dataField === 'pmType') {
                     let pmTypeList = [ "New Article", "Weekly", "Monthly", "Quarterly", "Semi-Annual", "Annual", "Uses", "Interval" ];
