@@ -59,9 +59,23 @@
             <!-- Query Builder Panel-->
             <div id="queryBuilder" class="tabcontent white-bk" style="display: block;">
                 <div>
-                    <button class="btn btn-md" type="button" ng-click="vm.addQuery()" ng-disabled="vm.isQueryViewOnly" ng-if="vm.showList">{{vm.lang.ADD_QUERY}}</button>
-                    <button class="btn btn-md" type="button" ng-click="vm.saveQuery()" ng-disabled="vm.isQueryViewOnly" ng-if="!vm.showList">{{vm.lang.SAVE}}</button>
-                    <button class="btn btn-md" type="button" ng-click="vm.cancelQuery()" ng-disabled="vm.isQueryViewOnly" ng-if="!vm.showList">{{vm.lang.CANCEL}}</button>
+                    <div class="row">
+                        <div class="col-sm-4">
+                            <button class="btn btn-md" type="button" ng-click="vm.addQuery()" ng-disabled="vm.isQueryViewOnly" ng-if="vm.showList">{{vm.lang.ADD_QUERY}}</button>
+                            <button class="btn btn-md" type="button" ng-click="vm.saveQuery()" ng-disabled="vm.isQueryViewOnly" ng-if="!vm.showList">{{vm.lang.SAVE}}</button>
+                            <button class="btn btn-md" type="button" ng-click="vm.cancelQuery()" ng-disabled="vm.isQueryViewOnly" ng-if="!vm.showList">{{vm.lang.CANCEL}}</button>
+                        </div>
+                        <div class="col-sm-6" ng-if="vm.showSavePublicQueryOption && !vm.showList">
+                            <div>
+                                <input type="checkbox" ng-model="vm.newQuery.savePublic" ng-click="vm.clearSelectedGroups()"/>
+                                <label>{{vm.lang.PUBLIC}}</label>
+                            </div>
+                            <div ng-if="vm.newQuery.savePublic">
+                                <label>{{vm.lang.SECURITY_GROUPS}}</label>
+                                <div ng-dropdown-multiselect="" selected-model="vm.selectedSecurityGroups" options="vm.newQuery.allowedSecurityGroups" extra-settings="vm.dropdownSettings" style="width:500px;"></div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
                 <!-- List of saved queries -->
                 <div class="row" ng-if="vm.showList" style="height: 100px; overflow: auto;">
@@ -71,9 +85,9 @@
                             <!--<div class="col-xs-12 col-sm-6 col-md-3" style="padding-top: 0; padding-bottom: 0;"><input type="radio" ng-model="vm.newDefQueryId" ng-value="query.id" ng-click="vm.setDefaultQuery(query)"><label>{{vm.lang.DEFAULT}}</label></div>-->
                             <div class="col-xs-12 col-sm-6 col-md-3" style="padding-top: 0; padding-bottom: 0;" ng-if="vm.qbContext.useDefault"> <input type="checkbox" ng-model="query.isDefault" ng-true-value="'T'" ng-false-value="'F'" ng-click="vm.setDefaultQuery(query)" class="sqm-checkbox"><span style="margin-left:5px;">{{vm.lang.DEFAULT}}</span></div>
                             <div class="col-xs-12 col-sm-6 col-md-3" style="padding-top: 0; padding-bottom: 0;">
-                                <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.editQuery(query)" ng-attr-title="{{vm.lang.EDIT}}"><i class="fa fa-gears"></i></button>
+                                <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.editQuery(query)" ng-attr-title="{{vm.lang.EDIT}}" ng-disabled="query.ownerId != vm.userData.loginId"><i class="fa fa-gears"></i></button>
                                 <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.cloneQuery(query)" ng-attr-title="{{vm.lang.CLONE}}"><i class="fa fa-clone"></i></button>
-                                <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.removeQuery(query)" ng-attr-title="{{vm.lang.DELETE}}"><i class="fa fa-remove"></i></button>
+                                <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.removeQuery(query)" ng-attr-title="{{vm.lang.DELETE}}" ng-disabled="query.ownerId != vm.userData.loginId"><i class="fa fa-remove"></i></button>
                             </div>
                         </div>
                     </div>
