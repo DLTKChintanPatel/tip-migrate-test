@@ -1,0 +1,260 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="RouteSubReport" pageWidth="555" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<property name="ireport.zoom" value="1.6105100000000079"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<style name="BoldFont" isBold="true"/>
+	<subDataset name="dataset1" uuid="b963828b-54ab-4c82-a5c1-0a54735d0949"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="routeCode" class="java.lang.String"/>
+	<field name="routeDesc" class="java.lang.String"/>
+	<field name="whoModified" class="java.lang.String"/>
+	<field name="routeRev" class="java.lang.Long"/>
+	<field name="dateModified" class="java.util.Date"/>
+	<field name="businessUnit" class="java.lang.String"/>
+	<field name="ncnumber" class="java.lang.String"/>
+	<field name="routeType" class="java.lang.String"/>
+	<field name="routeNumber" class="java.lang.Long"/>
+	<field name="planNumber" class="java.lang.Long"/>
+	<field name="planRevision" class="java.lang.Long"/>
+	<field name="planApprovalStatus" class="java.lang.String"/>
+	<field name="routeReleased" class="java.lang.String"/>
+	<field name="oneEmptyRecord" class="java.util.List"/>
+	<field name="completedBy" class="java.lang.String"/>
+	<field name="dateCompleted" class="java.util.Date"/>
+	<field name="approvalList" class="java.util.List"/>
+	<field name="routingStep" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<title>
+		<band splitType="Stretch"/>
+	</title>
+	<columnHeader>
+		<band height="20">
+			<staticText>
+				<reportElement positionType="Float" mode="Opaque" x="195" y="3" width="160" height="16" backcolor="#A1A1A1" uuid="e3b48ffc-6a4d-4fc1-8843-9808fb79f0e5"/>
+				<textElement textAlignment="Center" markup="none">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Routing]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="136">
+			<textField isBlankWhenNull="true">
+				<reportElement x="118" y="10" width="178" height="15" uuid="6f1d2696-5db4-4859-a2ae-e6c9c2c0db88"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{routeCode}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="10" y="10" width="100" height="15" uuid="1978d73e-abac-4637-b38d-33f04cd47805"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Route Code]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="118" y="25" width="382" height="15" uuid="2f61e7f9-ea20-47fa-8f7a-9dd3d7f4483f"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{routeDesc}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="10" y="25" width="100" height="15" uuid="934d890d-8483-4e66-a355-6a1f02087216"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Description]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="118" y="40" width="111" height="15" uuid="32313210-4435-4ead-be97-6ce48fc20fd5"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{planNumber}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="10" y="40" width="100" height="15" uuid="94ca6a6a-c9ef-4361-a8fc-4436ce3e063a"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Plan Number]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="279" y="40" width="100" height="15" uuid="869b944b-5dce-4a49-a34d-aa133ea36857"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Plan Revision]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="389" y="40" width="111" height="15" uuid="f8039d42-4098-4ef5-a73a-9a7a01a704e4"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{planRevision}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="389" y="55" width="111" height="15" uuid="6356e666-10e2-4bbc-aa0f-c63cdebfb1f1"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{routeReleased}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="279" y="55" width="100" height="15" uuid="793130d0-0fcd-4e8e-8a8f-a7952f032d81"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Routing Released]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="10" y="55" width="100" height="15" uuid="678dddbb-5bc4-4fe8-acf5-f552c801af80"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Routing Number]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="118" y="55" width="111" height="15" uuid="5cf50892-0090-4903-bdc5-af1580c7387c"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{routeNumber}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="279" y="70" width="100" height="15" uuid="4908ed57-283d-4635-8f5d-9347444c2596"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Business Unit]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="10" y="70" width="100" height="15" uuid="5ace562c-17a6-478d-81a5-9086b9945073"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[NC Number]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="389" y="70" width="111" height="15" uuid="a183b128-2a05-42f6-9001-3210e6b64dc1"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{businessUnit}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="118" y="70" width="111" height="15" uuid="0cecb024-20ad-48b3-8a36-d139a6cbb278"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ncnumber}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="10" y="85" width="100" height="15" uuid="3db90e3f-e826-4b0f-b39b-50773b7c877e"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Routing Type]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="118" y="85" width="111" height="15" uuid="d9380c78-abbb-43c4-a4d4-d2ec4d1791c9"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{routeType}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="279" y="100" width="100" height="15" uuid="da5c7b08-ce89-4921-b3b9-bf14624941fe"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Revised By]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="10" y="100" width="100" height="15" uuid="240f1a01-235a-4888-844d-6241872c8032"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Date Revised]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="389" y="100" width="111" height="15" uuid="e4a548af-fd37-428b-a3b7-4ec4f2dc5ac4"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{whoModified}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="118" y="100" width="126" height="15" uuid="31a46747-493f-4430-bd76-a0e2a46a1f57"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{dateModified}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="279" y="115" width="100" height="15" uuid="129a63b8-cf54-41f6-9531-bdb899b3a741"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Approval Status]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="10" y="115" width="100" height="15" uuid="0aa62f4b-d875-44c3-b3d4-fdf72a95ac86"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Revision]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="389" y="115" width="111" height="15" uuid="005aa370-109d-403d-abb0-55738491b4d4"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{planApprovalStatus}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="118" y="115" width="111" height="15" uuid="0a4d3611-a946-478a-8e4b-c7b216f25713"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{routeRev}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="32">
+			<subreport>
+				<reportElement positionType="Float" x="0" y="0" width="555" height="32" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="b8ff4acd-c52b-4f13-afd4-a07e9027faea">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<dataSourceExpression><![CDATA[$F{routingStep}]]></dataSourceExpression>
+				<subreportExpression><![CDATA["RouteOperationSteps.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="31">
+			<subreport>
+				<reportElement positionType="Float" x="2" y="0" width="551" height="31" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="3d40b336-047b-47e2-8d66-35da9337179c">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<subreportParameter name="whoCompleted">
+					<subreportParameterExpression><![CDATA[$F{completedBy}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="approvalList">
+					<subreportParameterExpression><![CDATA[$F{approvalList}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="dateCompleted">
+					<subreportParameterExpression><![CDATA[$F{dateCompleted}]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[new JRBeanCollectionDataSource($F{oneEmptyRecord})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ApprovalSubReport.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+</jasperReport>

@@ -219,6 +219,8 @@ public class CreateDatabaseActionListeners implements ActionListener {
                 return;
             }
 
+
+
             Log.appendLog("\n Script executing has been completed successfully.\n");
 
             getDatabaseCreateSummary(connectionSettings);
