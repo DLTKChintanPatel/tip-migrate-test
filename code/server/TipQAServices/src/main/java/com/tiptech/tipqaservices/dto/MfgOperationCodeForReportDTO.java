@@ -1,4 +1,4 @@
-// LINT_TAG B5A1D40E491B304F2708435D2151E72E6B8429044A45C1F1A583872C973365F2
+// LINT_TAG E09A964F893E1532B7F76A6E748736B15D2F9037382D771BC823F5BD5F80A9E0
 
 package com.tiptech.tipqaservices.dto;
 
@@ -347,5 +347,26 @@ public class MfgOperationCodeForReportDTO {
 
     public void setDefectCodeRelationData(List<MfgOperationSkillDefectForReportDTO> defectCodeRelationData) {
         this.defectCodeRelationData = defectCodeRelationData;
+    }
+    
+    /**
+     * This function converts the Operation Method key to its appropriate values.
+     * Used to get the values directly in Operation Method field.
+     */
+    public void convertOperationMethodKeyToValue() {
+        switch(this.launchExternalType) {
+            case "I":
+                this.launchExternalType = "In-Process Inspection";
+                break;
+            case "S":
+                this.launchExternalType = "Simple Test/Inspection";
+                break;
+            case "N":
+                this.launchExternalType = "Normal Manufacturing";
+                break;
+            default:
+                this.launchExternalType = this.launchExternalType;
+                break;
+        }
     }
 }

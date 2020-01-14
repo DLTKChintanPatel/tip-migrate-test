@@ -1,4 +1,4 @@
-// LINT_TAG DC48FE4C6AF4A55E06A7E49E99C44303144882B0CFFC3E428626E481F595B0E7
+// LINT_TAG C9FCD98AD3E7DDA25BA418C0C6C724570C9F39542D1F46A5E6EECE338D44E1AD
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -2417,9 +2417,10 @@ public class ManufacturingPlanService {
         List<GOperation> operationCodes = operationDAO.getOperationListByPlanNumber(planNumber, planRevision, businessUnits);
         List<MfgOperationCodeForReportDTO> operationCodeData = new ArrayList<>();
         for (GOperation operation: operationCodes) {
-            
+            GOperationExt gOperatoinExt = operationDAO.getOperationCodeExtensionForPlanNumber(operation);
             MfgOperationCodeForReportDTO operationCodeForReport = new MfgOperationCodeForReportDTO();
             BeanUtils.copyProperties(operation, operationCodeForReport);
+            BeanUtils.copyProperties(gOperatoinExt, operationCodeForReport);
             
             GUiCustomRecords latestCustomRecord = customElementDAO.getMaxVersionedCustomRecord(operation.getGOperationPk(), operation.getRevision(), "SN");
             if (!isNull(latestCustomRecord)) {
@@ -2470,6 +2471,11 @@ public class ManufacturingPlanService {
     
     private JRBeanCollectionDataSource fillManufacturingPlanOperationData(GetSpecificInstructiosForPlanRequestDTO request, List<String> businessUnits) {
         List<MfgOperationCodeForReportDTO> operationCodeData = getOperationCodeDataForReport(request.getPlanNumber(), request.getPlanRevision(), businessUnits);
+        if (!isNull(operationCodeData) && operationCodeData.size() > 0) {
+            for (MfgOperationCodeForReportDTO operationCode: operationCodeData) {
+                operationCode.convertOperationMethodKeyToValue();
+            }
+        }
         return new JRBeanCollectionDataSource(operationCodeData);
     }
     

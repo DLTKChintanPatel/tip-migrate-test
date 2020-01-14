@@ -183,14 +183,14 @@
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{partNumber}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{partDesc}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="382" y="24" width="100" height="15" uuid="f56429b9-ee08-4ecf-803a-8fe9771692c1"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{partDesc}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{alternate}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="382" y="41" width="100" height="15" uuid="e52bb751-f194-4725-bbf5-c29aacfdaa04"/>
