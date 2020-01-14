@@ -1,4 +1,4 @@
-// LINT_TAG DC71916120B52DA35C765D261DF4D6A8B70024CAAF64B2CBB77E56BE16639E1A
+// LINT_TAG 6E96603BBE16042BC7EE45346E7FBA7B888E7515B9BF7B649A39DFA4BF9EDCD3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,11 +16,14 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.Callable;
+import java.util.stream.Stream;
 import javax.servlet.ServletContext;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -189,6 +192,7 @@ public class AgentLog {
 
     private BACKGROUND_AGENT_LOG_OPTION getLogOption(AgentInfoDTO agentInfo) {
         BACKGROUND_AGENT_LOG_OPTION logOption = null;
+        List<EnumTypes.MRP_TYPE> mrpTypesDefault = getInterfaceOptionMrpTypes();
 
         if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.CRONS.getValue())) {
             switch (EnumTypes.BACKGROUND_AGENT.getType(agentInfo.getAgentType())) {
@@ -220,7 +224,7 @@ public class AgentLog {
                     break;
                 default: break;
             }
-        } else if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) || agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue())){
+        } else if (ifDefaultErrorLogging(mrpTypesDefault, agentInfo.getMrpType())){
             logOption = BACKGROUND_AGENT_LOG_OPTION.getType(agentInfo.getAgentOptions().interfaceAgentOptions.errorLoggingName);
         }
 
@@ -481,5 +485,22 @@ public class AgentLog {
             logger.error("Exception Occured in pushAgentLog: " + ex.getMessage(), ex);
             ex.printStackTrace();
         }
+    }
+    
+    private List<EnumTypes.MRP_TYPE> getInterfaceOptionMrpTypes(){
+        List<EnumTypes.MRP_TYPE> mrpTypes = new ArrayList<>();
+        mrpTypes.add(EnumTypes.MRP_TYPE.ORACLE);
+        mrpTypes.add(EnumTypes.MRP_TYPE.DELTEK);
+        mrpTypes.add(EnumTypes.MRP_TYPE.TIPQA);
+        return mrpTypes;
+    }
+    
+    private boolean ifDefaultErrorLogging(List<EnumTypes.MRP_TYPE> mrpTypes, String currentMrpType){
+        for (EnumTypes.MRP_TYPE mrpType : EnumTypes.MRP_TYPE.values()) { 
+            if(mrpType.getValue().equals(currentMrpType)){
+                return true;
+            }
+        }
+        return false;
     }
 }
