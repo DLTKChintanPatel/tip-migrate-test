@@ -6,7 +6,7 @@
         </div>
         <div class="col-md-6">
             <div class="pull-right">
-                <button class="btn" title="Report" 
+                <button class="btn" ng-attr-title="{{vm.vari[0].PRINT_MANUFACTURING_PLAN}}" 
                     ng-click="vm.downloadManufacturingPlanReport()" ng-disabled="!vm.domain.currentSelectedRecord.planNumber || !vm.domain.currentSelectedRecord.planRevision">
                     <i class="glyphicon glyphicon-download-alt noMargin"></i>
                 </button>
