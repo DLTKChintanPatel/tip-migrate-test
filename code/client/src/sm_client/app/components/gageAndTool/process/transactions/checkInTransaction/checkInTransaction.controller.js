@@ -378,6 +378,10 @@ class CheckInTransactionController extends ComponentController {
             if (selectedRowKeys.length != this.domain.selectedRows.length) {
                 this.selectTreeListRows(this.domain.selectedRows);
             }
+            if (selectedRowKeys.length > 0) {
+                this.currentSelectedKey = selectedRowKeys[0];
+                this.currentSelectedRecord = angular.copy(this.domain.selectedRows[0]);
+            }
             if (event.currentDeselectedRowKeys.length == 0 && event.selectedRowsData.length > 0) {
                 this.loadCheckOutComment(event.selectedRowsData[0]);
             }
