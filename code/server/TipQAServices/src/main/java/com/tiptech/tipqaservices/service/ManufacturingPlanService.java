@@ -1,4 +1,4 @@
-// LINT_TAG C9FCD98AD3E7DDA25BA418C0C6C724570C9F39542D1F46A5E6EECE338D44E1AD
+// LINT_TAG 91F1EA0CD3CED71B0624ABF6FDDB3CAF57B5BD649BBBC349D655BD6245D378FF
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -2315,14 +2315,14 @@ public class ManufacturingPlanService {
         
         ManufacturingPlanReportApprovalDTO planApproval = new ManufacturingPlanReportApprovalDTO();
         
-        parameters.put("planData", fillManufacturingPlanPlanData(request, planComments, changeComments, planApproval, businessUnits, attachmentList));
+        parameters.put("planData", fillManufacturingPlanPlanHeaderData(request, planComments, changeComments, planApproval, businessUnits, attachmentList));
         parameters.put("summaryChangeData", fillManufacturingPlanSummaryChangeData(request, businessUnits));
         parameters.put("approvalData", reportService.convertSingleObjectToJRBeanCollection(planApproval));
         parameters.put("routingData", fillManufacturingPlanRouteData(request, attachmentList));
         parameters.put("operationCodeData", fillManufacturingPlanOperationData(request, businessUnits));
         parameters.put("specificInstructionData", fillManufacturingPlanSpecificInstructionData(request, businessUnits, attachmentList));
-        parameters.put("planComments", (isNull(planComments) || "null".equals(planComments.toString())) ? null : planComments.toString());
-        parameters.put("changeComments", (isNull(changeComments) || "null".equals(planComments.toString())) ? null : changeComments.toString());
+        parameters.put("planComments", planComments.toString());
+        parameters.put("changeComments", changeComments.toString());
        
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
@@ -2408,7 +2408,8 @@ public class ManufacturingPlanService {
 
         GPlanApprListResponseDTO apprResponseDTO = getGPlanApprovalList(apprRequestDTO);
         
-        attachmentList = new ArrayList<>(); attachmentList.size();// To fix lint issue
+        attachmentList = new ArrayList<>(); 
+        attachmentList.size();// To fix lint issue
 
         approvalData.setApprovalList(apprResponseDTO.getGPlanApprList());
     }
@@ -2449,20 +2450,23 @@ public class ManufacturingPlanService {
             }
             operationCodeForReport.setDefectCodeRelationData(defectRelationListForReport);
             
-//            List<GPlanAppr> approvalList = manufacturingPlanDAO.getGPlanApprovalList("OPERATION CODE", planNumber, planRevision, 
-//                businessUnits, false, operation.getOperationCode(), null, null);
-
             operationCodeData.add(operationCodeForReport);
         }
         return operationCodeData;
     }
     
-    private JRBeanCollectionDataSource fillManufacturingPlanPlanData(GetSpecificInstructiosForPlanRequestDTO request, StringBuilder planComments, StringBuilder changeComments, ManufacturingPlanReportApprovalDTO planApproval, List<String> businessUnits, List <AttachmentRequestDTO> attachmentList) {
+    private JRBeanCollectionDataSource fillManufacturingPlanPlanHeaderData(GetSpecificInstructiosForPlanRequestDTO request, StringBuilder planComments, StringBuilder changeComments, ManufacturingPlanReportApprovalDTO planApproval, List<String> businessUnits, List <AttachmentRequestDTO> attachmentList) {
         JRBeanCollectionDataSource manufacturingPlanDataSource = null;
         ManufacturingPlanDTO manufacturingPlan = manufacturingPlanDAO.getManufacturingPlanForReport(request.getPlanNumber(), request.getPlanRevision(), request.getBusinessUnit(), businessUnits);
         if (!isNull(manufacturingPlan)) {
-            planComments.append(getMemoHtmlForModule(manufacturingPlan.getPlanCommentsMtsn(), manufacturingPlan.getBusinessUnit()));
-            changeComments.append(getMemoHtmlForModule(manufacturingPlan.getChangeCommentsMtsn(), manufacturingPlan.getBusinessUnit()));
+            String planComment = getMemoHtmlForModule(manufacturingPlan.getPlanCommentsMtsn(), manufacturingPlan.getBusinessUnit());
+            String changeComment = getMemoHtmlForModule(manufacturingPlan.getChangeCommentsMtsn(), manufacturingPlan.getBusinessUnit());
+            if (!isNullorEmpty(planComment)) {
+                planComments.append(planComment);
+            }
+            if (!isNullorEmpty(changeComment)) {
+                changeComments.append(changeComment);
+            }
             manufacturingPlanDataSource = reportService.convertSingleObjectToJRBeanCollection(manufacturingPlan);
             fillManufacturingPlanGenericApprovalData(planApproval, request, manufacturingPlan, attachmentList);
         }
@@ -2481,7 +2485,8 @@ public class ManufacturingPlanService {
     
     private JRBeanCollectionDataSource fillManufacturingPlanSpecificInstructionData(GetSpecificInstructiosForPlanRequestDTO request, List<String> businessUnits, List <AttachmentRequestDTO> attachmentList) {
         List<SnSpecInstructions>  specificInstructionData = manufacturingPlanDAO.getSpecificInstructiosForPlan(request.getPlanNumber(), request.getPlanRevision(), businessUnits);
-        attachmentList = new ArrayList<>(); attachmentList.size();// To fix lint issue
+        attachmentList = new ArrayList<>(); 
+        attachmentList.size();// To fix lint issue
         return new JRBeanCollectionDataSource(specificInstructionData);
     }
     

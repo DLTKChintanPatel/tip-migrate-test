@@ -1,4 +1,4 @@
-// LINT_TAG 184436D6941DF6599913975C63608B7A3EDA2E2624886F7BB0EC32A17BCAF3E8
+// LINT_TAG 285988E47A7D45A9F9607C6B21411B5C8EC72B629B26008E3AEAE045B27ECBF
 package com.tiptech.tipqaservices.dto;
 
 import java.util.Date;
@@ -143,7 +143,6 @@ public class ManufacturingPlanReportRouteDataDTO extends ManufacturingPlanReport
                 this.routeType = "Rework";
                 break;
             default:
-                this.routeType = this.routeType;
                 break;
         }
     }

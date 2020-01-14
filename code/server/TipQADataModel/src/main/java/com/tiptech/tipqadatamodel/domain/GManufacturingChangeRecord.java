@@ -1,4 +1,4 @@
-// LINT_TAG 7F7EF9E7711BEF706D6DD1E8ED962C0BC29DF182375CB8F5323271EA497E343E
+// LINT_TAG D1FCA8C6FF93F484D2189DDFF433E0EE03D1340578FF5387FB5D024CB6AA8FA4
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -110,7 +110,6 @@ public class GManufacturingChangeRecord extends DomainBase {
                 this.changeEvent = "Routing";
                 break;
             default:
-                this.changeEvent = this.changeEvent;
                 break;
         }
     }
