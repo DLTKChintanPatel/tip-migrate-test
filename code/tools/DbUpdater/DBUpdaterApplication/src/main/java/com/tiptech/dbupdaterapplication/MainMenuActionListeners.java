@@ -105,7 +105,7 @@ public class MainMenuActionListeners implements ActionListener {
                 Connection connection = DatabaseConnection.makeConnection(connectionSettings);
 
                 //Creating License related table if it is not exist in database.
-                DatabaseConnection.runSQLScripts(connectionSettings,connectionSettings.getDatabaseType(),"PostCreate");
+                DatabaseConnection.runSQLScripts(connectionSettings,connectionSettings.getDatabaseType(),"OtherScripts");
 
                 DatabaseConnection.runSql(connection,content);
                 connection.close();
