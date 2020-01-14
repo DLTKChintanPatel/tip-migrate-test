@@ -375,4 +375,10 @@ public class StgReceiver extends StgMasterBase {
     public void setLotNumber(String lotNumber) {
         this.lotNumber = lotNumber;
     }
+
+    @Override
+    public String toString() {
+        return "StgReceiver{" + "receiverId=" + receiverId + ", receiverNum=" + receiverNum + ", partNumber=" + partNumber + ", partRevision=" + partRevision + ", supplier=" + supplier + ", manufacturer=" + manufacturer + ", project=" + project + ", poNumber=" + poNumber + ", lineNumber=" + lineNumber + ", commRefNum=" + commRefNum + ", hostOrderNumber=" + hostOrderNumber + ", inspRequired=" + inspRequired + ", lotQty=" + lotQty + ", dateRec=" + dateRec + ", dueDate=" + dueDate + ", purchPrice=" + purchPrice + ", factoryCode=" + factoryCode + ", location=" + location + ", warehouse=" + warehouse + ", dateCompleted=" + dateCompleted + ", partBuyer=" + partBuyer + ", hostPoKey=" + hostPoKey + ", siteCode=" + siteCode + ", unitOfMeasure=" + unitOfMeasure + ", inspPriority=" + inspPriority + ", mfgPartNumber=" + mfgPartNumber + ", supplierPartNumber=" + supplierPartNumber + ", receiptLine=" + receiptLine + ", customerNumber=" + customerNumber + ", attachmentGrp=" + attachmentGrp + ", attachmentOnlyUpdate=" + attachmentOnlyUpdate + ", releaseNum=" + releaseNum + ", receiptNum=" + receiptNum + ", inspOrigin=" + inspOrigin + ", transactionType=" + transactionType + ", parentTransactionId=" + parentTransactionId + ", lotNumber=" + lotNumber + ", shipmentNum=" + shipmentNum + ", workOrder=" + workOrder + ", stepOrder=" + stepOrder + ", stepOrderDesc=" + stepOrderDesc + '}';
+    }
+    
 }
