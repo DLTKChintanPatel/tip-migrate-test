@@ -1,4 +1,4 @@
-// LINT_TAG 9FB31261D51DE04C9A13CD255930FA7395E8BAAE5F0777E53CBCC7DF8F9B5D87
+// LINT_TAG 4AA256D53AC9F2CF0B34313D0FB021C4BEBC9139665B53E43FD8D88EC2CEA574
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -363,9 +363,18 @@ public class ReportService {
         return responseList;
     }
     
+    /**
+     * The method is used to make object list from object since JRBeanCollectionDataSource of Jasper Report takes only list parameter.
+     */
     public <T> JRBeanCollectionDataSource convertSingleObjectToJRBeanCollection (T object) {
-        List<T> objectList = new ArrayList<>();
-        objectList.add(object);
-        return new JRBeanCollectionDataSource(objectList);
+        JRBeanCollectionDataSource singleObjectDataSource;
+        if(object == null) {
+            singleObjectDataSource = null;
+        } else {
+            List<T> objectList = new ArrayList<>();
+            objectList.add(object);
+            singleObjectDataSource = new JRBeanCollectionDataSource(objectList);
+        }
+        return singleObjectDataSource;
     }
 }
