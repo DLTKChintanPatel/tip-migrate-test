@@ -1,4 +1,4 @@
-// LINT_TAG F83F55EAA1F7BB0082870E2F24FC197915AF9569BC85AFAB491E4ED2726CA584
+// LINT_TAG 738B2035790DF1B54F4EF7A0D935E8F1923B9D0367426F32940C291665236595
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -1301,11 +1301,10 @@ class DataSegmentDetailController extends DataSegmentController {
             },
             {
 
-                "alignment":     'center',
-                "dataField":     'testName',
-                "allowEditing":  true,
-                "customizeText": (e) => e.value ? e.value.toUpperCase() : "",
-                "caption":       lang.TEST_NAME
+                "alignment":    'center',
+                "dataField":    'testName',
+                "allowEditing": true,
+                "caption":      lang.TEST_NAME
             },
             {
                 "alignment":          'center',
@@ -1418,6 +1417,32 @@ class DataSegmentDetailController extends DataSegmentController {
                 }
             }
         };
+
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            superCustomizeColumns(columns);
+            if (refreshColumnOnly) {
+                return;
+            }
+            $.each(columns, function (index, col) {
+                if (col.dataField === 'testName') {
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.testName,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                }
+                            });
+                    };
+                }
+            });
+        };
+
         gridConfig.onRowClick = ( e ) => {
         };
 

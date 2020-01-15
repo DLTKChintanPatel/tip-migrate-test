@@ -1,4 +1,4 @@
-// LINT_TAG C8A6678F01DDEA0CB8553A335C5E713D91A4D48E7EC8B1A8C4BFF0259B336CEE
+// LINT_TAG 355ED633C775113B6E6C3BB810D666AFE47F86BCD8431A29D14329AE3E119E1E
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -1336,11 +1336,10 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                 "caption":      lang.IDENTIFIER
             },
             {
-                "alignment":     'center',
-                "dataField":     'testName',
-                "allowEditing":  true,
-                "customizeText": (e) => e.value ? e.value.toUpperCase() : "",
-                "caption":       lang.TEST_NAME
+                "alignment":    'center',
+                "dataField":    'testName',
+                "allowEditing": true,
+                "caption":      lang.TEST_NAME
             },
             {
                 "alignment":    'center',
@@ -1459,6 +1458,32 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                 }
             }
         };
+
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            superCustomizeColumns(columns);
+            if (refreshColumnOnly) {
+                return;
+            }
+            $.each(columns, function (index, col) {
+                if (col.dataField === 'testName') {
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.testName,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                }
+                            });
+                    };
+                }
+            });
+        };
+
         gridConfig.onRowClick = ( e ) => {
         };
 

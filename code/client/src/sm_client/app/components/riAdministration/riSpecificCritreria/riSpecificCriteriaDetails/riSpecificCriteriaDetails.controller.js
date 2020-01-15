@@ -1,4 +1,4 @@
-// LINT_TAG 1E541B3711634F1A62BEC08EBF915180AABD55C2280FEB6EFCC57081A89610C0
+// LINT_TAG 3E51722E82AAC1957FF1828240F89A78FEAC35BED75F2EB5D2C72373CE0C3F0C
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -1371,11 +1371,10 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 "caption":      lang.IDENTIFIER
             },
             {
-                "alignment":     'center',
-                "dataField":     'testName',
-                "allowEditing":  true,
-                "customizeText": (e) => e.value ? e.value.toUpperCase() : "",
-                "caption":       lang.TEST_NAME
+                "alignment":    'center',
+                "dataField":    'testName',
+                "allowEditing": true,
+                "caption":      lang.TEST_NAME
             },
             {
                 "alignment":    'center',
@@ -1494,6 +1493,32 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 }
             }
         };
+
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            superCustomizeColumns(columns);
+            if (refreshColumnOnly) {
+                return;
+            }
+            $.each(columns, function (index, col) {
+                if (col.dataField === 'testName') {
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.testName,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                }
+                            });
+                    };
+                }
+            });
+        };
+
         gridConfig.onRowClick = ( e ) => {
         };
 
