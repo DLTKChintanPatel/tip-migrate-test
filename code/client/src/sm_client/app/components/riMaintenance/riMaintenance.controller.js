@@ -1,4 +1,4 @@
-// LINT_TAG F05EBAA78B49DCD282864D50442D28BA6E6B13B96945749AAE4E5A15EAA5490
+// LINT_TAG 53737C51319ED49C74778E56686B9FC36A1B8FD3D2C170E0AC6679A435AEB400
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -159,7 +159,7 @@ class RiMaintenanceController extends ComponentController {
     }
 
     isTraceable() {
-        return this.isSerialized() || (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.isLotControlled);
+        return this.isSerialized() || (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.isLotControlled == 'T');
     }
 
     createRecord() {

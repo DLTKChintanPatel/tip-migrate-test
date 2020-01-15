@@ -1,4 +1,4 @@
-// LINT_TAG 6197815AABE4B1873E5358C051E220E91446D6EF4C72BEAAD7AF73E938BEAD31
+// LINT_TAG E9CAAAE26F6D0A6A458EE7CE48F75E5F95E63CA2B8C4D8793A400CF53E8F2D6C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -257,7 +257,7 @@ class RIResultController extends ReceivingInspectionController {
     }
 
     drilldownInspectedBy() {
-        this.findFormLoaded.tipmemotextfindform = true;
+        this.findFormLoaded.tipinfodrilldownform = true;
         this.timeout(() => {
             this.viewInfoDrilldown(this.domain.modifiedRiIdentRec.riRecord.inspBy, this.vari[0].INSPECTED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }, 0);
@@ -1100,7 +1100,7 @@ class RIResultController extends ReceivingInspectionController {
                     });
                 }));
                 promiseList.push(new Promise((resolve, reject) => {
-                    this.getInstructionMemoText(criterion.resultMtsn, criterion.critCode, criterion.critRev, criterion.critType, criterion.critSn).then(data => {
+                    this.getMemoText(criterion.resultMtsn).then(data => {
                         criterion.resultText = data;
                         resolve([]);
                     }).catch(err => {
