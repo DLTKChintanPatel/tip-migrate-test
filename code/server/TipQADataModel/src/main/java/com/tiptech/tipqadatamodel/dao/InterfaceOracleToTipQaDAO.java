@@ -2521,7 +2521,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             currentDate = hostRecordDate;
                         }
                     }
-                } finally {
+                } catch (Exception e) {
+                    logger.error(e);
+                    e.printStackTrace();
+                }finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                     session.close();
                     agentLog.pushAgentLog(logs, true);
@@ -2609,6 +2612,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             currentDate = hostRecordDate;
                         }
                     }
+                } catch (Exception e) {
+                    logger.error(e);
+                    e.printStackTrace();
+
                 } finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                     session.close();
@@ -2683,6 +2690,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             currentDate = hostRecordDate;
                         }
                     }
+                } catch (Exception e) {
+                    logger.error(e);
+                    e.printStackTrace();
                 } finally {
                     interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
                     session.close();

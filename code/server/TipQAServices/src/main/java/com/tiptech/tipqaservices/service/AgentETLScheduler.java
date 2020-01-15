@@ -53,7 +53,8 @@ public class AgentETLScheduler implements Runnable {
                 erpToTipQaService.processAgent(agentRequest, agentInfo);
             }
         } catch (Exception ex) {
-            logger.error(AgentETLScheduler.class.getName() + ": " + ex);
+            ex.printStackTrace();
+            logger.error(AgentETLScheduler.class.getName() + " , " + this.agentInfo + " , " + debugStr + ": " + ex, ex);
         }
     }
 
