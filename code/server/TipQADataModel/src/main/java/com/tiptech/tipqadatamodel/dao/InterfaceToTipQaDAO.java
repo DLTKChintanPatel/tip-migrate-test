@@ -1862,6 +1862,8 @@ public class InterfaceToTipQaDAO {
                             new HashMap<>(), null);
                     workOrder.setJobdate(stgWorkOrder.getJobDate());
                     workOrder.setHostOrganization(stgWorkOrder.getWarehouse());
+                    workOrder.setMrpRouteRev(stgWorkOrder.getMrpRouteRev());
+                    workOrder.setAlternate(stgWorkOrder.getAlternate());
 
                     Boolean warehouseExists = stgWorkOrderDAO.checkIfExistsWarehouse(businessUnit);
                     if (!warehouseExists) {
@@ -1956,8 +1958,8 @@ public class InterfaceToTipQaDAO {
                         gWorkOrder.setRouteReleased("T");
                         gWorkOrder.setDateModifiedRouting(dateUtils.getCurrentDBDate());
                         gWorkOrder.setWhoModifiedRouting(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-                        String mrpRouteRev = gRouteCodeDAO.getMaxMrpRouteRev(gWorkOrder.getWorkOrder(), gWorkOrder.getBusinessUnit());
-                        gWorkOrder.setMrpRouteRev(mrpRouteRev);
+                        //String mrpRouteRev = gRouteCodeDAO.getMaxMrpRouteRev(gWorkOrder.getWorkOrder(), gWorkOrder.getBusinessUnit());
+                        //gWorkOrder.setMrpRouteRev(mrpRouteRev);
                         Long routeRev =  gWorkOrder.getRouteRev();
                         gWorkOrder.setRouteRev( routeRev == null ? 1L : routeRev +1L);
                         try {
@@ -2225,13 +2227,16 @@ public class InterfaceToTipQaDAO {
 
         GItemMasterExt gItemMasterExt = itemDAO.getItemMasterExt(gWorkOrders.getPartNumber(), gWorkOrders.getBusinessUnit());
         if (itemMaster != null && gItemMasterExt != null && !StringHelper.isNullorEmpty(gItemMasterExt.getManufacturingPlanRequired()) && gItemMasterExt.getManufacturingPlanRequired().equals("T")) {
-            List<WorkOrderManufacturingDTO> woManufacturingList = workOrderDAO.getWorkOrderManufacturing(gWorkOrders.getPartNumber(), itemMaster.getPartRevision(), gWorkOrders.getAlternate(), businessUnitList);
+            List<WorkOrderManufacturingDTO> woManufacturingList = workOrderDAO.getWorkOrderManufacturing(
+                    gWorkOrders.getPartNumber(), itemMaster.getPartRevision(),
+                    gWorkOrders.getAlternate(), gWorkOrders.getMrpRouteRev(), businessUnitList);
             if (!woManufacturingList.isEmpty()) {
                 WorkOrderManufacturingDTO planWithMaxRevision = woManufacturingList.get(0);
                 if ("APPROVED".equals(planWithMaxRevision.getPlanApprovalStatus())) {
                     gWorkOrders.setPlanNumber(planWithMaxRevision.getPlanNumber());
                     gWorkOrders.setPlanRevision(planWithMaxRevision.getPlanRevision());
                     gWorkOrders.setAlternate(planWithMaxRevision.getAlternate());
+                    gWorkOrders.setMrpRouteRev(planWithMaxRevision.getMrpRouteRev());
                     integrateRoutingWithWo(gWorkOrders, planWithMaxRevision.getPlanNumber(), businessUnitList);
                 } else {
                     if (planWithMaxRevision.getPlanRevision() != 1 && !"T".equals(planWithMaxRevision.getPriorPlanOnHold())) {
@@ -2260,7 +2265,9 @@ public class InterfaceToTipQaDAO {
         GItemMasterExt gItemMasterExt = itemDAO.getItemMasterExt(gWorkOrders.getPartNumber(), gWorkOrders.getBusinessUnit());
         if (itemMaster != null && gItemMasterExt != null && !StringHelper.isNullorEmpty(gItemMasterExt.getManufacturingPlanRequired()) && gItemMasterExt.getManufacturingPlanRequired().equals("T")) {
             shouldRunWORoutingForMfgPlan = false;
-            List<WorkOrderManufacturingDTO> woManufacturingList = workOrderDAO.getWorkOrderManufacturing(gWorkOrders.getPartNumber(), itemMaster.getPartRevision(), gWorkOrders.getAlternate(), businessUnitList);
+            List<WorkOrderManufacturingDTO> woManufacturingList = workOrderDAO.getWorkOrderManufacturing(
+                    gWorkOrders.getPartNumber(), itemMaster.getPartRevision(), 
+                    gWorkOrders.getAlternate(), gWorkOrders.getMrpRouteRev(), businessUnitList);
             if (!woManufacturingList.isEmpty()) {
                 //WorkOrderManufacturingDTO planWithMaxRevision = woManufacturingList.get(0);
                 //shouldRunWORoutingForMfgPlan = ("APPROVED".equals(planWithMaxRevision.getPlanApprovalStatus()));

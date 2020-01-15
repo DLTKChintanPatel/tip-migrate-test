@@ -35,6 +35,7 @@ public class ManufacturingPlanDTO {
     private Date dateModified;
     private String alternate;
     private long latestPlanRevision;
+    private String mrpRouteRev;
     
     //G_ITEM_MASTER
     private String partDesc;
@@ -83,6 +84,7 @@ public class ManufacturingPlanDTO {
         this.whoModified = (String)element[i++];
         this.dateModified = (Date)element[i++];
         this.alternate = (String)element[i++];
+        this.mrpRouteRev = (String)element[i++];
         this.latestPlanRevision =  element[i] == null ? 0 : ((BigDecimal)element[i]).longValue();
         i++;
         this.partDesc = (String)element[i++];
@@ -171,6 +173,14 @@ public class ManufacturingPlanDTO {
 
     public void setLatestPlanRevision(long latestPlanRevision) {
         this.latestPlanRevision = latestPlanRevision;
+    }
+
+    public String getMrpRouteRev() {
+        return mrpRouteRev;
+    }
+
+    public void setMrpRouteRev(String mrpRouteRev) {
+        this.mrpRouteRev = mrpRouteRev;
     }
 
     public void setPartDesc(String partDesc) {

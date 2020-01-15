@@ -119,7 +119,12 @@
         <property name="taskId" type="java.lang.Long">
             <column name="TASK_ID" precision="10" scale="0"/>
         </property>
-        
+        <property name="mrpRouteRev" type="string">
+            <column name="MRP_ROUTE_REV" length="6"/>
+        </property>
+        <property name="alternate" type="string">
+            <column name="ALTERNATE" length="10"/>
+        </property>
     </class>
 
   <database-object>

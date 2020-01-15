@@ -9,6 +9,7 @@ import java.util.List;
 public class MfgPlanApplyRoutingStepsRequestDTO extends BaseRequestDTO{
     private Long planNumber;
     private Long planRevision;
+    private String mrpRouteRev;
     private Long specInstSn;
     private String operationCode;
     private GRouteCode routeCode;
@@ -25,6 +26,14 @@ public class MfgPlanApplyRoutingStepsRequestDTO extends BaseRequestDTO{
 
     public Long getPlanRevision() {
         return (planRevision != null ? planRevision : 0L);
+    }
+
+    public String getMrpRouteRev() {
+        return mrpRouteRev;
+    }
+
+    public void setMrpRouteRev(String mrpRouteRev) {
+        this.mrpRouteRev = mrpRouteRev;
     }
 
     public void setPlanRevision(Long planRevision) {

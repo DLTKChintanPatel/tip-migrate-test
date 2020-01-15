@@ -17,6 +17,7 @@
 						<bottomPen lineWidth="1.0"/>
 						<rightPen lineWidth="1.0"/>
 					</box>
+					<textElement verticalAlignment="Middle"/>
 					<textFieldExpression><![CDATA["Work Center:  " + $F{gWorkCenter}]]></textFieldExpression>
 				</textField>
 			</band>

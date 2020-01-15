@@ -21,6 +21,7 @@ public class WorkOrderManufacturingDTO {
     public String alternate;
     public String planApprovalStatus;
     public String priorPlanOnHold;
+    public String mrpRouteRev;
     public String message;
     
     public WorkOrderManufacturingDTO(String message) {
