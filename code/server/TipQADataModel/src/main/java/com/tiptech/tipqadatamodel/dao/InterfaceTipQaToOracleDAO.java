@@ -1114,7 +1114,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         Long nextSequence = null;
         try {
             StringBuilder sql = new StringBuilder(1024);
-            sql.append(" SELECT RCV_TRANSACTIONS_INTERFACE_S.NEXTVAL AS NEXT_SEQUENCE FROM DUAL ");
+            sql.append(" SELECT PO.RCV_TRANSACTIONS_INTERFACE_S.NEXTVAL AS NEXT_SEQUENCE FROM DUAL ");
             SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
             nextSequence = ((BigDecimal) sqlQuery.uniqueResult()).longValue();
         } catch (Exception e) {
