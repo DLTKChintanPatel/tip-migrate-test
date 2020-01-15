@@ -246,6 +246,11 @@ class MdManufacturingPlanListController extends MdManufacturingPlanController {
                 "alignment": 'center',
                 "dataField": 'partPlanner',
                 "caption":   lang.PLANNER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'mrpRouteRev',
+                "caption":   lang.MRP_REVISION
             }
         ];
 
