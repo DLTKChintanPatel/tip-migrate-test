@@ -5,7 +5,7 @@ import CorrectiveActionController from '../correctiveAction.controller';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
-import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
+import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class CaTaskPlanController extends CorrectiveActionController {
     constructor ( caTaskPlanService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $compile, $location, $timeout, $filter, messageDialogBoxService) {
@@ -253,7 +253,7 @@ class CaTaskPlanController extends CorrectiveActionController {
                     if ( data.message ) {
                         if ( data.message.includes( "INVALID" ) ) {
                             e.component.cancelEditData();
-                            this.warningMessage = this.vari[0].ENTER_VALID_LOGINID;
+                            this.warningMessage = this.vari[0][data.message] || this.vari[0].ENTER_VALID_LOGINID;
                             angular.element( '#warningMessCaTask' ).modal( 'show' );
                         }
                         d.reject();
@@ -904,24 +904,27 @@ class CaTaskPlanController extends CorrectiveActionController {
         }
     }
 
-    openLoginIdFindForm(index) {
+    openPersonApprovalGroupModal(index) {
         this.loginIdFindFormClickIndex = index;
         this.findFormLoaded.loginId = true;
         setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-            angular.element('#loginIdQuery').modal('show');
-            openLoginIdFindForm(this);
+            openPersonApprovalGroupModal(this, 'LOGIN_OR_APPROVAL_GROUP', false, false);
         }, 0);
     }
 
-    loginIdFindFormGridClickOK(rowData) {
+    approvalGroupFindFormGridClickOK(selectedRow) {
         let index = this.loginIdFindFormClickIndex;
         this.isModified = true;
-        angular.element('#loginIdQuery').modal('hide');
+        angular.element('#findAssigneeModel').modal('hide');
         let datagrid = getGridInstance(this.caTaskPlanGridContainer);
         let key = datagrid.getKeyByRowIndex(index);
-        if (key) {
+        if (selectedRow && selectedRow[0]) {
             datagrid.byKey(key).then(data => {
-                data.assignTo = rowData[0].loginId;
+                if (selectedRow[0].apprGrp || selectedRow[0].description) {
+                    data.assignTo = selectedRow[0].apprGrp;
+                } else if (selectedRow[0].loginId) {
+                    data.assignTo = selectedRow[0].loginId;
+                }
             });
         }
     }

@@ -1,4 +1,4 @@
-// LINT_TAG BABA227FCFF702885DBA26EDD115524210F7096409F6554E8A22B408155D2AE9
+// LINT_TAG C5065010DB602C5601CE678A7380633AC48A99F90DF5C28F76F1F982FDBECD2F
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -654,13 +654,15 @@ class TraceableResultController extends RIResultController {
     }
 
     acceptAllOpenComplete() {
-        this.domain.modifiedRiIdentRec.riRecord.qtyAccepted += this.domain.modifiedRiIdentRec.riRecord.qtyOpen;
-        this.domain.modifiedRiIdentRec.riRecord.qtyOpen = 0;
+        let openQtyToDecrement = 0;
         this.domain.modifiedRiIdentRec.transactList.forEach(row => {
             if (row.action == 'O') {
                 row.action = 'A';
+                openQtyToDecrement++;
             }
         });
+        this.domain.modifiedRiIdentRec.riRecord.qtyAccepted += openQtyToDecrement;
+        this.domain.modifiedRiIdentRec.riRecord.qtyOpen -= openQtyToDecrement;
         this.inspectionComplete();
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 2BC67C24F6A789AE3C72C139F5BFC419E50B47579BFE1CF413392FCD40364F88
+// LINT_TAG AE01C4F9DBB75134C3EAA6778611F16B977C5D1D63CE8E3CA79F6FD21BEBA5FC
 'use strict';
 import CodeMaintenanceController from '../codeMaintenance.controller';
 import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
@@ -27,10 +27,10 @@ class gtOverdueAssetsController extends CodeMaintenanceController {
             this.record.gtype = this.userData.gtData.gtype;
             this.record.stockRoom = this.userData.gtData.stockRoom;
             this.record.transactionBy = "E";
-            this.record.dateCreatedTo = new Date();
-            let toDate = new Date();
-            toDate.setDate(toDate.getDate() - 30);
-            this.record.dateCreatedFrom = toDate;
+            // this.record.dateCreatedTo = new Date();
+            // let toDate = new Date();
+            // toDate.setDate(toDate.getDate() - 30);
+            // this.record.dateCreatedFrom = toDate;
         }
     }
 
@@ -50,15 +50,16 @@ class gtOverdueAssetsController extends CodeMaintenanceController {
             let days = 0;
             if (this.record.dateCreatedFrom != null && this.record.dateCreatedTo != null) {
                 days = this.validateDates(this.record.dateCreatedFrom, this.record.dateCreatedTo);
-            } else {
+            } else if ((this.record.dateCreatedTo && !this.record.dateCreatedFrom) ||
+                      (!this.record.dateCreatedTo && this.record.dateCreatedFrom)) {
                 days = -1;
             }
             if (days >= 0) {
                 let params = this.prepParamsForReport();
                 this.gtOverdueAssetsService.printgtOverdueAssetsReport(params).then(result => {
-                    var contentDispositionHeader = result.headers('Content-Disposition');
-                    var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
-                    var file = new Blob([ result.data ], { "type": 'octet/stream' });
+                    let contentDispositionHeader = result.headers('Content-Disposition');
+                    let fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
+                    let file = new Blob([ result.data ], { "type": 'octet/stream' });
                     let dllink = document.createElement('a');
                     dllink.href = window.URL.createObjectURL(file);
                     dllink.setAttribute("download", fileName);

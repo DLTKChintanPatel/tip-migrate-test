@@ -1,16 +1,15 @@
-// LINT_TAG AFF509203EB67AE5ECF71CFA7B15D723A34AEA34FA09A591EC959C382369365E
+// LINT_TAG F9AE822C940057F12E2F9E6C7AE881953D3ADEC9EBA8B3C8E582D5ECDA605095
 'use strict';
-import $log from 'hlog';
-import CodeMaintenanceController from '../codeMaintenance.controller';
-import { openToolTypeFindForm } from '../../common/toolTypeFindForm/toolTypeFindForm.controller';
-import { openStockRoomFindForm } from '../../common/stockRoomFindForm/stockRoomFindForm.controller';
-import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
-import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindForm.controller';
-import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
-import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
-import { openStockRoomLocFindForm } from '../../common/stockRoomLocFindForm/stockRoomLocFindForm.controller';
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
+import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindForm.controller';
+import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
+import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
+import { openStockRoomFindForm } from '../../common/stockRoomFindForm/stockRoomFindForm.controller';
+import { openStockRoomLocFindForm } from '../../common/stockRoomLocFindForm/stockRoomLocFindForm.controller';
+import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
+import { openToolTypeFindForm } from '../../common/toolTypeFindForm/toolTypeFindForm.controller';
 import { openWorkCenterFindForm } from '../../common/workCenterFindForm/workCenterFindForm.controller';
+import CodeMaintenanceController from '../codeMaintenance.controller';
 
 class gtAssetsCurrentlyInUseController extends CodeMaintenanceController {
     constructor(gtAssetsCurrentlyInUseService, dataService, $state, codemaintenancedomain, $stateParams, $q, $scope, messageDialogBoxService) {
@@ -66,12 +65,12 @@ class gtAssetsCurrentlyInUseController extends CodeMaintenanceController {
 
     triggerReport() {
         let dateTakenDiff = this.monthDiff(this.record.dateTakenFrom, this.record.dateTakenTo);
-        var dateDueDiff = 1;
-        var shipperDocDiff = 1;
-        if (this.record.dateDueFrom && this.record.dateDueTo) {
+        let dateDueDiff = 1;
+        let shipperDocDiff = 1;
+        if (this.record.dateDueFrom || this.record.dateDueTo) {
             dateDueDiff = this.monthDiff(this.record.dateDueFrom, this.record.dateDueTo);
         }
-        if (this.record.shipperDocFrom && this.record.shipperDocTo) {
+        if (this.record.shipperDocFrom || this.record.shipperDocTo) {
             shipperDocDiff = this.monthDiff(this.record.shipperDocFrom, this.record.shipperDocTo);
         }
         if (dateTakenDiff >= 0 && dateDueDiff >= 0 && shipperDocDiff >= 0) {
@@ -82,12 +81,12 @@ class gtAssetsCurrentlyInUseController extends CodeMaintenanceController {
     }
 
     downloadReport () {
-        var params = this.prepParamsForReport();
+        let params = this.prepParamsForReport();
         if (params) {
             this.dataService.printGtAssetsCurrInUseReport(params).then(result => {
-                var contentDispositionHeader = result.headers('Content-Disposition');
-                var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
-                var file = new Blob([ result.data ], { "type": 'octet/stream' });
+                let contentDispositionHeader = result.headers('Content-Disposition');
+                let fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
+                let file = new Blob([ result.data ], { "type": 'octet/stream' });
                 let dllink = document.createElement('a');
                 dllink.href = window.URL.createObjectURL(file);
                 dllink.setAttribute("download", fileName);
@@ -184,6 +183,7 @@ class gtAssetsCurrentlyInUseController extends CodeMaintenanceController {
         angular.element( '#supplierQuery' ).modal( 'hide' );
         if (selectedRow && selectedRow.supplierNumber && !this.screenIsViewOnly) {
             this.record.supplier = selectedRow.supplierNumber;
+            this.supplierChanged();
         }
     }
 
@@ -270,8 +270,8 @@ class gtAssetsCurrentlyInUseController extends CodeMaintenanceController {
     }
 
     workCenterFindFormGridClickOK(row) {
-        if (row && this.record.transaction == 'E' && !this.screenIsViewOnly) {
-            this.record.workCenter = row.workCenter;
+        if (row && row.length > 0 && this.record.transaction == 'E' && !this.screenIsViewOnly) {
+            this.record.workCenter = row[0].workCenter;
         }
         angular.element( '#workCenterQuery' ).modal( 'hide' );
     }

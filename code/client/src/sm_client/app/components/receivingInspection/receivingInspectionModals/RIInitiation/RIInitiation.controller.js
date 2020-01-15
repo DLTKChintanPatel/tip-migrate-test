@@ -1,4 +1,4 @@
-// LINT_TAG E28D9E23D6BC6A1CA53FE25A492A20F176EF2200D2A2FC557AC51431FF88FF14
+// LINT_TAG CD5C8A37A8E331FB90419E03783BCEF10D6B27D00B489481089FF6A17F45421A
 'use strict';
 import $log from 'hlog';
 import { openFactoryFindForm } from '../../../common/factoryFindForm/factoryFindForm.controller';
@@ -510,7 +510,7 @@ class RIInitiationController extends ReceivingInspectionController {
     }
 
     openRITraceabilityModal() {
-        openRITraceabilityModal();
+        openRITraceabilityModal(true);
     }
 
     canAddOrRemoveTraceability() {

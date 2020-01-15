@@ -55,10 +55,10 @@
                     </div>
                 </div>
                 <div class="row">
-                    <div class="col-md-4">
+                    <!-- <div class="col-md-4">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALTERNATE}}">{{vm.vari[0].ALTERNATE}}</label>
                         <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.alternate" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.newRecord">
-                    </div>
+                    </div> -->
                     <div class="col-md-4">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLANNING_TYPE}}">{{vm.vari[0].PLANNING_TYPE}}</label>
                         <select ng-model="vm.domain.currentSelectedRecord.planningType" class="form-control input-sm" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.planApprovalStatus != 'NEW'" ng-options="planningType for planningType in vm.domain.planningTypeList" ng-change="vm.recordChanged()"></select>
@@ -67,13 +67,13 @@
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLANNING_APPROVAL_TYPE}}">{{vm.vari[0].PLANNING_APPROVAL_TYPE}}</label><span class="required">*</span>
                         <select ng-model="vm.domain.currentSelectedRecord.planningApprovalType" class="form-control input-sm" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.planApprovalStatus != 'NEW'" ng-options="planningApprovalType for planningApprovalType in vm.domain.planningApprovalTypeList" ng-change="vm.recordChanged()"></select>
                     </div>
-                </div>
-                <div class="row">
                     <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                         <label for="">{{vm.vari[0].PLANNER}}</label>
                         <input class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.partPlanner" readonly>
                         <span ng-click="" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-question-sign"></span>
                     </div>
+                </div>
+                <div class="row">
                     <div class="col-md-4">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_GROUP}}">{{vm.vari[0].PART_GROUP}}</label>
                         <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.partGroup" readonly>
@@ -82,12 +82,12 @@
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PRODUCT_GROUP}}">{{vm.vari[0].PRODUCT_GROUP}}</label>
                         <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.prodGroup" readonly>
                     </div>
-                </div>
-                <div class="row">
                     <div class="col-md-4">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].END_USE_PART}}/{{vm.vari[0].MODEL_NUMBER}}">{{vm.vari[0].END_USE_PART}} / {{vm.vari[0].MODEL_NUMBER}}</label>
                         <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.modelNumber" readonly>
                     </div>
+                </div>
+                <div class="row">
                     <div class="col-md-4">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMODITY_CODE}}">{{vm.vari[0].COMMODITY_CODE}}</label>
                         <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.commRefNum" readonly>

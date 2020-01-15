@@ -594,6 +594,7 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
                 let params = {
                     "planNumber":   this.domain.currentSelectedRecord.planNumber,
                     "planRevision": this.domain.currentSelectedRecord.planRevision,
+                    "mrpRouteRev":  this.domain.currentSelectedRecord.mrpRouteRev,
                     "routeCode":    this.domain.routingData.gRouteCode,
                     "businessUnit": this.userData.businessUnit
                 };
@@ -617,6 +618,7 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
                             this.scope.$broadcast('ROUTING_CHANGED');
                             this.domain.currentScreenName = this.name;
                             this.scope.$broadcast('MASS_UPDATE_WORK_ORDER');
+                            //
                         }
                     });
             }

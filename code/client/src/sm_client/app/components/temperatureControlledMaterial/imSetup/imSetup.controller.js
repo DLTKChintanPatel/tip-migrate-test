@@ -22,6 +22,19 @@ class ImSetupController extends ComponentController {
             self.vari = self.dataService.returnLanguage();
         });
 
+        $scope.$on('tip:logout', () => {
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if (angular.isUndefined(doLogout)) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
+
         if (!$state.previousState.name.includes("app.imsetup")) {
             this.domain.clear();
         }
@@ -145,13 +158,13 @@ class ImSetupController extends ComponentController {
 
     startNewSetup() {
         this.domain.recordEdited = true;
-        this.$state.go('app.imsetup.validation');
+        this.$state.go('app.imsetup.activation');
     }
 
     cancelChanges() {
         this.domain.currentSelectedRecord = this.domain.lastSelectedRecord;
         this.domain.recordEdited = false;
-        this.segmentScope.$broadcast('IM_REVISION_HISTORY_RECORD_CHANGED');
+        this.scope.$broadcast('IM_REVISION_HISTORY_RECORD_CHANGED');
     }
 
     saveChanges() {
@@ -196,7 +209,7 @@ class ImSetupController extends ComponentController {
         switch (eventType) {
             case "stateChange":
                 super.cleanup();
-                if ((super.getGoingToState() != 'app.imsetup.validation' && super.getGoingToState() != 'app.imsetup.comments') && this.checkNavigationValidity()) {
+                if ((super.getGoingToState() != 'app.imsetup.activation' && super.getGoingToState() != 'app.imsetup.comments') && this.checkNavigationValidity()) {
                     event.preventDefault();
                 }
                 doLogout = false;

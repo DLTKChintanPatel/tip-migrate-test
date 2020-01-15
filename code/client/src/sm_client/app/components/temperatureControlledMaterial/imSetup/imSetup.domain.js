@@ -20,16 +20,17 @@ class ImSetupDomain {
 
     getDefaultSetup() {
         return {
-            toolNumValidate: 'N',
-            locateCodeValidate: 'N',
-            reqToolNum: true,
-            allowShelfLifeExpirationEntry: false,
+            "toolNumValidate":               'N',
+            "locateCodeValidate":            'N',
+            "reqToolNum":                    true,
+            "allowShelfLifeExpirationEntry": false,
+            "autoGenLabel":                  'F'
         };
     }
 
     dumpToLog () {
         $log.info( 'imSetupDomain ', AP.get( this ) );
-    }   
+    }
 
     static factory () {
         return new ImSetupDomain();

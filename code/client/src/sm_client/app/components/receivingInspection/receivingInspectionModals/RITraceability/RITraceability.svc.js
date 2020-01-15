@@ -1,4 +1,4 @@
-// LINT_TAG 3169AB2A8DCE01D05E812B7366E49DEFF5F6C178F031C78C90FA20418E933039
+// LINT_TAG 8159CE760E2ABDE9A7F0706D04B6D592B0CF90B69B511C42FED05F184E714E5B
 'use strict';
 
 class RITraceabilityService {
@@ -34,6 +34,7 @@ class RITraceabilityService {
                 "alignment":    "center",
                 "dataField":    "qtySn",
                 "caption":      lang.QUANTITY,
+                "dataType":     "number",
                 "allowEditing": true
             },
             {

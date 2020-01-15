@@ -83,9 +83,7 @@ class ncTaskPlanTemplateResultService {
             {
                 "alignment":    'center',
                 "dataField":    'assignTo',
-                "caption":      lang.ASSIGNED_TO,
-                "allowEditing": false,
-                "cssClass":     'readonly'
+                "caption":      lang.ASSIGNED_TO
             },
         ];
         return columns;

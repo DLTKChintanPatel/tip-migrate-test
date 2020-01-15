@@ -1,4 +1,4 @@
-// LINT_TAG 1317DDEA1A7A503ACD9756FA2E14991F1CC3FDCB5F136EAC6A47790B0B98F497
+// LINT_TAG A563789AFBDE53A817EC06031F6B96FBCF1379E83DBD3E0D46B90D0E357D6BF
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -131,7 +131,9 @@ class RITraceabilityController extends ReceivingInspectionController {
     clickOK() {
         let dataGrid = getGridInstance(this.RTraceabilityGridContainer);
         dataGrid.saveEditData().then(() => {
-            this.parentscope[this.saveevent](angular.copy(this.riTraceGridData), true);
+            if (this.validateQty()) {
+                this.parentscope[this.saveevent](angular.copy(this.riTraceGridData), true);
+            }
         });
     }
 
@@ -141,6 +143,23 @@ class RITraceabilityController extends ReceivingInspectionController {
         let dataGrid = getGridInstance(this.RTraceabilityGridContainer);
         dataGrid.refresh();
         angular.element('#riTraceabilityModal').modal('hide');
+    }
+
+    validateQty() {
+        let qtySum = 0;
+        for (let rowIndex in this.riTraceGridData) {
+            if (!this.riTraceGridData[rowIndex].qtySn || this.riTraceGridData[rowIndex].qtySn == 0) {
+                this.messageDialogBoxService.show(this.vari[0].QTY_MUST_BE_GREATER_THAN_ZERO, this.enums.MESSAGE_DIALOG_BOX.OK);
+                return false;
+            } else {
+                qtySum += this.riTraceGridData[rowIndex].qtySn;
+            }
+        }
+        if (qtySum > this.domain.modifiedRiIdentRec.riRecord.lotQty) {
+            this.messageDialogBoxService.show(this.vari[0].SUM_OF_QTY_LESS_OR_EQUAL_LOT, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+        return true;
     }
 
     defaultTraceable() {
@@ -204,6 +223,7 @@ class RITraceabilityController extends ReceivingInspectionController {
         gridConfig.editing = {
             "mode": 'cell',
         };
+        gridConfig.height = 360;
         gridConfig.selection = {
             "mode":           'multiple',
             "allowSelectAll": true,
@@ -333,10 +353,14 @@ class RITraceabilityController extends ReceivingInspectionController {
     }
 }
 
-export function openRITraceabilityModal() {
+export function openRITraceabilityModal(childModal) {
     ritc.riTraceGridData = [];
     ritc.loadTraceableGrid();
-    angular.element('#riTraceabilityModal').modal('show');
+    if (childModal) {
+        angular.element('#riTraceabilityModal').modal( { "backdrop": false } );
+    } {
+        angular.element('#riTraceabilityModal').modal('show');
+    }
 }
 
 export default RITraceabilityController;
