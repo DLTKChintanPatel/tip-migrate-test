@@ -1,4 +1,4 @@
-// LINT_TAG F9A2A300C7411B2CCB8C9DC816695F474F7651FDC29853F4B862384F8D6CF441
+// LINT_TAG E5E5D417C9467C48CC7CB9F8C2E65C01E824D2022B5E45D36F17A1B584E05EB7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -939,6 +939,14 @@ class QueryBuilderController extends ComponentController {
                         break;
                     case "choicemulti":
                         criteriaField.defaultValue = item.criteriaValue;
+                        criteriaField.dataSource[criteriaField.bindValue] = criteriaField.defaultValue;
+                        break;
+                    case "date":
+                        if ( op.valAllowed == "T") {
+                            criteriaField.defaultValue = item.criteriaValue[0] ? new Date(item.criteriaValue[0]) : null;
+                        } else {
+                            criteriaField.defaultValue = null;
+                        }
                         criteriaField.dataSource[criteriaField.bindValue] = criteriaField.defaultValue;
                         break;
                     default:
