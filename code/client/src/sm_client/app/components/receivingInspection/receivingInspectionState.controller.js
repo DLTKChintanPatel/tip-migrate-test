@@ -1,4 +1,4 @@
-// LINT_TAG 5BB4D296656D358BCB7A835DEE34DC6CB6D13763011007F019DCBCCA2B25D9F4
+// LINT_TAG 4554C799B30BB45708C483A4F5FC83BC8B24D79AD86E5B27B7826B56DAD4BA78
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -555,7 +555,8 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                 angular.element('#riinspwarningmodal').modal('show');
             } else {
                 // If there are Warnings, user must accept them to continue
-                if (this.domain.savedDataConfirmMsgs != []) {
+                if (this.domain.savedDataConfirmMsgs && this.domain.savedDataConfirmMsgs.length > 0) {
+                    angular.element('#riconfirmmodal').modal('show');
                     this.showNextWarningMessage();
                 }
             }
@@ -578,8 +579,8 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             }
             createWarningMessage = createWarningMessage.replace("%1%", messageToReplace);
             this.confirmMessage = createWarningMessage;
-            angular.element('#riconfirmmodal').modal('show');
         } else {
+            angular.element('#riconfirmmodal').modal('hide');
             this.domain.focusId = "";
             this.saveFunction();
         }
@@ -599,6 +600,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     }
 
     confirmModalClickNo() {
+        angular.element('#riconfirmmodal').modal('hide');
         this.doFocus();
     }
 

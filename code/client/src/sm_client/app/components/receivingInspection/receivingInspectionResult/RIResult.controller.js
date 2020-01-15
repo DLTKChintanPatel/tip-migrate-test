@@ -257,7 +257,7 @@ class RIResultController extends ReceivingInspectionController {
     }
 
     drilldownInspectedBy() {
-        this.findFormLoaded.tipmemotextfindform = true;
+        this.findFormLoaded.tipinfodrilldownform = true;
         this.timeout(() => {
             this.viewInfoDrilldown(this.domain.modifiedRiIdentRec.riRecord.inspBy, this.vari[0].INSPECTED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
         }, 0);

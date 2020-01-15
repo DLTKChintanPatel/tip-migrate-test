@@ -1837,7 +1837,7 @@ class GTMasterIdentificationController extends GTMasterController {
                 "bindValue":               "whoModified",
                 "ngChangeEventName":       "dataModified",
                 "isDrilldown":             true,
-                "drilldownClickEventName": "drilldownUser",
+                "drilldownClickEventName": "whoRevisedDrillDownOpen",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -2251,6 +2251,14 @@ class GTMasterIdentificationController extends GTMasterController {
         this.showInfoDrilldownFrom(this.domain.gtMaster.partNumber, this.vari[0].PART_NUMBER, this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER);
     }
 
+    whoRevisedDrillDownOpen() {
+        this.showInfoDrilldownFrom(this.domain.gtMaster.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
+    drilldownTechnician() {
+        this.showInfoDrilldownFrom(this.domain.gtMaster.technician, this.vari[0].GT_TECHNICIAN, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+    }
+
     showInfoDrilldownFrom(fieldData, caption, type, fieldData2) {
         if (!this.isNullOrEmpty(fieldData) && type != null) {
             let params = {
@@ -2259,10 +2267,10 @@ class GTMasterIdentificationController extends GTMasterController {
                 "businessUnit":    this.userData.businessUnit,
                 "drilldownType":   type
             };
-            //this.findFormLoaded.infoDrillDown = true;
-            this.timeout(() => {
-                showInfoDrilldown(this, caption, params);
-            }, 0);
+            // this.findFormLoaded.infoDrillDown = true;
+            // setTimeout(() => {
+            showInfoDrilldown(this, caption, params);
+            // }, 0);
         }
     }
 }
