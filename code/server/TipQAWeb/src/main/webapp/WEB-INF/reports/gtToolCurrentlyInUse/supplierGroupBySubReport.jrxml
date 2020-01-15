@@ -51,14 +51,14 @@
 					<textFieldExpression><![CDATA[$F{groupByName}]]></textFieldExpression>
 				</textField>
 				<textField pattern="M/d/yy" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="97" y="10" width="74" height="15" uuid="11783002-ec77-4aa2-b480-ad4df1345b3a"/>
+					<reportElement positionType="Float" x="97" y="10" width="120" height="15" uuid="11783002-ec77-4aa2-b480-ad4df1345b3a"/>
 					<textElement textAlignment="Center">
 						<font size="10" isBold="true"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{groupByValue}]]></textFieldExpression>
 				</textField>
 				<textField pattern="M/d/yy" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="227" y="10" width="74" height="15" uuid="da6099f8-17cc-44de-ad06-765fdd28b6b7"/>
+					<reportElement positionType="Float" x="262" y="11" width="130" height="15" uuid="da6099f8-17cc-44de-ad06-765fdd28b6b7"/>
 					<textElement textAlignment="Center">
 						<font size="10" isBold="true"/>
 					</textElement>
@@ -70,7 +70,7 @@
 	<detail>
 		<band height="117" splitType="Stretch">
 			<textField>
-				<reportElement positionType="Float" x="57" y="12" width="63" height="47" uuid="45296151-26aa-4e5b-9892-964a5a3f984a"/>
+				<reportElement positionType="Float" x="63" y="12" width="63" height="47" uuid="45296151-26aa-4e5b-9892-964a5a3f984a"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
@@ -132,7 +132,7 @@
 				<textFieldExpression><![CDATA["Date Taken"]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement positionType="Float" x="-25" y="12" width="71" height="47" uuid="5c43c94d-9fc8-49bf-bb23-b3532ccf85b0"/>
+				<reportElement positionType="Float" x="-18" y="12" width="71" height="47" uuid="5c43c94d-9fc8-49bf-bb23-b3532ccf85b0"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
@@ -152,7 +152,7 @@
 				<textFieldExpression><![CDATA["Date Of Shipper Document"]]></textFieldExpression>
 			</textField>
 			<subreport>
-				<reportElement x="-19" y="64" width="574" height="53" uuid="5e97debf-1896-4c27-8eb8-aaf84073de43"/>
+				<reportElement x="-19" y="64" width="589" height="53" uuid="5e97debf-1896-4c27-8eb8-aaf84073de43"/>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{subGroupList})]]></dataSourceExpression>
 				<subreportExpression><![CDATA["supplierGroupBySubSubReport.jasper"]]></subreportExpression>
 			</subreport>

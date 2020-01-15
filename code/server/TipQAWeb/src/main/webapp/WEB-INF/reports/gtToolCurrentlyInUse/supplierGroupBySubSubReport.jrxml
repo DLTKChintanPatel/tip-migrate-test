@@ -38,7 +38,7 @@
 	<field name="dateShipperDoc" class="java.util.Date"/>
 	<field name="dateTaken" class="java.util.Date"/>
 	<detail>
-		<band height="26" splitType="Stretch">
+		<band height="22" splitType="Stretch">
 			<textField isBlankWhenNull="true">
 				<reportElement x="504" y="0" width="67" height="20" uuid="4bc0c79c-aadb-46cb-ab97-2ffb289f3cc9"/>
 				<textFieldExpression><![CDATA[$F{dateTaken}]]></textFieldExpression>
@@ -56,7 +56,7 @@
 				<textFieldExpression><![CDATA[$F{dateShipperDoc}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="58" y="0" width="63" height="20" uuid="16596f35-0a71-4079-bc9f-5eba4635b2d2"/>
+				<reportElement x="63" y="0" width="63" height="20" uuid="16596f35-0a71-4079-bc9f-5eba4635b2d2"/>
 				<textFieldExpression><![CDATA[$F{assetDesc}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">

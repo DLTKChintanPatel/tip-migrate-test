@@ -39,23 +39,17 @@
 		<groupHeader>
 			<band height="32">
 				<rectangle>
-					<reportElement x="-10" y="1" width="481" height="24" backcolor="#CCCCCC" uuid="ead205c8-8770-43f4-9d1d-f55c6b546762"/>
+					<reportElement x="-14" y="1" width="481" height="24" backcolor="#CCCCCC" uuid="ead205c8-8770-43f4-9d1d-f55c6b546762"/>
 				</rectangle>
 				<textField pattern="M/d/yy" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="91" y="5" width="172" height="20" uuid="11783002-ec77-4aa2-b480-ad4df1345b3a"/>
+					<reportElement positionType="Float" x="89" y="5" width="172" height="20" uuid="11783002-ec77-4aa2-b480-ad4df1345b3a"/>
 					<textElement textAlignment="Center">
 						<font size="10" isBold="true"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{assetType}]]></textFieldExpression>
 				</textField>
-				<textField pattern="M/d/yy" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="231" y="10" width="178" height="15" uuid="ba10cb28-50c6-4a68-ad1c-209f829013a7"/>
-					<textElement textAlignment="Left">
-						<font size="10" isBold="true"/>
-					</textElement>
-				</textField>
 				<staticText>
-					<reportElement x="-10" y="5" width="72" height="20" uuid="c33ad7c5-1011-49fe-ada2-0edc8965917b"/>
+					<reportElement x="-12" y="5" width="72" height="20" uuid="c33ad7c5-1011-49fe-ada2-0edc8965917b"/>
 					<textElement>
 						<font isBold="true"/>
 					</textElement>
@@ -68,7 +62,7 @@
 		<band height="52" splitType="Stretch">
 			<printWhenExpression><![CDATA[new Boolean($F{groupBy}!= null)]]></printWhenExpression>
 			<subreport>
-				<reportElement x="-24" y="0" width="555" height="50" uuid="83ea2176-f98d-42e1-b37a-0b269afe4595">
+				<reportElement x="-20" y="0" width="555" height="50" uuid="83ea2176-f98d-42e1-b37a-0b269afe4595">
 					<printWhenExpression><![CDATA[new Boolean($F{groupBy}!= null)]]></printWhenExpression>
 				</reportElement>
 				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{subReportsWithGroupBy})]]></dataSourceExpression>
@@ -79,7 +73,7 @@
 			<printWhenExpression><![CDATA[new Boolean($F{groupBy} == null
     && "S".equals($F{transaction}))]]></printWhenExpression>
 			<subreport>
-				<reportElement x="-24" y="2" width="555" height="50" uuid="b379124b-6548-4579-b2c2-55dce6751259">
+				<reportElement x="-20" y="2" width="555" height="50" uuid="b379124b-6548-4579-b2c2-55dce6751259">
 					<printWhenExpression><![CDATA[new Boolean($F{groupBy} == null
     && "S".equals($F{transaction}))]]></printWhenExpression>
 				</reportElement>
@@ -91,7 +85,7 @@
 			<printWhenExpression><![CDATA[new Boolean($F{groupBy} == null
     && "T".equals($F{transaction}))]]></printWhenExpression>
 			<subreport>
-				<reportElement x="-24" y="0" width="555" height="50" uuid="e8a0532e-e3dc-4dab-a1d6-50e71828d582">
+				<reportElement x="-19" y="0" width="555" height="50" uuid="e8a0532e-e3dc-4dab-a1d6-50e71828d582">
 					<printWhenExpression><![CDATA[new Boolean($F{groupBy} == null
     && "T".equals($F{transaction}))]]></printWhenExpression>
 				</reportElement>
@@ -103,7 +97,7 @@
 			<printWhenExpression><![CDATA[new Boolean($F{groupBy} == null
     && "E".equals($F{transaction}))]]></printWhenExpression>
 			<subreport>
-				<reportElement x="-24" y="0" width="555" height="50" uuid="5a095d72-152e-4efd-979e-d84d1deecb7d">
+				<reportElement x="-20" y="0" width="555" height="50" uuid="5a095d72-152e-4efd-979e-d84d1deecb7d">
 					<printWhenExpression><![CDATA[new Boolean($F{groupBy} == null
     && "E".equals($F{transaction}))]]></printWhenExpression>
 				</reportElement>
