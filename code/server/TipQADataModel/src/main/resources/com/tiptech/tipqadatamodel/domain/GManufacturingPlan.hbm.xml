@@ -72,6 +72,9 @@
             <column name="ATTACH_GRP_APPR" precision="10" scale="0">
             </column>
         </property>
+        <property name="mrpRouteRev" type="string">
+            <column length="6" name="MRP_ROUTE_REV"/>
+        </property>
     </class>
 
   <database-object>

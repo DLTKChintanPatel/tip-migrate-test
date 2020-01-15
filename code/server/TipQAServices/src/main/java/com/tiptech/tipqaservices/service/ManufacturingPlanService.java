@@ -1027,6 +1027,10 @@ public class ManufacturingPlanService {
             errorMessage = "ENTER_VALID_PART_NUMBER";
         }
         
+        if (isNullorEmpty(manufacturingPlan.getMrpRouteRev())) {
+            errorMessage = "ENTER_MRP_REVISION";
+        }
+
         if(isNullorEmpty(errorMessage)) {
             ManufacturingPlanDTO mfgPlanDTO = 
                     manufacturingPlanDAO.getActiveMfgPlanDTOByPartNumber (

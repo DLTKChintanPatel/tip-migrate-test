@@ -730,7 +730,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     + " ACCT_CLASS_CODE, \n"
                     + " WAREHOUSE, \n"
                     + " PLANNING_GROUP, \n"
-                    + " COMPLETION_SUBINVENTORY  from TIPQA_WORK_ORDER_V ");
+                    + " COMPLETION_SUBINVENTORY, \n"
+                    + " ROUTING_REVISION, \n"
+                    + " ALTERNATE_ROUTING_DESIGNATOR from TIPQA_WORK_ORDER_V ");
             sql.append("WHERE 1=1 ");
 
             if (!isNull(subAgentWorkOrder)) {
@@ -851,6 +853,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgWorkOrder.setWarehouse(queryResult[17] != null ? String.valueOf(queryResult[17]) : "");
                         stgWorkOrder.setPlanningGroup(queryResult[18] != null ? String.valueOf(queryResult[18]) : "");
                         stgWorkOrder.setCompletionSubinventory(queryResult[19] != null ? String.valueOf(queryResult[19]) : "");
+                        stgWorkOrder.setMrpRouteRev(queryResult[20] != null ? String.valueOf(queryResult[20]) : "");
+                        stgWorkOrder.setAlternate(queryResult[21] != null ? String.valueOf(queryResult[21]) : "");
 
                         stgWorkOrder.setProject(project);
                         stgWorkOrder.setContract(contract);

@@ -547,7 +547,12 @@ public class WorkOrderService {
                 workOrderNew.setRouteRev(Long.valueOf(1));
                 
                 if (gItemMasterExt != null && !StringHelper.isNullorEmpty(gItemMasterExt.getManufacturingPlanRequired()) && gItemMasterExt.getManufacturingPlanRequired().equals("T")) {
-                    List<WorkOrderManufacturingDTO> woManufacturingList = workOrderDAO.getWorkOrderManufacturing(request.getWorkOrderRecord().getPartNumber(), request.getWorkOrderRecord().getPartRevision(), request.getWorkOrderRecord().getAlternate(), businessUnits);
+                    List<WorkOrderManufacturingDTO> woManufacturingList = workOrderDAO.getWorkOrderManufacturing(
+                            request.getWorkOrderRecord().getPartNumber(), 
+                            request.getWorkOrderRecord().getPartRevision(), 
+                            request.getWorkOrderRecord().getAlternate(), 
+                            request.getWorkOrderRecord().getMrpRouteRev(), 
+                            businessUnits);
                     if (woManufacturingList.isEmpty()) {
                         response.setWorkOrderManufacturingPlan(new WorkOrderManufacturingDTO("AN_APPROVED_MANUFACTURING_PLAN_REQUIRED_BY_THE_PART_NUMBER_CANNOT_BE_FOUND"));
                     } else {

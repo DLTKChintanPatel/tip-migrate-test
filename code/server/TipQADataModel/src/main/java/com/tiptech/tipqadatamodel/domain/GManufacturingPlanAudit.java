@@ -37,6 +37,7 @@ public class GManufacturingPlanAudit extends DomainBase {
     private Date dateModified;
     private Long approvalMtsn;
     private Long attachGrpAppr;
+    private String mrpRouteRev;
 
     public void setgManufacturingPlanAuditPk(long gManufacturingPlanAuditPk) {
         this.gManufacturingPlanAuditPk = gManufacturingPlanAuditPk;
@@ -213,4 +214,13 @@ public class GManufacturingPlanAudit extends DomainBase {
     public void setAttachGrpAppr(Long attachGrpAppr) {
         this.attachGrpAppr = attachGrpAppr;
     }
+
+    public String getMrpRouteRev() {
+        return mrpRouteRev;
+    }
+
+    public void setMrpRouteRev(String mrpRouteRev) {
+        this.mrpRouteRev = mrpRouteRev;
+    }
+    
 }
