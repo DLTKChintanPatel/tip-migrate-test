@@ -1,4 +1,4 @@
-// LINT_TAG AB3FA251CF79977F12F24FFB8EA6BBC573A6D9BA037E9F8D1CE6FAB6366CF389
+// LINT_TAG AE196C3CAFAB2F23B7B809363A8271641A14ACC2E71A1B793B61AD48A1491C78
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -645,7 +645,7 @@ class ReceivingInspectionController extends ComponentController {
     }
 
     isTraceable() {
-        return this.isSerialized() || (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.isLotControlled);
+        return this.isSerialized() || (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.isLotControlled == 'T');
     }
 
     saveRITransactList(serialOnly = false, deleteMissing) {
@@ -796,7 +796,7 @@ class ReceivingInspectionController extends ComponentController {
                     }
                 });
             } else {
-                this.saveFunction(serialOnly).then(res => resolve(res).catch(err => reject(err)));
+                this.saveFunction(serialOnly, true).then(res => resolve(res)).catch(err => reject(err));
             }
         });
     }

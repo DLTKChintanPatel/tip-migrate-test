@@ -1,4 +1,4 @@
-// LINT_TAG 4DC4BA44E4C58E7979DCEC00565413598AE1E8ACF96BEDBD97D060EAB1025A45
+// LINT_TAG 4615353CD3F0B144A0B2E2829874FAFE1A8B042D53D2185E6FB25EA7D8AA8E4D
 'use strict';
 import { openAssetCategoryFindForm } from '../../common/assetCategoryFindForm/assetCategoryFindForm.controller';
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
@@ -164,12 +164,10 @@ class gtPmHistoryController extends CodeMaintenanceController {
     }
 
     workCenterFindFormGridClickOK(row) {
-        if (row) {
-            if (!this.screenIsViewOnly) {
-                this.record.workCenter = row.workCenter;
-            }
-            angular.element( '#workCenterQuery' ).modal( 'hide' );
+        if (row && row.length > 0 && !this.screenIsViewOnly) {
+            this.record.workCenter = row[0].workCenter;
         }
+        angular.element( '#workCenterQuery' ).modal( 'hide' );
     }
 
     openAssetCategoryFindForm() {

@@ -1,4 +1,4 @@
-// LINT_TAG 8163C98EC59ED9D0ACF7829AAD65EB340ADE0C01FCF3713B4B7AEC57DEBD8972
+// LINT_TAG 51A941F2B9AE684771D942551B37FDEEB676BBE1C074D41BD8E57E81B4BEBA22
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -10,8 +10,6 @@ import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindFor
 import { openToolTypeFindForm } from '../../common/toolTypeFindForm/toolTypeFindForm.controller';
 import { openStockRoomFindForm } from '../../common/stockRoomFindForm/stockRoomFindForm.controller';
 import { openWorkCenterFindForm } from '../../common/workCenterFindForm/workCenterFindForm.controller';
-import { openProcedureCodeFindForm } from '../../common/procedureCodeFindForm/procedureCodeFindForm.controller';
-import { openAssetStatusFindForm } from '../../common/assetStatusFindForm/assetStatusFindForm.controller';
 import { openStockRoomLocFindForm } from '../../common/stockRoomLocFindForm/stockRoomLocFindForm.controller';
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
@@ -307,8 +305,8 @@ class gtAssetHistoryController extends CodeMaintenanceController {
 
     workCenterFindFormGridClickOK(row) {
         angular.element( '#workCenterQuery' ).modal( 'hide' );
-        if (!this.isSupplierTransactionEnabled && !this.isTransferTransactionEnabled && !this.screenIsViewOnly) {
-            this.record.workCenter = row.workCenter;
+        if (row && row.length > 0 && !this.isSupplierTransactionEnabled && !this.isTransferTransactionEnabled && !this.screenIsViewOnly) {
+            this.record.workCenter = row[0].workCenter;
         }
     }
 

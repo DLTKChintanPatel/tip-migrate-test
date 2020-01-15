@@ -208,7 +208,7 @@
                         </div>
                         <div class="col-sm-6">
                             <label class="wrap-lablel">{{ vm.vari[0].TEST_NAME }}</label>
-                            <input type="text" ng-model="vm.critRecord.machineDataTestName" ng-disabled="vm.critRecord.machineCapable != 'T'" ng-change="vm.dataChanged()" class="form-control"/>
+                            <input type="text" ng-model="vm.critRecord.machineDataTestName" ng-disabled="vm.critRecord.machineCapable != 'T'" ng-change="vm.dataChanged()" capitalize="true" class="form-control"/>
                         </div>
                     </div>
                     <label>{{ vm.vari[0].RETRIEVAL_METHOD }}</label>

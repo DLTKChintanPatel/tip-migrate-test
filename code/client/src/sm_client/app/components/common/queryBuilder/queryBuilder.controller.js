@@ -1,4 +1,4 @@
-// LINT_TAG A1AEFC2D56B845C8ED4BBE71BFC4EB8158CEDF967D84DD586F40A1CE4031F9DA
+// LINT_TAG F9A2A300C7411B2CCB8C9DC816695F474F7651FDC29853F4B862384F8D6CF441
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -97,6 +97,7 @@ class QueryBuilderController extends ComponentController {
 
         this.allowedSecurityGroups = [];
         this.selectedSecurityGroups = [];
+        this.isSingleSecGrp = false;
         this.showSavePublicQueryOption = false;
         this.dropdownSettings = {
             "scrollableHeight": '150px',
@@ -126,8 +127,8 @@ class QueryBuilderController extends ComponentController {
         if (this.newQuery.allowedSecurityGroups && this.newQuery.allowedSecurityGroups.length > 0) {
             this.showSavePublicQueryOption = true;
             if (this.newQuery.allowedSecurityGroups.length == 1) {
+                this.isSingleSecGrp = true;
                 this.selectedSecurityGroups.push(this.newQuery.allowedSecurityGroups[0]);
-                this.newQuery.allowedSecurityGroups[0].disabled = true;
             }
         }
     }
@@ -145,8 +146,10 @@ class QueryBuilderController extends ComponentController {
     }
 
     clearSelectedGroups() {
-        if (this.newQuery.allowedSecurityGroups && this.newQuery.allowedSecurityGroups.length > 1) {
-            this.selectedSecurityGroups = [];
+        if (!this.newQuery.savePublic) {
+            if (this.newQuery.allowedSecurityGroups.length > 1) {
+                this.selectedSecurityGroups = [];
+            }
         }
     }
 
@@ -163,6 +166,9 @@ class QueryBuilderController extends ComponentController {
         });
         if (this.allowedSecurityGroups && this.allowedSecurityGroups.length > 0) {
             this.showSavePublicQueryOption = true;
+            if (this.allowedSecurityGroups.length == 1) {
+                this.isSingleSecGrp = true;
+            }
         }
     }
 
@@ -224,6 +230,7 @@ class QueryBuilderController extends ComponentController {
 
     cancelQuery() {
         this.showList = true;
+        this.isSingleSecGrp = false;
     }
 
     addGroup(row) {

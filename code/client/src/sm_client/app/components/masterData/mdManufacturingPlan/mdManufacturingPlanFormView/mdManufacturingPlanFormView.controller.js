@@ -324,6 +324,9 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
                 if (message == 'ENTER_VALID_PART_NUMBER') {
                     $("#partNumber").focus();
                     this.showWarningMessage(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else if (message == 'ENTER_MRP_REVISION') {
+                    $("#mrpRouteRev").focus();
+                    this.showWarningMessage(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else if (message == 'MANUFACTURING_PLAN_REQUIRED') {
                     this.showWarningMessage(message, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
                         if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {

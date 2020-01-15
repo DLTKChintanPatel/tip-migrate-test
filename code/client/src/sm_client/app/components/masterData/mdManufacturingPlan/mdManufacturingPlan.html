@@ -6,6 +6,10 @@
         </div>
         <div class="col-md-6">
             <div class="pull-right">
+                <button class="btn" ng-attr-title="{{vm.vari[0].PRINT_MANUFACTURING_PLAN}}" 
+                    ng-click="vm.downloadManufacturingPlanReport()" ng-disabled="!vm.domain.currentSelectedRecord.planNumber || !vm.domain.currentSelectedRecord.planRevision">
+                    <i class="glyphicon glyphicon-download-alt noMargin"></i>
+                </button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowPrev()"
                     ng-click="vm.firstRecord()">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
@@ -72,15 +76,18 @@
         </div>
     </div>
     <div class="row">
-        <div class="col-md-6">
+        <div class="col-md-3">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLAN_NUMBER}}">{{vm.vari[0].PLAN_NUMBER}}</label>
             <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.planNumber"
                 readonly>
         </div>
         <div class="col-md-3">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MRP_REVISION}}">{{vm.vari[0].MRP_REVISION}}</label><span class="required">*</span>
+            <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.mrpRouteRev" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.newRecord">
+        </div>
+        <div class="col-md-3">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLAN_REVISION}}">{{vm.vari[0].PLAN_REVISION}}</label>
-            <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.planRevision"
-                readonly>
+            <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.planRevision" readonly>
         </div>
         <div class="col-md-3">
             <label class="wrap-lablel"
@@ -90,10 +97,14 @@
         </div>
     </div>
     <div class="row">
-        <div class="col-md-6">
+        <div class="col-md-3">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
             <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.partNumber"
                 readonly>
+        </div>
+        <div class="col-md-3">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALTERNATE}}">{{vm.vari[0].ALTERNATE}}</label>
+            <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.alternate" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.newRecord">
         </div>
         <div class="col-md-3">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>

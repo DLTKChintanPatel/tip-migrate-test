@@ -37,7 +37,16 @@ class IpTypeParamsCodeUsageController extends IpTypeParamsController {
             self.vari = self.dataService.returnLanguage();
         } );
         
-        this.messageTypeArray = ["M","N","P"];
+        this.messageTypeArray = [ {
+            "id":   'N',
+            "name": this.vari[0].NMP_NO_MESSAGE 
+        }, {
+            "id":   'M',
+            "name": this.vari[0].NMP_MESSAGE 
+        }, {
+            "id":   'P',
+            "name": this.vari[0].NMP_PREVENT
+        } ];
         // $scope.$on('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
         //     self.changeSelectedRow();
         //  });
