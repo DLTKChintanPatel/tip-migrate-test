@@ -1,4 +1,4 @@
-// LINT_TAG C2D944E417E7334AC8CAFC828A6350A1CD932FF62CA3D07FCBE7E4CA67F2C788
+// LINT_TAG 31AD90B941259D3770E736898D1524B1A26D582C15DF228E3BBAE0883EDF65DF
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -1913,8 +1913,8 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 this.reinspectRecord();
             }
             this.domain.modifiedRiIdentRec.transactList = res.transactList;
-            // this.domain.modifiedRiIdentRec.riRecord.isSerialized = (data.length) ? 'T' : 'F';
-            // this.domain.modifiedRiIdentRec.riRecord.isLotSerial = (data.length) ? 'T' : 'F';
+            this.domain.modifiedRiIdentRec.riRecord.isSerialized = (data.length) ? 'T' : 'F';
+            this.domain.modifiedRiIdentRec.riRecord.isLotSerial = (data.length) ? 'T' : 'F';
             angular.element('#riserialnumber').modal('hide');
         }).catch(err => {
             if (err == this.enums.MESSAGE_DIALOG_BOX.NO) {
