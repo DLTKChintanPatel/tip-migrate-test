@@ -1,4 +1,4 @@
-// LINT_TAG 661EE7066517FB68DD711814F30D9A0BFAD350993B55A3C7A1B590C66254D7AD
+// LINT_TAG 9A28A5E50BB4FDBBF20237F7091D8571C228234B7977678C27DFB4A9CBBC8682
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5291,6 +5291,7 @@ public class NonconformanceService {
             if((loginId.equals(loginId.toLowerCase()))){
                 AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(loginId, bu);
                 AcIds acIds = businessUnitDAO.getAcIds(loginId);
+                acIds.setCommentsText(null);    //JSON serialization fails if Comments Text not null
                 response.setId(acIds);
                 if( isNull(acIdsBum) || !acIds.getRStatus().equals("A") ) {
                     response.setMessage("INVALID_LOGINID");
