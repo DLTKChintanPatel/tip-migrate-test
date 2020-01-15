@@ -9573,3 +9573,4 @@ MANAGE_PUBLIC_GRID_SETTINGS=Manage Public Grid/Query Settings
 PLEASE_SELECT_SECURITY_GROUP = Please select at least one Security Group when saving a Public Query
 AUTO_GENERATE_LABEL_FILE_WHEN_PERFORMING_A_TRANSACTION = Auto-Generate Label File When Performing a Transaction
 PRINT_MANUFACTURING_PLAN = Print Manufacturing Plan
+PATH_COPIED_TO_CLIPBOARD = Following path has been copied to your clipboard
