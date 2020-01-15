@@ -18,6 +18,7 @@
 					<leftPen lineWidth="1.0"/>
 					<bottomPen lineWidth="1.0"/>
 				</box>
+				<textElement verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA["Supplier:  " + $F{vNumber}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
@@ -27,6 +28,7 @@
 					<bottomPen lineWidth="1.0"/>
 					<rightPen lineWidth="1.0"/>
 				</box>
+				<textElement verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA[$F{vName}]]></textFieldExpression>
 			</textField>
 		</band>

@@ -1,4 +1,4 @@
-// LINT_TAG 28D93F86E329355BE63637A482ADFB2D48A1099F99E54A96FDCB9E9AD15C4B02
+// LINT_TAG B2D0AA4D1B786FA0340BDEDCEC214D02A287413544BF79BCCA79DD84A2F5A054
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -195,7 +195,7 @@ public class GtReportsDAO {
 
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
-            df = new SimpleDateFormat("dd/MM/yyyy");
+            df = new SimpleDateFormat("dd/MMM/yyyy");
         }
         if(!isNull(req.getDateCreatedFrom())){
             query.setParameter("dateCreateFrom", df.format(req.getDateCreatedFrom()));          
@@ -457,7 +457,7 @@ public class GtReportsDAO {
         
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
-            df = new SimpleDateFormat("dd/MM/yyyy");
+            df = new SimpleDateFormat("dd/MMM/yyyy");
         }
         if(!isNull(req.getDateCreatedFrom())){
         }  query.setParameter("dateCreatedFrom", df.format(req.getDateCreatedFrom())); 
@@ -607,7 +607,7 @@ public class GtReportsDAO {
         
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy");       
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
-            df = new SimpleDateFormat("dd/MM/yyyy");        
+            df = new SimpleDateFormat("dd/MMM/yyyy");        
         }
         if(!isNull(req.getDateCreatedFrom())){
             query.setParameter("dateCreatedFrom", df.format(req.getDateCreatedFrom()));         
@@ -2563,15 +2563,22 @@ public class GtReportsDAO {
     private String getGtPmHistorySQL(GtPmHistoryReportRequestDTO request, Map<String, String> groupMap){
         StringBuilder sql = new StringBuilder(2048);
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
-            sql.append(" SELECT count(*) AS COUNT, \n");
+            sql.append(" SELECT count(*) COUNT, \n");
         } else {
-            sql.append(" SELECT cast(count(*) as numeric(32,8)) AS COUNT, \n");
+            sql.append(" SELECT cast(count(*) as numeric(32,8)) COUNT, \n");
         }
-        sql.append("CONVERT(datetime,CONVERT(varchar,");
-        sql.append(groupMap.get("groupField1"));
-        sql.append(",101)) as Group_Field, \n");
+        if(!ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+             sql.append("CONVERT(datetime,CONVERT(varchar,");
+             sql.append(groupMap.get("groupField1"));
+             sql.append(",101)) Group_Field, \n");
+        } else{
+             sql.append("TO_DATE(");
+             sql.append(groupMap.get("groupField1"));
+             sql.append(") Group_Field, \n");
+        }
+       
         sql.append(groupMap.get("groupField2"));
-        sql.append(" as Group_Field2, GT_MASTER.TOOL_NUM, GT_MASTER.TOOL_NUM_DESC, GT_MASTER.STOCK_ROOM, \n");
+        sql.append(" Group_Field2, GT_MASTER.TOOL_NUM, GT_MASTER.TOOL_NUM_DESC, GT_MASTER.STOCK_ROOM, \n");
         sql.append(" GT_MASTER.LOCATION_CODE, GT_MASTER.LOCATION, GT_MASTER.GT_STATUS_CODE, GT_PREVENT_MAINTENANCE_HIST.PM_TYPE, \n");
         sql.append(" GT_CAL_RECORD.START_DATE, GT_CAL_RECORD.STARTED_BY, GT_MASTER.BUSINESS_UNIT, \n");
         sql.append(" GT_PREVENT_MAINTENANCE_HIST.COMPLETE_DATE , GT_PREVENT_MAINTENANCE_HIST.PM_DUE_DATE, \n");
@@ -2694,14 +2701,19 @@ public class GtReportsDAO {
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql);
         query.setParameter("businessUnit", request.getBusinessUnit());
+        
+        DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+            df = new SimpleDateFormat("dd/MMM/yyyy");
+        }
         if(request.getMaintenanceDateFrom()!= null){
-            query.setParameter("maintenanceDateFrom", request.getMaintenanceDateFrom());
+            query.setParameter("maintenanceDateFrom", df.format(request.getMaintenanceDateFrom()));
             if(request.getMaintenanceDateTo()!= null){
-                query.setParameter("maintenanceDateTo", request.getMaintenanceDateTo());
+                query.setParameter("maintenanceDateTo", df.format(request.getMaintenanceDateTo()));
             }
             else{
                 Date currentDate = dateUtils.getCurrentDBDate();
-                query.setParameter("currentDate", currentDate);
+                query.setParameter("currentDate", df.format(currentDate));
             }
         }
         if(!isNullorEmpty(request.getAssetNumber())){

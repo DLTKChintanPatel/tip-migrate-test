@@ -84,4 +84,10 @@ public class StgVendor extends StgMasterBase {
     public void setVendorId(long vendorId) {
         this.vendorId = vendorId;
     }
+
+    @Override
+    public String toString() {
+        return "StgVendor{" + "vNumber=" + vNumber + ", vName=" + vName + ", poYrToDateAmt=" + poYrToDateAmt + ", pymntYrToDateAmt=" + pymntYrToDateAmt + ", prevsYrPoTotalAmt=" + prevsYrPoTotalAmt + ", parentVNumber=" + parentVNumber + ", subtierType=" + subtierType + ", vType=" + vType + ", vendorId=" + vendorId + '}';
+    }
+    
 }

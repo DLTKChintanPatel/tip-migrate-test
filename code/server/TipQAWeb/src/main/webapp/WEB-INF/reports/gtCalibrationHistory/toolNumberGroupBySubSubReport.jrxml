@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncDailyActivityLog" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncDailyActivityLog" pageWidth="610" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.2418426461183114"/>
 	<property name="ireport.x" value="0"/>
@@ -41,7 +41,7 @@
 	<detail>
 		<band height="18" splitType="Stretch">
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="-16" y="-1" width="69" height="15" uuid="aec9cf48-d0f6-4c95-a1af-d14b7c93a93b"/>
+				<reportElement positionType="Float" x="-11" y="-1" width="53" height="15" uuid="aec9cf48-d0f6-4c95-a1af-d14b7c93a93b"/>
 				<textElement textAlignment="Center">
 					<font size="9"/>
 					<paragraph lineSpacing="1_1_2"/>
@@ -49,56 +49,56 @@
 				<textFieldExpression><![CDATA[$F{dateLastCal}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="53" y="0" width="66" height="15" uuid="be62a960-b52b-47e5-9110-74221bf952e6"/>
+				<reportElement positionType="Float" x="53" y="0" width="54" height="15" uuid="be62a960-b52b-47e5-9110-74221bf952e6"/>
 				<textElement textAlignment="Center">
 					<font size="9"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{dateStarted}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="119" y="0" width="71" height="15" uuid="86f9dffd-0690-429a-bdd6-3bea058e2537"/>
+				<reportElement positionType="Float" x="107" y="1" width="66" height="15" uuid="86f9dffd-0690-429a-bdd6-3bea058e2537"/>
 				<textElement textAlignment="Center">
 					<font size="9"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{dateCompleted}]]></textFieldExpression>
 			</textField>
 			<textField pattern="M/d/yy" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="190" y="-1" width="69" height="16" uuid="e4ef9de5-3ec5-482a-b972-f013ebf10704"/>
+				<reportElement positionType="Float" x="173" y="-1" width="66" height="16" uuid="e4ef9de5-3ec5-482a-b972-f013ebf10704"/>
 				<textElement textAlignment="Center">
 					<font size="9"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{dateNextCalDue}]]></textFieldExpression>
 			</textField>
 			<textField pattern="M/d/yy" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="259" y="0" width="53" height="16" uuid="bbe02c6c-2d19-4b28-b0ce-241259b0d870"/>
+				<reportElement positionType="Float" x="239" y="0" width="60" height="16" uuid="bbe02c6c-2d19-4b28-b0ce-241259b0d870"/>
 				<textElement textAlignment="Center">
 					<font size="9"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{startEmp}]]></textFieldExpression>
 			</textField>
 			<textField pattern="M/d/yy" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="312" y="0" width="53" height="16" uuid="1e2727c6-327a-4fdc-a7a2-9319acc20922"/>
+				<reportElement positionType="Float" x="309" y="0" width="43" height="16" uuid="1e2727c6-327a-4fdc-a7a2-9319acc20922"/>
 				<textElement textAlignment="Center">
 					<font size="9"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{finishEmp}]]></textFieldExpression>
 			</textField>
 			<textField pattern="M/d/yy" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="365" y="-1" width="77" height="16" uuid="35f61a94-0d48-41f8-8113-03002f73dd10"/>
+				<reportElement positionType="Float" x="352" y="-1" width="72" height="16" uuid="35f61a94-0d48-41f8-8113-03002f73dd10"/>
 				<textElement textAlignment="Center">
 					<font size="9"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{certNum}]]></textFieldExpression>
 			</textField>
 			<textField pattern="M/d/yy" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="442" y="-1" width="48" height="16" uuid="998a65dc-fac4-4c89-8f63-755b926938b0"/>
+				<reportElement positionType="Float" x="436" y="-1" width="51" height="16" uuid="998a65dc-fac4-4c89-8f63-755b926938b0"/>
 				<textElement textAlignment="Center">
 					<font size="9"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{status}]]></textFieldExpression>
 			</textField>
 			<textField pattern="M/d/yy" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="490" y="0" width="81" height="16" uuid="797651fc-71cd-474e-9bd0-e2a5b1d64067"/>
+				<reportElement positionType="Float" x="498" y="0" width="73" height="16" uuid="797651fc-71cd-474e-9bd0-e2a5b1d64067"/>
 				<textElement textAlignment="Center">
 					<font size="9"/>
 				</textElement>

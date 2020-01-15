@@ -83,7 +83,7 @@
 				<textFieldExpression><![CDATA[$F{workOrder}]]></textFieldExpression>
 			</textField>
 			<textField pattern="MM/dd/yyyy" isBlankWhenNull="true">
-				<reportElement x="323" y="5" width="78" height="23" uuid="3e38a04a-1e73-4bff-89f6-4a0f1d01084b"/>
+				<reportElement x="323" y="5" width="72" height="23" uuid="3e38a04a-1e73-4bff-89f6-4a0f1d01084b"/>
 				<box>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -96,7 +96,7 @@
 				<textFieldExpression><![CDATA[$F{dueDate}]]></textFieldExpression>
 			</textField>
 			<textField pattern="MM/dd/yyyy" isBlankWhenNull="true">
-				<reportElement x="401" y="5" width="74" height="23" uuid="0251cd4f-af11-411e-891b-8cf83ac663ac"/>
+				<reportElement x="395" y="5" width="70" height="23" uuid="0251cd4f-af11-411e-891b-8cf83ac663ac"/>
 				<box>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -109,7 +109,7 @@
 				<textFieldExpression><![CDATA[$F{inDate}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="475" y="5" width="67" height="23" uuid="fe5f0728-9cc2-4bdd-bdc9-cb1f3d731c7e"/>
+				<reportElement x="465" y="5" width="70" height="23" uuid="fe5f0728-9cc2-4bdd-bdc9-cb1f3d731c7e"/>
 				<box>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -122,7 +122,7 @@
 				<textFieldExpression><![CDATA[$F{inLocation}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="542" y="5" width="55" height="23" uuid="488cc880-8b3b-4b7a-a792-0a4e3424a33e"/>
+				<reportElement x="543" y="5" width="50" height="23" uuid="488cc880-8b3b-4b7a-a792-0a4e3424a33e"/>
 				<box>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -135,7 +135,7 @@
 				<textFieldExpression><![CDATA[$F{inStockRoom}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="597" y="5" width="74" height="23" uuid="e3a56181-4ad4-40a4-877e-c6911cfb344a"/>
+				<reportElement x="603" y="5" width="71" height="23" uuid="e3a56181-4ad4-40a4-877e-c6911cfb344a"/>
 				<box>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>

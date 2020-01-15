@@ -109,4 +109,11 @@ public class StgBomUpper extends StgMasterBase {
     public void setBomConfigId(Long bomConfigId) {
         this.bomConfigId = bomConfigId;
     }
+
+    @Override
+    public String toString() {
+        return "StgBomUpper{" + "bomUpperId=" + bomUpperId + ", ulPartNumber=" + ulPartNumber + ", ulPartRev=" + ulPartRev + ", businessUnit=" + businessUnit + ", rStatus=" + rStatus + ", transType=" + transType + ", workOrder=" + workOrder + ", ulBomMtsn=" + ulBomMtsn + ", attachmentGrp=" + attachmentGrp + ", alternate=" + alternate + ", bomConfigId=" + bomConfigId + '}';
+    }
+    
+    
 }

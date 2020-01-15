@@ -158,6 +158,7 @@ import java.io.InputStream;
 import java.io.StringWriter;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.ListIterator;
 import java.util.Map;
 import org.apache.commons.io.IOUtils;
 
@@ -474,8 +475,9 @@ public class InterfaceToTipQaDAO {
 
                     routingExists = ((Object) query.getSingleResult()) != null;
                 } catch (Exception e) {
+                    e.printStackTrace();
                     routingExists = false;
-                    logger.error(e);
+                    logger.error(routingSql.toString(), e);
                 } finally {
                     session.close();
                 }
@@ -1860,6 +1862,8 @@ public class InterfaceToTipQaDAO {
                             new HashMap<>(), null);
                     workOrder.setJobdate(stgWorkOrder.getJobDate());
                     workOrder.setHostOrganization(stgWorkOrder.getWarehouse());
+                    workOrder.setMrpRouteRev(stgWorkOrder.getMrpRouteRev());
+                    workOrder.setAlternate(stgWorkOrder.getAlternate());
 
                     Boolean warehouseExists = stgWorkOrderDAO.checkIfExistsWarehouse(businessUnit);
                     if (!warehouseExists) {
@@ -1954,8 +1958,8 @@ public class InterfaceToTipQaDAO {
                         gWorkOrder.setRouteReleased("T");
                         gWorkOrder.setDateModifiedRouting(dateUtils.getCurrentDBDate());
                         gWorkOrder.setWhoModifiedRouting(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-                        String mrpRouteRev = gRouteCodeDAO.getMaxMrpRouteRev(gWorkOrder.getWorkOrder(), gWorkOrder.getBusinessUnit());
-                        gWorkOrder.setMrpRouteRev(mrpRouteRev);
+                        //String mrpRouteRev = gRouteCodeDAO.getMaxMrpRouteRev(gWorkOrder.getWorkOrder(), gWorkOrder.getBusinessUnit());
+                        //gWorkOrder.setMrpRouteRev(mrpRouteRev);
                         Long routeRev =  gWorkOrder.getRouteRev();
                         gWorkOrder.setRouteRev( routeRev == null ? 1L : routeRev +1L);
                         try {
@@ -2223,13 +2227,16 @@ public class InterfaceToTipQaDAO {
 
         GItemMasterExt gItemMasterExt = itemDAO.getItemMasterExt(gWorkOrders.getPartNumber(), gWorkOrders.getBusinessUnit());
         if (itemMaster != null && gItemMasterExt != null && !StringHelper.isNullorEmpty(gItemMasterExt.getManufacturingPlanRequired()) && gItemMasterExt.getManufacturingPlanRequired().equals("T")) {
-            List<WorkOrderManufacturingDTO> woManufacturingList = workOrderDAO.getWorkOrderManufacturing(gWorkOrders.getPartNumber(), itemMaster.getPartRevision(), gWorkOrders.getAlternate(), businessUnitList);
+            List<WorkOrderManufacturingDTO> woManufacturingList = workOrderDAO.getWorkOrderManufacturing(
+                    gWorkOrders.getPartNumber(), itemMaster.getPartRevision(),
+                    gWorkOrders.getAlternate(), gWorkOrders.getMrpRouteRev(), businessUnitList);
             if (!woManufacturingList.isEmpty()) {
                 WorkOrderManufacturingDTO planWithMaxRevision = woManufacturingList.get(0);
                 if ("APPROVED".equals(planWithMaxRevision.getPlanApprovalStatus())) {
                     gWorkOrders.setPlanNumber(planWithMaxRevision.getPlanNumber());
                     gWorkOrders.setPlanRevision(planWithMaxRevision.getPlanRevision());
                     gWorkOrders.setAlternate(planWithMaxRevision.getAlternate());
+                    gWorkOrders.setMrpRouteRev(planWithMaxRevision.getMrpRouteRev());
                     integrateRoutingWithWo(gWorkOrders, planWithMaxRevision.getPlanNumber(), businessUnitList);
                 } else {
                     if (planWithMaxRevision.getPlanRevision() != 1 && !"T".equals(planWithMaxRevision.getPriorPlanOnHold())) {
@@ -2258,7 +2265,9 @@ public class InterfaceToTipQaDAO {
         GItemMasterExt gItemMasterExt = itemDAO.getItemMasterExt(gWorkOrders.getPartNumber(), gWorkOrders.getBusinessUnit());
         if (itemMaster != null && gItemMasterExt != null && !StringHelper.isNullorEmpty(gItemMasterExt.getManufacturingPlanRequired()) && gItemMasterExt.getManufacturingPlanRequired().equals("T")) {
             shouldRunWORoutingForMfgPlan = false;
-            List<WorkOrderManufacturingDTO> woManufacturingList = workOrderDAO.getWorkOrderManufacturing(gWorkOrders.getPartNumber(), itemMaster.getPartRevision(), gWorkOrders.getAlternate(), businessUnitList);
+            List<WorkOrderManufacturingDTO> woManufacturingList = workOrderDAO.getWorkOrderManufacturing(
+                    gWorkOrders.getPartNumber(), itemMaster.getPartRevision(), 
+                    gWorkOrders.getAlternate(), gWorkOrders.getMrpRouteRev(), businessUnitList);
             if (!woManufacturingList.isEmpty()) {
                 //WorkOrderManufacturingDTO planWithMaxRevision = woManufacturingList.get(0);
                 //shouldRunWORoutingForMfgPlan = ("APPROVED".equals(planWithMaxRevision.getPlanApprovalStatus()));
@@ -2643,16 +2652,21 @@ public class InterfaceToTipQaDAO {
 
     public Boolean processAgentWorkOrderBom(String businessUnit, AgentInfoDTO agentInfo, long logId, OracleToQAOptions agentOptions, List<AgentLogDTO> logs) throws Exception {
         Boolean response = false;
+        StgBomUpper stgBomUpper = null;
+            
         try {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order Bom", logs);
             List<StgBomUpper> stgBomUppers = stgBomDAO.getBomUppers(businessUnit);
             Boolean lowerBomResponse = true;
             Map<String, Boolean> processedLowerBomRecordMap = new HashMap<>();
+            ListIterator<StgBomUpper> stgBomUpperListIter = stgBomUppers.listIterator();
 
-            for (StgBomUpper stgBomUpper : stgBomUppers) {
+            while (stgBomUpperListIter.hasNext()) {
+                stgBomUpper = stgBomUpperListIter.next();
                 String errorMessage = null;
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Work Order Bom record: " + stgBomUpper.getUlPartNumber(), logs);
 
+                
                 String[] propertiesToSkip = null;
 
                 SnBomUpper snBomUpper = itemDAO.getsnBomUpper(stgBomUpper.getUlPartNumber(), stgBomUpper.getUlPartRev(), stgBomUpper.getWorkOrder(), stgBomUpper.getBomConfigId(), businessUnit);
@@ -2930,6 +2944,7 @@ public class InterfaceToTipQaDAO {
                         logger.error(ex);
                     }
                 }
+                stgBomUpper = null;
             }
             response = true;
         } catch(Exception e) {
@@ -2937,7 +2952,8 @@ public class InterfaceToTipQaDAO {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentWorkOrderBom Exception: " + e.getMessage(), logs, stackTrace);
-            logger.error(e);
+            logger.error(stgBomUpper != null ? stgBomUpper : "stgBomUpper is null", e);
+            
         } finally {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order Bom", logs);
         }

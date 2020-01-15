@@ -1629,7 +1629,7 @@ public class WorkOrderDAO extends BaseDAO {
         return response;
     }
     
-    public List<WorkOrderManufacturingDTO> getWorkOrderManufacturing(String partNumber, String partRevision, String alternate, List<String> businessUnits) {
+    public List<WorkOrderManufacturingDTO> getWorkOrderManufacturing(String partNumber, String partRevision, String alternate, String mrpRouteRev, List<String> businessUnits) {
         StringBuilder sb = new StringBuilder(2048);
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
             sb.append("SELECT  ");
@@ -1640,7 +1640,8 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("G_MANUFACTURING_PLAN.PLAN_REVISION, \n ");
         sb.append("G_MANUFACTURING_PLAN.ALTERNATE, \n ");
         sb.append("G_MANUFACTURING_PLAN.PLAN_APPROVAL_STATUS, \n ");
-        sb.append("G_MANUFACTURING_PLAN.PRIOR_PLAN_ON_HOLD \n ");
+        sb.append("G_MANUFACTURING_PLAN.PRIOR_PLAN_ON_HOLD, \n ");
+        sb.append("G_MANUFACTURING_PLAN.MRP_ROUTE_REV \n ");
         sb.append("FROM G_MANUFACTURING_PLAN \n ");
         sb.append("WHERE G_MANUFACTURING_PLAN.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
         sb.append("      AND G_MANUFACTURING_PLAN.PART_NUMBER = :partNumber \n");
@@ -1651,6 +1652,10 @@ public class WorkOrderDAO extends BaseDAO {
         }
         if (Strings.isNotBlank(alternate)) {
             sb.append("      AND G_MANUFACTURING_PLAN.ALTERNATE = :alternate \n");
+        }
+        
+        if (Strings.isNotBlank(mrpRouteRev)) {
+            sb.append("      AND G_MANUFACTURING_PLAN.MRP_ROUTE_REV = :mrpRouteRev \n");
         }
         
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
@@ -1669,11 +1674,17 @@ public class WorkOrderDAO extends BaseDAO {
         if (!StringHelper.isNullorEmpty(partNumber)) {
             query.setParameter("partNumber", partNumber);
         }
+
         if (!StringHelper.isNullorEmpty(partRevision)) {
             query.setParameter("partRevision", partRevision);
         }
+
         if (Strings.isNotBlank(alternate)) {
             query.setParameter("alternate", alternate);
+        }
+
+        if (Strings.isNotBlank(mrpRouteRev)) {
+            query.setParameter("mrpRouteRev", mrpRouteRev);
         }
 
         //Execute query and get response:
@@ -1686,6 +1697,7 @@ public class WorkOrderDAO extends BaseDAO {
             record.setAlternate((String) element[2]);
             record.setPlanApprovalStatus((String) element[3]);
             record.setPriorPlanOnHold((String) element[4]);
+            record.setMrpRouteRev((String) element[5]);
             record.setMessage(null);
 
             response.add(record);

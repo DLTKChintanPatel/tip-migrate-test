@@ -45,18 +45,26 @@ public class StgReceiverDAO {
     public Boolean saveReceiver(StgReceiver stgReceiver, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws IOException, SQLException{
         Boolean response = false;
         Transaction tx = null;
+        logger.info("Before Session");
         Session session = sessionFactory.openSession();
+        logger.info("After Session");
         try {
+            logger.info("Before Validate Reciever");
             validateReceiver(stgReceiver, logId, agentInfo, logs);
+             logger.info("After Validate Reciever");
             if(stgReceiver.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
                 tx = session.beginTransaction();
                 tx.setTimeout(1000);
 
                 if (isNewRecord) {
+                    logger.info("Before save: NewRecord" + stgReceiver.toString());
                     session.save(stgReceiver);
+                    logger.info("After save: NewRecord" + stgReceiver.toString());
                 }
                 else{
+                    logger.info("Before update" + stgReceiver.toString());
                     session.update(stgReceiver);
+                    logger.info("After update" + stgReceiver.toString());
                 }
 
                 tx.commit();
@@ -68,6 +76,7 @@ public class StgReceiverDAO {
             stgReceiver.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved Receiver: " + stgReceiver.getReceiverNum() + "; Exception: " + e.getMessage(),logs);
+            logger.error(e);
             if (tx != null) {
                 tx.rollback();
             }

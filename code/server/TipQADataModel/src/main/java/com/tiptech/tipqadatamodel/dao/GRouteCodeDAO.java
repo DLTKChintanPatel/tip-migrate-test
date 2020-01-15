@@ -671,7 +671,7 @@ public class GRouteCodeDAO extends BaseDAO{
         return RouteStepList;
     }
     
-    public GRouteCode getRouteCode(String routeCode, List<String> businessUnitList, long routingSequenceId, long routeNumber, long planNumber, long planRevision ){
+    public GRouteCode getRouteCode(String routeCode, List<String> businessUnitList, long routingSequenceId, long routeNumber, long planNumber, long planRevision, String mrpRouteRev ){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GRouteCode.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
@@ -681,11 +681,18 @@ public class GRouteCodeDAO extends BaseDAO{
         cr.add(Restrictions.eq("RStatus", "A"));
         cr.add(Restrictions.eq("planNumber", planNumber));
         cr.add(Restrictions.eq("planRevision", planRevision));
+        if (!StringHelper.isNullorEmpty(mrpRouteRev)) {
+            cr.add(Restrictions.eq("mrpRouteRev", mrpRouteRev));
+        }
         cr.addOrder(Order.desc("routeRev"));
         cr.setMaxResults(1);
 
         GRouteCode routeCodeObj = (GRouteCode) cr.uniqueResult();   
         return routeCodeObj;
+    }
+    
+    public GRouteCode getRouteCode(String routeCode, List<String> businessUnitList, long routingSequenceId, long routeNumber, long planNumber, long planRevision ){
+        return getRouteCode(routeCode, businessUnitList, routingSequenceId, routeNumber, planNumber, planRevision, null);
     }
     
     public GRouteCode getInactiveRouteCodeWithMaxRevision(String routeCode, List<String> businessUnitList, long routingSequenceId, long routeNumber ){

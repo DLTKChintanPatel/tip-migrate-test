@@ -234,6 +234,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        G_MANUFACTURING_PLAN.WHO_MODIFIED,");
         sql.append("        G_MANUFACTURING_PLAN.DATE_MODIFIED,");
         sql.append("        G_MANUFACTURING_PLAN.ALTERNATE,");
+        sql.append("        G_MANUFACTURING_PLAN.MRP_ROUTE_REV,");
         sql.append("        G_MANUFACTURING_PLAN2.LATEST_PLAN_REVISION,");
         sql.append("        G_ITEM_MASTER.PART_DESC,");
         sql.append("        G_ITEM_MASTER.PART_PLANNER,");
@@ -266,6 +267,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("        G_MANUFACTURING_PLAN.WHO_MODIFIED, \n");
         sql.append("        G_MANUFACTURING_PLAN.DATE_MODIFIED, \n");
         sql.append("        G_MANUFACTURING_PLAN.ALTERNATE, \n");
+        sql.append("        G_MANUFACTURING_PLAN.MRP_ROUTE_REV, \n");
         sql.append("        (SELECT MAX(PLAN_REVISION) FROM G_MANUFACTURING_PLAN P2 ");
         sql.append("WHERE P2.BUSINESS_UNIT = G_MANUFACTURING_PLAN.BUSINESS_UNIT "); 
         sql.append("AND P2.PLAN_NUMBER = G_MANUFACTURING_PLAN.PLAN_NUMBER) AS LATEST_PLAN_REVISION, \n");
@@ -1152,6 +1154,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append(" G_MANUFACTURING_PLAN.WHO_MODIFIED,");
         sql.append(" G_MANUFACTURING_PLAN.DATE_MODIFIED,");
         sql.append(" G_MANUFACTURING_PLAN.ALTERNATE,");
+        sql.append(" G_MANUFACTURING_PLAN.MRP_ROUTE_REV,");
         sql.append(" G_MANUFACTURING_PLAN2.LATEST_PLAN_REVISION,");
         sql.append(" G_ITEM_MASTER.PART_DESC,");
         sql.append(" G_ITEM_MASTER.PART_PLANNER,");

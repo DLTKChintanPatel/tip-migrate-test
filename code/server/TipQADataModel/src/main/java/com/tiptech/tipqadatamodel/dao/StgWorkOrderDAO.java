@@ -192,19 +192,26 @@ public class StgWorkOrderDAO extends BaseDAO{
     public Boolean saveWorkOrder(StgWorkOrder workOrder, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception{
         Boolean response = false;
         Transaction tx = null;
-        
+        logger.info("Before Session");
         Session session = sessionFactory.openSession();
+        logger.info("After Session");
         try {
+            logger.info("Before Validate WorkOrder");
             validateWorkOrder(workOrder, logId, agentInfo, logs);
+            logger.info("After Validate WorkOrder");
             if (workOrder.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
                 tx = session.beginTransaction();
                 tx.setTimeout(1000);
 
                 if (isNewRecord) {
+                    logger.info("Before save: NewRecord" + workOrder.toString());
                     session.save(workOrder);
+                    logger.info("After save: NewRecord" + workOrder.toString());
                 }
                 else{
+                    logger.info("Before update" + workOrder.toString());
                     session.update(workOrder);
+                    logger.info("After update" + workOrder.toString());
                 }
                 tx.commit();
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
@@ -217,6 +224,7 @@ public class StgWorkOrderDAO extends BaseDAO{
             workOrder.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved work order: " + workOrder.getWorkOrder() + "; Exception: " + e.getMessage(), logs);
+            logger.error(e);
             if (tx != null) {
                 tx.rollback();
             }
