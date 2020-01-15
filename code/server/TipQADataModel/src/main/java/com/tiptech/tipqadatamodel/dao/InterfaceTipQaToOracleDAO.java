@@ -1114,6 +1114,21 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         Long nextSequence = null;
         try {
             StringBuilder sql = new StringBuilder(1024);
+            sql.append(" SELECT RCV_TRANSACTIONS_INTERFACE_S.NEXTVAL AS NEXT_SEQUENCE FROM DUAL ");
+            SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
+            nextSequence = ((BigDecimal) sqlQuery.uniqueResult()).longValue();
+        } catch (Exception e) {
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "Exception in receiverOut: " + e.getMessage(), logs, stackTrace);
+        } 
+        return nextSequence;
+    }
+    
+    public Long getNextGroupIDForRcvInterface(AgentInfoDTO agentInfo, Session session, Long logId, List<AgentLogDTO> logs) throws Exception {
+        Long nextSequence = null;
+        try {
+            StringBuilder sql = new StringBuilder(1024);
             sql.append(" SELECT PO.RCV_INTERFACE_GROUPS_S.NEXTVAL AS NEXT_SEQUENCE FROM DUAL ");
             SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
             nextSequence = ((BigDecimal) sqlQuery.uniqueResult()).longValue();
@@ -1121,9 +1136,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Exception in receiverOut: " + e.getMessage(), logs, stackTrace);
-        } finally {
-
-        }
+        } 
         return nextSequence;
     }
 
@@ -1546,6 +1559,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             }
             Boolean enableOkay = true;
             try {
+                Long groupId = getNextGroupIDForRcvInterface(agentInfo, session, logId, logs);
                 for (int iter = 0; iter < acceptReject.length; iter++) {
                     nextSequence = getNextSequenceFromPoRcvInterface(agentInfo, session, logId, logs);
                     status = acceptReject[iter];
@@ -1582,7 +1596,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     addSqlValue(sql, poLineId, true);
                     addSqlValue(sql, poLocationId, true);
                     sql.append(" 'RECEIVING', 'Y', ");
-                    addSqlValue(sql, nextSequence, true);
+                    addSqlValue(sql, groupId, true);
                     addSqlValue(sql, quantity, false);
 
                     String ncNumberofCurrentRecord = record.getNcnumber()!=null ? record.getNcnumber() : "";
