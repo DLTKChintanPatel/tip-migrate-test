@@ -11,7 +11,23 @@ class ncTypeSetupValidationController extends ncTypeSetupController {
         this.scope = $scope;
         this.domain = nctypesetupdomain;
         this.ncTypeSetupValidationService = ncTypeSetupValidationService;
-        this.validationTypes = ['O','L','V', 'N', 'D'];
+        // this.validationTypes = ['O','L','V', 'N', 'D'];
+        this.validationTypes = [ {
+            "id":   'O',
+            "name": this.vari[0].O_TO_TURN_VALIDATIONS_OFF
+        }, {
+            "id":   'L',
+            "name": this.vari[0].L_TO_TURN_LOOKUPS_ON
+        }, {
+            "id":   'V',
+            "name": this.vari[0].V_TO_TURN_VALIDATIONS_ON
+        }, {
+            "id":   'N',
+            "name": this.vari[0].N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES
+        }, {
+            "id":   'D',
+            "name": "D to (D)isable use of the field"
+        } ];
         this.nmpOptions = [ {
             "id":   'N',
             "name": this.vari[0].NMP_NO_MESSAGE 

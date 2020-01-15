@@ -22,8 +22,7 @@
                         <label>{{ vm.vari[0].FORCE_USE_OF_DEFECT_CODE_ON_FAILED_CRITERIA}}</label>
                     </div>
                     <div class="col-md-2 col-sm-6 col-xs-6 ">
-                        <select class="form-control" ng-model="vm.domain.selectedListRow.frcDefectCodeFailCrit" ng-disabled="vm.domain.selectedListRow.allowDefectCode =='F' || !vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
-                            <option ng-repeat="select in vm.messageTypeArray" value="{{select}}">{{select}}</option>
+                        <select class="form-control" ng-model="vm.domain.selectedListRow.frcDefectCodeFailCrit" ng-disabled="vm.domain.selectedListRow.allowDefectCode =='F' || !vm.domain.setScreenAccess()" ng-options="select.id as select.name for select in vm.messageTypeArray"  ng-change="vm.dataChanged()">
                         </select>  
                     </div>
                     <div class="col-md-4 col-sm-6 col-xs-6 ">
