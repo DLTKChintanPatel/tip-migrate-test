@@ -70,9 +70,13 @@
                                 <input type="checkbox" ng-model="vm.newQuery.savePublic" ng-click="vm.clearSelectedGroups()"/>
                                 <label>{{vm.lang.PUBLIC}}</label>
                             </div>
-                            <div ng-if="vm.newQuery.savePublic">
+                            <div>
                                 <label>{{vm.lang.SECURITY_GROUPS}}</label>
-                                <div ng-dropdown-multiselect="" selected-model="vm.selectedSecurityGroups" options="vm.newQuery.allowedSecurityGroups" extra-settings="vm.dropdownSettings" style="width:500px;"></div>
+                                <div ng-dropdown-multiselect="" selected-model="vm.selectedSecurityGroups" options="vm.newQuery.allowedSecurityGroups" extra-settings="vm.dropdownSettings" style="width:500px;" ng-if="!vm.isSingleSecGrp" disabled="!vm.newQuery.savePublic"></div>
+                                <div ng-if="vm.isSingleSecGrp">
+                                    <input type="checkbox" ng-checked="vm.newQuery.savePublic" disabled/>
+                                    <label>{{vm.selectedSecurityGroups[0].label}}</label>
+                                </div>
                             </div>
                         </div>
                     </div>
