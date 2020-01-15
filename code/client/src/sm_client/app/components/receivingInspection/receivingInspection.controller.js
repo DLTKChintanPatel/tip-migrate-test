@@ -1,4 +1,4 @@
-// LINT_TAG AB3FA251CF79977F12F24FFB8EA6BBC573A6D9BA037E9F8D1CE6FAB6366CF389
+// LINT_TAG FED68EE40D1471514069324D9D58CF75183CA5266AE5AC085A00C5E37B38159E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -796,7 +796,7 @@ class ReceivingInspectionController extends ComponentController {
                     }
                 });
             } else {
-                this.saveFunction(serialOnly).then(res => resolve(res).catch(err => reject(err)));
+                this.saveFunction(serialOnly, true).then(res => resolve(res)).catch(err => reject(err));
             }
         });
     }
