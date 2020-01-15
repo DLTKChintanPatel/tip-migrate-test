@@ -1562,7 +1562,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     sql.append(" LAST_UPDATE_LOGIN,TRANSACTION_DATE,PROCESSING_STATUS_CODE,PROCESSING_MODE_CODE, ");
                     sql.append(" TRANSACTION_STATUS_CODE,INTERFACE_SOURCE_CODE,AUTO_TRANSACT_CODE,RECEIPT_SOURCE_CODE, ");
                     sql.append(" TO_ORGANIZATION_ID,SOURCE_DOCUMENT_CODE,PO_HEADER_ID,PO_LINE_ID, ");
-                    sql.append(" PO_LINE_LOCATION_ID,DESTINATION_TYPE_CODE,VALIDATION_FLAG,QUANTITY ");
+                    sql.append(" PO_LINE_LOCATION_ID,DESTINATION_TYPE_CODE,VALIDATION_FLAG, GROUP_ID, QUANTITY ");
 
                     if (deliveryDisable) {
                         sql.append(" ,COMMENTS ");
@@ -1575,11 +1575,14 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     addSqlValue(sql, record.getHostOrderNumber(), true);
                     addSqlValue(sql, status, true);
                     addSqlValue(sql, status, true);
-                    sql.append(" SYSDATE, -1, SYSDATE, -1, -1, SYSDATE, 'PENDING', 'BATCH', 'PENDING', 'RCV', 'RECEIVE', 'VENDOR', NULL, 'PO', ");
+                    sql.append(" SYSDATE, -1, SYSDATE, -1, -1, SYSDATE, 'PENDING', 'BATCH', 'PENDING', 'RCV', 'RECEIVE', 'VENDOR', ");
+                    addSqlValue(sql, orgId, true);
+                    addSqlValue(sql, "PO", true);
                     addSqlValue(sql, poHeaderId, true);
                     addSqlValue(sql, poLineId, true);
                     addSqlValue(sql, poLocationId, true);
                     sql.append(" 'RECEIVING', 'Y', ");
+                    addSqlValue(sql, nextSequence, true);
                     addSqlValue(sql, quantity, false);
 
                     String ncNumberofCurrentRecord = record.getNcnumber()!=null ? record.getNcnumber() : "";

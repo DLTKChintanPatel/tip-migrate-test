@@ -20,6 +20,7 @@
 						<bottomPen lineWidth="1.0"/>
 						<rightPen lineWidth="1.0"/>
 					</box>
+					<textElement verticalAlignment="Middle"/>
 					<textFieldExpression><![CDATA["Asset Type:  " + $F{gType}]]></textFieldExpression>
 				</textField>
 			</band>

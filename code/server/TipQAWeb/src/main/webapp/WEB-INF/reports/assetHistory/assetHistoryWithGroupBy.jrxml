@@ -19,14 +19,14 @@
 	<columnHeader>
 		<band height="48" splitType="Stretch">
 			<textField>
-				<reportElement positionType="Float" mode="Opaque" x="134" y="1" width="428" height="20" backcolor="#A1A1A1" uuid="f424cc77-2f84-4874-af3e-22818b7d88ce"/>
+				<reportElement positionType="Float" mode="Opaque" x="134" y="1" width="451" height="20" backcolor="#A1A1A1" uuid="f424cc77-2f84-4874-af3e-22818b7d88ce"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="14" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{reportHeader}]]></textFieldExpression>
 			</textField>
-			<textField>
-				<reportElement x="144" y="22" width="200" height="19" uuid="d347e231-1cdf-4ccf-b114-596dbc611bdc">
+			<textField isStretchWithOverflow="true">
+				<reportElement x="38" y="22" width="409" height="19" uuid="d347e231-1cdf-4ccf-b114-596dbc611bdc">
 					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1)]]></printWhenExpression>
 				</reportElement>
 				<box leftPadding="5">
@@ -34,10 +34,11 @@
 					<leftPen lineWidth="1.0"/>
 					<bottomPen lineWidth="1.0"/>
 				</box>
+				<textElement verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA["Date Range:  " + $P{dateRange}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="344" y="22" width="207" height="19" uuid="7da8d5dc-58d5-4f3c-8fb7-a475d3125cc8">
+				<reportElement x="447" y="22" width="229" height="19" uuid="7da8d5dc-58d5-4f3c-8fb7-a475d3125cc8">
 					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1)]]></printWhenExpression>
 				</reportElement>
 				<box rightPadding="5">
@@ -45,7 +46,7 @@
 					<bottomPen lineWidth="1.0"/>
 					<rightPen lineWidth="1.0"/>
 				</box>
-				<textElement textAlignment="Right"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle"/>
 				<textFieldExpression><![CDATA["Transaction:  " + $P{groupBy}]]></textFieldExpression>
 			</textField>
 			<line direction="BottomUp">
