@@ -1,4 +1,4 @@
-// LINT_TAG 590212FEEA9E58216B04C79D0A612E4E2EFBDC1EBD1E14882A6D2E4677FB6B6F
+// LINT_TAG EF8931173587F7F86876F5FD27B0AED98F34F289872C083E2C7440AE5EC67386
 'use strict';
 
 import masterDataController from '../masterData.controller';
@@ -437,6 +437,68 @@ class MdManufacturingPlanController extends masterDataController {
             let warningMessage = this.vari[0].SAVE_DATA_WARNING;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
+    }
+
+    downloadManufacturingPlanReport() {
+        if (this.validateRequestData()) {
+            let { form, allowPrint } = this.constructDownloadForm('ManufacturingPlanReport');
+            if (allowPrint) {
+                form.submit();
+            }
+            document.body.removeChild(form);
+        }
+        return;
+    }
+
+    validateRequestData() {
+        let isValid = true;
+        if (!this.userData.businessUnit) {
+            isValid = false;
+        }
+        return isValid;
+    }
+
+    constructDownloadForm(reportType) {
+        this.API_BASE_URL = this.dataService.API_BASE_URL;
+        var url = this.API_BASE_URL + "gd/get" + reportType;
+        var form = document.createElement("form");
+        form.method = "POST";
+        form.action = url;
+        form.encoding = "application/x-www-form-urlencoded";
+
+        let allowPrint = this.addFieldsToDownloadForm(form);
+
+        document.body.appendChild(form);
+
+        return {
+            form,
+            allowPrint
+        };
+    }
+
+    addFieldsToDownloadForm(form) {
+        let params = this.prepParamsForReport();
+
+        Object.keys(params).forEach(function (key) {
+            var value = params[key];
+
+            var hiddenField = document.createElement("input");
+            hiddenField.setAttribute("type", "hidden");
+            hiddenField.setAttribute("name", key);
+            hiddenField.setAttribute("value", value);
+
+            form.appendChild(hiddenField);
+        });
+        return params && params.planNumber && params.planRevision;
+    }
+
+    prepParamsForReport() {
+        let params = {
+            'planNumber':   this.domain.currentSelectedRecord.planNumber,
+            'planRevision': this.domain.currentSelectedRecord.planRevision,
+            'businessUnit': this.userData.businessUnit
+        };
+        return params;
     }
 }
 
