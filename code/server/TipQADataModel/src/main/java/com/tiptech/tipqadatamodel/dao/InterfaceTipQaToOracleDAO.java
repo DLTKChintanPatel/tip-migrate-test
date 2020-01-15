@@ -1575,7 +1575,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     addSqlValue(sql, record.getHostOrderNumber(), true);
                     addSqlValue(sql, status, true);
                     addSqlValue(sql, status, true);
-                    sql.append(" SYSDATE, -1, SYSDATE, -1, -1, SYSDATE, 'PENDING', 'BATCH', 'PENDING', 'RCV', 'RECEIVE', 'VENDOR', NULL, 'PO', ");
+                    sql.append(" SYSDATE, -1, SYSDATE, -1, -1, SYSDATE, 'PENDING', 'BATCH', 'PENDING', 'RCV', 'RECEIVE', 'VENDOR', ");
+                    addSqlValue(sql, orgId, true);
+                    addSqlValue(sql, "PO", true);
                     addSqlValue(sql, poHeaderId, true);
                     addSqlValue(sql, poLineId, true);
                     addSqlValue(sql, poLocationId, true);
