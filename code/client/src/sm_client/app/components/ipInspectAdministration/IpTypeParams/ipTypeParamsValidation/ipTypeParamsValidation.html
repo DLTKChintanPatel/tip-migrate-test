@@ -77,8 +77,7 @@
                                 <label style="float:right">{{vm.vari[0].VALIDATE_THAT_THE_OPERATION_CODE_STEP_ORDER_ENTERED_DURING_THE_INSPECTION_EXIST_ON_THE_ROUTING}}</label>
                             </div>
                             <div class="col-md-2 col-sm-2 col-xs-2 ">
-                                <select class="form-control" ng-model="vm.domain.selectedListRow.rnmbrValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
-                                    <option ng-repeat="select in vm.messageTypeArray" value="{{select}}">{{select}}</option>
+                                <select class="form-control" ng-model="vm.domain.selectedListRow.rnmbrValidate" ng-disabled="!vm.domain.setScreenAccess()" ng-options="select.id as select.name for select in vm.messageTypeArray" ng-change="vm.dataChanged()">
                                 </select>
                             </div>
                         </div>

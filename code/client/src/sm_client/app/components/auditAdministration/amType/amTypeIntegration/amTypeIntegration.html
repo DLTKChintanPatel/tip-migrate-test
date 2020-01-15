@@ -91,11 +91,9 @@
                         <select class="form-control"
                             ng-model="vm.domain.currentSelectedRecord.allowCompleteWithoutCa"
                             ng-change="vm.dataChanged()"
+                            ng-options="x.id as x.name for x in vm.nmpOptions"
                             ng-disabled="vm.isScreenReadOnly"
                         >
-                            <option value="N">N</option>
-                            <option value="M">M</option>
-                            <option value="P">P</option>
                         </select>               
                     </div>
                     <div class="col-sm-12">

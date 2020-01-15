@@ -14,6 +14,16 @@ class AmTypeIntegrationController extends AmTypeController {
         this.parentScope = $scope.$parent.$parent;
         this.amTypeService = amTypeService;
         this.statusCodeList = [];
+        this.nmpOptions = [ {
+            "id":   'N',
+            "name": this.vari[0].NMP_NO_MESSAGE 
+        }, {
+            "id":   'M',
+            "name": this.vari[0].NMP_MESSAGE 
+        }, {
+            "id":   'P',
+            "name": this.vari[0].NMP_PREVENT
+        } ];
         this.getSupplierStatusList();
 
         $scope.$on( 'tip:logout', () => {

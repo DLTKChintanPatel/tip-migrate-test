@@ -29,45 +29,45 @@
                 <div class="col-sm-6 col-md-6 col-lg-6">
                     <div class="form-group">
                         <div class="row equal-margin  ">
-                            <div class="col-xs-8">
+                            <div class="col-xs-4 col-md-4">
                                 <label>{{vm.vari[0].WORK_ORDER}}</label>
                             </div>
-                            <div class="col-xs-3">
+                            <div class="col-xs-8 col-md-8">
                                 <select class="form-control" ng-model="vm.domain.gtType.woValidate" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
-                                    ng-options="item for item in vm.validationTypes2">
+                                    ng-options="item.id as item.name for item in vm.validationTypes2">
                                     <option value="{{item}}">{{item}}</option>
                                 </select>
                             </div>
                         </div>
                         <div class="row equal-margin">
-                            <div class="col-xs-8">
+                            <div class="col-xs-4 col-md-4">
                                 <label>{{vm.vari[0].ISSUED_TO_LOCATION}}</label>
                             </div>
-                            <div class="col-xs-3">
+                            <div class="col-xs-8 col-md-8">
                                 <select class="form-control" ng-model="vm.domain.gtType.categoryValidate" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
-                                    ng-options="item for item in vm.validationTypes2">
+                                    ng-options="item.id as item.name for item in vm.validationTypes2">
                                     <option value="{{item}}">{{item}}</option>
                                 </select>
                             </div>
                         </div>
                         <div class="row equal-margin">
-                            <div class="col-xs-8">
+                            <div class="col-xs-4 col-md-4">
                                 <label>{{vm.vari[0].CONTRACT}}</label>
                             </div>
-                            <div class="col-xs-3">
+                            <div class="col-xs-8 col-md-8">
                                 <select class="form-control" ng-model="vm.domain.gtType.contractValidate" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
-                                    ng-options="item for item in vm.validationTypes2">
+                                    ng-options="item.id as item.name for item in vm.validationTypes2">
                                     <option value="{{item}}">{{item}}</option>
                                 </select>
                             </div>
                         </div>
                         <div class="row equal-margin  ">
-                            <div class="col-xs-8">
+                            <div class="col-xs-4 col-md-4">
                                 <label>{{vm.vari[0].STOCK_ROOM_LOCATION}} </label>
                             </div>
-                            <div class="col-xs-3">
+                            <div class="col-xs-8 col-md-8">
                                 <select class="form-control" ng-model="vm.domain.gtType.defaultStockRoom" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
-                                    ng-options="item for item in vm.validationTypes2">
+                                    ng-options="item.id as item.name for item in vm.validationTypes2">
                                     <option value="{{item}}">{{item}}</option>
                                 </select>
                             </div>
@@ -79,34 +79,34 @@
                 <div class="col-sm-6 col-md-6 col-lg-6">
                     <form class="form-inline" action="">
                         <div class="row equal-margin  ">
-                            <div class="col-xs-8">
+                            <div class="col-xs-4 col-md-4">
                                 <label>{{vm.vari[0].PO_NUMBER}} </label>
                             </div>
-                            <div class="col-xs-3">
+                            <div class="col-xs-8 col-md-8">
                                 <select class="form-control" ng-model="vm.domain.gtType.poValidate" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
-                                    ng-options="item for item in vm.validationTypes2">
+                                    ng-options="item.id as item.name for item in vm.validationTypes2">
                                     <option value="{{item}}">{{item}}</option>
                                 </select>
                             </div>
                         </div>
                         <div class="row equal-margin  ">
-                            <div class="col-xs-8">
+                            <div class="col-xs-4 col-md-4">
                                 <label>{{vm.vari[0].EMPLOYEE}}</label>
                             </div>
-                            <div class="col-xs-3">
+                            <div class="col-xs-8 col-md-8">
                                 <select class="form-control" ng-model="vm.domain.gtType.employeeValidate" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
-                                    ng-options="item for item in vm.validationTypes2">
+                                    ng-options="item.id as item.name for item in vm.validationTypes2">
                                     <option value="{{item}}">{{item}}</option>
                                 </select>
                             </div>
                         </div>
                         <div class="row equal-margin  ">
-                            <div class="col-xs-8">
+                            <div class="col-xs-4 col-md-4">
                                 <label>{{vm.vari[0].STANDARD_TOOL_NUMBER}}</label>
                             </div>
-                            <div class="col-xs-3">
+                            <div class="col-xs-8 col-md-8">
                                 <select class="form-control" ng-model="vm.domain.gtType.calStdValidate" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
-                                    ng-options="item for item in vm.validationTypes2">
+                                    ng-options="item.id as item.name for item in vm.validationTypes2">
                                     <option value="{{item}}">{{item}}</option>
                                 </select>
                             </div>
@@ -345,7 +345,7 @@
                     <div class="form-group">
                         <label> {{vm.vari[0].ASSET_NUMBER}}</label>
                         <select class="form-control" ng-model="vm.domain.gtType.gageValidate" ng-change="vm.domain.setRecordEdited()" ng-disabled="vm.domain.screenIsViewOnly"
-                            ng-options="item for item in vm.validationTypes2">
+                            ng-options="item.id as item.name for item in vm.validationTypes2">
                             <option value="{{select}}">{{select}}</option>
                         </select>
                     </div>
