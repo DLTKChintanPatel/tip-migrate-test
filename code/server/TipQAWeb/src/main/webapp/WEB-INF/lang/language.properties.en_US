@@ -9573,6 +9573,7 @@ MANAGE_PUBLIC_GRID_SETTINGS=Manage Public Grid/Query Settings
 PLEASE_SELECT_SECURITY_GROUP = Please select at least one Security Group when saving a Public Query
 AUTO_GENERATE_LABEL_FILE_WHEN_PERFORMING_A_TRANSACTION = Auto-Generate Label File When Performing a Transaction
 PRINT_MANUFACTURING_PLAN = Print Manufacturing Plan
+PATH_COPIED_TO_CLIPBOARD = Following path has been copied to your clipboard
 SELECT_COPY_OP_STEP_REL = Would you like to select and copy Operation Step Relation Records onto the current Routing?
 STEP_EXIST_MFG_PLAN_COPY_OVER = One or more selected Step Orders already exists in the Mfg Plan Routing. If you continue any matching Step Order will be copied over.  Do you wish to continue?
 
