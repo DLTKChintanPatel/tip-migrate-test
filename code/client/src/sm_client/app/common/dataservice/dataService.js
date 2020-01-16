@@ -6417,6 +6417,10 @@ class DataService {
         return this.doPut('gt/saveUpdateGtProcess', params);
     }
 
+    reverseCalibrationRecord(params) {
+        return this.doPut("/gt/reverseCalibrationRecord", params);
+    }
+
     gtSaveTool(params) {
         return this.doPut('GTInspection/saveTool', params, true);
     }
