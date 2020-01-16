@@ -105,7 +105,7 @@
     <property name="alwRvrsRvsCal" type="string">
         <column length="1" name="ALW_RVRS_RVS_CAL"/>
     </property>
-    <property name="alwRvrsRvsCal" type="string">
+    <property name="alwRvrsRvsPm" type="string">
         <column length="1" name="ALW_RVRS_RVS_PM"/>
     </property>
   </class>
