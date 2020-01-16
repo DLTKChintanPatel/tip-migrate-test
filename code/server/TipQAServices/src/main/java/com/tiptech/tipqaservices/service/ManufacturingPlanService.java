@@ -1,4 +1,4 @@
-// LINT_TAG 4E7171F4E04530DD99529E570832C3410DE7BAADB262C8C06D70DF1A857E1C99
+// LINT_TAG 4894B95A80F14008689023AA94622FEB4D1F585E884866B7F4ED3AE8F16C2F0B
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -544,6 +544,8 @@ public class ManufacturingPlanService {
         
         GManufacturingPlan plan = manufacturingPlanDAO.getManufacturingPlan(req.getPlanNumber(), req.getPlanRevision(), businessUnitList, null);
         plan.setAlternate(routeCode.getAlternate());
+        plan.setMrpRouteRev(routeCode.getMrpRouteRev());
+        
 //        SaveUpdateManufacturingPlanRequestDTO savePlanReq = new SaveUpdateManufacturingPlanRequestDTO();
 //        savePlanReq.setManufacturingPlan(plan);
 //        savePlanReq.setPlanningApprovalType(plan.getPlanningApprovalType());

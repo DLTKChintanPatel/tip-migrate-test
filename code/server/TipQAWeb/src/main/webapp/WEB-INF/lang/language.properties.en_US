@@ -9591,4 +9591,5 @@ WORK_ORDER_PICK_LIST = Work Order Pick List
 WARN_ON_NO_ADD_TO_PLAN=You have not added the current Routing to the Manufacturing Plan; this Routing will be be lost if tabs are changed. Do you still want to continue?
 VOIDED_OBSOLETE_DOCUMENT = The Document you are trying to view is no longer valid, It may have been marked as Void or Obsolete. \n Please contact your System Administrator
 NO_ACCESS_TO_DM = You Do not have permission to view Documents or Access the Document Management Module. \n Please contact your System Administrator
+ENTER_MRP_REVISION=Please enter MRP Revision before continuing
 
