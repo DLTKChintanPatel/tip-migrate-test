@@ -2205,6 +2205,12 @@ public class DMDocumentService {
             }
         }
         
+        if(!isNull(dmRecord) && isNullorEmpty(response.getMessage()) && ("VD".equals(dmRecord.getDmStatus()) || "OBS".equals(dmRecord.getDmStatus()))){
+            response.setMessage("VOIDED_OBSOLETE_DOCUMENT");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+        }
+        
+        
         
         return response;
     }
