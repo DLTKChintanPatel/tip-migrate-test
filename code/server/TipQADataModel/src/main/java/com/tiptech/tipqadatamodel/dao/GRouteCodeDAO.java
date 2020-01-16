@@ -1,4 +1,4 @@
-// LINT_TAG 3EBDB25EE1F77C55A1DA62731C11CF9ABB24DF275AFDB41C0B16AFC8F7C69740
+// LINT_TAG 9CFCD908CDBAE8D884ADA5E82E97E2265E6303F1D93B2BC048BB0A5863215B25
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -768,7 +768,7 @@ public class GRouteCodeDAO extends BaseDAO{
         sql.append(" AND       ( G_ROUTE_OPERATION_STEPS.ROUTING_SEQUENCE_ID = :routingSequenceId )  ");
         sql.append(" AND       ( G_ROUTE_OPERATION_STEPS.PLAN_NUMBER = :planNumber )  ");
         sql.append(" AND       ( G_ROUTE_OPERATION_STEPS.PLAN_REVISION = :planRevision )  ");
-        sql.append(" AND ( ");
+        sql.append(" AND ( (G_OPERATION.OPERATION_CODE IS NULL) OR "); // Since left join, operation code could be null
         sql.append(" (G_OPERATION.PLAN_NUMBER = G_ROUTE_OPERATION_STEPS.PLAN_NUMBER AND G_OPERATION.PLAN_REVISION = G_ROUTE_OPERATION_STEPS.PLAN_REVISION )");
         sql.append("  OR (G_ROUTE_OPERATION_STEPS.PLAN_NUMBER != 0 AND G_OPERATION_EXT.COMMON_OPERATION = 'T' AND (");
         sql.append("  SELECT COUNT(*) FROM G_OPERATION OP2 ");

@@ -72,7 +72,7 @@
 				<reportElement x="0" y="0" width="550" height="44" isRemoveLineWhenBlank="true" isPrintWhenDetailOverflows="true" uuid="7572f109-09b8-4e11-9a86-27c7d1f12c47">
 					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
 				</reportElement>
-				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
+				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" whenNoDataType="AllSectionsNoDetail">
 					<datasetRun subDataset="tableDataSource" uuid="63db6a4c-bf00-4874-b63c-65e77f2ae906">
 						<dataSourceExpression><![CDATA[new JRBeanCollectionDataSource($P{approvalList})]]></dataSourceExpression>
 					</datasetRun>
