@@ -17,7 +17,7 @@
             <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].INITIATE}}" ng-disabled="!vm.canInitiate()" ng-click="vm.initiate()">
                 {{vm.vari[0].INITIATE }}
             </button>
-            <button class="btn" ng-attr-title="{{vm.vari[0].REVERSE}}" ng-disabled="vm.domain.recordEdited || vm.domain.gtSelectRow.inspStatus == 'W' " ng-click="vm.reverseGT()">
+            <button class="btn" ng-attr-title="{{vm.vari[0].REVERSE}}" ng-disabled="vm.domain.recordEdited || vm.domain.gtSelectRow.inspStatus == 'W'" ng-if="(vm.domain.processChoice == 'C' && vm.userData.gtData.gtPwadmin.alwRvrsRvsCal == 'T') || (vm.domain.processChoice == 'P' && vm.userData.gtData.gtPwadmin.alwRvrsRvsPm == 'T')" ng-click="vm.reverseGT()">
             {{ vm.vari[0].REVERSE }}
             </button>
             <button class="btn btn-primary" type="button" ng-click="vm.openPreviewCriteriaModal()" ng-disabled="vm.domain.recordEdited || !vm.canInitiate()" ng-attr-title="{{vm.vari[0].PREVIEW_CRITERIA}}" style="width: 140px;">{{vm.vari[0].PREVIEW_CRITERIA}}</button>
