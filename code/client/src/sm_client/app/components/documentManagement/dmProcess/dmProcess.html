@@ -37,6 +37,10 @@
                         <div class="hidden-xs" style="display: inline-block;">
                             <a class="open-detail" data-toggle="modal" data-target="#DmHeaderDetail"><i class="glyphicon glyphicon-th-list"></i></a>
                         </div>
+                        <div class="hidden-xs" style="display: inline-block;" ng-attr-title="{{vm.vari[0].CLICK_TO_COPY_A_LINK_TO_THIS_DOCUMENT}}">
+                            <button ng-disabled="!vm.allowCopyToClipboard()" class="btn btn-link" ng-click="vm.copyToClipboard()"><i class="glyphicon glyphicon-copy"></i></button>
+                            <!-- <a class="Copy" ng-click="vm.copyToClipboard()"><i class="glyphicon glyphicon-copy"></i></a> -->
+                        </div>
 
                         <div class="pull-right">
                             <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>

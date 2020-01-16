@@ -73,6 +73,18 @@ class DmParentDocumentController extends dmEvaluationController {
             }
         }
 
+        this.dmsn = null;
+        //if redirected from an dm-link
+        let url = new URL(window.location.href);
+        if (url && url.searchParams && url.searchParams.get("dmsn"))  {
+            let dmsn = url.searchParams.get("dmsn");
+            if ( dmsn && !this.domain.ignoreUrl) {
+                this.dmsn = dmsn;
+                //need to clear the ncsn from URL
+                this.domain.ignoreUrl = true;
+            }
+        }
+
         $scope.$on('tip:logout', () => {
             $log.info("dmParentDocument tip:logout");
             self.removeOrAddListeners(false);
@@ -134,11 +146,19 @@ class DmParentDocumentController extends dmEvaluationController {
         super.activate();
         this.initUISortingOptions();
         this.loadFracasIdentifier();
-        this.loadCommentData(this.domain.dmData.dmRecord);
-        if (this.domain.dmData.keyword && this.domain.dmData.keyword.length > 0) {
-            this.dmDocumentToKeywordList = this.domain.dmData.keyword;
+        if (this.dmsn && this.dmsn > 0) {
+            let getObj = {
+                "dmsn":         this.dmsn,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.listGridSelect(getObj, true, false, true);
+        } else {
+            this.loadCommentData(this.domain.dmData.dmRecord);
+            if (this.domain.dmData.keyword && this.domain.dmData.keyword.length > 0) {
+                this.dmDocumentToKeywordList = this.domain.dmData.keyword;
+            }
+            this.getNcPwadmin();
         }
-        this.getNcPwadmin();
     }
 
     setAccess() {
