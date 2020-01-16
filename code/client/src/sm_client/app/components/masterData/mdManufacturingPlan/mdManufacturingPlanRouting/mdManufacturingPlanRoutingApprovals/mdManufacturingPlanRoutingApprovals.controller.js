@@ -1,4 +1,4 @@
-// LINT_TAG F6C7BC2D0F7B4ABBEA960FD644735A103AF551A51C77B4096E4C1AB5E2D67995
+// LINT_TAG 51137AA4220EC6C11EBAF67F235B634C81A470B49E89B54C02591FAA32207D07
 'use strict';
 import $log from 'hlog';
 import RoutingController from '../mdManufacturingPlanRouting.controller';
@@ -18,6 +18,20 @@ class RoutingApprovalsController extends RoutingController {
         } else {
             this.domain.routeScreenReadOnly = true;
         }
+
+        $scope.$on('$stateChangeStart', (event, toState, toParams, fromState, fromParams) => {
+            if (!this.getGoingToState().includes("routing") && this.canAddToPlan() && !this.continueWithoutSaving) {
+                let goingToStateWithoutSaving = this.getGoingToState();
+                $log.info("goingtostate=", this.getGoingToState());
+                event.preventDefault();
+                this.messageDialogBoxService.show(this.vari[0].WARN_ON_NO_ADD_TO_PLAN, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                    if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.continueWithoutSaving = true;
+                        this.$state.go(goingToStateWithoutSaving, {});
+                    }
+                });
+            }
+        });
     }
     refreshParentData() {
         this.getManufacturingPlanRouteCodeData();
