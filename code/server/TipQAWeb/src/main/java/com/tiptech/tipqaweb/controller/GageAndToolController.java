@@ -88,6 +88,7 @@ import com.tiptech.tipqaservices.dto.GtProcCalibPmResultsRequestDTO;
 import com.tiptech.tipqaservices.dto.GtProcessReportRequestDTO;
 import com.tiptech.tipqaservices.dto.GtRRAnalysisReportRequestDTO;
 import com.tiptech.tipqaservices.dto.GtRRValuesDTO;
+import com.tiptech.tipqaservices.dto.GtReverseRequestDTO;
 import com.tiptech.tipqaservices.dto.GtToolFamilyListResponseDTO;
 import com.tiptech.tipqaservices.dto.GtTransactionOutByEmployeeResponseDTO;
 import com.tiptech.tipqaservices.dto.GtTransactionOutToCustResponseDTO;
@@ -554,6 +555,23 @@ public class GageAndToolController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new GtProcessResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+        
+    @RequestMapping(value = "/gt/reverseCalibrationRecord", method = RequestMethod.PUT)
+    public @ResponseBody BaseDTO reverseCalibrationRecord(@RequestBody GtReverseRequestDTO aRequest) {
+        BaseDTO response = null;
+        try {
+//            if (aRequest != null && aRequest.validate()) {
+                response = gageAndToolService.reverseCalibrationRecord(aRequest);
+//            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

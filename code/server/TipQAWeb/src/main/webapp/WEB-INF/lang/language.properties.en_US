@@ -9576,4 +9576,8 @@ PRINT_MANUFACTURING_PLAN = Print Manufacturing Plan
 PATH_COPIED_TO_CLIPBOARD = Following path has been copied to your clipboard
 SELECT_COPY_OP_STEP_REL = Would you like to select and copy Operation Step Relation Records onto the current Routing?
 STEP_EXIST_MFG_PLAN_COPY_OVER = One or more selected Step Orders already exists in the Mfg Plan Routing. If you continue any matching Step Order will be copied over.  Do you wish to continue?
-
+COMPLETED_CALIBRATION_REVERSE_WARN = A Completed Calibration or Preventive Maintenance cannot be reversed.
+LINKED_NC_REVERSE_WARN = A Started Calibration with a linked Nonconformance cannot be reversed.
+REVERSE_CALIBRATION_TO_W_WARNING = Warning: Reversing the current Calibration or Preventive Maintenance from status Started to status Waiting will delete the record and all audit trail history. Do you wish to continue?
+ALLOW_USERS_TO_REVERSE_CALIBRATION = Allow Reverse /Revise for a Calibration with a Status of 'S' Started
+ALLOW_USERS_TO_REVERSE_PREVENTIVE_MAINTENANCE = Allow Reverse /Revise for a Preventive Maintenance with a Status of 'S' Started

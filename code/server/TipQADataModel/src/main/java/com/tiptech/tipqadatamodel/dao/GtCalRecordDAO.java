@@ -17,6 +17,7 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
+import org.hibernate.query.NativeQuery;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -100,6 +101,16 @@ public class GtCalRecordDAO extends BaseDAO{
             throw e;
         }
         return gtCalRecord.getGtsn();
+    }
+      
+    public void deleteGtCalRecord(Session session, String businessUnit, long gtsn) throws Exception {
+        StringBuilder sb = new StringBuilder(256);
+        sb.append("DELETE FROM GT_CAL_RECORD WHERE BUSINESS_UNIT = :businessUnit AND GTSN = :gtsn  ");
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("gtsn", gtsn);
+        query.executeUpdate();
     }
     
     public List<GtCritRequiredTools> getGtCriteriaReqToolList(long critSn, long critRev, String critCode, String businessUnit) {

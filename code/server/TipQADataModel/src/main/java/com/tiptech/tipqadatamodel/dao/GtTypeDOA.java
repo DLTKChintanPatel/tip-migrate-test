@@ -1017,7 +1017,7 @@ public class GtTypeDOA extends BaseDAO {
         saveOrUpdateAcGtAccessOnly(session, acGtAccess, who);
         
         if (isNew) {
-            gtPwadmin = new GtPwadmin(0, acGtAccess.getAcGtsn(), "F", "T", "F", "F", acGtAccess.getBusinessUnit(), "F", "F", "F", "F", "F", "F", "F", "F", "F", "F", "T", "T", "F", "F", "F", "F");
+            gtPwadmin = new GtPwadmin(0, acGtAccess.getAcGtsn(), "F", "T", "F", "F", acGtAccess.getBusinessUnit(), "F", "F", "F", "F", "F", "F", "F", "F", "F", "F", "T", "T", "F", "F", "F", "F", "F", "F");
             session.save(gtPwadmin);
         }
         return true;

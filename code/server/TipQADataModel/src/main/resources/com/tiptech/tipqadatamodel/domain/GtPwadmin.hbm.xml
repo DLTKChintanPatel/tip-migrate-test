@@ -102,6 +102,12 @@
     <property name="allowEditViewTransaction" type="string">
       <column length="1" name="ALLOW_EDIT_VIEW_TRANSACTION" not-null="true"/>
     </property>
+    <property name="alwRvrsRvsCal" type="string">
+        <column length="1" name="ALW_RVRS_RVS_CAL"/>
+    </property>
+    <property name="alwRvrsRvsCal" type="string">
+        <column length="1" name="ALW_RVRS_RVS_PM"/>
+    </property>
   </class>
 
   <database-object>
