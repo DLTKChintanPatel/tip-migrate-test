@@ -651,7 +651,7 @@ public class GRouteCodeDAO extends BaseDAO{
             Long routingSequenceId, List<String> businessUnitList, 
             String rStatus, Long planNumber, Long planRevision) {
         
-        return getRouteCodeDetail(routeCode, routeRev, routingSequenceId, businessUnitList, rStatus, planNumber, null);
+        return getRouteCodeDetail(routeCode, routeRev, routingSequenceId, businessUnitList, rStatus, planNumber, planRevision, null);
     }
     
     public List<GRouteCode> getRouteCodeList (String routeCode,Long routeRev, Long routeNumber, List<String> businessUnitList){
