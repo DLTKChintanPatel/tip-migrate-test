@@ -1,4 +1,4 @@
-// LINT_TAG D474BEA750C99BD7BF3D7630767FFD65110AF73F0BF9543EDBCC5F8BDE2083F5
+// LINT_TAG 37C0CEE5DF6660083091560AABE7D386F09A63C38E8039DB147B24FC62FA63EB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -86,7 +86,9 @@ public class InterfaceERPService extends BaseBackgroundService {
     }
 
     private Boolean tryToConnectHost(AgentInfoDTO agentInfo) throws Exception {
-        Boolean noNeedToTestConnection = (agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.CRONS.getValue())) || (agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.REPORTS.getValue())) ;
+        Boolean noNeedToTestConnection = (agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.CRONS.getValue()))
+                || (agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.REPORTS.getValue()))
+                || (agentInfo.getInterfaceType().equals(EnumTypes.INTERFACE_TYPE.HOSTTOQA.getValue()));
         if (noNeedToTestConnection) {
             return true;
         }
@@ -246,7 +248,7 @@ public class InterfaceERPService extends BaseBackgroundService {
             response = processAgent(agentInfo);
 
             if (shouldRunInterfaceToTipQA(agentProcessRequest.getInterfaceType())) {
-                response = interfaceToTipQaService.processAgent(agentProcessRequest, agentInfo) && response;
+                response = interfaceToTipQaService.processAgent(agentInfo) && response;
             }
         } catch (Exception e) {
             String stackTraceMessage = "";
@@ -270,15 +272,15 @@ public class InterfaceERPService extends BaseBackgroundService {
         interfaceToTipQAList.add(EnumTypes.INTERFACE_TYPE.ORACLETOQA.getValue());
         interfaceToTipQAList.add(EnumTypes.INTERFACE_TYPE.SAPTOQA.getValue());
         interfaceToTipQAList.add(EnumTypes.INTERFACE_TYPE.INFORTOQA.getValue());
-        interfaceToTipQAList.add(EnumTypes.INTERFACE_TYPE.HOSTTOQA.getValue());
 
         if (interfaceToTipQAList.contains(interfaceType)) {
             return true;
         }
         return false;
     }
-    
-    private Boolean processAgent(AgentInfoDTO agentInfo) throws Exception {
+
+
+    public Boolean processAgent(AgentInfoDTO agentInfo) throws Exception {
 
         Boolean response = false;
         long logId = 0L;

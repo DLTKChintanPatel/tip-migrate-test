@@ -1,4 +1,4 @@
-// LINT_TAG A4CFA6B31D5E86DDA306C171552514F98EDC08D475E548BC8A50E3363E63EAD1
+// LINT_TAG 3C3BB69EC1213F026B40C9E682C424351AE8902DAB98EE70C13FAD848BFBC7F9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,7 +9,6 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceToTipQaDAO;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
-import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -38,66 +37,65 @@ public class InterfaceToTipQaService extends InterfaceERPService {
     @Autowired
     private InterfaceToTipQaDAO interfaceToTipQaDAO;
 
-
-    public Boolean processAgent(AgentProcessRequestDTO agentProcessRequest, AgentInfoDTO agentInfo) throws Exception {
-
+    @Override
+    public Boolean processAgent(AgentInfoDTO agentInfo) throws Exception {
         Boolean response = false;
 
-        switch (EnumTypes.BACKGROUND_AGENT.getType(agentProcessRequest.getAgentType())) {
+        switch (EnumTypes.BACKGROUND_AGENT.getType(agentInfo.getAgentType())) {
             case BOM:
-                response = processAgentBom(agentProcessRequest.getBusinessUnit(), agentInfo);
+                response = processAgentBom(agentInfo.getBusinessUnit(), agentInfo);
                 break;
             case COMMODITY:
-                response = processAgentCommodity(agentProcessRequest.getBusinessUnit(), agentInfo);
+                response = processAgentCommodity(agentInfo.getBusinessUnit(), agentInfo);
                 break;
             case CONTRACT:
-                response = processAgentProject(agentProcessRequest.getBusinessUnit(), agentInfo);
+                response = processAgentProject(agentInfo.getBusinessUnit(), agentInfo);
                 break;
             case CUSTOMER:
-                response = processAgentCustomer(agentProcessRequest.getBusinessUnit(), agentInfo);
+                response = processAgentCustomer(agentInfo.getBusinessUnit(), agentInfo);
                 break;
             case ITEM_MASTER:
-                response = processAgentItemMaster(agentProcessRequest.getBusinessUnit(), agentInfo);
+                response = processAgentItemMaster(agentInfo.getBusinessUnit(), agentInfo);
 		        break;
             case ROUTING:
-                response = processAgentRouting(agentProcessRequest.getBusinessUnit(), agentInfo);
+                response = processAgentRouting(agentInfo.getBusinessUnit(), agentInfo);
                 break;
             case VENDOR:
-                response = processAgentVendor(agentProcessRequest.getBusinessUnit(), agentInfo);
+                response = processAgentVendor(agentInfo.getBusinessUnit(), agentInfo);
                 break;
             case WORK_ORDER:
-                response = processAgentWorkOrder(agentProcessRequest.getBusinessUnit(), agentInfo);
+                response = processAgentWorkOrder(agentInfo.getBusinessUnit(), agentInfo);
                 break;
             case ASL:
-                response = processAgentASL(agentProcessRequest.getBusinessUnit(), agentInfo);
+                response = processAgentASL(agentInfo.getBusinessUnit(), agentInfo);
                 break;
             case PO_LINE:
-                response = processAgentPoLine(agentProcessRequest.getBusinessUnit(), agentInfo);
+                response = processAgentPoLine(agentInfo.getBusinessUnit(), agentInfo);
                 break;
             case REPAIR_ORDER:
-                response = processAgentRepairOrder(agentProcessRequest.getBusinessUnit(), agentInfo);
+                response = processAgentRepairOrder(agentInfo.getBusinessUnit(), agentInfo);
                 break;
             case RECEIVER:
-                response = processAgentReceiver(agentProcessRequest.getBusinessUnit(), agentInfo);
+                response = processAgentReceiver(agentInfo.getBusinessUnit(), agentInfo);
                 break;
             case DEPARTMENT:
-                response = processAgentDepartment(agentProcessRequest.getBusinessUnit(), agentInfo);
+                response = processAgentDepartment(agentInfo.getBusinessUnit(), agentInfo);
                 break;
             case OPERATION:
-                response = processAgentOperations(agentProcessRequest.getBusinessUnit(), agentInfo);
+                response = processAgentOperations(agentInfo.getBusinessUnit(), agentInfo);
                 break;
             case WORK_CENTER:
-                response = processAgentWorkCenter(agentProcessRequest.getBusinessUnit(), agentInfo);
+                response = processAgentWorkCenter(agentInfo.getBusinessUnit(), agentInfo);
                 break;
             case PERSONNEL:
-                response = processAgentPersonnel(agentProcessRequest.getBusinessUnit(), agentInfo);
+                response = processAgentPersonnel(agentInfo.getBusinessUnit(), agentInfo);
                 break;
             //and so on...add the rest....
             case INVENTORY:
-                response = processAgentInventory(agentProcessRequest.getBusinessUnit(), agentInfo);
+                response = processAgentInventory(agentInfo.getBusinessUnit(), agentInfo);
                 break;
             default:
-                logger.error(agentProcessRequest.getAgentType() + ": Invalid Agent Type!");
+                logger.error(agentInfo.getAgentType() + ": Invalid Agent Type!");
                 break;
         }
 
