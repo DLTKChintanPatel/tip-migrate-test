@@ -9584,4 +9584,7 @@ FIND_ASSET_STATUS = Find Asset Status
 WORK_ORDER_SN_ASSIGN = Work Order SN Assign
 WORK_ORDER_BOM = Work Order BOM
 WORK_ORDER_ROUTING = Work Order Routing
+PO_LINE_CAN_NOT_BE_LEFT_BLANK = PO Line Number an not be left blank.
+SUPPLIER_CAN_NOT_BE_LEFT_BLANK = Supplier can not be left blank.
+PO_NUMBER_CAN_NOT_BE_LEFT_BLANK = PO Number can not be left blank.
 WORK_ORDER_PICK_LIST = Work Order Pick List

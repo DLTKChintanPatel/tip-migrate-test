@@ -1,4 +1,4 @@
-// LINT_TAG 3CBF4F85FA21CDFF99367D15E90FF37E710BA0BFF021C430B48D09E5171274D5
+// LINT_TAG BDD077C7446DE39B9FC48F742735F2CB3792E448BEC7492A1A42A1901A969E0A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1291,24 +1291,24 @@ public class ValidationService {
         return resultPair;
     }
 
-    public ResultAndMessage validatePO(String poNumber, Long poLine, Long releaseNum, String businessUnit, ValidationType aValidationType) {
-        return validatePO(null, poNumber, poLine, releaseNum, businessUnit, aValidationType);
+    public ResultAndMessage validatePO(String poNumber, Long poLine, Long releaseNum, String businessUnit, String usePOLineForSI, ValidationType aValidationType) {
+        return validatePO(null, poNumber, poLine, releaseNum, businessUnit, usePOLineForSI, aValidationType);
     }
 
-    public ResultAndMessage validatePO(Session session, String poNumber, Long poLine, Long releaseNum, String businessUnit, ValidationType aValidationType) {
+    public ResultAndMessage validatePO(Session session, String poNumber, Long poLine, Long releaseNum, String businessUnit, String usePOLineForSI, ValidationType aValidationType) {
         ResultAndMessage resultPair = new ResultAndMessage();
         if(commonValidate(poNumber, aValidationType)) {
             resultPair.isSuccessful = true;
         } else {
-            if(isNullorEmpty(poNumber) || poLine == null || releaseNum == null) {
+            if(isNullorEmpty(poNumber) || ("T".equals(usePOLineForSI) && poLine == null) || releaseNum == null) {
                 resultPair.isSuccessful = false;
             } else {
                 RiPoLineItem aRecord;
                 List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
                 if(session == null) {
-                    aRecord = riPoLineItemDAO.getSiRecordsForPO(businessUnits, poNumber, poLine, "T", releaseNum);
+                    aRecord = riPoLineItemDAO.getSiRecordsForPO(businessUnits, poNumber, poLine == null ? 0L : poLine, usePOLineForSI, releaseNum);
                 } else {
-                    aRecord = riPoLineItemDAO.getSiRecordsForPO(session, businessUnits, poNumber, poLine, "T", releaseNum);
+                    aRecord = riPoLineItemDAO.getSiRecordsForPO(session, businessUnits, poNumber, poLine == null ? 0L : poLine, usePOLineForSI, releaseNum);
                 }
                 resultPair.isSuccessful = (!isNull(aRecord) && poNumber.equals(aRecord.getPoNumber()));
 
