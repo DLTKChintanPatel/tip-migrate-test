@@ -583,11 +583,11 @@ class GtProcessController extends ComponentController {
                 angular.element( '#inspectionWarning' ).modal( 'show' );
                 return;
             } else if (this.domain.gtSelectRow.inspStatus == "S") {
-                if (this.domain.gtProcessIdent.gtCalRecordPk && this.domain.gtProcessIdent.ncsn) {
+                if (this.domain.gtSelectRow.ncsn) {
                     this.gtInspectMessage = this.vari[0].LINKED_NC_REVERSE_WARN;
                     angular.element( '#inspectionWarning' ).modal( 'show' );
                     return;
-                } else if (this.domain.gtProcessIdent.gtCalRecordPk && (this.domain.gtProcessIdent.ncsn == null || this.domain.gtProcessIdent.ncsn == 0)) {
+                } else if (this.domain.gtSelectRow.ncsn == null || this.domain.gtSelectRow.ncsn == 0) {
                     this.gtProcessYesNoMessage = this.vari[0].REVERSE_CALIBRATION_TO_W_WARNING;
                     this.ynSelect = "statusSToWWarn";
                     angular.element( '#gtProcesswarningMessYesNo' ).modal( 'show' );
@@ -624,13 +624,13 @@ class GtProcessController extends ComponentController {
     }
 
     statusChange(gtStatusChange) {
-        if (this.domain.gtProcessIdent && this.domain.gtProcessIdent.gtCalRecordPk) {
+        if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn) {
             let params = {
                 "gtRecordNewStatus": gtStatusChange,
                 "calType":           this.domain.currentProcessChoice,       
-                "gtsn":              this.domain.gtProcessIdent.gtsn,
-                "toolNum":           this.domain.gtProcessIdent.toolNum,
-                "businessUnit":      this.domain.gtProcessIdent.businessUnit
+                "gtsn":              this.domain.gtSelectRow.gtsn,
+                "toolNum":           this.domain.gtSelectRow.toolNum,
+                "businessUnit":      this.domain.gtSelectRow.businessUnit
             };
             this.dataService.reverseCalibrationRecord(params).then(data =>{
                 if (data.data.message) {
