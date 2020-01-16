@@ -9585,3 +9585,4 @@ WORK_ORDER_SN_ASSIGN = Work Order SN Assign
 WORK_ORDER_BOM = Work Order BOM
 WORK_ORDER_ROUTING = Work Order Routing
 WORK_ORDER_PICK_LIST = Work Order Pick List
+WARN_ON_NO_ADD_TO_PLAN=You have not added the current Routing to the Manufacturing Plan; this Routing will be be lost if tabs are changed. Do you still want to continue?
