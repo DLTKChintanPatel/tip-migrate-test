@@ -1,4 +1,4 @@
-// LINT_TAG EA180FA2B0E4AF94DE2FB3DDF50F25CC757C323584671ABB886140CC97D58D6E
+// LINT_TAG 6AD99C47FF0C677098AE7215E2B31E69A87F6F791B69518EC6601AD5F5092C2C
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -155,26 +155,22 @@ class agentLogController extends configurationInterface {
 
     triggerRunOnce() {
         if (this.queryData && this.queryData.agentType) {
-            if (this.queryData.mrpType == 'TIPQA') {
-                this.rungenericInterfaceAgent();
-            } else {
-                let params = {
-                    "mrpType":       this.queryData.mrpType,
-                    "agentType":     this.queryData.agentType,
-                    "interfaceType": this.queryData.interfaceType,
-                    "businessUnit":  this.queryData.businessUnit
-                };
-                this.dataService.runOnceAgentBackgroundProcessHostToStg(params)
-                    .then(result => result.data)
-                    .then(data => {
-                        this.showWarningMessage(data.message);
-                        if (data.messageType == 'INFO') {
-                            //this.domain.agentData.agentStatus = 'RunOnce';
-                            this.queryData.agentStatus = 'RunOnce';
-                            this.domain.currentSelectedAgent.agentStatus  = 'RunOnce';
-                        }
-                    });
-            }
+            let params = {
+                "mrpType":       this.queryData.mrpType,
+                "agentType":     this.queryData.agentType,
+                "interfaceType": this.queryData.interfaceType,
+                "businessUnit":  this.queryData.businessUnit
+            };
+            this.dataService.runOnceAgentBackgroundProcessHostToStg(params)
+                .then(result => result.data)
+                .then(data => {
+                    this.showWarningMessage(data.message);
+                    if (data.messageType == 'INFO') {
+                        //this.domain.agentData.agentStatus = 'RunOnce';
+                        this.queryData.agentStatus = 'RunOnce';
+                        this.domain.currentSelectedAgent.agentStatus  = 'RunOnce';
+                    }
+                });
         }
     }
 
