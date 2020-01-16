@@ -12,7 +12,7 @@
 	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
 	<property name="ireport.zoom" value="1.3310000000000055"/>
 	<property name="ireport.x" value="0"/>
-	<property name="ireport.y" value="209"/>
+	<property name="ireport.y" value="0"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -173,7 +173,7 @@
 					<textFieldExpression><![CDATA[$F{outLocation}]]></textFieldExpression>
 				</textField>
 				<staticText>
-					<reportElement x="8" y="22" width="123" height="21" uuid="02d7502c-1ef4-495b-8eb8-9dba9ac2ac73"/>
+					<reportElement x="0" y="22" width="131" height="21" uuid="02d7502c-1ef4-495b-8eb8-9dba9ac2ac73"/>
 					<textElement textAlignment="Right">
 						<font isBold="true"/>
 					</textElement>
