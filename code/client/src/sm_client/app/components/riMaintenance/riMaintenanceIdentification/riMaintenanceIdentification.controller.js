@@ -1,4 +1,4 @@
-// LINT_TAG 9D054512F6BB8D9DD982291E0C3248151C80674D04BEDB7A6E266F114F295DB2
+// LINT_TAG 9515496E80A5E027AE3E9A34FBC2E01FAF351FB3266F10A39B58EB6C76C095F4
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -498,7 +498,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "elementType":             "input",
                 "displayLabelID":          "RECEIVER_NUMBER",
                 "isVisible":               true,
-                "isReadOnly":              !this.domain.recordNew ? true : this.domain.modifiedRiIdentRec.riRecord.inspOrigin === "R" ? false : true,
+                "isReadOnly":              !this.domain.recordNew ? true : (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.inspOrigin === "R") ? false : true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
@@ -1137,7 +1137,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "elementType":             "date",
                 "displayLabelID":          "DATE_RECEIVED",
                 "isVisible":               true,
-                "isReadOnly":              this.domain.isFieldsReadOnly ? true : this.domain.modifiedRiIdentRec.riRecord.inspOrigin === "R" ? false : true,
+                "isReadOnly":              this.domain.isFieldsReadOnly ? true : (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.inspOrigin === "R") ? false : true,
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
@@ -1856,7 +1856,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "elementType":             "searchableinput",
                 "displayLabelID":          "ASSIGNED_TO",
                 "isVisible":               true,
-                "isReadOnly":              this.domain.isFieldsReadOnly ? true : this.domain.modifiedRiIdentRec.riRecord.inspOrigin === "R" ? true : false,
+                "isReadOnly":              this.domain.isFieldsReadOnly ? true : (this.domain.modifiedRiIdentRec && this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.inspOrigin === "R") ? true : false,
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",

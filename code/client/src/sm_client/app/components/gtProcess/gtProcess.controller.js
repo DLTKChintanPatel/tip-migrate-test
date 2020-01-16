@@ -460,7 +460,7 @@ class GtProcessController extends ComponentController {
             this.gtPreviewCritGridConfig = this.getGtPreviewCritGridConfig(this);
             this.getPreviewCrit();
         } else {
-            this.ipInspectMessage = this.vari[0].ONLY_WAITING_INSP_PREVIEW_WARRING;
+            this.gtInspectMessage = this.vari[0].ONLY_WAITING_INSP_PREVIEW_WARRING;
             angular.element('#inspectionWarning').modal('show');
         }
     }
@@ -572,6 +572,79 @@ class GtProcessController extends ComponentController {
             this.domain.recordLockStatusMessage = angular.copy(message);
             this.domain.lockedByOther = true;
             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            });
+        }
+    }
+
+    reverseGT() {
+        if (this.domain.gtSelectRow && this.domain.gtSelectRow.inspStatus) {
+            if (this.domain.gtSelectRow.inspStatus == "C") {
+                this.gtInspectMessage = this.vari[0].COMPLETED_CALIBRATION_REVERSE_WARN;
+                angular.element( '#inspectionWarning' ).modal( 'show' );
+                return;
+            } else if (this.domain.gtSelectRow.inspStatus == "S") {
+                if (this.domain.gtSelectRow.ncsn) {
+                    this.gtInspectMessage = this.vari[0].LINKED_NC_REVERSE_WARN;
+                    angular.element( '#inspectionWarning' ).modal( 'show' );
+                    return;
+                } else if (this.domain.gtSelectRow.ncsn == null || this.domain.gtSelectRow.ncsn == 0) {
+                    this.gtProcessYesNoMessage = this.vari[0].REVERSE_CALIBRATION_TO_W_WARNING;
+                    this.ynSelect = "statusSToWWarn";
+                    angular.element( '#gtProcesswarningMessYesNo' ).modal( 'show' );
+                    return;
+                }
+             }
+        }
+    }
+
+    clickWarningYes () {
+        angular.element( '#gtProcesswarningMessYesNo' ).modal( 'hide' );
+        switch ( this.ynSelect ) {
+            case "statusSToWWarn":
+                this.statusChange("W");
+                break;
+            default: {
+                var self = this;
+                break;
+            }
+        }
+        this.ynSelect = "";
+    }
+
+    clickWarningNo () {
+        angular.element( '#gtProcesswarningMessYesNo' ).modal( 'hide' );
+        switch ( this.ynSelect ) {
+            case "statusSToWWarn":
+                break;
+            default:
+                this.doFocus();
+                break;
+        }
+        this.ynSelect = "";
+    }
+
+    statusChange(gtStatusChange) {
+        if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn) {
+            let params = {
+                "gtRecordNewStatus": gtStatusChange,
+                "calType":           this.domain.currentProcessChoice,       
+                "gtsn":              this.domain.gtSelectRow.gtsn,
+                "toolNum":           this.domain.gtSelectRow.toolNum,
+                "businessUnit":      this.domain.gtSelectRow.businessUnit
+            };
+            this.dataService.reverseCalibrationRecord(params).then(data =>{
+                if (data.data.message) {
+                    this.gtInspectMessage = data.data.message;
+                    angular.element( '#inspectionWarning' ).modal( 'show' );
+                } else {
+                    if (this.$state.current.name.includes("app.gtprocess")) {
+                        let gtsn = angular.copy(this.domain.gtSelectRow.gtsn);
+                        this.domain.gtProcessListGridData = this.domain.gtProcessListGridData.filter(element => element.gtsn != gtsn);
+                        // this.domain.gtSelectRow.inspStatus = "W";
+                        // this.domain.gtSelectRow.gtsn = "";
+                        this.$state.go( "app.gtprocess.gtprocesslist", {},  { "reload": 'app.gtprocess.gtprocesslist' } );
+                    }
+                }
             });
         }
     }

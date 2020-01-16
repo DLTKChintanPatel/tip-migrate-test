@@ -27,6 +27,8 @@ class gageAndToolModuleController {
         data.gtPwadmin.allowMaintainRecalcStatus = data.gtPwadmin.allowMaintainRecalcStatus == 'F' ? false : true;
         data.gtPwadmin.allowPreventMaint = data.gtPwadmin.allowPreventMaint == 'T' ? true : false;
         data.gtPwadmin.allowPrintCert = data.gtPwadmin.allowPrintCert == 'T' ? true : false;
+        data.gtPwadmin.alwRvrsRvsCal = data.gtPwadmin.alwRvrsRvsCal == 'T' ? true : false;
+        data.gtPwadmin.alwRvrsRvsPm = data.gtPwadmin.alwRvrsRvsPm == 'T' ? true : false;
         data.gtPwadmin.allowSubToolDeletion = data.gtPwadmin.allowSubToolDeletion == 'T' ? true : false;
         data.gtPwadmin.allowToolTypeTransfer = data.gtPwadmin.allowToolTypeTransfer == 'T' ? true : false;
         data.gtPwadmin.editClosedCal = data.gtPwadmin.editClosedCal == 'T' ? true : false;
@@ -52,6 +54,8 @@ class gageAndToolModuleController {
         gageAndTool.allowMaintainRecalcStatus = gageAndTool.allowMaintainRecalcStatus == true ? 'T' : 'F'
         gageAndTool.allowPreventMaint = gageAndTool.allowPreventMaint == true ? 'T' : 'F'
         gageAndTool.allowPrintCert = gageAndTool.allowPrintCert == true ? 'T' : 'F'
+        gageAndTool.alwRvrsRvsCal = gageAndTool.alwRvrsRvsCal == true ? 'T' : 'F'
+        gageAndTool.alwRvrsRvsPm = gageAndTool.alwRvrsRvsPm == true ? 'T' : 'F'
         gageAndTool.allowSubToolDeletion = gageAndTool.allowSubToolDeletion == true ? 'T' : 'F'
         gageAndTool.allowToolTypeTransfer = gageAndTool.allowToolTypeTransfer == true ? 'T' : 'F'
         gageAndTool.editClosedCal = gageAndTool.editClosedCal == true ? 'T' : 'F'

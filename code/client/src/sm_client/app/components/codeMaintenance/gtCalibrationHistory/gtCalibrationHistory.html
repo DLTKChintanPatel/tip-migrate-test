@@ -79,30 +79,38 @@
                     <fieldset class="scheduler-border">
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].GROUP_BY}}">{{vm.vari[0].GROUP_BY}}</legend>
                         <div class="row">
-                            <div class="col-md-4">
+                            <div class="col-md-12">
                                 <input type="radio" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.groupBy" value="AN"/>
                                 <label>{{vm.vari[0].ASSET_NUMBER}}</label>
                             </div>
-                            <div class="col-md-4">
-                                <input type="radio" ng-disabled = "vm.screenIsViewOnly" style="margin-left: -12px;" ng-model="vm.record.groupBy" value="DLC"/>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="radio" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.groupBy" value="DLC"/>
                                 <label>{{vm.vari[0].DATE_LAST_CALIBRATED}}</label>
                             </div>
-                            <div class="col-md-4">
-                                <input type="radio" ng-disabled = "vm.screenIsViewOnly" style="margin-left: -21px;" ng-model="vm.record.groupBy" value="DC"/>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="radio" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.groupBy" value="DC"/>
                                 <label>{{vm.vari[0].DATE_COMPLETED}}</label>
                             </div>
                         </div>
                         <div class="row">
-                            <div class="col-md-4">
+                            <div class="col-md-12">
                                 <input type="radio" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.groupBy" value="WC"/>
                                 <label>{{vm.vari[0].WORK_CENTER}}</label>
                             </div>
-                            <div class="col-md-4">
-                                <input type="radio" ng-disabled = "vm.screenIsViewOnly" style="margin-left: -12px;" ng-model="vm.record.groupBy" value="DS"/>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="radio" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.groupBy" value="DS"/>
                                 <label>{{vm.vari[0].DATE_STARTED}}</label>
                             </div>
-                            <div class="col-md-4">
-                                <input type="radio" ng-disabled = "vm.screenIsViewOnly" style="margin-left: -21px;" ng-model="vm.record.groupBy" value="DNC"/>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <input type="radio" ng-disabled = "vm.screenIsViewOnly" ng-model="vm.record.groupBy" value="DNC"/>
                                 <label>{{vm.vari[0].DATE_NEXT_CALIBRATION}}</label>
                             </div>
                         </div>
