@@ -1,4 +1,4 @@
-// LINT_TAG 36E6A9F7E66D515151C81AD422302FFB8A1E56E61648B2277C230B5454A6940B
+// LINT_TAG E34F07B35EFD801EF235237D5300D6413F8787A4D0549067788EAD71B1C90E58
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AgentLogDAO;
@@ -38,7 +38,7 @@ public class AgentLogPurgeExecutor implements Runnable {
     @Autowired
     private AgentLogDAO agentLogDAO;
     
-    private final long DAY_IN_MS = 60000L; // 1000 * 60 * 60 * 24
+    private final long DAY_IN_MS = 86400000L; // 1000 * 60 * 60 * 24
 
     @Autowired
     public AgentLogPurgeExecutor(
@@ -59,8 +59,7 @@ public class AgentLogPurgeExecutor implements Runnable {
         }
 
         try {
-//            serverName = InetAddress.getLocalHost().getHostName();
-            serverName = "710-SQL2016";
+            serverName = InetAddress.getLocalHost().getHostName();
             if (!StringHelper.isNullorEmpty(serverName)) {
                 agents = interfaceDAO.getAgentsInfoByServer(
                         null,
@@ -99,7 +98,7 @@ public class AgentLogPurgeExecutor implements Runnable {
             }
         }
 
-        //clear map011612020 Copy
+        //clear map
         mapForPurgeLogAgent = new HashMap<>();
     }   
     
