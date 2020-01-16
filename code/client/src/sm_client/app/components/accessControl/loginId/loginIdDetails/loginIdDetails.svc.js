@@ -1,4 +1,4 @@
-// LINT_TAG 40D19B6F32052C5CF6AD5D71D9F3EE8A072BBBE6E1F85001B6B90BEFB174389B
+// LINT_TAG DB61E675CF99D178F66F1C660138FE1DB4726AE2AECC9231DC1D5368CEBFFBF0
 'use strict';
 
 class LoginIdDetailsService {
@@ -256,8 +256,7 @@ class LoginIdDetailsService {
             {
                 "alignment": 'center',
                 "dataField": 'association',
-                "caption":   lang.ASSOCIATION,
-                "cssClass":  "uppercase"
+                "caption":   lang.ASSOCIATION
             },
             {
                 "alignment": 'center',

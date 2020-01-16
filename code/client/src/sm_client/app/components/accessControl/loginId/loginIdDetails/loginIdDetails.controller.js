@@ -1,4 +1,4 @@
-// LINT_TAG 89778397FC7EAFD2337EF7D51C251647F9B324A96E07ECB4BA3831546006BA01
+// LINT_TAG E3538FE814F099FFB7343AF759E60392C381412EBE76B9F5D38C2BDAFCA830D7
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -420,6 +420,7 @@ class LoginIdDetailsController extends LoginIdController {
             var valueChangedSuper;
             if (e.parentType === "dataRow" && e.dataField === "association") {
                 var selectedRow = e.row.data;
+                e.editorElement.addClass("uppercase");
                 e.editorOptions.readOnly = self.domain.addedAssociationList
                     .findIndex(x => x.association == selectedRow.association
                                  && x.associationType == selectedRow.associationType) < 0;

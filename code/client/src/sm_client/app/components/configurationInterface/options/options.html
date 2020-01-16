@@ -529,4 +529,41 @@
             </div> -->
         </div>
     </div>
+    <div class="row" ng-if="vm.queryData.mrpType == 'TIPQA'">
+        <div class="col-md-12">
+            <div ng-if="vm.queryData.agentType == 'WorkOrder'">
+                <div class="row margin-btn-rows"> 
+                    <div class="col-md-12">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].WORK_ORDER_SUB_AGENTS}}">{{vm.vari[0].WORK_ORDER_SUB_AGENTS}}</legend>
+                            <div class="col-md-3" style="text-align:right">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WO_PICK_LIST}}">
+                                    {{vm.vari[0].WORK_ORDER_PICK_LIST}}
+                                    <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.ActivateWOPickList"> 
+                                </label>
+                            </div>
+                            <div class="col-md-3" style="text-align:right">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WO_BOM}}">
+                                    {{vm.vari[0].WORK_ORDER_BOM}}
+                                    <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.ActivateWOBOM"> 
+                                </label>
+                            </div>
+                            <div class="col-md-3" style="text-align:right">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WO_ROUTING}}">
+                                    {{vm.vari[0].WORK_ORDER_ROUTING}}
+                                    <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.ActivateWORouting">
+                                </label>
+                            </div>
+                            <div class="col-md-3" style="text-align:right">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER_SN_ASSIGN}}">
+                                    {{vm.vari[0].WORK_ORDER_SN_ASSIGN}}
+                                    <input type="checkbox" ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.ActivateWorkOrderSNAssign">
+                                </label>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>

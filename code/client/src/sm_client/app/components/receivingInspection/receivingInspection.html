@@ -64,81 +64,65 @@
                 class="glyphicon glyphicon-remove noMargin"></i></button>
         <button class="btn" title="Report" ng-click="vm.openReportModal()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
     </div>
+</div>
 
-    <div class="row" style="margin-top: 5px;">
-        <div class="col-sm-12">
-            <div class="row">
-                <div class="col-sm-2">
-                    <label class="pull-right" ng-attr-title="{{vm.vari[0].RECEIVER_NUMBER}}">{{vm.vari[0].RECEIVER_NUMBER}}</label>
-                </div>
-                <div class="col-sm-2">
-                    <input class="form-control" type="text" readonly ng-model="vm.domain.modifiedRiIdentRec.riRecord.receiverNum">
-
-                </div>
-                <div class="col-sm-2">
-                    <label class="pull-right" ng-attr-title="{{vm.vari[0].QUANTITY_RECEIVED}}">{{vm.vari[0].QUANTITY_RECEIVED}}</label>
-                </div>
-                <div class="col-sm-2">
-                    <input class="form-control" type="text" readonly ng-model="vm.domain.modifiedRiIdentRec.riRecord.lotQty">
-                </div>
-                <div class="col-sm-2">
-                    <label class="pull-right" ng-attr-title="{{vm.vari[0].QUANTITY_RECEIVED}}">{{vm.vari[0].PART_NUMBER}}</label>
-                </div>
-                <div class="col-sm-2">
-                    <input class="form-control" type="text" readonly ng-model="vm.domain.modifiedRiIdentRec.riRecord.partNumber">
-                </div>
+<div class="row" style="margin-top: 5px;">
+    <div class="col-sm-12">
+        <div class="row">
+            <div class="col-sm-2">
+                <label class="pull-right">{{vm.vari[0].RECEIVER_NUMBER}} :</label>
             </div>
-            <div class="row">
-                <div class="col-sm-2">
-                    <label class="pull-right" ng-attr-title="{{vm.vari[0].CURRENT_OPERATION}}">{{vm.vari[0].CURRENT_OPERATION}}</label>
-                </div>
-                <div class="col-sm-2">
-                    <input class="form-control" type="text" readonly ng-model="vm.domain.modifiedRiIdentRec.riRecord.currentOperation">
-                </div>
-                <div class="col-sm-2">
-                    <label class="pull-right" ng-attr-title="{{vm.vari[0].OPERATION_STEP_ORDER}}">{{vm.vari[0].OPERATION_STEP_ORDER}}</label>
-                </div>
-                <div class="col-sm-2">
-                    <input class="form-control" type="text" readonly ng-model="vm.domain.modifiedRiIdentRec.riRecord.stepOrder">
-                </div>
-                <div class="col-sm-2">
-                    <label class="pull-right" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
-                </div>
-                <div class="col-sm-2">
-                    <input class="form-control" type="text" readonly ng-model="vm.domain.modifiedRiIdentRec.riRecord.supplier">
-                </div>
+            <div class="col-sm-2">
+                <label>{{vm.domain.modifiedRiIdentRec.riRecord.receiverNum}}</label>
             </div>
-            <div class="row">
-                <div class="col-sm-2">
-                    <label class="pull-right" ng-attr-title="{{vm.vari[0].SITE_CODE}}">{{vm.vari[0].SITE_CODE}}</label>
-                </div>
-                <div class="col-sm-2">
-                    <input class="form-control" type="text" readonly ng-model="vm.domain.modifiedRiIdentRec.riRecord.siteCode">
-                </div>
-                <div class="col-sm-2">
-                    <label class="pull-right" ng-attr-title="{{vm.vari[0].OPERATION_STEP_ORDER}}">{{vm.vari[0].INSPECTION_STATUS}}</label>
-                </div>
-                <div class="col-sm-2">
-                    <input class="form-control" type="text" readonly ng-model="vm.domain.modifiedRiIdentRec.riRecord.inspStatus">
-                </div>
+            <div class="col-sm-2">
+                <label class="pull-right">{{vm.vari[0].QUANTITY_RECEIVED}} :</label>
             </div>
-            <div class="row">
-                <div class="col-sm-2">
-                    <label class="pull-right" ng-attr-title="{{vm.vari[0].PO_NUMBER}}">{{vm.vari[0].PO_NUMBER}}</label>
-                </div>
-                <div class="col-sm-2">
-                    <input class="form-control" type="text" readonly ng-model="vm.domain.modifiedRiIdentRec.riRecord.poNumber">
-                </div>
-                <div class="col-sm-2">
-                    <label class="pull-right" ng-attr-title="{{vm.vari[0].PO_LINE_NUMBER}}">{{vm.vari[0].PO_LINE_NUMBER}}</label>
-                </div>
-                <div class="col-sm-2">
-                    <input class="form-control" type="text" readonly ng-model="vm.domain.modifiedRiIdentRec.riRecord.lineNumber">
-                </div>
+            <div class="col-sm-1">
+                <label>{{vm.domain.modifiedRiIdentRec.riRecord.lotQty}}</label>
+            </div>
+            <div class="col-sm-2">
+                <label class="pull-right">{{vm.vari[0].INSPECTION_STATUS}} :</label>
+            </div>
+            <div class="col-sm-1">
+                <label>{{vm.domain.modifiedRiIdentRec.riRecord.inspStatus}}</label>
+            </div>
+            <div class="col-sm-1">
+                <label class="pull-right">{{vm.vari[0].SUPPLIER}} :</label>
+            </div>
+            <div class="col-sm-1">
+                <label>{{vm.domain.modifiedRiIdentRec.riRecord.supplier}}</label>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-sm-2">
+                <label class="pull-right">{{vm.vari[0].PART_NUMBER}} :</label>
+            </div>
+            <div class="col-sm-2">
+                <label>{{vm.domain.modifiedRiIdentRec.riRecord.partNumber}}</label>
+            </div>
+            <div class="col-sm-2">
+                <label class="pull-right">{{vm.vari[0].PO_NUMBER}} :</label>
+            </div>
+            <div class="col-sm-1">
+                <label>{{vm.domain.modifiedRiIdentRec.riRecord.poNumber}}</label>
+            </div>
+            <div class="col-sm-2">
+                <label class="pull-right">{{vm.vari[0].PO_LINE_NUMBER}} :</label>
+            </div>
+            <div class="col-sm-1">
+                <label>{{vm.domain.modifiedRiIdentRec.riRecord.lineNumber}}</label>
+            </div>
+            <div class="col-sm-1">
+                <label class="pull-right">{{vm.vari[0].SITE_CODE}} :</label>
+            </div>
+            <div class="col-sm-1">
+                <label>{{vm.domain.modifiedRiIdentRec.riRecord.siteCode}}</label>
             </div>
         </div>
     </div>
 </div>
+
 <!-- <div style="clear:both;">
     <div class="header-menu detail-wrapper collapse" style="margin-bottom: 10px;">
         <p>{{vm.vari[0].RECEIVER_NUMBER}} <span class="blue-text">{{vm.domain.currentSelectedRI.receiverNum}}</span></p>
@@ -577,12 +561,10 @@
                 {{vm.confirmMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES }}"
-                    ng-click="vm.confirmModalClickYes()">
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].YES }}" ng-click="vm.confirmModalClickYes()">
                     <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].YES }}</div>
                 </button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO }}"
-                    ng-click="vm.confirmModalClickNo()">
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].NO }}" ng-click="vm.confirmModalClickNo()">
                     <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].NO }}</div>
                 </button>
             </div>
@@ -823,4 +805,3 @@
 <riinventorymaster lang="vm.vari[0]" parentscope="vm" okfunction="riInventoryMasterClickOk"
                    cancelfunction="riInventoryMasterClickCancel"></riinventorymaster>
 
-<ritraceabilitymodal parentscope="vm" saveevent="updateTransactList" ></ritraceabilitymodal>

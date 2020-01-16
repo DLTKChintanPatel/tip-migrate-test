@@ -952,9 +952,9 @@ class GTMasterCalibrationController extends GTMasterController {
                 "drilldownType":   type
             };
             //this.findFormLoaded.infoDrillDown = true;
-            this.timeout(() => {
-                showInfoDrilldown(this, caption, params);
-            }, 0);
+            // this.timeout(() => {
+            showInfoDrilldown(this, caption, params);
+            // }, 0);
         }
     }
 }

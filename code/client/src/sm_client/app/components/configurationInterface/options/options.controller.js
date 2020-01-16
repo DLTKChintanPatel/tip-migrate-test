@@ -1,4 +1,4 @@
-// LINT_TAG E05BDA9CBCFB5B3CC0C80CD21392B8810D75F6D81BC48E37375F3BB73B865B3E
+// LINT_TAG 4FEE6E68C065FD9A61DE301C698FBD6B9F5E29124B9BE36465C54E8D9506222B
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -37,6 +37,9 @@ class optionsController extends configurationInterface {
                         this.inboundOptionsDataKey = 'TDeltekToQAOptions.Data';
                         this.outboundOptionsDataKey = 'TQAToDeltekOptions.Data';
                         this.isDeltek = true;
+                        break;
+                    case 'TIPQA':
+                        this.inboundOptionsDataKey = 'THostToQAOptions.Data';
                         break;
                     default:
                         break;

@@ -683,6 +683,12 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
         textArea.select();
         document.execCommand("copy");
         document.body.removeChild(textArea);
+
+        let modalSettings = getDefaultModalSettings();
+        modalSettings.modalHeader = `${thisScope.vari[0].PATH_COPIED_TO_CLIPBOARD}:`;
+        modalSettings.modalMessage = filename;
+        modalSettings.size = 'md';
+        showModal(modalSettings);
     };
 
     thisScope.downloadFile = function(aFile) {
