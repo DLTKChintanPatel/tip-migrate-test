@@ -1,4 +1,4 @@
-// LINT_TAG 4A6553D591FB687953D3D3D6A0DFCB70E92678A87FB3AF6EBA4ADD6A4723F53A
+// LINT_TAG 465E0E91C2090A2477501F931F270320EE77BE970E868F493D682AEA0D6FEC66
 'use strict';
 var parentScope = {};
 var currentScope = {};
@@ -30,18 +30,18 @@ class StatisticalProcessControlModuleController {
         statisticalProcessControl.modSpecificMotd = statisticalProcessControl.modSpecificMotd == true ? 'T' : 'F';
         statisticalProcessControl.alwRecalcControlLimits = statisticalProcessControl.alwRecalcControlLimits == true ? 'T' : 'F';
 
-        if(!statisticalProcessControl.securityGroup) statisticalProcessControl.securityGroup = this.domain.currentSelectedSecurityGroupRecord.securityGroup;
-        if(!statisticalProcessControl.businessUnit) statisticalProcessControl.businessUnit = this.userData.businessUnit;
+        if (!statisticalProcessControl.securityGroup) statisticalProcessControl.securityGroup = parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup;
+        if (!statisticalProcessControl.businessUnit) statisticalProcessControl.businessUnit = this.userData.businessUnit;
         return statisticalProcessControl;
     }
 
     initializeData() {
         this.statisticalProcessControl = {};
         let params = {
-            securityGroup: parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
-            businessUnit: this.userData.businessUnit,
-            moduleType: parentScope.domain.currentSelectedModule
-        }
+            "securityGroup": parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
+            "businessUnit":  this.userData.businessUnit,
+            "moduleType":    parentScope.domain.currentSelectedModule
+        };
 
         let self = this;
         return this.dataService.getModuleSetupData(params).then(result => {
@@ -59,12 +59,12 @@ class StatisticalProcessControlModuleController {
     performUpdate() {
         let requestStatisticalProcessControl = this.processRequestForSave(lodash.cloneDeep(this.statisticalProcessControl));
         let params = {
-            spcPwadmin: requestStatisticalProcessControl
-        }
+            "spcPwadmin": requestStatisticalProcessControl
+        };
 
         this.dataService.saveOrUpdateStatisticalProcessControlModule(params).then(result => {
             let data = result.data;
-            if(data.message){
+            if (data.message) {
                 this.showWarningMessage(data.message);
             } else if (data && data.spcPwadmin) {
                 angular.element('#statisticalProcessControlModule').modal('hide');
