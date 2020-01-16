@@ -2,8 +2,8 @@
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="MfgOperationCodeSubReport" pageWidth="555" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.50262960180317"/>
-	<property name="ireport.x" value="5"/>
-	<property name="ireport.y" value="0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="528"/>
 	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<style name="BoldFont" isBold="true"/>
 	<style name="table">
@@ -330,7 +330,7 @@
 				<text><![CDATA[SFE Operation Witness Required]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="361" y="8" width="94" height="15" uuid="815e5a77-9e40-43c2-bfd5-cf9f812ddaa8"/>
+				<reportElement x="340" y="8" width="115" height="15" uuid="815e5a77-9e40-43c2-bfd5-cf9f812ddaa8"/>
 				<textElement verticalAlignment="Middle">
 					<font size="10" isBold="true"/>
 				</textElement>
@@ -351,7 +351,7 @@
 				<textFieldExpression><![CDATA[$F{limitConfigAccess}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="283" y="70" width="222" height="15" uuid="bbbe815d-2202-4f91-9edb-64ce54e255a1"/>
+				<reportElement x="250" y="70" width="255" height="15" uuid="bbbe815d-2202-4f91-9edb-64ce54e255a1"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font size="8" isBold="true"/>
 				</textElement>
@@ -372,7 +372,7 @@
 				<textFieldExpression><![CDATA[$F{allowProcessPreReleaseTcm}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="281" y="86" width="224" height="15" uuid="53d32d3f-40fb-45cb-9890-df088cc41204"/>
+				<reportElement x="250" y="86" width="255" height="15" uuid="53d32d3f-40fb-45cb-9890-df088cc41204"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font size="8" isBold="true"/>
 				</textElement>
@@ -407,7 +407,7 @@
 				<text><![CDATA[Plan Number]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="27" y="278" width="141" height="15" uuid="867dd2ee-c974-44e7-982a-b1eb74bc3349"/>
+				<reportElement x="27" y="278" width="188" height="15" uuid="867dd2ee-c974-44e7-982a-b1eb74bc3349"/>
 				<textElement verticalAlignment="Middle">
 					<font size="10" isBold="true"/>
 				</textElement>
@@ -477,7 +477,7 @@
 				<textFieldExpression><![CDATA[$F{useAsDevhistRec}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="0" y="356" width="181" height="15" uuid="fcaf9e2f-fe18-4082-8f18-b5d01fda7d23"/>
+				<reportElement x="-19" y="356" width="200" height="15" uuid="fcaf9e2f-fe18-4082-8f18-b5d01fda7d23"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font size="8" isBold="true"/>
 				</textElement>
@@ -519,7 +519,7 @@
 				<text><![CDATA[Pass or Failed Status Used]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="326" y="311" width="138" height="15" uuid="99360bfc-28ec-4ff7-860f-43d7b48d6207"/>
+				<reportElement x="286" y="311" width="178" height="15" uuid="99360bfc-28ec-4ff7-860f-43d7b48d6207"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font size="8" isBold="true"/>
 				</textElement>
@@ -540,7 +540,7 @@
 				<text><![CDATA[Require Tool Number Entry]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="372" y="278" width="89" height="15" uuid="40e2b7ab-0d1e-4ce2-a239-a7729fb10b76"/>
+				<reportElement x="340" y="278" width="147" height="15" uuid="40e2b7ab-0d1e-4ce2-a239-a7729fb10b76"/>
 				<textElement verticalAlignment="Middle">
 					<font size="10" isBold="true"/>
 				</textElement>
@@ -574,7 +574,7 @@
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font size="8" isBold="true"/>
 				</textElement>
-				<text><![CDATA[Audit Revision]]></text>
+				<text><![CDATA[Revision]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
 				<reportElement x="77" y="29" width="109" height="15" uuid="7a40e42e-5cec-4a8c-b104-5078f261e6b2"/>

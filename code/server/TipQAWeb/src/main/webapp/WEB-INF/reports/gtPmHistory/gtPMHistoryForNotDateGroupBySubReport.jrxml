@@ -63,7 +63,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Bottom">
 					<font size="9" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Pm Type"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["PM Type"]]></textFieldExpression>
 			</textField>
 			<textField>
 				<reportElement positionType="Float" x="387" y="30" width="65" height="25" uuid="95841154-92cb-4185-b97c-b86f34f22934">

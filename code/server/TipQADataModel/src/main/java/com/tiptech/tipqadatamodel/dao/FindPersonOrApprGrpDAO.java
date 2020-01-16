@@ -460,10 +460,10 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
         
         if (!isNullorEmpty(req.getBuyer())) {
             sql.append(" inner join ac_id_association aca on aca.loginid = ac.loginid");
-            sql.append(" where aca.part_buyer = :buyer");
+            sql.append(" where ac.part_buyer = :buyer");
         } else if (!isNullorEmpty(req.getPlanner())) {
             sql.append(" inner join ac_id_association aca on aca.loginid = ac.loginid");
-            sql.append(" where aca.part_planner = :planner");
+            sql.append(" where ac.part_planner = :planner");
         } else {
             sql.append(" where ac.loginid = :loginid");
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 6E96603BBE16042BC7EE45346E7FBA7B888E7515B9BF7B649A39DFA4BF9EDCD3
+// LINT_TAG E8244EED18AD27E995F59F87C5D4976264A024990EA59CDEBE8DD49A287B15E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,13 +17,11 @@ import java.io.IOException;
 import java.sql.SQLException;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.Callable;
-import java.util.stream.Stream;
 import javax.servlet.ServletContext;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -496,7 +494,7 @@ public class AgentLog {
     }
     
     private boolean ifDefaultErrorLogging(List<EnumTypes.MRP_TYPE> mrpTypes, String currentMrpType){
-        for (EnumTypes.MRP_TYPE mrpType : EnumTypes.MRP_TYPE.values()) { 
+        for (EnumTypes.MRP_TYPE mrpType : mrpTypes) {
             if(mrpType.getValue().equals(currentMrpType)){
                 return true;
             }

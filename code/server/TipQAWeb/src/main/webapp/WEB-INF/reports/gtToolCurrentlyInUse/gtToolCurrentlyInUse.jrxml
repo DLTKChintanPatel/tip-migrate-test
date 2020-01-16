@@ -2,7 +2,7 @@
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncDailyActivityLog" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.2418426461183114"/>
-	<property name="ireport.x" value="134"/>
+	<property name="ireport.x" value="152"/>
 	<property name="ireport.y" value="0"/>
 	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<style name="BoldFont" isBold="true"/>
@@ -67,13 +67,13 @@
 				<text><![CDATA[Date Range:]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="78" y="27" width="122" height="20" uuid="27575c8d-98fc-4dcc-9e07-8ee0e7487c45">
+				<reportElement x="78" y="27" width="150" height="20" uuid="27575c8d-98fc-4dcc-9e07-8ee0e7487c45">
 					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1)]]></printWhenExpression>
 				</reportElement>
 				<textFieldExpression><![CDATA[$P{dateRange}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="211" y="27" width="61" height="20" uuid="cd969478-c6b4-4b40-845f-8efd862607d8">
+				<reportElement x="235" y="27" width="65" height="20" uuid="cd969478-c6b4-4b40-845f-8efd862607d8">
 					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1)]]></printWhenExpression>
 				</reportElement>
 				<textElement>
@@ -82,13 +82,13 @@
 				<text><![CDATA[Transaction:]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="272" y="27" width="82" height="20" uuid="650b0cf5-b298-4b91-a39b-119e94507326">
+				<reportElement x="302" y="27" width="82" height="20" uuid="650b0cf5-b298-4b91-a39b-119e94507326">
 					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1)]]></printWhenExpression>
 				</reportElement>
 				<textFieldExpression><![CDATA[$P{transaction}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="370" y="27" width="74" height="20" uuid="aebaf5c5-d4f9-4f74-9575-d34a21b71be1">
+				<reportElement x="388" y="27" width="74" height="20" uuid="aebaf5c5-d4f9-4f74-9575-d34a21b71be1">
 					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1)]]></printWhenExpression>
 				</reportElement>
 				<textElement>
@@ -97,7 +97,7 @@
 				<text><![CDATA[Report Option:]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="450" y="27" width="82" height="20" uuid="8d16933a-4113-4ea6-a86c-fe8c0b635395">
+				<reportElement x="462" y="27" width="73" height="20" uuid="8d16933a-4113-4ea6-a86c-fe8c0b635395">
 					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1)]]></printWhenExpression>
 				</reportElement>
 				<textFieldExpression><![CDATA[$P{reportOption}]]></textFieldExpression>
