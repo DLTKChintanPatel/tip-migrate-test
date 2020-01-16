@@ -1,4 +1,4 @@
-// LINT_TAG E6A16AB4D64C719ED38CF7C8F14505180002B0566D27C04C4E413807DC8CBAA
+// LINT_TAG 3EF1E4779D5F499B1F02B541FEE60ACB9B861E7ACE1A86A753CC55A7C0AC32C4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -112,29 +112,29 @@ class SourceCreateController extends ComponentController {
         } else {
             this.reqPoLineSI = false;
         }
-        if (this.siConfigData.lockPoLineFld == "T") {
-            this.siPoLineLock = true;
-        } else {
-            this.siPoLineLock = false;
-        }
+        // if (this.siConfigData.lockPoLineFld == "T") {
+        //     this.siPoLineLock = true;
+        // } else {
+        this.siPoLineLock = false;
+        // }
         if (this.siConfigData.appliesToSiPoNumber == 'T') {
             this.appliesToSiPoNumber = true;
         } else {
             this.appliesToSiPoNumber = false;
         }
-        if (this.siConfigData.allowModPartRev == "T") {
-            this.editPartRev = true;
-        } else {
-            this.editPartRev = false;
-        }
+        // if (this.siConfigData.allowModPartRev == "T") {
+        this.editPartRev = true;
+        // } else {
+        //     this.editPartRev = false;
+        // }
         if (this.supplier && this.siConfigData.autofillManWSup == "T") {
             this.siPomfgPartNumber = this.supplier;
         } else {
             this.siPomfgPartNumber = "";
         }
-        if (this.siConfigData.appliesToSiMan == "F") {
-            this.disManDropDown = true;
-        }
+        // if (this.siConfigData.appliesToSiMan == "F") {
+        this.disManDropDown = false;
+        // }
         this.internalContact = this.userData.loginId;
 
         $log.info('RESULTS: ', this.siConfigData);
@@ -182,9 +182,7 @@ class SourceCreateController extends ComponentController {
     }
 
     populateFields() {
-        if (!this.siPoLineLock && this.poNumber != null && this.poLineNumber != null) {
-            this.populateData();
-        } else if (this.siPoLineLock && this.poNumber != null) {
+        if (this.poNumber != null && this.poLineNumber != null && this.poLineNumber != 0 && this.releaseNum != null) {
             this.populateData();
         }
     }
@@ -213,7 +211,7 @@ class SourceCreateController extends ComponentController {
                 } else {
                     this.siPoRecord = data.siRecord;
                     this.siPartRecord = data.siPartRecord;
-                    this.setSerialization();
+                    // this.setSerialization();
                     this.siPoPartNumber = this.siPoRecord.partNumber;
                     this.poLineNumber = this.poLineNumber ? this.poLineNumber : this.siPoRecord.poLine;
                     this.shipmentList = data.shipmentList;
@@ -230,7 +228,7 @@ class SourceCreateController extends ComponentController {
                     this.invalidInput = false;
                     this.invalidPO = false;
                     this.invalidPOLine = false;
-                    this.countAvailableQty();
+                    // this.countAvailableQty();
                     //Auto populate supplier and sitecode associated to po line and disable the input field.
                     this.supplier = this.siPoRecord.supplier;
                     this.siteCode = this.siPoRecord.siteCode;
@@ -268,20 +266,20 @@ class SourceCreateController extends ComponentController {
         this.siScheduleDate = this.siScheduleDate ? this.frmtDateToDate(this.siScheduleDate) : null;
     }
 
-    setSerialization() {
-        if (this.siPartRecord && this.siPartRecord.traceBySerialNumber == "T") {
-            switch (this.siConfigData.invokeTraceControl.toUpperCase()) {
-                case "M":
-                    this.siPartTraceBySerialNumber = this.siPartRecord.traceBySerialNumber;
-                    this.disPartTraceBySerialNumber = false;
-                    break;
-                case "P":
-                    this.siPartTraceBySerialNumber = "T";
-                    this.disPartTraceBySerialNumber = true;
-                    break;
-            }
-        }
-    }
+    // setSerialization() {
+    //     if (this.siPartRecord && this.siPartRecord.traceBySerialNumber == "T") {
+    //         switch (this.siConfigData.invokeTraceControl.toUpperCase()) {
+    //             case "M":
+    //                 this.siPartTraceBySerialNumber = this.siPartRecord.traceBySerialNumber;
+    //                 this.disPartTraceBySerialNumber = false;
+    //                 break;
+    //             case "P":
+    //                 this.siPartTraceBySerialNumber = "T";
+    //                 this.disPartTraceBySerialNumber = true;
+    //                 break;
+    //         }
+    //     }
+    // }
 
     countAvailableQty() {
         this.countPOQty();
@@ -298,7 +296,7 @@ class SourceCreateController extends ComponentController {
 
     validateInspQty(inspQty) {
         this.invalidInput = false;
-        this.countAvailableQty();
+        // this.countAvailableQty();
         if (this.availableQty <= 0) {
             this.zeroQty = true;
             this.inspQty = 0;
@@ -413,20 +411,30 @@ class SourceCreateController extends ComponentController {
     siValidate() {
         return this.$q((resolve, reject) => {
             let isValid = true;
-            if (this.siConfigData.appliesToSiMan == "T" && this.siConfigData.manufactrValidate == "V" && !this.siPomfgPartNumber) {
-                this.manufactureReq = true;
+            if (!this.siPoPartNumber) {
+                this.warningMessage = this.vari[0].PART_CERTIFICATION_BLANK_WARN;
+                angular.element("#warnMess").modal('show');
                 isValid = false;
-            } else {
-                this.manufactureReq = false;
+            }
+            if (!this.poLineNumber && this.reqPoLineSI) {
+                this.warningMessage = this.vari[0].PO_LINE_CAN_NOT_BE_LEFT_BLANK;
+                angular.element("#warnMess").modal('show');
+                isValid = false;
+            }
+            if (!this.poNumber) {
+                this.warningMessage = this.vari[0].PO_NUMBER_CAN_NOT_BE_LEFT_BLANK;
+                angular.element("#warnMess").modal('show');
+                isValid = false;
+            }
+            if (!this.supplier) {
+                this.warningMessage = this.vari[0].SUPPLIER_CAN_NOT_BE_LEFT_BLANK;
+                angular.element("#warnMess").modal('show');
+                isValid = false;
             }
             if (!this.siPoLineLock && this.reqPoLineSI && this.poLineNumber == null && this.appliesToSiPoNumber) {
                 this.invalidPOLine = true;
                 isValid = false;
             }
-            // if (this.releaseNum == null || this.releaseNum === '') {
-            //     this.invalidPO = true;
-            //     isValid = false;
-            // }
             if (this.inspQty == null || this.inspQty === '') {
                 this.requiredInspQty = true;
                 isValid = false;
@@ -439,32 +447,10 @@ class SourceCreateController extends ComponentController {
                 this.warningMessage = this.vari[0].SI_QUANTITY_IS_LARGER_THEN_AVALIABLE;
                 angular.element("#modalQtyWarn").modal('show');
             }
-            if (isValid && this.appliesToSiPoNumber && !this.siPoLock) {
-                if (this.poNumber && this.poLineNumber && (this.releaseNum || this.releaseNum == 0) && (this.poNumberValidate == "V" || this.poNumberValidate == "N")) {
-                    let params = {
-                        "businessUnit": this.userData.businessUnit,
-                        "poNumber":     this.poNumber.toUpperCase(),
-                        "poLine":       this.poLineNumber,
-                        "releaseNum":   this.releaseNum
-                    };
-                    this.validatePO(params).then(data => {
-                        let message = data.message;
-                        if (message) {
-                            this.invalidPO = true;
-                            reject(this.warningMessage);
-                        } else {
-                            resolve(true);
-                        }
-                    });
-                } else {
-                    resolve(true);
-                }
+            if (isValid) {
+                resolve(true);
             } else {
-                if (isValid) {
-                    resolve(true);
-                } else {
-                    reject('validation failed');
-                }
+                reject('validation failed');
             }
         });
     }
