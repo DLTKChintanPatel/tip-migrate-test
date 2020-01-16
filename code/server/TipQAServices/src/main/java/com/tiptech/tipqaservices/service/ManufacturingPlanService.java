@@ -1,4 +1,4 @@
-// LINT_TAG 91F1EA0CD3CED71B0624ABF6FDDB3CAF57B5BD649BBBC349D655BD6245D378FF
+// LINT_TAG 809AF5F80916516D5855D094C14237B5BEF811C73BE0B132A39E56DF51244989
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -530,7 +530,9 @@ public class ManufacturingPlanService {
                 businessUnitList, req.getRouteCode().getRoutingSequenceId(),
                 req.getRouteCode().getRouteNumber(),
                 req.getRouteCode().getPlanNumber(),
-                req.getRouteCode().getPlanRevision());
+                req.getRouteCode().getPlanRevision(),
+                req.getRouteCode().getMrpRouteRev());
+        
         /*TQ-1174 Now, whenever a route code record will be added to a plan, a new route reocord will be created
         Even if it has plan number and plan revision of 0*/
         boolean cloneRouteCode = true;
@@ -665,7 +667,7 @@ public class ManufacturingPlanService {
         convertMockDataToCloneDataSegmentForOperation(captureList, operationList);
         
         response.setRouteCode(gRouteCodeDAO.getRouteCodeDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, "A",
-                routeNew.getPlanNumber(), routeNew.getPlanRevision()));
+                routeNew.getPlanNumber(), routeNew.getPlanRevision(), routeCode.getMrpRouteRev()));
         response.setOperationSteps(gRouteCodeDAO.getRouteOperationDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, routeNew.getRouteNumber(),
                 routeNew.getPlanNumber(), routeNew.getPlanRevision()));
         operationDAO.saveOrUpdate(updateChangeEventForRouting(routeNew, routeNew.getPlanNumber(), routeNew.getPlanRevision(), businessUnitList));

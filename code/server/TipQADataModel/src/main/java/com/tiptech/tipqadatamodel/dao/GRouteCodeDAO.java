@@ -1,4 +1,4 @@
-// LINT_TAG B51CC79DDBE5D5E41017BBC93576907D2565968754AB355D5EACDBA1D1099F46
+// LINT_TAG 3EBDB25EE1F77C55A1DA62731C11CF9ABB24DF275AFDB41C0B16AFC8F7C69740
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -613,7 +613,10 @@ public class GRouteCodeDAO extends BaseDAO{
         }
     }
     
-    public GRouteCode getRouteCodeDetail (String routeCode,Long routeRev, Long routingSequenceId, List<String> businessUnitList, String rStatus, Long planNumber, Long planRevision){
+    public GRouteCode getRouteCodeDetail (String routeCode, Long routeRev, 
+            Long routingSequenceId, List<String> businessUnitList, 
+            String rStatus, Long planNumber, Long planRevision, String mrpRouteRev) {
+        
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GRouteCode.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
@@ -625,6 +628,10 @@ public class GRouteCodeDAO extends BaseDAO{
         cr.add(Restrictions.eq("routingSequenceId", routingSequenceId)); 
         cr.add(Restrictions.eq("planNumber", planNumber)); 
         cr.add(Restrictions.eq("planRevision", planRevision)); 
+        if (!StringHelper.isNullorEmpty(mrpRouteRev)){
+            cr.add(Restrictions.eq("mrpRouteRev", mrpRouteRev));
+        }
+        
         List<GRouteCode> response = cr.list();
         if(response.size() == 1) {
             return response.get(0);
@@ -638,6 +645,13 @@ public class GRouteCodeDAO extends BaseDAO{
             }
             return response.get(0);
         }
+    }
+    
+    public GRouteCode getRouteCodeDetail (String routeCode, Long routeRev, 
+            Long routingSequenceId, List<String> businessUnitList, 
+            String rStatus, Long planNumber, Long planRevision) {
+        
+        return getRouteCodeDetail(routeCode, routeRev, routingSequenceId, businessUnitList, rStatus, planNumber, null);
     }
     
     public List<GRouteCode> getRouteCodeList (String routeCode,Long routeRev, Long routeNumber, List<String> businessUnitList){
