@@ -1,4 +1,4 @@
-// LINT_TAG 940E73741D618FFB7CCAB7A0F44FE6E740D362102FDD2EC154D9B06C5A9DA01A
+// LINT_TAG FB97EAA3BE9F02B0F8998906D572E3C4A95EB340B058C0CD165E77C2684CEE6A
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -665,7 +665,11 @@ attachmentBarModule.controller( 'AttachmentBarCtrl', function ( $rootScope, $sco
                 } else {
                     thisScope.settings.attachmentGrp = 0;
                 }
-
+                if (!thisScope.attachments || thisScope.attachments.length == 0) {
+                    response.data.attachmentGrp = 0;
+                    thisScope.settings.attachmentGrp = response.data.attachmentGrp;
+                    thisScope.hasAttachments = false;
+                }
                 thisScope.saveParent({ "attachmentGrp": thisScope.settings.attachmentGrp });
                 enableDisableInsertTab();
             }, function(response) {});
