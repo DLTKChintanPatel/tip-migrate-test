@@ -1,4 +1,4 @@
-// LINT_TAG 607477CAFD470B432637E802C2837505A3BE0EA791B4A71B441005DC1E28A0B8
+// LINT_TAG A212C1ADA91F6BFCADD2A87F53CC1E5EFC96BBF8E1EAAD2907A3F9C45A72F94A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -456,28 +456,6 @@ public class InterfaceController {
                 processAgentService.processAgentRunOnce(request, processHandlerService);
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
                 response.setMessage("PROCESS_STARTED_CLICK_REFRESH");
-            }
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            response.setMessage("Error processing agent " + request.getAgentType() + ": "+ e.getMessage());
-        }
-        return response;
-    }
-    
-
-    @RequestMapping(value = "/interface/processAgentToTipQa", method = RequestMethod.PUT)
-    public @ResponseBody
-    BaseDTO processAgentToTipQa(@RequestBody AgentProcessRequestDTO request) {
-        BaseDTO response = new BaseDTO();
-        try {
-            if (request != null && request.validate()) {
-                if (interfaceToTipQaService.processAgent(request)) {
-                    response.setMessage("The process has started. Please Click refresh button to see the updates.");
-                    response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-                }
-                else {
-                    response.setMessage("Error processing agent " + request.getAgentType());
-                }
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

@@ -1,4 +1,4 @@
-// LINT_TAG 459754706E948C2F5620BB1C53BFA02463C8B541FB1DC42BD5B65B15409E0394
+// LINT_TAG 36E6A9F7E66D515151C81AD422302FFB8A1E56E61648B2277C230B5454A6940B
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AgentLogDAO;
@@ -38,7 +38,7 @@ public class AgentLogPurgeExecutor implements Runnable {
     @Autowired
     private AgentLogDAO agentLogDAO;
     
-    private final long DAY_IN_MS = 86400000L; // 1000 * 60 * 60 * 24
+    private final long DAY_IN_MS = 60000L; // 1000 * 60 * 60 * 24
 
     @Autowired
     public AgentLogPurgeExecutor(
@@ -59,7 +59,8 @@ public class AgentLogPurgeExecutor implements Runnable {
         }
 
         try {
-            serverName = InetAddress.getLocalHost().getHostName();
+//            serverName = InetAddress.getLocalHost().getHostName();
+            serverName = "710-SQL2016";
             if (!StringHelper.isNullorEmpty(serverName)) {
                 agents = interfaceDAO.getAgentsInfoByServer(
                         null,
@@ -98,7 +99,7 @@ public class AgentLogPurgeExecutor implements Runnable {
             }
         }
 
-        //clear map
+        //clear map011612020 Copy
         mapForPurgeLogAgent = new HashMap<>();
     }   
     
@@ -144,6 +145,7 @@ public class AgentLogPurgeExecutor implements Runnable {
                 }
             case "ORACLE":            
             case "DELTEK":
+            case "TIPQA":
                 InterfaceAgentOptions agentOptions = agent.getAgentOptions().interfaceAgentOptions;
                 noOfDaysToPurgeLog = agentOptions != null ? agentOptions.noOfDaysToPurgeLog : null;
                 break;
