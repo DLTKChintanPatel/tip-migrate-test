@@ -1,4 +1,4 @@
-// LINT_TAG 51137AA4220EC6C11EBAF67F235B634C81A470B49E89B54C02591FAA32207D07
+// LINT_TAG F18E981850B0D51CD645FBCE00B8B4DFF17BF553F38C5FF00EF3A880CA361E47
 'use strict';
 import $log from 'hlog';
 import RoutingController from '../mdManufacturingPlanRouting.controller';
@@ -20,9 +20,9 @@ class RoutingApprovalsController extends RoutingController {
         }
 
         $scope.$on('$stateChangeStart', (event, toState, toParams, fromState, fromParams) => {
-            if (!this.getGoingToState().includes("routing") && this.canAddToPlan() && !this.continueWithoutSaving) {
-                let goingToStateWithoutSaving = this.getGoingToState();
-                $log.info("goingtostate=", this.getGoingToState());
+            if (!toState.name.includes("routing") && this.canAddToPlan() && !this.continueWithoutSaving) {
+                let goingToStateWithoutSaving = toState.name;
+                $log.info("goingtostate=", toState.name);
                 event.preventDefault();
                 this.messageDialogBoxService.show(this.vari[0].WARN_ON_NO_ADD_TO_PLAN, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
                     if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
