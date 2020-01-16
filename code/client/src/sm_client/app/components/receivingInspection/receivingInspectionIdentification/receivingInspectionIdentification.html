@@ -21,7 +21,7 @@
                     </div>
                 </fieldset>
             </div>
-            <div class="tipitem margin-betn-divs">
+            <div class="tipitem margin-betn-divs" ng-if="vm.domain.modifiedRiIdentRec.riRecord.inspOrigin != 'S'">
                 <div class=" col-md-12">
                     <button type="button" class="btn btn-primary" ng-disabled="!vm.canAddOrRemoveSerial()"
                         ng-click="vm.openAddOrRemoveSerialModal()">{{vm.vari[0].ADDREMOVE_SN}}</button>

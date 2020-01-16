@@ -923,14 +923,18 @@ class dmProcessController extends ComponentController {
         this.listGridSelect(this.domain.dmResults[this.domain.currentDmRecordIndex], false);
     }
 
-    listGridSelect(rowData, nav, override) {
+    listGridSelect(rowData, nav, override, ignoreRowDataUse = false) {
         $log.info('listGridSelect', rowData);
+        // let defer = $.Deferred();
+        // let promise = defer.promise();
         if (rowData && (this.domain.dmData.dmRecord == null || rowData.dmsn != this.domain.dmData.dmRecord.dmsn || override)) {
             this.unlockDm();
             self = this;
-            this.domain.currentDmRecordIndex = this.domain.dmResults.indexOf(rowData);
-            this.domain.selectedListRow = this.domain.dmResults[this.domain.currentDmRecordIndex];
-            self.domain.setSelectedListRow(rowData);
+            if (!ignoreRowDataUse) {
+                this.domain.currentDmRecordIndex = this.domain.dmResults.indexOf(rowData);
+                this.domain.selectedListRow = this.domain.dmResults[this.domain.currentDmRecordIndex];
+                self.domain.setSelectedListRow(rowData);
+            }
             self.domain.clearDmData();
 
             let request = {
@@ -942,7 +946,11 @@ class dmProcessController extends ComponentController {
             };
             this.dataService.getDmRecord(request)
                 .then(data => {
-                    if (!data.data.message || data.data.messageType === 'INFO') {
+                    if (data.data.message && data.data.messageType === 'WARNING' && ignoreRowDataUse) {
+                        this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        this.$state.go( 'app.dashboard');
+                        return;
+                    } else if (!data.data.message || data.data.messageType === 'INFO') {
                         if (data.data.messageType === 'INFO') {
                             this.domain.screenViewOnly = true;
                             // this.okAction = () => { angular.element('#warningMessDm').modal('hide'); };
@@ -954,6 +962,7 @@ class dmProcessController extends ComponentController {
                             this.domain.screenViewOnly = false;
                         }
                         self.domain.setDmData(data.data);
+                        // defer.resolve();
                         if (nav) {
                             if (data.data.dmRecord.dmStatus == "WE") {
                                 this.$state.go( 'app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {} );
@@ -971,6 +980,7 @@ class dmProcessController extends ComponentController {
                     }
                 });
         } else if (rowData && nav && this.domain.dmData.dmRecord) {
+            // defer.resolve();
             if (this.domain.dmData.dmRecord.dmStatus == "WE") {
                 this.$state.go( 'app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {} );
             } else if (this.domain.dmData.dmRecord.dmStatus == "WA") {
@@ -983,6 +993,7 @@ class dmProcessController extends ComponentController {
                 this.$state.go( 'app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {} );
             }
         }
+        // return promise;
     }
 
     unlockDm() {
@@ -1640,6 +1651,32 @@ class dmProcessController extends ComponentController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    allowCopyToClipboard() {
+        if (this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn && !this.domain.dmCreating) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    copyToClipboard() {
+        let link = window.location.href;
+        let split = link.split("/", 3);
+        //let clipboardLink = split[0] + "//" + split[2];
+        let clipboardLink = "%http%//%url%/TipQAWeb/views/login.html?state=app.documentmanagement.dmprocess.dmevaluation.dmparentdocument&dmsn=%dmsn%&businessUnit=%bu%";
+        clipboardLink = clipboardLink.replace("%http%", split[0]);
+        clipboardLink = clipboardLink.replace("%url%", split[2]);
+        clipboardLink = clipboardLink.replace("%dmsn%", this.domain.dmData.dmRecord.dmsn);
+        clipboardLink = clipboardLink.replace("%bu%", this.domain.dmData.dmRecord.businessUnit);
+        var textArea = document.createElement("textarea");
+        document.body.appendChild(textArea);
+        textArea.value = clipboardLink;
+        textArea.focus();
+        textArea.select();
+        document.execCommand("copy");
+        document.body.removeChild(textArea);
     }
 }
 
