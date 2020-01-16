@@ -1,4 +1,4 @@
-// LINT_TAG D6346C7C457D6E151AB851C227B8D0A13ADF0974DE7438985BC16BE218492765
+// LINT_TAG 31D7EF02262EEA9A65A29102C67000B81BBA3CCBCC2E48A84FBDE95B53A75F7F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -161,6 +161,13 @@ public class SrReceiverDAO extends BaseDAO {
         finally{
             session.close();
         }
+    }
+
+    public SrReceiver getSrReceiverByPk(long srReceiverPk) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SrReceiver.class);
+        cr.add(Restrictions.eq("srReceiverPk", srReceiverPk));
+        return (SrReceiver) cr.uniqueResult();
     }
     
 }

@@ -1,4 +1,4 @@
-// LINT_TAG CC567F3EE2AAC106587D51B8A4B7C7603B829354EB295A44C232307716A125F0
+// LINT_TAG 6EFF518C2CE031BF3CAB101957AA9ACBAA662C6BEF8170AA17D9CB0B905AFDD7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4512,7 +4512,8 @@ public class InterfaceToTipQaDAO {
         sql.append("and SR.BUSINESS_UNIT = :businessUnit ");
         sql.append("and RI.RECEIVER_NUM = SR.RECEIVER_NUM and RI.BUSINESS_UNIT = SR.BUSINESS_UNIT ");
         sql.append("and RI.HOST_ORGANIZATION = :hostOraganization ");
-        Session session = sessionFactory.getCurrentSession();
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
         try {
             SQLQuery query = session.createSQLQuery(sql.toString());
             query.setParameter("parentTransactionId", stgReceiver.getParentTransactionId());
@@ -4528,28 +4529,32 @@ public class InterfaceToTipQaDAO {
                 return;
             }
             Object[] queryResult = records.get(0);
-            if (!Objects.equals("A", queryResult[22]) || !Objects.equals("A", queryResult[5])) {
+            String rStatus = (String )queryResult[5];
+            String riRstatus = (String) queryResult[22];
+            if (!Objects.equals("A", riRstatus) || !Objects.equals("A", rStatus)) {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                         "Correction sent for HOST_ORDER_NUMBER: "+stgReceiver.getHostOrderNumber()+"," +
                                 " PARENT_TRANSACTION_ID: "+stgReceiver.getParentTransactionId()+", " +
                                 "SR_RECEIVER or RI_RECORD record not (A)ctive", logs);
                 return;
             }
-            if(!Objects.equals("W",queryResult[21])) {
+            String inspStatus = (String) queryResult[21];
+            if(!Objects.equals("W", inspStatus)) {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                         "Correction sent for HOST_ORDER_NUMBER: "+stgReceiver.getHostOrderNumber()+", " +
                                 "PARENT_TRANSACTION_ID: "+stgReceiver.getParentTransactionId()+", " +
                                 "cannot process, Receiving Inspection has been started", logs);
                 return;
             }
-            BigDecimal receiverId = (BigDecimal) queryResult[6];
             BigDecimal lotQty = (BigDecimal) queryResult[1];
-            SrReceiver srReceiver = srReceiverDAO.getSrReceiver(receiverId.longValue(), businessUnit);
-            srReceiver.setLotQty(lotQty.add(stgReceiver.getLotQty()) );
+            BigDecimal srReceiverPk = (BigDecimal) queryResult[10];
+            SrReceiver srReceiver = srReceiverDAO.getSrReceiverByPk(srReceiverPk.longValue());
+            BigDecimal lotToAdd = stgReceiver.getLotQty();
+            srReceiver.setLotQty( lotQty == null? null : lotQty.add(lotToAdd));
             if(BigDecimal.ZERO.compareTo(srReceiver.getLotQty()) == 0 ) {
                 srReceiver.setRStatus("I");
             } else{
-                srReceiver.setRStatus((String) queryResult[5]);
+                srReceiver.setRStatus(rStatus);
             }
             Boolean saveResult = true;
             try {
@@ -4562,13 +4567,23 @@ public class InterfaceToTipQaDAO {
                 BigDecimal riRecordPk = (BigDecimal) queryResult[19];
                 BigDecimal riLotQty = (BigDecimal) queryResult[23];
                 RiRecord riRecord = riRecordDAO.getRiRecordByPk(riRecordPk.longValue());
-                riRecord.setLotQty(riLotQty.add(stgReceiver.getLotQty()));
+                lotToAdd = stgReceiver.getLotQty();
+                if(lotToAdd == null) {
+                    lotToAdd = BigDecimal.ZERO;
+                }
+                riRecord.setLotQty(riLotQty == null ? null : riLotQty.add(lotToAdd) );
                 riRecord.setQtyOpen(riRecord.getLotQty());
                 receivingDAO.saveRiRecord(riRecord);
             }
+            tx.commit();
         } catch (Exception e) {
             logger.error(e);
+            if(tx != null) {
+                tx.rollback();
+            }
             throw  e;
+        } finally {
+            session.close();
         }
     }
 
@@ -4648,15 +4663,16 @@ public class InterfaceToTipQaDAO {
                                                long logId, List<AgentLogDTO> logs) throws Exception{
         Boolean response = false;
         Boolean newRecord = false;
-        boolean isCombined = !"I".equals(stgReceiver.getInspOrigin()) && "T".equals(stgReceiver.getInspRequired());
+        boolean isCombined = false;
         boolean prefixReceiver = false;
         if ("ORACLE".equals(agentInfo.getMrpType())) {
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
-            isCombined = isCombined && !Objects.isNull(agentOptions.CombineReceivers) && agentOptions.CombineReceivers;
+            isCombined = Objects.isNull(agentOptions.CombineReceivers) && agentOptions.CombineReceivers;
             if(agentOptions.prefixReceiver != null && agentOptions.prefixReceiver) {
                 prefixReceiver = true;
             }
         }
+        isCombined =  isCombined && !"I".equals(stgReceiver.getInspOrigin()) && "T".equals(stgReceiver.getInspRequired());
 
         RiRecord riRecord = null;
         if(isCombined) {
@@ -4821,7 +4837,7 @@ public class InterfaceToTipQaDAO {
                     riRecord.setDateCompleted(dateUtils.getDateTime());
                 }
             }
-            riRecord.setInspOrigin(stgReceiver.getInspOrigin());
+            riRecord.setInspOrigin(stgReceiver.getInspOrigin() == null? "R" : stgReceiver.getInspOrigin());
             riRecord.setInspRequired(stgReceiver.getInspRequired());
             riRecord.setWdsProject(stgReceiver.getProject());
 
