@@ -593,7 +593,7 @@ public class BusinessUnitService {
         //TcmPwadmin tcmPwadmin = new TcmPwadmin();
         securityGroupService.setDeafultPwadmins(caPwadmin, acPwadmin, chPwadmin, ipPwadmin, ncPwadmin, riPwadmin, snPwadmin, spcPwadmin, sfePwadmin, srPwadmin, tmPwadmin, amPwadmin, dmPwadmin, ADMIN_GROUP, businessUnit);
         ZNextId zNextIdForGt = new ZNextId(0, "AC_GT_ACCESS", "AC_GTSN", 1, businessUnit);
-        GtPwadmin gtPwadmin = new GtPwadmin(0, 1, "F", "T", "F", "F", businessUnit, "F", "F", "F", "F", "F", "F", "F", "F", "F", "F", "T", "T", "F", "F", "F", "F");
+        GtPwadmin gtPwadmin = new GtPwadmin(0, 1, "F", "T", "F", "F", businessUnit, "F", "F", "F", "F", "F", "F", "F", "F", "F", "F", "T", "T", "F", "F", "F", "F", "F", "F");
         businessUnitHelperDao.saveOrUpdateObjectInDb(secGroup, session);
         businessUnitHelperDao.saveOrUpdateObjectInDb(processMenuAccess, session);
         businessUnitHelperDao.saveOrUpdateObjectInDb(menuItemAccess, session);

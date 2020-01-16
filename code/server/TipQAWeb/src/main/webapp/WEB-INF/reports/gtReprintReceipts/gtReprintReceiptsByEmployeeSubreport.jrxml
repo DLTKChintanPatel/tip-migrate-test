@@ -12,7 +12,7 @@
 	<property name="com.jaspersoft.studio.unit.columnSpacing" value="pixel"/>
 	<property name="ireport.zoom" value="1.3310000000000055"/>
 	<property name="ireport.x" value="0"/>
-	<property name="ireport.y" value="268"/>
+	<property name="ireport.y" value="0"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -32,6 +32,7 @@
 	<field name="workOrder" class="java.lang.String"/>
 	<field name="issuedToLocation" class="java.lang.String"/>
 	<field name="dueDate" class="java.util.Date"/>
+	<field name="project" class="java.lang.String"/>
 	<variable name="Variable_1" class="java.lang.String"/>
 	<group name="ReportContents"/>
 	<background>
@@ -161,7 +162,7 @@
 					<textFieldExpression><![CDATA[$F{outLocation}]]></textFieldExpression>
 				</textField>
 				<textField isBlankWhenNull="true">
-					<reportElement x="132" y="86" width="149" height="18" uuid="c9442d51-0b42-4b13-8bf6-48ca186c84e9"/>
+					<reportElement x="132" y="86" width="143" height="18" uuid="c9442d51-0b42-4b13-8bf6-48ca186c84e9"/>
 					<textElement>
 						<font size="9"/>
 					</textElement>
@@ -217,13 +218,27 @@
 					<textFieldExpression><![CDATA[$F{outEmployee}]]></textFieldExpression>
 				</textField>
 				<staticText>
-					<reportElement x="16" y="149" width="109" height="21" uuid="2a0e2506-aaad-4216-9c2e-53ec0bfec6e4"/>
+					<reportElement x="4" y="149" width="121" height="21" uuid="2a0e2506-aaad-4216-9c2e-53ec0bfec6e4"/>
 					<textElement textAlignment="Right">
 						<font isBold="true"/>
 					</textElement>
 					<text><![CDATA[Issued To (Location)]]></text>
 				</staticText>
 			</frame>
+			<staticText>
+				<reportElement x="366" y="117" width="48" height="15" uuid="4cd6d74a-cc54-4df8-9451-db364efac38d"/>
+				<textElement textAlignment="Right">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Project]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="419" y="117" width="107" height="15" uuid="0e790dfc-9cb6-4234-b9ea-0d9c3ad5f00b"/>
+				<textElement>
+					<font size="9"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{project}]]></textFieldExpression>
+			</textField>
 		</band>
 		<band height="66" splitType="Stretch">
 			<frame>

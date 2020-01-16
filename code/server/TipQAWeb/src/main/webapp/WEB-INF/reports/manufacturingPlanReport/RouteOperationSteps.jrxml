@@ -33,13 +33,13 @@
 	</title>
 	<columnHeader>
 		<band height="20">
-			<staticText>
-				<reportElement positionType="Float" mode="Opaque" x="195" y="2" width="160" height="16" backcolor="#A1A1A1" uuid="73e92a51-0701-49d8-9fcb-e37a40bd234d"/>
+			<textField isStretchWithOverflow="true">
+				<reportElement positionType="Float" mode="Opaque" x="145" y="2" width="260" height="16" isPrintWhenDetailOverflows="true" backcolor="#A1A1A1" uuid="2e465333-770c-4730-884b-7a87db4708c1"/>
 				<textElement textAlignment="Center" markup="none">
 					<font size="12" isBold="true"/>
 				</textElement>
-				<text><![CDATA[Operation Step Relation]]></text>
-			</staticText>
+				<textFieldExpression><![CDATA["Operation Step Relation"]]></textFieldExpression>
+			</textField>
 		</band>
 	</columnHeader>
 	<detail>
@@ -97,7 +97,7 @@
 				<text><![CDATA[Common Operation]]></text>
 			</staticText>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement x="132" y="49" width="130" height="15" isPrintWhenDetailOverflows="true" uuid="2e793cc9-9b57-4138-9df5-c4ff0a8f1af8"/>
+				<reportElement x="132" y="49" width="87" height="15" isPrintWhenDetailOverflows="true" uuid="2e793cc9-9b57-4138-9df5-c4ff0a8f1af8"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
@@ -180,13 +180,13 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{stepOrderDesc}]]></textFieldExpression>
 			</textField>
-			<staticText>
-				<reportElement x="262" y="4" width="120" height="15" isPrintWhenDetailOverflows="true" uuid="325c9700-8ef8-4766-aea2-cc8d90ed9302"/>
-				<textElement textAlignment="Right" verticalAlignment="Middle">
+			<textField isStretchWithOverflow="true">
+				<reportElement x="262" y="4" width="120" height="15" isPrintWhenDetailOverflows="true" uuid="403094b9-461b-4203-9963-969aad9c9826"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle" markup="none">
 					<font size="8" isBold="true"/>
 				</textElement>
-				<text><![CDATA[Step Order Description]]></text>
-			</staticText>
+				<textFieldExpression><![CDATA["Step Order Description"]]></textFieldExpression>
+			</textField>
 			<staticText>
 				<reportElement x="262" y="19" width="120" height="15" isPrintWhenDetailOverflows="true" uuid="9e71db2a-dc0f-4e43-b62f-02cbc0403b23"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
@@ -201,13 +201,13 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{launchExternalType}]]></textFieldExpression>
 			</textField>
-			<staticText>
-				<reportElement x="262" y="34" width="120" height="15" isPrintWhenDetailOverflows="true" uuid="2a2c1895-aa5a-4224-9c5c-78aba53db9dc"/>
-				<textElement textAlignment="Right" verticalAlignment="Middle">
+			<textField isStretchWithOverflow="true">
+				<reportElement x="262" y="34" width="120" height="15" isPrintWhenDetailOverflows="true" uuid="f037e9ae-fa73-461a-9cf8-ea0ee8994619"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle" markup="none">
 					<font size="8" isBold="true"/>
 				</textElement>
-				<text><![CDATA[Operation Code Description]]></text>
-			</staticText>
+				<textFieldExpression><![CDATA["Operation Code Description"]]></textFieldExpression>
+			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement x="387" y="34" width="158" height="15" isPrintWhenDetailOverflows="true" uuid="5eab0444-7f46-485c-912c-6bb7b0d5034f"/>
 				<textElement verticalAlignment="Middle">
@@ -215,13 +215,13 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{operationDesc}]]></textFieldExpression>
 			</textField>
-			<staticText>
-				<reportElement x="262" y="49" width="120" height="15" isPrintWhenDetailOverflows="true" uuid="343bbb24-8aac-4f92-a3da-9e8added748b"/>
-				<textElement textAlignment="Right" verticalAlignment="Middle">
+			<textField isStretchWithOverflow="true">
+				<reportElement x="219" y="49" width="163" height="15" isPrintWhenDetailOverflows="true" uuid="4dcc1e04-0a8f-4be5-841c-6bc1148b357e"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle" markup="none">
 					<font size="8" isBold="true"/>
 				</textElement>
-				<text><![CDATA[Operation Code Revision]]></text>
-			</staticText>
+				<textFieldExpression><![CDATA["Operation Code Revision"]]></textFieldExpression>
+			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement x="387" y="49" width="158" height="15" isPrintWhenDetailOverflows="true" uuid="ff6a9573-bc93-4457-a715-d85453db025b"/>
 				<textElement verticalAlignment="Middle">
@@ -250,13 +250,13 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{reworkStep}]]></textFieldExpression>
 			</textField>
-			<staticText>
-				<reportElement x="262" y="124" width="120" height="15" isPrintWhenDetailOverflows="true" uuid="9bb1dd65-2fac-45b3-a0bd-0060a1628143"/>
-				<textElement textAlignment="Right" verticalAlignment="Middle">
+			<textField isStretchWithOverflow="true">
+				<reportElement x="262" y="124" width="120" height="15" isPrintWhenDetailOverflows="true" uuid="359dd0d8-93d3-439a-bbc5-6e53f48c1a17"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle" markup="none">
 					<font size="8" isBold="true"/>
 				</textElement>
-				<text><![CDATA[Priority Override Type]]></text>
-			</staticText>
+				<textFieldExpression><![CDATA["Priority Override Type"]]></textFieldExpression>
+			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement x="132" y="94" width="130" height="15" isPrintWhenDetailOverflows="true" uuid="fb09906f-13dd-4051-9a0d-c36a3c41ce11"/>
 				<textElement verticalAlignment="Middle">

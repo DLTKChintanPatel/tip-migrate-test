@@ -1,4 +1,4 @@
-// LINT_TAG 422CF84FACDB3A7687F597E70FA2C860BBF5ECB3AFEA6B0C1AB017D5AA6791EB
+// LINT_TAG 6A76047147141428781169D8E416F9C0A8C43E09977475DE351836584954820A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1471,7 +1471,7 @@ public class GtReportService {
             transaction = "Employee";
         }
         parameters.put("transaction", transaction);
-        parameters.put("reportOption", "Gage And Tool");
+        parameters.put("reportOption", "Gage And Asset");
         if("T".equals(request.getShowQuery())) {
             parameters.put("sqlString",sqlString);
             parameters.put("hasSqlString", true);            

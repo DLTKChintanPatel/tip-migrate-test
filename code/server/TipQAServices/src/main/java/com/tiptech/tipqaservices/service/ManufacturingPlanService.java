@@ -1,4 +1,4 @@
-// LINT_TAG 91F1EA0CD3CED71B0624ABF6FDDB3CAF57B5BD649BBBC349D655BD6245D378FF
+// LINT_TAG 4E7171F4E04530DD99529E570832C3410DE7BAADB262C8C06D70DF1A857E1C99
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -508,8 +508,7 @@ public class ManufacturingPlanService {
         applyReqDto.setOperationSteps(opSteps);
         applyReqDto.setRouteCode(req.getRouteCode());
         applyReqDto.setBusinessUnit(req.getBusinessUnit());
-        GRouteCode routeNew = routingCodeService.getSaveObjectListForApplyRouteUpdates(applyReqDto, saveObjectList, false, 
-                req.getRouteCode().getPlanNumber(), req.getRouteCode().getPlanRevision());
+        GRouteCode routeNew = routingCodeService.getSaveObjectListForApplyRouteUpdates(applyReqDto, saveObjectList, false);
         
         operationDAO.saveObjectListOfOperationWithCapture(saveObjectList, operationList, captureList);
         convertMockDataToCloneDataSegmentForOperation(captureList, operationList);
@@ -530,7 +529,9 @@ public class ManufacturingPlanService {
                 businessUnitList, req.getRouteCode().getRoutingSequenceId(),
                 req.getRouteCode().getRouteNumber(),
                 req.getRouteCode().getPlanNumber(),
-                req.getRouteCode().getPlanRevision());
+                req.getRouteCode().getPlanRevision(),
+                req.getRouteCode().getMrpRouteRev());
+        
         /*TQ-1174 Now, whenever a route code record will be added to a plan, a new route reocord will be created
         Even if it has plan number and plan revision of 0*/
         boolean cloneRouteCode = true;
@@ -634,8 +635,6 @@ public class ManufacturingPlanService {
             step.setPlanNumber(req.getPlanNumber());
             step.setPlanRevision(req.getPlanRevision());
         }
-        long oldPlanNumber = routeCode.getPlanNumber();
-        long oldPlanRevision = routeCode.getPlanRevision();
         routeCode.setPlanNumber(req.getPlanNumber()== null ? 0: req.getPlanNumber().longValue());
         routeCode.setPlanRevision(req.getPlanRevision()== null ? 0: req.getPlanRevision().longValue());
         routeCode.setPlanApprovalStatus("NEW");
@@ -646,7 +645,7 @@ public class ManufacturingPlanService {
         applyReqDto.setRouteCode(routeCode);
         applyReqDto.setBusinessUnit(req.getBusinessUnit());
         
-        GRouteCode routeNew = routingCodeService.getSaveObjectListForApplyRouteUpdates(applyReqDto, saveObjectList, cloneRouteCode, oldPlanNumber, oldPlanRevision);
+        GRouteCode routeNew = routingCodeService.getSaveObjectListForApplyRouteUpdates(applyReqDto, saveObjectList, cloneRouteCode);
         
         plan.setAuditRevision(plan.getAuditRevision() + 1);
         saveObjectList.add(plan);
@@ -665,7 +664,7 @@ public class ManufacturingPlanService {
         convertMockDataToCloneDataSegmentForOperation(captureList, operationList);
         
         response.setRouteCode(gRouteCodeDAO.getRouteCodeDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, "A",
-                routeNew.getPlanNumber(), routeNew.getPlanRevision()));
+                routeNew.getPlanNumber(), routeNew.getPlanRevision(), routeCode.getMrpRouteRev()));
         response.setOperationSteps(gRouteCodeDAO.getRouteOperationDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, routeNew.getRouteNumber(),
                 routeNew.getPlanNumber(), routeNew.getPlanRevision()));
         operationDAO.saveOrUpdate(updateChangeEventForRouting(routeNew, routeNew.getPlanNumber(), routeNew.getPlanRevision(), businessUnitList));
@@ -780,8 +779,7 @@ public class ManufacturingPlanService {
         applyReqDto.setOperationSteps(steps);
         applyReqDto.setRouteCode(req.getRouteCode());
         applyReqDto.setBusinessUnit(req.getBusinessUnit());
-        GRouteCode routeNew = routingCodeService.getSaveObjectListForApplyRouteUpdates(applyReqDto, saveObjectList, false,
-                req.getRouteCode().getPlanNumber(), req.getRouteCode().getPlanRevision()-decrementRevision);
+        GRouteCode routeNew = routingCodeService.getSaveObjectListForApplyRouteUpdates(applyReqDto, saveObjectList, false);
         
         if (!operationList.isEmpty()) {
             saveObjectList.add(updateChangeEventForAll(req.getPlanNumber(), req.getPlanRevision(), businessUnitList, "O", "NEW"));
@@ -819,8 +817,8 @@ public class ManufacturingPlanService {
         RoutingUpdateResponseDTO response = new RoutingUpdateResponseDTO();
         List<Object> saveObjectList = new ArrayList<>();
         GRouteCode routeCode = gRouteCodeDAO.getRouteCodeByManufacturingPlan(req.getPlanNumber(), req.getPlanRevision(), businessUnitList);
-        long oldPlanNumber = routeCode.getPlanNumber();
-        long oldPlanRevision = routeCode.getPlanRevision();
+        long planNumber = routeCode.getPlanNumber();
+        long planRevision = routeCode.getPlanRevision();
         routeCode.setRStatus("I");
         List<GOperation> operationList = operationDAO.getOperationCodeListByPlanNumber(null,businessUnitList,req.getPlanNumber(), req.getPlanRevision());
         for(GOperation op: operationList) {
@@ -839,15 +837,15 @@ public class ManufacturingPlanService {
                 routeCode.getRoutingSequenceId(),
                 businessUnitList,
                 routeCode.getRouteNumber(),
-                oldPlanNumber,
-                oldPlanRevision);
+                planNumber,
+                planRevision);
         // TODO: for each step remove plan number and revision
         RoutingUpdateRequestDTO applyReqDto = new RoutingUpdateRequestDTO();
         applyReqDto.setIsNew(false);
         applyReqDto.setOperationSteps(steps);
         applyReqDto.setRouteCode(routeCode);
         applyReqDto.setBusinessUnit(req.getBusinessUnit());
-        routingCodeService.getSaveObjectListForApplyRouteUpdates(applyReqDto, saveObjectList, false, oldPlanNumber, oldPlanRevision);
+        routingCodeService.getSaveObjectListForApplyRouteUpdates(applyReqDto, saveObjectList, false);
         gRouteCodeDAO.saveOrUpdateObjects(saveObjectList);
         
         response.setRouteCode(gRouteCodeDAO.getRouteCodeDetail(routeCode.getRouteCode(), routeCode.getRouteRev(), routeCode.getRoutingSequenceId(), businessUnitList, "A",

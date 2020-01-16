@@ -59,6 +59,7 @@ import com.tiptech.tipqadatamodel.domain.GtMasterHist;
 import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
 import com.tiptech.tipqadatamodel.domain.GtPreventMaintenance;
 import com.tiptech.tipqadatamodel.domain.GtNumResult;
+import com.tiptech.tipqadatamodel.domain.GtPreventMaintenanceHist;
 import com.tiptech.tipqadatamodel.domain.GtProgramToLogin;
 import com.tiptech.tipqadatamodel.domain.GtResultToolUsage;
 import com.tiptech.tipqadatamodel.domain.GtRrDetail;
@@ -162,6 +163,7 @@ import com.tiptech.tipqaservices.dto.GtMasterResponseDTO;
 import com.tiptech.tipqaservices.dto.GtPrevMaintSchedulingResponseDTO;
 import com.tiptech.tipqaservices.dto.GtProcCalibPmResultsRequestDTO;
 import com.tiptech.tipqaservices.dto.GtRRValuesDTO;
+import com.tiptech.tipqaservices.dto.GtReverseRequestDTO;
 import com.tiptech.tipqaservices.dto.GtStockRoomListResponse;
 import com.tiptech.tipqaservices.dto.GtToolFamilyListResponseDTO;
 import com.tiptech.tipqaservices.dto.GtTransactionInByEmployeeResponseDTO;
@@ -3093,6 +3095,51 @@ public class GageAndToolService {
         return response;
     }
     
+    public BaseDTO reverseCalibrationRecord(GtReverseRequestDTO request) throws SQLException, Exception {
+        BaseDTO response = new BaseDTO();
+        GtMaster gtMaster = gtMasterDAO.getGtMaster(request.getBusinessUnit(), request.getToolNum());
+        if (request.getGtRecordNewStatus().equals("W")) {
+
+            Session session = sessionFactory.openSession();
+            Transaction tx = session.beginTransaction();
+            tx.setTimeout(10000);
+            try {
+                gtCalRecordDAO.deleteGtCalRecord(session, request.getBusinessUnit(), request.getGtsn());
+                gtProcessDAO.deleteGtCalResults(session, request.getBusinessUnit(), request.getGtsn());
+                gtProcessDAO.deleteGtCalResultsHist(session, request.getBusinessUnit(), request.getGtsn());
+                gstCalStdUsedDAO.deleteGtCalStdUsed(session, request.getBusinessUnit(), request.getGtsn());
+                gstCalStdUsedDAO.deleteGtCalStdUsedHist(session, request.getBusinessUnit(), request.getGtsn());
+                if (request.getCalType().equals("P")) {
+                    List<GtPreventMaintenance> gtPreventiveManit = gtPreventMaintenanceDAO.getGtPreventMaintenance(request.getBusinessUnit(), request.getToolNum(), 0);
+                    for (GtPreventMaintenance prevMaintenance : gtPreventiveManit) {
+                        if (prevMaintenance.getPmStatus().equals("S")) {
+                            prevMaintenance.setPmStatus("N");
+                            prevMaintenance.setGtsn(null);
+                            session.saveOrUpdate(prevMaintenance);
+                            GtPreventMaintenanceHist gtPmHist = new GtPreventMaintenanceHist();
+                            PropertyHelper.copyProperties(prevMaintenance, gtPmHist);
+                            session.save(gtPmHist);
+                        }
+                    }
+                    
+                }
+                gtMaster.setCalStatus("N");
+                gtMaster.setDateModified(dateUtils.getCurrentDBDate());
+                gtMaster.setWhoModified(userInfo.getLoginId());
+                gtMaster.setToolNumRev(gtMaster.getToolNumRev() + 1);
+                gtMasterDAO.saveOrUpdateGtMaster(session, gtMaster, false);
+                tx.commit();
+                session.close();
+            } catch (Exception e) {
+                logger.error(e);
+                tx.rollback();
+                session.close();
+                throw e;
+            }
+        }
+        return response;
+    }
+
     private gtToolCriteriaDTO updateToolCriteria(GtMaster gtMaster, List<gtToolCriteriaSaveDTO> toolCriteria) throws Exception{
         gtToolCriteriaDTO response = new gtToolCriteriaDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(gtMaster.getBusinessUnit());

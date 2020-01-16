@@ -1,4 +1,4 @@
-// LINT_TAG C92F991C11DDE3201F86FCE36B1279941023E64E8610627A03714BC589C432EC
+// LINT_TAG 8B4267E7F8ADA7045AE1AF988137E33927D9B180E1CDFE155C1E195B8E3064CA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -967,6 +967,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                 String organizationId = queryResult[2].toString();
                                 String routeCode = (String) queryResult[4];
                                 String workOrder = (String) queryResult[5];
+                                String alternateRoutingDesignator = (String) queryResult[12];
                                 curHeader[0] = organizationId;
                                 curHeader[1] = routeCode;
                                 curHeader[2] = workOrder;
@@ -979,7 +980,14 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                         processAgentWorkOrder(agentInfo, logId, workOrder);
                                     }
                                 }
-
+                                
+                                //only process WO Routing with a matching WO alternate routing designator if not null
+                                if (workOrderExists 
+                                        && !StringHelper.isNullorEmpty(gWorkOrder.getAlternate()) 
+                                        && !gWorkOrder.getAlternate().equals(alternateRoutingDesignator)) {
+                                    continue;
+                                }
+                                
                                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Work Order Routing record: " + queryResult[3].toString(), logs);
 
                                 StgWorkOrderRouteHeader stgWoRouteHeader = new StgWorkOrderRouteHeader();

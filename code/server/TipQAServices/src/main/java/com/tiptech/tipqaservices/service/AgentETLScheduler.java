@@ -49,7 +49,7 @@ public class AgentETLScheduler implements Runnable {
         logger.debug(debugStr);
 
         try {
-            if (!Objects.isNull(agentRequest) && !Objects.isNull(agentInfo)) {
+            if (!Objects.isNull(agentRequest) && !Objects.isNull(agentInfo) && agentRequest.getAgentType() != null) {
                 erpToTipQaService.processAgent(agentRequest, agentInfo);
             }
         } catch (Exception ex) {

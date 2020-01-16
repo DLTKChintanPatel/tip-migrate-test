@@ -375,6 +375,26 @@ public class GtProcessDAO extends BaseDAO {
         logger.log(Level.INFO, "28. Finished checking GtCalResult uniqueness :\n"+inspection);
         return inspection;
     }
+   
+    public void deleteGtCalResults(Session session, String businessUnit, long gtsn ) throws Exception {
+        StringBuilder sb = new StringBuilder( 256 );
+            sb.append( "DELETE FROM GT_CAL_RESULT WHERE BUSINESS_UNIT = :businessUnit AND GTSN = :gtsn  " );
+            NativeQuery query = session.createNativeQuery( sb.toString() );
+
+            query.setParameter( "businessUnit", businessUnit );
+            query.setParameter( "gtsn", gtsn );
+            query.executeUpdate();
+    }
+    
+    public void deleteGtCalResultsHist(Session session, String businessUnit, long gtsn ) throws Exception {
+        StringBuilder sb = new StringBuilder( 256 );
+            sb.append( "DELETE FROM GT_CAL_RESULT_HIST WHERE BUSINESS_UNIT = :businessUnit AND GTSN = :gtsn  " );
+            NativeQuery query = session.createNativeQuery( sb.toString() );
+
+            query.setParameter( "businessUnit", businessUnit );
+            query.setParameter( "gtsn", gtsn );
+            query.executeUpdate();
+    }
     
     public List<GtCommToCrit> getGtComToCritList ( String businessUnit, String commRefNum ) {
         Session session = sessionFactory.getCurrentSession();

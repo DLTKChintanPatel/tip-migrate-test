@@ -68,8 +68,8 @@
 				<text><![CDATA[Date]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="154" y="46" width="65" height="21" uuid="cf039995-e69a-4dec-bd6f-068f272d2863"/>
-				<textElement textAlignment="Center">
+				<reportElement x="150" y="46" width="68" height="21" uuid="cf039995-e69a-4dec-bd6f-068f272d2863"/>
+				<textElement textAlignment="Center" verticalAlignment="Top">
 					<font isBold="true" isUnderline="false"/>
 				</textElement>
 				<text><![CDATA[Stock Room]]></text>
