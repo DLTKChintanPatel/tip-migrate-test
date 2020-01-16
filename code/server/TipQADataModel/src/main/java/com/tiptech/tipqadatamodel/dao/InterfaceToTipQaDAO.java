@@ -1,4 +1,4 @@
-// LINT_TAG D229259E26F1B4BB8C2C200DF10A4E81D1F815CF575463B1B44EB969F6D10FB3
+// LINT_TAG 5B2B0E960BAADC0A311188C08822725D75F1795F31BA6C51D0B0D098460A828
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4290,7 +4290,7 @@ public class InterfaceToTipQaDAO {
 
                     }
                     else {
-
+                        gOperation.setRevision(gOperation.getRevision()+1L);
                         String[] defaultProperties = {"reqSfeWitness" ,"setRouteCode","setDefectPopupSn","setAppliesToIp","setAppliesToRouting",
                             "setAppliesToNc","setAppliesToSpc","setSnPopupType","setAttachmentGrpTemplate","setUseAsDevhistRec",
                             "setPreventIfPriorIncomplete","setPassFail","setWarnOfOpenNc","setAllowProWOpennc","setAllowModsByUsr",
