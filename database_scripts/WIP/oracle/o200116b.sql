@@ -27,7 +27,7 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 
 		Execute Immediate
-		'INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC) VALUES (1068, ''AC'', 69, 326, ''F'', ''frmCloneData'', ''CLONE_DATA'')';
+		'INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC) VALUES (1068, ''AC'', 69, 326, ''F'', ''frmTransactionLog'', ''TRANSACTION_LOG'')';
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
