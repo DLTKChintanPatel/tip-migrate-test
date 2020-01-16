@@ -3915,9 +3915,9 @@ class AppController extends ComponentController {
                                 {
                                     "name":       lang.TRANSACTION_LOG,
                                     "url":        "app.accesscontrol.transactionlog.transactionlogquery",
-                                    "isVisible":  this.userData.consolidatedSecurityGroup.allowAccessSupplierAudit == "T",
+                                    "isVisible":  this.userCanViewPage('ACfrmTransactionLog326'),
                                     "parentName": "app.accesscontrol.transactionlog",
-                                    "accessType": "E"
+                                    "accessType": this.userData && this.userData.menuAccessMap.ACfrmTransactionLog326 ? this.userData.menuAccessMap.ACfrmTransactionLog326.accessType : "N"
                                 }
 
                                 ]
