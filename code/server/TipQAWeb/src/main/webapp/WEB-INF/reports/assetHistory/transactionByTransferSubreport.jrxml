@@ -19,7 +19,7 @@
 					<bottomPen lineWidth="1.0"/>
 				</box>
 				<textElement verticalAlignment="Middle"/>
-				<textFieldExpression><![CDATA["Tool Number  " + $F{toolNum}]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Asset Number  " + $F{toolNum}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement mode="Opaque" x="205" y="8" width="478" height="22" backcolor="#A1A1A1" uuid="733e4aea-7dfa-4c35-a8e5-11b9c2b53897"/>
@@ -61,8 +61,8 @@
 				<text><![CDATA[Date]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="123" y="45" width="61" height="20" uuid="cf039995-e69a-4dec-bd6f-068f272d2863"/>
-				<textElement textAlignment="Center">
+				<reportElement x="121" y="36" width="63" height="31" uuid="cf039995-e69a-4dec-bd6f-068f272d2863"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font isBold="true" isUnderline="false"/>
 				</textElement>
 				<text><![CDATA[Stock Room]]></text>
@@ -75,8 +75,8 @@
 				<text><![CDATA[Employee]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="237" y="45" width="46" height="20" uuid="3dec1ce3-d274-4652-af8d-9430d55c94e8"/>
-				<textElement textAlignment="Center">
+				<reportElement x="237" y="34" width="46" height="31" uuid="3dec1ce3-d274-4652-af8d-9430d55c94e8"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font isBold="true" isUnderline="false"/>
 				</textElement>
 				<text><![CDATA[Quantity]]></text>
@@ -89,25 +89,25 @@
 				<text><![CDATA[Date]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="385" y="45" width="65" height="20" uuid="be646ea0-460d-4e39-a107-529ffc4acc89"/>
+				<reportElement x="385" y="34" width="65" height="31" uuid="be646ea0-460d-4e39-a107-529ffc4acc89"/>
 				<textElement textAlignment="Center">
 					<font isBold="true" isUnderline="false"/>
 				</textElement>
 				<text><![CDATA[Stock Room Location]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="450" y="45" width="60" height="20" uuid="1cc5db3f-4277-4d31-95c1-36e288cb330d"/>
-				<textElement textAlignment="Center">
+				<reportElement x="450" y="34" width="60" height="31" uuid="1cc5db3f-4277-4d31-95c1-36e288cb330d"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font isBold="true" isUnderline="false"/>
 				</textElement>
 				<text><![CDATA[Stock Room]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="631" y="45" width="63" height="20" uuid="f99f1a55-e68b-45af-8006-d96dad4c18d5"/>
+				<reportElement x="631" y="34" width="61" height="31" uuid="f99f1a55-e68b-45af-8006-d96dad4c18d5"/>
 				<textElement textAlignment="Center">
 					<font isBold="true" isUnderline="false"/>
 				</textElement>
-				<text><![CDATA[In Tool Type]]></text>
+				<text><![CDATA[In Asset Type]]></text>
 			</staticText>
 			<line>
 				<reportElement x="123" y="67" width="59" height="1" uuid="8e9e8658-763e-4f99-a86b-26988d23a870"/>
@@ -131,7 +131,7 @@
 				<reportElement x="573" y="67" width="56" height="1" uuid="7e963038-de11-47a2-a907-e3347acbab46"/>
 			</line>
 			<line>
-				<reportElement x="631" y="67" width="61" height="1" uuid="0ffc242a-a0ff-4923-86b1-dece82733cc2"/>
+				<reportElement x="631" y="67" width="63" height="1" uuid="0ffc242a-a0ff-4923-86b1-dece82733cc2"/>
 			</line>
 			<staticText>
 				<reportElement x="510" y="45" width="63" height="20" uuid="984b62fa-3e6d-42bf-a484-bb4ffc7c4966"/>
@@ -154,18 +154,18 @@
 				<reportElement x="237" y="67" width="44" height="1" uuid="00354c75-a09b-4eef-b23f-1408c0740540"/>
 			</line>
 			<staticText>
-				<reportElement x="63" y="45" width="60" height="20" uuid="f888e2ef-e609-4b71-9db0-9af08de01642"/>
+				<reportElement x="49" y="34" width="72" height="31" uuid="f888e2ef-e609-4b71-9db0-9af08de01642"/>
 				<textElement textAlignment="Center">
 					<font isBold="true" isUnderline="false"/>
 				</textElement>
 				<text><![CDATA[Stock Room Location]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="283" y="45" width="54" height="20" uuid="4c5cb15c-c88d-4f95-b862-2a12ba4161a9"/>
+				<reportElement x="283" y="34" width="54" height="31" uuid="4c5cb15c-c88d-4f95-b862-2a12ba4161a9"/>
 				<textElement textAlignment="Center">
 					<font isBold="true" isUnderline="false"/>
 				</textElement>
-				<text><![CDATA[Out Tool Type]]></text>
+				<text><![CDATA[Out Asset Type]]></text>
 			</staticText>
 			<line>
 				<reportElement x="63" y="67" width="58" height="1" uuid="e195f95a-0562-4d1c-8a33-f533aca592a6"/>
@@ -174,7 +174,7 @@
 				<reportElement x="1" y="67" width="60" height="1" uuid="1a63aac5-098d-4dc5-a341-ab4fa95ab58f"/>
 			</line>
 			<subreport runToBottom="false">
-				<reportElement x="0" y="68" width="693" height="19" uuid="2d5b1250-b184-4f80-bcf9-78007966c4b8">
+				<reportElement x="0" y="68" width="700" height="19" uuid="2d5b1250-b184-4f80-bcf9-78007966c4b8">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
