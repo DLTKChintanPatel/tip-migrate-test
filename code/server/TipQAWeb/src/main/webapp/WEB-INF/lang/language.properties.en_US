@@ -9588,3 +9588,4 @@ PO_LINE_CAN_NOT_BE_LEFT_BLANK = PO Line Number an not be left blank.
 SUPPLIER_CAN_NOT_BE_LEFT_BLANK = Supplier can not be left blank.
 PO_NUMBER_CAN_NOT_BE_LEFT_BLANK = PO Number can not be left blank.
 WORK_ORDER_PICK_LIST = Work Order Pick List
+WARN_ON_NO_ADD_TO_PLAN=You have not added the current Routing to the Manufacturing Plan; this Routing will be be lost if tabs are changed. Do you still want to continue?
