@@ -268,7 +268,7 @@ public class AccessService {
             request.getAcGtsn(), 
             request.getBusinessUnit());
          if(isNull(gtPwadmin)){
-             gtPwadmin = new GtPwadmin(0, request.getAcGtsn(), "F", "T", "F", "F", request.getBusinessUnit(), "F", "F", "F", "F", "F", "F", "F", "F", "F", "F", "T", "T", "F", "F", "F", "F");
+             gtPwadmin = new GtPwadmin(0, request.getAcGtsn(), "F", "T", "F", "F", request.getBusinessUnit(), "F", "F", "F", "F", "F", "F", "F", "F", "F", "F", "T", "T", "F", "F", "F", "F", "F", "F");
              Object objectFromDb = (GtPwadmin) securityDAO.saveObjectInDb(gtPwadmin);
              gtPwadmin = (GtPwadmin)objectFromDb;
          }

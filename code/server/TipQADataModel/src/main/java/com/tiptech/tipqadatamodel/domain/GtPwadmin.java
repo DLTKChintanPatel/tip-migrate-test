@@ -33,11 +33,13 @@ public class GtPwadmin  extends DomainBase {
      private String allowEditCalPf;
      private String limitRepairToCurrGtype;
      private String allowEditViewTransaction;
+     private String alwRvrsRvsCal;
+     private String alwRvrsRvsPm;
 
     public GtPwadmin() {
     }
 
-    public GtPwadmin(long gtPwadminPk, long acGtsn, String modSpecificHlp, String modSpecificMotd, String stkRoomChecking, String editClosedCal, String businessUnit, String editInventoryFields, String editContractFields, String allowToolTypeTransfer, String insertCriteria, String allowEditClosedPm, String allowCalibrationInspection, String allowPreventMaint, String allowEditInvLastAccounted, String allowSubToolDeletion, String allowEditDueDate, String allowMaintainRecalcStatus, String allowPrintCert, String allowEditRecalcDueDate, String allowEditCalPf, String limitRepairToCurrGtype, String allowEditViewTransaction) {
+    public GtPwadmin(long gtPwadminPk, long acGtsn, String modSpecificHlp, String modSpecificMotd, String stkRoomChecking, String editClosedCal, String businessUnit, String editInventoryFields, String editContractFields, String allowToolTypeTransfer, String insertCriteria, String allowEditClosedPm, String allowCalibrationInspection, String allowPreventMaint, String allowEditInvLastAccounted, String allowSubToolDeletion, String allowEditDueDate, String allowMaintainRecalcStatus, String allowPrintCert, String allowEditRecalcDueDate, String allowEditCalPf, String limitRepairToCurrGtype, String allowEditViewTransaction, String alwRvrsRvsCal, String alwRvrsRvsPm) {
        this.gtPwadminPk = gtPwadminPk;
        this.acGtsn = acGtsn;
        this.modSpecificHlp = modSpecificHlp;
@@ -61,6 +63,8 @@ public class GtPwadmin  extends DomainBase {
        this.allowEditCalPf = allowEditCalPf;
        this.limitRepairToCurrGtype = limitRepairToCurrGtype;
        this.allowEditViewTransaction = allowEditViewTransaction;
+       this.alwRvrsRvsCal = alwRvrsRvsCal;
+       this.alwRvrsRvsPm = alwRvrsRvsPm;
     }
    
     public long getGtPwadminPk() {
@@ -225,6 +229,22 @@ public class GtPwadmin  extends DomainBase {
         this.allowEditViewTransaction = allowEditViewTransaction;
     }
 
+    public String getAlwRvrsRvsCal() {
+        return alwRvrsRvsCal;
+    }
+
+    public void setAlwRvrsRvsCal(String alwRvrsRvsCal) {
+        this.alwRvrsRvsCal = alwRvrsRvsCal;
+    }
+
+    public String getAlwRvrsRvsPm() {
+        return alwRvrsRvsPm;
+    }
+
+    public void setAlwRvrsRvsPm(String alwRvrsRvsPm) {
+        this.alwRvrsRvsPm = alwRvrsRvsPm;
+    }
+    
     @Override
     public String toString() {
         return "GtPwadmin{" + "gtPwadminPk=" + gtPwadminPk + ", acGtsn=" + acGtsn + ", modSpecificHlp=" + modSpecificHlp + ", modSpecificMotd=" + modSpecificMotd + ", stkRoomChecking=" + stkRoomChecking + ", editClosedCal=" + editClosedCal + ", businessUnit=" + businessUnit + ", editInventoryFields=" + editInventoryFields + ", editContractFields=" + editContractFields + ", allowToolTypeTransfer=" + allowToolTypeTransfer + ", insertCriteria=" + insertCriteria + ", allowEditClosedPm=" + allowEditClosedPm + ", allowCalibrationInspection=" + allowCalibrationInspection + ", allowPreventMaint=" + allowPreventMaint + ", allowEditInvLastAccounted=" + allowEditInvLastAccounted + ", allowSubToolDeletion=" + allowSubToolDeletion + ", allowEditDueDate=" + allowEditDueDate + ", allowMaintainRecalcStatus=" + allowMaintainRecalcStatus + ", allowPrintCert=" + allowPrintCert + ", allowEditRecalcDueDate=" + allowEditRecalcDueDate + ", allowEditCalPf=" + allowEditCalPf + ", limitRepairToCurrGtype=" + limitRepairToCurrGtype + ", allowEditViewTransaction=" + allowEditViewTransaction + '}';
