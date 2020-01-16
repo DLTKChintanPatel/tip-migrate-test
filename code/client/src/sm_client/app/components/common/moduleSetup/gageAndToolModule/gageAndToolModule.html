@@ -122,6 +122,18 @@
                                 {{vm.vari[0].ALLOW_USER_TO_PRINT_CALIBRATION_CERTIFICATE }}
                             </label>
                         </div>
+                        <div class="row">
+                            <label>
+                                <div dx-check-box="{value: true}" ng-model="vm.gageAndTool.alwRvrsRvsCal"></div>
+                                {{vm.vari[0].ALLOW_USERS_TO_REVERSE_CALIBRATION }}
+                            </label>
+                        </div>
+                        <div class="row">
+                            <label>
+                                <div dx-check-box="{value: true}" ng-model="vm.gageAndTool.alwRvrsRvsPm"></div>
+                                {{vm.vari[0].ALLOW_USERS_TO_REVERSE_PREVENTIVE_MAINTENANCE }}
+                            </label>
+                        </div>
                     </div>
 
                 </fieldset>
