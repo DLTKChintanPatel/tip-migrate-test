@@ -1,4 +1,4 @@
-// LINT_TAG 10743700195130CED0B0E9CEC2FA04B0DB1E6E426A87AD15DB9867DC732807FF
+// LINT_TAG 774C5602A84B4E5F6D0D0A6DF98BC8605FA356F4DB7F1DF64394D0DB47562468
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5585,7 +5585,8 @@ public class ReceivingInspectionService {
         }
         GHostTrans gHostTrans = null;
         gHostTrans = new GHostTrans();
-        copyProperties( riRecord, gHostTrans );
+        String[] propertiesToIgnore = new String[] { "hostPoKey", "lineNumber", "useInvtAbbrv", "origLotQty" };
+        copyProperties( riRecord, gHostTrans, propertiesToIgnore );
         logger.log( Level.DEBUG, "set gHostTrans data" );
         gHostTrans.setTranstat( "R" );
         gHostTrans.setModuleCode( "RI" );
@@ -5805,16 +5806,19 @@ public class ReceivingInspectionService {
                 gHostTransDisp.setSystemLot(riTransact.getSystemLot());
                 gHostTransDisp.setArdNumber(riTransact.getArdNumber());
                 gHostTransDisp.setHostOrderNumber(riTransact.getHostOrderNumber());
-                gHostTransDisp.setInspId(riRecord.getRisn());
+                //gHostTransDisp.setInspId(riRecord.getRisn());
                 gHostTransDisp.setShelfLifeExpire(riTransact.getShelfLifeExpire());
+                if(isDeltekInterface) {
                 if(!"T".equals(bu.getUseCauseCodePaymentDisp())) {
-                    gHostTransDisp.setPaymentDisp(bu.getCostpointDisposition());
-                } else {
-                    gHostTransDisp.setPaymentDisp(getRiTransactPaymentDisp(riTransact, riRecord.getBusinessUnit()));
+                        gHostTransDisp.setPaymentDisp(bu.getCostpointDisposition());
+                    } else {
+                        gHostTransDisp.setPaymentDisp(getRiTransactPaymentDisp(riTransact, riRecord.getBusinessUnit()));
+                    }
                 }
                 gHostTransDisp.setBusinessUnit(riRecord.getBusinessUnit());
                 gHostTransDisp.setDateModified(dateUtils.getCurrentSQLDate());
                 gHostTransDisp.setgHostTransPk(gHostTransPk);
+                gHostTransDisp.setNcsn(gHostTransDisp.getNcsn() != null ? gHostTransDisp.getNcsn() : null);
                 logger.log(Level.DEBUG, "save gHostTransDisp data");
                 inspectionDAO.saveGHostTransDisp(gHostTransDisp);
             }
