@@ -1,4 +1,4 @@
-// LINT_TAG 4F86FB7182A4EA9CA10F032F9104D649F258C4EE64A8663BBFC5DAA6A917FAFA
+// LINT_TAG A92324528EA5F7C7DBB5A8D34C6B6B0C3B53CADB519C50DC07D801716A5C7A1E
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -516,8 +516,10 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
     }
 
     canCopyPlan() {
-        return !this.domain.routeScreenReadOnly && !this.domain.findRoutingStart &&
-            !this.objectIsEmpty(this.domain.routingData.gRouteCode)
+        return !this.domain.routeScreenReadOnly && !this.domain.findRoutingStart
+            && !this.objectIsEmpty(this.domain.routingData.gRouteCode)
+            && this.domain.routingData.gRouteCode.planNumber == this.domain.currentSelectedRecord.planNumber
+            && this.domain.routingData.gRouteCode.planRevision == this.domain.currentSelectedRecord.planRevision
             && this.domain.currentSelectedRecord.planApprovalStatus == 'NEW';
     }
 
@@ -532,8 +534,7 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
     }
 
     copyPlanClick() {
-        this.messageDialogBoxService.show(this.getVariMessage("WOULD_YOU_LIKE_TO_COPY_MATCHING_NONHOST_OPERATION_STEP_RELATION_RECORDS_ONTO_THE_CURRENT_ROUTING"),
-            this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+        this.messageDialogBoxService.show("SELECT_COPY_OP_STEP_REL", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
             if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 angular.element("#routeCodeQuery").modal('show');
                 this.fromCopyPlan = true;
@@ -693,29 +694,52 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
         let dataGrid = getGridInstance(this.selectRouteStepsGridContainer);
         let routeSteps = dataGrid.getSelectedRowsData();
         if (routeSteps.length) {
-            let params = {
-                "businessUnit":   this.userData.businessUnit,
-                "routeCode":      this.domain.routingData.gRouteCode,
-                "operationSteps": routeSteps,
-                "planNumber":     this.domain.currentSelectedRecord.planNumber,
-                "planRevision":   this.domain.currentSelectedRecord.planRevision,
-            };
-            this.dataService.copyPlanRouteStepsForMfg(params).then(result => result.data)
-                .then(data => {
-                    if (data.message) {
-                        this.warningMessage = data.message;
-                        this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
-                    } else {
-                        this.domain.oldRouteCode = this.domain.routingData.gRouteCode;
-                        this.domain.routingData.gRouteCode = data.routeCode;
-                        this.domain.routingData.operationSteps = data.operationSteps;
-                        this.domain.clonedRoutingData = angular.copy(this.domain.routingData);
-                        this.scope.$broadcast('ROUTING_CHANGED');
-                        this.domain.currentScreenName = this.name;
-                        this.scope.$broadcast('MASS_UPDATE_WORK_ORDER');
+            let hasDup = false;
+            let res = null;
+            for (let i = 0; i < routeSteps.length; i++) {
+                let step = routeSteps[i];
+                res = this.domain.routingData.operationSteps.find( item => {
+                    return item.stepOrder == step.stepOrder && item.stepOrderSub == step.stepOrderSub;
+                });
+                if ( res ) {
+                    hasDup = true;
+                    break;
+                }
+            }
+            if ( hasDup ) {
+                this.messageDialogBoxService.show("STEP_EXIST_MFG_PLAN_COPY_OVER", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.doCopy(routeSteps);
                     }
                 });
+            } else {
+                this.doCopy(routeSteps);
+            }
         }
+    }
+
+    doCopy(routeSteps) {
+        let self = this;
+        let params = {
+            "businessUnit":   this.userData.businessUnit,
+            "routeCode":      this.domain.routingData.gRouteCode,
+            "operationSteps": routeSteps,
+            "planNumber":     this.domain.currentSelectedRecord.planNumber,
+            "planRevision":   this.domain.currentSelectedRecord.planRevision,
+        };
+        this.dataService.copyPlanRouteStepsForMfg(params).then(result => result.data).then(data => {
+            if (data.message) {
+                self.messageDialogBoxService.show(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                self.domain.oldRouteCode = self.domain.routingData.gRouteCode;
+                self.domain.routingData.gRouteCode = data.routeCode;
+                self.domain.routingData.operationSteps = data.operationSteps;
+                self.domain.clonedRoutingData = angular.copy(this.domain.routingData);
+                self.scope.$broadcast('ROUTING_CHANGED');
+                self.domain.currentScreenName = this.name;
+                self.scope.$broadcast('MASS_UPDATE_WORK_ORDER');
+            }
+        });
     }
 
     goToMfgSpecificCriteria() {
