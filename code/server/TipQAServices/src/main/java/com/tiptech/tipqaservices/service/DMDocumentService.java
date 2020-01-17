@@ -2205,12 +2205,22 @@ public class DMDocumentService {
             }
         }
         
+        if(!isNull(items)){
+            for(DmItemDTO item : items){
+                if(exportLicenseSvc.exportRestricted(item.getPartNumber(), "", Boolean.TRUE)){
+                    response.setMessage("NO_ACCESS_TO_DM_DUE_TO_EXPORT_CONTROL");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
+                    return response;
+                }
+            }
+        }
+        
         if(!isNull(dmRecord) && isNullorEmpty(response.getMessage()) && ("VD".equals(dmRecord.getDmStatus()) || "OBS".equals(dmRecord.getDmStatus()))){
             response.setMessage("VOIDED_OBSOLETE_DOCUMENT");
             response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
         }
         
-        
+
         
         return response;
     }
