@@ -1,13 +1,15 @@
-// LINT_TAG 9A1F1A6480E146712B102529DACB52AC0BA36AFC7422F27AA6F18D649FA904B1
+// LINT_TAG 63BBD327E9AB95083C7249B32395C6003D01E1BB602463B6B759DA7D5AEC1F07
 
 package com.tiptech.tipqadatamodel.domain;
+
+import java.math.BigDecimal;
 
 public class StgVendor extends StgMasterBase {
     private String vNumber;
     private String vName;
-    private Long poYrToDateAmt;
-    private Long pymntYrToDateAmt;
-    private Long prevsYrPoTotalAmt;
+    private BigDecimal poYrToDateAmt;
+    private BigDecimal pymntYrToDateAmt;
+    private BigDecimal prevsYrPoTotalAmt;
     private String parentVNumber;
     private String subtierType;
     private String vType;
@@ -29,30 +31,30 @@ public class StgVendor extends StgMasterBase {
         this.vName = vName;
     }
 
-    public Long getPoYrToDateAmt() {
+    public BigDecimal getPoYrToDateAmt() {
         return poYrToDateAmt;
     }
 
-    public void setPoYrToDateAmt(Long poYrToDateAmt) {
+    public void setPoYrToDateAmt(BigDecimal poYrToDateAmt) {
         this.poYrToDateAmt = poYrToDateAmt;
     }
 
-    public Long getPymntYrToDateAmt() {
+    public BigDecimal getPymntYrToDateAmt() {
         return pymntYrToDateAmt;
     }
 
-    public void setPymntYrToDateAmt(Long pymntYrToDateAmt) {
+    public void setPymntYrToDateAmt(BigDecimal pymntYrToDateAmt) {
         this.pymntYrToDateAmt = pymntYrToDateAmt;
     }
 
-    public Long getPrevsYrPoTotalAmt() {
+    public BigDecimal getPrevsYrPoTotalAmt() {
         return prevsYrPoTotalAmt;
     }
 
-    public void setPrevsYrPoTotalAmt(Long prevsYrPoTotalAmt) {
+    public void setPrevsYrPoTotalAmt(BigDecimal prevsYrPoTotalAmt) {
         this.prevsYrPoTotalAmt = prevsYrPoTotalAmt;
     }
-
+    
     public String getParentVNumber() {
         return parentVNumber;
     }

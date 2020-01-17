@@ -16,13 +16,13 @@
         <property name="vName" type="string">
             <column name="V_NAME" length="80"/>
         </property>
-        <property name="poYrToDateAmt" type="java.lang.Long">
+        <property name="poYrToDateAmt" type="big_decimal">
             <column name="PO_YR_TO_DATE_AMT" precision="15" scale="4"/>
         </property>
-        <property name="pymntYrToDateAmt" type="java.lang.Long">
+        <property name="pymntYrToDateAmt" type="big_decimal">
             <column name="PYMNT_YR_TO_DATE_AMT" precision="15" scale="4"/>
         </property>
-        <property name="prevsYrPoTotalAmt" type="java.lang.Long">
+        <property name="prevsYrPoTotalAmt" type="big_decimal">
             <column name="PREVS_YR_PO_TOTAL_AMT" precision="15" scale="4"/>
         </property>
         <property name="parentVNumber" type="string">

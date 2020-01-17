@@ -1,4 +1,4 @@
-// LINT_TAG F57210474FCDE2CD66018375B4BA1C1B412397E682DC927B6DCE5183227CB069
+// LINT_TAG E6FFBCB29F6B335065DE237723C165020D9AE58DF92281B4F0D1F7F91BAE8F55
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3308,6 +3308,7 @@ public class InterfaceToTipQaDAO {
 
                     if (!Objects.equals(supStatus, origStatus)) {
                         if ("F".equals(ASBSC)) {
+                            // unreachable block
                             gVendor.setVStatus("U");
                             gVendorDAO.saveOrUpdateGVendor(gVendor);
                         }
@@ -3366,7 +3367,7 @@ public class InterfaceToTipQaDAO {
                         ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgSites);
                         stgVendorDAO.saveVendorSites(stgSites, false, logId, agentInfo, logs);
 
-                        List<GVendor> gVendorsByParentNumbers = stgVendorDAO.getVendorsByParentNumber(stgSites.getvNumber());
+                        List<GVendor> gVendorsByParentNumbers = stgVendorDAO.getVendorsByParentNumber(stgSites.getvNumber(), stgSites.getBusinessUnit());
                         for (GVendor gVendorByParentNumber : gVendorsByParentNumbers) {
                             if (!Objects.equals(gVendorByParentNumber.getSupplierStatus(), supStatus)) {
                                 String siteCode = "T".equals(ASBSC) ? stgSites.getSiteCode() : EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue();

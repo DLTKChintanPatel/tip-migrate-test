@@ -1,4 +1,4 @@
-// LINT_TAG BC940B6676E0E117822CCC6BD6B379141CD62A80AD9EE70E5B6BFBF7998C74A9
+// LINT_TAG D7D9C2FF46FF108596B3664F6FD99AE4FD28DB7B49F8B0E986D6722719D6294E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GVendor;
@@ -185,7 +185,7 @@ public class StgVendorDAO {
         if(!isSiteId) {
             cr.add(Restrictions.eq("siteCode", siteCodeOrHostSiteId));
         } else {
-            cr.add(Restrictions.eq("hostSiteId", siteCodeOrHostSiteId));
+            cr.add(Restrictions.eq("hostSiteId", siteCodeOrHostSiteId)); // never reaching this block in our current implementation
         }
         GVendorSites vendorSites = (GVendorSites) cr.uniqueResult();
         if(Objects.isNull(vendorSites)) {
@@ -212,10 +212,11 @@ public class StgVendorDAO {
         return (StgVendorSites) result.get(0);
     }
 
-    public List<GVendor> getVendorsByParentNumber(String vNumber) {
+    public List<GVendor> getVendorsByParentNumber(String vNumber, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GVendor.class);
         cr.add(Restrictions.eq("parentVNumber", vNumber));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
         List<GVendor> response = (List<GVendor>) cr.list();
         return response;
     }
