@@ -1,4 +1,4 @@
-// LINT_TAG 5AFEBCAB38CF834C4CE9F5E6C21B6A737991195FF4C9B8F1062B94E2D67F65B2
+// LINT_TAG 9835F4AD6D07D071E2DAE9A3421EDE540F56AFECBB4BA80928A65E19E9E57B7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5231,11 +5231,14 @@ public class InterfaceToTipQaDAO {
                 Boolean newRecord = !(tmPersonnel.getTmPersonnelPk() > 0L);
 
                 if ("A".equals(tmPersonnel.getRStatus())) {
+                    applyOverwriteSettings(logId, agentInfo, stgPersonnel, tmPersonnel, newRecord,
+                        new HashMap<>(), getNullPropertyNames(stgPersonnel));
+                    
                     if ("D".equals(stgPersonnel.getTransType()) && !newRecord) {
                         tmPersonnel.setRStatus("I");
                     }
                     tmPersonnel.setFirstInitial(stgPersonnel.getMiddleInitial());
-
+                    
                     AcIds acIds = acIdsDAO.getAcIdsByPersonnelId(stgPersonnel.getPersonnelId(), agentInfo, logId, logs);
                     if (acIds != null) {
                         tmPersonnel.setLoginid(acIds.getLoginid());
@@ -5301,17 +5304,22 @@ public class InterfaceToTipQaDAO {
                     TmPersonnelBumAudit tmPersonnelBumAudit = new TmPersonnelBumAudit();
                     copyProperties(tmPersonnelBum, tmPersonnelBumAudit, getNullPropertyNames(tmPersonnelBum));
                     tmPersonnelBumAudit.setAllowBuAccess("T");
-                    tmPersonnelBumAuditDAO.saveOrUpdateTmPersonnelBumAudit(tmPersonnelBumAudit, newRecord, logId, agentInfo, logs);
+                    Boolean tmPersonnelBumAuditNewRecord = !(tmPersonnelBumAudit.getTmPersonnelBumAuditPk() > 0L);
+                    tmPersonnelBumAuditDAO.saveOrUpdateTmPersonnelBumAudit(tmPersonnelBumAudit, tmPersonnelBumAuditNewRecord, logId, agentInfo, logs);
 
                     /*Inserting into AcIdsBum*/
                     if (acIds != null) {
                         AcIdsBum acIdsBum = acIdsBumDAO.getAcIdsBumByLoginId(tmPersonnel.getLoginid(), businessUnit, agentInfo, logId, logs);
                         if (acIdsBum != null) {
-                            copyProperties(tmPersonnelBum, acIdsBum, getNullPropertyNames(tmPersonnel));
+                            String[] properties = {"revision"};
+                            String[] defaultAcIdsBumProperties = Stream.concat(Arrays.stream(getNullPropertyNames(tmPersonnelBum)), Arrays.stream(properties)).toArray(String[]::new);
+                        
+                            copyProperties(tmPersonnelBum, acIdsBum, defaultAcIdsBumProperties);
                             if (stgPersonnel.getrStatus().equals("I")) {
                                 acIdsBum.setAllowBuAccess("F");
                             }
-                            acIdsBumDAO.saveOrUpdateAcIdsBum(acIdsBum, bumNewRecord, agentInfo, logId, logs);
+                            acIdsBum.setRevision(acIdsBum.getRevision() + 1);
+                            acIdsBumDAO.saveOrUpdateAcIdsBum(acIdsBum, false, agentInfo, logId, logs);
                             
                             /*Inserting into AcIdsBumAudit*/
                             AcIdsBumAudit acIdsBumAudit = new AcIdsBumAudit();
@@ -5351,8 +5359,6 @@ public class InterfaceToTipQaDAO {
     public Boolean insertToTmPersonnel(TmPersonnel tmPersonnel, StgPersonnel stgPersonnel, AgentInfoDTO agentInfo, Long logId, Boolean newRecord, List<AgentLogDTO> logs) throws Exception {
         Boolean saveResult = true;
         String errorMessage = null;
-        applyOverwriteSettings(logId, agentInfo, stgPersonnel, tmPersonnel, newRecord,
-                new HashMap<>(), getNullPropertyNames(stgPersonnel));
         Long maxPisn = tmPersonnelDAO.getMaxPisn();
         tmPersonnel.setPisn(maxPisn + 1);
         tmPersonnel.setRevision((newRecord) ? 1L : tmPersonnel.getRevision() + 1);
