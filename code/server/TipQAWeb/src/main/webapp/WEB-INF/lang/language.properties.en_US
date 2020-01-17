@@ -9601,3 +9601,5 @@ RECOVERED_AMT_REQUIRED_FOR_RECOVERY=If Recovery Status is set to Recovered, then
 RECOVERED_AMT_MORE_THAN_TOTAL=Recovered Amount cannot be greater than the Total Cost
 LABOR_RATE_REQUIRED_FOR_LABOR_HOURS=If Labor Hours has a value then you must enter a Labor Rate
 CANT_COMPLETE_WHEN_IN_PROCESS=Cannot enter a Date Completed if any detail records have a Recovery Status of In-Process
+CASUPRECPOPHEADERAUDIT = CA Supplier Recovery PopUp Header Audit
+CASUPRECPOPDETAILAUDIT = CA Supplier Recovery PopUp Detail Audit
