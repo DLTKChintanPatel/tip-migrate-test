@@ -1911,10 +1911,19 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.standardTextAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
     }
 
-    appendStandardText () {
-        this.caLineItem.descriptionText = ( this.caLineItem.descriptionText || '' ) + '\n' + ( this.standardTextModalValue || '' );
-        this.updateDiscrepancyText();
+    appendStandardText() {
+        let currentText = angular.copy(this.caLineItem.descriptionText);
+        currentText = currentText.replace(/<[^>]*>/g, '');
+        if (currentText && this.standardTextModalValue) {
+            angular.element("#appendReplaceModal").modal("show");
+        } else if (!this.standardTextModalValue) {
+            this.actuallyAppendStandardText('C');
+        } else {
+            this.actuallyAppendStandardText('R');
+        }
+    }
 
+    actuallyAppendStandardText (appendOrReplace) {
         if ( this.standardTextAttachSettings.attachmentGrp != 0 ) {
             var copyAttachmentsDTO = {
                 "copyFromAttachmentDTO": {},
@@ -1937,6 +1946,18 @@ class caDiscrepancyController extends CorrectiveActionController {
                     this.caLineItem.isAttachmentRevised = 'T';
                 } );
         }
+
+        switch (appendOrReplace) {
+            case "A":
+                this.caLineItem.descriptionText = ( this.caLineItem.descriptionText  || '' ) + '\n' + ( this.standardTextModalValue || '' );
+                break;
+            case "R":
+                this.caLineItem.descriptionText =  ( this.standardTextModalValue || '' );
+                break;
+            default:
+                break;
+        }
+        this.updateDiscrepancyText();
     }
 
     getNextDateInRange () {

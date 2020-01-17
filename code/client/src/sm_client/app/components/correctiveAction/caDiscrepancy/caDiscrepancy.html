@@ -233,6 +233,26 @@
     </div>
 </div>
 
+<!-- Append Replace modal -->
+<div class="modal" id="appendReplaceModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].UPDATE_MEMO_TEXT}}</h5>
+            </div>
+            <div class="modal-body">
+                <h4>{{vm.vari[0].DISCREPANCY_COMMENTS}}</h4>
+                {{vm.vari[0].REPLACE_DESCRIPTION_TEXT_WITH_NEW_DISCREPANCY_COMMENTS}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-sm" data-dismiss="modal" ng-click="vm.actuallyAppendStandardText('R')">{{vm.vari[0].REPLACE}}</button>
+                <button type="button" class="btn btn-sm" data-dismiss="modal" ng-attr-title="{{vm.vari[0].APPEND }}" ng-click="vm.actuallyAppendStandardText('A')">{{vm.vari[0].APPEND }}</button>
+                <button type="button" class="btn btn-sm" data-dismiss="modal" ng-click="vm.actuallyAppendStandardText('C')">{{vm.vari[0].CANCEL}}</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.infoDrillDown"></tipinfodrilldownform>
 
 <!-- <tipreassigneefindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.reassign"></tipreassigneefindform> -->

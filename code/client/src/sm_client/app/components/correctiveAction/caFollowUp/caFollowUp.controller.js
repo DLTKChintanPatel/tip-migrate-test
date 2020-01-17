@@ -1395,10 +1395,19 @@ class CaFollowUpController extends CorrectiveActionController {
         this.standardTextAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
     }
 
-    appendStandardText () {
-        this.caRecord.followupText = ( this.caRecord.followupText || '' ) + '\n' + ( this.standardTextModalValue || '' );
-        this.updateFollowupText();
+    appendStandardText() {
+        let currentText = angular.copy(this.caRecord.followupText);
+        currentText = currentText.replace(/<[^>]*>/g, '');
+        if (currentText && this.standardTextModalValue) {
+            angular.element("#appendReplaceModal").modal("show");
+        } else if (!this.standardTextModalValue) {
+            this.actuallyAppendStandardText('C');
+        } else {
+            this.actuallyAppendStandardText('R');
+        }
+    }
 
+    actuallyAppendStandardText (appendOrReplace) {
         if ( this.standardTextAttachSettings.attachmentGrp != 0 ) {
             var copyAttachmentsDTO = {
                 "copyFromAttachmentDTO": {},
@@ -1421,6 +1430,18 @@ class CaFollowUpController extends CorrectiveActionController {
                     this.caRecord.isFollowupAttachmentRevised = 'T';
                 } );
         }
+
+        switch (appendOrReplace) {
+            case "A":
+                this.caRecord.followupText = ( this.caRecord.followupText  || '' ) + '\n' + ( this.standardTextModalValue || '' );
+                break;
+            case "R":
+                this.caRecord.followupText =  ( this.standardTextModalValue || '' );
+                break;
+            default:
+                break;
+        }
+        this.updateFollowupText();
     }
 
     contWithoutSave() {
@@ -1514,7 +1535,7 @@ class CaFollowUpController extends CorrectiveActionController {
             }
         }
     }
-    
+
     getEditorConfigContent() {
         let editorConfig = this.getDefaultHtmlEditorConfig();
         editorConfig.height = 350;

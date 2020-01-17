@@ -1943,10 +1943,19 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.standardTextAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
     }
 
-    appendStandardText () {
-        this.caLineItem.causeDescription = ( this.caLineItem.causeDescription || '' ) + '\n' + ( this.standardTextModalValue || '' );
-        this.updateCauseDescription();
+    appendStandardText() {
+        let currentText = angular.copy(this.caLineItem.causeDescription);
+        currentText = currentText.replace(/<[^>]*>/g, '');
+        if (currentText && this.standardTextModalValue) {
+            angular.element("#appendReplaceModal").modal("show");
+        } else if (!this.standardTextModalValue) {
+            this.actuallyAppendStandardText('C');
+        } else {
+            this.actuallyAppendStandardText('R');
+        }
+    }
 
+    actuallyAppendStandardText (appendOrReplace) {
         if ( this.standardTextAttachSettings.attachmentGrp != 0 ) {
             var copyAttachmentsDTO = {
                 "copyFromAttachmentDTO": {},
@@ -1969,6 +1978,18 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                     this.caLineItem.isCauseAttachmentRevised = 'T';
                 } );
         }
+
+        switch (appendOrReplace) {
+            case "A":
+                this.caLineItem.causeDescription = ( this.caLineItem.causeDescription  || '' ) + '\n' + ( this.standardTextModalValue || '' );
+                break;
+            case "R":
+                this.caLineItem.causeDescription =  ( this.standardTextModalValue || '' );
+                break;
+            default:
+                break;
+        }
+        this.updateCauseDescription();
     }
 
     contWithoutSave() {
