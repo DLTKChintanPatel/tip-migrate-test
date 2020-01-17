@@ -72,6 +72,7 @@ class ncDiscrepancyController extends NonconformanceController {
         this.textLoadedSet = new Set();
         this.investTextLoadedSet = new Set();
         this.hasDependency = true;
+        this.divIdIndex = 1;
         this.initAttachmentBars();
         if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" || this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
             this.domain.setNcData( this.dataService.getNcData() );
@@ -3065,10 +3066,19 @@ class ncDiscrepancyController extends NonconformanceController {
         this.standardDispoAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
     }
 
-    appendStandardDispo () {
-        this.ncLineItem.ncDesc = ( this.ncLineItem.ncDesc || '' ) + '\n' + ( this.standardDispoModalValue || '' );
-        this.updateDiscrepancyText();
+    appendStandardDispo() {
+        let currentText = angular.copy(this.ncLineItem.ncDesc);
+        currentText = currentText.replace(/<[^>]*>/g, '');
+        if (currentText && this.standardDispoModalValue) {
+            angular.element("#appendReplaceModal").modal("show");
+        } else if (!this.standardDispoModalValue) {
+            this.actuallyAppendStandardDispo('C');
+        } else {
+            this.actuallyAppendStandardDispo('R');
+        }
+    }
 
+    actuallyAppendStandardDispo (appendOrReplace) {
         if ( this.standardDispoAttachSettings.attachmentGrp != 0 ) {
             var copyAttachmentsDTO = {
                 "copyFromAttachmentDTO": {},
@@ -3091,6 +3101,18 @@ class ncDiscrepancyController extends NonconformanceController {
                     this.ncLineItem.isAttachmentRevised = 'T';
                 } );
         }
+
+        switch (appendOrReplace) {
+            case "A":
+                this.ncLineItem.ncDesc = ( this.ncLineItem.ncDesc  || '' ) + '\n' + ( this.standardDispoModalValue || '' );
+                break;
+            case "R":
+                this.ncLineItem.ncDesc =  ( this.standardDispoModalValue || '' );
+                break;
+            default:
+                break;
+        }
+        this.updateDiscrepancyText();
     }
 
     getLoginIdGridConfig () {
