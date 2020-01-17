@@ -200,23 +200,23 @@
 		</band>
 		<band height="33">
 			<textField isBlankWhenNull="true">
-				<reportElement x="70" y="13" width="37" height="20" uuid="614bd959-51ff-4778-907f-05713b2aa66f"/>
+				<reportElement x="89" y="13" width="47" height="20" uuid="614bd959-51ff-4778-907f-05713b2aa66f"/>
 				<textFieldExpression><![CDATA[$F{subTotal}]]></textFieldExpression>
 			</textField>
 			<line>
-				<reportElement x="7" y="9" width="100" height="1" uuid="ee6e6497-f057-4376-85d0-35aecfdf7c8d"/>
+				<reportElement x="7" y="9" width="129" height="1" uuid="ee6e6497-f057-4376-85d0-35aecfdf7c8d"/>
 				<graphicElement>
 					<pen lineWidth="2.0"/>
 				</graphicElement>
 			</line>
 			<line>
-				<reportElement x="7" y="3" width="100" height="1" uuid="cf8ebae4-ed2f-4fc9-b2a0-87d57bec5e33"/>
+				<reportElement x="7" y="3" width="129" height="1" uuid="cf8ebae4-ed2f-4fc9-b2a0-87d57bec5e33"/>
 				<graphicElement>
 					<pen lineWidth="2.0"/>
 				</graphicElement>
 			</line>
 			<staticText>
-				<reportElement x="7" y="13" width="53" height="20" uuid="9e477329-a727-4c0e-b2fd-3ac8d7037e3b"/>
+				<reportElement x="7" y="13" width="82" height="20" uuid="9e477329-a727-4c0e-b2fd-3ac8d7037e3b"/>
 				<text><![CDATA[Sub Total]]></text>
 			</staticText>
 		</band>

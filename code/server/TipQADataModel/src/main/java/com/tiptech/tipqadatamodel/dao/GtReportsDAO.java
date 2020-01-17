@@ -1,4 +1,4 @@
-// LINT_TAG B2D0AA4D1B786FA0340BDEDCEC214D02A287413544BF79BCCA79DD84A2F5A054
+// LINT_TAG EE0195D7AB83E909243846E4FDA64E6A40AC4F3CC2EF07681FFF49D2D5F467C1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2777,12 +2777,9 @@ public class GtReportsDAO {
         }
         
         List<GtPmHistoryGroupByDataForDateDTO> groupedList = gtPmHistoryList.stream()
-                .collect(Collectors.groupingBy(GtPmHistoryGroupByDateListDTO::getGroupByValue1,
-                        Collectors.groupingBy(GtPmHistoryGroupByDateListDTO::getGroupByValue2)))
-                .entrySet().stream().flatMap(e1 -> e1.getValue()
-                    .entrySet()
-                    .stream()
-                    .map(e2 -> new GtPmHistoryGroupByDataForDateDTO(groupBy, e1.getKey(),e2.getKey(),e2.getValue())))
+                .collect(Collectors.groupingBy(GtPmHistoryGroupByDateListDTO::getGroupByValue1))
+                .entrySet().stream()
+                    .map(e2 -> new GtPmHistoryGroupByDataForDateDTO(groupBy, e2.getKey(),"",e2.getValue()))
                 .collect(Collectors.toList());
         
         if(groupedList.size() <= 0){
@@ -2793,7 +2790,7 @@ public class GtReportsDAO {
         }
         
         gtPmHistorySource.setGtPmHistoryDataSource(groupedList);
-        Long totalRecords = Objects.equals(gtPmHistorySource.getGtPmHistoryDataSource().get(0).getSubTotal(), Long.valueOf(0)) ? Long.valueOf(0) : Long.valueOf(groupedList.size());
+        Long totalRecords = Objects.equals(gtPmHistoryList.size(), Long.valueOf(0)) ? Long.valueOf(0) : Long.valueOf(gtPmHistoryList.size());
         gtPmHistorySource.setTotalRecords(totalRecords);
         
         return gtPmHistorySource;
@@ -2811,7 +2808,7 @@ public class GtReportsDAO {
             String groupValue = queriedDate == null ? "" : df.format(queriedDate);
             
             pmHistory.setGroupByValue1(groupValue);
-            pmHistory.setGroupByValue2((String) result[2]);
+            pmHistory.setGroupByValue2( result[2] == null ? "" : (String) result[2]);
             pmHistory.setStatus((String) result[8]);
             pmHistory.setPmType((String) result[9]);
             pmHistory.setDateStarted((Date) result[10]);
@@ -2827,12 +2824,9 @@ public class GtReportsDAO {
         }
         
         List<GtPmHistoryGroupByDataNotForDateDTO> groupedList = gtPmHistoryList.stream()
-                .collect(Collectors.groupingBy(GtPmHistoryNotGroupByDateListDTO::getGroupByValue2,
-                        Collectors.groupingBy(GtPmHistoryNotGroupByDateListDTO::getGroupByValue1)))
-                .entrySet().stream().flatMap(e1 -> e1.getValue()
-                    .entrySet()
-                    .stream()
-                    .map(e2 -> new GtPmHistoryGroupByDataNotForDateDTO(groupBy, e1.getKey(),e2.getKey(),e2.getValue())))
+                .collect(Collectors.groupingBy(GtPmHistoryNotGroupByDateListDTO::getGroupByValue2))
+                .entrySet().stream()
+                .map(e2 -> new GtPmHistoryGroupByDataNotForDateDTO(groupBy, "", e2.getKey(), e2.getValue()))
                 .collect(Collectors.toList());
         
         if(groupedList.size() <= 0){
@@ -2843,7 +2837,7 @@ public class GtReportsDAO {
         }
         
         gtPmHistorySource.setGtPmHistoryDataSource(groupedList);
-        Long totalRecords = Objects.equals(gtPmHistorySource.getGtPmHistoryDataSource().get(0).getSubTotal(), Long.valueOf(0)) ? Long.valueOf(0) : Long.valueOf(groupedList.size());
+        Long totalRecords = Objects.equals(gtPmHistoryList.size(), Long.valueOf(0)) ? Long.valueOf(0) : Long.valueOf(gtPmHistoryList.size());
         gtPmHistorySource.setTotalRecords(totalRecords);
         
         return gtPmHistorySource;
