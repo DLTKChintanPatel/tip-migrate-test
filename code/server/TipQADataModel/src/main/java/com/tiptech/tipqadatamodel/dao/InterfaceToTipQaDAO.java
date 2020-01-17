@@ -1,4 +1,4 @@
-// LINT_TAG C7BB36EA90D77732CC46F4147BE3B7ACBA1A990916631F33B5E6AE0505535AB
+// LINT_TAG 5AFEBCAB38CF834C4CE9F5E6C21B6A737991195FF4C9B8F1062B94E2D67F65B2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2901,10 +2901,11 @@ public class InterfaceToTipQaDAO {
                         if (!snBomLowerObjectMap.isEmpty()) {
                             for (Map.Entry<String, SnBomLower> entry : snBomLowerObjectMap.entrySet()) {
                                 snBomLower = entry.getValue();
-                                if (snBomLower != null && snBomLower.getLlQuantity() != null
-                                        && ((!Objects.isNull(agentOptions) && agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) && agentOptions.explodeBOM)
-                                        || "T".equals(snBomLower.getTraceBySerialNumber()))) {
-                                    String llRefDesignator = agentOptions.explodeBOM ? "N/A" : null;
+                                boolean shouldBomExplode = snBomLower != null && snBomLower.getLlQuantity() != null
+                                        && (!Objects.isNull(agentOptions) && agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue())) &&
+                                        (agentOptions.explodeBOM || "T".equals(snBomLower.getTraceBySerialNumber()));
+                                if (shouldBomExplode) {
+                                    String llRefDesignator = !Objects.isNull(agentOptions) && agentOptions.explodeBOM ? "N/A" : null;
                                     snBomLower.setLlRefDesignator(llRefDesignator);
 
                                     int llQuantity = snBomLower.getLlQuantity().intValue();
