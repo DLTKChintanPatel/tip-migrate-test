@@ -1,4 +1,4 @@
-// LINT_TAG 82E0DB2F4E937F80A68412BB9217D9EBFF895C61095A80901F77CD822032EBC1
+// LINT_TAG 91DFBCBBCC088B7879F3FFB46D20D37B8EA1F12FB611F32A78407E5424C81CF6
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -409,6 +409,28 @@ class IpInspectInspectController extends IpInspectController {
                             this.validationData = e.row.data;
                             self.checkSkillValidation(params);
                         }
+                    }
+                };
+            } else if (e.dataField == "measure") {
+                e.editorOptions.onKeyDown = (args) => {
+                    if (args.event.keyCode == 38 || args.event.keyCode == 40 || args.event.keyCode == 13) {
+                        e.row.data.measure = args.event.target.value;
+                        self.dataModified();
+                        self.calculatePassFailQty(e.row.data);
+                        self.handleKeys(e, args);
+                    }
+                };
+            } else if (e.dataField == 'passQty' || e.dataField == 'failQty') {
+                e.editorOptions.onKeyDown = (args) => {
+                    if (args.event.keyCode == 38 || args.event.keyCode == 40 || args.event.keyCode == 13) {
+                        e.row.data[e.dataField] = args.event.target.value;
+                        self.dataModified();
+                        for (let c = 0; c < self.ipInspectInspectionGridData.length; c++) {
+                            if (self.ipInspectInspectionGridData[c].pk == e.row.data.pk) {
+                                self.criteriaStatusUpdate(self.ipInspectInspectionGridData[c]);
+                            }
+                        }
+                        self.handleKeys(e, args);
                     }
                 };
             }
@@ -1999,6 +2021,52 @@ class IpInspectInspectController extends IpInspectController {
                 break;
             }
         }
+    }
+
+    handleKeys(e, args) {
+        let selKey = e.component.getSelectedRowKeys();
+        e.component.saveEditData().done(() => {
+            if (selKey.length) {
+                var currentKey = selKey[0];
+                var index = e.component.getRowIndexByKey(currentKey);
+                if (args.event.keyCode == 38) {
+                    e.component.cancelEditData();
+                    index--;
+                } else if (args.event.keyCode == 40 || args.event.keyCode == 13) {
+                    e.component.cancelEditData();
+                    index++;
+                }
+                if (index >= 0 && index < e.component.totalCount()) {
+                    this.timeout(() => {
+                        e.component.beginUpdate();
+                        e.component.selectRowsByIndexes([ index ]);
+                        $log.info('Cell Component', e.component.getCellElement(index, e.dataField));
+                        e.component.focus(e.component.getCellElement(index, e.dataField));
+                        if (e.dataField == 'measure' && e.row.data.measurementType == 'V') {
+                            e.component.editCell(index, e.dataField);
+                        } else if (e.dataField == 'passQty' || e.dataField == 'failQty') {
+                            let overrideNoEdit = false;
+                            if (this.userData.consolidatedSecurityGroup.allowRiUseCriteriaStatus == 'T') {
+                                let statusCode = e.data.operationStatus;
+                                let opStatus = this.inspectionData.operationStati.find(item => {
+                                    return item.statusCode == statusCode;
+                                });
+                                if (opStatus && opStatus.suppressCriteriaMeasureRi == 'T') {
+                                    overrideNoEdit = true;
+                                }
+                            }
+                            if (!((e.row.data.measurementType === 'V' || (e.row.data.measurementType === 'A' && (this.countRIResultRows(e.row.data.riResultPk) != 1 || e.row.data.sampleSize <= 1)))
+                                && !overrideNoEdit)) {
+                                e.component.editCell(index, e.dataField);
+                            }
+                        }
+                        e.component.endUpdate();
+                    }, 0);
+                }
+            }
+        });
+        args.event.preventDefault();
+        args.event.stopPropagation();
     }
 
     calculatePassFailQty(data) {
