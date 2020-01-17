@@ -1,4 +1,4 @@
-// LINT_TAG C20C8AB6EB6E50C1BB1F72960FE5B2C6FB082D88561FE31A999D9B2ED332060A
+// LINT_TAG 8A9845F28BAECF921928DAE78A5B793B944F69BF691F7126FAC467B06F2EA268
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.dao.CriteriaDAO;
 import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
 import com.tiptech.tipqadatamodel.dao.ManufacturingPlanDAO;
 import com.tiptech.tipqadatamodel.dao.OperationDAO;
+import com.tiptech.tipqadatamodel.dao.SnSpecInstDAO;
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GOperationHist;
@@ -15,6 +16,7 @@ import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
 import com.tiptech.tipqadatamodel.domain.IpOperationToCrit;
 import com.tiptech.tipqadatamodel.domain.OpCritRequiredTools;
+import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.CopyOperationCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ManufacturingPlanDTO;
@@ -33,6 +35,7 @@ import com.tiptech.tipqadatamodel.dto.OperationToCommonCriteriaListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationToCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqaservices.dto.CloneOperationCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.OpCriteriaReqToolListRequestDTO;
@@ -80,6 +83,9 @@ public class OperationCodeService {
     
     @Autowired
     private ManufacturingPlanService manufacturingPlanService;
+    
+    @Autowired
+    private SnSpecInstDAO snSpecInstDAO;
     
     @Autowired
     private GRouteCodeDAO gRouteCodeDAO;
@@ -405,6 +411,106 @@ public class OperationCodeService {
         }
     }
     
+    public GOperation cloneOperationCode(CloneOperationCodeRequestDTO req) throws Exception {
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(req.getBusinessUnit());
+        
+        GOperation newOperationRecord = null;
+        GOperation existingOpCodeRecord = operationDAO.getOperation(req.getOldOperationCode(), req.getNewPlanNumber(), req.getNewPlanRevision(), businessUnitList);
+        if(!isNull(existingOpCodeRecord)){
+            // it's already been built
+            newOperationRecord = existingOpCodeRecord;
+        } else {
+            GOperation oldOperationRecord = operationDAO.getOperation(req.getOldOperationCode(), req.getOldPlanNumber(), req.getOldPlanRevision(), businessUnitList);
+            if (oldOperationRecord != null) {
+                newOperationRecord = new GOperation();
+                BeanUtils.copyProperties(oldOperationRecord, newOperationRecord);
+                newOperationRecord.setGOperationPk(0);
+                newOperationRecord.setDateModified(dateUtils.getCurrentDBDate());
+                newOperationRecord.setWhoModified(userInfo.getLoginId());
+                newOperationRecord.setHostLastImportDate(null);
+                newOperationRecord.setHostMrpType("");
+                newOperationRecord.setHostOrganization("");
+                newOperationRecord.setBusinessUnit(userInfo.getBusinessUnit());
+                newOperationRecord.setRStatus("A");
+                newOperationRecord.setRevision(1);
+                newOperationRecord.setCommonOperation("F");
+                newOperationRecord.setPlanNumber(req.getNewPlanNumber());
+                newOperationRecord.setPlanRevision(req.getNewPlanRevision());
+                newOperationRecord.setPlanApprovalStatus(req.getNewPlanApprovalStatus());
+                operationDAO.saveOrUpdateOperationCode(newOperationRecord, true, null, null);
+
+                SaveOperationCodeDataRequestDTO operationRelationDataRequest = new SaveOperationCodeDataRequestDTO();
+                operationRelationDataRequest.setOperationRecord(newOperationRecord);
+
+                // specific instructions
+                List<SnSpecInstructions> oldInstructions = gRouteCodeDAO.getSnSpecInstForOperationAndPlan(req.getOldOperationCode(),
+                                req.getOldPlan().getPartNumber(), req.getOldPlan().getPartRevision(), req.getOldPlan().getPlanNumber(), req.getOldPlan().getPlanRevision(), businessUnitList);
+                for(SnSpecInstructions instruction : oldInstructions) {
+                    instruction.setSpecInstSn(0);
+                    instruction.setSnSpecInstructionsPk(0);
+                    instruction.setSpecInstRev(1);
+                    instruction.setPlanNumber(req.getNewPlanNumber());
+                    instruction.setPlanRevision(req.getNewPlanRevision());
+                    instruction.setPartNumber(req.getNewPlan().getPartNumber());
+                    instruction.setPartRevision(req.getNewPlan().getPartRevision());
+                    instruction.setPlanApprovalStatus("NEW");
+                    instruction.setBusinessUnit(userInfo.getBusinessUnit());
+                    instruction.setStepOrder(req.getStepOrder());
+                    instruction.setStepOrderSub(req.getStepOrderSub());
+                    instruction.setWhoModified(userInfo.getLoginId());
+                    instruction.setDateModified(dateUtils.getCurrentDBDate());
+
+                    snSpecInstDAO.saveOrUpdateSnSpecInstruction(instruction);
+                }
+
+                // data capture
+                CustomElementGetRequestDTO customElementRequest = new CustomElementGetRequestDTO();
+                customElementRequest.setModuleFk(oldOperationRecord.getGOperationPk());
+                customElementRequest.setModuleRev(oldOperationRecord.getRevision());
+                customElementRequest.setModuleName("SN");
+                CustomElementGetResponseDTO customElementsForOldOperation = customDataCaptureService.getElementsByCustomRecord(customElementRequest);
+                if(customElementsForOldOperation.getCustomRecordDetail() != null) {
+                    customDataCaptureService.copyElementsToNewRecord(customElementsForOldOperation.getElements(), newOperationRecord.getGOperationPk(), newOperationRecord.getRevision(), customElementsForOldOperation.getCustomRecordDetail().getModuleName(), userInfo.getLoginId(), customElementsForOldOperation.getCustomRecordDetail().getEnableCustomDataCapture());
+                    // copy operation time lapse Data
+                    List<GOperation> oldOperationList = new ArrayList<>();
+                    oldOperationList.add(oldOperationRecord);
+                     List<GOperation> newOperationList = new ArrayList<>();
+                    newOperationList.add(newOperationRecord);
+                    customDataCaptureService.copyOperationTimeLapseEventData(oldOperationList, newOperationList);
+                }
+
+                // skill relation
+                OperationSkillRelationListResponseDTO skillLevelRelation = operationDAO.getOperationSkillRelationList(req.getOldOperationCode(),req.getOldPlanNumber(), req.getOldPlanRevision(), businessUnitList);
+                if(!isNull(skillLevelRelation) && !skillLevelRelation.getOpSkillRelationList().isEmpty()){
+                    for(OperationSkillRelationDTO record : skillLevelRelation.getOpSkillRelationList()){
+                        record.getgOperationToSkill().setBusinessUnit(userInfo.getBusinessUnit());
+                        record.getgOperationToSkill().setGOperationToSkillPk(0);
+                        record.getgOperationToSkill().setOperationCode(newOperationRecord.getOperationCode());
+                        record.getgOperationToSkill().setPlanNumber(newOperationRecord.getPlanNumber());
+                        record.getgOperationToSkill().setPlanRevision(newOperationRecord.getPlanRevision());
+                    }
+                    operationRelationDataRequest.setOpeartionCodeToSkillLevelList(skillLevelRelation.getOpSkillRelationList());
+                    saveOpCodeToSkillLevelRel(operationRelationDataRequest, businessUnitList);
+                }
+
+                // defect relation
+                OperationDefectRelationListResponseDTO defectCodeRelation = operationDAO.getOperationDefectRelationList(req.getOldOperationCode(),req.getOldPlanNumber(), req.getOldPlanRevision(), businessUnitList);
+                if(!isNull(defectCodeRelation) && !defectCodeRelation.getDefectRelationList().isEmpty()){
+                    for(OperationDefectRelationDTO record : defectCodeRelation.getDefectRelationList()){
+                        record.getgOperationDefect().setBusinessUnit(userInfo.getBusinessUnit());
+                        record.getgOperationDefect().setGOperationToSnDefectPk(0);
+                        record.getgOperationDefect().setOperationCode(newOperationRecord.getOperationCode());
+                        record.getgOperationDefect().setPlanNumber(newOperationRecord.getPlanNumber());
+                        record.getgOperationDefect().setPlanRevision(newOperationRecord.getPlanRevision());
+                    }
+                    operationRelationDataRequest.setOperationCodeToDefectCodeList(defectCodeRelation.getDefectRelationList());
+                    saveOpCodeToDefectCodeRel(operationRelationDataRequest, businessUnitList);
+                }
+            }
+        }
+        return newOperationRecord;
+    }
+    
     public SaveOperationCodeResponseDTO copyOperationCodeData(CopyOperationCodeRequestDTO request) throws SQLException{
         SaveOperationCodeResponseDTO response = new SaveOperationCodeResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
@@ -470,9 +576,9 @@ public class OperationCodeService {
             }
             
             //Pk incremented twice after saving in to he database, so we need to find the correct pk by querying the db again
-            GOperation tempNewOperationCode = operationDAO.getOperation(newOperationRecord.getOperationCode(),
-                    newOperationRecord.getPlanNumber(), newOperationRecord.getPlanRevision(), businessUnitList);
-            newOperationRecord.setGOperationPk(tempNewOperationCode.getGOperationPk());
+//            GOperation tempNewOperationCode = operationDAO.getOperation(newOperationRecord.getOperationCode(),
+//                    newOperationRecord.getPlanNumber(), newOperationRecord.getPlanRevision(), businessUnitList);
+//            newOperationRecord.setGOperationPk(tempNewOperationCode.getGOperationPk());
             //Copy custom elements
             CustomElementGetRequestDTO customElementRequest = new CustomElementGetRequestDTO();
             customElementRequest.setModuleFk(oldOperationRecord.getGOperationPk());

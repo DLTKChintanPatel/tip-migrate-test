@@ -1,4 +1,4 @@
-// LINT_TAG B862E07CABDE6236E33445FA2D8C1660C06E690197DBCED05B6016080DCA77D
+// LINT_TAG 33C5BFC15597247CC4A44DFD338224537C78007C64C95B6347F98DB4CC894D32
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -31,7 +31,6 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 import org.hibernate.Criteria;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
@@ -40,6 +39,7 @@ import org.hibernate.criterion.Projection;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -572,7 +572,7 @@ public class OperationDAO extends BaseDAO {
         if(operationCodeIds != null && operationCodeIds.size() > 0) {
             sb.append(" WHERE A.OPERATION_CODE IN ( :operationCodeIds )");
         }
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameterList("businessUnitList", businessUnitList);
         if(operationCodeIds != null && operationCodeIds.size() > 0) {
            query.setParameterList("operationCodeIds", operationCodeIds); 
@@ -768,7 +768,7 @@ public class OperationDAO extends BaseDAO {
         sb.append("ORDER BY OPERATION_CODE\n");
                 
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("operationCode", operationCode);
         if(planNumber != null) {
             query.setParameter("planNumber", planNumber);
@@ -819,7 +819,7 @@ public class OperationDAO extends BaseDAO {
 //                    "WHERE OP.BUSINESS_UNIT IN (:businessUnitList)");
 //                
 //        Session session = sessionFactory.getCurrentSession();
-//        SQLQuery query = session.createSQLQuery(sb.toString());
+//        NativeQuery query = session.createNativeQuery(sb.toString());
 //        query.setParameter("operationCodesPk", operationCodesPk);
 //        query.setParameterList("businessUnitList", businessUnitList);
 //        List<Object[]> results = query.list();        
@@ -870,7 +870,7 @@ public class OperationDAO extends BaseDAO {
         sb.append("ORDER BY OPERATION_CODE\n");
         
         Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("operationCode", operationCode);
         if(planNumber != null) {
             query.setParameter("planNumber", planNumber);
@@ -904,6 +904,11 @@ public class OperationDAO extends BaseDAO {
         cr.add(Restrictions.eq("operationCode", operationCode));
         List<GOperationHist> resultList = cr.list();
         return resultList;
+    }
+    
+    public Boolean saveOrUpdateOperationCode(GOperation operationRecord, boolean isNew) {
+        Session session = sessionFactory.getCurrentSession();
+        return saveOrUpdateOperationCode(session, operationRecord, isNew);
     }
     
     public Boolean saveOrUpdateOperationCode(Session session, GOperation operationRecord, boolean isNew) {
@@ -1420,7 +1425,7 @@ public class OperationDAO extends BaseDAO {
         } else {
             sb.append(" AND C.PLAN_REVISION = :planRevision ");
         }
-        SQLQuery query = session.createSQLQuery(sb.toString()).addEntity(GOperation.class);
+        NativeQuery query = session.createNativeQuery(sb.toString()).addEntity(GOperation.class);
         query.setParameterList("businessUnitList", businessUnitList);
         if(planNumber != null) {            
             query.setParameter("planNumber", planNumber);
@@ -1452,7 +1457,7 @@ public class OperationDAO extends BaseDAO {
         sb.append(" WHERE A.R_STATUS = 'A' ");
         sb.append(" AND A.BUSINESS_UNIT IN (:businessUnitList) ");
         sb.append(" AND C.COMMON_OPERATION = 'T' ");
-        SQLQuery query = session.createSQLQuery(sb.toString()).addEntity(GOperation.class);
+        NativeQuery query = session.createNativeQuery(sb.toString()).addEntity(GOperation.class);
         query.setParameterList("businessUnitList", businessUnitList);
         
         operationList = query.list();
