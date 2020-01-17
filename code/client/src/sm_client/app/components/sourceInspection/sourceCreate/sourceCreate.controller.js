@@ -1,10 +1,11 @@
-// LINT_TAG 3EF1E4779D5F499B1F02B541FEE60ACB9B861E7ACE1A86A753CC55A7C0AC32C4
+// LINT_TAG 57BBB205D4C61420E9202C38AE9B711BA2A75DA96A273F46D593A429889B1F70
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
 import { openPoNumberFindForm } from '../../common/poNumberFindForm/poNumberFindForm.controller';
 import { openManufacturerFindForm } from '../../common/manufacturerFindForm/manufacturerFindForm.controller';
+import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 
 let parentScope;
 let childScope;
@@ -592,6 +593,18 @@ class SourceCreateController extends ComponentController {
         this.poLineNumber = selectedRow[0].poLine;
         this.releaseNum = selectedRow[0].releaseNum;
         this.populateFields();
+    }
+
+    insertPartNumber() {
+        openPartNumberFindForm(this, true);
+    }
+
+    partNumberFindFormGridClickOK(selectedRow) {
+        angular.element('#partNumberQuery').modal('hide');
+        if (selectedRow && selectedRow.length > 0 && selectedRow[0]) {
+            this.siPoPartNumber = selectedRow[0].partNumber;
+            this.siPoPartRevision = selectedRow[0].partRevision;
+        }
     }
 
     getSiIdentificationData(params, lockRecord) {
