@@ -46,6 +46,7 @@ public class MainMenu extends JFrame {
         setResizable(false);
         setTitle("Db Updater");
         setSize(650, 600);
+        setLocationRelativeTo(null);
         JPanel panel = new JPanel(null);
         panel.setBounds(0,0,650,600);
         JPanel leftPanel = createLeftPanel();
@@ -61,7 +62,7 @@ public class MainMenu extends JFrame {
 
         connectToDatabaseButton = new JButton("Checking Connection ... ");
         connectToDatabaseButton.setFont(new Font("Arial",Font.PLAIN,10));
-        connectToDatabaseButton.setBounds(5,10,180,40);
+        connectToDatabaseButton.setBounds(5,10,190,40);
         connectToDatabaseButton.setEnabled(false);
         connectToDatabaseButton.setActionCommand("connect");
         connectToDatabaseButton.addActionListener(actionListeners);
@@ -69,7 +70,7 @@ public class MainMenu extends JFrame {
 
         updateDatabaseButton = new JButton("Update");
         updateDatabaseButton.setFont(new Font("Arial",Font.PLAIN,10));
-        updateDatabaseButton.setBounds(270,10,180,40);
+        updateDatabaseButton.setBounds(260,10,190,40);
         updateDatabaseButton.setActionCommand("update");
         updateDatabaseButton.setEnabled(false);
         updateDatabaseButton.addActionListener(actionListeners);
@@ -121,14 +122,14 @@ public class MainMenu extends JFrame {
 
         applyLicenceButton = new JButton("Apply License");
         applyLicenceButton.setFont(new Font("Arial",Font.PLAIN,10));
-        applyLicenceButton.setBounds(15,130,150,35);
+        applyLicenceButton.setBounds(15,150,150,35);
         applyLicenceButton.setActionCommand("license");
         applyLicenceButton.addActionListener(actionListeners);
         rightPanel.add(applyLicenceButton);
 
         createNewDatabaseButton = new JButton("Create New Database");
         createNewDatabaseButton.setFont(new Font("Arial",Font.PLAIN,10));
-        createNewDatabaseButton.setBounds(15,170,150,35);
+        createNewDatabaseButton.setBounds(15,210,150,35);
         createNewDatabaseButton.setActionCommand("create");
         createNewDatabaseButton.addActionListener(actionListeners);
         rightPanel.add(createNewDatabaseButton);
@@ -163,7 +164,7 @@ public class MainMenu extends JFrame {
                     "The Connected Database is a lower version than the TIPQA Application. Would you like to Update the Database to "+ tipqaVersion,
                     "Warning!", JOptionPane.OK_CANCEL_OPTION);
 
-            updateDatabaseButton.setText("Update To Version "+ tipqaVersion);
+            updateDatabaseButton.setText("Update to: "+ tipqaVersion);
             updateDatabaseButton.setEnabled(true);
             if(input == 0) {
                 updateDatabaseButton.doClick();
@@ -208,7 +209,7 @@ public class MainMenu extends JFrame {
 					continue;
 				}
                 if("Build-Number".equalsIgnoreCase(splittedLine[0])) {
-                    return splittedLine[1].split("-")[0];
+                    return splittedLine[1];
                 }
             }
             return  null;

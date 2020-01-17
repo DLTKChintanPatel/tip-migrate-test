@@ -26,10 +26,13 @@ import java.util.Enumeration;
 import java.util.List;
 import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 public class CreateDatabaseActionListeners implements ActionListener {
     private CreateNewDatabase createNewDatabaseGUI;
     private MainMenu mainMenu;
+    private Thread createNewDatabaseThread;
 
     public CreateDatabaseActionListeners(CreateNewDatabase createNewDatabase, MainMenu mainMenu) {
         this.createNewDatabaseGUI = createNewDatabase;
@@ -49,7 +52,24 @@ public class CreateDatabaseActionListeners implements ActionListener {
                 createNewDatabaseGUI.dispose();
                 break;
             case "finish":
-                performFinishButtonClick();
+                createNewDatabaseGUI.dispose();
+                if(createNewDatabaseThread != null) {
+                    showError("Database Creating is already in progress. Please Wait for it to finish");
+                    return;
+                }
+                createNewDatabaseThread = new Thread() {
+                    public void run() {
+                        try {
+                            performFinishButtonClick();
+                        } catch (Throwable ex) {
+                            Logger.getLogger(MainMenuActionListeners.class.getName()).log(Level.SEVERE, null, ex);
+                        } finally {
+                            createNewDatabaseThread = null;
+                        }
+
+                    }
+                };
+                createNewDatabaseThread.start();
                 break;
             case "newuser":
                 perFormNewUserCheckboxClick();

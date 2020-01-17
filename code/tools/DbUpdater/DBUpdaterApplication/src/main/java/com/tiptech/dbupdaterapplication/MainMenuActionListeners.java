@@ -35,6 +35,9 @@ import java.util.logging.Logger;
 
 public class MainMenuActionListeners implements ActionListener {
     private MainMenu mainMenu;
+    private Thread updateDatabaseThread =  null;
+    private Thread connectDatabaseThread =  null;
+    private Thread licenseDatabaseThread =  null;
     private Thread compareDatabaseThread =  null;
 
     public MainMenuActionListeners(MainMenu mainMenu) {
@@ -48,21 +51,69 @@ public class MainMenuActionListeners implements ActionListener {
                 new CreateNewDatabase(mainMenu);
                 break;
             case "update":
-                boolean successfullyUpdated = update();
-                if(successfullyUpdated) {
-                    mainMenu.checkVersion();
+                if(updateDatabaseThread != null) {
+                    showError("Updating database is already in progress. Please Wait for it to finish");
+                    return;
                 }
+                updateDatabaseThread = new Thread() {
+                    public void run() {
+                        try {
+                            boolean successfullyUpdated = update();
+                            if(successfullyUpdated) {
+                                mainMenu.checkVersion();
+                            }
+                        } catch (Throwable ex) {
+                            Logger.getLogger(MainMenuActionListeners.class.getName()).log(Level.SEVERE, null, ex);
+                        } finally {
+                            updateDatabaseThread = null;
+                        }
+
+                    }
+                };
+                updateDatabaseThread.start();
                 break;
             case "connect":
-                new ConnectToDatabase(mainMenu);
+                if(connectDatabaseThread != null) {
+                    showError("Connecting database is already in progress. Please Wait for it to finish");
+                    return;
+                }
+                connectDatabaseThread = new Thread() {
+                    public void run() {
+                        try {
+                            new ConnectToDatabase(mainMenu);
+                        } catch (Throwable ex) {
+                            Logger.getLogger(MainMenuActionListeners.class.getName()).log(Level.SEVERE, null, ex);
+                        } finally {
+                            connectDatabaseThread = null;
+                        }
+
+                    }
+                };
+                connectDatabaseThread.start();
                 break;
             case "license":
-                applyLicense();
+                if(licenseDatabaseThread != null) {
+                    showError("Applying license is already in progress. Please Wait for it to finish");
+                    return;
+                }
+                licenseDatabaseThread = new Thread() {
+                    public void run() {
+                        try {
+                            applyLicense();
+                        } catch (Throwable ex) {
+                            Logger.getLogger(MainMenuActionListeners.class.getName()).log(Level.SEVERE, null, ex);
+                        } finally {
+                            licenseDatabaseThread = null;
+                        }
+
+                    }
+                };
+                licenseDatabaseThread.start();
                 break;
             case "compare":
             {
                 if(compareDatabaseThread != null) {
-                    showError("Database Comparing is already in progress. Please Wait for it to finish");
+                    showError("Comparing database is already in progress. Please Wait for it to finish");
                     return;
                 }
                 compareDatabaseThread = new Thread() {

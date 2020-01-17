@@ -62,6 +62,7 @@ public class ConnectToDatabase extends ConnectionGUI {
 
         add(connectionPanel);
         setSize(Settings.WINDOW_WIDTH,Settings.WINDOW_HEIGHT);
+        setLocationRelativeTo(null);
         setLayout(null);
         setVisible(true);
         setResizable(false);
