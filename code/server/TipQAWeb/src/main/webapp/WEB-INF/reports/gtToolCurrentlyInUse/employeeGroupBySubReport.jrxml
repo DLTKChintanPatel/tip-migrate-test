@@ -97,7 +97,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Stock Room"]]></textFieldExpression>
 			</textField>
-			<textField pattern="M/d/yy">
+			<textField isStretchWithOverflow="true" pattern="M/d/yy">
 				<reportElement positionType="Float" x="236" y="3" width="71" height="47" uuid="624bf091-e823-4c4b-8994-173331913448">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
@@ -109,28 +109,28 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Stock Room Location"]]></textFieldExpression>
 			</textField>
-			<textField pattern="M/d/yy">
-				<reportElement positionType="Float" x="322" y="3" width="71" height="47" uuid="c58d38c7-7d02-42a4-8285-76b10adadd8a"/>
+			<textField>
+				<reportElement positionType="Float" x="322" y="3" width="75" height="47" uuid="a585817c-23c2-433d-96db-6654d8dcece0"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
-				<textElement textAlignment="Center" verticalAlignment="Bottom">
+				<textElement textAlignment="Center" verticalAlignment="Bottom" markup="none">
 					<font size="10" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Issued To Location Code"]]></textFieldExpression>
 			</textField>
-			<textField pattern="M/d/yy">
-				<reportElement positionType="Float" x="409" y="3" width="64" height="47" uuid="97dc64b4-fe9d-4eab-8b73-4d14968b1e39"/>
+			<textField>
+				<reportElement positionType="Float" x="406" y="3" width="66" height="47" uuid="bf555493-36cb-4277-92cf-673ba6ae82e7"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
-				<textElement textAlignment="Center" verticalAlignment="Bottom">
+				<textElement textAlignment="Center" verticalAlignment="Bottom" markup="none">
 					<font size="10" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA["Work Order"]]></textFieldExpression>
 			</textField>
 			<textField pattern="M/d/yy">
-				<reportElement positionType="Float" x="490" y="3" width="67" height="47" uuid="2409c2cc-702d-4caf-91d3-a1a1dde1593f"/>
+				<reportElement positionType="Float" x="487" y="3" width="67" height="47" uuid="2409c2cc-702d-4caf-91d3-a1a1dde1593f"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>

@@ -51,7 +51,7 @@
 					<textFieldExpression><![CDATA[$F{groupByName}]]></textFieldExpression>
 				</textField>
 				<textField pattern="M/d/yy" isBlankWhenNull="true">
-					<reportElement positionType="Float" x="97" y="10" width="115" height="15" uuid="11783002-ec77-4aa2-b480-ad4df1345b3a"/>
+					<reportElement positionType="Float" x="97" y="10" width="136" height="15" uuid="11783002-ec77-4aa2-b480-ad4df1345b3a"/>
 					<textElement textAlignment="Center">
 						<font size="10" isBold="true"/>
 					</textElement>
@@ -80,7 +80,7 @@
 				<textFieldExpression><![CDATA["Stock Room"]]></textFieldExpression>
 			</textField>
 			<textField pattern="M/d/yy">
-				<reportElement positionType="Float" x="25" y="42" width="50" height="47" uuid="624bf091-e823-4c4b-8994-173331913448">
+				<reportElement positionType="Float" x="26" y="42" width="48" height="47" uuid="624bf091-e823-4c4b-8994-173331913448">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<box>
@@ -92,7 +92,7 @@
 				<textFieldExpression><![CDATA["Stock Room Location"]]></textFieldExpression>
 			</textField>
 			<textField pattern="M/d/yy">
-				<reportElement positionType="Float" x="160" y="42" width="52" height="47" uuid="c58d38c7-7d02-42a4-8285-76b10adadd8a"/>
+				<reportElement positionType="Float" x="161" y="42" width="52" height="47" uuid="c58d38c7-7d02-42a4-8285-76b10adadd8a"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
@@ -102,7 +102,7 @@
 				<textFieldExpression><![CDATA["Qunantity"]]></textFieldExpression>
 			</textField>
 			<textField pattern="M/d/yy">
-				<reportElement positionType="Float" x="212" y="42" width="49" height="47" uuid="97dc64b4-fe9d-4eab-8b73-4d14968b1e39"/>
+				<reportElement positionType="Float" x="214" y="42" width="49" height="47" uuid="97dc64b4-fe9d-4eab-8b73-4d14968b1e39"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
@@ -122,7 +122,7 @@
 				<textFieldExpression><![CDATA["Date Taken"]]></textFieldExpression>
 			</textField>
 			<textField pattern="M/d/yy">
-				<reportElement positionType="Float" x="108" y="42" width="51" height="47" uuid="c14cef10-659c-485a-a01f-90066044f27a"/>
+				<reportElement positionType="Float" x="109" y="42" width="51" height="47" uuid="c14cef10-659c-485a-a01f-90066044f27a"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
@@ -165,7 +165,7 @@
 				<textFieldExpression><![CDATA["Stock Room"]]></textFieldExpression>
 			</textField>
 			<textField pattern="M/d/yy">
-				<reportElement positionType="Float" x="453" y="42" width="53" height="47" uuid="8ca2a273-c0bb-41cf-ae04-3cb661d391c4"/>
+				<reportElement positionType="Float" x="455" y="42" width="53" height="47" uuid="8ca2a273-c0bb-41cf-ae04-3cb661d391c4"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
@@ -175,7 +175,7 @@
 				<textFieldExpression><![CDATA["Qunantity"]]></textFieldExpression>
 			</textField>
 			<textField pattern="M/d/yy">
-				<reportElement positionType="Float" x="272" y="42" width="46" height="47" uuid="637737f8-42fe-4841-8075-5bbf1b49e6fb"/>
+				<reportElement positionType="Float" x="270" y="42" width="46" height="47" uuid="637737f8-42fe-4841-8075-5bbf1b49e6fb"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
@@ -185,7 +185,7 @@
 				<textFieldExpression><![CDATA["Date Taken"]]></textFieldExpression>
 			</textField>
 			<textField pattern="M/d/yy">
-				<reportElement positionType="Float" x="318" y="42" width="53" height="47" uuid="2e4563dd-6490-4a64-87a1-5e39a59c23e6">
+				<reportElement positionType="Float" x="317" y="42" width="53" height="47" uuid="2e4563dd-6490-4a64-87a1-5e39a59c23e6">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<box>
@@ -197,7 +197,7 @@
 				<textFieldExpression><![CDATA["Stock Room Location"]]></textFieldExpression>
 			</textField>
 			<textField pattern="M/d/yy">
-				<reportElement positionType="Float" x="404" y="42" width="49" height="47" uuid="40e62d65-e6fc-4abf-976d-4623f5bde4fa"/>
+				<reportElement positionType="Float" x="405" y="42" width="49" height="47" uuid="40e62d65-e6fc-4abf-976d-4623f5bde4fa"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
@@ -207,7 +207,7 @@
 				<textFieldExpression><![CDATA["Employee"]]></textFieldExpression>
 			</textField>
 			<textField pattern="M/d/yy">
-				<reportElement positionType="Float" x="506" y="42" width="52" height="47" uuid="f1834969-d594-4c3a-8814-519756f09691"/>
+				<reportElement positionType="Float" x="509" y="42" width="52" height="47" uuid="f1834969-d594-4c3a-8814-519756f09691"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>

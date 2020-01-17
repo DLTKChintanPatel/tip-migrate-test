@@ -35,9 +35,9 @@
 	<field name="subReportsWithGroupBy" class="java.util.ArrayList"/>
 	<field name="subReportsWithOutGroupBy" class="java.util.ArrayList"/>
 	<field name="transferredGroupByList" class="java.util.ArrayList"/>
-	<group name="dynamicGroup">
+	<group name="dynamicGroup" isReprintHeaderOnEachPage="true">
 		<groupHeader>
-			<band height="32">
+			<band height="30">
 				<rectangle>
 					<reportElement x="-14" y="1" width="481" height="24" backcolor="#CCCCCC" uuid="ead205c8-8770-43f4-9d1d-f55c6b546762"/>
 				</rectangle>
@@ -53,13 +53,13 @@
 					<textElement>
 						<font isBold="true"/>
 					</textElement>
-					<text><![CDATA[Asset Type:]]></text>
+					<text><![CDATA[Asset Type]]></text>
 				</staticText>
 			</band>
 		</groupHeader>
 	</group>
 	<detail>
-		<band height="52" splitType="Stretch">
+		<band height="51" splitType="Stretch">
 			<printWhenExpression><![CDATA[new Boolean($F{groupBy}!= null)]]></printWhenExpression>
 			<subreport>
 				<reportElement x="-20" y="0" width="555" height="50" uuid="83ea2176-f98d-42e1-b37a-0b269afe4595">
@@ -69,11 +69,11 @@
 				<subreportExpression><![CDATA["factoryCodeGroupBySubReport.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
-		<band height="52">
+		<band height="50">
 			<printWhenExpression><![CDATA[new Boolean($F{groupBy} == null
     && "S".equals($F{transaction}))]]></printWhenExpression>
 			<subreport>
-				<reportElement x="-20" y="2" width="555" height="50" uuid="b379124b-6548-4579-b2c2-55dce6751259">
+				<reportElement x="-20" y="0" width="555" height="50" uuid="b379124b-6548-4579-b2c2-55dce6751259">
 					<printWhenExpression><![CDATA[new Boolean($F{groupBy} == null
     && "S".equals($F{transaction}))]]></printWhenExpression>
 				</reportElement>
