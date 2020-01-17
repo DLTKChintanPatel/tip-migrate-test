@@ -1,4 +1,4 @@
-// LINT_TAG 5BC83BEA5BA57ADA50573412120D32B922FE3C2BC1BAF471B30F8CD068827418
+// LINT_TAG 37384F5F76D87A1085D139FBA9CFB5D7EB3395A51A694712199CADF881518AF
 'use strict';
 import MdManufacturingPlanRoutingController from '../mdManufacturingPlanRouting.controller';
 import $log from 'hlog';
@@ -40,9 +40,9 @@ class MdManufacturingPlanRoutingRouteController extends MdManufacturingPlanRouti
                 event.preventDefault();
                 this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                 angular.element('#generalRoutingOpWarningModal').modal('show');
-            } else if (!this.getGoingToState().includes("routing") && this.canAddToPlan() && !this.continueWithoutSaving) {
-                let goingToStateWithoutSaving = this.getGoingToState();
-                $log.info("goingtostate=", this.getGoingToState());
+            } else if (!toState.name.includes("routing") && this.canAddToPlan() && !this.continueWithoutSaving) {
+                let goingToStateWithoutSaving = toState.name;
+                $log.info("goingtostate=", toState.name);
                 event.preventDefault();
                 this.messageDialogBoxService.show(this.vari[0].WARN_ON_NO_ADD_TO_PLAN, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
                     if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
