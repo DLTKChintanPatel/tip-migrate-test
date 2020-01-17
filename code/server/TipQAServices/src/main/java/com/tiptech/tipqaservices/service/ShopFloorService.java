@@ -1,4 +1,4 @@
-// LINT_TAG 609862F6F4694B7CDB93436D7A1EA86F29B52F1F518E8A841DEFFB4C06531F6B
+// LINT_TAG 6152317F9DFC3BEA1B6BF69A64E459999360381AE5290207F8608983F562302D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -848,6 +848,17 @@ public class ShopFloorService {
                 workOrder.setRouteRev(workOrder.getRouteRev() + 1);
                 workOrderDAO.saveGWorkOrders(workOrder);
                 response.setPlanApprovalStatus("NEW");
+            }
+            
+            if (!isNull(specificInstructionToSave.getOperationCode()) && !isNull(specificInstructionToSave.getStepOrder()) && !isNull(specificInstructionToSave.getStepOrderSub())) {
+                GWorkOrderOperationSteps operationStep = workOrderDAO.getGWorkOrderOperationStep(specificInstructionToSave.getWorkOrder(), specificInstructionToSave.getOperationCode(), 
+                        specificInstructionToSave.getStepOrder().toString(), specificInstructionToSave.getStepOrderSub().toString(), specificInstructionToSave.getBusinessUnit(), "");
+                if (!isNull(operationStep)) {
+                    operationStep.setDateModifiedStep(dateUtils.getCurrentDBDate());
+                    operationStep.setWhoModifiedStep(userInfo.getLoginId());
+                    operationStep.setPlanApprovalStatus("NEW");
+                    workOrderDAO.saveGWorkOrderOperationSteps(operationStep);
+                }
             }
             
             if(!isNull(request.isIsFromManufacturingPlan()) && request.isIsFromManufacturingPlan()) {
@@ -3084,6 +3095,10 @@ public class ShopFloorService {
             instructionList = instructionList.stream()
                     .filter(inst -> instructionsExt.stream().filter(ext -> ext.getSpecInstSn() == inst.getSpecInstSn() ).findFirst().isPresent())
                     .collect(Collectors.toList());
+            instructionList.stream().forEach(inst -> {
+                inst.setPlanNumber(req.getPlanNumber());
+                inst.setPlanRevision(req.getPlanRevision());
+            });
         }
 
        response.setSpecInstructionList(instructionList);
