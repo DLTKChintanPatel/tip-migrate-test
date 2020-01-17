@@ -1,4 +1,4 @@
-// LINT_TAG 528EF322A8E1328048EA50CFD30F2B04EE78F33D5BD95C98ED9C6EF5719892BE
+// LINT_TAG 9835F4AD6D07D071E2DAE9A3421EDE540F56AFECBB4BA80928A65E19E9E57B7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5304,7 +5304,8 @@ public class InterfaceToTipQaDAO {
                     TmPersonnelBumAudit tmPersonnelBumAudit = new TmPersonnelBumAudit();
                     copyProperties(tmPersonnelBum, tmPersonnelBumAudit, getNullPropertyNames(tmPersonnelBum));
                     tmPersonnelBumAudit.setAllowBuAccess("T");
-                    tmPersonnelBumAuditDAO.saveOrUpdateTmPersonnelBumAudit(tmPersonnelBumAudit, newRecord, logId, agentInfo, logs);
+                    Boolean tmPersonnelBumAuditNewRecord = !(tmPersonnelBumAudit.getTmPersonnelBumAuditPk() > 0L);
+                    tmPersonnelBumAuditDAO.saveOrUpdateTmPersonnelBumAudit(tmPersonnelBumAudit, tmPersonnelBumAuditNewRecord, logId, agentInfo, logs);
 
                     /*Inserting into AcIdsBum*/
                     if (acIds != null) {
