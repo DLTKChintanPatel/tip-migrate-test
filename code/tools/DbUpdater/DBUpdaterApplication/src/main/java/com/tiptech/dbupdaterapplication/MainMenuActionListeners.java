@@ -185,8 +185,7 @@ public class MainMenuActionListeners implements ActionListener {
 
                 Log.appendLog("License  file "
                         + fd.getFile()
-                        + " applied sucessfully");
-                Log.appendLog("License  file " + fd.getFile() +  " applied sucessfully");
+                        + " applied successfully");
             } catch (IOException ex) {
                 ex.printStackTrace();
             } catch (SQLException ex) {
