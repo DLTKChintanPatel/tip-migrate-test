@@ -1,5 +1,5 @@
 
-// LINT_TAG 315F9E3B703BB4169F8237A09BB1ED69605EFA6454E6C8858B48AE202BF35FEE
+// LINT_TAG B9B5A1A08836F7305482D2CC8878A36A4D8A98F6F4A3D25AA036EB2C340BE57A
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1359,15 +1359,46 @@ public class NotificationTemplateService {
                     emailMsg.setSentDate(dateUtils.getCurrentDBDate());
                     emailMsg.setBothMessageText(successMessage);
                 } catch (Exception e) {
+                    String errorMessageHeader = "Error Processing TCM Material Over Consumption Notification for Work Order: <WO>, Component: <CMP>\n";
                     if(e.getMessage().equals("HAS_NO_EMAIL_ADDRESS")) {
                         EmailNotificationSuccessOrErrorMessageDTO errorMsgDTO = new EmailNotificationSuccessOrErrorMessageDTO();
-                        errorMsgDTO.setErrorMsg("Planner <LOGIN> does not have an associated Email Address");
+                        errorMsgDTO.setErrorMsg(errorMessageHeader 
+                                +"Planner <LOGIN> does not have an associated Email Address");
                         errorMsgDTO.setLoginId(planner.getLoginid());
+                        errorMsgDTO.setWorkOrder(lotTransactionDetails != null ?
+                            lotTransactionDetails.getWorkOrder() : 
+                            (snTransactionDetails != null ? 
+                                    snTransactionDetails.getWorkOrder() : null));
+                        errorMsgDTO.setPartNumber(lotTransactionDetails != null ?
+                            (lotTransactionDetails.getTransactionRecord() != null ?
+                                    lotTransactionDetails.getTransactionRecord().getPartNumber() : null) : 
+                            (snTransactionDetails != null ? 
+                                    (snTransactionDetails.getTransactionRecord() != null ?
+                                    snTransactionDetails.getTransactionRecord().getPartNumber() : null)
+                                    : null));
                         String errorMessage = formEmailNotificationSuccessOrErrorMsg(errorMsgDTO, false);
                         emailMsg.setrStatus("E");
                         emailMsg.setSentDate(dateUtils.getCurrentDBDate());
                         emailMsg.setBothMessageText(errorMessage);
                     } else {
+                        EmailNotificationSuccessOrErrorMessageDTO errorMsgDTO = new EmailNotificationSuccessOrErrorMessageDTO();
+                        errorMsgDTO.setErrorMsg(errorMessageHeader 
+                                +e.getMessage());
+                        errorMsgDTO.setWorkOrder(lotTransactionDetails != null ?
+                            lotTransactionDetails.getWorkOrder() : 
+                            (snTransactionDetails != null ? 
+                                    snTransactionDetails.getWorkOrder() : null));
+                        errorMsgDTO.setPartNumber(lotTransactionDetails != null ?
+                            (lotTransactionDetails.getTransactionRecord() != null ?
+                                    lotTransactionDetails.getTransactionRecord().getPartNumber() : null) : 
+                            (snTransactionDetails != null ? 
+                                    (snTransactionDetails.getTransactionRecord() != null ?
+                                    snTransactionDetails.getTransactionRecord().getPartNumber() : null)
+                                    : null));
+                        String errorMessage = formEmailNotificationSuccessOrErrorMsg(errorMsgDTO, false);
+                        emailMsg.setrStatus("E");
+                        emailMsg.setSentDate(dateUtils.getCurrentDBDate());
+                        emailMsg.setBothMessageText(errorMessage);
                         logger.error("Email not sent",e);
                     }
                 }

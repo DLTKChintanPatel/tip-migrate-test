@@ -1,4 +1,4 @@
-// LINT_TAG 640452D9EB7480AFF564A3A2A34AE831D61DDDFC7FC9748E4951452832B84C6D
+// LINT_TAG 609862F6F4694B7CDB93436D7A1EA86F29B52F1F518E8A841DEFFB4C06531F6B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3642,15 +3642,18 @@ public class ShopFloorService {
     private void initiateTransactionEmailNotification(UpdateLotTransactionRecordRequestDTO lotTransactionDetails, 
         UpdateSnTransactionRecordRequestDTO snTransactionDetails) throws Exception {
         String upperLevelWorkOrderPartNumber = "";
+        String lowerLevelPartNumber = "";
         String businessUnit = userInfo.getBusinessUnit();
         if(lotTransactionDetails != null) {
             upperLevelWorkOrderPartNumber = lotTransactionDetails.getUpperLevelWorkOrderPartNumber();
+            lowerLevelPartNumber = lotTransactionDetails.getLowerLevelPartNumber();
         } else if(snTransactionDetails != null) {
             upperLevelWorkOrderPartNumber = snTransactionDetails.getUpperLevelWorkOrderPartNumber();
+            lowerLevelPartNumber = snTransactionDetails.getLowerLevelPartNumber();
         }
         List<String> buList = new ArrayList();
         buList.add(businessUnit);
-        GItemMasterExt itemExt = itemDAO.getItemMasterExt(upperLevelWorkOrderPartNumber, businessUnit);
+        GItemMasterExt itemExt = itemDAO.getItemMasterExt(lowerLevelPartNumber, businessUnit);
         if(itemExt != null && itemExt.getSendBuyerMatOverConsNotif().equals("T")) {
             GItemMaster partDetails = itemDAO.getItemMaster(upperLevelWorkOrderPartNumber,
                     businessUnit);
