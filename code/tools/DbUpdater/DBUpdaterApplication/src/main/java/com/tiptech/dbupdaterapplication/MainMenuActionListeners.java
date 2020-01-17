@@ -102,13 +102,39 @@ public class MainMenuActionListeners implements ActionListener {
                 Log.appendLog("Applying License");
                 String content = new String(Files.readAllBytes(Paths.get(filePath)), StandardCharsets.UTF_8);
                 ConnectionSettings connectionSettings = DatabaseConnection.generateConnection();
-                Connection connection = DatabaseConnection.makeConnection(connectionSettings);
+                DatabaseConnection.runSQLScripts(connectionSettings,
+                        connectionSettings.getDatabaseType(), "OtherScripts");
 
-                //Creating License related table if it is not exist in database.
-                DatabaseConnection.runSQLScripts(connectionSettings,connectionSettings.getDatabaseType(),"OtherScripts");
+                if (DatabaseConnection.TYPE_ORACLE
+                        .equals(connectionSettings.getDatabaseType())) {
 
-                DatabaseConnection.runSql(connection,content);
-                connection.close();
+                    /*Running ORACLE licence with jdbc instead of sqlplus,
+                    as the file content does not have 'exit' statement, 
+                    which hangs the sqlplus
+                    */
+                    Connection connection
+                            = DatabaseConnection.makeConnection(connectionSettings);
+                    DatabaseConnection.runSql(connection, content);
+                    connection.close();
+                } else {
+                    /*Running MSSQL licence with sqlcmd as the file content 
+                    have 'go' statement, which is not supported by jdbc
+                    */
+                    String serverName = DatabaseConnection.
+                            getServerNameFromConnectionSettings(
+                                    connectionSettings.getDatabaseType(),
+                                    connectionSettings);
+                    File file = new File(filePath);
+                    Runtime rt = Runtime.getRuntime();
+
+                    DatabaseConnection.runSQLFile(connectionSettings,
+                            serverName,
+                            file, rt);
+                }
+
+                Log.appendLog("License  file "
+                        + fd.getFile()
+                        + " applied sucessfully");
                 Log.appendLog("License  file " + fd.getFile() +  " applied sucessfully");
             } catch (IOException ex) {
                 ex.printStackTrace();

@@ -21,6 +21,9 @@ import java.util.Properties;
 
 public class DatabaseConnection {
 
+    public static final String TYPE_ORACLE = "oracle";
+    public static final String TYPE_MSSQL = "mssql";
+
 
     public static void runSql(Connection connection, String sql) throws SQLException {
         Statement stmt = connection.createStatement();
@@ -91,30 +94,7 @@ public class DatabaseConnection {
         if(connectionSettings == null) {
 			return;
 		}
-        String serverName = null;
-        if("mssql".equalsIgnoreCase(databaseType)) {
-            String connectionString = connectionSettings.getConnectionUrl();
-            connectionString = connectionString.replace("jdbc:sqlserver://","");
-            if(connectionString.contains("databaseName")) {
-                connectionString = connectionString.split(";databaseName")[0];
-            }
-            String [] connectionUrl = connectionString.split(";instanceName=");
-            serverName = connectionSettings.getConnectionUrl();
-
-            if (connectionUrl.length == 2) {
-                serverName = connectionUrl[0] + "\\" + connectionUrl[1];
-            }
-        } else {
-            String connectionUrl = connectionSettings.getConnectionUrl();
-            if(!connectionUrl.contains("jdbc:oracle:thin:@")) {
-                connectionUrl = "jdbc:oracle:thin:@" + connectionUrl;
-            }
-            String[] splittedConnectionUrl = connectionUrl.split(":");
-            serverName = "//" + splittedConnectionUrl[3].substring(1)+":" + splittedConnectionUrl[4];
-            if(splittedConnectionUrl.length == 6) {
-                serverName+= "/" + splittedConnectionUrl[5];
-            }
-        }
+        String serverName = getServerNameFromConnectionSettings(databaseType, connectionSettings);
 
         String currentDirectory = Settings.directory;
         String folderPath = currentDirectory+"\\WEB-INF\\database_scripts\\" + directoryName;
@@ -163,46 +143,82 @@ public class DatabaseConnection {
 
         for(File file : listOfFiles) {
             if (file.isFile()) {
-                try {
-                    if(connectionSettings.getDatabaseType().equalsIgnoreCase("mssql")) {
-                        sqlCommand = "sqlcmd -S " + serverName + "  -U  " + connectionSettings.getUserName() + "  -P " + connectionSettings.getPassword() + " -d " + connectionSettings.getDatabaseName() + " -i \"" + file.getAbsolutePath() + "\"  -b -r ";
-                        rt = Runtime.getRuntime();
-                    } else {
-                        sqlCommand = "sqlplus -S "+ connectionSettings.getUserName() +"/"+connectionSettings.getPassword()+"@"+ serverName + " @\"" + file.getAbsolutePath()+"\"";
-
-                    }
-                    proc = rt.exec(sqlCommand);
-                    BufferedReader stdInput = new BufferedReader(new InputStreamReader(proc.getInputStream()));
-                    BufferedReader stdError = new BufferedReader(new InputStreamReader(proc.getErrorStream()));
-                    String s = null;
-
-                    while ((s = stdInput.readLine()) != null) {
-                        if (s.toLowerCase().contains("skipped")) {
-                            Log.appendLog(file.getName() + " : Skipped");
-                            break;
-                        } else if(s.toLowerCase().contains("error")) {
-                            Log.appendLog(file.getName() + " : Error");
-                            throw new Exception("SQL error");
-                        } else if(s.toLowerCase().contains("execute")) {
-                            Log.appendLog(file.getName() + ": Executing");
-                        }
-                    }
-
-                    while ((s = stdError.readLine()) != null) {
-                        if(!s.isEmpty()) {
-                            Log.appendLog(file.getName() + " : Error");
-                            throw new Exception("SQL error");
-                        }
-                    }
-
-                } catch (Exception e) {
-                    Log.appendLog("Error : "+ e.getMessage());
-                    e.printStackTrace();
-                    throw e;
-                }
+                runSQLFile(connectionSettings, serverName, file, rt);
             }
         }
         Log.appendLog("Done");
+    }
+
+    public static String getServerNameFromConnectionSettings(String databaseType, 
+            ConnectionSettings connectionSettings) {
+        String serverName = null;
+        if("mssql".equalsIgnoreCase(databaseType)) {
+            String connectionString = connectionSettings.getConnectionUrl();
+            connectionString = connectionString.replace("jdbc:sqlserver://","");
+            if(connectionString.contains("databaseName")) {
+                connectionString = connectionString.split(";databaseName")[0];
+            }
+            String [] connectionUrl = connectionString.split(";instanceName=");
+            serverName = connectionSettings.getConnectionUrl();
+            
+            if (connectionUrl.length == 2) {
+                serverName = connectionUrl[0] + "\\" + connectionUrl[1];
+            }
+        } else {
+            String connectionUrl = connectionSettings.getConnectionUrl();
+            if(!connectionUrl.contains("jdbc:oracle:thin:@")) {
+                connectionUrl = "jdbc:oracle:thin:@" + connectionUrl;
+            }
+            String[] splittedConnectionUrl = connectionUrl.split(":");
+            serverName = "//" + splittedConnectionUrl[3].substring(1)+":" + splittedConnectionUrl[4];
+            if(splittedConnectionUrl.length == 6) {
+                serverName+= "/" + splittedConnectionUrl[5];
+            }
+        }
+        return serverName;
+    }
+
+    public static void runSQLFile(ConnectionSettings connectionSettings, 
+            String serverName, File file, Runtime rt) throws Exception {
+        String sqlCommand;
+        Process proc;
+        try {
+            if(connectionSettings.getDatabaseType().equalsIgnoreCase("mssql")) {
+                sqlCommand = "sqlcmd -S " + serverName + "  -U  " + connectionSettings.getUserName() + "  -P " + connectionSettings.getPassword() + " -d " + connectionSettings.getDatabaseName() + " -i \"" + file.getAbsolutePath() + "\"  -b -r ";
+                rt = Runtime.getRuntime();
+            } else {
+                sqlCommand = "sqlplus -S "+ connectionSettings.getUserName() +"/"+connectionSettings.getPassword()+"@"+ serverName + " @\"" + file.getAbsolutePath()+"\"";
+                
+            }
+            proc = rt.exec(sqlCommand);
+            BufferedReader stdInput = new BufferedReader(new InputStreamReader(proc.getInputStream()));
+            BufferedReader stdError = new BufferedReader(new InputStreamReader(proc.getErrorStream()));
+            String s = null;
+            
+            while ((s = stdInput.readLine()) != null) {
+                if (s.toLowerCase().contains("skipped")) {
+                    Log.appendLog(file.getName() + " : Skipped");
+                    break;
+                } else if(s.toLowerCase().contains("error")) {
+                    Log.appendLog(file.getName() + " : Error");
+                    throw new Exception("SQL error");
+                } else if(s.toLowerCase().contains("execute")) {
+                    Log.appendLog(file.getName() + ": Executing");
+                }
+            }
+            
+            while ((s = stdError.readLine()) != null) {
+                if(!s.isEmpty()) {
+                    Log.appendLog(file.getName() + " : Error");
+                    throw new Exception("SQL error");
+                }
+            }
+            
+        } catch (Exception e) {
+            Log.appendLog("Error : "+ e.getMessage());
+            e.printStackTrace();
+            throw e;
+        }
     }
 
     public static ResultSet runSqlQuery(Connection connection, String sql) throws SQLException {
