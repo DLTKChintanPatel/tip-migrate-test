@@ -950,7 +950,7 @@ class dmProcessController extends ComponentController {
                         this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                         this.$state.go( 'app.dashboard');
                         return;
-                    } else if (!data.data.message || data.data.messageType === 'INFO') {
+                    } else if (!data.data.message || data.data.messageType === 'INFO' || data.data.messageType === 'WARNING') {
                         if (data.data.messageType === 'INFO') {
                             this.domain.screenViewOnly = true;
                             // this.okAction = () => { angular.element('#warningMessDm').modal('hide'); };
