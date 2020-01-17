@@ -757,7 +757,9 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/CaGrpToAttach.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/CaStatus.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/CaSuprecPopDetail.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/CaSuprecPopDetailAudit.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/CaSuprecPopHeader.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/CaSuprecPopHeaderAudit.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/DmCritAttach.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/DmGrpToAttach.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GDashboardUser.hbm.xml"/>

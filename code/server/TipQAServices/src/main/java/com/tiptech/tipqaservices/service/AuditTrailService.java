@@ -1,10 +1,12 @@
-// LINT_TAG F09957A10E0ED84837AAC8392F0C6FECB5D959A36050AA89CF71601493B27DC3
+// LINT_TAG EF9A153359960013D594005C47CEA2FD96C3D7D269FAAEFB6C910A89967CFE8F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AuditTrailDAO;
 import com.tiptech.tipqadatamodel.domain.AmRecordHist;
 import com.tiptech.tipqadatamodel.domain.AmResultHist;
 import com.tiptech.tipqadatamodel.domain.CaFollowupHist;
+import com.tiptech.tipqadatamodel.domain.CaSuprecPopDetailAudit;
+import com.tiptech.tipqadatamodel.domain.CaSuprecPopHeaderAudit;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlanHist;
 import com.tiptech.tipqadatamodel.domain.CalineCaCoHist;
 import com.tiptech.tipqadatamodel.domain.CalineClsHist;
@@ -109,6 +111,12 @@ public class AuditTrailService {
         caHistTables.put(CalineClsHist.class, "casn");
         addMemoAttach(CalineClsHist.class.getSimpleName(), "CLOSURE_COMMENTS", "closureMtsn", "attachmentGrp");
         auditTrailTableByModule.put(EnumTypes.MODULE_NAME.CA.toString(), caHistTables);
+        
+        //Corrective action audit trail config
+        Map caSuprecHistTables = new LinkedHashMap();
+        caSuprecHistTables.put(CaSuprecPopHeaderAudit.class, "casn");
+        caSuprecHistTables.put(CaSuprecPopDetailAudit.class, "casn");
+        auditTrailTableByModule.put(EnumTypes.MODULE_NAME.CA_SUPREC.toString(), caSuprecHistTables);
 
         //Nonconformance audit trail config
         Map ncHistTables = new LinkedHashMap();

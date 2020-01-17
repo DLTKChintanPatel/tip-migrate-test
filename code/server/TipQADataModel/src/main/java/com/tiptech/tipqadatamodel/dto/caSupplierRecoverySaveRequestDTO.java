@@ -1,4 +1,4 @@
-// LINT_TAG 7281CADA286A380C85C8D0DEB0FC361B139C828C38B70BCD6770CD4413C58414
+// LINT_TAG 73DA4FF3BECB43DBAC0334F69861F32EAA1613A3483A36300A46387424BD2CE6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,11 +14,15 @@ import com.tiptech.tipqadatamodel.domain.CaSuprecPopHeader;
  */
 public class caSupplierRecoverySaveRequestDTO {
     private CaSuprecPopHeader caSupplierRecoveryPopupData;
-    private CaSuprecPopDetailDTO supplierRecoveryDataRecord;
+    private CaSuprecPopDetailDTO supplierRecoveryDetailRecord;
     private long casn;
     private String caLetter;
     private String businessUnit;
     private boolean isDeleting;
+    private boolean isItemRemarksModified;
+    private boolean isSummaryRemarksModified;
+    private String summaryRemarks;
+    private String itemSpecificRemarks;
 
     public CaSuprecPopHeader getCaSupplierRecoveryPopupData() {
         return caSupplierRecoveryPopupData;
@@ -28,12 +32,12 @@ public class caSupplierRecoverySaveRequestDTO {
         this.caSupplierRecoveryPopupData = caSupplierRecoveryPopupData;
     }
 
-    public CaSuprecPopDetailDTO getSupplierRecoveryDataRecord() {
-        return supplierRecoveryDataRecord;
+    public CaSuprecPopDetailDTO getSupplierRecoveryDetailRecord() {
+        return supplierRecoveryDetailRecord;
     }
 
-    public void setSupplierRecoveryDataRecord(CaSuprecPopDetailDTO supplierRecoveryDataRecord) {
-        this.supplierRecoveryDataRecord = supplierRecoveryDataRecord;
+    public void setSupplierRecoveryDetailRecord(CaSuprecPopDetailDTO supplierRecoveryDetailRecord) {
+        this.supplierRecoveryDetailRecord = supplierRecoveryDetailRecord;
     }
 
     public long getCasn() {
@@ -66,6 +70,38 @@ public class caSupplierRecoverySaveRequestDTO {
 
     public void setIsDeleting(boolean isDeleting) {
         this.isDeleting = isDeleting;
-    }    
+    }  
+
+    public boolean isIsItemRemarksModified() {
+        return isItemRemarksModified;
+    }
+
+    public void setIsItemRemarksModified(boolean isItemRemarksModified) {
+        this.isItemRemarksModified = isItemRemarksModified;
+    }
+
+    public boolean isIsSummaryRemarksModified() {
+        return isSummaryRemarksModified;
+    }
+
+    public void setIsSummaryRemarksModified(boolean isSummaryRemarksModified) {
+        this.isSummaryRemarksModified = isSummaryRemarksModified;
+    }
+
+    public String getSummaryRemarks() {
+        return summaryRemarks;
+    }
+
+    public void setSummaryRemarks(String summaryRemarks) {
+        this.summaryRemarks = summaryRemarks;
+    }
+
+    public String getItemSpecificRemarks() {
+        return itemSpecificRemarks;
+    }
+
+    public void setItemSpecificRemarks(String itemSpecificRemarks) {
+        this.itemSpecificRemarks = itemSpecificRemarks;
+    }
     
 }

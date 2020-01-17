@@ -1,4 +1,4 @@
-// LINT_TAG C270133E933E62B5B12D29E23DEC376F731A828F94887019A7BDB159767AD137
+// LINT_TAG 1BB7C1D1AF72C32AED92D0B2985A7B3890B6F058CF9822A645CF5B26753B399B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,10 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -15,6 +19,7 @@ import java.util.Date;
  */
 public class CaSuprecPopDetailDTO {
     
+    private long caSuprecPopDetailPk;
     private long popupId;
     private long casn;
     private String canumber;
@@ -23,10 +28,14 @@ public class CaSuprecPopDetailDTO {
     private String businessUnit;
     private long revision;
     private String whoModified;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateModified;
     private String supplier;
     private String siteCode;
     private String referenceDocument;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateAdded;
     private String documentType;
     private String description;
@@ -39,11 +48,21 @@ public class CaSuprecPopDetailDTO {
     private BigDecimal totalCost;
     private String recoveryStatus;
     private String processedBy;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateProcessed;
     private Long itemMtsn;
     private Long itemAttachmentGrp;
     private BigDecimal recoveredAmount;
     private String enteredByName;
+
+    public long getCaSuprecPopDetailPk() {
+        return caSuprecPopDetailPk;
+    }
+
+    public void setCaSuprecPopDetailPk(long caSuprecPopDetailPk) {
+        this.caSuprecPopDetailPk = caSuprecPopDetailPk;
+    }
     
     public long getPopupId() {
         return this.popupId;

@@ -1,4 +1,4 @@
-// LINT_TAG 714CFC847F7528D24D975D478FBD2D50828AAB2E0D7F65BA479788DBE6DEE5DD
+// LINT_TAG C877E621DFC47AE77E871A3FD68F187D71218F5D0265BBABDE12E9385AF31748
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,8 +17,12 @@ import com.tiptech.tipqadatamodel.domain.QTypeFields;
 import com.tiptech.tipqadatamodel.dto.QFieldDTO;
 import com.tiptech.tipqadatamodel.dto.QueryChoiceDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOperationDTO;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import java.io.InputStream;
+import java.io.StringWriter;
 import java.math.BigDecimal;
+import java.sql.Clob;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -29,6 +33,7 @@ import javax.persistence.TypedQuery;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Root;
+import org.apache.commons.io.IOUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
@@ -914,7 +919,7 @@ public class QueryDAO extends BaseDAO {
         List<QSavedQuery> response = null;
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder( 1024 );
-        sb.append(" SELECT DISTINCT a.ID, a.OWNER_ID, a.NAME, a.Q_TYPE, a.Q_DEFAULT, a.CONDITIONS, a.SAVE_PUBLIC \n");
+        sb.append(" SELECT a.ID, a.OWNER_ID, a.NAME, a.Q_TYPE, a.Q_DEFAULT, a.CONDITIONS, a.SAVE_PUBLIC \n");
         sb.append(" FROM Q_SAVED_QUERY a \n");
         sb.append(" LEFT JOIN Q_SAVED_QUERY_SEC_GRP_REL b ON \n");
         sb.append(" ( a.ID = b.Q_SAVED_QUERY_ID ) \n");
@@ -934,7 +939,23 @@ public class QueryDAO extends BaseDAO {
             dto.setName((String) item[2]);
             dto.setqType((String) item[3]);
             dto.setqDefault((String) item[4]);
-            dto.setConditions((String) item[5]);
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                if (item[5] != null) {
+                    StringWriter w;
+                    try {
+                        InputStream in = ((Clob)item[5]).getAsciiStream();
+                        w = new StringWriter();
+                        IOUtils.copy(in, w);
+                        dto.setConditions(w.toString());
+                    } catch(Exception e) {
+                        return null;
+                    }
+                } else {
+                    dto.setConditions(null);
+                }
+            } else {
+                dto.setConditions((String) item[5]);
+            }
             dto.setSavePublic((String) item[6]);
             response.add(dto);
         }

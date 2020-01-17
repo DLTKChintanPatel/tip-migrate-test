@@ -1,4 +1,4 @@
-// LINT_TAG FC13351AC3557D7FA86309AC39027A05574A178F50156B957012C059402A47B
+// LINT_TAG 61D1E4604C2555046017C155D4D45433C69C5E949349BD852CDDBBE864590A70
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -49,6 +49,7 @@ import com.tiptech.tipqadatamodel.domain.CaHumanFactorCategory;
 import com.tiptech.tipqadatamodel.domain.CaLinkedDocuments;
 import com.tiptech.tipqadatamodel.domain.CaPwadmin;
 import com.tiptech.tipqadatamodel.domain.CaStdLines;
+import com.tiptech.tipqadatamodel.domain.CaSuprecPopDetail;
 import com.tiptech.tipqadatamodel.domain.CaSuprecPopDetailAudit;
 import com.tiptech.tipqadatamodel.domain.CaSuprecPopHeader;
 import com.tiptech.tipqadatamodel.domain.CaSuprecPopHeaderAudit;
@@ -226,6 +227,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.beans.BeanUtils;
 import com.tiptech.tipqadatamodel.dto.validationAssignToDataResponseDTO;
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 
 
 @Service(value = "CorrectiveActionService")
@@ -1770,6 +1773,9 @@ public class CorrectiveActionService extends BaseDAO {
         }
         String previousStatus = correctObj.getCaStatus();
         if (!this.isPopup81Valid(previousStatus, correctObj, response, caTypeObj)) {
+            return response;
+        }
+        if (!this.isPopup78Valid(previousStatus, correctObj, response, caTypeObj)) {
             return response;
         }
         switch (req.getNextState()) {
@@ -3422,7 +3428,7 @@ public class CorrectiveActionService extends BaseDAO {
                     ca6MPopupData = correctiveActionDAO.getCa6MPopupData(caRecord.getCasn(), caRecord.getBusinessUnit(), calineD.getCaLetter());
                     if (ca6MPopupData == null) { 
                         isValid = false;
-                        response.setMessage("THE_CA_6M_POPUP_MUST_BE_COMPLETED");
+                        response.setMessage("POPUP_MUST_BE_COMPLETED");
                     }
                 }
                 if (!isValid){
@@ -3434,13 +3440,36 @@ public class CorrectiveActionService extends BaseDAO {
                 ca6MPopupData = correctiveActionDAO.getCa6MPopupData(caRecord.getCasn(), caRecord.getBusinessUnit(), " ");
                 if (ca6MPopupData == null) {
                     isValid = false;
-                    response.setMessage("THE_CA_6M_POPUP_MUST_BE_COMPLETED");
+                    response.setMessage("POPUP_MUST_BE_COMPLETED");
                 }
             }
         }
         return isValid;
     }
     
+    private boolean isPopup78Valid(String currentStatus, Correct caRecord, CaProcessResponseDTO response, CaTypeHistDTO caTypeRecord){
+        boolean isValid = true;
+        CaSuprecPopHeader CaSuprecPopHeaderData;
+        if (("NEW".equals(currentStatus) && "T".equals(caTypeRecord.getFrcCmpltDisPop()) && caTypeRecord.getTypeDisPopup() == 78) ||
+                ("WCA".equals(currentStatus) && "T".equals(caTypeRecord.getFrcCmpltCaPop()) && caTypeRecord.getTypeCaPopup() == 78)) {
+            List<CalineD> calineDList = correctiveActionDAO.getCalineDList(caRecord.getCasn(), caRecord.getBusinessUnit());
+            String currentLetter = "";
+            for (CalineD calineD : calineDList) {
+                if (!calineD.getCaLetter().equals(currentLetter)) {
+                    currentLetter = calineD.getCaLetter();
+                    CaSuprecPopHeaderData = correctiveActionDAO.getCaSupplierRecoveryPopupHeaderData(caRecord.getCasn(), caRecord.getBusinessUnit(), calineD.getCaLetter());
+                    if (CaSuprecPopHeaderData == null || CaSuprecPopHeaderData.getDateCompleted() == null) { 
+                        isValid = false;
+                        response.setMessage("POPUP_MUST_BE_COMPLETED");
+                    }
+                }
+                if (!isValid){
+                    break;
+                }
+            }
+        } 
+        return isValid;
+    }
     
     public void performMassReassCommForCa(MassReassignCommNcCaRequestDTO request, MassReassCommNcCaReesponseDTO response) throws SQLException, Exception{
         boolean isSuccessFull = false;
@@ -3507,55 +3536,185 @@ public class CorrectiveActionService extends BaseDAO {
         response.setIsSuccessful(isSuccessFull);
     }
     
+    public CaSupplierRecoveryDataDTO getCaSupplierRecoveryDocumentTypes(CaClsLetterRequestDTO req) throws Exception {
+        CaSupplierRecoveryDataDTO response = new CaSupplierRecoveryDataDTO();
+        
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        
+        List<SupplierRecoveryDocTypeResponseDTO> documentTypeList = gDllCodesDao.getGDllCodeListWithDesc( businessUnitList, 57 );
+        
+        response.setDocumentTypeList(documentTypeList);
+        
+        return response;        
+    }
+    
     public CaSupplierRecoveryDataDTO getCaSupplierRecoveryPopupData(CaClsLetterRequestDTO req) throws Exception {
         CaSupplierRecoveryDataDTO response = new CaSupplierRecoveryDataDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        
         CaSuprecPopHeader CaSuprecPopHeaderData = correctiveActionDAO.getCaSupplierRecoveryPopupHeaderData(req.getCasn(), req.getBusinessUnit(), req.getCaLetter());
         List<CaSuprecPopHeaderAudit> CaSuprecPopHeaderAuditData = correctiveActionDAO.getCaSupplierRecoveryPopupHeaderAuditData(req.getCasn(), req.getBusinessUnit(), req.getCaLetter());
         List<CaSuprecPopDetailDTO> CaSuprecPopDetailData = correctiveActionDAO.getCaSupplierRecoveryPopupDetailData(req.getCasn(), req.getBusinessUnit(), req.getCaLetter());
         List<CaSuprecPopDetailAudit> CaSuprecPopDetailAuditData = correctiveActionDAO.getCaSupplierRecoveryPopupDetailAuditData(req.getCasn(), req.getBusinessUnit(), req.getCaLetter());
-        List<SupplierRecoveryDocTypeResponseDTO> documentTypeList = (List<SupplierRecoveryDocTypeResponseDTO>) (Object) gDllCodesDao.getGDllCodeList( businessUnitList, 57 );
-        
+                
         response.setCaSupplierRecoveryPopupHeaderData(CaSuprecPopHeaderData);
         response.setCaSupplierRecoveryPopupHeaderAuditData(CaSuprecPopHeaderAuditData);
         response.setCaSupplierRecoveryPopupDetailData(CaSuprecPopDetailData);
         response.setCaSupplierRecoveryPopupDetailAuditData(CaSuprecPopDetailAuditData);
-        response.setDocumentTypeList(documentTypeList);
+        
         return response;
     }
     
     public CaSupplierRecoveryDataDTO saveCaSupplierRecoveryPopupData(caSupplierRecoverySaveRequestDTO req) throws Exception {
         CaSupplierRecoveryDataDTO response = new CaSupplierRecoveryDataDTO();
         
+        CaSuprecPopDetailDTO caSupplierRecoveryDetailRecord = req.getSupplierRecoveryDetailRecord();
+        if (caSupplierRecoveryDetailRecord != null) {
+            CaSuprecPopDetail caSupplierRecoveryDetailData = new CaSuprecPopDetail();
+            CaSuprecPopDetailAudit caSupplierRecoveryDetailAuditData = new CaSuprecPopDetailAudit();
+            
+            BigDecimal laborCost = new BigDecimal(0L);
+            if (caSupplierRecoveryDetailRecord.getLaborHours() != null && caSupplierRecoveryDetailRecord.getLaborHours().compareTo(new BigDecimal(0L)) > 0) {
+                laborCost = caSupplierRecoveryDetailRecord.getLaborHours().multiply(caSupplierRecoveryDetailRecord.getLaborRate());
+            }
+            
+            BigDecimal totalCost = new BigDecimal(0L);
+            if (caSupplierRecoveryDetailRecord.getMaterialCost() != null) {
+                totalCost = totalCost.add(caSupplierRecoveryDetailRecord.getMaterialCost());
+            }
+            if (caSupplierRecoveryDetailRecord.getOtherCost() != null) {
+                totalCost = totalCost.add(caSupplierRecoveryDetailRecord.getOtherCost());
+            }
+            totalCost = totalCost.add(laborCost);
+            
+            if (caSupplierRecoveryDetailRecord.getRecoveredAmount() != null && caSupplierRecoveryDetailRecord.getRecoveredAmount().compareTo(totalCost) > 0) {
+                response.setMessage("RECOVERED_AMT_MORE_THAN_TOTAL");
+                return response;
+            }
+            
+            caSupplierRecoveryDetailRecord.setLaborCost(laborCost);
+            caSupplierRecoveryDetailRecord.setTotalCost(totalCost);
+            
+            if (req.isIsItemRemarksModified()) {
+                caSupplierRecoveryDetailRecord.setItemMtsn(memoService.saveMemo("CA", req.getBusinessUnit(), req.getItemSpecificRemarks(), caSupplierRecoveryDetailRecord.getItemMtsn()));
+            }
+            
+            caSupplierRecoveryDetailRecord.setRevision(caSupplierRecoveryDetailRecord.getRevision() + 1L);
+            caSupplierRecoveryDetailRecord.setDateModified(dateUtils.getCurrentDBDate());
+            
+            BeanUtils.copyProperties(caSupplierRecoveryDetailRecord, caSupplierRecoveryDetailData);
+            BeanUtils.copyProperties(caSupplierRecoveryDetailRecord, caSupplierRecoveryDetailAuditData);
+            
+            if (req.isIsDeleting()) {
+                correctiveActionDAO.deleteCaSupplierRecoveryPopupDetailData(caSupplierRecoveryDetailData);
+            } else {                
+                correctiveActionDAO.saveCaSupplierRecoveryPopupDetailData(caSupplierRecoveryDetailData, caSupplierRecoveryDetailAuditData);
+            }
+            
+            CaSuprecPopHeader caSuprecPopHeaderData = correctiveActionDAO.getCaSupplierRecoveryPopupHeaderData(req.getCasn(), req.getBusinessUnit(), req.getCaLetter());
+            Boolean isNewRecord = false;
+            if (caSuprecPopHeaderData == null) {
+                isNewRecord = true;
+                CaSuprecPopHeader newCaSuprecPopHeaderRecord = new CaSuprecPopHeader();
+                newCaSuprecPopHeaderRecord.setCasn(req.getCasn());
+                newCaSuprecPopHeaderRecord.setCaLetter(req.getCaLetter());
+                newCaSuprecPopHeaderRecord.setBusinessUnit(req.getBusinessUnit());
+                newCaSuprecPopHeaderRecord.setRevision(1L);
+                newCaSuprecPopHeaderRecord.setCanumber(caSupplierRecoveryDetailRecord.getCanumber());
+                newCaSuprecPopHeaderRecord.setSupplier(caSupplierRecoveryDetailRecord.getSupplier());
+                newCaSuprecPopHeaderRecord.setSiteCode(caSupplierRecoveryDetailRecord.getSiteCode());
+                
+                CaSuprecPopHeaderAudit newPopupHeaderAuditData = new CaSuprecPopHeaderAudit();
+                BeanUtils.copyProperties(newCaSuprecPopHeaderRecord, newPopupHeaderAuditData);
+                correctiveActionDAO.saveCaSupplierRecoveryPopupHeaderData(newCaSuprecPopHeaderRecord, newPopupHeaderAuditData);
+            }
+            if (isNewRecord) {
+                caSuprecPopHeaderData = correctiveActionDAO.getCaSupplierRecoveryPopupHeaderData(req.getCasn(), req.getBusinessUnit(), req.getCaLetter());
+            } else {
+                caSuprecPopHeaderData.setRevision(caSuprecPopHeaderData.getRevision() + 1L);
+            }
+            
+            List<CaSuprecPopDetailDTO> CaSuprecPopDetailData = correctiveActionDAO.getCaSupplierRecoveryPopupDetailData(req.getCasn(), req.getBusinessUnit(), req.getCaLetter());
+            
+            BigDecimal totalCostIncurred = new BigDecimal(0L);
+            BigDecimal totalRecoveredAmt = new BigDecimal(0L);
+            BigDecimal totalLaborCost = new BigDecimal(0L);
+            BigDecimal totalMaterialCost = new BigDecimal(0L);
+            BigDecimal totalLaborHours = new BigDecimal(0L);
+            BigDecimal totalOtherCost = new BigDecimal(0L);
+            
+            for (CaSuprecPopDetailDTO caSuprecPopDetailRecord : CaSuprecPopDetailData) {
+                if (caSuprecPopDetailRecord.getTotalCost() != null) {
+                    totalCostIncurred = totalCostIncurred.add(caSuprecPopDetailRecord.getTotalCost());
+                }
+                if (caSuprecPopDetailRecord.getRecoveredAmount() != null) {
+                    totalRecoveredAmt = totalRecoveredAmt.add(caSuprecPopDetailRecord.getRecoveredAmount());
+                }
+                if (caSuprecPopDetailRecord.getLaborCost() != null) {
+                    totalLaborCost = totalLaborCost.add(caSuprecPopDetailRecord.getLaborCost());
+                }
+                if (caSuprecPopDetailRecord.getMaterialCost() != null) {
+                    totalMaterialCost = totalMaterialCost.add(caSuprecPopDetailRecord.getMaterialCost());
+                }
+                if (caSuprecPopDetailRecord.getLaborHours() != null) {
+                    totalLaborHours = totalLaborHours.add(caSuprecPopDetailRecord.getLaborHours());
+                }
+                if (caSuprecPopDetailRecord.getOtherCost() != null) {
+                    totalOtherCost = totalOtherCost.add(caSuprecPopDetailRecord.getOtherCost());  
+                }
+            }
+            
+            if (totalRecoveredAmt.compareTo(new BigDecimal(0L)) > 0 && totalCost.compareTo(new BigDecimal(0L)) > 0) {
+                BigDecimal recoveryPercentage = totalRecoveredAmt.divide(totalCost, 3, RoundingMode.HALF_UP).multiply(new BigDecimal(100L));
+                caSuprecPopHeaderData.setRecoveryPct(recoveryPercentage);
+            }
+            
+            caSuprecPopHeaderData.setTotalCostIncurred(totalCostIncurred);
+            caSuprecPopHeaderData.setTotalCostRecovered(totalRecoveredAmt);
+            caSuprecPopHeaderData.setTotalLaborCost(totalLaborCost);
+            caSuprecPopHeaderData.setTotalMaterial(totalMaterialCost);
+            caSuprecPopHeaderData.setTotalLabor(totalLaborHours);
+            caSuprecPopHeaderData.setTotalOther(totalOtherCost);
+            caSuprecPopHeaderData.setWhoModified(caSupplierRecoveryDetailRecord.getWhoModified());
+            caSuprecPopHeaderData.setDateModified(dateUtils.getCurrentDBDate());
+            
+            CaSuprecPopHeaderAudit popupHeaderAuditRecord = 
+                    correctiveActionDAO.getCaSupplierRecoveryPopupHeaderAuditRecord(req.getCasn(), req.getBusinessUnit(), req.getCaLetter(), caSuprecPopHeaderData.getRevision());
+            
+            if (popupHeaderAuditRecord == null) {
+                popupHeaderAuditRecord = new CaSuprecPopHeaderAudit();                
+            }
+            
+            BeanUtils.copyProperties(caSuprecPopHeaderData, popupHeaderAuditRecord);
+            correctiveActionDAO.saveCaSupplierRecoveryPopupHeaderData(caSuprecPopHeaderData, popupHeaderAuditRecord);
+            
+        };
+        
         CaSuprecPopHeader popupHeaderData = req.getCaSupplierRecoveryPopupData();
         if (popupHeaderData != null) {
+            List<CaSuprecPopDetailDTO> validateCaSuprecPopDetailData = correctiveActionDAO.getCaSupplierRecoveryPopupDetailData(req.getCasn(), req.getBusinessUnit(), req.getCaLetter());
+            for (CaSuprecPopDetailDTO validatecaSuprecPopDetailRecord : validateCaSuprecPopDetailData) {
+                if ("I".equals(validatecaSuprecPopDetailRecord.getRecoveryStatus()) && popupHeaderData.getDateCompleted() != null) {
+                    response.setMessage("CANT_COMPLETE_WHEN_IN_PROCESS");
+                    return response;
+                }                
+            }
             popupHeaderData.setDateModified(dateUtils.getCurrentDBDate());
             if (popupHeaderData.getRevision() < 1) {
                 popupHeaderData.setRevision(1L);
             } else {
                 popupHeaderData.setRevision(popupHeaderData.getRevision() + 1L);
             }
-            //correctiveActionDAO.saveCaSupplierRecoveryPopupData(popupHeaderData);
-        }
-        
-        CaSuprecPopDetailDTO caSupplierRecoveryDetailRecord = req.getSupplierRecoveryDataRecord();
-        if (caSupplierRecoveryDetailRecord != null) {
-            CaSuprecPopHeader caSuprecPopHeaderData = correctiveActionDAO.getCaSupplierRecoveryPopupHeaderData(req.getCasn(), req.getBusinessUnit(), req.getCaLetter());
-            if (caSuprecPopHeaderData == null) {
-                CaSuprecPopHeader newCaSuprecPopHeaderRecord = new CaSuprecPopHeader();
-                newCaSuprecPopHeaderRecord.setCasn(req.getCasn());
-                newCaSuprecPopHeaderRecord.setCaLetter(req.getCaLetter());
-                newCaSuprecPopHeaderRecord.setBusinessUnit(req.getBusinessUnit());
-                newCaSuprecPopHeaderRecord.setRevision(1L);
-                //correctiveActionDAO.saveCaSupplierRecoveryPopupData(newCaSuprecPopHeaderRecord);
+            
+            if (req.isIsSummaryRemarksModified()) {
+                popupHeaderData.setSummaryMtsn(memoService.saveMemo("CA", req.getBusinessUnit(), req.getSummaryRemarks(), popupHeaderData.getSummaryMtsn()));
             }
             
-            if (req.isIsDeleting()) {
-               // correctiveActionDAO.deleteCaSupplierRecoveryPopupDetailRecord(caSupplierRecoveryDetailRecord);
-            } else {
-                //correctiveActionDAO.saveCaSupplierRecoveryPopupDetailRecord(caSupplierRecoveryDetailRecord);
-            }
-        };
+            CaSuprecPopHeaderAudit popupHeaderAuditData = new CaSuprecPopHeaderAudit();
+            BeanUtils.copyProperties(popupHeaderData, popupHeaderAuditData);
+            
+            correctiveActionDAO.saveCaSupplierRecoveryPopupHeaderData(popupHeaderData, popupHeaderAuditData);
+        }
+        
         CaClsLetterRequestDTO caSupplierRecoveryDataRequest = new CaClsLetterRequestDTO();
         caSupplierRecoveryDataRequest.setCasn(req.getCasn());
         caSupplierRecoveryDataRequest.setCaLetter(req.getCaLetter());
