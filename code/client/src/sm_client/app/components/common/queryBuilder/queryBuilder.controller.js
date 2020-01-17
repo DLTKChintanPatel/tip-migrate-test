@@ -1,4 +1,4 @@
-// LINT_TAG E5E5D417C9467C48CC7CB9F8C2E65C01E824D2022B5E45D36F17A1B584E05EB7
+// LINT_TAG 9C7C98C807C7BA0953F45127145002D827038B3B25F6BD9EAEB29E77ABB89BA5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -931,10 +931,10 @@ class QueryBuilderController extends ComponentController {
                         break;
                     case "doubledate":
                     case "doublenumber":
-                        criteriaField.defaultValue2 = item.criteriaValue[1];
+                        criteriaField.defaultValue2 = item.criteriaValue[1] ? new Date(item.criteriaValue[1]) : null;
                         criteriaField.bindValue2 = criteriaField.bindValue + "-2";
                         criteriaField.dataSource[criteriaField.bindValue2] = criteriaField.defaultValue2;
-                        criteriaField.defaultValue = item.criteriaValue[0];
+                        criteriaField.defaultValue = item.criteriaValue[0] ? new Date(item.criteriaValue[0]) : null;
                         criteriaField.dataSource[criteriaField.bindValue] = criteriaField.defaultValue;
                         break;
                     case "choicemulti":

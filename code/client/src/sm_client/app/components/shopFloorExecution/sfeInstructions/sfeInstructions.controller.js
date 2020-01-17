@@ -1,4 +1,4 @@
-// LINT_TAG FD2D5E816395020BD60078F6CBA59187EAA1E4D6813D320D6C23A1CD1E966F37
+// LINT_TAG E22A5F0C6CADA6C80BF8FB36E667892FEB9D68C125074D4C8A9A68BE71316C7
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -136,7 +136,9 @@ class SfeInstructionsController extends ShopFloorExecutionController {
 
     setSpecificInstructions() {
         //$("#opInstDiv").html("");
-        document.getElementById('opInstDiv').innerHTML = "";
+        if (document.getElementById('opInstDiv')) {
+            document.getElementById('opInstDiv').innerHTML = "";
+        }
         this.instructionImage = [];
         this.memoText = "";
         //$("#instructionsMemo").html("");
@@ -185,9 +187,11 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             const div = document.createElement('div');
             div.className = 'col-md-12';
             div.innerHTML = this.memoText;
-            document.getElementById('opInstDiv').innerHTML = "";
-            //$("#opInstDiv").html("");
-            document.getElementById('opInstDiv').appendChild(div);
+            if (document.getElementById('opInstDiv')) {
+                document.getElementById('opInstDiv').innerHTML = "";
+                //$("#opInstDiv").html("");
+                document.getElementById('opInstDiv').appendChild(div);
+            }
             this.customDataCaptureInstView = this.instructionData.instructionData[this.currentIndex] ? this.instructionData.instructionData[this.currentIndex].customElementsData : [];
             //this.buildCustomDataElements();
         } else {

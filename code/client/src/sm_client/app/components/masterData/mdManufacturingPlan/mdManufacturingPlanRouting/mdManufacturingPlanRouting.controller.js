@@ -1,4 +1,4 @@
-// LINT_TAG A92324528EA5F7C7DBB5A8D34C6B6B0C3B53CADB519C50DC07D801716A5C7A1E
+// LINT_TAG ABEAFF2801A047014F995053C9EED483F8DB261FA4C05BFD49A4575FAD658824
 'use strict';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -616,10 +616,10 @@ class MdManufacturingPlanRoutingController extends MdManufacturingPlanController
                             this.domain.clonedRoutingData = angular.copy(this.domain.routingData);
                             this.domain.findRoutingStart = false;
                             this.domain.currentSelectedRecord.alternate = this.domain.routingData.gRouteCode.alternate;
+                            this.domain.currentSelectedRecord.mrpRouteRev = this.domain.routingData.gRouteCode.mrpRouteRev;
                             this.scope.$broadcast('ROUTING_CHANGED');
                             this.domain.currentScreenName = this.name;
                             this.scope.$broadcast('MASS_UPDATE_WORK_ORDER');
-                            //
                         }
                     });
             }
