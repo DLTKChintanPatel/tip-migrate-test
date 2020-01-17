@@ -1,4 +1,4 @@
-// LINT_TAG F15EE16F74E9DADD48C72959BDD5B0E597BFEAFDDF57B61AC3CA93EA282F9A5
+// LINT_TAG 37384F5F76D87A1085D139FBA9CFB5D7EB3395A51A694712199CADF881518AF
 'use strict';
 import MdManufacturingPlanRoutingController from '../mdManufacturingPlanRouting.controller';
 import $log from 'hlog';
@@ -35,11 +35,21 @@ class MdManufacturingPlanRoutingRouteController extends MdManufacturingPlanRouti
             self.validateRecord();
         } );
 
-        $scope.$on( '$stateChangeStart', function ( event, toState, toParams, fromState, fromParams ) {
-            if ( self.domain.routeRecordEdited ) {
+        $scope.$on( '$stateChangeStart', (event, toState, toParams, fromState, fromParams) => {
+            if (this.domain.routeRecordEdited) {
                 event.preventDefault();
-                self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
-                angular.element( '#generalRoutingRouteWarningModal' ).modal( 'show' );
+                this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
+                angular.element('#generalRoutingOpWarningModal').modal('show');
+            } else if (!toState.name.includes("routing") && this.canAddToPlan() && !this.continueWithoutSaving) {
+                let goingToStateWithoutSaving = toState.name;
+                $log.info("goingtostate=", toState.name);
+                event.preventDefault();
+                this.messageDialogBoxService.show(this.vari[0].WARN_ON_NO_ADD_TO_PLAN, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                    if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.continueWithoutSaving = true;
+                        this.$state.go(goingToStateWithoutSaving, {});
+                    }
+                });
             }
         } );
     }

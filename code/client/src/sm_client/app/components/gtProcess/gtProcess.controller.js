@@ -638,8 +638,10 @@ class GtProcessController extends ComponentController {
                     angular.element( '#inspectionWarning' ).modal( 'show' );
                 } else {
                     if (this.$state.current.name.includes("app.gtprocess")) {
-                        this.domain.gtSelectRow.inspStatus = "W";
-                        this.domain.gtSelectRow.gtsn = "";
+                        let gtsn = angular.copy(this.domain.gtSelectRow.gtsn);
+                        this.domain.gtProcessListGridData = this.domain.gtProcessListGridData.filter(element => element.gtsn != gtsn);
+                        // this.domain.gtSelectRow.inspStatus = "W";
+                        // this.domain.gtSelectRow.gtsn = "";
                         this.$state.go( "app.gtprocess.gtprocesslist", {},  { "reload": 'app.gtprocess.gtprocesslist' } );
                     }
                 }

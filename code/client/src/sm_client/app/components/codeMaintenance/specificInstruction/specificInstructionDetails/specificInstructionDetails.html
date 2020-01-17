@@ -25,6 +25,20 @@
             </div>
         </div>
     </div>
+    <div class="row">   
+        <div class="col-md-4 col-sm-4">
+            <div class="equal-margin">
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PLAN_NUMBER}}">{{vm.vari[0].PLAN_NUMBER}}</label>
+                <input type="number" class="form-control" ng-model="vm.specificInstructionRecord.planNumber" readonly name="none" autocomplete="off">    
+            </div>
+        </div>
+        <div class="col-md-4 col-sm-4">
+            <div class="equal-margin">
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].APPROVAL_STATUS}}">{{vm.vari[0].APPROVAL_STATUS}}</label>
+                <input type="text" class="form-control" ng-model="vm.specificInstructionRecord.planApprovalStatus" readonly name="none" autocomplete="off">    
+            </div>
+        </div>
+    </div>
     <div class="row">
         <div class="col-md-4 col-sm-4">
             <div class="equal-margin">

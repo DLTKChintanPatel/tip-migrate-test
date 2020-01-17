@@ -44,7 +44,10 @@ let dmParentDocument = angular.module('dmparentdocument', [
         $stateProvider
             .state('app.documentmanagement.dmprocess.dmevaluation.dmparentdocument', {
                 "url":      '/dmparentdocument',
-                "template": '<dmparentdocument></dmparentdocument>'
+                "template": '<dmparentdocument></dmparentdocument>',
+                "params":   {
+                    "dmsn": null
+                },
             });
     })
     .directive('dmparentdocument', dmParentDocumentComponent)

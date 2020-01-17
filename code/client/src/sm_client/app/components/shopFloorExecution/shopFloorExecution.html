@@ -810,7 +810,7 @@
                                 </div>
                             </div>
                             <!-- Machine Data Modal -->
-                            <div class="modal" id="sfeMachineModal" tabindex="-2" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" width="20%">
+                            <div class="modal" id="sfeMachineModal{{element.id}}" tabindex="-2" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" width="20%">
                                 <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
                                     <div class="modal-content" >
                                         <div class="modal-header">
@@ -853,7 +853,7 @@
                                                 </div>
                                                 <div class="col-md-2"></div>
                                                 <div class ="col-md-2">
-                                                    <button type="button" class="btn btn-primary center-block" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-click = "vm.hideMachineModal()"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].CANCEL }}</div></button>
+                                                    <button type="button" class="btn btn-primary center-block" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-click = "vm.hideMachineModal(element)"><div class="fixed-length" style="width: 60px;">{{ vm.vari[0].CANCEL }}</div></button>
                                                 </div>
                                                 <div class = "col-md-3">
                                                 </div>

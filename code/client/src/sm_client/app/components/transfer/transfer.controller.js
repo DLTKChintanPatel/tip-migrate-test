@@ -157,14 +157,21 @@ class TransferController extends ComponentController {
                 }
             }
             //This is for redirecting to DM identification from other app
-            if (this.userData.menuAccessMap.DMfrmDmProcess646 && url && url.searchParams) {
+            if (url && url.searchParams) {
                 let state = url.searchParams.get("state");
                 if (state && state.includes("app.documentmanagement.dmprocess")) {
-                    let params = {
-                        "dmsn": url.searchParams.get("dmsn")
-                    };
-                    if (state !== "" && params.dmsn !== "") {
-                        this.$state.go(state, params, { "inherit": false });
+                    if (this.userData.menuAccessMap.DMfrmDmProcess646) {
+                        let params = {
+                            "dmsn": url.searchParams.get("dmsn")
+                        };
+                        if (state !== "" && params.dmsn !== "") {
+                            this.$state.go(state, params, { "inherit": false });
+                            return;
+                        }
+                    } else {
+                        this.warningMessage = this.vari[0].NO_ACCESS_TO_DM;
+                        angular.element('#warningBasicModal').modal('show');
+                        this.$state.go('app.dashboard');
                         return;
                     }
                 }

@@ -1,4 +1,4 @@
-// LINT_TAG 17BADC46FF965BB568A4C1847CDA6B13D73ED0F98B2BAF7F25B92D240A5643A6
+// LINT_TAG CE2647016D148A99AF9E6A3D859ABA44C708BEEE1EAB91CA817E3D39F3E5411A
 'use strict';
 import masterDataController from '../masterData.controller';
 import GridController from '../../grid/grid.controller';
@@ -73,7 +73,7 @@ class mdRoutingController extends masterDataController {
                         angular.element('#generalRoutingWarningModal').modal('show');
                     } else {
                         this.domain.routingData = data.data;
-                        this.setScreenViewOnly(this.domain.routingData.routeCode);
+                        // this.setScreenViewOnly(this.domain.routingData.routeCode);
                         if (onClick) {
                             this.navigateToRouteTab();
                         } else {
@@ -301,7 +301,7 @@ class mdRoutingController extends masterDataController {
             "routeNumber":        1,
             "planApprovalStatus": "APPROVED"
         };
-        this.setScreenViewOnly(this.domain.routingData.routeCode);
+        // this.setScreenViewOnly(this.domain.routingData.routeCode);
         this.Scope.$broadcast('ROUTING_CREATE');
     }
 

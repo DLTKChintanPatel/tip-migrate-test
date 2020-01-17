@@ -1,4 +1,4 @@
-// LINT_TAG C2B86102A8C6B8F841D430C82DB27B88FA0FB22117549F2E09532153EC4F6756
+// LINT_TAG ED45E40BE4B3C798F562B1B79F15096300427CA180A18E95715B49C43940DA13
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -47,7 +47,11 @@ class mdRoutingOpStepController extends mdRoutingController {
 
         var self = this;
 
-        self.domain.isRouteReadOnly = self.domain.routingData.routeCode.planNumber > 0;
+        if (self.domain.routingData) {
+            self.domain.isRouteReadOnly = self.domain.routingData.routeCode.planNumber > 0;
+        } else {
+            self.domain.isRouteReadOnly = true;
+        }
         self.forceNavigateToRouteTab = false;
         $scope.$on('ROUTING_CREATE', function(event, arg) {
             self.forceNavigateToRouteTab = true;
