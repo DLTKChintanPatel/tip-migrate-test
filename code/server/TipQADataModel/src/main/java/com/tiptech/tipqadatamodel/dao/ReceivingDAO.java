@@ -1,4 +1,4 @@
-// LINT_TAG F31075F278F3F7C6AE45D1B32D6CBF5CCBA92C22254A291D1A505E4F37D1153E
+// LINT_TAG 4C9CE9BE0E2FB550E7F9ED2237AACC2EDD6D8EF459D622FBB25E74495F0C5EF2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3026,7 +3026,8 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  AND (UL_SERIAL_NUMBER = RI_TRANSACT.BEGINNING_SN)\n");
         sql.append("  AND (BUSINESS_UNIT    = RI_TRANSACT.BUSINESS_UNIT)\n");
         sql.append("  AND (R_STATUS         = 'A')\n");
-        sql.append(") AS CONFIG_CREATED\n");
+        sql.append(") AS CONFIG_CREATED,\n");
+        sql.append("RI_TRANSACT.INVENTORY_ITEM_NUMBER\n");
         sql.append("FROM RI_TRANSACT \n");
         sql.append("LEFT JOIN G_MANUFACTURER ON G_MANUFACTURER.MANUFACTURER = RI_TRANSACT.MANUFACTURER AND G_MANUFACTURER.BUSINESS_UNIT IN ( :buList ) \n");
         sql.append("LEFT JOIN NONCONFORM ON NONCONFORM.NCSN = RI_TRANSACT.RI_NCSN AND NONCONFORM.BUSINESS_UNIT = RI_TRANSACT.BUSINESS_UNIT \n");
@@ -3115,7 +3116,7 @@ public class ReceivingDAO extends BaseDAO {
             dto.setManufacturerDesc((String)item[35]);
             dto.setNcnumber((String)item[36]);
             dto.setConfigCreated(!isNull(item[37]) ? item[37].toString() : null);
-
+            dto.setInventoryItemNumber((String)item[38]);
             result.add(dto);
         }
 
