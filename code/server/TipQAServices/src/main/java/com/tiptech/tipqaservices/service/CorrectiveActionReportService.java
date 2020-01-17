@@ -950,16 +950,16 @@ public class CorrectiveActionReportService {
             newCaProcessReportRecord.setBusinessUnit(request.getCaProcessReportRecord().getBusinessUnit());
         }
         if(request.getCaProcessReportRecord().isIntroTextUpdated()) {
-            newCaProcessReportRecord.setIntroMtsn(memoService.saveMemo("CA", newCaProcessReportRecord.getBusinessUnit(), request.getCaProcessReportRecord().getIntroText(), newCaProcessReportRecord.getIntroMtsn()));
+            newCaProcessReportRecord.setIntroMtsn(memoService.saveMemo("CA", newCaProcessReportRecord.getBusinessUnit(), request.getCaProcessReportRecord().getIntroText(), 0L));
         }
         if(request.getCaProcessReportRecord().isCloseTextUpdated()) {
-            newCaProcessReportRecord.setCloseMtsn(memoService.saveMemo("CA", newCaProcessReportRecord.getBusinessUnit(), request.getCaProcessReportRecord().getCloseText(), newCaProcessReportRecord.getCloseMtsn()));
+            newCaProcessReportRecord.setCloseMtsn(memoService.saveMemo("CA", newCaProcessReportRecord.getBusinessUnit(), request.getCaProcessReportRecord().getCloseText(), 0L));
         }
         if(request.getCaProcessReportRecord().isPageHeaderTextUpdated()) {
-            newCaProcessReportRecord.setPageHeaderMtsn(memoService.saveMemo("CA", newCaProcessReportRecord.getBusinessUnit(), request.getCaProcessReportRecord().getPageHeaderText(), newCaProcessReportRecord.getPageHeaderMtsn()));
+            newCaProcessReportRecord.setPageHeaderMtsn(memoService.saveMemo("CA", newCaProcessReportRecord.getBusinessUnit(), request.getCaProcessReportRecord().getPageHeaderText(), 0L));
         }
         if(request.getCaProcessReportRecord().isPageFooterTextUpdated()) {
-            newCaProcessReportRecord.setPageFooterMtsn(memoService.saveMemo("CA", newCaProcessReportRecord.getBusinessUnit(), request.getCaProcessReportRecord().getPageFooterText(), newCaProcessReportRecord.getPageFooterMtsn()));
+            newCaProcessReportRecord.setPageFooterMtsn(memoService.saveMemo("CA", newCaProcessReportRecord.getBusinessUnit(), request.getCaProcessReportRecord().getPageFooterText(), 0L));
         }
         correctiveActionDAO.updateSaveCaProcessReportRecord(newCaProcessReportRecord, request.isIsNew());
         caProcessReportRecord = correctiveActionDAO.getCaProcessReport(request.getCaProcessReportRecord().getCaRptType(), businessUnits);
@@ -1013,10 +1013,10 @@ public class CorrectiveActionReportService {
             newCaLetterRecord.setBusinessUnit(request.getCaLetterRecord().getBusinessUnit());
         }
         if(request.getCaLetterRecord().isIntroTextUpdated()) {
-            newCaLetterRecord.setIntroMtsn(memoService.saveMemo("CA", newCaLetterRecord.getBusinessUnit(), request.getCaLetterRecord().getIntroText(), newCaLetterRecord.getIntroMtsn()));
+            newCaLetterRecord.setIntroMtsn(memoService.saveMemo("CA", newCaLetterRecord.getBusinessUnit(), request.getCaLetterRecord().getIntroText(), 0L));
         }
         if(request.getCaLetterRecord().isCloseTextUpdated()) {
-            newCaLetterRecord.setCloseMtsn(memoService.saveMemo("CA", newCaLetterRecord.getBusinessUnit(), request.getCaLetterRecord().getCloseText(), newCaLetterRecord.getCloseMtsn()));
+            newCaLetterRecord.setCloseMtsn(memoService.saveMemo("CA", newCaLetterRecord.getBusinessUnit(), request.getCaLetterRecord().getCloseText(), 0L));
         }
         correctiveActionDAO.updateSaveCaLetterRecord(newCaLetterRecord, request.isIsNew());
         caLetterRecord = correctiveActionDAO.getCaLetter(request.getCaLetterRecord().getConfigName(), businessUnits);

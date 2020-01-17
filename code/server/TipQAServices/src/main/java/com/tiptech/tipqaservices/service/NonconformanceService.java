@@ -2474,7 +2474,7 @@ public class NonconformanceService {
 
                 } else if(req.isIsNcUpdating()) {
                     if(req.isIsPaCommentsUpdating()){
-                        long mtsn = memoService.saveMemo("NC", request.getBusinessUnit(), req.getPaComments(), request.getPhysAccountMtsn());
+                        long mtsn = memoService.saveMemo("NC", request.getBusinessUnit(), req.getPaComments(), 0L);
                         ncRecord.setPhysAccountMtsn(mtsn);
                     }
                     //physical accountability checked in/out/released updating. setting exact server time.
@@ -5220,26 +5220,26 @@ public class NonconformanceService {
 
     private void updateNclineCMemoText(NclineC nclineC) {
         if(nclineC.getIsCauseTextRevised().equalsIgnoreCase("T")){
-            nclineC.setCauseMtsn(memoService.saveMemo("NC", nclineC.getBusinessUnit(), nclineC.getCauseDescription(), nclineC.getCauseMtsn()));
+            nclineC.setCauseMtsn(memoService.saveMemo("NC", nclineC.getBusinessUnit(), nclineC.getCauseDescription(), 0L));
         }
         if(nclineC.getIsCaTextRevised().equalsIgnoreCase("T")){
-            nclineC.setCorrectMtsn(memoService.saveMemo("NC", nclineC.getBusinessUnit(), nclineC.getCorrectiveActionDescription(), nclineC.getCorrectMtsn()));
+            nclineC.setCorrectMtsn(memoService.saveMemo("NC", nclineC.getBusinessUnit(), nclineC.getCorrectiveActionDescription(), 0L));
         }
     }
 
     private void updateNclineDMemoText(NclineD nclineD) {
         if(nclineD.getIsTextRevised().equalsIgnoreCase("T")){
-            nclineD.setDispMtsn(memoService.saveMemo("NC", nclineD.getBusinessUnit(), nclineD.getDispDescription(), nclineD.getDispMtsn()));
+            nclineD.setDispMtsn(memoService.saveMemo("NC", nclineD.getBusinessUnit(), nclineD.getDispDescription(), 0L));
         }
         if(nclineD.getIsInvestTextRevised().equalsIgnoreCase("T")){
-            nclineD.setInvestigationMtsn(memoService.saveMemo("NC", nclineD.getBusinessUnit(), nclineD.getNcInvestigation(), nclineD.getInvestigationMtsn()));
+            nclineD.setInvestigationMtsn(memoService.saveMemo("NC", nclineD.getBusinessUnit(), nclineD.getNcInvestigation(), 0L));
         }
 
     }
 
     private void updateNclineClsMemoText(NclineCls nclineCls) {
         if(nclineCls.getIsTextRevised().equalsIgnoreCase("T")){
-            nclineCls.setCloseMtsn(memoService.saveMemo("NC", nclineCls.getBusinessUnit(), nclineCls.getClsCommentsText(), nclineCls.getCloseMtsn()));
+            nclineCls.setCloseMtsn(memoService.saveMemo("NC", nclineCls.getBusinessUnit(), nclineCls.getClsCommentsText(), 0L));
         }
     }
     
@@ -5761,7 +5761,7 @@ public class NonconformanceService {
             long mtsn = zero.longValue();
             req.setApprovalMtsn(mtsn);
         }
-        ncRecord.setApprovalMtsn(memoService.saveMemo("NC", req.getBusinessUnit(), req.getApprovalDescription(), req.getApprovalMtsn()));
+        ncRecord.setApprovalMtsn(memoService.saveMemo("NC", req.getBusinessUnit(), req.getApprovalDescription(), 0L));
         nonconformanceDAO.updateNonconformance(ncRecord);
         response.setNcRecord(ncRecord);
         return response;
@@ -6716,7 +6716,7 @@ public class NonconformanceService {
                         existingMemoText = existingMemoText.concat("\n \n");
                     }
                     existingMemoText = existingMemoText.concat(newText);
-                    ncLine.setNclineMtsn(memoService.saveMemo("NC", ncLine.getBusinessUnit(), existingMemoText, ncLine.getNclineMtsn()));
+                    ncLine.setNclineMtsn(memoService.saveMemo("NC", ncLine.getBusinessUnit(), existingMemoText, 0L));
                     nonconformanceDAO.updateNcLine(ncLine);
                 }
             }

@@ -2273,52 +2273,52 @@ public class CorrectiveActionService extends BaseDAO {
 
     private void updateCalineDMemoText(CalineD calineDUpdate) {
         if (calineDUpdate.getIsTextRevised().equalsIgnoreCase("T")) {
-            calineDUpdate.setDiscrepMtsn(memoService.saveMemo("CA", calineDUpdate.getBusinessUnit(), calineDUpdate.getDescriptionText(), calineDUpdate.getDiscrepMtsn()));
+            calineDUpdate.setDiscrepMtsn(memoService.saveMemo("CA", calineDUpdate.getBusinessUnit(), calineDUpdate.getDescriptionText(), 0L));
         }
         if (calineDUpdate.getIsEraTextRevised().equalsIgnoreCase("T")) {
-            calineDUpdate.setEraMtsn(memoService.saveMemo("CA", calineDUpdate.getBusinessUnit(), calineDUpdate.getEraText(), calineDUpdate.getEraMtsn()));
+            calineDUpdate.setEraMtsn(memoService.saveMemo("CA", calineDUpdate.getBusinessUnit(), calineDUpdate.getEraText(), 0L));
         }
         if (calineDUpdate.getIsContainTextRevised().equalsIgnoreCase("T")) {
-            calineDUpdate.setContainMtsn(memoService.saveMemo("CA", calineDUpdate.getBusinessUnit(), calineDUpdate.getContainmentText(), calineDUpdate.getContainMtsn()));
+            calineDUpdate.setContainMtsn(memoService.saveMemo("CA", calineDUpdate.getBusinessUnit(), calineDUpdate.getContainmentText(), 0L));
         }
         if (calineDUpdate.getIsRiskTextRevised().equalsIgnoreCase("T")) {
-            calineDUpdate.setRiskMtsn(memoService.saveMemo("CA", calineDUpdate.getBusinessUnit(), calineDUpdate.getRiskAssessmentText(), calineDUpdate.getRiskMtsn()));
+            calineDUpdate.setRiskMtsn(memoService.saveMemo("CA", calineDUpdate.getBusinessUnit(), calineDUpdate.getRiskAssessmentText(), 0L));
         }
     }
 
     private void updateCalineCaCoMemoText(CalineCaCo caline) {
         if (caline.getIsCauseTextRevised().equalsIgnoreCase("T")) {
-            caline.setCauseMtsn(memoService.saveMemo("CA", caline.getBusinessUnit(), caline.getCauseDescription(), caline.getCauseMtsn()));
+            caline.setCauseMtsn(memoService.saveMemo("CA", caline.getBusinessUnit(), caline.getCauseDescription(), 0L));
         }
         if (caline.getIsCaTextRevised().equalsIgnoreCase("T")) {
-            caline.setCorrectMtsn(memoService.saveMemo("CA", caline.getBusinessUnit(), caline.getCorrectiveActionDescription(), caline.getCorrectMtsn()));
+            caline.setCorrectMtsn(memoService.saveMemo("CA", caline.getBusinessUnit(), caline.getCorrectiveActionDescription(), 0L));
         }
         if (caline.getIsPreventTextRevised().equalsIgnoreCase("T")) {
-            caline.setPreventMtsn(memoService.saveMemo("CA", caline.getBusinessUnit(), caline.getPreventiveActionDescription(), caline.getPreventMtsn()));
+            caline.setPreventMtsn(memoService.saveMemo("CA", caline.getBusinessUnit(), caline.getPreventiveActionDescription(), 0L));
         }
     }
 
     private void updateTaskPlanMemoText(CaTaskPlanDTO taskPlan) {
         if (taskPlan.getIsTaskPlanTextRevised().equalsIgnoreCase("T")) {
-            taskPlan.setTaskPlanMtsn(memoService.saveMemo("CA", taskPlan.getBusinessUnit(), taskPlan.getTaskPlanText(), taskPlan.getTaskPlanMtsn()));
+            taskPlan.setTaskPlanMtsn(memoService.saveMemo("CA", taskPlan.getBusinessUnit(), taskPlan.getTaskPlanText(), 0L));
         }
         if (taskPlan.getIsFollowupTextRevised().equalsIgnoreCase("T")) {
-            taskPlan.setFollowupMtsn(memoService.saveMemo("CA", taskPlan.getBusinessUnit(), taskPlan.getFollowupText(), taskPlan.getFollowupMtsn()));
+            taskPlan.setFollowupMtsn(memoService.saveMemo("CA", taskPlan.getBusinessUnit(), taskPlan.getFollowupText(), 0L));
         }
     }
 
     private void updateCaMemoText(CaCreateOrUpdateRequestDTO request) {
         if (request.getCorrect().getIsFollowupTextRevised().equalsIgnoreCase("T")) {
-            request.getCorrect().setFollowupMtsn(memoService.saveMemo("CA", request.getBusinessUnit(), request.getFollowupText(), request.getCorrect().getFollowupMtsn()));
+            request.getCorrect().setFollowupMtsn(memoService.saveMemo("CA", request.getBusinessUnit(), request.getFollowupText(), 0L));
         }
         if (request.getCorrect().getIsEffectTextRevised().equalsIgnoreCase("T")) {
-            request.getCorrect().setEffectMtsn(memoService.saveMemo("CA", request.getBusinessUnit(), request.getEffectivenessText(), request.getCorrect().getEffectMtsn()));
+            request.getCorrect().setEffectMtsn(memoService.saveMemo("CA", request.getBusinessUnit(), request.getEffectivenessText(), 0L));
         }
     }
 
     private void updateCaClosureMemoText(CalineCls caLine) {
         if (caLine.getIsTextRevised().equalsIgnoreCase("T")) {
-            caLine.setClosureMtsn(memoService.saveMemo("CA", caLine.getBusinessUnit(), caLine.getClosureComment(), caLine.getClosureMtsn()));
+            caLine.setClosureMtsn(memoService.saveMemo("CA", caLine.getBusinessUnit(), caLine.getClosureComment(), 0L));
         }
     }
 
@@ -2386,7 +2386,7 @@ public class CorrectiveActionService extends BaseDAO {
         Correct caRecord = null;
         caRecord = correctiveActionDAO.getCaRecords(req.getBusinessUnit(), req.getCasn());
         BeanUtils.copyProperties(req.getCaRecord(), caRecord);
-        caRecord.setApprovalMtsn(memoService.saveMemo("CA", req.getBusinessUnit(), req.getApprovalDescription(), req.getApprovalMtsn()));
+        caRecord.setApprovalMtsn(memoService.saveMemo("CA", req.getBusinessUnit(), req.getApprovalDescription(), 0L));
         correctiveActionDAO.updateCaRecord(caRecord);
         response.setCaRecord(caRecord);
         return response;
@@ -2952,7 +2952,7 @@ public class CorrectiveActionService extends BaseDAO {
                 CaTaskPlanTemplateLower caTaskPlanTemplateLower = new CaTaskPlanTemplateLower();
                 copyProperties(request.getTaskPlanTemplateLowerData().get(i), caTaskPlanTemplateLower);
 //                if(memo Text updateRelation){
-                caTaskPlanTemplateLower.setTaskPlanMtsn(memoService.saveMemo("CA", request.getTaskPlanTemplateLowerData().get(i).getBusinessUnit(), request.getTaskPlanTemplateLowerData().get(i).getMemoText(), caTaskPlanTemplateLower.getTaskPlanMtsn()));
+                caTaskPlanTemplateLower.setTaskPlanMtsn(memoService.saveMemo("CA", request.getTaskPlanTemplateLowerData().get(i).getBusinessUnit(), request.getTaskPlanTemplateLowerData().get(i).getMemoText(), 0L));
 //                }
 
                 correctiveActionDAO.saveUpdateCaTaskPlanCaCodeData(caTaskPlanTemplateLower);
@@ -3497,7 +3497,7 @@ public class CorrectiveActionService extends BaseDAO {
                         existingMemoText = existingMemoText.concat("\n \n");
                     }
                     existingMemoText = existingMemoText.concat(newText);
-                    calineD.setDiscrepMtsn(memoService.saveMemo("CA", calineD.getBusinessUnit(), existingMemoText, calineD.getDiscrepMtsn()));
+                    calineD.setDiscrepMtsn(memoService.saveMemo("CA", calineD.getBusinessUnit(), existingMemoText, 0L));
                     correctiveActionDAO.updateCalineD(calineD);
                 }
             }
