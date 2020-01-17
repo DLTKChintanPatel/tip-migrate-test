@@ -391,7 +391,7 @@ public class NonconformanceGeneralService extends BaseDAO {
                 NcTaskPlanTemplateLower ncTaskPlanTemplateLower = new NcTaskPlanTemplateLower();
                 PropertyHelper.copyProperties(request.getTaskPlanTemplateLowerData().get(i), ncTaskPlanTemplateLower);
 //                if(memo Text updateRelation){
-                ncTaskPlanTemplateLower.setTaskPlanMtsn(memoService.saveMemo("NC", request.getTaskPlanTemplateLowerData().get(i).getBusinessUnit(), request.getTaskPlanTemplateLowerData().get(i).getMemoText(), ncTaskPlanTemplateLower.getTaskPlanMtsn()));
+                ncTaskPlanTemplateLower.setTaskPlanMtsn(memoService.saveMemo("NC", request.getTaskPlanTemplateLowerData().get(i).getBusinessUnit(), request.getTaskPlanTemplateLowerData().get(i).getMemoText(), 0L));
 //                }
 
                 nonconformanceGeneralDAO.saveUpdateDefectLocationDefectData(ncTaskPlanTemplateLower);

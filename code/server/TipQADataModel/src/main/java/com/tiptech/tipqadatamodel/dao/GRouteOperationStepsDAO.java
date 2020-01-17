@@ -1,3 +1,4 @@
+// LINT_TAG 914142DDD316A19854151FBC4A4CEB1D5916FB16ADC7480F5ABACCD1FF43328E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -49,5 +51,24 @@ public class GRouteOperationStepsDAO extends BaseDAO{
             throw e; 
         } 
         return isSuccess;
+    }
+    
+    public Boolean deleteGRouteOperationSteps(long pk) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        Boolean result = false;
+        
+        String sql = "DELETE FROM G_ROUTE_OPERATION_STEPS WHERE G_ROUTE_OPERATION_STEPS_PK = :pk";
+        
+        NativeQuery query = session.createNativeQuery(sql);
+        query.setParameter("pk", pk);
+        
+        int cnt = query.executeUpdate();
+        
+        if (cnt > 0) {
+            result = true;
+        }
+        
+        return result;
     }
 }

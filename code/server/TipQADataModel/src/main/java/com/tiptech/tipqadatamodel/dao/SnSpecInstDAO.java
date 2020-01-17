@@ -1,9 +1,11 @@
-// LINT_TAG 8A17DA5CDD25A8C4DB6AFAE640D75FB15F4BA709D68DA927DCBB2524BCE1C218
+// LINT_TAG 86532ECC2E035C235F81C0318D25879C0487E8A8B842634C06D465BDE978B901
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
@@ -77,6 +79,16 @@ public class SnSpecInstDAO extends BaseDAO{
         conditions.add(new QueryCondition(ConditionType.EQ, "specInstRev", specInstRev));
         return querySingle(session, SnSpecInstructionsExt.class, conditions);
     }
+    
+    public SnSpecInstructionsExt getSpecificInstructionExt(long pk, Session session) {
+        if(session == null) {
+            session = sessionFactory.getCurrentSession();
+        }
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "snSpecInstructionsPk", pk));
+        return querySingle(session, SnSpecInstructionsExt.class, conditions);
+    }
+    
     public SnSpecInstructions getSpecificInstructionDetails(long specInstSn, String businessUnit, Session session) {
         if(session == null) {
             session = sessionFactory.getCurrentSession();
@@ -93,6 +105,42 @@ public class SnSpecInstDAO extends BaseDAO{
             }
         }
         return response;
+    }
+    
+    public SnSpecInstructions saveOrUpdateSnSpecInstruction(SnSpecInstructions instruction){
+        Session session = sessionFactory.getCurrentSession();
+        return saveOrUpdateSnSpecInstruction(session, instruction);
+    }
+        
+    public SnSpecInstructions saveOrUpdateSnSpecInstruction(Session session, SnSpecInstructions instruction){
+        boolean isNew = false;
+        if (instruction.getSpecInstSn() == 0 ) {
+            isNew = true;
+            ZNextId zNextIdStepSN = getNext("SN_SPEC_INSTRUCTIONS", instruction.getBusinessUnit(), "SPEC_INST_SN");
+            instruction.setSpecInstSn(zNextIdStepSN.getNextId());
+            instruction.setSnSpecInstructionsPk(0);
+        }
+        if ( isNew ) {
+            session.save(instruction);
+        } else {
+            session.update(instruction);
+        }
+        
+        isNew = false;
+        
+        SnSpecInstructionsExt ext = getSpecificInstructionExt(instruction.getSnSpecInstructionsPk(), session);
+        if ( ext == null ) {
+            ext = new SnSpecInstructionsExt();
+            isNew = true;
+        }
+        PropertyHelper.copyProperties(instruction, ext);
+        if ( isNew ) {
+            session.save(ext);
+        } else {
+            session.update(ext);
+        }
+        
+        return instruction;
     }
     
     public Boolean saveOrUpdateSnSpecInstruction(SnSpecInstructions oldInstructionRecord, SnSpecInstructions newInstructionRecord, GManufacturingChangeRecord changeEvent){
