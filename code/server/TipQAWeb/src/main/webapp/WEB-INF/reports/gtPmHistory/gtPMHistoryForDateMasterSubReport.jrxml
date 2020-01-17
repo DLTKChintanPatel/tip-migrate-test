@@ -63,27 +63,27 @@
 		</band>
 		<band height="34">
 			<textField isBlankWhenNull="true">
-				<reportElement x="69" y="14" width="37" height="20" uuid="a7cdd228-f0aa-42b9-8ee8-3c906cf3e188"/>
-				<textElement>
+				<reportElement x="87" y="14" width="52" height="20" uuid="a7cdd228-f0aa-42b9-8ee8-3c906cf3e188"/>
+				<textElement textAlignment="Left">
 					<font isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{totalRecords}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="1" y="14" width="68" height="20" uuid="5ac66b4c-9604-44f6-8c94-df641320e124"/>
+				<reportElement x="1" y="14" width="86" height="20" uuid="5ac66b4c-9604-44f6-8c94-df641320e124"/>
 				<textElement>
 					<font isBold="true"/>
 				</textElement>
 				<text><![CDATA[Total Records]]></text>
 			</staticText>
 			<line>
-				<reportElement x="1" y="10" width="109" height="1" uuid="87aa93a8-507d-4ef0-858b-8e34dfca4f45"/>
+				<reportElement x="1" y="10" width="152" height="1" uuid="87aa93a8-507d-4ef0-858b-8e34dfca4f45"/>
 				<graphicElement>
 					<pen lineWidth="2.0"/>
 				</graphicElement>
 			</line>
 			<line>
-				<reportElement x="1" y="4" width="109" height="1" uuid="5fbcfcc1-17ed-4b4d-b361-16f3b55986f5"/>
+				<reportElement x="1" y="4" width="152" height="1" uuid="5fbcfcc1-17ed-4b4d-b361-16f3b55986f5"/>
 				<graphicElement>
 					<pen lineWidth="2.0"/>
 				</graphicElement>

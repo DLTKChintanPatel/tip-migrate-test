@@ -1,4 +1,4 @@
-// LINT_TAG 5B2B0E960BAADC0A311188C08822725D75F1795F31BA6C51D0B0D098460A828
+// LINT_TAG 9835F4AD6D07D071E2DAE9A3421EDE540F56AFECBB4BA80928A65E19E9E57B7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2168,6 +2168,8 @@ public class InterfaceToTipQaDAO {
                 if(stgWoPickList.getTaskId() != null) {
                     gWoPickList.setTaskId(stgWoPickList.getTaskId());
                 }
+                gWoPickList.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                gWoPickList.setDateModified(dateUtils.getCurrentDBDate());
                 Integer countReceiverRecord = 0;
                 List<String> heatCodes = new ArrayList<>();
                 if (referentialTraceability) {
@@ -2899,10 +2901,11 @@ public class InterfaceToTipQaDAO {
                         if (!snBomLowerObjectMap.isEmpty()) {
                             for (Map.Entry<String, SnBomLower> entry : snBomLowerObjectMap.entrySet()) {
                                 snBomLower = entry.getValue();
-                                if (snBomLower != null && snBomLower.getLlQuantity() != null
-                                        && ((!Objects.isNull(agentOptions) && agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) && agentOptions.explodeBOM)
-                                        || "T".equals(snBomLower.getTraceBySerialNumber()))) {
-                                    String llRefDesignator = agentOptions.explodeBOM ? "N/A" : null;
+                                boolean shouldBomExplode = snBomLower != null && snBomLower.getLlQuantity() != null
+                                        && (!Objects.isNull(agentOptions) && agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue())) &&
+                                        (agentOptions.explodeBOM || "T".equals(snBomLower.getTraceBySerialNumber()));
+                                if (shouldBomExplode) {
+                                    String llRefDesignator = !Objects.isNull(agentOptions) && agentOptions.explodeBOM ? "N/A" : null;
                                     snBomLower.setLlRefDesignator(llRefDesignator);
 
                                     int llQuantity = snBomLower.getLlQuantity().intValue();
@@ -3308,6 +3311,7 @@ public class InterfaceToTipQaDAO {
 
                     if (!Objects.equals(supStatus, origStatus)) {
                         if ("F".equals(ASBSC)) {
+                            // unreachable block
                             gVendor.setVStatus("U");
                             gVendorDAO.saveOrUpdateGVendor(gVendor);
                         }
@@ -3366,7 +3370,7 @@ public class InterfaceToTipQaDAO {
                         ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgSites);
                         stgVendorDAO.saveVendorSites(stgSites, false, logId, agentInfo, logs);
 
-                        List<GVendor> gVendorsByParentNumbers = stgVendorDAO.getVendorsByParentNumber(stgSites.getvNumber());
+                        List<GVendor> gVendorsByParentNumbers = stgVendorDAO.getVendorsByParentNumber(stgSites.getvNumber(), stgSites.getBusinessUnit());
                         for (GVendor gVendorByParentNumber : gVendorsByParentNumbers) {
                             if (!Objects.equals(gVendorByParentNumber.getSupplierStatus(), supStatus)) {
                                 String siteCode = "T".equals(ASBSC) ? stgSites.getSiteCode() : EnumTypes.AGENT_VENDOR.DEFAULT_SITE_CODE.getValue();
@@ -5227,11 +5231,14 @@ public class InterfaceToTipQaDAO {
                 Boolean newRecord = !(tmPersonnel.getTmPersonnelPk() > 0L);
 
                 if ("A".equals(tmPersonnel.getRStatus())) {
+                    applyOverwriteSettings(logId, agentInfo, stgPersonnel, tmPersonnel, newRecord,
+                        new HashMap<>(), getNullPropertyNames(stgPersonnel));
+                    
                     if ("D".equals(stgPersonnel.getTransType()) && !newRecord) {
                         tmPersonnel.setRStatus("I");
                     }
                     tmPersonnel.setFirstInitial(stgPersonnel.getMiddleInitial());
-
+                    
                     AcIds acIds = acIdsDAO.getAcIdsByPersonnelId(stgPersonnel.getPersonnelId(), agentInfo, logId, logs);
                     if (acIds != null) {
                         tmPersonnel.setLoginid(acIds.getLoginid());
@@ -5288,14 +5295,8 @@ public class InterfaceToTipQaDAO {
                     tmPersonnelBum.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                     tmPersonnelBum.setDateModified(new Date());
                     tmPersonnelBum.setPisn(tmPersonnel.getPisn());
-                    tmPersonnelBum.setAllowBuAccess("T");
-
-                    if (bumNewRecord == false) {
-                       tmPersonnelBum.setRevision(tmPersonnelBum.getRevision() + 1);
-                    } else {
-                        tmPersonnelBum.setRevision(1);
-                    }
-
+                    tmPersonnelBum.setAllowBuAccess(stgPersonnelBum.getTmAllowBuAccess());
+                    tmPersonnelBum.setRevision(bumNewRecord ? 1 : tmPersonnelBum.getRevision() + 1);
 
                     Boolean savedTmPersonnelBum = tmPersonnelBumDAO.saveOrUpdateTmPersonnelBum(tmPersonnelBum, bumNewRecord, logId, agentInfo, logs);
 
@@ -5303,22 +5304,28 @@ public class InterfaceToTipQaDAO {
                     TmPersonnelBumAudit tmPersonnelBumAudit = new TmPersonnelBumAudit();
                     copyProperties(tmPersonnelBum, tmPersonnelBumAudit, getNullPropertyNames(tmPersonnelBum));
                     tmPersonnelBumAudit.setAllowBuAccess("T");
-                    tmPersonnelBumAuditDAO.saveOrUpdateTmPersonnelBumAudit(tmPersonnelBumAudit, newRecord, logId, agentInfo, logs);
+                    Boolean tmPersonnelBumAuditNewRecord = !(tmPersonnelBumAudit.getTmPersonnelBumAuditPk() > 0L);
+                    tmPersonnelBumAuditDAO.saveOrUpdateTmPersonnelBumAudit(tmPersonnelBumAudit, tmPersonnelBumAuditNewRecord, logId, agentInfo, logs);
 
                     /*Inserting into AcIdsBum*/
                     if (acIds != null) {
                         AcIdsBum acIdsBum = acIdsBumDAO.getAcIdsBumByLoginId(tmPersonnel.getLoginid(), businessUnit, agentInfo, logId, logs);
                         if (acIdsBum != null) {
-                            copyProperties(tmPersonnelBum, acIdsBum, getNullPropertyNames(tmPersonnel));
+                            String[] properties = {"revision"};
+                            String[] defaultAcIdsBumProperties = Stream.concat(Arrays.stream(getNullPropertyNames(tmPersonnelBum)), Arrays.stream(properties)).toArray(String[]::new);
+                        
+                            copyProperties(tmPersonnelBum, acIdsBum, defaultAcIdsBumProperties);
                             if (stgPersonnel.getrStatus().equals("I")) {
                                 acIdsBum.setAllowBuAccess("F");
                             }
-                            acIdsBumDAO.saveOrUpdateAcIdsBum(acIdsBum, bumNewRecord, agentInfo, logId, logs);
+                            acIdsBum.setRevision(acIdsBum.getRevision() + 1);
+                            acIdsBumDAO.saveOrUpdateAcIdsBum(acIdsBum, false, agentInfo, logId, logs);
+                            
+                            /*Inserting into AcIdsBumAudit*/
+                            AcIdsBumAudit acIdsBumAudit = new AcIdsBumAudit();
+                            copyProperties(acIdsBum, acIdsBumAudit, getNullPropertyNames(acIdsBum));
+                            acIdsBumAuditDAO.saveOrUpdateAcIdsBum(acIdsBumAudit, true, agentInfo, logId, logs);
                         }
-                        /*Inserting into AcIdsBumAudit*/
-                        AcIdsBumAudit acIdsBumAudit = new AcIdsBumAudit();
-                        copyProperties(tmPersonnelBum, acIdsBumAudit, getNullPropertyNames(tmPersonnelBum));
-                        acIdsBumAuditDAO.saveOrUpdateAcIdsBum(acIdsBumAudit, true, agentInfo, logId, logs);
                     }
 
                     if (stgPersonnel.getrStatus().equals("I")) {
@@ -5352,8 +5359,6 @@ public class InterfaceToTipQaDAO {
     public Boolean insertToTmPersonnel(TmPersonnel tmPersonnel, StgPersonnel stgPersonnel, AgentInfoDTO agentInfo, Long logId, Boolean newRecord, List<AgentLogDTO> logs) throws Exception {
         Boolean saveResult = true;
         String errorMessage = null;
-        applyOverwriteSettings(logId, agentInfo, stgPersonnel, tmPersonnel, newRecord,
-                new HashMap<>(), getNullPropertyNames(stgPersonnel));
         Long maxPisn = tmPersonnelDAO.getMaxPisn();
         tmPersonnel.setPisn(maxPisn + 1);
         tmPersonnel.setRevision((newRecord) ? 1L : tmPersonnel.getRevision() + 1);

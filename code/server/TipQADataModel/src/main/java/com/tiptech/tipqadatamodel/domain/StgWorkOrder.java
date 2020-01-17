@@ -1,4 +1,4 @@
-// LINT_TAG CC047377AC915B11D1693E735F45E8D046EAECA1EFC44B24C1EC3A15FFF6EFB2
+// LINT_TAG 5C7DC9B75FCC7936F8CF013C0A4EE7DAA8597201F413DCCF8996E92A9E2C707D
 package com.tiptech.tipqadatamodel.domain;
 
 import java.math.BigDecimal;
@@ -21,7 +21,7 @@ public class StgWorkOrder extends StgMasterBase {
     private String project;
     private String planner;
     private String partRevision;
-    private Long partStdCost;
+    private BigDecimal partStdCost;
     private String bomConfigId;
     private String productGroup;
     private String productSubgroup;

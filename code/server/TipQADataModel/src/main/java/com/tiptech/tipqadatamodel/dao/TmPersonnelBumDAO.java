@@ -1,6 +1,8 @@
-// LINT_TAG AE2111DF283CAEBB76FBC83BB7A8ED9557FED230563F0B4BD242C8E1153860FA
+// LINT_TAG 6798E400F2C8BDFA91FE751306DF488E2E7C30E0844CAE97ED6FC5B376A21FB2
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.dao.BaseDAO.ConditionType;
+import com.tiptech.tipqadatamodel.dao.BaseDAO.QueryCondition;
 import com.tiptech.tipqadatamodel.domain.StgPersonnelBum;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBum;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
@@ -8,20 +10,20 @@ import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import java.util.ArrayList;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.SessionFactory;
-import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "tmPersonnelBumDAO")
-public class TmPersonnelBumDAO {
+public class TmPersonnelBumDAO extends BaseDAO {
     final static Logger logger = LogManager.getLogger(StgPersonnelBumDAO.class);
 
     @Autowired
@@ -58,15 +60,15 @@ public class TmPersonnelBumDAO {
         }
         return response;
     }
-
+    
+    @Transactional
     public TmPersonnelBum getTmPersonnelBumByPersonnelId(AgentInfoDTO agentInfo,Long Pisn, String businessUnit, long logId, List<AgentLogDTO> logs) throws Exception {
         TmPersonnelBum tmPersonnelBum = null;
         try {
-            Session session = sessionFactory.getCurrentSession();
-            Criteria cr = session.createCriteria(TmPersonnelBum.class);
-            cr.add(Restrictions.eq("pisn", Pisn));
-            cr.add(Restrictions.eq("businessUnit", businessUnit));
-            tmPersonnelBum = (TmPersonnelBum) cr.uniqueResult();
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, "pisn", Pisn));
+            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+            tmPersonnelBum = querySingle(TmPersonnelBum.class, conditions);
             
             if (tmPersonnelBum == null) {
                 tmPersonnelBum = new TmPersonnelBum();
@@ -82,15 +84,15 @@ public class TmPersonnelBumDAO {
         return tmPersonnelBum;
     }
     
+    @Transactional
     public StgPersonnelBum getStgPersonnelBumByPersonnelId(AgentInfoDTO agentInfo, String personnelId, String businessUnit, long logId, List<AgentLogDTO> logs) {
         StgPersonnelBum stgPersonnelBum = null;
         try {
-            Session session = sessionFactory.getCurrentSession();
-            Criteria cr = session.createCriteria(StgPersonnelBum.class);
-            cr.add(Restrictions.eq("personnelId", personnelId));
-            cr.add(Restrictions.eq("businessUnit", businessUnit));
-            cr.add(Restrictions.eq("rStatus", "A"));
-            stgPersonnelBum = (StgPersonnelBum) cr.uniqueResult();
+            List<QueryCondition> conditions = new ArrayList<>();
+            conditions.add(new QueryCondition(ConditionType.EQ, "personnelId", personnelId));
+            conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+            conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", "A"));
+            stgPersonnelBum = querySingle(StgPersonnelBum.class, conditions);
                        
         } catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);

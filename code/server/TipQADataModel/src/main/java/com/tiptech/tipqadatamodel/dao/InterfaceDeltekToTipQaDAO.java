@@ -1,4 +1,4 @@
-// LINT_TAG E7C482190DD2A72F6CC0F604A8624E7FADD8B802AA7B213F1BE715400F18B8F9
+// LINT_TAG 4D7D59F016B3139522EE08AD139226DA3BACE14BE557C9B6CE1099DCB818CBD3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -719,7 +719,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgWorkOrder.setSchCompleteDate((Date) queryResult[5]);
                         stgWorkOrder.setPlanner((String) queryResult[6]);
                         stgWorkOrder.setPartRevision((String) queryResult[7]);
-                        stgWorkOrder.setPartStdCost((queryResult[8] != null)? ((BigDecimal) queryResult[8]).longValue() : null);
+                        stgWorkOrder.setPartStdCost((BigDecimal) queryResult[8]);
                         stgWorkOrder.setConfigEffDate((Date) queryResult[12]);
                         stgWorkOrder.setBomConfigId(StringHelper.getStringValueFromQueryResult(queryResult[13]));
                         stgWorkOrder.setWorkSupervisor(StringHelper.getStringValueFromQueryResult(queryResult[16]));

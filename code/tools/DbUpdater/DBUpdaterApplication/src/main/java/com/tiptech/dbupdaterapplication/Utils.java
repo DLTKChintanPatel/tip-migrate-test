@@ -71,21 +71,23 @@ public class Utils {
         }
     }
 
-    public static int compareVersion(String x, String y) {
-        String a[] = x.split("\\.");
-        String b[] = y.split("\\.");
-        int minLength = Math.min(a.length, b.length);
+    public static int compareVersion(String databaseVersion, String tipQaversion) {
+
+
+        String dbVersion[] = databaseVersion.split("\\.");
+        String tipVersion[] = tipQaversion.split("\\.");
+        int minLength = Math.min(dbVersion.length, tipVersion.length);
         for(int i = 0; i<minLength; i++) {
-            int aa = Integer.parseInt(a[i]);
-            int bb = Integer.parseInt(b[i]);
+            int aa = Integer.parseInt(dbVersion[i]);
+            int bb = Integer.parseInt(tipVersion[i]);
             if( aa < bb) {
                 return -1;
             } else if(aa > bb) {
                 return  1;
             }
         }
-        if(a.length < b.length) return -1;
-        else if(a.length > b.length ) return 1;
+        if(dbVersion.length < tipVersion.length) return -1;
+        else if(dbVersion.length > tipVersion.length ) return 1;
         return  0;
     }
 

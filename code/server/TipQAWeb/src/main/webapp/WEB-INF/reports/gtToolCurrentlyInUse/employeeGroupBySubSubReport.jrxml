@@ -37,16 +37,16 @@
 	<field name="workOrder" class="java.lang.String"/>
 	<field name="dateTaken" class="java.util.Date"/>
 	<detail>
-		<band height="25" splitType="Stretch">
-			<textField isBlankWhenNull="true">
+		<band height="30" splitType="Stretch">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement x="235" y="5" width="71" height="20" uuid="5b997f30-a808-4a5b-9984-6808ad71ed91"/>
 				<textFieldExpression><![CDATA[$F{stockRoomLocation}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement x="172" y="5" width="54" height="20" uuid="43f013de-c310-4021-a139-40cbab2643cb"/>
 				<textFieldExpression><![CDATA[$F{stockRoom}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement x="321" y="5" width="71" height="20" uuid="164c9cc5-5d6c-4dd3-8992-26a4791d4b72"/>
 				<textFieldExpression><![CDATA[$F{issueToLocationCode}]]></textFieldExpression>
 			</textField>
@@ -54,15 +54,15 @@
 				<reportElement x="489" y="5" width="67" height="20" uuid="6b3d6576-87be-4588-927a-7b776adf0960"/>
 				<textFieldExpression><![CDATA[$F{dateTaken}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement x="87" y="5" width="70" height="20" uuid="8c66243a-8a04-4d65-81b4-3c039fd4abd2"/>
 				<textFieldExpression><![CDATA[$F{assetDesc}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement x="408" y="5" width="64" height="20" uuid="2d9e644a-fa90-4452-bdd6-427ed875f06a"/>
 				<textFieldExpression><![CDATA[$F{workOrder}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement x="-13" y="5" width="84" height="20" uuid="c4dd7098-b58b-40d4-b806-bcc575ce2028"/>
 				<textFieldExpression><![CDATA[$F{assetNumber}]]></textFieldExpression>
 			</textField>

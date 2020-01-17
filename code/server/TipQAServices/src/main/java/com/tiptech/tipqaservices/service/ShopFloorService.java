@@ -1,4 +1,4 @@
-// LINT_TAG 640452D9EB7480AFF564A3A2A34AE831D61DDDFC7FC9748E4951452832B84C6D
+// LINT_TAG 8B93B6D2A728B78AF9BCAA6B1A785AC06652A47E31F2AE2A66CC96DFE45B3E86
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -848,6 +848,16 @@ public class ShopFloorService {
                 workOrder.setRouteRev(workOrder.getRouteRev() + 1);
                 workOrderDAO.saveGWorkOrders(workOrder);
                 response.setPlanApprovalStatus("NEW");
+            }
+            
+            if (!isNull(specificInstructionToSave.getOperationCode()) && !isNull(specificInstructionToSave.getStepOrder()) && !isNull(specificInstructionToSave.getStepOrderSub())) {
+                GWorkOrderOperationSteps operationStep = workOrderDAO.getGWorkOrderOperationStep(specificInstructionToSave.getWorkOrder(), specificInstructionToSave.getOperationCode(), 
+                        specificInstructionToSave.getStepOrder().toString(), specificInstructionToSave.getStepOrderSub().toString(), specificInstructionToSave.getBusinessUnit(), "");
+                if (!isNull(operationStep)) {
+                    operationStep.setDateModifiedStep(dateUtils.getCurrentDBDate());
+                    operationStep.setWhoModifiedStep(userInfo.getLoginId());
+                    workOrderDAO.saveGWorkOrderOperationSteps(operationStep);
+                }
             }
             
             if(!isNull(request.isIsFromManufacturingPlan()) && request.isIsFromManufacturingPlan()) {
@@ -3084,6 +3094,10 @@ public class ShopFloorService {
             instructionList = instructionList.stream()
                     .filter(inst -> instructionsExt.stream().filter(ext -> ext.getSpecInstSn() == inst.getSpecInstSn() ).findFirst().isPresent())
                     .collect(Collectors.toList());
+            instructionList.stream().forEach(inst -> {
+                inst.setPlanNumber(req.getPlanNumber());
+                inst.setPlanRevision(req.getPlanRevision());
+            });
         }
 
        response.setSpecInstructionList(instructionList);
@@ -3642,15 +3656,18 @@ public class ShopFloorService {
     private void initiateTransactionEmailNotification(UpdateLotTransactionRecordRequestDTO lotTransactionDetails, 
         UpdateSnTransactionRecordRequestDTO snTransactionDetails) throws Exception {
         String upperLevelWorkOrderPartNumber = "";
+        String lowerLevelPartNumber = "";
         String businessUnit = userInfo.getBusinessUnit();
         if(lotTransactionDetails != null) {
             upperLevelWorkOrderPartNumber = lotTransactionDetails.getUpperLevelWorkOrderPartNumber();
+            lowerLevelPartNumber = lotTransactionDetails.getLowerLevelPartNumber();
         } else if(snTransactionDetails != null) {
             upperLevelWorkOrderPartNumber = snTransactionDetails.getUpperLevelWorkOrderPartNumber();
+            lowerLevelPartNumber = snTransactionDetails.getLowerLevelPartNumber();
         }
         List<String> buList = new ArrayList();
         buList.add(businessUnit);
-        GItemMasterExt itemExt = itemDAO.getItemMasterExt(upperLevelWorkOrderPartNumber, businessUnit);
+        GItemMasterExt itemExt = itemDAO.getItemMasterExt(lowerLevelPartNumber, businessUnit);
         if(itemExt != null && itemExt.getSendBuyerMatOverConsNotif().equals("T")) {
             GItemMaster partDetails = itemDAO.getItemMaster(upperLevelWorkOrderPartNumber,
                     businessUnit);

@@ -2,7 +2,7 @@
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncDailyActivityLog" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="0" bottomMargin="2" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.2418426461183114"/>
-	<property name="ireport.x" value="9"/>
+	<property name="ireport.x" value="115"/>
 	<property name="ireport.y" value="0"/>
 	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<style name="BoldFont" isBold="true"/>
@@ -43,52 +43,52 @@
 	<field name="outDateTaken" class="java.util.Date"/>
 	<detail>
 		<band height="22" splitType="Stretch">
-			<textField isBlankWhenNull="true">
-				<reportElement x="112" y="0" width="50" height="20" uuid="2b517a2d-6ba0-4266-bf5e-e3d245d57c98"/>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="111" y="0" width="52" height="20" uuid="2b517a2d-6ba0-4266-bf5e-e3d245d57c98"/>
 				<textFieldExpression><![CDATA[$F{outEmployee}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="456" y="0" width="53" height="20" uuid="5efbc6de-f803-4735-932f-0bf8f7adf5ce"/>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="458" y="0" width="53" height="20" uuid="5efbc6de-f803-4735-932f-0bf8f7adf5ce"/>
 				<textFieldExpression><![CDATA[$F{inQty}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="163" y="0" width="52" height="20" uuid="93f476d8-aeda-4c16-b22f-76a0f48d1b21"/>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="164" y="0" width="51" height="20" uuid="93f476d8-aeda-4c16-b22f-76a0f48d1b21"/>
 				<textFieldExpression><![CDATA[$F{outQty}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="28" y="0" width="50" height="20" uuid="a7037583-1d85-4bad-bca0-51435af22e27"/>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="29" y="0" width="48" height="20" uuid="a7037583-1d85-4bad-bca0-51435af22e27"/>
 				<textFieldExpression><![CDATA[$F{outStockRoomLocation}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="215" y="0" width="49" height="20" uuid="188ca6cb-3ae9-48b1-8186-766bd74f55b6"/>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="217" y="0" width="49" height="20" uuid="188ca6cb-3ae9-48b1-8186-766bd74f55b6"/>
 				<textFieldExpression><![CDATA[$F{outAssetType}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="408" y="0" width="48" height="20" uuid="83de22fb-3793-4566-8fc4-a8cec9dcd9b3"/>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="410" y="0" width="46" height="20" uuid="83de22fb-3793-4566-8fc4-a8cec9dcd9b3"/>
 				<textFieldExpression><![CDATA[$F{inEmployee}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="78" y="0" width="34" height="20" uuid="05a22bda-2d51-4184-b6fb-fd18e581a1ab"/>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="78" y="0" width="33" height="20" uuid="05a22bda-2d51-4184-b6fb-fd18e581a1ab"/>
 				<textFieldExpression><![CDATA[$F{outStockRoom}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="509" y="0" width="46" height="20" uuid="281c019b-f798-4477-a44d-33f43f465c69"/>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="513" y="0" width="46" height="20" uuid="281c019b-f798-4477-a44d-33f43f465c69"/>
 				<textFieldExpression><![CDATA[$F{inAssetType}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
-				<reportElement x="374" y="0" width="34" height="20" uuid="32079323-cd6e-4e4a-83a5-d1279b6fbdbb"/>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="375" y="0" width="34" height="20" uuid="32079323-cd6e-4e4a-83a5-d1279b6fbdbb"/>
 				<textFieldExpression><![CDATA[$F{inStockRoom}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement x="321" y="0" width="53" height="20" uuid="e21dab64-2d6e-49bf-9470-7a8e69ec526a"/>
 				<textFieldExpression><![CDATA[$F{inStockRoomLocation}]]></textFieldExpression>
 			</textField>
-			<textField pattern="M/d/yyyy" isBlankWhenNull="true">
+			<textField isStretchWithOverflow="true" pattern="M/d/yyyy" isBlankWhenNull="true">
 				<reportElement x="-17" y="0" width="45" height="20" uuid="363352fa-de0d-43cb-a468-2245de7da034"/>
 				<textFieldExpression><![CDATA[$F{outDateTaken}]]></textFieldExpression>
 			</textField>
-			<textField pattern="M/d/yyyy" isBlankWhenNull="true">
-				<reportElement x="275" y="0" width="46" height="20" uuid="125ea18f-fd8d-414b-a998-0683c0a99b1f"/>
+			<textField isStretchWithOverflow="true" pattern="M/d/yyyy" isBlankWhenNull="true">
+				<reportElement x="273" y="0" width="46" height="20" uuid="125ea18f-fd8d-414b-a998-0683c0a99b1f"/>
 				<textFieldExpression><![CDATA[$F{inDateTaken}]]></textFieldExpression>
 			</textField>
 		</band>

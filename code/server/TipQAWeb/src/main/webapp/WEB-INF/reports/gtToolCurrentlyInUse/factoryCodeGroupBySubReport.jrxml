@@ -31,7 +31,7 @@
 	</queryString>
 	<field name="factoryCode" class="java.lang.String"/>
 	<field name="workCenterSubGroups" class="java.util.List"/>
-	<group name="dynamicGroup">
+	<group name="dynamicGroup" isReprintHeaderOnEachPage="true">
 		<groupHeader>
 			<band height="32">
 				<rectangle>

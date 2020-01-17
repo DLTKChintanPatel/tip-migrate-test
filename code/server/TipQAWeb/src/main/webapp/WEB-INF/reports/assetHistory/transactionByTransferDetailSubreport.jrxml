@@ -30,7 +30,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{outDate}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement x="63" y="5" width="55" height="26" uuid="286956b9-4538-4506-b2b0-d754a2848815"/>
 				<box>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
