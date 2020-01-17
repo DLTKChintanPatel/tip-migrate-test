@@ -1,4 +1,4 @@
-// LINT_TAG 5B2B0E960BAADC0A311188C08822725D75F1795F31BA6C51D0B0D098460A828
+// LINT_TAG F57210474FCDE2CD66018375B4BA1C1B412397E682DC927B6DCE5183227CB069
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5288,14 +5288,8 @@ public class InterfaceToTipQaDAO {
                     tmPersonnelBum.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                     tmPersonnelBum.setDateModified(new Date());
                     tmPersonnelBum.setPisn(tmPersonnel.getPisn());
-                    tmPersonnelBum.setAllowBuAccess("T");
-
-                    if (bumNewRecord == false) {
-                       tmPersonnelBum.setRevision(tmPersonnelBum.getRevision() + 1);
-                    } else {
-                        tmPersonnelBum.setRevision(1);
-                    }
-
+                    tmPersonnelBum.setAllowBuAccess(stgPersonnelBum.getTmAllowBuAccess());
+                    tmPersonnelBum.setRevision(bumNewRecord ? 1 : tmPersonnelBum.getRevision() + 1);
 
                     Boolean savedTmPersonnelBum = tmPersonnelBumDAO.saveOrUpdateTmPersonnelBum(tmPersonnelBum, bumNewRecord, logId, agentInfo, logs);
 
@@ -5314,11 +5308,12 @@ public class InterfaceToTipQaDAO {
                                 acIdsBum.setAllowBuAccess("F");
                             }
                             acIdsBumDAO.saveOrUpdateAcIdsBum(acIdsBum, bumNewRecord, agentInfo, logId, logs);
+                            
+                            /*Inserting into AcIdsBumAudit*/
+                            AcIdsBumAudit acIdsBumAudit = new AcIdsBumAudit();
+                            copyProperties(acIdsBum, acIdsBumAudit, getNullPropertyNames(acIdsBum));
+                            acIdsBumAuditDAO.saveOrUpdateAcIdsBum(acIdsBumAudit, true, agentInfo, logId, logs);
                         }
-                        /*Inserting into AcIdsBumAudit*/
-                        AcIdsBumAudit acIdsBumAudit = new AcIdsBumAudit();
-                        copyProperties(tmPersonnelBum, acIdsBumAudit, getNullPropertyNames(tmPersonnelBum));
-                        acIdsBumAuditDAO.saveOrUpdateAcIdsBum(acIdsBumAudit, true, agentInfo, logId, logs);
                     }
 
                     if (stgPersonnel.getrStatus().equals("I")) {
