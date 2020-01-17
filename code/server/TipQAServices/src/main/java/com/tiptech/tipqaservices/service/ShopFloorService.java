@@ -1,4 +1,4 @@
-// LINT_TAG B92BB8A280625A35F4F75EE884369F1C81C75033E8C641CA3B05A224C8136160
+// LINT_TAG 640452D9EB7480AFF564A3A2A34AE831D61DDDFC7FC9748E4951452832B84C6D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,6 +33,7 @@ import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.WOStatusDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderOperationStepsDAO;
+import com.tiptech.tipqadatamodel.domain.AcIdAssociation;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
@@ -3654,10 +3655,10 @@ public class ShopFloorService {
             GItemMaster partDetails = itemDAO.getItemMaster(upperLevelWorkOrderPartNumber,
                     businessUnit);
             if(partDetails != null && partDetails.getPartPlanner() != null) {
-                List<AcIds> plannerList = accessControlDAO.getAcIdsByPartPlanner(partDetails.getPartPlanner());
+                AcIdAssociation acIdAssociation = accessControlDAO.getLoginAssociation(partDetails.getPartPlanner(), "PLANNER");
                 AcIds planner = null;
-                if(plannerList != null && plannerList.size() > 0){
-                    planner = plannerList.get(0);
+                if(acIdAssociation != null){
+                    planner = accessControlDAO.getLoginId(acIdAssociation.getLoginid());
                 }
                 if(planner != null){
                     List<ImSetup> imSetup = temperatureControlledMaterialDAO.getImSetupRevisionList(buList);

@@ -1,4 +1,4 @@
-// LINT_TAG 6EFF518C2CE031BF3CAB101957AA9ACBAA662C6BEF8170AA17D9CB0B905AFDD7
+// LINT_TAG 5B2B0E960BAADC0A311188C08822725D75F1795F31BA6C51D0B0D098460A828
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -47,6 +47,7 @@ import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
+import com.tiptech.tipqadatamodel.domain.HostToQAOptions;
 import com.tiptech.tipqadatamodel.domain.Identifiable;
 import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
 import com.tiptech.tipqadatamodel.domain.OracleToQAOptions;
@@ -1814,6 +1815,7 @@ public class InterfaceToTipQaDAO {
 
             OracleToQAOptions oracleAgentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
             DeltekToQAOptions deltekToQAOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
+            HostToQAOptions hostToQaOptions = agentInfo.getInterfaceOptions().getHostToQAOptionsData();
 
             routingExists = checkIfWoRoutingExists(agentInfo);
 
@@ -1918,7 +1920,9 @@ public class InterfaceToTipQaDAO {
             if ((agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) &&
                     oracleAgentOptions.activateWorkOrderPickList != null && oracleAgentOptions.activateWorkOrderPickList) ||
                     (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) &&
-                            deltekToQAOptions.activateWorkOrderPickList) ) {
+                            deltekToQAOptions.activateWorkOrderPickList) ||
+                    (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && 
+                            hostToQaOptions.activateWOPickList)) {
                 response = processSubAgentWOPickList(businessUnitObject, agentInfo, logId, logs);
             }
 
@@ -1931,7 +1935,8 @@ public class InterfaceToTipQaDAO {
             // WO Routing
             if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) ||
                     (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) &&
-                    oracleAgentOptions.activateWORouting != null && oracleAgentOptions.activateWORouting == true)) {
+                    oracleAgentOptions.activateWORouting != null && oracleAgentOptions.activateWORouting == true) ||
+                    (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && hostToQaOptions.activateWORouting == true)) {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order Routing", logs);
 
                 List<StgWorkOrderRouteHeader> stgWorkOrderRouteHeaders = stgWorkOrderRouteHeaderDAO.getWorkOrderRouteHeader(businessUnit);
@@ -2071,19 +2076,25 @@ public class InterfaceToTipQaDAO {
             /*Work Order BOM*/
             if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) ||
                     (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) &&
-                    oracleAgentOptions.activateWOBOM != null && oracleAgentOptions.activateWOBOM == true)) {
+                    oracleAgentOptions.activateWOBOM != null && oracleAgentOptions.activateWOBOM == true)||
+                    (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && hostToQaOptions.activateWOBOM == true)) {
                 response =  processAgentWorkOrderBom(businessUnit, agentInfo, logId, oracleAgentOptions, logs);
             }
 
             // Wo Operations
             if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) ||
                     (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) &&
-                    oracleAgentOptions.activateWORouting != null && oracleAgentOptions.activateWORouting == true)) {
+                    oracleAgentOptions.activateWORouting != null && oracleAgentOptions.activateWORouting == true)||
+                    (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && hostToQaOptions.activateWORouting == true)) {
                 processSubAgentOperations(businessUnit, agentInfo, logId, logs);
             }
             
            // process Work Oder Sn
-            if (stgWorkOrdersForSn.size() > 0) {
+            if (stgWorkOrdersForSn.size() > 0 && 
+                    (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) || 
+                    agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) ||
+                    (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.TIPQA.getValue()) && 
+                        hostToQaOptions.activateWorkOrderSNAssign == true))) {
                 for (StgWorkOrder stgWorkOrder : stgWorkOrdersForSn) {
                      processSubAgentWoProcessSn(businessUnit, agentInfo, logId, stgWorkOrder);
                 }                   
@@ -4279,7 +4290,7 @@ public class InterfaceToTipQaDAO {
 
                     }
                     else {
-
+                        gOperation.setRevision(gOperation.getRevision()+1L);
                         String[] defaultProperties = {"reqSfeWitness" ,"setRouteCode","setDefectPopupSn","setAppliesToIp","setAppliesToRouting",
                             "setAppliesToNc","setAppliesToSpc","setSnPopupType","setAttachmentGrpTemplate","setUseAsDevhistRec",
                             "setPreventIfPriorIncomplete","setPassFail","setWarnOfOpenNc","setAllowProWOpennc","setAllowModsByUsr",

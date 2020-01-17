@@ -1,4 +1,4 @@
-// LINT_TAG EDE8FA41206E018F1F3859E0AF5AB4459E706AD36F56F0B980C3B4739338E95F
+// LINT_TAG FCA797A38BBBF59EAD970EF01CE74102486591D95A3AA119B20A850FB900C8E3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -70,7 +70,7 @@ public class RiPoLineItemDAO {
         cr.add(Restrictions.in("businessUnit", businessUnits));
         cr.add(Restrictions.eq("poNumber", poNumber));
         cr.add(Restrictions.eq("releaseNum", releaseNum));
-        if("T".equals(PoLineNumSi)) {
+        if("T".equals(PoLineNumSi) || poLine != 0) {
             cr.add(Restrictions.eq("poLine", poLine));
         }
         RiPoLineItem siRecords = null;

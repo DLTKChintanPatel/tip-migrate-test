@@ -1,0 +1,34 @@
+/*
+   Quality Database Modification SQL Script
+   Copyright (C) TIP Technologies, Inc. 1989-2020
+    mods by: Niraj
+       date: 01/16/2020
+    versions: 10.0.0.09
+      issue: 39179
+       desc: Added missing menu item access
+*/
+
+DECLARE @filename varchar(10)
+DECLARE @res int
+select @filename = 'm200116b'
+
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.09';
+if @res = 1
+Begin
+  PRINT 'skipped ' + @filename 
+  RETURN
+End
+Else
+Begin
+	PRINT 'execute ' + @filename
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+	INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC) VALUES (1068, 'AC', 69, 326, 'F', 'frmTransactionLog', 'TRANSACTION_LOG'); 
+
+	-- ----------------------------------------------------------------------
+	-- This EXECUTE MUST be here to prevent this batch from running again
+	-- ----------------------------------------------------------------------
+  execute update_end_step @p_update_filename = @filename;
+end
+go

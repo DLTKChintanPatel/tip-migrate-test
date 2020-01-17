@@ -1,4 +1,4 @@
-// LINT_TAG 459754706E948C2F5620BB1C53BFA02463C8B541FB1DC42BD5B65B15409E0394
+// LINT_TAG E34F07B35EFD801EF235237D5300D6413F8787A4D0549067788EAD71B1C90E58
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AgentLogDAO;
@@ -144,6 +144,7 @@ public class AgentLogPurgeExecutor implements Runnable {
                 }
             case "ORACLE":            
             case "DELTEK":
+            case "TIPQA":
                 InterfaceAgentOptions agentOptions = agent.getAgentOptions().interfaceAgentOptions;
                 noOfDaysToPurgeLog = agentOptions != null ? agentOptions.noOfDaysToPurgeLog : null;
                 break;

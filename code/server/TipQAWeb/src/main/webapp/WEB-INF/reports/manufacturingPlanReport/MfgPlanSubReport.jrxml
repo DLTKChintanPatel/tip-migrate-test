@@ -95,7 +95,7 @@
 				<text><![CDATA[Planning Type]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="63" y="75" width="61" height="15" uuid="80e6a336-6de5-4849-84fb-c48c2879de9c"/>
+				<reportElement x="44" y="75" width="80" height="15" uuid="80e6a336-6de5-4849-84fb-c48c2879de9c"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font size="8" isBold="true"/>
 				</textElement>
@@ -265,7 +265,7 @@
 				<text><![CDATA[Approval Status]]></text>
 			</staticText>
 			<staticText>
-				<reportElement positionType="Float" mode="Opaque" x="164" y="0" width="232" height="17" backcolor="#CCCCCC" uuid="29f569a9-09a7-4eab-b35d-9b2294f365d8"/>
+				<reportElement positionType="Float" mode="Opaque" x="131" y="0" width="286" height="17" backcolor="#CCCCCC" uuid="29f569a9-09a7-4eab-b35d-9b2294f365d8"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="10" isBold="true"/>
 				</textElement>

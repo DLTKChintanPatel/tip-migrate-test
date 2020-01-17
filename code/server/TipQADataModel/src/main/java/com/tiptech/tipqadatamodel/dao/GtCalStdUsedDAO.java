@@ -128,6 +128,26 @@ public class GtCalStdUsedDAO extends BaseDAO{
         }
     }
     
+    public void deleteGtCalStdUsed(Session session, String businessUnit, long gtsn) throws Exception {
+        StringBuilder sb = new StringBuilder(256);
+        sb.append("DELETE FROM GT_CAL_STD_USED WHERE BUSINESS_UNIT = :businessUnit AND GTSN = :gtsn  ");
+        NativeQuery query = session.createNativeQuery(sb.toString());
+
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("gtsn", gtsn);
+        query.executeUpdate();
+    }
+    
+     public void deleteGtCalStdUsedHist(Session session, String businessUnit, long gtsn) throws Exception {
+        StringBuilder sb = new StringBuilder(256);
+        sb.append("DELETE FROM GT_CAL_STD_USED_HIST WHERE BUSINESS_UNIT = :businessUnit AND GTSN = :gtsn  ");
+        NativeQuery query = session.createNativeQuery(sb.toString());
+
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("gtsn", gtsn);
+        query.executeUpdate();
+    }
+    
     public void deleteGtCalStdUsedRecord(GtCalStdUsed gtCalStdUsed) {
         Transaction tx = null;
         Session session = sessionFactory.openSession();

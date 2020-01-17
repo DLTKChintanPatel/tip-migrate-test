@@ -1,4 +1,4 @@
-// LINT_TAG A924144D789E3DF68DB0F07D5F6247251C5F7EDEC4D5CA95323BC615F7B5044F
+// LINT_TAG 67FFDBEE8F2BF1A19EB609F37FAE167587F83EA51624C0B6FEC503A6D3FF16A7
 package com.tiptech.tipqadatamodel.dao;
 
 import com.opencsv.CSVReader;
@@ -26,7 +26,7 @@ import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-//import oracle.jdbc.OracleTypes;
+import oracle.jdbc.OracleTypes;
 import org.apache.commons.codec.binary.Base32;
 import org.apache.commons.collections.map.MultiKeyMap;
 import org.apache.logging.log4j.LogManager;
@@ -273,7 +273,8 @@ public class TablesNameDAO {
             CallableStatement oraclePstmt = null;
             if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE) && (parentFieldName != null)){
                 oraclePstmt = connection.prepareCall(query);
-                oraclePstmt.registerOutParameter(columnCount + 1, 2);
+                oraclePstmt.registerOutParameter(columnCount + 1, OracleTypes.NUMBER);
+
             }
 //            logger.debug("Query created Successfully");
 

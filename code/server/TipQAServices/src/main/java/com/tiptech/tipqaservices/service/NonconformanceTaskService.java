@@ -310,10 +310,10 @@ public class NonconformanceTaskService {
     
     private void updateNcTaskPlanMemoText(NcTaskPlanDTO taskPlan) {
         if(taskPlan.getIsTaskPlanTextRevised().equalsIgnoreCase("T")){
-            taskPlan.setTaskPlanMtsn(memoService.saveMemo("NC", taskPlan.getBusinessUnit(), taskPlan.getTaskPlanText(), taskPlan.getTaskPlanMtsn()));  
+            taskPlan.setTaskPlanMtsn(memoService.saveMemo("NC", taskPlan.getBusinessUnit(), taskPlan.getTaskPlanText(), 0L));  
         }
         if(taskPlan.getIsResultTextRevised().equalsIgnoreCase("T")){
-            taskPlan.setResultMtsn(memoService.saveMemo("NC", taskPlan.getBusinessUnit(), taskPlan.getResultsText(), taskPlan.getResultMtsn()));  
+            taskPlan.setResultMtsn(memoService.saveMemo("NC", taskPlan.getBusinessUnit(), taskPlan.getResultsText(),0L));  
         }
     }
     

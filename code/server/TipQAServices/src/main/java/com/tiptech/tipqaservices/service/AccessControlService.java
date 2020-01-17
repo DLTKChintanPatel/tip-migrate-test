@@ -1373,7 +1373,7 @@ public class AccessControlService {
                             .orElse(null);
                     
                     if (tgtPw == null) {
-                        tgtPw = new GtPwadmin(0, acAccess.getAcGtsn(), "F", "T", "F", "F", acAccess.getBusinessUnit(), "F", "F", "F", "F", "F", "F", "F", "F", "F", "F", "T", "T", "F", "F", "F", "F");
+                        tgtPw = new GtPwadmin(0, acAccess.getAcGtsn(), "F", "T", "F", "F", acAccess.getBusinessUnit(), "F", "F", "F", "F", "F", "F", "F", "F", "F", "F", "T", "T", "F", "F", "F", "F", "F", "F");
                         session.save(tgtPw);
                     }
                 }
