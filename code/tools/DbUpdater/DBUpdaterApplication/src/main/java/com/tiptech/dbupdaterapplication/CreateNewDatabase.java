@@ -119,6 +119,7 @@ public class CreateNewDatabase extends ConnectionGUI {
         add(tabs);
 
         setSize(Settings.WINDOW_WIDTH,Settings.WINDOW_HEIGHT);
+        setLocationRelativeTo(null);
         setLayout(null);
         setVisible(true);
         setResizable(false);
