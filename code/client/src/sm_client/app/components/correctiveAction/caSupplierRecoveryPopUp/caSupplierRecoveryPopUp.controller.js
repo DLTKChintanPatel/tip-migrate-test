@@ -1,16 +1,18 @@
-// LINT_TAG 6879FFBDE3AA914AD5C2E642575E17D51D1F76D836EE3A61B2DF962E941CCBBB
+// LINT_TAG FB6FB8DCD6138683ECF1BD70E83DA58B81758B207757FC56A9E45730FED03543
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
 import Enums from '../../common/enums';
 import { getDefaultHtmlEditorConfig } from '../../components.controller';
+import ComponentController from '../../components.controller';
 
 var parentScope = {};
 var childScope = {};
 
-class CaSupplierRecoveryPopUpController {
+class CaSupplierRecoveryPopUpController extends ComponentController {
     constructor($stateParams, $state, $q, $scope, $compile, dataService, messageDialogBoxService) {
+        super( "caSupplierRecoveryPopup", dataService, $state, $q, $scope );
         this.name = 'caSupplierRecoveryPopUp';
         this.dataService = dataService;
         this.scope = $scope;
@@ -23,7 +25,7 @@ class CaSupplierRecoveryPopUpController {
         childScope = this;
     }
 
-    initialize() {
+    configure() {
         this.caSupplierRecoveryContainer = this.enums.POP_UP_78_SUPPLIER_RECOVERY_CONTAINER;
         this.caSupplierRecoveryGenericName = this.enums.POP_UP_78_SUPPLIER_RECOVERY_GENERIC_NAME;
         this.headerAuditGridContainer = 'headerAuditGridContainer';
@@ -796,14 +798,14 @@ class CaSupplierRecoveryPopUpController {
                     e.row.data.dateProcessed = self.dataService.dateToFrmtDate( today );
                     self.gridDataEdited = true;
                     self.saveDataDisable = false;
-                }; 
+                };
             } else if (e.dataField == "dateProcessed") {
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);
                     e.row.data.dateProcessed = self.dataService.dateToFrmtDate( args.value );
                     self.gridDataEdited = true;
                     self.saveDataDisable = false;
-                }; 
+                };
             } else if (e.dataField == "referenceDocument") {
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);
@@ -1098,7 +1100,7 @@ class CaSupplierRecoveryPopUpController {
 export function openCaSupplierRecoveryPopUp(pageScope) {
     parentScope = pageScope;
 
-    childScope.initialize();
+    childScope.configure();
 }
 
 export default CaSupplierRecoveryPopUpController;

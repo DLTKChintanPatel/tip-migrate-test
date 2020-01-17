@@ -39,7 +39,7 @@
                         <input type="text" ng-model="vm.caSupplierRecoveryPopupData.siteCode" class="form-control" readonly>
                     </div>
                     <div class="col-md-3">
-                        <button class="btn btn-md btn-primary" ng-click="vm.viewHeaderHistory()">{{vm.vari[0].VIEW_HEADER_HISTORY}}</button>
+                        <button class="btn btn-md btn-primary" ng-click="vm.showAuditTrail('CA_SUPREC', vm.caSupplierRecoveryPopupData.casn, vm.caSupplierRecoveryPopupData.businessUnit)">{{vm.vari[0].AUDIT_TRAIL}}</button>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -175,7 +175,7 @@
     </div>
 </div>
 <!-- Header Audit Trail Modal -->
-<div class="modal" id="headerAuditTrail" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<!-- <div class="modal" id="headerAuditTrail" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 5px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body">
@@ -201,9 +201,9 @@
             </div>
         </div>    
     </div> 
-</div>
+</div> -->
 <!-- Detail Audit Trail Modal -->
-<div class="modal" id="detailAuditTrail" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<!-- <div class="modal" id="detailAuditTrail" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
         <div class="modal-dialog modal-lg" role="document" style="margin-top: 5px; margin-bottom: 5px">
             <div class="modal-content">
                 <div class="modal-body">
@@ -229,4 +229,9 @@
                 </div>
             </div>    
         </div> 
-    </div>
+    </div> --> -->
+
+
+
+<!-- audit trail -->
+<div ng-include ="'./app/common/html/global/auditTrail.html'"></div>
