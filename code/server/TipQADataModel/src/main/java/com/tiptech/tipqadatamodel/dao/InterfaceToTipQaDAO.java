@@ -1,4 +1,4 @@
-// LINT_TAG E6FFBCB29F6B335065DE237723C165020D9AE58DF92281B4F0D1F7F91BAE8F55
+// LINT_TAG C7BB36EA90D77732CC46F4147BE3B7ACBA1A990916631F33B5E6AE0505535AB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2168,6 +2168,8 @@ public class InterfaceToTipQaDAO {
                 if(stgWoPickList.getTaskId() != null) {
                     gWoPickList.setTaskId(stgWoPickList.getTaskId());
                 }
+                gWoPickList.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                gWoPickList.setDateModified(dateUtils.getCurrentDBDate());
                 Integer countReceiverRecord = 0;
                 List<String> heatCodes = new ArrayList<>();
                 if (referentialTraceability) {

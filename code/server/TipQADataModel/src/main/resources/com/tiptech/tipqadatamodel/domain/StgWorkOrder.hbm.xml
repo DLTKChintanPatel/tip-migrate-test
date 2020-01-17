@@ -37,7 +37,7 @@
         <property name="rStatus" type="string">
             <column name="R_STATUS" length="1" not-null="true"/>
         </property>
-        <property name="partStdCost" type="java.lang.Long">
+        <property name="partStdCost" type="big_decimal">
             <column name="PART_STD_COST" precision="15" scale="4"/>
         </property>
         <property name="bomConfigId" type="string">
