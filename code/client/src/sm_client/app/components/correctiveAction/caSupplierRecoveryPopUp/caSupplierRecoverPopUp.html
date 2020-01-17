@@ -14,7 +14,7 @@
                     </div>
                     <div class="col-md-3">
                         <label>{{vm.vari[0].CA_NUMBER}}</label>
-                        <input type="text" ng-model="vm.caSupplierRecoveryPopupData.caNumber" class="form-control" readonly> 
+                        <input type="text" ng-model="vm.caSupplierRecoveryPopupData.canumber" class="form-control" readonly> 
                     </div>
                     <div class="col-md-2">
                         <label>{{vm.vari[0].REVISION}}</label>
@@ -83,21 +83,19 @@
                                 </div>
                                 <div class="col-md-6">
                                     <label>{{vm.vari[0].DATE_COMPLETED}}</label>
-                                    <input type="date" ng-disabled="vm.isRecordReadOnly" ng-model="vm.caSupplierRecoveryPopupData.dateCompleted" class="form-control">
+                                    <input type="date" ng-disabled="vm.isRecordReadOnly" ng-change="vm.recordIsEdited()" ng-model="vm.caSupplierRecoveryPopupData.dateCompleted" class="form-control">
                                 </div>
                             </div>
                         </fieldset>
                     </div>
                     <div class="col-md-6">
                         <div class="row">
-                            <div class="col-md-12">
-                                {{vm.vari[0].SUMMARY_REMARKS}}
-                            </div>
-                        </div>  
-                        <div class="row">
                             <div class="col-sm-12">
-                                <textarea class="form-control" ng-disabled="vm.isRecordReadOnly" rows="10" ng-model="vm.summaryRemarks"></textarea>
-                                <attachmentbar class="dropdown" settings="vm.summaryRemarksAttachSettings"></attachmentbar>
+                                <div style="border: 1px solid #e2e0e1; padding: 10px;">
+                                    <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].SUMMARY_REMARKS}}">{{vm.vari[0].SUMMARY_REMARKS}}</label>
+                                    <div id="summaryRemarksMemoContainer" dx-html-editor="vm.getSummaryRemarksConfig()"></div>
+                                    <attachmentbar class="dropup" settings="vm.summaryRemarksAttachmentSettings" save-parent="vm.saveSummaryRemarksAttachment(attachmentGrp)"></attachmentbar>
+                                </div>
                             </div>
                         </div>  
                     </div>
@@ -112,8 +110,8 @@
                                     <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                                     <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
                                     <button class="btn" title="New" ng-disabled="(vm.isRecordReadOnly || vm.gridDataEdited == true )" ng-click="vm.addSupplierRecoveryRecord()" ><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                                    <button class="btn" title="Delete" ng-disabled="(vm.isRecordReadOnly || !vm.newGridRecord)" ng-click="vm.confirmDeleteSupplierRecoveryRecord()" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
-                                    <button class="btn" title="Save" ng-disabled="(vm.isRecordReadOnly || vm.gridDataEdited == false)" ng-click="vm.saveUpdateSupplierRecoveryRecord()" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                                    <button class="btn" title="Delete" ng-disabled="vm.disableDeleteButton" ng-click="vm.confirmDeleteSupplierRecoveryRecord()" ><i class="glyphicon glyphicon-minus noMargin"></i></button>
+                                    <button class="btn" title="Save" ng-disabled="vm.saveDataDisable" ng-click="vm.saveUpdateSupplierRecoveryRecord()" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
                                     <button class="btn" title="Cancel" ng-disabled="(vm.isRecordReadOnly || vm.gridDataEdited == false)" ng-click="vm.rowCancelChanges()" ><i class="glyphicon glyphicon-remove noMargin"></i></button>
                                 </div>
                             </legend>
@@ -142,28 +140,24 @@
                     </div>
                     <div class="col-md-2">
                         <label>{{vm.vari[0].REVISION}}</label>
-                        <input type="text" ng-model="vm.caSupplierRecoveryPopupDetailData.revision" class="form-control" readonly>
+                        <input type="text" ng-model="vm.selectedRecord.revision" class="form-control" readonly>
                     </div>
                     <div class="col-md-2">
                         <label>{{vm.vari[0].REVISED_BY}}</label> 
-                        <input type="text" ng-model="vm.caSupplierRecoveryPopupDetailData.whoModified" class="form-control" readonly>                   
+                        <input type="text" ng-model="vm.selectedRecord.whoModified" class="form-control" readonly>                   
                     </div>
                     <div class="col-md-3">
                         <label>{{vm.vari[0].DATE_REVISED}}</label>  
-                        <input type="text" ng-model="vm.caSupplierRecoveryPopupDetailData.dateModified" class="form-control" readonly>                  
+                        <input type="text" ng-model="vm.selectedRecord.dateModified" class="form-control" readonly>                  
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-12">
                         <div class="row">
-                            <div class="col-md-12">
-                                {{vm.vari[0].ITEM_SPECIFIC_REMARKS}}
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-12">
-                                <textarea class="form-control" rows="6" ng-disabled="vm.isRecordReadOnly" ng-model="vm.itemSpecificRemarks"></textarea>
-                                <attachmentbar class="dropdown" settings="vm.itemSpecificRemarksAttachSettings"></attachmentbar>
+                            <div style="border: 1px solid #e2e0e1; padding: 10px;">
+                                <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].ITEM_SPECIFIC_REMARKS}}">{{vm.vari[0].ITEM_SPECIFIC_REMARKS}}</label>
+                                <div id="itemRemarksMemoContainer" dx-html-editor="vm.getItemRemarksConfig()"></div>
+                                <attachmentbar class="dropup" settings="vm.itemRemarksAttachmentSettings" save-parent="vm.saveItemRemarksAttachment(attachmentGrp)"></attachmentbar>
                             </div>
                         </div>
                     </div>
@@ -180,3 +174,59 @@
         </div>
     </div>
 </div>
+<!-- Header Audit Trail Modal -->
+<div class="modal" id="headerAuditTrail" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 5px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-12">
+                        <tipgrid gridcontainer="vm.headerAuditGridContainer" gridconfig="vm.headerAuditGridConfig" results="vm.caSupplierRecoveryPopupAuditData"></tipgrid>
+                    </div>
+                </div> 
+                <div class="row">
+                    <div class="col-sm-12">
+                        <div style="border: 1px solid #e2e0e1; padding: 10px;">
+                            <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].SUMMARY_REMARKS}}">{{vm.vari[0].SUMMARY_REMARKS}}</label>
+                            <div id="summaryRemarksAuditMemoContainer" dx-html-editor="vm.getSummaryRemarksAuditConfig()"></div>
+                            <attachmentbar class="dropup" settings="vm.summaryRemarksAttachmentAuditSettings"></attachmentbar>
+                        </div>
+                    </div>  
+                </div>
+                <div class="row">
+                    <div class="col-sm-offset-4 col-sm-4 text-center">
+                        <button type="button" class="btn-sm btn-primary" data-dismiss="modal">OK</button>
+                    </div>    
+                </div>    
+            </div>
+        </div>    
+    </div> 
+</div>
+<!-- Detail Audit Trail Modal -->
+<div class="modal" id="detailAuditTrail" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+        <div class="modal-dialog modal-lg" role="document" style="margin-top: 5px; margin-bottom: 5px">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <tipgrid gridcontainer="vm.detailAuditGridContainer" gridconfig="vm.detailAuditGridConfig" results="vm.caSupplierRecoveryDetailAuditData"></tipgrid>
+                        </div>
+                    </div> 
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div style="border: 1px solid #e2e0e1; padding: 10px;">
+                                <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].ITEM_SPECIFIC_REMARKS}}">{{vm.vari[0].ITEM_SPECIFIC_REMARKS}}</label>
+                                <div id="itemRemarksAuditMemoContainer" dx-html-editor="vm.getItemRemarksAuditConfig()"></div>
+                                <attachmentbar class="dropup" settings="vm.itemRemarksAttachmentAuditSettings"></attachmentbar>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-offset-4 col-sm-4 text-center">
+                            <button type="button" class="btn-sm btn-primary" data-dismiss="modal">OK</button>
+                        </div>    
+                    </div>    
+                </div>
+            </div>    
+        </div> 
+    </div>

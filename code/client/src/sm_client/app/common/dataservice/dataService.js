@@ -1,4 +1,4 @@
-// LINT_TAG 59B684C09AC6AB8318348DFC150884ECF99D0B8CB087FA58631D649140C6E161
+// LINT_TAG 246649F177CB7970CF181B79B36D4C665EAF0683EF9A05B74CCF36C0B1A989BC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -542,6 +542,19 @@ class DataService {
 
             let frmtDate = (month + '/' + day + '/' + year + " " + hours + ":" + minutes + ":" + seconds + amOrPm);
             return frmtDate;
+        } else {
+            return null;
+        }
+    }
+
+    /** Convert string date into javascript object */
+    frmtDateToDate(strDate, ignoreSeconds) {
+        if (strDate) {
+            let date = new Date(strDate);
+            if (ignoreSeconds) {
+                date.setSeconds(0);
+            }
+            return date;
         } else {
             return null;
         }
@@ -8137,6 +8150,10 @@ class DataService {
 
     saveCa6MPopupData(params) {
         return this.doPut("ca/saveCa6MPopupData", params);
+    }
+
+    getCaSupplierRecoveryDocumentTypes(params) {
+        return this.doPut("ca/getCaSupplierRecoveryDocumentTypes", params);
     }
 
     getCaSupplierRecoveryPopupData(params) {

@@ -1,4 +1,4 @@
-// LINT_TAG 7515441250D62D4EE131EC43173468945970F4B62EFF5C8CEEEED542DA4D3A92
+// LINT_TAG 52903AFE65B3E6766F9FEE1037A992A715FF8BD648C197E2DBE875428F8AF32E
 
 'use strict';
 import $log from 'hlog';
@@ -2172,11 +2172,23 @@ class caDiscrepancyController extends CorrectiveActionController {
                 }, 0);
             }
             if (this.caData.caTypes.typeDisPopup == 78) {
-                this.caSupplierRecoveryPopUpLoaded = true;
-                setTimeout(() => {
-                    angular.element('#caSupplierRecoveryPopUpForm').modal('show');
-                    openCaSupplierRecoveryPopUp(this, false);
-                }, 0);
+                let params = {
+                    "casn":         this.caLineItem.casn,
+                    "caLetter":     this.caLineItem.caLetter,
+                    "businessUnit": this.caLineItem.businessUnit
+                };
+                this.dataService.getCaSupplierRecoveryDocumentTypes(params).then(data => {
+                    if (data.data.message) {
+                        this.showWarningMessage(data.data.message);
+                    } else {
+                        this.caSupplierRecoveryPopupCodes = data.data.documentTypeList;
+                        this.caSupplierRecoveryPopUpLoaded = true;
+                        setTimeout(() => {
+                            angular.element('#caSupplierRecoveryPopUpForm').modal('show');
+                            openCaSupplierRecoveryPopUp(this, false);
+                        }, 0);
+                    }
+                });
             }
         }
     }

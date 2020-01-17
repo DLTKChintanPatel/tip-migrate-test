@@ -1,4 +1,4 @@
-// LINT_TAG 4778AE49360843EAEB1351702444777B82A00F62A4A14EE31E2BCAFF64DCCC0F
+// LINT_TAG A3AE08E87354F7D11C9DA1908D27A1405C94C6BC2E26154AC16C7E056D88D63A
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -2058,12 +2058,24 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                     openCa6mPopUp(this, false);
                 }, 0);
             }
-            if (this.caData.caTypes.typeCaPopup == 78) {
-                this.supplierRecoveryPopUpLoaded = true;
-                setTimeout(() => {
-                    angular.element('#caSupplierRecoveryPopUpForm').modal('show');
-                    openSupplierRecoveryPopUp(this, false);
-                }, 0);
+            if (this.caData.caTypes.typeDisPopup == 78) {
+                let params = {
+                    "casn":         this.caLineItem.casn,
+                    "caLetter":     this.caLineItem.caLetter,
+                    "businessUnit": this.caLineItem.businessUnit
+                };
+                this.dataService.getCaSupplierRecoveryDocumentTypes(params).then(data => {
+                    if (data.data.message) {
+                        this.showWarningMessage(data.data.message);
+                    } else {
+                        this.caSupplierRecoveryPopupCodes = data.data.documentTypeList;
+                        this.caSupplierRecoveryPopUpLoaded = true;
+                        setTimeout(() => {
+                            angular.element('#caSupplierRecoveryPopUpForm').modal('show');
+                            openCaSupplierRecoveryPopUp(this, false);
+                        }, 0);
+                    }
+                });
             }
         }
     }
