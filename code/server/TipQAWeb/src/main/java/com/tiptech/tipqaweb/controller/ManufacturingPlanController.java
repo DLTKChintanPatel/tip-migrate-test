@@ -1,4 +1,4 @@
-// LINT_TAG D2429CE091A2AD0C3BAD3335EEA17CCFD25CF7930A0C397681EFC8E348AC7ED2
+// LINT_TAG 4896DF1935DF5900849F8DED0DC27A952B0C4A06B0E651A578B727CEC4DBA038
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
@@ -69,12 +69,13 @@ import org.springframework.web.bind.annotation.RestController;
 @RestController(value = "ManufacturingPlanController")
 public class ManufacturingPlanController {
     
+    final static Logger logger = LogManager.getLogger(ManufacturingPlanController.class);
+    
     @Autowired
     private UserInfo userInfo;
 
     @Autowired
     private PushNotificationService pushNotificationService;
-    final static Logger logger = LogManager.getLogger(ManufacturingPlanController.class);
     
     @Autowired
     private ManufacturingPlanService manufacturingPlanService;

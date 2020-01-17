@@ -199,7 +199,7 @@ public class CaTypeService {
         newCaTypeRecord.setRevDate(utilDAO.getDBCurrentDate());
         newCaTypeRecord.setWhoModified(userInfo.getLoginId());
         if(request.getCaTypeRecord().isCaTypeCommentsUpdated()) {
-            newCaTypeRecord.setCommentsMtsn(memoService.saveMemo("CA", newCaTypeRecord.getBusinessUnit(), request.getCaTypeRecord().getCaTypeCommentsText(), newCaTypeRecord.getCommentsMtsn()));
+            newCaTypeRecord.setCommentsMtsn(memoService.saveMemo("CA", newCaTypeRecord.getBusinessUnit(), request.getCaTypeRecord().getCaTypeCommentsText(), 0L));
         }
         newCaTypeRecord.getCaTypeExt().setCaType(newCaTypeRecord);
         newCaTypeRecord.getCaTypeExt().setBusinessUnit(newCaTypeRecord.getBusinessUnit());

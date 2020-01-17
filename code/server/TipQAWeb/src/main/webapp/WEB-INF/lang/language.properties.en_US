@@ -9593,3 +9593,6 @@ VOIDED_OBSOLETE_DOCUMENT = The Document you are trying to view is no longer vali
 NO_ACCESS_TO_DM = You Do not have permission to view Documents or Access the Document Management Module. \n Please contact your System Administrator
 ENTER_MRP_REVISION=Please enter MRP Revision before continuing
 
+SELECT_COPY_OP_STEP_REL = Would you like to select and copy Operation Step Relation Records onto the current Routing?
+STEP_EXIST_MFG_PLAN_COPY_OVER = One or more selected Step Orders already exists in the Mfg Plan Routing. If you continue any matching Step Order will be copied over.  Do you wish to continue?
+NO_VALID_STEPS_TO_ADD = No valid steps to add

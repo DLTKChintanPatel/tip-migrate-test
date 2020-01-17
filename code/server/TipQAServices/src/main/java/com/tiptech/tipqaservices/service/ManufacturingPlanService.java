@@ -1,4 +1,4 @@
-// LINT_TAG 4894B95A80F14008689023AA94622FEB4D1F585E884866B7F4ED3AE8F16C2F0B
+// LINT_TAG 7041F1BE2111D422884619DFDF6BAF56C6568CCF41A99241471827511B211632
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.dao.ContractDAO;
 import com.tiptech.tipqadatamodel.dao.CustomElementDAO;
 import com.tiptech.tipqadatamodel.dao.GPlanningTypeDAO;
 import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GRouteOperationStepsDAO;
 import com.tiptech.tipqadatamodel.dao.GdProgramToLoginDAO;
 import com.tiptech.tipqadatamodel.dao.GdProjectToLoginDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
@@ -62,6 +63,7 @@ import com.tiptech.tipqaservices.dto.ApplyPriorManufacturingPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.ApplyPriorManufacturingPlanResponseDTO;
 import com.tiptech.tipqaservices.dto.CancelManufacturingaPlanRequestDTO;
 import com.tiptech.tipqaservices.dto.CancelManufacturingaPlanResponseDTO;
+import com.tiptech.tipqaservices.dto.CloneOperationCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.CreateUpdatePlanApprovalRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
@@ -117,6 +119,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.Map;
 import static java.util.Objects.isNull;
 import java.util.Set;
@@ -164,6 +167,9 @@ public class ManufacturingPlanService {
     
     @Autowired
     private GRouteCodeDAO gRouteCodeDAO;
+    
+    @Autowired
+    private GRouteOperationStepsDAO gRouteOperationStepsDAO;
     
     @Autowired
     private OperationDAO operationDAO;
@@ -678,8 +684,133 @@ public class ManufacturingPlanService {
         return response;
     }
 
-    public RoutingUpdateResponseDTO copyPlanRouteSteps(MfgPlanApplyRoutingStepsRequestDTO req) throws SQLException {
-        return copyPlanRouteSteps(req, null, false);
+    public RoutingUpdateResponseDTO copyPlanRouteSteps(MfgPlanApplyRoutingStepsRequestDTO req) throws Exception {
+        //return copyPlanRouteSteps(req, null, false);
+        RoutingUpdateResponseDTO response = new RoutingUpdateResponseDTO();
+        
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        GRouteCode rc = req.getRouteCode();
+        GRouteCode routeCode = gRouteCodeDAO.getRouteCodeDetail(rc.getRouteCode(), rc.getRouteRev(), rc.getRoutingSequenceId(), businessUnitList, "A",
+                rc.getPlanNumber(), rc.getPlanRevision());
+        
+        List<GRouteOperationSteps> steps = gRouteCodeDAO.getRouteOperationDetail(
+                routeCode.getRouteCode(),
+                routeCode.getRouteRev(),
+                routeCode.getRoutingSequenceId(),
+                businessUnitList,
+                routeCode.getRouteNumber(),
+                routeCode.getPlanNumber(),
+                routeCode.getPlanRevision());
+        
+        List<GRouteOperationSteps> addsteps = req.getOperationSteps();
+        
+        long newRouteRev = routeCode.getRouteRev() + 1;
+        
+        // remove any 'common operation', cannot add those via copy
+        Iterator iter = addsteps.iterator();
+        while (iter.hasNext()) {
+            GRouteOperationSteps addstep = (GRouteOperationSteps) iter.next();
+            GOperation addOperationRecord = operationDAO.getOperation(addstep.getOperationCode(), addstep.getPlanNumber(), addstep.getPlanRevision(), businessUnitList);
+            if ( addOperationRecord == null || "T".equals(addOperationRecord.getCommonOperation())) {
+                iter.remove();
+            }
+        }
+        
+        if (addsteps.isEmpty()) {
+            throw new RuntimeException("NO_VALID_STEPS_TO_ADD");
+        }
+        
+        // get list of routeOperationSteps we need to remove because new items are coming in via copy
+        List<GRouteOperationSteps> toDeleteSteps = steps.stream().filter((s) -> (addsteps.stream().anyMatch((n) -> n.getStepOrder() == s.getStepOrder() && n.getStepOrderSub() == s.getStepOrderSub()))).collect( Collectors.toList());
+        
+        
+        GManufacturingPlan addPlan = null;
+        GManufacturingPlan mfgPlan = manufacturingPlanDAO.getManufacturingPlan(routeCode.getPlanNumber(), routeCode.getPlanRevision(), businessUnitList, null);
+        
+        // 'delete' existing step/substep data
+        Date now = dateUtils.getCurrentDBDate();
+        for ( GRouteOperationSteps delStep : toDeleteSteps ) {
+            // delete spec instructions
+            List<SnSpecInstructions> curInstructions = gRouteCodeDAO.getSnSpecInstForOperationAndPlan(delStep.getOperationCode(),
+                            mfgPlan.getPartNumber(), mfgPlan.getPartRevision(), mfgPlan.getPlanNumber(), mfgPlan.getPlanRevision(), businessUnitList);
+            for (SnSpecInstructions inst : curInstructions) {
+                inst.setRStatus("I");
+                inst.setSpecInstRev(inst.getSpecInstRev() + 1);
+                inst.setWhoModified(userInfo.getLoginId());
+                inst.setDateModified(now);
+                snSpecInstDAO.saveOrUpdateSnSpecInstruction(inst);
+            }
+            
+            GOperation opRec = operationDAO.getOperation(delStep.getOperationCode(), delStep.getPlanNumber(), delStep.getPlanRevision(), businessUnitList);
+            if (opRec != null) {
+                opRec.setRStatus("I");
+                opRec.setRevision(opRec.getRevision() + 1);
+                opRec.setWhoModified(userInfo.getLoginId());
+                opRec.setDateModified(now);
+                operationDAO.saveOrUpdateOperationCode(opRec, false);
+            }
+
+        }
+        // copy existing steps that we're not deleting to new routeRev, effectively deleting those steps from current routing (still held in table)
+        for ( GRouteOperationSteps step : steps ) {
+            if (!toDeleteSteps.contains(step)) {
+                GRouteOperationSteps newstep = new GRouteOperationSteps();
+                PropertyHelper.copyProperties(step, newstep);
+                newstep.setGRouteOperationStepsPk(0);
+                newstep.setRouteRev(newRouteRev);
+                gRouteOperationStepsDAO.saveOrUpdateGRouteOperationSteps(newstep, true);
+            }
+        }
+        
+        //copy new step/substep
+        for ( GRouteOperationSteps addstep : addsteps ) {
+            
+            if ( addPlan == null ) {
+                addPlan = manufacturingPlanDAO.getManufacturingPlan(addstep.getPlanNumber(), addstep.getPlanRevision(), businessUnitList, null);
+            }
+            
+            CloneOperationCodeRequestDTO reqc = new CloneOperationCodeRequestDTO();
+            reqc.setBusinessUnit(addstep.getBusinessUnit());
+            reqc.setOldPlan(addPlan);
+            reqc.setNewPlan(mfgPlan);
+            reqc.setOldOperationCode(addstep.getOperationCode());
+            reqc.setgRouteCode(routeCode);
+            reqc.setRouteStep(addstep);
+            GOperation newop = operationCodeService.cloneOperationCode(reqc);
+                    
+            GRouteOperationSteps newstep = new GRouteOperationSteps();
+            PropertyHelper.copyProperties(addstep, newstep);
+            newstep.setGRouteOperationStepsPk(0);
+            newstep.setRouteCode(routeCode.getRouteCode());
+            newstep.setRouteNumber(routeCode.getRouteNumber());
+            newstep.setRouteRev(newRouteRev);
+            newstep.setPlanNumber(routeCode.getPlanNumber());
+            newstep.setPlanRevision(routeCode.getPlanRevision());
+            newstep.setOperationCode(newop.getOperationCode());
+            newstep.setOpcodeRevision(newop.getRevision());
+            
+            gRouteOperationStepsDAO.saveOrUpdateGRouteOperationSteps(newstep, true);
+        }
+        
+        routeCode.setRStatus("I");
+        routeCode.setWhoModified(userInfo.getLoginId());
+        routeCode.setDateModified(now);
+        gRouteCodeDAO.saveOrUpdateRouteCode(routeCode, false);
+        
+        GRouteCode newRouteCode = new GRouteCode();
+        PropertyHelper.copyProperties(routeCode, newRouteCode);
+        newRouteCode.setGRouteCodePk(0);
+        newRouteCode.setRStatus("A");
+        newRouteCode.setRouteRev(newRouteRev);
+        newRouteCode.setWhoModified(userInfo.getLoginId());
+        newRouteCode.setDateModified(now);
+        gRouteCodeDAO.saveOrUpdateRouteCode(newRouteCode, true);
+        
+        response.setRouteCode(newRouteCode);
+        response.setOperationSteps(gRouteCodeDAO.getRouteOperationDetail(newRouteCode.getRouteCode(), newRouteCode.getRouteRev(), newRouteCode.getRoutingSequenceId(), businessUnitList, newRouteCode.getRouteNumber(),
+                newRouteCode.getPlanNumber(), newRouteCode.getPlanRevision()));
+        
+        return response;
     }
     
     public RoutingUpdateResponseDTO copyPlanRouteSteps(MfgPlanApplyRoutingStepsRequestDTO req, List<Object> saveObjectList, boolean fromUpdatePlan) throws SQLException {

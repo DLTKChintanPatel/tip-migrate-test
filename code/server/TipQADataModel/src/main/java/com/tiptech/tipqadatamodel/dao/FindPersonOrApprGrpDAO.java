@@ -1,4 +1,4 @@
-// LINT_TAG 3DF6B6492A6345E2F16537002461CDAC6B1EF981817D4A8AB20AE8DFD82F891F
+// LINT_TAG 42AED926E6A7AAB624B4CF1BBEB5AE362B93FA47C155074D165F7D742545833F
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -443,7 +443,7 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
     public Object[] getDrilldownForLogin(FindAssigneeRequestDTO req){
         StringBuilder sql = new StringBuilder(200);
 
-        sql.append("  select ac.loginid,\n" +
+        sql.append(" select DISTINCT ac.loginid,\n" +
                 " ac.firstname,\n" +
                 " ac.lastname,\n" +
                 " ac.email,\n" +
