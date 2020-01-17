@@ -35,6 +35,9 @@ import java.util.logging.Logger;
 
 public class MainMenuActionListeners implements ActionListener {
     private MainMenu mainMenu;
+    private Thread updateDatabaseThread =  null;
+    private Thread connectDatabaseThread =  null;
+    private Thread licenseDatabaseThread =  null;
     private Thread compareDatabaseThread =  null;
 
     public MainMenuActionListeners(MainMenu mainMenu) {
@@ -48,21 +51,69 @@ public class MainMenuActionListeners implements ActionListener {
                 new CreateNewDatabase(mainMenu);
                 break;
             case "update":
-                boolean successfullyUpdated = update();
-                if(successfullyUpdated) {
-                    mainMenu.checkVersion();
+                if(updateDatabaseThread != null) {
+                    showError("Updating database is already in progress. Please Wait for it to finish");
+                    return;
                 }
+                updateDatabaseThread = new Thread() {
+                    public void run() {
+                        try {
+                            boolean successfullyUpdated = update();
+                            if(successfullyUpdated) {
+                                mainMenu.checkVersion();
+                            }
+                        } catch (Throwable ex) {
+                            Logger.getLogger(MainMenuActionListeners.class.getName()).log(Level.SEVERE, null, ex);
+                        } finally {
+                            updateDatabaseThread = null;
+                        }
+
+                    }
+                };
+                updateDatabaseThread.start();
                 break;
             case "connect":
-                new ConnectToDatabase(mainMenu);
+                if(connectDatabaseThread != null) {
+                    showError("Connecting database is already in progress. Please Wait for it to finish");
+                    return;
+                }
+                connectDatabaseThread = new Thread() {
+                    public void run() {
+                        try {
+                            new ConnectToDatabase(mainMenu);
+                        } catch (Throwable ex) {
+                            Logger.getLogger(MainMenuActionListeners.class.getName()).log(Level.SEVERE, null, ex);
+                        } finally {
+                            connectDatabaseThread = null;
+                        }
+
+                    }
+                };
+                connectDatabaseThread.start();
                 break;
             case "license":
-                applyLicense();
+                if(licenseDatabaseThread != null) {
+                    showError("Applying license is already in progress. Please Wait for it to finish");
+                    return;
+                }
+                licenseDatabaseThread = new Thread() {
+                    public void run() {
+                        try {
+                            applyLicense();
+                        } catch (Throwable ex) {
+                            Logger.getLogger(MainMenuActionListeners.class.getName()).log(Level.SEVERE, null, ex);
+                        } finally {
+                            licenseDatabaseThread = null;
+                        }
+
+                    }
+                };
+                licenseDatabaseThread.start();
                 break;
             case "compare":
             {
                 if(compareDatabaseThread != null) {
-                    showError("Database Comparing is already in progress. Please Wait for it to finish");
+                    showError("Comparing database is already in progress. Please Wait for it to finish");
                     return;
                 }
                 compareDatabaseThread = new Thread() {
@@ -102,14 +153,39 @@ public class MainMenuActionListeners implements ActionListener {
                 Log.appendLog("Applying License");
                 String content = new String(Files.readAllBytes(Paths.get(filePath)), StandardCharsets.UTF_8);
                 ConnectionSettings connectionSettings = DatabaseConnection.generateConnection();
-                Connection connection = DatabaseConnection.makeConnection(connectionSettings);
+                DatabaseConnection.runSQLScripts(connectionSettings,
+                        connectionSettings.getDatabaseType(), "OtherScripts");
 
-                //Creating License related table if it is not exist in database.
-                DatabaseConnection.runSQLScripts(connectionSettings,connectionSettings.getDatabaseType(),"OtherScripts");
+                if (DatabaseConnection.TYPE_ORACLE
+                        .equals(connectionSettings.getDatabaseType())) {
 
-                DatabaseConnection.runSql(connection,content);
-                connection.close();
-                Log.appendLog("License  file " + fd.getFile() +  " applied sucessfully");
+                    /*Running ORACLE licence with jdbc instead of sqlplus,
+                    as the file content does not have 'exit' statement, 
+                    which hangs the sqlplus
+                    */
+                    Connection connection
+                            = DatabaseConnection.makeConnection(connectionSettings);
+                    DatabaseConnection.runSql(connection, content);
+                    connection.close();
+                } else {
+                    /*Running MSSQL licence with sqlcmd as the file content 
+                    have 'go' statement, which is not supported by jdbc
+                    */
+                    String serverName = DatabaseConnection.
+                            getServerNameFromConnectionSettings(
+                                    connectionSettings.getDatabaseType(),
+                                    connectionSettings);
+                    File file = new File(filePath);
+                    Runtime rt = Runtime.getRuntime();
+
+                    DatabaseConnection.runSQLFile(connectionSettings,
+                            serverName,
+                            file, rt);
+                }
+
+                Log.appendLog("License  file "
+                        + fd.getFile()
+                        + " applied successfully");
             } catch (IOException ex) {
                 ex.printStackTrace();
             } catch (SQLException ex) {
