@@ -4062,10 +4062,19 @@ class ncDispositionController extends NonconformanceController {
         this.standardDispoAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
     }
 
-    appendStandardDispo () {
-        this.ncLineItem.dispDescription = ( this.ncLineItem.dispDescription || '' ) + '\n' + ( this.standardDispoModalValue || '' );
-        this.updateDispositionText();
+    appendStandardDispo() {
+        let currentText = angular.copy(this.ncLineItem.dispDescription);
+        currentText = currentText.replace(/<[^>]*>/g, '');
+        if (currentText && this.standardDispoModalValue) {
+            angular.element("#appendReplaceModal").modal("show");
+        } else if (!this.standardDispoModalValue) {
+            this.actuallyAppendStandardDispo('C');
+        } else {
+            this.actuallyAppendStandardDispo('R');
+        }
+    }
 
+    actuallyAppendStandardDispo (appendOrReplace) {
         if ( this.standardDispoAttachSettings.attachmentGrp != 0 ) {
             let self = this;
             var copyAttachmentsDTO = {
@@ -4089,6 +4098,17 @@ class ncDispositionController extends NonconformanceController {
                     self.ncLineItem.isAttachmentRevised = 'T';
                 } );
         }
+        switch (appendOrReplace) {
+            case "A":
+                this.ncLineItem.dispDescription = ( this.ncLineItem.dispDescription  || '' ) + '\n' + ( this.standardDispoModalValue || '' );
+                break;
+            case "R":
+                this.ncLineItem.dispDescription =  ( this.standardDispoModalValue || '' );
+                break;
+            default:
+                break;
+        }
+        this.updateDispositionText();
     }
 
     getLoginIdGridConfig () {

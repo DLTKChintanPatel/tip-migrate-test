@@ -559,6 +559,7 @@ class ncClosureController extends NonconformanceController {
             deferred.resolve( [] );
         } else {
             let self = this;
+            this.updateMemosTextForLetter();
             this.ncClosureService.saveNcClosure( params ).then( data => {
                 let dataaaaa = angular.copy(data);
                 $log.info( 'Received: ', dataaaaa );
@@ -1398,10 +1399,19 @@ class ncClosureController extends NonconformanceController {
         this.standardClosureAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
     }
 
-    appendStandardClosure () {
-        this.ncLineItem.clsCommentsText = ( this.ncLineItem.clsCommentsText || '' ) + '\n' + ( this.standardClosureModalValue || '' );
-        this.updateClsCommentsText();
+    appendStandardClosure() {
+        let currentText = angular.copy(this.ncLineItem.clsCommentsText);
+        currentText = currentText.replace(/<[^>]*>/g, '');
+        if (currentText && this.standardClosureModalValue) {
+            angular.element("#appendReplaceModal").modal("show");
+        } else if (!this.standardClosureModalValue) {
+            this.actuallyAppendStandardClosure('C');
+        } else {
+            this.actuallyAppendStandardClosure('R');
+        }
+    }
 
+    actuallyAppendStandardClosure (appendOrReplace) {
         if ( this.standardClosureAttachSettings.attachmentGrp != 0 ) {
             var copyAttachmentsDTO = {
                 "copyFromAttachmentDTO": {},
@@ -1424,6 +1434,17 @@ class ncClosureController extends NonconformanceController {
                     this.ncLineItem.isAttachmentRevised = 'T';
                 } );
         }
+        switch (appendOrReplace) {
+            case "A":
+                this.ncLineItem.clsCommentsText = ( this.ncLineItem.clsCommentsText  || '' ) + '\n' + ( this.standardClosureModalValue || '' );
+                break;
+            case "R":
+                this.ncLineItem.clsCommentsText =  ( this.standardClosureModalValue || '' );
+                break;
+            default:
+                break;
+        }
+        this.updateClsCommentsText();
     }
 
     handleReverse () {
@@ -1540,7 +1561,7 @@ class ncClosureController extends NonconformanceController {
                         this.domain.stateToReturn = null;
                         this.domain.previousState = null;
                     } else {
-                        this.updateMemosTextForLetter();
+                        // this.updateMemosTextForLetter();
                     }
                     this.domain.lockedByOther = false;
                     if (this.ncRecord) {
