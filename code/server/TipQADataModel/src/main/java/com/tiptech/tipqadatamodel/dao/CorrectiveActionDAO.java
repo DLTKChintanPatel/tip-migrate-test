@@ -1,4 +1,4 @@
-// LINT_TAG BCD4EA0B6E42BA8F2262FE97691BE1A86B49CF412758215E581B9A369381E83B
+// LINT_TAG 74EC32D0C4BA51544B7C827B22F771F2E53A617605A08A850EF625DD5887755A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.domain.CaApprovals;
 import com.tiptech.tipqadatamodel.domain.CaLetter;
 import com.tiptech.tipqadatamodel.domain.CaLinkedDocuments;
 import com.tiptech.tipqadatamodel.domain.CaProcessReport;
+import com.tiptech.tipqadatamodel.domain.CaSuprecPopDetail;
 import com.tiptech.tipqadatamodel.domain.CaSuprecPopDetailAudit;
 import com.tiptech.tipqadatamodel.domain.CaSuprecPopHeader;
 import com.tiptech.tipqadatamodel.domain.CaSuprecPopHeaderAudit;
@@ -3222,6 +3223,17 @@ public class CorrectiveActionDAO extends BaseDAO {
         return response;
     }
     
+    public CaSuprecPopHeaderAudit getCaSupplierRecoveryPopupHeaderAuditRecord(long casn, String businessUnit, String caLetter, long revision){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(CaSuprecPopHeaderAudit.class);
+        ca.add(Restrictions.eq("businessUnit", businessUnit));
+        ca.add(Restrictions.eq("casn", casn));
+        ca.add(Restrictions.eq("caLetter", caLetter));
+        ca.add(Restrictions.eq("revision", revision));
+        CaSuprecPopHeaderAudit response = (CaSuprecPopHeaderAudit) ca.uniqueResult();
+        return response;
+    }
+    
     public List<CaSuprecPopHeaderAudit> getCaSupplierRecoveryPopupHeaderAuditData(long casn, String businessUnit, String caLetter){
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(CaSuprecPopHeaderAudit.class);
@@ -3237,7 +3249,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sb = new StringBuilder( 2048 );
 
-        sb.append(" SELECT ca.POPUP_ID, ca.CASN, ca.CANUMBER, ca.CA_LETTER, ca.CA_LETTER_ORD, \n");
+        sb.append(" SELECT ca.CA_SUPREC_POP_DETAIL_PK, ca.POPUP_ID, ca.CASN, ca.CANUMBER, ca.CA_LETTER, ca.CA_LETTER_ORD, \n");
         sb.append(" ca.BUSINESS_UNIT, ca.REVISION, ca.WHO_MODIFIED, ca.DATE_MODIFIED, \n");
         sb.append(" ca.SUPPLIER, ca.SITE_CODE, ca.REFERENCE_DOCUMENT, ca.DATE_ADDED, \n");
         sb.append(" ca.DOCUMENT_TYPE, ca.DESCRIPTION, ca.ENTERED_BY, ca.LABOR_HOURS, \n");
@@ -3264,35 +3276,42 @@ public class CorrectiveActionDAO extends BaseDAO {
         
         for ( Object item[] : qlist ) {
             CaSuprecPopDetailDTO dto = new CaSuprecPopDetailDTO();
-            dto.setPopupId(((Number) item[0]).longValue());
-            dto.setCasn(((Number) item[1]).longValue());
-            dto.setCanumber((String) item[2] );
-            dto.setCaLetter((String) item[3] );
-            dto.setCaLetterOrd(((Number) item[4]).longValue());
-            dto.setBusinessUnit((String) item[5] );
-            dto.setRevision(((Number) item[6]).longValue());
-            dto.setWhoModified((String) item[7] );
-            dto.setDateModified((Date) item[8] );
-            dto.setSupplier((String) item[9] );
-            dto.setSiteCode((String) item[10] );
-            dto.setReferenceDocument((String) item[11] );
-            dto.setDateAdded((Date) item[12] );
-            dto.setDocumentType((String) item[13] );
-            dto.setDescription((String) item[14] );
-            dto.setEnteredBy((String) item[15] );
-            dto.setLaborHours((BigDecimal) item[16]);
-            dto.setLaborRate((BigDecimal) item[17]);
-            dto.setLaborCost((BigDecimal) item[18]);
-            dto.setOtherCost((BigDecimal) item[19]);
-            dto.setMaterialCost(((BigDecimal) item[20]));
-            dto.setTotalCost((BigDecimal) item[21]);
-            dto.setRecoveryStatus((String) item[22] );
-            dto.setProcessedBy((String) item[23] );
-            dto.setDateProcessed((Date) item[24] );
-            dto.setItemMtsn(((Number) item[25]).longValue());
-            dto.setItemAttachmentGrp(((Number) item[26]).longValue());
-            dto.setRecoveredAmount((BigDecimal) item[27]);
-            dto.setEnteredByName((String) item[28] );
+            dto.setCaSuprecPopDetailPk(((Number) item[0]).longValue());
+            dto.setPopupId(((Number) item[1]).longValue());
+            dto.setCasn(((Number) item[2]).longValue());
+            dto.setCanumber((String) item[3] );
+            dto.setCaLetter((String) item[4] );
+            if(item[5] != null){
+                dto.setCaLetterOrd(((Number) item[5]).longValue());
+            }
+            dto.setBusinessUnit((String) item[6] );
+            dto.setRevision(((Number) item[7]).longValue());
+            dto.setWhoModified((String) item[8] );
+            dto.setDateModified((Date) item[9] );
+            dto.setSupplier((String) item[10] );
+            dto.setSiteCode((String) item[11] );
+            dto.setReferenceDocument((String) item[12] );
+            dto.setDateAdded((Date) item[13] );
+            dto.setDocumentType((String) item[14] );
+            dto.setDescription((String) item[15] );
+            dto.setEnteredBy((String) item[16] );
+            dto.setLaborHours((BigDecimal) item[17]);
+            dto.setLaborRate((BigDecimal) item[18]);
+            dto.setLaborCost((BigDecimal) item[19]);
+            dto.setOtherCost((BigDecimal) item[20]);
+            dto.setMaterialCost(((BigDecimal) item[21]));
+            dto.setTotalCost((BigDecimal) item[22]);
+            dto.setRecoveryStatus((String) item[23] );
+            dto.setProcessedBy((String) item[24] );
+            dto.setDateProcessed((Date) item[25] );
+            if(item[26] != null){
+                dto.setItemMtsn(((Number) item[26]).longValue());
+            }
+            if(item[27] != null){
+                dto.setItemAttachmentGrp(((Number) item[27]).longValue());
+            }
+            dto.setRecoveredAmount((BigDecimal) item[28]);
+            dto.setEnteredByName((String) item[29] );
 
             response.add( dto );
         }
@@ -3308,6 +3327,83 @@ public class CorrectiveActionDAO extends BaseDAO {
         ca.add(Restrictions.eq("caLetter", caLetter));
         List<CaSuprecPopDetailAudit> response = ca.list();
         return response;
+    }
+    
+    public Boolean saveCaSupplierRecoveryPopupHeaderData(CaSuprecPopHeader caSuprecPopHeaderRecord, CaSuprecPopHeaderAudit caSuprecPopHeaderAuditRecord) throws Exception{
+        Transaction tx = null;
+        
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess;
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate(caSuprecPopHeaderRecord);
+            session.saveOrUpdate(caSuprecPopHeaderAuditRecord);
+            tx.commit();
+            session.close();
+            isSuccess = true;
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            isSuccess = false;
+            throw e;
+        }
+        return isSuccess;
+    }
+    
+    public Boolean saveCaSupplierRecoveryPopupDetailData(CaSuprecPopDetail caSuprecPopDetailRecord, CaSuprecPopDetailAudit caSuprecPopDetailAuditRecord) throws Exception{
+        Transaction tx = null;
+        
+        ZNextId zNextIdPopupId = null;
+        if(caSuprecPopDetailRecord.getPopupId() == 0){
+            zNextIdPopupId = getNext("CA_SUPREC_POP_DETAIL", caSuprecPopDetailRecord.getBusinessUnit(), "POPUP_ID");
+            caSuprecPopDetailRecord.setPopupId(zNextIdPopupId.getNextId());
+            caSuprecPopDetailAuditRecord.setPopupId(zNextIdPopupId.getNextId());
+        }
+        
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess;
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate(caSuprecPopDetailRecord);
+            session.saveOrUpdate(caSuprecPopDetailAuditRecord);
+            tx.commit();
+            session.close();
+            isSuccess = true;
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            isSuccess = false;
+            throw e;
+        }
+        return isSuccess;
+    }
+    
+    public Boolean deleteCaSupplierRecoveryPopupDetailData(CaSuprecPopDetail caSuprecPopDetailRecord) throws Exception{
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess = false;
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.delete(caSuprecPopDetailRecord);
+            tx.commit();
+            session.close();
+            isSuccess = true;
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            isSuccess = false;
+            throw e;
+        }
+        return isSuccess;
     }
     
     public List<ProcessAgentEscalationCaDTO> getCorrectList(String caStatus, String businessUnit){

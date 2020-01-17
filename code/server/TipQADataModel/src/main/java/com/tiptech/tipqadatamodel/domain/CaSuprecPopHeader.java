@@ -1,8 +1,12 @@
-// LINT_TAG F52F8463782D53F0DBF8EA9B1AC41D8A77D76CCB195B38284E9311913C09D725
+// LINT_TAG 3868200403BA35BB0FF046E24F4A186207C4656AD0C300A8DFE6A253159F34E6
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -20,6 +24,8 @@ public class CaSuprecPopHeader  extends DomainBase {
      private String businessUnit;
      private long revision;
      private String whoModified;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateModified;
      private BigDecimal totalCostIncurred;
      private BigDecimal totalCostRecovered;
@@ -28,6 +34,8 @@ public class CaSuprecPopHeader  extends DomainBase {
      private Long summaryAttachmentGrp;
      private String supplier;
      private String siteCode;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date dateCompleted;
      private BigDecimal totalLabor;
      private BigDecimal totalLaborCost;

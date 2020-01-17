@@ -1,4 +1,4 @@
-// LINT_TAG BAE83C30F8B3030908EA7F4E97B8DBF3732DDEF301A86D3728C18F3E78857F67
+// LINT_TAG 2588D39A9990AF23844F0172CE1326A764D22FE3146A17E53B8A033CB11CA7A2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDllCodes;
 import com.tiptech.tipqadatamodel.dto.GDllCodeTypesDTO;
+import com.tiptech.tipqadatamodel.dto.SupplierRecoveryDocTypeResponseDTO;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
@@ -47,6 +48,29 @@ public class GDllCodesDAO {
         cr.add(Restrictions.eq("codetypeSn", codeTypeSn));
         cr.addOrder(Order.asc("codeId"));
         List<Object> GDllCodeList = cr.list();   
+        return GDllCodeList;
+    }
+    
+    public List<SupplierRecoveryDocTypeResponseDTO> getGDllCodeListWithDesc (List<String> businessUnitList, long codeTypeSn){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GDllCodes.class);
+        cr.setProjection(Projections.projectionList()
+                .add(Projections.property("codeId"), "codeId")
+                .add(Projections.property("codeDesc"), "codeDesc")
+                .add(Projections.property("isDefault"), "isDefault"));
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("codetypeSn", codeTypeSn));
+        cr.addOrder(Order.asc("codeId"));
+        List<SupplierRecoveryDocTypeResponseDTO> GDllCodeList = new ArrayList<>();
+        List<Object[]> queryResultList = cr.list();
+        for (Object[] item : queryResultList) {
+            SupplierRecoveryDocTypeResponseDTO  record = new SupplierRecoveryDocTypeResponseDTO();
+            record.setCodeId((String) item[0]);
+            record.setCodeDesc((String) item[1]);
+            record.setIsDefault((String) item[2]);
+            GDllCodeList.add(record);            
+        }
         return GDllCodeList;
     }
     

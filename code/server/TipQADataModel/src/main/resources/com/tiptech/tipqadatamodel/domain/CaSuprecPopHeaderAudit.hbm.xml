@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.CaSuprecPopHeaderAudit" optimistic-lock="version" table="CA_SUPREC_POP_HEADER_AUDIT">
+    <id name="caSuprecPopHeaderAuditPk" type="long">
+      <column name="CA_SUPREC_POP_HEADER_AUDIT_PK" precision="10" scale="0"/>
+      <generator class="native">
+          <param name="sequence">CA_SUPREC_POP_HEADER_AUDIT_SEQ</param>
+      </generator>
+    </id>
+    <property name="caSuprecPopHeaderPk" type="long">
+      <column name="CA_SUPREC_POP_HEADER_PK" precision="10" scale="0"/>
+    </property>
+    <property name="casn" type="long">
+      <column name="CASN" not-null="true" precision="10" scale="0"/>
+    </property>
+    <property name="canumber" type="string">
+      <column length="10" name="CANUMBER"/>
+    </property>
+    <property name="caLetter" type="string">
+      <column length="2" name="CA_LETTER" not-null="true"/>
+    </property>
+    <property name="caLetterOrd" type="java.lang.Long">
+      <column name="CA_LETTER_ORD" precision="10" scale="0"/>
+    </property>
+    <property name="businessUnit" type="string">
+      <column length="3" name="BUSINESS_UNIT" not-null="true"/>
+    </property>
+    <property name="revision" type="long">
+      <column name="REVISION" not-null="true" precision="10" scale="0"/>
+    </property>
+    <property name="whoModified" type="string">
+      <column length="8" name="WHO_MODIFIED"/>
+    </property>
+    <property name="dateModified" type="timestamp">
+      <column length="7" name="DATE_MODIFIED"/>
+    </property>
+    <property name="totalCostIncurred" type="big_decimal">
+      <column name="TOTAL_COST_INCURRED" precision="10"/>
+    </property>
+    <property name="totalCostRecovered" type="big_decimal">
+      <column name="TOTAL_COST_RECOVERED" precision="10"/>
+    </property>
+    <property name="recoveryPct" type="big_decimal">
+      <column name="RECOVERY_PCT" precision="5" scale="1"/>
+    </property>
+    <property name="summaryMtsn" type="java.lang.Long">
+      <column name="SUMMARY_MTSN" precision="10" scale="0"/>
+    </property>
+    <property name="summaryAttachmentGrp" type="java.lang.Long">
+      <column name="SUMMARY_ATTACHMENT_GRP" precision="10" scale="0"/>
+    </property>
+    <property name="supplier" type="string">
+      <column length="30" name="SUPPLIER"/>
+    </property>
+    <property name="siteCode" type="string">
+      <column length="15" name="SITE_CODE"/>
+    </property>
+    <property name="dateCompleted" type="timestamp">
+      <column length="7" name="DATE_COMPLETED"/>
+    </property>
+    <property name="totalLabor" type="big_decimal">
+      <column name="TOTAL_LABOR" precision="10"/>
+    </property>
+    <property name="totalLaborCost" type="big_decimal">
+      <column name="TOTAL_LABOR_COST" precision="10"/>
+    </property>
+    <property name="totalOther" type="big_decimal">
+      <column name="TOTAL_OTHER" precision="10"/>
+    </property>
+    <property name="totalMaterial" type="big_decimal">
+      <column name="TOTAL_MATERIAL" precision="10"/>
+    </property>
+  </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "CA_SUPREC_POP_HEADER_AUDIT_PK" ON "CA_SUPREC_POP_HEADER_AUDIT" ("CA_SUPREC_POP_HEADER_AUDIT_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "CA_SUPREC_POP_HEADER_AUDIT1" ON "CA_SUPREC_POP_HEADER" ("CASN", "CA_LETTER", "REVISION", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "CA_SUPREC_POP_HEADER_AUDIT_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "CA_SUPREC_POP_HEADER_AUDIT_TRG" 
+      BEFORE INSERT ON CA_SUPREC_POP_HEADER_AUDIT
+      FOR EACH ROW 
+       WHEN ((NEW.CA_SUPREC_POP_HEADER_AUDIT_PK IS NULL) OR (NEW.CA_SUPREC_POP_HEADER_AUDIT_PK &lt; 1)) BEGIN
+        :NEW.CA_SUPREC_POP_HEADER_AUDIT_PK := CA_SUPREC_POP_HEADER_AUDIT_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "CA_SUPREC_POP_HEADER_AUDIT_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

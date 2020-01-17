@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.CaSuprecPopDetailAudit" optimistic-lock="version" table="CA_SUPREC_POP_DETAIL_AUDIT">
+    <id name="caSuprecPopDetailAuditPk" type="long">
+      <column name="CA_SUPREC_POP_DETAIL_AUDIT_PK" precision="10" scale="0"/>
+      <generator class="native">
+          <param name="sequence">CA_SUPREC_POP_DETAIL_AUDIT_SEQ</param>
+      </generator>
+    </id>
+    <property name="caSuprecPopDetailPk" type="long">
+      <column name="CA_SUPREC_POP_DETAIL_PK" precision="10" scale="0"/>
+    </property>
+    <property name="popupId" type="long">
+      <column name="POPUP_ID" not-null="true" precision="10" scale="0"/>
+    </property>
+    <property name="casn" type="long">
+      <column name="CASN" not-null="true" precision="10" scale="0"/>
+    </property>
+    <property name="canumber" type="string">
+      <column length="10" name="CANUMBER"/>
+    </property>
+    <property name="caLetter" type="string">
+      <column length="2" name="CA_LETTER" not-null="true"/>
+    </property>
+    <property name="caLetterOrd" type="java.lang.Long">
+      <column name="CA_LETTER_ORD" precision="10" scale="0"/>
+    </property>
+    <property name="businessUnit" type="string">
+      <column length="3" name="BUSINESS_UNIT" not-null="true"/>
+    </property>
+    <property name="revision" type="long">
+      <column name="REVISION" not-null="true" precision="10" scale="0"/>
+    </property>
+    <property name="whoModified" type="string">
+      <column length="8" name="WHO_MODIFIED"/>
+    </property>
+    <property name="dateModified" type="timestamp">
+      <column length="7" name="DATE_MODIFIED"/>
+    </property>
+    <property name="supplier" type="string">
+      <column length="30" name="SUPPLIER"/>
+    </property>
+    <property name="siteCode" type="string">
+      <column length="15" name="SITE_CODE"/>
+    </property>
+    <property name="referenceDocument" type="string">
+      <column length="50" name="REFERENCE_DOCUMENT"/>
+    </property>
+    <property name="dateAdded" type="timestamp">
+      <column length="7" name="DATE_ADDED"/>
+    </property>
+    <property name="documentType" type="string">
+      <column length="10" name="DOCUMENT_TYPE"/>
+    </property>
+    <property name="description" type="string">
+      <column length="40" name="DESCRIPTION"/>
+    </property>
+    <property name="enteredBy" type="string">
+      <column length="8" name="ENTERED_BY"/>
+    </property>
+    <property name="laborHours" type="big_decimal">
+      <column name="LABOR_HOURS" precision="5" scale="1"/>
+    </property>
+    <property name="laborRate" type="big_decimal">
+      <column name="LABOR_RATE" precision="6"/>
+    </property>
+    <property name="laborCost" type="big_decimal">
+      <column name="LABOR_COST" precision="6" scale="1"/>
+    </property>
+    <property name="otherCost" type="big_decimal">
+      <column name="OTHER_COST" precision="10" scale="1"/>
+    </property>
+    <property name="materialCost" type="big_decimal">
+      <column name="MATERIAL_COST" precision="10"/>
+    </property>
+    <property name="totalCost" type="big_decimal">
+      <column name="TOTAL_COST" precision="10"/>
+    </property>
+    <property name="recoveryStatus" type="string">
+      <column length="1" name="RECOVERY_STATUS" not-null="true"/>
+    </property>
+    <property name="processedBy" type="string">
+      <column length="8" name="PROCESSED_BY"/>
+    </property>
+    <property name="dateProcessed" type="timestamp">
+      <column length="7" name="DATE_PROCESSED"/>
+    </property>
+    <property name="itemMtsn" type="java.lang.Long">
+      <column name="ITEM_MTSN" precision="10" scale="0"/>
+    </property>
+    <property name="itemAttachmentGrp" type="java.lang.Long">
+      <column name="ITEM_ATTACHMENT_GRP" precision="10" scale="0"/>
+    </property>
+    <property name="recoveredAmount" type="big_decimal">
+      <column name="RECOVERED_AMOUNT" precision="10"/>
+    </property>
+  </class>
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "CA_SUPREC_POP_DETAIL_AUDIT_PK" ON "CA_SUPREC_POP_DETAIL_AUDIT" ("CA_SUPREC_POP_DETAIL_AUDIT_PK") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE INDEX "CA_SUPREC_POP_DETAIL_AUDIT2" ON "CA_SUPREC_POP_DETAIL_AUDIT" ("CASN", "CA_LETTER", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      CREATE UNIQUE INDEX "CA_SUPREC_POP_DETAIL_AUDIT1" ON "CA_SUPREC_POP_DETAIL_AUDIT" ("POPUP_ID", "REVISION", "BUSINESS_UNIT") 
+    </create>
+    <drop></drop>
+  </database-object>
+
+
+
+  <database-object>
+    <create>
+      CREATE SEQUENCE  "CA_SUPREC_POP_DETAIL_AUDIT_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION 
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+
+  <database-object>
+    <create>
+      
+        CREATE OR REPLACE EDITIONABLE TRIGGER "CA_SUPREC_POP_DETAIL_AUDIT_TRG" 
+      BEFORE INSERT ON CA_SUPREC_POP_DETAIL_AUDIT
+      FOR EACH ROW 
+       WHEN ((NEW.CA_SUPREC_POP_DETAIL_AUDIT_PK IS NULL) OR (NEW.CA_SUPREC_POP_DETAIL_AUDIT_PK &lt; 1)) BEGIN
+        :NEW.CA_SUPREC_POP_DETAIL_AUDIT_PK := CA_SUPREC_POP_DETAIL_AUDIT_SEQ.NEXTVAL; 
+      END;
+      ALTER TRIGGER "CA_SUPREC_POP_DETAIL_AUDIT_TRG" ENABLE
+    </create>
+    <drop></drop>
+    <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+  </database-object>
+
+</hibernate-mapping>

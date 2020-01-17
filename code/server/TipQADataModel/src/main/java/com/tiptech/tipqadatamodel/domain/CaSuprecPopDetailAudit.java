@@ -1,4 +1,4 @@
-// LINT_TAG BE44CF573DE003267CE18D7C0453728AB19EFA05E56E379410D44461F0F84F27
+// LINT_TAG 5875DB5430873FCEB726D09958EB0700B3DBD0BA6863DF41B7211928A2C7D8D3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,10 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -24,10 +28,14 @@ public class CaSuprecPopDetailAudit extends DomainBase {
     private String businessUnit;
     private long revision;
     private String whoModified;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateModified;
     private String supplier;
     private String siteCode;
     private String referenceDocument;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateAdded;
     private String documentType;
     private String description;
@@ -40,6 +48,8 @@ public class CaSuprecPopDetailAudit extends DomainBase {
     private BigDecimal totalCost;
     private String recoveryStatus;
     private String processedBy;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateProcessed;
     private Long itemMtsn;
     private Long itemAttachmentGrp;
