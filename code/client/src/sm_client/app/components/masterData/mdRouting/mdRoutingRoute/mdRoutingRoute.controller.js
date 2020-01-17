@@ -1,4 +1,4 @@
-// LINT_TAG 9F13BC40EE7A884E27877252C86FF693BA3B3871B7D724204FDAA14F876A9007
+// LINT_TAG 1BA123CF1FC1B925957854D9C8A5743D96753FBFD25E693C8D271E7AD5CE399D
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import $log from 'hlog';
@@ -20,7 +20,7 @@ class mdRoutingRouteController extends mdRoutingController {
                 this.routeCode.dateModifiedValue = this.dateToFrmtDateDetailedWithoutAmPm(this.routeCode.dateModified);
             }
         } else {
-            this.routeCode = [];
+            this.routeCode = {};
         }
 
         this.historyRecord = [];
@@ -30,7 +30,11 @@ class mdRoutingRouteController extends mdRoutingController {
         }
 
         var self = this;
-        self.domain.isRouteReadOnly = self.domain.routingData.routeCode.planNumber > 0;
+        if (self.domain.routingData) {
+            self.domain.isRouteReadOnly = self.domain.routingData.routeCode.planNumber > 0;
+        } else {
+            self.domain.isRouteReadOnly = true;
+        }
         $scope.$on( 'ROUTING_CHANGED', function ( event, arg ) {
             self.domain.isRouteReadOnly = self.domain.routingData.routeCode.planNumber > 0;
             self.routeCode = self.domain.routingData.routeCode;

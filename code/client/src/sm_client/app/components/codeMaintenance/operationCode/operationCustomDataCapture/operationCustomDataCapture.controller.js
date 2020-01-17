@@ -1,4 +1,4 @@
-// LINT_TAG 93B2AF20E430FA459E4F2A4615217DE1FE62F1CFC1F374B035D727EA7E7215AF
+// LINT_TAG 11B40B0749A245D5B332BF64065387C44837C976170EF6EB6E24CD40E4A468A8
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -34,7 +34,7 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         } );
         $scope.$on( 'OPERATION_RECORD_CHANGED', function () {
             self.initializeVariables();
-            if (this.domain.currentSelectedOperationRecord.goperationPk) {
+            if (self.domain.currentSelectedOperationRecord.goperationPk) {
                 self.screenIsViewOnly = false;
                 self.viewPieceGrid = false;
                 self.loadElements();
