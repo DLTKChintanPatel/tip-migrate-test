@@ -1,4 +1,4 @@
-// LINT_TAG C5065010DB602C5601CE678A7380633AC48A99F90DF5C28F76F1F982FDBECD2F
+// LINT_TAG 2611E158BDA105DC604CEBC3D6096819DD1CAE91248D647EDAA67AEC9D566E00
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -658,7 +658,7 @@ class TraceableResultController extends RIResultController {
         this.domain.modifiedRiIdentRec.transactList.forEach(row => {
             if (row.action == 'O') {
                 row.action = 'A';
-                openQtyToDecrement++;
+                openQtyToDecrement += row.qtySn;
             }
         });
         this.domain.modifiedRiIdentRec.riRecord.qtyAccepted += openQtyToDecrement;
