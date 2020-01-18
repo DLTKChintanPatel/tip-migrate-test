@@ -1,4 +1,4 @@
-// LINT_TAG 8B4267E7F8ADA7045AE1AF988137E33927D9B180E1CDFE155C1E195B8E3064CA
+// LINT_TAG 98EFDEF889BFEB127F2EA620A1333625D3436F008EB79C127AFCC42C865AC29E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -982,7 +982,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                 }
                                 
                                 //only process WO Routing with a matching WO alternate routing designator if not null
-                                if (workOrderExists 
+                                if (!isNull(gWorkOrder) 
                                         && !StringHelper.isNullorEmpty(gWorkOrder.getAlternate()) 
                                         && !gWorkOrder.getAlternate().equals(alternateRoutingDesignator)) {
                                     continue;
