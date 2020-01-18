@@ -7,6 +7,15 @@ end;
 /
 ALTER TABLE Q_OPERATION DISABLE ALL TRIGGERS;
 
+Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('37','TEXT_NOT_STARTS_WITH','textfind','col not like ''snip%''','text','T');
+Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('38','TEXT_NOT_CONTAIN','textfind','col not like ''%snip%''','text','T');
+Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('39','TEXT_NOT_ENDS_WITH','textfind','col not like ''%snip''','text','T');
+Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('40','TEXT_CONTAINED_IN_LIST','textfind','col in (snip)','listtextfind','T');
+Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('305','TEXT_CONTAINED_IN_LIST','caType','col in (snip)','choicemulti','T');
+Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('303','TEXT_CONTAINED_IN_LIST','inspOrigin','col in (snip)','choicemulti','T');
+Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('304','TEXT_CONTAINED_IN_LIST','inspStatus','col in (snip)','choicemulti','T');
+Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('306','WHICH_IS_BLANK','SFEpriority','(col is null or col = '')','text','F');
+Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('307','EQUALS','SFEpriority','col = ''snip''','choice','T');
 Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('1','EQUALS','text','col = ''snip''','text','T');
 Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('2','TEXT_WHICH_STARTS_WITH','text','col like ''snip%''','text','T');
 Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('3','TEXT_WHICH_CONTAINS','text','col like ''%snip%''','text','T');
@@ -25,9 +34,9 @@ Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALU
 Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('25','WHICH_IS_BLANK','textmru','(col is null or col = '''')','text','F');
 Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('26','WHICH_IS_NOT_BLANK','textmru','(col is not null or col != '''')','text','F');
 Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('31','EQUALS','textfind','col = ''snip''','textfind','T');
-Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('32','TEXT_WHICH_STARTS_WITH','textfind','col like ''snip%''','textfind','T');
-Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('33','TEXT_WHICH_CONTAINS','textfind','col like ''%snip%''','textfind','T');
-Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('34','TEXT_ENDS_WITH','textfind','col like ''%snip''','textfind','T');
+Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('32','TEXT_WHICH_STARTS_WITH','textfind','col like ''snip%''','text','T');
+Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('33','TEXT_WHICH_CONTAINS','textfind','col like ''%snip%''','text','T');
+Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('34','TEXT_ENDS_WITH','textfind','col like ''%snip''','text','T');
 Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('35','WHICH_IS_BLANK','textfind','(col is null or col = '''')','text','F');
 Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('36','WHICH_IS_NOT_BLANK','textfind','(col is not null or col != '''')','text','F');
 Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('41','EQUALS','textfindmru','col = ''snip''','textfindmru','T');
@@ -116,12 +125,6 @@ Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALU
 Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('277','WHICH_IS_BLANK','gtToolFam','(col is null or col = '''')','text','F');
 Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('278','EQUALS','gtToolFam','col = ''snip''','choice','T');
 Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('279','WHICH_IS_BLANK','durationType','(col is null or col = '''')','text','F');
-Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('304','TEXT_CONTAINED_IN_LIST','inspStatus','col in (snip)','choicemulti','T');
-Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('305','TEXT_CONTAINED_IN_LIST','caType','col in (snip)','choicemulti','T');
-Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('306','WHICH_IS_BLANK','SFEpriority','(col is null or col = '')','text','F');
-Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('307','EQUALS','SFEpriority','col = ''snip''','choice','T');
-Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('252','WHICH_IS_BLANK','subTierType','(col is null or col = '''')','text','F');
-Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('253','TEXT_CONTAINED_IN_LIST','subTierType','col in (snip)','choicemulti','T');
 Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('280','EQUALS','durationType','col = ''snip''','choice','T');
 Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('281','WHICH_IS_BLANK','trainMethod','(col is null or col = '''')','text','F');
 Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('282','EQUALS','trainMethod','col = ''snip''','choice','T');
@@ -145,7 +148,8 @@ Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALU
 Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('300','WHICH_IS_BLANK','dmType','(col is null or col = '''')','text','F');
 Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('301','TEXT_CONTAINED_IN_LIST','dmType','col in (snip)','choicemulti','T');
 Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('302','EQUALS','tcmInOut','col = ''snip''','choice','T');
-Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('303','TEXT_CONTAINED_IN_LIST','inspOrigin','col in (snip)','choicemulti','T');
+Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('252','WHICH_IS_BLANK','subTierType','(col is null or col = '''')','text','F');
+Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('253','TEXT_CONTAINED_IN_LIST','subTierType','col in (snip)','choicemulti','T');
 ALTER TABLE Q_OPERATION ENABLE ALL TRIGGERS;
 Commit;
 Exit;
