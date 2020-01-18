@@ -1,4 +1,4 @@
-// LINT_TAG FB6FB8DCD6138683ECF1BD70E83DA58B81758B207757FC56A9E45730FED03543
+// LINT_TAG 366DD81D2DE1D8D874000A3C8FFBBEC407BCBBBC9AAB6B08BAE35A09C06C5928
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -278,7 +278,7 @@ class CaSupplierRecoveryPopUpController extends ComponentController {
             "recoveryStatus":    "I",
             "RecoveredAmount":   "",
             "processedBy":       "",
-            "dateProcessed":     "",
+            "dateProcessed":     null,
             "businessUnit":      parentScope.caLineItem.businessUnit,
             "enteredByName":     this.userData.firstName + ' ' + this.userData.lastName,
             "itemMtsn":          0,
@@ -802,7 +802,7 @@ class CaSupplierRecoveryPopUpController extends ComponentController {
             } else if (e.dataField == "dateProcessed") {
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);
-                    e.row.data.dateProcessed = self.dataService.dateToFrmtDate( args.value );
+                    e.row.data.dateProcessed = args.value ? self.dataService.dateToFrmtDate( args.value ) : null;
                     self.gridDataEdited = true;
                     self.saveDataDisable = false;
                 };
