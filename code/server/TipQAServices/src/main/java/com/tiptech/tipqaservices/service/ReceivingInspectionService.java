@@ -1,4 +1,4 @@
-// LINT_TAG 56E967514892154D6057D3EC177594D5984EDD96B32D6940E080D89589FBB1CE
+// LINT_TAG 14965398EB34A603E7475A1751102582F7BEE879D9A114B1A56CCC2083B772CC
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -883,6 +883,12 @@ public class ReceivingInspectionService {
                 case "SHAND_ALT_REJECT_DOC":
                     if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN RI_TRANSACT ")) {
                         String join = "LEFT JOIN RI_TRANSACT ON RI_TRANSACT.RECEIVER_NUM = RI_RECORD.RECEIVER_NUM AND RI_TRANSACT.BUSINESS_UNIT = RI_RECORD.BUSINESS_UNIT";
+                        joins.add(join);
+                    }
+                    break;
+                case "SHAND_CRITERIA_TYPE":
+                    if(!StringHelper.stringListHasSubstring(qOptions.getJoins(), "JOIN RI_RESULT ")) {
+                        String join = "LEFT JOIN RI_RESULT ON RI_RESULT.RISN = RI_RECORD.RISN AND RI_RESULT.BUSINESS_UNIT = RI_RECORD.BUSINESS_UNIT";
                         joins.add(join);
                     }
                     break;
@@ -1778,23 +1784,21 @@ public class ReceivingInspectionService {
             errSet.add(riSetup.getSrStatusPrevent3());
         }
 
-        if(!"O".equals(riRecord.getIitype())) {
-            if(warnSet.size() > 0 || errSet.size() > 0) {
-                GVendor supplier = gVendorDAO.getGVendor(session, riRecord.getSupplier(), buList);
-                if(supplier != null) {
-                    String vStatus = supplier.getVStatus();
+        if(!"O".equals(riRecord.getIitype()) && (warnSet.size() > 0 || errSet.size() > 0)) {
+            GVendor supplier = gVendorDAO.getGVendor(session, riRecord.getSupplier(), buList);
+            if(supplier != null) {
+                String vStatus = supplier.getVStatus();
 
-                    if(errSet.contains(vStatus)) {
-                        resultPair = new ResultAndMessage();
-                        resultPair.setIsSuccessful(false);
-                        resultPair.setMessage(getVendorMrpErrorMessage(riSetup));
-                        addThisFailure(fails, resultPair, ValidationType.Validation, "supplier", warningsAccepted);
-                    } else if(warnSet.contains(vStatus)) {
-                        resultPair = new ResultAndMessage();
-                        resultPair.setIsSuccessful(false);
-                        resultPair.setMessage("SUPPLIER_STATUS_WARN");
-                        addThisFailure(fails, resultPair, ValidationType.Lookup, vStatus, warningsAccepted);
-                    }
+                if(errSet.contains(vStatus)) {
+                    resultPair = new ResultAndMessage();
+                    resultPair.setIsSuccessful(false);
+                    resultPair.setMessage(getVendorMrpErrorMessage(riSetup));
+                    addThisFailure(fails, resultPair, ValidationType.Validation, "supplier", warningsAccepted);
+                } else if(warnSet.contains(vStatus)) {
+                    resultPair = new ResultAndMessage();
+                    resultPair.setIsSuccessful(false);
+                    resultPair.setMessage("SUPPLIER_STATUS_WARN");
+                    addThisFailure(fails, resultPair, ValidationType.Lookup, vStatus, warningsAccepted);
                 }
             }
         }
