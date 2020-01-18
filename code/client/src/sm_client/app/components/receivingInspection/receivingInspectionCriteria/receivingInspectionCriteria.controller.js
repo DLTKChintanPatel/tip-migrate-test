@@ -1,4 +1,4 @@
-// LINT_TAG B56E868CC7E042F26797C146E497DABA1A91FA06DF87C7876A342A86867CDAA5
+// LINT_TAG C1CF272E0D63990A8B3C39AA84168011F25F3378BF41B01978190533262731A2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2439,7 +2439,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                         } else if (e.dataField == 'passQty' || e.dataField == 'failQty') {
                             let overrideNoEdit = false;
                             if (this.userData.consolidatedSecurityGroup.allowRiUseCriteriaStatus == 'T') {
-                                let statusCode = e.data.operationStatus;
+                                let statusCode = e.row.data.operationStatus;
                                 let opStatus = this.inspectionData.operationStati.find(item => {
                                     return item.statusCode == statusCode;
                                 });
