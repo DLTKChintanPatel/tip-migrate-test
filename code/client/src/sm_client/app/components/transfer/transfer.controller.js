@@ -169,7 +169,6 @@ class TransferController extends ComponentController {
                             return;
                         }
                     } else {
-                        this.warningMessage = this.vari[0].NO_ACCESS_TO_DM;
                         angular.element('#warningBasicModal').modal('show');
                         this.$state.go('app.dashboard');
                         return;
