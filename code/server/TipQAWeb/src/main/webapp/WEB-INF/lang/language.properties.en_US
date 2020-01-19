@@ -7602,6 +7602,7 @@ WC_PATIENT_REL_CODE2=WC - Patient Related Code 2
 WC_PATIENT_REL_CODE1=WC - Patient Related Code 1
 CUSTOM_ELEMENTS=Custom Elements
 ENTER_VALID_SUB_TOOL_NUMBER=Please enter a Valid Sub Tool Number
+SUB_TOOL_NUM_SAME_AS_TOOLNUM_ERROR = The sub tool number cannot be same as the tool number. Please review the entries.
 CONF_EFFECTIVE_DATE=Configuration Effective Date
 DATA_COLLECTION_REQUIREMENTS=Data Collection Requirements
 DATE_OF_ACTION=Date of Action
