@@ -1,4 +1,4 @@
-// LINT_TAG 9D5646C67E68B09FCEE048D2719831AF249F1B374D149464A60EA419E54225AE
+// LINT_TAG 39ED4A471481FF303FE0FBF5AC162AE7310F7F6076D513191E69F8020D75193E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -5153,7 +5153,9 @@ class ShopFloorExecutionController extends ComponentController {
                 } else {
                     let materialAllocationList = data.materialAllocationList;
                     this.customElementMaterialAllocation[elementId] = materialAllocationList ? materialAllocationList : [];
-                    this.deletedMaterialAllocation[elementId] = [];
+                    if (this.deletedMaterialAllocation && this.deletedMaterialAllocation.length > elementId) {
+                        this.deletedMaterialAllocation[elementId] = [];
+                    }
                 }
             });
     }
