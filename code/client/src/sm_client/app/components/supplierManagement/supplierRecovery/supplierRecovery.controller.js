@@ -1,10 +1,10 @@
-// LINT_TAG DC09E62B33B9AA86D1363014887C1B15258F92F857BBE3EF8C65883BB5B9858D
+// LINT_TAG BEC8BC3B493B1131EF79F9FC230A566ADAAB4D24186E48D8264E4C9A04711AAD
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
 import GridController from '../../grid/grid.controller';
 import { getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
-import { openCaNumberFindForm } from '../../common/correctiveActionFindForm/correctiveActionFindForm.controller';
+import { openCorrectiveActionFindForm } from '../../common/correctiveActionFindForm/correctiveActionFindForm.controller';
 import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
 
 class SupplierRecoveryController extends SupplierManagementController {
