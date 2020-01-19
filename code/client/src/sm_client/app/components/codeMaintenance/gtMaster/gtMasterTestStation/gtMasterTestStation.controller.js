@@ -1,4 +1,4 @@
-// LINT_TAG 6C84F1595262B471E405D3D1B025D67647993D551447CDC975329DB322C66D38
+// LINT_TAG 99CBE56CB2FCB2786095A1AAB4B7E170AE9298DC8DF1BF076E8B756BB4DF5C4E
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -251,7 +251,8 @@ class GTMasterTestStationController extends GTMasterController {
                     this.warningMessage = result.data.message;
                     angular.element('#gtMastertestStationWarningModal').modal('show');
                     // }
-                } else {
+                }
+                if (result.data.gtTstStationList && result.data.gtTstStationList.length > 0) {
                     this.relationDataEdited = false;
                     this.relationNewRecord = false;
                     if (this.multiSelectProgramFindForm) {
