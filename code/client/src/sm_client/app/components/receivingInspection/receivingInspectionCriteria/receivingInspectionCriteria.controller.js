@@ -1,4 +1,4 @@
-// LINT_TAG C1CF272E0D63990A8B3C39AA84168011F25F3378BF41B01978190533262731A2
+// LINT_TAG C0DD5454488F55539535DA7FF6E3AFCD8AE068398308095B3680E9F78F4EB6BB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2323,7 +2323,8 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             } else {
                 // If there are Warnings, user must accept them to continue
                 if (this.domain.savedDataConfirmMsgs != []) {
-                    this.showNextCriteriaWarningMessage(rowData, deferred).then(res => resolve(res).catch(err => reject(err)));
+                    this.showNextCriteriaWarningMessage(rowData, deferred);
+                    // .then(res => resolve(res).catch(err => reject(err)));
                 } else {
                     deferred.resolve([]);
                 }
@@ -2348,12 +2349,15 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     this.userAcceptedWarnings.push(this.domain.focusId);
                     this.domain.savedDataConfirmMsgs.splice(0, 1); //Delete first record
                     this.showNextCriteriaWarningMessage(rowData, deferred);
-                    deferred.then(res => resolve(res).catch(err => reject(err)));
+                    // deferred.then(res => resolve(res).catch(err => reject(err)));
+                    return deferred;
                 }
             });
         } else {
-            this.saveFunction(rowData).then(res => resolve(res).catch(err => reject(err)));
+            this.saveFunction(rowData);
+            // .then(res => resolve(res).catch(err => reject(err)));
             deferred.resolve([]);
+            return deferred;
         }
     }
 
