@@ -1,4 +1,4 @@
-// LINT_TAG 2BEA814C5C7F7B9B4FC2A6D365EBD00B373764F6B814CC8276DB3402199BC255
+// LINT_TAG 8BC042130E2ABD2B46BB751C58BC102932492B1D41D1A4A23385D6BADC591F52
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -464,7 +464,7 @@ public class NonconformanceDAO extends BaseDAO {
 
             tempMtsn = (anNcline.getNclineMtsn() == null) ? 0 : anNcline.getNclineMtsn();
             if("T".equals(anNcline.getIsTextRevised())) {
-                mtsn = memosDAO.updateMemo("NC", lineText, anNcline.getBusinessUnit(), tempMtsn);
+                mtsn = memosDAO.updateMemo("NC", lineText, anNcline.getBusinessUnit(), 0L);
             } else {
                 mtsn = tempMtsn;
             }
@@ -472,7 +472,7 @@ public class NonconformanceDAO extends BaseDAO {
 
             tempMtsn = (anNcline.getInvestigationMtsn() == null) ? 0 : anNcline.getInvestigationMtsn();
             if("T".equals(anNcline.getIsInvestTextRevised())) {
-                mtsn = memosDAO.updateMemo("NC", investigationText, anNcline.getBusinessUnit(), tempMtsn);
+                mtsn = memosDAO.updateMemo("NC", investigationText, anNcline.getBusinessUnit(), 0L);
             } else {
                 mtsn = tempMtsn;
             }

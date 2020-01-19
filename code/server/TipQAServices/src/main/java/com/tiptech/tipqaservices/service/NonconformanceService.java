@@ -1,4 +1,4 @@
-// LINT_TAG B18F1EC7E90D22001F6480547BAE73D9DD42B9004E87B8DED8AB1F9299FDBBD7
+// LINT_TAG 4333DDD8F3861191145B251E5DA68A995609800A5D4DCE4197DE863ADC0DD831
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1896,8 +1896,7 @@ public class NonconformanceService {
                 continue;
             }
 
-            long curMtsn = ncline.getNclineMtsn();
-            long newMtsn = memosDAO.updateMemo("NC", dto.getDescription(), dto.getBusinessUnit(), curMtsn);
+            long newMtsn = memosDAO.updateMemo("NC", dto.getDescription(), dto.getBusinessUnit(), 0L);
             ncline.setNclineMtsn(newMtsn);
 
             ncline.setNdate(dateUtils.getCurrentDBDate());
@@ -2081,9 +2080,9 @@ public class NonconformanceService {
         }
         if(isNullorEmpty(response.getMessage())){
             if("T".equals(request.getNcType().getIsCommentRevised())){
-                long newMtsn = memosDAO.updateMemo(session, "NC", request.getNcType().getCommentText(), request.getNcType().getBusinessUnit(), request.getNcType().getCommentsMtsn());
+                long newMtsn = memosDAO.updateMemo(session, "NC", request.getNcType().getCommentText(), request.getNcType().getBusinessUnit(), 0L);
                 request.getNcType().setCommentsMtsn(newMtsn);
-                //request.getNcType().setCommentsMtsn(memoService.saveMemoHtml("NC", request.getNcType().getBusinessUnit(), request.getNcType().getCommentText(), request.getNcType().getCommentsMtsn()));
+                //request.getNcType().setCommentsMtsn(memoService.saveMemoHtml("NC", request.getNcType().getBusinessUnit(), request.getNcType().getCommentText(), 0L));
             }
             request.getNcType().setWhoModified(userInfo.getLoginId());
             GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(request.getNcType().getBusinessUnit());
@@ -6377,19 +6376,19 @@ public class NonconformanceService {
         }
         
         if(req.isClosingEdited()){
-            req.getProcessRecord().setCloseMtsn(memoService.saveMemoHtml("NC", req.getProcessRecord().getBusinessUnit(), req.getClosingMemo(), req.getProcessRecord().getCloseMtsn()));
+            req.getProcessRecord().setCloseMtsn(memoService.saveMemoHtml("NC", req.getProcessRecord().getBusinessUnit(), req.getClosingMemo(), 0L));
         }
         
         if(req.isFooterEdited()){
-            req.getProcessRecord().setPageFooterMtsn(memoService.saveMemoHtml("NC", req.getProcessRecord().getBusinessUnit(), req.getFooterMemo(), req.getProcessRecord().getPageFooterMtsn()));
+            req.getProcessRecord().setPageFooterMtsn(memoService.saveMemoHtml("NC", req.getProcessRecord().getBusinessUnit(), req.getFooterMemo(), 0L));
         }
         
         if(req.isHeaderEdited()){
-            req.getProcessRecord().setPageHeaderMtsn(memoService.saveMemoHtml("NC", req.getProcessRecord().getBusinessUnit(), req.getHeaderMemo(), req.getProcessRecord().getPageHeaderMtsn()));
+            req.getProcessRecord().setPageHeaderMtsn(memoService.saveMemoHtml("NC", req.getProcessRecord().getBusinessUnit(), req.getHeaderMemo(), 0L));
         }
         
         if(req.isIntroductionEdited()){
-            req.getProcessRecord().setIntroMtsn(memoService.saveMemoHtml("NC", req.getProcessRecord().getBusinessUnit(), req.getIntroductionMemo(), req.getProcessRecord().getIntroMtsn()));
+            req.getProcessRecord().setIntroMtsn(memoService.saveMemoHtml("NC", req.getProcessRecord().getBusinessUnit(), req.getIntroductionMemo(), 0L));
         }
         
         nonconformanceDAO.updateSaveNcProcessReportType(req.getProcessRecord(), req.isIsNew());

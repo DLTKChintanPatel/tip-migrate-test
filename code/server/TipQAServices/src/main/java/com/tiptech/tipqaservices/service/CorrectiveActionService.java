@@ -1,4 +1,4 @@
-// LINT_TAG 61D1E4604C2555046017C155D4D45433C69C5E949349BD852CDDBBE864590A70
+// LINT_TAG 9EF1DBC3E41423E251D8B45241BED99504CE32F3B5DD987D1C15F471632BC19
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3595,7 +3595,7 @@ public class CorrectiveActionService extends BaseDAO {
             caSupplierRecoveryDetailRecord.setTotalCost(totalCost);
             
             if (req.isIsItemRemarksModified()) {
-                caSupplierRecoveryDetailRecord.setItemMtsn(memoService.saveMemo("CA", req.getBusinessUnit(), req.getItemSpecificRemarks(), caSupplierRecoveryDetailRecord.getItemMtsn()));
+                caSupplierRecoveryDetailRecord.setItemMtsn(memoService.saveMemo("CA", req.getBusinessUnit(), req.getItemSpecificRemarks(), 0L));
             }
             
             caSupplierRecoveryDetailRecord.setRevision(caSupplierRecoveryDetailRecord.getRevision() + 1L);

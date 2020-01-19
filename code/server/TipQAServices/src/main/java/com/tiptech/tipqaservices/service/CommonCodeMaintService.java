@@ -1,4 +1,4 @@
-// LINT_TAG 173579A0C29F8A385F50A2B901E4D9307C2CC2E3404B5BC0130A31AEBB8BBB2A
+// LINT_TAG 12F6AD2C943B1791212661FC1A684BCDFE00F97822D0D606EC2D2B3A9171E15D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1128,7 +1128,7 @@ public class CommonCodeMaintService {
             response.setMessage("DUPLICATE_STANDARD_CLOSURE_DESCRIPTION");
         } else {
             if(request.isTextUpdated() == true) {
-                request.getClosureRecord().setStandCloseMtsn(memoService.saveMemoHtml("NC", request.getClosureRecord().getBusinessUnit(), request.getMemoText(), request.getClosureRecord().getStandCloseMtsn()));
+                request.getClosureRecord().setStandCloseMtsn(memoService.saveMemoHtml("NC", request.getClosureRecord().getBusinessUnit(), request.getMemoText(), 0L));
             }
             request.getClosureRecord().setLoginid(userInfo.getLoginId());
             request.getClosureRecord().setNdate(dateUtils.getCurrentDBDate());
@@ -1153,7 +1153,7 @@ public class CommonCodeMaintService {
             response.setMessage("DUPLICATE_STANDARD_DISPOSITION_DESCRIPTION");
         } else {
             if(request.isTextUpdated() == true) {
-                request.getDispositionRecord().setStandDispMtsn(memoService.saveMemoHtml("NC", request.getDispositionRecord().getBusinessUnit(), request.getMemoText(), request.getDispositionRecord().getStandDispMtsn()));
+                request.getDispositionRecord().setStandDispMtsn(memoService.saveMemoHtml("NC", request.getDispositionRecord().getBusinessUnit(), request.getMemoText(), 0L));
             }
             request.getDispositionRecord().setLoginid(userInfo.getLoginId());
             request.getDispositionRecord().setNdate(dateUtils.getCurrentDBDate());
@@ -1187,7 +1187,7 @@ public class CommonCodeMaintService {
             }
             if(canSave == true) {
                 if(request.isTextUpdated() == true) {
-                    request.getTaskRecord().setTaskPlanMtsn(memoService.saveMemoHtml("NC", request.getTaskRecord().getBusinessUnit(), request.getMemoText(), request.getTaskRecord().getTaskPlanMtsn()));
+                    request.getTaskRecord().setTaskPlanMtsn(memoService.saveMemoHtml("NC", request.getTaskRecord().getBusinessUnit(), request.getMemoText(), 0L));
                 }
                 request.getTaskRecord().setRevisedBy(userInfo.getLoginId());
                 request.getTaskRecord().setDateRevised(dateUtils.getCurrentDBDate());

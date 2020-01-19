@@ -1,4 +1,4 @@
-// LINT_TAG 599E234375C2A7D8EB68946D494D37230C23853308E6EA3775A96A0B3DDFB318
+// LINT_TAG E85E05FB1E71E43702B2B6056C421C86A29DBFDDFA33DDE6B08C65C5612CC329
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -219,7 +219,7 @@ public class NonconformanceClosureService {
             loginId = null;
         }
         if ("T".equals(isTextRevised)){
-            closeMtsn = memosDAO.updateMemo("NC", closureText, businessUnit, closeMtsn);
+            closeMtsn = memosDAO.updateMemo("NC", closureText, businessUnit, 0L);
         }
         response.setCloseMtsn(closeMtsn);
         revision++;  //JPC 4/6/16

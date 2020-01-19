@@ -1,3 +1,4 @@
+// LINT_TAG 331DCA5991CE3F67F05816F63CD94B0A935E8C587143E6903CC3C069306B28C7
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -103,10 +104,10 @@ public class NonconformanceDispositionManagerService {
         Long actionNeededMtsn = aRequest.getActionNeededMtsn() == null ? 0L: aRequest.getActionNeededMtsn(); 
         Long actionTakenMtsn = aRequest.getActionTakenMtsn() == null ? 0L : aRequest.getActionTakenMtsn();
         if ("T".equals(aRequest.getIsActionNeededTextRevised())) {
-            actionNeededMtsn = memosDAO.updateMemo("NC", aRequest.getActionNeededText(), businessUnit, actionNeededMtsn);
+            actionNeededMtsn = memosDAO.updateMemo("NC", aRequest.getActionNeededText(), businessUnit, 0L);
         }
         if ("T".equals(aRequest.getIsActionTakenTextRevised())) {
-            actionTakenMtsn = memosDAO.updateMemo("NC", aRequest.getActionTakenText(), businessUnit, actionTakenMtsn);
+            actionTakenMtsn = memosDAO.updateMemo("NC", aRequest.getActionTakenText(), businessUnit, 0L);
         }
         aRequest.setActionNeededMtsn(actionNeededMtsn);
         aRequest.setActionTakenMtsn(actionTakenMtsn);

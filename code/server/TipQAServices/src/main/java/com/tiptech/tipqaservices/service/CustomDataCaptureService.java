@@ -1,4 +1,4 @@
-// LINT_TAG 99D37C697F6FF46E7AE9CD31E05E086CB5C5386A92066EC10A9988575D1ABE4
+// LINT_TAG B1CFDEA97E0684002952B58B136191E1FBEB324C163A1E1ABE52D5F299AF9D7A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1602,7 +1602,7 @@ public class CustomDataCaptureService {
             }
             //Starts--------actual data attributes
             if(elementData.isIsMemoTextChanged()) {
-                long mtsn = memoService.saveMemo("NC", businessUnit, elementData.getMemoText(), ncCustomData.getTextMtsn());
+                long mtsn = memoService.saveMemo("NC", businessUnit, elementData.getMemoText(), 0L);
                 ncCustomData.setTextMtsn(mtsn);
             }
             ncCustomData.setTextValue(elementData.getTextValue());
@@ -2063,7 +2063,7 @@ public class CustomDataCaptureService {
             }
             //Starts--------actual data attributes
             if(elementData.isIsMemoTextChanged()) {
-                long mtsn = memoService.saveMemo("CA", businessUnit, elementData.getMemoText(), customData.getTextMtsn());
+                long mtsn = memoService.saveMemo("CA", businessUnit, elementData.getMemoText(), 0L);
                 customData.setTextMtsn(mtsn);
             }
             customData.setTextValue(elementData.getTextValue());
