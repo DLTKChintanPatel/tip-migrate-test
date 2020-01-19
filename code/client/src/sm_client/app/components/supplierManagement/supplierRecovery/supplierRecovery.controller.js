@@ -4,7 +4,7 @@ import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
 import GridController from '../../grid/grid.controller';
 import { getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
-import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
+import { openCaNumberFindForm } from '../../common/correctiveActionFindForm/correctiveActionFindForm.controller';
 import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
 
 class SupplierRecoveryController extends SupplierManagementController {
@@ -304,15 +304,15 @@ class SupplierRecoveryController extends SupplierManagementController {
         return editorConfig;
     }
 
-    openCustomerFindForm() {
-        angular.element('#customerQuery').modal('show');
-        openCustomerFindForm(this);
+    openCaNumberFindForm () {
+        angular.element( '#correctiveActionQuery' ).modal( 'show' );
+        openCorrectiveActionFindForm( this, 'CA', null );
     }
 
-    customerFindFormGridClickOK(selectedRow) {
-        angular.element('#customerQuery').modal('hide');
-        if (selectedRow && selectedRow[0].customer) {
-            this.canumber = selectedRow[0].customer;
+    correctiveActionFindFormGridClickOK ( row ) {
+        if ( row && row.canumber) {
+            this.canumber = row.canumber;
+            angular.element( '#correctiveActionQuery' ).modal( 'hide' );
         }
     }
 

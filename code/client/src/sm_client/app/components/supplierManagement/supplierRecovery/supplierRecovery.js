@@ -15,12 +15,12 @@ import TipqaUi from '../../common/tipqaUi/tipqaUi';
 import 'angular-ui-sortable';
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 import supplierFindForm from '../../common/supplierFindForm/supplierFindForm';
-import customerFindForm from '../../common/customerFindForm/customerFindForm';
+import correctiveActionFindForm from '../../common/correctiveActionFindForm/correctiveActionFindForm';
 
 let supplierRecovery = angular.module('supplierrecovery', [
     'ui.router', 'ui.bootstrap', 'app.common', 'grid', 'dx', 'ui.bootstrap',
     'ui.sortable', 'adminuidrawer', 'tipqauicomponent', 'infodrilldownform',
-    supplierFindForm.name, customerFindForm.name
+    supplierFindForm.name, correctiveActionFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
