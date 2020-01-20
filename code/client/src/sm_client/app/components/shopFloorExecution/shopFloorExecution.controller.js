@@ -1,4 +1,4 @@
-// LINT_TAG 6DAF29C77185E1C7193BA6EE42866655418F6BF24C236BB18277A8EFDDEE9629
+// LINT_TAG 5CF914315C686D4D37A303CF65F9FFDFBD8FDB0743161DF90E497781279F07FE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -8407,8 +8407,7 @@ class ShopFloorExecutionController extends ComponentController {
         if (dataGrid) {
             let selectedRow = dataGrid.getSelectedRowsData();
             if (selectedRow && selectedRow.length > 0) {
-                return element.machineCapable == 'F'
-                || selectedRow[0].retrievalMethod == 'Formula'
+                return selectedRow[0].retrievalMethod == 'Formula'
                 || selectedRow[0].retrievalMethod == 'Entry'
                 || this.domain.currentOperationInfo.woOperationStepRecord.operationStatus != 'S';
             } else {
