@@ -1,4 +1,4 @@
-// LINT_TAG 39ED4A471481FF303FE0FBF5AC162AE7310F7F6076D513191E69F8020D75193E
+// LINT_TAG 6DAF29C77185E1C7193BA6EE42866655418F6BF24C236BB18277A8EFDDEE9629
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -781,8 +781,11 @@ class ShopFloorExecutionController extends ComponentController {
         };
         gridConfig.onRowPrepared = (e) => {
             $log.info('onRowPrepared', e);
-            if (e.rowType == "data" && self.stepsToColor && self.stepsToColor.includes(e.data.stepOrder)) {
-                e.rowElement.css('background-color', '#b76e79');
+            if (e.rowType == "data" && self.stepsToColor) {
+                let index = self.stepsToColor.findIndex(row => (row.stepOrder === e.data.stepOrder && row.stepOrderSub === e.data.stepOrderSub));
+                if (index > -1) {
+                    e.rowElement.css('background-color', '#b76e79');
+                }
             }
         };
         gridConfig.stateStoring = initGridStateStoring(this, this.domain.opGridController, self.domain.sfeOperationsListGenericName);
@@ -1184,7 +1187,7 @@ class ShopFloorExecutionController extends ComponentController {
                     self.scope.$broadcast('LOAD_OPERATIONS');
                     $log.info("broadcast LOAD_OPERATIONS");
                     if (data.data.operationListModifiedNotApproved && data.data.operationListModifiedNotApproved.length > 0) {
-                        self.stepsToColor = data.data.operationListModifiedNotApproved.map(a => a.operationStep);
+                        self.stepsToColor = data.data.operationListModifiedNotApproved.map(row => ({ "stepOrder": row.operationStep, "stepOrderSub": row.operationStepSub }));
                         let message = this.vari[0].WO_STEPS_CHANGED_NOTIFICATION_MESSAGE;
                         message = message.replace('%wo%', selectedWorkOrderData.workOrder);
                         message = message.replace('%loginid%', data.data.operationListModifiedNotApproved[0].loginId);
@@ -2721,8 +2724,11 @@ class ShopFloorExecutionController extends ComponentController {
 
         gridConfig.onRowPrepared = (e) => {
             $log.info('onRowPrepared', e);
-            if (e.rowType == "data" && this.stepsToColor && this.stepsToColor.includes(e.data.stepOrder)) {
-                e.rowElement.css('background-color', '#b76e79');
+            if (e.rowType == "data" && self.stepsToColor) {
+                let index = self.stepsToColor.findIndex(row => (row.stepOrder === e.data.stepOrder && row.stepOrderSub === e.data.stepOrderSub));
+                if (index > -1) {
+                    e.rowElement.css('background-color', '#b76e79');
+                }
             }
         };
 
