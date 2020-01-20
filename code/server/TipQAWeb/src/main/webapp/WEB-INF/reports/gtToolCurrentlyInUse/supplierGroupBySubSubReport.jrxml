@@ -39,7 +39,7 @@
 	<field name="dateTaken" class="java.util.Date"/>
 	<detail>
 		<band height="24" splitType="Stretch">
-			<textField isStretchWithOverflow="true" pattern="M/d/yyyy HH.mm.ss" isBlankWhenNull="true">
+			<textField isStretchWithOverflow="true" pattern="M/d/yyyy HH:mm:ss" isBlankWhenNull="true">
 				<reportElement x="496" y="0" width="67" height="20" uuid="4bc0c79c-aadb-46cb-ab97-2ffb289f3cc9"/>
 				<textFieldExpression><![CDATA[$F{dateTaken}]]></textFieldExpression>
 			</textField>

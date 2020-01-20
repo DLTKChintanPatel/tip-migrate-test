@@ -98,14 +98,14 @@
 				<reportElement x="11" y="6" width="133" height="1" uuid="a049e495-a9c0-4a1c-a43c-0e8452db7e8c"/>
 			</line>
 			<staticText>
-				<reportElement x="21" y="7" width="38" height="16" uuid="4c7ecd14-f8a2-44ba-8847-1c89925fe4a7"/>
+				<reportElement x="11" y="7" width="79" height="16" uuid="4c7ecd14-f8a2-44ba-8847-1c89925fe4a7"/>
 				<textElement>
 					<font isBold="true"/>
 				</textElement>
-				<text><![CDATA[Total:]]></text>
+				<text><![CDATA[Total Records:]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="59" y="7" width="76" height="16" uuid="4792ecdb-cf40-4c76-a7b1-3ffd68a261ce"/>
+				<reportElement x="90" y="7" width="54" height="16" uuid="4792ecdb-cf40-4c76-a7b1-3ffd68a261ce"/>
 				<textFieldExpression><![CDATA[$P{total}]]></textFieldExpression>
 			</textField>
 			<line>

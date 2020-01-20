@@ -83,11 +83,11 @@
 				<reportElement x="321" y="0" width="53" height="20" uuid="e21dab64-2d6e-49bf-9470-7a8e69ec526a"/>
 				<textFieldExpression><![CDATA[$F{inStockRoomLocation}]]></textFieldExpression>
 			</textField>
-			<textField isStretchWithOverflow="true" pattern="M/d/yyyy HH.mm.ss" isBlankWhenNull="true">
+			<textField isStretchWithOverflow="true" pattern="M/d/yyyy HH:mm:ss" isBlankWhenNull="true">
 				<reportElement x="-22" y="0" width="50" height="20" uuid="363352fa-de0d-43cb-a468-2245de7da034"/>
 				<textFieldExpression><![CDATA[$F{outDateTaken}]]></textFieldExpression>
 			</textField>
-			<textField isStretchWithOverflow="true" pattern="M/d/yyyy HH.mm.ss" isBlankWhenNull="true">
+			<textField isStretchWithOverflow="true" pattern="M/d/yyyy HH:mm:ss" isBlankWhenNull="true">
 				<reportElement x="273" y="0" width="46" height="20" uuid="125ea18f-fd8d-414b-a998-0683c0a99b1f"/>
 				<textFieldExpression><![CDATA[$F{inDateTaken}]]></textFieldExpression>
 			</textField>
