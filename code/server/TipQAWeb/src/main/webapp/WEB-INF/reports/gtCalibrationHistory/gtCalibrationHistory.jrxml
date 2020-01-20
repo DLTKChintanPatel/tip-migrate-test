@@ -74,20 +74,20 @@
 	</pageHeader>
 	<detail>
 		<band height="21" splitType="Stretch">
-			<printWhenExpression><![CDATA[new Boolean($P{groupByName}.equals("Asset Number"))]]></printWhenExpression>
+			<printWhenExpression><![CDATA[new Boolean($P{groupByName}.equals("Asset Number") || $P{groupByName}.equals("Work Center"))]]></printWhenExpression>
 			<subreport>
 				<reportElement x="0" y="3" width="610" height="15" uuid="83ea2176-f98d-42e1-b37a-0b269afe4595">
-					<printWhenExpression><![CDATA[new Boolean($P{groupByName}.equals("Asset Number"))]]></printWhenExpression>
+					<printWhenExpression><![CDATA[new Boolean($P{groupByName}.equals("Asset Number") || $P{groupByName}.equals("Work Center"))]]></printWhenExpression>
 				</reportElement>
 				<dataSourceExpression><![CDATA[$P{assetNumberGroupByDataSource}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["toolNumberGroupBySubReport.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
 		<band height="19" splitType="Stretch">
-			<printWhenExpression><![CDATA[new Boolean(!$P{groupByName}.equals("Asset Number"))]]></printWhenExpression>
+			<printWhenExpression><![CDATA[new Boolean(!($P{groupByName}.equals("Asset Number") || $P{groupByName}.equals("Work Center")))]]></printWhenExpression>
 			<subreport>
 				<reportElement x="0" y="0" width="610" height="17" uuid="83ea2176-f98d-42e1-b37a-0b269afe4595">
-					<printWhenExpression><![CDATA[new Boolean(!$P{groupByName}.equals("Asset Number"))]]></printWhenExpression>
+					<printWhenExpression><![CDATA[new Boolean(!($P{groupByName}.equals("Asset Number") || $P{groupByName}.equals("Work Center")))]]></printWhenExpression>
 				</reportElement>
 				<dataSourceExpression><![CDATA[$P{groupByDataSource}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["groupBySubReport.jasper"]]></subreportExpression>
@@ -98,14 +98,14 @@
 				<reportElement x="11" y="6" width="133" height="1" uuid="a049e495-a9c0-4a1c-a43c-0e8452db7e8c"/>
 			</line>
 			<staticText>
-				<reportElement x="21" y="7" width="38" height="16" uuid="4c7ecd14-f8a2-44ba-8847-1c89925fe4a7"/>
+				<reportElement x="11" y="7" width="79" height="16" uuid="4c7ecd14-f8a2-44ba-8847-1c89925fe4a7"/>
 				<textElement>
 					<font isBold="true"/>
 				</textElement>
-				<text><![CDATA[Total:]]></text>
+				<text><![CDATA[Total Records:]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="59" y="7" width="76" height="16" uuid="4792ecdb-cf40-4c76-a7b1-3ffd68a261ce"/>
+				<reportElement x="90" y="7" width="54" height="16" uuid="4792ecdb-cf40-4c76-a7b1-3ffd68a261ce"/>
 				<textFieldExpression><![CDATA[$P{total}]]></textFieldExpression>
 			</textField>
 			<line>

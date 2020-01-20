@@ -56,28 +56,28 @@
 	<group name="dynamicGroup"/>
 	<detail>
 		<band height="24" splitType="Stretch">
-			<textField isBlankWhenNull="true">
-				<reportElement x="2" y="0" width="203" height="20" uuid="ca58ca8b-02da-4fd6-85a9-586b1750a294"/>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="2" y="0" width="178" height="20" uuid="ca58ca8b-02da-4fd6-85a9-586b1750a294"/>
 				<textElement textAlignment="Center"/>
 				<textFieldExpression><![CDATA[$F{assetNum}]]></textFieldExpression>
 			</textField>
 			<textField pattern="M/d/yyyy" isBlankWhenNull="true">
-				<reportElement x="212" y="0" width="51" height="20" uuid="8f1c699b-f042-46ee-8bd6-3f91ceb8a8e4"/>
+				<reportElement x="185" y="0" width="63" height="20" uuid="8f1c699b-f042-46ee-8bd6-3f91ceb8a8e4"/>
 				<textElement textAlignment="Center"/>
 				<textFieldExpression><![CDATA[$F{dateLastMaintained}]]></textFieldExpression>
 			</textField>
-			<textField pattern="M/d/yyyy" isBlankWhenNull="true">
-				<reportElement x="268" y="0" width="47" height="20" uuid="ab4f4b76-f415-4a18-a2a0-70da70b0bd11"/>
+			<textField isStretchWithOverflow="true" pattern="M/d/yyyy" isBlankWhenNull="true">
+				<reportElement x="253" y="0" width="62" height="20" uuid="ab4f4b76-f415-4a18-a2a0-70da70b0bd11"/>
 				<textElement textAlignment="Center"/>
 				<textFieldExpression><![CDATA[$F{dateStarted}]]></textFieldExpression>
 			</textField>
-			<textField pattern="M/d/yyyy" isBlankWhenNull="true">
-				<reportElement x="324" y="0" width="51" height="20" uuid="04577bd7-1037-4d04-9232-a10127709687"/>
+			<textField isStretchWithOverflow="true" pattern="M/d/yyyy" isBlankWhenNull="true">
+				<reportElement x="319" y="0" width="62" height="20" uuid="04577bd7-1037-4d04-9232-a10127709687"/>
 				<textElement textAlignment="Center"/>
 				<textFieldExpression><![CDATA[$F{dateCompleted}]]></textFieldExpression>
 			</textField>
-			<textField pattern="M/d/yyyy" isBlankWhenNull="true">
-				<reportElement x="379" y="0" width="84" height="20" uuid="ca0902c6-b969-4835-b34f-28371cbd1241"/>
+			<textField isStretchWithOverflow="true" pattern="M/d/yyyy" isBlankWhenNull="true">
+				<reportElement x="384" y="0" width="79" height="20" uuid="ca0902c6-b969-4835-b34f-28371cbd1241"/>
 				<textElement textAlignment="Center"/>
 				<textFieldExpression><![CDATA[$F{dateNextMaintenanceDue}]]></textFieldExpression>
 			</textField>

@@ -99,7 +99,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Bottom">
 					<font size="10" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Qunantity"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Quantity"]]></textFieldExpression>
 			</textField>
 			<textField pattern="M/d/yy">
 				<reportElement positionType="Float" x="214" y="42" width="49" height="47" uuid="97dc64b4-fe9d-4eab-8b73-4d14968b1e39"/>
@@ -172,7 +172,7 @@
 				<textElement textAlignment="Center" verticalAlignment="Bottom">
 					<font size="10" isBold="true"/>
 				</textElement>
-				<textFieldExpression><![CDATA["Qunantity"]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Quantity"]]></textFieldExpression>
 			</textField>
 			<textField pattern="M/d/yy">
 				<reportElement positionType="Float" x="270" y="42" width="46" height="47" uuid="637737f8-42fe-4841-8075-5bbf1b49e6fb"/>

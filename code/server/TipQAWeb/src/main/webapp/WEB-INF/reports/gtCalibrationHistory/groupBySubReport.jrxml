@@ -71,7 +71,7 @@
 	<detail>
 		<band height="86" splitType="Stretch">
 			<textField>
-				<reportElement positionType="Float" x="58" y="31" width="51" height="28" uuid="45296151-26aa-4e5b-9892-964a5a3f984a"/>
+				<reportElement positionType="Float" x="57" y="12" width="54" height="47" uuid="45296151-26aa-4e5b-9892-964a5a3f984a"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
@@ -81,7 +81,7 @@
 				<textFieldExpression><![CDATA["Date Last Calibrated"]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement positionType="Float" x="112" y="31" width="56" height="28" uuid="8c6dcbed-9107-4335-8f00-675b36fbde27"/>
+				<reportElement positionType="Float" x="112" y="12" width="56" height="47" uuid="8c6dcbed-9107-4335-8f00-675b36fbde27"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
@@ -91,7 +91,7 @@
 				<textFieldExpression><![CDATA["Date Started"]]></textFieldExpression>
 			</textField>
 			<textField pattern="M/d/yy">
-				<reportElement positionType="Float" x="171" y="31" width="55" height="28" uuid="624bf091-e823-4c4b-8994-173331913448">
+				<reportElement positionType="Float" x="170" y="12" width="57" height="47" uuid="624bf091-e823-4c4b-8994-173331913448">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<box>
@@ -112,8 +112,8 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Date Next Calibration Due"]]></textFieldExpression>
 			</textField>
-			<textField pattern="M/d/yy">
-				<reportElement positionType="Float" x="291" y="31" width="51" height="28" uuid="97dc64b4-fe9d-4eab-8b73-4d14968b1e39"/>
+			<textField isStretchWithOverflow="true">
+				<reportElement positionType="Float" x="289" y="12" width="53" height="47" uuid="97dc64b4-fe9d-4eab-8b73-4d14968b1e39"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
@@ -123,7 +123,7 @@
 				<textFieldExpression><![CDATA["Start Employee"]]></textFieldExpression>
 			</textField>
 			<textField pattern="M/d/yy">
-				<reportElement positionType="Float" x="343" y="31" width="60" height="28" uuid="2409c2cc-702d-4caf-91d3-a1a1dde1593f"/>
+				<reportElement positionType="Float" x="343" y="12" width="60" height="47" uuid="2409c2cc-702d-4caf-91d3-a1a1dde1593f"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
@@ -132,8 +132,8 @@
 				</textElement>
 				<textFieldExpression><![CDATA["Finish Employee"]]></textFieldExpression>
 			</textField>
-			<textField pattern="M/d/yy">
-				<reportElement positionType="Float" x="404" y="31" width="60" height="28" uuid="48966c80-cf96-46a3-92bc-40d1cb755c3d"/>
+			<textField isStretchWithOverflow="true">
+				<reportElement positionType="Float" x="404" y="12" width="60" height="47" uuid="48966c80-cf96-46a3-92bc-40d1cb755c3d"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
@@ -153,7 +153,7 @@
 				<textFieldExpression><![CDATA["Status"]]></textFieldExpression>
 			</textField>
 			<textField pattern="M/d/yy">
-				<reportElement positionType="Float" x="512" y="31" width="68" height="28" uuid="3b1faa6f-916c-419a-86f7-8d3726258d47"/>
+				<reportElement positionType="Float" x="512" y="12" width="68" height="47" uuid="3b1faa6f-916c-419a-86f7-8d3726258d47"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
@@ -163,7 +163,7 @@
 				<textFieldExpression><![CDATA["NC Number"]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement positionType="Float" x="-11" y="31" width="65" height="28" uuid="5c43c94d-9fc8-49bf-bb23-b3532ccf85b0"/>
+				<reportElement positionType="Float" x="-11" y="12" width="65" height="47" uuid="5c43c94d-9fc8-49bf-bb23-b3532ccf85b0"/>
 				<box>
 					<bottomPen lineWidth="1.0"/>
 				</box>
