@@ -1,4 +1,4 @@
-// LINT_TAG 48DCA26AE772B9B79530AD0B7651C13684BF88EE0276D9D0748B4B8C985F96D5
+// LINT_TAG 14F89AECD017096FB6BEC3AFBE48F10E229CBB8D852FCAB549B6F5616853850A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -104,6 +104,10 @@ public class QueryService {
         QuerySetupDTO response = new QuerySetupDTO();
         Set<String> opNeeded = new HashSet<>();
         List<QFieldDTO> temp = queryDAO.getQueryFields(qType);
+        if ("SFE_TI".equals(qType) || "SFE_WO".equals(qType)) {
+            List<QFieldDTO> temp2 = temp.stream().filter( item -> item.getId() < 100000).collect( Collectors.toList());
+            temp = temp2;
+        }
         response.setFields(temp);
         for(QFieldDTO qf : temp) {
             opNeeded.add(qf.getqOpGroupName());
