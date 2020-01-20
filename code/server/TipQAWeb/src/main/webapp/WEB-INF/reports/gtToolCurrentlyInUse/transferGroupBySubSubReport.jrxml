@@ -2,7 +2,7 @@
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncDailyActivityLog" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="0" bottomMargin="2" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.2418426461183114"/>
-	<property name="ireport.x" value="115"/>
+	<property name="ireport.x" value="0"/>
 	<property name="ireport.y" value="0"/>
 	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<style name="BoldFont" isBold="true"/>
@@ -56,7 +56,7 @@
 				<textFieldExpression><![CDATA[$F{outQty}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement x="29" y="0" width="48" height="20" uuid="a7037583-1d85-4bad-bca0-51435af22e27"/>
+				<reportElement x="28" y="0" width="49" height="20" uuid="a7037583-1d85-4bad-bca0-51435af22e27"/>
 				<textFieldExpression><![CDATA[$F{outStockRoomLocation}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
@@ -83,11 +83,11 @@
 				<reportElement x="321" y="0" width="53" height="20" uuid="e21dab64-2d6e-49bf-9470-7a8e69ec526a"/>
 				<textFieldExpression><![CDATA[$F{inStockRoomLocation}]]></textFieldExpression>
 			</textField>
-			<textField isStretchWithOverflow="true" pattern="M/d/yyyy" isBlankWhenNull="true">
-				<reportElement x="-17" y="0" width="45" height="20" uuid="363352fa-de0d-43cb-a468-2245de7da034"/>
+			<textField isStretchWithOverflow="true" pattern="M/d/yyyy HH.mm.ss" isBlankWhenNull="true">
+				<reportElement x="-22" y="0" width="50" height="20" uuid="363352fa-de0d-43cb-a468-2245de7da034"/>
 				<textFieldExpression><![CDATA[$F{outDateTaken}]]></textFieldExpression>
 			</textField>
-			<textField isStretchWithOverflow="true" pattern="M/d/yyyy" isBlankWhenNull="true">
+			<textField isStretchWithOverflow="true" pattern="M/d/yyyy HH.mm.ss" isBlankWhenNull="true">
 				<reportElement x="273" y="0" width="46" height="20" uuid="125ea18f-fd8d-414b-a998-0683c0a99b1f"/>
 				<textFieldExpression><![CDATA[$F{inDateTaken}]]></textFieldExpression>
 			</textField>

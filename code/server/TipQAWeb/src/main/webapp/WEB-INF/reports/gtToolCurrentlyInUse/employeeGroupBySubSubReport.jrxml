@@ -50,8 +50,8 @@
 				<reportElement x="321" y="5" width="71" height="20" uuid="164c9cc5-5d6c-4dd3-8992-26a4791d4b72"/>
 				<textFieldExpression><![CDATA[$F{issueToLocationCode}]]></textFieldExpression>
 			</textField>
-			<textField pattern="M/d/yyyy" isBlankWhenNull="true">
-				<reportElement x="489" y="5" width="67" height="20" uuid="6b3d6576-87be-4588-927a-7b776adf0960"/>
+			<textField pattern="M/d/yyyy HH.mm.ss" isBlankWhenNull="true">
+				<reportElement x="484" y="5" width="83" height="20" uuid="6b3d6576-87be-4588-927a-7b776adf0960"/>
 				<textFieldExpression><![CDATA[$F{dateTaken}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">

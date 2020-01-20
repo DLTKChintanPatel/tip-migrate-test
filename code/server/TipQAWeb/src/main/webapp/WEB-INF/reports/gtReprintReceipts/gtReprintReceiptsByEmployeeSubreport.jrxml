@@ -50,7 +50,7 @@
 					<rightPen lineWidth="1.25"/>
 				</box>
 				<staticText>
-					<reportElement x="281" y="128" width="123" height="21" uuid="2d3cc420-5f0c-453a-9b9a-7780360ffb7e"/>
+					<reportElement x="281" y="128" width="128" height="21" uuid="2d3cc420-5f0c-453a-9b9a-7780360ffb7e"/>
 					<textElement textAlignment="Right">
 						<font isBold="true"/>
 					</textElement>
@@ -70,7 +70,7 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$F{toolNum}]]></textFieldExpression>
 				</textField>
-				<textField isBlankWhenNull="true">
+				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 					<reportElement x="132" y="171" width="149" height="18" uuid="75c9af17-bbe6-4fc5-810a-f9e41e99f49a"/>
 					<textElement>
 						<font size="9"/>
@@ -84,22 +84,22 @@
 					</textElement>
 					<text><![CDATA[Work Order]]></text>
 				</staticText>
-				<staticText>
-					<reportElement x="27" y="85" width="99" height="21" uuid="263e012f-b170-4c65-9cc5-381fcbd5df30"/>
+				<textField isStretchWithOverflow="true">
+					<reportElement x="1" y="85" width="125" height="21" uuid="1a195f09-927b-47a9-8c51-c39b27e5b4be"/>
 					<textElement textAlignment="Right">
 						<font isBold="true"/>
 					</textElement>
-					<text><![CDATA[Department Number]]></text>
-				</staticText>
-				<textField isBlankWhenNull="true">
-					<reportElement x="409" y="89" width="119" height="19" uuid="e9638903-2741-4b8b-aac3-0d958e57ae23"/>
+					<textFieldExpression><![CDATA["Department Number"]]></textFieldExpression>
+				</textField>
+				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+					<reportElement x="411" y="89" width="118" height="19" uuid="e9638903-2741-4b8b-aac3-0d958e57ae23"/>
 					<textElement>
 						<font size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{calDueDate}]]></textFieldExpression>
 				</textField>
 				<textField isBlankWhenNull="true">
-					<reportElement x="132" y="108" width="149" height="18" uuid="349d0f9e-4cdd-47d3-8a37-0da3b1fed750"/>
+					<reportElement x="132" y="108" width="139" height="18" uuid="349d0f9e-4cdd-47d3-8a37-0da3b1fed750"/>
 					<textElement>
 						<font size="9"/>
 					</textElement>
@@ -133,14 +133,14 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$F{firstname}]]></textFieldExpression>
 				</textField>
-				<textField isBlankWhenNull="true">
-					<reportElement x="132" y="129" width="149" height="18" uuid="c0eb21c9-aca1-4ac5-bbf9-6977952f8ed2"/>
+				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+					<reportElement x="132" y="129" width="139" height="18" uuid="c0eb21c9-aca1-4ac5-bbf9-6977952f8ed2"/>
 					<textElement>
 						<font size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{workOrder}]]></textFieldExpression>
 				</textField>
-				<textField isBlankWhenNull="true">
+				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 					<reportElement x="132" y="190" width="149" height="18" uuid="838898d3-32bb-4b20-aebf-b8bdb631799f"/>
 					<textElement>
 						<font size="9"/>
@@ -154,15 +154,15 @@
 					</textElement>
 					<textFieldExpression><![CDATA[$F{toolNumDesc}]]></textFieldExpression>
 				</textField>
-				<textField isBlankWhenNull="true">
-					<reportElement x="409" y="129" width="107" height="18" uuid="9be7d81d-c982-4125-a80a-b8dc2108953f"/>
+				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+					<reportElement x="409" y="129" width="118" height="18" uuid="9be7d81d-c982-4125-a80a-b8dc2108953f"/>
 					<textElement>
 						<font size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{outLocation}]]></textFieldExpression>
 				</textField>
-				<textField isBlankWhenNull="true">
-					<reportElement x="132" y="86" width="143" height="18" uuid="c9442d51-0b42-4b13-8bf6-48ca186c84e9"/>
+				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+					<reportElement x="132" y="86" width="127" height="18" uuid="c9442d51-0b42-4b13-8bf6-48ca186c84e9"/>
 					<textElement>
 						<font size="9"/>
 					</textElement>
@@ -175,20 +175,20 @@
 					</textElement>
 					<text><![CDATA[Asset Number]]></text>
 				</staticText>
-				<textField isBlankWhenNull="true">
-					<reportElement x="132" y="150" width="149" height="18" uuid="3976416f-074f-4c5b-8012-eed6d2423e8e"/>
+				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+					<reportElement x="132" y="150" width="143" height="18" uuid="3976416f-074f-4c5b-8012-eed6d2423e8e"/>
 					<textElement>
 						<font size="9"/>
 					</textElement>
 					<textFieldExpression><![CDATA[$F{issuedToLocation}]]></textFieldExpression>
 				</textField>
-				<staticText>
-					<reportElement x="275" y="88" width="129" height="19" uuid="71b5d659-ef48-49fc-9785-82327c47fcd8"/>
+				<textField isStretchWithOverflow="true">
+					<reportElement x="259" y="88" width="150" height="19" uuid="bc97b382-f3c8-4b8f-8dbd-ddbe821c133c"/>
 					<textElement textAlignment="Right">
 						<font isBold="true"/>
 					</textElement>
-					<text><![CDATA[Date Next Calibration Due]]></text>
-				</staticText>
+					<textFieldExpression><![CDATA["Date Next Calibration Due"]]></textFieldExpression>
+				</textField>
 				<textField isBlankWhenNull="true">
 					<reportElement x="291" y="65" width="108" height="18" uuid="cd528091-a7e0-4439-8526-8fbe707c3dcd"/>
 					<textElement>
@@ -226,14 +226,14 @@
 				</staticText>
 			</frame>
 			<staticText>
-				<reportElement x="366" y="117" width="48" height="15" uuid="4cd6d74a-cc54-4df8-9451-db364efac38d"/>
+				<reportElement x="296" y="117" width="123" height="15" uuid="4cd6d74a-cc54-4df8-9451-db364efac38d"/>
 				<textElement textAlignment="Right">
 					<font isBold="true"/>
 				</textElement>
 				<text><![CDATA[Project]]></text>
 			</staticText>
-			<textField isBlankWhenNull="true">
-				<reportElement x="419" y="117" width="107" height="15" uuid="0e790dfc-9cb6-4234-b9ea-0d9c3ad5f00b"/>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="420" y="117" width="118" height="15" uuid="0e790dfc-9cb6-4234-b9ea-0d9c3ad5f00b"/>
 				<textElement>
 					<font size="9"/>
 				</textElement>
