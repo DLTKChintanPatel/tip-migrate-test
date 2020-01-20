@@ -1,4 +1,4 @@
-// LINT_TAG 9835F4AD6D07D071E2DAE9A3421EDE540F56AFECBB4BA80928A65E19E9E57B7
+// LINT_TAG D2F5D5C7F768A7D044017A3DEF9C3F08D3CF091EACB48B1505C61FB03BBDE65D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1866,6 +1866,8 @@ public class InterfaceToTipQaDAO {
                     workOrder.setHostOrganization(stgWorkOrder.getWarehouse());
                     workOrder.setMrpRouteRev(stgWorkOrder.getMrpRouteRev());
                     workOrder.setAlternate(stgWorkOrder.getAlternate());
+                    workOrder.setDateModifiedRouting(dateUtils.getCurrentDBDate());
+                    workOrder.setWhoModifiedRouting(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
 
                     Boolean warehouseExists = stgWorkOrderDAO.checkIfExistsWarehouse(businessUnit);
                     if (!warehouseExists) {
