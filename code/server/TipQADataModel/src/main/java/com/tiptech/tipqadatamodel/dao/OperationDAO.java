@@ -1,4 +1,4 @@
-// LINT_TAG 33C5BFC15597247CC4A44DFD338224537C78007C64C95B6347F98DB4CC894D32
+// LINT_TAG 169455E48EBF804FE62BE2607500971D5B274A2D6B7C952553461EB5FF1649F8
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -1192,6 +1192,40 @@ public class OperationDAO extends BaseDAO {
         return cloneOperationCodeForPlan(operationStepMock, businessUnitList, planNumber, planRevision, whoModified, cloneRelations, saveObjectList, captureList);
     }
     
+    public GOperationToSnDefect getOperationToDefect(String operationCode, Long planNumber, Long planRevision, 
+            String businessUnit, String defectCode) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
+        if(planNumber == null) {
+            planNumber = 0L;
+        }
+        if(planRevision == null) {
+            planRevision = 0L;
+        }
+        conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
+        conditions.add(new QueryCondition(ConditionType.EQ, "defectCode", defectCode));
+        return querySingle(GOperationToSnDefect.class, conditions);
+    }
+    
+    public GOperationToSkill getOperationToSkill(String operationCode, Long planNumber, Long planRevision, 
+            String businessUnit, String skillLevel) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
+        if(planNumber == null) {
+            planNumber = 0L;
+        }
+        if(planRevision == null) {
+            planRevision = 0L;
+        }
+        conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
+        conditions.add(new QueryCondition(ConditionType.EQ,"skillLevel", skillLevel));
+        return querySingle(GOperationToSkill.class, conditions);
+    }
+    
     /**
      * Clone an operation associated to step and populate the plan number plan revision with {@code planNumber, planRevision} of the cloned operation.
      * If the associated operation is common then it will not clone the operation
@@ -1280,23 +1314,31 @@ public class OperationDAO extends BaseDAO {
             if(cloneRelations == true) {
                 List<GOperationToSkill> skillList = getOperationToSkillList(opStep.getOperationCode(), opStep.getPlanNumber(),  opStep.getPlanRevision(), businessUnitList);
                 skillList.forEach(skill -> {
-                    GOperationToSkill newSkill = new GOperationToSkill();
-                    BeanUtils.copyProperties(skill, newSkill);
-                    newSkill.setOperationCode(newOperation.getOperationCode());
-                    newSkill.setPlanNumber(planNumber);
-                    newSkill.setPlanRevision(planRevision);
-                    newSkill.setGOperationToSkillPk(0);
-                    saveObjectList.add(newSkill);
+                    GOperationToSkill newSkill = getOperationToSkill(newOperation.getOperationCode(), planNumber, 
+                            planRevision, skill.getBusinessUnit(), skill.getSkillLevel());
+                    if(newSkill == null) {
+                        newSkill = new GOperationToSkill();
+                        BeanUtils.copyProperties(skill, newSkill);
+                        newSkill.setOperationCode(newOperation.getOperationCode());
+                        newSkill.setPlanNumber(planNumber);
+                        newSkill.setPlanRevision(planRevision);
+                        newSkill.setGOperationToSkillPk(0);
+                        saveObjectList.add(newSkill);
+                    }
                 });
                 List<GOperationToSnDefect> defectList = getOperationToDefectList(opStep.getOperationCode(), opStep.getPlanNumber(),  opStep.getPlanRevision(), businessUnitList);
                 defectList.forEach(defect -> {
-                    GOperationToSnDefect newDefect = new GOperationToSnDefect();
-                    BeanUtils.copyProperties(defect, newDefect);
-                    newDefect.setOperationCode(newOperation.getOperationCode());
-                    newDefect.setPlanNumber(planNumber);
-                    newDefect.setPlanRevision(planRevision);
-                    newDefect.setGOperationToSnDefectPk(0);
-                    saveObjectList.add(newDefect);
+                    GOperationToSnDefect newDefect = getOperationToDefect(newOperation.getOperationCode(), planNumber, planRevision,
+                            defect.getBusinessUnit(), defect.getDefectCode());
+                    if(newDefect == null) {
+                        newDefect = new GOperationToSnDefect();
+                        BeanUtils.copyProperties(defect, newDefect);
+                        newDefect.setOperationCode(newOperation.getOperationCode());
+                        newDefect.setPlanNumber(planNumber);
+                        newDefect.setPlanRevision(planRevision);
+                        newDefect.setGOperationToSnDefectPk(0);
+                        saveObjectList.add(newDefect);
+                    }
                 });
                 // mocking to reuse the previous parameter to reduce changes
                 // cloning data segment will be handled in different function
