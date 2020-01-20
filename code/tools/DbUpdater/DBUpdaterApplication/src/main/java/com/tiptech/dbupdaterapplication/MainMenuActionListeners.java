@@ -192,6 +192,7 @@ public class MainMenuActionListeners implements ActionListener {
                         + " applied successfully");
             } catch (IOException ex) {
                 ex.printStackTrace();
+                Log.appendLog("Error Running "+ fd.getFile() +":   "+ ex.getMessage());
             } catch (SQLException ex) {
                 Log.appendLog("Error Running "+ fd.getFile() +":   "+ ex.getMessage());
             } catch (Exception ex) {
@@ -521,7 +522,7 @@ public class MainMenuActionListeners implements ActionListener {
         });
 
         if(!tableMismatch.isEmpty()) {
-            String mismatch = "Tables Found Only In Target database \n\t" + String.join("\n\t", tableMismatch) +"\n";
+            String mismatch = "Tables Found Only In the hibernates, but not in the database \n\t" + String.join("\n\t", tableMismatch) +"\n";
             Log.appendLog(mismatch);
         }
         if(!sourceDatabase.isEmpty()) {
@@ -532,8 +533,10 @@ public class MainMenuActionListeners implements ActionListener {
                     mismatch.add("\n\t"+ tableName);
                 }
             }
-            Log.appendLog("Tables Found Only In Source database \n\t"+ mismatch.toString());
+            Log.appendLog("Tables Found Only In Database, but not in the hibernate \n\t"+ mismatch.toString());
         }
+        
+        Log.appendLog("Comparing database table has been completed.");
     }
 
 
