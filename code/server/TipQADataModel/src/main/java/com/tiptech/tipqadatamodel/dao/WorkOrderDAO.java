@@ -1,4 +1,4 @@
-// LINT_TAG 536EA7DB0D481F929822BDE15868DA2B33FD848C4970C5E3FBA473E67E5314D9
+// LINT_TAG 4D71D2089600B7DB0AE3D67D772A115FC5448A3DB2135E538154D2A16F39D0FF
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.WorkOrderManufacturingDTO;
@@ -2408,7 +2408,7 @@ public class WorkOrderDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder(2048);
 
         sb.append(" SELECT DISTINCT G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER, GWOA.WHO_MODIFIED_ROUTING, \n");
-        sb.append("     AC_IDS.FIRSTNAME, AC_IDS.LASTNAME \n");
+        sb.append("     AC_IDS.FIRSTNAME, AC_IDS.LASTNAME, G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB \n");
         sb.append(" FROM G_WORK_ORDER_OPERATION_STEPS \n ");
         sb.append("     LEFT JOIN (SELECT GWOA_2.WORK_ORDER, GWOA_2.BUSINESS_UNIT, WHO_MODIFIED_ROUTING, GWOA_2.DATE_MODIFIED \n ");
         sb.append("         FROM G_WORK_ORDERS_AUDIT INNER JOIN \n ");
@@ -2452,6 +2452,8 @@ public class WorkOrderDAO extends BaseDAO {
             modifiedOpInfo.setLoginId((String) item[index++]);
             modifiedOpInfo.setFirstName((String) item[index++]);
             modifiedOpInfo.setLastName((String) item[index++]);
+            modifiedOpInfo.setOperationStepSub(( item[index] != null ) ? ( (BigDecimal) item[index] ).longValue() : 0);
+            index++;
             modifiedOpInfoList.add(modifiedOpInfo);
         }
         return modifiedOpInfoList;
