@@ -1,4 +1,4 @@
-// LINT_TAG 7041F1BE2111D422884619DFDF6BAF56C6568CCF41A99241471827511B211632
+// LINT_TAG CB9AB2868566E331BDB1906C21549784F911A36269AF1AD91465E76F1A05B423
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -27,6 +27,8 @@ import com.tiptech.tipqadatamodel.domain.GManufacturingPlanAudit;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GOperationExt;
 import com.tiptech.tipqadatamodel.domain.GOperationHist;
+import com.tiptech.tipqadatamodel.domain.GOperationToSkill;
+import com.tiptech.tipqadatamodel.domain.GOperationToSnDefect;
 import com.tiptech.tipqadatamodel.domain.GPlanAppr;
 import com.tiptech.tipqadatamodel.domain.GPlanApprTypeApprGrp;
 import com.tiptech.tipqadatamodel.domain.GPlanningType;
@@ -1286,6 +1288,7 @@ public class ManufacturingPlanService {
                             gOp.setWhoModified(userInfo.getLoginId());
                             gOp.setDateModified(dateUtils.getCurrentDBDate());
                             operationToInactive.add(gOp);
+                            deleteOperationRelations(gOp, objectsToDelete, businessUnitList);
                         }
                     }
                     objectsToDelete.addAll(stepsToInactive);
@@ -2633,5 +2636,16 @@ public class ManufacturingPlanService {
             }
         }
         return new JRBeanCollectionDataSource(summaryChangeData);
+    }
+    
+    private void deleteOperationRelations(GOperation gOp, List<Object> objectsToDelete, List<String> businessUnitList) {
+        List<GOperationToSkill> skillList = operationDAO.getOperationToSkillList(gOp.getOperationCode(), gOp.getPlanNumber(),  gOp.getPlanRevision(), businessUnitList);
+        if (!isNull(skillList) && skillList.size() > 0) {
+            objectsToDelete.addAll(skillList);
+        }
+        List<GOperationToSnDefect> defectList = operationDAO.getOperationToDefectList(gOp.getOperationCode(), gOp.getPlanNumber(),  gOp.getPlanRevision(), businessUnitList);
+        if (!isNull(defectList) && defectList.size() > 0) {
+            objectsToDelete.addAll(defectList);
+        }
     }
 }
