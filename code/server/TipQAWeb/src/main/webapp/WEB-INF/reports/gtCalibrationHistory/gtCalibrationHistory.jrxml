@@ -74,20 +74,20 @@
 	</pageHeader>
 	<detail>
 		<band height="21" splitType="Stretch">
-			<printWhenExpression><![CDATA[new Boolean($P{groupByName}.equals("Asset Number"))]]></printWhenExpression>
+			<printWhenExpression><![CDATA[new Boolean($P{groupByName}.equals("Asset Number") || $P{groupByName}.equals("Work Center"))]]></printWhenExpression>
 			<subreport>
 				<reportElement x="0" y="3" width="610" height="15" uuid="83ea2176-f98d-42e1-b37a-0b269afe4595">
-					<printWhenExpression><![CDATA[new Boolean($P{groupByName}.equals("Asset Number"))]]></printWhenExpression>
+					<printWhenExpression><![CDATA[new Boolean($P{groupByName}.equals("Asset Number") || $P{groupByName}.equals("Work Center"))]]></printWhenExpression>
 				</reportElement>
 				<dataSourceExpression><![CDATA[$P{assetNumberGroupByDataSource}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["toolNumberGroupBySubReport.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
 		<band height="19" splitType="Stretch">
-			<printWhenExpression><![CDATA[new Boolean(!$P{groupByName}.equals("Asset Number"))]]></printWhenExpression>
+			<printWhenExpression><![CDATA[new Boolean(!($P{groupByName}.equals("Asset Number") || $P{groupByName}.equals("Work Center")))]]></printWhenExpression>
 			<subreport>
 				<reportElement x="0" y="0" width="610" height="17" uuid="83ea2176-f98d-42e1-b37a-0b269afe4595">
-					<printWhenExpression><![CDATA[new Boolean(!$P{groupByName}.equals("Asset Number"))]]></printWhenExpression>
+					<printWhenExpression><![CDATA[new Boolean(!($P{groupByName}.equals("Asset Number") || $P{groupByName}.equals("Work Center")))]]></printWhenExpression>
 				</reportElement>
 				<dataSourceExpression><![CDATA[$P{groupByDataSource}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["groupBySubReport.jasper"]]></subreportExpression>
