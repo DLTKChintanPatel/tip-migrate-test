@@ -545,7 +545,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                         });
                         this.customElementsUpdated = false;
                         //this.domain.externalDomain.refreshData = true;
-                        this.$scope.$emit('UPDATE_STEP_NC_STATUS');
+                        this.$scope.$emit('UPDATE_OP_STATUS');
                         // this.materialExpirSupOverrides = [];
                     }
                 });
