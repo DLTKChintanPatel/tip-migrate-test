@@ -1,4 +1,4 @@
-// LINT_TAG 4C9CE9BE0E2FB550E7F9ED2237AACC2EDD6D8EF459D622FBB25E74495F0C5EF2
+// LINT_TAG EAAFF6E63195D76A6806980204D0575D3AF60155D23F36FCEF7B91F369558DE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1828,7 +1828,8 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  AND (UL_SERIAL_NUMBER = RI_TRANSACT.BEGINNING_SN)\n");
         sql.append("  AND (BUSINESS_UNIT    = RI_TRANSACT.BUSINESS_UNIT)\n");
         sql.append("  AND (R_STATUS         = 'A')\n");
-        sql.append(") AS CONFIG_CREATED\n");
+        sql.append(") AS CONFIG_CREATED,\n");
+        sql.append("RI_TRANSACT.INVENTORY_ITEM_NUMBER\n");
         sql.append("FROM RI_TRANSACT \n");
         sql.append("LEFT JOIN G_MANUFACTURER ON G_MANUFACTURER.MANUFACTURER = RI_TRANSACT.MANUFACTURER AND G_MANUFACTURER.BUSINESS_UNIT IN ( :buList ) \n");
         sql.append("WHERE RI_TRANSACT.BUSINESS_UNIT = :businessUnit \n");
@@ -1907,7 +1908,7 @@ public class ReceivingDAO extends BaseDAO {
             }
             dto.setManufacturerDesc((String)item[35]);
             dto.setConfigCreated(!isNull(item[36]) ? item[36].toString() : null);
-
+            dto.setInventoryItemNumber((String) item[37]);
             result.add(dto);
         }
 
@@ -1958,7 +1959,8 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("RI_TRANSACT.HOST_ORDER_NUMBER, \n");
         sql.append("RI_TRANSACT.RI_TRANSACT_PK, \n");
         sql.append("RI_TRANSACT.SHELF_LIFE_EXPIRE, \n");
-        sql.append("G_MANUFACTURER.MANUFACTURER_DESC \n");  // 35
+        sql.append("G_MANUFACTURER.MANUFACTURER_DESC, \n");  // 35
+        sql.append("RI_TRANSACT.INVENTORY_ITEM_NUMBER\n");
         sql.append("FROM RI_TRANSACT \n");
         sql.append("LEFT JOIN G_MANUFACTURER ON G_MANUFACTURER.MANUFACTURER = RI_TRANSACT.MANUFACTURER AND G_MANUFACTURER.BUSINESS_UNIT IN ( :businessUnits ) \n");
         sql.append("WHERE RI_TRANSACT.BUSINESS_UNIT = :businessUnit \n");
@@ -2035,7 +2037,7 @@ public class ReceivingDAO extends BaseDAO {
                 dto.setShelfLifeExpire((Date)item[34]);
             }
             dto.setManufacturerDesc((String)item[35]);
-
+            dto.setInventoryItemNumber((String) item[36]);
             return dto;
         } else {
             return null;
