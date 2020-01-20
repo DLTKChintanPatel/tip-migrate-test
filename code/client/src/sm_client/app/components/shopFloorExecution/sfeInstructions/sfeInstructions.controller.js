@@ -536,7 +536,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                         this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                         angular.element('#sfeWarningMess').modal('show');
                     } else {
-                        this.startOperationIfNotStarted();
+                        //this.startOperationIfNotStarted();
                         // this.initSaveMaterialAllocationCustomData(dataToSave, angular.copy(this.customElementMaterialAllocation), angular.copy(this.deletedMaterialAllocation));
                         let promise1 = this.loadCustomElements();
                         Promise.all([ promise1 ]).then(data1 => {
