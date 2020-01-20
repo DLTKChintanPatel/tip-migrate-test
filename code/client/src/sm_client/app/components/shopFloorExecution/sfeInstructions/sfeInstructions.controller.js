@@ -1,4 +1,4 @@
-// LINT_TAG E22A5F0C6CADA6C80BF8FB36E667892FEB9D68C125074D4C8A9A68BE71316C7
+// LINT_TAG B68EDC5C1B98BC9B745C52E579927372C1E2DA247262989C1E9E341BBCC7C1E7
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -544,6 +544,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                             this.getSavedElementsInstData();
                         });
                         this.customElementsUpdated = false;
+                        //this.domain.externalDomain.refreshData = true;
+                        this.$scope.$emit('UPDATE_OP_STATUS');
                         // this.materialExpirSupOverrides = [];
                     }
                 });
