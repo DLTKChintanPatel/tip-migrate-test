@@ -192,6 +192,7 @@ public class MainMenuActionListeners implements ActionListener {
                         + " applied successfully");
             } catch (IOException ex) {
                 ex.printStackTrace();
+                Log.appendLog("Error Running "+ fd.getFile() +":   "+ ex.getMessage());
             } catch (SQLException ex) {
                 Log.appendLog("Error Running "+ fd.getFile() +":   "+ ex.getMessage());
             } catch (Exception ex) {
