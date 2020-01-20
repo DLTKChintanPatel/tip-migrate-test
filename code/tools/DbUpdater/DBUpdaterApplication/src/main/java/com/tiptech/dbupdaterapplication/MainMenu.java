@@ -35,8 +35,9 @@ public class MainMenu extends JFrame {
         this.createGui();
         repaint();
         Log.log = this.logs;
-        checkConnection();
-        checkVersion();
+        if(checkConnection()) {
+            checkVersion();
+        }
     }
 
     private void createGui() {
@@ -137,28 +138,33 @@ public class MainMenu extends JFrame {
         return rightPanel;
     }
 
-    public void checkConnection() {
+    public boolean checkConnection() {
         ConnectionSettings connectionSettings = DatabaseConnection.generateConnection();
+        boolean isConnected = false;
         try {
             Connection connection = DatabaseConnection.makeConnection(connectionSettings);
-            updateDatabaseButton.setEnabled(true);
             String databseName = connectionSettings.getDatabaseName();
             if("oracle".equalsIgnoreCase(connectionSettings.getDatabaseType())) {
                 databseName = connectionSettings.getUserName();
             }
             connectToDatabaseButton.setText("Connected to "+databseName);
+            isConnected = true;
             connection.close();
         } catch (Exception e) {
             connectToDatabaseButton.setText("Connect to a Database" );
             updateDatabaseButton.setEnabled(false);
         }
         connectToDatabaseButton.setEnabled(true);
+        return isConnected;
+    }
+    
+    public void enableDisableUpdateButton(boolean enable) {
+        updateDatabaseButton.setEnabled(enable);
     }
 
-    public void checkVersion() {
-        String databaseVersion = getDatabaseVersion();
+    public String checkVersion() {
+        String databaseVersion = getSQLUpdateVersion();
         String tipqaVersion = getTipQaVersion();
-
         if( tipqaVersion != null && (databaseVersion == null || Utils.compareVersion(databaseVersion, tipqaVersion) < 0)) {
             int input = JOptionPane.showConfirmDialog(null,
                     "The Connected Database is a lower version than the TIPQA Application. Would you like to Update the Database to "+ tipqaVersion,
@@ -170,12 +176,14 @@ public class MainMenu extends JFrame {
                 updateDatabaseButton.doClick();
             }
         } else {
+            updateDatabaseButton.setText("Update");
             updateDatabaseButton.setEnabled(false);
         }
+        return tipqaVersion;
     }
 
-    private String getDatabaseVersion() {
-        String sql = "SELECT MAX(DB_UPDATE_REV) FROM G_SETUP";
+    private String getSQLUpdateVersion() {
+        String sql = "SELECT MAX(VERSION) FROM SQL_UPDATE su WHERE su.COMPLETED = (SELECT MAX(COMPLETED) FROM SQL_UPDATE su2)";
         try {
             ConnectionSettings connectionSettings = DatabaseConnection.generateConnection();
             Connection connection = DatabaseConnection.makeConnection(connectionSettings);
@@ -193,7 +201,7 @@ public class MainMenu extends JFrame {
         }
     }
 
-    private String getTipQaVersion() {
+    public String getTipQaVersion() {
         String directory = Settings.directory;
         String versionFilePath = directory+"\\META-INF\\MANIFEST.MF";
         if(Settings.os.contains("linux")) {
@@ -209,7 +217,11 @@ public class MainMenu extends JFrame {
 					continue;
 				}
                 if("Build-Number".equalsIgnoreCase(splittedLine[0])) {
-                    return splittedLine[1];
+                    String currentVersion = splittedLine[1];
+                    if(currentVersion != null) {
+                        currentVersion = currentVersion.replaceAll("-TIPWEB", "");
+                    }
+                    return currentVersion;
                 }
             }
             return  null;

@@ -46,8 +46,11 @@ public class ConnectToDatabase extends ConnectionGUI {
                             String.valueOf(getDbaPasswordField().getPassword()), getDatabaseName().getText(), String.valueOf(getDatabaseType().getSelectedItem()));
                     try {
                         DatabaseConnection.saveConnection(connectionSettings);
-                        mainMenu.checkConnection();
+                        boolean isConnected = mainMenu.checkConnection();
                         dispose();
+                        if(isConnected){
+                            mainMenu.checkVersion();
+                        }
 
                     } catch (Exception ex) {
                         System.out.println(ex.getMessage());

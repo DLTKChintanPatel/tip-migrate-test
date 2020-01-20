@@ -58,14 +58,18 @@ public class MainMenuActionListeners implements ActionListener {
                 updateDatabaseThread = new Thread() {
                     public void run() {
                         try {
-                            boolean successfullyUpdated = update();
-                            if(successfullyUpdated) {
-                                mainMenu.checkVersion();
-                            }
+                            mainMenu.enableDisableUpdateButton(false);
+//                            boolean successfullyUpdated = 
+                            update();
+//                            if(successfullyUpdated) {
+//                                String latestVersion = mainMenu.getTipQaVersion();
+//                                DatabaseConnection.updateTipQaVersion(latestVersion);
+//                            }
                         } catch (Throwable ex) {
                             Logger.getLogger(MainMenuActionListeners.class.getName()).log(Level.SEVERE, null, ex);
                         } finally {
                             updateDatabaseThread = null;
+                            mainMenu.checkVersion();
                         }
 
                     }
