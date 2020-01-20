@@ -1,4 +1,4 @@
-// LINT_TAG 833E7FDA8022039E8D6BD70508C22ED8B0BD44DB2C5841694410B6B8E0BBE50E
+// LINT_TAG 1351B7E588D7104D52957D0866DE614863EC6A5B59CC91B98D5F993306D69D71
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -101,6 +101,9 @@ public class AgentLogDAO {
         StringBuilder sql = new StringBuilder(1024);
 		sql.append("select COUNT(1) ");
 		sql.append("from G_AGENT_LOG_HEADER H, G_AGENT_LOG_DETAIL D ");
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append(" WITH(READPAST) ");
+        }
 		sql.append("where H.LOG_ID = D.LOG_ID");
 		sql.append("  and BUSINESS_UNIT = :businessUnit ");
 		sql.append("  and SERVICE_TYPE = :serviceType ");
