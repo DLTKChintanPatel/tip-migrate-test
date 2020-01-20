@@ -273,6 +273,7 @@ public class CreateDatabaseActionListeners implements ActionListener {
         userSQL.append(" WITH PASSWORD = '");
         userSQL.append(password);
         userSQL.append("'");
+        userSQL.append(", CHECK_EXPIRATION=OFF, CHECK_POLICY=OFF");
         userSQL.append("\n\n");
         userSQL.append("CREATE USER ");
         userSQL.append(username);

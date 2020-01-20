@@ -226,8 +226,11 @@ public class MainMenuActionListeners implements ActionListener {
 
         Log.appendLog("Reading hibernate files. It will take few minutes.\n");
 
+        Log.appendLog("Finding domain jar.\n");
         for(File file : listOfFiles) {
             if(file.getName().toLowerCase().contains("tipqadatamodel")) {
+                Log.appendLog("Domain jar is found. \n");
+                Log.appendLog("Processing Domain jar. \n");
                 xmlFolderPath = Settings.directory+ "\\WEB-INF\\domainXmlFiles";
                 if(Settings.os.contains("linux")) {
                     xmlFolderPath = xmlFolderPath.replaceAll("\\\\","/");
@@ -236,6 +239,7 @@ public class MainMenuActionListeners implements ActionListener {
                 createDir.mkdirs();
                 final JarFile jar = new JarFile(file);
                 final Enumeration<JarEntry> entries = jar.entries();
+                Log.appendLog("Reading and copying hibernate files: \n");
                 while(entries.hasMoreElements()) {
                     JarEntry entry = entries.nextElement();
                     final String name = entry.getName();
@@ -256,6 +260,7 @@ public class MainMenuActionListeners implements ActionListener {
                                 fileData = inputStream.read();
                             }
                         }
+                        Log.appendLog(fileName + "\n");
                     }
                 }
                 jar.close();
@@ -391,7 +396,7 @@ public class MainMenuActionListeners implements ActionListener {
                 }
 
                 List<String> misMatchList  = new ArrayList<>();
-
+                Log.appendLog("Comparing table: " + tableName + "\n");
                 HashMap<String, DatabaseColumnProperties> sourceColumnProperty =  sourceDatabase.get(tableName);
                 if(sourceColumnProperty == null) {
                     tableMismatch.add(tableName);
@@ -507,6 +512,7 @@ public class MainMenuActionListeners implements ActionListener {
             }
             catch (Exception ex) {
                 Log.appendLog("File Parsing Error " + file.getName());
+                ex.printStackTrace();
             }
         });
 
@@ -547,6 +553,7 @@ public class MainMenuActionListeners implements ActionListener {
             ResultSet tableResults = metadata.getTables(catalogName, schemaName, null, types);
 
 
+            Log.appendLog("Fetching properties of tables from connected database.\n");
             while (tableResults.next()) {
                 String tableName =  tableResults.getString(3);
                 ResultSet columnResultSet = metadata.getColumns(catalogName, schemaName, tableName, null);
@@ -559,6 +566,7 @@ public class MainMenuActionListeners implements ActionListener {
                     tableProperTies.put(tableName +":" +columnName, new DatabaseColumnProperties(columnName,columnSize,columnType,  isNullable == 1 ));
                 }
                 databaseProperties.put(tableName, tableProperTies);
+                Log.appendLog(tableName + "\n");
                 columnResultSet.close();
             }
         } catch (Exception e) {
@@ -596,7 +604,7 @@ public class MainMenuActionListeners implements ActionListener {
             }
             return new DatabaseColumnProperties(columnName, Integer.parseInt(columnSize), dataType, isNullable);
         } catch (Exception e) {
-            //System.out.println(e.getMessage());
+            e.printStackTrace();
             return  null;
         }
     }
@@ -629,7 +637,7 @@ public class MainMenuActionListeners implements ActionListener {
                 return null;
             }
         } catch (Exception e) {
-            //System.out.println(e.getMessage());
+            e.printStackTrace();
             return  null;
         }
     }
