@@ -191,14 +191,14 @@
 				<reportElement x="0" y="0" width="136" height="1" uuid="94f49e64-317d-4581-a004-267cc2d61ade"/>
 			</line>
 			<staticText>
-				<reportElement x="10" y="6" width="55" height="16" uuid="f75b2482-080a-4b7c-a457-4dc45ebc2595"/>
+				<reportElement x="2" y="6" width="71" height="16" uuid="f75b2482-080a-4b7c-a457-4dc45ebc2595"/>
 				<textElement>
 					<font isBold="true"/>
 				</textElement>
 				<text><![CDATA[Sub Total:]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="65" y="6" width="71" height="16" uuid="62cf4b00-3e9e-4ab2-9073-0215da4954c7"/>
+				<reportElement x="73" y="6" width="63" height="16" uuid="62cf4b00-3e9e-4ab2-9073-0215da4954c7"/>
 				<textFieldExpression><![CDATA[$F{subTotal}]]></textFieldExpression>
 			</textField>
 		</band>

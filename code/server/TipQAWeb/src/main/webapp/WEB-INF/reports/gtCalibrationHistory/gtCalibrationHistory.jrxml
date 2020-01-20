@@ -3,7 +3,7 @@
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.2418426461183114"/>
 	<property name="ireport.x" value="0"/>
-	<property name="ireport.y" value="0"/>
+	<property name="ireport.y" value="48"/>
 	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<style name="BoldFont" isBold="true"/>
 	<style name="table">
@@ -95,27 +95,27 @@
 		</band>
 		<band height="27">
 			<line>
-				<reportElement x="11" y="6" width="133" height="1" uuid="a049e495-a9c0-4a1c-a43c-0e8452db7e8c"/>
+				<reportElement x="11" y="6" width="150" height="1" uuid="a049e495-a9c0-4a1c-a43c-0e8452db7e8c"/>
 			</line>
 			<staticText>
-				<reportElement x="11" y="7" width="79" height="16" uuid="4c7ecd14-f8a2-44ba-8847-1c89925fe4a7"/>
+				<reportElement x="11" y="7" width="96" height="16" uuid="4c7ecd14-f8a2-44ba-8847-1c89925fe4a7"/>
 				<textElement>
 					<font isBold="true"/>
 				</textElement>
 				<text><![CDATA[Total Records:]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="90" y="7" width="54" height="16" uuid="4792ecdb-cf40-4c76-a7b1-3ffd68a261ce"/>
+				<reportElement x="107" y="7" width="54" height="16" uuid="4792ecdb-cf40-4c76-a7b1-3ffd68a261ce"/>
 				<textFieldExpression><![CDATA[$P{total}]]></textFieldExpression>
 			</textField>
 			<line>
-				<reportElement x="11" y="3" width="133" height="1" uuid="d4eca342-cb5d-4aab-91b8-b686fb38f53d"/>
+				<reportElement x="11" y="3" width="150" height="1" uuid="d4eca342-cb5d-4aab-91b8-b686fb38f53d"/>
 			</line>
 			<line>
-				<reportElement x="11" y="5" width="133" height="1" uuid="a3e8ee00-4436-4a18-a0c9-a375630299dc"/>
+				<reportElement x="11" y="5" width="150" height="1" uuid="a3e8ee00-4436-4a18-a0c9-a375630299dc"/>
 			</line>
 			<line>
-				<reportElement x="11" y="4" width="133" height="1" uuid="2b507f41-fa74-467c-af0c-a43047519c03"/>
+				<reportElement x="11" y="4" width="150" height="1" uuid="2b507f41-fa74-467c-af0c-a43047519c03"/>
 			</line>
 		</band>
 	</detail>
