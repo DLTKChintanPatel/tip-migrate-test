@@ -1,4 +1,4 @@
-// LINT_TAG B0F0E01600311DEE98421186E40DC45AC63C402920DE18230A9BA958E7FB53F0
+// LINT_TAG E789DE3E812D43811560E070240BCF2DBB48BCDF61DAFCF38A90039FB5DBE096
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -361,7 +361,11 @@ class SpecificCriteriaController extends ComponentController {
     }
 
     createNewCrit () {
-        this.critCodeScope.$broadcast( 'CREATE_NEW_CRIT' );
+        // this.critCodeScope.$broadcast( 'CREATE_NEW_CRIT' );
+        this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
+        this.domain.selectedListRow = null;
+        this.domain.recordCreationInProcess = true;
+        this.$state.go("app.specificcriteria.specificcriteriadetail", {}, { "reload": 'app.specificcriteria.specificcriteriadetail' });
     }
 
     copyHeader() {

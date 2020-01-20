@@ -1,4 +1,4 @@
-// LINT_TAG 3E51722E82AAC1957FF1828240F89A78FEAC35BED75F2EB5D2C72373CE0C3F0C
+// LINT_TAG 14B745B4F3AF61F70A4B709B5B47AF2E2404F3CD1751AF4F165B11E4C6B54BC9
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -94,9 +94,10 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.isDataModified = false;
             this.loadDataOnScreen();
         } );
-
-        this.rispecificcriteriadomain.createNewDisable = false;
-        this.rispecificcriteriadomain.deleteDisable = false;
+        if (!this.rispecificcriteriadomain.recordCreationInProcess) {
+            this.rispecificcriteriadomain.createNewDisable = false;
+            this.rispecificcriteriadomain.deleteDisable = false;
+        }
 
         // $('#instructionsMemo').on("DOMSubtreeModified",function(){
         //     console.log("DOMSubtreeModified: instructionsMemo")
@@ -230,23 +231,30 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 this.isToleranceControlCustom = true;
             }
             this.methodChanged();
-            if (!this.critRecord.isInstTextRevised || this.critRecord.isInstTextRevised == "F") {
-                this.loadInstructionMemoText();
+            if (!this.rispecificcriteriadomain.recordCreationInProcess) {
+                if (!this.critRecord.isInstTextRevised || this.critRecord.isInstTextRevised == "F") {
+                    this.loadInstructionMemoText();
+                }
             }
             this.updateHeaderInfo(this.critRecord);
             this.getRequiredToolsGridList(this.critRecord);
             this.requiredToolChanged ();
         }
-        this.manageScreenAccess();
-        setTimeout( function () {
-            self.dataLoading = false;
-        }, 300 );
+        if (!this.rispecificcriteriadomain.recordCreationInProcess) {
+            this.manageScreenAccess();
+            setTimeout( function () {
+                self.dataLoading = false;
+            }, 300 );
+        } else {
+            this.dataLoading = false;
+            this.createNewCrit();
+        }
     }
 
     manageScreenAccess () {
         this.isToolNumberDisable = false;
         this.isScreenReadOnly = false;
-        this.rispecificcriteriadomain.saveDataDisable = this.rispecificcriteriadomain.modifiedCritRecord ? false : true;
+        this.rispecificcriteriadomain.saveDataDisable = this.rispecificcriteriadomain.recordCreationInProcess ? false : true;
         if ( !this.critRecord || this.rispecificcriteriadomain.accessType != "E" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) ) {
             this.isScreenReadOnly = true;
             this.rispecificcriteriadomain.deleteDisable = true;
@@ -254,7 +262,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 this.rispecificcriteriadomain.createNewDisable = true;
                 this.rispecificcriteriadomain.deleteDisable = true;
             }
-        } else if (this.rispecificcriteriadomain.modifiedCritRecord) {
+        } else if (this.rispecificcriteriadomain.recordCreationInProcess) {
             this.rispecificcriteriadomain.createNewDisable = true;
             this.rispecificcriteriadomain.deleteDisable = true;
         }

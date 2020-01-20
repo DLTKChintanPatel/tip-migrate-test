@@ -1,4 +1,4 @@
-// LINT_TAG 70FF03E57906160E679B4A4303E69D0948F477E7C03DE10D85DE2E4712B2DFDF
+// LINT_TAG 4F5D4A226E489650C9A421466E259EBD5CE38A749F8E5BF4E87DB89653E69B59
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -361,7 +361,11 @@ class RiSpecificCriteriaController extends ComponentController {
     }
 
     createNewCrit() {
-        this.critCodeScope.$broadcast('CREATE_NEW_CRIT');
+        // this.critCodeScope.$broadcast( 'CREATE_NEW_CRIT' );
+        this.domain.originalRecord = angular.copy(this.domain.selectedListRow);
+        this.domain.selectedListRow = null;
+        this.domain.recordCreationInProcess = true;
+        this.$state.go("app.rispecificcriteria.rispecificcriteriadetail", {}, { "reload": 'app.rispecificcriteria.rispecificcriteriadetail' });
     }
 
     copyHeader() {

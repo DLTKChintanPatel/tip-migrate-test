@@ -1,4 +1,4 @@
-// LINT_TAG A9F4067606B634CB5F1C58B3EDA5FE0930D94FAA68465D47984D51B445E7AB77
+// LINT_TAG 6951736EF539B417971FED54C595EC89C36EF5805CC593F6E07FDE0F54E218D6
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -56,8 +56,8 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
             self.changeSelectedRow();
         });
 
-        this.domain.createNewDisable = true;
-        this.domain.deleteDisable = true;
+        // this.domain.createNewDisable = true;
+        // this.domain.deleteDisable = true;
         this.loadListData();
     }
 
@@ -138,7 +138,7 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
                                 self_.rispecificcriteriadomain.currentRecordIndex = 0;
                                 self_.setRecord( ( self.rispecificcriteriadomain.getCurrentGridResults()[self_.rispecificcriteriadomain.currentRecordIndex] ), self.parentScope );
                                 self_.changeSelectedRow();
-                                self_.rispecificcriteriadomain.createNewDisable = true;
+                                // self_.rispecificcriteriadomain.createNewDisable = true;
                             // } else {
                             //     self_.firstLoad = false;
                             }
