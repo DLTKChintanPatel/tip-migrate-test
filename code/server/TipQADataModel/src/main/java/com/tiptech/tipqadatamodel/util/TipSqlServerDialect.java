@@ -1,4 +1,4 @@
-// LINT_TAG 2EB268552A79ECDAF90C2F0007C7A98DB7E3004EA14CBFDD6A7FF49E1CB1FD73
+// LINT_TAG F967EA19363F19E4C9BEA6D10F3F60143846B05B9664213FFF522F5EAFE931D1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,7 +23,7 @@ public class TipSqlServerDialect extends SQLServer2012Dialect {
         super();
         
         registerHibernateType(Types.NVARCHAR, StringNVarcharType.INSTANCE.getName());
-        registerColumnType(Types.BLOB, "varbinary");
+        registerColumnType(Types.BLOB, "varbinary(MAX)");
         registerColumnType(Types.CLOB, "nvarchar(MAX)");
         registerColumnType(Types.INTEGER, "numeric($p,$s)");
         registerColumnType(Types.SMALLINT, "numeric($p,$s)");
