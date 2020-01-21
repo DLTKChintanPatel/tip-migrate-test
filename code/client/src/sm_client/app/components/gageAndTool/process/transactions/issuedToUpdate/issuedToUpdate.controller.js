@@ -1,4 +1,4 @@
-// LINT_TAG 1FFD8BEA373622187CE249365CC569C407F4076D7DE39F29A02943C93A19C43C
+// LINT_TAG F95EBADF0B01DD302B3116C242974117BA714E0BF40C5B8D40916ECBBD3C84BE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../../components/components.controller';
@@ -310,7 +310,9 @@ class issuedToUpdateController extends ComponentController {
 
     workCenterFindFormGridClickOK(rowData) {
         angular.element('#workCenterQuery').modal('hide');
-        this.domain.queryData.workCenter = rowData.workCenter;
+        if (rowData && rowData.workCenter) {
+            this.domain.queryData.workCenter = rowData.workCenter;
+        }
     }
 
     factoryFindFormGridClickOK(rowData) {
@@ -345,9 +347,7 @@ class issuedToUpdateController extends ComponentController {
                         "mtsn":         result.gtToolUse.toolUseOutMtsn
                     };
                     this.dataService.getMemoText(memoParams).then(res => {
-                        if (res.data.message) {
-
-                        } else {
+                        if (!res.data.message) {
                             this.domain.queryData.commentsOutText = res.data.text;
                             this.domain.queryData.gtToolUsePk = result.gtToolUse.gtToolUsePk;
                             this.domain.queryData.locationCode = result.gtToolUse.issuedToLocation;
