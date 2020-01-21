@@ -1,4 +1,4 @@
-// LINT_TAG 14965398EB34A603E7475A1751102582F7BEE879D9A114B1A56CCC2083B772CC
+// LINT_TAG D92D2992BE8226F4900073829027B85D4DC1E3492B2B089AE5FC9B8C3586D9F1
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5526,7 +5526,6 @@ public class ReceivingInspectionService {
         while(currentQtySn.compareTo(BigDecimal.ONE) > 0 && remainingRequired > 0) {
             if(remainingRequired == 1) {
                 sourceTransact.setQtySn(BigDecimal.ONE);
-                sourceTransact.setRevision(sourceTransact.getRevision() + 1);
                 sourceTransact.setInventoryItemNumber(inventoryList.get(currentInventoryIndex));
                 RiTransact savedRiTransact = riTransactDAO.saveRiTransact(sourceTransact);
                 saveObjectList = updateInventoryByRiTransact(savedRiTransact, saveObjectList, inventoryList.get(currentInventoryIndex), inspectedBy, buList);
@@ -5552,7 +5551,6 @@ public class ReceivingInspectionService {
         if(remainingRequired > 0) {
             if(currentQtySn.compareTo(BigDecimal.ONE) == 0) {
                 sourceTransact.setQtySn(currentQtySn);
-                sourceTransact.setRevision(sourceTransact.getRevision() + 1);
                 sourceTransact.setInventoryItemNumber(inventoryList.get(currentInventoryIndex));
                 RiTransact savedRiTransact = riTransactDAO.saveRiTransact(sourceTransact);
                 saveObjectList = updateInventoryByRiTransact(savedRiTransact, saveObjectList, inventoryList.get(currentInventoryIndex), inspectedBy, buList);
