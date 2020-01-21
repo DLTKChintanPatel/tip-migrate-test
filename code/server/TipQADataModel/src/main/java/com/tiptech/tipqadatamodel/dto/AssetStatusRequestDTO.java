@@ -23,6 +23,7 @@ public class AssetStatusRequestDTO extends BaseRequestDTO {
     private String status;
     private String preventToolsFromReport;
     private boolean isNew;
+    private String preventCalib;
 
     public boolean isIsNew() {
         return isNew;
@@ -119,5 +120,15 @@ public class AssetStatusRequestDTO extends BaseRequestDTO {
     public void setPreventToolsFromReport(String preventToolsFromReport) {
         this.preventToolsFromReport = preventToolsFromReport;
     }
+
+    public String getPreventCalib() {
+        return preventCalib;
+    }
+
+    public void setPreventCalib(String preventCalib) {
+        this.preventCalib = preventCalib;
+    }
+    
+    
 
 }

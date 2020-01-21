@@ -61,6 +61,9 @@
           <comment>Revised By</comment>
         </column>
     </property>
+    <property name="preventCalib" type="string">
+      <column length="1" name="PREVENT_CALIB" not-null="true" default="'F'"/>
+    </property>
   </class>
 
   <database-object>
