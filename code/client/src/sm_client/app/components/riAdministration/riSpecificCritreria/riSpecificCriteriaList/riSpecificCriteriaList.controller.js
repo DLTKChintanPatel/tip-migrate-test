@@ -1,4 +1,4 @@
-// LINT_TAG 6951736EF539B417971FED54C595EC89C36EF5805CC593F6E07FDE0F54E218D6
+// LINT_TAG CB2A68CD0CAAF2638BE8CB24A02B9E1B5DC7C4931D17021F21D09E47C015F930
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -119,6 +119,7 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
                     self.rispecificcriteriadomain.setSelectedListRow( self.critRowData );
                     this.rispecificcriteriadomain.currentCritRecordIndex = this.rispecificcriteriadomain.currentGridResults.indexOf( self.critRowData );
                     self.updateHeaderInfo(self.critRowData);
+                    // this.rispecificcriteriadomain.requiredToolsListNeedsLoading = true;
                 } else if ( lastSelectedRow ) {
                     this.changeSelectedRow();
                 }
@@ -190,6 +191,7 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
         dataGrid.selectRows( this.rispecificcriteriadomain.selectedListRow, false );
         this.scrollToSelectedListRow( dataGrid, this.rispecificcriteriadomain.currentCritRecordIndex );
         this.updateHeaderInfo(this.rispecificcriteriadomain.selectedListRow);
+        // this.rispecificcriteriadomain.requiredToolsListNeedsLoading = true;
     }
 
     // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page

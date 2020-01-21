@@ -1,4 +1,4 @@
-// LINT_TAG 8357229E57A2260CFAFEA0DD2789A51087F50F6AE10B15D9E5A0E7761DA37787
+// LINT_TAG 9692933F998ABB1092A7622C8441545410A351FBEF43AB7AD6CAA3431060B0E7
 'use strict';
 import $log from 'hlog';
 import RiSpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -43,6 +43,7 @@ class RiSpecificCriteriaReviewController extends RiSpecificCriteriaController {
         } );
 
         $scope.$on('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event, arg) {
+            // self.domain.requiredToolsListNeedsLoading = true;
             self.isDataModified = false;
             self.loadDataOnScreen();
         });
@@ -56,10 +57,21 @@ class RiSpecificCriteriaReviewController extends RiSpecificCriteriaController {
     loadDataOnScreen() {
         let self = this;
         this.dataLoading = true;
+        // if (!this.domain.modifiedCritRecord) {
         if (this.domain.selectedListRow && this.domain.selectedListRow.riCriteriaPk && this.domain.selectedListRow.riCriteriaPk > 0) {
             this.updateHeaderInfo(this.domain.selectedListRow);
             this.dateApproved = this.dataService.dateToFrmtDateDetailed(this.domain.selectedListRow.dateApproved);
+            // if (this.domain.requiredToolsListNeedsLoading) {
+            this.getRequiredToolsGridList(this.domain.selectedListRow);
+            // }
         }
+        // } else {
+        //     this.updateHeaderInfo(this.domain.modifiedCritRecord);
+        //     this.dateApproved = this.dataService.dateToFrmtDateDetailed(this.domain.modifiedCritRecord.dateApproved);
+        //     if (this.domain.requiredToolsListNeedsLoading) {
+        //         this.getRequiredToolsGridList(this.domain.modifiedCritRecord);
+        //     }
+        // }
         this.manageScreenAccess();
         setTimeout( function () {
             self.dataLoading = false;
@@ -72,7 +84,7 @@ class RiSpecificCriteriaReviewController extends RiSpecificCriteriaController {
         this.domain.saveDataDisable = true;
         if (this.domain.accessType != "E" || this.domain.riSetup.reqCritApproval == "F" || !this.domain.selectedListRow || ( this.domain.selectedListRow && this.domain.selectedListRow.businessUnit != this.userData.businessUnit)) {
             this.isScreenReadOnly = true;
-            this.domain.deleteDisable = true;   
+            this.domain.deleteDisable = true;
         }
     }
 
@@ -85,7 +97,9 @@ class RiSpecificCriteriaReviewController extends RiSpecificCriteriaController {
 
     markAsApproved() {
         if (!this.isLoginIdSameAsRevisedBy() && !this.isLoginIdApprGrpInRiSetupApprGrp()) {
-            this.domain.modifiedCritRecord = angular.copy(this.domain.selectedListRow);
+            if (!this.domain.modifiedCritRecord) {
+                this.domain.modifiedCritRecord = angular.copy(this.domain.selectedListRow);
+            }
             this.domain.modifiedCritRecord.approvedBy = this.userData.loginId;
             this.domain.modifiedCritRecord.isApprovedByModified = "T";
             this.isDataModified = true;

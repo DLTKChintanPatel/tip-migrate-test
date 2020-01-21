@@ -1,4 +1,4 @@
-// LINT_TAG 4F5D4A226E489650C9A421466E259EBD5CE38A749F8E5BF4E87DB89653E69B59
+// LINT_TAG D9F96A8816BD8221EC609F52EDF8BB4CBA5664F5172ACD0DE8EA68C241DC2FBC
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -29,6 +29,11 @@ class RiSpecificCriteriaController extends ComponentController {
             this.initLanguage($timeout);
         }
         let self = this;
+
+        // if (!$state.current.name.includes('rispecificcriteria')) {
+        this.domain.requiredToolsList = [];
+        //     this.domain.requiredToolsListNeedsLoading = false;
+        // }
 
         $scope.$on('LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
@@ -524,6 +529,23 @@ class RiSpecificCriteriaController extends ComponentController {
             }
             return isSuccess;
         } );
+    }
+
+    getRequiredToolsGridList(record) {
+        let params = {
+            "critSn":       record.critSn,
+            "critCode":     record.critCode,
+            "critRev":      record.critRev,
+            "businessUnit": record.businessUnit
+        };
+        return this.dataService.getRiCriteriaReqToolList(params).then(data => data.data).then(res => {
+            if (res.message) {
+                this.showWarningMessage(res.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                // this.domain.requiredToolsListNeedsLoading = false;
+                this.domain.requiredToolsList = res.riCritRequiredToolsList ? res.riCritRequiredToolsList : [];
+            }
+        });
     }
 
     preventWarningMessageClickOk() {
