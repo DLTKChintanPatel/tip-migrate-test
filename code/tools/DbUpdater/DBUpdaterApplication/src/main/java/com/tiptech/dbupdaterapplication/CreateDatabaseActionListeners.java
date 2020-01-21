@@ -1,6 +1,7 @@
 package com.tiptech.dbupdaterapplication;
 
 import com.tiptech.tipqadatamodel.domain.DomainBase;
+import java.awt.Color;
 import org.hibernate.SessionFactory;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
@@ -92,6 +93,9 @@ public class CreateDatabaseActionListeners implements ActionListener {
         int selectedTab = createNewDatabaseGUI.getTabs().getSelectedIndex();
         String databaseType = String.valueOf(createNewDatabaseGUI.getDatabaseType().getSelectedItem());
         String databaseName = createNewDatabaseGUI.getDatabaseName().getText();
+        if (createNewDatabaseGUI.getDatabaseName().getForeground().equals(Color.LIGHT_GRAY)) {
+            databaseName = "";
+        }
         if(selectedTab == 0) {
             if(databaseName.isEmpty()) {
                 showError("Enter Database Name");
@@ -115,6 +119,12 @@ public class CreateDatabaseActionListeners implements ActionListener {
             boolean isNewUser = createNewDatabaseGUI.getNewUserCheckBox().isSelected();
             String username = createNewDatabaseGUI.getUsernameTextField().getText();
             String password = String.valueOf(createNewDatabaseGUI.getPasswordField().getPassword());
+            if (createNewDatabaseGUI.getUsernameTextField().getForeground().equals(Color.LIGHT_GRAY)) {
+                username = "";
+            }
+            if (createNewDatabaseGUI.getPasswordField().getForeground().equals(Color.LIGHT_GRAY)) {
+                password = "";
+            }
             if(isNewUser) {
                 if(username.isEmpty() || password.isEmpty()) {
                     showError("Enter Username and Password");

@@ -23,6 +23,7 @@ public class CreateNewDatabase extends ConnectionGUI {
     private JTextField usernameTextField;
     private JPasswordField passwordField;
     private JTextArea summaryTextArea;
+    private PlaceHolder passwordPh;
 
     public CreateNewDatabase(MainMenu mainMenu) {
         super("Create New Database");
@@ -174,6 +175,7 @@ public class CreateNewDatabase extends ConnectionGUI {
 
         passwordField = new JPasswordField();
         passwordField.setBounds(183,185,200,20);
+        passwordPh = new PlaceHolder(passwordField, Settings.InputFieldPlaceHolders.DATABASE_PASSWORD.getValue());
         optionsPanel.add(passwordField);
 
         return optionsPanel;
