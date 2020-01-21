@@ -1,4 +1,4 @@
-// LINT_TAG 4554C799B30BB45708C483A4F5FC83BC8B24D79AD86E5B27B7826B56DAD4BA78
+// LINT_TAG DEF25749382F96583CC8030D078216A712910352C318749DF2DB2E7FC7DCA402
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -357,10 +357,10 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                         } else {
                             self.domain.modifiedRiIdentRec.transactList = angular.copy(data.data.transactList);
                         }
+                        angular.element('#riinventorymastermodal').modal('hide');
+                        self.resolveInventoryPromise();
                     });
                 });
-                angular.element('#riinventorymastermodal').modal('hide');
-                self.resolveInventoryPromise();
             });
     }
 

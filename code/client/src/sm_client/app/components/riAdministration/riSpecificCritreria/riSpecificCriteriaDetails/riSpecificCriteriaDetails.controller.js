@@ -885,6 +885,8 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.critRecord.stepOrderSub = this.rispecificcriteriadomain.selectedListRow.stepOrderSub;
         this.critRecord.partRevision = this.rispecificcriteriadomain.selectedListRow.partRevision;
         this.critRecord.customerNumber = this.rispecificcriteriadomain.selectedListRow.customerNumber;
+        this.critRecord.supplier = this.rispecificcriteriadomain.selectedListRow.supplier;
+        this.critRecord.siteCode = this.rispecificcriteriadomain.selectedListRow.siteCode;
     }
 
     getCritStatusBasedOnParams () {
