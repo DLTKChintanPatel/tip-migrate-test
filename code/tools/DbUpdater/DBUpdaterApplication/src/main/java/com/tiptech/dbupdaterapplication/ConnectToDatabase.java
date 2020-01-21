@@ -50,10 +50,13 @@ public class ConnectToDatabase extends ConnectionGUI {
                         dispose();
                         if(isConnected){
                             mainMenu.checkVersion();
+                            Log.appendLog("Successfully connected to database.\n");
+                            Log.appendLineBreak();
                         }
 
                     } catch (Exception ex) {
                         System.out.println(ex.getMessage());
+                        Log.appendLog("Error occurred while saving connection.", ex);
                         return;
                     }
                 }

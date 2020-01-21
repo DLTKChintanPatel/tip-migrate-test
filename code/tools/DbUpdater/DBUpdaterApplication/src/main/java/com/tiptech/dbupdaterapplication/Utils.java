@@ -60,8 +60,8 @@ public class Utils {
         }
     }
 
-    public static String selectDirectory() {
-        JFileChooser fileChooser = new JFileChooser();
+    public static String selectDirectory(String filePath) {
+        JFileChooser fileChooser = new JFileChooser(filePath);
         fileChooser.setFileSelectionMode(JFileChooser.DIRECTORIES_ONLY);
         fileChooser.setAcceptAllFileFilterUsed(false);
         if (fileChooser.showOpenDialog(null) == JFileChooser.APPROVE_OPTION) {

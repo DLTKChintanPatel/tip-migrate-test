@@ -9,26 +9,51 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import org.apache.commons.lang3.exception.ExceptionUtils;
 
 public class Log {
     private static SimpleDateFormat dateFormatter = new SimpleDateFormat("dd-MM-yyyy");
     public static TextArea log;
 
+    public static void appendLineBreak() {
+        Log.appendLog("=========================================================\n");
+    }
+
     public static void appendLog(String text) {
+        Log.appendLog(text, null);
+    }
+    
+    public static void appendLog(String text, Throwable ex) {
         text = "  "+ text+"\n";
         log.append(text);
         String currentDate = dateFormatter.format(new Date());
-        String filePath = Settings.directory + "\\WEB-INF\\database_scripts\\"+currentDate+" logs.txt";
-        File file = new File(filePath);
+        String logFolderPath = Utils.getAppdataDirectory() +"\\Logs";
+        if(Settings.os.toLowerCase().contains("linux")) {
+            logFolderPath = logFolderPath.replaceAll("\\\\","/");
+        }
+        File logFolder = new File(logFolderPath);
+        if(!logFolder.exists()) {
+            logFolder.mkdir();
+        }
+        String logFilePath = logFolderPath+"\\"+ currentDate+".txt";
+        if(Settings.os.toLowerCase().contains("linux")) {
+            logFilePath = logFilePath.replaceAll("\\\\","/");
+        }
+        File logFile = new File(logFilePath);
         try {
-            BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(file, file.exists()));
-            if(file.exists())
+            BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(logFile, logFile.exists()));
+            if (ex != null) {
+                text += "\n" + ExceptionUtils.getStackTrace(ex);
+            }
+            if(logFile.exists()) {
                 bufferedWriter.append(text);
-            else
+            }
+            else {
                 bufferedWriter.write(text);
+            }
             bufferedWriter.close();
         } catch (IOException e) {
-
+            e.printStackTrace();
         }
     }
 }
