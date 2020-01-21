@@ -11,6 +11,8 @@ import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.ItemEvent;
+import java.awt.event.ItemListener;
 import java.sql.Connection;
 import java.util.Objects;
 
@@ -25,7 +27,11 @@ public class ConnectionGUI extends JFrame {
     private Boolean isNewDatabase;
     private JLabel dbaUsernameLabel;
     private JLabel dbaPassWordLable;
-
+    private PlaceHolder dbNamePh;
+    private PlaceHolder hostNamePh;
+    private PlaceHolder dbaUsernamePh;
+    private PlaceHolder dbaPasswordPh;
+    
     public ConnectionGUI(String title) {
         setTitle(title);
         isNewDatabase = "create new database".equalsIgnoreCase(title);
@@ -59,7 +65,18 @@ public class ConnectionGUI extends JFrame {
         return dbaPassWordLable;
     }
 
+    public PlaceHolder getDbNamePh() {
+        return dbNamePh;
+    }
 
+    public PlaceHolder getHostNamePh() {
+        return hostNamePh;
+    }
+
+    public PlaceHolder getDbaUsernamePh() {
+        return dbaUsernamePh;
+    }
+    
     public JPanel createConnectionPanel() {
         JPanel connectionPanel = new JPanel(null);
         String[] labels = { "", "Database Type", "Connection Url", "Database Name"};
@@ -87,6 +104,7 @@ public class ConnectionGUI extends JFrame {
 
         dbaPasswordField = new JPasswordField();
         dbaPasswordField.setBounds(xAxis,215,width,height);
+        dbaPasswordField.setEchoChar('●');
         connectionPanel.add(dbaPasswordField);
 
         testConnection = new JButton("Test Connection");
@@ -137,8 +155,25 @@ public class ConnectionGUI extends JFrame {
                 }
             }
         });
-
+        
+        // When database type changes the placeholder for connection URL changes
+        databaseType.addItemListener(new ItemListener() {
+            @Override
+            public void itemStateChanged(ItemEvent e) {
+                if (databaseType.getSelectedIndex() == 0) {
+                    hostNamePh.setPlaceHolderText(Settings.InputFieldPlaceHolders.CONNECTION_URL_ORACLE.getValue());
+                } else {
+                    hostNamePh.setPlaceHolderText(Settings.InputFieldPlaceHolders.CONNECTION_URL_MSSQL.getValue());
+                }
+                if (hostName.getText().equals(Settings.InputFieldPlaceHolders.CONNECTION_URL_MSSQL.getValue())
+                        || hostName.getText().equals(Settings.InputFieldPlaceHolders.CONNECTION_URL_ORACLE.getValue())) {
+                    hostNamePh.updatePlaceHolderOnFocusLost(hostNamePh.getjTextField(), hostNamePh.getPlaceHolderText(), 0);
+                }
+            }
+        });
+        
         addLabels(connectionPanel,labels);
+        addPlaceholders();
         return connectionPanel;
     }
 
@@ -151,12 +186,26 @@ public class ConnectionGUI extends JFrame {
             yAxis += 30;
         }
 
-        dbaUsernameLabel =  new JLabel(isNewDatabase ? "Username":"DBA Username", SwingConstants.RIGHT);
+        dbaUsernameLabel =  new JLabel(!isNewDatabase ? "Username":"DBA Username", SwingConstants.RIGHT);
         dbaUsernameLabel.setBounds(20,yAxis, 150,30);
         panel.add(dbaUsernameLabel);
         yAxis+=30;
-        dbaPassWordLable =  new JLabel(isNewDatabase? "Password" : "DBA Password", SwingConstants.RIGHT);
+        dbaPassWordLable =  new JLabel(!isNewDatabase? "Password" : "DBA Password", SwingConstants.RIGHT);
         dbaPassWordLable.setBounds(20,yAxis , 150,30);
         panel.add(dbaPassWordLable);
+    }
+
+    public void addPlaceholders() {
+        dbNamePh = new PlaceHolder(databaseName, Settings.InputFieldPlaceHolders.DATABASE_NAME.getValue());
+        
+        dbaUsernamePh = new PlaceHolder(dbaUsername, !isNewDatabase ? 
+                Settings.InputFieldPlaceHolders.USERNAME.getValue() : Settings.InputFieldPlaceHolders.DATABASE_USERNAME.getValue());
+        
+        dbaPasswordPh = new PlaceHolder(dbaPasswordField, !isNewDatabase ? 
+                Settings.InputFieldPlaceHolders.PASSWORD.getValue() : Settings.InputFieldPlaceHolders.DATABASE_PASSWORD.getValue());
+        
+        hostNamePh = new PlaceHolder(hostName, 
+                databaseType.getSelectedIndex() == 0 ? Settings.InputFieldPlaceHolders.CONNECTION_URL_ORACLE.getValue() :
+                        Settings.InputFieldPlaceHolders.CONNECTION_URL_MSSQL.getValue());
     }
 }

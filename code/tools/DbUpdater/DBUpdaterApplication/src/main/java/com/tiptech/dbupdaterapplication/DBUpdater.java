@@ -20,7 +20,7 @@ public class DBUpdater {
                 new MainMenu();
             }
         }catch(Exception ex) {
-//            ex.printStackTrace();
+            ex.printStackTrace();
         } 
     }
 }

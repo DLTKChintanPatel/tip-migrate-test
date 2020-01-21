@@ -1,4 +1,4 @@
-// LINT_TAG D2F5D5C7F768A7D044017A3DEF9C3F08D3CF091EACB48B1505C61FB03BBDE65D
+// LINT_TAG 3A2B66449BBBABD0CF2A9E438B93D11B36B4FB0EF1B7791AA4A32FCEC909B04F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -745,7 +745,7 @@ public class InterfaceToTipQaDAO {
                                 String stackTrace =  AgentUtil.getStackTraceMessage(ex);
                                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                         "InterfaceToTipQaDAO.processAgentBom Exception: " + ex.getMessage(), logs, stackTrace);
-                                setErrorStatusInStgBomUpper(logId, logs, stgBomUpper, agentInfo, "InterfaceToTipQaDAO.processAgentBom Exception: ");
+                                setErrorStatusInStgBomUpper(logId, logs, stgBomUpper, agentInfo, "InterfaceToTipQaDAO.processAgentBom Exception ");
                                 logger.error(ex);
                                 continue;
                             }
@@ -3999,9 +3999,9 @@ public class InterfaceToTipQaDAO {
         if (!Objects.equals(stgRouting.getRouteDesc(), gRouting.getRouteDesc())) {
             return true;
         }
-        if (!Objects.equals(stgRouting.getMrpRouteRev(), gRouting.getMrpRouteRev())) {
-            return true;
-        }
+        //if (!Objects.equals(stgRouting.getMrpRouteRev(), gRouting.getMrpRouteRev())) {
+        //    return true;
+        //}
         if (!Objects.equals(stgRouting.getAlternate(), gRouting.getAlternate())) {
             return true;
         }
@@ -5227,7 +5227,7 @@ public class InterfaceToTipQaDAO {
             List<StgPersonnel> stgPersonnelList = stgPersonnelDAO.getStgPersonnelList(businessUnit);
             for (StgPersonnel stgPersonnel : stgPersonnelList) {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                        "Personnel record: " + stgPersonnel.getWorkCenter(), logs);
+                        "Personnel record: " + stgPersonnel.getPersonnelId(), logs);
 
                 TmPersonnel tmPersonnel = stgPersonnelDAO.getTmPersonnel(stgPersonnel.getLoginid(), stgPersonnel.getPersonnelId());
                 Boolean newRecord = !(tmPersonnel.getTmPersonnelPk() > 0L);
@@ -5284,7 +5284,7 @@ public class InterfaceToTipQaDAO {
 
                     if (stgPersonnelBum == null) {
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                        "Personnel record: " + stgPersonnel.getWorkCenter() + " No PersonnelBum Record found", logs);
+                        "Personnel record: " + stgPersonnel.getPersonnelId() + " No PersonnelBum Record found", logs);
                         continue;
                     }
 

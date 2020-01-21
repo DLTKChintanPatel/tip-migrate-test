@@ -1,6 +1,7 @@
 package com.tiptech.dbupdaterapplication;
 
 import com.tiptech.tipqadatamodel.domain.DomainBase;
+import java.awt.Color;
 import org.hibernate.SessionFactory;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
@@ -63,6 +64,7 @@ public class CreateDatabaseActionListeners implements ActionListener {
                             performFinishButtonClick();
                         } catch (Throwable ex) {
                             Logger.getLogger(MainMenuActionListeners.class.getName()).log(Level.SEVERE, null, ex);
+                            Log.appendLog("Error occurred while creating new database.\n", ex);
                         } finally {
                             createNewDatabaseThread = null;
                         }
@@ -91,6 +93,9 @@ public class CreateDatabaseActionListeners implements ActionListener {
         int selectedTab = createNewDatabaseGUI.getTabs().getSelectedIndex();
         String databaseType = String.valueOf(createNewDatabaseGUI.getDatabaseType().getSelectedItem());
         String databaseName = createNewDatabaseGUI.getDatabaseName().getText();
+        if (createNewDatabaseGUI.getDatabaseName().getForeground().equals(Color.LIGHT_GRAY)) {
+            databaseName = "";
+        }
         if(selectedTab == 0) {
             if(databaseName.isEmpty()) {
                 showError("Enter Database Name");
@@ -114,6 +119,12 @@ public class CreateDatabaseActionListeners implements ActionListener {
             boolean isNewUser = createNewDatabaseGUI.getNewUserCheckBox().isSelected();
             String username = createNewDatabaseGUI.getUsernameTextField().getText();
             String password = String.valueOf(createNewDatabaseGUI.getPasswordField().getPassword());
+            if (createNewDatabaseGUI.getUsernameTextField().getForeground().equals(Color.LIGHT_GRAY)) {
+                username = "";
+            }
+            if (createNewDatabaseGUI.getPasswordField().getForeground().equals(Color.LIGHT_GRAY)) {
+                password = "";
+            }
             if(isNewUser) {
                 if(username.isEmpty() || password.isEmpty()) {
                     showError("Enter Username and Password");
@@ -177,9 +188,9 @@ public class CreateDatabaseActionListeners implements ActionListener {
         ConnectionSettings connectionSettings = new ConnectionSettings(hostName, dbaUsername, dbaPassword, null, databaseType);
 
 
-
         Log.appendLog("\n");
         Log.appendLog("Creating new Database "+ databaseName+".\n");
+        String currentStep = "creating database";
 
         String userSql = null;
         if(isNewUser) {
@@ -203,6 +214,7 @@ public class CreateDatabaseActionListeners implements ActionListener {
                 connectionSettings.setDatabaseName(databaseName);
                 connection = DatabaseConnection.makeConnection(connectionSettings);
                 if(isNewUser) {
+                    currentStep = "creating user";
                     DatabaseConnection.runSql(connection,userSql);
                     connectionSettings.setUserName(username);
                     connectionSettings.setPassword(password);
@@ -224,8 +236,11 @@ public class CreateDatabaseActionListeners implements ActionListener {
 
             Log.appendLog("The database " + databaseName + " has been created successfully.\n");
 
+            
+            currentStep = "creating database table from hibernate";
             createDatabaseTablesFromHibernateFiles(connectionSettings);
 
+            currentStep = "executing scripts";
             if("default".equalsIgnoreCase(schemaType)) {
                 Log.appendLog("Executing scripts from default schema type.\n");
                 DatabaseConnection.runSQLScripts(connectionSettings,databaseType,"Default");
@@ -244,6 +259,7 @@ public class CreateDatabaseActionListeners implements ActionListener {
             Log.appendLog("\n Script executing has been completed successfully.\n");
 
             getDatabaseCreateSummary(connectionSettings);
+            
 
             if(saveConnection) {
                 try {
@@ -251,17 +267,23 @@ public class CreateDatabaseActionListeners implements ActionListener {
                     mainMenu.checkConnection();
                     mainMenu.checkVersion();
                 } catch (Exception e) {
-                    Log.appendLog("Error Saving Connection : "+ e.getMessage());
+                    Log.appendLog("Error Saving Connection : "+ e.getMessage(), e);
                 }
             }
+            Log.appendLog("Database creation process has been completed.");
             connection.close();
         } catch (SQLException e) {
-            Log.appendLog("Error Running Sql : "+ e.getMessage());
+            Log.appendLog("Error Running Sql : "+ e.getMessage(), e);
         } catch (Exception e) {
-            if(e.getMessage().equals("Directory Not Found")) showError(e.getMessage());
-            else if(!"SQL error".equals(e.getMessage())) {
-                Log.appendLog("Connection Error");
+            if(e.getMessage().equals("Directory Not Found")) {
+                showError(e.getMessage());
+            } else if(!"SQL error".equals(e.getMessage())) {
+                Log.appendLog("Connection Error", e);
+            } else {
+                Log.appendLog("Error occurred while " + currentStep, e);
             }
+        } finally {
+            Log.appendLineBreak();
         }
         createNewDatabaseGUI.dispose();
     }
@@ -312,7 +334,7 @@ public class CreateDatabaseActionListeners implements ActionListener {
             sessionFactory.close();
             Log.appendLog("The tables from hibernate files have been created successfully.\n");
         } catch (Exception e) {
-            Log.appendLog("Error to creating database tables for hibernate file : "+ e.getMessage());
+            Log.appendLog("Error to creating database tables for hibernate file : "+ e.getMessage(), e);
         }
     }
 
@@ -329,7 +351,7 @@ public class CreateDatabaseActionListeners implements ActionListener {
             Log.appendLog("Table creation summary from hibernate file: \n");
             Log.appendLog("Total hibernate file : "+hibernetTableNameList.size()+" \n");
             Log.appendLog("Total successfully created table from hibernate file: "+databaseTableNameList.size()+" \n");
-            Log.appendLog("----------------------------------------------------------------------------------------- \n");
+            Log.appendLineBreak();
             Log.appendLog("The following tables are created successfully from hibernate files:");
             printList(databaseTableNameList);
 
@@ -338,12 +360,14 @@ public class CreateDatabaseActionListeners implements ActionListener {
             printList(hibernetTableNameList);
 
         }catch (Exception e){
-            Log.appendLog("Error to generate database creating summary from hibernate file : "+ e.getMessage());
+            Log.appendLog("Error to generate database creating summary from hibernate file : "+ e.getMessage(), e);
         }
     }
 
     private List<String> getDatabaseTableList (ConnectionSettings connectionSettings) throws Exception{
-        if(connectionSettings == null) throw new Exception("no connection");
+        if(connectionSettings == null) {
+            throw new Exception("no connection");
+        }
 
         List<String> tableNameList = new ArrayList<>();
 
@@ -368,6 +392,7 @@ public class CreateDatabaseActionListeners implements ActionListener {
             }
         } catch (Exception e) {
             e.printStackTrace();
+            Log.appendLog("Error occurred while fetching database properties", e);
         }
 
         return tableNameList;
@@ -420,6 +445,9 @@ public class CreateDatabaseActionListeners implements ActionListener {
                                 outputStream.write(fileData);
                                 fileData = inputStream.read();
                             }
+                        } catch(Exception ex) {
+                            Log.appendLog("Cannot read/write file: " + fileName, ex);
+                            ex.printStackTrace();
                         }
                     }
                 }
@@ -463,6 +491,7 @@ public class CreateDatabaseActionListeners implements ActionListener {
                     String tableName = classNode.getAttribute("table");
                     hibernetTableNameList.add(tableName);
                 }catch (Exception e){
+                    Log.appendLog("Error parsing HBM file: " + hbmFile, e);
                     e.printStackTrace();
                 }
             }).count();
@@ -471,6 +500,7 @@ public class CreateDatabaseActionListeners implements ActionListener {
 
         }catch (Exception e){
             e.printStackTrace();
+            Log.appendLog("Error occurred while fetching tables from hibernate files.\n", e);
         }
 
         return hibernetTableNameList;
@@ -493,6 +523,7 @@ public class CreateDatabaseActionListeners implements ActionListener {
             }
         }catch (Exception e){
             e.printStackTrace();
+            Log.appendLog("Error occurred while generating the jar file path.\n", e);
         }
 
         return url;
