@@ -1,4 +1,4 @@
-// LINT_TAG 909986B3C0744862E1B41AACFE7B456E2A4134057BE86E671EED17B04DA329D7
+// LINT_TAG EAEE95CEB77B2340B408B11DA877F835426DF08407AA789336A56DE5F4C4F8B6
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -28,8 +28,8 @@ class AssetCategoryFindFormController {
         this.caCategoryMRUValues = this.dataService.getMRUList("caCategoryMRU");
     }
 
-    findCaCategory() {
-        document.getElementById('findCaCategoryQueryResultTab').click();
+    findAssetCategory() {
+        document.getElementById('findAssetCategoryQueryResultTab').click();
         if (this.findForm.caCategory) {
             this.dataService.addMRUEntry("caCategoryMRU", this.findForm.caCategory);
         }
@@ -80,7 +80,7 @@ class AssetCategoryFindFormController {
             $log.info( 'onRowClick', e );
             if (gridDoubleClick(e)) {
                 this.timeout(() => {
-                    this.caCategoryGridClickOK();
+                    this.assetCategoryGridClickOK();
                 }, 0);
             }
         };
@@ -109,7 +109,7 @@ class AssetCategoryFindFormController {
         return this.columns;
     }
 
-    caCategoryGridClickOK() {
+    assetCategoryGridClickOK() {
         let rows = getGridInstance(this.caCategoryListGridContainer).getSelectedRowsData();
         if (multiSelect) {
             parentScope.assetCategoryFindFormGridMutipleClickOK(rows);
@@ -118,7 +118,7 @@ class AssetCategoryFindFormController {
         }
     }
 
-    caCategoryGridClickCancel() {
+    assetCategoryGridClickCancel() {
         this.clearFields();
     }
 
