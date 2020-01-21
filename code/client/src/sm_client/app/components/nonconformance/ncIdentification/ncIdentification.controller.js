@@ -1,4 +1,4 @@
-// LINT_TAG CC65B32F9C7670D62F531D5D5BD0D5395AF20B6308231717EB8B2E8FB8C24BA6
+// LINT_TAG 8F69AEFA2D2E4C50B22CFC844101DB8D03BADCE5DD2B0E49D79DA303A7C26590
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3571,7 +3571,7 @@ class NcIdentificationController extends NonconformanceController {
             return;
         }
 
-        if (this.ncRecord && this.ncRecord.ncPo && this.ncRecord.ncLn && (this.ncRecord.releaseNum || this.ncRecord.releaseNum == 0) && this.ncType.poNumberValidate == "T") {
+        if (this.ncRecord && this.ncRecord.ncPo && this.ncRecord.ncLn && (this.ncRecord.releaseNum || this.ncRecord.releaseNum == 0) && this.ncType.poNumberValidate == "V") {
             let params = {
                 "businessUnit": this.userData.businessUnit,
                 "poNumber":     (this.ncRecord.ncPo).toUpperCase(),

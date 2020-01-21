@@ -1891,22 +1891,6 @@ class ChIdentificationController extends ComplaintHandlingController {
                 "isValidationIconVisible": false
             },
             {
-                "id":                      "customerPhone",
-                "elementType":             "input",
-                "displayLabelID":          "PHONE",
-                "isVisible":               true,
-                "drawRedBorder":           false,
-                "isReadOnly":              false,
-                "dataSourceName":          "chRecord",
-                "bindValue":               "customerPhone",
-                "ngChangeEventName":       "dataModified",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
-                "isValidationIconVisible": false
-            },
-            {
                 "id":                      "customerFax",
                 "elementType":             "input",
                 "displayLabelID":          "FAX",
