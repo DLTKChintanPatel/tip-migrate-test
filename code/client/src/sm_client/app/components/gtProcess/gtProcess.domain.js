@@ -21,6 +21,8 @@ class GtProcessDomain {
         this.gtCritRequiredTools = [];
         this.gtToolUsageData = [];
         this.allSelectedListRows = [];
+        this.listOfPreventStatusCode = [];
+        this.statusList = [];
     }
 
     createRecord() {
