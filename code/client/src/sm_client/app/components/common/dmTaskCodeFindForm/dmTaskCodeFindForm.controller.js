@@ -1,4 +1,4 @@
-// LINT_TAG 9787312D9DFB1423F61639EA027E391884E0F5C357686DF1D32841A18F3F1FD4
+// LINT_TAG 3AAF956920E83FEEFFA06AD675289856C8BF534B1E5F6A60A2DFAF33F586EC9C
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -90,8 +90,8 @@ class DmTaskCodeFindFormController {
         return false;
     }
 
-    findTaskCodes() {
-        angular.element('#fndTaskCoResult').trigger('click');
+    findDmTaskCodes() {
+        angular.element('#fndDmTaskCoResult').trigger('click');
         this.taskCodeListGridData = [];
         let params = {
             "dmTaskCode":   this.findForm.dmTaskCode,
@@ -237,7 +237,7 @@ export function openDmTaskCodeFindForm(pageScope, selectionModeMultiple, fromDmM
     if (fromDmModule) {
         childScope.findForm.appliesToDM = true;
     }
-    angular.element('#fndtaskCodeQuery').trigger('click');
+    angular.element('#fndDmTaskCodeQuery').trigger('click');
 }
 
 export default DmTaskCodeFindFormController;
