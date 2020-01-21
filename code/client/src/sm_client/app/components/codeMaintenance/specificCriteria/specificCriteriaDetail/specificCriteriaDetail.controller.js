@@ -1,4 +1,4 @@
-// LINT_TAG A8E876E626F1F90763A0532B3032BF1D924974F694162E501A6051A18436074D
+// LINT_TAG 5471A7327D8B223084CA90BD4A23BA6A6A61E587B97A8EA9C1EE54D8F220F89C
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -100,9 +100,11 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.isDataModified = false;
             this.loadDataOnScreen();
         } );
+        if (!this.specificcriteriadomain.recordCreationInProcess) {
+            this.specificcriteriadomain.createNewDisable = false;
+            this.specificcriteriadomain.deleteDisable = false;
+        }
 
-        this.specificcriteriadomain.createNewDisable = false;
-        this.specificcriteriadomain.deleteDisable = false;
         this.initializeCustomDataVariables();
 
         $('#frequency').on('input', function () {
@@ -283,16 +285,23 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 this.isToleranceControlCustom = true;
             }
             this.methodChanged();
-            if (!this.critRecord.isInstTextRevised || this.critRecord.isInstTextRevised == "F") {
-                this.loadInstructionMemoText();
+            if (!this.specificcriteriadomain.recordCreationInProcess) {
+                if (!this.critRecord.isInstTextRevised || this.critRecord.isInstTextRevised == "F") {
+                    this.loadInstructionMemoText();
+                }
             }
             this.updateHeaderInfo(this.critRecord);
             this.getRequiredToolsGridList(this.critRecord);
         }
-        this.manageScreenAccess();
-        setTimeout( function () {
-            self.dataLoading = false;
-        }, 300 );
+        if (!this.specificcriteriadomain.recordCreationInProcess) {
+            this.manageScreenAccess();
+            setTimeout( function () {
+                self.dataLoading = false;
+            }, 300 );
+        } else {
+            this.dataLoading = false;
+            this.createNewCrit();
+        }
     }
 
     getRequiredToolsGridList(record) {
@@ -314,7 +323,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     manageScreenAccess () {
         this.isToolNumberDisable = false;
         this.isScreenReadOnly = false;
-        this.specificcriteriadomain.saveDataDisable = this.specificcriteriadomain.modifiedCritRecord ? false : true;
+        this.specificcriteriadomain.saveDataDisable = this.specificcriteriadomain.recordCreationInProcess ? false : true;
         if ( this.specificcriteriadomain.accessType != "E" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) ) {
             this.isScreenReadOnly = true;
             this.specificcriteriadomain.deleteDisable = true;
@@ -322,7 +331,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 this.specificcriteriadomain.createNewDisable = true;
                 this.specificcriteriadomain.deleteDisable = true;
             }
-        } else if (this.specificcriteriadomain.modifiedCritRecord) {
+        } else if (this.specificcriteriadomain.recordCreationInProcess) {
             this.specificcriteriadomain.createNewDisable = true;
             this.specificcriteriadomain.deleteDisable = true;
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 87D061B2FB5965135CDD0DEC4F846C9D316B0BB000896127EFEFFBD2D15E6D12
+// LINT_TAG 6A4B08876D440803F80B242953666C2EB05540A924DBA24F4B1BBFE4BD2D1E70
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -81,8 +81,8 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
                 self.specificcriteriadomain.selectedListRow = {};
                 self.specificcriteriadomain.modifiedCritRecord = null;
             }
-            this.domain.deleteDisable = true;
-            this.domain.createNewDisable = true;
+            // this.domain.deleteDisable = true;
+            // this.domain.createNewDisable = true;
             this.domain.saveDataDisable = true;
             this.updateHeaderInfo();
             $("#workInstructionIpSpecificCriteria").addClass("active");
@@ -90,8 +90,8 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
                 this.loadListData();
             });
         } else {
-            this.domain.createNewDisable = true;
-            this.domain.deleteDisable = true;
+            // this.domain.createNewDisable = true;
+            // this.domain.deleteDisable = true;
             this.loadListData();
         }
 
@@ -180,7 +180,7 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
                                 self_.specificcriteriadomain.currentRecordIndex = 0;
                                 self_.setRecord( ( self.specificcriteriadomain.getCurrentGridResults()[self_.specificcriteriadomain.currentRecordIndex] ), self.parentScope );
                                 self_.changeSelectedRow();
-                                self_.specificcriteriadomain.createNewDisable = true;
+                                // self_.specificcriteriadomain.createNewDisable = true;
                             // } else {
                             //     self_.firstLoad = false;
                             }
