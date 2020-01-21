@@ -9615,3 +9615,4 @@ DISCREPANCY_COMMENTS = Descrepancy Comments
 REPLACE_DESCRIPTION_TEXT_WITH_NEW_DISCREPANCY_COMMENTS = Replace Description text with new Discrepancy Comments? 
 FOLLOWUP_COMMENTS = Follow Up Comments
 REPLACE_DESCRIPTION_TEXT_WITH_NEW_FOLLOWUP_COMMENTS = Replace Description text with new Follow Up Comments? 
+BOM = BOM
