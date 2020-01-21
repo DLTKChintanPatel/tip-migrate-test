@@ -89,7 +89,7 @@ public class MainMenu extends JFrame {
             @Override
             public void mouseClicked(MouseEvent e) {
                 super.mouseClicked(e);
-                String folderPath = Utils.selectDirectory();
+                String folderPath = Utils.selectDirectory(directory.getText());
                 if(!folderPath.isEmpty()) {
                     directory.setText(folderPath);
                     Settings.directory = folderPath;

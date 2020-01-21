@@ -69,7 +69,7 @@ public class ChooseDirectory extends JFrame {
         }
 
         private void getDirectory() {
-            String directory = Utils.selectDirectory();
+            String directory = Utils.selectDirectory(null);
             if(!directory.isEmpty())
                 chooseDirectory.getDirectory().setText(directory);
         }

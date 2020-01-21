@@ -18,17 +18,30 @@ public class Log {
         text = "  "+ text+"\n";
         log.append(text);
         String currentDate = dateFormatter.format(new Date());
-        String filePath = Settings.directory + "\\WEB-INF\\database_scripts\\"+currentDate+" logs.txt";
-        File file = new File(filePath);
+        String logFolderPath = Utils.getAppdataDirectory() +"\\Logs";
+        if(Settings.os.toLowerCase().contains("linux")) {
+            logFolderPath = logFolderPath.replaceAll("\\\\","/");
+        }
+        File logFolder = new File(logFolderPath);
+        if(!logFolder.exists()) {
+            logFolder.mkdir();
+        }
+        String logFilePath = logFolderPath+"\\"+ currentDate+".txt";
+        if(Settings.os.toLowerCase().contains("linux")) {
+            logFilePath = logFilePath.replaceAll("\\\\","/");
+        }
+        File logFile = new File(logFilePath);
         try {
-            BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(file, file.exists()));
-            if(file.exists())
+            BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(logFile, logFile.exists()));
+            if(logFile.exists()) {
                 bufferedWriter.append(text);
-            else
+            }
+            else {
                 bufferedWriter.write(text);
+            }
             bufferedWriter.close();
         } catch (IOException e) {
-
+            System.out.println(e);
         }
     }
 }

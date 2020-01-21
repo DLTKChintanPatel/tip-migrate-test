@@ -39,6 +39,7 @@ public class MainMenuActionListeners implements ActionListener {
     private Thread connectDatabaseThread =  null;
     private Thread licenseDatabaseThread =  null;
     private Thread compareDatabaseThread =  null;
+    private String permissionError = "This application does not have READ/WRITE permission in current directory. Please run in administration mode";
 
     public MainMenuActionListeners(MainMenu mainMenu) {
         this.mainMenu = mainMenu;
@@ -241,7 +242,12 @@ public class MainMenuActionListeners implements ActionListener {
                     xmlFolderPath = xmlFolderPath.replaceAll("\\\\","/");
                 } 
                 File createDir = new File(xmlFolderPath);
-                createDir.mkdirs();
+                boolean successfullyCreatedDir = createDir.mkdirs();
+                if(!successfullyCreatedDir) {
+                    showError(permissionError);
+                    return;
+                }
+                System.out.println(successfullyCreatedDir);
                 final JarFile jar = new JarFile(file);
                 final Enumeration<JarEntry> entries = jar.entries();
                 Log.appendLog("Reading and copying hibernate files: \n");
@@ -264,6 +270,13 @@ public class MainMenuActionListeners implements ActionListener {
                                 outputStream.write(fileData);
                                 fileData = inputStream.read();
                             }
+                        } catch (IOException ex) {
+                            System.out.println(ex.getMessage());
+                            showError(permissionError);
+                            Log.appendLog("Error : "+ ex.getMessage());
+                            return;
+                        } catch (Exception ex) {
+                            Log.appendLog("Error : "+ ex.getMessage());
                         }
                         Log.appendLog(fileName + "\n");
                     }
