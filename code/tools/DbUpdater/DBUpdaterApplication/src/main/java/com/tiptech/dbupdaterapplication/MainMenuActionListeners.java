@@ -69,6 +69,7 @@ public class MainMenuActionListeners implements ActionListener {
                         } catch (Throwable ex) {
                             Logger.getLogger(MainMenuActionListeners.class.getName()).log(Level.SEVERE, null, ex);
                         } finally {
+                            Log.appendLineBreak();
                             updateDatabaseThread = null;
                             mainMenu.checkVersion();
                         }
@@ -108,6 +109,7 @@ public class MainMenuActionListeners implements ActionListener {
                         } catch (Throwable ex) {
                             Logger.getLogger(MainMenuActionListeners.class.getName()).log(Level.SEVERE, null, ex);
                         } finally {
+                            Log.appendLineBreak();
                             licenseDatabaseThread = null;
                         }
 
@@ -128,6 +130,7 @@ public class MainMenuActionListeners implements ActionListener {
                         } catch (Throwable ex) {
                             Logger.getLogger(MainMenuActionListeners.class.getName()).log(Level.SEVERE, null, ex);
                         } finally {
+                            Log.appendLineBreak();
                             compareDatabaseThread = null;
                         }
 
@@ -193,13 +196,13 @@ public class MainMenuActionListeners implements ActionListener {
                         + " applied successfully");
             } catch (IOException ex) {
                 ex.printStackTrace();
-                Log.appendLog("Error Running "+ fd.getFile() +":   "+ ex.getMessage());
+                Log.appendLog("Error Running "+ fd.getFile() +":   "+ ex.getMessage(), ex);
             } catch (SQLException ex) {
-                Log.appendLog("Error Running "+ fd.getFile() +":   "+ ex.getMessage());
+                Log.appendLog("Error Running "+ fd.getFile() +":   "+ ex.getMessage(), ex);
             } catch (Exception ex) {
                 if("no connection".equals(ex.getMessage())) {
                     showError("Not Connected to Database");
-                    Log.appendLog("\n\nDatabase Connection Failed");
+                    Log.appendLog("\n\nDatabase Connection Failed", ex);
                 } else{
                     showError(ex.getMessage());
                 }
@@ -250,7 +253,7 @@ public class MainMenuActionListeners implements ActionListener {
                 System.out.println(successfullyCreatedDir);
                 final JarFile jar = new JarFile(file);
                 final Enumeration<JarEntry> entries = jar.entries();
-                Log.appendLog("Reading and copying hibernate files: \n");
+                Log.appendLog("Reading and copying hibernate files... \n");
                 while(entries.hasMoreElements()) {
                     JarEntry entry = entries.nextElement();
                     final String name = entry.getName();
@@ -278,7 +281,6 @@ public class MainMenuActionListeners implements ActionListener {
                         } catch (Exception ex) {
                             Log.appendLog("Error : "+ ex.getMessage());
                         }
-                        Log.appendLog(fileName + "\n");
                     }
                 }
                 jar.close();
@@ -529,7 +531,7 @@ public class MainMenuActionListeners implements ActionListener {
                 }
             }
             catch (Exception ex) {
-                Log.appendLog("File Parsing Error " + file.getName());
+                Log.appendLog("File Parsing Error " + file.getName(), ex);
                 ex.printStackTrace();
             }
         });
@@ -549,7 +551,7 @@ public class MainMenuActionListeners implements ActionListener {
             Log.appendLog("Tables Found Only In Database, but not in the hibernate \n\t"+ mismatch.toString());
         }
         
-        Log.appendLog("Comparing database table has been completed.");
+        Log.appendLog("\nComparing database table has been completed.\n");
     }
 
 
@@ -586,11 +588,11 @@ public class MainMenuActionListeners implements ActionListener {
                     tableProperTies.put(tableName +":" +columnName, new DatabaseColumnProperties(columnName,columnSize,columnType,  isNullable == 1 ));
                 }
                 databaseProperties.put(tableName, tableProperTies);
-                Log.appendLog(tableName + "\n");
                 columnResultSet.close();
             }
         } catch (Exception e) {
             System.out.println(e.getMessage());
+            Log.appendLog("Error occurred while fetching database properties.\n", e);
             databaseProperties = null;
         }
         return databaseProperties;
@@ -625,6 +627,7 @@ public class MainMenuActionListeners implements ActionListener {
             return new DatabaseColumnProperties(columnName, Integer.parseInt(columnSize), dataType, isNullable);
         } catch (Exception e) {
             e.printStackTrace();
+            Log.appendLog("Error occurred while fetching properties for a table from parsed hibernate file.\n", e);
             return  null;
         }
     }
@@ -658,6 +661,7 @@ public class MainMenuActionListeners implements ActionListener {
             }
         } catch (Exception e) {
             e.printStackTrace();
+            Log.appendLog("Error occurred while fetching key properties from parsed hibernate file.\n", e);
             return  null;
         }
     }
@@ -666,6 +670,7 @@ public class MainMenuActionListeners implements ActionListener {
         ConnectionSettings connectionSettings = DatabaseConnection.generateConnection();
         try {
             DatabaseConnection.runSQLScripts(connectionSettings,connectionSettings.getDatabaseType(),"Update");
+            Log.appendLog("Database update process has been completed.");
             return true;
         } catch (Exception ex) {
             if("Directory Not Found".equals(ex.getMessage())) {
@@ -673,10 +678,10 @@ public class MainMenuActionListeners implements ActionListener {
                         ex.getMessage(),
                         "Error",
                         JOptionPane.ERROR_MESSAGE);
-                Log.appendLog("Error Updating ");
+                Log.appendLog("Error Updating ", ex);
 
             } else if(!"SQL error".equals(ex.getMessage())) {
-                Log.appendLog("Connection Rejected");
+                Log.appendLog("Connection Rejected", ex);
             }
             return false;
         }

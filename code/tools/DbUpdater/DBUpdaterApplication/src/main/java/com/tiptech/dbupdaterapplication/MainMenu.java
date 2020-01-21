@@ -197,6 +197,8 @@ public class MainMenu extends JFrame {
 				return "";
 			}
         } catch (Exception e) {
+            Log.appendLog("Error occurred while checking latest TIPQA version from database", e);
+            e.printStackTrace();
             return null;
         }
     }
@@ -227,6 +229,7 @@ public class MainMenu extends JFrame {
             return  null;
         } catch (Exception e) {
            // System.out.println("MANIFEST.MF not found");
+            Log.appendLog("Error occurred while checking TIPQA version from the application directory", e);
             return  null;
         }
     }

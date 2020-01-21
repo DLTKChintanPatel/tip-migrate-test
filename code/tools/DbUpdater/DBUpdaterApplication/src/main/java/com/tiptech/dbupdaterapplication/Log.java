@@ -9,12 +9,21 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.text.SimpleDateFormat;
 import java.util.Date;
+import org.apache.commons.lang3.exception.ExceptionUtils;
 
 public class Log {
     private static SimpleDateFormat dateFormatter = new SimpleDateFormat("dd-MM-yyyy");
     public static TextArea log;
 
+    public static void appendLineBreak() {
+        Log.appendLog("=========================================================\n");
+    }
+
     public static void appendLog(String text) {
+        Log.appendLog(text, null);
+    }
+    
+    public static void appendLog(String text, Throwable ex) {
         text = "  "+ text+"\n";
         log.append(text);
         String currentDate = dateFormatter.format(new Date());
@@ -33,6 +42,9 @@ public class Log {
         File logFile = new File(logFilePath);
         try {
             BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(logFile, logFile.exists()));
+            if (ex != null) {
+                text += "\n" + ExceptionUtils.getStackTrace(ex);
+            }
             if(logFile.exists()) {
                 bufferedWriter.append(text);
             }
@@ -41,7 +53,7 @@ public class Log {
             }
             bufferedWriter.close();
         } catch (IOException e) {
-            System.out.println(e);
+            e.printStackTrace();
         }
     }
 }

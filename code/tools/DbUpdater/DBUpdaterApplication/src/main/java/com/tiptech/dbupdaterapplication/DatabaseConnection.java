@@ -215,7 +215,7 @@ public class DatabaseConnection {
             }
             
         } catch (Exception e) {
-            Log.appendLog("Error : "+ e.getMessage());
+            Log.appendLog("Error occurred while executing sql file: "+ e.getMessage(), e);
             e.printStackTrace();
             throw e;
         }
