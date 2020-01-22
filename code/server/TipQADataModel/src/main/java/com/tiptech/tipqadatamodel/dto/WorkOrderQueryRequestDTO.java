@@ -1,4 +1,4 @@
-// LINT_TAG 9A495FC314CE3C692A217885E22D879F512E22E26C7849E662A40B5589AED097
+// LINT_TAG 4AFF6B22DDBE090B746598591CE2187AACB6A273B9A3A9A2BFCF5314DE607068
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -103,6 +103,8 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
     private boolean printOneReportForEachSerial;
     private boolean ignoreWildCard;
     private String priority;
+    private String taskName;
+    private String planningGroup;
     
     public String getBusinessUnit() {
         return businessUnit;
@@ -512,5 +514,17 @@ public class WorkOrderQueryRequestDTO extends BaseDTO{
     public void setPriority(String priority) {
         this.priority = priority;
     }
-    
+
+    public String getTaskName() {
+        return taskName;
+    }
+    public void setTaskName(String taskName) {
+        this.taskName = taskName;
+    }
+    public String getPlanningGroup() {
+        return planningGroup;
+    }
+    public void setPlanningGroup(String planningGroup) {
+        this.planningGroup = planningGroup;
+    }
 }

@@ -258,7 +258,8 @@ public class CreateDatabaseActionListeners implements ActionListener {
 
             Log.appendLog("\n Script executing has been completed successfully.\n");
 
-            getDatabaseCreateSummary(connectionSettings);
+            //TODO: will be added database comparison related log later.
+            //getDatabaseCreateSummary(connectionSettings);
             
 
             if(saveConnection) {
@@ -424,7 +425,11 @@ public class CreateDatabaseActionListeners implements ActionListener {
                     xmlFolderPath = xmlFolderPath.replaceAll("\\\\", "/");
                 }
                 File createDir = new File(xmlFolderPath);
-                createDir.mkdirs();
+                boolean sucessfullyCreatedDir = createDir.mkdirs();
+                if(!sucessfullyCreatedDir) {
+                    showError(Settings.os.contains("linux") ? Settings.ErrorMessage.PERMISSION_ERROR_LINUX.getValue() :
+                            Settings.ErrorMessage.PERMISSION_ERROR_WINDOWS.getValue());
+                }
                 final JarFile jar = new JarFile(file);
                 final Enumeration<JarEntry> entries = jar.entries();
                 while (entries.hasMoreElements()) {

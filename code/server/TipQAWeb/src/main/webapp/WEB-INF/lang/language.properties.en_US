@@ -9624,3 +9624,5 @@ NO_RESTRICTION = No Restrictions
 PREVENT_CALIBRATION_WHEN_ASSET_STATUS_DOES_NOT_EQUAL_IN = Prevent Calibration when Asset Status does not equal 'In'
 PREVENT_CALIBRATION_BASED_ON_ASSET_STATUS = Prevent Calibration based on Asset Status
 PREVENT_CALIBRATION = Prevent Calibration
+SERIAL_TRANSACTIONS = Serial Transactions
+LOT_TRANSACTIONS = Lot Transactions

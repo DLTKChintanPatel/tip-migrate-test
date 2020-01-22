@@ -25,4 +25,24 @@ public class Settings {
             return value;
         }
     }
+
+    public static enum ErrorMessage {
+        PERMISSION_ERROR_WINDOWS("This application does not have READ permission in current directory" +
+                "\n Please follow these step:\n" +
+                "1) Open cmd in administrator mode\n" +
+                "2) Run \"java -jar DB-Updater.jar\" command in cmd"),
+        PERMISSION_ERROR_LINUX("This application does not have READ permission in current directory" +
+                "\n Please follow these step:\n" +
+                "1) Open terminal\n" +
+                "2) Run \"sudo java -jar DB-Updater.jar\" command in terminal");
+        private final String value;
+
+        private ErrorMessage(String value) {
+            this.value = value;
+        }
+
+        public String getValue() {
+            return value;
+        }
+    }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 4D71D2089600B7DB0AE3D67D772A115FC5448A3DB2135E538154D2A16F39D0FF
+// LINT_TAG 4D408A0C961BCB8B53397078CD3B3E46ACC7E9B1C70888B014549365C6C6FC98
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.WorkOrderManufacturingDTO;
@@ -1201,7 +1201,9 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("G_WORK_ORDERS.PLAN_APPROVAL_STATUS, \n ");
         sb.append("G_ITEM_MASTER.PART_CRITICALITY_CODE, \n ");
         sb.append("G_MANUFACTURING_PLAN.PLANNING_APPROVAL_TYPE, \n ");
-        sb.append("G_WORK_ORDERS.PLANNING_APPROVAL_TYPE as A \n ");
+        sb.append("G_WORK_ORDERS.PLANNING_APPROVAL_TYPE as A, \n ");
+        sb.append("G_PROJECT_TASK.TASK_NAME, \n ");
+        sb.append("G_WORK_ORDERS.PLANNING_GROUP \n ");
         sb.append("FROM G_WORK_ORDERS \n ");
         sb.append("LEFT JOIN G_ITEM_MASTER ON (G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER) \n ");
         sb.append("      AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
@@ -1212,6 +1214,9 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("LEFT JOIN G_MANUFACTURING_PLAN ON G_MANUFACTURING_PLAN.PLAN_NUMBER = G_WORK_ORDERS.PLAN_NUMBER \n");
         sb.append(" 	 AND G_MANUFACTURING_PLAN.PLAN_REVISION = G_WORK_ORDERS.PLAN_REVISION \n");
         sb.append(" 	 AND G_MANUFACTURING_PLAN.BUSINESS_UNIT IN ( :businessUnitList )  \n");
+        sb.append("LEFT JOIN G_PROJECT_TASK ON G_WORK_ORDERS.PROJECT_ID = G_PROJECT_TASK.PROJECT_ID \n");
+        sb.append(" 	 AND G_WORK_ORDERS.TASK_ID = G_PROJECT_TASK.TASK_ID \n");
+        sb.append(" 	 AND G_PROJECT_TASK.BUSINESS_UNIT IN ( :businessUnitList )  \n");
         if(!StringHelper.isNullorEmpty(req.getSerialNmber())) {
             sb.append("INNER JOIN G_SERIAL_ASSIGN GSN ON (G_WORK_ORDERS.WORK_ORDER = GSN.WORK_ORDER) \n ");
             sb.append("      AND GSN.BUSINESS_UNIT IN ( :businessUnitList ) \n ");
@@ -1403,6 +1408,20 @@ public class WorkOrderDAO extends BaseDAO {
         if (req.getDateReleasedTo()!= null) {
             sb.append(" AND G_WORK_ORDERS.JOBDATE <= :dateReleasedTo \n");
         }
+        if(!StringHelper.isNullorEmpty(req.getTaskName())) {
+            if(req.getTaskName().contains("%")){
+                sb.append(" AND G_PROJECT_TASK.TASK_NAME LIKE :taskName \n");
+            } else {
+                sb.append(" AND G_PROJECT_TASK.TASK_NAME = :taskName \n");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(req.getPlanningGroup())) {
+            if(req.getPlanningGroup().contains("%")){
+                sb.append(" AND G_WORK_ORDERS.PLANNING_GROUP LIKE :planningGroup \n");
+            } else {
+                sb.append(" AND G_WORK_ORDERS.PLANNING_GROUP = :planningGroup \n");
+            }
+        }
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
             sb.append("AND ROWNUM <= 1000 \n ");
         }
@@ -1549,6 +1568,12 @@ public class WorkOrderDAO extends BaseDAO {
         if(!StringHelper.isNullorEmpty(req.getPriority())) {
             query.setParameter("priority", req.getPriority());
         }
+        if(!StringHelper.isNullorEmpty(req.getTaskName())) {
+            query.setParameter("taskName", req.getTaskName());
+        }
+        if(!StringHelper.isNullorEmpty(req.getPlanningGroup())) {
+            query.setParameter("planningGroup", req.getPlanningGroup());
+        }
         
         if(req.isIsFromDashboard()) {
             query.setParameter("businessUnit", req.getBusinessUnit());
@@ -1623,8 +1648,9 @@ public class WorkOrderDAO extends BaseDAO {
             record.setPartCriticalityCode((String) element[60]);
             record.setPlanningApprovalType((String) element[61]);
             record.setWOPlanningApprovalType((String) element[62]);
+            record.setTaskName((String) element[63]);
+            record.setPlanningGroup((String) element[64]);
             response.add(record);
-
         }
         return response;
     }
