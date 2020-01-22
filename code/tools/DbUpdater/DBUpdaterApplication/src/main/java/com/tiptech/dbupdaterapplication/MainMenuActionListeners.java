@@ -39,8 +39,6 @@ public class MainMenuActionListeners implements ActionListener {
     private Thread connectDatabaseThread =  null;
     private Thread licenseDatabaseThread =  null;
     private Thread compareDatabaseThread =  null;
-    private String permissionError = "This application does not have READ/WRITE permission in current directory. Please run in administration mode";
-
     public MainMenuActionListeners(MainMenu mainMenu) {
         this.mainMenu = mainMenu;
     }
@@ -156,7 +154,6 @@ public class MainMenuActionListeners implements ActionListener {
         fd.setVisible(true);
         if(!Objects.isNull(fd.getFile())) {
             String filePath = fd.getDirectory()+fd.getFile();
-            //if(Settings)
             try {
                 Log.appendLog("Applying License");
                 String content = new String(Files.readAllBytes(Paths.get(filePath)), StandardCharsets.UTF_8);
@@ -247,7 +244,8 @@ public class MainMenuActionListeners implements ActionListener {
                 File createDir = new File(xmlFolderPath);
                 boolean successfullyCreatedDir = createDir.mkdirs();
                 if(!successfullyCreatedDir) {
-                    showError(permissionError);
+                    showError(Settings.os.contains("linux") ? Settings.ErrorMessage.PERMISSION_ERROR_LINUX.getValue() :
+                            Settings.ErrorMessage.PERMISSION_ERROR_WINDOWS.getValue() );
                     return;
                 }
                 System.out.println(successfullyCreatedDir);
@@ -275,7 +273,8 @@ public class MainMenuActionListeners implements ActionListener {
                             }
                         } catch (IOException ex) {
                             System.out.println(ex.getMessage());
-                            showError(permissionError);
+                            showError(Settings.os.contains("linux") ? Settings.ErrorMessage.PERMISSION_ERROR_LINUX.getValue() :
+                                    Settings.ErrorMessage.PERMISSION_ERROR_WINDOWS.getValue() );
                             Log.appendLog("Error : "+ ex.getMessage());
                             return;
                         } catch (Exception ex) {
