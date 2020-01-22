@@ -173,7 +173,7 @@ public class MainMenuActionListeners implements ActionListener {
                     */
                     Connection connection
                             = DatabaseConnection.makeConnection(connectionSettings);
-                    DatabaseConnection.runSql(connection, content);
+                    DatabaseConnection.runSql(connection, updateLicenseContentForOracle(content));
                     connection.close();
                 } else {
                     /*Running MSSQL licence with sqlcmd as the file content 
@@ -725,4 +725,7 @@ public class MainMenuActionListeners implements ActionListener {
         return "";
     }
 
+    private String updateLicenseContentForOracle(String sql){
+        return "BEGIN " + sql + " END;";
+    }
 }

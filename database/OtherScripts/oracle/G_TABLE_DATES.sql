@@ -23,3 +23,5 @@ BEGIN
 END IF; 
 END;
 /
+COMMIT;
+EXIT;

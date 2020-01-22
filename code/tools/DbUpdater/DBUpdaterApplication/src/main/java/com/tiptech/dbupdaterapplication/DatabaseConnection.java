@@ -21,7 +21,7 @@ import java.util.Properties;
 
 public class DatabaseConnection {
 
-    public static final String TYPE_ORACLE = "oracle";
+    public static final String TYPE_ORACLE = "Oracle";
     public static final String TYPE_MSSQL = "mssql";
 
 
