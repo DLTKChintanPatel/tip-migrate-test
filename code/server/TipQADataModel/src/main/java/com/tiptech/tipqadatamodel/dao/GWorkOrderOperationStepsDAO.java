@@ -1,4 +1,4 @@
-// LINT_TAG F441B110F7DC074450320135648E2936C0986D3CD6659C4695B4513182017DCD
+// LINT_TAG 41E99CF9EA02A5ACAE36AD5D3BA906ABE88A15A380DB1A7357411CAAE8FF64E6
 
 package com.tiptech.tipqadatamodel.dao;
 
@@ -170,7 +170,7 @@ public class GWorkOrderOperationStepsDAO extends BaseDAO{
         sql.append("UPDATE G_WORK_ORDER_OPERATION_STEPS ");
         sql.append("SET ROUTE_REV = :routeRev ");
         sql.append("WHERE WORK_ORDER = :workOrder ");
-        sql.append("WHERE BUSINESS_UNIT = :busineesUnit ");
+        sql.append("AND BUSINESS_UNIT = :busineesUnit ");
         sql.append("AND R_STATUS = 'A' ");
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
