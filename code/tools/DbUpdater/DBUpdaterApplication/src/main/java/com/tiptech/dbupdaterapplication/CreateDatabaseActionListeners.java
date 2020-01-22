@@ -258,7 +258,8 @@ public class CreateDatabaseActionListeners implements ActionListener {
 
             Log.appendLog("\n Script executing has been completed successfully.\n");
 
-            getDatabaseCreateSummary(connectionSettings);
+            //TODO: will be added database comparison related log later.
+            //getDatabaseCreateSummary(connectionSettings);
             
 
             if(saveConnection) {
