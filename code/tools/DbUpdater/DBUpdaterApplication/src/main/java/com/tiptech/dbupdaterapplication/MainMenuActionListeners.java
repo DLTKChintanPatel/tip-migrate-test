@@ -165,7 +165,7 @@ public class MainMenuActionListeners implements ActionListener {
                         connectionSettings.getDatabaseType(), "OtherScripts");
 
                 if (DatabaseConnection.TYPE_ORACLE
-                        .equals(connectionSettings.getDatabaseType())) {
+                        .equalsIgnoreCase(connectionSettings.getDatabaseType())) {
 
                     /*Running ORACLE licence with jdbc instead of sqlplus,
                     as the file content does not have 'exit' statement, 
