@@ -248,17 +248,17 @@ public class NonconformanceLineDao extends BaseDAO {
         if(!StringHelper.isNullorEmpty(lotCode)){
             queryBuff.append(" AND (NC_SERIAL_MASTER.LOT_CODE = :LOT_CODE)");
         } else {
-            queryBuff.append(" AND (NC_SERIAL_MASTER.LOT_CODE IS NULL )");
+            queryBuff.append(" AND (NC_SERIAL_MASTER.LOT_CODE IS NULL or NC_SERIAL_MASTER.LOT_CODE = '' )");
         }
         if(!StringHelper.isNullorEmpty(dateCode)){
             queryBuff.append(" AND (NC_SERIAL_MASTER.DATE_CODE = :DATE_CODE)");
         } else {
-            queryBuff.append(" AND (NC_SERIAL_MASTER.DATE_CODE IS NULL )");
+            queryBuff.append(" AND (NC_SERIAL_MASTER.DATE_CODE IS NULL or NC_SERIAL_MASTER.DATE_CODE = '' )");
         }
         if(!StringHelper.isNullorEmpty(heatCode)){
             queryBuff.append(" AND (NC_SERIAL_MASTER.HEAT_CODE = :HEAT_CODE)");
         } else {
-            queryBuff.append(" AND (NC_SERIAL_MASTER.HEAT_CODE IS NULL )");
+            queryBuff.append(" AND (NC_SERIAL_MASTER.HEAT_CODE IS NULL or NC_SERIAL_MASTER.HEAT_CODE = '' )");
         }
 
         Session session = sessionFactory.getCurrentSession();
