@@ -1,4 +1,4 @@
-// LINT_TAG 5CF914315C686D4D37A303CF65F9FFDFBD8FDB0743161DF90E497781279F07FE
+// LINT_TAG 5748120E67BC98D171A1421DA7A1043AE2481141B4CC21A9EDCB284EAF9940EC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -8329,6 +8329,10 @@ class ShopFloorExecutionController extends ComponentController {
                 newRecord.issuedQuantity = this.transactMaterialModalTransactionQuantity;
                 deleteBlankRowIfExists();
                 this.tcLowerLevelList.push(newRecord);
+            }
+            if (!this.isNullOrEmpty(this.currentLowerRecord.lotCode)) {
+                let originalCurrentLowerRecord = angular.copy(this.currentLowerRecord);
+                this.tcLowerLevelList.push(originalCurrentLowerRecord);
             }
             this.currentLowerRecord.issuedQuantity = this.transactMaterialModalTransactionQuantity;
             this.currentLowerRecord.lotCode = this.currentSelectedTransactionModalRecord.lotNumber ? this.currentSelectedTransactionModalRecord.lotNumber : this.currentLowerRecord.lotCode;
