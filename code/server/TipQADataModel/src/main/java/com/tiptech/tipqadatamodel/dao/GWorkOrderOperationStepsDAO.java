@@ -1,4 +1,4 @@
-// LINT_TAG C6356063B029D08B03359DE3FE2BF7C3251F79DE27DB3A1FBE28461A9B81F273
+// LINT_TAG 41E99CF9EA02A5ACAE36AD5D3BA906ABE88A15A380DB1A7357411CAAE8FF64E6
 
 package com.tiptech.tipqadatamodel.dao;
 
@@ -165,15 +165,17 @@ public class GWorkOrderOperationStepsDAO extends BaseDAO{
         return response;
     }
 
-    public void updateRouteRev(String workOrder, Long routeRev) {
+    public void updateRouteRev(String workOrder, String businessUnit, Long routeRev) {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("UPDATE G_WORK_ORDER_OPERATION_STEPS ");
         sql.append("SET ROUTE_REV = :routeRev ");
         sql.append("WHERE WORK_ORDER = :workOrder ");
+        sql.append("AND BUSINESS_UNIT = :busineesUnit ");
         sql.append("AND R_STATUS = 'A' ");
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("workOrder", workOrder);
+        query.setParameter("busineesUnit", businessUnit);
         query.setParameter("routeRev", routeRev);
         query.executeUpdate();
 

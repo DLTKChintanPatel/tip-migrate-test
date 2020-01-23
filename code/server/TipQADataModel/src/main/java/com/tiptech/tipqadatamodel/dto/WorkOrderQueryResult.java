@@ -1,4 +1,4 @@
-// LINT_TAG 2B3E5E755E3E960D9045E54C67E423C1AD0148A2977EB5AF376637A2F3227BF3
+// LINT_TAG 8B83BC1590FCB931E6ED36FA589F2BF916E576A004156F22259E7FE860946BDB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -87,6 +87,8 @@ public class WorkOrderQueryResult extends BaseDTO{
     private String factoryCode;
     private Long templateRoutingSeqIdUsed;
     private String warehouse;
+    private String taskName;
+    private String planningGroup;
 
     @Getter
     @Setter
@@ -570,5 +572,18 @@ public class WorkOrderQueryResult extends BaseDTO{
 
     public void setPartCriticalityCode(String partCriticalityCode) {
         this.partCriticalityCode = partCriticalityCode;
+    }
+
+    public String getTaskName() {
+        return taskName;
+    }
+    public void setTaskName(String taskName) {
+        this.taskName = taskName;
+    }
+    public String getPlanningGroup() {
+        return planningGroup;
+    }
+    public void setPlanningGroup(String planningGroup) {
+        this.planningGroup = planningGroup;
     }
 }

@@ -1997,6 +1997,7 @@ public class CommonCodeMaintService {
             assetStatusResponseDTO.setBusinessUnit(as.getBusinessUnit());
             assetStatusResponseDTO.setDateRevised(as.getDateRevised());
             assetStatusResponseDTO.setRevisedBy(as.getRevisedBy());
+            assetStatusResponseDTO.setPreventCalib(as.getPreventCalib());
 
             assetStatusQueryScreenList.add(assetStatusResponseDTO);
         }
@@ -2035,6 +2036,7 @@ public class CommonCodeMaintService {
                 gtStatus.setPreventToolsFromReport(req.getPreventToolsFromReport());
                 gtStatus.setDateRevised(dateUtils.getCurrentDBDate());
                 gtStatus.setRevisedBy(userInfo.getLoginId());
+                gtStatus.setPreventCalib(req.getPreventCalib());
                 gtStatusDAO.saveOrUpdateAssetStatus(gtStatus, req.isIsNew());
             }
             response.setGtStatusCode(gtStatus.getGtStatusCode());
@@ -2048,6 +2050,7 @@ public class CommonCodeMaintService {
             response.setStatus(gtStatus.getRStatus());
             response.setBusinessUnit(gtStatus.getBusinessUnit());
             response.setDateRevised(gtStatus.getDateRevised());
+            response.setPreventCalib(gtStatus.getPreventCalib());
             response.setRevisedBy(gtStatus.getRevisedBy());
 
         }

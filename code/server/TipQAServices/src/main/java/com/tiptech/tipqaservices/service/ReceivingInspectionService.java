@@ -4753,7 +4753,11 @@ public class ReceivingInspectionService {
 
         if(req.isCompleteInspection() && resetSkipLot) {
             riMaster.setLotsSkipped(0L);
+            riMaster.setLastInspection(now);
 //            riMaster.setQualLotsCompl(0L);  DDD: Commented per JMW's message "Lots skipped resets for NC as well as a prompted skip. Qual lots only resets via NC"
+            session.save(riMaster);
+        } else if(req.isCompleteInspection()){
+            riMaster.setLastInspection(now);
             session.save(riMaster);
         }
 

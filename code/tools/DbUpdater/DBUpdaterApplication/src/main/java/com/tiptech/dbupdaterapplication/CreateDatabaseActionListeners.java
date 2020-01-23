@@ -1,6 +1,7 @@
 package com.tiptech.dbupdaterapplication;
 
 import com.tiptech.tipqadatamodel.domain.DomainBase;
+import java.awt.Color;
 import org.hibernate.SessionFactory;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
@@ -92,9 +93,12 @@ public class CreateDatabaseActionListeners implements ActionListener {
         int selectedTab = createNewDatabaseGUI.getTabs().getSelectedIndex();
         String databaseType = String.valueOf(createNewDatabaseGUI.getDatabaseType().getSelectedItem());
         String databaseName = createNewDatabaseGUI.getDatabaseName().getText();
+        /*if (createNewDatabaseGUI.getDatabaseName().getForeground().equals(Color.LIGHT_GRAY)) {
+            databaseName = "";
+        }*/
         if(selectedTab == 0) {
             if(databaseName.isEmpty()) {
-                showError("Enter Database Name");
+                showError("Enter " +  (databaseType.equalsIgnoreCase("oracle") ?  " Schema Name"  : " Database Name"));
                 return;
             }
             if("oracle".equalsIgnoreCase(databaseType)) {
@@ -115,6 +119,12 @@ public class CreateDatabaseActionListeners implements ActionListener {
             boolean isNewUser = createNewDatabaseGUI.getNewUserCheckBox().isSelected();
             String username = createNewDatabaseGUI.getUsernameTextField().getText();
             String password = String.valueOf(createNewDatabaseGUI.getPasswordField().getPassword());
+            /*if (createNewDatabaseGUI.getUsernameTextField().getForeground().equals(Color.LIGHT_GRAY)) {
+                username = "";
+            }
+            if (createNewDatabaseGUI.getPasswordField().getForeground().equals(Color.LIGHT_GRAY)) {
+                password = "";
+            }*/
             if(isNewUser) {
                 if(username.isEmpty() || password.isEmpty()) {
                     showError("Enter Username and Password");
@@ -248,7 +258,8 @@ public class CreateDatabaseActionListeners implements ActionListener {
 
             Log.appendLog("\n Script executing has been completed successfully.\n");
 
-            getDatabaseCreateSummary(connectionSettings);
+            //TODO: will be added database comparison related log later.
+            //getDatabaseCreateSummary(connectionSettings);
             
 
             if(saveConnection) {
@@ -414,7 +425,11 @@ public class CreateDatabaseActionListeners implements ActionListener {
                     xmlFolderPath = xmlFolderPath.replaceAll("\\\\", "/");
                 }
                 File createDir = new File(xmlFolderPath);
-                createDir.mkdirs();
+                boolean sucessfullyCreatedDir = createDir.mkdirs();
+                if(!sucessfullyCreatedDir) {
+                    showError(Settings.os.contains("linux") ? Settings.ErrorMessage.PERMISSION_ERROR_LINUX.getValue() :
+                            Settings.ErrorMessage.PERMISSION_ERROR_WINDOWS.getValue());
+                }
                 final JarFile jar = new JarFile(file);
                 final Enumeration<JarEntry> entries = jar.entries();
                 while (entries.hasMoreElements()) {

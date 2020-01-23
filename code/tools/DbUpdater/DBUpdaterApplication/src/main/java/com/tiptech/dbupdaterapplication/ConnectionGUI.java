@@ -11,6 +11,8 @@ import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.awt.event.ItemEvent;
+import java.awt.event.ItemListener;
 import java.sql.Connection;
 import java.util.Objects;
 
@@ -23,12 +25,21 @@ public class ConnectionGUI extends JFrame {
     private JButton testConnection;
     private JTextArea testConnectionStatus;
     private Boolean isNewDatabase;
-    private JLabel dbaUsernameLabel;
-    private JLabel dbaPassWordLable;
-
+    public JLabel dbaUsernameLabel;
+    public JLabel dbaPassWordLable;
+    private PlaceHolder dbNamePh;
+    private PlaceHolder hostNamePh;
+    private PlaceHolder dbaUsernamePh;
+    private PlaceHolder dbaPasswordPh;
+    private JLabel databaseNameLabel;
+    
     public ConnectionGUI(String title) {
         setTitle(title);
         isNewDatabase = "create new database".equalsIgnoreCase(title);
+    }
+
+    public JLabel getDatabaseNameLabel() {
+        return databaseNameLabel;
     }
 
     public JComboBox getDatabaseType() {
@@ -60,9 +71,21 @@ public class ConnectionGUI extends JFrame {
     }
 
 
+
+    public PlaceHolder getDbNamePh() {
+        return dbNamePh;
+    }
+
+    public PlaceHolder getHostNamePh() {
+        return hostNamePh;
+    }
+
+    public PlaceHolder getDbaUsernamePh() {
+        return dbaUsernamePh;
+    }
+    
     public JPanel createConnectionPanel() {
         JPanel connectionPanel = new JPanel(null);
-        String[] labels = { "", "Database Type", "Connection Url", "Database Name"};
 
         String[] databaseTypeList = {"Oracle","MSSQL"};
         final int xAxis = 183;
@@ -87,6 +110,7 @@ public class ConnectionGUI extends JFrame {
 
         dbaPasswordField = new JPasswordField();
         dbaPasswordField.setBounds(xAxis,215,width,height);
+        dbaPasswordField.setEchoChar('●');
         connectionPanel.add(dbaPasswordField);
 
         testConnection = new JButton("Test Connection");
@@ -137,26 +161,78 @@ public class ConnectionGUI extends JFrame {
                 }
             }
         });
+        
+        // When database type changes the placeholder for connection URL changes
+        databaseType.addItemListener(new ItemListener() {
+            @Override
+            public void itemStateChanged(ItemEvent e) {
+                clearForm();
+                //addPlaceholders();
+            }
+        });
 
-        addLabels(connectionPanel,labels);
+        addLabels(connectionPanel);
+        changeLabels();
+        //addPlaceholders();
         return connectionPanel;
     }
 
-    public void addLabels(JPanel panel, String[] labels) {
-        int yAxis = 60;
-        for(String label : labels) {
-            JLabel jLabel = new JLabel(label, SwingConstants.RIGHT);
-            jLabel.setBounds(20,yAxis, 150,30);
-            panel.add(jLabel);
-            yAxis += 30;
-        }
+    public void clearForm() {
+        hostName.setText("");
+        dbaUsername.setText("");
+        dbaPasswordField.setText("");
+        databaseName.setText("");
+        changeLabels();
+    }
 
-        dbaUsernameLabel =  new JLabel(isNewDatabase ? "Username":"DBA Username", SwingConstants.RIGHT);
-        dbaUsernameLabel.setBounds(20,yAxis, 150,30);
+    private void changeLabels () {
+        if(databaseType.getSelectedIndex() == 0) {
+            databaseName.setEditable(isNewDatabase);
+            if(isNewDatabase) {
+                databaseNameLabel.setText("Schema Name");
+            } else {
+                dbaUsernameLabel.setText("Schema Name/Username");
+            }
+        } else {
+            databaseName.setEditable(true);
+            databaseNameLabel.setText("Database Name");
+            dbaUsernameLabel.setText("Username");
+        }
+    }
+
+    public void addLabels(JPanel panel) {
+
+        JLabel databaseTypeLabel = new JLabel("Database Type", SwingConstants.RIGHT);
+        databaseTypeLabel.setBounds(20,90,150,30);
+        panel.add(databaseTypeLabel);
+
+        JLabel connectionUrlLabel = new JLabel("ConnectionUrl", SwingConstants.RIGHT);
+        connectionUrlLabel.setBounds(20,120,150,30);
+        panel.add(connectionUrlLabel);
+
+        databaseNameLabel = new JLabel( "Database Name", SwingConstants.RIGHT);
+        databaseNameLabel.setBounds(20,150, 150,30);
+        panel.add(databaseNameLabel);
+
+        dbaUsernameLabel = new JLabel(!isNewDatabase ? "Username" : "DBA Username", SwingConstants.RIGHT);
+        dbaUsernameLabel.setBounds(20,180, 150,30);
         panel.add(dbaUsernameLabel);
-        yAxis+=30;
-        dbaPassWordLable =  new JLabel(isNewDatabase? "Password" : "DBA Password", SwingConstants.RIGHT);
-        dbaPassWordLable.setBounds(20,yAxis , 150,30);
+
+        dbaPassWordLable = new JLabel(!isNewDatabase? "Password" : "DBA Password", SwingConstants.RIGHT);
+        dbaPassWordLable.setBounds(20,210, 150,30);
         panel.add(dbaPassWordLable);
+    }
+
+    public void addPlaceholders() {
+        dbNamePh = new PlaceHolder(databaseName, Settings.InputFieldPlaceHolders.DATABASE_NAME.getValue());
+        
+        dbaUsernamePh = new PlaceHolder(dbaUsername, !isNewDatabase ? 
+                Settings.InputFieldPlaceHolders.USERNAME.getValue() : Settings.InputFieldPlaceHolders.DATABASE_USERNAME.getValue());
+        
+        dbaPasswordPh = new PlaceHolder(dbaPasswordField, !isNewDatabase ? 
+                Settings.InputFieldPlaceHolders.PASSWORD.getValue() : Settings.InputFieldPlaceHolders.DATABASE_PASSWORD.getValue());
+        hostNamePh = new PlaceHolder(hostName,
+                databaseType.getSelectedIndex() == 0 ? Settings.InputFieldPlaceHolders.CONNECTION_URL_ORACLE.getValue() :
+                        Settings.InputFieldPlaceHolders.CONNECTION_URL_MSSQL.getValue());
     }
 }

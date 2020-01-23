@@ -29,6 +29,7 @@ public class GtStatus  extends DomainBase {
     @JsonSerialize(using=JsonDateDetailedSerializer.class)
     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date dateRevised;
+    private String preventCalib;
 
     public GtStatus() {
     }
@@ -59,7 +60,7 @@ public class GtStatus  extends DomainBase {
         this.preventToolsFromReport = preventToolsFromReport;
     }
     
-    public GtStatus(long gtStatusPk, String gtStatusCode, String statusDesc, String preventModUsage, String businessUnit, String preventTransChkOut, String recalcCalDueChkOutEmp, String recalcCalDueChkOutSup, String recalcCalDueTransOut, String RStatus, String preventToolsFromReport, String revisedBy, Date dateRevised) {
+    public GtStatus(long gtStatusPk, String gtStatusCode, String statusDesc, String preventModUsage, String businessUnit, String preventTransChkOut, String recalcCalDueChkOutEmp, String recalcCalDueChkOutSup, String recalcCalDueTransOut, String RStatus, String preventToolsFromReport, String revisedBy, Date dateRevised, String preventCalib) {
        this.gtStatusPk = gtStatusPk;
        this.gtStatusCode = gtStatusCode;
        this.statusDesc = statusDesc;
@@ -73,6 +74,7 @@ public class GtStatus  extends DomainBase {
        this.preventToolsFromReport = preventToolsFromReport;
        this.revisedBy = revisedBy;
        this.dateRevised = dateRevised;
+       this.preventCalib = preventCalib;
     }
 
     public String getRevisedBy() {
@@ -170,8 +172,13 @@ public class GtStatus  extends DomainBase {
         this.preventToolsFromReport = preventToolsFromReport;
     }
 
+    public String getPreventCalib() {
+        return preventCalib;
+    }
 
-
+    public void setPreventCalib(String preventCalib) {
+        this.preventCalib = preventCalib;
+    }
 
 }
 

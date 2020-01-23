@@ -641,17 +641,17 @@ public class BusinessUnitService {
     private void handleGtCriteriaData(GBusinessUnit businessUnitObj, Session session) throws SQLException, Exception{
         if(isNullorEmpty(businessUnitObj.getParentBu()) || "T".equals(businessUnitObj.getBuIsMasterBu())){
             Date currDate =  dateUtils.getCurrentDBDate();
-            GtStatus gtStatus1 = new GtStatus(0, "I", "Inactive Tool", "T", businessUnitObj.getBusinessUnit(), "T", "F", "F", "F", "A", "F", "system", currDate);
-            GtStatus gtStatus2 = new GtStatus(0, "IC", "Checked In from Customer", "F",businessUnitObj.getBusinessUnit(), "F", "F", "F", "F", "A", "F", "system", currDate);
-            GtStatus gtStatus3 = new GtStatus(0, "IE", "Checked in by Employee", "F", businessUnitObj.getBusinessUnit(), "F", "F", "F", "F", "A", "F", "system", currDate);
-            GtStatus gtStatus4 = new GtStatus(0, "IS", "Checked in from Supplier", "F", businessUnitObj.getBusinessUnit(), "F", "F", "F", "F", "A", "F", "system", currDate);
-            GtStatus gtStatus5 = new GtStatus(0, "L", "Lost Equipment", "T", businessUnitObj.getBusinessUnit(), "T", "F", "F", "F", "A", "F", "system", currDate);
-            GtStatus gtStatus6 = new GtStatus(0, "NEW", "New Tool", "F", businessUnitObj.getBusinessUnit(), "F", "F", "F", "F", "A", "F", "system", currDate);
-            GtStatus gtStatus7 = new GtStatus(0, "OC", "Checked Out To Customer", "F", businessUnitObj.getBusinessUnit(), "T", "F", "F", "F", "A", "F", "system", currDate);
-            GtStatus gtStatus8 = new GtStatus(0, "OE", "Checked out by Employee", "F", businessUnitObj.getBusinessUnit(), "T", "F", "F", "F", "A", "F", "system", currDate);
-            GtStatus gtStatus9 = new GtStatus(0, "OS", "Checked out to Supplier", "F", businessUnitObj.getBusinessUnit(), "T", "F", "F", "F", "A", "F", "system", currDate);
-            GtStatus gtStatus10 = new GtStatus(0, "TI", "Transferred In", "F", businessUnitObj.getBusinessUnit(), "F", "F", "F", "F", "A", "F", "system", currDate);
-            GtStatus gtStatus11 = new GtStatus(0, "TO", "Transferred Out", "F", businessUnitObj.getBusinessUnit(), "T", "F", "F", "F", "A", "F", "system", currDate);
+            GtStatus gtStatus1 = new GtStatus(0, "I", "Inactive Tool", "T", businessUnitObj.getBusinessUnit(), "T", "F", "F", "F", "A", "F", "system", currDate, "F");
+            GtStatus gtStatus2 = new GtStatus(0, "IC", "Checked In from Customer", "F",businessUnitObj.getBusinessUnit(), "F", "F", "F", "F", "A", "F", "system", currDate, "F");
+            GtStatus gtStatus3 = new GtStatus(0, "IE", "Checked in by Employee", "F", businessUnitObj.getBusinessUnit(), "F", "F", "F", "F", "A", "F", "system", currDate, "F");
+            GtStatus gtStatus4 = new GtStatus(0, "IS", "Checked in from Supplier", "F", businessUnitObj.getBusinessUnit(), "F", "F", "F", "F", "A", "F", "system", currDate, "F");
+            GtStatus gtStatus5 = new GtStatus(0, "L", "Lost Equipment", "T", businessUnitObj.getBusinessUnit(), "T", "F", "F", "F", "A", "F", "system", currDate, "F");
+            GtStatus gtStatus6 = new GtStatus(0, "NEW", "New Tool", "F", businessUnitObj.getBusinessUnit(), "F", "F", "F", "F", "A", "F", "system", currDate, "F");
+            GtStatus gtStatus7 = new GtStatus(0, "OC", "Checked Out To Customer", "F", businessUnitObj.getBusinessUnit(), "T", "F", "F", "F", "A", "F", "system", currDate, "F");
+            GtStatus gtStatus8 = new GtStatus(0, "OE", "Checked out by Employee", "F", businessUnitObj.getBusinessUnit(), "T", "F", "F", "F", "A", "F", "system", currDate, "F");
+            GtStatus gtStatus9 = new GtStatus(0, "OS", "Checked out to Supplier", "F", businessUnitObj.getBusinessUnit(), "T", "F", "F", "F", "A", "F", "system", currDate, "F");
+            GtStatus gtStatus10 = new GtStatus(0, "TI", "Transferred In", "F", businessUnitObj.getBusinessUnit(), "F", "F", "F", "F", "A", "F", "system", currDate, "F");
+            GtStatus gtStatus11 = new GtStatus(0, "TO", "Transferred Out", "F", businessUnitObj.getBusinessUnit(), "T", "F", "F", "F", "A", "F", "system", currDate, "F");
             String businessUnit = businessUnitObj.getBusinessUnit();
             ZNextId zNextIdForGtCrit = new ZNextId(0, "GT_CRITERIA", "CRIT_SN", 1, businessUnit);
             GtCalCriteria gtCrit = new GtCalCriteria(0, 1, "DFLT", "DFLT", 1, "Default", "F", "F", dateUtils.getCurrentDBDate(), businessUnitObj.getRevisedBy(), "T", "T", Long.valueOf(0), Long.valueOf(1), Long.valueOf(0), businessUnit, "F", "F", "F", "F", "F", "F", 0, "F", "A", "T", "1", 0, "F", Long.valueOf(0), "F", "F", "F");

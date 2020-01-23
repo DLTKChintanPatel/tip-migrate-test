@@ -35,6 +35,7 @@ public class AssetStatusResponseDTO extends BaseDTO {
     @JsonSerialize(using=JsonDateDetailedSerializer.class)
     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date dateRevised;
+    private String preventCalib;
 
     public String getRevisedBy() {
         return revisedBy;
@@ -167,5 +168,15 @@ public class AssetStatusResponseDTO extends BaseDTO {
     public void setIsNew(boolean isNew) {
         this.isNew = isNew;
     }
+
+    public String getPreventCalib() {
+        return preventCalib;
+    }
+
+    public void setPreventCalib(String preventCalib) {
+        this.preventCalib = preventCalib;
+    }
+    
+    
 
 }
