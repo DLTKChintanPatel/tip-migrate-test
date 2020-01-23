@@ -1,4 +1,4 @@
-// LINT_TAG 79B1DDBB0985F44220E89E66A55257A0F1F1151062BCD973545F7F1B5C8C365A
+// LINT_TAG BE835D6921787F4409DE0313704E78E456FA109FC2EB081CFE86658FB09F7AA5
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1154,6 +1154,8 @@ class IpInspectResultController extends IpInspectController {
                     }).catch((err) => {
                         reject(err);
                     });
+                } else {
+                    resolve(true);
                 }
             }).catch((err) => {
                 reject(err);
