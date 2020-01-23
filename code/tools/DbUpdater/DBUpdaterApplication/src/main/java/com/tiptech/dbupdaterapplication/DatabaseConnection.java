@@ -16,8 +16,11 @@ import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.List;
 import java.util.Objects;
 import java.util.Properties;
+import javax.swing.JOptionPane;
+import javax.swing.SwingWorker;
 
 public class DatabaseConnection {
 
@@ -89,8 +92,46 @@ public class DatabaseConnection {
         Connection connection = DriverManager.getConnection(connectionUrl,userName,password);
         return  connection;
     }
-
+    
     public static void runSQLScripts(ConnectionSettings connectionSettings,String databaseType, String directoryName) throws  Exception {
+       (new MySwingWorker()  
+        { 
+            @Override
+            protected String doInBackground() throws Exception  
+            { 
+                runSQLScripts(connectionSettings,databaseType, directoryName, this);
+                String res = "Finished Execution"; 
+                return res; 
+            } 
+  
+            @Override
+            protected void process(List chunks) 
+            { 
+                int i = (int)chunks.get(chunks.size()-1);
+                MainMenu.progressBar.setValue(i);
+            } 
+  
+            @Override
+            protected void done()  
+            { 
+                // this method is called when the background  
+                // thread finishes execution 
+                try 
+                { 
+                      MainMenu.comPlete();
+                      Log.appendLog("Done of Swing");
+                }  
+ 
+                catch (Exception e)  
+                { 
+                    e.printStackTrace(); 
+                    Log.appendLog("Exeption Done of Swing");
+                } 
+            } 
+        }).execute();
+    }
+
+    public static void runSQLScripts(ConnectionSettings connectionSettings,String databaseType, String directoryName, MySwingWorker have) throws  Exception {
         if(connectionSettings == null) {
 			return;
 		}
@@ -117,8 +158,14 @@ public class DatabaseConnection {
         if(listOfFiles == null) {
             return;
         }
+        
+        int counter = 0;
+        MainMenu.initiatePbar(listOfFiles.length);
 
         Log.appendLog("Running SQL  Scripts from "+ folderPath+" \n");
+        
+        
+        
 
         String sqlCommand = null;
         Runtime rt = Runtime.getRuntime();
@@ -141,9 +188,12 @@ public class DatabaseConnection {
             }
         }
 
+        
         for(File file : listOfFiles) {
             if (file.isFile()) {
                 runSQLFile(connectionSettings, serverName, file, rt);
+                counter ++;
+                have.myPublish(counter);
             }
         }
         Log.appendLog("Done");

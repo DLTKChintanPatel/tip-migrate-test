@@ -16,6 +16,7 @@ import java.io.File;
 import java.sql.Connection;
 import java.sql.ResultSet;
 import java.util.Scanner;
+import javax.swing.JProgressBar;
 
 
 public class MainMenu extends JFrame {
@@ -27,6 +28,8 @@ public class MainMenu extends JFrame {
     private JButton createNewDatabaseButton;
     private TextArea logs;
     private MainMenuActionListeners actionListeners;
+    static JProgressBar progressBar;
+
 
     private JTextField directory;
 
@@ -55,6 +58,7 @@ public class MainMenu extends JFrame {
         JPanel  rightPanel = createRightPanel();
         panel.add(rightPanel);
         add(panel);
+        
     }
 
     private JPanel createLeftPanel() {
@@ -104,10 +108,26 @@ public class MainMenu extends JFrame {
 
 
         logs = new TextArea();
-        logs.setBounds(5,90,445,470);
+        logs.setBounds(5,90,445,400);
         logs.setEditable(false);
+        progressBar = new JProgressBar(0, 100);
+        progressBar.setValue(0);
+        progressBar.setBounds(5, 500, 445, 25);
+        progressBar.setStringPainted(true);
+        progressBar.setVisible(false);
+        leftPanel.add(progressBar);
         leftPanel.add(logs);
         return leftPanel;
+    }
+    
+    public static void initiatePbar(int max){
+        progressBar.setValue(0);
+        progressBar.setMaximum(max);
+        progressBar.setVisible(true);;
+    }
+    
+    public static void comPlete(){
+        progressBar.setVisible(false);
     }
 
     private JPanel createRightPanel() {
