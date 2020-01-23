@@ -69,7 +69,7 @@ public class MainMenuActionListeners implements ActionListener {
                         } finally {
                             Log.appendLineBreak();
                             updateDatabaseThread = null;
-                            mainMenu.checkVersion();
+                            mainMenu.checkVersion(false);
                         }
 
                     }

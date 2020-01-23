@@ -98,7 +98,7 @@ public class CreateDatabaseActionListeners implements ActionListener {
         }
         if(selectedTab == 0) {
             if(databaseName.isEmpty()) {
-                showError("Enter Database Name");
+                showError("Enter " +  (databaseType.equalsIgnoreCase("oracle") ?  " Schema Name"  : " Database Name"));
                 return;
             }
             if("oracle".equalsIgnoreCase(databaseType)) {
