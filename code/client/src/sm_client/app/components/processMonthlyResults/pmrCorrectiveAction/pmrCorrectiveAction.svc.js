@@ -1,4 +1,4 @@
-// LINT_TAG A68B3855AB0740922C9D47228B98AABB97242F13129B44A48CB30DBB33DDFF4C
+// LINT_TAG B744F6A11CC10E62AA079E3F3CA0A3C782D2867280D5B37B707F392D91E8D8AF
 'use strict';
 import $log from 'hlog';
 
@@ -34,6 +34,12 @@ class PmrCorrectiveActionService {
                 "alignment":    'center',
                 "dataField":    'caSummary',
                 "caption":      lang.SUMMARY
+            }, {
+                "allowEditing": false,
+                "cssClass":     'readonly',
+                "alignment":    'center',
+                "dataField":    'caStatus',
+                "caption":      lang.CA_STATUS
             }, {
                 "allowEditing": false,
                 "cssClass":     'readonly',
@@ -87,6 +93,22 @@ class PmrCorrectiveActionService {
                 "dataField":    'caFlwActionDue',
                 "dataType":     'date',
                 "caption":      lang.DATE_ACTION_DUE
+            },
+            {
+                "allowEditing": false,
+                "cssClass":     'readonly',
+                "alignment":    'center',
+                "dataField":    'processDateCca',
+                "dataType":     'date',
+                "caption":      lang.DATE_PROCESSED_FROM_WCA_TO_WA
+            },
+            {
+                "allowEditing": false,
+                "cssClass":     'readonly',
+                "alignment":    'center',
+                "dataField":    'processDateDis',
+                "dataType":     'date',
+                "caption":      lang.DATE_PROCESSED_FROM_NEW_TO_WCA
             },
         ];
         return columns;
