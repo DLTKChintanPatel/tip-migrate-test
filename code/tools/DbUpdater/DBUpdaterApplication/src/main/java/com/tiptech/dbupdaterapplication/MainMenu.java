@@ -163,13 +163,19 @@ public class MainMenu extends JFrame {
     }
 
     public String checkVersion() {
+        return checkVersion(true);
+    }
+
+    public String checkVersion(boolean showErrorMessage) {
         String databaseVersion = getSQLUpdateVersion();
         String tipqaVersion = getTipQaVersion();
         if( tipqaVersion != null && (databaseVersion == null || Utils.compareVersion(databaseVersion, tipqaVersion) < 0)) {
-            int input = JOptionPane.showConfirmDialog(null,
-                    "The Connected Database is a lower version than the TIPQA Application. Would you like to Update the Database to "+ tipqaVersion,
-                    "Warning!", JOptionPane.OK_CANCEL_OPTION);
-
+            int input = -1;
+            if(showErrorMessage) {
+                input = JOptionPane.showConfirmDialog(null,
+                        "The Connected Database is a lower version than the TIPQA Application. Would you like to Update the Database to " + tipqaVersion,
+                        "Warning!", JOptionPane.OK_CANCEL_OPTION);
+            }
             updateDatabaseButton.setText("Update to: "+ tipqaVersion);
             updateDatabaseButton.setEnabled(true);
             if(input == 0) {
