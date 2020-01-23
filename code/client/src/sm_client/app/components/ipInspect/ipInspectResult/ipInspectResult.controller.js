@@ -1,4 +1,4 @@
-// LINT_TAG 59605A4F9664306F5204FE1E82ADABF038EE3D7CE8085229065BF6C107C7D19A
+// LINT_TAG 79B1DDBB0985F44220E89E66A55257A0F1F1151062BCD973545F7F1B5C8C365A
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1110,45 +1110,51 @@ class IpInspectResultController extends IpInspectController {
 
     submitSpcData() {
         return new Promise((resolve, reject) => {
-            let spcCritSn = [];
-            let spcCritSnCount = new Map();
-            let promises = [];
-            for (let result of this.specificCriteriaDTOList) {
-                if (result.spcCritSn && !(!result.measure && result.measure != 0)) {
-                    if (!spcCritSn.includes(result.spcCritSn)) {
-                        spcCritSn.push(result.spcCritSn);
-                        spcCritSnCount.set(result.spcCritSn, 1);
-                        promises.push(this.initializeSpcSession(result));
-                    } else {
-                        spcCritSnCount.set(result.spcCritSn, spcCritSnCount.get(result.spcCritSn) + 1);
-                    }
-                }
-            }
-            Promise.all(promises).then((sessions) => {
-                let sessionMap = new Map();
-                promises = [];
-                for (let session of sessions) {
-                    sessionMap.set(session.spcCritSn, session.sessionSn);
-                }
-                let iterate = (i) => {
-                    if (i < this.specificCriteriaDTOList.length) {
-                        let result = this.specificCriteriaDTOList[i];
+            this.getSpcSetup().then(success => {
+                if (success) {
+                    let spcCritSn = [];
+                    let spcCritSnCount = new Map();
+                    let promises = [];
+                    for (let result of this.specificCriteriaDTOList) {
                         if (result.spcCritSn && !(!result.measure && result.measure != 0)) {
-                            let countLeft = spcCritSnCount.get(result.spcCritSn);
-                            spcCritSnCount.set(result.spcCritSn, countLeft - 1);
-                            this.actuallySubmitSpcData(result.spcCritSn, sessionMap.get(result.spcCritSn), result.measure, countLeft).then(() => {
-                                iterate(i + 1);
-                            }).catch((err) => {
-                                reject(err);
-                            });
-                        } else {
-                            iterate(i + 1);
+                            if (!spcCritSn.includes(result.spcCritSn)) {
+                                spcCritSn.push(result.spcCritSn);
+                                spcCritSnCount.set(result.spcCritSn, 1);
+                                promises.push(this.initializeSpcSession(result));
+                            } else {
+                                spcCritSnCount.set(result.spcCritSn, spcCritSnCount.get(result.spcCritSn) + 1);
+                            }
                         }
-                    } else {
-                        resolve(true);
                     }
-                };
-                iterate(0);
+                    Promise.all(promises).then((sessions) => {
+                        let sessionMap = new Map();
+                        promises = [];
+                        for (let session of sessions) {
+                            sessionMap.set(session.spcCritSn, session.sessionSn);
+                        }
+                        let iterate = (i) => {
+                            if (i < this.specificCriteriaDTOList.length) {
+                                let result = this.specificCriteriaDTOList[i];
+                                if (result.spcCritSn && !(!result.measure && result.measure != 0)) {
+                                    let countLeft = spcCritSnCount.get(result.spcCritSn);
+                                    spcCritSnCount.set(result.spcCritSn, countLeft - 1);
+                                    this.actuallySubmitSpcData(result.spcCritSn, sessionMap.get(result.spcCritSn), result.measure, countLeft).then(() => {
+                                        iterate(i + 1);
+                                    }).catch((err) => {
+                                        reject(err);
+                                    });
+                                } else {
+                                    iterate(i + 1);
+                                }
+                            } else {
+                                resolve(true);
+                            }
+                        };
+                        iterate(0);
+                    }).catch((err) => {
+                        reject(err);
+                    });
+                }
             }).catch((err) => {
                 reject(err);
             });
@@ -1183,100 +1189,98 @@ class IpInspectResultController extends IpInspectController {
 
     actuallySubmitSpcData(critSn, sessionSn, measure, countLeft) {
         return new Promise((resolve, reject) => {
-            this.getSpcSetup().then(() => {
-                let params = {
-                    "sessionSn":    sessionSn,
-                    "critSn":       critSn,
-                    "measure":      measure,
-                    "endSubgroup":  countLeft <= 1,
-                    "businessUnit": this.inspectionData.ipRec.businessUnit,
-                };
-                this.ipInspectResultService.registerSpcNumResult(params).then(data => {
-                    if (data.message) {
-                        reject(data.message);
-                    } else {
-                        if (data.wecoResult) {
-                            let rulesViolated = [];
-                            if (data.wecoResult.xbar1OutsideZoneA === 'T' || data.wecoResult.range1OutsideZoneA === 'T') {
-                                rulesViolated.push(this.vari[0].A_SINGLE_POINT_FALLS_OUTSIDE_THE_3_SIGMA_LIMIT);
-                            }
-                            if (data.wecoResult.xbar2Of3SuccInZoneA === 'T' || data.wecoResult.range2Of3SuccInZoneA === 'T') {
-                                rulesViolated.push(this.vari[0].SUCCESSIVE_POINTS_FALL_IN_ZONE_A_OR_BEYOND_THE_ODD_POINT_MAY_BE_ANYWHERE);
-                            }
-                            if (data.wecoResult.xbar4Of5SuccInZoneB === 'T' || data.wecoResult.range4Of5SuccInZoneB === 'T') {
-                                rulesViolated.push(this.vari[0].SUCCESSIVE_POINTS_FALL_IN_ZONE_B_OR_BEYOND_THE_ODD_POINT_MAY_BE_ANYWHERE);
-                            }
-                            if (data.wecoResult.xbar8SuccInZoneC === 'T' || data.wecoResult.range8SuccInZoneC === 'T') {
-                                rulesViolated.push(this.vari[0].SUCCESSIVE_POINTS_FALL_IN_ZONE_C_OR_BEYOND);
-                            }
-                            if (data.wecoResult.xbar9SuccInZoneC === 'T' || data.wecoResult.range9SuccInZoneC === 'T') {
-                                rulesViolated.push(this.vari[0].NINE_SUCCESSIVE_POINTS_FALL_IN_ZONE_C_OR_BEYOND);
-                            }
-                            if (data.wecoResult.xbar6ConsTrend === 'T' || data.wecoResult.range6ConsTrend === 'T') {
-                                rulesViolated.push(this.vari[0].SIX_CONSECUTIVE_POINTS_TRENDING_UP_OR_DOWN);
-                            }
-                            if (data.wecoResult.xbar6ConsTrend === 'T' || data.wecoResult.range6ConsTrend === 'T') {
-                                rulesViolated.push(this.vari[0].FOURTEEN_CONSECUTIVE_POINTS_TRENDING_UP_OR_DOWN);
-                            }
-                            if (data.wecoResult.xbar8ConsNotInZoneC === 'T' || data.wecoResult.range8ConsNotInZoneC === 'T') {
-                                rulesViolated.push(this.vari[0].MORE_CONSECUTIVE_POINTS_OCCURRING_ON_EITHER_SIDE_OF_THE_CENTER_LINE_AND_DO_NOT_ENTER_ZONE_C);
-                            }
-                            if (data.wecoResult.xbar15ConsInZoneC === 'T' || data.wecoResult.range15ConsInZoneC === 'T') {
-                                rulesViolated.push(this.vari[0].MORE_CONSECUTIVE_POINTS_OCCURRING_IN_THE_ZONE_C);
-                            }
-                            let rulesViolatedMessage;
-                            if (rulesViolated.length > 0) {
-                                let rulesViolatedText = rulesViolated[0].join(', ');
-                                if (spcSetup.sendShopViolationEmail === 'T' && spcSetup.shopEmailRecipient) {
-                                    let params_ = {
-                                        "loginid":      spcSetup.shopEmailRecipient,
-                                        "businessUnit": this.userData.businessUnit
-                                    };
-                                    this.loginIdQueryService.getLoginIdQueryResult(params).then(data_ => {
-                                        if (data_.message) {
-                                            reject(data_.message);
-                                            return;
-                                        } else {
-                                            if (data_.loginIdList && data_.loginIdList.length > 0) {
-                                                self.domain.loginIdGridData = data.loginIdList;
-                                                let name = '';
-                                                if (data_.firstname) {
-                                                    if (data_.lastname) {
-                                                        name = `${data_.firstname} ${data_.lastname}`;
-                                                    } else {
-                                                        name = data.firstname;
-                                                    }
-                                                } else if (data.lastname) {
-                                                    name = data.lastname;
-                                                }
-                                                if (name) {
-                                                    rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION_WITH_USER
-                                                        .replace('%1%', rulesViolatedText)
-                                                        .replace('%2%', spcSetup.shopEmailRecipient)
-                                                        .replace('%3%', name);
+            let params = {
+                "sessionSn":    sessionSn,
+                "critSn":       critSn,
+                "measure":      measure,
+                "endSubgroup":  countLeft <= 1,
+                "businessUnit": this.inspectionData.ipRec.businessUnit,
+            };
+            this.ipInspectResultService.registerSpcNumResult(params).then(data => {
+                if (data.message) {
+                    reject(data.message);
+                } else {
+                    if (data.wecoResult) {
+                        let rulesViolated = [];
+                        if (data.wecoResult.xbar1OutsideZoneA === 'T' || data.wecoResult.range1OutsideZoneA === 'T') {
+                            rulesViolated.push(this.vari[0].A_SINGLE_POINT_FALLS_OUTSIDE_THE_3_SIGMA_LIMIT);
+                        }
+                        if (data.wecoResult.xbar2Of3SuccInZoneA === 'T' || data.wecoResult.range2Of3SuccInZoneA === 'T') {
+                            rulesViolated.push(this.vari[0].SUCCESSIVE_POINTS_FALL_IN_ZONE_A_OR_BEYOND_THE_ODD_POINT_MAY_BE_ANYWHERE);
+                        }
+                        if (data.wecoResult.xbar4Of5SuccInZoneB === 'T' || data.wecoResult.range4Of5SuccInZoneB === 'T') {
+                            rulesViolated.push(this.vari[0].SUCCESSIVE_POINTS_FALL_IN_ZONE_B_OR_BEYOND_THE_ODD_POINT_MAY_BE_ANYWHERE);
+                        }
+                        if (data.wecoResult.xbar8SuccInZoneC === 'T' || data.wecoResult.range8SuccInZoneC === 'T') {
+                            rulesViolated.push(this.vari[0].SUCCESSIVE_POINTS_FALL_IN_ZONE_C_OR_BEYOND);
+                        }
+                        if (data.wecoResult.xbar9SuccInZoneC === 'T' || data.wecoResult.range9SuccInZoneC === 'T') {
+                            rulesViolated.push(this.vari[0].NINE_SUCCESSIVE_POINTS_FALL_IN_ZONE_C_OR_BEYOND);
+                        }
+                        if (data.wecoResult.xbar6ConsTrend === 'T' || data.wecoResult.range6ConsTrend === 'T') {
+                            rulesViolated.push(this.vari[0].SIX_CONSECUTIVE_POINTS_TRENDING_UP_OR_DOWN);
+                        }
+                        if (data.wecoResult.xbar6ConsTrend === 'T' || data.wecoResult.range6ConsTrend === 'T') {
+                            rulesViolated.push(this.vari[0].FOURTEEN_CONSECUTIVE_POINTS_TRENDING_UP_OR_DOWN);
+                        }
+                        if (data.wecoResult.xbar8ConsNotInZoneC === 'T' || data.wecoResult.range8ConsNotInZoneC === 'T') {
+                            rulesViolated.push(this.vari[0].MORE_CONSECUTIVE_POINTS_OCCURRING_ON_EITHER_SIDE_OF_THE_CENTER_LINE_AND_DO_NOT_ENTER_ZONE_C);
+                        }
+                        if (data.wecoResult.xbar15ConsInZoneC === 'T' || data.wecoResult.range15ConsInZoneC === 'T') {
+                            rulesViolated.push(this.vari[0].MORE_CONSECUTIVE_POINTS_OCCURRING_IN_THE_ZONE_C);
+                        }
+                        let rulesViolatedMessage;
+                        if (rulesViolated.length > 0) {
+                            let rulesViolatedText = rulesViolated[0].join(', ');
+                            if (this.spcSetup.sendShopViolationEmail === 'T' && this.spcSetup.shopEmailRecipient) {
+                                let params_ = {
+                                    "loginid":      this.spcSetup.shopEmailRecipient,
+                                    "businessUnit": this.userData.businessUnit
+                                };
+                                this.loginIdQueryService.getLoginIdQueryResult(params).then(data_ => {
+                                    if (data_.message) {
+                                        reject(data_.message);
+                                        return;
+                                    } else {
+                                        if (data_.loginIdList && data_.loginIdList.length > 0) {
+                                            self.domain.loginIdGridData = data.loginIdList;
+                                            let name = '';
+                                            if (data_.firstname) {
+                                                if (data_.lastname) {
+                                                    name = `${data_.firstname} ${data_.lastname}`;
                                                 } else {
-                                                    rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION_WITH_USER.replace('%1%', rulesViolatedText).replace('%2%', spcSetup.shopEmailRecipient);
+                                                    name = data.firstname;
                                                 }
-                                            } else {
-                                                rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION_WITH_USER.replace('%1%', rulesViolatedText).replace('%2%', spcSetup.shopEmailRecipient);
+                                            } else if (data.lastname) {
+                                                name = data.lastname;
                                             }
+                                            if (name) {
+                                                rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION_WITH_USER
+                                                    .replace('%1%', rulesViolatedText)
+                                                    .replace('%2%', this.spcSetup.shopEmailRecipient)
+                                                    .replace('%3%', name);
+                                            } else {
+                                                rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION_WITH_USER.replace('%1%', rulesViolatedText).replace('%2%', this.spcSetup.shopEmailRecipient);
+                                            }
+                                        } else {
+                                            rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION_WITH_USER.replace('%1%', rulesViolatedText).replace('%2%', this.spcSetup.shopEmailRecipient);
                                         }
-                                    });
-                                } else {
-                                    rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION.replace('%1%', rulesViolatedText);
-                                }
-                                this.messageDialogBoxService.show(rulesViolatedMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                                    resolve([]);
+                                    }
                                 });
                             } else {
-                                resolve([]);
+                                rulesViolatedMessage = this.vari[0].SPC_RULE_VIOLATION.replace('%1%', rulesViolatedText);
                             }
+                            this.messageDialogBoxService.show(rulesViolatedMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                                resolve([]);
+                            });
                         } else {
-                            // reject('SPC_NO_CRITERIA');
-                            resolve([]);    //Do not prevent from completing inspection if there are invalid SPC criteia out there// TODO: In order to handle invalid spc criteria we need to add validation where we create the SPC session
+                            resolve([]);
                         }
+                    } else {
+                        // reject('SPC_NO_CRITERIA');
+                        resolve([]);    //Do not prevent from completing inspection if there are invalid SPC criteia out there// TODO: In order to handle invalid spc criteria we need to add validation where we create the SPC session
                     }
-                }).catch(err => reject(err));
+                }
             }).catch(err => reject(err));
         });
     }
@@ -1294,7 +1298,7 @@ class IpInspectResultController extends IpInspectController {
                         this.spcSetup = data.spcSetupList[0];
                         resolve(true);
                     } else {
-                        reject('NO_SPC_SETUP_AVAILABLE');
+                        resolve(false);
                     }
                 }).catch(err => reject(err));
             }
