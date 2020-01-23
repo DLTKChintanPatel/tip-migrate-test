@@ -411,6 +411,7 @@ class gtTypeDomain {
             "allowNullDateOfReturn":      "F",
             "alwPartialTstStationTrans":  "P",
             "alwRecToolIfCalFail":        "F",
+            "manageCalibByStatus":        "N",
             "alwChkoutLtZero":            "M",
             "autoSequenceToolnumbers":    "F",
             "calculateToolUsage":         "F",

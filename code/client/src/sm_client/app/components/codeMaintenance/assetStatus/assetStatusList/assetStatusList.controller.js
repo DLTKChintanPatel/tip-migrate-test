@@ -120,6 +120,16 @@ class AssetStatusListController extends AssetStatusController {
             },
             {
                 "alignment":          'center',
+                "dataField":          'preventCalib',
+                "caption":            lang.PREVENT_CALIBRATION,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.preventCalib == 'T' || data.preventCalib == true) ? true : false;
+                    return cellvalue;
+                },
+
+            },
+            {
+                "alignment":          'center',
                 "dataField":          'recalcCalDueChkOutEmp',
                 "caption":            lang.OUT_BY_EMPLOYEE_TRANSACTIONS,
                 "calculateCellValue": function (data) {

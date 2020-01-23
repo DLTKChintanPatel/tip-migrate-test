@@ -32,7 +32,8 @@ class AssetStatusFormViewController extends AssetStatusController {
                 "recalcCalDueChkOutEmp":  "F",
                 "recalcCalDueChkOutSup":  "F",
                 "recalcCalDueTransOut":   "F",
-                "preventToolsFromReport": "F"
+                "preventToolsFromReport": "F",
+                "preventCalib":           "F"
             };
         }
 
@@ -66,6 +67,7 @@ class AssetStatusFormViewController extends AssetStatusController {
                 "recalcCalDueChkOutSup":  "F",
                 "recalcCalDueTransOut":   "F",
                 "preventToolsFromReport": "F",
+                "preventCalib":           "F",
                 "status":                 "A"
             };
         } );

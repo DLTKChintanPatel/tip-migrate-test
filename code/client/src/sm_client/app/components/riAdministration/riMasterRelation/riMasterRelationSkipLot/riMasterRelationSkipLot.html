@@ -158,8 +158,8 @@
                     <div class="col-md-3 col-sm-4">
                         <label class="wrap-lablel pull-right" ng-attr-title="{{vm.vari[0].REASON_CHANGED}}">{{vm.vari[0].REASON_CHANGED}}</label>
                     </div>
-                    <div class="col-md-9 col-sm-8">
-                        <input type="text" class="form-control" ng-model="vm.domain.selectedListRow.skipChngReason" ng-change="vm.dataChanged()" ng-disabled="vm.isRiMasterViewOnly()" name="none" autocomplete="off">
+                    <div class="col-md-5 col-sm-8">
+                        <input type="text" class="form-control" maxlength="21" ng-model="vm.domain.selectedListRow.skipChngReason" ng-change="vm.dataChanged()" ng-disabled="vm.isRiMasterViewOnly()" name="none" autocomplete="off">
                     </div>
                     <!-- <div class="col-md-4 col-sm-2">
                         <button class="btn btn-md btn-default" ng-attr-title="{{vm.vari[0].DATE_CODE_ENTRTY}}">{{ vm.vari[0].DATE_CODE_ENTRTY }}</button>

@@ -1,4 +1,4 @@
-// LINT_TAG 3C87172D078D9138168072F043014ACB1A2290E9C0AE1877445C571B1D905CE
+// LINT_TAG CBDAC90ADB1D51DAD2FB9538C75571E79F885957D7EFA1B4DE1C50E9AD3916D6
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -7,7 +7,7 @@ import TreeListController from './components/treeList/treeList.controller';
 import { openOperationFindForm } from './components/common/operationFindForm/operationFindForm.controller';
 import { popTheMotdPopUp } from './components/accessControl/acAdministration/acGeneral/motd/motdPopUp/motdPopUp.controller';
 import lodash from 'lodash';
-import { gridGetSelectedRowKeys, getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll } from './components/grid/grid.controller';
+import { gridDoubleClick, gridGetSelectedRowKeys, getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll } from './components/grid/grid.controller';
 const REST = new WeakMap(); //TODO: rename this to dataservice, like in the other controllers.
 
 class AppController extends ComponentController {
@@ -472,13 +472,17 @@ class AppController extends ComponentController {
                 "wordWrapEnabled": false,
                 "onRowClick":      (info) => {
                     if (info.isSelected) {
-                        self.updateBU(info.data.businessUnit);
-                        let detailGrids = $("#gridContainerBU").find(".internal-grid");
-                        for (let i = 0; i < detailGrids.length; i++) {
-                            let grid = $(detailGrids[i]).dxDataGrid('instance');
-                            grid.clearSelection();
+                        if (gridDoubleClick(info)) {
+                            self.newBUSubmit();
+                        } else {
+                            self.updateBU(info.data.businessUnit);
+                            let detailGrids = $("#gridContainerBU").find(".internal-grid");
+                            for (let i = 0; i < detailGrids.length; i++) {
+                                let grid = $(detailGrids[i]).dxDataGrid('instance');
+                                grid.clearSelection();
+                            }
+                            console.log("CliCKED");
                         }
-                        console.log("CliCKED");
                     }
                 },
                 /*"onInitialized": function (e) {
@@ -535,11 +539,15 @@ class AppController extends ComponentController {
                                 "wordWrapEnabled": false,
                                 "columnAutoWidth": true,
                                 "onRowClick":      (info) => {
-                                    self.updateBU(info.data.childBU);
-                                    console.log(" CHILD CliCKED");
-                                    // this.isSelectedBU = true;
-                                    $("#gridContainerBU").dxDataGrid('instance').clearSelection();
-                                    info.jQueryEvent.stopPropagation();
+                                    if (gridDoubleClick(info)) {
+                                        self.newBUSubmit();
+                                    } else {
+                                        self.updateBU(info.data.childBU);
+                                        console.log(" CHILD CliCKED");
+                                        // this.isSelectedBU = true;
+                                        $("#gridContainerBU").dxDataGrid('instance').clearSelection();
+                                        info.jQueryEvent.stopPropagation();
+                                    }
                                 },
                                 "onInitialized": (e) => {
                                     $log.info("onInitialized in: ", e);

@@ -1,4 +1,4 @@
-// LINT_TAG 7BD9A1C1C6CE89E36CE797507BCBA87BDF580477B0965A835618230E5C1E0A1A
+// LINT_TAG B1AAD074AAC25B2BA7990D465176BE52EC05801AA3A553FE5E23D4D4C0EF8FBB
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -82,8 +82,8 @@ class RiSpecificCriteriaQueryController extends SpecificCriteriaController {
         this.domain.queryObject.dateCompleted = null;
         this.domain.queryObject.machineDataDeviceId = null;
 
-        this.domain.deleteDisable = true;
-        this.domain.createNewDisable = true;
+        // this.domain.deleteDisable = true;
+        // this.domain.createNewDisable = true;
         this.domain.saveDataDisable = true;
     }
 

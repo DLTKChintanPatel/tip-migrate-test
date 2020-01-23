@@ -2388,6 +2388,7 @@ class NcIdentificationController extends NonconformanceController {
             "ngClickEventName":        "openWorkOrderFindForm",
             "ngClickEvent2Name":       "openAssociatedWorkOrdersForm",
             "ngBlurEventName":         "workOrderModified",
+            "maxlength":               50,
             "isAddButtonEnable":       false,
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,

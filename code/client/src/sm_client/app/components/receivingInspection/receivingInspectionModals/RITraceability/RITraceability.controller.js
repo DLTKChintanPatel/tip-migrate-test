@@ -1,4 +1,4 @@
-// LINT_TAG 1358BD5C9ACDD2DEB4CFFA24E680B154A27156BF04420E4B20FA77D208543239
+// LINT_TAG 9E4E2B55925E40876BBB8492A652A867428EF4A38B4371B01B7EF1BCE2426E3
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -69,6 +69,7 @@ class RITraceabilityController extends ReceivingInspectionController {
                 dataGrid.columnOption("heatCode", "allowEditing", !self.hostHeat);
                 dataGrid.columnOption("lotCode", "allowEditing", !self.hostLot);
                 dataGrid.columnOption("traceCode", "allowEditing", !self.hostTrace);
+                dataGrid.columnOption("systemLot", "allowEditing", !self.hostSystem);
                 dataGrid.columnOption("shelfLifeExpire", "allowEditing", self.domain.riSetup.editExpirDate == 'T' ? true : false);
 
                 dataGrid.endUpdate();
