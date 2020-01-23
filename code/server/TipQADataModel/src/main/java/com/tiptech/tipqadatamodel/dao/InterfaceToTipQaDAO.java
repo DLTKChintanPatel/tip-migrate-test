@@ -1894,7 +1894,7 @@ public class InterfaceToTipQaDAO {
                         }
                         workOrder.setRouteRev(workOrder.getRouteRev() + 1);*/
                         
-                        if (!newRecord && shouldRunWoRoutingForMfg(workOrder, routingInfo)) {
+                        if (!newRecord && shouldRunWoRoutingForMfg(workOrder, routingInfo, agentInfo)) {
                             workOrder.setRouteRev(workOrder.getRouteRev() + 1);
                             gWorkOrderOperationStepsDAO.updateRouteRev(workOrder.getWorkOrder(), workOrder.getRouteRev());
                         }
@@ -1950,7 +1950,7 @@ public class InterfaceToTipQaDAO {
                     Boolean saveResult = false;
                     GWorkOrders gWorkOrder = stgWorkOrderDAO.getWorkOrder(businessUnit, stgWorkOrderRouteHeader.getWorkOrder());
                     GItemMaster gItemMaster = stgWorkOrderDAO.getRouteInfo(gWorkOrder.getPartNumber(), businessUnit);
-                    boolean shouldAssociateERPRoutingAndSteps = shouldRunWoRoutingForMfg(gWorkOrder, gItemMaster);
+                    boolean shouldAssociateERPRoutingAndSteps = shouldRunWoRoutingForMfg(gWorkOrder, gItemMaster, agentInfo);
                     if (!shouldAssociateERPRoutingAndSteps) {
                         stgWorkOrderRouteHeader.setrStatus("C");
                         stgWorkOrderRouteHeaderDAO.saveWorkOrderRouteHeader(stgWorkOrderRouteHeader, false, logId, agentInfo, logs);
@@ -2270,7 +2270,7 @@ public class InterfaceToTipQaDAO {
         }
     }
 
-    private boolean shouldRunWoRoutingForMfg(GWorkOrders gWorkOrders, GItemMaster itemMaster) throws SQLException {
+    private boolean shouldRunWoRoutingForMfg(GWorkOrders gWorkOrders, GItemMaster itemMaster, AgentInfoDTO agentInfo) throws SQLException {
         boolean shouldRunWORoutingForMfgPlan = true;
         
         List<String> businessUnitList = new ArrayList<>();
@@ -2286,6 +2286,26 @@ public class InterfaceToTipQaDAO {
             if (!woManufacturingList.isEmpty()) {
                 //WorkOrderManufacturingDTO planWithMaxRevision = woManufacturingList.get(0);
                 //shouldRunWORoutingForMfgPlan = ("APPROVED".equals(planWithMaxRevision.getPlanApprovalStatus()));
+            }
+            //send email if no plan or max rev plan is not approved
+            if(woManufacturingList.isEmpty() || !"APPROVED".equals(woManufacturingList.get(0).getPlanApprovalStatus())){
+                OracleToQAOptions oracleAgentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
+                //DeltekToQAOptions deltekToQAOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
+                HostToQAOptions hostToQaOptions = agentInfo.getInterfaceOptions().getHostToQAOptionsData();
+//                if ((agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) && "T".equals(oracleAgentOptions.activateWoRouteEmail)) ||
+//                    (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && "T".equals(hostToQaOptions.activateWoRouteEmail))) {
+//                    String emailTemplate = null;
+//                    if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) && !StringHelper.isNullorEmpty(oracleAgentOptions.emailTemplateWoRoute)){
+//                        emailTemplate = oracleAgentOptions.emailTemplateWoRoute;
+//                    } else if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && !StringHelper.isNullorEmpty(hostToQaOptions.emailTemplateWoRoute)){
+//                        emailTemplate = hostToQaOptions.emailTemplateWoRoute;
+//                    }
+//                    // use default email if no template 
+//                    if(StringHelper.isNullorEmpty(emailTemplate)){
+//                        // unable to currently call service layer 
+//                    }
+//                }
+                 
             }
         }
         return shouldRunWORoutingForMfgPlan;
