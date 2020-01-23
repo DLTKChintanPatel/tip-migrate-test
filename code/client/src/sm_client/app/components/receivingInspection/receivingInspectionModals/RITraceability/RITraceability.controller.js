@@ -279,6 +279,30 @@ class RITraceabilityController extends ReceivingInspectionController {
         //         }
         //     });
         // };
+
+        gridConfig.onRowUpdating = ( e ) => {
+            if ( e.newData.lotCode ) {
+                e.newData.lotCode = e.newData.lotCode ? e.newData.lotCode.toUpperCase() : null;
+            }
+            if ( e.newData.dateCode ) {
+                e.newData.dateCode = e.newData.dateCode ? e.newData.dateCode.toUpperCase() : null;
+            }
+            if ( e.newData.heatCode ) {
+                e.newData.heatCode = e.newData.heatCode ? e.newData.heatCode.toUpperCase() : null;
+            }
+        };
+
+        gridConfig.onRowInserting = ( e ) => {
+            if ( e.data.lotCode ) {
+                e.data.lotCode = e.data.lotCode ? e.data.lotCode.toUpperCase() : null;
+            }
+            if ( e.data.dateCode ) {
+                e.data.dateCode = e.data.dateCode ? e.data.dateCode.toUpperCase() : null;
+            }
+            if ( e.data.heatCode ) {
+                e.data.heatCode = e.data.heatCode ? e.data.heatCode.toUpperCase() : null;
+            }
+        };
         gridConfig.onRowClick = (e) => {
             this.currentSelectedTrace = e.data;
             this.changeSelectedRow();

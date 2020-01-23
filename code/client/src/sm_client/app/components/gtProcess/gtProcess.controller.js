@@ -131,7 +131,7 @@ class GtProcessController extends ComponentController {
     checkIfCalibrationAllowed() {
         let gtTypeCalibParam = this.domain.gtType.manageCalibByStatus;
         let gtStatusIn = [ 'IE', 'IS', 'IC' ];
-        if (gtTypeCalibParam == "N") {
+        if (gtTypeCalibParam == "N" || !gtTypeCalibParam) {
             return true;
         } else if (gtTypeCalibParam == "I" && !gtStatusIn.includes(this.domain.gtSelectRow.gtStatusCode)) {
             let warning = this.vari[0].CANNOT_PERFORM_CALIBRATION;

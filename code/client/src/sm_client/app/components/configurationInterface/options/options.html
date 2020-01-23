@@ -175,6 +175,30 @@
                             </div>
                         </fieldset>
                     </div>
+                    <!-- <div class="col-md-7 col-sm-7 col-xs-7 ">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border">{{vm.vari[0].EMAIL}}</legend>
+                            <div class="row">
+                                <div class="col-md-11 col-sm-11 col-xs-11">
+                                    <label style="float:right">{{vm.vari[0].ENABLED_EMAIL_NOTIFICATION_FOR_MANUFACTURING_PLAN_WHEN_ROUTING_IS_SUPPRESSED}}</label>
+                                </div>
+                                <div class="col-md-1 col-sm-1 col-xs-1">
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.ActivateWoRouteEmail"/>
+                                </div>
+                            </div>
+                            <div class="row" >
+                                <div class="col-sm-6">
+                                    <label style="float:right">{{vm.vari[0].EMAIL_TEMPLATE}}</label>
+                                </div>
+                                <div class="col-sm-6">
+                                    <input type="text" class="form-control"  ng-change="vm.valueChanged()" ng-model="vm.interfaceAgentOptionsData.EmailTemplateWoRoute" ng-disabled="vm.screenIsViewOnly"/>
+                                    <span ng-click="vm.openNotificationTemplateFind()"
+                                        style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                        class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div> -->
                     <div class="col-md-12">
                         <fieldset class="scheduler-border">
                             <legend class="scheduler-border">{{vm.vari[0].WIP_OPERATIONS}}</legend>
@@ -563,7 +587,35 @@
                         </fieldset>
                     </div>
                 </div>
+                <!-- <div class="row margin-btn-rows">
+                    <div class="col-md-6 col-sm-6 col-xs-6 ">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border">{{vm.vari[0].EMAIL}}</legend>
+                            <div class="row">
+                                <div class="col-md-11 col-sm-11 col-xs-11">
+                                    <label style="float:right">{{vm.vari[0].ENABLED_EMAIL_NOTIFICATION_FOR_MANUFACTURING_PLAN_WHEN_ROUTING_IS_SUPPRESSED}}</label>
+                                </div>
+                                <div class="col-md-1 col-sm-1 col-xs-1">
+                                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.interfaceAgentOptionsData.ActivateWoRouteEmail"/>
+                                </div>
+                            </div>
+                            <div class="row" >
+                                <div class="col-sm-6">
+                                    <label style="float:right">{{vm.vari[0].EMAIL_TEMPLATE}}</label>
+                                </div>
+                                <div class="col-sm-6">
+                                    <input type="text" class="form-control"  ng-change="vm.valueChanged()" ng-model="vm.interfaceAgentOptionsData.EmailTemplateWoRoute" ng-disabled="vm.screenIsViewOnly"/>
+                                    <span ng-click="vm.openNotificationTemplateFind()"
+                                        style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                        class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div> -->
             </div>
         </div>
     </div>
 </div>
+
+<tipnotificationtemplatefindform lang="vm.vari[0]" pagescope="vm" ></tipnotificationtemplatefindform>

@@ -4,6 +4,7 @@ import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
 import lodash from 'lodash';
 import GridController from '../../grid/grid.controller';
+import { openNotificationTemplateFindForm } from '../../common/notificationTemplateFindForm/notificationTemplateFindForm.controller';
 
 class optionsController extends configurationInterface {
     constructor(optionsService, dataService, $state, configurationInterfacedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -16,6 +17,7 @@ class optionsController extends configurationInterface {
         this.queryData = {};
         this.interfaceAgentOptionsData = {};
         this.outboundAgentOptionsData = {};
+        this.messageDialogBoxService = messageDialogBoxService;
         this.gridAgentWipOperationContainer = this.enums.GRID_AGENT_WIP_OPERATION_CONTAINER;
         //this.getActiveRecords();
         if ($stateParams) {
@@ -130,6 +132,10 @@ class optionsController extends configurationInterface {
         if (this.queryData.agentType == 'Vendor' && this.queryData.mrpType == 'ORACLE') {
             return this.saveVendor();
         }
+        // if (this.interfaceAgentOptionsData && this.interfaceAgentOptionsData.ActivateWoRouteEmail && this.interfaceAgentOptionsData.ActivateWoRouteEmail == "T" &&
+        //  (this.interfaceAgentOptionsData.EmailTemplateWoRoute == null || this.interfaceAgentOptionsData.EmailTemplateWoRoute == undefined) ) {
+        //     return this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_EMAIL_TEMPLATE_OR_DEACTIVATE_EMAIL_NOTIFICATION, this.enums.MESSAGE_DIALOG_BOX.OK);
+        // }
         let agentOptionsString = this.queryData.interfaceOptionsString;
         let agentOptionsJson = JSON.parse(agentOptionsString);
         let allowedSnColumns = [ 'InvOrg',
@@ -226,6 +232,17 @@ class optionsController extends configurationInterface {
             }
             console.log(JSON.stringify(data.data.agentInfoList));
         });
+    }
+
+    openNotificationTemplateFind() {
+        openNotificationTemplateFindForm(this, 'INT_WO_ROUTE');
+    }
+
+    notificationTemplateGridClickOK(template) {
+        if (template) {
+            this.interfaceAgentOptionsData.emailTemplateWO = template.description;
+            this.valueChanged();
+        }
     }
 }
 
