@@ -14,6 +14,8 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  table_not_exists EXCEPTION;
+  pragma exception_init(table_not_exists, -00942);
 BEGIN
   filename := 'o190718d';
   res := update_begin_step(filename, '7.10.10');
@@ -28,16 +30,22 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate 
-	  'Create Table AC_EXPORT_CLASSIFICATION (
-	    EXPORT_CLASSIFICATION VARCHAR2(50 char) NOT NULL,
-		EXPORT_CLASSIFICATION_DESC VARCHAR2(255 char),
-		R_STATUS VARCHAR2(1 char) NOT NULL,
-		BUSINESS_UNIT VARCHAR2(3 char) NOT NULL
-	  )'; 
+	  
+	   BEGIN
+	   EXECUTE IMMEDIATE 'SELECT COUNT(*) FROM AC_EXPORT_CLASSIFICATION';
+	   EXCEPTION
+		  WHEN table_not_exists THEN 
+			Execute Immediate 
+			'Create Table AC_EXPORT_CLASSIFICATION (
+			EXPORT_CLASSIFICATION VARCHAR2(50 char) NOT NULL,
+			EXPORT_CLASSIFICATION_DESC VARCHAR2(255 char),
+			R_STATUS VARCHAR2(1 char) NOT NULL,
+			BUSINESS_UNIT VARCHAR2(3 char) NOT NULL
+			)'; 
 
-	  Execute Immediate
-	  'ALTER TABLE AC_EXPORT_CLASSIFICATION ADD CONSTRAINT AC_EXPORT_CLASSIFICATION_PK PRIMARY KEY (EXPORT_CLASSIFICATION, BUSINESS_UNIT)';
+			Execute Immediate
+			'ALTER TABLE AC_EXPORT_CLASSIFICATION ADD CONSTRAINT AC_EXPORT_CLASSIFICATION_PK PRIMARY KEY (EXPORT_CLASSIFICATION, BUSINESS_UNIT)';
+	   END;
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

@@ -15,6 +15,8 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  table_not_exists EXCEPTION;
+  pragma exception_init(table_not_exists, -00942);
 BEGIN
   filename := 'o190805c';
   res := update_begin_step(filename, '7.10.10');
@@ -29,20 +31,25 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate 
-	  'CREATE TABLE CH_TYPE_EXT (
-	    CH_TYPE_PK number(10,0) NOT NULL,
-	    BUSINESS_UNIT varchar2(3 char) NOT NULL,
-	    TYPE_CODE varchar2(2 char) NOT NULL,
-	    TYPE_REV number(10,0) NOT NULL,
-	    USE_EMAIL_FOR_CH varchar2(1 char) DEFAULT ''T'',
-	    NOTI_TEMPLT_ESCALATION varchar2(100 char) DEFAULT ''Default CH Escalation Template'',
-	    NOTI_TEMPLT_WARN_USER varchar2(100 char) DEFAULT ''Default CH Escalation Template'',
-	    NOTI_TEMPLT_REASSIGNED varchar2(100 char) DEFAULT ''Default CH Notification Template''
-	  )'; 
+	  BEGIN
+	   EXECUTE IMMEDIATE 'SELECT COUNT(*) FROM CH_TYPE_EXT';
+	   EXCEPTION
+		  WHEN table_not_exists THEN 
+		   Execute Immediate 
+		   'CREATE TABLE CH_TYPE_EXT (
+			CH_TYPE_PK number(10,0) NOT NULL,
+			BUSINESS_UNIT varchar2(3 char) NOT NULL,
+			TYPE_CODE varchar2(2 char) NOT NULL,
+			TYPE_REV number(10,0) NOT NULL,
+			USE_EMAIL_FOR_CH varchar2(1 char) DEFAULT ''T'',
+			NOTI_TEMPLT_ESCALATION varchar2(100 char) DEFAULT ''Default CH Escalation Template'',
+			NOTI_TEMPLT_WARN_USER varchar2(100 char) DEFAULT ''Default CH Escalation Template'',
+			NOTI_TEMPLT_REASSIGNED varchar2(100 char) DEFAULT ''Default CH Notification Template''
+		    )'; 
 
-	  Execute Immediate
-	  'ALTER TABLE CH_TYPE_EXT ADD CONSTRAINT CH_TYPE_EXT_PK PRIMARY KEY (CH_TYPE_PK)';
+		   Execute Immediate
+		   'ALTER TABLE CH_TYPE_EXT ADD CONSTRAINT CH_TYPE_EXT_PK PRIMARY KEY (CH_TYPE_PK)';
+	   END; 
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

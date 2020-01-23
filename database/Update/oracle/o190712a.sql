@@ -16,6 +16,7 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  v_column_exists number := 0;
 BEGIN
   filename := 'o190712a';
   res := update_begin_step(filename, '7.10.10');
@@ -30,8 +31,14 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'alter table INT_SN_TRANS_TMP add SN_TRANS_TMP_ID number(10,0)';
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'SN_TRANS_TMP_ID'
+		  and upper(table_name) = 'INT_SN_TRANS_TMP';
+	  
+	  if (v_column_exists = 0) then
+		  execute immediate 'alter table INT_SN_TRANS_TMP add SN_TRANS_TMP_ID number(10,0)';
+	  end if;
 	  
 	  Execute Immediate
 	  'update INT_SN_TRANS_TMP set SN_TRANS_TMP_ID = rownum';
