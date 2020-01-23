@@ -1,4 +1,4 @@
-// LINT_TAG B4C8D0D1982283CB746661EF13CBE6A06857414F72F628DCC1975989B2881EE9
+// LINT_TAG 68E11D5F3D6C69260F97E021E422573E444AFF042B2366A1780ED5C485F86B12
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -497,6 +497,8 @@ class RIResultController extends ReceivingInspectionController {
                     }).catch((err) => {
                         reject(err);
                     });
+                } else {
+                    resolve(true);
                 }
             }).catch((err) => {
                 reject(err);
