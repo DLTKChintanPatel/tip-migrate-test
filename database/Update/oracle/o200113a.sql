@@ -15,8 +15,8 @@ DECLARE
   filename varchar(10);
   res NUMBER;
   v_column_exists number := 0;
-  table_not_exists EXCEPTION;
-  pragma exception_init(table_not_exists, -00942);
+  already_exists exception;
+  pragma exception_init(already_exists, -955);
 BEGIN
   filename := 'o200113a';
   res := update_begin_step(filename, '10.0.0.09');
@@ -31,22 +31,17 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  
-	  
 	  Select count(*) into v_column_exists
 		from user_tab_cols
 		where upper(column_name) = 'SAVE_PUBLIC'
 		  and upper(table_name) = 'Q_SAVED_QUERY';
-	  
 	  if (v_column_exists = 0) then
-		  Execute Immediate 'ALTER TABLE Q_SAVED_QUERY ADD SAVE_PUBLIC VARCHAR2(1 CHAR) DEFAULT ''F'' NOT NULL';	  
+		Execute Immediate
+		'ALTER TABLE Q_SAVED_QUERY ADD SAVE_PUBLIC VARCHAR2(1 CHAR) DEFAULT ''F'' NOT NULL';	 
 	  end if;
-
-	   BEGIN
-	   EXECUTE IMMEDIATE 'SELECT COUNT(*) FROM Q_SAVED_QUERY_SEC_GRP_REL';
-	   EXCEPTION
-		  WHEN table_not_exists THEN 
-			  Execute Immediate
+	 
+	  begin
+		  Execute Immediate
 		  'CREATE TABLE Q_SAVED_QUERY_SEC_GRP_REL (
 			Q_SAVED_QUERY_SEC_GRP_REL_PK NUMBER(10, 0) NOT NULL,
 			Q_SAVED_QUERY_ID NUMBER(10, 0) NOT NULL,
@@ -62,7 +57,11 @@ BEGIN
 
 		  Execute Immediate
 		  'CREATE OR REPLACE TRIGGER Q_SAVED_QUERY_SEC_GRP_REL_TR BEFORE INSERT ON Q_SAVED_QUERY_SEC_GRP_REL FOR EACH ROW WHEN ((NEW.Q_SAVED_QUERY_SEC_GRP_REL_PK IS NULL) OR (NEW.Q_SAVED_QUERY_SEC_GRP_REL_PK < 1)) BEGIN :NEW.Q_SAVED_QUERY_SEC_GRP_REL_PK := Q_SAVED_QUERY_SEC_GRP_REL_SEQ.NEXTVAL; END;';
-	   END; 
+	  
+	  exception
+		  WHEN already_exists THEN
+			NULL; -- suppresses ORA-00955 exception
+		end;
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------

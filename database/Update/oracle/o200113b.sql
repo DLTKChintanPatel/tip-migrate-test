@@ -33,9 +33,9 @@ BEGIN
 		from user_tab_cols
 		where upper(column_name) = 'SAVE_PUBLIC'
 		  and upper(table_name) = 'Q_SAVED_QUERY';
-	  
 	  if (v_column_exists = 0) then
-		  Execute Immediate 'ALTER TABLE TCM_SETUP ADD AUTO_GEN_LABEL VARCHAR2(1 CHAR) DEFAULT ''F'' NOT NULL';	  
+		  Execute Immediate
+		  'ALTER TABLE TCM_SETUP ADD AUTO_GEN_LABEL VARCHAR2(1 CHAR) DEFAULT ''F'' NOT NULL';	  
 	  end if;
 	  
 	  -- ----------------------------------------------------------------------

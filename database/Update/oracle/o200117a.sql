@@ -32,12 +32,12 @@ BEGIN
 		Execute Immediate
 		'UPDATE STG_VENDOR SET HOST_MRP_TYPE = ''TIPQA'' WHERE HOST_MRP_TYPE IS NULL';
 		Execute Immediate
-		'ALTER TABLE STG_VENDOR MODIFY HOST_MRP_TYPE VARCHAR2(12 char) DEFAULT ''TIPQA'' NOT NULL';
+		'ALTER TABLE STG_VENDOR MODIFY HOST_MRP_TYPE VARCHAR2(12 char) DEFAULT ''TIPQA''';
 		
 		Execute Immediate
 		'UPDATE STG_PROJECT SET HOST_MRP_TYPE = ''TIPQA'' WHERE HOST_MRP_TYPE IS NULL';
 		Execute Immediate
-		'ALTER TABLE STG_PROJECT MODIFY HOST_MRP_TYPE VARCHAR2(12 char) DEFAULT ''TIPQA'' NOT NULL';
+		'ALTER TABLE STG_PROJECT MODIFY HOST_MRP_TYPE VARCHAR2(12 char) DEFAULT ''TIPQA''';
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
