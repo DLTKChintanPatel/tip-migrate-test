@@ -1,4 +1,4 @@
-// LINT_TAG A85531051A4172D1620D9CA9D447538F5C130A0083271FF8AC4656DC02B8BBC2
+// LINT_TAG 6C0A724BECAE3812430B31F2913D5BE890FBB6729BE44AA22E707E78A8F92F86
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,7 @@ public class SupplierCaTransaction {
     private String businessUnit;
     private long casn;
     private String caNumber;
+    private String caStatus;
     private String supplier;
     private String siteCode;
     private String partNumber;
@@ -31,6 +32,9 @@ public class SupplierCaTransaction {
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date processDateCca;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date processDateDis;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateResponseReceived;
@@ -73,6 +77,8 @@ public class SupplierCaTransaction {
         this.caFlwActionDue = (Date)queryResult[13];
         this.caSummary = (String)queryResult[14];
         this.useDateResponseReceived = (String)queryResult[15];
+        this.processDateDis = (Date)queryResult[16];
+        this.caStatus = (String)queryResult[17];
     }
 
 
@@ -203,7 +209,22 @@ public class SupplierCaTransaction {
     public void setUseDateResponseReceived(String useDateResponseReceived) {
         this.useDateResponseReceived = useDateResponseReceived;
     }
-    
+
+    public Date getProcessDateDis() {
+        return processDateDis;
+    }
+
+    public void setProcessDateDis(Date processDateDis) {
+        this.processDateDis = processDateDis;
+    }
+
+    public String getCaStatus() {
+        return caStatus;
+    }
+
+    public void setCaStatus(String caStatus) {
+        this.caStatus = caStatus;
+    }
     
     public Boolean isLateResponse() {
         Boolean result = false; 
