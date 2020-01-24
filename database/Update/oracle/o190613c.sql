@@ -15,6 +15,8 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  already_exists exception;
+  pragma exception_init(already_exists, -955);
 BEGIN
   filename := 'o190613c';
   res := update_begin_step(filename, '7.10.9');
@@ -29,14 +31,22 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate 
-	  'create table SN_BOM_LOWER_EXT (
-	    SN_BOM_LOWER_PK number(10,0) NOT NULL,
-		TRACE_BY_INVENTORY_ITEM_NUMBER varchar2(1 char) DEFAULT (''F'') NOT NULL
-	  )'; 
+	  BEGIN
+	   
+		  Execute Immediate 
+		  'create table SN_BOM_LOWER_EXT (
+			SN_BOM_LOWER_PK number(10,0) NOT NULL,
+			TRACE_BY_INVENTORY_ITEM_NUMBER varchar2(1 char) DEFAULT (''F'') NOT NULL
+		  )'; 
 
-	  Execute Immediate
-	  'alter table SN_BOM_LOWER_EXT add CONSTRAINT SN_BOM_LOWER_EXT_PK PRIMARY KEY (SN_BOM_LOWER_PK)';
+		  Execute Immediate
+		  'alter table SN_BOM_LOWER_EXT add CONSTRAINT SN_BOM_LOWER_EXT_PK PRIMARY KEY (SN_BOM_LOWER_PK)';
+		  
+		  exception
+		  WHEN already_exists THEN
+			NULL; -- suppresses ORA-00955 exception
+			 
+	  END;
 	
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

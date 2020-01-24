@@ -15,6 +15,8 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  already_exists exception;
+  pragma exception_init(already_exists, -957);
 BEGIN
   filename := 'o190619b';
   res := update_begin_step(filename, '7.10.9');
@@ -29,11 +31,15 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'ALTER TABLE G_PROJECT RENAME COLUMN PROJECT_ID TO HOST_PROJECT_ID';
+	  begin
+		Execute IMMEDIATE 'ALTER TABLE G_PROJECT RENAME COLUMN PROJECT_ID TO HOST_PROJECT_ID';
+		exception
+		WHEN already_exists THEN
+		NULL;
+	  end;
 	  
 	  Execute Immediate
-	  'ALTER TABLE G_PROJECT MODIFY HOST_PROJECT_ID number(10, 0) NULL';
+	  'ALTER TABLE G_PROJECT MODIFY HOST_PROJECT_ID number(10, 0)';
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

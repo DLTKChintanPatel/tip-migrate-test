@@ -14,6 +14,7 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  v_column_exists number := 0;
 BEGIN
   filename := 'o190626c';
   res := update_begin_step(filename, '7.10.9');
@@ -28,9 +29,15 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'ALTER TABLE STG_VENDOR_SITES ADD HOST_SITE_ID varchar2(40 char)';
-	
+	  
+		Select count(*) into v_column_exists
+			from user_tab_cols
+			where upper(column_name) = 'HOST_SITE_ID'
+			and upper(table_name) = 'STG_VENDOR_SITES';
+			  
+		if (v_column_exists = 0) then
+			Execute Immediate 'ALTER TABLE STG_VENDOR_SITES ADD HOST_SITE_ID varchar2(40 char)';  
+		end if;
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
