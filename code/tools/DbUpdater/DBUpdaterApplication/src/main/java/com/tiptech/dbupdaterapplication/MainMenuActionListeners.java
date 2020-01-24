@@ -27,6 +27,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
 import java.util.StringJoiner;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
 import java.util.logging.Level;
@@ -50,31 +51,7 @@ public class MainMenuActionListeners implements ActionListener {
                 new CreateNewDatabase(mainMenu);
                 break;
             case "update":
-                if(updateDatabaseThread != null) {
-                    showError("Updating database is already in progress. Please Wait for it to finish");
-                    return;
-                }
-                updateDatabaseThread = new Thread() {
-                    public void run() {
-                        try {
-                            mainMenu.enableDisableUpdateButton(false);
-//                            boolean successfullyUpdated = 
-                            update();
-//                            if(successfullyUpdated) {
-//                                String latestVersion = mainMenu.getTipQaVersion();
-//                                DatabaseConnection.updateTipQaVersion(latestVersion);
-//                            }
-                        } catch (Throwable ex) {
-                            Logger.getLogger(MainMenuActionListeners.class.getName()).log(Level.SEVERE, null, ex);
-                        } finally {
-                            Log.appendLineBreak();
-                            updateDatabaseThread = null;
-                            mainMenu.checkVersion(false);
-                        }
-
-                    }
-                };
-                updateDatabaseThread.start();
+                processUpdateDatabase();
                 break;
             case "connect":
                 if(connectDatabaseThread != null) {
@@ -116,31 +93,94 @@ public class MainMenuActionListeners implements ActionListener {
                 licenseDatabaseThread.start();
                 break;
             case "compare":
-            {
-                if(compareDatabaseThread != null) {
-                    showError("Comparing database is already in progress. Please Wait for it to finish");
-                    return;
-                }
-                compareDatabaseThread = new Thread() {
-                    public void run() {
-                        try {
-                            compareDatabase();
-                        } catch (Throwable ex) {
-                            Logger.getLogger(MainMenuActionListeners.class.getName()).log(Level.SEVERE, null, ex);
-                        } finally {
-                            Log.appendLineBreak();
-                            compareDatabaseThread = null;
-                        }
 
-                    }
-                };
-                compareDatabaseThread.start();
-            }
+//                if(compareDatabaseThread != null) {
+//                    showError("Comparing database is already in progress. Please Wait for it to finish");
+//                    return;
+//                }
+//                compareDatabaseThread = new Thread() {
+//                    public void run() {
+//                        try {
+//                            compareDatabase();
+//                        } catch (Throwable ex) {
+//                            Logger.getLogger(MainMenuActionListeners.class.getName()).log(Level.SEVERE, null, ex);
+//                        } finally {
+//                            Log.appendLineBreak();
+//                            compareDatabaseThread = null;
+//                        }
+//
+//                    }
+//                };
+//                compareDatabaseThread.start();
+                processCompareDatabase();
                 break;
-
             default:
                 break;
         }
+    }
+
+    private void processCompareDatabase() {
+        (new DbUpdaterSwingWorker() {
+
+            @Override
+            protected Object doInBackground() throws Exception {
+                mainMenu.enableDisableCompareButton(false);
+                compareDatabase(this);
+                String res = "Finished Execution";
+                return res;
+            }
+            @Override
+            protected void process(List chunks) {
+                int i = (int) chunks.get(chunks.size()-1);
+                System.out.println(i);
+                MainMenu.progressBar.setValue(i);
+            }
+
+            @Override
+            protected void done() {
+                try {
+                    MainMenu.completeProgressBar();
+                    mainMenu.enableDisableCompareButton(true);
+                    Log.appendLineBreak();
+                }
+                catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
+
+        }).execute();
+    }
+
+    private void processUpdateDatabase() {
+        (new DbUpdaterSwingWorker() {
+
+            @Override
+            protected Object doInBackground() throws Exception {
+                mainMenu.enableDisableUpdateButton(false);
+                update(this);
+                String res = "Finished Execution";
+                return res;
+            }
+            @Override
+            protected void process(List chunks) {
+                int i = (int) chunks.get(chunks.size()-1);
+                System.out.println(i);
+                MainMenu.progressBar.setValue(i);
+            }
+
+            @Override
+            protected void done() {
+                try {
+                    MainMenu.completeProgressBar();
+                    mainMenu.enableDisableUpdateButton(true);
+                    Log.appendLineBreak();
+                }
+                catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
+
+        }).execute();
     }
 
 
@@ -207,7 +247,9 @@ public class MainMenuActionListeners implements ActionListener {
         }
     }
 
-    private void compareDatabase() throws Throwable {
+    private void compareDatabase(DbUpdaterSwingWorker swingWorker) throws Exception {
+        MainMenu.progressBar.setIndeterminate(true);
+        MainMenu.progressBar.setVisible(true);
         Log.appendLog("\n");
         Log.appendLog("Reading database properties for comparing database and hibernate files...\n\n");
         List<File> list = new ArrayList<>();
@@ -232,7 +274,8 @@ public class MainMenuActionListeners implements ActionListener {
 
         Log.appendLog("Reading hibernate files. It will take few minutes.\n");
 
-        Log.appendLog("Finding domain jar.\n");
+        //Log.appendLog("Finding domain jar.\n");
+        MainMenu.progressBar.setString("Finding domain jar");
         for(File file : listOfFiles) {
             if(file.getName().toLowerCase().contains("tipqadatamodel")) {
                 Log.appendLog("Domain jar is found. \n");
@@ -242,16 +285,17 @@ public class MainMenuActionListeners implements ActionListener {
                     xmlFolderPath = xmlFolderPath.replaceAll("\\\\","/");
                 } 
                 File createDir = new File(xmlFolderPath);
-                boolean successfullyCreatedDir = createDir.mkdirs();
-                if(!successfullyCreatedDir) {
+                boolean hasWritePermission = createDir.canWrite();
+                if(!hasWritePermission) {
                     showError(Settings.os.contains("linux") ? Settings.ErrorMessage.PERMISSION_ERROR_LINUX.getValue() :
                             Settings.ErrorMessage.PERMISSION_ERROR_WINDOWS.getValue() );
                     return;
                 }
-                System.out.println(successfullyCreatedDir);
+                createDir.mkdirs();
                 final JarFile jar = new JarFile(file);
                 final Enumeration<JarEntry> entries = jar.entries();
-                Log.appendLog("Reading and copying hibernate files... \n");
+               // Log.appendLog("Reading and copying hibernate files... \n");
+                MainMenu.progressBar.setString("Copying hibernate files");
                 while(entries.hasMoreElements()) {
                     JarEntry entry = entries.nextElement();
                     final String name = entry.getName();
@@ -317,9 +361,13 @@ public class MainMenuActionListeners implements ActionListener {
         HashMap<String, HashMap<String, DatabaseColumnProperties> >  sourceDatabase =  getSourceDatabaseProperties ();
         List<String> tableMismatch = new ArrayList<>();
 
+
         ConnectionSettings connectionSettings = DatabaseConnection.generateConnection();
         String databaseType = connectionSettings.getDatabaseType();
         Log.appendLog("Comparing database properties for the database "+connectionSettings.getDatabaseName()+" and hibernates files.\n");
+
+        MainMenu.initiateProgressBar(list.size());
+        AtomicInteger counter = new AtomicInteger();
 
         list.forEach((file) -> {
             try {
@@ -415,7 +463,7 @@ public class MainMenuActionListeners implements ActionListener {
                 }
 
                 List<String> misMatchList  = new ArrayList<>();
-                Log.appendLog("Comparing table: " + tableName + "\n");
+                //Log.appendLog("Comparing table: " + tableName + "\n");
                 HashMap<String, DatabaseColumnProperties> sourceColumnProperty =  sourceDatabase.get(tableName);
                 if(sourceColumnProperty == null) {
                     tableMismatch.add(tableName);
@@ -532,6 +580,9 @@ public class MainMenuActionListeners implements ActionListener {
             catch (Exception ex) {
                 Log.appendLog("File Parsing Error " + file.getName(), ex);
                 ex.printStackTrace();
+            } finally {
+                counter.getAndIncrement();
+                swingWorker.publish(counter.get());
             }
         });
 
@@ -577,6 +628,7 @@ public class MainMenuActionListeners implements ActionListener {
             Log.appendLog("Fetching properties of tables from connected database.\n");
             while (tableResults.next()) {
                 String tableName =  tableResults.getString(3);
+                MainMenu.progressBar.setString("Reading table properties " + tableName);
                 ResultSet columnResultSet = metadata.getColumns(catalogName, schemaName, tableName, null);
                 HashMap<String, DatabaseColumnProperties>  tableProperTies = new HashMap<>();
                 while (columnResultSet.next()) {
@@ -665,10 +717,10 @@ public class MainMenuActionListeners implements ActionListener {
         }
     }
 
-    private boolean update() {
+    private boolean update(DbUpdaterSwingWorker swingWorker) {
         ConnectionSettings connectionSettings = DatabaseConnection.generateConnection();
         try {
-            DatabaseConnection.runSQLScripts(connectionSettings,connectionSettings.getDatabaseType(),"Update");
+            DatabaseConnection.runSQLScripts(connectionSettings,connectionSettings.getDatabaseType(),"Update", swingWorker);
             Log.appendLog("Database update process has been completed.");
             return true;
         } catch (Exception ex) {
@@ -678,7 +730,6 @@ public class MainMenuActionListeners implements ActionListener {
                         "Error",
                         JOptionPane.ERROR_MESSAGE);
                 Log.appendLog("Error Updating ", ex);
-
             } else if(!"SQL error".equals(ex.getMessage())) {
                 Log.appendLog("Connection Rejected", ex);
             }

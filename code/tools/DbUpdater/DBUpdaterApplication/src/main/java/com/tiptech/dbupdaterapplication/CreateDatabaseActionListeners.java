@@ -27,13 +27,10 @@ import java.util.Enumeration;
 import java.util.List;
 import java.util.jar.JarEntry;
 import java.util.jar.JarFile;
-import java.util.logging.Level;
-import java.util.logging.Logger;
 
 public class CreateDatabaseActionListeners implements ActionListener {
     private CreateNewDatabase createNewDatabaseGUI;
     private MainMenu mainMenu;
-    private Thread createNewDatabaseThread;
 
     public CreateDatabaseActionListeners(CreateNewDatabase createNewDatabase, MainMenu mainMenu) {
         this.createNewDatabaseGUI = createNewDatabase;
@@ -54,24 +51,7 @@ public class CreateDatabaseActionListeners implements ActionListener {
                 break;
             case "finish":
                 createNewDatabaseGUI.dispose();
-                if(createNewDatabaseThread != null) {
-                    showError("Database Creating is already in progress. Please Wait for it to finish");
-                    return;
-                }
-                createNewDatabaseThread = new Thread() {
-                    public void run() {
-                        try {
-                            performFinishButtonClick();
-                        } catch (Throwable ex) {
-                            Logger.getLogger(MainMenuActionListeners.class.getName()).log(Level.SEVERE, null, ex);
-                            Log.appendLog("Error occurred while creating new database.\n", ex);
-                        } finally {
-                            createNewDatabaseThread = null;
-                        }
-
-                    }
-                };
-                createNewDatabaseThread.start();
+                performFinishButtonClick();
                 break;
             case "newuser":
                 perFormNewUserCheckboxClick();
@@ -175,6 +155,39 @@ public class CreateDatabaseActionListeners implements ActionListener {
     }
 
     private void performFinishButtonClick() {
+        (new DbUpdaterSwingWorker() {
+
+            @Override
+            protected Object doInBackground() throws Exception {
+                createDatabase(this);
+                String res = "Finished Execution";
+                return res;
+            }
+
+            @Override
+            protected void process(List chunks) {
+                int i = (int) chunks.get(chunks.size()-1);
+                MainMenu.progressBar.setValue(i);
+            }
+
+            @Override
+            protected void done() {
+                try {
+                    MainMenu.completeProgressBar();
+                }
+                catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
+        }).execute();
+    }
+
+    private void createDatabase(DbUpdaterSwingWorker swingWorker) {
+
+        MainMenu.progressBar.setIndeterminate(true);
+        MainMenu.progressBar.setVisible(true);
+        MainMenu.progressBar.setString("Creating Database");
+
         String databaseType = String.valueOf(createNewDatabaseGUI.getDatabaseType().getSelectedItem());
         String hostName = createNewDatabaseGUI.getHostName().getText();
         String databaseName = createNewDatabaseGUI.getDatabaseName().getText();
@@ -236,19 +249,23 @@ public class CreateDatabaseActionListeners implements ActionListener {
 
             Log.appendLog("The database " + databaseName + " has been created successfully.\n");
 
+            MainMenu.progressBar.setString("Creating tables from hibernate file");
             
             currentStep = "creating database table from hibernate";
             createDatabaseTablesFromHibernateFiles(connectionSettings);
 
+            MainMenu.progressBar.setString(null);
+            MainMenu.progressBar.setIndeterminate(false);
+
             currentStep = "executing scripts";
             if("default".equalsIgnoreCase(schemaType)) {
                 Log.appendLog("Executing scripts from default schema type.\n");
-                DatabaseConnection.runSQLScripts(connectionSettings,databaseType,"Default");
+                DatabaseConnection.runSQLScripts(connectionSettings,databaseType,"Default", swingWorker);
             }
             else if("demo".equalsIgnoreCase(schemaType)) {
                 Log.appendLog("Executing scripts from default and demo schema type.\n");
-                DatabaseConnection.runSQLScripts(connectionSettings,databaseType,"Default");
-                DatabaseConnection.runSQLScripts(connectionSettings,databaseType,"Demo");
+                DatabaseConnection.runSQLScripts(connectionSettings,databaseType,"Default", swingWorker);
+                DatabaseConnection.runSQLScripts(connectionSettings,databaseType,"Demo", swingWorker);
             } else {
                 showError("Schema Type "+ schemaType + " Not Implemented");
                 return;
@@ -266,7 +283,7 @@ public class CreateDatabaseActionListeners implements ActionListener {
                 try {
                     DatabaseConnection.saveConnection(connectionSettings);
                     mainMenu.checkConnection();
-                    mainMenu.checkVersion();
+                    mainMenu.checkVersion(false);
                 } catch (Exception e) {
                     Log.appendLog("Error Saving Connection : "+ e.getMessage(), e);
                 }
@@ -286,7 +303,6 @@ public class CreateDatabaseActionListeners implements ActionListener {
         } finally {
             Log.appendLineBreak();
         }
-        createNewDatabaseGUI.dispose();
     }
 
     private String userSqlForMsSql(String username, String password) {

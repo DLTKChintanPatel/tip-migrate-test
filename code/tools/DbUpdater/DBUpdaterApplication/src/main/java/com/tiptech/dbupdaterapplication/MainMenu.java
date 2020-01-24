@@ -1,6 +1,8 @@
 // LINT_TAG A134861F72526C1C4E14491C1778656944EC3947515B39D29C485C3154C1CA69
 package com.tiptech.dbupdaterapplication;
 
+import com.tiptech.tipqadatamodel.util.StringHelper;
+
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -105,14 +107,12 @@ public class MainMenu extends JFrame {
 
         leftPanel.add(directory);
 
-
-
         logs = new TextArea();
-        logs.setBounds(5,90,445,400);
+        logs.setBounds(5,90,445,430);
         logs.setEditable(false);
         progressBar = new JProgressBar(0, 100);
         progressBar.setValue(0);
-        progressBar.setBounds(5, 500, 445, 25);
+        progressBar.setBounds(5, 530, 445, 25);
         progressBar.setStringPainted(true);
         progressBar.setVisible(false);
         leftPanel.add(progressBar);
@@ -120,13 +120,15 @@ public class MainMenu extends JFrame {
         return leftPanel;
     }
     
-    public static void initiatePbar(int max){
+    public static void initiateProgressBar(int max){
         progressBar.setValue(0);
         progressBar.setMaximum(max);
-        progressBar.setVisible(true);;
+        progressBar.setVisible(true);
+        progressBar.setIndeterminate(false);
+        progressBar.setString(null);
     }
-    
-    public static void comPlete(){
+
+    public static void completeProgressBar(){
         progressBar.setVisible(false);
     }
 
@@ -180,6 +182,10 @@ public class MainMenu extends JFrame {
     
     public void enableDisableUpdateButton(boolean enable) {
         updateDatabaseButton.setEnabled(enable);
+    }
+
+    public void enableDisableCompareButton(boolean enable) {
+        compareDatabaseButton.setEnabled(enable);
     }
 
     public String checkVersion() {
