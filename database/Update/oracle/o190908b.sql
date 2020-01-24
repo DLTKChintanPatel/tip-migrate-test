@@ -12,8 +12,11 @@ set serveroutput on;
 whenever sqlerror exit sql.sqlcode;
 
 DECLARE 
+  v_sql LONG;
   filename varchar(10);
   res NUMBER;
+  already_exists exception;
+  pragma exception_init(already_exists, -955);
 BEGIN
   filename := 'o190908b';
   res := update_begin_step(filename, '7.10.11');
@@ -34,8 +37,13 @@ BEGIN
 	  Execute Immediate
 	  'ALTER TABLE TCM_INVENTORY MODIFY INVENTORY_ITEM_NUMBER VARCHAR2(60 char)';
 	  
-	  Execute Immediate
-	  'CREATE UNIQUE INDEX TCM_INVENTORY0001 ON TCM_INVENTORY (INVENTORY_ITEM_NUMBER,BUSINESS_UNIT)';
+	  begin
+		v_sql := 'CREATE UNIQUE INDEX TCM_INVENTORY0001 ON TCM_INVENTORY (INVENTORY_ITEM_NUMBER,BUSINESS_UNIT)';
+		execute immediate v_sql;
+	  exception
+		WHEN already_exists THEN
+	      NULL; -- suppresses ORA-00955 exception
+	  end;
 	  
 	  Execute Immediate
 	  'ALTER TABLE TCM_INVENTORY_HIST MODIFY INVENTORY_ITEM_NUMBER VARCHAR2(60 char)';
