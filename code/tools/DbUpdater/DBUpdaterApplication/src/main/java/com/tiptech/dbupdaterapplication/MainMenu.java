@@ -1,13 +1,13 @@
 // LINT_TAG A134861F72526C1C4E14491C1778656944EC3947515B39D29C485C3154C1CA69
 package com.tiptech.dbupdaterapplication;
 
-import com.tiptech.tipqadatamodel.util.StringHelper;
-
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JProgressBar;
 import javax.swing.JTextField;
 import java.awt.Cursor;
 import java.awt.Font;
@@ -15,10 +15,10 @@ import java.awt.TextArea;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.io.File;
+import java.net.URL;
 import java.sql.Connection;
 import java.sql.ResultSet;
 import java.util.Scanner;
-import javax.swing.JProgressBar;
 
 
 public class MainMenu extends JFrame {
@@ -47,6 +47,11 @@ public class MainMenu extends JFrame {
 
     private void createGui() {
         setDefaultCloseOperation(EXIT_ON_CLOSE);
+        URL iconURL = getClass().getResource("/Images/TIPQA.png");
+        if(iconURL != null) {
+            ImageIcon icon = new ImageIcon(iconURL);
+            setIconImage(icon.getImage());
+        }
         setVisible(true);
         setLayout(null);
         setResizable(false);
@@ -179,13 +184,28 @@ public class MainMenu extends JFrame {
         connectToDatabaseButton.setEnabled(true);
         return isConnected;
     }
+
+    public void enableDisableCreateDatabaseButton(boolean enable) {
+        createNewDatabaseButton.setEnabled(enable);
+    }
     
     public void enableDisableUpdateButton(boolean enable) {
         updateDatabaseButton.setEnabled(enable);
+        enableDisableConnectionButton(enable);
+    }
+
+    public void enableDisableApplyLicenseButton(boolean enable) {
+        applyLicenceButton.setEnabled(enable);
+        enableDisableConnectionButton(enable);
     }
 
     public void enableDisableCompareButton(boolean enable) {
         compareDatabaseButton.setEnabled(enable);
+        enableDisableConnectionButton(enable);
+    }
+
+    public void enableDisableConnectionButton(boolean enable) {
+        connectToDatabaseButton.setEnabled(enable);
     }
 
     public String checkVersion() {

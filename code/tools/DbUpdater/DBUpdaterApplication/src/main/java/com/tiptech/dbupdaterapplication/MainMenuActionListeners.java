@@ -14,6 +14,7 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
@@ -36,10 +37,6 @@ import java.util.logging.Logger;
 
 public class MainMenuActionListeners implements ActionListener {
     private MainMenu mainMenu;
-    private Thread updateDatabaseThread =  null;
-    private Thread connectDatabaseThread =  null;
-    private Thread licenseDatabaseThread =  null;
-    private Thread compareDatabaseThread =  null;
     public MainMenuActionListeners(MainMenu mainMenu) {
         this.mainMenu = mainMenu;
     }
@@ -54,69 +51,53 @@ public class MainMenuActionListeners implements ActionListener {
                 processUpdateDatabase();
                 break;
             case "connect":
-                if(connectDatabaseThread != null) {
-                    showError("Connecting database is already in progress. Please Wait for it to finish");
-                    return;
+                try {
+                    new ConnectToDatabase(mainMenu);
+                } catch (Throwable ex) {
+                    Logger.getLogger(MainMenuActionListeners.class.getName()).log(Level.SEVERE, null, ex);
                 }
-                connectDatabaseThread = new Thread() {
-                    public void run() {
-                        try {
-                            new ConnectToDatabase(mainMenu);
-                        } catch (Throwable ex) {
-                            Logger.getLogger(MainMenuActionListeners.class.getName()).log(Level.SEVERE, null, ex);
-                        } finally {
-                            connectDatabaseThread = null;
-                        }
-
-                    }
-                };
-                connectDatabaseThread.start();
                 break;
             case "license":
-                if(licenseDatabaseThread != null) {
-                    showError("Applying license is already in progress. Please Wait for it to finish");
-                    return;
-                }
-                licenseDatabaseThread = new Thread() {
-                    public void run() {
-                        try {
-                            applyLicense();
-                        } catch (Throwable ex) {
-                            Logger.getLogger(MainMenuActionListeners.class.getName()).log(Level.SEVERE, null, ex);
-                        } finally {
-                            Log.appendLineBreak();
-                            licenseDatabaseThread = null;
-                        }
-
-                    }
-                };
-                licenseDatabaseThread.start();
+                processApplyLicense();
                 break;
             case "compare":
-
-//                if(compareDatabaseThread != null) {
-//                    showError("Comparing database is already in progress. Please Wait for it to finish");
-//                    return;
-//                }
-//                compareDatabaseThread = new Thread() {
-//                    public void run() {
-//                        try {
-//                            compareDatabase();
-//                        } catch (Throwable ex) {
-//                            Logger.getLogger(MainMenuActionListeners.class.getName()).log(Level.SEVERE, null, ex);
-//                        } finally {
-//                            Log.appendLineBreak();
-//                            compareDatabaseThread = null;
-//                        }
-//
-//                    }
-//                };
-//                compareDatabaseThread.start();
                 processCompareDatabase();
                 break;
             default:
                 break;
         }
+    }
+
+    private void processApplyLicense() {
+        (new DbUpdaterSwingWorker() {
+
+            @Override
+            protected Object doInBackground() throws Exception {
+                mainMenu.enableDisableApplyLicenseButton(false);
+                applyLicense(this);
+                String res = "Finished Execution";
+                return res;
+            }
+            @Override
+            protected void process(List chunks) {
+                int i = (int) chunks.get(chunks.size()-1);
+                System.out.println(i);
+                MainMenu.progressBar.setValue(i);
+            }
+
+            @Override
+            protected void done() {
+                try {
+                    MainMenu.completeProgressBar();
+                    mainMenu.enableDisableApplyLicenseButton(true);
+                    Log.appendLineBreak();
+                }
+                catch (Exception e) {
+                    e.printStackTrace();
+                }
+            }
+
+        }).execute();
     }
 
     private void processCompareDatabase() {
@@ -184,7 +165,7 @@ public class MainMenuActionListeners implements ActionListener {
     }
 
 
-    private void applyLicense() {
+    private void applyLicense(DbUpdaterSwingWorker swingWorker) {
         FileDialog fd = new FileDialog(mainMenu);
         String currentDirectory = Settings.directory + "\\WEB-INF\\database_scripts";
         if(Settings.os.contains("linux")) {
@@ -199,7 +180,7 @@ public class MainMenuActionListeners implements ActionListener {
                 String content = new String(Files.readAllBytes(Paths.get(filePath)), StandardCharsets.UTF_8);
                 ConnectionSettings connectionSettings = DatabaseConnection.generateConnection();
                 DatabaseConnection.runSQLScripts(connectionSettings,
-                        connectionSettings.getDatabaseType(), "OtherScripts");
+                        connectionSettings.getDatabaseType(), "OtherScripts", swingWorker);
 
                 if (DatabaseConnection.TYPE_ORACLE
                         .equalsIgnoreCase(connectionSettings.getDatabaseType())) {

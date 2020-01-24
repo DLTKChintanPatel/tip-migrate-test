@@ -188,6 +188,7 @@ public class ConnectionGUI extends JFrame {
     private void changeLabels () {
         if(databaseType.getSelectedIndex() == 0) {
             databaseName.setEditable(isNewDatabase);
+            databaseNameLabel.setEnabled(isNewDatabase);
             if(isNewDatabase) {
                 databaseNameLabel.setText("Schema Name");
             } else {
@@ -197,6 +198,7 @@ public class ConnectionGUI extends JFrame {
             databaseName.setEditable(true);
             databaseNameLabel.setText("Database Name");
             dbaUsernameLabel.setText("Username");
+            databaseNameLabel.setEnabled(true);
         }
     }
 

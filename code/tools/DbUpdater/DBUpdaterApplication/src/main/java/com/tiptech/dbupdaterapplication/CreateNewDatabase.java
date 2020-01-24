@@ -1,6 +1,7 @@
 package com.tiptech.dbupdaterapplication;
 
 
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
@@ -11,6 +12,7 @@ import javax.swing.JTabbedPane;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
 import javax.swing.SwingConstants;
+import java.net.URL;
 
 
 public class CreateNewDatabase extends ConnectionGUI {
@@ -128,6 +130,12 @@ public class CreateNewDatabase extends ConnectionGUI {
         setLayout(null);
         setVisible(true);
         setResizable(false);
+
+        URL iconURL = getClass().getResource("/Images/TIPQA.png");
+        if(iconURL != null) {
+            ImageIcon icon = new ImageIcon(iconURL);
+            setIconImage(icon.getImage());
+        }
     }
 
     private JPanel createDatabaseOptionsPanel(CreateDatabaseActionListeners createDatabaseActionListeners) {

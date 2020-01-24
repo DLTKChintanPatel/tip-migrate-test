@@ -90,37 +90,6 @@ public class DatabaseConnection {
         Connection connection = DriverManager.getConnection(connectionUrl,userName,password);
         return  connection;
     }
-    
-    public static void runSQLScripts(ConnectionSettings connectionSettings,String databaseType, String directoryName) throws  Exception {
-       (new DbUpdaterSwingWorker() {
-            @Override
-            protected String doInBackground() throws Exception {
-                runSQLScripts(connectionSettings,databaseType, directoryName, this);
-                String res = "Finished Execution"; 
-                return res; 
-            } 
-  
-            @Override
-            protected void process(List chunks) {
-                int i = (int)chunks.get(chunks.size()-1);
-                MainMenu.progressBar.setValue(i);
-            } 
-  
-            @Override
-            protected void done() {
-                try {
-                    Log.appendLineBreak();
-                    MainMenu.completeProgressBar();
-                    Log.appendLog("Done of Swing");
-                }  
- 
-                catch (Exception e) {
-                    e.printStackTrace(); 
-                   // Log.appendLog("Exeption Done of Swing");
-                } 
-            } 
-        }).execute();
-    }
 
     public static void runSQLScripts(ConnectionSettings connectionSettings,String databaseType, String directoryName, DbUpdaterSwingWorker swingWorker) throws  Exception {
         if(connectionSettings == null) {

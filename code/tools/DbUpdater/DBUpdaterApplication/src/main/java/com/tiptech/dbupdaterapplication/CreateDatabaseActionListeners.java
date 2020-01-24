@@ -159,6 +159,7 @@ public class CreateDatabaseActionListeners implements ActionListener {
 
             @Override
             protected Object doInBackground() throws Exception {
+                mainMenu.enableDisableCreateDatabaseButton(false);
                 createDatabase(this);
                 String res = "Finished Execution";
                 return res;
@@ -174,6 +175,7 @@ public class CreateDatabaseActionListeners implements ActionListener {
             protected void done() {
                 try {
                     MainMenu.completeProgressBar();
+                    mainMenu.enableDisableCreateDatabaseButton(true);
                 }
                 catch (Exception e) {
                     e.printStackTrace();
