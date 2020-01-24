@@ -1,4 +1,4 @@
-// LINT_TAG 7476A426FE5A663B6B50C070EBAFF9E716773398D596265F6479CAA3C79EDD9D
+// LINT_TAG E6CAF918B1FE748754D9E5410C4BC9DE21C20490AA702D006057861B00889889
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -51,6 +51,8 @@ public class GRouteOperationSteps  extends DomainBase {
      private long opcodeRevision;
      private Long planNumber;
      private Long planRevision;
+     private String mrpRouteRev;
+     private String alternate;
      
      private String workCenterDesc;
 
@@ -298,6 +300,22 @@ public class GRouteOperationSteps  extends DomainBase {
 
     public void setPlanRevision(Long planRevision) {
         this.planRevision = (planRevision != null ? planRevision : 0L);
+    }
+
+    public String getMrpRouteRev() {
+        return mrpRouteRev;
+    }
+
+    public void setMrpRouteRev(String mrpRouteRev) {
+        this.mrpRouteRev = mrpRouteRev;
+    }
+
+    public String getAlternate() {
+        return alternate;
+    }
+
+    public void setAlternate(String alternate) {
+        this.alternate = alternate;
     }
 
     @Override

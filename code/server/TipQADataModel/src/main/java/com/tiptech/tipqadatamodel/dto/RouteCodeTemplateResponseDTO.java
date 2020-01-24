@@ -1,4 +1,4 @@
-// LINT_TAG F6E31878624D56B3D22D7C46535D17D7D0D89D89D9F761B690D78363ABE7ED5E
+// LINT_TAG BBD197A2FD7FE2476E5F92AA07F93D7BEAEF66256C29579775661EB64DADEEAC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,6 +33,8 @@ public class RouteCodeTemplateResponseDTO {
     private String hostOrganization;
     private long planNumber;
     private long planRevision;
+    private String mrpRouteRev;
+    private String alternate;
 
     public RouteCodeTemplateResponseDTO() {
     }
@@ -58,6 +60,8 @@ public class RouteCodeTemplateResponseDTO {
         this.hostOrganization = (String)element[17];
         this.planNumber = (element[18] != null)?((BigDecimal)element[18]).longValueExact() : 0;
         this.planRevision = (element[19] != null)?((BigDecimal)element[19]).longValueExact() : 0;
+        this.mrpRouteRev = (String)element[20];
+        this.alternate = (String)element[21];
     }
     
     
@@ -220,6 +224,22 @@ public class RouteCodeTemplateResponseDTO {
 
     public void setPlanRevision(long planRevision) {
         this.planRevision = planRevision;
+    }
+
+    public String getMrpRouteRev() {
+        return mrpRouteRev;
+    }
+
+    public void setMrpRouteRev(String mrpRouteRev) {
+        this.mrpRouteRev = mrpRouteRev;
+    }
+
+    public String getAlternate() {
+        return alternate;
+    }
+
+    public void setAlternate(String alternate) {
+        this.alternate = alternate;
     }
     
 }
