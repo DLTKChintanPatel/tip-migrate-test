@@ -15,6 +15,7 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  v_rocord_exists number := 0;
 BEGIN
   filename := 'm200108a';
   res := update_begin_step(filename, '10.0.0.09');
@@ -35,26 +36,45 @@ BEGIN
 		SET VALUE_TYPE = ''text''
 		WHERE ID IN (32, 33, 34)';
 
-		Execute Immediate
-		'INSERT INTO Q_OPERATION (ID, DISPLAY_KEY, Q_OP_GROUP_NAME, TEMPLATE, VALUE_TYPE, VALUE_ALLOWED)
-		  VALUES (''37'', ''TEXT_NOT_STARTS_WITH'', ''textfind'', ''col not like ''''snip%'''''', ''text'', ''T'')';
+		
 		  
-		Execute Immediate
-		'INSERT INTO Q_OPERATION (ID, DISPLAY_KEY, Q_OP_GROUP_NAME, TEMPLATE, VALUE_TYPE, VALUE_ALLOWED)
-		  VALUES (''38'', ''TEXT_NOT_CONTAIN'', ''textfind'', ''col not like ''''%snip%'''''', ''text'', ''T'')';
-
-		Execute Immediate
-		'INSERT INTO Q_OPERATION (ID, DISPLAY_KEY, Q_OP_GROUP_NAME, TEMPLATE, VALUE_TYPE, VALUE_ALLOWED)
-		  VALUES (''39'', ''TEXT_NOT_ENDS_WITH'', ''textfind'', ''col not like ''''%snip'''''', ''text'', ''T'')';
-
-		Execute Immediate
-		'INSERT INTO Q_OPERATION (ID, DISPLAY_KEY, Q_OP_GROUP_NAME, TEMPLATE, VALUE_TYPE, VALUE_ALLOWED)
-		  VALUES (''40'', ''TEXT_CONTAINED_IN_LIST'', ''textfind'', ''col in (snip)'', ''listtextfind'', ''T'')';
-
-		-- add location code to CA Quickfind
-		Execute Immediate
-		'INSERT INTO Q_TYPE_QUICKFIELD (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MODAL_NAME)
-		VALUES (''CA'', 62, 15, ''textfind'', ''locationFindForm'')';
+		  Select count(*) into v_rocord_exists from Q_OPERATION WHERE ID = 37;
+		  if (v_rocord_exists = 0) then
+			  Execute Immediate
+	          'INSERT INTO Q_OPERATION (ID, DISPLAY_KEY, Q_OP_GROUP_NAME, TEMPLATE, VALUE_TYPE, VALUE_ALLOWED)
+		      VALUES (''37'', ''TEXT_NOT_STARTS_WITH'', ''textfind'', ''col not like ''''snip%'''''', ''text'', ''T'')';
+		  end if;
+		  
+		  
+		Select count(*) into v_rocord_exists from Q_OPERATION WHERE ID = 38;
+		  if (v_rocord_exists = 0) then
+		    Execute Immediate
+		    'INSERT INTO Q_OPERATION (ID, DISPLAY_KEY, Q_OP_GROUP_NAME, TEMPLATE, VALUE_TYPE, VALUE_ALLOWED)
+		    VALUES (''38'', ''TEXT_NOT_CONTAIN'', ''textfind'', ''col not like ''''%snip%'''''', ''text'', ''T'')';
+		  end if;
+		  
+		  
+		Select count(*) into v_rocord_exists from Q_OPERATION WHERE ID = 39;
+		  if (v_rocord_exists = 0) then
+		    Execute Immediate
+		    'INSERT INTO Q_OPERATION (ID, DISPLAY_KEY, Q_OP_GROUP_NAME, TEMPLATE, VALUE_TYPE, VALUE_ALLOWED)
+		    VALUES (''39'', ''TEXT_NOT_ENDS_WITH'', ''textfind'', ''col not like ''''%snip'''''', ''text'', ''T'')';
+		  end if;
+		  
+		  
+		Select count(*) into v_rocord_exists from Q_OPERATION WHERE ID = 40;
+		  if (v_rocord_exists = 0) then
+		    Execute Immediate
+		    'INSERT INTO Q_OPERATION (ID, DISPLAY_KEY, Q_OP_GROUP_NAME, TEMPLATE, VALUE_TYPE, VALUE_ALLOWED)
+		    VALUES (''40'', ''TEXT_CONTAINED_IN_LIST'', ''textfind'', ''col in (snip)'', ''listtextfind'', ''T'')';
+		  end if;
+		  
+		Select count(*) into v_rocord_exists  from Q_TYPE_QUICKFIELD where Q_TYPE = 'CA' AND Q_FIELD_ID = 62;
+		  if (v_rocord_exists = 0) then
+		    Execute Immediate
+		   'INSERT INTO Q_TYPE_QUICKFIELD (Q_TYPE, Q_FIELD_ID, Q_ORDER, Q_OP_GROUP_NAME, MODAL_NAME)
+		   VALUES (''CA'', 62, 15, ''textfind'', ''locationFindForm'')';
+		  end if;
 
 		-- Location Code
 		Execute Immediate

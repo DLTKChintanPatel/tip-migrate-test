@@ -14,6 +14,7 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  v_rocord_exists number := 0;
 BEGIN
   filename := 'm200107b';
   res := update_begin_step(filename, '10.0.0.09');
@@ -29,29 +30,58 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 
-		Execute Immediate
-		'INSERT INTO AC_MENU_WEB (MENU_ID,MODULE_TYPE,MODULE_SEQ,PARENT_MENU_ID,MENU_TYPE,MENU_ITEM,MENU_ITEM_DESC) VALUES (245,''GT'',41,238,''S'',NULL,''ASSET'')';
-
-		Execute Immediate
-		'INSERT INTO AC_MENU_WEB (MENU_ID,MODULE_TYPE,MODULE_SEQ,PARENT_MENU_ID,MENU_TYPE,MENU_ITEM,MENU_ITEM_DESC) VALUES (342,''GT'',42,245,''F'',''frmGtInactiveToolsRpt'',''INACTIVE_ASSETS'')';
-
-		Execute Immediate
-		'INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC) VALUES(241, ''GT'', 43, 245, ''F'', ''frmGtOverdueToolsRpt'', ''OVERDUE_TOOLS'')';
-
-		Execute Immediate
-		'INSERT INTO AC_MENU_WEB (MENU_ID,MODULE_TYPE,MODULE_SEQ,PARENT_MENU_ID,MENU_TYPE,MENU_ITEM,MENU_ITEM_DESC) VALUES (242,''GT'',34,239,''F'',''frmGtCalibHistRpt'',''CALIBRATION_HISTORY'')';
-
-		Execute Immediate
-		'INSERT INTO AC_MENU_WEB (MENU_ID,MODULE_TYPE,MODULE_SEQ,PARENT_MENU_ID,MENU_TYPE,MENU_ITEM,MENU_ITEM_DESC) VALUES (280,''GT'',46,245,''F'',''frmGtCurrInUseRpt'',''ASSETS_CURRENTLY_IN_USE'')';
-
-		Execute Immediate
-		'INSERT INTO AC_MENU_WEB (MENU_ID,MODULE_TYPE,MODULE_SEQ,PARENT_MENU_ID,MENU_TYPE,MENU_ITEM,MENU_ITEM_DESC) VALUES (459,''GT'',44,245,''F'',''frmReprintRpt'',''REPRINT_RECEIPTS'')';
-
-		Execute Immediate
-		'INSERT INTO AC_MENU_WEB (MENU_ID,MODULE_TYPE,MODULE_SEQ,PARENT_MENU_ID,MENU_TYPE,MENU_ITEM,MENU_ITEM_DESC) VALUES (677,''GT'',36,239,''F'',''frmGtPmHistRpt'',''PM History'')';
-
-		Execute Immediate
-		'INSERT INTO AC_MENU_WEB (MENU_ID,MODULE_TYPE,MODULE_SEQ,PARENT_MENU_ID,MENU_TYPE,MENU_ITEM,MENU_ITEM_DESC) VALUES (337,''GT'',45,245,''F'',''frmGtHistInUseRpt'',''ASSET_HISTORY'')';
+	Select count(*) into v_rocord_exists from AC_MENU_WEB where MENU_ID = 245;
+		  if (v_rocord_exists = 0) then
+			  Execute Immediate
+		     'INSERT INTO AC_MENU_WEB (MENU_ID,MODULE_TYPE,MODULE_SEQ,PARENT_MENU_ID,MENU_TYPE,MENU_ITEM,MENU_ITEM_DESC) VALUES (245,''GT'',41,238,''S'',NULL,''ASSET'')';
+		  end if;
+		  
+		  
+	Select count(*) into v_rocord_exists from AC_MENU_WEB where MENU_ID = 342;
+		  if (v_rocord_exists = 0) then
+		     Execute Immediate
+		     'INSERT INTO AC_MENU_WEB (MENU_ID,MODULE_TYPE,MODULE_SEQ,PARENT_MENU_ID,MENU_TYPE,MENU_ITEM,MENU_ITEM_DESC) VALUES (342,''GT'',42,245,''F'',''frmGtInactiveToolsRpt'',''INACTIVE_ASSETS'')';
+		  end if;
+		  
+	 Select count(*) into v_rocord_exists from AC_MENU_WEB where MENU_ID = 241;
+		  if (v_rocord_exists = 0) then
+		     Execute Immediate
+	         'INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC) VALUES
+		     (241, ''GT'', 43, 245, ''F'', ''frmGtOverdueToolsRpt'', ''OVERDUE_TOOLS'')';
+		  end if;
+		  
+	 Select count(*) into v_rocord_exists from AC_MENU_WEB where MENU_ID = 242;
+		  if (v_rocord_exists = 0) then
+		     Execute Immediate
+		     'INSERT INTO AC_MENU_WEB (MENU_ID,MODULE_TYPE,MODULE_SEQ,PARENT_MENU_ID,MENU_TYPE,MENU_ITEM,MENU_ITEM_DESC) VALUES (242,''GT'',34,239,''F'',''frmGtCalibHistRpt'',''CALIBRATION_HISTORY'')';
+		  end if;
+		  
+		  
+	Select count(*) into v_rocord_exists from AC_MENU_WEB where MENU_ID = 280;
+		  if (v_rocord_exists = 0) then
+		    Execute Immediate
+		    'INSERT INTO AC_MENU_WEB (MENU_ID,MODULE_TYPE,MODULE_SEQ,PARENT_MENU_ID,MENU_TYPE,MENU_ITEM,MENU_ITEM_DESC) VALUES (280,''GT'',46,245,''F'',''frmGtCurrInUseRpt'',''ASSETS_CURRENTLY_IN_USE'')';
+		  end if;
+		  
+		  
+     Select count(*) into v_rocord_exists from AC_MENU_WEB where MENU_ID = 459;
+		  if (v_rocord_exists = 0) then
+		  Execute Immediate
+		  'INSERT INTO AC_MENU_WEB (MENU_ID,MODULE_TYPE,MODULE_SEQ,PARENT_MENU_ID,MENU_TYPE,MENU_ITEM,MENU_ITEM_DESC) VALUES (459,''GT'',44,245,''F'',''frmReprintRpt'',''REPRINT_RECEIPTS'')';
+		  end if;
+		  
+	 Select count(*) into v_rocord_exists from AC_MENU_WEB where MENU_ID = 677;
+		  if (v_rocord_exists = 0) then
+			 Execute Immediate
+		     'INSERT INTO AC_MENU_WEB (MENU_ID,MODULE_TYPE,MODULE_SEQ,PARENT_MENU_ID,MENU_TYPE,MENU_ITEM,MENU_ITEM_DESC) VALUES (677,''GT'',36,239,''F'',''frmGtPmHistRpt'',''PM History'')';
+		  end if;
+		  
+		  
+	  Select count(*) into v_rocord_exists from AC_MENU_WEB where MENU_ID = 677;
+		  if (v_rocord_exists = 0) then
+		     Execute Immediate
+		     'INSERT INTO AC_MENU_WEB (MENU_ID,MODULE_TYPE,MODULE_SEQ,PARENT_MENU_ID,MENU_TYPE,MENU_ITEM,MENU_ITEM_DESC) VALUES (337,''GT'',45,245,''F'',''frmGtHistInUseRpt'',''ASSET_HISTORY'')';
+		  end if;
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
