@@ -1,4 +1,4 @@
-// LINT_TAG 65BC8F87D8C2434D33640D992B048B8993B89249273503EDD6125D30E7076721
+// LINT_TAG BAFE1290D5445B1839408C1BE8873C62B1C13553C7BC07688641A6B07853EF97
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2333,7 +2333,8 @@ public class InterfaceToTipQaDAO {
             GRouteCode routeCode = gRouteCodeDAO.getRouteCode(workOrder.getTemplateRouteCodeUsed(), businessUnits, workOrder.getTemplateRoutingSeqIdUsed(), workOrder.getTemplateRouteNumberUsed(),workOrder.getPlanNumber(), workOrder.getPlanRevision());
             List<GRouteOperationSteps> gOperationSteps = new ArrayList<>();
             if(routeCode != null) {
-                gOperationSteps.addAll(gRouteCodeDAO.getRouteOperationDetail(workOrder.getTemplateRouteCodeUsed(), routeCode.getRouteRev(), workOrder.getTemplateRoutingSeqIdUsed(), businessUnits, routeCode.getRouteNumber(),routeCode.getPlanNumber(), routeCode.getPlanRevision()));
+                gOperationSteps.addAll(gRouteCodeDAO.getRouteOperationDetail(workOrder.getTemplateRouteCodeUsed(), routeCode.getRouteRev(), workOrder.getTemplateRoutingSeqIdUsed(), businessUnits, routeCode.getRouteNumber(),routeCode.getPlanNumber(), routeCode.getPlanRevision(),
+                        routeCode.getMrpRouteRev(), routeCode.getAlternate()));
             }
             for(GRouteOperationSteps opSp : gOperationSteps) {
                 GWorkOrderOperationSteps gWorkOrderOperationSteps = new GWorkOrderOperationSteps();
@@ -4048,7 +4049,9 @@ public class InterfaceToTipQaDAO {
                 
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Routing record: " + stgRouting.getOperationCode(), logs);
                 GRouteCode gRouting = stgRoutingDAO.getGRouting(stgRouting.getRouteCode(), stgRouting.getRoutingSequenceId(), 1L, businessUnit );
-                List<GRouteOperationSteps> gRouteOperationStepsList = stgRoutingDAO.getRouteOperationStepsList(stgRouting.getRouteCode(), 1L, stgRouting.getStepOrder(), 1L, 0L, stgRouting.getRoutingSequenceId(), businessUnit);
+                List<GRouteOperationSteps> gRouteOperationStepsList = stgRoutingDAO.getRouteOperationStepsList(stgRouting.getRouteCode(), 1L, 
+                        stgRouting.getStepOrder(), 1L, 0L, stgRouting.getRoutingSequenceId(), businessUnit,
+                        stgRouting.getMrpRouteRev(), stgRouting.getMrpRouteRev());
 
                 Boolean newRecord = !(gRouting.getGRouteCodePk() > 0L);
 
@@ -4215,7 +4218,7 @@ public class InterfaceToTipQaDAO {
                         businessUnitList.add(gRouting.getBusinessUnit());
                         
                         List<GRouteOperationSteps> operationSteps = routeCodeDAO.getRouteOperationDetail(gRouting.getRouteCode(), prevRouteRevision, gRouting.getRoutingSequenceId(), businessUnitList, 
-                            gRouting.getRouteNumber(), gRouting.getPlanNumber(), gRouting.getPlanRevision());
+                            gRouting.getRouteNumber(), gRouting.getPlanNumber(), gRouting.getPlanRevision(), gRouting.getMrpRouteRev(), gRouting.getAlternate());
                         
                          for (GRouteOperationSteps op: gRouteOperationStepsList){
                              for(GRouteOperationSteps opstep : operationSteps){

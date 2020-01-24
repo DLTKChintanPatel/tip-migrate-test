@@ -1,4 +1,4 @@
-// LINT_TAG 4200F9ED8CCE60DBA2F6DC1BD09DC01263E73C3BC91F22F85AE08C7EB0F0317E
+// LINT_TAG E2CA40BD6A2A7E628EAFC747D8D0FDE98DA7B38FF6F3DDFC4DE096F450FC7F0A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -107,7 +107,7 @@ public class RoutingCodeService {
            List<String> buForRoutings = new ArrayList<>();
            buForRoutings.add(gRouteCode.getBusinessUnit());
            List<GRouteOperationSteps> operationSteps = routeCodeDAO.getRouteOperationDetail(req.getRouteCode(), req.getRouteRev(), req.getRoutingSequenceId(), buForRoutings, gRouteCode.getRouteNumber(),
-                   req.getPlanNumber(), req.getPlanRevision());
+                   req.getPlanNumber(), req.getPlanRevision(), gRouteCode.getMrpRouteRev(), gRouteCode.getAlternate());
            for(GRouteOperationSteps opstep : operationSteps){
                if(!StringHelper.isNullorEmpty(opstep.getWorkCenter())){
                    GWorkCenter wc = workCenterDAO.getWorkCenter(opstep.getWorkCenter(), businessUnitList);
@@ -175,6 +175,7 @@ public class RoutingCodeService {
                         op.setBusinessUnit(routeNew.getBusinessUnit());
                         op.setRouteNumber(routeNew.getRouteNumber());
                         op.setRoutingSequenceId(routeNew.getRoutingSequenceId());
+                         // TODO: TQ-1935
                         routeCodeDAO.saveOrUpdateRouteCodeOpStep(op, true);
                     }
                 }
@@ -183,7 +184,7 @@ public class RoutingCodeService {
                 businessUnitList.add(routeNew.getBusinessUnit());
                 response.setRouteCode(routeCodeDAO.getRouteCodeDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, "A", routeNew.getRouteNumber()));
                 response.setOperationSteps(routeCodeDAO.getRouteOperationDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, routeNew.getRouteNumber(),
-                        routeNew.getPlanNumber(), routeNew.getPlanRevision()));
+                        routeNew.getPlanNumber(), routeNew.getPlanRevision(), routeNew.getMrpRouteRev(), routeNew.getAlternate()));
             }
             
        }else{
@@ -222,13 +223,14 @@ public class RoutingCodeService {
                op.setRouteNumber(routeNew.getRouteNumber());
                op.setRoutingSequenceId(routeNew.getRoutingSequenceId());
                op.setBusinessUnit(routeNew.getBusinessUnit());
+                // TODO: TQ-1935
                routeCodeDAO.saveOrUpdateRouteCodeOpStep(op, true);
            }
            
            response.setRouteCode(routeCodeDAO.getRouteCodeDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, "A",
                    routeNew.getPlanNumber(), routeNew.getPlanRevision()));
            response.setOperationSteps(routeCodeDAO.getRouteOperationDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, routeNew.getRouteNumber(),
-                   routeNew.getPlanNumber(), routeNew.getPlanRevision()));
+                   routeNew.getPlanNumber(), routeNew.getPlanRevision(), routeNew.getMrpRouteRev(), routeNew.getAlternate()));
        }
        
        return response;
@@ -311,7 +313,7 @@ public class RoutingCodeService {
        businessUnitList.add( req.getBusinessUnit() );
        
        List<GRouteOperationSteps> operationList = routeCodeDAO.getRouteOperationDetail(req.getRouteCode().getRouteCode(), req.getRouteCode().getRouteRev(), req.getRouteCode().getRoutingSequenceId(), businessUnitList, req.getRouteCode().getRouteNumber(),
-               req.getRouteCode().getPlanNumber(), req.getRouteCode().getPlanRevision());
+               req.getRouteCode().getPlanNumber(), req.getRouteCode().getPlanRevision(), req.getRouteCode().getMrpRouteRev(), req.getRouteCode().getAlternate());
 
        GRouteCode routeOld = routeCodeDAO.getRouteCodeDetail(req.getRouteCode().getRouteCode(), req.getRouteCode().getRouteRev(), req.getRouteCode().getRoutingSequenceId(), businessUnitList, "I",
                req.getRouteCode().getPlanNumber(), req.getRouteCode().getPlanRevision());
@@ -330,6 +332,7 @@ public class RoutingCodeService {
             op.setRouteRev(routeOld.getRouteRev());
             op.setRouteCode(routeOld.getRouteCode());
             op.setRouteNumber(routeOld.getRouteNumber());
+             // TODO: TQ-1935
 
             routeCodeDAO.saveOrUpdateRouteCodeOpStep(op, true);
         }
@@ -337,7 +340,7 @@ public class RoutingCodeService {
         response.setRouteCode(routeCodeDAO.getRouteCodeDetail(routeOld.getRouteCode(), routeOld.getRouteRev(), routeOld.getRoutingSequenceId(), businessUnitList, "A",
                 routeOld.getPlanNumber(), routeOld.getPlanRevision()));
         response.setOperationSteps(routeCodeDAO.getRouteOperationDetail(routeOld.getRouteCode(), routeOld.getRouteRev(), routeOld.getRoutingSequenceId(), businessUnitList, routeOld.getRouteNumber(),
-                routeOld.getPlanNumber(), routeOld.getPlanRevision()));
+                routeOld.getPlanNumber(), routeOld.getPlanRevision(), routeOld.getMrpRouteRev(), routeOld.getAlternate()));
  
        return response;
    }
@@ -356,7 +359,7 @@ public class RoutingCodeService {
        List<GRouteOperationSteps> gOperationSteps = new ArrayList<>();
        if(!isNull(routeCodeObj)){
            gOperationSteps.addAll(routeCodeDAO.getRouteOperationDetail(req.getRouteCode(), routeCodeObj.getRouteRev(), req.getRoutingSequenceId(), businessUnitList, routeCodeObj.getRouteNumber(),
-                   routeCodeObj.getPlanNumber(), routeCodeObj.getPlanRevision()));
+                   routeCodeObj.getPlanNumber(), routeCodeObj.getPlanRevision(), routeCodeObj.getMrpRouteRev(), routeCodeObj.getAlternate()));
            response.setgRouteCode(routeCodeObj);
        }
        response.setOperationSteps(gOperationSteps);
@@ -397,6 +400,7 @@ public class RoutingCodeService {
             op.setRouteCode(routeNew.getRouteCode());
             op.setRouteNumber(routeNew.getRouteNumber());
             op.setRoutingSequenceId(routeNew.getRoutingSequenceId());
+             // TODO: TQ-1935
             op.setBusinessUnit(routeNew.getBusinessUnit());
             op.setGRouteOperationStepsPk(0);
             saveObjectList.add(op);

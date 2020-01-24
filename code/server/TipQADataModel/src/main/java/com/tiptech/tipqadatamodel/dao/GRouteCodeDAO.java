@@ -1,4 +1,4 @@
-// LINT_TAG 9CFCD908CDBAE8D884ADA5E82E97E2265E6303F1D93B2BC048BB0A5863215B25
+// LINT_TAG 45AF9678356BD19A251B34ED6B3708C0337CF401A71292BC48E410ECCBA6DFC0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -289,6 +289,63 @@ public class GRouteCodeDAO extends BaseDAO{
         return isSuccess;
     }
     
+    public static String getSQLToJoinRouteOperationStepsAndRouteCode(String routeCodeAlias, String routeStepAlias, boolean joinRouteOperationStep, String joinType) {
+        StringBuilder sql = new StringBuilder();
+        
+        if(joinType == null) {
+            joinType = "LEFT";
+        }
+        sql.append(" ");
+        sql.append(joinType).append(" JOIN ").append(joinRouteOperationStep ? "G_ROUTE_OPERATION_STEPS ":"G_ROUTE_CODE ");
+        
+        if(routeCodeAlias == null) {
+            routeCodeAlias = "G_ROUTE_CODE";
+        } else if (joinRouteOperationStep == false) {
+            sql.append(routeCodeAlias);
+        }
+        
+        if(routeStepAlias == null) {
+            routeStepAlias = "G_ROUTE_OPERATION_STEPS";
+        } else if (joinRouteOperationStep) {
+            sql.append(routeStepAlias);
+        }
+        List<String> associatedColumns = new ArrayList<>();
+        associatedColumns.add("ROUTE_CODE");
+        associatedColumns.add("BUSINESS_UNIT");
+        associatedColumns.add("ROUTE_REV");
+        associatedColumns.add("ROUTING_SEQUENCE_ID");
+        associatedColumns.add("PLAN_NUMBER");
+        associatedColumns.add("PLAN_REVISION");
+        
+        List<String> associatedNullableColumns = new ArrayList<>();
+        associatedNullableColumns.add("MRP_ROUTE_REV");
+        associatedNullableColumns.add("ALTERNATE");
+        String prefix = " ON ";
+        for(String column: associatedColumns) {
+            sql.append(prefix).append(getFormattedConditionToJoinRouteAndSteps(routeCodeAlias, routeStepAlias, column, false));
+            prefix = " AND ";
+        }
+        for(String column: associatedNullableColumns) {
+            sql.append(prefix).append(getFormattedConditionToJoinRouteAndSteps(routeCodeAlias, routeStepAlias, column, true));
+            prefix = " AND ";
+        }
+        return sql.toString();
+    }
+    
+    private static String getFormattedConditionToJoinRouteAndSteps(String routeCodeAlias, String routeStepAlias, String column, boolean isNullable) {
+        StringBuilder sql = new StringBuilder();
+        sql.append(" (");
+        sql.append(routeCodeAlias).append(".").append(column).append(" = ").append(routeStepAlias).append(".").append(column);
+        if(isNullable) {
+            sql.append(" || ( ")                                                                            // || (
+                    .append(routeCodeAlias).append(".").append(column).append(" IS NULL ")                  // G_ROUTE_CODE.COLUMN IS NULL
+                    .append(" AND ").append(routeStepAlias).append(".").append(column).append(" IS NULL ")  // AND G_ROUTE_OPREATION_STEPS.COLUMN IS NULL
+                    .append(" ) ");                                                                         // )
+        }
+        sql.append(") ");
+        return sql.toString();
+    }
+    
     public List<RoutingListDTO> getRouteCodeQuery (RoutingListRequestDTO req, List<String> businessUnitList){
 
         StringBuilder sql = new StringBuilder(512);
@@ -304,7 +361,7 @@ public class GRouteCodeDAO extends BaseDAO{
 //                || !StringHelper.isNullorEmpty(req.getToolNumber()) 
 //                || !StringHelper.isNullorEmpty(req.getWorkCenterDesc()) 
 //                || !StringHelper.isNullorEmpty(req.getSkillLevel())){
-            sql.append(" LEFT JOIN G_ROUTE_OPERATION_STEPS op ON (op.ROUTE_CODE = rc.ROUTE_CODE) AND op.BUSINESS_UNIT = rc.BUSINESS_UNIT AND op.ROUTE_REV = rc.ROUTE_REV AND op.ROUTING_SEQUENCE_ID = rc.ROUTING_SEQUENCE_ID AND op.PLAN_NUMBER = rc.PLAN_NUMBER AND op.PLAN_REVISION = rc.PLAN_REVISION ");
+            sql.append(GRouteCodeDAO.getSQLToJoinRouteOperationStepsAndRouteCode("rc", "op", true, null));
             sql.append(" LEFT JOIN G_WORK_CENTER ON (G_WORK_CENTER.WORK_CENTER = op.WORK_CENTER AND G_WORK_CENTER.BUSINESS_UNIT = op.BUSINESS_UNIT) ");
 //        }
 //        if(!StringHelper.isNullorEmpty(req.getWorkCenterDesc()))
@@ -671,7 +728,9 @@ public class GRouteCodeDAO extends BaseDAO{
         return response;
     }
     
-    public List<GRouteOperationSteps> getRouteOperationDetail (String routeCode,Long routeRev, Long routingSequenceId, List<String> businessUnitList, long routeNumber, Long planNumber, Long planRevision){
+    public List<GRouteOperationSteps> getRouteOperationDetail (String routeCode,Long routeRev, Long routingSequenceId,
+            List<String> businessUnitList, long routeNumber, Long planNumber, Long planRevision,
+            String mrpRouteRev, String alternate){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GRouteOperationSteps.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
@@ -681,6 +740,16 @@ public class GRouteCodeDAO extends BaseDAO{
         cr.add(Restrictions.eq("routingSequenceId", routingSequenceId)); 
         cr.add(Restrictions.eq("planNumber", planNumber));
         cr.add(Restrictions.eq("planRevision", planRevision));
+        if(mrpRouteRev != null) {
+            cr.add(Restrictions.eq("mrpRouteRev", mrpRouteRev));
+        } else {
+            cr.add(Restrictions.isNull("mrpRouteRev"));
+        }
+        if(alternate != null) {
+            cr.add(Restrictions.eq("alternate", alternate));
+        } else {
+            cr.add(Restrictions.isNull("alternate"));
+        }
         List<GRouteOperationSteps> RouteStepList = cr.list();   
         return RouteStepList;
     }
@@ -734,7 +803,8 @@ public class GRouteCodeDAO extends BaseDAO{
     }
     
     public List<GRouteOperationStepsDetailsDTO> getRouteOperationStepList(String routeCode, Long routeRev, Long routeNumber, 
-            Long routingSequenceId, String businessUnit, List<String> businessUnitList, Long planNumber, Long planRevision) {
+            Long routingSequenceId, String businessUnit, List<String> businessUnitList, Long planNumber, Long planRevision, 
+            String mrpRouteRev, String alternate) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" SELECT G_ROUTE_OPERATION_STEPS.STEP_ORDER, ");
         sql.append(" G_ROUTE_OPERATION_STEPS.STEP_ORDER_DESC, ");
@@ -757,7 +827,9 @@ public class GRouteCodeDAO extends BaseDAO{
         sql.append(" G_ROUTE_OPERATION_STEPS.REWORK_TYPE, ");
         sql.append(" G_ROUTE_OPERATION_STEPS.DEPT_CODE, ");
         sql.append(" G_ROUTE_OPERATION_STEPS.WORK_CENTER, ");
-        sql.append(" G_ROUTE_OPERATION_STEPS.PRIORITY_OVERRIDE_TYPE ");
+        sql.append(" G_ROUTE_OPERATION_STEPS.PRIORITY_OVERRIDE_TYPE, ");
+        sql.append(" G_ROUTE_OPERATION_STEPS.MRP_ROUTE_REV, ");
+        sql.append(" G_ROUTE_OPERATION_STEPS.ALTERNATE ");
         sql.append(" FROM G_ROUTE_OPERATION_STEPS  ");
         sql.append(" LEFT JOIN G_OPERATION ON (G_OPERATION.OPERATION_CODE = G_ROUTE_OPERATION_STEPS.OPERATION_CODE AND G_OPERATION.BUSINESS_UNIT IN (:businessUnitList) ) ");
         sql.append(" LEFT JOIN G_OPERATION_EXT ON (G_OPERATION.G_OPERATION_PK = G_OPERATION_EXT.G_OPERATION_PK) AND (G_ROUTE_OPERATION_STEPS.OPCODE_REVISION = G_OPERATION_EXT.REVISION)\n");
@@ -768,6 +840,16 @@ public class GRouteCodeDAO extends BaseDAO{
         sql.append(" AND       ( G_ROUTE_OPERATION_STEPS.ROUTING_SEQUENCE_ID = :routingSequenceId )  ");
         sql.append(" AND       ( G_ROUTE_OPERATION_STEPS.PLAN_NUMBER = :planNumber )  ");
         sql.append(" AND       ( G_ROUTE_OPERATION_STEPS.PLAN_REVISION = :planRevision )  ");
+        if(mrpRouteRev == null) {
+            sql.append(" AND       ( G_ROUTE_OPERATION_STEPS.MRP_ROUTE_REV IS NULL )  ");
+        } else {
+            sql.append(" AND       ( G_ROUTE_OPERATION_STEPS.MRP_ROUTE_REV = :mrpRouteRev )  ");
+        }
+        if(alternate == null) {
+            sql.append(" AND       ( G_ROUTE_OPERATION_STEPS.ALTERNATE IS NULL )  ");
+        } else {
+            sql.append(" AND       ( G_ROUTE_OPERATION_STEPS.ALTERNATE = :alternate )  ");
+        }
         sql.append(" AND ( (G_OPERATION.OPERATION_CODE IS NULL) OR "); // Since left join, operation code could be null
         sql.append(" (G_OPERATION.PLAN_NUMBER = G_ROUTE_OPERATION_STEPS.PLAN_NUMBER AND G_OPERATION.PLAN_REVISION = G_ROUTE_OPERATION_STEPS.PLAN_REVISION )");
         sql.append("  OR (G_ROUTE_OPERATION_STEPS.PLAN_NUMBER != 0 AND G_OPERATION_EXT.COMMON_OPERATION = 'T' AND (");
@@ -788,6 +870,12 @@ public class GRouteCodeDAO extends BaseDAO{
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("planNumber", planNumber);
         query.setParameter("planRevision", planRevision);
+        if(mrpRouteRev != null) {
+            query.setParameter("mrpRouteRev", mrpRouteRev);
+        } 
+        if(alternate != null) {
+            query.setParameter("alternate", alternate);
+        } 
         List<Object[]> result = query.list();
         List<GRouteOperationStepsDetailsDTO> response = new ArrayList<>();
         result.forEach(element -> {

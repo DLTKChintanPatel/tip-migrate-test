@@ -1,4 +1,4 @@
-// LINT_TAG 99B7AB8649656F95FB35C62CEE60A3B8559DF3675C4D5B81DCC3EF743DA2A12A
+// LINT_TAG 82D71DFABBF0E3F523D0799BF088E07704CCDC2FE1DC3910A4793E5ED15F3E9A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -127,7 +127,9 @@ public class StgRoutingDAO {
         return response;
     }
     
-    public List<GRouteOperationSteps> getRouteOperationStepsList (String routeCode, long routeNumber, Long stepOrder, long stepOrderSub, long hostItemId,  Long routingSequenceId, String businessUnit ) {
+    public List<GRouteOperationSteps> getRouteOperationStepsList (String routeCode, long routeNumber,
+            Long stepOrder, long stepOrderSub, long hostItemId,  Long routingSequenceId, String businessUnit,
+            String mrpRouteRev, String alternate ) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GRouteOperationSteps.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
@@ -139,7 +141,17 @@ public class StgRoutingDAO {
         cr.add(Restrictions.eq("routingSequenceId", routingSequenceId));
         cr.add(Restrictions.eq("planNumber", 0L));
         cr.add(Restrictions.eq("planRevision", 0L));
-//        cr.add(Restrictions.eq("routeRev", routeRev));
+        if(mrpRouteRev != null) {
+            cr.add(Restrictions.eq("mrpRouteRev", mrpRouteRev));
+        } else {
+            cr.add(Restrictions.isNull("mrpRouteRev"));
+        }
+        if(alternate != null) {
+            cr.add(Restrictions.eq("alternate", alternate));
+        } else {
+            cr.add(Restrictions.isNull("alternate"));
+        }
+//        cr.add(Restrictions.eq("routeRev", routeRev)); 
         List<GRouteOperationSteps> RouteStepList = cr.list();
 
         if (RouteStepList.size() == 0 ) {
@@ -153,6 +165,8 @@ public class StgRoutingDAO {
             routeOperationSteps.setRoutingSequenceId(routingSequenceId);
             routeOperationSteps.setPlanNumber(0L);
             routeOperationSteps.setPlanRevision(0L);
+            routeOperationSteps.setMrpRouteRev(mrpRouteRev);
+            routeOperationSteps.setAlternate(alternate);
             RouteStepList.add(routeOperationSteps);
 
         }
