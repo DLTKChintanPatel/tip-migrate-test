@@ -15,8 +15,8 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  table_not_exists EXCEPTION;
-  pragma exception_init(table_not_exists, -00942);
+  already_exists exception;
+  pragma exception_init(already_exists, -955);
 BEGIN
   filename := 'o190801d';
   res := update_begin_step(filename, '7.10.10');
@@ -31,25 +31,24 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  BEGIN
-	   EXECUTE IMMEDIATE 'SELECT COUNT(*) FROM DM_TYPE_EXT';
-	   EXCEPTION
-		  WHEN table_not_exists THEN 
-			Execute Immediate 
-			'CREATE TABLE DM_TYPE_EXT (
-			DM_TYPE_PK NUMBER(10,0) NOT NULL,
-			BUSINESS_UNIT VARCHAR2(3 char) NOT NULL,
-			TYPE_CODE VARCHAR2(2 char) NOT NULL,	
-			USE_EMAIL_FOR_DM VARCHAR2(1 char) DEFAULT ''T'',	
-			NOTI_TEMPLT_WARN_USER VARCHAR2(100 char) DEFAULT ''DEFAULT DM ESCALATION TEMPLATE'',
-			NOTI_TEMPLT_REASSIGNED VARCHAR2(100 char) DEFAULT ''DEFAULT DM NOTIFICATION TEMPLATE'',
-			NOTI_TEMPLT_ESCALATION VARCHAR2(100 char) DEFAULT ''DEFAULT DM ESCALATION TEMPLATE''
-			)'; 
+	   Begin
+		Execute Immediate
+		 'CREATE TABLE DM_TYPE_EXT (
+		DM_TYPE_PK NUMBER(10,0) NOT NULL,
+		BUSINESS_UNIT VARCHAR2(3 char) NOT NULL,
+		TYPE_CODE VARCHAR2(2 char) NOT NULL,	
+		USE_EMAIL_FOR_DM VARCHAR2(1 char) DEFAULT ''T'',	
+		NOTI_TEMPLT_WARN_USER VARCHAR2(100 char) DEFAULT ''DEFAULT DM ESCALATION TEMPLATE'',
+		NOTI_TEMPLT_REASSIGNED VARCHAR2(100 char) DEFAULT ''DEFAULT DM NOTIFICATION TEMPLATE'',
+		NOTI_TEMPLT_ESCALATION VARCHAR2(100 char) DEFAULT ''DEFAULT DM ESCALATION TEMPLATE''
+		)'; 
 
-			Execute Immediate
-			'ALTER TABLE DM_TYPE_EXT add constraint DM_TYPE_EXT_PK primary key (DM_TYPE_PK)';
-	   END;
-	  
+		Execute Immediate
+		'ALTER TABLE DM_TYPE_EXT add constraint DM_TYPE_EXT_PK primary key (DM_TYPE_PK)';
+		exception
+		  WHEN already_exists THEN
+			NULL; -- suppresses ORA-00955 exception
+		end;
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------

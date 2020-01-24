@@ -14,8 +14,8 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  table_not_exists EXCEPTION;
-  pragma exception_init(table_not_exists, -00942);
+  already_exists exception;
+  pragma exception_init(already_exists, -955);
 BEGIN
   filename := 'o190711d';
   res := update_begin_step(filename, '7.10.10');
@@ -31,11 +31,8 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 	  
-	  BEGIN
-	   EXECUTE IMMEDIATE 'SELECT COUNT(*) FROM STG_RECEIVER';
-	   EXCEPTION
-		  WHEN table_not_exists THEN 
-		   Execute Immediate 
+	  Begin
+		Execute Immediate 
 		   'CREATE TABLE STG_RECEIVER (
 			RECEIVER_ID NUMBER(10,0)  NOT NULL,
 			RECEIVER_NUM VARCHAR2(50 CHAR) NOT NULL,
@@ -97,8 +94,11 @@ BEGIN
 
 	      Execute Immediate
 	      'CREATE OR REPLACE TRIGGER STG_RECEIVER_TRG BEFORE INSERT ON STG_RECEIVER FOR EACH ROW WHEN ((NEW.RECEIVER_ID IS NULL) OR (NEW.RECEIVER_ID = 0)) BEGIN :NEW.RECEIVER_ID := STG_RECEIVER_SEQ.NEXTVAL; END;';
-	  
-	   END; 
+	  	  
+		exception
+		  WHEN already_exists THEN
+			NULL; -- suppresses ORA-00955 exception
+		end;
 	   
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

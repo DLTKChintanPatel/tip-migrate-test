@@ -15,8 +15,8 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  table_not_exists EXCEPTION;
-  pragma exception_init(table_not_exists, -00942);
+  already_exists exception;
+  pragma exception_init(already_exists, -955);
 BEGIN
   filename := 'o190715d';
   res := update_begin_step(filename, '7.10.10');
@@ -31,12 +31,8 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  
-	  BEGIN
-	   EXECUTE IMMEDIATE 'SELECT COUNT(*) FROM STG_WORK_ORDER_ROUTE_HEADER';
-	   EXCEPTION
-		  WHEN table_not_exists THEN 
-			Execute Immediate 
+	  Begin
+		Execute Immediate
 			'CREATE TABLE STG_WORK_ORDER_ROUTE_HEADER (
 			WORK_ORDER_ROUTE_HEADER_ID number(10,0) NOT NULL,
 			WORK_ORDER varchar2(50 char) NOT NULL,
@@ -65,13 +61,13 @@ BEGIN
 		   Execute Immediate 
 		   'CREATE OR REPLACE TRIGGER STG_WO_ROUTE_HEADER_SEQ_TR BEFORE INSERT ON STG_WORK_ORDER_ROUTE_HEADER FOR EACH ROW WHEN ((NEW.WORK_ORDER_ROUTE_HEADER_ID IS NULL) OR (NEW.WORK_ORDER_ROUTE_HEADER_ID = 0)) BEGIN :NEW.WORK_ORDER_ROUTE_HEADER_ID := STG_WO_ROUTE_HEADER_SEQ.NEXTVAL; END;';
 	  
-	   END;
-	   
-	  BEGIN
-	   EXECUTE IMMEDIATE 'SELECT COUNT(*) FROM STG_WORK_ORDER_OPERATION_STEPS';
-	   EXCEPTION
-		  WHEN table_not_exists THEN 
-			Execute Immediate 
+		exception
+		  WHEN already_exists THEN
+			NULL; -- suppresses ORA-00955 exception
+		end;
+	 
+	   Begin
+		Execute Immediate
 		    'CREATE TABLE STG_WORK_ORDER_OPERATION_STEPS (
 			WORK_ORDER_OPERATION_STEPS_ID number(10,0)  NOT NULL,
 			WORK_ORDER_ROUTE_HEADER_ID number(10,0) NOT NULL,
@@ -110,8 +106,11 @@ BEGIN
 
 		   Execute Immediate 
 		   'CREATE OR REPLACE TRIGGER STG_WO_OPERATION_STEPS_SEQ_TR BEFORE INSERT ON STG_WORK_ORDER_OPERATION_STEPS FOR EACH ROW WHEN ((NEW.WORK_ORDER_OPERATION_STEPS_ID IS NULL) OR (NEW.WORK_ORDER_OPERATION_STEPS_ID = 0)) BEGIN :NEW.WORK_ORDER_OPERATION_STEPS_ID := STG_WO_OPERATION_STEPS_SEQ.NEXTVAL; END;';
-	   END; 
-	   
+	    
+		exception
+		  WHEN already_exists THEN
+			NULL; -- suppresses ORA-00955 exception
+		end;
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------

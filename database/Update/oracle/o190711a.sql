@@ -14,8 +14,8 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  table_not_exists EXCEPTION;
-  pragma exception_init(table_not_exists, -00942);
+  already_exists exception;
+  pragma exception_init(already_exists, -955);
 BEGIN
   filename := 'o190711a';
   res := update_begin_step(filename, '7.10.10');
@@ -31,11 +31,8 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 	  
-	   BEGIN
-	   EXECUTE IMMEDIATE 'SELECT COUNT(*) FROM STG_SERIAL_NUM';
-	   EXCEPTION
-		  WHEN table_not_exists THEN 
-			Execute Immediate 
+	    Begin
+		Execute Immediate
 			  'CREATE TABLE STG_SERIAL_NUM (
 				SERIAL_NUM_ID NUMBER(10,0) NOT NULL,
 				RECEIVER_NUM VARCHAR2(50 CHAR) NOT NULL,
@@ -59,16 +56,18 @@ BEGIN
 				ACTION VARCHAR2(1 CHAR),
 				HOST_ORDER_NUMBER VARCHAR2(50 CHAR)
 			  )'; 
-		    
-			Execute Immediate
-		    'ALTER TABLE STG_SERIAL_NUM ADD CONSTRAINT STG_SERIAL_NUM_PK PRIMARY KEY(SERIAL_NUM_ID)';
+			  Execute Immediate
+		     'ALTER TABLE STG_SERIAL_NUM ADD CONSTRAINT STG_SERIAL_NUM_PK PRIMARY KEY(SERIAL_NUM_ID)';
 		  
-		    Execute Immediate 
-		    'CREATE SEQUENCE STG_SERIAL_NUM_SEQ MINVALUE 0 START WITH 1 INCREMENT BY 1 CACHE 20'; 
+		     Execute Immediate 
+		     'CREATE SEQUENCE STG_SERIAL_NUM_SEQ MINVALUE 0 START WITH 1 INCREMENT BY 1 CACHE 20'; 
 
-		    Execute Immediate
-		    'CREATE OR REPLACE TRIGGER STG_SERIAL_NUM_TRG BEFORE INSERT ON STG_SERIAL_NUM FOR EACH ROW WHEN ((NEW.SERIAL_NUM_ID IS NULL) OR (NEW.SERIAL_NUM_ID = 0)) BEGIN :NEW.SERIAL_NUM_ID := STG_SERIAL_NUM_SEQ.NEXTVAL; END;';
-	   END; 
+		     Execute Immediate
+		     'CREATE OR REPLACE TRIGGER STG_SERIAL_NUM_TRG BEFORE INSERT ON STG_SERIAL_NUM FOR EACH ROW WHEN ((NEW.SERIAL_NUM_ID IS NULL) OR (NEW.SERIAL_NUM_ID = 0)) BEGIN :NEW.SERIAL_NUM_ID := STG_SERIAL_NUM_SEQ.NEXTVAL; END;';
+		exception
+		  WHEN already_exists THEN
+			NULL; -- suppresses ORA-00955 exception
+		end;
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

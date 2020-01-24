@@ -15,8 +15,8 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
-  table_not_exists EXCEPTION;
-  pragma exception_init(table_not_exists, -00942);
+  already_exists exception;
+  pragma exception_init(already_exists, -955);
 BEGIN
   filename := 'o190715c';
   res := update_begin_step(filename, '7.10.10');
@@ -31,12 +31,9 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  BEGIN
-	   EXECUTE IMMEDIATE 'SELECT COUNT(*) FROM STG_WO_PICK_LIST';
-	   EXCEPTION
-		  WHEN table_not_exists THEN 
-			Execute Immediate 
-			'CREATE TABLE STG_WO_PICK_LIST (
+	  Begin
+		Execute Immediate
+		  'CREATE TABLE STG_WO_PICK_LIST (
 			WO_PICK_LIST_ID number(10,0) NOT NULL,
 			WORK_ORDER varchar2(50 char) NOT NULL,
 			PICKLIST_SEQ_NO number(14,4) NOT NULL,
@@ -75,8 +72,10 @@ BEGIN
 
 			Execute Immediate
 			'CREATE OR REPLACE TRIGGER STG_WO_PICK_LIST_TRG BEFORE INSERT ON STG_WO_PICK_LIST FOR EACH ROW WHEN ((NEW.WO_PICK_LIST_ID IS NULL) OR (NEW.WO_PICK_LIST_ID = 0)) BEGIN :NEW.WO_PICK_LIST_ID := STG_WO_PICK_LIST_SEQ.NEXTVAL; END;';
-
-	   END; 
+		exception
+		  WHEN already_exists THEN
+			NULL; -- suppresses ORA-00955 exception
+		end;
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
