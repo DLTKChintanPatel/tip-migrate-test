@@ -1,4 +1,4 @@
-// LINT_TAG 6BB94D10344CC51154CCA438D912597679A2823F4FE4AA858C03EFA39B54414F
+// LINT_TAG 9BD15FC02A4B1D55CCF130887D53A80A9A223AF28E94E7B3EC9E65443ABCC27E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImSetup;
@@ -179,7 +179,19 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("                G_WORK_ORDERS.TASK_ID, ");
         sql.append("                G_WORK_ORDERS.PROJECT_ID, ");
         sql.append("                G_WORK_ORDERS.WAREHOUSE, ");
-        sql.append("                SN_BOM_LOWER.SN_BOM_LOWER_PK ");
+        sql.append("                SN_BOM_LOWER.SN_BOM_LOWER_PK, ");
+        sql.append("                (SELECT SUM(TRANSACTION_QUANTITY) FROM G_LOT_TRANSACTIONS");
+        sql.append("                        WHERE (G_WORK_ORDERS.WAREHOUSE is null or G_WORK_ORDERS.WAREHOUSE = '' or WAREHOUSE = G_WORK_ORDERS.WAREHOUSE)");
+        sql.append("                            AND (G_WORK_ORDERS.PLANNING_GROUP is null or G_WORK_ORDERS.PLANNING_GROUP = '' or PLANNING_GROUP = G_WORK_ORDERS.PLANNING_GROUP)");
+        sql.append("                            AND (G_WORK_ORDERS.TASK_ID is null or TASK_ID = G_WORK_ORDERS.TASK_ID)");
+        sql.append("                            AND (G_WORK_ORDERS.PROJECT_ID is null or PROJECT_ID = G_WORK_ORDERS.PROJECT_ID)");
+        sql.append("                            AND BUSINESS_UNIT = SN_BOM_LOWER.BUSINESS_UNIT) LOT_AVAILABLE_QUANTITY, ") ;
+        sql.append("                (SELECT SUM(TRANSACTION_QUANTITY) FROM G_SN_TRANSACTIONS");
+        sql.append("                        WHERE (G_WORK_ORDERS.WAREHOUSE is null or G_WORK_ORDERS.WAREHOUSE = '' or WAREHOUSE = G_WORK_ORDERS.WAREHOUSE)");
+        sql.append("                            AND (G_WORK_ORDERS.PLANNING_GROUP is null or G_WORK_ORDERS.PLANNING_GROUP = '' or PLANNING_GROUP = G_WORK_ORDERS.PLANNING_GROUP)");
+        sql.append("                            AND (G_WORK_ORDERS.TASK_ID is null or TASK_ID = G_WORK_ORDERS.TASK_ID)");
+        sql.append("                            AND (G_WORK_ORDERS.PROJECT_ID is null or PROJECT_ID = G_WORK_ORDERS.PROJECT_ID)");
+        sql.append("                            AND BUSINESS_UNIT = SN_BOM_LOWER.BUSINESS_UNIT) SN_AVAILABLE_QUANTITY ") ;
         sql.append("FROM            SN_BOM_LOWER ");
         sql.append("                LEFT JOIN G_ITEM_MASTER ");
         sql.append("	   		ON (SN_BOM_LOWER.LL_PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ");
@@ -216,7 +228,7 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         return response;
     }
     
-    public List<AvailableMaterialRecordDTO> getAvailableMaterialList(String wareHouse, String planningGroup, Long taskId, Long projectId, List<String> businessUnitList) {
+    public List<AvailableMaterialRecordDTO> getAvailableMaterialList(String wareHouse, String planningGroup, Long taskId, Long projectId, List<String> businessUnitList, boolean isSnTransaction) {
         StringBuilder sql = new StringBuilder();
 
         sql.append("SELECT          G_SN_TRANSACTIONS.G_SN_TRANSACTIONS_PK, ");
@@ -228,14 +240,17 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("                G_SN_TRANSACTIONS.RACK, ");
         sql.append("                G_SN_TRANSACTIONS.BIN, ");
         sql.append("                G_SN_TRANSACTIONS.LOT_NUMBER, ");
-        sql.append("                G_SN_TRANSACTIONS.SERIALNUM, ");
         sql.append("                G_SN_TRANSACTIONS.PLANNING_GROUP, ");
         sql.append("                G_SN_TRANSACTIONS.TRANSACTION_QUANTITY, ");
-        sql.append("                G_LOT_TRANSACTIONS.EXPIRATION_DATE, ");
         sql.append("                G_PROJECT_TASK.TASK_NAME, ");
         sql.append("                G_WORK_ORDERS.PROJECT, ");
         sql.append("                G_PROJECT_TASK.G_PROJECT_TASK_PK, ");
-        sql.append("                G_WORK_ORDERS.G_WORK_ORDERS_PK ");
+        sql.append("                G_WORK_ORDERS.G_WORK_ORDERS_PK, ");
+        if (isSnTransaction) {
+            sql.append("                G_SN_TRANSACTIONS.SERIALNUM ");
+        } else {
+            sql.append("                G_LOT_TRANSACTIONS.EXPIRATION_DATE ");
+        }
         sql.append("FROM            G_SN_TRANSACTIONS ");
         sql.append("                LEFT JOIN G_PROJECT_TASK ");
         sql.append("	   		ON (G_PROJECT_TASK.TASK_ID = G_SN_TRANSACTIONS.TASK_ID ");
@@ -243,12 +258,6 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("                LEFT JOIN G_WORK_ORDERS ");
         sql.append("	   		ON (G_WORK_ORDERS.PROJECT_ID = G_SN_TRANSACTIONS.PROJECT_ID ");
         sql.append("	   			 AND G_WORK_ORDERS.BUSINESS_UNIT IN (:businessUnitList)) ");
-        sql.append("                LEFT JOIN G_LOT_TRANSACTIONS ");
-        sql.append("	   		ON (G_LOT_TRANSACTIONS.TASK_ID = G_SN_TRANSACTIONS.TASK_ID ");
-        sql.append("	   			 AND G_LOT_TRANSACTIONS.PROJECT_ID = G_SN_TRANSACTIONS.PROJECT_ID ");
-        sql.append("	   			 AND G_LOT_TRANSACTIONS.WAREHOUSE = G_SN_TRANSACTIONS.WAREHOUSE ");
-        sql.append("	   			 AND G_LOT_TRANSACTIONS.PLANNING_GROUP = G_SN_TRANSACTIONS.PLANNING_GROUP ");
-        sql.append("	   			 AND G_LOT_TRANSACTIONS.BUSINESS_UNIT = G_SN_TRANSACTIONS.BUSINESS_UNIT) ");
         sql.append("WHERE          G_SN_TRANSACTIONS.BUSINESS_UNIT IN (:businessUnitList) ");
         if (!StringHelper.isNullorEmpty(planningGroup)) {
             sql.append("           AND G_SN_TRANSACTIONS.PLANNING_GROUP = :planningGroup ");
@@ -263,8 +272,12 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
             sql.append("           AND G_SN_TRANSACTIONS.WAREHOUSE = :wareHouse ");
         }
         
+        String sqlQuery = sql.toString();
+        if (!isSnTransaction) {
+            sqlQuery = sqlQuery.replace("G_SN_TRANSACTIONS", "G_LOT_TRANSACTIONS");
+        }
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sqlQuery);
         query.setParameterList("businessUnitList", businessUnitList);
         if (!StringHelper.isNullorEmpty(planningGroup)) {
             query.setParameter("planningGroup", planningGroup);
@@ -282,7 +295,7 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         
         List<AvailableMaterialRecordDTO> response = new ArrayList<>();
         for(Object[] record: records) {
-            response.add(new AvailableMaterialRecordDTO(record));
+            response.add(new AvailableMaterialRecordDTO(record, isSnTransaction));
         }
         return response;
     }
