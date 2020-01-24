@@ -90,6 +90,16 @@
     <property name="routeNumber" type="java.lang.Long">
       <column name="ROUTE_NUMBER" precision="10" scale="0"/>
     </property>
+    <property name="mrpRouteRev" type="string">
+      <column name="MRP_ROUTE_REV" not-null="true">
+        <comment>The revision version of the routing</comment>
+      </column>
+    </property>
+    <property name="alternate" type="string">
+      <column name="ALTERNATE" not-null="true">
+        <comment>The alternate revision version of the routing</comment>
+      </column>
+    </property>
   </class>
 
   <database-object>
