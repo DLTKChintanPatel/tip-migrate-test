@@ -1,4 +1,4 @@
-// LINT_TAG 910D7BC1AF695228E44AE8914A60B607733B14C25C3C36D3758E903539E136B0
+// LINT_TAG 68664CC50387B98D896B620D2EDB9336C8FA417243090D6BC1F290B23DF94CA4
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.AvailableMaterialRecordDTO;
@@ -14,5 +14,9 @@ public class AvailableMaterialResponseDTO extends BaseDTO {
 
     public void setAvailableMaterialList(List<AvailableMaterialRecordDTO> availableMaterialList) {
         this.availableMaterialList = availableMaterialList;
+    }
+    
+    public void addToAvailableMaterialList(List<AvailableMaterialRecordDTO> availableMaterialList) {
+        this.availableMaterialList.addAll(availableMaterialList);
     }
 }

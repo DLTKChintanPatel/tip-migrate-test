@@ -26,34 +26,39 @@ public class Log {
     public static void appendLog(String text, Throwable ex) {
         text = "  "+ text+"\n";
         log.append(text);
-        String currentDate = dateFormatter.format(new Date());
-        String logFolderPath = Utils.getAppdataDirectory() +"\\Logs";
-        if(Settings.os.toLowerCase().contains("linux")) {
-            logFolderPath = logFolderPath.replaceAll("\\\\","/");
-        }
-        File logFolder = new File(logFolderPath);
-        if(!logFolder.exists()) {
-            logFolder.mkdir();
-        }
-        String logFilePath = logFolderPath+"\\"+ currentDate+".txt";
-        if(Settings.os.toLowerCase().contains("linux")) {
-            logFilePath = logFilePath.replaceAll("\\\\","/");
-        }
-        File logFile = new File(logFilePath);
-        try {
-            BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(logFile, logFile.exists()));
-            if (ex != null) {
-                text += "\n" + ExceptionUtils.getStackTrace(ex);
+
+        (new Thread() {
+            public void run(String text) {
+                String currentDate = dateFormatter.format(new Date());
+                String logFolderPath = Utils.getAppdataDirectory() +"\\Logs";
+                if(Settings.os.toLowerCase().contains("linux")) {
+                    logFolderPath = logFolderPath.replaceAll("\\\\","/");
+                }
+                File logFolder = new File(logFolderPath);
+                if(!logFolder.exists()) {
+                    logFolder.mkdir();
+                }
+                String logFilePath = logFolderPath+"\\"+ currentDate+".txt";
+                if(Settings.os.toLowerCase().contains("linux")) {
+                    logFilePath = logFilePath.replaceAll("\\\\","/");
+                }
+                File logFile = new File(logFilePath);
+                try {
+                    BufferedWriter bufferedWriter = new BufferedWriter(new FileWriter(logFile, logFile.exists()));
+                    if (ex != null) {
+                        text += "\n" + ExceptionUtils.getStackTrace(ex);
+                    }
+                    if(logFile.exists()) {
+                        bufferedWriter.append(text);
+                    }
+                    else {
+                        bufferedWriter.write(text);
+                    }
+                    bufferedWriter.close();
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
             }
-            if(logFile.exists()) {
-                bufferedWriter.append(text);
-            }
-            else {
-                bufferedWriter.write(text);
-            }
-            bufferedWriter.close();
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        }).run(text);
     }
 }

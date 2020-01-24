@@ -1,11 +1,13 @@
 package com.tiptech.dbupdaterapplication;
 
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JTextField;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.net.URL;
 
 
 public class ChooseDirectory extends JFrame {
@@ -20,6 +22,11 @@ public class ChooseDirectory extends JFrame {
         setResizable(false);
         setSize(400,120);
         setTitle("Db Updater");
+        URL iconURL = getClass().getResource("/Images/TIPQA.png");
+        if(iconURL != null) {
+            ImageIcon icon = new ImageIcon(iconURL);
+            setIconImage(icon.getImage());
+        }
 
         eventListener = new EventListener(this);
         setLayout(null);
