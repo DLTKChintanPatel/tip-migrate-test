@@ -1,4 +1,4 @@
-// LINT_TAG C0DD5454488F55539535DA7FF6E3AFCD8AE068398308095B3680E9F78F4EB6BB
+// LINT_TAG 371C7959B4C9388760D234CC05C45DE51C705975A7F478143A35794828221166
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -874,6 +874,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         let selectedRowsData = dxdatagrid.getSelectedRowsData();
         if (this.fieldReadOnly) {
             this.domain.currentSelectedRICriteria = selectedRowsData[0];
+            this.loadInspectionData();
         } else if (this.reqSerialMeasurement() && this.domain.getFlagChange() == false && selectedRowsData.length > 0) {
             let currentRow = this.domain.RICriteriaListData.indexOf(selectedRowsData[0]);
             if (currentRow != this.domain.currentRICriteriaIndex && currentRow != -1) {
