@@ -1,7 +1,6 @@
 package com.tiptech.dbupdaterapplication;
 
 import com.tiptech.tipqadatamodel.domain.DomainBase;
-import java.awt.Color;
 import org.hibernate.SessionFactory;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;

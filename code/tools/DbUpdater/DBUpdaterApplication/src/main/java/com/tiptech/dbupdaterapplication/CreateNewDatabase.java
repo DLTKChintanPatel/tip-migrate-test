@@ -130,12 +130,6 @@ public class CreateNewDatabase extends ConnectionGUI {
         setLayout(null);
         setVisible(true);
         setResizable(false);
-
-        URL iconURL = getClass().getResource("/Images/TIPQA.png");
-        if(iconURL != null) {
-            ImageIcon icon = new ImageIcon(iconURL);
-            setIconImage(icon.getImage());
-        }
     }
 
     private JPanel createDatabaseOptionsPanel(CreateDatabaseActionListeners createDatabaseActionListeners) {
