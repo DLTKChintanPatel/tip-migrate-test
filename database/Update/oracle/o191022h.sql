@@ -4,6 +4,7 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  v_column_exists number := 0;
 BEGIN
   filename := 'o191022h';
   res := update_begin_step(filename, '10.0.0.07');
@@ -18,26 +19,96 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-		Execute Immediate
-		'ALTER TABLE STG_WO_PICK_LIST ADD LOCATOR_ID NUMBER(10,0)';
-		Execute Immediate
-		'ALTER TABLE STG_WO_PICK_LIST ADD PROJECT_ID NUMBER(10,0)';
-		Execute Immediate
-		'ALTER TABLE STG_WO_PICK_LIST ADD TASK_ID NUMBER(10,0)';
-		Execute Immediate
-		'ALTER TABLE STG_WO_PICK_LIST ADD PLANNING_GROUP VARCHAR2(30 CHAR)';
-		Execute Immediate
-		'ALTER TABLE STG_WO_PICK_LIST ADD TRANSACTION_ID NUMBER(10,0)';
-		Execute Immediate
-		'ALTER TABLE G_WORK_ORDERS_PICK_LIST ADD LOCATOR_ID NUMBER(10,0)';
-		Execute Immediate
-		'ALTER TABLE G_WORK_ORDERS_PICK_LIST ADD PROJECT_ID NUMBER(10,0)';
-		Execute Immediate
-		'ALTER TABLE G_WORK_ORDERS_PICK_LIST ADD TASK_ID NUMBER(10,0)';
-		Execute Immediate
-		'ALTER TABLE G_WORK_ORDERS_PICK_LIST ADD PLANNING_GROUP VARCHAR2(30 CHAR)';
-		Execute Immediate
-		'ALTER TABLE G_WORK_ORDERS_PICK_LIST ADD TRANSACTION_ID NUMBER(10,0)';
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'LOCATOR_ID'
+		  and upper(table_name) = 'STG_WO_PICK_LIST';
+	  
+	  if (v_column_exists = 0) then
+		  execute immediate 'ALTER TABLE STG_WO_PICK_LIST ADD LOCATOR_ID NUMBER(10,0)';
+	  end if;
+
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'PROJECT_ID'
+		  and upper(table_name) = 'STG_WO_PICK_LIST';
+	  
+	  if (v_column_exists = 0) then
+		  execute immediate 'ALTER TABLE STG_WO_PICK_LIST ADD PROJECT_ID NUMBER(10,0)';
+	  end if;
+
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'TASK_ID'
+		  and upper(table_name) = 'STG_WO_PICK_LIST';
+	  
+	  if (v_column_exists = 0) then
+		  execute immediate 'ALTER TABLE STG_WO_PICK_LIST ADD TASK_ID NUMBER(10,0)';
+	  end if;
+
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'PLANNING_GROUP'
+		  and upper(table_name) = 'STG_WO_PICK_LIST';
+	  
+	  if (v_column_exists = 0) then
+		  execute immediate 'ALTER TABLE STG_WO_PICK_LIST ADD PLANNING_GROUP VARCHAR2(30 CHAR)';
+	  end if;
+
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'TRANSACTION_ID'
+		  and upper(table_name) = 'STG_WO_PICK_LIST';
+	  
+	  if (v_column_exists = 0) then
+		  execute immediate 'ALTER TABLE STG_WO_PICK_LIST ADD TRANSACTION_ID NUMBER(10,0)';
+	  end if;
+
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'LOCATOR_ID'
+		  and upper(table_name) = 'G_WORK_ORDERS_PICK_LIST';
+	  
+	  if (v_column_exists = 0) then
+		  execute immediate 'ALTER TABLE G_WORK_ORDERS_PICK_LIST ADD LOCATOR_ID NUMBER(10,0)';
+	  end if;
+
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'PROJECT_ID'
+		  and upper(table_name) = 'G_WORK_ORDERS_PICK_LIST';
+	  
+	  if (v_column_exists = 0) then
+		  execute immediate 'ALTER TABLE G_WORK_ORDERS_PICK_LIST ADD PROJECT_ID NUMBER(10,0)';
+	  end if;
+
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'TASK_ID'
+		  and upper(table_name) = 'G_WORK_ORDERS_PICK_LIST';
+	  
+	  if (v_column_exists = 0) then
+		  execute immediate 'ALTER TABLE G_WORK_ORDERS_PICK_LIST ADD TASK_ID NUMBER(10,0)';
+	  end if;
+
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'PLANNING_GROUP'
+		  and upper(table_name) = 'G_WORK_ORDERS_PICK_LIST';
+	  
+	  if (v_column_exists = 0) then
+		  execute immediate 'ALTER TABLE G_WORK_ORDERS_PICK_LIST ADD PLANNING_GROUP VARCHAR2(30 CHAR)';
+	  end if;
+
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'TRANSACTION_ID'
+		  and upper(table_name) = 'G_WORK_ORDERS_PICK_LIST';
+	  
+	  if (v_column_exists = 0) then
+		  execute immediate 'ALTER TABLE G_WORK_ORDERS_PICK_LIST ADD TRANSACTION_ID NUMBER(10,0)';
+	  end if;
+		
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
