@@ -15,6 +15,7 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  v_column_exists number := 0;
 BEGIN
   filename := 'o190508d';
   res := update_begin_step(filename, '7.10.9');
@@ -29,8 +30,13 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'alter table RI_SETUP add PROMPT_TO_ASSOCIATE_INVENTORY varchar2(2 char) default ''F''';
+    Select count(*) into v_column_exists
+    from user_tab_cols
+    where upper(column_name) = 'PROMPT_TO_ASSOCIATE_INVENTORY'
+      and upper(table_name) = 'RI_SETUP';
+    if (v_column_exists = 0) then
+      execute immediate 'alter table RI_SETUP add PROMPT_TO_ASSOCIATE_INVENTORY varchar2(2 char) default ''F''';
+    end if;
 	
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

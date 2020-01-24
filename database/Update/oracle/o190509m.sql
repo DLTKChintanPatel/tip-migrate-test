@@ -55,3 +55,4 @@ BEGIN
 END;
 /
 Exit;
+SHOW ERRORS;

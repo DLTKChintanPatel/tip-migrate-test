@@ -15,6 +15,10 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  v_column_exists number := 0;
+  v_sql LONG;
+  index_not_exists exception;
+  pragma exception_init(index_not_exists, -01418);
 BEGIN
   filename := 'o190510a';
   res := update_begin_step(filename, '7.10.9');
@@ -29,20 +33,35 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'alter table SN_CUSTOM_DATA add SERIAL_NUM varchar2(40 char)';
+	  Select count(*) into v_column_exists
+    from user_tab_cols
+    where upper(column_name) = 'SERIAL_NUM'
+      and upper(table_name) = 'SN_CUSTOM_DATA';
+    if (v_column_exists = 0) then
+      execute immediate 'alter table SN_CUSTOM_DATA add SERIAL_NUM varchar2(40 char)';
+    end if;
 	  
-	  Execute Immediate
-	  'alter table SN_CUSTOM_DATA add SN_TRANS_HIST_SNSN number(10, 0)';
 	  
-	  Execute Immediate
-	  'UPDATE SN_CUSTOM_DATA SET SN_TRANS_HIST_SNSN = 0';
+	  Select count(*) into v_column_exists
+    from user_tab_cols
+    where upper(column_name) = 'SN_TRANS_HIST_SNSN'
+      and upper(table_name) = 'SN_CUSTOM_DATA';
+    if (v_column_exists = 0) then
+      execute immediate 'alter table SN_CUSTOM_DATA add SN_TRANS_HIST_SNSN number(10, 0)';
+    end if;
 	  
-	  Execute Immediate
-	  'alter table SN_CUSTOM_DATA modify (SN_TRANS_HIST_SNSN not null)';
+	  execute immediate 'UPDATE SN_CUSTOM_DATA SET SN_TRANS_HIST_SNSN = 0';
 	  
-	  Execute Immediate
-	  'drop index SN_CUSTOM_DATA001';
+	  execute immediate 'alter table SN_CUSTOM_DATA modify (SN_TRANS_HIST_SNSN not null)';
+
+    begin
+      v_sql := 'drop index SN_CUSTOM_DATA001';
+      execute immediate v_sql;
+    exception
+      WHEN index_not_exists THEN
+        NULL;
+    end;
+	  
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
