@@ -14,6 +14,7 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  v_rocord_exists number := 0;
 BEGIN
   filename := 'o190913c';
   res := update_begin_step(filename, '10.0.0.05');
@@ -29,18 +30,27 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 		-- new op group for caType
-		Execute Immediate
+		Select count(*) into v_rocord_exists from q_op_group where name = 'caType';
+	  	if (v_rocord_exists = 0) then
+		  Execute Immediate
 		'insert into q_op_group (name, query)
 		  values ( ''caType'', ''select type as "VAL" from ca_type where business_unit in ( :buList ) order by type_order, type'')';
+		end if;
 
 		-- new operation for caType
-		Execute Immediate
+		Select count(*) into v_rocord_exists from q_operation where id = 305;
+	  	if (v_rocord_exists = 0) then
+		  Execute Immediate
 		'insert into q_operation (id, display_key, q_op_group_name, template, value_type, value_allowed)
 		  values (''305'', ''TEXT_CONTAINED_IN_LIST'', ''caType'', ''col in (snip)'', ''choicemulti'', ''T'')';
-		  
+		end if;
+
 		-- new entry for quickfind
-		Execute Immediate
+		Select count(*) into v_rocord_exists from q_type_quickfield where q_type = 'CA' and q_field_id = 86;
+	  	if (v_rocord_exists = 0) then
+		  Execute Immediate
 		'insert into q_type_quickfield (q_type, q_field_id, q_order, q_op_group_name) values(''CA'', 86, 3, ''caType'')';
+		end if;
 
 		-- type field change
 		Execute Immediate

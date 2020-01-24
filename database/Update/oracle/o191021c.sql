@@ -14,6 +14,7 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  v_column_exists number := 0;
 BEGIN
   filename := 'o191021c';
   res := update_begin_step(filename, '10.0.0.06');
@@ -28,23 +29,35 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'alter table NC_TYPE_EXT add LOCK_PN_REV_FLD_GEN varchar2(1 char)';
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'LOCK_PN_REV_FLD_GEN'
+		  and upper(table_name) = 'NC_TYPE_EXT';
+	  
+	  if (v_column_exists = 0) then
+		  execute immediate 'alter table NC_TYPE_EXT add LOCK_PN_REV_FLD_GEN varchar2(1 char)';
+	  end if;
 	  
 	  Execute Immediate
 	  'update NC_TYPE_EXT set LOCK_PN_REV_FLD_GEN = ''F''';
 	  
 	  Execute Immediate
-	  'alter table NC_TYPE_EXT modify LOCK_PN_REV_FLD_GEN varchar2(1 char) NOT NULL';
+	  'alter table NC_TYPE_EXT modify LOCK_PN_REV_FLD_GEN varchar2(1 char)';
 	  
-	  Execute Immediate
-	  'alter table NC_TYPE_EXT_HIST add LOCK_PN_REV_FLD_GEN varchar2(1 char)';
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'LOCK_PN_REV_FLD_GEN'
+		  and upper(table_name) = 'NC_TYPE_EXT_HIST';
+	  
+	  if (v_column_exists = 0) then
+		  execute immediate 'alter table NC_TYPE_EXT_HIST add LOCK_PN_REV_FLD_GEN varchar2(1 char)';
+	  end if;
 	  
 	  Execute Immediate
 	  'update NC_TYPE_EXT_HIST set LOCK_PN_REV_FLD_GEN = ''F''';
 	  
 	  Execute Immediate
-	  'alter table NC_TYPE_EXT_HIST modify LOCK_PN_REV_FLD_GEN varchar2(1 char) NOT NULL';
+	  'alter table NC_TYPE_EXT_HIST modify LOCK_PN_REV_FLD_GEN varchar2(1 char)';
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
