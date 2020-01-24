@@ -1,4 +1,4 @@
-// LINT_TAG B10AF922A79471D6CFDC70C766BA63BBDACA38CC17B029365D89F4E9382A2FCE
+// LINT_TAG 65BC8F87D8C2434D33640D992B048B8993B89249273503EDD6125D30E7076721
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1892,9 +1892,10 @@ public class InterfaceToTipQaDAO {
                         }
                         workOrder.setRouteRev(workOrder.getRouteRev() + 1);*/
                         
-                        if (!newRecord && shouldRunWoRoutingForMfg(workOrder, routingInfo, agentInfo)) {
+                        if (!newRecord) {
                             workOrder.setRouteRev(workOrder.getRouteRev() + 1);
-                            gWorkOrderOperationStepsDAO.updateRouteRev(workOrder.getWorkOrder(), workOrder.getBusinessUnit(), workOrder.getRouteRev());
+                            //Setting the work order's route revision
+                            gWorkOrderOperationStepsDAO.updateWorkOrderRouteRev(workOrder.getWorkOrder(), workOrder.getBusinessUnit(), workOrder.getRouteRev());
                         }
                         workOrderDAO.saveGWorkOrders(workOrder);
                         stgWorkOrder.setrStatus("C");
@@ -1969,7 +1970,7 @@ public class InterfaceToTipQaDAO {
                         gWorkOrder.setRouteRev( routeRev == null ? 1L : routeRev +1L);
                         try {
                             workOrderDAO.saveGWorkOrders(gWorkOrder);
-                            gWorkOrderOperationStepsDAO.updateRouteRev(gWorkOrder.getWorkOrder(), gWorkOrder.getBusinessUnit(), gWorkOrder.getRouteRev());
+                            gWorkOrderOperationStepsDAO.updateWorkOrderRouteRev(gWorkOrder.getWorkOrder(), gWorkOrder.getBusinessUnit(), gWorkOrder.getRouteRev());
                             saveResult = true;
                         } catch (Exception e) {
                             saveResult = false;
