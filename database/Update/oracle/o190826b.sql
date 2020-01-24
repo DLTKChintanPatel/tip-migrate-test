@@ -15,6 +15,7 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  v_rocord_exists number := 0;
 BEGIN
   filename := 'o190826b';
   res := update_begin_step(filename, '7.10.11');
@@ -29,12 +30,17 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'Insert into Q_FIELD (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (870, ''SHELF_LIFE_WIP_EXPIRATION_DATE'', ''TCM_INFO_GROUP'', ''date'', ''TCM_INVENTORY.SHELF_LIFE_WIP_EXPIRATION_DATE'')';
+	  Select count(*) into v_rocord_exists from Q_FIELD where ID = 870;
+	  if (v_rocord_exists = 0) then
+		  Execute Immediate
+		  'Insert into Q_FIELD (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (870, ''SHELF_LIFE_WIP_EXPIRATION_DATE'', ''TCM_INFO_GROUP'', ''date'', ''TCM_INVENTORY.SHELF_LIFE_WIP_EXPIRATION_DATE'')';
+	  end if;
 	  
-	  Execute Immediate
-	  'Insert into Q_TYPE_FIELDS (Q_TYPE, Q_ORDER, Q_FIELD_ID, GROUPING_KEY) values(''TCM'', 24, 870, ''TCM_INFO_GROUP'')';
-	  
+	  Select count(*) into v_rocord_exists from Q_TYPE_FIELDS where (Q_TYPE = 'TCM' AND Q_FIELD_ID = 870);
+	  if (v_rocord_exists = 0) then
+		  Execute Immediate
+		  'Insert into Q_TYPE_FIELDS (Q_TYPE, Q_ORDER, Q_FIELD_ID, GROUPING_KEY) values(''TCM'', 24, 870, ''TCM_INFO_GROUP'')';
+	  end if;
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------

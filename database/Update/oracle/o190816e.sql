@@ -14,6 +14,7 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  v_rocord_exists number := 0;
 BEGIN
   filename := 'o190816e';
   res := update_begin_step(filename, '7.10.11');
@@ -28,9 +29,12 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'insert into q_join (JOIN_TABLE, Q_TYPE, JOIN_TEXT, JOIN_LEVEL) values (''RI_SUB_TIER_ASSOCIATION'', ''RI'', ''JOIN RI_SUB_TIER_ASSOCIATION ON RI_SUB_TIER_ASSOCIATION.RI_RECORD_PK = RI_RECORD.RI_RECORD_PK'', 1)';
-	
+	  Select count(*) into v_rocord_exists from q_join where (JOIN_TABLE = 'RI_SUB_TIER_ASSOCIATION' AND Q_TYPE = 'RI' AND JOIN_TEXT = 'JOIN RI_SUB_TIER_ASSOCIATION ON RI_SUB_TIER_ASSOCIATION.RI_RECORD_PK = RI_RECORD.RI_RECORD_PK');
+	  if (v_rocord_exists = 0) then
+		  Execute Immediate
+		  'insert into q_join (JOIN_TABLE, Q_TYPE, JOIN_TEXT, JOIN_LEVEL) values (''RI_SUB_TIER_ASSOCIATION'', ''RI'', ''JOIN RI_SUB_TIER_ASSOCIATION ON RI_SUB_TIER_ASSOCIATION.RI_RECORD_PK = RI_RECORD.RI_RECORD_PK'', 1)';
+	  end if;
+	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------

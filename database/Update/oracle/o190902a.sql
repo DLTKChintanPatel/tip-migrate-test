@@ -34,16 +34,27 @@ BEGIN
 		from user_tab_cols
 		where upper(column_name) = 'TCM_OVER_CONSUMPTION_VLD'
 		  and upper(table_name) = 'G_ITEM_MASTER_EXT';
-	  
 	  if (v_column_exists = 0) then
 		  execute immediate 'ALTER TABLE G_ITEM_MASTER_EXT ADD TCM_OVER_CONSUMPTION_VLD VARCHAR2(1 CHAR)';
 	  end if;
 	  
-	  Execute Immediate
-	  'ALTER TABLE TCM_ALLOC_STAT ADD HOST_TRANSACTION_TYPE_ID varchar2(40 char)';
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'HOST_TRANSACTION_TYPE_ID'
+		  and upper(table_name) = 'TCM_ALLOC_STAT';
+	  if (v_column_exists = 0) then
+		  Execute Immediate
+		  'ALTER TABLE TCM_ALLOC_STAT ADD HOST_TRANSACTION_TYPE_ID varchar2(40 char)';
+	  end if;
 	  
-	  Execute Immediate
-	  'ALTER TABLE TCM_ALLOC_STAT ADD TRANSACTION_TYPE varchar2(1 char)';
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'TRANSACTION_TYPE'
+		  and upper(table_name) = 'TCM_ALLOC_STAT';
+	  if (v_column_exists = 0) then
+		  Execute Immediate
+		  'ALTER TABLE TCM_ALLOC_STAT ADD TRANSACTION_TYPE varchar2(1 char)';
+	  end if;
 	  
 	  Execute Immediate
 	  'UPDATE TCM_ALLOC_STAT SET TRANSACTION_TYPE = ''P'' WHERE TRANSACTION_TYPE IS NULL';

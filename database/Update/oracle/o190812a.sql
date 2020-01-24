@@ -14,6 +14,7 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  v_column_exists number := 0;
 BEGIN
   filename := 'o190812a';
   res := update_begin_step(filename, '7.10.10');
@@ -28,9 +29,13 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'ALTER TABLE TCM_PWADMIN ADD ALLOW_TRANS_ALLOC_LAB_WORK VARCHAR2(1 CHAR) DEFAULT ''F'' NOT NULL';
-	
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'ALLOW_TRANS_ALLOC_LAB_WORK'
+		  and upper(table_name) = 'TCM_PWADMIN';
+	  if (v_column_exists = 0) then
+		Execute Immediate 'ALTER TABLE TCM_PWADMIN ADD ALLOW_TRANS_ALLOC_LAB_WORK VARCHAR2(1 CHAR) DEFAULT ''F'' NOT NULL';
+	  end if;
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
