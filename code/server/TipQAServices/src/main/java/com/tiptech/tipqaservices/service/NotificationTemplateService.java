@@ -1933,7 +1933,7 @@ public class NotificationTemplateService {
         text = text.replace(generateKeyForFields("Part Number"), itemMaster.getPartNumber());
         text = text.replace(generateKeyForFields("Part Revision"), sanitizeString(itemMaster.getPartRevision()));
         text = text.replace(generateKeyForFields("MRP Revision"), gWorkOrders.getMrpRouteRev());
-//        text = text.replace(generateKeyForFields("Alternate"), itemMaster.getChStatus());
+        text = text.replace(generateKeyForFields("Alternate"), gWorkOrders.getAlternate());
 //        text = text.replace(generateKeyForFields("Date Released"), sanitizeString(getDateString(itemMaster.));
         return text;
     }

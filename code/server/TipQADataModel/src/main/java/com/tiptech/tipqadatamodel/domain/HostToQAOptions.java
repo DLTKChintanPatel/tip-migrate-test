@@ -52,10 +52,10 @@ public class HostToQAOptions {
     @JsonProperty("ErrorLoggingName")
     public String errorLoggingName;
     
-//    @JsonProperty("ActivateWoRouteEmail")
-//    public String activateWoRouteEmail;
-//    
-//    @JsonProperty("EmailTemplateWoRoute")
-//    public String emailTemplateWoRoute;
+    @JsonProperty("ActivateWoRouteEmail")
+    public String activateWoRouteEmail;
+    
+    @JsonProperty("EmailTemplateWoRoute")
+    public String emailTemplateWoRoute;
     
 }
