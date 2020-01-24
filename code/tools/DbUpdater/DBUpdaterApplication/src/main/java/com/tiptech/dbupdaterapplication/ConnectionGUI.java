@@ -167,13 +167,13 @@ public class ConnectionGUI extends JFrame {
             @Override
             public void itemStateChanged(ItemEvent e) {
                 clearForm();
-                addPlaceholders();
+                //addPlaceholders();
             }
         });
 
         addLabels(connectionPanel);
         changeLabels();
-        addPlaceholders();
+        //addPlaceholders();
         return connectionPanel;
     }
 

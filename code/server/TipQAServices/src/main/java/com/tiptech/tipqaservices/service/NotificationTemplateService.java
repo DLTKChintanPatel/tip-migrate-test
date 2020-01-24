@@ -29,6 +29,7 @@ import com.tiptech.tipqadatamodel.domain.ChProductStd;
 import com.tiptech.tipqadatamodel.domain.ChProduct;
 import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.ApprovalGroupToLoginDTO;
@@ -1900,5 +1901,40 @@ public class NotificationTemplateService {
             }
         }
         return lastSuccessfulEmailReceiver;
+    }
+    
+    public Boolean writeEmailRecordForIntWoRoute(GWorkOrders gWorkOrders, GItemMaster itemMaster, String templateDescription, AgentInfoDTO agentInfo, AcIds acIds) throws Exception {
+            Boolean response = false;
+            
+            TEmailOptions emailOptions = new TEmailOptions();
+            if(agentInfo != null && agentInfo.getAgentOptions() != null && agentInfo.getAgentOptions().tEmailOptions != null) {
+                emailOptions = agentInfo.getAgentOptions().tEmailOptions;
+            }
+
+            List<String> businessUnitList = new ArrayList<>();
+            businessUnitList.add(gWorkOrders.getBusinessUnit());
+            GNotificationTemplate notificationTemplate = notificationTemplateDAO.getNotificationTemplate(templateDescription, "INT_WO_ROUTE", businessUnitList);
+            notificationTemplate.setContentText(populateFieldsForIntWoRoute(notificationTemplate.getContentText(), gWorkOrders, itemMaster, emailOptions));
+            Date today = dateUtils.getCurrentDBDate();
+            List<String> toEmails = new ArrayList<>();
+            toEmails.add(acIds.getEmail());
+            GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, acIds, toEmails, today, false);
+
+            response = sendEmailAndInsertLogEmail(emailMsg,
+                    today,
+                    getEmailErrorTextHeader(templateDescription, "Interface Work Order Routing Sub", gWorkOrders.getWorkOrder(), acIds.getLoginid()),
+                    getEmailSuccessfulMessage(templateDescription, "Interface Work Order Routing Sub", gWorkOrders.getWorkOrder(), acIds.getLoginid()),
+                    emailOptions);
+            return response; 
+    }
+    
+    public String populateFieldsForIntWoRoute(String text, GWorkOrders gWorkOrders, GItemMaster itemMaster, TEmailOptions emailOptions) {        
+        text = text.replace(generateKeyForFields("Work Order"), sanitizeString(gWorkOrders.getWorkOrder()));
+        text = text.replace(generateKeyForFields("Part Number"), itemMaster.getPartNumber());
+        text = text.replace(generateKeyForFields("Part Revision"), sanitizeString(itemMaster.getPartRevision()));
+        text = text.replace(generateKeyForFields("MRP Revision"), gWorkOrders.getMrpRouteRev());
+//        text = text.replace(generateKeyForFields("Alternate"), itemMaster.getChStatus());
+//        text = text.replace(generateKeyForFields("Date Released"), sanitizeString(getDateString(itemMaster.));
+        return text;
     }
 }
