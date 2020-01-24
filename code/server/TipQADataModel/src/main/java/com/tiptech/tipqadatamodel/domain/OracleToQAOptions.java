@@ -145,9 +145,13 @@ public class OracleToQAOptions {
 
     @JsonProperty("SubInventories")
     public String subInventories;
+    
+    @JsonProperty("ActivateWoRouteEmail")
+    public String activateWoRouteEmail;
+    
+    @JsonProperty("EmailTemplateWoRoute")
+    public String emailTemplateWoRoute;
      
-
-
     @Override
     public String toString() {
         return "OracleToQAOptions{" + "project=" + project + ", parentBU=" + parentBU + ", startDate=" + startDate
@@ -166,7 +170,8 @@ public class OracleToQAOptions {
                 + activateReceiverInternal + ", embeddedSNAssign=" + embeddedSNAssign + ", activateWOCustomer="
                 + activateWOCustomer + ", masterItemOrganization=" + masterItemOrganization + ", hostProfileName="
                 + hostProfileName + ", commCode=" + commCode + ", organizationID=" + organizationID
-                + ", CombineReceivers=" + CombineReceivers + ", subInventories="+ subInventories + '}';
+                + ", CombineReceivers=" + CombineReceivers + ", subInventories="+ subInventories 
+                + ", ActivateWoRouteEmail=" + activateWoRouteEmail + ", EmailTemplateWoRoute=" + emailTemplateWoRoute + '}';
     }
 
 }

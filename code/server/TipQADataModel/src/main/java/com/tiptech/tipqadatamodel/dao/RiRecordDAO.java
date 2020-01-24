@@ -720,7 +720,7 @@ public class RiRecordDAO extends BaseDAO{
         return (RiRecord) cr.uniqueResult();
     }
 
-    List<RiRecord> getListByHostOrderNumber(String hostOrderNumber, String businessUnit, String hostOrganization) {
+    public List<RiRecord> getListByHostOrderNumber(String hostOrderNumber, String businessUnit, String hostOrganization) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(RiRecord.class);
         cr.add(Restrictions.eq("hostOrderNumber", hostOrderNumber));

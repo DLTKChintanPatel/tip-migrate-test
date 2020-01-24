@@ -1,4 +1,4 @@
-// LINT_TAG C83495B48FC75A5116B4276A78AB1F369C2859B6C0AF621A2A47AA4FB011FA11
+// LINT_TAG C77AB1593F8B27E8F6FDA558F1994971D61976BBF24386A608C7A262FE9BB3C6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -247,7 +247,9 @@ public class SupplierPerformanceCaDAO {
         sql.append("  C.CA_FLW_DATE,");
         sql.append("  C.CA_FLW_ACTION_DUE,");
         sql.append("  C.CA_SUMMARY,");
-        sql.append("  T.USE_DATE_RESPONSE_RECEIVED ");
+        sql.append("  T.USE_DATE_RESPONSE_RECEIVED, ");
+        sql.append("  C.PROCESS_DATE_DIS, ");
+         sql.append("  C.CA_STATUS ");
         sql.append("FROM CORRECT C, CA_TYPE T ");
         sql.append("WHERE (C.CA_SUPPLIER IN (SELECT V_NUMBER FROM G_VENDOR ");
         sql.append("        WHERE (V_NUMBER = :SUPPLIER OR PARENT_V_NUMBER = :SUPPLIER) ");
