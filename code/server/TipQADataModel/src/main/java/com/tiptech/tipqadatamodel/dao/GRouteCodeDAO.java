@@ -1,4 +1,4 @@
-// LINT_TAG D768FD7E5FF40DF88C6A9D0B3600AEB392FC8E8EEF456EFD6CE6A84917C08B82
+// LINT_TAG 90532AB7F8BE42ABDFF8B5EE9F4E235861E9491C82A372B4FB917F30414791E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1089,14 +1089,14 @@ public class GRouteCodeDAO extends BaseDAO{
         sql.append("        AND PLAN_NUMBER = :planNumber");
         sql.append("        AND PLAN_REVISION = :planRevision");
         if(StringHelper.isNullorEmpty(mrpRouteRev)) {
-            sql.append(" AND       ( G_ROUTE_OPERATION_STEPS.MRP_ROUTE_REV IS NULL )  ");
+            sql.append(" AND       ( MRP_ROUTE_REV IS NULL )  ");
         } else {
-            sql.append(" AND       ( G_ROUTE_OPERATION_STEPS.MRP_ROUTE_REV = :mrpRouteRev )  ");
+            sql.append(" AND       ( MRP_ROUTE_REV = :mrpRouteRev )  ");
         }
         if(StringHelper.isNullorEmpty(alternate)) {
-            sql.append(" AND       ( G_ROUTE_OPERATION_STEPS.ALTERNATE IS NULL )  ");
+            sql.append(" AND       ( ALTERNATE IS NULL )  ");
         } else {
-            sql.append(" AND       ( G_ROUTE_OPERATION_STEPS.ALTERNATE = :alternate )  ");
+            sql.append(" AND       ( ALTERNATE = :alternate )  ");
         }
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
             sql.append("    AND rownum = 1");
