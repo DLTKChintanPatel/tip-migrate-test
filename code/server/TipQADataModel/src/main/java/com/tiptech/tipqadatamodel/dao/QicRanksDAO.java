@@ -8,6 +8,8 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SrQicRanks;
+import com.tiptech.tipqadatamodel.domain.SrQicRanksAudit;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -40,13 +42,30 @@ public class QicRanksDAO extends BaseDAO{
         return qicRanksList;
     }
     
+    public List<SrQicRanksAudit> getSrQICRanksAudit(String srCategory, String businessUnit, String siteCode, String supplierNumber, String qicCode){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SrQicRanksAudit.class);
+        cr.add(Restrictions.eq("srCategory", srCategory));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        if(!StringHelper.isNullorEmpty(siteCode)){
+            cr.add(Restrictions.eq("siteCode", siteCode));
+        }
+        cr.add(Restrictions.eq("supplierNumber", supplierNumber));
+        cr.add(Restrictions.eq("qicCode", qicCode));
+        List<SrQicRanksAudit> srQicRanksAudit = cr.list();
+        return srQicRanksAudit;
+    }
+    
     public void updateSrQICRanksRecord(SrQicRanks rrQicRanksRecord){
         Transaction tx = null;
+        SrQicRanksAudit srQicRanksAudit = new SrQicRanksAudit();
+        PropertyHelper.copyProperties(rrQicRanksRecord, srQicRanksAudit);
         Session session = sessionFactory.openSession();
         try { 
             tx = session.beginTransaction(); 
             tx.setTimeout(1000); 
             session.update(rrQicRanksRecord);
+            session.save(srQicRanksAudit);
             tx.commit(); 
             session.close(); 
         } catch (Exception e) { 
@@ -60,11 +79,14 @@ public class QicRanksDAO extends BaseDAO{
 
     public void saveSrQICRanksRecord(SrQicRanks rrQicRanksRecord) {
         Transaction tx = null;
+        SrQicRanksAudit srQicRanksAudit = new SrQicRanksAudit();
+        PropertyHelper.copyProperties(rrQicRanksRecord, srQicRanksAudit);
         Session session = sessionFactory.openSession();
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             session.save(rrQicRanksRecord);
+            session.save(srQicRanksAudit);
             tx.commit();
             session.close();
         } catch (Exception e) {
@@ -185,6 +207,7 @@ public class QicRanksDAO extends BaseDAO{
                     SrQicRanks qicRankWithSite = new SrQicRanks();
                     BeanUtils.copyProperties(qicRank, qicRankWithSite);
                     qicRankWithSite.setSiteCode(siteCode);
+                    qicRankWithSite.setRevision(qicRankWithSite.getRevision() + 1);
                     session.save(qicRankWithSite);
                 }
             }

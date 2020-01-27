@@ -767,6 +767,7 @@ public class InterfaceToTipQaDataService {
             qicRanks.setSupplierNumber(vNumber);
             qicRanks.setRank(100);
             qicRanks.setAttachmentGrp(0);
+            qicRanks.setRevision(qicRanks.getRevision() + 1);
 
             List<SrQicWeights> qicWeights = srSetupDAO.getQicWeights(srCategory, businessUnit);
             if(qicWeights.isEmpty()) {
