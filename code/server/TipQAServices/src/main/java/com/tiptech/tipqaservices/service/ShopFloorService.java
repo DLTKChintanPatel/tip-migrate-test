@@ -1,4 +1,4 @@
-// LINT_TAG 46031C2BCAA72892F30A7C6C2812FEED877B595D4DB66E40444FF76273DF5EAE
+// LINT_TAG E05907CD41BB9102EECFFBDF027A84D732D5B8AF80F0F3834C77DC078439F211
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3209,6 +3209,7 @@ public class ShopFloorService {
         stepsRequestDTO.setRoutingSequenceId(routeCode.getRoutingSequenceId());
         stepsRequestDTO.setRouteRev(request.getNewRouteCodeRev());
         stepsRequestDTO.setRouteNumber(routeCode.getRouteNumber());
+        stepsRequestDTO.setMrpRouteRev(routeCode.getMrpRouteRev());
         stepsRequestDTO.setrStatus("A");
         
         RoutingDataRequestDTO oldStepsRequestDTO = new RoutingDataRequestDTO();

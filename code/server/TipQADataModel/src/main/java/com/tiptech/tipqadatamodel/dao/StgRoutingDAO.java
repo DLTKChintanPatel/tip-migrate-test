@@ -1,4 +1,4 @@
-// LINT_TAG 82D71DFABBF0E3F523D0799BF088E07704CCDC2FE1DC3910A4793E5ED15F3E9A
+// LINT_TAG 40F8282D7BB06C1EFC1BBD1C3D2C60E516B36A772F5361CDA0803329B67F44EC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.Date;
@@ -56,7 +57,7 @@ public class StgRoutingDAO {
         return response;
     }
     
-    public GRouteCode getGRouting(String routeCode, Long routingSequenceId, long routeNumber,  String businessUnit){
+    public GRouteCode getGRouting(String routeCode, Long routingSequenceId, long routeNumber,  String businessUnit, String mrpRouteRev, String alternate){
         Session session = sessionFactory.getCurrentSession();
 //        DetachedCriteria maxRev = DetachedCriteria.forClass(GRouteCode.class)
 //                .setProjection(Projections.max("routeRev"));
@@ -70,6 +71,17 @@ public class StgRoutingDAO {
         cr.add(Restrictions.eq("routeNumber", routeNumber));
         cr.add(Restrictions.eq("planNumber", 0L));
         cr.add(Restrictions.eq("planRevision", 0L));
+        if (!StringHelper.isNullorEmpty(mrpRouteRev)) {
+            cr.add(Restrictions.eq("mrpRouteRev", mrpRouteRev));
+        } else {
+            cr.add(Restrictions.isNull("mrpRouteRev"));
+        }
+        
+        if (!StringHelper.isNullorEmpty(alternate)) {
+            cr.add(Restrictions.eq("alternate", alternate));
+        } else {
+            cr.add(Restrictions.isNull("alternate"));
+        }
         cr.addOrder(Order.desc("routeRev"));
         cr.setMaxResults(1);
         GRouteCode routing = (GRouteCode) cr.uniqueResult();

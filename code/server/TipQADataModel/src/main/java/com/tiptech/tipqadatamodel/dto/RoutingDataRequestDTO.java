@@ -1,4 +1,4 @@
-// LINT_TAG 5DDD482DE8668A8917FF412758458BE68D90B1428A5F700F497402C48420940
+// LINT_TAG 4B5D8290176A08015E5D2B24AFA2A22558774F20C9427A76FC42F0195925ECA3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ package com.tiptech.tipqadatamodel.dto;
 public class RoutingDataRequestDTO extends BaseRequestDTO{
     private String routeCode;
     private String alternate;
+    private String mrpRouteRev;
     private Long routeRev;
     private long routeNumber;
     private long routingSequenceId;
@@ -74,6 +75,12 @@ public class RoutingDataRequestDTO extends BaseRequestDTO{
     public void setRouteNumber(long routeNumber) {
         this.routeNumber = routeNumber;
     }
-    
- 
+
+    public String getMrpRouteRev() {
+        return mrpRouteRev;
+    }
+
+    public void setMrpRouteRev(String mrpRouteRev) {
+        this.mrpRouteRev = mrpRouteRev;
+    }
 }

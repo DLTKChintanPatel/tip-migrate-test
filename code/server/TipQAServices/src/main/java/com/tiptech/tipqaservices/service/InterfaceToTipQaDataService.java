@@ -1,4 +1,4 @@
-// LINT_TAG BAFE1290D5445B1839408C1BE8873C62B1C13553C7BC07688641A6B07853EF97
+// LINT_TAG 259F78E44F15ACB90E88D96AEBECB6AEF88F7970515E8B7EA986F6F297CB8C87
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2422,7 +2422,9 @@ public class InterfaceToTipQaDataService {
         workOrderDAO.deleteWoStepRelation(workOrder.getWorkOrder(), null, businessUnits);
         Date now = dateUtils.getCurrentDBDate();
         if(!StringHelper.isNullorEmpty(workOrder.getTemplateRouteCodeUsed())) {
-            GRouteCode routeCode = gRouteCodeDAO.getRouteCode(workOrder.getTemplateRouteCodeUsed(), businessUnits, workOrder.getTemplateRoutingSeqIdUsed(), workOrder.getTemplateRouteNumberUsed(),workOrder.getPlanNumber(), workOrder.getPlanRevision());
+            GRouteCode routeCode = gRouteCodeDAO.getRouteCode(workOrder.getTemplateRouteCodeUsed(), businessUnits,
+                    workOrder.getTemplateRoutingSeqIdUsed(), workOrder.getTemplateRouteNumberUsed(),workOrder.getPlanNumber(),
+                    workOrder.getPlanRevision(), workOrder.getMrpRouteRev(), workOrder.getAlternate());
             List<GRouteOperationSteps> gOperationSteps = new ArrayList<>();
             if(routeCode != null) {
                 gOperationSteps.addAll(gRouteCodeDAO.getRouteOperationDetail(workOrder.getTemplateRouteCodeUsed(), routeCode.getRouteRev(), workOrder.getTemplateRoutingSeqIdUsed(), businessUnits, routeCode.getRouteNumber(),routeCode.getPlanNumber(), routeCode.getPlanRevision(),
@@ -4140,10 +4142,11 @@ public class InterfaceToTipQaDataService {
                 long prevRouteRevision = 0;
                 
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Routing record: " + stgRouting.getOperationCode(), logs);
-                GRouteCode gRouting = stgRoutingDAO.getGRouting(stgRouting.getRouteCode(), stgRouting.getRoutingSequenceId(), 1L, businessUnit );
+                GRouteCode gRouting = stgRoutingDAO.getGRouting(stgRouting.getRouteCode(), stgRouting.getRoutingSequenceId(), 1L, businessUnit,
+                        stgRouting.getMrpRouteRev(), stgRouting.getAlternate());
                 List<GRouteOperationSteps> gRouteOperationStepsList = stgRoutingDAO.getRouteOperationStepsList(stgRouting.getRouteCode(), 1L, 
                         stgRouting.getStepOrder(), 1L, 0L, stgRouting.getRoutingSequenceId(), businessUnit,
-                        stgRouting.getMrpRouteRev(), stgRouting.getMrpRouteRev());
+                        stgRouting.getMrpRouteRev(), stgRouting.getAlternate());
 
                 Boolean newRecord = !(gRouting.getGRouteCodePk() > 0L);
 
