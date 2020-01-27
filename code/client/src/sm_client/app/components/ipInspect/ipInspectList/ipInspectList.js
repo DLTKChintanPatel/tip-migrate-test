@@ -16,18 +16,19 @@ import queryBuilder from "../../common/queryBuilder/queryBuilder";
 // import PartNumberFindForm from '../../../common/partNumberFindForm/partNumberFindForm';
 
 let ipInspectList = angular.module('ipinspectlist', [
-	'ui.router','dx','ngSanitize','app.common', 'grid','itemmastercontrolform', queryBuilder.name
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'itemmastercontrolform', queryBuilder.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.ipinspect.ipinspectlist', {
-                url: '/ipinspectlist',
-                template: '<ipinspectlist></ipinspectlist>'
+                "url":      '/ipinspectlist',
+                "template": '<ipinspectlist></ipinspectlist>',
+                "params":   { "data": null }
             });
     })
-.directive('ipinspectlist', ipInspectListComponent)
-.factory('ipInspectListService', ipInspectListService.factory);
+    .directive('ipinspectlist', ipInspectListComponent)
+    .factory('ipInspectListService', ipInspectListService.factory);
 
 export default ipInspectList;
