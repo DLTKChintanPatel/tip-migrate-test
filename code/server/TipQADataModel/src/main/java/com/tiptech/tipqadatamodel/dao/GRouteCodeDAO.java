@@ -1,4 +1,4 @@
-// LINT_TAG 45AF9678356BD19A251B34ED6B3708C0337CF401A71292BC48E410ECCBA6DFC0
+// LINT_TAG 758E7C2AB5A7E729B9E0182AB9A6F1AE951619EF60045014810AA7A871AF33E1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -337,7 +337,7 @@ public class GRouteCodeDAO extends BaseDAO{
         sql.append(" (");
         sql.append(routeCodeAlias).append(".").append(column).append(" = ").append(routeStepAlias).append(".").append(column);
         if(isNullable) {
-            sql.append(" || ( ")                                                                            // || (
+            sql.append(" OR ( ")                                                                            // OR (
                     .append(routeCodeAlias).append(".").append(column).append(" IS NULL ")                  // G_ROUTE_CODE.COLUMN IS NULL
                     .append(" AND ").append(routeStepAlias).append(".").append(column).append(" IS NULL ")  // AND G_ROUTE_OPREATION_STEPS.COLUMN IS NULL
                     .append(" ) ");                                                                         // )
