@@ -1,4 +1,4 @@
-// LINT_TAG D92D2992BE8226F4900073829027B85D4DC1E3492B2B089AE5FC9B8C3586D9F1
+// LINT_TAG 44DAB905C00077CFF827D22D31EE9DC64BE6CE0F854FC4C7F655AF4891C51243
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1485,16 +1485,19 @@ public class ReceivingInspectionService {
                 businessUnitService.getBusinessUnitList(gBusinessUnit.getBusinessUnit()), 
                 session);
         
+        RiRecord newRiRecord = new RiRecord();
+        copyProperties(riRecord, newRiRecord);
+        
         if("T".equals(riSetup.getUseItemMasterPartGroup())) {
-            riRecord.setPartGroup(itemMaster.getPartGroup());
+            newRiRecord.setPartGroup(itemMaster.getPartGroup());
         }
         
         if("T".equals(riSetup.getUseItemMasterCommRefNum())) {
-            riRecord.setCommRefNum(itemMaster.getCommRefNum());
+            newRiRecord.setCommRefNum(itemMaster.getCommRefNum());
         }
         
         if("T".equals(riSetup.getUseItemMasterPartFamily())) {
-            riRecord.setPartFamily(itemMaster.getPartFamily());
+            newRiRecord.setPartFamily(itemMaster.getPartFamily());
         }
         
         String busUnit;
@@ -1504,7 +1507,7 @@ public class ReceivingInspectionService {
             busUnit = gBusinessUnit.getBusinessUnit();
         }
 
-        RiMaster riMaster = getRiMaster(session, riRecord, riSetup, busUnit, gBusinessUnit.getActivateSupplierBySiteCode(), use);
+        RiMaster riMaster = getRiMaster(session, newRiRecord, riSetup, busUnit, gBusinessUnit.getActivateSupplierBySiteCode(), use);
         if(riMaster != null) {
             response.setRiMaster(riMaster);
             return response;
@@ -1515,8 +1518,8 @@ public class ReceivingInspectionService {
 
             // get template.
             RiSkipLotTmpl template = null;
-            if(riRecord.getPartGroup() != null) {
-                    template = riSkipLotTmplDAO.getRiSkipLotTmpl(session, businessUnit, riRecord.getPartGroup());
+            if(newRiRecord.getPartGroup() != null) {
+                    template = riSkipLotTmplDAO.getRiSkipLotTmpl(session, businessUnit, newRiRecord.getPartGroup());
             }
 
             String keyRel = null;
@@ -1536,7 +1539,7 @@ public class ReceivingInspectionService {
 
             RIMasterRequestDTO rimastRequest = new RIMasterRequestDTO();
             setMasterKeyDefault(riSetup, rimastRequest);
-            setMasterKeyRequest(riRecord, keyRel, riSetup.getIgnorePartRev(), busUnit, gBusinessUnit.getActivateSupplierBySiteCode(), rimastRequest);
+            setMasterKeyRequest(newRiRecord, keyRel, riSetup.getIgnorePartRev(), busUnit, gBusinessUnit.getActivateSupplierBySiteCode(), rimastRequest);
 
             riMaster = new RiMaster();
             riMaster.setAllowSkipLotTmpl("F");

@@ -403,8 +403,12 @@ public class DMDocumentDAO extends BaseDAO {
         if ( "T".equals( req.getIsFillInTemplate() ) ) {
             sql.append( " AND (D.IS_FILL_IN_TEMPLATE = :isFillInTemplate) \n" );
         }
-        if ( req.getDmsn() != 0 ) {
-            sql.append( " AND (D.DMSN = :dmsn) \n" );
+        if ( !StringHelper.isNullorEmpty( req.getDmsn() ) ) {
+            if (req.getDmsn().contains("%") || req.getDmsn().contains("_")) {
+                sql.append( " AND (CAST(D.DMSN as CHAR) LIKE :dmsn) \n" );
+            } else {
+                sql.append( " AND (CAST(D.DMSN as CHAR) = :dmsn) \n" );
+            }
         }
         if ( !StringHelper.isNullorEmpty( req.getDocTitle() ) ) {
             sql.append( " AND (UPPER (D.DOC_TITLE) = :docTitle) \n" );
@@ -421,6 +425,9 @@ public class DMDocumentDAO extends BaseDAO {
         }
         if ( !StringHelper.isNullorEmpty( req.getDocumentIdentifier() ) ) {
             sql.append( " AND (UPPER (D.DOCUMENT_IDENTIFIER) = :identifier) \n" );
+        }
+        if ( !StringHelper.isNullorEmpty( req.getAssignedTo()) ) {
+            sql.append( " AND ( d.who_resp = :assignedTo ) \n" );
         }
         if ( !StringHelper.isNullorEmpty( req.getDeptNumber() ) ) {
             sql.append( " AND (D.DEPT_NUMBER = :deptNumber) \n" );
@@ -562,8 +569,11 @@ public class DMDocumentDAO extends BaseDAO {
         if ( !StringHelper.isNullorEmpty( req.getProject() ) ) {
             query.setParameter( "project", req.getProject() );
         }
-        if ( req.getDmsn() != 0 ) {
+        if ( !StringHelper.isNullorEmpty( req.getDmsn() ) ) {
             query.setParameter( "dmsn", req.getDmsn() );
+        }
+        if ( !StringHelper.isNullorEmpty( req.getAssignedTo()) ) {
+            query.setParameter( "assignedTo", req.getAssignedTo() );
         }
 
         //Execute query and get response:

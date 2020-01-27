@@ -705,7 +705,7 @@
       <column length="1" name="CC_ALTERNATE_LOCATION_CONTACT" not-null="true"/>
     </property>
     <property name="manageCalibByStatus" type="string">
-      <column length="1" name="MANAGE_CALIB_BY_STATUS" not-null="true" default="'N'"/>
+      <column length="1" name="MANAGE_CALIB_BY_STATUS" default="'N'"/>
     </property>
   </class>
 

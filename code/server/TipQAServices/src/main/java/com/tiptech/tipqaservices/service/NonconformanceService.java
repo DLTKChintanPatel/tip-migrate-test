@@ -6444,11 +6444,11 @@ public class NonconformanceService {
                     if(lineD != null && ncrQty != null && ncrQty.compareTo(BigDecimal.ZERO) > 0){
                        switch( lineD.getMrpDisCode() ) {
                             case "A": //Accept
-                                riRecord.setQtyAccepted(riRecord.getQtyAccepted().add(tempLine.getPhysicalQty()));
+                                riRecord.setQtyAccepted(riRecord.getQtyAccepted() != null ? riRecord.getQtyAccepted().add(tempLine.getPhysicalQty()):tempLine.getPhysicalQty());
                                 ncrQty = ncrQty.subtract(tempLine.getPhysicalQty());
                                 break;
                             case "D": //Destroyed
-                                riRecord.setQtyDestroyed(riRecord.getQtyDestroyed().add(tempLine.getPhysicalQty()));
+                                riRecord.setQtyDestroyed(riRecord.getQtyDestroyed() != null ? riRecord.getQtyDestroyed().add(tempLine.getPhysicalQty()):tempLine.getPhysicalQty());
                                 ncrQty = ncrQty.subtract(tempLine.getPhysicalQty());
                                 break;
                             case "M": //NCR - Do nothing becase we want ncrQty to not change
@@ -6456,15 +6456,15 @@ public class NonconformanceService {
                             case "P": //Prevent - Not possible to close a nc with prevented qty
                                 break;
                             case "R": //RTV
-                                riRecord.setQtyRejected(riRecord.getQtyRejected().add(tempLine.getPhysicalQty()));
+                                riRecord.setQtyRejected(riRecord.getQtyRejected() != null ? riRecord.getQtyRejected().add(tempLine.getPhysicalQty()):tempLine.getPhysicalQty());
                                 ncrQty = ncrQty.subtract(tempLine.getPhysicalQty());
                                 break;
                             case "S": //Scrap
-                                riRecord.setQtyScrap(riRecord.getQtyScrap().add(tempLine.getPhysicalQty()));
+                                riRecord.setQtyScrap(riRecord.getQtyScrap() != null ? riRecord.getQtyScrap().add(tempLine.getPhysicalQty()):tempLine.getPhysicalQty());
                                 ncrQty = ncrQty.subtract(tempLine.getPhysicalQty());
                                 break;
                             case "T": //Temporary
-                                riRecord.setQtyStocked(riRecord.getQtyStocked().add(tempLine.getPhysicalQty()));
+                                riRecord.setQtyStocked(riRecord.getQtyStocked() != null ? riRecord.getQtyStocked().add(tempLine.getPhysicalQty()): tempLine.getPhysicalQty());
                                 ncrQty = ncrQty.subtract(tempLine.getPhysicalQty());
                                 break;                            
                             default:

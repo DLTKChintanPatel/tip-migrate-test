@@ -62,7 +62,7 @@
         </column>
     </property>
     <property name="preventCalib" type="string">
-      <column length="1" name="PREVENT_CALIB" not-null="true" default="'F'"/>
+      <column length="1" name="PREVENT_CALIB" default="'F'"/>
     </property>
   </class>
 

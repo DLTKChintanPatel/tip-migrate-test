@@ -16,6 +16,7 @@ import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.util.List;
 import java.util.Objects;
 import java.util.Properties;
 
@@ -90,7 +91,7 @@ public class DatabaseConnection {
         return  connection;
     }
 
-    public static void runSQLScripts(ConnectionSettings connectionSettings,String databaseType, String directoryName) throws  Exception {
+    public static void runSQLScripts(ConnectionSettings connectionSettings,String databaseType, String directoryName, DbUpdaterSwingWorker swingWorker) throws  Exception {
         if(connectionSettings == null) {
 			return;
 		}
@@ -117,6 +118,9 @@ public class DatabaseConnection {
         if(listOfFiles == null) {
             return;
         }
+        
+        int counter = 0;
+        MainMenu.initiateProgressBar(listOfFiles.length);
 
         Log.appendLog("Running SQL  Scripts from "+ folderPath+" \n");
 
@@ -141,9 +145,12 @@ public class DatabaseConnection {
             }
         }
 
+        
         for(File file : listOfFiles) {
             if (file.isFile()) {
                 runSQLFile(connectionSettings, serverName, file, rt);
+                counter ++;
+                swingWorker.publish(counter);
             }
         }
         Log.appendLog("Done");

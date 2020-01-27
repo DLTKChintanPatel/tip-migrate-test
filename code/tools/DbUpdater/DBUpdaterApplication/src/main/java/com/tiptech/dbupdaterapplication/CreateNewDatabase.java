@@ -1,13 +1,18 @@
 package com.tiptech.dbupdaterapplication;
 
+
+import javax.swing.ImageIcon;
 import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
+import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.JTabbedPane;
 import javax.swing.JTextArea;
 import javax.swing.JTextField;
+import javax.swing.SwingConstants;
+import java.net.URL;
 
 
 public class CreateNewDatabase extends ConnectionGUI {
@@ -24,6 +29,7 @@ public class CreateNewDatabase extends ConnectionGUI {
     private JPasswordField passwordField;
     private JTextArea summaryTextArea;
     private PlaceHolder passwordPh;
+    private PlaceHolder usernamePh;
 
     public CreateNewDatabase(MainMenu mainMenu) {
         super("Create New Database");
@@ -129,12 +135,11 @@ public class CreateNewDatabase extends ConnectionGUI {
     private JPanel createDatabaseOptionsPanel(CreateDatabaseActionListeners createDatabaseActionListeners) {
         JPanel optionsPanel = new JPanel(null);
 
-//        JLabel schemaTypeLabel = new JLabel("Schema Type", SwingConstants.RIGHT);
-//        schemaTypeLabel.setBounds(20,60,150,30);
-//        optionsPanel.add(schemaTypeLabel);
+        JLabel schemaTypeLabel = new JLabel("Schema Type", SwingConstants.RIGHT);
+        schemaTypeLabel.setBounds(20,60,150,30);
+        optionsPanel.add(schemaTypeLabel);
 
-        String  [] labels = {"Schema Type", "Save Connection","New Database User"};
-        addLabels(optionsPanel, labels);
+    //    addLabels(optionsPanel);
 
         String [] schemaTypeList = {"Default", "Demo", "Archives"};
         schemaType = new JComboBox(schemaTypeList);
@@ -143,17 +148,17 @@ public class CreateNewDatabase extends ConnectionGUI {
 
 
 
-//        JLabel saveConnectionLabel = new JLabel("Save Connection", SwingConstants.RIGHT);
-//        saveConnectionLabel.setBounds(20,90,150,30);
-//        optionsPanel.add(saveConnectionLabel);
+        JLabel saveConnectionLabel = new JLabel("Save Connection", SwingConstants.RIGHT);
+        saveConnectionLabel.setBounds(20,90,150,30);
+        optionsPanel.add(saveConnectionLabel);
 
         saveConnectionCheckBox = new JCheckBox();
         saveConnectionCheckBox.setBounds(180,90, 150,30);
         optionsPanel.add(saveConnectionCheckBox);
 
-//        JLabel newDatabaseUserLabel = new JLabel("New Database User", SwingConstants.RIGHT);
-//        newDatabaseUserLabel.setBounds(20,120,150,30);
-//        optionsPanel.add(newDatabaseUserLabel);
+        JLabel newDatabaseUserLabel = new JLabel("New Database User", SwingConstants.RIGHT);
+        newDatabaseUserLabel.setBounds(20,120,150,30);
+        optionsPanel.add(newDatabaseUserLabel);
 
         newUserCheckBox = new JCheckBox();
         newUserCheckBox.setBounds(180,120,150,30);
@@ -161,21 +166,22 @@ public class CreateNewDatabase extends ConnectionGUI {
         newUserCheckBox.setActionCommand("newUser");
         optionsPanel.add(newUserCheckBox);
 
-//        JLabel usernameLabel = new JLabel("Username",SwingConstants.RIGHT);
-//        usernameLabel.setBounds(20,150,150,30);
-//        optionsPanel.add(usernameLabel);
+        dbaUsernameLabel = new JLabel("Username",SwingConstants.RIGHT);
+        dbaUsernameLabel.setBounds(20,150,150,30);
+        optionsPanel.add(dbaUsernameLabel);
 
         usernameTextField =  new JTextField();
         usernameTextField.setBounds(183,155,200,20);
+        //usernamePh = new PlaceHolder(usernameTextField, Settings.InputFieldPlaceHolders.DATABASE_USERNAME.getValue());
         optionsPanel.add(usernameTextField);
 
-//        JLabel passwordLabel = new JLabel("Password", SwingConstants.RIGHT);
-//        passwordLabel.setBounds(20,180,150,30);
-//        optionsPanel.add(passwordLabel);
+        dbaPassWordLable = new JLabel("Password", SwingConstants.RIGHT);
+        dbaPassWordLable.setBounds(20,180,150,30);
+        optionsPanel.add(dbaPassWordLable);
 
         passwordField = new JPasswordField();
         passwordField.setBounds(183,185,200,20);
-        passwordPh = new PlaceHolder(passwordField, Settings.InputFieldPlaceHolders.DATABASE_PASSWORD.getValue());
+        //passwordPh = new PlaceHolder(passwordField, Settings.InputFieldPlaceHolders.DATABASE_PASSWORD.getValue());
         optionsPanel.add(passwordField);
 
         return optionsPanel;
