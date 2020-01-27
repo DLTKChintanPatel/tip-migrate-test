@@ -14,10 +14,12 @@ import { openLocationFindForm } from '../../common/locationFindForm/locationFind
 import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindForm.controller';
 import { openDepartmentFindForm } from '../../common/departmentFindForm/departmentFindForm.controller';
 import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
+import { openDMCategoryFindForm } from '../../common/dmCategoryFindForm/dmCategoryFindForm.controller';
+import { openDmTypeFindForm } from '../../common/dmTypeFindForm/dmTypeFindForm.controller';
 
 class DocumentViewerQueryController extends DocumentViewerController {
     constructor(documentViewerQueryService, dataService, $state, documentviewerdomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('documentViewerQuery', dataService, documentviewerdomain,documentViewerQueryService, $state, $stateParams, $q, $scope, $timeout, $location);
+        super('documentViewerQuery', dataService, documentviewerdomain, documentViewerQueryService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
@@ -42,28 +44,24 @@ class DocumentViewerQueryController extends DocumentViewerController {
         });
 
         this.activate();
-
     }
 
     initMiscProperties() {
         this.dataObject = {};
         this.userData = {};
     }
-    
+
     activate() {
         super.activate();
         this.userData = this.dataService.getUser().getUserData();
-        if(this.domain.getDmPwadmin()){
+        if (this.domain.getDmPwadmin()) {
             this.dmPwadmin = this.domain.getDmPwadmin();
-        }
-        else{
+        } else {
             this.getPwadmin();
         }
-        
-       
     }
 
-    queryApply(lang){
+    queryApply(lang) {
         var self = this;
         let params = this.setBaseParams();
         this.service.retriveDMDocuments(params).then(dmDocRtn => {
@@ -87,7 +85,7 @@ class DocumentViewerQueryController extends DocumentViewerController {
     insertPartNumber () {
         openPartNumberFindForm( this, true );
     }
-    
+
     partNumberFindFormGridClickOK ( selectedRow ) {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
         this.dataObject.partNumber = selectedRow[0].partNumber;
@@ -197,7 +195,6 @@ class DocumentViewerQueryController extends DocumentViewerController {
         angular.element('#loginIdQuery').modal('show');
     }
 
-
     loginIdFindFormGridClickOK(rowData) {
         angular.element('#loginIdQuery').modal('hide');
         switch ( this.idSwitch ) {
@@ -209,6 +206,26 @@ class DocumentViewerQueryController extends DocumentViewerController {
                 break;
             default:
         }
+    }
+
+    openDmTypeFindForm () {
+        angular.element( '#dmTypeFormQuery' ).modal( 'show' );
+        openDmTypeFindForm( this );
+    }
+
+    dmTypeFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#dmTypeFormQuery' ).modal( 'hide' );
+        this.dataObject.dmType = selectedRow[0].dmTypeCode;
+    }
+
+    openDMCategoryFindForm () {
+        angular.element( '#dmCategoryQuery' ).modal( 'show' );
+        openDMCategoryFindForm( this );
+    }
+
+    dmCategoryFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#dmCategoryQuery' ).modal( 'hide' );
+        this.dataObject.dmCategoryCode = selectedRow[0].dmCategory;
     }
 
     getPwadmin () {
@@ -229,43 +246,44 @@ class DocumentViewerQueryController extends DocumentViewerController {
             } );
     }
 
-    setBaseParams(){
-        return{
-            "loginId": this.userData.loginId ? this.userData.loginId : null,
-            "businessUnit": this.userData.businessUnit ? this.userData.businessUnit : null,
-            "dmsn": this.dataObject.dmDocumentNumber ? this.dataObject.dmDocumentNumber : null,
+    setBaseParams() {
+        return {
+            "loginId":            this.userData.loginId ? this.userData.loginId : null,
+            "businessUnit":       this.userData.businessUnit ? this.userData.businessUnit : null,
+            "dmsn":               this.dataObject.dmDocumentNumber ? this.dataObject.dmDocumentNumber : null,
             "documentIdentifier": this.dataObject.identifier ? this.dataObject.identifier : null,
-            "docTitle": this.dataObject.title ? this.dataObject.title : null,
-            "mReferenceDoc": this.dataObject.referenceDocument ? this.dataObject.referenceDocument : null,
-            "dmTypeCode": this.dataObject.dmType ? this.dataObject.dmType : null,
-            "dmCategory": this.dataObject.dmCategoryCode ? this.dataObject.dmCategoryCode : null,
-            "deptNumber": this.dataObject.departmentNumber ? this.dataObject.departmentNumber : null,
-            "customerNumber": this.dataObject.customer ? this.dataObject.customer : null,
-            "docAuthor": this.dataObject.author ? this.dataObject.author : null,
-            "owner": this.dataObject.owner ? this.dataObject.owner : null,
-            "dateCreate": this.dataObject.dateCreated ? this.dataObject.dateCreated : null,
-            "dateReleased": this.dataObject.dateReleased ? this.dataObject.dateReleased : null,
-            "docReviewDate": this.dataObject.datePeriodicReviewDue ? this.dataObject.datePeriodicReviewDue : null,
-            "factoryCode": this.dataObject.factoryCode ? this.dataObject.factoryCode : null,
-            "location": this.dataObject.locationCode ? this.dataObject.locationCode : null,
-            "programCode": this.dataObject.programCode ? this.dataObject.programCode : null,
-            "Keyword": this.dataObject.keyword ? this.dataObject.keyword : null,
-            "contract": this.dataObject.contract ? this.dataObject.contract : null,
-            "project": this.dataObject.project ? this.dataObject.project : null,
-            "priorityRating": this.dataObject.priorityRating ? this.dataObject.priorityRating : null,
-            "isdocSuperseded": this.dataObject.docSuperseded == true ? 'T' : (this.dataObject.docSuperseded == false ? 'F' : this.dataObject.docSuperseded),
+            "docTitle":           this.dataObject.title ? this.dataObject.title : null,
+            "mReferenceDoc":      this.dataObject.referenceDocument ? this.dataObject.referenceDocument : null,
+            "dmTypeCode":         this.dataObject.dmType ? this.dataObject.dmType : null,
+            "dmCategory":         this.dataObject.dmCategoryCode ? this.dataObject.dmCategoryCode : null,
+            "deptNumber":         this.dataObject.departmentNumber ? this.dataObject.departmentNumber : null,
+            "customerNumber":     this.dataObject.customer ? this.dataObject.customer : null,
+            "docAuthor":          this.dataObject.author ? this.dataObject.author : null,
+            "owner":              this.dataObject.owner ? this.dataObject.owner : null,
+            "dateCreate":         this.dataObject.dateCreated ? this.dataObject.dateCreated : null,
+            "dateReleased":       this.dataObject.dateReleased ? this.dataObject.dateReleased : null,
+            "docReviewDate":      this.dataObject.datePeriodicReviewDue ? this.dataObject.datePeriodicReviewDue : null,
+            "factoryCode":        this.dataObject.factoryCode ? this.dataObject.factoryCode : null,
+            "location":           this.dataObject.locationCode ? this.dataObject.locationCode : null,
+            "programCode":        this.dataObject.programCode ? this.dataObject.programCode : null,
+            "Keyword":            this.dataObject.keyword ? this.dataObject.keyword : null,
+            "contract":           this.dataObject.contract ? this.dataObject.contract : null,
+            "project":            this.dataObject.project ? this.dataObject.project : null,
+            "priorityRating":     this.dataObject.priorityRating ? this.dataObject.priorityRating : null,
+            "isdocSuperseded":    this.dataObject.docSuperseded == true ? 'T' : (this.dataObject.docSuperseded == false ? 'F' : this.dataObject.docSuperseded),
             "isObsoleteDocument": this.dataObject.showObsoleteDoc == true ? 'T' : (this.dataObject.showObsoleteDoc == false ? 'F' : this.dataObject.showObsoleteDoc),
-            "isFillInTemplate": this.dataObject.docUsedAsTemplates == true ? 'T' : (this.dataObject.docUsedAsTemplates == false ? 'F' : this.dataObject.docUsedAsTemplates),
-            "partNumber": this.dataObject.partNumber ? this.dataObject.partNumber : null,
-            "supplier": this.dataObject.supplier ? this.dataObject.supplier : null,
-            "siteCode": this.dataObject.siteCode ? this.dataObject.siteCode : null,
-            "showWhereUsed": this.dataObject.showWhereUsed == true ? 'T' : (this.dataObject.showWhereUsed == false ? 'F' : this.dataObject.showWhereUsed),
-            "isParentDocument": this.dataObject.parentDoc == true ? 'T' : (this.dataObject.parentDoc == false ? 'F' : this.dataObject.parentDoc),
-            "isOwnedByParent": this.dataObject.isOwnedByparent == true ? 'T' : (this.dataObject.isOwnedByparent == false ? 'F' : this.dataObject.isOwnedByparent)
-        }
+            "isFillInTemplate":   this.dataObject.docUsedAsTemplates == true ? 'T' : (this.dataObject.docUsedAsTemplates == false ? 'F' : this.dataObject.docUsedAsTemplates),
+            "partNumber":         this.dataObject.partNumber ? this.dataObject.partNumber : null,
+            "supplier":           this.dataObject.supplier ? this.dataObject.supplier : null,
+            "siteCode":           this.dataObject.siteCode ? this.dataObject.siteCode : null,
+            "showWhereUsed":      this.dataObject.showWhereUsed == true ? 'T' : (this.dataObject.showWhereUsed == false ? 'F' : this.dataObject.showWhereUsed),
+            "isParentDocument":   this.dataObject.parentDoc == true ? 'T' : (this.dataObject.parentDoc == false ? 'F' : this.dataObject.parentDoc),
+            "isOwnedByParent":    this.dataObject.isOwnedByparent == true ? 'T' : (this.dataObject.isOwnedByparent == false ? 'F' : this.dataObject.isOwnedByparent),
+            "assignedTo":         this.dataObject.assignedTo ? this.dataObject.assignedTo : null
+        };
     }
 
-    clearAllFields(){
+    clearAllFields() {
         this.dataObject.dmDocumentNumber = "";
         this.dataObject.identifier = "";
         this.dataObject.title = "";
@@ -295,9 +313,6 @@ class DocumentViewerQueryController extends DocumentViewerController {
         this.dataObject.showWhereUsed = undefined;
         this.dataObject.parentDoc = undefined;
         this.dataObject.isOwnedByparent = undefined;
-
     }
-
-  
 }
 export default DocumentViewerQueryController;

@@ -18,21 +18,23 @@ import LocationFindForm from '../../common/locationFindForm/locationFindForm';
 import FactoryFindForm from '../../common/factoryFindForm/factoryFindForm';
 import DepartmentFindForm from '../../common/departmentFindForm/departmentFindForm';
 import LoginIdFindForm from '../../common/loginIdFindForm/loginIdFindForm';
+import DMCategoryFindForm  from '../../common/dmCategoryFindForm/dmCategoryFindForm';
+import DmTypeFindForm  from '../../common/dmTypeFindForm/dmTypeFindForm';
 
 let documentViewerQuery = angular.module('documentViewerQuery', [
-    'ui.router','dx','ngSanitize','app.common', 'grid','partnumberfindform', 'customerfindform', 'supplierfindform', 'projectfindform', 'contractfindform', 'programfindform',
-     'locationfindform','factoryfindform', 'departmentfindform', 'loginidfindform'
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'partnumberfindform', 'customerfindform', 'supplierfindform', 'projectfindform', 'contractfindform', 'programfindform',
+    'locationfindform', 'factoryfindform', 'departmentfindform', 'loginidfindform', DMCategoryFindForm.name, DmTypeFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.documentviewer.documentviewerquery', {
-                url: '/documentviewerquery',
-                template: '<documentviewerquery></documentviewerquery>'
+                "url":      '/documentviewerquery',
+                "template": '<documentviewerquery></documentviewerquery>'
             });
     })
-.directive('documentviewerquery', documentViewerQueryComponent)
-.factory('documentViewerQueryService', documentViewerQueryService.factory);
+    .directive('documentviewerquery', documentViewerQueryComponent)
+    .factory('documentViewerQueryService', documentViewerQueryService.factory);
 
 export default documentViewerQuery;

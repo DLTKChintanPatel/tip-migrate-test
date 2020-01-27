@@ -2,6 +2,23 @@
     <div id="SMQAParentId" class="white-bk">
         <!-- <tipadminuidrawer  sortable-obptions="vm.sortableOptionsSMDrawer" elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer> -->
         <div class="row">
+            <div class="col-sm-4 col-md-4 col-xs-4" style="margin-bottom:8px">
+                <label >{{vm.vari[0].REVISED_BY}} </label><input type="text" class="form-control" ng-model="vm.selectedRow.revisedBy" ng-readonly="true" name="none" autocomplete="off">
+            </div>
+            <div class=" col-sm-3 col-md-3 col-xs-3" style="margin-bottom:8px">
+                <label >{{vm.vari[0].REVISION}} </label><input type="text" class="form-control" ng-model="vm.selectedRow.revision" ng-readonly="true" name="none" autocomplete="off">
+            </div>
+            <div class="row col-sm-5 col-md-5 col-xs-5" >
+                <div style="margin-top:23px" class="col-sm-6 col-md-6 col-xs-6">
+                    <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.cancelData()" ng-disabled="!vm.domain.recordEdited" >{{vm.vari[0].CANCEL}}</button>
+                    <button class="btn btn-primary btn-sm btn-inline" type="button" ng-click="vm.saveData()" ng-disabled="!vm.domain.recordEdited">{{vm.vari[0].APPLY}}</button>
+                </div>
+                <div class='form-group col-sm-6 col-md-6 col-xs-6' style="margin-top:23px">
+                    <button class="btn btn-primary btn-sm" type="button" name="button" ng-click="vm.getSrQicRanksAuditTrail()">{{vm.vari[0].AUDIT_TRAIL}}</button>
+                </div>
+            </div>
+        </div>
+        <div class="row">
             <div class="col-sm-12 col-md-12">
                 <tipgrid 
                     gridcontainer="vm.smQAContainer" 
@@ -15,7 +32,7 @@
                     savestate= "vm.saveGridConfigOkClick"
                     deletestate= "vm.onGridConfigDeleteClick"
                     pagescope= "vm">
-                </tipgrid>                
+                </tipgrid>
             </div>
         </div>
         <div class="row">
@@ -24,6 +41,11 @@
             </div>
             <div class=" col-sm-3 col-md-3 col-xs-3">
                 <label class="wrap-lablel" style="width:130px;" ng-attr-title="{{vm.vari[0].TOTAL_WEIGHT}}">{{vm.vari[0].TOTAL_WEIGHT}}</label><input type="text" class="form-control" ng-model="vm.totalWeight" ng-readonly="true" name="none" autocomplete="off">
+            </div>
+            <div class=" col-sm-6 col-md-6 col-xs-6">
+                <label>{{ vm.vari[0].COMMENTS }}</label>
+            <textarea id="commentArea" class="form-control" rows="4" ng-model="vm.selectedRow.commentText" ng-change="vm.memoChanged()"></textarea>
+            <attachmentbar class="dropdown" settings="vm.commentAttachSettings" save-parent="vm.saveCommentAttachments(attachmentGrp)" ng-disabled="vm.isSmQualitativeViewOnly"></attachmentbar>
             </div>
         </div>
         <!-- <div>
@@ -73,6 +95,38 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.clickedOk()"><div class="fixed-length" style="width: 30px;">Ok</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal" id="auditModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog;tab-pane" role="document" style="margin-top: 100px;margin-left: 40px; margin-right: 40px; margin-bottom: 100px">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class='row'>
+                    <div class="col-md-12 col-sm-12 col-xs-12">
+                        <tipgrid 
+                            gridcontainer= "vm.smQAAuditContainer" 
+                            gridconfig= "vm.smQAAuditGridConfig" 
+                            results= "vm.smQAAuditGridData" 
+                            gridcanedit= "vm.gridCanEdit"
+                            stategenericname= "vm.smQAAuditGenericName"
+                            selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.smQAAuditContainer]" 
+                            lang= "vm.vari[0]"
+                            pagescope= "vm">
+                        </tipgrid>
+                    </div>
+                </div>
+                <div class='row'>
+                    <div class=" col-sm-12 col-md-12 col-xs-12">
+                        <label>{{ vm.vari[0].COMMENTS }}</label>
+                        <textarea id="commentArea" class="form-control" rows="4" ng-readonly="true" ng-model="vm.selectedRowAudit.commentText"></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.lang.OK}}" >{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>

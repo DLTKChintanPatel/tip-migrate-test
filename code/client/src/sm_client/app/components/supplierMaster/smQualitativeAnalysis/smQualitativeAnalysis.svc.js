@@ -23,6 +23,10 @@ class smQAService {
         return this.dataService.saveQualitativeAnalysisData(request).then(result => result.data);
     }
 
+    getSrQicRanksAudit(request) {
+        return this.dataService.getSrQicRanksAudit(request).then(result => result.data);
+    }
+
     getListGridColumns(lang, viewonly) {
         let columns = [
             {
@@ -55,7 +59,29 @@ class smQAService {
                 "format":       "#,##0.##",
                 "allowEditing": false,
                 "cssClass":     'readonly'
-            }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'revisedBy',
+                "caption":      lang.REVISED_BY,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'dateRevised',
+                "dataType":     'datetime',
+                "caption":      lang.DATE_REVISED,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'revision',
+                "caption":      lang.REVISION,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
 
         ];
         return columns;
