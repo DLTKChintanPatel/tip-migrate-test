@@ -4,8 +4,86 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package com.tiptech.tipqadatamodel.dao;
+package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.AcIdsAuditDAO;
+import com.tiptech.tipqadatamodel.dao.AcIdsBumAuditDAO;
+import com.tiptech.tipqadatamodel.dao.AcIdsBumDAO;
+import com.tiptech.tipqadatamodel.dao.AcIdsDAO;
+import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
+import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
+import com.tiptech.tipqadatamodel.dao.CustomerDAO;
+import com.tiptech.tipqadatamodel.dao.DepartmentDAO;
+import com.tiptech.tipqadatamodel.dao.GApprGroupsToLoginRelDAO;
+import com.tiptech.tipqadatamodel.dao.GClauseCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GCommCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GLocationCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GLotTransactionsDAO;
+import com.tiptech.tipqadatamodel.dao.GRouteCodeDAO;
+import com.tiptech.tipqadatamodel.dao.GSnTransactionsDAO;
+import com.tiptech.tipqadatamodel.dao.GVendorDAO;
+import com.tiptech.tipqadatamodel.dao.GVendorReportSetupDAO;
+import com.tiptech.tipqadatamodel.dao.GVendorSitesDAO;
+import com.tiptech.tipqadatamodel.dao.GVendorSurveyDAO;
+import com.tiptech.tipqadatamodel.dao.GWarehouseToItemRelDAO;
+import com.tiptech.tipqadatamodel.dao.GWorkOrderDAO;
+import com.tiptech.tipqadatamodel.dao.GWorkOrderOperationStepsDAO;
+import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
+import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.dao.MemosDAO;
+import com.tiptech.tipqadatamodel.dao.OperationDAO;
+import com.tiptech.tipqadatamodel.dao.QicRanksDAO;
+import com.tiptech.tipqadatamodel.dao.ReceivingDAO;
+import com.tiptech.tipqadatamodel.dao.RepairOrderDAO;
+import com.tiptech.tipqadatamodel.dao.RiPoDistributionsDAO;
+import com.tiptech.tipqadatamodel.dao.RiPoLineItemClauseDAO;
+import com.tiptech.tipqadatamodel.dao.RiPoLineItemDAO;
+import com.tiptech.tipqadatamodel.dao.RiPoLineShipmentDAO;
+import com.tiptech.tipqadatamodel.dao.RiRecordDAO;
+import com.tiptech.tipqadatamodel.dao.RiTransactDAO;
+import com.tiptech.tipqadatamodel.dao.SnProcDAO;
+import com.tiptech.tipqadatamodel.dao.SrCommodityStatusDAO;
+import com.tiptech.tipqadatamodel.dao.SrPartNumberStatusDAO;
+import com.tiptech.tipqadatamodel.dao.SrReceiverDAO;
+import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
+import com.tiptech.tipqadatamodel.dao.StgAslDAO;
+import com.tiptech.tipqadatamodel.dao.StgAslStatusDAO;
+import com.tiptech.tipqadatamodel.dao.StgBomDAO;
+import com.tiptech.tipqadatamodel.dao.StgCommCodeDAO;
+import com.tiptech.tipqadatamodel.dao.StgCustomerDAO;
+import com.tiptech.tipqadatamodel.dao.StgDao;
+import com.tiptech.tipqadatamodel.dao.StgDepartmentDAO;
+import com.tiptech.tipqadatamodel.dao.StgItemMasterDAO;
+import com.tiptech.tipqadatamodel.dao.StgLocationCodesDAO;
+import com.tiptech.tipqadatamodel.dao.StgLotTransactionsDAO;
+import com.tiptech.tipqadatamodel.dao.StgOperationDAO;
+import com.tiptech.tipqadatamodel.dao.StgPersonnelBumDAO;
+import com.tiptech.tipqadatamodel.dao.StgPersonnelDAO;
+import com.tiptech.tipqadatamodel.dao.StgPoDistributionsDAO;
+import com.tiptech.tipqadatamodel.dao.StgPoLineDAO;
+import com.tiptech.tipqadatamodel.dao.StgProjectDAO;
+import com.tiptech.tipqadatamodel.dao.StgReceiverDAO;
+import com.tiptech.tipqadatamodel.dao.StgRepairOrderDAO;
+import com.tiptech.tipqadatamodel.dao.StgRoutingDAO;
+import com.tiptech.tipqadatamodel.dao.StgSerialNumDAO;
+import com.tiptech.tipqadatamodel.dao.StgSnTransactionsDAO;
+import com.tiptech.tipqadatamodel.dao.StgVendorDAO;
+import com.tiptech.tipqadatamodel.dao.StgWoCustomerDAO;
+import com.tiptech.tipqadatamodel.dao.StgWoPickListDAO;
+import com.tiptech.tipqadatamodel.dao.StgWorkCenterDAO;
+import com.tiptech.tipqadatamodel.dao.StgWorkOrderDAO;
+import com.tiptech.tipqadatamodel.dao.StgWorkOrderOperationStepsDAO;
+import com.tiptech.tipqadatamodel.dao.StgWorkOrderRouteHeaderDAO;
+import com.tiptech.tipqadatamodel.dao.SupplierStatusCodesDAO;
+import com.tiptech.tipqadatamodel.dao.TmPersonnelAuditDAO;
+import com.tiptech.tipqadatamodel.dao.TmPersonnelBumAuditDAO;
+import com.tiptech.tipqadatamodel.dao.TmPersonnelBumDAO;
+import com.tiptech.tipqadatamodel.dao.TmPersonnelDAO;
+import com.tiptech.tipqadatamodel.dao.TraceableConfigurationListDAO;
+import com.tiptech.tipqadatamodel.dao.WarehouseDAO;
+import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
+import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.domain.AcIdAssociation;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsAudit;
@@ -166,9 +244,9 @@ import org.apache.commons.io.IOUtils;
  * @author mob
  */
 @Repository(value = "InterfaceToTipQaDAO")
-public class InterfaceToTipQaDAO {
+public class InterfaceToTipQaDataService {
 
-    final static Logger logger = LogManager.getLogger(InterfaceToTipQaDAO.class);
+    final static Logger logger = LogManager.getLogger(InterfaceToTipQaDataService.class);
 
     @Autowired
     private DateUtils dateUtils;
@@ -418,6 +496,9 @@ public class InterfaceToTipQaDAO {
     
     @Autowired
     private AccessControlDAO accessControlDAO;
+    
+    @Autowired
+    private NotificationTemplateService notificationTemplateService;
 
     public Boolean woRoutingOperationStepsChanged(StgWorkOrderOperationSteps stgOp, GWorkOrderOperationSteps gOp) {
         if (Objects.isNull(stgOp.getStepOrderDesc()) || Objects.isNull(stgOp.getOperationCode()) || Objects.isNull(stgOp.getDeptCode())) {
@@ -1949,7 +2030,7 @@ public class InterfaceToTipQaDAO {
                     Boolean saveResult = false;
                     GWorkOrders gWorkOrder = stgWorkOrderDAO.getWorkOrder(businessUnit, stgWorkOrderRouteHeader.getWorkOrder());
                     GItemMaster gItemMaster = stgWorkOrderDAO.getRouteInfo(gWorkOrder.getPartNumber(), businessUnit);
-                    boolean shouldAssociateERPRoutingAndSteps = shouldRunWoRoutingForMfg(gWorkOrder, gItemMaster, agentInfo);
+                    boolean shouldAssociateERPRoutingAndSteps = shouldRunWoRoutingForMfg(gWorkOrder, gItemMaster, agentInfo, logId);
                     if (!shouldAssociateERPRoutingAndSteps) {
                         stgWorkOrderRouteHeader.setrStatus("C");
                         stgWorkOrderRouteHeaderDAO.saveWorkOrderRouteHeader(stgWorkOrderRouteHeader, false, logId, agentInfo, logs);
@@ -2270,8 +2351,9 @@ public class InterfaceToTipQaDAO {
         }
     }
 
-    private boolean shouldRunWoRoutingForMfg(GWorkOrders gWorkOrders, GItemMaster itemMaster, AgentInfoDTO agentInfo) throws SQLException {
+    private boolean shouldRunWoRoutingForMfg(GWorkOrders gWorkOrders, GItemMaster itemMaster, AgentInfoDTO agentInfo, long logId) throws SQLException, Exception {
         boolean shouldRunWORoutingForMfgPlan = true;
+        List<AgentLogDTO> logs = new ArrayList<>();
         
         List<String> businessUnitList = new ArrayList<>();
         businessUnitList.add(gWorkOrders.getBusinessUnit());
@@ -2292,19 +2374,29 @@ public class InterfaceToTipQaDAO {
                 OracleToQAOptions oracleAgentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
                 //DeltekToQAOptions deltekToQAOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
                 HostToQAOptions hostToQaOptions = agentInfo.getInterfaceOptions().getHostToQAOptionsData();
-//                if ((agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) && "T".equals(oracleAgentOptions.activateWoRouteEmail)) ||
-//                    (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && "T".equals(hostToQaOptions.activateWoRouteEmail))) {
-//                    String emailTemplate = null;
-//                    if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) && !StringHelper.isNullorEmpty(oracleAgentOptions.emailTemplateWoRoute)){
-//                        emailTemplate = oracleAgentOptions.emailTemplateWoRoute;
-//                    } else if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && !StringHelper.isNullorEmpty(hostToQaOptions.emailTemplateWoRoute)){
-//                        emailTemplate = hostToQaOptions.emailTemplateWoRoute;
-//                    }
-//                    // use default email if no template 
-//                    if(StringHelper.isNullorEmpty(emailTemplate)){
-//                        // unable to currently call service layer 
-//                    }
-//                }
+                if ((agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) && "T".equals(oracleAgentOptions.activateWoRouteEmail)) ||
+                    (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && "T".equals(hostToQaOptions.activateWoRouteEmail))) {
+                    String emailTemplate = null;
+                    if(agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) && !StringHelper.isNullorEmpty(oracleAgentOptions.emailTemplateWoRoute)){
+                        emailTemplate = oracleAgentOptions.emailTemplateWoRoute;
+                    } else if (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && !StringHelper.isNullorEmpty(hostToQaOptions.emailTemplateWoRoute)){
+                        emailTemplate = hostToQaOptions.emailTemplateWoRoute;
+                    }
+                    // use default email if no template 
+                    if(StringHelper.isNullorEmpty(emailTemplate) && !StringHelper.isNullorEmpty(itemMaster.getPartPlanner())){
+                        AcIdAssociation acAssociation = accessControlDAO.getLoginAssociation(itemMaster.getPartPlanner(), "PLANNER");
+                        if(!Objects.isNull(acAssociation)){
+                            AcIds acIds = accessControlDAO.getLoginId(acAssociation.getLoginid());
+                            if(!Objects.isNull(acIds)){
+                                notificationTemplateService.writeEmailRecordForIntWoRoute(gWorkOrders, itemMaster, emailTemplate, agentInfo, acIds);
+                                String logMessage = "Work order(" + gWorkOrders.getWorkOrder() + ") with no routing. Email submitted to planner(" + acIds.getLoginid() + ")";
+                                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, logMessage, logs);
+                            }
+                        }
+                    } else {
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Work Order with no Routing", logs);
+                    }
+                }
                  
             }
         }

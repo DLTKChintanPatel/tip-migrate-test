@@ -7,7 +7,6 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
-import com.tiptech.tipqadatamodel.dao.InterfaceToTipQaDAO;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
@@ -35,7 +34,7 @@ public class InterfaceToTipQaService extends InterfaceERPService {
     @Autowired
     private AgentLog agentLog;
     @Autowired
-    private InterfaceToTipQaDAO interfaceToTipQaDAO;
+    private InterfaceToTipQaDataService interfaceToTipQaDAO;
 
     @Override
     public Boolean processAgent(AgentInfoDTO agentInfo) throws Exception {
