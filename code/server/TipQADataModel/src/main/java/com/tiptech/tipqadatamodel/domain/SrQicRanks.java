@@ -7,7 +7,12 @@
 
 package com.tiptech.tipqadatamodel.domain;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.math.BigDecimal;
+import java.util.Date;
 
 
 public class SrQicRanks extends DomainBase {
@@ -21,11 +26,22 @@ public class SrQicRanks extends DomainBase {
     private BigDecimal score;
     private long attachmentGrp;
     private Long commentsMtsn;
+    private String revisedBy;
+    @JsonSerialize(using = JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using = JsonDateDeserializer.class)
+    private Date dateRevised;
+    private long revision;
+    
+    
+    //Non DB field
+    private String commentText;
+    private boolean commentsRevised;
 
     public SrQicRanks() {
+        this.revision = 1;
     }
 
-    public SrQicRanks(String supplierNumber, String qicCode, long qicWeight, long rank, String businessUnit, String srCategory, String siteCode, BigDecimal score) {
+    public SrQicRanks(String supplierNumber, String qicCode, long qicWeight, long rank, String businessUnit, String srCategory, String siteCode, BigDecimal score, String revisedBy, Date dateRevised, long revision) {
         this.supplierNumber = supplierNumber;
         this.qicCode = qicCode;
         this.qicWeight = qicWeight;
@@ -34,6 +50,9 @@ public class SrQicRanks extends DomainBase {
         this.srCategory = srCategory;
         this.siteCode = siteCode;
         this.score = score;
+        this.revisedBy = revisedBy;
+        this.dateRevised = dateRevised;
+        this.revision = revision;
     }
 
     public String getSupplierNumber() {
@@ -116,6 +135,46 @@ public class SrQicRanks extends DomainBase {
         this.commentsMtsn = commentsMtsn;
     }
 
+    public String getRevisedBy() {
+        return revisedBy;
+    }
+
+    public void setRevisedBy(String revisedBy) {
+        this.revisedBy = revisedBy;
+    }
+
+    public Date getDateRevised() {
+        return dateRevised;
+    }
+
+    public void setDateRevised(Date dateRevised) {
+        this.dateRevised = dateRevised;
+    }
+
+    public long getRevision() {
+        return revision;
+    }
+
+    public void setRevision(long revision) {
+        this.revision = revision;
+    }
+
+    public String getCommentText() {
+        return commentText;
+    }
+
+    public void setCommentText(String commentText) {
+        this.commentText = commentText;
+    }
+
+    public boolean isCommentsRevised() {
+        return commentsRevised;
+    }
+
+    public void setCommentsRevised(boolean commentsRevised) {
+        this.commentsRevised = commentsRevised;
+    }
+  
     @Override
     public String toString() {
         return "SrQicRanks{" + "supplierNumber=" + supplierNumber + ", qicCode=" + qicCode + ", qicWeight=" + qicWeight + ", rank=" + rank + ", businessUnit=" + businessUnit + ", srCategory=" + srCategory + ", siteCode=" + siteCode + ", score=" + score + ", attachmentGrp=" + attachmentGrp + ", commentsMtsn=" + commentsMtsn + '}';

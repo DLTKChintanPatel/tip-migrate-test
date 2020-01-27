@@ -591,6 +591,7 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/SrPwadmin.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/SrQICCodes.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/SrQicRanks.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/SrQicRanksAudit.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/SrQicWeights.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/SrReceiver.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/SrSetup.hbm.xml"/>
