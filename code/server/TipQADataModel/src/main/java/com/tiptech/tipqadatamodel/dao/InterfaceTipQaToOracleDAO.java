@@ -1674,7 +1674,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         try {
             session = sessionFactoryORA.openSession();
             tx = session.beginTransaction();
-            String[] acceptReject = {"ACCEPT", "REJECT", "REJECT", "REJECT", "ACCEPT"};
+            String[] acceptReject = {"ACCEPT", "REJECT", "REJECT", "REJECT", "ACCEPT"}; /** Accept, RTV, Scrap, MRB, DIT */
             for (GHostTrans record: gHostTrans) {
                 insertIntoRcvTransInterface(agentInfo, record, orgId, sessionFactoryORA, acceptReject, true, false, logId, logs);
             }
