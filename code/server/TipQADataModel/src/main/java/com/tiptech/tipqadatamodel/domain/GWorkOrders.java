@@ -91,8 +91,6 @@ public class GWorkOrders  extends DomainBase {
     private String planningGroup;
     private long planNumber;
     private long planRevision;
-    @Getter
-    @Setter
     private String alternate;
 
     @Getter
@@ -580,5 +578,13 @@ public class GWorkOrders  extends DomainBase {
 
     public void setPlanRevision(long planRevision) {
         this.planRevision = planRevision;
+    }
+    
+    public String getAlternate() {
+        return alternate;
+    }
+
+    public void setAlternate(String alternate) {
+        this.alternate = alternate;
     }
 }

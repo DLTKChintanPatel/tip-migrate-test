@@ -9,25 +9,7 @@ import javax.swing.JTextField;
 public class PlaceHolder {
     JTextField jTextField;
     JPasswordField passwordField;
-    Color colorHolder;
-    Color colorSimple;
     String placeHolderText;
-    
-    public Color getColorHolder() {
-        return this.colorHolder;
-    }
-    
-    public void setColorHolder(Color colorHolder) {
-        this.colorHolder = colorHolder;
-    }
-    
-    public Color getColorSimple() {
-        return this.colorSimple;
-    }
-    
-    public void setColorSimple(Color colorSimple) {
-        this.colorSimple = colorSimple;
-    }
     
     public String getPlaceHolderText() {
         return this.placeHolderText;
@@ -53,27 +35,25 @@ public class PlaceHolder {
         this.placeHolderText = placeHolderText;
     }
     
-    public PlaceHolder(JTextField campoSimple, String text) {
-        this.initialize();
-        this.jTextField = campoSimple;
+    public PlaceHolder(JTextField inputField, String text) {
+        this.jTextField = inputField;
         this.placeHolderText = text;
-        campoSimple.addFocusListener(new FocusAdapter() {
+        inputField.addFocusListener(new FocusAdapter() {
             @Override
             public void focusLost(FocusEvent evt) {
-                PlaceHolder.this.updatePlaceHolderOnFocusLost(campoSimple, placeHolderText, campoSimple.getText().trim().length());
+                PlaceHolder.this.updatePlaceHolderOnFocusLost(inputField, placeHolderText, inputField.getText().trim().length());
             }
         });
-        campoSimple.addFocusListener(new FocusAdapter() {
+        inputField.addFocusListener(new FocusAdapter() {
             @Override
             public void focusGained(FocusEvent evt) {
-                PlaceHolder.this.updatePlaceHolderOnFocusGain(campoSimple, placeHolderText);
+                PlaceHolder.this.updatePlaceHolderOnFocusGain(inputField, placeHolderText);
             }
         });
-        this.updatePlaceHolderOnFocusLost(campoSimple, placeHolderText, campoSimple.getText().trim().length());
+        this.updatePlaceHolderOnFocusLost(inputField, placeHolderText, inputField.getText().trim().length());
     }
     
     public PlaceHolder(JPasswordField passwordField, String text) {
-        this.initialize();
         this.passwordField = passwordField;
         this.placeHolderText = text;
         passwordField.addFocusListener(new FocusAdapter() {
@@ -91,15 +71,10 @@ public class PlaceHolder {
         this.updatePlaceHolderOnFocusLost(passwordField, placeHolderText, String.valueOf(passwordField.getPassword()).trim().length());
     }
     
-    public void initialize() {
-        this.colorHolder = Color.LIGHT_GRAY;
-        this.colorSimple = Color.BLACK;
-    }
-    
     public void updatePlaceHolderOnFocusLost(JTextField inputField, String phText, int len) {
         if (len == 0) {
             inputField.setText(phText);
-            inputField.setForeground(this.colorHolder);
+            inputField.setForeground(Color.LIGHT_GRAY);
         }
     }
     
@@ -107,26 +82,26 @@ public class PlaceHolder {
         if (len == 0) {
             inputField.setText(phText);
             inputField.setEchoChar((char) 0);
-            inputField.setForeground(this.colorHolder);
+            inputField.setForeground(Color.LIGHT_GRAY);
         }
     }
     
     public void updatePlaceHolderOnFocusGain(JTextField inputField, String phText) {
-        if (inputField.getText().equals(phText)) {
+        if (inputField.getForeground().equals(Color.LIGHT_GRAY)) {
             inputField.setText("");
-            inputField.setForeground(this.colorSimple);
+            inputField.setForeground(Color.BLACK);
         } else {
-            inputField.setForeground(this.colorSimple);
+            inputField.setForeground(Color.BLACK);
         }
     }
     
     public void updatePlaceHolderOnFocusGain(JPasswordField inputField, String phText) {
         inputField.setEchoChar('●');
-        if (String.valueOf(passwordField.getPassword()).equals(phText)) {
+        if (inputField.getForeground().equals(Color.LIGHT_GRAY)) {
             inputField.setText("");
-            inputField.setForeground(this.colorSimple);
+            inputField.setForeground(Color.BLACK);
         } else {
-            inputField.setForeground(this.colorSimple);
+            inputField.setForeground(Color.BLACK);
         }
     }
 }

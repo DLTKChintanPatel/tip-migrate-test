@@ -1,4 +1,4 @@
-// LINT_TAG CBBB2F2F4106E8D9B7356241741F4F0DB327D3F1BF949D6859788B3CE1EF023B
+// LINT_TAG 2A15789D5B671922BB8703C151AF692423B618DA378F71366CA4E16DAEDC975F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1402,8 +1402,61 @@ public class InterfaceService {
         }
         return columns;
     }
-    
-    
+
+    public List<StgCustomerSites> filterCustomerDataByHostMrpType(List<StgCustomerSites> stgCustomerSitesData, List<StgCustomer> stgCustomerData){
+        List<StgCustomerSites> stgCustomerSitesList = new ArrayList<>();
+        for(StgCustomer stgCustomer: stgCustomerData) {
+
+            for(StgCustomerSites stgCustomerSites: stgCustomerSitesData){
+                if(stgCustomerSites.getCustomerNumber().equals(stgCustomer.getCustomerNumber())){
+                    stgCustomerSitesList.add(stgCustomerSites);
+                }
+            }
+        }
+
+        return stgCustomerSitesList;
+    }
+
+    public  List<StgCustomerSiteContacts> filterCustomerSiteDataByHostMrpType(List<StgCustomerSiteContacts> customerSitesContactData, List<StgCustomerSites> stgCustomerSitesData){
+
+        List<StgCustomerSiteContacts> stgCustomerSiteContacts = new ArrayList<>();
+        for(StgCustomerSites stgCustomerSites: stgCustomerSitesData) {
+
+            for(StgCustomerSiteContacts stgCustomerSiteContactData: customerSitesContactData){
+                if(stgCustomerSiteContactData.getCustomerNumber().equals(stgCustomerSites.getCustomerNumber()) && stgCustomerSiteContactData.getHostAddressId().equals(stgCustomerSites.getHostAddressId())){
+                    stgCustomerSiteContacts.add(stgCustomerSiteContactData);
+                }
+            }
+        }
+        return stgCustomerSiteContacts;
+    }
+
+    public List<StgVendorSites> filterStgVendorSitesDataByHostMrpType(List<StgVendorSites> stgVendorSitesData, List<StgVendor> stgVendorData){
+        List<StgVendorSites> filterStgVendorSitesList = new ArrayList<>();
+        for(StgVendor stgVendor: stgVendorData) {
+
+            for(StgVendorSites stgVendorSites: stgVendorSitesData){
+                if(stgVendorSites.getvNumber().equals(stgVendor.getvNumber())){
+                    filterStgVendorSitesList.add(stgVendorSites);
+                }
+            }
+        }
+        return filterStgVendorSitesList;
+    }
+
+    public List<StgSerialNum> filterStgReceiverByHostMrpType(List<StgSerialNum> stgSerialNumData, List<StgReceiver> stgReceiverData){
+        List<StgSerialNum> stgSerialNumList = new ArrayList<>();
+        for(StgReceiver stgReceiver: stgReceiverData) {
+
+            for(StgSerialNum stgSerialNum: stgSerialNumData){
+                if(stgSerialNum.getReceiverNum().equals(stgReceiver.getReceiverNum())){
+                    stgSerialNumList.add(stgSerialNum);
+                }
+            }
+        }
+        return stgSerialNumList;
+    }
+
     public GetAgentMaintenanceGridDataResponseDTO getAgentMaintenanceGridData(GetAgentMaintenanceGridDataRequestDTO request) {
         GetAgentMaintenanceGridDataResponseDTO response = new GetAgentMaintenanceGridDataResponseDTO();
         if(request.getAgentType() != null && request.getBoundType() != null) {
@@ -1438,9 +1491,11 @@ public class InterfaceService {
                     List<StgCustomer> stgCustomerData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgCustomer.class, businessUnit, hostMrpType ,statuses, boundType, null);
                     gridResults.setStgCustomerData(stgCustomerData);
                     List<StgCustomerSites> stgCustomerSitesData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgCustomerSites.class, businessUnit, null ,statuses, boundType, null);
-                    gridResults.setStgCustomerSitesData(stgCustomerSitesData);
+                    List<StgCustomerSites> stgCustomerSitesDataByHostMrpType = filterCustomerDataByHostMrpType(stgCustomerSitesData, stgCustomerData);
+                    gridResults.setStgCustomerSitesData(stgCustomerSitesDataByHostMrpType);
                     List<StgCustomerSiteContacts> stgCustomerSiteContactsData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgCustomerSiteContacts.class, businessUnit, null ,statuses, boundType, null);
-                    gridResults.setStgCustomerSiteContactsData(stgCustomerSiteContactsData);
+                    List<StgCustomerSiteContacts> stgCustomerSiteContactsDataByHostMrpType = filterCustomerSiteDataByHostMrpType(stgCustomerSiteContactsData, stgCustomerSitesDataByHostMrpType);
+                    gridResults.setStgCustomerSiteContactsData(stgCustomerSiteContactsDataByHostMrpType);
                     break;
                 case "ItemMaster":
                     List<StgItemMaster> stgItemMasterData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgItemMaster.class, businessUnit, hostMrpType ,statuses, boundType, null);
@@ -1462,7 +1517,8 @@ public class InterfaceService {
                     List<StgReceiver> stgReceiverData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgReceiver.class, businessUnit, hostMrpType ,statuses, boundType, null);
                     gridResults.setStgReceiverData(stgReceiverData);
                     List<StgSerialNum> stgSerialNumData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgSerialNum.class, businessUnit, hostMrpType ,statuses, boundType, null);
-                    gridResults.setStgSerialNumData(stgSerialNumData);
+                    List<StgSerialNum> stgSerialNumDataByHostMrptype = filterStgReceiverByHostMrpType(stgSerialNumData, stgReceiverData);
+                    gridResults.setStgSerialNumData(stgSerialNumDataByHostMrptype);
                     break;
                 case "RepairOrder":
                     List<StgRepairOrder> stgRepairOrderData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgRepairOrder.class, businessUnit, hostMrpType ,statuses, boundType, null);
@@ -1478,7 +1534,8 @@ public class InterfaceService {
                     List<StgVendor> stgVendorData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgVendor.class, businessUnit, hostMrpType ,statuses, boundType, null);
                     gridResults.setStgVendorData(stgVendorData);
                     List<StgVendorSites> stgVendorSitesData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgVendorSites.class, businessUnit, null ,statuses, boundType, null);
-                    gridResults.setStgVendorSitesData(stgVendorSitesData);
+                    List<StgVendorSites> stgVendorSitesDataByHostMrpType = filterStgVendorSitesDataByHostMrpType(stgVendorSitesData, stgVendorData);
+                    gridResults.setStgVendorSitesData(stgVendorSitesDataByHostMrpType);
                     break;
                 case "WorkOrder":
                     List<StgWorkOrder> stgWorkOrderData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgWorkOrder.class, businessUnit, hostMrpType ,statuses, boundType, null);

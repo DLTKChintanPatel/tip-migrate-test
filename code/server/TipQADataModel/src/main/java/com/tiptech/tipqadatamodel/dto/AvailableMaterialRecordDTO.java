@@ -1,4 +1,4 @@
-// LINT_TAG 2AEAB3528D67869986E947A0E3EC5F84C8F9DB554234438530C2738B41DB8369
+// LINT_TAG 4F838D24D2C8ACD7E4B51AF9729DC4FA4A105412178A35AFEB1E68DD6E9A371
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -30,7 +30,7 @@ public class AvailableMaterialRecordDTO {
     
     public AvailableMaterialRecordDTO() {}
     
-    public AvailableMaterialRecordDTO(Object[] item) {
+    public AvailableMaterialRecordDTO(Object[] item, boolean isSnTransaction) {
         int i = 0;
         this.gSnTransactionPk = ((Number) item[i++]).longValue();
         this.wareHouse = (String) item[i++];
@@ -41,11 +41,8 @@ public class AvailableMaterialRecordDTO {
         this.rack = (String) item[i++];
         this.bin = (String) item[i++];
         this.lotNumber = (String) item[i++];
-        this.serialNumber = (String) item[i++];
         this.planningGroup = (String) item[i++];
         this.transactionQty = item[i] == null ? 0 : ((Number) item[i]).longValue();
-        ++i;
-        this.expiration = item[i] == null ? null :(Date) item[i];
         ++i;
         this.task = (String) item[i++];
         this.project = (String) item[i++];
@@ -53,6 +50,12 @@ public class AvailableMaterialRecordDTO {
         ++i;
         this.gWorkOrdersPk = item[i] == null ? 0 : ((Number) item[i]).longValue();
         ++i;
+        if (isSnTransaction) {
+            this.serialNumber = (String) item[i++];
+        } else {
+            this.expiration = item[i] == null ? null :(Date) item[i];
+            ++i;
+        }
     }
 
     public Long getgSnTransactionPk() {

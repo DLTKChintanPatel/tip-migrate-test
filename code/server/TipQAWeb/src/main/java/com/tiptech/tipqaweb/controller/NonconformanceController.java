@@ -1106,7 +1106,7 @@ public class NonconformanceController {
         } catch (Exception e) {
             response = new NcProcessToNextStatusResponseDTO();
             logger.error(e.getMessage(), e);
-            response.setMessage(e.getMessage());
+            response.setMessage(((e.getMessage() == null) ? "Exception Occured. Please check server logs." : e.getMessage()));
         }
         return response;
     }

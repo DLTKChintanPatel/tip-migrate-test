@@ -1243,7 +1243,9 @@ public class AccessControlService {
                 }
             }
             // copy pwadmin entries 
-            String[] modules = { "AC", "AM", "CA", "CH", "DM", "IP", "NC", "PS", "RI", "SFE", "SN", "SPC", "SPR", "SR", "TCM", "TM" };
+//            String[] modules = { "AC", "AM", "CA", "CH", "DM", "IP", "NC", "PS", "RI", "SFE", "SN", "SPC", "SPR", "SR", "TCM", "TM" };
+            // removing ps_pwadmin - no domain item and no longer supported in web
+            String[] modules = { "AC", "AM", "CA", "CH", "DM", "IP", "NC", "RI", "SFE", "SN", "SPC", "SPR", "SR", "TCM", "TM" };
             
             String[] excludes = { "securityGroup", "businessUnit", "pkName" };
             StringBuilder className = new StringBuilder(44);
