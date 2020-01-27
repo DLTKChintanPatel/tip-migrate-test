@@ -16,6 +16,9 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  v_sql LONG;
+  already_exists exception;
+  pragma exception_init(already_exists, -955);
 BEGIN
   filename := 'o190930a';
   res := update_begin_step(filename, '10.0.0.06');
@@ -85,70 +88,90 @@ BEGIN
 		'Update SN_SPEC_INSTRUCTIONS_EXT Set PLAN_REVISION = 0 Where PLAN_REVISION IS NULL';
 
 		Execute Immediate
-		'Alter Table G_OPERATION Modify PLAN_NUMBER NUMBER(10, 0) DEFAULT 0 NOT NULL';
+		'Alter Table G_OPERATION Modify PLAN_NUMBER NUMBER(10, 0) DEFAULT 0';
 
 		Execute Immediate
-		'Alter Table G_OPERATION Modify PLAN_REVISION NUMBER(10, 0) DEFAULT 0 NOT NULL';
+		'Alter Table G_OPERATION Modify PLAN_REVISION NUMBER(10, 0) DEFAULT 0';
 
 		Execute Immediate
-		'Alter Table G_OPERATION_HIST Modify PLAN_NUMBER NUMBER(10, 0) DEFAULT 0 NOT NULL';  
+		'Alter Table G_OPERATION_HIST Modify PLAN_NUMBER NUMBER(10, 0) DEFAULT 0';  
 
 		Execute Immediate
-		'Alter Table G_OPERATION_HIST Modify PLAN_REVISION NUMBER(10, 0) DEFAULT 0 NOT NULL';
+		'Alter Table G_OPERATION_HIST Modify PLAN_REVISION NUMBER(10, 0) DEFAULT 0';
 
 		Execute Immediate
-		'Alter Table G_OPERATION_EXT Modify PLAN_NUMBER NUMBER(10, 0) DEFAULT 0 NOT NULL';  
+		'Alter Table G_OPERATION_EXT Modify PLAN_NUMBER NUMBER(10, 0) DEFAULT 0';  
 
 		Execute Immediate
-		'Alter Table G_OPERATION_EXT Modify PLAN_REVISION NUMBER(10, 0) DEFAULT 0 NOT NULL';
+		'Alter Table G_OPERATION_EXT Modify PLAN_REVISION NUMBER(10, 0) DEFAULT 0';
 
 		Execute Immediate
-		'alter table G_WORK_ORDERS Modify PLAN_NUMBER NUMBER(10, 0) DEFAULT 0 NOT NULL';
+		'alter table G_WORK_ORDERS Modify PLAN_NUMBER NUMBER(10, 0) DEFAULT 0';
 
 		Execute Immediate
-		'alter table G_WORK_ORDERS Modify PLAN_REVISION NUMBER(10, 0) DEFAULT 0 NOT NULL';
+		'alter table G_WORK_ORDERS Modify PLAN_REVISION NUMBER(10, 0) DEFAULT 0';
 
 		Execute Immediate
-		'alter table G_ROUTE_CODE Modify PLAN_NUMBER NUMBER(10, 0) DEFAULT 0 NOT NULL';
+		'alter table G_ROUTE_CODE Modify PLAN_NUMBER NUMBER(10, 0) DEFAULT 0';
 
 		Execute Immediate
-		'alter table G_ROUTE_CODE Modify PLAN_REVISION NUMBER(10, 0) DEFAULT 0 NOT NULL';
+		'alter table G_ROUTE_CODE Modify PLAN_REVISION NUMBER(10, 0) DEFAULT 0';
 
 		Execute Immediate
-		'alter table G_OPERATION_TO_SN_DEFECT Modify PLAN_NUMBER NUMBER(10, 0) DEFAULT 0 NOT NULL';
+		'alter table G_OPERATION_TO_SN_DEFECT Modify PLAN_NUMBER NUMBER(10, 0) DEFAULT 0';
 
 		Execute Immediate
-		'alter table G_OPERATION_TO_SN_DEFECT Modify PLAN_REVISION NUMBER(10, 0) DEFAULT 0 NOT NULL';
+		'alter table G_OPERATION_TO_SN_DEFECT Modify PLAN_REVISION NUMBER(10, 0) DEFAULT 0';
 
 		Execute Immediate
-		'alter table G_OPERATION_TO_SKILL Modify PLAN_NUMBER NUMBER(10, 0) DEFAULT 0 NOT NULL';
+		'alter table G_OPERATION_TO_SKILL Modify PLAN_NUMBER NUMBER(10, 0) DEFAULT 0';
 
 		Execute Immediate
-		'alter table G_OPERATION_TO_SKILL Modify PLAN_REVISION NUMBER(10, 0) DEFAULT 0 NOT NULL';
+		'alter table G_OPERATION_TO_SKILL Modify PLAN_REVISION NUMBER(10, 0) DEFAULT 0';
 
 		Execute Immediate
-		'alter table G_ROUTE_OPERATION_STEPS Modify PLAN_NUMBER NUMBER(10, 0) DEFAULT 0 NOT NULL';
+		'alter table G_ROUTE_OPERATION_STEPS Modify PLAN_NUMBER NUMBER(10, 0) DEFAULT 0';
 
 		Execute Immediate
-		'alter table G_ROUTE_OPERATION_STEPS Modify PLAN_REVISION NUMBER(10, 0) DEFAULT 0 NOT NULL';
+		'alter table G_ROUTE_OPERATION_STEPS Modify PLAN_REVISION NUMBER(10, 0) DEFAULT 0';
 
 		Execute Immediate
-		'alter table SN_SPEC_INSTRUCTIONS_EXT Modify PLAN_NUMBER NUMBER(10, 0) DEFAULT 0 NOT NULL';
+		'alter table SN_SPEC_INSTRUCTIONS_EXT Modify PLAN_NUMBER NUMBER(10, 0) DEFAULT 0';
 
 		Execute Immediate
-		'alter table SN_SPEC_INSTRUCTIONS_EXT Modify PLAN_REVISION NUMBER(10, 0) DEFAULT 0 NOT NULL';
-
-		Execute Immediate
-		'create unique index GOPERATION001 on G_OPERATION(OPERATION_CODE, PLAN_NUMBER, PLAN_REVISION, BUSINESS_UNIT)';
-
-		Execute Immediate
-		'create unique index G_OPERATION_HIST001 on G_OPERATION_HIST(OPERATION_CODE, REVISION, PLAN_NUMBER, PLAN_REVISION, BUSINESS_UNIT)';
-
-		Execute Immediate
-		'CREATE UNIQUE INDEX G_OPERATION_TO_SKILL001 ON G_OPERATION_TO_SKILL (OPERATION_CODE, PLAN_NUMBER, PLAN_REVISION, SKILL_LEVEL, BUSINESS_UNIT)';
-
-		Execute Immediate
-		'CREATE UNIQUE INDEX G_OPERATION_TO_SN_DEFECT001 ON G_OPERATION_TO_SN_DEFECT (OPERATION_CODE, PLAN_NUMBER, PLAN_REVISION, DEFECTCODE, BUSINESS_UNIT)';
+		'alter table SN_SPEC_INSTRUCTIONS_EXT Modify PLAN_REVISION NUMBER(10, 0) DEFAULT 0';
+		
+		begin
+		  v_sql := 'create unique index GOPERATION001 on G_OPERATION(OPERATION_CODE, PLAN_NUMBER, PLAN_REVISION, BUSINESS_UNIT)';
+		  execute immediate v_sql;
+		exception
+		  WHEN already_exists THEN
+			NULL; -- suppresses ORA-00955 exception
+		end;
+		
+		begin
+		  v_sql := 'create unique index G_OPERATION_HIST001 on G_OPERATION_HIST(OPERATION_CODE, REVISION, PLAN_NUMBER, PLAN_REVISION, BUSINESS_UNIT)';
+		  execute immediate v_sql;
+		exception
+		  WHEN already_exists THEN
+			NULL; -- suppresses ORA-00955 exception
+		end;
+		
+		begin
+		  v_sql := 'CREATE UNIQUE INDEX G_OPERATION_TO_SKILL001 ON G_OPERATION_TO_SKILL (OPERATION_CODE, PLAN_NUMBER, PLAN_REVISION, SKILL_LEVEL, BUSINESS_UNIT)';
+		  execute immediate v_sql;
+		exception
+		  WHEN already_exists THEN
+			NULL; -- suppresses ORA-00955 exception
+		end;
+		
+		begin
+		  v_sql := 'CREATE UNIQUE INDEX G_OPERATION_TO_SN_DEFECT001 ON G_OPERATION_TO_SN_DEFECT (OPERATION_CODE, PLAN_NUMBER, PLAN_REVISION, DEFECTCODE, BUSINESS_UNIT)';
+		  execute immediate v_sql;
+		exception
+		  WHEN already_exists THEN
+			NULL; -- suppresses ORA-00955 exception
+		end;
 
 		Execute Immediate
 		'Alter Table G_OPERATION_EXT Drop Constraint G_OPERATION_EXT_PK';

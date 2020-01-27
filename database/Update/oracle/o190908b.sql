@@ -15,6 +15,7 @@ DECLARE
   v_sql LONG;
   filename varchar(10);
   res NUMBER;
+  v_column_exists number := 0;
   already_exists exception;
   pragma exception_init(already_exists, -955);
 BEGIN
@@ -54,8 +55,13 @@ BEGIN
 	  Execute Immediate
 	  'ALTER TABLE IM_MATERIAL_ALLOCATION MODIFY INVENTORY_ITEM_NUMBER VARCHAR2(60 char)';
 	  
-	  Execute Immediate
-	  'ALTER TABLE TCM_INVENTORY_REQUALIFICATION MODIFY INVENTORY_ITEM_NUMBER VARCHAR2(60 char)';
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'INVENTORY_ITEM_NUMBER'
+		  and upper(table_name) = 'TCM_INVENTORY_REQUALIFICATION';
+	  if (v_column_exists = 1) then
+		  Execute Immediate 'ALTER TABLE TCM_INVENTORY_REQUALIFICATION MODIFY INVENTORY_ITEM_NUMBER VARCHAR2(60 char)';
+	  end if;
 	  
 	  Execute Immediate
 	  'ALTER TABLE RI_TRANSACT_EXT MODIFY INVENTORY_ITEM_NUMBER VARCHAR2(60 char)';
