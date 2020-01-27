@@ -233,13 +233,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "CALINE_D_HIST_TRG" 
+        CREATE OR REPLACE TRIGGER "CALINE_D_HIST_TRG" 
       BEFORE INSERT ON CALINE_D_HIST
       FOR EACH ROW 
        WHEN ((NEW.CALINE_D_HIST_PK IS NULL) OR (NEW.CALINE_D_HIST_PK &lt; 1)) BEGIN
         :NEW.CALINE_D_HIST_PK := CALINE_D_HIST_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "CALINE_D_HIST_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

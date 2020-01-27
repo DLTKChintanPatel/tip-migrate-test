@@ -123,13 +123,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "STG_LOT_TRANSACTIONS_SEQ_TR" 
+        CREATE OR REPLACE TRIGGER "STG_LOT_TRANSACTIONS_SEQ_TR" 
       BEFORE INSERT ON STG_LOT_TRANSACTIONS
       FOR EACH ROW 
        WHEN ((NEW.STG_LOT_TRANSACTIONS_ID IS NULL) OR (NEW.STG_LOT_TRANSACTIONS_ID &lt; 1)) BEGIN
         :NEW.STG_LOT_TRANSACTIONS_ID := STG_LOT_TRANSACTIONS_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "STG_LOT_TRANSACTIONS_SEQ_TR" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

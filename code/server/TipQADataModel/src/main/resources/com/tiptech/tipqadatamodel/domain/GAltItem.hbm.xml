@@ -123,13 +123,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "G_ALT_ITEM_TRG" 
+        CREATE OR REPLACE TRIGGER "G_ALT_ITEM_TRG" 
       BEFORE INSERT ON G_ALT_ITEM
       FOR EACH ROW 
        WHEN ((NEW.G_ALT_ITEM_PK IS NULL) OR (NEW.G_ALT_ITEM_PK &lt; 1)) BEGIN
         :NEW.G_ALT_ITEM_PK := G_ALT_ITEM_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "G_ALT_ITEM_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

@@ -376,13 +376,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "SR_VENDOR_LETTER_TRG" 
+        CREATE OR REPLACE TRIGGER "SR_VENDOR_LETTER_TRG" 
       BEFORE INSERT ON SR_VENDOR_LETTER
       FOR EACH ROW 
        WHEN ((NEW.SR_VENDOR_LETTER_PK IS NULL) OR (NEW.SR_VENDOR_LETTER_PK &lt; 1)) BEGIN
         :NEW.SR_VENDOR_LETTER_PK := SR_VENDOR_LETTER_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "SR_VENDOR_LETTER_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

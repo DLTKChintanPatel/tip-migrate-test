@@ -756,13 +756,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "SR_SETUP_HIST_TRG" 
+        CREATE OR REPLACE TRIGGER "SR_SETUP_HIST_TRG" 
       BEFORE INSERT ON SR_SETUP_HIST
       FOR EACH ROW 
        WHEN ((NEW.SR_SETUP_HIST_PK IS NULL) OR (NEW.SR_SETUP_HIST_PK &lt; 1)) BEGIN
         :NEW.SR_SETUP_HIST_PK := SR_SETUP_HIST_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "SR_SETUP_HIST_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

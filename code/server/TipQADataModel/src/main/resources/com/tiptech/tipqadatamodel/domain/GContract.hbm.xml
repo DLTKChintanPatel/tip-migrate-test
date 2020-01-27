@@ -99,13 +99,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "G_CONTRACT_TRG" 
+        CREATE OR REPLACE TRIGGER "G_CONTRACT_TRG" 
       BEFORE INSERT ON G_CONTRACT
       FOR EACH ROW 
        WHEN ((NEW.G_CONTRACT_PK IS NULL) OR (NEW.G_CONTRACT_PK &lt; 1)) BEGIN
         :NEW.G_CONTRACT_PK := G_CONTRACT_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "G_CONTRACT_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

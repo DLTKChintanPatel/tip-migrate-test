@@ -53,13 +53,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "DM_TYPE_TO_CAT_REL_TRG" 
+        CREATE OR REPLACE TRIGGER "DM_TYPE_TO_CAT_REL_TRG" 
       BEFORE INSERT ON DM_TYPE_TO_CAT_REL
       FOR EACH ROW 
        WHEN ((NEW.DM_TYPE_TO_CAT_REL_PK IS NULL) OR (NEW.DM_TYPE_TO_CAT_REL_PK &lt; 1)) BEGIN
         :NEW.DM_TYPE_TO_CAT_REL_PK := DM_TYPE_TO_CAT_REL_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "DM_TYPE_TO_CAT_REL_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

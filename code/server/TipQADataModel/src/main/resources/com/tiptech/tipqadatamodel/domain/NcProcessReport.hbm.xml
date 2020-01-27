@@ -333,13 +333,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "NC_PROCESS_REPORT_TRG" 
+        CREATE OR REPLACE TRIGGER "NC_PROCESS_REPORT_TRG" 
       BEFORE INSERT ON NC_PROCESS_REPORT
       FOR EACH ROW 
        WHEN ((NEW.NC_PROCESS_REPORT_PK IS NULL) OR (NEW.NC_PROCESS_REPORT_PK &lt; 1)) BEGIN
         :NEW.NC_PROCESS_REPORT_PK := NC_PROCESS_REPORT_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "NC_PROCESS_REPORT_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

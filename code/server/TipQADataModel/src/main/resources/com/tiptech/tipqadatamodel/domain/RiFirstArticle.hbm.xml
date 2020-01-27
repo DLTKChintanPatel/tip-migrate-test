@@ -192,13 +192,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "RI_FIRST_ARTICLE_TRG" 
+        CREATE OR REPLACE TRIGGER "RI_FIRST_ARTICLE_TRG" 
       BEFORE INSERT ON RI_FIRST_ARTICLE
       FOR EACH ROW 
        WHEN ((NEW.RI_FIRST_ARTICLE_PK IS NULL) OR (NEW.RI_FIRST_ARTICLE_PK &lt; 1)) BEGIN
         :NEW.RI_FIRST_ARTICLE_PK := RI_FIRST_ARTICLE_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "RI_FIRST_ARTICLE_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

@@ -58,13 +58,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "CH_TYPE_TO_CAUSE_TRG" 
+        CREATE OR REPLACE TRIGGER "CH_TYPE_TO_CAUSE_TRG" 
       BEFORE INSERT ON CH_TYPE_TO_CAUSE
       FOR EACH ROW 
        WHEN ((NEW.CH_TYPE_TO_CAUSE_PK IS NULL) OR (NEW.CH_TYPE_TO_CAUSE_PK &lt; 1)) BEGIN
         :NEW.CH_TYPE_TO_CAUSE_PK := CH_TYPE_TO_CAUSE_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "CH_TYPE_TO_CAUSE_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

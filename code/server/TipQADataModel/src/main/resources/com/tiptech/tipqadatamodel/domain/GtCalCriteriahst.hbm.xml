@@ -269,13 +269,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "GT_CAL_CRITERIAHST_TRG" 
+        CREATE OR REPLACE TRIGGER "GT_CAL_CRITERIAHST_TRG" 
       BEFORE INSERT ON GT_CAL_CRITERIAHST
       FOR EACH ROW 
        WHEN ((NEW.GT_CAL_CRITERIAHST_PK IS NULL) OR (NEW.GT_CAL_CRITERIAHST_PK &lt; 1)) BEGIN
         :NEW.GT_CAL_CRITERIAHST_PK := GT_CAL_CRITERIAHST_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "GT_CAL_CRITERIAHST_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

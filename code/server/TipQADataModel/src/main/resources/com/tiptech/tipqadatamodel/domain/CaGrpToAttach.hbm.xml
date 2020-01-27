@@ -81,13 +81,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "CA_GRP_TO_ATTACH_TRG" 
+        CREATE OR REPLACE TRIGGER "CA_GRP_TO_ATTACH_TRG" 
       BEFORE INSERT ON CA_GRP_TO_ATTACH
       FOR EACH ROW 
        WHEN ((NEW.CA_GRP_TO_ATTACH_PK IS NULL) OR (NEW.CA_GRP_TO_ATTACH_PK &lt; 1)) BEGIN
         :NEW.CA_GRP_TO_ATTACH_PK := CA_GRP_TO_ATTACH_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "CA_GRP_TO_ATTACH_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

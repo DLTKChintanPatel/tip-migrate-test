@@ -148,13 +148,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "SPC_SETUP_TRG" 
+        CREATE OR REPLACE TRIGGER "SPC_SETUP_TRG" 
       BEFORE INSERT ON SPC_SETUP
       FOR EACH ROW 
        WHEN ((NEW.SPC_SETUP_PK IS NULL) OR (NEW.SPC_SETUP_PK &lt; 1)) BEGIN
         :NEW.SPC_SETUP_PK := SPC_SETUP_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "SPC_SETUP_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

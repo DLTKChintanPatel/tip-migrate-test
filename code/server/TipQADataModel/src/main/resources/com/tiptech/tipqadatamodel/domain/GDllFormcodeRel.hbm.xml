@@ -57,13 +57,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "G_DLL_FORMCODE_REL_TRG" 
+        CREATE OR REPLACE TRIGGER "G_DLL_FORMCODE_REL_TRG" 
       BEFORE INSERT ON G_DLL_FORMCODE_REL
       FOR EACH ROW 
        WHEN ((NEW.G_DLL_FORMCODE_REL_PK IS NULL) OR (NEW.G_DLL_FORMCODE_REL_PK &lt; 1)) BEGIN
         :NEW.G_DLL_FORMCODE_REL_PK := G_DLL_FORMCODE_REL_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "G_DLL_FORMCODE_REL_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

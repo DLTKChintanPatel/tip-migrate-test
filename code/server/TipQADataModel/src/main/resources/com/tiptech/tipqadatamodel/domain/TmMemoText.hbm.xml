@@ -58,13 +58,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "TM_MEMO_TEXT_TRG" 
+        CREATE OR REPLACE TRIGGER "TM_MEMO_TEXT_TRG" 
       BEFORE INSERT ON TM_MEMO_TEXT
       FOR EACH ROW 
        WHEN ((NEW.TM_MEMO_TEXT_PK IS NULL) OR (NEW.TM_MEMO_TEXT_PK &lt; 1)) BEGIN
         :NEW.TM_MEMO_TEXT_PK := TM_MEMO_TEXT_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "TM_MEMO_TEXT_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

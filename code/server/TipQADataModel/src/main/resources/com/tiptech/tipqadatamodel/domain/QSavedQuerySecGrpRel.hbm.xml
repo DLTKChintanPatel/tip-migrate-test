@@ -40,13 +40,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "Q_SAVED_QUERY_SEC_GRP_REL_TRG" 
+        CREATE OR REPLACE TRIGGER "Q_SAVED_QUERY_SEC_GRP_REL_TRG" 
       BEFORE INSERT ON Q_SAVED_QUERY_SEC_GRP_REL
       FOR EACH ROW 
        WHEN ((NEW.Q_SAVED_QUERY_SEC_GRP_REL_PK IS NULL) OR (NEW.Q_SAVED_QUERY_SEC_GRP_REL_PK &lt; 1)) BEGIN
         :NEW.Q_SAVED_QUERY_SEC_GRP_REL_PK := Q_SAVED_QUERY_SEC_GRP_REL_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "Q_SAVED_QUERY_SEC_GRP_REL_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

@@ -72,13 +72,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "SPC_RESULT_ID_TRG" 
+        CREATE OR REPLACE TRIGGER "SPC_RESULT_ID_TRG" 
       BEFORE INSERT ON SPC_RESULT_ID
       FOR EACH ROW 
        WHEN ((NEW.SPC_RESULT_ID_PK IS NULL) OR (NEW.SPC_RESULT_ID_PK &lt; 1)) BEGIN
         :NEW.SPC_RESULT_ID_PK := SPC_RESULT_ID_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "SPC_RESULT_ID_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
