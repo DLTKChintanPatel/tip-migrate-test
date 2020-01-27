@@ -40,6 +40,9 @@
 
                                 <label><input type="checkbox" ng-model="vm.record.preventTransChkOut" id="preventTransChkOut" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"> {{vm.vari[0].PREVENT_TRANSACTION_CHECKOUT}}</label>
                         </div>
+                        <div class="row equal-margin form-group-checkbox">
+                            <label><input type="checkbox" ng-model="vm.record.preventCalib" id="preventCalib" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()"> {{vm.vari[0].PREVENT_CALIBRATION}}</label>
+                        </div>
                     </div>
                 </div>
             </div>

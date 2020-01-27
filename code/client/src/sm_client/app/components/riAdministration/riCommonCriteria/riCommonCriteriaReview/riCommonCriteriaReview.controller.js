@@ -1,4 +1,4 @@
-// LINT_TAG 27DCE02DF62D4FFD96019066D67CC8F73017F0210A27D3BDC1A69C1143E363B4
+// LINT_TAG FC9692C031B151DF57E6788735743508A379297185AA569EA204E7CC3D9AE830
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -41,8 +41,8 @@ class RiCommonCriteriaReviewController extends RiCommonCriteriaController {
             self.vari = self.dataService.returnLanguage();
         } );
 
-
         $scope.$on('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event, arg) {
+            // self.domain.requiredToolsListNeedsLoading = true;
             self.isDataModified = false;
             self.loadDataOnScreen();
         });
@@ -58,6 +58,9 @@ class RiCommonCriteriaReviewController extends RiCommonCriteriaController {
         this.dataLoading = true;
         if (this.domain.selectedListRow && this.domain.selectedListRow.riCommCritPk && this.domain.selectedListRow.riCommCritPk > 0) {
             this.dateApproved = this.dataService.dateToFrmtDateDetailed(this.domain.selectedListRow.dateApproved);
+            // if (this.domain.requiredToolsListNeedsLoading) {
+            this.getRequiredToolsGridList(this.domain.selectedListRow);
+            // }
         }
         this.manageScreenAccess();
         setTimeout( function () {
@@ -68,7 +71,7 @@ class RiCommonCriteriaReviewController extends RiCommonCriteriaController {
     manageScreenAccess() {
         this.isScreenReadOnly = false;
         // this.domain.createNewDisable = true
-        this.domain.saveDataDisable = this.domain.modifiedCritRecord ? false: true;
+        this.domain.saveDataDisable = this.domain.modifiedCritRecord ? false : true;
         if (this.domain.accessType != "E" || this.domain.riSetup.reqCritApproval == "F" || !this.domain.selectedListRow || ( this.domain.selectedListRow && this.domain.selectedListRow.businessUnit != this.userData.businessUnit)) {
             this.isScreenReadOnly = true;
             this.domain.deleteDisable = true;

@@ -60,7 +60,8 @@ class AssetStatusController extends CodeMaintenanceController {
             "recalcCalDueChkOutEmp":  record.recalcCalDueChkOutEmp,
             "recalcCalDueChkOutSup":  record.recalcCalDueChkOutSup,
             "recalcCalDueTransOut":   record.recalcCalDueTransOut,
-            "preventToolsFromReport": record.preventToolsFromReport
+            "preventToolsFromReport": record.preventToolsFromReport,
+            "preventCalib":           record.preventCalib
         };
         let self = this;
         this.saveUpdateAssetStatus( params )
@@ -90,7 +91,7 @@ class AssetStatusController extends CodeMaintenanceController {
                     self.domain.currentSelectedRecord.recalcCalDueChkOutSup = data.recalcCalDueChkOutSup == "T" ? "T" : "F";
                     self.domain.currentSelectedRecord.recalcCalDueTransOut = data.recalcCalDueTransOut == "T" ? "T" : "F";
                     self.domain.currentSelectedRecord.preventToolsFromReport = data.preventToolsFromReport == "T" ? "T" : "F";
-
+                    self.domain.currentSelectedRecord.preventCalib = data.preventCalib == "T" ? "T" : "F";
                     self.domain.saveCancel();
                     self.segmentScope.$broadcast('RECORD_CHANGED');
                 }
@@ -140,7 +141,8 @@ class AssetStatusController extends CodeMaintenanceController {
             "recalcCalDueChkOutEmp":  self.domain.currentSelectedRecord.recalcCalDueChkOutEmp,
             "recalcCalDueChkOutSup":  self.domain.currentSelectedRecord.recalcCalDueChkOutSup,
             "recalcCalDueTransOut":   self.domain.currentSelectedRecord.recalcCalDueTransOut,
-            "preventToolsFromReport": self.domain.currentSelectedRecord.preventToolsFromReport
+            "preventToolsFromReport": self.domain.currentSelectedRecord.preventToolsFromReport,
+            "preventCalib":           self.domain.currentSelectedRecord.preventCalib
         };
         self.deleteAssetStatusQueryScreen( params )
             .then( data => {
@@ -180,7 +182,8 @@ class AssetStatusController extends CodeMaintenanceController {
             "recalcCalDueChkOutEmp":  this.domain.currentSelectedRecord.recalcCalDueChkOutEmp,
             "recalcCalDueChkOutSup":  this.domain.currentSelectedRecord.recalcCalDueChkOutSup,
             "recalcCalDueTransOut":   this.domain.currentSelectedRecord.recalcCalDueTransOut,
-            "preventToolsFromReport": this.domain.currentSelectedRecord.preventToolsFromReport
+            "preventToolsFromReport": this.domain.currentSelectedRecord.preventToolsFromReport,
+            "preventCalib":           this.domain.currentSelectedRecord.preventCalib
         };
         let self = this;
         this.deleteAssetStatusQueryScreen( params ).then( data => {

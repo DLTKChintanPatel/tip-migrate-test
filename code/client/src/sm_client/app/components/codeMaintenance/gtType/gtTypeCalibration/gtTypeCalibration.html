@@ -115,6 +115,32 @@
                             {{vm.vari[0].ALLOW_RECORD_TOOL_USE_IF_A_FAILED}}</label>
                     </div>
                 </div>
+                <div class="row equal-margin">
+                    <div class="col-sm-12 col-md-12 ">
+                        <fieldset class="scheduler-border">
+                        <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].MANAGE_CALIBRATION_BASED_ON_ASSET_STATUS}}">
+                            {{vm.vari[0].MANAGE_CALIBRATION_BASED_ON_ASSET_STATUS}}</legend>
+                           <div class="row">
+                               <div class="col-md-10">
+                                    <input type="radio" ng-disabled="vm.domain.screenIsViewOnly" ng-change="vm.domain.setRecordEdited()" ng-model="vm.domain.gtType.manageCalibByStatus" value="N">
+                                    <label>{{vm.vari[0].NO_RESTRICTION}}</label>
+                               </div>
+                           </div>
+                           <div class="row margin-btn-rows">
+                                <div class="col-md-10">
+                                    <input type="radio" ng-disabled="vm.domain.screenIsViewOnly" ng-change="vm.domain.setRecordEdited()" ng-model="vm.domain.gtType.manageCalibByStatus" value="I">
+                                    <label>{{vm.vari[0].PREVENT_CALIBRATION_WHEN_ASSET_STATUS_DOES_NOT_EQUAL_IN}}</label>
+                                </div>
+                            </div>
+                            <div class="row margin-btn-rows">
+                                <div class="col-md-10">
+                                    <input type="radio" ng-disabled="vm.domain.screenIsViewOnly" ng-change="vm.domain.setRecordEdited()" ng-model="vm.domain.gtType.manageCalibByStatus" value="P">
+                                    <label>{{vm.vari[0].PREVENT_CALIBRATION_BASED_ON_ASSET_STATUS}}</label>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
         </div>
 
         <!-- <div class="row equal-margin">

@@ -32,7 +32,7 @@ class DmTypeFindFormController {
     }
 
     findDmTypeCodes () {
-        angular.element('#fndDeptListTab').trigger('click');
+        angular.element('#fndDmTypeListTab').trigger('click');
         this.departmentListGridData = [];
         let params = {
             "dmTypeCode":   this.findForm.dmTypeCode ? this.findForm.dmTypeCode : null,

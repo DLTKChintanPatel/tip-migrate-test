@@ -62,6 +62,7 @@ class GtProcessController extends ComponentController {
         super.activate();
         this.init();
         this.getGtType();
+        this.getAssetStatusList();
     }
 
     getGtType() {
@@ -82,6 +83,24 @@ class GtProcessController extends ComponentController {
         }
     }
 
+    getAssetStatusList() {
+        if (!this.domain.statusList || this.domain.statusList.length == 0) {
+            let params = {
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getAssetStatusList(params).then(data => {
+                if (data.data.message) {
+                    this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.statusList = data.data.statusList || [];
+                    if (this.domain.statusList && this.domain.statusList.length) {
+                        this.domain.listOfPreventStatusCode = this.domain.statusList.filter(row =>  row.preventCalib == 'T').map(ele => ele.gtStatusCode);
+                    }
+                }
+            });
+        }
+    }
+
     canInitiate() {
         return (this.domain && this.domain.gtSelectRow && this.domain.gtSelectRow.toolNum && this.domain.gtSelectRow.inspStatus == 'W');
     }
@@ -91,10 +110,12 @@ class GtProcessController extends ComponentController {
         this.isInit = true;
         this.assetNumber = this.domain.gtSelectRow.toolNum;
         if (this.domain.processChoice == 'C') { //Calibration
-            this.dynamicPrefixType = this.calibrationTypeList.find(x => x.id === 'I');
-            this.initModalLabel = this.vari[0].SET_DYNAMIC_PARAMETERS.replace( "%1%", this.domain.gtType.calScreenDesc ? this.domain.gtType.calScreenDesc : "" );
-            this.typeLabel = (this.domain.gtType.calScreenDesc ? this.domain.gtType.calScreenDesc + " " : "") + this.vari[0].TYPE;
-            angular.element('#initCalModal').modal('show');
+            if (this.checkIfCalibrationAllowed()) {
+                this.dynamicPrefixType = this.calibrationTypeList.find(x => x.id === 'I');
+                this.initModalLabel = this.vari[0].SET_DYNAMIC_PARAMETERS.replace( "%1%", this.domain.gtType.calScreenDesc ? this.domain.gtType.calScreenDesc : "" );
+                this.typeLabel = (this.domain.gtType.calScreenDesc ? this.domain.gtType.calScreenDesc + " " : "") + this.vari[0].TYPE;
+                angular.element('#initCalModal').modal('show');
+            }
         } else { //PM
             this.defaultPmType = this.pmTypeList.find(x => x.name === this.domain.gtSelectRow.pmType);
             this.procedureListGridConfig = this.getProcedureListGridConfigs();
@@ -105,6 +126,23 @@ class GtProcessController extends ComponentController {
             });
             angular.element('#initPmModal').modal('show');
         }
+    }
+
+    checkIfCalibrationAllowed() {
+        let gtTypeCalibParam = this.domain.gtType.manageCalibByStatus;
+        let gtStatusIn = [ 'IE', 'IS', 'IC' ];
+        if (gtTypeCalibParam == "N" || !gtTypeCalibParam) {
+            return true;
+        } else if (gtTypeCalibParam == "I" && !gtStatusIn.includes(this.domain.gtSelectRow.gtStatusCode)) {
+            let warning = this.vari[0].CANNOT_PERFORM_CALIBRATION;
+            this.messageDialogBoxService.show(warning.replace("%1%", this.domain.gtSelectRow.gtStatusCode), this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }  else if (gtTypeCalibParam == "P" && this.domain.listOfPreventStatusCode.includes(this.domain.gtSelectRow.gtStatusCode)) {
+            let warning = this.vari[0].CANNOT_PERFORM_CALIBRATION;
+            this.messageDialogBoxService.show(warning.replace("%1%", this.domain.gtSelectRow.gtStatusCode), this.enums.MESSAGE_DIALOG_BOX.OK);
+            return false;
+        }
+        return true;
     }
 
     initOkClick() {
@@ -593,7 +631,7 @@ class GtProcessController extends ComponentController {
                     angular.element( '#gtProcesswarningMessYesNo' ).modal( 'show' );
                     return;
                 }
-             }
+            }
         }
     }
 
@@ -627,7 +665,7 @@ class GtProcessController extends ComponentController {
         if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn) {
             let params = {
                 "gtRecordNewStatus": gtStatusChange,
-                "calType":           this.domain.currentProcessChoice,       
+                "calType":           this.domain.currentProcessChoice,
                 "gtsn":              this.domain.gtSelectRow.gtsn,
                 "toolNum":           this.domain.gtSelectRow.toolNum,
                 "businessUnit":      this.domain.gtSelectRow.businessUnit

@@ -8,19 +8,20 @@ import receivingInspectionListService from './receivingInspectionList.svc';
 // import queryBuilder from "../../common/queryBuilder/queryBuilder";
 
 let receivingInspectionList = angular.module('receivingInspectionList', [
-	'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
     // queryBuilder.name
 ])
-.config(($stateProvider, $urlRouterProvider)=>{
-    $urlRouterProvider.otherwise('/');
+    .config(($stateProvider, $urlRouterProvider)=>{
+        $urlRouterProvider.otherwise('/');
 
-    $stateProvider
-        .state('app.receivinginspection.receivinginspectionlist', {
-            url: '/receivinginspectionlist',
-            template: '<receivinginspectionlist></receivinginspectionlist>'
-        });
-})
-.directive('receivinginspectionlist', receivingInspectionListComponent)
-.factory('receivingInspectionListService', receivingInspectionListService.factory);
+        $stateProvider
+            .state('app.receivinginspection.receivinginspectionlist', {
+                "url":      '/receivinginspectionlist',
+                "template": '<receivinginspectionlist></receivinginspectionlist>',
+                "params":   { "data": null }
+            });
+    })
+    .directive('receivinginspectionlist', receivingInspectionListComponent)
+    .factory('receivingInspectionListService', receivingInspectionListService.factory);
 
 export default receivingInspectionList;

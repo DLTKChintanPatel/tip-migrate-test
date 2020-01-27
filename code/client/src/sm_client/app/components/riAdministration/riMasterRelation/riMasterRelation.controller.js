@@ -9,6 +9,8 @@ import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFind
 import { openPartFamilyFindForm } from '../../common/partFamilyFindForm/partFamilyFindForm.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openManufacturerFindForm } from '../../common/manufacturerFindForm/manufacturerFindForm.controller';
+import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
+
 
 class RiMasterRelationController extends ComponentController {
     constructor ( name, dataService, rimasterrelationdomain, rimasterrelationservice, $state, $stateParams, $q, $scope, $timeout ) {
@@ -401,6 +403,28 @@ class RiMasterRelationController extends ComponentController {
     supplierFindFormGridClickOK(supplierRowData) {
         //To differentiate incase of mutiple supplier fields, set a flag anf then assign the value
         this.domain.selectedListRow.supplier = supplierRowData.supplierNumber;
+    }
+
+    supplierDrillDownOpen() {
+        this.showInfoDrilldownFrom(this.domain.selectedListRow.supplier, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER, this.domain.selectedListRow.siteCode);
+    }
+
+    partNumberDrillDownOpen() {
+        this.showInfoDrilldownFrom(this.domain.selectedListRow.partNumber, this.vari[0].PART_NUMBER, this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER);
+    }
+
+    showInfoDrilldownFrom(fieldData, caption, type, fieldData2) {
+        if (!this.isNullOrEmpty(fieldData) && type != null) {
+            let params = {
+                "drilldownValue":  fieldData,
+                "drilldownValue2": fieldData2,
+                "businessUnit":    this.userData.businessUnit,
+                "drilldownType":   type
+            };
+            setTimeout(() => {
+                showInfoDrilldown(this, caption, params);
+            }, 0);
+        }
     }
 
     cleanupHandlerEvent ( eventType, event ) {

@@ -21,6 +21,22 @@ class IpInspectListController extends IpInspectController {
         this.domain.preventIPInspectionCompletion = false;
         this.partHoldChecks = [ this.enums.ITEM_MASTER_HOLD.BEGINIPINSPECTION, this.enums.ITEM_MASTER_HOLD.COMPLETEIPINSPECTION ];
         this.firstLoad = true;
+        this.parentScope = $scope.$parent.$parent.vm;
+        this.ipListService = ipInspectListService;
+        //this.ipInspectListGridContainer = 'ipInspectListGridContainer';
+        this.ipInspectListgridCanEdit = false;
+        this.partOnHold = false;
+        this.selectedPartNumber = null;
+        this.selectedDescription = null;
+        this.userHasSkillLevel = false;
+        this.selectedPartOnHold = false;
+        this.results = null;
+        this.disabledMessage = null;
+
+        if (this.$stateParams.data) {
+            this.passedQuery = this.$stateParams.data.params;
+        }
+
         if ( this.domain.isShopFloorIP ) {
             this.domain.externalDomain = shopfloorexecutiondomain;
             if ( this.domain.externalDomain ) {
@@ -42,6 +58,7 @@ class IpInspectListController extends IpInspectController {
                 this.domain.woInfo = this.domain.externalDomain.current.gridResults[this.domain.externalDomain.current.recordIndex];
             }
         } else {
+            this.autoLoad = (this.domain.ipInspectListGridData.length > 0 || this.passedQuery ) ? false : true;
             this.domain.externalDomain = null;
             this.domain.locus = 'IP';
             this.queryArg = {
@@ -49,9 +66,13 @@ class IpInspectListController extends IpInspectController {
                 "accessName":   '',
                 "useDefault":   true,
                 "loadFunction": this.loadIPListGrid,
-                "autoLoad":     true,
+                "autoLoad":     this.autoLoad,
                 "ctx":          this
             };
+
+            if (this.passedQuery) {
+                this.loadIPListGrid(angular.copy(this.passedQuery));
+            }
         }
         $log.info( "locus: ", this.domain.locus );
 
@@ -78,18 +99,6 @@ class IpInspectListController extends IpInspectController {
             "store":    this.domain.ipInspectListGridData,
             "paginate": false
         } );
-
-        this.parentScope = $scope.$parent.$parent.vm;
-        this.ipListService = ipInspectListService;
-        //this.ipInspectListGridContainer = 'ipInspectListGridContainer';
-        this.ipInspectListgridCanEdit = false;
-        this.partOnHold = false;
-        this.selectedPartNumber = null;
-        this.selectedDescription = null;
-        this.userHasSkillLevel = false;
-        this.selectedPartOnHold = false;
-        this.results = null;
-        this.disabledMessage = null;
 
         var self = this;
         if ( this.vari ) {
@@ -301,17 +310,24 @@ class IpInspectListController extends IpInspectController {
         if (qsource == 'QF') {
             this.domain.qfQuery = angular.copy(params);
         }
-        this.domain.lastQuery = params;
+
         // 871 is the inspection status field
         if (params.conditions && params.conditions.includes(':871,')) {
             this.domain.queryCheckBoxData.waitingInspection = false;
             this.domain.queryCheckBoxData.startedInspection = false;
             this.domain.queryCheckBoxData.completedInspection = false;
         } else {
+            if (this.passedQuery) {
+                this.domain.queryCheckBoxData.waitingInspection = false;
+                this.domain.queryCheckBoxData.startedInspection = false;
+                this.domain.queryCheckBoxData.completedInspection = false;
+            }
             params.waitingInspection = this.domain.queryCheckBoxData.waitingInspection;
             params.startedInspection = this.domain.queryCheckBoxData.startedInspection;
             params.completedInspection = this.domain.queryCheckBoxData.completedInspection;
         }
+        this.domain.lastQuery = params;
+        this.passedQuery = null;
         var self = this;
         if (params.queryType && params.conditions) {
             this.ipListService.queryIpList(params).then(data => {

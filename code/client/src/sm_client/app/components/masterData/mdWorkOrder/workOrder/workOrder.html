@@ -168,6 +168,10 @@
                 <label>{{vm.vari[0].CONF_EFFECTIVE_DATE}}</label>
                 <input type="date" ng-model="vm.workOrderData.configEffDate" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" class="form-control input-sm"></select>
             </div>
+            <div class="col-sm-12 col-md-4 col-lg-4">
+                <label for="planningGroup">{{vm.vari[0].PLANNING_GROUP}}</label>
+                <input type="text" class="form-control input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.planningGroup">
+            </div>
             <!-- Should not be on Form View tab only on query -->
             <!-- <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="">{{vm.vari[0].SERIAL_NUMBER}}</label>

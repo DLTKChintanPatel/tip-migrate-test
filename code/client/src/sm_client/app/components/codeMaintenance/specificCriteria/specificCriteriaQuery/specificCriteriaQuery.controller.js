@@ -1,4 +1,4 @@
-// LINT_TAG 678BF7F4BF946450B6E43DC4B2C0DBB1F61C5887A7681E7101DF75D6B5CE5E8
+// LINT_TAG D95323A622FCCA45E160AF9D67422813870829129A9420E3D9A1706E4CCD89F2
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -84,8 +84,8 @@ class SpecificCriteriaQueryController extends SpecificCriteriaController {
         this.specificcriteriadomain.queryObject.prvntIfPriorCritIncmp = undefined,
         this.specificcriteriadomain.queryObject.approved = undefined,
         this.specificcriteriadomain.queryObject.completed = undefined,
-        this.domain.deleteDisable = true;
-        this.domain.createNewDisable = true;
+        // this.domain.deleteDisable = true;
+        // this.domain.createNewDisable = true;
         this.domain.saveDataDisable = true;
     }
 

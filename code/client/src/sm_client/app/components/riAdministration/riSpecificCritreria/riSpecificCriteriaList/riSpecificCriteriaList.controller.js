@@ -1,4 +1,4 @@
-// LINT_TAG A9F4067606B634CB5F1C58B3EDA5FE0930D94FAA68465D47984D51B445E7AB77
+// LINT_TAG CB2A68CD0CAAF2638BE8CB24A02B9E1B5DC7C4931D17021F21D09E47C015F930
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -56,8 +56,8 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
             self.changeSelectedRow();
         });
 
-        this.domain.createNewDisable = true;
-        this.domain.deleteDisable = true;
+        // this.domain.createNewDisable = true;
+        // this.domain.deleteDisable = true;
         this.loadListData();
     }
 
@@ -119,6 +119,7 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
                     self.rispecificcriteriadomain.setSelectedListRow( self.critRowData );
                     this.rispecificcriteriadomain.currentCritRecordIndex = this.rispecificcriteriadomain.currentGridResults.indexOf( self.critRowData );
                     self.updateHeaderInfo(self.critRowData);
+                    // this.rispecificcriteriadomain.requiredToolsListNeedsLoading = true;
                 } else if ( lastSelectedRow ) {
                     this.changeSelectedRow();
                 }
@@ -138,7 +139,7 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
                                 self_.rispecificcriteriadomain.currentRecordIndex = 0;
                                 self_.setRecord( ( self.rispecificcriteriadomain.getCurrentGridResults()[self_.rispecificcriteriadomain.currentRecordIndex] ), self.parentScope );
                                 self_.changeSelectedRow();
-                                self_.rispecificcriteriadomain.createNewDisable = true;
+                                // self_.rispecificcriteriadomain.createNewDisable = true;
                             // } else {
                             //     self_.firstLoad = false;
                             }
@@ -190,6 +191,7 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
         dataGrid.selectRows( this.rispecificcriteriadomain.selectedListRow, false );
         this.scrollToSelectedListRow( dataGrid, this.rispecificcriteriadomain.currentCritRecordIndex );
         this.updateHeaderInfo(this.rispecificcriteriadomain.selectedListRow);
+        // this.rispecificcriteriadomain.requiredToolsListNeedsLoading = true;
     }
 
     // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page

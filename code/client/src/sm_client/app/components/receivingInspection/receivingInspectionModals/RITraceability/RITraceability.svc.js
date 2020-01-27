@@ -1,4 +1,4 @@
-// LINT_TAG 8159CE760E2ABDE9A7F0706D04B6D592B0CF90B69B511C42FED05F184E714E5B
+// LINT_TAG BF34CBEBAFFD64F1718E7BC1BAF12859AC10197B9F6D7755BBC54C01405BD2BC
 'use strict';
 
 class RITraceabilityService {
@@ -77,6 +77,12 @@ class RITraceabilityService {
                 "alignment":    "center",
                 "dataField":    "systemLot",
                 "caption":      lang.SYSTEM_LOT,
+                "allowEditing": true
+            },
+            {
+                "alignment":    "center",
+                "dataField":    "inventoryItemNumber",
+                "caption":      lang.INVENTORY_ITEM_NUMBER,
                 "allowEditing": true
             },
         ];

@@ -11,7 +11,7 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotG
 
 class RiMasterRelationSkipLotController extends RiMasterRelationController {
     constructor(riMasterRelationSkipLotService, dataService, $state, rimasterrelationdomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('riMasterRelationSkipLot', dataService, rimasterrelationdomain,riMasterRelationSkipLotService, $state, $stateParams, $q, $scope, $timeout, $location);
+        super('riMasterRelationSkipLot', dataService, rimasterrelationdomain, riMasterRelationSkipLotService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
@@ -21,9 +21,9 @@ class RiMasterRelationSkipLotController extends RiMasterRelationController {
         this.parentScope = $scope.$parent.$parent.vm;
         var self = this;
 
-        this.skipLotHistoryListGridContainer = this.enums.SKIP_LOT_HISTORY_LIST_GRID_CONTAINER
-        this.skipLotHistoryListGenericName = this.enums.SKIP_LOT_HISTORY_LIST_GENERIC_NAME
-        this.skipLotHistoryList = []
+        this.skipLotHistoryListGridContainer = this.enums.SKIP_LOT_HISTORY_LIST_GRID_CONTAINER;
+        this.skipLotHistoryListGenericName = this.enums.SKIP_LOT_HISTORY_LIST_GENERIC_NAME;
+        this.skipLotHistoryList = [];
 
         $scope.$on( 'tip:logout', () => {
             $log.info("riMasterRelationSkipLot tip:logout");
@@ -50,29 +50,27 @@ class RiMasterRelationSkipLotController extends RiMasterRelationController {
         this.loadData();
     }
 
-    getSkipLotAuditList(){
-        let params ={
-            partNumber: this.domain.selectedListRow.partNumber,
-            partRevision: this.domain.selectedListRow.partRevision,
-            supplier: this.domain.selectedListRow.supplier,
-            siteCode: this.domain.selectedListRow.siteCode,
-            manufacturer: this.domain.selectedListRow.manufacturer,
-            businessUnit: this.domain.selectedListRow.businessUnit
-        }
+    getSkipLotAuditList() {
+        let params = {
+            "partNumber":   this.domain.selectedListRow.partNumber,
+            "partRevision": this.domain.selectedListRow.partRevision,
+            "supplier":     this.domain.selectedListRow.supplier,
+            "siteCode":     this.domain.selectedListRow.siteCode,
+            "manufacturer": this.domain.selectedListRow.manufacturer,
+            "businessUnit": this.domain.selectedListRow.businessUnit
+        };
         this.riMasterRelationSkipLotService.getRiSkipLotHistoryList(params).then(data =>{
-            if(data.message){
+            if (data.message) {
                 this.warningMessage = data.message;
                 angular.element("#riMasterRelationSkipLotWarningModal").modal("show");
-            }
-            else{
+            } else {
                 this.skipLotHistoryListGridConfig = this.skipLotHistoryListGetGridConfig(this);
                 this.skipLotHistoryList = data.riSkipLotHistList ? data.riSkipLotHistList : [];
                 angular.element("#skipLotAuditModal").modal("show");
             }
-        })
+        });
     }
 
-    
     skipLotHistoryListGetGridConfig ( self ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.riMasterRelationSkipLotService.getSkipLotHistoryColumnsList( this.vari[0] );
@@ -98,7 +96,7 @@ class RiMasterRelationSkipLotController extends RiMasterRelationController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
         };
         gridConfig.onRowRemoving = ( e ) => {
             $log.info( 'onRowRemoving', e );
@@ -121,21 +119,20 @@ class RiMasterRelationSkipLotController extends RiMasterRelationController {
             // this.domain.recordModified = true;
             this.domain.saveDataDisable = false;
             this.domain.createNewDisable = true;
-            this.domain.deleteDisable = true
+            this.domain.deleteDisable = true;
             this.domain.selectedListRow.isSkipLotModified = true;
         }
     }
 
-    loadData(){
-        this.skipDateMod = this.domain.selectedListRow? this.dateToFrmtDateDetailed(this.domain.selectedListRow.skipDateMod): null;
-        this.lastInspection = this.domain.selectedListRow? this.dateToFrmtDateDetailed(this.domain.selectedListRow.lastInspection) : null;
-        this.lastSkipDate = this.domain.selectedListRow? this.dateToFrmtDateDetailed(this.domain.selectedListRow.lastSkipDate): null;
+    loadData() {
+        this.skipDateMod = this.domain.selectedListRow ? this.dateToFrmtDateDetailed(this.domain.selectedListRow.skipDateMod): null;
+        this.lastInspection = this.domain.selectedListRow ? this.dateToFrmtDateDetailed(this.domain.selectedListRow.lastInspection) : null;
+        this.lastSkipDate = this.domain.selectedListRow ? this.dateToFrmtDateDetailed(this.domain.selectedListRow.lastSkipDate): null;
     }
 
     cleanup ( eventType, event ) {
         return this.cleanupHandlerEvent ( eventType, event ) ;
     }
-    
 }
 
 export default RiMasterRelationSkipLotController;

@@ -34,7 +34,10 @@
     </div>
     <div class="row">
         <!-- ng-class="{'col-xs-12 col-sm-12 col-md-12': element.width == null}" -->
-        <div class="col-xs-12" ng-repeat="agent in vm.agentGrids">
+
+        <div class="col-xs-12" ng-repeat="agent in vm.agentGrids">  
+            <label style="margin-top: 10px;" ng-show = "agent.grid == 'snTransactions'">{{vm.vari[0].SERIAL_TRANSACTIONS}}</label>
+            <label style="margin-top: 10px;" ng-show = "agent.grid == 'lotTransactions'">{{vm.vari[0].LOT_TRANSACTIONS}}</label>            
             <div>
                 <tipgrid
                     gridcontainer="vm.gridAgentMaintenanceContainer[agent.grid]"

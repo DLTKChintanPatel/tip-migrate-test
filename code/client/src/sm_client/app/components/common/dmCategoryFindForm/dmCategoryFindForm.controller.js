@@ -34,7 +34,7 @@ class DMCategoryFindFormController {
     }
 
     findDMCategoryCodes() {
-        angular.element('#fndDeptListTab').trigger('click');
+        angular.element('#fndDMCategoryListTab').trigger('click');
         this.dmCategoryListGridData = [];
         let params = {
             "dmCategory":     this.findForm.dmCategory ? this.findForm.dmCategory : null,
@@ -52,7 +52,7 @@ class DMCategoryFindFormController {
             } else {
                 this.dmCategoryListGridData = data.data.dmCategoryList;
                 this.isOKDisabled = (!this.dmCategoryListGridData || (this.dmCategoryListGridData.length == 0));
-                angular.element( '#fndDeptListTab' ).trigger( 'click' );
+                angular.element( '#fndDMCategoryListTab' ).trigger( 'click' );
             }
         });
     }
@@ -128,10 +128,10 @@ class DMCategoryFindFormController {
 }
 
 export function openDMCategoryFindForm(pageScope, type) {
-    angular.element('#dmCategoryQuery').trigger('click');
+    angular.element('#fndDMCategoryQuery').trigger('click');
     parentScope = pageScope;
     dmcff.type = type;
-    angular.element( '#fndDeptQuery' ).trigger( 'click' );
+    angular.element( '#fndDMCategoryQuery' ).trigger( 'click' );
 }
 
 export default DMCategoryFindFormController;
