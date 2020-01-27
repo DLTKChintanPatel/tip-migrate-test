@@ -538,14 +538,16 @@ class CaClosureController extends CorrectiveActionController {
     setScreenViewOnly () {
         this.setIsStatusViewOnly( true );
         this.closureAttachSettings.isViewOnly = true;
-        $('#closureComment').attr('contenteditable', false);
+        setTimeout(() =>{
+            $('#closureComment').attr('contenteditable', false);
+        });
         let combinedArrayOfAllSection = [ this.adminDrawerView, this.generalView, this.teamRecognitionView ];
         super.setScreenViewOnly( combinedArrayOfAllSection );
     }
 
     setIsStatusViewOnly ( disabled ) {
         this.isCaViewOnly = disabled;
-        if (this.caRecord && this.caRecord.caStatus != "WCL" || this.domain.getCaPwadmin().allowProcWcl !== "T") {
+        if (this.caRecord && this.caRecord.caStatus != "WCL" || this.domain.getCaPwadmin().allowProcWcl != "T") {
             disabled = true;
         }
         this.domain.setProcessEnabled( !disabled );
@@ -700,13 +702,15 @@ class CaClosureController extends CorrectiveActionController {
                 this.assingViewDataSources(this.generalView, this.teamRecognitionView, this.adminDrawerView);
                 let combinedArrayOfAllSection = [ this.generalView, this.teamRecognitionView, this.adminDrawerView ];
                 this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-                $('#closureComment').attr('contenteditable', !this.lookUpUIElementById["closureComment"].isReadOnly);
+                setTimeout(() =>{
+                    $('#closureComment').attr('contenteditable', !this.lookUpUIElementById["closureComment"].isReadOnly);
+                });
                 if (this.isFromCaUIConfig) {
                     // this.setScreenViewOnly();
                     this.setIsStatusViewOnly(true);
                     this.uiConfigSetup(); //Only for CaType maintenance
                 } else if (this.caRecord) {
-                    if (((this.caRecord.caStatus && this.caRecord.caStatus !== 'WCL') || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.caRecord.caWhoResp, this.enums.MODULE_NAME.CA)) || this.caData.recordAlreadyLocked) {
+                    if (((this.caRecord.caStatus && this.caRecord.caStatus != 'WCL') || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.caRecord.caWhoResp, this.enums.MODULE_NAME.CA)) || this.caData.recordAlreadyLocked) {
                         this.setScreenViewOnly();
                     }
                 }

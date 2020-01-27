@@ -1701,6 +1701,9 @@ class CaIdentificationController extends CorrectiveActionController {
     /**Set screen in view only mode */
     setScreenViewOnly() {
         this.setIsStatusViewOnly(true);
+        setTimeout(() =>{
+            $('#caSummary').attr('contenteditable', false);
+        });
         let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.adminDrawerView ];
         super.setScreenViewOnly(combinedArrayOfAllSection);
         if (this.caData.message) {
@@ -2095,6 +2098,9 @@ class CaIdentificationController extends CorrectiveActionController {
             this.setElementState("caPn", this.caType.lockPnFld, this.caType.pnValidate, "F", this.caType.editPartWoReverse);
             this.setElementState("caPriority", "F", this.caType.priorityValidate, (this.caType.priorityRatingValidate == "P") ? "T" : "F", this.caType.editCaPriorityWoReverse);
             this.setElementState("caSummary", "F", "O", this.caType.forceCaSummary, this.caType.editSummaryWoReverse);
+            setTimeout(() =>{
+                $('#caSummary').attr('contenteditable', !this.lookUpUIElementById["caSummary"].isReadOnly);
+            });
             this.setElementState("caSupPn", "F", this.caType.supplierPartValidate, "F", this.caType.editAssocPartsWoReverse);
             this.setElementState("customerCanumber", "F", this.caType.custCaNumberValidate, (this.caType.requireCanumber == "P") ? "T" : "F");
             this.setElementState("customerDueDate", "F", this.caType.custDueDateValidate, "F", this.caType.editCustDueDateWoReverse);

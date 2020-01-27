@@ -974,9 +974,11 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             this.setElementState( "preventiveActionDescription", "F", "O", this.caType.mustEnterPaDesc == "P" ? "T" : "F", this.caType.editPrevDescOnCauseTab);
         }
         this.setElementState( "actionDueDate", this.domain.getCaPwadmin().allowDateActionEdit == 'T' ? 'F' : 'T', "O", "F" );
-        $('#causeDescription').attr('contenteditable', !this.lookUpUIElementById["causeDescription"].isReadOnly);
-        $('#correctiveActionDescription').attr('contenteditable', !this.lookUpUIElementById["correctiveActionDescription"].isReadOnly);
-        $('#preventiveActionDescription').attr('contenteditable', !this.lookUpUIElementById["preventiveActionDescription"].isReadOnly);
+        setTimeout(() =>{
+            $('#causeDescription').attr('contenteditable', !this.lookUpUIElementById["causeDescription"].isReadOnly);
+            $('#correctiveActionDescription').attr('contenteditable', !this.lookUpUIElementById["correctiveActionDescription"].isReadOnly);
+            $('#preventiveActionDescription').attr('contenteditable', !this.lookUpUIElementById["preventiveActionDescription"].isReadOnly);
+        });
     }
 
     populateCodes () {
@@ -1328,9 +1330,11 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.causeAttachSettings.isViewOnly = true;
         this.correctiveActionAttachSettings.isViewOnly = true;
         this.preventiveActionAttachSettings.isViewOnly = true;
-        $('#causeDescription').attr('contenteditable', false);
-        $('#correctiveActionDescription').attr('contenteditable', false);
-        $('#preventiveActionDescription').attr('contenteditable', false);
+        setTimeout(() =>{
+            $('#causeDescription').attr('contenteditable', false);
+            $('#correctiveActionDescription').attr('contenteditable', false);
+            $('#preventiveActionDescription').attr('contenteditable', false);
+        });
         let combinedArrayOfAllSection = [ this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.firstPassYieldView, this.permanentView, this.adminDrawerView ];
         super.setScreenViewOnly( combinedArrayOfAllSection );
     }

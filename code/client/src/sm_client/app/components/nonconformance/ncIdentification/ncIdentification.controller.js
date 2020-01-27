@@ -919,6 +919,7 @@ class NcIdentificationController extends NonconformanceController {
     /**Set screen in view only mode */
     setScreenViewOnly(canEditThisStatus) {
         this.setIsStatusViewOnly(true, canEditThisStatus);
+        $('#ncSummary').attr('contenteditable', false);
         let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView ];
         super.setScreenViewOnly(combinedArrayOfAllSection);
         if (this.ncData.message) {
@@ -1989,6 +1990,7 @@ class NcIdentificationController extends NonconformanceController {
         this.setElementState("ncRecNum", "F", this.ncType.rNmbrValidate, "F");
         this.setElementState("ncReferenceDoc", "F", this.ncType.refDocValidate, this.ncType.forceReferenceDoc);
         this.setElementState("ncSummary", "F", "O", this.ncType.forceNcSummary);
+        $('#ncSummary').attr('contenteditable', !this.lookUpUIElementById["ncSummary"].isReadOnly);
         this.setElementState("ncSupplier", this.ncType.lockSupplierFld, this.ncType.snValidate, "F", this.ncType.editSupplierWoReverse);
         this.setElementState("ncSupPn", "F", this.domain.isNcCreating && !this.isFromNcUIConfig ? "D" : this.ncType.supplierPartValidate, "F");
         this.setElementState("operationCode", this.ncType.lockOperFld, this.ncType.operValidate, "F");

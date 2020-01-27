@@ -433,7 +433,7 @@ class ncClosureController extends NonconformanceController {
 
     enableDisableFields () {
         this.isNcNonTraceable = ( this.ncRecord.ncSerials == 'F' && this.ncRecord.ncLotControlled == 'F' );
-        $('#clsCommentsText').attr('contenteditable', true);
+        $('#clsCommentsText').attr('contenteditable', !this.getIsStatusViewOnly());
         this.lookUpUIElementById.physicalQty.isReadOnly = ( !this.isNcNonTraceable || this.getIsStatusViewOnly() );
         if (this.ncRecord) {
             if ( this.ncPwAdmin.allowProcWcl == 'T' && this.ncRecord.ncStatus == 'WCL' && this.screenPerm ) {

@@ -136,7 +136,7 @@ class CaApprovalsController extends CorrectiveActionController {
     applyMenuItemAccess () {
         this.domain.userHasEditAccess = false;
         if ( super.getUserCanViewPage( this, this.userData.menuAccessMap.CAtsApprovals336 ) ) {
-            if ( super.getUserHasEditAccess( this, this.userData.menuAccessMap.CAtsApprovals336 ) && this.caRecord && this.caRecord.caStatus === "WA") {
+            if ( super.getUserHasEditAccess( this, this.userData.menuAccessMap.CAtsApprovals336 ) && this.caRecord && this.caRecord.caStatus == "WA") {
                 this.setIsStatusViewOnly( false );
                 this.domain.userHasEditAccess = true;
             } else {

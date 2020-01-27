@@ -220,6 +220,7 @@ class NonconformanceDomain {
             this.getNcData() &&
             this.getNcData().ncRecord &&
             this.getNcData().ncRecord.ncStatus != 'CLS' &&
+            this.getNcData().ncRecord.ncStatus != 'VD' &&
             this.pwAdmin.alwReassign == 'T');
     }
 

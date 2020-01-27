@@ -157,6 +157,7 @@ class NonconformanceController extends ComponentController {
         this.domain.setReassignEnabled(this.domain.userHasEditAccess &&
             this.domain.getNcData() &&
             this.domain.getNcData().ncRecord &&
+            this.domain.getNcData().ncRecord.ncStatus != 'VD' &&
             this.domain.getNcData().ncRecord.ncStatus != 'CLS');
         // this.domain.setReassignEnabled(this.domain.userHasEditAccess &&
         //     this.Scope.name.indexOf('nclist') == -1 &&

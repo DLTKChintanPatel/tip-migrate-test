@@ -3141,7 +3141,7 @@ class ncDispositionController extends NonconformanceController {
                     (data.taskCode == "A" && data.actionCompleteBool) ||
                     (data.taskCode == "I" && data.inspectionCompleteBool) ||
                     (data.taskCode == "B" && data.actionCompleteBool && data.inspectionCompleteBool) ||
-                    this.ncRecord.ncStatus !== 'WD' ||
+                    this.ncRecord.ncStatus != 'WD' ||
                     !this.domain.userHasEditAccess);
             }
 
@@ -3152,7 +3152,7 @@ class ncDispositionController extends NonconformanceController {
             if (this.currentRowIsReadOnly) {
                 e.cancel = true;
             } else {
-                if (this.ncRecord.ncStatus === 'WD' && this.domain.userHasEditAccess) {
+                if (this.ncRecord.ncStatus == 'WD' && this.domain.userHasEditAccess) {
                     if (e.column.dataField === 'inspectionCompleteBool' && (e.data.taskCode === 'B' || e.data.taskCode === 'I')) {
                         e.cancel = false;
                     }
