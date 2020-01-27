@@ -14,6 +14,7 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
         this.location =  $location;
         this.smQAService = smQAService;
         this.smQAContainer = 'smQAContainer';
+        this.smQAAuditContainer = 'smQAAuditContainer';
         this.smQAGenericName = this.enums.SUPPLIER_MASTER_QUALITATIVE_GENERIC_NAME;
         if (this.vari) {
             this.smQAGridConfig = this.getListGridConfig(this.vari);
@@ -40,6 +41,8 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
         this.gridCanEdit = !this.isSmQualitativeViewOnly;
         this.totalScore = 0;
         this.smQAGridData = [];
+        this.smQAAuditGridData = [];
+        this.originalSmQAGridData = [];
 
         let self = this;
         $scope.$on('SITE_CODE_CHANGED', function(event, arg) {
@@ -47,6 +50,8 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
         });
 
         $scope.$on('SUPPLIER_CHANGED', function(event, arg) {
+            self.commentAttachSettings.attachmentGrp = 0;
+            self.commentsText = '';
             if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
                 self.domain.setSupplierReadOnly(true);
                 self.setScreenViewOnly();
@@ -75,6 +80,7 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
         });
 
         this.activate();
+        this.initAttachmentBars();
 
     //     let userData = this.dataService.getUser().getUserData();
     }
@@ -83,6 +89,21 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
         super.activate();
         this.loadQAData();
         this.applyMenuItemAccess();
+    }
+
+    initAttachmentBars() {
+        this.commentAttachSettings = {
+            "isViewOnly":          false,
+            "moduleType":          "SR",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+        super.setupAttachBars(this.commentAttachSettings);
     }
 
     loadQAData() {
@@ -118,6 +139,7 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
             } else {
                 let result = this.calculateIndividualScore(data);
                 this.smQAGridData = result.srQICRanksList;
+                this.originalSmQAGridData = angular.copy( this.smQAGridData );
                 this.calculateTotalScore();
                 this.calculateTotalWeight();
             }
@@ -128,6 +150,43 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
         if (this.performClickOk) {
             this.performClickOk("warningMess");
         }
+    }
+
+    dataModified() {
+        this.domain.recordEdited = true;
+    }
+
+    getAuditListGridConfig() {
+        let gridConfig = new GridController().getGridDefaultConfig();  //Load default config from Grid Component
+        gridConfig.columnAutoWidth = true;
+        gridConfig['columns'] = this.smQAService.getListGridColumns(this.vari[0], true);
+        gridConfig['editing'] =  {
+            "mode": 'cell'
+        };
+
+        let superOnContentReady = gridConfig['onContentReady'];
+        gridConfig['onContentReady'] = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e);
+            var dataGrid = getGridInstance(this.smQAAuditContainer);
+            var keys = dataGrid.getSelectedRowKeys();
+            if (keys.length == 0) {
+                e.component.selectRowsByIndexes(0);
+            }
+        };
+        gridConfig['onCellClick'] = (e) =>{
+            $log.info('onCellClick ', e);
+            e.component.selectRows(e.key, false);
+        };
+        gridConfig['onRowClick'] = (e) => {
+            $log.info('onRowClick', e);
+            e.component.selectRows(e.key, true);
+        };
+        gridConfig['onSelectionChanged'] = (e) => {
+            $log.info('onSelectionChanged', e);
+            this.getMemoAndAttachmentAudit();
+        }
+        return gridConfig;
     }
 
     getListGridConfig() {
@@ -172,14 +231,20 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
                 e.key.rank = e.newData.rank;
                 e.key.score = (e.key.qicWeight / 100) * e.key.rank;
                 this.calculateTotalScore();
-                this.saveData();
+                // this.saveData();
             } else {
                 this.warningMessage = this.vari[0].ENTER_RANK_IN_RANGE;
                 angular.element('#warningMess').modal('show');
                 e.component.cancelEditData();
                 // e.cancel = false;
             }
+            // this.setMemoAndAttachment();
+            this.dataModified();
         };
+        gridConfig['onSelectionChanged'] = (e) => {
+            $log.info('onSelectionChanged', e);
+            this.getMemoAndAttachment();
+        }
         gridConfig['stateStoring'] = initGridStateStoring(this, this.smQAContainer, this.smQAGenericName);
         gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smQAContainer, this.smQAGenericName, this.gridConfigList, this.vari[0]);
 
@@ -187,6 +252,7 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
     }
 
     saveData() {
+        // this.setMemoAndAttachment();
         let params = {
             "srQicRanksList": this.smQAGridData,
             "businessUnit":   this.userData.businessUnit,
@@ -202,10 +268,63 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
             } else {
                 let result = this.calculateIndividualScore(data);
                 this.smQAGridData = result.srQICRanksList;
+                this.originalSmQAGridData = angular.copy( this.smQAGridData );
                 this.calculateTotalScore();
                 this.domain.dataEdited = false;
+                this.domain.recordEdited = false;
             }
         });
+    }
+
+    getSelectedRow() {
+        let rows = gridGetSelectedRowsDataAll(this.smQAContainer);
+        return rows[0];
+    }
+
+    getSelectedRowAudit() {
+        let rows = gridGetSelectedRowsDataAll(this.smQAAuditContainer);
+        return rows[0];
+    }
+
+    cancelData() {
+        this.smQAGridData = angular.copy(this.originalSmQAGridData);
+        this.domain.recordEdited = false;
+        dataGrid.refresh();
+    }
+
+    getMemoAndAttachment() {
+        let row = this.getSelectedRow();
+        if (row != null) {
+            this.selectedRow = row;
+            this.commentAttachSettings.attachmentGrp = this.selectedRow.attachmentGrp;
+            // this.commentText = row.commentText;
+        }
+    }
+
+    getMemoAndAttachmentAudit() {
+        let row = this.getSelectedRowAudit();
+        if (row != null) {
+            this.selectedRowAudit = row;
+            this.commentAttachSettings.attachmentGrp = this.selectedRowAudit.attachmentGrp;
+            // this.commentText = row.commentText;
+        }
+    }
+
+    memoChanged() {
+        let row = this.getSelectedRow();
+        if (row != null) {
+            row.commentsRevised = true;
+            // row.commentText = this.selectedRow.commentText;
+        }
+        this.domain.recordEdited = true;
+    }
+
+    saveCommentAttachments(attachmentGrp) {
+        let row = this.getSelectedRow();
+        if (row != null) {
+            row.attachmentGrp = attachmentGrp;
+        }
+        this.domain.recordEdited = true;
     }
 
     calculateTotalScore() {
@@ -251,6 +370,37 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
             }
         }
         this.totalWeight = totalWeight;
+    }
+
+    getSrQicRanksAuditTrail() {
+        let dataGrid = getGridInstance( this.smQAContainer );
+        let rows = dataGrid.getSelectedRowsData();
+        // error if none selected
+        if ( !rows || rows.length == 0 ) {
+            this.warningMessage = this.vari[0].AT_LEAST_ONE_ROW;
+            angular.element( '#warningMess' ).modal( 'show' );
+            return;
+        }
+        this.smQAAuditGridConfig = this.getAuditListGridConfig(this.vari);
+        let row = rows[0];
+        let params = {};
+        params.businessUnit = row.businessUnit;
+        params.supplierNumber = row.supplierNumber;
+        params.srCategory= row.srCategory;
+        params.siteCode= row.siteCode;
+        params.qicCode= row.qicCode;
+
+        this.smQAService.getSrQicRanksAudit(params).then(data => {
+            $log.info('getSrQicRanksAudit', data);
+            if (data.message) {
+                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                angular.element( '#warningMess' ).modal( 'show' );
+            } else {
+                this.smQAAuditGridData = data.srQICRanksAuditList;
+                angular.element( '#auditModal' ).modal( 'show' );
+            }
+        });
+
     }
 }
 

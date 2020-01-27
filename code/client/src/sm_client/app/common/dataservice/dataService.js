@@ -3431,6 +3431,10 @@ class DataService {
         return this.doPut('sm/updateSrQICRanks', params);
     }
 
+    getSrQicRanksAudit(params) {
+        return this.doPut('sm/getSrQICRanksAudit', params);
+    }
+
     getLetterSetupList(params) {
         return this.doPut('supplierCommunication/getLetterSetupList', params);
     }
