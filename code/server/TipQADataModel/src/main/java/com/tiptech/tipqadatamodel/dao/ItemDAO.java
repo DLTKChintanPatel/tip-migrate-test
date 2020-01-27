@@ -22,10 +22,12 @@ import com.tiptech.tipqadatamodel.dto.GItemMasterPartInfoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GItemMasterPartInfoResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetItemMasterQueryResponseObject;
+import com.tiptech.tipqadatamodel.dto.IpRecMinimalInfoObj;
 import com.tiptech.tipqadatamodel.dto.ItemApprovalRequest;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartNumberResponseDTO;
 import com.tiptech.tipqadatamodel.dto.Popup75InfoObjDTO;
+import com.tiptech.tipqadatamodel.dto.RiRecMinimalInfoObj;
 import com.tiptech.tipqadatamodel.dto.TcBOMRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TcBOMUpperQueryRequestDTO;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -1231,6 +1233,55 @@ public class ItemDAO extends BaseDAO {
     }
     
     @Transactional
+    public List<IpRecMinimalInfoObj> getIpBasicInfoList(String pn, String sn, String lotCode, String heatCode, String dateCode, String businessUnit){
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append("SELECT i.ipsn, i.business_unit, i.insp_status  \n");
+        sb.append("FROM ip_record i, ip_transact ism  \n");
+        sb.append("WHERE i.business_unit = :businessUnit  \n");
+        sb.append("AND i.business_unit = ism.business_unit  \n");
+        sb.append("AND i.ipsn = ism.ipsn  \n");
+        
+        sb.append("AND i.part_number = :pn  \n");  
+        if ( StringUtils.isNotEmpty( sn ) ) {
+          sb.append("AND ism.serial_num = :sn  \n");  
+        }
+        if ( StringUtils.isNotEmpty( lotCode ) ) {
+          sb.append("AND ism.lot_code = :lotCode  \n");  
+        } 
+        if ( StringUtils.isNotEmpty( heatCode ) ) {
+          sb.append("AND ism.heat_code = :heatCode  \n");  
+        }
+        if ( StringUtils.isNotEmpty( dateCode ) ) {
+          sb.append("AND ism.date_code = :dateCode  \n");  
+        }
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("businessUnit", businessUnit);
+        
+        query.setParameter("pn", pn); 
+        if ( StringUtils.isNotEmpty( sn ) ) {
+          query.setParameter("sn", sn);  
+        }
+        if ( StringUtils.isNotEmpty( lotCode ) ) {
+          query.setParameter("lotCode", lotCode);   
+        } 
+        if ( StringUtils.isNotEmpty( heatCode ) ) {
+          query.setParameter("heatCode", heatCode);   
+        }
+        if ( StringUtils.isNotEmpty( dateCode ) ) {
+          query.setParameter("dateCode", dateCode);   
+        }
+
+       List<Object[]> resultTemp =  query.list();
+        List<IpRecMinimalInfoObj> ipInfoList = new ArrayList<>();
+        for(Object[] result1: resultTemp){
+            ipInfoList.add(new IpRecMinimalInfoObj(result1));
+        }
+        return ipInfoList;
+    }
+  
+    @Transactional
     public List<Long> getNc(String pn, String sn, String lotCode, String heatCode, String dateCode, String businessUnit){
         StringBuilder sb = new StringBuilder(1024);
         sb.append("SELECT n.ncsn  \n");
@@ -1327,6 +1378,55 @@ public class ItemDAO extends BaseDAO {
         }
         
         return result;
+    }
+    
+    @Transactional
+    public List<RiRecMinimalInfoObj> getRiBasicInfoList(String pn, String sn, String lotCode, String heatCode, String dateCode, String businessUnit){
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append("SELECT r.risn, r.business_unit, r.receiver_num, r.insp_status  \n");
+        sb.append("FROM ri_record r, ri_transact rsm  \n");
+        sb.append("WHERE r.business_unit = :businessUnit  \n");
+        sb.append("AND r.business_unit = rsm.business_unit  \n");
+        sb.append("AND r.receiver_num = rsm.receiver_num  \n");
+        
+        sb.append("AND r.part_number = :pn  \n");  
+        if ( StringUtils.isNotEmpty( sn ) ) {
+          sb.append("AND rsm.beginning_sn = :sn  \n");  
+        }
+        if ( StringUtils.isNotEmpty( lotCode ) ) {
+          sb.append("AND rsm.lot_code = :lotCode  \n");  
+        } 
+        if ( StringUtils.isNotEmpty( heatCode ) ) {
+          sb.append("AND rsm.heat_code = :heatCode  \n");  
+        }
+        if ( StringUtils.isNotEmpty( dateCode ) ) {
+          sb.append("AND rsm.date_code = :dateCode  \n");  
+        }
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("businessUnit", businessUnit);
+        
+        query.setParameter("pn", pn); 
+        if ( StringUtils.isNotEmpty( sn ) ) {
+          query.setParameter("sn", sn);  
+        }
+        if ( StringUtils.isNotEmpty( lotCode ) ) {
+          query.setParameter("lotCode", lotCode);   
+        } 
+        if ( StringUtils.isNotEmpty( heatCode ) ) {
+          query.setParameter("heatCode", heatCode);   
+        }
+        if ( StringUtils.isNotEmpty( dateCode ) ) {
+          query.setParameter("dateCode", dateCode);   
+        }
+
+        List<Object[]> resultTemp =  query.list();
+        List<RiRecMinimalInfoObj> riInfoList = new ArrayList<>();
+        for(Object[] result1: resultTemp){
+            riInfoList.add(new RiRecMinimalInfoObj(result1));
+        }
+        return riInfoList;
     }
     
     @Transactional
