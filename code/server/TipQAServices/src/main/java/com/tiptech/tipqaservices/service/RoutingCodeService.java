@@ -1,4 +1,4 @@
-// LINT_TAG E2CA40BD6A2A7E628EAFC747D8D0FDE98DA7B38FF6F3DDFC4DE096F450FC7F0A
+// LINT_TAG 58BAB8CB10217A5144CD5B0314FF47D1A28E9A20B14836DA4BB2C517AC739E6A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -175,7 +175,8 @@ public class RoutingCodeService {
                         op.setBusinessUnit(routeNew.getBusinessUnit());
                         op.setRouteNumber(routeNew.getRouteNumber());
                         op.setRoutingSequenceId(routeNew.getRoutingSequenceId());
-                         // TODO: TQ-1935
+                        op.setMrpRouteRev(routeNew.getMrpRouteRev());
+                        op.setAlternate(routeNew.getAlternate());
                         routeCodeDAO.saveOrUpdateRouteCodeOpStep(op, true);
                     }
                 }
@@ -223,7 +224,8 @@ public class RoutingCodeService {
                op.setRouteNumber(routeNew.getRouteNumber());
                op.setRoutingSequenceId(routeNew.getRoutingSequenceId());
                op.setBusinessUnit(routeNew.getBusinessUnit());
-                // TODO: TQ-1935
+               op.setMrpRouteRev(routeNew.getMrpRouteRev());
+               op.setAlternate(routeNew.getAlternate());
                routeCodeDAO.saveOrUpdateRouteCodeOpStep(op, true);
            }
            
@@ -332,7 +334,8 @@ public class RoutingCodeService {
             op.setRouteRev(routeOld.getRouteRev());
             op.setRouteCode(routeOld.getRouteCode());
             op.setRouteNumber(routeOld.getRouteNumber());
-             // TODO: TQ-1935
+            op.setMrpRouteRev(routeOld.getMrpRouteRev());
+            op.setAlternate(routeOld.getAlternate());
 
             routeCodeDAO.saveOrUpdateRouteCodeOpStep(op, true);
         }
@@ -400,7 +403,8 @@ public class RoutingCodeService {
             op.setRouteCode(routeNew.getRouteCode());
             op.setRouteNumber(routeNew.getRouteNumber());
             op.setRoutingSequenceId(routeNew.getRoutingSequenceId());
-             // TODO: TQ-1935
+            op.setMrpRouteRev(routeNew.getMrpRouteRev());
+            op.setAlternate(routeNew.getAlternate());
             op.setBusinessUnit(routeNew.getBusinessUnit());
             op.setGRouteOperationStepsPk(0);
             saveObjectList.add(op);
