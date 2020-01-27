@@ -4173,6 +4173,8 @@ public class InterfaceToTipQaDAO {
                             op.setHostMrpType(stgRouting.getHostMrpType());
                             op.setHostLastImportDate(stgRouting.getHostLastImportDate());
                             op.setHostOrganization(stgRouting.getHostOrganization());
+                            op.setMrpRouteRev(stgRouting.getMrpRouteRev());
+                            op.setAlternate(stgRouting.getAlternate());
                             
                             try {
                                 stgRoutingDAO.saveOrUpdateObject(op);
