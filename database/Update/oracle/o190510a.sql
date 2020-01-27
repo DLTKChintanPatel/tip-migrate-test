@@ -52,7 +52,7 @@ BEGIN
 	  
 	  execute immediate 'UPDATE SN_CUSTOM_DATA SET SN_TRANS_HIST_SNSN = 0';
 	  
-	  execute immediate 'alter table SN_CUSTOM_DATA modify (SN_TRANS_HIST_SNSN not null)';
+	  execute immediate 'alter table SN_CUSTOM_DATA modify (SN_TRANS_HIST_SNSN)';
 
     begin
       v_sql := 'drop index SN_CUSTOM_DATA001';

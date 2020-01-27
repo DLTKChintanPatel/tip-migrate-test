@@ -14,6 +14,8 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  already_exists exception;
+  pragma exception_init(already_exists, -942);
 BEGIN
   filename := 'o190626a';
   res := update_begin_step(filename, '7.10.9');
@@ -28,54 +30,134 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
+	begin
+      Execute Immediate
 	  'alter table INT_ROUTE_CODE rename column OPERATION_REMARKS to oldOperation_REMARKS';
-	  
-	  Execute Immediate
+	exception
+     WHEN already_exists THEN
+      NULL;
+    end;
+    
+	begin
+      Execute Immediate
 	  'alter table INT_ROUTE_CODE add OPERATION_REMARKS clob';
-	  
-	  Execute Immediate
+	exception
+     WHEN already_exists THEN
+      NULL;
+    end;
+    
+	begin
+      Execute Immediate
 	  'update INT_ROUTE_CODE set OPERATION_REMARKS = oldOPERATION_REMARKS';
-	  
-	  Execute Immediate
+	exception
+     WHEN already_exists THEN
+      NULL;
+    end;
+    
+	begin
+      Execute Immediate
 	  'alter table INT_ROUTE_CODE drop column oldOPERATION_REMARKS';
-	  
-	  Execute Immediate
+	exception
+     WHEN already_exists THEN
+      NULL;
+    end;
+    
+	begin
+      Execute Immediate
 	  'alter table INT_ROUTE_CODE add STEP_ORDER_SUB number(10,0)';
-	  
-	  Execute Immediate
+	exception
+     WHEN already_exists THEN
+      NULL;
+    end;
+    
+	begin
+      Execute Immediate
 	  'alter table INT_WORK_ORDER_OPERATION_STEPS rename column OPERATION_REMARKS to oldOperation_REMARKS';
-	  
-	  Execute Immediate
+	exception
+     WHEN already_exists THEN
+      NULL;
+    end;
+    
+	begin
+      Execute Immediate
 	  'alter table INT_WORK_ORDER_OPERATION_STEPS add OPERATION_REMARKS clob';
-	  
-	  Execute Immediate
+	exception
+     WHEN already_exists THEN
+      NULL;
+    end;
+    
+	begin
+      Execute Immediate
 	  'update INT_WORK_ORDER_OPERATION_STEPS set OPERATION_REMARKS = oldOPERATION_REMARKS';
-	  
-	  Execute Immediate
+	exception
+     WHEN already_exists THEN
+      NULL;
+    end;
+    
+	begin
+      Execute Immediate
 	  'alter table INT_WORK_ORDER_OPERATION_STEPS drop column oldOPERATION_REMARKS';
-	  
-	  Execute Immediate
+	exception
+     WHEN already_exists THEN
+      NULL;
+    end;
+    
+	begin
+      Execute Immediate
 	  'alter table INT_WORK_ORDER_OPERATION_STEPS add STEP_ORDER_SUB number(10,0)';
-	  
-	  Execute Immediate
+	exception
+     WHEN already_exists THEN
+      NULL;
+    end;
+    
+	begin
+      Execute Immediate
 	  'alter table INT_SN_BOM_LOWER modify LL_PART_REV varchar2(10 char)';
-	  
-	  Execute Immediate
+	exception
+     WHEN already_exists THEN
+      NULL;
+    end;
+    
+	begin
+      Execute Immediate
 	  'alter table INT_SN_BOM_UPPER modify UL_PART_REV varchar2(10 char)';
-	  
-	  Execute Immediate
+	exception
+     WHEN already_exists THEN
+      NULL;
+    end;
+    
+	begin
+      Execute Immediate
 	  'alter table INT_SN_CONFIG modify UPPER_REVISION varchar2(10 char)';
-	  
-	  Execute Immediate
+	exception
+     WHEN already_exists THEN
+      NULL;
+    end;
+    
+	begin
+      Execute Immediate
 	  'alter table INT_SN_CONFIG modify LOWER_REVISION varchar2(10 char)';
-	  
-	  Execute Immediate
+	exception
+     WHEN already_exists THEN
+      NULL;
+    end;
+    
+	begin
+      Execute Immediate
 	  'alter table INT_WO_PICK_LIST modify COMPONENT_REV varchar2(10 char)';
-	  
-	  Execute Immediate
+	exception
+     WHEN already_exists THEN
+      NULL;
+    end;
+    
+	begin
+      Execute Immediate
 	  'alter table G_WORK_ORDERS_PICK_LIST modify COMPONENT_REV varchar2(10 char)';
-	  
+	exception
+     WHEN already_exists THEN
+      NULL;
+    end;
+    
       -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------

@@ -30,13 +30,13 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 	  Execute Immediate
-	  'ALTER TABLE STG_PROJECT MODIFY TASK_ID NUMBER(10, 0) NULL';
+	  'ALTER TABLE STG_PROJECT MODIFY TASK_ID NUMBER(10, 0)';
 	  
 	  Execute Immediate
-	  'ALTER TABLE STG_PROJECT MODIFY TASK_NUMBER varchar2(30 char) NULL';
+	  'ALTER TABLE STG_PROJECT MODIFY TASK_NUMBER varchar2(30 char)';
 	  
       Execute Immediate
-	  'ALTER TABLE STG_PROJECT MODIFY TASK_NAME varchar2(60 char) NULL';
+	  'ALTER TABLE STG_PROJECT MODIFY TASK_NAME varchar2(60 char)';
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

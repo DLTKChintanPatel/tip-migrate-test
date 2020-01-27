@@ -167,8 +167,14 @@ BEGIN
 		  execute immediate 'alter table G_TRANSACT_LOG add CONNECTION_IP varchar2(45 char)';
 	  end if;
 	  
-	  Execute Immediate
-	  'ALTER TABLE G_SETUP RENAME COLUMN ENABLE_TRANSACTION_LOGGING TO ENABLE_EXTERNAL_TRANS_LOGGING';
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'ENABLE_TRANSACTION_LOGGING'
+		  and upper(table_name) = 'G_SETUP';
+	  
+	  if (v_column_exists = 1) then
+		  execute immediate 'ALTER TABLE G_SETUP RENAME COLUMN ENABLE_TRANSACTION_LOGGING TO ENABLE_EXTERNAL_TRANS_LOGGING';
+	  end if;
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
