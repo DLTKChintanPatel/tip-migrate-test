@@ -32,45 +32,44 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Begin
-		Execute Immediate
-		'CREATE TABLE CA_TYPE_EXT (
-	    CA_TYPE_PK number(10,0) NOT NULL,
-	    BUSINESS_UNIT varchar2(3 char) NOT NULL,
-	    TYPE_CODE varchar2(2 char) NOT NULL,
-	    TYPE_REV number(10,0) NOT NULL,
-	    USE_EMAIL_FOR_CA varchar2(1 char) DEFAULT ''T'' NULL,
-	    NOTI_TEMPLT_ESCALATION varchar2(100 char) DEFAULT ''Default CA Escalation Template'',
-	    NOTI_TEMPLT_WARN_USER varchar2(100 char) DEFAULT ''Default CA Escalation Template'',
-	    NOTI_TEMPLT_REASSIGNED varchar2(100 char) DEFAULT ''Default CA Notification Template''
-	    )';
-	  
-		Execute Immediate
-	   'ALTER TABLE CA_TYPE_EXT ADD CONSTRAINT CA_TYPE_EXT_PK PRIMARY KEY (CA_TYPE_PK)';
+	  begin
+		  Execute Immediate
+		  'CREATE TABLE CA_TYPE_EXT (
+		    CA_TYPE_PK number(10,0) NOT NULL,
+		    BUSINESS_UNIT varchar2(3 char) NOT NULL,
+		    TYPE_CODE varchar2(2 char) NOT NULL,
+		    TYPE_REV number(10,0) NOT NULL,
+		    USE_EMAIL_FOR_CA varchar2(1 char) DEFAULT ''T'' NULL,
+		    NOTI_TEMPLT_ESCALATION varchar2(100 char) DEFAULT ''Default CA Escalation Template'',
+		    NOTI_TEMPLT_WARN_USER varchar2(100 char) DEFAULT ''Default CA Escalation Template'',
+		    NOTI_TEMPLT_REASSIGNED varchar2(100 char) DEFAULT ''Default CA Notification Template''
+		  )';
+		  
+		  Execute Immediate
+		  'ALTER TABLE CA_TYPE_EXT ADD CONSTRAINT CA_TYPE_EXT_PK PRIMARY KEY (CA_TYPE_PK)';
 		exception
 		  WHEN already_exists THEN
-			NULL; -- suppresses ORA-00955 exception
+			NULL;
 		end;
 	  
-	  Begin
-		Execute Immediate
-		'CREATE TABLE CA_TYPE_EXT_HIST (
-		CA_TYPE_HIST_PK number(10,0) NOT NULL,
-		BUSINESS_UNIT varchar2(3 char) NOT NULL,
-		TYPE_CODE varchar2(2 char) NOT NULL,
-		TYPE_REV number(10,0) NOT NULL,
-		USE_EMAIL_FOR_CA varchar2(1 char) DEFAULT ''T'',
-		NOTI_TEMPLT_ESCALATION varchar2(100 char) DEFAULT ''Default CA Escalation Template'',
-		NOTI_TEMPLT_WARN_USER varchar2(100 char) DEFAULT ''Default CA Escalation Template'',
-		NOTI_TEMPLT_REASSIGNED varchar2(100 char) DEFAULT ''Default CA Notification Template''
-		)';
+	  begin
+		  Execute Immediate
+		  'CREATE TABLE CA_TYPE_EXT_HIST (
+		    CA_TYPE_HIST_PK number(10,0) NOT NULL,
+		    BUSINESS_UNIT varchar2(3 char) NOT NULL,
+		    TYPE_CODE varchar2(2 char) NOT NULL,
+		    TYPE_REV number(10,0) NOT NULL,
+		    USE_EMAIL_FOR_CA varchar2(1 char) DEFAULT ''T'',
+		    NOTI_TEMPLT_ESCALATION varchar2(100 char) DEFAULT ''Default CA Escalation Template'',
+		    NOTI_TEMPLT_WARN_USER varchar2(100 char) DEFAULT ''Default CA Escalation Template'',
+		    NOTI_TEMPLT_REASSIGNED varchar2(100 char) DEFAULT ''Default CA Notification Template''
+		  )';
 		  
-		Execute Immediate
-		'ALTER TABLE CA_TYPE_EXT_HIST ADD CONSTRAINT CA_TYPE_EXT_HIST_PK PRIMARY KEY (CA_TYPE_HIST_PK)';
-	  
+		  Execute Immediate
+		  'ALTER TABLE CA_TYPE_EXT_HIST ADD CONSTRAINT CA_TYPE_EXT_HIST_PK PRIMARY KEY (CA_TYPE_HIST_PK)';
 		exception
 		  WHEN already_exists THEN
-			NULL; -- suppresses ORA-00955 exception
+			NULL;
 		end;
 	  
 	  Execute Immediate

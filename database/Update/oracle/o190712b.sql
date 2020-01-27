@@ -16,6 +16,7 @@ DECLARE
   filename varchar(10);
   res NUMBER;
   v_column_exists number := 0;
+  v_table_exists number := 0;
 BEGIN
   filename := 'o190712b';
   res := update_begin_step(filename, '7.10.10');
@@ -30,13 +31,17 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
+
+	  Select count(*) into v_table_exists
+			from user_tables
+			where upper(table_name) = 'G_CUSTOMER_PARTS';
 	  
 	  Select count(*) into v_column_exists
 		from user_tab_cols
 		where upper(column_name) = 'AUTO_GEN_SERIAL_NUMBER'
 		  and upper(table_name) = 'G_CUSTOMER_PARTS';
 	  
-	  if (v_column_exists = 0) then
+	  if (v_column_exists = 0 AND v_table_exists > 0) then
 		  execute immediate 'ALTER TABLE G_CUSTOMER_PARTS ADD AUTO_GEN_SERIAL_NUMBER VARCHAR2(1 CHAR) DEFAULT ''O''';
 	  end if;
 	  
@@ -45,7 +50,7 @@ BEGIN
 		where upper(column_name) = 'SERIAL_NUMBER_UNIQUENESS'
 		  and upper(table_name) = 'G_CUSTOMER_PARTS';
 	  
-	  if (v_column_exists = 0) then
+	  if (v_column_exists = 0 AND v_table_exists > 0) then
 		  execute immediate 'ALTER TABLE G_CUSTOMER_PARTS ADD SERIAL_NUMBER_UNIQUENESS VARCHAR2(1 CHAR) DEFAULT ''P''';
 	  end if;
 	  
@@ -54,7 +59,7 @@ BEGIN
 		where upper(column_name) = 'AUTO_ASSIGN_SERIAL'
 		  and upper(table_name) = 'G_CUSTOMER_PARTS';
 	  
-	  if (v_column_exists = 0) then
+	  if (v_column_exists = 0 AND v_table_exists > 0) then
 		  execute immediate 'ALTER TABLE G_CUSTOMER_PARTS ADD AUTO_ASSIGN_SERIAL VARCHAR2(1 CHAR) DEFAULT ''F''';
 	  end if;
 	  
@@ -63,7 +68,7 @@ BEGIN
 		where upper(column_name) = 'STARTING_SERIAL_NUMBER'
 		  and upper(table_name) = 'G_CUSTOMER_PARTS';
 	  
-	  if (v_column_exists = 0) then
+	  if (v_column_exists = 0 AND v_table_exists > 0) then
 		  execute immediate 'ALTER TABLE G_CUSTOMER_PARTS ADD STARTING_SERIAL_NUMBER VARCHAR2(40 CHAR)';
 	  end if;
 	  
@@ -72,7 +77,7 @@ BEGIN
 		where upper(column_name) = 'ENDING_SERIAL_NUMBER'
 		  and upper(table_name) = 'G_CUSTOMER_PARTS';
 	  
-	  if (v_column_exists = 0) then
+	  if (v_column_exists = 0 AND v_table_exists > 0) then
 		  execute immediate 'ALTER TABLE G_CUSTOMER_PARTS ADD ENDING_SERIAL_NUMBER VARCHAR2(40 CHAR)';
 	  end if;
 	  
@@ -81,7 +86,7 @@ BEGIN
 		where upper(column_name) = 'LAST_SERIAL_NUMBER_USED'
 		  and upper(table_name) = 'G_CUSTOMER_PARTS';
 	  
-	  if (v_column_exists = 0) then
+	  if (v_column_exists = 0 AND v_table_exists > 0) then
 		  execute immediate 'ALTER TABLE G_CUSTOMER_PARTS ADD LAST_SERIAL_NUMBER_USED VARCHAR2(40 CHAR)';
 	  end if;
 	  
@@ -90,7 +95,7 @@ BEGIN
 		where upper(column_name) = 'PATTERN_NUMBER'
 		  and upper(table_name) = 'G_CUSTOMER_PARTS';
 	  
-	  if (v_column_exists = 0) then
+	  if (v_column_exists = 0 AND v_table_exists > 0) then
 		  execute immediate 'ALTER TABLE G_CUSTOMER_PARTS ADD PATTERN_NUMBER VARCHAR2(40 CHAR)';
 	  end if;
 	  
@@ -99,7 +104,7 @@ BEGIN
 		where upper(column_name) = 'PART_FAMILY'
 		  and upper(table_name) = 'G_CUSTOMER_PARTS';
 	  
-	  if (v_column_exists = 0) then
+	  if (v_column_exists = 0 AND v_table_exists > 0) then
 		  execute immediate 'ALTER TABLE G_CUSTOMER_PARTS ADD PART_FAMILY VARCHAR2(50 CHAR)';
 	  end if;
 	  
