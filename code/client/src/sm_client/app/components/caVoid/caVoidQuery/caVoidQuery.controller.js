@@ -1,4 +1,4 @@
-// LINT_TAG 392D697F0C87BC36C4EBEE6D3AA62446D50E9784B7A68A6BFAA01F7A40C8B0EC
+// LINT_TAG DC0A674686BD0D9A344283097F3CF215E57FACF7DCAA7F69C42A36EE66346DE9
 'use strict';
 import $log from 'hlog';
 import CaVoidController from '../caVoid.controller';
@@ -42,8 +42,8 @@ class CaVoidQueryController extends CaVoidController {
         let list = [
             { "id": "NEW", "name": this.getVariMessage('NEW') },
             { "id": "WCA", "name": this.getVariMessage('WCA') },
-            { "id": "WPD", "name": this.getVariMessage('WA') },
-            { "id": "WD", "name": this.getVariMessage('WFL') },
+            { "id": "WA", "name": this.getVariMessage('WA') },
+            { "id": "WFL", "name": this.getVariMessage('WFL') },
             { "id": "WCL", "name": this.getVariMessage('WCL') },
             { "id": "CLS", "name": this.getVariMessage('CLS') }
         ];

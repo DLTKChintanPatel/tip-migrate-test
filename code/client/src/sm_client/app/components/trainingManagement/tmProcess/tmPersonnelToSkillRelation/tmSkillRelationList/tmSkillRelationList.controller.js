@@ -1,4 +1,4 @@
-// LINT_TAG CF63A0C248261125AF6EBF9B4A90DB463B332403AD99C9E9BD9F98228ED34E13
+// LINT_TAG F922EDEFC429306CCEDC79FF64D2F90ADE49C0356F108091B55838FE51F390D1
 'use strict';
 import $log from 'hlog';
 import TmPersonnelToSkillRelController from '../tmPersonnelToSkillRelation.controller';
@@ -712,6 +712,7 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
 
     // Audit Trail
     loadAuditTrailData() {
+        this.commentsTextAudit = "";
         if (this.selectedSkillRowData) {
             let params = {
                 "skillLevel":   this.selectedSkillRowData.skillLevel,
@@ -774,12 +775,13 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
     getAuditCommentAndAttchmentGrp() {
         let dataGrid = getGridInstance( this.tmEmpToSkillHistListGridContainer );
         let selectedRows = dataGrid.getSelectedRowsData();
+        this.commentsTextAudit = "";
         if (selectedRows && selectedRows[0]) {
             this.commentAttachmentAuditSetting.attachmentGrp = selectedRows[0].attachmentGrp;
             if (selectedRows[0].skillRelMtsn > 0) {
                 let memoRequestDto = {
                     "moduleType":   "G",
-                    "rStatus":      "A",
+                    "rStatus":      "", //We use this to fetch the audit trail of comments. Hence do not ignore R_STATUS of I while fetching.
                     "mtsn":         selectedRows[0].skillRelMtsn,
                     "businessUnit": selectedRows[0].businessUnit
                 };

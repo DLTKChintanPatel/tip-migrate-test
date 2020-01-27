@@ -1,4 +1,4 @@
-// LINT_TAG F09C87CDA0B9498CA0BB23B204F4F20E3A6A47CAFC6047B61C03486E88DAA32E
+// LINT_TAG 4F1C71B197AA8A805354F6E95F65C72B339504BE63B60E4D015B7C0E97E70938
 'use strict';
 
 class TraceableResultService {
@@ -126,6 +126,11 @@ class TraceableResultService {
             "alignment": 'center',
             "dataField": 'uidConfirmed',
             "caption":   lang.UID_CONFIRMED
+        },
+        {
+            "alignment": "center",
+            "dataField": "inventoryItemNumber",
+            "caption":   lang.INVENTORY_ITEM_NUMBER
         },
         ];
         return columns;

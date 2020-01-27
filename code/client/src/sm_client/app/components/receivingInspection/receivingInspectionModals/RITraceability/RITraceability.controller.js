@@ -1,4 +1,4 @@
-// LINT_TAG 9E4E2B55925E40876BBB8492A652A867428EF4A38B4371B01B7EF1BCE2426E3
+// LINT_TAG 78050920084C5DC3FBCFD7E2F8478250F4E8787D433CB70BB86B67717D9E7E0A
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -172,27 +172,24 @@ class RITraceabilityController extends ReceivingInspectionController {
             for (let i = 0; i < rows.length; i++) {
                 let row = rows[i];
                 if ( !this.hostDate) {
-                    row.dateCode = this.dateCode ? this.dateCode.toUpperCase() : '';
+                    row.dateCode = this.dateCode ? this.dateCode.toUpperCase() : row.dateCode;
                 }
                 if (!this.hostLot) {
-                    row.lotCode = this.lotCode ? this.lotCode.toUpperCase() : '';
+                    row.lotCode = this.lotCode ? this.lotCode.toUpperCase() : row.lotCode;
                 }
                 if (!this.hostHeat) {
-                    row.heatCode = this.heatCode ? this.heatCode.toUpperCase() : '';
+                    row.heatCode = this.heatCode ? this.heatCode.toUpperCase() : row.heatCode;
                 }
                 if (this.domain.riSetup.editExpirDate == 'T') {
-                    row.shelfLifeExpire = this.shelfLifeExpire ? this.shelfLifeExpire : null;
+                    row.shelfLifeExpire = this.shelfLifeExpire ? this.shelfLifeExpire : row.shelfLifeExpire;
                 }
                 if (!this.isSerialized()) {
                     if (this.manufacturer) {
                         row.manufacturer = this.manufacturer;
                         row.manufacturerDesc = this.manufacturerDesc;
-                    } else {
-                        row.manufacturer = '';
-                        row.manufacturerDesc = '';
                     }
                     if (!this.hostTrace) {
-                        row.traceCode = this.traceCode ? this.traceCode : '';
+                        row.traceCode = this.traceCode ? this.traceCode : row.traceCode;
                     }
                 }
             }
@@ -279,6 +276,30 @@ class RITraceabilityController extends ReceivingInspectionController {
         //         }
         //     });
         // };
+
+        gridConfig.onRowUpdating = ( e ) => {
+            if ( e.newData.lotCode ) {
+                e.newData.lotCode = e.newData.lotCode ? e.newData.lotCode.toUpperCase() : null;
+            }
+            if ( e.newData.dateCode ) {
+                e.newData.dateCode = e.newData.dateCode ? e.newData.dateCode.toUpperCase() : null;
+            }
+            if ( e.newData.heatCode ) {
+                e.newData.heatCode = e.newData.heatCode ? e.newData.heatCode.toUpperCase() : null;
+            }
+        };
+
+        gridConfig.onRowInserting = ( e ) => {
+            if ( e.data.lotCode ) {
+                e.data.lotCode = e.data.lotCode ? e.data.lotCode.toUpperCase() : null;
+            }
+            if ( e.data.dateCode ) {
+                e.data.dateCode = e.data.dateCode ? e.data.dateCode.toUpperCase() : null;
+            }
+            if ( e.data.heatCode ) {
+                e.data.heatCode = e.data.heatCode ? e.data.heatCode.toUpperCase() : null;
+            }
+        };
         gridConfig.onRowClick = (e) => {
             this.currentSelectedTrace = e.data;
             this.changeSelectedRow();

@@ -1,4 +1,4 @@
-// LINT_TAG FD63020DF3722690887B74751648A09D9E0C1C69BB04081FC993A9FE6F5A447
+// LINT_TAG CC03DBF0F065F468B626EE3F649D14787BB15EC0535FB177E0C35322C3DAEEBD
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -67,7 +67,6 @@ class TcmTransactionOutController extends ComponentController {
         this.tcmFilteredWorkOrderBomGridConfig = this.getTcmFilteredWorkOrderBomGridConfig(self);
         this.currentSelectedTcmBomRecord = {};
         this.tcmFilteredWorkOrderBomList = [];
-        this.tcmBomRecordAvailableQty = 0;
 
         this.availableMaterialGridContainer = this.enums.AVAILABLE_MATERIAL_GRID_CONTAINER;
         this.availableMaterialGridConfig = this.getAvailableMaterialGridConfig(self);
@@ -129,6 +128,7 @@ class TcmTransactionOutController extends ComponentController {
     }
 
     showAvailableMaterialModal() {
+        this.availableMaterialList = [];
         this.getAvailableMaterialList();
         angular.element("#availableMaterialModal").modal("show");
     }
@@ -144,8 +144,8 @@ class TcmTransactionOutController extends ComponentController {
         };
         this.dataService.getTcmFilteredWorkOrderBomList(params).then(data => {
             console.log(data);
-            if (data.message) {
-                this.showWarningMessage(data.message);
+            if (data.data.message) {
+                this.showWarningMessage(data.data.message);
             } else {
                 if (data.data.tcmFilteredWorkOrderBomList) {
                     if (data.data.tcmFilteredWorkOrderBomList.length > 0) {
@@ -153,10 +153,8 @@ class TcmTransactionOutController extends ComponentController {
                     } else {
                         this.currentSelectedTcmBomRecord = data.data.tcmFilteredWorkOrderBomList[0];
                     }
-                    this.tcmBomRecordAvailableQty = data.data.tcmFilteredWorkOrderBomList.reduce((total, elem) => total + elem.requiredQty, 0);
                     this.tcmFilteredWorkOrderBomList = angular.copy(data.data.tcmFilteredWorkOrderBomList);
                 } else {
-                    this.tcmBomRecordAvailableQty = 0;
                     this.tcmFilteredWorkOrderBomList = [];
                 }
             }
@@ -166,8 +164,8 @@ class TcmTransactionOutController extends ComponentController {
     getAvailableMaterialList() {
         let params = {
             "businessUnit":  this.userData.businessUnit,
-            "projectId":     this.currentSelectedTcmBomRecord.projectId,
-            'taskId':        this.currentSelectedTcmBomRecord.taskId,
+            "projectId":     this.currentSelectedTcmBomRecord.projectId === 0 ? null : this.currentSelectedTcmBomRecord.projectId,
+            'taskId':        this.currentSelectedTcmBomRecord.taskId === 0 ? null : this.currentSelectedTcmBomRecord.taskId,
             'wareHouse':     this.currentSelectedTcmBomRecord.wareHouse,
             'planningGroup': this.currentSelectedTcmBomRecord.planningGroup
         };
@@ -251,10 +249,6 @@ class TcmTransactionOutController extends ComponentController {
         gridConfig.onContentReady = (e) => {
             superOnContentReady(e);
             let grid = getGridInstance(this.availableMaterialGridContainer);
-            self.availableMaterialList = grid.getDataSource().items();
-            if (!self.availableMaterialList) {
-                self.availableMaterialList = [];
-            }
             if (this.objectIsEmpty(this.currentSelectedAvailableMaterialRecord)) {
                 grid.selectRowsByIndexes(0);
                 this.currentSelectedAvailableMaterialRecord = self.availableMaterialList[0];

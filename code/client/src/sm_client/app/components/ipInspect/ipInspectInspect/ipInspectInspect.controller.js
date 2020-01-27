@@ -1,4 +1,4 @@
-// LINT_TAG 91DFBCBBCC088B7879F3FFB46D20D37B8EA1F12FB611F32A78407E5424C81CF6
+// LINT_TAG 2C1258D627F5BB4974C586CD9CEE047041533215010E41D587E583FF29598BC8
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -627,6 +627,7 @@ class IpInspectInspectController extends IpInspectController {
         let selectedRowsData = dxdatagrid.getSelectedRowsData();
         if (this.isViewOnly) {
             this.selectedCriteria = selectedRowsData[0];
+            this.loadInspectionData();
         } else if (this.reqSerialMeasurement() && this.domain.getFlagChange() == false && selectedRowsData.length > 0) {
             let currentRow = this.ipInspectInspectionGridData.indexOf(selectedRowsData[0]);
             if (currentRow != this.selectedRowIndex && currentRow != -1) {

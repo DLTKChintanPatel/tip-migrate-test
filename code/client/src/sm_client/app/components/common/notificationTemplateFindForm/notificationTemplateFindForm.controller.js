@@ -401,6 +401,16 @@ class NotificationTemplateFindFormController {
                 'Current User'
             ];
         }
+        if (moduleType == 'INT_WO_ROUTE') {
+            return [
+                'Work Order',
+                'Part Number',
+                'Part Revision',
+                'MRP Revision',
+                'Alternate',
+                'Date Released'
+            ];
+        }
 
         return [];
     }
