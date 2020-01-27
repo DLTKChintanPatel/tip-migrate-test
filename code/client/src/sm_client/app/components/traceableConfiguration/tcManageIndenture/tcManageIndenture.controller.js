@@ -7,10 +7,11 @@ import NodeViewController from '../../nodeView/nodeView.controller';
 import { treeListDoubleClick } from '../../treeList/treeList.controller';
 
 class TcManageIndentureController extends TraceableConfigurationController {
-    constructor (tcManageIndentureService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout ) {
+    constructor (tcManageIndentureService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout, $compile ) {
         super( 'tcManageIndenture', dataService, traceableconfigurationdomain, tcManageIndentureService, $state, $stateParams, $q, $scope, $timeout, $location );
         this.scope = $scope;
         this.state = $state;
+        this.$compile = $compile;
         this.location = $location;
         this.fromState = $stateParams.fromState;
         this.tcManageIndentureService = tcManageIndentureService;
@@ -23,11 +24,12 @@ class TcManageIndentureController extends TraceableConfigurationController {
         this.chartWidth = "col-md-12";
         this.pageWidth = "hide";
         this.showChartView = "true";
+        this.nodeMap = {};
 
         this.tcIndenturedGridContainer = "tcIndenturedGridContainer";
         this.tcIndenturedGridList = traceableconfigurationdomain.manageIndenturedList.traceableIndenturedTreeView;
         this.tcIndenturedNodeList = traceableconfigurationdomain.manageIndenturedList.traceableIndenturedChartView;
-
+        this.generateMap(this.tcIndenturedNodeList);
         this.treeListOptions = this.getTreeListGridConfig();
         this.nodeView = new NodeViewController();
         this.showNc = "show";
@@ -55,6 +57,22 @@ class TcManageIndentureController extends TraceableConfigurationController {
             'nc': true,
             'ri': true,
         };
+    }
+
+    generateMap(nodeData) {
+        if (nodeData.description) {
+            let desc = nodeData.description;
+            // if (nodeData.description.indexOf('<') > -1) {
+            desc = desc.replace(/<\/?[^>]+(>|$)/g, "");
+            // }
+
+            this.nodeMap[desc] =  nodeData;
+        }
+        if (nodeData.children && nodeData.children.length > 0) {
+            for (let i = 0;i < nodeData.children.length;i++) {
+                this.generateMap(nodeData.children[i]);
+            }
+        }
     }
 
     ncNodeView(value) {
@@ -260,6 +278,97 @@ class TcManageIndentureController extends TraceableConfigurationController {
         if (this.traceableconfigurationdomain.manageIndenturedSelectedRow) {
             this.traceableIndenturedListsData(this.traceableconfigurationdomain.manageIndenturedSelectedRow);
         }
+    }
+
+    moveToRelatedScreen(nodeText, moduleName) {
+        if (this.nodeMap[nodeText] && !this.domain.isShopFloorTc) {
+            let recordSnList = [];
+            switch (moduleName) {
+                case "NC":
+                    recordSnList = this.nodeMap[nodeText].ncList;
+                    if (recordSnList.length > 0) {
+                        this.generateNcQueryDataAndMove(recordSnList);
+                    }
+                    break;
+                case "RI":
+                    recordSnList = this.nodeMap[nodeText].riRecList;
+                    if (recordSnList.length > 0) {
+                        this.generateRiQueryDataAndMove(recordSnList);
+                    }
+                    break;
+                // case "TI":
+                //     recordSnList = this.nodeMap[nodeText].tiList;
+                //     if (recordSnList.length > 0) {
+                //         this.generateIpQueryDataAndMove(recordSnList);
+                //     }
+                //     break;
+                case "IP":
+                    recordSnList = this.nodeMap[nodeText].ipRecList;
+                    if (recordSnList.length > 0) {
+                        this.generateIpQueryDataAndMove(recordSnList);
+                    }
+                    break;
+                default:
+                    break;
+            }
+        }
+    }
+
+    generateNcQueryDataAndMove(ncList) {
+        let params = {
+            "queryType": "NC"
+        };
+        let cond = {
+            "relation":   "AND",
+            "conditions": [
+                {
+                    "columnValue":    115,
+                    "operationValue": "10",
+                    "criteriaValue":  [ ]
+                },
+            ]
+        };
+        cond.conditions[0].criteriaValue = ncList.map(elem => elem.ncnumber);
+        params.conditions = JSON.stringify(cond);
+        this.$state.go('app.nonconformance.nclist', { "data": { "params": params } } );
+    }
+
+    generateRiQueryDataAndMove(riRecList) {
+        let params = {
+            "queryType": "RI"
+        };
+        let cond = {
+            "relation":   "AND",
+            "conditions": [
+                {
+                    "columnValue":    385,
+                    "operationValue": "10",
+                    "criteriaValue":  [ ]
+                },
+            ]
+        };
+        cond.conditions[0].criteriaValue = riRecList.map(elem => elem.receiverNumber);
+        params.conditions = JSON.stringify(cond);
+        this.$state.go('app.receivinginspection.receivinginspectionlist', { "data": { "params": params } } );
+    }
+
+    generateIpQueryDataAndMove(ipRecList) {
+        let params = {
+            "queryType": "IP"
+        };
+        let cond = {
+            "relation":   "AND",
+            "conditions": [
+                {
+                    "columnValue":    532,
+                    "operationValue": "10",
+                    "criteriaValue":  [ ]
+                },
+            ]
+        };
+        cond.conditions[0].criteriaValue = ipRecList.map(elem => elem.ipsn);
+        params.conditions = JSON.stringify(cond);
+        this.$state.go('app.ipinspect.ipinspectlist', { "data": { "params": params } } );
     }
 }
 

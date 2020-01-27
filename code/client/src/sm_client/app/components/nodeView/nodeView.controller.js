@@ -21,6 +21,42 @@ class NodeViewController {
                 'nodeId':    'ncsn'
             });
         }
+        $('#chart-container').find('.nc-icon').on('click', function (e) {
+            console.log("elem Nc", e);
+            let nodeText = e.target.parentElement.parentElement.innerHTML.replace('<i class="fa fa-users symbol"></i>', "");
+            nodeText = nodeText.replace(/<\/?[^>]+(>|$)/g, "");
+            if (parentScope) {
+                parentScope.moveToRelatedScreen(nodeText, "NC");
+            }
+            e.stopPropagation();
+        });
+        $('#chart-container').find('.ri-icon').on('click', function (e) {
+            console.log("elem Ri", e);
+            let nodeText = e.target.parentElement.parentElement.innerHTML.replace('<i class="fa fa-users symbol"></i>', "");
+            nodeText = nodeText.replace(/<\/?[^>]+(>|$)/g, "");
+            if (parentScope) {
+                parentScope.moveToRelatedScreen(nodeText, "RI");
+            }
+            e.stopPropagation();
+        });
+        // $('#chart-container').find('.ti-icon').on('click', function (e) {
+        //     console.log("elem Ti", e);
+        //     let nodeText = e.target.parentElement.parentElement.innerHTML.replace('<i class="fa fa-users symbol"></i>', "");
+        //     nodeText = nodeText.replace(/<\/?[^>]+(>|$)/g, "");
+        //     if (parentScope) {
+        //         parentScope.moveToRelatedScreen(nodeText, "TI");
+        //     }
+        //     e.stopPropagation();
+        // });
+        $('#chart-container').find('.ip-icon').on('click', function (e) {
+            console.log("elem IP", e);
+            let nodeText = e.target.parentElement.parentElement.innerHTML.replace('<i class="fa fa-users symbol"></i>', "");
+            nodeText = nodeText.replace(/<\/?[^>]+(>|$)/g, "");
+            if (parentScope) {
+                parentScope.moveToRelatedScreen(nodeText, "IP");
+            }
+            e.stopPropagation();
+        });
         $('#chart-container').find('.node').on('click', function () {
             if (this.id) {
                 let params = {

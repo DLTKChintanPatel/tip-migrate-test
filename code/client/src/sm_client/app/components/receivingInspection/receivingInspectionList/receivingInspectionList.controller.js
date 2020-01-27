@@ -19,6 +19,10 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
         this.location = $location;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
+        if ($stateParams.data) {
+            this.passedQuery = $stateParams.data.params;
+            $log.info("passedQuery: ", this.passedQuery);
+        }
         this.receivingInspectionListService = receivingInspectionListService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.receivingInspectionService = receivingInspectionService;
@@ -46,6 +50,10 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
             "autoLoad":     true,
             "ctx":          this
         };
+
+        if (this.passedQuery) {
+            this.handleQuery(angular.copy(this.passedQuery));
+        }
 
         $scope.$on('SEND_QB_PREP', function (event, arg) {
             $log.info("Broadcast for prep_querybuilder");
@@ -82,6 +90,15 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
             params.startedSourceInspection = this.domain.queryCheckBoxData.startedSourceInspection;
             params.completedSourceInspection = this.domain.queryCheckBoxData.completedSourceInspection;
         }
+        if (this.passedQuery) {
+            params.waitingInspection = false;
+            params.startedInspection = false;
+            params.completedInspection = false;
+            params.waitingSourceInspection = false;
+            params.startedSourceInspection = false;
+            params.completedSourceInspection = false;
+            this.passedQuery = null;
+        }
         if ( this.domain.queryCheckBoxData.skippable ) {
             params.skippable = "T";
         } else if ( this.domain.queryCheckBoxData.skippable === false) {
@@ -101,6 +118,9 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
                 let warningMessage = self.getVariMessage(data.message);
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
+                if (this.passedQuery) {
+                    this.passedQuery = null;
+                }
                 self.domain.clear();
                 self.domain.receivingInspectionListData = data.riRecords;
                 self.mapSource = new DevExpress.data.DataSource({
