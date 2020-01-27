@@ -1,4 +1,4 @@
-// LINT_TAG 8B93B6D2A728B78AF9BCAA6B1A785AC06652A47E31F2AE2A66CC96DFE45B3E86
+// LINT_TAG 31533CBA0C33C6EC36CD4180E7BD602E970E2D26A144E537DDA3986FC8A1A6A8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -840,7 +840,7 @@ public class ShopFloorService {
             GManufacturingChangeRecord changeEvent = updateChangeEventForSpecInstruction(specificInstructionToSave);
             shopFloorDAO.saveOrUpdateSpecificInstruction(specificInstructionToSave, true, changeEvent);
             GWorkOrders workOrder = workOrderDAO.getGWorkOrder(specificInstructionToSave.getWorkOrder(), businessUnits);
-            if(workOrder != null && !isNull(workOrder.getPlanNumber())) {
+            if(workOrder != null && workOrder.getPlanNumber() != 0) {
                 workOrder.setPlanApprovalStatus("NEW");
                 if(workOrder.getRouteRev() == null) {
                     workOrder.setRouteRev(0L);
