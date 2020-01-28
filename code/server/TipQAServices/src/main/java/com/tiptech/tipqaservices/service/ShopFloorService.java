@@ -940,7 +940,7 @@ public class ShopFloorService {
                 .filter(inst -> instructionsExt.stream().filter(ext -> ext.getSpecInstSn() == inst.getSpecInstSn() ).findFirst().isPresent()) 
                 .collect(Collectors.toList());
         }
-        if (!instructions.isEmpty()) {
+        if (!instructions.isEmpty() && !isNull(gWorkOrders)) {
             List<Long> specInstSnList = instructions.stream().map(SnSpecInstructions::getSpecInstSn).collect(Collectors.toList());
             final List<SnSpecInstructionsExt> instructionsExt = shopFloorDAO.getSpecInstructionExtByInstSnAndPlan(gWorkOrders.getPlanNumber(), gWorkOrders.getPlanRevision(), specInstSnList, buList);
             if (instructionsExt != null) {
@@ -3167,6 +3167,8 @@ public class ShopFloorService {
             cloneSpecificInstruction.setSpecInstRev(1L);
             cloneSpecificInstruction.setWhoModified(userInfo.getLoginId());
             cloneSpecificInstruction.setDateModified(dateUtils.getCurrentDBDate());
+            cloneSpecificInstruction.setAlternate(routeCode.getAlternate());
+            cloneSpecificInstruction.setMrpRouteRev(routeCode.getMrpRouteRev());
             saveObjectList.add(cloneSpecificInstruction);
         }
         shopFloorDAO.saveOrUpdateObjects(saveObjectList);
