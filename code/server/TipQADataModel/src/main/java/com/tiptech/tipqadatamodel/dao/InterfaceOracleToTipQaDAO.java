@@ -4439,7 +4439,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             } finally {
                 agentLog.pushAgentLog(logs, true);
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
-                session.close();
+                if(session != null) {
+                    session.close();
+                }
             }
         }
         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Sub Agent Receiver");

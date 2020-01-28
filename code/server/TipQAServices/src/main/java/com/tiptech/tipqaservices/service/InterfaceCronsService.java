@@ -415,7 +415,8 @@ public class InterfaceCronsService extends InterfaceERPService {
                           }
                           
                           try {
-                            if((emailResponseAssigned != null && emailResponseAssigned.isSentSuccess()) || (emailResponseAudited != null && emailResponseAudited.isSentSuccess()) ){
+                            if((emailResponseAssigned != null && emailResponseAssigned.isSentSuccess() && emailResponseAssigned.getLastSuccessfulSentId() != null) || (
+                                    emailResponseAudited != null && emailResponseAudited.isSentSuccess() && emailResponseAudited.getLastSuccessfulSentId() != null) ){
                                record.setNextEscDate(nextEscDate);
                                if(emailResponseAssigned.getLastSuccessfulSentId().getLoginid() != null && !emailResponseAssigned.getLastSuccessfulSentId().getLoginid().isEmpty()){
                                     record.setLastEscLoginid(emailResponseAssigned.getLastSuccessfulSentId().getLoginid());
