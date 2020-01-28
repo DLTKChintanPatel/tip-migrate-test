@@ -8,8 +8,9 @@
             <p>{{vm.vari[0].DOUBLE_CLICK_TO_VIEW_DOC}}</p>
         </div>
         <div class="col-lg-3 col-md-4 col-sm-12">
-            <button class="btn btn-sm btn-primary" type="button" name="button" 
-                        ng-click="vm.printReportHeader()">{{vm.vari[0].PRINT}}</button>
+            <button class="btn" title="{{vm.vari[0].DOWNLOAD}}" ng-click="vm.printReportHeader()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+            <!-- <button class="btn btn-sm btn-primary" type="button" name="button" 
+                        ng-click="vm.printReportHeader()">{{vm.vari[0].PRINT}}</button> -->
         </div>
     </div>
     <br />
