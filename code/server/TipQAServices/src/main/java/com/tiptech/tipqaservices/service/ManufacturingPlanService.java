@@ -1,4 +1,4 @@
-// LINT_TAG B4E7ED8023716A3AFF9F066E47B2EC1AC981DE9C1CCDBC28327ED0FC8B887889
+// LINT_TAG DB2D1711072C94BC143BE4C42E6866750FF8C28F70BD77E0239C6220187A0FA8
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -636,6 +636,8 @@ public class ManufacturingPlanService {
                         instruction.setDateModified(dateUtils.getCurrentDBDate());
                         instruction.setPartNumber(plan.getPartNumber());
                         instruction.setPartRevision(plan.getPartRevision());
+                        instruction.setMrpRouteRev(plan.getMrpRouteRev());
+                        instruction.setAlternate(plan.getAlternate());
                         instructionList.add(instruction);
                     }
 
