@@ -1,4 +1,4 @@
-// LINT_TAG 4A087EF6D89E444DF40C16E3D4905886DFB4DFA1A45C7D0EF30A165FBD70367A
+// LINT_TAG 23A5B883AEFFE4718EA46260AFDFC3E00B868894FF2574F38C0076A1650DEB61
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GTaskPlanTemplateDAO;
@@ -209,7 +209,7 @@ public class GTaskPlanTemplateService {
                 gTaskPlanTemplateDAO.deleteObject(lowerRecord);
             } else {
                 GTaskCode currentTaskCode = new GTaskCode();
-                if(StringHelper.isNullorEmpty(lowerRecord.getTaskCode())) {
+                if(isNullorEmpty(lowerRecord.getTaskCode())) {
                     response.setMessage("INVALID_TASK_CODE");
                     continue;
                 } else {
