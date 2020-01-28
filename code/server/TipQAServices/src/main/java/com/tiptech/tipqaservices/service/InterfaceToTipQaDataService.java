@@ -2032,26 +2032,32 @@ public class InterfaceToTipQaDataService {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Orders", logs);
 
             // WO Pick List
-            if ((agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) &&
-                    oracleAgentOptions.activateWorkOrderPickList != null && oracleAgentOptions.activateWorkOrderPickList) ||
-                    (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) &&
-                            deltekToQAOptions.activateWorkOrderPickList) ||
-                    (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && 
-                            hostToQaOptions.activateWOPickList)) {
+            if ((agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue())
+                    && oracleAgentOptions != null
+                    && oracleAgentOptions.activateWorkOrderPickList != null
+                    && oracleAgentOptions.activateWorkOrderPickList)
+                    || (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue())
+                    && deltekToQAOptions != null
+                    && deltekToQAOptions.activateWorkOrderPickList != null
+                    && deltekToQAOptions.activateWorkOrderPickList)
+                    || (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType())
+                    && hostToQaOptions != null
+                    && hostToQaOptions.activateWOPickList != null
+                    && hostToQaOptions.activateWOPickList)) {
                 response = processSubAgentWOPickList(businessUnitObject, agentInfo, logId, logs);
             }
 
             // WO Customer
             if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) &&
-                    oracleAgentOptions.activateWOCustomer != null && oracleAgentOptions.activateWOCustomer == true) {
+                    oracleAgentOptions != null && oracleAgentOptions.activateWOCustomer != null && oracleAgentOptions.activateWOCustomer == true) {
                 response = processWorkOrderCustomerAgent(businessUnit, agentInfo, logId, logs);
             }
 
             // WO Routing
             if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) ||
                     (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) &&
-                    oracleAgentOptions.activateWORouting != null && oracleAgentOptions.activateWORouting == true) ||
-                    (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && hostToQaOptions.activateWORouting == true)) {
+                    oracleAgentOptions != null && oracleAgentOptions.activateWORouting != null && oracleAgentOptions.activateWORouting == true) ||
+                    (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && hostToQaOptions != null && hostToQaOptions.activateWORouting == true)) {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order Routing", logs);
 
                 List<StgWorkOrderRouteHeader> stgWorkOrderRouteHeaders = stgWorkOrderRouteHeaderDAO.getWorkOrderRouteHeader(businessUnit);
@@ -2191,16 +2197,16 @@ public class InterfaceToTipQaDataService {
             /*Work Order BOM*/
             if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) ||
                     (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) &&
-                    oracleAgentOptions.activateWOBOM != null && oracleAgentOptions.activateWOBOM == true)||
-                    (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && hostToQaOptions.activateWOBOM == true)) {
+                    oracleAgentOptions != null && oracleAgentOptions.activateWOBOM != null && oracleAgentOptions.activateWOBOM == true)||
+                    (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && hostToQaOptions != null && hostToQaOptions.activateWOBOM == true)) {
                 response =  processAgentWorkOrderBom(businessUnit, agentInfo, logId, oracleAgentOptions, logs);
             }
 
             // Wo Operations
             if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) ||
                     (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) &&
-                    oracleAgentOptions.activateWORouting != null && oracleAgentOptions.activateWORouting == true)||
-                    (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && hostToQaOptions.activateWORouting == true)) {
+                    oracleAgentOptions != null && oracleAgentOptions.activateWORouting != null && oracleAgentOptions.activateWORouting == true)||
+                    (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && hostToQaOptions != null && hostToQaOptions.activateWORouting == true)) {
                 processSubAgentOperations(businessUnit, agentInfo, logId, logs);
             }
             
@@ -2209,7 +2215,7 @@ public class InterfaceToTipQaDataService {
                     (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) || 
                     agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) ||
                     (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.TIPQA.getValue()) && 
-                        hostToQaOptions.activateWorkOrderSNAssign == true))) {
+                        hostToQaOptions != null && hostToQaOptions.activateWorkOrderSNAssign == true))) {
                 for (StgWorkOrder stgWorkOrder : stgWorkOrdersForSn) {
                      processSubAgentWoProcessSn(businessUnit, agentInfo, logId, stgWorkOrder);
                 }                   
