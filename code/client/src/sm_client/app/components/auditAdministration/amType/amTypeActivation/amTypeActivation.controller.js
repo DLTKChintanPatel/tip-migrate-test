@@ -1,21 +1,21 @@
 // LINT_TAG 8053B51C8D14AE131C4FCE536EF1F85D4644C6F30E9E673C96364007C9B0C0AE
 'use strict';
 import $log from 'hlog';
-import AmTypeController from '../amType.controller'
+import AmTypeController from '../amType.controller';
 import { openNotificationTemplateFindForm } from '../../../common/notificationTemplateFindForm/notificationTemplateFindForm.controller';
 
 class AmTypeActivationController extends AmTypeController {
-	constructor(amTypeActivationService, dataService, $state, amTypeDomain, $stateParams, $q, $scope, $location, $timeout, amTypeService) {
+    constructor(amTypeActivationService, dataService, $state, amTypeDomain, $stateParams, $q, $scope, $location, $timeout, amTypeService) {
         super("amTypeActivation", amTypeService, dataService, $state, amTypeDomain, $stateParams, $q, $scope, $timeout);
-		let self = this;
+        let self = this;
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
         this.domain = amTypeDomain;
         this.amTypeActivationService = amTypeActivationService;
         this.parentScope = $scope.$parent.$parent;
-		this.amTypeService = amTypeService;
-        this.frequencyTypeList = ['D', 'W', 'M', 'Y']
+        this.amTypeService = amTypeService;
+        this.frequencyTypeList = [ 'D', 'W', 'M', 'Y' ];
 
         $scope.$on( 'tip:logout', () => {
             $log.info( "amTypeIntegration tip:logout" );
@@ -31,7 +31,7 @@ class AmTypeActivationController extends AmTypeController {
             }
         } );
     }
-    
+
     openNotificationTemplateFindForm(dataField) {
         this.templateFindFormDataField = dataField;
         openNotificationTemplateFindForm(this, 'AM');
@@ -39,11 +39,10 @@ class AmTypeActivationController extends AmTypeController {
 
     notificationTemplateGridClickOK(template) {
         if (template) {
-            this.amTypeDomain.currentSelectedRecord.amTypeExt[this.templateFindFormDataField] = template.description;
+            this.domain.currentSelectedRecord.amTypeExt[this.templateFindFormDataField] = template.description;
             this.dataChanged();
         }
     }
 }
-
 
 export default AmTypeActivationController;
