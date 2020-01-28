@@ -1855,7 +1855,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
     loadMemoTexts() {
         if (this.domain.currentSelectedRICriteria && !this.domain.currentSelectedRICriteria.isTextRevised) {
-            this.getInstructionMemoText(this.domain.currentSelectedRICriteria.resultMtsn, this.domain.currentSelectedRICriteria.critCode, this.domain.currentSelectedRICriteria.critRev, this.domain.currentSelectedRICriteria.critType, this.domain.currentSelectedRICriteria.critSn).then(data => {
+            this.getMemoText(this.domain.currentSelectedRICriteria.resultMtsn).then(data => {
                 this.timeout(() => {
                     this.domain.currentSelectedRICriteria.resultText = data;
                     $('#resultRemarks').html(this.domain.currentSelectedRICriteria.resultText);
