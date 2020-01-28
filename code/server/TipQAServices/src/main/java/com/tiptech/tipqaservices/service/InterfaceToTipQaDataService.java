@@ -565,9 +565,11 @@ public class InterfaceToTipQaDataService {
                 } catch (Exception e) {
                     e.printStackTrace();
                     routingExists = false;
-                    logger.error(routingSql.toString(), e);
+                    logger.error(routingSql.toString() + ", orgIds ==> " + orgIds != null ? orgIds.toString() : "NULL", e);
                 } finally {
-                    session.close();
+                     if(session != null) {
+                        session.close();
+                    }
                 }
             }
             return routingExists;
@@ -630,7 +632,9 @@ public class InterfaceToTipQaDataService {
 
             organizationIds = (List<String>) query.list();
         } finally {
-            session.close();
+            if(session != null) {
+                session.close();
+            }
         }
         return organizationIds;
     }
