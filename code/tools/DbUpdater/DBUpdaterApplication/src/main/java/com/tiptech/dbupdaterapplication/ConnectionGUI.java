@@ -174,13 +174,18 @@ public class ConnectionGUI extends JFrame {
             @Override
             public void itemStateChanged(ItemEvent e) {
                 clearForm();
-                //addPlaceholders();
+                if (databaseType.getSelectedIndex() == 0) {
+                    hostNamePh.setPlaceHolderText(Settings.InputFieldPlaceHolders.CONNECTION_URL_ORACLE.getValue());
+                } else {
+                    hostNamePh.setPlaceHolderText(Settings.InputFieldPlaceHolders.CONNECTION_URL_MSSQL.getValue());
+                }
+                hostNamePh.updatePlaceHolderOnFocusLost(hostNamePh.getjTextField(), hostNamePh.getPlaceHolderText(), 0);
             }
         });
 
         addLabels(connectionPanel);
         changeLabels();
-        //addPlaceholders();
+        addPlaceholders();
         return connectionPanel;
     }
 
@@ -233,13 +238,14 @@ public class ConnectionGUI extends JFrame {
     }
 
     public void addPlaceholders() {
-        dbNamePh = new PlaceHolder(databaseName, Settings.InputFieldPlaceHolders.DATABASE_NAME.getValue());
+        /*dbNamePh = new PlaceHolder(databaseName, Settings.InputFieldPlaceHolders.DATABASE_NAME.getValue());
         
         dbaUsernamePh = new PlaceHolder(dbaUsername, !isNewDatabase ? 
                 Settings.InputFieldPlaceHolders.USERNAME.getValue() : Settings.InputFieldPlaceHolders.DATABASE_USERNAME.getValue());
         
         dbaPasswordPh = new PlaceHolder(dbaPasswordField, !isNewDatabase ? 
                 Settings.InputFieldPlaceHolders.PASSWORD.getValue() : Settings.InputFieldPlaceHolders.DATABASE_PASSWORD.getValue());
+        */
         hostNamePh = new PlaceHolder(hostName,
                 databaseType.getSelectedIndex() == 0 ? Settings.InputFieldPlaceHolders.CONNECTION_URL_ORACLE.getValue() :
                         Settings.InputFieldPlaceHolders.CONNECTION_URL_MSSQL.getValue());

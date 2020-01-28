@@ -1,3 +1,4 @@
+// LINT_TAG 9D1A2DD35A165BE9393DE682A6CF47D68E269AE1EFF6B22A9060F6C39116F384
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,7 +8,6 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.ViewDpmResultsQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ViewDpmResultsResponse;
-import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
 import java.util.Date;
@@ -15,7 +15,6 @@ import java.util.List;
 import static java.util.Objects.isNull;
 import org.hibernate.Session;
 import org.hibernate.query.NativeQuery;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 

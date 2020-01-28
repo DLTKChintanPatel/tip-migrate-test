@@ -1,13 +1,11 @@
-// LINT_TAG 48EFA4714C5451C7EE5930F101CBA51B8B6753C9E9127497D83494ABF8B5F79
+// LINT_TAG 2D540FC958C6AC94B839A09DC2F9C3E45AED7A217C318D05BA229E340F88D23F
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 

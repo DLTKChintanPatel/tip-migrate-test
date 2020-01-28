@@ -1,3 +1,4 @@
+// LINT_TAG 189349291DD464C16BFE351ABCD43E1C6B03D3E993722EBDC2DE9F059FAB353
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,7 +8,6 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GUserSettingsDAO;
 import com.tiptech.tipqadatamodel.domain.GUserSettings;
-import com.tiptech.tipqadatamodel.dto.MRURequestDTO;
 import com.tiptech.tipqadatamodel.dto.MRUResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SetMRURequestDTO;
 

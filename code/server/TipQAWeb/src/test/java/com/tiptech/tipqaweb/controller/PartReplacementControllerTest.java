@@ -1,3 +1,4 @@
+// LINT_TAG EB790E2AC131654BABFB0130814E0B7C1D9453C5C5467681DD80F7BA09740F
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqaservices.dto.PartChangeRequestDTO;
@@ -11,8 +12,10 @@ import com.tiptech.tipqaservices.dto.UpdatePartChangeResponseDTO;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.Test;
-import static org.junit.Assert.*;
-import org.junit.Ignore;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 
 /**
  *

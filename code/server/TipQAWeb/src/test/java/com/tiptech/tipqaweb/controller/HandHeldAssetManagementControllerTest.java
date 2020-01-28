@@ -1,3 +1,4 @@
+// LINT_TAG 8A073B47C74E5FD7C9B05640ED6D74C781702E1C5605FAD2722A35B723AFAD1B
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqaservices.dto.AssetSaveRequestListDTO;
@@ -14,12 +15,14 @@ import com.tiptech.tipqaservices.dto.HandHeldToolUsageUpdateWORequestDTO;
 import com.tiptech.tipqaservices.dto.HandHeldToolUsageUpdateWOResponseDTO;
 import com.tiptech.tipqaservices.dto.HandHeldUpdateLocationAndCheckOutRequestDTO;
 import com.tiptech.tipqaservices.dto.HandHeldUpdateLocationAndCheckOutResponseDTO;
-import javax.servlet.http.HttpServletRequest;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.Test;
-import static org.junit.Assert.*;
-import org.junit.Ignore;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
+
 import org.springframework.mock.web.MockHttpServletRequest;
 
 /**

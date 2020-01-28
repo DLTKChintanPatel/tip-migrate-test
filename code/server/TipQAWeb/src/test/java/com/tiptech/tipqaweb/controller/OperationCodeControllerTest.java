@@ -1,3 +1,4 @@
+// LINT_TAG F2913D5BBB9E10C9E46797B1962208868D9728E04131B4261174CEDD017E2592
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.OperationCodeRequestDTO;
@@ -5,8 +6,11 @@ import com.tiptech.tipqadatamodel.dto.OperationCodeResponseDTO;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.Test;
-import static org.junit.Assert.*;
-import org.junit.Ignore;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
+
 
 /**
  *

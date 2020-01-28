@@ -1,13 +1,10 @@
+// LINT_TAG F8A9193F16900BF4C1F2A65CDD25B2ECD0D1AED0E20A694BAD85E8AB99764C4B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SupplierPurchaseResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
-import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
-import java.math.BigDecimal;
-import java.time.LocalDate;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;

@@ -1,3 +1,4 @@
+// LINT_TAG F38FB583793DD9FC78DD11900EF5AA89266BADF5C5100D6469CD8236A7038688
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqaservices.dto.DuplicateSrCategoryResponseDTO;
@@ -10,8 +11,10 @@ import com.tiptech.tipqaservices.dto.SrCategoryUpdateResponseDTO;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.Test;
-import static org.junit.Assert.*;
-import org.junit.Ignore;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 
 /**
  *

@@ -1,3 +1,4 @@
+// LINT_TAG 65966A964DA0A518521D39238DB10B61B1E0C176E9C505A73942E89BCBFFE3E5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,8 +7,6 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
-import com.tiptech.tipqaservices.dto.LocationCodeResponseDTO;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.List;
 

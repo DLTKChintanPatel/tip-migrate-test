@@ -1,12 +1,10 @@
+// LINT_TAG 771014715504712A7ACF339465AA0A46A9D9B68348552AACBBCE2D1B53AEC5BB
 package com.tiptech.tipqaweb.controller;
 
-import java.io.BufferedReader;
-import javax.servlet.ServletInputStream;
+
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.Test;
-import static org.junit.Assert.*;
-import org.junit.Ignore;
 
 /**
  *

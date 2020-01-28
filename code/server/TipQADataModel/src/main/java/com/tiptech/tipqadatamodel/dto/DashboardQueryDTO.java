@@ -1,3 +1,4 @@
+// LINT_TAG 85CCC2E5A85621A427D2DD1FCCBD31CF22AE83912007A6D2185E910E1A2E39E6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,8 +6,6 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
-import com.tiptech.tipqadatamodel.domain.SqlQuery;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.io.Serializable;
 import java.util.Date;
 import java.util.List;

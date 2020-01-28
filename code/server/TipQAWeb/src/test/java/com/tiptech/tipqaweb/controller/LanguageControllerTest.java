@@ -1,3 +1,4 @@
+// LINT_TAG FE498DD9F380E9F45752B4806C4E9189B14C43DC8BD465A4B947EC68C43404F1
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqaservices.dto.GetLanguagePreferanceRequestDTO;
@@ -8,8 +9,11 @@ import com.tiptech.tipqaservices.dto.UpdateLanguagePreferanceResponseDTO;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.Test;
-import static org.junit.Assert.*;
-import org.junit.Ignore;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 
 /**
  *

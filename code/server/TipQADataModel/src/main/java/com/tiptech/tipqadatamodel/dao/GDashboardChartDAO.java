@@ -1,3 +1,4 @@
+// LINT_TAG F04030134D9C8C413C8588C607A1B52BBB52BD1B2EB9B00A4AFDC0570E1C4913
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,7 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.beust.jcommander.internal.Lists;
+
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.domain.GDashboardChart;
 import com.tiptech.tipqadatamodel.domain.QField;
@@ -26,8 +27,6 @@ import org.hibernate.Hibernate;
 import org.hibernate.Query;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
-import org.hibernate.Transaction;
-import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.transform.Transformers;

@@ -1,3 +1,4 @@
+// LINT_TAG 2C01659191EA85D2251602F0FF1880452425F23F8FE57C5AE776568EE2EEDBFB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,8 +6,7 @@
  */
 package com.tiptech.tipqaservices.service;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
+
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
 import com.tiptech.tipqadatamodel.dto.CriteriaDetailReportDTO;

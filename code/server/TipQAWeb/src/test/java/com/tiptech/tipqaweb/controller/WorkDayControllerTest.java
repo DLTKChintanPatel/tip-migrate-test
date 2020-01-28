@@ -1,3 +1,4 @@
+// LINT_TAG D6336B73ECF0C364D3720207B2680908D747E923BA7669E69B193A6F47EB9236
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqaservices.dto.DateRequestDTO;
@@ -5,8 +6,10 @@ import com.tiptech.tipqaservices.dto.DateResponseDTO;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.Test;
-import static org.junit.Assert.*;
-import org.junit.Ignore;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 
 /**
  *

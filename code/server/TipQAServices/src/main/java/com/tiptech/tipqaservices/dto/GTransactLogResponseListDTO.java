@@ -1,3 +1,4 @@
+// LINT_TAG 69992BC9F7980B9272B556FDFB627823CAD5A5789503A9C432FA291A1157290C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,7 +6,6 @@
  */
 package com.tiptech.tipqaservices.dto;
 
-import com.tiptech.tipqadatamodel.domain.GTransactLog;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.List;
 

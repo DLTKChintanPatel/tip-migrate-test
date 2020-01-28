@@ -1,7 +1,7 @@
+// LINT_TAG FADCC2F4CCB729044D064E0E183B715CC197C6B8ACD59EE1D0E27EE5E508E25E
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
-import java.util.Date;
 
 public class StandardDispDTO {
 //    private long GStandardDispPk;
