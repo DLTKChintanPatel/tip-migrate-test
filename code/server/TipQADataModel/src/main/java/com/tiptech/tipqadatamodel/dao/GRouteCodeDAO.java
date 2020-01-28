@@ -1,4 +1,4 @@
-// LINT_TAG 90532AB7F8BE42ABDFF8B5EE9F4E235861E9491C82A372B4FB917F30414791E
+// LINT_TAG B2D9338FD72DEC6FDC92FB71B8DE8930D1CF9EE79979C10EB4CF432EE7C13061
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -638,8 +638,8 @@ public class GRouteCodeDAO extends BaseDAO{
     }
 
     public void getRouteMaxRevisionJoinSql(StringBuilder sql, String tableAlias) {
-        sql.append(" inner join ( select ROUTE_CODE, PLAN_NUMBER, PLAN_REVISION, max(ROUTE_REV) as maxRev, ROUTING_SEQUENCE_ID, ROUTE_NUMBER, BUSINESS_UNIT from G_ROUTE_CODE ");
-        sql.append(" group by ROUTE_CODE, ROUTING_SEQUENCE_ID, ROUTE_NUMBER, BUSINESS_UNIT, PLAN_NUMBER, PLAN_REVISION) rd ");
+        sql.append(" inner join ( select ROUTE_CODE, PLAN_NUMBER, PLAN_REVISION, max(ROUTE_REV) as maxRev, ROUTING_SEQUENCE_ID, ROUTE_NUMBER, BUSINESS_UNIT, MRP_ROUTE_REV, ALTERNATE from G_ROUTE_CODE ");
+        sql.append(" group by ROUTE_CODE, ROUTING_SEQUENCE_ID, ROUTE_NUMBER, BUSINESS_UNIT, PLAN_NUMBER, PLAN_REVISION, MRP_ROUTE_REV, ALTERNATE) rd ");
         sql.append(" on " + tableAlias +".ROUTE_CODE = rd.ROUTE_CODE ");
         sql.append(" AND " + tableAlias +".ROUTE_REV = rd.maxRev ");
         sql.append(" AND " + tableAlias +".ROUTING_SEQUENCE_ID = rd.ROUTING_SEQUENCE_ID ");
@@ -647,6 +647,8 @@ public class GRouteCodeDAO extends BaseDAO{
         sql.append(" AND " + tableAlias +".BUSINESS_UNIT = rd.BUSINESS_UNIT ");
         sql.append(" AND " + tableAlias +".PLAN_NUMBER = rd.PLAN_NUMBER ");
         sql.append(" AND " + tableAlias +".PLAN_REVISION = rd.PLAN_REVISION ");
+        sql.append(" AND ").append(getFormattedConditionToJoinRouteAndSteps(tableAlias, "rd", "MRP_ROUTE_REV", true));
+        sql.append(" AND ").append(getFormattedConditionToJoinRouteAndSteps(tableAlias, "rd", "ALTERNATE", true));
     }
     
     public GRouteCode getRouteCodeDetail (String routeCode,Long routeRev, Long routingSequenceId, 
