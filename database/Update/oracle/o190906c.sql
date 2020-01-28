@@ -16,6 +16,8 @@ DECLARE
   filename varchar(10);
   res NUMBER;
   table_exists exception;
+  already_exists exception;
+  pragma exception_init(already_exists, -24344);
   pragma exception_init(table_exists, -942);
 BEGIN
   filename := 'o190906c';
@@ -1091,7 +1093,7 @@ BEGIN
 		  :NEW.CH_TYPE_TO_PRODUCT_GROUP_PK := CH_TYPE_TO_PRODUCT_GROUP_SEQ.NEXTVAL; 
 		END;';
     exception
-     WHEN table_exists THEN
+     WHEN already_exists THEN
       NULL;
     end; 
 
@@ -1105,7 +1107,7 @@ BEGIN
 		  :NEW.CH_TYPE_TO_PROD_SUBGROUP_PK := CH_TYPE_TO_PROD_SUBGROUP_SEQ.NEXTVAL; 
 		END;';
     exception
-     WHEN table_exists THEN
+     WHEN already_exists THEN
       NULL;
     end; 
 

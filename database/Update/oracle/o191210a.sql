@@ -52,7 +52,7 @@ BEGIN
 		Execute Immediate
 		'UPDATE SN_CUST_DATA_CALC_HIST SET SN_TRANS_HIST_SNSN = 0';
 		Execute Immediate
-		'ALTER TABLE SN_CUST_DATA_CALC_HIST modify (SN_TRANS_HIST_SNSN not null)';
+		'ALTER TABLE SN_CUST_DATA_CALC_HIST modify (SN_TRANS_HIST_SNSN)';
 		
 		
 		
