@@ -1,4 +1,4 @@
-// LINT_TAG 5729197836520D69106BBEDA6E11D4485866D9157C389381655CF5A274F0ED17
+// LINT_TAG C7AB0B7C01E5D881670FD8D36B423CB0C9AC4E86D6F18B6D6866B5BE563494B5
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -146,7 +146,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
     }
     
     public ManufacturingPlanDTO getActiveMfgPlanDTOByPartNumber(
-            String partNumber, String partRevision, String alternate, 
+            String partNumber, String partRevision, String alternate, String mrpRouteRev,
             List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder(4096);
         addManufacturingPlanDTOSelectString(sql);
@@ -177,6 +177,11 @@ public class ManufacturingPlanDAO extends BaseDAO{
         } else {
             sql.append("        AND G_MANUFACTURING_PLAN.ALTERNATE IS NULL ");
         }
+        if(!isNullorEmpty(mrpRouteRev)) {
+            sql.append("        AND G_MANUFACTURING_PLAN.MRP_ROUTE_REV = :mrpRouteRev ");
+        } else {
+            sql.append("        AND G_MANUFACTURING_PLAN.MRP_ROUTE_REV IS NULL ");
+        }
         sql.append("        AND G_MANUFACTURING_PLAN.R_STATUS = 'A'");
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -185,6 +190,9 @@ public class ManufacturingPlanDAO extends BaseDAO{
         query.setParameter("partRevision", partRevision);
         if(!isNullorEmpty(alternate)) {
             query.setParameter("alternate", alternate);
+        }
+        if(!isNullorEmpty(mrpRouteRev)) {
+            query.setParameter("mrpRouteRev", mrpRouteRev);
         }
         query.setParameterList("businessUnitList", businessUnitList);
         
@@ -1177,15 +1185,17 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("    JOIN G_ROUTE_OPERATION_STEPS OPS ON SI.OPERATION_CODE = OPS.OPERATION_CODE\n");
         sql.append("    AND OPS.PLAN_NUMBER = SIE.PLAN_NUMBER\n");
         sql.append("    AND OPS.PLAN_REVISION = SIE.PLAN_REVISION\n");
+        sql.append("    AND OPS.BUSINESS_UNIT = SIE.BUSINESS_UNIT\n");
         sql.append("    WHERE OPS.OPERATION_CODE = :operationCode\n");
         sql.append("    AND OPS.PLAN_NUMBER = :planNumber\n");
         sql.append("    AND OPS.PLAN_REVISION = :planRevision\n");
-        
+        sql.append("    AND OPS.BUSINESS_UNIT in :businessUnitList\n");
+
         NativeQuery query = session.createNativeQuery(sql.toString(), SnSpecInstructions.class);
         query.setParameter("planNumber", planNumber);
         query.setParameter("planRevision", PlanRevision);
         query.setParameter("operationCode", operationCode);
-        
+        query.setParameter("businessUnitList", businessUnits);
         List<SnSpecInstructions> snSpecInstructions = query.list();
         
         return snSpecInstructions;       

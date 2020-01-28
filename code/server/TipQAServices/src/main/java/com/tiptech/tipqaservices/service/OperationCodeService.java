@@ -1,4 +1,4 @@
-// LINT_TAG 8A9845F28BAECF921928DAE78A5B793B944F69BF691F7126FAC467B06F2EA268
+// LINT_TAG F2CDD935F2AB3918A132E791402691ED166C8DB5CC8AAA51B682BC28292927EC
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -172,7 +172,9 @@ public class OperationCodeService {
                                                 businessUnits,
                                                 steps.getRoutingSequenceId(),
                                                 request.getOperationRecord().getPlanNumber(),
-                                                request.getOperationRecord().getPlanRevision());
+                                                request.getOperationRecord().getPlanRevision(),
+                                                steps.getMrpRouteRev(), 
+                                                steps.getAlternate());
                                         if(routeCode != null && 
                                            "A".equals(routeCode.getRStatus()) && 
                                            steps.getRouteRev() == routeCode.getRouteRev()) {
