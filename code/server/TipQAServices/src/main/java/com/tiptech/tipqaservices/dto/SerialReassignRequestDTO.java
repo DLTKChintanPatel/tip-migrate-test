@@ -1,8 +1,8 @@
+// LINT_TAG 448F5E6D0728285FEB0A87F1FE3709F1A04ED6638905796FB2E8EC0A791DFA29
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import java.util.List;
-import org.apache.commons.lang3.StringUtils;
 
 /**
  *

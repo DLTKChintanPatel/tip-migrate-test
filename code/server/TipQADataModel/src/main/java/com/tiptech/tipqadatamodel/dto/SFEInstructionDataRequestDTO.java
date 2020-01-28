@@ -1,4 +1,4 @@
-// LINT_TAG CBCFE74AC46F52602A5399356F47A8CEEC6A00EF56B7E21E318D6DB341DAA15F
+// LINT_TAG B56F179EEA74A5D866ED38602FB72B3183A91DEA500294BCC66B7DCB9BEF8B67
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,8 +6,6 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
-import lombok.Getter;
-import lombok.Setter;
 
 /**
  *

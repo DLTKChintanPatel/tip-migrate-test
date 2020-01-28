@@ -1,3 +1,4 @@
+// LINT_TAG 4FC24223C708E713949204325E7A299E8010D50B14EB2755F5AAD7429DC9A14B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,7 +11,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.PropertyNamingStrategy;
 import com.fasterxml.jackson.databind.cfg.MapperConfig;
 import com.fasterxml.jackson.databind.introspect.AnnotatedMethod;
-import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierPerformanceCronDAO;
 import com.tiptech.tipqadatamodel.domain.SupplierMonthlyResultOptions;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
@@ -34,12 +34,6 @@ public class SupplierPerformanceCronService {
     
     final static Logger logger = LogManager.getLogger(SupplierPerformanceCronService.class);
 
-    @Autowired
-    private BusinessUnitDAO businessUnitDao;
-
-    @Autowired
-    private BusinessUnitService businessUnitService;
-    
     @Autowired
     private SupplierPerformanceCronDAO supplierPerformanceCronDAO;
     

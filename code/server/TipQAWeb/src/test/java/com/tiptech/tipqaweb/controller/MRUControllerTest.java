@@ -1,13 +1,18 @@
+// LINT_TAG 72602D896ED69C1A146C8978C904BF1B54CA1A4BB7FF3736C3EB9A07DF802A57
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.MRURequestDTO;
 import com.tiptech.tipqadatamodel.dto.MRUResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SetMRURequestDTO;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.Test;
-import static org.junit.Assert.*;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotEquals;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
+
 import org.junit.Ignore;
 
 /**

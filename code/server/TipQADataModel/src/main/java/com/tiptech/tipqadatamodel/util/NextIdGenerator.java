@@ -1,12 +1,8 @@
+// LINT_TAG 34F8252771C3B9379EAD0ED1B37B54D72043628B1AE945399181CC54724530F7
 package com.tiptech.tipqadatamodel.util;
 
 import com.tiptech.tipqadatamodel.domain.ZNextId;
-import java.math.BigDecimal;
 import org.hibernate.Criteria;
-import org.hibernate.LockMode;
-import org.hibernate.Query;
-import org.hibernate.SQLQuery;
-import org.hibernate.Session;
 import org.hibernate.StatelessSession;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;

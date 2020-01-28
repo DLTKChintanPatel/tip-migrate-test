@@ -1,3 +1,4 @@
+// LINT_TAG 6FBA45DE78CDADCE6F2E4D75A2016239CA2B7D0B1E8F6DD771A9DCB5B54F7F9D
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqaservices.dto.NonconformCloseRequestDTO;
@@ -6,12 +7,14 @@ import com.tiptech.tipqaservices.dto.NonconformCloseSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformCloseSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformProcessToCloseRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformProcessToCloseResponseDTO;
-import javax.servlet.http.HttpServletRequest;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.Test;
-import static org.junit.Assert.*;
-import org.junit.Ignore;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
+
 import org.springframework.mock.web.MockHttpServletRequest;
 
 /**

@@ -9,7 +9,7 @@ public class Settings {
     public static enum InputFieldPlaceHolders {
         DATABASE_NAME("Database Name"),
         CONNECTION_URL_ORACLE("host:port:sid"),
-        CONNECTION_URL_MSSQL("host[\\InstanceName]"),
+        CONNECTION_URL_MSSQL("host[\\InstanceName][:port]"),
         USERNAME("Username"),
         PASSWORD("Password"),
         DATABASE_USERNAME("sys dba user"),

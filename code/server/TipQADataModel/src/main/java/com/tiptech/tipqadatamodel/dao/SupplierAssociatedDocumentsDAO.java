@@ -1,3 +1,4 @@
+// LINT_TAG FBE6CFB7D5AC04A4D08D83F5B22360C841260D1D64B7B5A445909B36B3826F3B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +7,6 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SupplierProcessCapabilityResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierAssociatedDocumentsResponseDTO;
 import java.math.BigDecimal;
 import java.util.ArrayList;

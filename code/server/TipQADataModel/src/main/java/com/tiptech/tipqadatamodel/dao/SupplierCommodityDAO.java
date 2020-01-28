@@ -1,3 +1,4 @@
+// LINT_TAG 34850E05A288E6FA2C11BCD884174F9890EFB2D08D9959244FAD9A0BA9FB99E4
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GCommCode;
@@ -25,10 +26,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class SupplierCommodityDAO {
     @Autowired
     private SessionFactory sessionFactory;
-    
-    @Autowired
-    private BusinessUnitDAO businessUnitDAO;
-    
+
     public List<SupplierCommodityResponseDTO> getSupplierCommodityStatus(PortalRequestDTO aSupplierPortalRequest) {    
         StringBuilder sql = new StringBuilder(2048);
 

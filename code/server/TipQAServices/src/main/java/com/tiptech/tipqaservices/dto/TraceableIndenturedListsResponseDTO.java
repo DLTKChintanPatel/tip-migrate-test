@@ -1,3 +1,4 @@
+// LINT_TAG 7C899CD51361F1BDBB9C26C2879AAC2FDD7477E77262CE693A241946FE924096
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,7 +12,6 @@ import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
 import com.tiptech.tipqadatamodel.dto.TestInspectDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsListResponseDTO;
 import java.util.List;
 

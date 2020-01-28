@@ -4,7 +4,7 @@
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.dto;
-
+import com.tiptech.tipqadatamodel.domain.Nonconform;
 import java.util.List;
 
 /**
@@ -15,9 +15,15 @@ public class TraceableIndenturedChartView {
     private String description;
     private String className;
     private int ipCount;
+    private List<Long> ipsnList;
+    private List<IpRecMinimalInfoObj> ipRecList;
     private int ncCount;
+    private List<Nonconform> ncList;
     private int riCount;
+    private List<Long> risnList;
+    private List<RiRecMinimalInfoObj> riRecList;
     private int tiCount;
+    private List<Long> tiList;
     private long ncsn;
     private String ncnumber;
     private String ncStatus;
@@ -111,5 +117,56 @@ public class TraceableIndenturedChartView {
     public void setNcsn(long ncsn) {
         this.ncsn = ncsn;
     }
+
+    public List<Long> getIpsnList() {
+        return ipsnList;
+    }
+
+    public void setIpsnList(List<Long> ipsnList) {
+        this.ipsnList = ipsnList;
+    }
+
+    public List<Nonconform> getNcList() {
+        return ncList;
+    }
+
+    public void setNcList(List<Nonconform> ncList) {
+        this.ncList = ncList;
+    }
+
+
+    public List<Long> getRisnList() {
+        return risnList;
+    }
+
+    public void setRisnList(List<Long> risnList) {
+        this.risnList = risnList;
+    }
+
+    public List<Long> getTiList() {
+        return tiList;
+    }
+
+    public void setTiList(List<Long> tiList) {
+        this.tiList = tiList;
+    }
+
+    public List<IpRecMinimalInfoObj> getIpRecList() {
+        return ipRecList;
+    }
+
+    public void setIpRecList(List<IpRecMinimalInfoObj> ipRecList) {
+        this.ipRecList = ipRecList;
+    }
+
+    public List<RiRecMinimalInfoObj> getRiRecList() {
+        return riRecList;
+    }
+
+    public void setRiRecList(List<RiRecMinimalInfoObj> riRecList) {
+        this.riRecList = riRecList;
+    }
+    
+    
     
 }

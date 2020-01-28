@@ -1,8 +1,8 @@
+// LINT_TAG 8CD2C767878846E722AB3DCA90824A002F91EEED5CEA6D892EFDAFF26022EAA8
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqadatamodel.dao;
 
 import java.math.BigDecimal;
-import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;

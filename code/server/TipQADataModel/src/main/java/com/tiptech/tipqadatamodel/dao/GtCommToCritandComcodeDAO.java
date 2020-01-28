@@ -1,3 +1,4 @@
+// LINT_TAG 33E4090A27074BF1B56BDE70920C37A76E8F89BD7E0E760A250D5CDCAF963F02
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,13 +6,10 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.GProjectProgramRel;
-import com.tiptech.tipqadatamodel.domain.GtCommCrit;
+
 import com.tiptech.tipqadatamodel.domain.GtCommToCrit;
 import com.tiptech.tipqadatamodel.dto.GtCommToCritRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GtCommToCritRequestListDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;

@@ -1,8 +1,7 @@
+// LINT_TAG C5E677FC97808B11730132B3EE5B5411545C76A6EA6CEAD15CF65BCC9A669D90
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
-import java.util.Date;
-
 /**
  *
  * @author Rich Werning

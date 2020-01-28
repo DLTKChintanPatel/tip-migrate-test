@@ -1,3 +1,4 @@
+// LINT_TAG 9BB38A83EFAA5F47FC19DAFF877951AAC13E111340BD472C020A4D47D8279E45
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,12 +8,14 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqaservices.dto.LicenseRequestDTO;
 import com.tiptech.tipqaservices.dto.LicenseResponseDTO;
-import javax.servlet.http.HttpServletRequest;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.Test;
-import static org.junit.Assert.*;
-import org.junit.Ignore;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
+
 import org.springframework.mock.web.MockHttpServletRequest;
 
 /**

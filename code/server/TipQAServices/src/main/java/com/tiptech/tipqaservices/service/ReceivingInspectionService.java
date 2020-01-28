@@ -1,4 +1,4 @@
-// LINT_TAG 44DAB905C00077CFF827D22D31EE9DC64BE6CE0F854FC4C7F655AF4891C51243
+// LINT_TAG 5D3A6C0F234764FB65D2309325D4843D1F541877D3188C9648F144A1FCDADA20
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1347,8 +1347,22 @@ public class ReceivingInspectionService {
                     break;
             }
         }
+        
+        List<InspectionPlanDTO> filteredRes = new ArrayList<>();
+        for (InspectionPlanDTO item : res) {
+            boolean found = false;
+            for (InspectionPlanDTO item1 : filteredRes) {
+                if (!isNull(item.getCritCode()) && !isNull(item1.getCritCode()) && item.getCritCode().equals(item1.getCritCode())) {
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) {
+                filteredRes.add(item);
+            }
+        }
 
-        return res;
+        return filteredRes;
     }
 
     private void setMasterKeyDefault(RiSetup riSetup, MasterKeySelectIF dto) {

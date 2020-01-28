@@ -1,4 +1,4 @@
-// LINT_TAG 2A8089CD3FCCB0CB3A5F57AA0676D607BCA6320E73E396CE20599293059FAE82
+// LINT_TAG 8BAB15F1D75A7B6700187931C44B0A8FFD375127A644224A2544201A04BEEC07
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,11 +8,9 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GDepartmentToAprovalsDAO;
 import com.tiptech.tipqadatamodel.dao.GDepartmentsDAO;
-import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.GDepartmentToAprovals;
 import com.tiptech.tipqadatamodel.domain.GDepartmentToAprovalsExt;
 import com.tiptech.tipqadatamodel.domain.GDepartments;
-import com.tiptech.tipqadatamodel.dto.FindFormLoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.GDepartmentToAprovalRelationsDetailsDTO;
 import com.tiptech.tipqadatamodel.dto.validationAssignToDataResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -56,9 +54,7 @@ public class GDepartmentsService {
     
     @Autowired
     private GDepartmentToAprovalsDAO gDepartmentToAprovalsDAO;
-    
-    @Autowired
-    private UserDAO userDAO;
+
     
     @Autowired
     private UserInfo userInfo;
@@ -251,7 +247,6 @@ public class GDepartmentsService {
         List<GDepartmentToAprovalRelationsDetailsDTO> result = new ArrayList<>();
         List<GDepartmentToAprovals> relationList = req.getRelationList();
         for(GDepartmentToAprovals relation: relationList){
-            FindFormLoginIdDTO apprGroup = null;
             if(relation.getApprovalGroup() == null ) {
                 response.setInvalidRecord(true);
                 continue;

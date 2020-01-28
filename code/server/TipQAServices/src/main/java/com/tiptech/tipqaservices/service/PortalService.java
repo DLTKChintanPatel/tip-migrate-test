@@ -1,3 +1,4 @@
+// LINT_TAG 3E316884E65D7ACD45A60D0A94F8AEBC1528EE32F998A974D7680E6BE189D4FF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,23 +6,15 @@
  */
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.dao.SupplierRatingDAO;
-import com.tiptech.tipqadatamodel.domain.SrVendorLetter;
-import com.tiptech.tipqadatamodel.domain.SrVendorRate;
 import com.tiptech.tipqadatamodel.dto.PortalCorrectiveActionResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierApprovalResponseDTO;
 import com.tiptech.tipqaservices.dto.PortalCaSummaryDTO;
-import com.tiptech.tipqaservices.dto.PortalChartSummaryDTO;
 import com.tiptech.tipqaservices.dto.PortalNcSummaryDTO;
 import com.tiptech.tipqaservices.dto.PortalSummaryResponseDTO;
 import com.tiptech.tipqaservices.dto.PortalVendorSummaryDTO;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
-import java.math.BigDecimal;
-import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 import static java.util.Objects.isNull;
@@ -45,9 +38,7 @@ public class PortalService {
     
     @Autowired
     private SupplierApprovalService supplierApprovalService;
-    
-    @Autowired
-    private SupplierRatingDAO supplierRatingDAO;
+
 
     public PortalSummaryResponseDTO getPortalSummary(PortalRequestDTO req) throws Exception {
         if(isNull(req)){
@@ -82,107 +73,99 @@ public class PortalService {
 //        response.setQualitySummary(getQualitySummary(req, vendorLetter.getPeriodsQualityChart()));
     }
     
-    private List<PortalChartSummaryDTO> getDeliverySummary(PortalRequestDTO req, long chartPeriod) throws Exception {
-        if(isNull(req)){
-            throw new IllegalArgumentException(objToString(req, PortalRequestDTO.class));
-        }
-        List<PortalChartSummaryDTO> deliverySummary = new ArrayList();
-        long numberOfYears = (12/chartPeriod);
-        
-        if (numberOfYears == 0) {
-            numberOfYears = 1;
-        }
-               
-        String label;
-        String activity;
-        long qtyTotal;
-
-// rjw 2/26/18 - Portal is deprecated, no need to worry about this        
-//        List<SrVendorRate> srVendorRates = supplierRatingDAO.getSupplierRating(req.getSupplier(), 
-//                req.getBusinessUnit(), req.getSiteCode(), req.getActivateSupplierBySiteCode(), numberOfYears);
-//        
-//        for(SrVendorRate rate : srVendorRates) {
-//            PortalChartSummaryDTO dto = new PortalChartSummaryDTO();
-//            
-//            dto.setBusinessUnit(rate.getBusinessUnit());
-//            dto.setSupplier(rate.getVNumber());
-//            dto.setSiteCode(rate.getSiteCode());
-//            
-//            qtyTotal = rate.getQtyTotal().longValue();
-//            activity = rate.getActivity();
-//            label = constructLabel(rate.getRMnt(), rate.getRYr(), 
-//                    ("A".equals(activity) || "N".equals(activity) || ("R".equals(activity) && qtyTotal == 0)));
-//            
-//            dto.setLabel(label);
-//            dto.setRating(rate.getRiDelivery());
-//            
-//            deliverySummary.add(dto);
+//    private List<PortalChartSummaryDTO> getDeliverySummary(PortalRequestDTO req, long chartPeriod) throws Exception {
+//        if(isNull(req)){
+//            throw new IllegalArgumentException(objToString(req, PortalRequestDTO.class));
 //        }
-        
-        return deliverySummary;
-    }
-    
-    private List<PortalChartSummaryDTO> getQualitySummary(PortalRequestDTO req, long chartMonths) throws Exception {
-        if(isNull(req)){
-            throw new IllegalArgumentException(objToString(req, PortalRequestDTO.class));
-        }
-        List<PortalChartSummaryDTO> qualitySummary = new ArrayList();
-        long numberOfYears = (chartMonths / 12);
-        
-        if (numberOfYears == 0) {
-            numberOfYears = 1;
-        }
-               
-        String label;
-        String activity;
-        long qtyAccPlusRej, ncQty, caTotal;
-
-// rjw 2/26/18 - Portal is deprecated, no need to worry about this        
-//        List<SrVendorRate> srVendorRates = supplierRatingDAO.getSupplierRating(req.getSupplier(), 
-//                req.getBusinessUnit(), req.getSiteCode(), req.getActivateSupplierBySiteCode(), numberOfYears);
-//        
-//        for(SrVendorRate rate : srVendorRates) {
-//            PortalChartSummaryDTO dto = new PortalChartSummaryDTO();
-//            
-//            dto.setBusinessUnit(rate.getBusinessUnit());
-//            dto.setSupplier(rate.getVNumber());
-//            dto.setSiteCode(rate.getSiteCode());
-//            
-//            qtyAccPlusRej = (rate.getQtyAcc().add(rate.getQtyRej())).longValue();
-//            ncQty = rate.getNcQty().longValue();
-//            caTotal = rate.getCaTotal().longValue();
-//            activity = rate.getActivity();
-//            
-//            label = constructLabel(rate.getRMnt(), rate.getRYr(), 
-//                    ("N".equals(activity) 
-//                            || ("R".equals(activity) 
-//                                    && (qtyAccPlusRej == 0) 
-//                                    && (ncQty == 0) 
-//                                    && (caTotal == 0))
-//                            ));
-//                    
-//            
-//            dto.setLabel(label);
-//            dto.setRating(rate.getQOverall());
-//            
-//            qualitySummary.add(dto);
+//        List<PortalChartSummaryDTO> deliverySummary = new ArrayList();
+//        long numberOfYears = (12/chartPeriod);
+//
+//        if (numberOfYears == 0) {
+//            numberOfYears = 1;
 //        }
-        
-        return qualitySummary;
-    }
-    
-    private String constructLabel(long month, long year, boolean applyPostFix) throws Exception {
-        String label = Long.toString(month) + "-" + Long.toString(year);
+//
+//// rjw 2/26/18 - Portal is deprecated, no need to worry about this
+////        List<SrVendorRate> srVendorRates = supplierRatingDAO.getSupplierRating(req.getSupplier(),
+////                req.getBusinessUnit(), req.getSiteCode(), req.getActivateSupplierBySiteCode(), numberOfYears);
+////
+////        for(SrVendorRate rate : srVendorRates) {
+////            PortalChartSummaryDTO dto = new PortalChartSummaryDTO();
+////
+////            dto.setBusinessUnit(rate.getBusinessUnit());
+////            dto.setSupplier(rate.getVNumber());
+////            dto.setSiteCode(rate.getSiteCode());
+////
+////            qtyTotal = rate.getQtyTotal().longValue();
+////            activity = rate.getActivity();
+////            label = constructLabel(rate.getRMnt(), rate.getRYr(),
+////                    ("A".equals(activity) || "N".equals(activity) || ("R".equals(activity) && qtyTotal == 0)));
+////
+////            dto.setLabel(label);
+////            dto.setRating(rate.getRiDelivery());
+////
+////            deliverySummary.add(dto);
+////        }
+//
+//        return deliverySummary;
+//    }
+//
+//    private List<PortalChartSummaryDTO> getQualitySummary(PortalRequestDTO req, long chartMonths) throws Exception {
+//        if(isNull(req)){
+//            throw new IllegalArgumentException(objToString(req, PortalRequestDTO.class));
+//        }
+//        List<PortalChartSummaryDTO> qualitySummary = new ArrayList();
+//        long numberOfYears = (chartMonths / 12);
+//
+//        if (numberOfYears == 0) {
+//            numberOfYears = 1;
+//        }
+//
+//// rjw 2/26/18 - Portal is deprecated, no need to worry about this
+////        List<SrVendorRate> srVendorRates = supplierRatingDAO.getSupplierRating(req.getSupplier(),
+////                req.getBusinessUnit(), req.getSiteCode(), req.getActivateSupplierBySiteCode(), numberOfYears);
+////
+////        for(SrVendorRate rate : srVendorRates) {
+////            PortalChartSummaryDTO dto = new PortalChartSummaryDTO();
+////
+////            dto.setBusinessUnit(rate.getBusinessUnit());
+////            dto.setSupplier(rate.getVNumber());
+////            dto.setSiteCode(rate.getSiteCode());
+////
+////            qtyAccPlusRej = (rate.getQtyAcc().add(rate.getQtyRej())).longValue();
+////            ncQty = rate.getNcQty().longValue();
+////            caTotal = rate.getCaTotal().longValue();
+////            activity = rate.getActivity();
+////
+////            label = constructLabel(rate.getRMnt(), rate.getRYr(),
+////                    ("N".equals(activity)
+////                            || ("R".equals(activity)
+////                                    && (qtyAccPlusRej == 0)
+////                                    && (ncQty == 0)
+////                                    && (caTotal == 0))
+////                            ));
+////
+////
+////            dto.setLabel(label);
+////            dto.setRating(rate.getQOverall());
+////
+////            qualitySummary.add(dto);
+////        }
+//
+//        return qualitySummary;
+//    }
 
-        Date date = new SimpleDateFormat("MM-yyyy").parse(label);
-        label = new SimpleDateFormat("MMM-yy").format(date);
-
-        if (applyPostFix) {
-            label = label + System.lineSeparator() + "[N/A]";
-        }
-        
-        return label;
-    }
+//    private String constructLabel(long month, long year, boolean applyPostFix) throws Exception {
+//        String label = Long.toString(month) + "-" + Long.toString(year);
+//
+//        Date date = new SimpleDateFormat("MM-yyyy").parse(label);
+//        label = new SimpleDateFormat("MMM-yy").format(date);
+//
+//        if (applyPostFix) {
+//            label = label + System.lineSeparator() + "[N/A]";
+//        }
+//
+//        return label;
+//    }
     
     private PortalNcSummaryDTO getNonconformanceSummary(PortalRequestDTO req) throws Exception {
         PortalNcSummaryDTO ncSummary = new PortalNcSummaryDTO();

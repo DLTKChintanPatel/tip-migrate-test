@@ -1,3 +1,4 @@
+// LINT_TAG 16741A5BAB9497D184418B7AB18FAAB67485BA24A99C2DFD2F0BDE7C6D99047A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -81,9 +82,9 @@ public class TraceElementQueryResponseObj extends SnTransCurr{
         this.opControlOsp = (String) element[46];
         this.snTransCurrPk = element[47] != null ? ((Number)element[47]).longValue() : 0;
         this.opcodeRevision = element[48] != null ? ((Number)element[48]).longValue() : 0;
-        String supervisor = (String) element[49];
-        long commentsMtsn = element[50] != null ? ((Number)element[50]).longValue() : 0;
-        long attachmentGrp = element[51] != null ? ((Number)element[51]).longValue() : 0;
+//        String supervisor = (String) element[49];
+//        long commentsMtsn = element[50] != null ? ((Number)element[50]).longValue() : 0;
+//        long attachmentGrp = element[51] != null ? ((Number)element[51]).longValue() : 0;
         this.itemType = (String) element[52];
         this.woProject = (String) element[53];
         this.woRoutingTempUsed = (String) element[54];

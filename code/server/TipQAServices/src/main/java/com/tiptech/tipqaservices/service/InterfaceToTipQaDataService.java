@@ -239,6 +239,7 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.ListIterator;
 import java.util.Map;
+import java.util.StringJoiner;
 import org.apache.commons.io.IOUtils;
 
 
@@ -533,14 +534,14 @@ public class InterfaceToTipQaDataService {
             if (agentOptions.organizationID.isEmpty()) {
                 return false;
             }
-            String[] orgIds = agentOptions.organizationID.split(";");
+            SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
+            String[] orgCodes = agentOptions.organizationID.split(";");
+            List<String> orgIds = getOrganizationIds(sessionFactoryORA, orgCodes);
             routingSql.append("AND ORGANIZATION_ID IN (:orgIds) ");
 
             if (!Objects.isNull(lastRan)) {
                 routingSql.append("AND (LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
             }
-
-            SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
 
             Boolean routingExists = false;
 
@@ -555,13 +556,20 @@ public class InterfaceToTipQaDataService {
                         lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
                     }
 
-                    routingExists = ((Object) query.getSingleResult()) != null;
+                    List results = query.getResultList();
+                    if (!results.isEmpty()) {
+                        routingExists = true;
+                    } else {
+                        routingExists = false;
+                    }
                 } catch (Exception e) {
                     e.printStackTrace();
                     routingExists = false;
-                    logger.error(routingSql.toString(), e);
+                    logger.error(routingSql.toString() + ", orgIds ==> " + orgIds != null ? orgIds.toString() : "NULL", e);
                 } finally {
-                    session.close();
+                     if(session != null) {
+                        session.close();
+                    }
                 }
             }
             return routingExists;
@@ -606,6 +614,29 @@ public class InterfaceToTipQaDataService {
             return routingExists;
         }
         return false;
+    }
+    
+    public List<String> getOrganizationIds(SessionFactory sessionFactoryORA, String[] orgCodes) {
+        List<String> organizationIds;
+        Session session;
+        SQLQuery query;
+        session = sessionFactoryORA.openSession();
+
+        try{
+
+            StringJoiner sql = new StringJoiner(" ");
+
+            sql.add("SELECT ORGANIZATION_ID FROM INV.MTL_PARAMETERS WHERE ORGANIZATION_CODE IN (:orgCodes)");
+            query = session.createSQLQuery(sql.toString());
+            query.setParameterList("orgCodes", orgCodes);
+
+            organizationIds = (List<String>) query.list();
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
+        return organizationIds;
     }
 
     public  Boolean checkVendorSiteFieldChange(GVendorSites gVendorSites, StgVendorSites stgVendorSites) {
@@ -740,6 +771,7 @@ public class InterfaceToTipQaDataService {
             qicRanks.setSupplierNumber(vNumber);
             qicRanks.setRank(100);
             qicRanks.setAttachmentGrp(0);
+            qicRanks.setRevision(qicRanks.getRevision() + 1);
 
             List<SrQicWeights> qicWeights = srSetupDAO.getQicWeights(srCategory, businessUnit);
             if(qicWeights.isEmpty()) {

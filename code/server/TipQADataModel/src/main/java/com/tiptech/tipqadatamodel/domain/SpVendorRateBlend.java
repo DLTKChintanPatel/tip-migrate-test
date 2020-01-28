@@ -1,3 +1,4 @@
+// LINT_TAG 21FF7CBA45C60FF069C4F6063D2BFB804A614B3713635249F1C8AC8DCCA1B883
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -35,6 +36,8 @@ public class SpVendorRateBlend {
                 break;
             case COMMODITY:
                 this.commodity = (String)queryResult[4];
+                break;
+            default:
                 break;
         }
         if (!isNull(queryResult[5])) {

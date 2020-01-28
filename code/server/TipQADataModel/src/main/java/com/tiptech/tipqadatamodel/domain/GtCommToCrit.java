@@ -1,4 +1,4 @@
-// LINT_TAG F7FA77AC9B9C20CCC0B0D4E6DF319DBA64E8C934E4E519BA77EC6A15BADCCDDF
+// LINT_TAG 6A4EA1C992A6262113970305559BD0A55A34BD7A41CE8FB0292591467A17E670
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -6,15 +6,8 @@ package com.tiptech.tipqadatamodel.domain;
 
 
 import com.opencsv.CSVReader;
-import com.opencsv.CSVWriter;
 import java.io.File;
 import java.io.FileReader;
-import java.io.FileWriter;
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.ResultSet;
-import java.sql.ResultSetMetaData;
-import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List; 
 
@@ -135,75 +128,75 @@ public class GtCommToCrit extends DomainBase {
     }
      
       // generate CSV file
-    private static void generateCsvFile() {
-        //DatabaseMetaData dbMetaData = null;
-        // String columnNameQuote = "";
-        // int size=0;
-        //  String[] arr;
-        List<String[]> list = new ArrayList<>();
-        try {
-            Class.forName("oracle.jdbc.driver.OracleDriver");
-            String url = "jdbc:oracle:thin:@ora12c:1521:ORA12C";
-            Connection conn = DriverManager.getConnection(url, "dev_710",
-                    "dev_710");
-            conn.setAutoCommit(false);
-            Statement stmt = conn.createStatement();
-            ResultSet rset = stmt.executeQuery("select * from GT_COMM_TO_CRIT where BUSINESS_UNIT='DEM'");
-            ResultSetMetaData rsmd = rset.getMetaData();
-            rset.next();
-            //Create File directory path
-            File dir=new File("D:\\pankaj\\Personal");
-                if(!dir.exists()){
-                    dir.mkdir();}
-              // Create File in above diretory with fileName
-              String fileName="GT_COMM_TO_CRIT";
-                File tagFile=new File(dir,fileName+".csv");
-                        if(!tagFile.exists()){
-                            tagFile.createNewFile();
-                            }
-                
-            FileWriter fileWriter = new FileWriter(tagFile);
-            System.out.println("No of columns in the table:"+ rsmd.getColumnCount());
-            for (int i = 1; i <= rsmd.getColumnCount(); i++) {
-                System.out.print(rsmd.getColumnName(i) + " ");
-
-                fileWriter.append(rsmd.getColumnName(i));
-                fileWriter.append(",");
-                fileWriter.flush();
-
-            }
-
-            //  arr=new String[rsmd.getColumnCount()];
-            //  size = rset.getRow();
-            //   System.out.println(size);
-            System.out.println();//to change the line
-            fileWriter.append(System.getProperty("line.separator"));
-            while (rset.next()) {
-
-                String[] arr = new String[rsmd.getColumnCount()];
-                for (int i = 0; i < rsmd.getColumnCount(); i++) {
-                    arr[i] = rset.getString(i + 1);
-                }
-
-                list.add(arr);
-                System.out.println(rset.getString(1) + " " + rset.getString(2)
-                        + " " + rset.getString(3) + " " + rset.getString(4) + " " + rset.getString(5));
-            }
-            // create CSVWriter object filewriter object as parameter 
-            CSVWriter writer = new CSVWriter(fileWriter);
-            writer.writeAll(list);
-
-            // closing  connection 
-            writer.close();
-            stmt.close();
-            fileWriter.close();
-
-        } catch (Exception e) {
-            System.err.println("Unable to connect to database: " + e);
-
-        }
-
-    }
+//    private static void generateCsvFile() {
+//        //DatabaseMetaData dbMetaData = null;
+//        // String columnNameQuote = "";
+//        // int size=0;
+//        //  String[] arr;
+//        List<String[]> list = new ArrayList<>();
+//        try {
+//            Class.forName("oracle.jdbc.driver.OracleDriver");
+//            String url = "jdbc:oracle:thin:@ora12c:1521:ORA12C";
+//            Connection conn = DriverManager.getConnection(url, "dev_710",
+//                    "dev_710");
+//            conn.setAutoCommit(false);
+//            Statement stmt = conn.createStatement();
+//            ResultSet rset = stmt.executeQuery("select * from GT_COMM_TO_CRIT where BUSINESS_UNIT='DEM'");
+//            ResultSetMetaData rsmd = rset.getMetaData();
+//            rset.next();
+//            //Create File directory path
+//            File dir=new File("D:\\pankaj\\Personal");
+//                if(!dir.exists()){
+//                    dir.mkdir();}
+//              // Create File in above diretory with fileName
+//              String fileName="GT_COMM_TO_CRIT";
+//                File tagFile=new File(dir,fileName+".csv");
+//                        if(!tagFile.exists()){
+//                            tagFile.createNewFile();
+//                            }
+//
+//            FileWriter fileWriter = new FileWriter(tagFile);
+//            System.out.println("No of columns in the table:"+ rsmd.getColumnCount());
+//            for (int i = 1; i <= rsmd.getColumnCount(); i++) {
+//                System.out.print(rsmd.getColumnName(i) + " ");
+//
+//                fileWriter.append(rsmd.getColumnName(i));
+//                fileWriter.append(",");
+//                fileWriter.flush();
+//
+//            }
+//
+//            //  arr=new String[rsmd.getColumnCount()];
+//            //  size = rset.getRow();
+//            //   System.out.println(size);
+//            System.out.println();//to change the line
+//            fileWriter.append(System.getProperty("line.separator"));
+//            while (rset.next()) {
+//
+//                String[] arr = new String[rsmd.getColumnCount()];
+//                for (int i = 0; i < rsmd.getColumnCount(); i++) {
+//                    arr[i] = rset.getString(i + 1);
+//                }
+//
+//                list.add(arr);
+//                System.out.println(rset.getString(1) + " " + rset.getString(2)
+//                        + " " + rset.getString(3) + " " + rset.getString(4) + " " + rset.getString(5));
+//            }
+//            // create CSVWriter object filewriter object as parameter
+//            CSVWriter writer = new CSVWriter(fileWriter);
+//            writer.writeAll(list);
+//
+//            // closing  connection
+//            writer.close();
+//            stmt.close();
+//            fileWriter.close();
+//
+//        } catch (Exception e) {
+//            System.err.println("Unable to connect to database: " + e);
+//
+//        }
+//
+//    }
 
      @Override
     public String toString() {

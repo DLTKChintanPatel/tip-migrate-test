@@ -1,3 +1,4 @@
+// LINT_TAG D646293FCC26664669FC8D61CCA6339F805D3DD8E92F207844E5BE0F87D68817
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,9 +23,7 @@ import static com.tiptech.tipqaservices.service.SupplierPerformanceCronService.l
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.ScheduledExecutorService;
@@ -157,14 +156,12 @@ public class SupplierRatingAgentService {
     public void startScheduled(SupplierPerformanceRequestDTO data) throws Exception{
 
         ScheduledExecutorService executor = scheduledTaskExecutorService.getInstance();
-        Map<Future<SupplierPerformanceResponseDTO>, Callable<SupplierPerformanceResponseDTO>> scheduledMap = new HashMap<>();
    
 /**     Executor service can accept runnable or callable, in this case I am using callable    **/
 //        ratingConfig = "{\"TSRMnthRsltOptions.Data\":{\"CalcTypeSet\":\"[ctVendor,ctPartNumber]\",\"SupplierNum\":\"MBUVENDOR\",\"PartNum\":\"11111\",\"CommCode\":\"\",\"PrintGrp\":\"\",\"MM\":\"01\",\"YYYY\":\"2015\",\"EndMM\":\"02\",\"EndYYYY\":\"2015\",\n" +
 //                        "\"RatingType\":\"ALL\",\"DateGreater\":\"1899-12-30\",\"DateLess\":\"1899-12-30\",\"MonthBtns\":\"trbRange\",\"WhatIf\":false,\"SRCategory\":\"\",\"SRCategory_Partnbr\":\"DEFAULT\",\"SRCategory_CommRef\":\"DEFAULT\",\n" +
 //                        "\"SiteLevelRating\":false,\"SiteCode\":\"\",\"IncludeChildSuppliers\":false,\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"mob\",\"ErrorLoggingName\":\"Warnings\"}}";
 
-        List<Future<SupplierPerformanceResponseDTO>> futures = new ArrayList<Future<SupplierPerformanceResponseDTO>>(10);
         
         SupplierMonthlyResultOptions supplierMonthlyResultOptions = getSuppliersRatingConfig(data);
         
