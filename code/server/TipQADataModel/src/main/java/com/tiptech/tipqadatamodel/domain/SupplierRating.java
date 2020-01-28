@@ -1,3 +1,4 @@
+// LINT_TAG A6F2CC9B788753CF4A9B96459C756ED2444F92D6328C846C3F0E69F0D4E3EA73
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -188,6 +189,8 @@ public class SupplierRating {
                 break;
             case COMMODITY:
                 this.commodity = (String)queryResult[62];
+                break;
+            default:
                 break;
         }
 

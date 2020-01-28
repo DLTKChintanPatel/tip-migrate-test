@@ -1,4 +1,4 @@
-// LINT_TAG FA4EB5F5E14F8F0E6EBA82A5C9F9CA8501EF1CB2EE550A037896C72D51393112
+// LINT_TAG 4C0EBFBC5E0DC79D8434B11D7027859B62B0919A5128541317A5F980D205F26A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -69,6 +69,8 @@ public class NonconformanceRatingDAO {
                 else {
                     sql.append(" and N.NC_COMMODITY IS NOT NULL ");
                 }
+                break;
+            default:
                 break;
         }
         sql.append("and (N.BUSINESS_UNIT in (:CHILD_BU_LIST)) ");
@@ -189,6 +191,8 @@ public class NonconformanceRatingDAO {
             case COMMODITY:
                 theOtherFields = ", null as partNumber, N.NC_COMMODITY as commodity";
                 break;
+            default:
+                break;
         }
         
         sqlChildSupplier.append(" union select distinct V.PARENT_V_NUMBER as supplier, ");
@@ -229,6 +233,8 @@ public class NonconformanceRatingDAO {
                 if (!StringHelper.isNullorEmpty(request.getSrCategoryCommodity()) && (request.getSrCategoryCommodity().equals("<ALL>"))) {
                     sqlCommon.append(" AND (V.SR_CATEGORY = :SR_CATEGORY_CC) ");
                 }
+                break;
+            default:
                 break;
         }
         sqlCommon.append(" and N.NC_TYPE = NT.TYPE_CODE ");
@@ -332,6 +338,8 @@ public class NonconformanceRatingDAO {
                 if (!StringHelper.isNullorEmpty(request.getSrCategoryCommodity()) && (request.getSrCategoryCommodity().equals("<ALL>"))) {
                     query.setParameter("SR_CATEGORY_CC", request.getSrCategoryCommodity());
                 }
+                break;
+            default:
                 break;
         }
 

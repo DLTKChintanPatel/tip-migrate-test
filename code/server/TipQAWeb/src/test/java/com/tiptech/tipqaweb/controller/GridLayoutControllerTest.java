@@ -1,3 +1,4 @@
+// LINT_TAG E2E242C046E82EE7FB37AFF8F959A402620342FDBCFAA0822B1C1241C2867736
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqaservices.dto.GetGridLayoutRequestDTO;
@@ -11,8 +12,10 @@ import com.tiptech.tipqaservices.dto.SetGridLayoutResponseDTO;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.Test;
-import static org.junit.Assert.*;
-import org.junit.Ignore;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 
 /**
  *
