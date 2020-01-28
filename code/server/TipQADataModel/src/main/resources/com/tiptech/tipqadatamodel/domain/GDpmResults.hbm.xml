@@ -100,13 +100,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "G_DPM_RESULTS_TRG" 
+        CREATE OR REPLACE TRIGGER "G_DPM_RESULTS_TRG" 
       BEFORE INSERT ON G_DPM_RESULTS
       FOR EACH ROW 
        WHEN ((NEW.G_DPM_RESULTS_PK IS NULL) OR (NEW.G_DPM_RESULTS_PK &lt; 1)) BEGIN
         :NEW.G_DPM_RESULTS_PK := G_DPM_RESULTS_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "G_DPM_RESULTS_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

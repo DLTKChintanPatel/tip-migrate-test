@@ -14,6 +14,7 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  v_column_exists number := 0;
 BEGIN
   filename := 'o190925c';
   res := update_begin_step(filename, '10.0.0.06');
@@ -28,8 +29,14 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'ALTER TABLE STG_ASL_STATUS ADD R_STATUS VARCHAR2(1 char) DEFAULT ''A'' NOT NULL';
+    Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'R_STATUS'
+		  and upper(table_name) = 'STG_ASL_STATUS';
+	  
+	  if (v_column_exists = 0) then
+		  execute immediate 'ALTER TABLE STG_ASL_STATUS ADD R_STATUS VARCHAR2(1 char) DEFAULT ''A'' NOT NULL';
+	  end if;
 	
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

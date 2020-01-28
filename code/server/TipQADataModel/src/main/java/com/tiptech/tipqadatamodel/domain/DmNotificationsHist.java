@@ -1,3 +1,4 @@
+// LINT_TAG 3CA44925E799D31698750AE9E6C54A156ACD22023245F762FF3EB4E85E0C303D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -35,14 +36,14 @@ public class DmNotificationsHist {
     public DmNotificationsHist() {
     }
     
-     public DmNotificationsHist(long dmNotificationsHistPk, long dmsn, String approvalGroup, String businessUnit) {
+     public DmNotificationsHist( long dmsn, String approvalGroup, String businessUnit) {
        this.dmNotificationsPk = dmNotificationsPk;
        this.dmsn = dmsn;
        this.approvalGroup = approvalGroup;
        this.businessUnit = businessUnit;
     }
      
-     public DmNotificationsHist(long dmNotificationsHistPk, long dmsn, String approvalGroup, String businessUnit, long revision, Date nextEscDate, String lastEscLoginid, Date docReviewDate, String docRev, String Status, String isVerified,long dmNotificationsPk) {
+     public DmNotificationsHist(long dmsn, String approvalGroup, String businessUnit, long revision, Date nextEscDate, String lastEscLoginid, Date docReviewDate, String docRev, String Status, String isVerified,long dmNotificationsPk) {
         this.dmNotificationsPk = dmNotificationsPk;
         this.dmsn = dmsn;
         this.approvalGroup = approvalGroup;

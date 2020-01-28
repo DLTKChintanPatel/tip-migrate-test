@@ -14,6 +14,9 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  v_sql LONG;
+  already_exists exception;
+  pragma exception_init(already_exists, -02260);
 BEGIN
   filename := 'o190814a';
   res := update_begin_step(filename, '7.10.11');
@@ -28,8 +31,13 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'ALTER TABLE CA_6M_POPUP_CODES_REL ADD CONSTRAINT CA_6M_POPUP_CODES_REL_PK PRIMARY KEY (CA_6M_POPUP_PK, G_DLL_CODES_PK)';
+	  begin
+		  v_sql := 'ALTER TABLE CA_6M_POPUP_CODES_REL ADD CONSTRAINT CA_6M_POPUP_CODES_REL_PK PRIMARY KEY (CA_6M_POPUP_PK, G_DLL_CODES_PK)';
+		  execute immediate v_sql;
+	  exception
+		  WHEN already_exists THEN
+			NULL; 
+		end;
 	
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

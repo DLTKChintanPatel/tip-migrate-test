@@ -1,3 +1,4 @@
+// LINT_TAG EF22A2AAC647E2DA8E16D6176DCFDDE22AE3ADD7737300C0EE8ED7E25054C48E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -119,16 +120,14 @@ public class IPWorkOrderSerialListRequestDTO {
             sb.append(getWorkOrder());
             sb.append("\n");
         }
-        if(isIsFromSFE()){
-            if ( getPartNumber() == null ) {
-                if ( sb.length() == 0 ) {
-                    sb.append( "Work Order Serial List request expects a value for the following : \n" );
-                    sb.append( "Received the values : \n" );
-                }
-                sb.append("PartNumber : ");
-                sb.append(getPartNumber());
-                sb.append("\n");
+        if(isIsFromSFE() && getPartNumber() == null ){
+            if ( sb.length() == 0 ) {
+                sb.append( "Work Order Serial List request expects a value for the following : \n" );
+                sb.append( "Received the values : \n" );
             }
+            sb.append("PartNumber : ");
+            sb.append(getPartNumber());
+            sb.append("\n");
         }
         
         

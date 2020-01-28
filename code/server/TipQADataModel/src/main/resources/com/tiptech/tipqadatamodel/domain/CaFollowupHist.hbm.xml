@@ -73,13 +73,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "CA_FOLLOWUP_HIST_TRG" 
+        CREATE OR REPLACE TRIGGER "CA_FOLLOWUP_HIST_TRG" 
       BEFORE INSERT ON CA_FOLLOWUP_HIST
       FOR EACH ROW 
        WHEN ((NEW.CA_FOLLOWUP_HIST_PK IS NULL) OR (NEW.CA_FOLLOWUP_HIST_PK &lt; 1)) BEGIN
         :NEW.CA_FOLLOWUP_HIST_PK := CA_FOLLOWUP_HIST_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "CA_FOLLOWUP_HIST_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

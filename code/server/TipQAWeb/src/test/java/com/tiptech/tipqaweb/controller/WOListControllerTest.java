@@ -1,4 +1,4 @@
-// LINT_TAG 3BAA7C2185E67C01B341351DE0D8A02872AFEFA3BEE0B2ACCAE4FEC696111AD3
+// LINT_TAG 6D108BA98884DA5F46033AEB3F93A4E6D69491B02C1FA3C87BCDFF33A9A26498
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqaservices.dto.SFSWorkListQueryRequestDTO;
@@ -19,12 +19,12 @@ import static org.junit.Assert.fail;
 public class WOListControllerTest {
 
     // <editor-fold defaultstate="collapsed" desc="My variables">
-    private String resultValue;
-    private final String expValue = "request expects a value for the following";
+//    private String resultValue;
+//    private final String expValue = "request expects a value for the following";
 
     private final String testWorklistquery = "testWorklistquery";
 
-    private final String nullRequest = "_NullRequest";
+//    private final String nullRequest = "_NullRequest";
     private final String emptyRequest = "_EmptyRequest";
 
     private final String testPassed = " Test Passed!";

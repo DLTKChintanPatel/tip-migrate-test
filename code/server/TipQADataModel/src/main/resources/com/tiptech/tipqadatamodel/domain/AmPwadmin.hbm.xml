@@ -130,13 +130,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "AM_PWADMIN_TRG" 
+        CREATE OR REPLACE TRIGGER "AM_PWADMIN_TRG" 
       BEFORE INSERT ON AM_PWADMIN
       FOR EACH ROW 
        WHEN ((NEW.AM_PWADMIN_PK IS NULL) OR (NEW.AM_PWADMIN_PK &lt; 1)) BEGIN
         :NEW.AM_PWADMIN_PK := AM_PWADMIN_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "AM_PWADMIN_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

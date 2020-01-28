@@ -71,13 +71,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "AM_AUDIT_TO_PROC_TRG" 
+        CREATE OR REPLACE TRIGGER "AM_AUDIT_TO_PROC_TRG" 
       BEFORE INSERT ON AM_AUDIT_TO_PROC
       FOR EACH ROW 
        WHEN ((NEW.AM_AUDIT_TO_PROC_PK IS NULL) OR (NEW.AM_AUDIT_TO_PROC_PK &lt; 1)) BEGIN
         :NEW.AM_AUDIT_TO_PROC_PK := AM_AUDIT_TO_PROC_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "AM_AUDIT_TO_PROC_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

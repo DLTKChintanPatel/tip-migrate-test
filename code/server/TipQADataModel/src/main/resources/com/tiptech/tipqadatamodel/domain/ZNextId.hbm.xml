@@ -66,13 +66,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "Z_NEXT_ID_TRG" 
+        CREATE OR REPLACE TRIGGER "Z_NEXT_ID_TRG" 
       BEFORE INSERT ON Z_NEXT_ID
       FOR EACH ROW 
        WHEN ((NEW.Z_NEXT_ID_PK IS NULL) OR (NEW.Z_NEXT_ID_PK &lt; 1)) BEGIN
         :NEW.Z_NEXT_ID_PK := Z_NEXT_ID_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "Z_NEXT_ID_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

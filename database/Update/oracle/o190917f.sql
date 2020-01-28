@@ -15,6 +15,7 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  v_column_exists number := 0;
 BEGIN
   filename := 'o190917f';
   res := update_begin_step(filename, '10.0.0.06');
@@ -29,23 +30,59 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'ALTER TABLE STG_WORK_ORDER ADD PROJECT_ID NUMBER(10,0)';
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'PROJECT_ID'
+		  and upper(table_name) = 'STG_WORK_ORDER';
 	  
-	  Execute Immediate
-	  'ALTER TABLE STG_WORK_ORDER ADD TASK_ID NUMBER(10,0)';
+	  if (v_column_exists = 0) then
+		  execute immediate 'ALTER TABLE STG_WORK_ORDER ADD PROJECT_ID NUMBER(10,0)';
+	  end if;
+
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'TASK_ID'
+		  and upper(table_name) = 'STG_WORK_ORDER';
 	  
-	  Execute Immediate
-	  'ALTER TABLE STG_WORK_ORDER ADD PLANNING_GROUP VARCHAR2(30 char)';
+	  if (v_column_exists = 0) then
+		  execute immediate 'ALTER TABLE STG_WORK_ORDER ADD TASK_ID NUMBER(10,0)';
+	  end if;
+
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'PLANNING_GROUP'
+		  and upper(table_name) = 'STG_WORK_ORDER';
 	  
-	  Execute Immediate
-	  'ALTER TABLE G_WORK_ORDERS ADD PROJECT_ID NUMBER(10,0)';
+	  if (v_column_exists = 0) then
+		  execute immediate 'ALTER TABLE STG_WORK_ORDER ADD PLANNING_GROUP VARCHAR2(30 char)';
+	  end if;
+
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'PROJECT_ID'
+		  and upper(table_name) = 'G_WORK_ORDERS';
 	  
-	  Execute Immediate
-	  'ALTER TABLE G_WORK_ORDERS ADD TASK_ID NUMBER(10,0)';
+	  if (v_column_exists = 0) then
+		  execute immediate 'ALTER TABLE G_WORK_ORDERS ADD PROJECT_ID NUMBER(10,0)';
+	  end if;
 	  
-	  Execute Immediate
-	  'ALTER TABLE G_WORK_ORDERS ADD PLANNING_GROUP VARCHAR2(30 char)';
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'TASK_ID'
+		  and upper(table_name) = 'G_WORK_ORDERS';
+	  
+	  if (v_column_exists = 0) then
+		  execute immediate 'ALTER TABLE G_WORK_ORDERS ADD TASK_ID NUMBER(10,0)';
+	  end if;
+
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'PLANNING_GROUP'
+		  and upper(table_name) = 'G_WORK_ORDERS';
+	  
+	  if (v_column_exists = 0) then
+		  execute immediate 'ALTER TABLE G_WORK_ORDERS ADD PLANNING_GROUP VARCHAR2(30 char)';
+	  end if;
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

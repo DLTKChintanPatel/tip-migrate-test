@@ -1,4 +1,4 @@
-// LINT_TAG B80AF58F2390CD8CF7BB00677F27D593B1C4065FA9FF5E1FD539FD7A279CE249
+// LINT_TAG 8BAB15F1D75A7B6700187931C44B0A8FFD375127A644224A2544201A04BEEC07
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -54,9 +54,7 @@ public class GDepartmentsService {
     
     @Autowired
     private GDepartmentToAprovalsDAO gDepartmentToAprovalsDAO;
-    
-    @Autowired
-    private UserDAO userDAO;
+
     
     @Autowired
     private UserInfo userInfo;
@@ -249,7 +247,6 @@ public class GDepartmentsService {
         List<GDepartmentToAprovalRelationsDetailsDTO> result = new ArrayList<>();
         List<GDepartmentToAprovals> relationList = req.getRelationList();
         for(GDepartmentToAprovals relation: relationList){
-            FindFormLoginIdDTO apprGroup = null;
             if(relation.getApprovalGroup() == null ) {
                 response.setInvalidRecord(true);
                 continue;

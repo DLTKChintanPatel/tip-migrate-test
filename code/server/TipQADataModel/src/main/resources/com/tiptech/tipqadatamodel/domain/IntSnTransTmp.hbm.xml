@@ -590,13 +590,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "INT_SN_TRANS_TMP_TRG" 
+        CREATE OR REPLACE TRIGGER "INT_SN_TRANS_TMP_TRG" 
       BEFORE INSERT ON INT_SN_TRANS_TMP
       FOR EACH ROW 
        WHEN ((NEW.SN_TRANS_TMP_ID IS NULL) OR (NEW.SN_TRANS_TMP_ID &lt; 1)) BEGIN
        :NEW.SN_TRANS_TMP_ID := INT_SN_TRANS_TMP_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "INT_SN_TRANS_TMP_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

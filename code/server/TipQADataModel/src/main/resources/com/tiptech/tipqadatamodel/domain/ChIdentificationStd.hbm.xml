@@ -67,13 +67,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "CH_IDENTIFICATION_STD_TRG" 
+        CREATE OR REPLACE TRIGGER "CH_IDENTIFICATION_STD_TRG" 
       BEFORE INSERT ON CH_IDENTIFICATION_STD
       FOR EACH ROW 
        WHEN ((NEW.CH_IDENTIFICATION_STD_PK IS NULL) OR (NEW.CH_IDENTIFICATION_STD_PK &lt; 1)) BEGIN
         :NEW.CH_IDENTIFICATION_STD_PK := CH_IDENTIFICATION_STD_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "CH_IDENTIFICATION_STD_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

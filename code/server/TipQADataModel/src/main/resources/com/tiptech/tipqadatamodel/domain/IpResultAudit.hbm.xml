@@ -296,13 +296,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "IP_RESULT_AUDIT_TRG" 
+        CREATE OR REPLACE TRIGGER "IP_RESULT_AUDIT_TRG" 
       BEFORE INSERT ON IP_RESULT_AUDIT
       FOR EACH ROW 
        WHEN ((NEW.IP_RESULT_AUDIT_PK IS NULL) OR (NEW.IP_RESULT_AUDIT_PK &lt; 1)) BEGIN
         :NEW.IP_RESULT_AUDIT_PK := IP_RESULT_AUDIT_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "IP_RESULT_AUDIT_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

@@ -63,13 +63,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "CH_APPROVALS_TRG" 
+        CREATE OR REPLACE TRIGGER "CH_APPROVALS_TRG" 
       BEFORE INSERT ON CH_APPROVALS
       FOR EACH ROW 
        WHEN ((NEW.CH_APPROVALS_PK IS NULL) OR (NEW.CH_APPROVALS_PK &lt; 1)) BEGIN
         :NEW.CH_APPROVALS_PK := CH_APPROVALS_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "CH_APPROVALS_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

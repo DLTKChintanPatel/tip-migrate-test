@@ -64,13 +64,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "STG_WORK_CENTER_SEQ_TR" 
+        CREATE OR REPLACE TRIGGER "STG_WORK_CENTER_SEQ_TR" 
       BEFORE INSERT ON STG_WORK_CENTER
       FOR EACH ROW 
        WHEN ((NEW.WORK_CENTER_ID IS NULL) OR (NEW.WORK_CENTER_ID &lt; 1)) BEGIN
        :NEW.WORK_CENTER_ID := STG_WORK_CENTER_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "STG_WORK_CENTER_SEQ_TR" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

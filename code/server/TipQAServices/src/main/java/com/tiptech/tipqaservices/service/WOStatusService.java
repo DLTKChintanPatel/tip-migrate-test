@@ -1,3 +1,4 @@
+// LINT_TAG 66AA9068FBA449356DAB29F2870EE2EF1FF56695C1BA263C518F72FA713CA8BA
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -69,7 +70,7 @@ public class WOStatusService {
         String subStepOrder = request.getSubStepOrder();
         List<String> serialsList = serialList;
         String partNum = request.getPartNum();
-        boolean repairOrderView = (request.getRepairOrderView() == null) ? false : request.getRepairOrderView();
+        boolean repairOrderView = (request.getRepairOrderView() != null) && request.getRepairOrderView();
         
         //DAO expects null, not empty parameters.
         if ((StringHelper.EMPTY_STRING).equals(businessUnit)) {

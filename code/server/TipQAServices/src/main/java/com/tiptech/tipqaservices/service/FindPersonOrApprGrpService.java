@@ -1,3 +1,4 @@
+// LINT_TAG DE7BA8C3FA1141C5259629A52C2F7D5AAA5C4FC80BE9AE1A330921A14D72CD8D
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -34,20 +35,38 @@ public class FindPersonOrApprGrpService {
         String department = request.getDepartment();
         String email = request.getEmail();
         //DAO expects null, not empty strings.
-        if ("".equals(moduleType)) moduleType = null;
-        if ("".equals(businessUnit)) businessUnit = null;
+        if ("".equals(moduleType)) {
+            moduleType = null;
+        }
+        if ("".equals(businessUnit)) {
+            businessUnit = null;
+        }
 
         if (businessUnit != null) {
             businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
         }
         
-        if ("".equals(approvalGroup)) approvalGroup = null;
-        if ("".equals(description)) description = null;
-        if ("".equals(loginId)) loginId = null;
-        if ("".equals(firstName)) firstName = null;
-        if ("".equals(lastName)) lastName = null;
-        if ("".equals(department)) department = null;
-        if ("".equals(email)) email = null;
+        if ("".equals(approvalGroup)) {
+            approvalGroup = null;
+        }
+        if ("".equals(description)) {
+            description = null;
+        }
+        if ("".equals(loginId)) {
+            loginId = null;
+        }
+        if ("".equals(firstName)) {
+            firstName = null;
+        }
+        if ("".equals(lastName)) {
+            lastName = null;
+        }
+        if ("".equals(department)) {
+            department = null;
+        }
+        if ("".equals(email)) {
+            email = null;
+        }
         if (request.getSearchItem() == 0) {
             response.setFindPersonResponse(findPersonOrApprGrpDAO.getPersons(businessUnit, loginId, firstName, lastName, department, email, approvalGroup));
         }

@@ -15,6 +15,7 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  v_column_exists number := 0;
 BEGIN
   filename := 'o190625d';
   res := update_begin_step(filename, '7.10.9');
@@ -29,9 +30,14 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'alter table TCM_INV_STAT add DFLT_OPN_CNTNR_TRNCTN varchar2(1 char)';
-	
+	Select count(*) into v_column_exists
+	from user_tab_cols
+	where upper(column_name) = 'DFLT_OPN_CNTNR_TRNCTN'
+	and upper(table_name) = 'TCM_INV_STAT';
+		  
+	if (v_column_exists = 0) then
+		Execute Immediate 'alter table TCM_INV_STAT add DFLT_OPN_CNTNR_TRNCTN varchar2(1 char)';	  
+	end if;
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------

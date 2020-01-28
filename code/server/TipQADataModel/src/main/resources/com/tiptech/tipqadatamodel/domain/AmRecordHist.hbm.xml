@@ -283,13 +283,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "AM_RECORD_HIST_TRG" 
+        CREATE OR REPLACE TRIGGER "AM_RECORD_HIST_TRG" 
       BEFORE INSERT ON AM_RECORD_HIST
       FOR EACH ROW 
        WHEN ((NEW.AM_RECORD_HIST_PK IS NULL) OR (NEW.AM_RECORD_HIST_PK &lt; 1)) BEGIN
         :NEW.AM_RECORD_HIST_PK := AM_RECORD_HIST_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "AM_RECORD_HIST_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

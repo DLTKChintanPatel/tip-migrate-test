@@ -1,3 +1,4 @@
+// LINT_TAG C1B01107B899CE9401FA976996CCAC8F4B99A3D713BEDC4FFAC9464FB680018
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -31,7 +32,8 @@ public class ReceivingCommodityService {
         if(isNull(userMap)){
             throw new IllegalArgumentException(objToString(userMap, Map.class));
         }
-        String supplier = null, businessUnit = null;
+        String supplier = null;
+        String businessUnit = null;
         GBusinessUnit gBusinessUnit = null;
         AcIdsBum acIdsBum = null;
         List<String> businessUnits = null;

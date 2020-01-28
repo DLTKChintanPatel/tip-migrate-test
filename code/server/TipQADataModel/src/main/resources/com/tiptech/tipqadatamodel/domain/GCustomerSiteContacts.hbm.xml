@@ -81,13 +81,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "G_CUSTOMER_SITE_CONTACTS_TRG" 
+        CREATE OR REPLACE TRIGGER "G_CUSTOMER_SITE_CONTACTS_TRG" 
       BEFORE INSERT ON G_CUSTOMER_SITE_CONTACTS
       FOR EACH ROW 
        WHEN ((NEW.G_CUSTOMER_SITE_CONTACTS_PK IS NULL) OR (NEW.G_CUSTOMER_SITE_CONTACTS_PK &lt; 1)) BEGIN
         :NEW.G_CUSTOMER_SITE_CONTACTS_PK := G_CUSTOMER_SITE_CONTACTS_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "G_CUSTOMER_SITE_CONTACTS_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

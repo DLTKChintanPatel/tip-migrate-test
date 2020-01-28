@@ -86,13 +86,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "STG_DEPARTMENT_SEQ_TR" 
+        CREATE OR REPLACE TRIGGER "STG_DEPARTMENT_SEQ_TR" 
       BEFORE INSERT ON STG_DEPARTMENT
       FOR EACH ROW 
        WHEN ((NEW.DEPARTMENT_ID IS NULL) OR (NEW.DEPARTMENT_ID &lt; 1)) BEGIN
        :NEW.DEPARTMENT_ID := STG_DEPARTMENT_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "STG_DEPARTMENT_SEQ_TR" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

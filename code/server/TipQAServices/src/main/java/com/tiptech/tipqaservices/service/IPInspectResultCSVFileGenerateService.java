@@ -1,4 +1,4 @@
-// LINT_TAG 1F8C8F311C27470E4F111F65687F640A4E7A6530FD4006F4A6D6DBA39222743
+// LINT_TAG 7CED81D658EAD00D321796839D2761ACCB44A459AADDA3B6384080D1F749C709
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,7 +29,7 @@ public class IPInspectResultCSVFileGenerateService {
     @Autowired
     CSVFileGenerateService csvFileGenerateService;
     
-    private static ArrayList<CSVField> header;
+    private static List<CSVField> header;
     
     static {
         header = new ArrayList<>();

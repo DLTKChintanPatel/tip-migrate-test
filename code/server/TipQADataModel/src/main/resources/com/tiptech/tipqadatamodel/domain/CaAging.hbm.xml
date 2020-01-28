@@ -104,13 +104,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "CA_AGING_TRG" 
+        CREATE OR REPLACE TRIGGER "CA_AGING_TRG" 
       BEFORE INSERT ON CA_AGING
       FOR EACH ROW 
        WHEN ((NEW.CA_AGING_PK IS NULL) OR (NEW.CA_AGING_PK &lt; 1)) BEGIN
         :NEW.CA_AGING_PK := CA_AGING_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "CA_AGING_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

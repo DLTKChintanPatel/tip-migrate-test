@@ -15,6 +15,9 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  v_sql LONG;
+  index_not_exists exception;
+  pragma exception_init(index_not_exists, -01418);
 BEGIN
   filename := 'o191012a';
   res := update_begin_step(filename, '10.0.0.06');
@@ -29,8 +32,14 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'DROP INDEX G_ROUTE_CODE001';
+
+    begin
+      v_sql := 'DROP INDEX G_ROUTE_CODE001';
+      execute immediate v_sql;
+    exception
+      WHEN index_not_exists THEN
+        NULL;
+    end;
 	  
 	  Execute Immediate
 	  'CREATE UNIQUE INDEX G_ROUTE_CODE001 ON G_ROUTE_CODE (ROUTE_CODE, ROUTING_SEQUENCE_ID, ROUTE_REV, ROUTE_NUMBER, BUSINESS_UNIT, PLAN_NUMBER, PLAN_REVISION)';

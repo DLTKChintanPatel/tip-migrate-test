@@ -1,4 +1,4 @@
-// LINT_TAG DE2E30B0006A462227711EF842C804525A743DB56607C8DA24A97359C088D215
+// LINT_TAG CD75AA4ADD561E3FE98917FDC175A3C779284ED94458F25D1AA47EC97397B32
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqaservices.dto.ComponentPartFromBOMRequestDTO;
@@ -37,7 +37,7 @@ public class TestInspectControllerTest {
     private final String expValue = "request expects a value for the following";
 
     private final String testGetSetup = "testGetSetup";
-    private final String testGetSerialReworkOrScrap = "testGetSerialReworkOrScrap";
+//    /private final String testGetSerialReworkOrScrap = "testGetSerialReworkOrScrap";
     private final String testGetSerialScrap = "testGetSerialScrap";
     private final String testGetSerialRework = "testGetSerialRework";
     private final String testGetComponentRefDesFromBOM = "testGetComponentRefDesFromBOM";

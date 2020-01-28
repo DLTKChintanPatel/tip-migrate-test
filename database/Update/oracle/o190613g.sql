@@ -16,6 +16,8 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  already_exists exception;
+  pragma exception_init(already_exists, -955);
 BEGIN
   filename := 'o190613g';
   res := update_begin_step(filename, '7.10.9');
@@ -30,7 +32,9 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate 
+BEGIN
+
+       Execute Immediate 
 	  'Create Table G_PROJECT (
 	    G_PROJECT_PK NUMBER(10,0) NOT NULL,
 	    BUSINESS_UNIT VARCHAR2(3 char) NOT NULL,
@@ -65,7 +69,15 @@ BEGIN
 	  Execute Immediate 
 	  'create or replace TRIGGER G_PROJECT_TRG BEFORE INSERT ON G_PROJECT FOR EACH ROW WHEN ((NEW.G_PROJECT_PK IS NULL) OR (NEW.G_PROJECT_PK = 0)) BEGIN :NEW.G_PROJECT_PK := G_PROJECT_SEQ.NEXTVAL; END;';
 	  
-	  Execute Immediate 
+	  exception
+	  WHEN already_exists THEN
+	  NULL; -- suppresses ORA-00955 exception	  	   
+			 
+END; 
+	  
+BEGIN
+	   
+	   Execute Immediate 
 	  'Create Table G_PROJECT_TASK (
 	    G_PROJECT_TASK_PK NUMBER(10,0) NOT NULL,
 	    BUSINESS_UNIT VARCHAR2(3 char) NOT NULL,
@@ -89,6 +101,12 @@ BEGIN
 
 	  Execute Immediate 
 	  'create or replace TRIGGER G_PROJECT_TASK_TRG BEFORE INSERT ON G_PROJECT_TASK FOR EACH ROW WHEN ((NEW.G_PROJECT_TASK_PK IS NULL) OR (NEW.G_PROJECT_TASK_PK = 0)) BEGIN :NEW.G_PROJECT_TASK_PK := G_PROJECT_TASK_SEQ.NEXTVAL; END;';
+	  
+	  exception
+	  WHEN already_exists THEN
+	  NULL; -- suppresses ORA-00955 exception
+			 
+END; 	  
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

@@ -99,13 +99,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "NC_DISP_MANAGER_TRG" 
+        CREATE OR REPLACE TRIGGER "NC_DISP_MANAGER_TRG" 
       BEFORE INSERT ON NC_DISP_MANAGER
       FOR EACH ROW 
        WHEN ((NEW.NC_DISP_MANAGER_PK IS NULL) OR (NEW.NC_DISP_MANAGER_PK &lt; 1)) BEGIN
         :NEW.NC_DISP_MANAGER_PK := NC_DISP_MANAGER_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "NC_DISP_MANAGER_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

@@ -1001,13 +1001,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "CH_TYPE_TRG" 
+        CREATE OR REPLACE TRIGGER "CH_TYPE_TRG" 
       BEFORE INSERT ON CH_TYPE
       FOR EACH ROW 
        WHEN ((NEW.CH_TYPE_PK IS NULL) OR (NEW.CH_TYPE_PK &lt; 1)) BEGIN
         :NEW.CH_TYPE_PK := CH_TYPE_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "CH_TYPE_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

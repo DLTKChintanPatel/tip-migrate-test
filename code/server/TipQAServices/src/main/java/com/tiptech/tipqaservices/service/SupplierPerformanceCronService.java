@@ -1,4 +1,4 @@
-// LINT_TAG 18B511212915D397F5981B832215FD9007085D98752EAE30C0AB63454C07DCBE
+// LINT_TAG 4FC24223C708E713949204325E7A299E8010D50B14EB2755F5AAD7429DC9A14B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -34,12 +34,6 @@ public class SupplierPerformanceCronService {
     
     final static Logger logger = LogManager.getLogger(SupplierPerformanceCronService.class);
 
-    @Autowired
-    private BusinessUnitDAO businessUnitDao;
-
-    @Autowired
-    private BusinessUnitService businessUnitService;
-    
     @Autowired
     private SupplierPerformanceCronDAO supplierPerformanceCronDAO;
     
@@ -80,28 +74,39 @@ public class SupplierPerformanceCronService {
             logger.debug(supplierMonthlyResultOptions.supplierMonthlyResultConfig.supplierNum);
             logger.debug(supplierMonthlyResultOptions.supplierMonthlyResultConfig.monthBtns);
             
-            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.supplierNum))
+            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.supplierNum)) {
                 request.setSupplier(supplierMonthlyResultOptions.supplierMonthlyResultConfig.supplierNum);
-            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.partNum))
+            }
+            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.partNum)) {
                 request.setPartNumber(supplierMonthlyResultOptions.supplierMonthlyResultConfig.partNum);
-            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.commCode))
+            }
+            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.commCode)) {
                 request.setPartNumber(supplierMonthlyResultOptions.supplierMonthlyResultConfig.commCode);
-            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.printGrp))
+            }
+            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.printGrp)) {
                 request.setPrintGroup(supplierMonthlyResultOptions.supplierMonthlyResultConfig.printGrp);
-            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.mm))
+            }
+            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.mm)) {
                 request.setRatingMonth(supplierMonthlyResultOptions.supplierMonthlyResultConfig.mm);
-            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.yyyy))
+            }
+            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.yyyy)) {
                 request.setRatingYear(supplierMonthlyResultOptions.supplierMonthlyResultConfig.yyyy);
-            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.endMM))
+            }
+            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.endMM)) {
                 request.setRatingEndMonth(supplierMonthlyResultOptions.supplierMonthlyResultConfig.endMM);
-            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.endYYYY))
+            }
+            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.endYYYY)) {
                 request.setRatingEndYear(supplierMonthlyResultOptions.supplierMonthlyResultConfig.endYYYY);
-            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.srCategory_commRef))
+            }
+            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.srCategory_commRef)) {
                 request.setSrCategoryCommodity(supplierMonthlyResultOptions.supplierMonthlyResultConfig.srCategory_commRef);
-            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.srCategory_partNumber))
+            }
+            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.srCategory_partNumber)) {
                 request.setSrCategoryPartNumber(supplierMonthlyResultOptions.supplierMonthlyResultConfig.srCategory_partNumber);
-            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.siteCode))
+            }
+            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.siteCode)) {
                 request.setSiteCode(supplierMonthlyResultOptions.supplierMonthlyResultConfig.siteCode);
+            }
             
             request.setSrCategoryCommodity(supplierMonthlyResultOptions.supplierMonthlyResultConfig.includeChildSuppliers);
             if ("ALL".equalsIgnoreCase(supplierMonthlyResultOptions.supplierMonthlyResultConfig.ratingType)){

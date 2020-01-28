@@ -91,13 +91,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "GT_LOCATION_TRG" 
+        CREATE OR REPLACE TRIGGER "GT_LOCATION_TRG" 
       BEFORE INSERT ON GT_LOCATION
       FOR EACH ROW 
        WHEN ((NEW.GT_LOCATION_PK IS NULL) OR (NEW.GT_LOCATION_PK &lt; 1)) BEGIN
         :NEW.GT_LOCATION_PK := GT_LOCATION_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "GT_LOCATION_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

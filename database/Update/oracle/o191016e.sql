@@ -15,6 +15,7 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  v_rocord_exists number := 0;
 BEGIN
   filename := 'o191016e';
   res := update_begin_step(filename, '10.0.0.06');
@@ -29,10 +30,12 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'INSERT INTO AC_MENU_WEB (MENU_ID,MODULE_TYPE,MODULE_SEQ,PARENT_MENU_ID,MENU_TYPE,MENU_ITEM,MENU_ITEM_DESC)
-		VALUES (595,''CA'',17,112,''F'',''frmCaRelaCaToAmRpt'',''CA to AM Relation'')';
-	  
+    Select count(*) into v_rocord_exists from AC_MENU_WEB where MENU_ID = 595;
+	  if (v_rocord_exists = 0) then
+      Execute Immediate
+      'INSERT INTO AC_MENU_WEB (MENU_ID,MODULE_TYPE,MODULE_SEQ,PARENT_MENU_ID,MENU_TYPE,MENU_ITEM,MENU_ITEM_DESC)
+      VALUES (595,''CA'',17,112,''F'',''frmCaRelaCaToAmRpt'',''CA to AM Relation'')';
+	  END IF;
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------

@@ -122,13 +122,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "RI_PRIORITY_TRG" 
+        CREATE OR REPLACE TRIGGER "RI_PRIORITY_TRG" 
       BEFORE INSERT ON RI_PRIORITY
       FOR EACH ROW 
        WHEN ((NEW.RI_PRIORITY_PK IS NULL) OR (NEW.RI_PRIORITY_PK &lt; 1)) BEGIN
         :NEW.RI_PRIORITY_PK := RI_PRIORITY_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "RI_PRIORITY_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

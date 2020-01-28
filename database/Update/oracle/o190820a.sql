@@ -14,6 +14,9 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  v_sql LONG;
+  index_not_exists exception;
+  pragma exception_init(index_not_exists, -01418);
 BEGIN
   filename := 'o190820a';
   res := update_begin_step(filename, '7.10.11');
@@ -28,8 +31,14 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'DROP INDEX STG_WORK_CENTER001';
+	  
+		begin
+		  v_sql := 'DROP INDEX STG_WORK_CENTER001';
+		  execute immediate v_sql;
+		exception
+		  WHEN index_not_exists THEN
+			NULL;
+		end;
 	
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

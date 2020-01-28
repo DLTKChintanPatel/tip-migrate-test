@@ -15,6 +15,9 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  v_column_exists number := 0;
+  already_exists exception;
+  pragma exception_init(already_exists, -955);
 BEGIN
   filename := 'o190805g';
   res := update_begin_step(filename, '7.10.10');
@@ -29,14 +32,28 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'ALTER TABLE G_LOGGED_IN_USERS DROP COLUMN R_STATUS';
 	  
-	  Execute Immediate
-	  'ALTER TABLE G_LOGGED_IN_USERS ADD SESSION_ID varchar2(100 char) NOT NULL';
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'COLUMN'
+		  and upper(table_name) = 'G_LOGGED_IN_USERS';
+	  if (v_column_exists = 1) then
+		  Execute Immediate 'ALTER TABLE G_LOGGED_IN_USERS DROP COLUMN R_STATUS'; 
+	  end if;
 	  
-	  Execute Immediate
-	  'CREATE UNIQUE INDEX G_LOGGED_IN_USERS_001 ON G_LOGGED_IN_USERS (BUSINESS_UNIT,LOGINID,SESSION_ID)';
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'SESSION_ID'
+		  and upper(table_name) = 'G_LOGGED_IN_USERS';
+	  if (v_column_exists = 0) then
+		  Execute Immediate 'ALTER TABLE G_LOGGED_IN_USERS ADD SESSION_ID varchar2(100 char) NOT NULL';
+	  end if;
+	  
+	  execute immediate 
+		'CREATE UNIQUE INDEX G_LOGGED_IN_USERS_001 ON G_LOGGED_IN_USERS (BUSINESS_UNIT,LOGINID,SESSION_ID)';
+		exception
+	  WHEN already_exists THEN
+		NULL; -- suppresses ORA-00955 exception
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

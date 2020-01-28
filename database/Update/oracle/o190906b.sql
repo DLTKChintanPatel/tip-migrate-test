@@ -15,6 +15,8 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  table_exists exception;
+  pragma exception_init(table_exists, -942);
 BEGIN
   filename := 'o190906b';
   res := update_begin_step(filename, '7.10.11');
@@ -29,7 +31,8 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CALINE_CA_CO_TRG
 		BEFORE INSERT ON CALINE_CA_CO
 		FOR EACH ROW 
@@ -37,8 +40,13 @@ BEGIN
 		BEGIN
 		  :NEW.CALINE_CA_CO_PK := CALINE_CA_CO_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CALINE_CA_CO_HIST_TRG
 		BEFORE INSERT ON CALINE_CA_CO_HIST
 		FOR EACH ROW 
@@ -46,8 +54,13 @@ BEGIN
 		BEGIN
 		  :NEW.CALINE_CA_CO_HIST_PK := CALINE_CA_CO_HIST_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CALINE_CLS_TRG
 		BEFORE INSERT ON CALINE_CLS
 		FOR EACH ROW 
@@ -55,8 +68,13 @@ BEGIN
 		BEGIN
 		  :NEW.CALINE_CLS_PK := CALINE_CLS_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CALINE_CLS_HIST_TRG
 		BEFORE INSERT ON CALINE_CLS_HIST
 		FOR EACH ROW 
@@ -64,8 +82,13 @@ BEGIN
 		BEGIN
 		  :NEW.CALINE_CLS_HIST_PK := CALINE_CLS_HIST_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CALINE_D_TRG
 		BEFORE INSERT ON CALINE_D
 		FOR EACH ROW 
@@ -73,8 +96,13 @@ BEGIN
 		BEGIN
 		  :NEW.CALINE_D_PK := CALINE_D_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CALINE_D_HIST_TRG
 		BEFORE INSERT ON CALINE_D_HIST
 		FOR EACH ROW 
@@ -82,8 +110,13 @@ BEGIN
 		BEGIN
 		  :NEW.CALINE_D_HIST_PK := CALINE_D_HIST_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_5WHY_POPUP_TRG
 		BEFORE INSERT ON CA_5WHY_POPUP
 		FOR EACH ROW 
@@ -91,8 +124,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_5WHY_POPUP_PK := CA_5WHY_POPUP_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_5WHY_POPUP_AUDIT_TRG
 		BEFORE INSERT ON CA_5WHY_POPUP_AUDIT
 		FOR EACH ROW 
@@ -100,8 +138,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_5WHY_POPUP_AUDIT_PK := CA_5WHY_POPUP_AUDIT_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_6M_POPUP_TRG
 		BEFORE INSERT ON CA_6M_POPUP
 		FOR EACH ROW 
@@ -109,8 +152,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_6M_POPUP_PK := CA_6M_POPUP_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_AGING_TRG
 		BEFORE INSERT ON CA_AGING
 		FOR EACH ROW 
@@ -118,8 +166,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_AGING_PK := CA_AGING_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_APPR_TRG
 		BEFORE INSERT ON CA_APPR
 		FOR EACH ROW 
@@ -127,8 +180,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_APPR_PK := CA_APPR_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_APPROVALS_TRG
 		BEFORE INSERT ON CA_APPROVALS
 		FOR EACH ROW 
@@ -136,8 +194,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_APPROVALS_PK := CA_APPROVALS_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_ASSOCIATED_PARTS_TRG
 		BEFORE INSERT ON CA_ASSOCIATED_PARTS
 		FOR EACH ROW 
@@ -145,8 +208,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_ASSOCIATED_PARTS_PK := CA_ASSOCIATED_PARTS_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_ATTACHMENTS_TRG
 		BEFORE INSERT ON CA_ATTACHMENTS
 		FOR EACH ROW 
@@ -154,8 +222,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_ATTACHMENTS_PK := CA_ATTACHMENTS_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_ATTACH_HIST_TRG
 		BEFORE INSERT ON CA_ATTACH_HIST
 		FOR EACH ROW 
@@ -163,8 +236,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_ATTACH_HIST_PK := CA_ATTACH_HIST_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_BUYER_POPUP_TRG
 		BEFORE INSERT ON CA_BUYER_POPUP
 		FOR EACH ROW 
@@ -172,8 +250,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_BUYER_POPUP_PK := CA_BUYER_POPUP_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_CATEGORY_TRG
 		BEFORE INSERT ON CA_CATEGORY
 		FOR EACH ROW 
@@ -181,8 +264,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_CATEGORY_PK := CA_CATEGORY_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_CLS_POPUP_TRG
 		BEFORE INSERT ON CA_CLS_POPUP
 		FOR EACH ROW 
@@ -190,8 +278,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_CLS_POPUP_PK := CA_CLS_POPUP_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_CONCESSION_POPUP_TRG
 		BEFORE INSERT ON CA_CONCESSION_POPUP
 		FOR EACH ROW 
@@ -199,8 +292,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_CONCESSION_POPUP_PK := CA_CONCESSION_POPUP_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_CONCLUSION_POPUP_TRG
 		BEFORE INSERT ON CA_CONCLUSION_POPUP
 		FOR EACH ROW 
@@ -208,8 +306,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_CONCLUSION_POPUP_PK := CA_CONCLUSION_POPUP_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_CONCLUSION_POPUP_HIST_TRG
 		BEFORE INSERT ON CA_CONCLUSION_POPUP_HIST
 		FOR EACH ROW 
@@ -217,8 +320,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_CONCLUSION_POPUP_HIST_PK := CA_CONCLUSION_POPUP_HIST_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_CRIT_ATTACH_TRG
 		BEFORE INSERT ON CA_CRIT_ATTACH
 		FOR EACH ROW 
@@ -226,8 +334,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_CRIT_ATTACH_PK := CA_CRIT_ATTACH_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_ENVIRONMENT_POPUP_TRG
 		BEFORE INSERT ON CA_ENVIRONMENT_POPUP
 		FOR EACH ROW 
@@ -235,8 +348,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_ENVIRONMENT_POPUP_PK := CA_ENVIRONMENT_POPUP_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_ENVIRONMENT_WITNESS_TRG
 		BEFORE INSERT ON CA_ENVIRONMENT_WITNESS
 		FOR EACH ROW 
@@ -244,8 +362,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_ENVIRONMENT_WITNESS_PK := CA_ENVIRONMENT_WITNESS_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_FOLLOWUP_HIST_TRG
 		BEFORE INSERT ON CA_FOLLOWUP_HIST
 		FOR EACH ROW 
@@ -253,8 +376,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_FOLLOWUP_HIST_PK := CA_FOLLOWUP_HIST_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_GENERIC_POP1_TRG
 		BEFORE INSERT ON CA_GENERIC_POP1
 		FOR EACH ROW 
@@ -262,8 +390,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_GENERIC_POP1_PK := CA_GENERIC_POP1_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_GENERIC_POP2_TRG
 		BEFORE INSERT ON CA_GENERIC_POP2
 		FOR EACH ROW 
@@ -271,8 +404,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_GENERIC_POP2_PK := CA_GENERIC_POP2_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_GRP_TO_ATTACH_TRG
 		BEFORE INSERT ON CA_GRP_TO_ATTACH
 		FOR EACH ROW 
@@ -280,8 +418,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_GRP_TO_ATTACH_PK := CA_GRP_TO_ATTACH_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_HUMAN_FACTOR_CATEGORY_TRG
 		BEFORE INSERT ON CA_HUMAN_FACTOR_CATEGORY
 		FOR EACH ROW 
@@ -289,8 +432,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_HUMAN_FACTOR_CATEGORY_PK := CA_HUMAN_FACTOR_CATEGORY_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_LETTER_TRG
 		BEFORE INSERT ON CA_LETTER
 		FOR EACH ROW 
@@ -298,8 +446,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_LETTER_PK := CA_LETTER_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_LINKED_DOCUMENTS_TRG
 		BEFORE INSERT ON CA_LINKED_DOCUMENTS
 		FOR EACH ROW 
@@ -307,8 +460,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_LINKED_DOCUMENTS_PK := CA_LINKED_DOCUMENTS_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_MARINE_LOCATION_POPUP_TRG
 		BEFORE INSERT ON CA_MARINE_LOCATION_POPUP
 		FOR EACH ROW 
@@ -316,8 +474,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_MARINE_LOCATION_POPUP_PK := CA_MARINE_LOCATION_POPUP_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_MEMO_HIST_TRG
 		BEFORE INSERT ON CA_MEMO_HIST
 		FOR EACH ROW 
@@ -325,8 +488,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_MEMO_HIST_PK := CA_MEMO_HIST_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_MEMO_TEXT_TRG
 		BEFORE INSERT ON CA_MEMO_TEXT
 		FOR EACH ROW 
@@ -334,8 +502,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_MEMO_TEXT_PK := CA_MEMO_TEXT_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_POPUP_CA_TRG
 		BEFORE INSERT ON CA_POPUP_CA
 		FOR EACH ROW 
@@ -343,8 +516,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_POPUP_CA_PK := CA_POPUP_CA_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_POPUP_CA_CODES_TRG
 		BEFORE INSERT ON CA_POPUP_CA_CODES
 		FOR EACH ROW 
@@ -352,8 +530,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_POPUP_CA_CODES_PK := CA_POPUP_CA_CODES_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_PROCESS_REPORT_TRG
 		BEFORE INSERT ON CA_PROCESS_REPORT
 		FOR EACH ROW 
@@ -361,8 +544,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_PROCESS_REPORT_PK := CA_PROCESS_REPORT_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_PWADMIN_TRG
 		BEFORE INSERT ON CA_PWADMIN
 		FOR EACH ROW 
@@ -370,8 +558,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_PWADMIN_PK := CA_PWADMIN_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_SAFETY_EVENT_POPUP_TRG
 		BEFORE INSERT ON CA_SAFETY_EVENT_POPUP
 		FOR EACH ROW 
@@ -379,8 +572,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_SAFETY_EVENT_POPUP_PK := CA_SAFETY_EVENT_POPUP_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_STATUS_TRG
 		BEFORE INSERT ON CA_STATUS
 		FOR EACH ROW 
@@ -388,8 +586,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_STATUS_PK := CA_STATUS_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_STD_LINES_TRG
 		BEFORE INSERT ON CA_STD_LINES
 		FOR EACH ROW 
@@ -397,8 +600,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_STD_LINES_PK := CA_STD_LINES_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_SUBSCRIPTION_RELATION_TRG
 		BEFORE INSERT ON CA_SUBSCRIPTION_RELATION
 		FOR EACH ROW 
@@ -406,8 +614,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_SUBSCRIPTION_RELATION_PK := CA_SUBSCRIPTION_RELATION_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_SUPREC_POP_DETAIL_TRG
 		BEFORE INSERT ON CA_SUPREC_POP_DETAIL
 		FOR EACH ROW 
@@ -415,8 +628,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_SUPREC_POP_DETAIL_PK := CA_SUPREC_POP_DETAIL_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_SUPREC_POP_DETAIL_AUDIT_TRG
 		BEFORE INSERT ON CA_SUPREC_POP_DETAIL_AUDIT
 		FOR EACH ROW 
@@ -424,8 +642,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_SUPREC_POP_DETAIL_AUDIT_PK := CA_SUPREC_POP_DETAIL_AUDIT_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_SUPREC_POP_HEADER_TRG
 		BEFORE INSERT ON CA_SUPREC_POP_HEADER
 		FOR EACH ROW 
@@ -433,8 +656,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_SUPREC_POP_HEADER_PK := CA_SUPREC_POP_HEADER_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_SUPREC_POP_HEADER_AUDIT_TRG
 		BEFORE INSERT ON CA_SUPREC_POP_HEADER_AUDIT
 		FOR EACH ROW 
@@ -442,8 +670,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_SUPREC_POP_HEADER_AUDIT_PK := CA_SUPREC_POP_HEADER_AUDIT_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_TASK_PLAN_TRG
 		BEFORE INSERT ON CA_TASK_PLAN
 		FOR EACH ROW 
@@ -451,8 +684,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_TASK_PLAN_PK := CA_TASK_PLAN_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_TASK_PLAN_HIST_TRG
 		BEFORE INSERT ON CA_TASK_PLAN_HIST
 		FOR EACH ROW 
@@ -460,8 +698,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_TASK_PLAN_HIST_PK := CA_TASK_PLAN_HIST_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_TASK_PLAN_TEMPLATE_LOW_TRG
 		BEFORE INSERT ON CA_TASK_PLAN_TEMPLATE_LOWER
 		FOR EACH ROW 
@@ -469,8 +712,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_TASK_PLAN_TEMPLATE_LOW_PK := CA_TASK_PLAN_TEMPLATE_LOW_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_TASK_PLAN_TEMPLATE_UPP_TRG
 		BEFORE INSERT ON CA_TASK_PLAN_TEMPLATE_UPPER
 		FOR EACH ROW 
@@ -478,8 +726,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_TASK_PLAN_TEMPLATE_UPP_PK := CA_TASK_PLAN_TEMPLATE_UPP_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_TYPE_TRG
 		BEFORE INSERT ON CA_TYPE
 		FOR EACH ROW 
@@ -487,8 +740,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_TYPE_PK := CA_TYPE_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_TYPE_CATEGORY_CD_REL_TRG
 		BEFORE INSERT ON CA_TYPE_CATEGORY_CD_REL
 		FOR EACH ROW 
@@ -496,8 +754,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_TYPE_CATEGORY_CD_REL_PK := CA_TYPE_CATEGORY_CD_REL_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_TYPE_CA_CD_REL_TRG
 		BEFORE INSERT ON CA_TYPE_CA_CD_REL
 		FOR EACH ROW 
@@ -505,8 +768,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_TYPE_CA_CD_REL_PK := CA_TYPE_CA_CD_REL_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_TYPE_CC_CD_REL_TRG
 		BEFORE INSERT ON CA_TYPE_CC_CD_REL
 		FOR EACH ROW 
@@ -514,8 +782,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_TYPE_CC_CD_REL_PK := CA_TYPE_CC_CD_REL_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_TYPE_DEFECT_LOC_REL_TRG
 		BEFORE INSERT ON CA_TYPE_DEFECT_LOCATION_REL
 		FOR EACH ROW 
@@ -523,8 +796,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_TYPE_DEFECT_LOC_REL_PK := CA_TYPE_DEFECT_LOC_REL_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_TYPE_FACTORY_CODE_REL_TRG
 		BEFORE INSERT ON CA_TYPE_FACTORY_CODE_REL
 		FOR EACH ROW 
@@ -532,8 +810,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_TYPE_FACTORY_CODE_REL_PK := CA_TYPE_FACTORY_CODE_REL_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_TYPE_HIST_TRG
 		BEFORE INSERT ON CA_TYPE_HIST
 		FOR EACH ROW 
@@ -541,8 +824,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_TYPE_HIST_PK := CA_TYPE_HIST_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_TYPE_PROCESS_CD_REL_TRG
 		BEFORE INSERT ON CA_TYPE_PROCESS_CD_REL
 		FOR EACH ROW 
@@ -550,8 +838,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_TYPE_PROCESS_CD_REL_PK := CA_TYPE_PROCESS_CD_REL_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_TYPE_RPT_TYPE_REL_TRG
 		BEFORE INSERT ON CA_TYPE_RPT_TYPE_REL
 		FOR EACH ROW 
@@ -559,8 +852,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_TYPE_RPT_TYPE_REL_PK := CA_TYPE_RPT_TYPE_REL_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_TYPE_STD_LN_REL_TRG
 		BEFORE INSERT ON CA_TYPE_STD_LN_REL
 		FOR EACH ROW 
@@ -568,8 +866,13 @@ BEGIN
 		BEGIN
 		  :NEW.CA_TYPE_STD_LN_REL_PK := CA_TYPE_STD_LN_REL_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER CA_TYPE_TASK_PLAN_TEMPLATE_TRG
 		BEFORE INSERT ON CA_TYPE_TASK_PLAN_TEMPLATE
 		FOR EACH ROW 
@@ -577,6 +880,10 @@ BEGIN
 		BEGIN
 		  :NEW.CA_TYPE_TASK_PLAN_TEMPLATE_PK := CA_TYPE_TASK_PLAN_TEMPLATE_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

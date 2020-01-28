@@ -1,4 +1,4 @@
-// LINT_TAG 653CA99FC4308A4C49EE3C4C530501195F444CF624DF63C986675F67A6A9D5EB
+// LINT_TAG 851378379777F2059BD1189D33649C06B032A1A3EE72E1A4CD6E6BFA7F854247
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,21 +30,21 @@ import org.springframework.stereotype.Service;
  */
 @Service(value = "TipQaAgentScheduleExecutor")
 public class TipQaAgentScheduleExecutor implements Runnable {
-    private final static Logger logger = LogManager.getLogger(AgentScheduleExecutor.class);
+//    private final static Logger logger = LogManager.getLogger(AgentScheduleExecutor.class);
+//
+//    private final InterfaceToTipQaService interfaceToTipQaService;
+//    private final InterfaceDAO interfaceDAO;
+//
+//    private Map<String, Future<?>> threadMap = new HashMap<>();
 
-    private final InterfaceToTipQaService interfaceToTipQaService;
-    private final InterfaceDAO interfaceDAO;
-
-    private Map<String, Future<?>> threadMap = new HashMap<>();
-
-    @Autowired
-    public TipQaAgentScheduleExecutor(
-            InterfaceToTipQaService interfaceToTipQaService,
-            InterfaceDAO interfaceDAO
-    ) {
-        this.interfaceToTipQaService = interfaceToTipQaService;
-        this.interfaceDAO = interfaceDAO;
-    }
+//    @Autowired
+//    public TipQaAgentScheduleExecutor(
+//            InterfaceToTipQaService interfaceToTipQaService,
+//            InterfaceDAO interfaceDAO
+//    ) {
+////        this.interfaceToTipQaService = interfaceToTipQaService;
+////        this.interfaceDAO = interfaceDAO;
+//    }
 
     @Override
     // TODO uncomment after review

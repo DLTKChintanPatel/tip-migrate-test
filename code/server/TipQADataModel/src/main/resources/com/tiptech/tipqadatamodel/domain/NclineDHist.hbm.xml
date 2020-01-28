@@ -200,13 +200,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "NCLINE_D_HIST_TRG" 
+        CREATE OR REPLACE TRIGGER "NCLINE_D_HIST_TRG" 
       BEFORE INSERT ON NCLINE_D_HIST
       FOR EACH ROW 
        WHEN ((NEW.NCLINE_D_HIST_PK IS NULL) OR (NEW.NCLINE_D_HIST_PK &lt; 1)) BEGIN
         :NEW.NCLINE_D_HIST_PK := NCLINE_D_HIST_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "NCLINE_D_HIST_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

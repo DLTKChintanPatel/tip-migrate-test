@@ -1,3 +1,4 @@
+// LINT_TAG FDE1B34D57E2F36E206FB2005E48C4CA2D565E0D05C65E8219BE59850BD8EC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,8 +24,9 @@ public class GlobalDefaultExceptionHandler {
         // If the exception is annotated with @ResponseStatus rethrow it and let
         // the framework handle it.
         // AnnotationUtils is a Spring Framework utility class.
-        if (AnnotationUtils.findAnnotation(e.getClass(), ResponseStatus.class) != null)
+        if (AnnotationUtils.findAnnotation(e.getClass(), ResponseStatus.class) != null) {
             throw e;
+        }
 
         // Otherwise setup and send the user to a default error-view.
         ModelAndView mav = new ModelAndView();

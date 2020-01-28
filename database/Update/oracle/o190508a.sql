@@ -15,6 +15,7 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  v_column_exists number := 0;
 BEGIN
   filename := 'o190508a';
   res := update_begin_step(filename, '7.10.9');
@@ -29,8 +30,15 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'alter table G_UI_ELEMENTS add DATA_CAPTURE_LEVEL varchar2(1 char)';
+    Select count(*) into v_column_exists
+    from user_tab_cols
+    where upper(column_name) = 'DATA_CAPTURE_LEVEL'
+      and upper(table_name) = 'G_UI_ELEMENTS';
+    
+    if (v_column_exists = 0) then
+      execute immediate 
+      'alter table G_UI_ELEMENTS add DATA_CAPTURE_LEVEL varchar2(1 char)';
+    end if;
 	  
 	  Execute Immediate
 	  'UPDATE G_UI_ELEMENTS SET DATA_CAPTURE_LEVEL = ''O''';

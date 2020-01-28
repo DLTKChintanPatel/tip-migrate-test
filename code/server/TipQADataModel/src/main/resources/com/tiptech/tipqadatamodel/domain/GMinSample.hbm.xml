@@ -56,13 +56,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "G_MIN_SAMPLE_TRG" 
+        CREATE OR REPLACE TRIGGER "G_MIN_SAMPLE_TRG" 
       BEFORE INSERT ON G_MIN_SAMPLE
       FOR EACH ROW 
        WHEN ((NEW.G_MIN_SAMPLE_PK IS NULL) OR (NEW.G_MIN_SAMPLE_PK &lt; 1)) BEGIN
         :NEW.G_MIN_SAMPLE_PK := G_MIN_SAMPLE_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "G_MIN_SAMPLE_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

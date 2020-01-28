@@ -130,13 +130,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "STG_WO_PICK_LIST_TRG" 
+        CREATE OR REPLACE TRIGGER "STG_WO_PICK_LIST_TRG" 
       BEFORE INSERT ON STG_WO_PICK_LIST
       FOR EACH ROW 
        WHEN ((NEW.WO_PICK_LIST_ID IS NULL) OR (NEW.WO_PICK_LIST_ID &lt; 1)) BEGIN
        :NEW.WO_PICK_LIST_ID := STG_WO_PICK_LIST_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "STG_WO_PICK_LIST_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

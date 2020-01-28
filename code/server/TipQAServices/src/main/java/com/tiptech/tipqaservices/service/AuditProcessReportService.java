@@ -1,4 +1,4 @@
-// LINT_TAG 2C01659191EA85D2251602F0FF1880452425F23F8FE57C5AE776568EE2EEDBFB
+// LINT_TAG EBB4FEB620E6CCB25CC1BD681591A1E422504506EDD91490463CF136825D76B4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -69,9 +69,7 @@ public class AuditProcessReportService {
     
     @Autowired
     private AuditService auditService;
-    
-    @Autowired
-    private AttachmentsDAO attachmentsDAO;
+
     
     @Autowired
     private UserInfo userInfo;
@@ -82,7 +80,7 @@ public class AuditProcessReportService {
     @Autowired
     private ReportService reportService;
     
-    public HashMap<String, String> getAuditProcessReportProperties(String filedir) throws FileNotFoundException, IOException{ 
+    public Map<String, String> getAuditProcessReportProperties(String filedir) throws FileNotFoundException, IOException{
         String contextPath = context.getRealPath("");
         logger.info("Language file path: "+contextPath + "WEB-INF"+File.separator+"reports"+File.separator+"amProcessReport");
 //        String dir = contextPath +"WEB-INF"+File.separator+"reports"+File.separator+"amProcessReport"+File.separator;
@@ -92,7 +90,6 @@ public class AuditProcessReportService {
         properties = new Properties();
         properties.load(fileInput);
         HashMap<String, String> propertyHasMap = new HashMap<String, String>();
-        ObjectMapper mapper = new ObjectMapper();
         try {    
             Enumeration enuKeys = properties.keys();
             while (enuKeys.hasMoreElements()) {
@@ -121,7 +118,7 @@ public class AuditProcessReportService {
         AmRecord amRecord = auditDAO.getAmRecord(request.getAmsn(), request.getBusinessUnit());
         String webAppContextPath = context.getRealPath("");
         webAppContextPath = webAppContextPath + File.separator+"WEB-INF"+ File.separator+"reports"+File.separator+"amProcessReport"+File.separator + "amProcessReport.properties";
-        HashMap<String,String> languageMap = getAuditProcessReportProperties(webAppContextPath);
+        Map<String,String> languageMap = getAuditProcessReportProperties(webAppContextPath);
         //Audit Identification Data
         ArrayList<LabelValuePairDTO> identificationData = new ArrayList<>();
         fillIdentificationData(identificationData, amRecord, languageMap);
@@ -199,7 +196,7 @@ public class AuditProcessReportService {
         return response;
     }
     
-    private void fillIdentificationData(ArrayList<LabelValuePairDTO> headerContents, AmRecord amRecord, HashMap<String, String> languageMap) throws IllegalArgumentException, IllegalAccessException {
+    private void fillIdentificationData(List<LabelValuePairDTO> headerContents, AmRecord amRecord, Map<String, String> languageMap) throws IllegalArgumentException, IllegalAccessException {
 //        Field[] fields = AmRecord.class.getDeclaredFields();
 //        System.out.println(fields[0].getName()+" : " + fields[0].get(amRecord));
 
@@ -265,7 +262,7 @@ public class AuditProcessReportService {
         } 
     }
     
-    private void fillCriteriaRows(ArrayList<CriteriaDetailReportDTO> criteriaRows, AmRecord amRecord, HashMap<String, String> languageMap) throws Exception{
+    private void fillCriteriaRows(List<CriteriaDetailReportDTO> criteriaRows, AmRecord amRecord, Map<String, String> languageMap) throws Exception{
         SavedCriteriaListRequestDTO requestForCriteria = new SavedCriteriaListRequestDTO();
         requestForCriteria.setAmSn(amRecord.getAmsn());
         requestForCriteria.setBusinessUnit(amRecord.getBusinessUnit());
@@ -344,7 +341,7 @@ public class AuditProcessReportService {
         }
     }
     
-    private void fillAuditResultData(ArrayList<CriteriaDetailReportDTO> response, AmRecord amRecord, HashMap<String, String> languageMap) throws SQLException{
+    private void fillAuditResultData(List<CriteriaDetailReportDTO> response, AmRecord amRecord, Map<String, String> languageMap) throws SQLException{
         CriteriaDetailReportDTO criteriaDetailReport = new CriteriaDetailReportDTO();
         
         if( !isNull(amRecord.getInspMtsn()) && amRecord.getInspMtsn() != 0){
@@ -404,7 +401,7 @@ public class AuditProcessReportService {
         response.add(criteriaDetailReport);
     }
     
-    private void fillProcessCodes(ArrayList<AmAuditToProcTabDTO> processCodeList, AmRecord amRecord){
+    private void fillProcessCodes(List<AmAuditToProcTabDTO> processCodeList, AmRecord amRecord){
         List<AmAuditToProcTabDTO> procCodeTabDataList = null;
         List<Object[]> tempProcCodeTabDataList =  auditDAO.getAmAuditToProcTab(amRecord.getAmsn(), amRecord.getBusinessUnit());
         procCodeTabDataList = auditService.loadDataIntoProcCodeTabDTO(tempProcCodeTabDataList);
@@ -413,7 +410,7 @@ public class AuditProcessReportService {
         }
     }
     
-    private void fillCommodityCodes(ArrayList<AmAuditToCommCodeTabDTO> commodityCodeList, AmRecord amRecord){
+    private void fillCommodityCodes(List<AmAuditToCommCodeTabDTO> commodityCodeList, AmRecord amRecord){
         List<AmAuditToCommCodeTabDTO> commCodeTabDataList = null;
         List<Object[]> tempCommCodeTabDataList =  auditDAO.getAmAuditToCommCodeTab(amRecord.getAmsn(), amRecord.getBusinessUnit());
         commCodeTabDataList = auditService.loadDataIntoCommCodeTabDTO(tempCommCodeTabDataList);
@@ -422,7 +419,7 @@ public class AuditProcessReportService {
         }
     }
     
-    private void fillPartGroupList(ArrayList<AmAuditToPgrpTabDTO> partGroupList, AmRecord amRecord){
+    private void fillPartGroupList(List<AmAuditToPgrpTabDTO> partGroupList, AmRecord amRecord){
         List<AmAuditToPgrpTabDTO> pgrpTabDataList = null;
         List<Object[]> tempPgrpTabDataList =  auditDAO.getAmAuditToPgrpTab(amRecord.getAmsn(), amRecord.getBusinessUnit());
         pgrpTabDataList = auditService.loadDataIntoPgrpTabDTO(tempPgrpTabDataList);
@@ -431,7 +428,7 @@ public class AuditProcessReportService {
         }
     }
     
-    private void fillPartNumberList(ArrayList<AmAuditToPartNumTabDTO> partNumberList, AmRecord amRecord){
+    private void fillPartNumberList(List<AmAuditToPartNumTabDTO> partNumberList, AmRecord amRecord){
         List<AmAuditToPartNumTabDTO> partNumTabDataList = null;
         List<Object[]> tempPartNumTabDataList =  auditDAO.getAmAuditToPartNumTab(amRecord.getAmsn(), amRecord.getBusinessUnit());
         partNumTabDataList = auditService.loadDataIntoPartNumTabDTO(tempPartNumTabDataList);

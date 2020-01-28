@@ -14,6 +14,9 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  v_record_exists number := 0;
+  already_exists exception;
+  pragma exception_init(already_exists, -955);
 BEGIN
   filename := 'o190910d';
   res := update_begin_step(filename, '10.0.0.05');
@@ -28,16 +31,21 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-		Execute Immediate
-		'CREATE TABLE AC_MENU_WEB AS 
-		SELECT MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC
-		FROM AC_MENU';
+		begin
+			Execute Immediate
+			'CREATE TABLE AC_MENU_WEB AS 
+			SELECT MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC
+			FROM AC_MENU';
 
-		Execute Immediate
-		'ALTER TABLE AC_MENU_WEB ADD CONSTRAINT AC_MENU_WEB_PK PRIMARY KEY (MENU_ID)';
+			Execute Immediate
+			'ALTER TABLE AC_MENU_WEB ADD CONSTRAINT AC_MENU_WEB_PK PRIMARY KEY (MENU_ID)';
 
-		Execute Immediate
-		'CREATE INDEX AC_MENU_WEB001 ON AC_MENU_WEB (MODULE_TYPE, MODULE_SEQ)';
+			Execute Immediate
+			'CREATE INDEX AC_MENU_WEB001 ON AC_MENU_WEB (MODULE_TYPE, MODULE_SEQ)';
+		exception
+		  WHEN already_exists THEN
+			NULL;
+		end;
 
 		Execute Immediate
 		'UPDATE AC_MENU_WEB SET MENU_ITEM_DESC = REPLACE(MENU_ITEM_DESC, ''&'', '''')';
@@ -135,63 +143,101 @@ BEGIN
 		Execute Immediate
 		'UPDATE AC_MENU_WEB SET MENU_ITEM_DESC = ''Letter Distribution'' WHERE MENU_ID = 21';
 
-		Execute Immediate
-		'INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC) VALUES (1037, ''MD'', 51, 953, ''F'', ''frmMachineCode'', ''Machine Code'')'; 
-
-		Execute Immediate
-		'INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC) VALUES (1038, ''MD'', 52, 953, ''F'', ''frmContractToLocation'', ''Contract To Location Relation'')'; 
-
-		Execute Immediate
-		'INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC) VALUES (1039, ''MD'', 53, 953, ''F'', ''frmContractToProgram'', ''Contract To Program Relation'')'; 
-
-		Execute Immediate
-		'INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC) VALUES (1040, ''MD'', 54, 953, ''F'', ''frmDayOfWeek'', ''Day of Week'')'; 
-
-		Execute Immediate
-		'INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC) VALUES (1041, ''MD'', 55, 953, ''F'', ''frmDefectLocToDefect'', ''Defect Location to Defect Relation'')'; 
-
-		Execute Immediate
-		'INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC) VALUES (1042, ''MD'', 56, 953, ''F'', ''frmDefectToFactory'', ''Defect To Factory Relation'')'; 
-
-		Execute Immediate
-		'INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC) VALUES (1043, ''MD'', 57, 953, ''F'', ''frmFactoryToDefect'', ''Factory To Defect Relation'')'; 
-
-		Execute Immediate
-		'INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC) VALUES (1044, ''MD'', 58, 953, ''F'', ''frmFactoryToOperation'', ''Factory To Operation Relation'')'; 
-
-		Execute Immediate
-		'INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC) VALUES (1045, ''MD'', 59, 953, ''F'', ''frmProcessToDefect'', ''Process to Defect Relation'')'; 
-
-		Execute Immediate
-		'INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC) VALUES (1046, ''MD'', 60, 953, ''F'', ''frmProgramToProject'', ''Program to Project Relation'')'; 
-
-		Execute Immediate
-		'INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC) VALUES (1047, ''MD'', 61, 953, ''F'', ''frmProjectToProgram'', ''Project to Program Relation'')'; 
-
-		Execute Immediate
-		'INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC) VALUES (1048, ''MD'', 62, 953, ''F'', ''frmInspectionLevel'', ''Inspection Level'')'; 
-
-		Execute Immediate
-		'INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC) VALUES (1049, ''MD'', 63, 953, ''F'', ''frmInspLevelToLotQty'', ''Inspection Level to Lot Quantity Relation'')'; 
-
-		Execute Immediate
-		'INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC) VALUES (1050, ''MD'', 64, 953, ''F'', ''frmSampleMethod'', ''Sample Method'')'; 
-
-		Execute Immediate
-		'INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC) VALUES (1051, ''MD'', 65, 953, ''F'', ''frmSampleMethodToSize'', ''Sample Method to Sample Size Relation'')'; 
-
-		Execute Immediate
-		'INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC) VALUES (1052, ''SR'', 43, 467, ''F'', ''frmQualitativeIndicator'', ''Qualitative Indicator'')';
-
-		Execute Immediate
-		'INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC) VALUES (1053, ''MD'', 66, 953, ''F'', ''frmWarehouse'', ''Warehouse'')';
-
-		Execute Immediate
-		'INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC) VALUES (1054, ''MD'', 67, 953, ''F'', ''frmWorkCenter'', ''Work Center'')';
-
-		Execute Immediate
-		'INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC) VALUES (1055, ''MD'', 68, 953, ''F'', ''frmWorkOrderType'', ''Work Order Type'')';
-
+    Select count(*) into v_record_exists from AC_MENU_WEB where MENU_ID = 1037;
+    if (v_record_exists = 0) then
+    	Execute Immediate 'INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC) VALUES (1037, ''MD'', 51, 953, ''F'', ''frmMachineCode'', ''Machine Code'')';
+    end if;
+    
+    Select count(*) into v_record_exists from AC_MENU_WEB where MENU_ID = 1038;
+    if (v_record_exists = 0) then
+    	Execute Immediate 'INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC) VALUES (1038, ''MD'', 52, 953, ''F'', ''frmContractToLocation'', ''Contract To Location Relation'')';
+    end if;
+    
+    Select count(*) into v_record_exists from AC_MENU_WEB where MENU_ID = 1039;
+    if (v_record_exists = 0) then
+    	Execute Immediate 'INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC) VALUES (1039, ''MD'', 53, 953, ''F'', ''frmContractToProgram'', ''Contract To Program Relation'')';
+    end if;
+    
+    Select count(*) into v_record_exists from AC_MENU_WEB where MENU_ID = 1040;
+    if (v_record_exists = 0) then
+    	Execute Immediate 'INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC) VALUES (1040, ''MD'', 54, 953, ''F'', ''frmDayOfWeek'', ''Day of Week'')';
+    end if;
+    
+    Select count(*) into v_record_exists from AC_MENU_WEB where MENU_ID = 1041;
+    if (v_record_exists = 0) then
+    	Execute Immediate 'INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC) VALUES (1041, ''MD'', 55, 953, ''F'', ''frmDefectLocToDefect'', ''Defect Location to Defect Relation'')';
+    end if;
+    
+    Select count(*) into v_record_exists from AC_MENU_WEB where MENU_ID = 1042;
+    if (v_record_exists = 0) then
+    	Execute Immediate 'INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC) VALUES (1042, ''MD'', 56, 953, ''F'', ''frmDefectToFactory'', ''Defect To Factory Relation'')';
+    end if;
+    
+    Select count(*) into v_record_exists from AC_MENU_WEB where MENU_ID = 1043;
+    if (v_record_exists = 0) then
+    	Execute Immediate 'INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC) VALUES (1043, ''MD'', 57, 953, ''F'', ''frmFactoryToDefect'', ''Factory To Defect Relation'')';
+    end if;
+    
+    Select count(*) into v_record_exists from AC_MENU_WEB where MENU_ID = 1044;
+    if (v_record_exists = 0) then
+    	Execute Immediate 'INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC) VALUES (1044, ''MD'', 58, 953, ''F'', ''frmFactoryToOperation'', ''Factory To Operation Relation'')';
+    end if;
+    
+    Select count(*) into v_record_exists from AC_MENU_WEB where MENU_ID = 1045;
+    if (v_record_exists = 0) then
+    	Execute Immediate 'INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC) VALUES (1045, ''MD'', 59, 953, ''F'', ''frmProcessToDefect'', ''Process to Defect Relation'')';
+    end if;
+    
+    Select count(*) into v_record_exists from AC_MENU_WEB where MENU_ID = 1046;
+    if (v_record_exists = 0) then
+    	Execute Immediate 'INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC) VALUES (1046, ''MD'', 60, 953, ''F'', ''frmProgramToProject'', ''Program to Project Relation'')';
+    end if;
+    
+    Select count(*) into v_record_exists from AC_MENU_WEB where MENU_ID = 1047;
+    if (v_record_exists = 0) then
+    	Execute Immediate 'INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC) VALUES (1047, ''MD'', 61, 953, ''F'', ''frmProjectToProgram'', ''Project to Program Relation'')';
+    end if;
+    
+    Select count(*) into v_record_exists from AC_MENU_WEB where MENU_ID = 1048;
+    if (v_record_exists = 0) then
+    	Execute Immediate 'INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC) VALUES (1048, ''MD'', 62, 953, ''F'', ''frmInspectionLevel'', ''Inspection Level'')';
+    end if;
+    
+    Select count(*) into v_record_exists from AC_MENU_WEB where MENU_ID = 1049;
+    if (v_record_exists = 0) then
+    	Execute Immediate 'INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC) VALUES (1049, ''MD'', 63, 953, ''F'', ''frmInspLevelToLotQty'', ''Inspection Level to Lot Quantity Relation'')';
+    end if;
+    
+    Select count(*) into v_record_exists from AC_MENU_WEB where MENU_ID = 1050;
+    if (v_record_exists = 0) then
+    	Execute Immediate 'INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC) VALUES (1050, ''MD'', 64, 953, ''F'', ''frmSampleMethod'', ''Sample Method'')';
+    end if;
+    
+    Select count(*) into v_record_exists from AC_MENU_WEB where MENU_ID = 1051;
+    if (v_record_exists = 0) then
+    	Execute Immediate 'INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC) VALUES (1051, ''MD'', 65, 953, ''F'', ''frmSampleMethodToSize'', ''Sample Method to Sample Size Relation'')';
+    end if;
+    
+    Select count(*) into v_record_exists from AC_MENU_WEB where MENU_ID = 1052;
+    if (v_record_exists = 0) then
+    	Execute Immediate 'INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC) VALUES (1052, ''SR'', 43, 467, ''F'', ''frmQualitativeIndicator'', ''Qualitative Indicator'')';
+    end if;
+    
+    Select count(*) into v_record_exists from AC_MENU_WEB where MENU_ID = 1053;
+    if (v_record_exists = 0) then
+    	Execute Immediate 'INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC) VALUES (1053, ''MD'', 66, 953, ''F'', ''frmWarehouse'', ''Warehouse'')';
+    end if;
+    
+    Select count(*) into v_record_exists from AC_MENU_WEB where MENU_ID = 1054;
+    if (v_record_exists = 0) then
+    	Execute Immediate 'INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC) VALUES (1054, ''MD'', 67, 953, ''F'', ''frmWorkCenter'', ''Work Center'')';
+    end if;
+    
+    Select count(*) into v_record_exists from AC_MENU_WEB where MENU_ID = 1055;
+    if (v_record_exists = 0) then
+    	Execute Immediate 'INSERT INTO AC_MENU_WEB (MENU_ID, MODULE_TYPE, MODULE_SEQ, PARENT_MENU_ID, MENU_TYPE, MENU_ITEM, MENU_ITEM_DESC) VALUES (1055, ''MD'', 68, 953, ''F'', ''frmWorkOrderType'', ''Work Order Type'')';
+    end if;
+    
 		Execute Immediate
 		'INSERT INTO AC_MODULE_ACCESS (SECURITY_GROUP, MODULE_TYPE, ACCESS_TYPE, AC_GTSN, MENU_ID, BUSINESS_UNIT) SELECT SECURITY_GROUP, ''MD'', ACCESS_TYPE, 0, 1037, BUSINESS_UNIT FROM AC_MODULE_ACCESS WHERE MENU_ID = 307';
 
