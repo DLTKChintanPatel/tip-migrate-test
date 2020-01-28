@@ -1,3 +1,4 @@
+// LINT_TAG BDB6BEF4797F757DFD8845F3CB5560AF8C4A7E059B327A512541700E79FE0525
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -29,10 +30,18 @@ public class ViewConfigurationService {
         String ulLotCode = request.getUlLotCode();
         
         //DAO expects null, not empty strings.
-        if ("".equals(businessUnit)) businessUnit = null;
-        if ("".equals(partNumber)) partNumber = null;
-        if ("".equals(serialNumber)) serialNumber = null;
-        if ("".equals(workOrder)) workOrder = null;
+        if ("".equals(businessUnit)) {
+            businessUnit = null;
+        }
+        if ("".equals(partNumber)) {
+            partNumber = null;
+        }
+        if ("".equals(serialNumber)) {
+            serialNumber = null;
+        }
+        if ("".equals(workOrder)) {
+            workOrder = null;
+        }
         Boolean includeNCs = request.getIncludeNCs();
         SnSetup snSetup = itemDAO.getSnSetup(businessUnit);
         String snUniqueOrSnPn = snSetup.getSnUniqueOrSnPn();

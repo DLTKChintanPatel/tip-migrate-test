@@ -321,14 +321,18 @@ private void processOverrides( SupplierMonthlyResultOptions supplierMonthlyResul
  
     private TimeUnit convertScheduleType( String scheduleType ) {
     
-        if ("MINUTES".equalsIgnoreCase(scheduleType))
+        if ("MINUTES".equalsIgnoreCase(scheduleType)) {
             return TimeUnit.MINUTES;
-        else if ("HOURS".equalsIgnoreCase(scheduleType))
+        }
+        else if ("HOURS".equalsIgnoreCase(scheduleType)) {
             return TimeUnit.HOURS;
-        else if ("DAYS".equalsIgnoreCase(scheduleType))
+        }
+        else if ("DAYS".equalsIgnoreCase(scheduleType)) {
             return TimeUnit.DAYS;
-        else
+        }
+        else {
             return TimeUnit.MINUTES;
+        }
     }
  
 }

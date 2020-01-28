@@ -1,3 +1,4 @@
+// LINT_TAG 9D4249144A7EB13417FB3B73CAC9A4DA2E5743EB78AAE8572CCAABBF93779976
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dto;
 
@@ -30,8 +31,9 @@ public class SingleCommonCriteriaLookupDTO extends BaseDTO{
             return;
         }
         this.critCode = (String)queryResult[0];
-        if (queryResult[1] != null)
-            this.critRev = ((BigDecimal)queryResult[1]).longValueExact();
+        if (queryResult[1] != null) {
+            this.critRev = ((BigDecimal) queryResult[1]).longValueExact();
+        }
         this.critDesc = (String)queryResult[2];
         this.originatingBusinessUnit = (String)queryResult[3];
         this.measurementReq = (String)queryResult[4];
@@ -39,20 +41,25 @@ public class SingleCommonCriteriaLookupDTO extends BaseDTO{
         this.specMax = (BigDecimal)queryResult[6];
         this.target = (BigDecimal)queryResult[7];
         this.planCode = (String)queryResult[8];
-        if (queryResult[9] != null)
-            this.percentQty = ((BigDecimal)queryResult[9]).longValueExact();
-        if (queryResult[10] != null)
-            this.instMtsn = ((BigDecimal)queryResult[10]).longValueExact();
+        if (queryResult[9] != null) {
+            this.percentQty = ((BigDecimal) queryResult[9]).longValueExact();
+        }
+        if (queryResult[10] != null) {
+            this.instMtsn = ((BigDecimal) queryResult[10]).longValueExact();
+        }
         this.skillLevel = (String)queryResult[11];
-        if (queryResult[12] != null)
-            this.attachmentGrp = ((BigDecimal)queryResult[12]).longValueExact();
+        if (queryResult[12] != null) {
+            this.attachmentGrp = ((BigDecimal) queryResult[12]).longValueExact();
+        }
         this.measurementType = (String)queryResult[13];
         this.toleranceType = (String)queryResult[14];
         this.preloadQtyType = (String)queryResult[15];
-        if (queryResult[16] != null)
-            this.numberRowsPerPiece = ((BigDecimal)queryResult[16]).longValueExact();
-        if (queryResult[17] != null)
-            this.attachmentGrpViewable = ((BigDecimal)queryResult[17]).longValueExact();
+        if (queryResult[16] != null) {
+            this.numberRowsPerPiece = ((BigDecimal) queryResult[16]).longValueExact();
+        }
+        if (queryResult[17] != null) {
+            this.attachmentGrpViewable = ((BigDecimal) queryResult[17]).longValueExact();
+        }
     }
 
     public String getCritCode() {
