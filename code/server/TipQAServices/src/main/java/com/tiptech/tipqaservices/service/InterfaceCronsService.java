@@ -413,22 +413,22 @@ public class InterfaceCronsService extends InterfaceERPService {
                                     java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
                               }
                           }
-                          
+                         
                           try {
-                            if((emailResponseAssigned != null && emailResponseAssigned.isSentSuccess() && emailResponseAssigned.getLastSuccessfulSentId() != null) || (
-                                    emailResponseAudited != null && emailResponseAudited.isSentSuccess() && emailResponseAudited.getLastSuccessfulSentId() != null) ){
-                               record.setNextEscDate(nextEscDate);
-                               if(emailResponseAssigned.getLastSuccessfulSentId().getLoginid() != null && !emailResponseAssigned.getLastSuccessfulSentId().getLoginid().isEmpty()){
-                                    record.setLastEscLoginid(emailResponseAssigned.getLastSuccessfulSentId().getLoginid());
-                               }else if(emailResponseAudited.getLastSuccessfulSentId().getLoginid() != null && !emailResponseAudited.getLastSuccessfulSentId().getLoginid().isEmpty()){
-                                    record.setLastEscLoginid(emailResponseAudited.getLastSuccessfulSentId().getLoginid());
-                               }
-                               record.setRevision(record.getRevision() + 1);
-                               auditDAO.updateAmRecord(record, false);
-                            }
+                              if ((emailResponseAssigned != null && emailResponseAssigned.isSentSuccess())
+                                      || (emailResponseAudited != null && emailResponseAudited.isSentSuccess())) {
+                                  record.setNextEscDate(nextEscDate);
+                                  if (emailResponseAssigned != null && emailResponseAssigned.getLastSuccessfulSentId() != null && emailResponseAssigned.getLastSuccessfulSentId().getLoginid() != null && !emailResponseAssigned.getLastSuccessfulSentId().getLoginid().isEmpty()) {
+                                      record.setLastEscLoginid(emailResponseAssigned.getLastSuccessfulSentId().getLoginid());
+                                  } else if (emailResponseAudited != null && emailResponseAudited.getLastSuccessfulSentId() != null && emailResponseAudited.getLastSuccessfulSentId().getLoginid() != null && !emailResponseAudited.getLastSuccessfulSentId().getLoginid().isEmpty()) {
+                                      record.setLastEscLoginid(emailResponseAudited.getLastSuccessfulSentId().getLoginid());
+                                  }
+                                  record.setRevision(record.getRevision() + 1);
+                                  auditDAO.updateAmRecord(record, false);
+                              }
                           } catch (Exception ex) {
-                            java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
-                          }                          
+                              java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
+                          }         
                           
                       } else {
                           Long escNotify = amType.getEscNotify()!= null ? amType.getEscNotify() : 0; 
