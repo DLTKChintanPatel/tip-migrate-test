@@ -1,4 +1,4 @@
-// LINT_TAG CAC304AB8AF140F52058EA599ABB1FF03EF8BF222C428A2B4C091617E762B633
+// LINT_TAG F14CC8D5C439930707932E00A345165D2450C66C58F5A9FCF81C9ED537A44467
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -102,6 +102,7 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     private Long taskId;
     private String planningGroup;
     private String task;
+    private String alternate;
     
 
     public String getPlanApprovalStatus() {
@@ -674,5 +675,13 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
 
     public void setPlanRevision(Long planRevision) {
         this.planRevision = (planRevision != null ? planRevision : 0L);
+    }
+
+    public String getAlternate() {
+        return alternate;
+    }
+
+    public void setAlternate(String alternate) {
+        this.alternate = alternate;
     }
 }

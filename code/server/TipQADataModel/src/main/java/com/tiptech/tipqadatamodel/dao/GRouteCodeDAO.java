@@ -1,4 +1,4 @@
-// LINT_TAG B2D9338FD72DEC6FDC92FB71B8DE8930D1CF9EE79979C10EB4CF432EE7C13061
+// LINT_TAG B2F4CB7CFEB9615195C78DF77E2CCF4B966B4E4892FC6E415804B7BCE911031
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -961,8 +961,13 @@ public class GRouteCodeDAO extends BaseDAO{
         query.setMaxResults(1);
         return (GRouteCode) query.uniqueResult();
     }
-    
+
+    //No usage found
     public List<SnSpecInstructions> getSnSpecInstructionsForOperationCode(String operationCode, String partNumber, String partRevision, List<String> businessUnitList) {
+        return getSnSpecInstructionsForOperationCode(operationCode, partNumber, partRevision, businessUnitList, null, null);
+    }
+    
+    public List<SnSpecInstructions> getSnSpecInstructionsForOperationCode(String operationCode, String partNumber, String partRevision, List<String> businessUnitList, String mrpRouteRev, String alternate) {
         List<QueryCondition> conditions = new ArrayList<>();
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         conditions.add(new QueryCondition(ConditionType.EQ, "operationCode", operationCode));
@@ -977,6 +982,16 @@ public class GRouteCodeDAO extends BaseDAO{
             conditions.add(new QueryCondition(ConditionType.EQ, "partRevision", "N/A"));
         } else {
             conditions.add(new QueryCondition(ConditionType.EQ, "partRevision", partRevision));
+        }
+        if(StringHelper.isNullorEmpty(mrpRouteRev)) {
+            conditions.add(new QueryCondition(ConditionType.NULL, "mrpRouteRev", null));
+        } else {
+            conditions.add(new QueryCondition(ConditionType.EQ, "mrpRouteRev", mrpRouteRev));
+        }
+        if(StringHelper.isNullorEmpty(alternate)) {
+            conditions.add(new QueryCondition(ConditionType.NULL, "alternate", null));
+        } else {
+            conditions.add(new QueryCondition(ConditionType.EQ, "alternate", alternate));
         }
         return queryList(SnSpecInstructions.class, conditions);
     }

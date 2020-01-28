@@ -1,4 +1,4 @@
-// LINT_TAG 5AD3426D2C6B91BD1A805EC9D2AD747F28353536A77E1F1CA92C8C06345081D7
+// LINT_TAG C7AB0B7C01E5D881670FD8D36B423CB0C9AC4E86D6F18B6D6866B5BE563494B5
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -1185,15 +1185,17 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append("    JOIN G_ROUTE_OPERATION_STEPS OPS ON SI.OPERATION_CODE = OPS.OPERATION_CODE\n");
         sql.append("    AND OPS.PLAN_NUMBER = SIE.PLAN_NUMBER\n");
         sql.append("    AND OPS.PLAN_REVISION = SIE.PLAN_REVISION\n");
+        sql.append("    AND OPS.BUSINESS_UNIT = SIE.BUSINESS_UNIT\n");
         sql.append("    WHERE OPS.OPERATION_CODE = :operationCode\n");
         sql.append("    AND OPS.PLAN_NUMBER = :planNumber\n");
         sql.append("    AND OPS.PLAN_REVISION = :planRevision\n");
-        
+        sql.append("    AND OPS.BUSINESS_UNIT in :businessUnitList\n");
+
         NativeQuery query = session.createNativeQuery(sql.toString(), SnSpecInstructions.class);
         query.setParameter("planNumber", planNumber);
         query.setParameter("planRevision", PlanRevision);
         query.setParameter("operationCode", operationCode);
-        
+        query.setParameter("businessUnitList", businessUnits);
         List<SnSpecInstructions> snSpecInstructions = query.list();
         
         return snSpecInstructions;       

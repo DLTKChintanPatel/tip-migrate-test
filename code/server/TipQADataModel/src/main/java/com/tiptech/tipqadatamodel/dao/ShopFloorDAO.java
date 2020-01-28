@@ -1,4 +1,4 @@
-// LINT_TAG BF8BD1590FCE84C214FD8CA191D90D726EEC5CBD7490D2A108803CE530123069
+// LINT_TAG 77006FDF6FFADBC4930D1B2B4099EC218BAEF2E6D435C744EE48889D3484D860
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -184,7 +184,8 @@ public class ShopFloorDAO extends BaseDAO {
         sb.append( "G_WORK_ORDERS.PROJECT_ID, \n" );
         sb.append( "G_WORK_ORDERS.TASK_ID, \n" );
         sb.append( "G_WORK_ORDERS.PLANNING_GROUP, \n" );
-        sb.append( "G_PROJECT_TASK.TASK_NAME \n" );
+        sb.append( "G_PROJECT_TASK.TASK_NAME, \n" );
+        sb.append( "G_WORK_ORDERS.ALTERNATE \n" );
         sb.append( "FROM G_WORK_ORDERS \n" );
 
         sb.append( "LEFT JOIN SFE_PRIORITY ON SFE_PRIORITY.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER AND SFE_PRIORITY.BUSINESS_UNIT = G_WORK_ORDERS.BUSINESS_UNIT \n" );
@@ -329,6 +330,7 @@ public class ShopFloorDAO extends BaseDAO {
             }
             dto.setPlanningGroup((String)item[62]);
             dto.setTask((String)item[63]);
+            dto.setAlternate((String) item[64]);
             response.add( dto );
         }
         return response;
@@ -684,6 +686,12 @@ public class ShopFloorDAO extends BaseDAO {
         }
         if (req.getSpecInstRev() != null) {
             cr.add(Restrictions.eq("specInstRev", req.getSpecInstRev()));
+        }
+        if (!isNullorEmpty(req.getMrpRouteRev())) {
+            cr.add(Restrictions.eq("mrpRouteRev", req.getMrpRouteRev()));
+        }
+        if (!isNullorEmpty(req.getAlternate())) {
+            cr.add(Restrictions.eq("alterNate", req.getAlternate()));
         }
     }
     
@@ -1690,6 +1698,14 @@ public class ShopFloorDAO extends BaseDAO {
         if (request.getRouteNumber()!= null) {
              predicates.add(builder.equal(root.get("routeNumber"), request.getRouteNumber()));
         }
+
+        if(!isNullorEmpty(request.getMrpRouteRev())){
+            predicates.add(builder.equal(root.get("mrpRouteRev"), request.getMrpRouteRev()));
+        }
+
+        if(!isNullorEmpty(request.getAlternate())){
+            predicates.add(builder.equal(root.get("alternate"), request.getAlternate()));
+        }
         
         return predicates;
     }
@@ -1895,7 +1911,10 @@ public class ShopFloorDAO extends BaseDAO {
                 + "EXT.PLAN_REVISION, \n"
                 + "EXT.PLAN_APPROVAL_STATUS,\n"
                 + "EXT.APPROVAL_MTSN, \n"
-                + "EXT.ATTACH_GRP_APPR FROM SN_SPEC_INSTRUCTIONS A");
+                + "EXT.ATTACH_GRP_APPR,"
+                + "A.MRP_ROUTE_REV,\n"
+                + "A.ALTERNATE\n"
+                + " FROM SN_SPEC_INSTRUCTIONS A");
         sql.append("        INNER JOIN ( SELECT SPEC_INST_SN, BUSINESS_UNIT, MAX(SPEC_INST_REV) AS SPEC_INST_REV");
         sql.append("        FROM SN_SPEC_INSTRUCTIONS GROUP BY SPEC_INST_SN, BUSINESS_UNIT) B");
         sql.append("        ON A.SPEC_INST_SN = B.SPEC_INST_SN");
@@ -1945,6 +1964,8 @@ public class ShopFloorDAO extends BaseDAO {
             snSpecInstructions.setPlanApprovalStatus((String) item[21]);
             snSpecInstructions.setApprovalMtsn( item[22] == null ? null : ((Number) item[22]).longValue());
             snSpecInstructions.setAttachGrpAppr( item[23] == null ? null : ((Number) item[23]).longValue());
+            snSpecInstructions.setMrpRouteRev((String) item[24]);
+            snSpecInstructions.setAlternate((String) item[25]);
             
             specificInstructions.add(snSpecInstructions);
         }
