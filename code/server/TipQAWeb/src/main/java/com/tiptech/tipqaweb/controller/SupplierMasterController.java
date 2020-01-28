@@ -105,6 +105,8 @@ import com.tiptech.tipqadatamodel.dto.SrQICRanksPreviewRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SrQICRanksPreviewResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ValidateGVendorsRequestDTO;
 import com.tiptech.tipqaservices.dto.SiteDetailsListResultDTO;
+import com.tiptech.tipqaservices.dto.SrQICRanksAuditRequestDTO;
+import com.tiptech.tipqaservices.dto.SrQICRanksAuditResponseDTO;
 import com.tiptech.tipqaservices.dto.ValidateGVendorsResponseDTO;
 import com.tiptech.tipqaservices.service.SupplierSiteMigrationService;
 import java.util.ArrayList;
@@ -784,6 +786,22 @@ public class SupplierMasterController {
         } catch ( Exception e ) {
             logger.error( e.getMessage(), e );
             response = new SrQICRanksSaveResponseDTO();
+            response.setMessage( e.getMessage() );
+        }
+        return response;
+    }
+    
+    @RequestMapping( value = "/sm/getSrQICRanksAudit", method = RequestMethod.PUT )
+    public @ResponseBody
+    SrQICRanksAuditResponseDTO updateSrQICRanks ( @RequestBody SrQICRanksAuditRequestDTO req ) {
+        SrQICRanksAuditResponseDTO response = null;
+        try {
+            if ( req != null ) {
+                response = supplierMasterService.getSrQICRanksAudit( req );
+            }
+        } catch ( Exception e ) {
+            logger.error( e.getMessage(), e );
+            response = new SrQICRanksAuditResponseDTO();
             response.setMessage( e.getMessage() );
         }
         return response;

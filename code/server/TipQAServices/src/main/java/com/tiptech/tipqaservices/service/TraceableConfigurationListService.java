@@ -37,10 +37,12 @@ import com.tiptech.tipqadatamodel.domain.SnLowerLevelExt;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.IpRecMinimalInfoObj;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ReceivingInspectionRecordRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiRecMinimalInfoObj;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.SnUpperLevelDTO;
 import com.tiptech.tipqadatamodel.dto.TcBOMRequestDTO;
@@ -1323,19 +1325,28 @@ public class TraceableConfigurationListService {
             BeanUtils.copyProperties(tempTree, lowerList1);
             tempTree.setParentId(req.getUlsn());
             List<Nonconform> ncList = new ArrayList<>();
+            boolean isNcOpen = false;
+            boolean isIpOpen = false;
+            boolean isRiOpen = false;
             if(StringUtils.isNotEmpty(lowerList1.getLlPartNumber()) || StringUtils.isNotEmpty(lowerList1.getLlSerialNumber()) || StringUtils.isNotEmpty(lowerList1.getLotCode()) || StringUtils.isNotEmpty(lowerList1.getHeatCode()) || StringUtils.isNotEmpty(lowerList1.getDateCode())) {
                 //temp till further requirments 
                 List<Long> ipList = new ArrayList<>();
+                List<IpRecMinimalInfoObj> ipRecList = new ArrayList<>();
                 List<Long> riList = new ArrayList<>();
+                List<RiRecMinimalInfoObj> riRecList = new ArrayList<>();
                 List<Long> tiList = new ArrayList<>();
                 if(!isNullorEmpty(lowerList1.getLlPartNumber()) && (!isNullorEmpty(lowerList1.getLlSerialNumber()) || !isNullorEmpty(lowerList1.getLotCode()) || !isNullorEmpty(lowerList1.getHeatCode()) || !isNullorEmpty(lowerList1.getDateCode()))) {
                     ncList = nonconformanceDAO.getNcList(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit());
                     ipList = itemDAO.getIp(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit());
+                    ipRecList = itemDAO.getIpBasicInfoList(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit());
                     riList = itemDAO.getRi(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit());
+                    riRecList = itemDAO.getRiBasicInfoList(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit());
                     tiList = itemDAO.getTi(lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getLotCode(), lowerList1.getHeatCode(), lowerList1.getDateCode(), lowerList1.getBusinessUnit());
                 }
                 tempChart.setNcCount(ncList.size());
                 tempChart.setClassName("default");
+                tempChart.setNcList(ncList);
+
                 if(ncList.size() > 0) {
                     tempChart.setClassName("hasNc");
                     List<TraceableIndenturedChartView> lastChildren = new ArrayList<>();
@@ -1352,26 +1363,50 @@ public class TraceableConfigurationListService {
                             TraceableIndenturedChartView ncChildChart = new TraceableIndenturedChartView();
                             ncChildChart.setNcCount(ncList.size());
                             ncChildChart.setClassName("CLS".equals(nc.getNcStatus()) ? "isNcButClosed" : "isNcButOpen");
+                            if(!isNcOpen){
+                                isNcOpen = !"CLS".equals(nc.getNcStatus());
+                            }
                             ncChildChart.setNcnumber(nc.getNcnumber());
                             ncChildChart.setNcsn(nc.getNcsn());
                             ncChildChart.setNcStatus(nc.getNcStatus());
                             ncChildChart.setNcWhoResp(nc.getNcWhoResp());
-                            ncChildChart.setDescription(traceableConfigurationChartStgGen(null, null, null, null, 0, 0, 0, 0, null, null, nc.getNcnumber(), nc.getNcStatus(), nc.getNcWhoResp()));
+                            ncChildChart.setDescription(traceableConfigurationChartStgGen(null, null, null, null, 0, 0, 0, 0, null, null, null, null, nc.getNcnumber(), nc.getNcStatus(), nc.getNcWhoResp(), false, false, false));
                             lastChildren.add(ncChildChart);
                         }
                     }
                     tempChart.setChildren(lastChildren);
                 }
                 tempChart.setIpCount(ipList.size());
+                tempChart.setIpsnList(ipList);
+                tempChart.setIpRecList(ipRecList);
+                for(IpRecMinimalInfoObj ipInfo : ipRecList){
+                    if(!isIpOpen){
+                       isIpOpen = !"C".equals(ipInfo.getIpStatus());
+                    }
+                    if(isIpOpen){
+                        break;
+                    }
+                }
                 tempChart.setRiCount(riList.size());
+                tempChart.setRisnList(riList);
+                tempChart.setRiRecList(riRecList);
+                for(RiRecMinimalInfoObj riInfo : riRecList){
+                    if(!isRiOpen){
+                       isRiOpen = !"C".equals(riInfo.getRiStatus());
+                    }
+                    if(isRiOpen){
+                        break;
+                    }
+                }
                 tempChart.setTiCount(tiList.size());
+                tempChart.setTiList(tiList);
             } else {
                 tempChart.setIpCount(0);
                 tempChart.setRiCount(0);
                 tempChart.setTiCount(0);
             }
 
-            tempChart.setDescription(traceableConfigurationChartStgGen(lowerList1.getLlSerialNumber(), lowerList1.getLlPartNumber(), lowerList1.getPartDesc(), null, tempChart.getNcCount(), tempChart.getIpCount(), tempChart.getRiCount(), tempChart.getTiCount(), null, lowerList1.getLotCode(), null, null, null));
+            tempChart.setDescription(traceableConfigurationChartStgGen(lowerList1.getLlSerialNumber(), lowerList1.getLlPartNumber(), lowerList1.getPartDesc(), null, tempChart.getNcCount(), tempChart.getIpCount(), tempChart.getRiCount(), tempChart.getTiCount(), null, lowerList1.getLotCode(), lowerList1.getDateCode(), lowerList1.getHeatCode(), null, null, null, isNcOpen, isIpOpen, isRiOpen));
 
             boolean isSerialized = isNull(lowerList1.getLlSerialNumber()) ? false : true;
             SnUpperLevel upperLevel = itemDAO.getSnUpperLevel(lowerList1.getBusinessUnit(), lowerList1.getLlPartNumber(), lowerList1.getLlSerialNumber(), lowerList1.getTraceBySerialNumber(), lowerList1.getWorkOrder(), null, isSerialized, lowerList1.getLotCode());
@@ -1397,6 +1432,9 @@ public class TraceableConfigurationListService {
             }
         }
 
+        boolean isNcOpen = false;
+        boolean isIpOpen = false;
+        boolean isRiOpen = false;
         if(!isNullorEmpty(req.getUlPartNumber()) && (!isNullorEmpty(req.getUlSerialNumber()) || !isNullorEmpty(req.getUlLotCode()) || !isNullorEmpty(req.getUlHeatCode()) || !isNullorEmpty(req.getUlDateCode()))) {
             //temp till further requirements 
             //List<Long> ncList = itemDAO.getNc(req.getUlPartNumber(), req.getUlSerialNumber(), req.getUlLotCode(), req.getUlHeatCode(), req.getUlDateCode(), req.getBusinessUnit());
@@ -1404,6 +1442,7 @@ public class TraceableConfigurationListService {
             responseChart.setClassName("default");
             List<Nonconform> ncList = nonconformanceDAO.getNcList(req.getUlPartNumber(), req.getUlSerialNumber(), req.getUlLotCode(), req.getUlHeatCode(), req.getUlDateCode(), req.getBusinessUnit());
             responseChart.setNcCount(ncList.size());
+            responseChart.setNcList(ncList);
             if(ncList.size() > 0) {
                 for(Nonconform nc : ncList) {
                     if(!nc.getNcStatus().equals("VD")) {
@@ -1418,11 +1457,14 @@ public class TraceableConfigurationListService {
                         TraceableIndenturedChartView ncChildChart = new TraceableIndenturedChartView();
                         ncChildChart.setNcCount(ncList.size());
                         ncChildChart.setClassName("CLS".equals(nc.getNcStatus()) ? "isNcButClosed" : "isNcButOpen");
+                        if(!isNcOpen){
+                            isNcOpen = !"CLS".equals(nc.getNcStatus());
+                        }
                         ncChildChart.setNcnumber(nc.getNcnumber());
                         ncChildChart.setNcsn(nc.getNcsn());
                         ncChildChart.setNcStatus(nc.getNcStatus());
                         ncChildChart.setNcWhoResp(nc.getNcWhoResp());
-                        ncChildChart.setDescription(traceableConfigurationChartStgGen(null, null, null, null, 0, 0, 0, 0, null, null, nc.getNcnumber(), nc.getNcStatus(), nc.getNcWhoResp()));
+                        ncChildChart.setDescription(traceableConfigurationChartStgGen(null, null, null, null, 0, 0, 0, 0, null, null, null, null, nc.getNcnumber(), nc.getNcStatus(), nc.getNcWhoResp(), false, false, false));
                         chartChildren.add(ncChildChart);
                     }
                 }
@@ -1430,17 +1472,40 @@ public class TraceableConfigurationListService {
             }
             List<Long> ipList = itemDAO.getIp(req.getUlPartNumber(), req.getUlSerialNumber(), req.getUlLotCode(), req.getUlHeatCode(), req.getUlDateCode(), req.getBusinessUnit());
             responseChart.setIpCount(ipList.size());
+            responseChart.setIpsnList(ipList);
+            List<IpRecMinimalInfoObj> ipRecList = itemDAO.getIpBasicInfoList(req.getUlPartNumber(), req.getUlSerialNumber(), req.getUlLotCode(), req.getUlHeatCode(), req.getUlDateCode(), req.getBusinessUnit());
+            responseChart.setIpRecList(ipRecList);
+            for(IpRecMinimalInfoObj ipInfo : ipRecList){
+                if(!isIpOpen){
+                   isIpOpen = !"C".equals(ipInfo.getIpStatus());
+                }
+                if(isIpOpen){
+                    break;
+                }
+            }
             List<Long> riList = itemDAO.getRi(req.getUlPartNumber(), req.getUlSerialNumber(), req.getUlLotCode(), req.getUlHeatCode(), req.getUlDateCode(), req.getBusinessUnit());
             responseChart.setRiCount(riList.size());
+            responseChart.setRisnList(riList);
+            List<RiRecMinimalInfoObj> riRecList = itemDAO.getRiBasicInfoList(req.getUlPartNumber(), req.getUlSerialNumber(), req.getUlLotCode(), req.getUlHeatCode(), req.getUlDateCode(), req.getBusinessUnit());
+            responseChart.setRiRecList(riRecList);
+            for(RiRecMinimalInfoObj riInfo : riRecList){
+                if(!isRiOpen){
+                   isRiOpen = !"C".equals(riInfo.getRiStatus());
+                }
+                if(isRiOpen){
+                    break;
+                }
+            }
             List<Long> tiList = itemDAO.getTi(req.getUlPartNumber(), req.getUlSerialNumber(), req.getUlLotCode(), req.getUlHeatCode(), req.getUlDateCode(), req.getBusinessUnit());
             responseChart.setTiCount(tiList.size());
+            responseChart.setTiList(tiList);
         } else {
             responseChart.setIpCount(0);
             responseChart.setRiCount(0);
             responseChart.setTiCount(0);
         }
 
-        responseChart.setDescription(traceableConfigurationChartStgGen(req.getUlSerialNumber(), req.getUlPartNumber(), null, req.getUlOperation(), responseChart.getNcCount(), responseChart.getIpCount(), responseChart.getRiCount(), responseChart.getTiCount(), req.getWorkOrder(), req.getUlLotCode(), null, null, null));
+        responseChart.setDescription(traceableConfigurationChartStgGen(req.getUlSerialNumber(), req.getUlPartNumber(), null, req.getUlOperation(), responseChart.getNcCount(), responseChart.getIpCount(), responseChart.getRiCount(), responseChart.getTiCount(), req.getWorkOrder(), req.getUlLotCode(), req.getUlDateCode(), req.getUlHeatCode(), null, null, null, isNcOpen, isIpOpen, isRiOpen));
         responseChart.setChildren(chartChildren);
 
         response.setTraceableIndenturedTreeView(responseTree);
@@ -1450,16 +1515,22 @@ public class TraceableConfigurationListService {
         return response;
     }
 
-    public String traceableConfigurationChartStgGen(String sn, String pn, String partDesc, String op, int nc, int ip, int ri, int ti, String wo, String lotCode, String ncnumber, String ncStatus, String ncWhoResp) {
+    public String traceableConfigurationChartStgGen(String sn, String pn, String partDesc, String op, int nc, int ip, int ri, int ti, String wo, String lotCode, String dateCode, String heatCode, String ncnumber, String ncStatus, String ncWhoResp, boolean isNcOpen, boolean isRiOpen, boolean isIpOpen) {
         String response = "";
         if(!isNullorEmpty(sn)) {
             response += ("S/N: " + sn + "</br>");
         }
+        if(!isNullorEmpty(pn)) {
+            response += ("P/N: " + pn + "</br>");
+        }
         if(!isNullorEmpty(lotCode)) {
             response += ("L/C: " + lotCode + "</br>");
         }
-        if(!isNullorEmpty(pn)) {
-            response += ("P/N: " + pn + "</br>");
+        if(!isNullorEmpty(dateCode)) {
+            response += ("D/C: " + dateCode + "</br>");
+        }
+        if(!isNullorEmpty(heatCode)) {
+            response += ("H/C: " + heatCode + "</br>");
         }
         if(!isNullorEmpty(partDesc)) {
             response += (partDesc + "</br>");
@@ -1469,16 +1540,52 @@ public class TraceableConfigurationListService {
 //        }
 
         if(ip > 0) {
-            response += ("IP Count: " + ip + "</br>");
+            if(isIpOpen){
+                    response += ("<span class=\"left-menu-icon ip-icon\">" +
+        "                           <img src=\"images/icons/red_icons/ip_inspection_red.png\" style=\"cursor: pointer!important\" title=\"In-Process Inspection\">" +
+        "                         </span>");
+            }
+            else{
+                    response += ("<span class=\"left-menu-icon ip-icon\">" +
+        "                           <img src=\"images/icons/green_icons/ip_inspection_green.png\" style=\"cursor: pointer!important\" title=\"In-Process Inspection\">" +
+        "                         </span>");
+            }
         }
         if(ti > 0) {
-            response += ("T/I Count: " + ti + "</br>");
+//            if(isIpOpen){
+                    response += ("<span class=\"left-menu-icon ti-icon\">" +
+        "                            <img src=\"images/icons/serialized_inspection.png\" title=\"Test Inspection\">" +
+        "                        </span>");
+//            }
+//            else{
+//                    response += ("<span class=\"left-menu-icon ti-icon\">" +
+//        "                            <img src=\"images/icons/green_icons/serialized_inspection_green.png\" title=\"Test Inspection\">" +
+//        "                        </span>");
+//            }
         }
         if(ri > 0) {
-            response += ("R/I Count: " + ri + "</br>");
+            if(isRiOpen){
+                    response += ("<span class=\"left-menu-icon ri-icon\">" +
+        "                            <img src=\"images/icons/red_icons/receiving_inspection_red.png\" style=\"cursor: pointer!important\" title=\"Receiving Inspection\">" +
+        "                         </span>");
+            }
+            else{
+                    response += ("<span class=\"left-menu-icon ri-icon\">" +
+        "                            <img src=\"images/icons/green_icons/receiving_inspection_green.png\" style=\"cursor: pointer!important\" title=\"Receiving Inspection\">" +
+        "                         </span>");
+            }
         }
         if(nc > 0) {
-            response += ("NC Count: " + nc + "</br>");
+            if(isNcOpen){
+                     response += ("<span class=\"left-menu-icon nc-icon\">" +
+        "                            <img src=\"images/icons/red_icons/nonconformance_red.png\" style=\"cursor: pointer!important\" title=\"Nonconformance\">" +
+        "                        </span>");
+            }
+            else{
+                    response += ("<span class=\"left-menu-icon nc-icon\">" +
+        "                            <img src=\"images/icons/green_icons/nonconformance_green.png\" style=\"cursor: pointer!important\" title=\"Nonconformance\">" +
+        "                        </span>");
+            }
         }
 //        if(wo != null){
 //            response += ("</br>" + "Work Order: " + wo + "</br>"); 
@@ -1493,7 +1600,7 @@ public class TraceableConfigurationListService {
         if(!isNullorEmpty(ncWhoResp)) {
             response += ("Assigned To: " + ncWhoResp + "</br>");
         }
-
+        
         return response;
     }
 

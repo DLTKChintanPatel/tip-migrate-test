@@ -16,13 +16,14 @@ public class DMDocumentQueryRequestDTO {
     
     private String loginId;
     private String businessUnit;
-    private long dmsn;
+    private String dmsn;
     private String documentIdentifier;
     private String docTitle;
     private String dmReferenceDoc;
     private String dmTypeCode;
     private String dmCategory;
     private String deptNumber;
+    private String assignedTo;
     //customer
     private String docAuthor;
     private String owner;
@@ -48,6 +49,14 @@ public class DMDocumentQueryRequestDTO {
     private String isOwnedByParent;
     private String isForAttachmentBar;
 
+    public String getAssignedTo() {
+        return assignedTo;
+    }
+
+    public void setAssignedTo(String assignedTo) {
+        this.assignedTo = assignedTo;
+    }
+
     public String getLoginId() {
         return loginId;
     }
@@ -64,11 +73,11 @@ public class DMDocumentQueryRequestDTO {
         this.businessUnit = businessUnit;
     }
 
-    public long getDmsn() {
+    public String getDmsn() {
         return dmsn;
     }
 
-    public void setDmsn(long dmsn) {
+    public void setDmsn(String dmsn) {
         this.dmsn = dmsn;
     }
 
