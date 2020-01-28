@@ -1,4 +1,4 @@
-// LINT_TAG 2C01659191EA85D2251602F0FF1880452425F23F8FE57C5AE776568EE2EEDBFB
+// LINT_TAG D0E1CF6C53902FB37867C5F872EEFF0FD24FD5F9C5E6D919E0562568898B1C27
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -69,9 +69,7 @@ public class AuditProcessReportService {
     
     @Autowired
     private AuditService auditService;
-    
-    @Autowired
-    private AttachmentsDAO attachmentsDAO;
+
     
     @Autowired
     private UserInfo userInfo;
@@ -92,7 +90,6 @@ public class AuditProcessReportService {
         properties = new Properties();
         properties.load(fileInput);
         HashMap<String, String> propertyHasMap = new HashMap<String, String>();
-        ObjectMapper mapper = new ObjectMapper();
         try {    
             Enumeration enuKeys = properties.keys();
             while (enuKeys.hasMoreElements()) {

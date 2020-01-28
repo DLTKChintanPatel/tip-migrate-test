@@ -95,12 +95,12 @@ public class ViewConfigurationDAO extends BaseDAO {
 
         if (includeNC) {//If request is to include NC data:
             //Add nonconformance data to the response.
-            response.addAll(getNonconformanceData(ulsn, businessUnit, serialNumber, partNumber, workOrder, substWorkOrder, upperLotCode, upperHeatCode, receiverNumber, snOrSnPn, includeNC, showAllNC));
+            response.addAll(getNonconformanceData(ulsn, businessUnit, serialNumber, partNumber, workOrder, upperLotCode, upperHeatCode, receiverNumber, snOrSnPn, showAllNC));
         }
 
         //Combine these two. 
-        String iUlsn = getIUlsn(businessUnit, serialNumber, partNumber, workOrder, substWorkOrder, upperLotCode);
-        String iUlRev = getIUlRev(businessUnit, serialNumber, partNumber, workOrder, substWorkOrder, upperLotCode);
+        String iUlsn = getIUlsn(businessUnit, serialNumber, partNumber, workOrder, upperLotCode);
+        String iUlRev = getIUlRev(businessUnit, serialNumber, partNumber, workOrder, upperLotCode);
 
         //Create new query:
         Session session = sessionFactory.getCurrentSession();
@@ -171,7 +171,7 @@ public class ViewConfigurationDAO extends BaseDAO {
         return value;
     }
 
-    private List<ViewConfigurationDTO> getNonconformanceData(Long ulsn, String businessUnit, String serialNumber, String partNumber, String workOrder, String substWorkOrder, String upperLotCode, String upperHeatCode, String receiverNumber, String snOrSnPn, Boolean includeNC, Boolean showAllNC) throws Exception {
+    private List<ViewConfigurationDTO> getNonconformanceData(Long ulsn, String businessUnit, String serialNumber, String partNumber, String workOrder,  String upperLotCode, String upperHeatCode, String receiverNumber, String snOrSnPn, Boolean showAllNC) throws Exception {
         List<ViewConfigurationDTO> response = new ArrayList();
         Long maxUlsn = getMaxUlsn();
         //Get current session and create query:
@@ -289,7 +289,7 @@ public class ViewConfigurationDAO extends BaseDAO {
         return (String) query.uniqueResult();
     }
 
-    private String getIUlsn(String businessUnit, String serialNumber, String partNumber, String workOrder, String substWorkOrder, String upperLotCode) throws Exception {
+    private String getIUlsn(String businessUnit, String serialNumber, String partNumber, String workOrder, String upperLotCode) throws Exception {
         //Create new query:
         StringBuilder sql = new StringBuilder();
         sql.append("SELECT ULSN \n");
@@ -336,7 +336,7 @@ public class ViewConfigurationDAO extends BaseDAO {
         return ulsn;
     }
 
-    private String getIUlRev(String businessUnit, String serialNumber, String partNumber, String workOrder, String substWorkOrder, String upperLotCode) throws Exception {
+    private String getIUlRev(String businessUnit, String serialNumber, String partNumber, String workOrder, String upperLotCode) throws Exception {
         //Create new query:
         StringBuilder sql = new StringBuilder();
         sql.append("SELECT UL_REV \n");

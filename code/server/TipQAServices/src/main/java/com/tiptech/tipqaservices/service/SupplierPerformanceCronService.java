@@ -1,4 +1,4 @@
-// LINT_TAG 18B511212915D397F5981B832215FD9007085D98752EAE30C0AB63454C07DCBE
+// LINT_TAG 4FC24223C708E713949204325E7A299E8010D50B14EB2755F5AAD7429DC9A14B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -34,12 +34,6 @@ public class SupplierPerformanceCronService {
     
     final static Logger logger = LogManager.getLogger(SupplierPerformanceCronService.class);
 
-    @Autowired
-    private BusinessUnitDAO businessUnitDao;
-
-    @Autowired
-    private BusinessUnitService businessUnitService;
-    
     @Autowired
     private SupplierPerformanceCronDAO supplierPerformanceCronDAO;
     

@@ -1,4 +1,4 @@
-// LINT_TAG 6CD5463AF16589AB0F559526E9A642DD7E339F6F5E2A50A47FD0C557C5E68493
+// LINT_TAG D646293FCC26664669FC8D61CCA6339F805D3DD8E92F207844E5BE0F87D68817
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -156,14 +156,12 @@ public class SupplierRatingAgentService {
     public void startScheduled(SupplierPerformanceRequestDTO data) throws Exception{
 
         ScheduledExecutorService executor = scheduledTaskExecutorService.getInstance();
-        Map<Future<SupplierPerformanceResponseDTO>, Callable<SupplierPerformanceResponseDTO>> scheduledMap = new HashMap<>();
    
 /**     Executor service can accept runnable or callable, in this case I am using callable    **/
 //        ratingConfig = "{\"TSRMnthRsltOptions.Data\":{\"CalcTypeSet\":\"[ctVendor,ctPartNumber]\",\"SupplierNum\":\"MBUVENDOR\",\"PartNum\":\"11111\",\"CommCode\":\"\",\"PrintGrp\":\"\",\"MM\":\"01\",\"YYYY\":\"2015\",\"EndMM\":\"02\",\"EndYYYY\":\"2015\",\n" +
 //                        "\"RatingType\":\"ALL\",\"DateGreater\":\"1899-12-30\",\"DateLess\":\"1899-12-30\",\"MonthBtns\":\"trbRange\",\"WhatIf\":false,\"SRCategory\":\"\",\"SRCategory_Partnbr\":\"DEFAULT\",\"SRCategory_CommRef\":\"DEFAULT\",\n" +
 //                        "\"SiteLevelRating\":false,\"SiteCode\":\"\",\"IncludeChildSuppliers\":false,\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"mob\",\"ErrorLoggingName\":\"Warnings\"}}";
 
-        List<Future<SupplierPerformanceResponseDTO>> futures = new ArrayList<Future<SupplierPerformanceResponseDTO>>(10);
         
         SupplierMonthlyResultOptions supplierMonthlyResultOptions = getSuppliersRatingConfig(data);
         

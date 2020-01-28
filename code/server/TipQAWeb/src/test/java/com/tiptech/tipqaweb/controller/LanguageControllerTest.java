@@ -1,4 +1,4 @@
-// LINT_TAG FE498DD9F380E9F45752B4806C4E9189B14C43DC8BD465A4B947EC68C43404F1
+// LINT_TAG F89746A6B0ABAE93B3B4C2CE19447CCE4806DD3A9E18F5D7396A9C2095A2CD4B
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqaservices.dto.GetLanguagePreferanceRequestDTO;
@@ -81,7 +81,6 @@ public class LanguageControllerTest {
             //Arrange
             UpdateLanguagePreferanceRequestDTO req = null;
             LanguageController instance = new LanguageController();
-            UpdateLanguagePreferanceResponseDTO expResult = null;
 
             //Act
             UpdateLanguagePreferanceResponseDTO result = instance.updateLanguage(req);

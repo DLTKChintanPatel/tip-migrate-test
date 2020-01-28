@@ -1,3 +1,4 @@
+// LINT_TAG 2A764650B07D1C8DB587420DA5E93BFB5D5409B981966CE4FC8FE7F3EA295EAD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,8 +14,7 @@ import java.util.List;
  */
 
 public class PartStatusMassUpdateResponseDTO extends BaseDTO {
-    
-    private String message;
+
     private List<PartStatusSaveResponseDTO> partStatusSaveResponseDTOList;
 
     public PartStatusMassUpdateResponseDTO() {

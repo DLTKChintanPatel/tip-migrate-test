@@ -1,4 +1,4 @@
-// LINT_TAG F38FB583793DD9FC78DD11900EF5AA89266BADF5C5100D6469CD8236A7038688
+// LINT_TAG 5A77E8D2F65B83D3D9A489F621186643622DFF866ABFF462E6BD0460669D399E
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqaservices.dto.DuplicateSrCategoryResponseDTO;
@@ -87,7 +87,6 @@ public class SupplierCategoryControllerTest {
             //Arrange
             SrCategoryListRequestDTO request = new SrCategoryListRequestDTO();
             SupplierCategoryController instance = new SupplierCategoryController();
-            SrCategoryListResponseDTO expResult = null;
 
             //Act
             SrCategoryListResponseDTO result = instance.getSupplierCategoryList(request);

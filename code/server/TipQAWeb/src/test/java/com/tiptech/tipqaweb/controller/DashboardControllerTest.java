@@ -1,4 +1,4 @@
-// LINT_TAG 1DA431FC53B45C619C48668A0C20DFB7B458CB8F089B194DAB0E7B957360C7A7
+// LINT_TAG 5A33E6CBD682DA301C172C8E6101593E5A55C24EAE75BF43435F386C4D3A0DAE
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.ChartDTO;
@@ -31,21 +31,21 @@ public class DashboardControllerTest {
     private String resultValue;
     private final String expValue = "request expects a value for the following";
 
-    private final String testGetDatasets = "testGetDatasets";
-    private final String testGetDataset = "testGetDataset";
-    private final String testDeleteDataset = "testDeleteDataset";
-    private final String testSaveDataset = "testSaveDataset";
-    private final String testUpdateDataset = "testUpdateDataset";
-    private final String testGetChart = "testGetChart";
-    private final String testSaveChart = "testSaveChart";
-    private final String testUpdateChart = "testUpdateChart";
-    private final String testGetCharts = "testGetCharts";
-    private final String testListAllCharts = "testListAllCharts";
-    private final String testGetDashboardPreferences = "testGetDashboardPreferences";
-    private final String testDisableChart = "testDisableChart";
-    private final String testAddChartToDashboard = "testAddChartToDashboard";
-    private final String testRemoveChartFromDashboard = "testRemoveChartFromDashboard";
-    private final String testAssignChartToChart = "testAssignChartToChart";
+//    private final String testGetDatasets = "testGetDatasets";
+//    private final String testGetDataset = "testGetDataset";
+//    private final String testDeleteDataset = "testDeleteDataset";
+//    private final String testSaveDataset = "testSaveDataset";
+//    private final String testUpdateDataset = "testUpdateDataset";
+//    private final String testGetChart = "testGetChart";
+//    private final String testSaveChart = "testSaveChart";
+//    private final String testUpdateChart = "testUpdateChart";
+//    private final String testGetCharts = "testGetCharts";
+//    private final String testListAllCharts = "testListAllCharts";
+//    private final String testGetDashboardPreferences = "testGetDashboardPreferences";
+//    private final String testDisableChart = "testDisableChart";
+//    private final String testAddChartToDashboard = "testAddChartToDashboard";
+//    private final String testRemoveChartFromDashboard = "testRemoveChartFromDashboard";
+//    private final String testAssignChartToChart = "testAssignChartToChart";
     private final String testLoadChartData = "testLoadChartData";
     private final String testDrillDownChart = "testDrillDownChart";
     private final String testGetQueryTypes = "testGetQueryTypes";
@@ -53,7 +53,7 @@ public class DashboardControllerTest {
     private final String testGetFieldsOperators = "testGetFieldsOperators";
     private final String testGetSupplierRatingSummary = "testGetSupplierRatingSummary";
 
-    private final String nullRequest = "_NullRequest";
+//    private final String nullRequest = "_NullRequest";
     private final String emptyRequest = "_EmptyRequest";
 
     private final String testPassed = " Test Passed!";
@@ -340,11 +340,11 @@ public class DashboardControllerTest {
     public void testLoadChartData_EmptyRequest() {
         try {
             //Arrange
-            DashboardQueryDTO request = new DashboardQueryDTO();
-        DashboardController instance = new DashboardController();
-            
-            //Act
-            List<Map<String, Object>> result = instance.loadChartData(request);
+//            DashboardQueryDTO request = new DashboardQueryDTO();
+//            DashboardController instance = new DashboardController();
+//
+//            //Act
+//            List<Map<String, Object>> result = instance.loadChartData(request);
             //resultValue = result.getMessage();
 
             //Assert
@@ -478,11 +478,11 @@ public class DashboardControllerTest {
     public void testGetFieldsForQueryType_EmptyRequest() {
         try {
             //Arrange
-            DashboardQueryDTO request = new DashboardQueryDTO();
-            DashboardController instance = new DashboardController();
-
-            //Act
-            List<QFieldDTO> result = instance.getFieldsForQueryType(request);
+//            DashboardQueryDTO request = new DashboardQueryDTO();
+//            DashboardController instance = new DashboardController();
+//
+//            //Act
+//            List<QFieldDTO> result = instance.getFieldsForQueryType(request);
 
             //resultValue = result.getMessage();
             //Assert

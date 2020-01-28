@@ -1,4 +1,4 @@
-// LINT_TAG AFF79E010D76B9AD758E29932DC840C7B6D5C6CC2B313498ED3E65C57EFDCD34
+// LINT_TAG 9C39B9319A3198FCFAD994B0923EC6ED4785DD05F0AFFCC4E1C986343F392E38
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqaservices.dto.WOStatusRequestDTO;
@@ -27,7 +27,7 @@ public class WOStatusControllerTest {
     private final String testGetWOStatus = "testGetWOStatus";
     private final String testGetWOHasRepairOrder = "testGetWOHasRepairOrder";
 
-    private final String nullRequest = "_NullRequest";
+//    private final String nullRequest = "_NullRequest";
     private final String emptyRequest = "_EmptyRequest";
 
     private final String testPassed = " Test Passed!";
