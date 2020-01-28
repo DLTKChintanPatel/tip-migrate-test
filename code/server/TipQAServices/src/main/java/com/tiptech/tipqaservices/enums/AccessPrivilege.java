@@ -1,3 +1,4 @@
+// LINT_TAG 98ED54BA4B3B2DC09AE2322C984FD68C1523905F9F01D1AFE0F1E981652AC632
 package com.tiptech.tipqaservices.enums;
 
 public enum AccessPrivilege {
@@ -31,10 +32,8 @@ public enum AccessPrivilege {
     public static AccessPrivilege getBestAccess(AccessPrivilege currentAP, AccessPrivilege newAP) {
         //TODO should we handle case where currentAP is null?
         AccessPrivilege result = currentAP;
-        if (currentAP != null && newAP != null) {
-            if (newAP.compareTo(currentAP) > 0) {
+        if (currentAP != null && newAP != null && newAP.compareTo(currentAP) > 0) {
                 result = newAP;
-            }
         }
         return result;
     }

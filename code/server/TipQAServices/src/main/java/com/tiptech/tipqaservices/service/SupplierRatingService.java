@@ -1,3 +1,4 @@
+// LINT_TAG 9123B35D0276FBCFD107C882A5469E2054B4D7DDB6E557A9FA9174DFDAAB01C6
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.SupplierRatingDAO;
@@ -96,12 +97,11 @@ public class SupplierRatingService {
     private BigDecimal calcPercentage(BigDecimal total, BigDecimal value) {
         BigDecimal percentage = BigDecimal.ZERO;
         BigDecimal pct = new BigDecimal(100);
-        if(total != null && value != null){
-            if (value.compareTo(BigDecimal.ZERO) > 0 && total.compareTo(BigDecimal.ZERO) > 0) {
+        if(total != null && value != null &&
+             (value.compareTo(BigDecimal.ZERO) > 0 && total.compareTo(BigDecimal.ZERO) > 0)) {
               percentage = value.divide(total, 2, RoundingMode.HALF_UP);
               percentage = percentage.multiply(pct);
               percentage.setScale(2, BigDecimal.ROUND_HALF_UP);
-            }
         }
         return percentage;
     }
