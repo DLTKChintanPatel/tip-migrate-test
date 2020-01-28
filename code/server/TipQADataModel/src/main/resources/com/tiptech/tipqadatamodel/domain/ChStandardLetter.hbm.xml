@@ -131,13 +131,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "CH_STANDARD_LETTER_TRG" 
+        CREATE OR REPLACE TRIGGER "CH_STANDARD_LETTER_TRG" 
       BEFORE INSERT ON CH_STANDARD_LETTER
       FOR EACH ROW 
        WHEN ((NEW.CH_STANDARD_LETTER_PK IS NULL) OR (NEW.CH_STANDARD_LETTER_PK &lt; 1)) BEGIN
         :NEW.CH_STANDARD_LETTER_PK := CH_STANDARD_LETTER_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "CH_STANDARD_LETTER_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

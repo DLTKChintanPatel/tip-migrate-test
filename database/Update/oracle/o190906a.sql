@@ -15,6 +15,8 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  table_exists exception;
+  pragma exception_init(table_exists, -942);
 BEGIN
   filename := 'o190906a';
   res := update_begin_step(filename, '7.10.11');
@@ -29,7 +31,8 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AAT_IN_TRG
 		BEFORE INSERT ON AAT_IN
 		FOR EACH ROW 
@@ -37,8 +40,13 @@ BEGIN
 		BEGIN
 		  :NEW.AAT_IN_PK := AAT_IN_SQN.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AAT_OUT_TRG
 		BEFORE INSERT ON AAT_OUT
 		FOR EACH ROW 
@@ -46,8 +54,13 @@ BEGIN
 		BEGIN
 		  :NEW.AAT_OUT_PK := AAT_OUT_SQN.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AC_CRIT_ATTACH_TRG
 		BEFORE INSERT ON AC_CRIT_ATTACH
 		FOR EACH ROW 
@@ -55,8 +68,13 @@ BEGIN
 		BEGIN
 		  :NEW.AC_CRIT_ATTACH_PK := AC_CRIT_ATTACH_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AC_EXPORT_LICENSE_TRG
 		BEFORE INSERT ON AC_EXPORT_LICENSE
 		FOR EACH ROW 
@@ -64,8 +82,13 @@ BEGIN
 		BEGIN
 		  :NEW.AC_EXPORT_LICENSE_PK := AC_EXPORT_LICENSE_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AC_EXPORT_LICENSE_AUDIT_TRG
 		BEFORE INSERT ON AC_EXPORT_LICENSE_AUDIT
 		FOR EACH ROW 
@@ -73,8 +96,13 @@ BEGIN
 		BEGIN
 		  :NEW.AC_EXPORT_LICENSE_AUDIT_PK := AC_EXPORT_LICENSE_AUDIT_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AC_EXPORT_LICENSE_DETAIL_TRG
 		BEFORE INSERT ON AC_EXPORT_LICENSE_DETAIL
 		FOR EACH ROW 
@@ -82,8 +110,13 @@ BEGIN
 		BEGIN
 		  :NEW.AC_EXPORT_LICENSE_DETAIL_PK := AC_EXPORT_LICENSE_DETAIL_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AC_EXPORT_LIC_DETAIL_AUDIT_TRG
 		BEFORE INSERT ON AC_EXPORT_LICENSE_DETAIL_AUDIT
 		FOR EACH ROW 
@@ -91,8 +124,13 @@ BEGIN
 		BEGIN
 		  :NEW.AC_EXPORT_LIC_DETAIL_AUDIT_PK := AC_EXPORT_LIC_DETAIL_AUDIT_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AC_GRP_TO_ATTACH_TRG
 		BEFORE INSERT ON AC_GRP_TO_ATTACH
 		FOR EACH ROW 
@@ -100,8 +138,13 @@ BEGIN
 		BEGIN
 		  :NEW.AC_GRP_TO_ATTACH_PK := AC_GRP_TO_ATTACH_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AC_GT_ACCESS_TRG
 		BEFORE INSERT ON AC_GT_ACCESS
 		FOR EACH ROW 
@@ -109,8 +152,13 @@ BEGIN
 		BEGIN
 		  :NEW.AC_GT_ACCESS_PK := AC_GT_ACCESS_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AC_GT_TRANS_ACCESS_TRG
 		BEFORE INSERT ON AC_GT_TRANS_ACCESS
 		FOR EACH ROW 
@@ -118,8 +166,13 @@ BEGIN
 		BEGIN
 		  :NEW.AC_GT_TRANS_ACCESS_PK := AC_GT_TRANS_ACCESS_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AC_IDS_TRG
 		BEFORE INSERT ON AC_IDS
 		FOR EACH ROW 
@@ -127,8 +180,13 @@ BEGIN
 		BEGIN
 		  :NEW.AC_IDS_PK := AC_IDS_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AC_IDS_AUDIT_TRG
 		BEFORE INSERT ON AC_IDS_AUDIT
 		FOR EACH ROW 
@@ -136,8 +194,13 @@ BEGIN
 		BEGIN
 		  :NEW.AC_IDS_AUDIT_PK := AC_IDS_AUDIT_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AC_IDS_BUM_TRG
 		BEFORE INSERT ON AC_IDS_BUM
 		FOR EACH ROW 
@@ -145,7 +208,13 @@ BEGIN
 		BEGIN
 		  :NEW.AC_IDS_BUM_PK := AC_IDS_BUM_SEQ.NEXTVAL; 
 		END;'; 
-		Execute Immediate
+    exception
+	 WHEN table_exists THEN
+	  NULL;
+	end;
+	
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AC_IDS_BUM_AUDIT_TRG
 		BEFORE INSERT ON AC_IDS_BUM_AUDIT
 		FOR EACH ROW 
@@ -153,8 +222,13 @@ BEGIN
 		BEGIN
 		  :NEW.AC_IDS_BUM_AUDIT_PK := AC_IDS_BUM_AUDIT_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AC_ID_COUNTRY_CODE_REL_TRG
 		BEFORE INSERT ON AC_ID_COUNTRY_CODE_REL
 		FOR EACH ROW 
@@ -162,8 +236,13 @@ BEGIN
 		BEGIN
 		  :NEW.AC_ID_COUNTRY_CODE_REL_PK := AC_ID_COUNTRY_CODE_REL_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AC_ID_CNTRY_CODE_REL_AUDIT_TRG
 		BEFORE INSERT ON AC_ID_COUNTRY_CODE_REL_AUDIT
 		FOR EACH ROW 
@@ -171,8 +250,13 @@ BEGIN
 		BEGIN
 		  :NEW.AC_ID_CNTRY_CODE_REL_AUDIT_PK := AC_ID_CNTRY_CODE_REL_AUDIT_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AC_ID_SECGRP_REL_TRG
 		BEFORE INSERT ON AC_ID_SECGRP_REL
 		FOR EACH ROW 
@@ -180,8 +264,13 @@ BEGIN
 		BEGIN
 		  :NEW.AC_ID_SECGRP_REL_PK := AC_ID_SECGRP_REL_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AC_ID_SECGRP_REL_AUDIT_TRG
 		BEFORE INSERT ON AC_ID_SECGRP_REL_AUDIT
 		FOR EACH ROW 
@@ -189,8 +278,13 @@ BEGIN
 		BEGIN
 		  :NEW.AC_ID_SECGRP_REL_AUDIT_PK := AC_ID_SECGRP_REL_AUDIT_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AC_ID_SUPPLIER_REL_TRG
 		BEFORE INSERT ON AC_ID_SUPPLIER_REL
 		FOR EACH ROW 
@@ -198,8 +292,13 @@ BEGIN
 		BEGIN
 		  :NEW.AC_ID_SUPPLIER_REL_PK :=  AC_ID_SUPPLIER_REL_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AC_ID_SUPPLIER_REL_AUDIT_TRG
 		BEFORE INSERT ON AC_ID_SUPPLIER_REL_AUDIT
 		FOR EACH ROW 
@@ -207,8 +306,13 @@ BEGIN
 		BEGIN
 		  :NEW.AC_ID_SUPPLIER_REL_AUDIT_PK :=  AC_ID_SUPPLIER_REL_AUDIT_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AC_MEMO_HIST_TRG
 		BEFORE INSERT ON AC_MEMO_HIST
 		FOR EACH ROW 
@@ -216,8 +320,13 @@ BEGIN
 		BEGIN
 		  :NEW.AC_MEMO_HIST_PK := AC_MEMO_HIST_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AC_MEMO_TEXT_TRG
 		BEFORE INSERT ON AC_MEMO_TEXT
 		FOR EACH ROW 
@@ -225,8 +334,13 @@ BEGIN
 		BEGIN
 		  :NEW.AC_MEMO_TEXT_PK := AC_MEMO_TEXT_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AC_MENU_TRG
 		BEFORE INSERT ON AC_MENU
 		FOR EACH ROW 
@@ -234,8 +348,13 @@ BEGIN
 		BEGIN
 		  :NEW.AC_MENU_PK := AC_MENU_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AC_MODULE_ACCESS_TRG
 		BEFORE INSERT ON AC_MODULE_ACCESS
 		FOR EACH ROW 
@@ -243,8 +362,13 @@ BEGIN
 		BEGIN
 		  :NEW.AC_MODULE_ACCESS_PK := AC_MODULE_ACCESS_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AC_PERSONNEL_TITLE_TRG
 		BEFORE INSERT ON AC_PERSONNEL_TITLE
 		FOR EACH ROW 
@@ -252,8 +376,13 @@ BEGIN
 		BEGIN
 		  :NEW.AC_PERSONNEL_TITLE_PK := AC_PERSONNEL_TITLE_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AC_PWADMIN_TRG
 		BEFORE INSERT ON AC_PWADMIN
 		FOR EACH ROW 
@@ -261,8 +390,13 @@ BEGIN
 		BEGIN
 		  :NEW.AC_PWADMIN_PK := AC_PWADMIN_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AC_SECURITY_GROUP_TRG
 		BEFORE INSERT ON AC_SECURITY_GROUP
 		FOR EACH ROW 
@@ -270,8 +404,13 @@ BEGIN
 		BEGIN
 		  :NEW.AC_SECURITY_GROUP_PK := AC_SECURITY_GROUP_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AM_ATTACHMENTS_TRG
 		BEFORE INSERT ON AM_ATTACHMENTS
 		FOR EACH ROW 
@@ -279,8 +418,13 @@ BEGIN
 		BEGIN
 		  :NEW.AM_ATTACHMENTS_PK := AM_ATTACHMENTS_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AM_ATTACH_HIST_TRG
 		BEFORE INSERT ON AM_ATTACH_HIST
 		FOR EACH ROW 
@@ -288,8 +432,13 @@ BEGIN
 		BEGIN
 		  :NEW.AM_ATTACH_HIST_PK := AM_ATTACH_HIST_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AM_AUDIT_COST_TRG
 		BEFORE INSERT ON AM_AUDIT_COST
 		FOR EACH ROW 
@@ -297,8 +446,13 @@ BEGIN
 		BEGIN
 		  :NEW.AM_AUDIT_COST_PK := AM_AUDIT_COST_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AM_AUDIT_REPORT_TRG
 		BEFORE INSERT ON AM_AUDIT_REPORT
 		FOR EACH ROW 
@@ -306,8 +460,13 @@ BEGIN
 		BEGIN
 		  :NEW.AM_AUDIT_REPORT_PK := AM_AUDIT_REPORT_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AM_AUDIT_TO_COMM_TRG
 		BEFORE INSERT ON AM_AUDIT_TO_COMM
 		FOR EACH ROW 
@@ -315,8 +474,13 @@ BEGIN
 		BEGIN
 		  :NEW.AM_AUDIT_TO_COMM_PK := AM_AUDIT_TO_COMM_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AM_AUDIT_TO_CRIT_TRG
 		BEFORE INSERT ON AM_AUDIT_TO_CRIT
 		FOR EACH ROW 
@@ -324,8 +488,13 @@ BEGIN
 		BEGIN
 		  :NEW.AM_AUDIT_TO_CRIT_PK := AM_AUDIT_TO_CRIT_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AM_AUDIT_TO_PGRP_TRG
 		BEFORE INSERT ON AM_AUDIT_TO_PGRP
 		FOR EACH ROW 
@@ -333,8 +502,13 @@ BEGIN
 		BEGIN
 		  :NEW.AM_AUDIT_TO_PGRP_PK := AM_AUDIT_TO_PGRP_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AM_AUDIT_TO_PN_TRG
 		BEFORE INSERT ON AM_AUDIT_TO_PN
 		FOR EACH ROW 
@@ -342,8 +516,13 @@ BEGIN
 		BEGIN
 		  :NEW.AM_AUDIT_TO_PN_PK := AM_AUDIT_TO_PN_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AM_AUDIT_TO_PROC_TRG
 		BEFORE INSERT ON AM_AUDIT_TO_PROC
 		FOR EACH ROW 
@@ -351,8 +530,13 @@ BEGIN
 		BEGIN
 		  :NEW.AM_AUDIT_TO_PROC_PK := AM_AUDIT_TO_PROC_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AM_COMM_CRIT_TRG
 		BEFORE INSERT ON AM_COMM_CRIT
 		FOR EACH ROW 
@@ -360,8 +544,13 @@ BEGIN
 		BEGIN
 		  :NEW.AM_COMM_CRIT_PK := AM_COMM_CRIT_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AM_COMM_TO_CRIT_TRG
 		BEFORE INSERT ON AM_COMM_TO_CRIT
 		FOR EACH ROW 
@@ -369,8 +558,13 @@ BEGIN
 		BEGIN
 		  :NEW.AM_COMM_TO_CRIT_PK := AM_COMM_TO_CRIT_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AM_CRITERIA_TRG
 		BEFORE INSERT ON AM_CRITERIA
 		FOR EACH ROW 
@@ -378,8 +572,13 @@ BEGIN
 		BEGIN
 		  :NEW.AM_CRITERIA_PK := AM_CRITERIA_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AM_CRIT_ATTACH_TRG
 		BEFORE INSERT ON AM_CRIT_ATTACH
 		FOR EACH ROW 
@@ -387,8 +586,13 @@ BEGIN
 		BEGIN
 		  :NEW.AM_CRIT_ATTACH_PK := AM_CRIT_ATTACH_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AM_GRP_TO_ATTACH_TRG
 		BEFORE INSERT ON AM_GRP_TO_ATTACH
 		FOR EACH ROW 
@@ -396,8 +600,13 @@ BEGIN
 		BEGIN
 		  :NEW.AM_GRP_TO_ATTACH_PK := AM_GRP_TO_ATTACH_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AM_MARINE_LOCATION_POPUP_TRG
 		BEFORE INSERT ON AM_MARINE_LOCATION_POPUP
 		FOR EACH ROW 
@@ -405,8 +614,13 @@ BEGIN
 		BEGIN
 		  :NEW.AM_MARINE_LOCATION_POPUP_PK := AM_MARINE_LOCATION_POPUP_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AM_MEMO_HIST_TRG
 		BEFORE INSERT ON AM_MEMO_HIST
 		FOR EACH ROW 
@@ -414,8 +628,13 @@ BEGIN
 		BEGIN
 		  :NEW.AM_MEMO_HIST_PK := AM_MEMO_HIST_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AM_MEMO_TEXT_TRG
 		BEFORE INSERT ON AM_MEMO_TEXT
 		FOR EACH ROW 
@@ -423,8 +642,13 @@ BEGIN
 		BEGIN
 		  :NEW.AM_MEMO_TEXT_PK := AM_MEMO_TEXT_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AM_OBJ_COMMENTS_TRG
 		BEFORE INSERT ON AM_OBJ_COMMENTS
 		FOR EACH ROW 
@@ -432,8 +656,13 @@ BEGIN
 		BEGIN
 		  :NEW.AM_OBJ_COMMENTS_PK := AM_OBJ_COMMENTS_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AM_PF_CODES_TRG
 		BEFORE INSERT ON AM_PF_CODES
 		FOR EACH ROW 
@@ -441,8 +670,13 @@ BEGIN
 		BEGIN
 		  :NEW.AM_PF_CODES_PK := AM_PF_CODES_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AM_PGRP_TO_CRIT_TRG
 		BEFORE INSERT ON AM_PGRP_TO_CRIT
 		FOR EACH ROW 
@@ -450,8 +684,13 @@ BEGIN
 		BEGIN
 		  :NEW.AM_PGRP_TO_CRIT_PK := AM_PGRP_TO_CRIT_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AM_PROCESS_TO_CRIT_TRG
 		BEFORE INSERT ON AM_PROCESS_TO_CRIT
 		FOR EACH ROW 
@@ -459,8 +698,13 @@ BEGIN
 		BEGIN
 		  :NEW.AM_PROCESS_TO_CRIT_PK := AM_PROCESS_TO_CRIT_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AM_PWADMIN_TRG
 		BEFORE INSERT ON AM_PWADMIN
 		FOR EACH ROW 
@@ -468,8 +712,13 @@ BEGIN
 		BEGIN
 		  :NEW.AM_PWADMIN_PK := AM_PWADMIN_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AM_RECORD_TRG
 		BEFORE INSERT ON AM_RECORD
 		FOR EACH ROW 
@@ -477,8 +726,13 @@ BEGIN
 		BEGIN
 		  :NEW.AM_RECORD_PK := AM_RECORD_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AM_RECORD_HIST_TRG
 		BEFORE INSERT ON AM_RECORD_HIST
 		FOR EACH ROW 
@@ -486,8 +740,13 @@ BEGIN
 		BEGIN
 		  :NEW.AM_RECORD_HIST_PK := AM_RECORD_HIST_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AM_RESULT_TRG
 		BEFORE INSERT ON AM_RESULT
 		FOR EACH ROW 
@@ -495,8 +754,13 @@ BEGIN
 		BEGIN
 		 :NEW.AM_RESULT_PK := AM_RESULT_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AM_RESULT_HIST_TRG
 		BEFORE INSERT ON AM_RESULT_HIST
 		FOR EACH ROW 
@@ -504,8 +768,13 @@ BEGIN
 		BEGIN
 		  :NEW.AM_RESULT_HIST_PK := AM_RESULT_HIST_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AM_SKILLS_TO_EMP_TRG
 		BEFORE INSERT ON AM_SKILLS_TO_EMP
 		FOR EACH ROW 
@@ -513,8 +782,13 @@ BEGIN
 		BEGIN
 		  :NEW.AM_SKILLS_TO_EMP_PK := AM_SKILLS_TO_EMP_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AM_SKILLS_TO_EMP_HIST_TRG
 		BEFORE INSERT ON AM_SKILLS_TO_EMP_HIST
 		FOR EACH ROW 
@@ -522,8 +796,13 @@ BEGIN
 		BEGIN
 		  :NEW.AM_SKILLS_TO_EMP_HIST_PK := AM_SKILLS_TO_EMP_HIST_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AM_TYPE_TRG
 		BEFORE INSERT ON AM_TYPE
 		FOR EACH ROW 
@@ -531,8 +810,13 @@ BEGIN
 		BEGIN
 		  :NEW.AM_TYPE_PK := AM_TYPE_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AM_TYPE_CA_TYPE_REL_TRG
 		BEFORE INSERT ON AM_TYPE_CA_TYPE_REL
 		FOR EACH ROW 
@@ -540,8 +824,13 @@ BEGIN
 		BEGIN
 		  :NEW.AM_TYPE_CA_TYPE_REL_PK := AM_TYPE_CA_TYPE_REL_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AP_ARCHIVE_RECORDS_TRG
 		BEFORE INSERT ON AP_ARCHIVE_RECORDS
 		FOR EACH ROW 
@@ -549,8 +838,13 @@ BEGIN
 		BEGIN
 		  :NEW.AP_ARCHIVE_RECORDS_PK := AP_ARCHIVE_RECORDS_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER AP_PURGE_RECORDS_TRG
 		BEFORE INSERT ON AP_PURGE_RECORDS
 		FOR EACH ROW 
@@ -558,6 +852,10 @@ BEGIN
 		BEGIN
 		  :NEW.AP_PURGE_RECORDS_PK := AP_PURGE_RECORDS_SEQ.NEXTVAL; 
 		END;'; 
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

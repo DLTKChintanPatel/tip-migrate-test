@@ -184,13 +184,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "G_WORK_ORDERS_PICK_LIST_TRG" 
+        CREATE OR REPLACE TRIGGER "G_WORK_ORDERS_PICK_LIST_TRG" 
       BEFORE INSERT ON G_WORK_ORDERS_PICK_LIST
       FOR EACH ROW 
        WHEN ((NEW.G_WORK_ORDERS_PICK_LIST_PK IS NULL) OR (NEW.G_WORK_ORDERS_PICK_LIST_PK &lt; 1)) BEGIN
         :NEW.G_WORK_ORDERS_PICK_LIST_PK := G_WORK_ORDERS_PICK_LIST_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "G_WORK_ORDERS_PICK_LIST_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

@@ -5,7 +5,6 @@ begin
   dbms_output.put_line('G_AGENT_OPTIONS');
 end;
 /
-ALTER TABLE G_AGENT_OPTIONS DISABLE ALL TRIGGERS;
 
 Insert into G_AGENT_OPTIONS (AGENT_OPTIONS_PK,AGENT_OPTIONS,REVISED_BY,DATE_REVISED) values (1,'{"TInterfaceAgentOptions.Data":{"OverwriteSettings":[],"ScheduleInterval":"","ScheduleType":"","LogFileSize":1,"AdminLoginId":"","ErrorLoggingName":""}}',null,to_date('20-APR-15','DD-MON-RR'));
 Insert into G_AGENT_OPTIONS (AGENT_OPTIONS_PK,AGENT_OPTIONS,REVISED_BY,DATE_REVISED) values (2,'{"TSAPOptions.Data":{"SAPSystems":[{"SystemId":1,"SystemName":"System1","Description":"System Description1","RStatus":"A","SAPConnection":{"ClientPassword":"","SystemId":0,"HostIP":"","HostService":"","ProgramID":"","SystemNumber":"","Client":"","ClientUser":"","Language":"","SupportForQRfcOutbound":false,"SenderPartner":"","SenderPort":"","SenderPartnerType":"","ReceiverPartner":"","ReceiverPort":"","ReceiverPartnerType":"","IsSAPSystemUnicodeEnabled":false,"ServiceConfigs":[],"SAPRfcTrace":false,"SAPClientRfcPingInterval":60,"SAPHostPingInterval":60,"SAPReconnectRfcPingInterval":5,"SAPAttemptsToReconnect":5,"SAPCertified":false}}],"CurrentSystem":"","OverwriteSettings":[],"ScheduleInterval":"","ScheduleType":"","LogFileSize":0,"AdminLoginId":"","ErrorLoggingName":""}}',null,to_date('20-APR-15','DD-MON-RR'));
@@ -128,6 +127,5 @@ Insert into G_AGENT_OPTIONS (AGENT_OPTIONS_PK,AGENT_OPTIONS,REVISED_BY,DATE_REVI
 Insert into G_AGENT_OPTIONS (AGENT_OPTIONS_PK,AGENT_OPTIONS,REVISED_BY,DATE_REVISED) values (121,'{"TInterfaceAgentOptions.Data":{"OverwriteSettings":[],"ScheduleInterval":"","ScheduleType":"","LogFileSize":1,"AdminLoginId":"","ErrorLoggingName":""}}',null,to_date('20-APR-15','DD-MON-RR'));
 Insert into G_AGENT_OPTIONS (AGENT_OPTIONS_PK,AGENT_OPTIONS,REVISED_BY,DATE_REVISED) values (122,'{"TInterfaceAgentOptions.Data":{"OverwriteSettings":[],"ScheduleInterval":"","ScheduleType":"","LogFileSize":1,"AdminLoginId":"","ErrorLoggingName":""}}',null,to_date('20-APR-15','DD-MON-RR'));
 Insert into G_AGENT_OPTIONS (AGENT_OPTIONS_PK,AGENT_OPTIONS,REVISED_BY,DATE_REVISED) values (123,'{"TAPArchivePurgeOptions.Data":{"ArchiveProfileName":"","ScheduleInterval":"","ScheduleType":"","LogFileSize":1,"AdminLoginId":"","ErrorLoggingName":""}}','system',to_date('24-JUN-16','DD-MON-RR'));
-ALTER TABLE G_AGENT_OPTIONS ENABLE ALL TRIGGERS;
 Commit;
 Exit;

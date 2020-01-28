@@ -15,6 +15,8 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  already_exists exception;
+  pragma exception_init(already_exists, -955);
 BEGIN
   filename := 'o190620b';
   res := update_begin_step(filename, '7.10.9');
@@ -29,41 +31,49 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate 
-	  'CREATE TABLE STG_CLAUSE_CODE (
-	    CLAUSE_CODE_ID NUMBER(10,0)  NOT NULL,
-	    BUSINESS_UNIT VARCHAR2(3 char) NOT NULL,
-	    CLAUSE_CODE VARCHAR2(20 char) NOT NULL,
-	    CLAUSE_DESC VARCHAR2(100 char),
-	    R_STATUS VARCHAR2(1 char) NOT NULL,
-	    TRANS_TYPE VARCHAR2(1 char) NOT NULL,
-	    ATTACHMENT_FILE_NAME VARCHAR2(100 char),
-	    FILE_ATTACHMENT BLOB,
-	    HOST_MRP_TYPE VARCHAR2(12 char),
-	    HOST_ORGANIZATION VARCHAR2(10 char),
-	    HOST_LAST_IMPORT_DATE DATE DEFAULT sysdate NOT NULL,
-	    HOST_LAST_MODIFIED_DATE DATE,
-	    ERROR_CODE NUMBER(1,0),
-	    ERROR_MSG CLOB
-	  )'; 
+	BEGIN
+			 Execute Immediate 
+			  'CREATE TABLE STG_CLAUSE_CODE (
+				CLAUSE_CODE_ID NUMBER(10,0)  NOT NULL,
+				BUSINESS_UNIT VARCHAR2(3 char) NOT NULL,
+				CLAUSE_CODE VARCHAR2(20 char) NOT NULL,
+				CLAUSE_DESC VARCHAR2(100 char),
+				R_STATUS VARCHAR2(1 char) NOT NULL,
+				TRANS_TYPE VARCHAR2(1 char) NOT NULL,
+				ATTACHMENT_FILE_NAME VARCHAR2(100 char),
+				FILE_ATTACHMENT BLOB,
+				HOST_MRP_TYPE VARCHAR2(12 char),
+				HOST_ORGANIZATION VARCHAR2(10 char),
+				HOST_LAST_IMPORT_DATE DATE DEFAULT sysdate NOT NULL,
+				HOST_LAST_MODIFIED_DATE DATE,
+				ERROR_CODE NUMBER(1,0),
+				ERROR_MSG CLOB
+			  )'; 
 
-	  Execute Immediate
-	  'ALTER TABLE STG_CLAUSE_CODE ADD CONSTRAINT STG_CLAUSE_CODE_PK PRIMARY KEY(CLAUSE_CODE_ID)';
-	  
-	  Execute Immediate 
-	  'CREATE SEQUENCE STG_CLAUSE_CODE_SEQ MINVALUE 0 START WITH 1 INCREMENT BY 1 CACHE 20'; 
+			  Execute Immediate
+			  'ALTER TABLE STG_CLAUSE_CODE ADD CONSTRAINT STG_CLAUSE_CODE_PK PRIMARY KEY(CLAUSE_CODE_ID)';
+			  
+			  Execute Immediate 
+			  'CREATE SEQUENCE STG_CLAUSE_CODE_SEQ MINVALUE 0 START WITH 1 INCREMENT BY 1 CACHE 20'; 
 
-	  Execute Immediate
-	  'CREATE OR REPLACE TRIGGER STG_CLAUSE_CODE_TRG BEFORE INSERT ON STG_CLAUSE_CODE FOR EACH ROW WHEN ((NEW.CLAUSE_CODE_ID IS NULL) OR (NEW.CLAUSE_CODE_ID = 0)) BEGIN :NEW.CLAUSE_CODE_ID := STG_CLAUSE_CODE_SEQ.NEXTVAL; END;';
+			  Execute Immediate
+			  'CREATE OR REPLACE TRIGGER STG_CLAUSE_CODE_TRG BEFORE INSERT ON STG_CLAUSE_CODE FOR EACH ROW WHEN ((NEW.CLAUSE_CODE_ID IS NULL) OR (NEW.CLAUSE_CODE_ID = 0)) BEGIN :NEW.CLAUSE_CODE_ID := STG_CLAUSE_CODE_SEQ.NEXTVAL; END;';
+			  
+			  Execute Immediate 
+			  'ALTER TABLE G_CLAUSE_CODE ADD HOST_MRP_TYPE VARCHAR2(20 char)';
+			  
+			  Execute Immediate 
+			  'ALTER TABLE G_CLAUSE_CODE ADD HOST_ORGANIZATION VARCHAR2(10 char)';
+			  
+			  Execute Immediate 
+			  'ALTER TABLE G_CLAUSE_CODE ADD HOST_LAST_IMPORT_DATE DATE';
+			  
+			  exception
+				WHEN already_exists THEN
+					NULL; -- suppresses ORA-00955 exception
+			  
+	END;  
 	  
-	  Execute Immediate 
-	  'ALTER TABLE G_CLAUSE_CODE ADD HOST_MRP_TYPE VARCHAR2(20 char)';
-	  
-	  Execute Immediate 
-	  'ALTER TABLE G_CLAUSE_CODE ADD HOST_ORGANIZATION VARCHAR2(10 char)';
-	  
-	  Execute Immediate 
-	  'ALTER TABLE G_CLAUSE_CODE ADD HOST_LAST_IMPORT_DATE DATE';
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

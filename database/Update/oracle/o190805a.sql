@@ -15,6 +15,7 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  v_column_exists number := 0;
 BEGIN
   filename := 'o190805a';
   res := update_begin_step(filename, '7.10.10');
@@ -28,18 +29,42 @@ BEGIN
 	  dbms_output.put_line(concat('execute ', filename));
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
-	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'ALTER TABLE DM_TYPE_EXT DROP COLUMN TYPE_CODE';
+	  -- ----------------------------------------------------------------------  
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'TYPE_CODE'
+		  and upper(table_name) = 'DM_TYPE_EXT';
 	  
-	  Execute Immediate
-	  'ALTER TABLE DM_TYPE_EXT_HIST DROP COLUMN TYPE_CODE';
+	  if (v_column_exists = 1) then
+		  execute immediate 'ALTER TABLE DM_TYPE_EXT DROP COLUMN TYPE_CODE';
+	  end if;
 	  
-	  Execute Immediate
-	  'ALTER TABLE DM_TYPE_EXT ADD DM_TYPE_CODE VARCHAR2(30 char) NOT NULL';
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'TYPE_CODE'
+		  and upper(table_name) = 'DM_TYPE_EXT_HIST';
 	  
-	  Execute Immediate
-	  'ALTER TABLE DM_TYPE_EXT_HIST ADD DM_TYPE_CODE VARCHAR2(30 char) NOT NULL';
+	  if (v_column_exists = 1) then
+		  execute immediate 'ALTER TABLE DM_TYPE_EXT_HIST DROP COLUMN TYPE_CODE';
+	  end if;
+	  
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'DM_TYPE_CODE'
+		  and upper(table_name) = 'DM_TYPE_EXT';
+	  
+	  if (v_column_exists = 0) then
+		  execute immediate 'ALTER TABLE DM_TYPE_EXT ADD DM_TYPE_CODE VARCHAR2(30 char) NOT NULL';
+	  end if;
+	  
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'DM_TYPE_CODE'
+		  and upper(table_name) = 'DM_TYPE_EXT_HIST';
+	  
+	  if (v_column_exists = 0) then
+		  execute immediate 'ALTER TABLE DM_TYPE_EXT_HIST ADD DM_TYPE_CODE VARCHAR2(30 char) NOT NULL';
+	  end if;
 	  
       -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

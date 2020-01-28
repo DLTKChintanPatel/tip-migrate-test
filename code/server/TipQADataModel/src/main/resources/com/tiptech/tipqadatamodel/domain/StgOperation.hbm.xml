@@ -83,13 +83,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "STG_OPERATION_SEQ_TR" 
+        CREATE OR REPLACE TRIGGER "STG_OPERATION_SEQ_TR" 
       BEFORE INSERT ON STG_OPERATION
       FOR EACH ROW 
        WHEN ((NEW.OPERATION_ID IS NULL) or (NEW.OPERATION_ID &lt; 1)) BEGIN
        :NEW.OPERATION_ID := STG_OPERATION_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "STG_OPERATION_SEQ_TR" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

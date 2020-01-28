@@ -73,13 +73,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "STG_LOCATION_CODES_TRG" 
+        CREATE OR REPLACE TRIGGER "STG_LOCATION_CODES_TRG" 
       BEFORE INSERT ON STG_LOCATION_CODES
       FOR EACH ROW 
        WHEN ((NEW.LOCATION_CODES_ID IS NULL) OR (NEW.LOCATION_CODES_ID &lt; 1)) BEGIN
        :NEW.LOCATION_CODES_ID := STG_LOCATION_CODES_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "STG_LOCATION_CODES_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

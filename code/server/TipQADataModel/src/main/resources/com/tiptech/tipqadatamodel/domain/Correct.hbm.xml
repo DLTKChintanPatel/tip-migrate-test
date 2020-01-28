@@ -654,13 +654,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "CORRECT_TRG" 
+        CREATE OR REPLACE TRIGGER "CORRECT_TRG" 
       BEFORE INSERT ON CORRECT
       FOR EACH ROW 
        WHEN ((NEW.CORRECT_PK IS NULL) OR (NEW.CORRECT_PK &lt; 1)) BEGIN
         :NEW.CORRECT_PK := CORRECT_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "CORRECT_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

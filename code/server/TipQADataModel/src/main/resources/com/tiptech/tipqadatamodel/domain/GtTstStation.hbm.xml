@@ -80,13 +80,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "GT_TST_STATION_TRG" 
+        CREATE OR REPLACE TRIGGER "GT_TST_STATION_TRG" 
       BEFORE INSERT ON GT_TST_STATION
       FOR EACH ROW 
        WHEN ((NEW.GT_TST_STATION_PK IS NULL) OR (NEW.GT_TST_STATION_PK &lt; 1)) BEGIN
         :NEW.GT_TST_STATION_PK := GT_TST_STATION_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "GT_TST_STATION_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

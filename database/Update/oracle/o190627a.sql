@@ -29,10 +29,10 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 	  Execute Immediate
-	  'alter table STG_REPAIR_ORDER modify WORK_ORDER VARCHAR2(80 char) NULL';
+	  'alter table STG_REPAIR_ORDER modify WORK_ORDER VARCHAR2(80 char)';
 	  
 	  Execute Immediate
-	  'alter table STG_REPAIR_ORDER modify HOST_MRP_TYPE VARCHAR2(12 char) default ''TIPQA'' NOT NULL';
+	  'alter table STG_REPAIR_ORDER modify HOST_MRP_TYPE VARCHAR2(12 char) default ''TIPQA''';
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

@@ -82,13 +82,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "STG_WO_ROUTE_HEADER_SEQ_TR" 
+        CREATE OR REPLACE TRIGGER "STG_WO_ROUTE_HEADER_SEQ_TR" 
       BEFORE INSERT ON STG_WORK_ORDER_ROUTE_HEADER
       FOR EACH ROW 
        WHEN ((NEW.WORK_ORDER_ROUTE_HEADER_ID IS NULL) OR (NEW.WORK_ORDER_ROUTE_HEADER_ID &lt; 1)) BEGIN
        :NEW.WORK_ORDER_ROUTE_HEADER_ID := STG_WO_ROUTE_HEADER_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "STG_WO_ROUTE_HEADER_SEQ_TR" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

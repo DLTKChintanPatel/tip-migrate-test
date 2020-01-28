@@ -14,6 +14,9 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  v_sql LONG;
+  already_exists exception;
+  pragma exception_init(already_exists, -02260);
 BEGIN
   filename := 'o190829a';
   res := update_begin_step(filename, '7.10.11');
@@ -35,10 +38,14 @@ BEGIN
 						     where sr.business_unit = gt_stock_room_ext.business_unit 
 						     and sr.stock_room = gt_stock_room_ext.stock_room
 						     group by sr.business_unit, sr.stock_room)';
-	  
-	  Execute Immediate
-	  'ALTER TABLE GT_STOCK_ROOM_EXT ADD CONSTRAINT PK_GT_STOCK_ROOM_EXT PRIMARY KEY (BUSINESS_UNIT, STOCK_ROOM)';
-	  
+							 
+	  begin
+		  v_sql := 'ALTER TABLE GT_STOCK_ROOM_EXT ADD CONSTRAINT PK_GT_STOCK_ROOM_EXT PRIMARY KEY (BUSINESS_UNIT, STOCK_ROOM)';
+		  execute immediate v_sql;
+	  exception
+		  WHEN already_exists THEN
+			NULL; 
+	  end;	
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------

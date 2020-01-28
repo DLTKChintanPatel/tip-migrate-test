@@ -5,7 +5,6 @@ begin
   dbms_output.put_line('Q_CHOICE');
 end;
 /
-ALTER TABLE Q_CHOICE DISABLE ALL TRIGGERS;
 
 Insert into Q_CHOICE (OP_ID,Q_ORDER,Q_VALUE,DISPLAY_KEY) values ('303',1,'I','INTERNAL');
 Insert into Q_CHOICE (OP_ID,Q_ORDER,Q_VALUE,DISPLAY_KEY) values ('303',2,'R','RECEIVER');
@@ -135,6 +134,5 @@ Insert into Q_CHOICE (OP_ID,Q_ORDER,Q_VALUE,DISPLAY_KEY) values ('299',2,'I','IN
 Insert into Q_CHOICE (OP_ID,Q_ORDER,Q_VALUE,DISPLAY_KEY) values ('302',1,'IN','IN');
 Insert into Q_CHOICE (OP_ID,Q_ORDER,Q_VALUE,DISPLAY_KEY) values ('302',2,'OUT','OUT');
 Insert into Q_CHOICE (OP_ID,Q_ORDER,Q_VALUE,DISPLAY_KEY) values ('172',7,'VD','VD');
-ALTER TABLE Q_CHOICE ENABLE ALL TRIGGERS;
 Commit;
 Exit;

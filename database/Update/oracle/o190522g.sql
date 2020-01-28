@@ -15,6 +15,7 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  v_rocord_exists number := 0;
 BEGIN
   filename := 'o190522g';
   res := update_begin_step(filename, '7.10.9');
@@ -29,9 +30,11 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'insert into q_type_fields (q_type, q_order, q_field_id, grouping_key) values(''TCM'', 23, 748, ''TCM_INFO_GROUP'')';
-	
+      Select count(*) into v_rocord_exists from q_type_fields where q_type = 'TCM' and q_field_id = 748;
+      if (v_rocord_exists = 0) then
+        Execute Immediate
+        'insert into q_type_fields (q_type, q_order, q_field_id, grouping_key) values(''TCM'', 23, 748, ''TCM_INFO_GROUP'')';
+      end if;
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------

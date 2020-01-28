@@ -5,7 +5,6 @@ begin
   dbms_output.put_line('Q_OPERATION');
 end;
 /
-ALTER TABLE Q_OPERATION DISABLE ALL TRIGGERS;
 
 Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('37','TEXT_NOT_STARTS_WITH','textfind','col not like ''snip%''','text','T');
 Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('38','TEXT_NOT_CONTAIN','textfind','col not like ''%snip%''','text','T');
@@ -150,6 +149,5 @@ Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALU
 Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('302','EQUALS','tcmInOut','col = ''snip''','choice','T');
 Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('252','WHICH_IS_BLANK','subTierType','(col is null or col = '''')','text','F');
 Insert into Q_OPERATION (ID,DISPLAY_KEY,Q_OP_GROUP_NAME,TEMPLATE,VALUE_TYPE,VALUE_ALLOWED) values ('253','TEXT_CONTAINED_IN_LIST','subTierType','col in (snip)','choicemulti','T');
-ALTER TABLE Q_OPERATION ENABLE ALL TRIGGERS;
 Commit;
 Exit;

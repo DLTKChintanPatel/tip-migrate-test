@@ -13,7 +13,12 @@ whenever sqlerror exit sql.sqlcode;
 
 DECLARE 
   filename varchar(10);
-  res NUMBER;
+  res NUMBER; 
+  v_sql LONG;
+  index_not_exists exception;
+  pragma exception_init(index_not_exists, -01418);
+  already_exists exception;
+  pragma exception_init(already_exists, -955);
 BEGIN
   filename := 'o190919a';
   res := update_begin_step(filename, '10.0.0.06');
@@ -28,12 +33,20 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'DROP INDEX TCM_INVENTORY0001';
-	  
-	  Execute Immediate
-	  'CREATE UNIQUE INDEX TCM_INVENTORY0001 ON TCM_INVENTORY (INVENTORY_ITEM_NUMBER, PART_NUMBER ,BUSINESS_UNIT)';
-	  
+
+    BEGIN
+      execute immediate 'DROP INDEX TCM_INVENTORY0001';
+    exception
+      WHEN index_not_exists THEN
+        NULL;
+	  END;
+
+    BEGIN
+      execute immediate 'CREATE UNIQUE INDEX TCM_INVENTORY0001 ON TCM_INVENTORY (INVENTORY_ITEM_NUMBER, PART_NUMBER ,BUSINESS_UNIT)';
+    exception
+      WHEN already_exists THEN
+        NULL; -- suppresses ORA-00955 exception
+	  END;
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------

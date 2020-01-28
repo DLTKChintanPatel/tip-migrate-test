@@ -5,7 +5,6 @@ begin
   dbms_output.put_line('Q_OP_GROUP');
 end;
 /
-ALTER TABLE Q_OP_GROUP DISABLE ALL TRIGGERS;
 
 Insert into Q_OP_GROUP (NAME) values ('CAstatus');
 Insert into Q_OP_GROUP (NAME) values ('NCstatus');
@@ -67,6 +66,5 @@ Insert into Q_OP_GROUP (NAME) values ('trainMethod');
 Insert into Q_OP_GROUP (NAME) values ('trueFalse');
 Insert into Q_OP_GROUP (NAME) values ('trueOnly');
 Insert into Q_OP_GROUP (NAME) values ('typeSrClass');
-ALTER TABLE Q_OP_GROUP ENABLE ALL TRIGGERS;
 Commit;
 Exit;

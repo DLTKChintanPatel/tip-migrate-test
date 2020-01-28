@@ -107,13 +107,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "AM_ATTACHMENTS_TRG" 
+        CREATE OR REPLACE TRIGGER "AM_ATTACHMENTS_TRG" 
       BEFORE INSERT ON AM_ATTACHMENTS
       FOR EACH ROW 
        WHEN ((NEW.AM_ATTACHMENTS_PK IS NULL) OR (NEW.AM_ATTACHMENTS_PK &lt; 1)) BEGIN
         :NEW.AM_ATTACHMENTS_PK := AM_ATTACHMENTS_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "AM_ATTACHMENTS_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
