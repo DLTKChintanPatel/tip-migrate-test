@@ -1,4 +1,4 @@
-// LINT_TAG D33C6E385D020EAD6A83368F5E77E08A31C484C02395BCDDBD59CC57846D76
+// LINT_TAG 53843D375D482FCF5E133608FF772ED37775AB20D737851BE20448B221059E2F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,7 +14,6 @@ import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.GtTransUseInfoObj;
 import com.tiptech.tipqadatamodel.dto.GtToolUseRequestDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.sql.SQLException;
 import java.util.ArrayList;

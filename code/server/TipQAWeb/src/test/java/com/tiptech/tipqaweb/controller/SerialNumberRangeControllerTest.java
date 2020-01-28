@@ -1,3 +1,4 @@
+// LINT_TAG C2BE3985326275859DFBD02BB10BB0C7D265DEF5485D15CDC9A17669FA1E8FCD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,8 +11,10 @@ import com.tiptech.tipqaservices.dto.SerialNumberRangeResponseDTO;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.Test;
-import static org.junit.Assert.*;
-import org.junit.Ignore;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 
 /**
  *

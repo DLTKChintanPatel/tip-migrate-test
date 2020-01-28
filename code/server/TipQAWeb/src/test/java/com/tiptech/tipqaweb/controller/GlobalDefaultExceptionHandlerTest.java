@@ -1,12 +1,10 @@
+// LINT_TAG 20693CEB79BFAFE85678D0A37BDE5455B01B6BB10C964CDACF2745C3C7C27C03
 package com.tiptech.tipqaweb.controller;
 
-import javax.servlet.http.HttpServletRequest;
+
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.Test;
-import static org.junit.Assert.*;
-import org.junit.Ignore;
-import org.springframework.web.servlet.ModelAndView;
 
 /**
  *

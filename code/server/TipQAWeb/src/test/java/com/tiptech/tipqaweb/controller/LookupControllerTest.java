@@ -1,3 +1,4 @@
+// LINT_TAG 2277E740FBFD87A0BD363F55D6247B92A7AFAF596EFAA49A71A8FF394BA2F9ED
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -27,8 +28,10 @@ import com.tiptech.tipqaservices.dto.LocationCodeResponseListDTO;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.Test;
-import static org.junit.Assert.*;
-import org.junit.Ignore;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 
 /**
  *

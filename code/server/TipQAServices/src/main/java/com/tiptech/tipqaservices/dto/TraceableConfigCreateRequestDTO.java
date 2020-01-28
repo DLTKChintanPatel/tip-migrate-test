@@ -1,7 +1,7 @@
+// LINT_TAG 428B055E56302201C5C2CF4151EE21C1F6D83A047FCB3C6B2F8075DBB3B35333
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.RequestDTO;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.math.BigDecimal;
 import org.apache.commons.lang3.StringUtils;
 

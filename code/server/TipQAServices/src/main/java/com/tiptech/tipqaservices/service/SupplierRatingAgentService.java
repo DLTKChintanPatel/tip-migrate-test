@@ -1,3 +1,4 @@
+// LINT_TAG 6CD5463AF16589AB0F559526E9A642DD7E339F6F5E2A50A47FD0C557C5E68493
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,9 +23,7 @@ import static com.tiptech.tipqaservices.service.SupplierPerformanceCronService.l
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.ScheduledExecutorService;

@@ -1,3 +1,4 @@
+// LINT_TAG 1DA431FC53B45C619C48668A0C20DFB7B458CB8F089B194DAB0E7B957360C7A7
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.ChartDTO;
@@ -12,7 +13,12 @@ import java.util.Map;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.Test;
-import static org.junit.Assert.*;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
+
 import org.junit.Ignore;
 
 /**

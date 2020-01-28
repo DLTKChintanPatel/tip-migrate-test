@@ -1,3 +1,4 @@
+// LINT_TAG 20700204AAD5261BF68E850CE6B6775195FFFE3E110D87EC742E0DAEEBA74709
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,9 +11,7 @@ import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.domain.GDmVendorRel;
 import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.dto.GDmVendorRelRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GDmVendorRelationRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import org.apache.logging.log4j.LogManager;

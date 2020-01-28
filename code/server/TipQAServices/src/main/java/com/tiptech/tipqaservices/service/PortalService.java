@@ -1,3 +1,4 @@
+// LINT_TAG 49E98603AD2DE537DED9A52703F6F9251A2A76BB29E013511001E9D955053165
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,23 +6,15 @@
  */
 package com.tiptech.tipqaservices.service;
 
-import com.tiptech.tipqadatamodel.dao.SupplierRatingDAO;
-import com.tiptech.tipqadatamodel.domain.SrVendorLetter;
-import com.tiptech.tipqadatamodel.domain.SrVendorRate;
 import com.tiptech.tipqadatamodel.dto.PortalCorrectiveActionResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalNonconformanceResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierApprovalResponseDTO;
 import com.tiptech.tipqaservices.dto.PortalCaSummaryDTO;
-import com.tiptech.tipqaservices.dto.PortalChartSummaryDTO;
 import com.tiptech.tipqaservices.dto.PortalNcSummaryDTO;
 import com.tiptech.tipqaservices.dto.PortalSummaryResponseDTO;
 import com.tiptech.tipqaservices.dto.PortalVendorSummaryDTO;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
-import java.math.BigDecimal;
-import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 import java.util.Objects;
 import static java.util.Objects.isNull;

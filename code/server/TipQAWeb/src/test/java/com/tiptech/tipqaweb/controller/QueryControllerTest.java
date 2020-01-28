@@ -1,3 +1,4 @@
+// LINT_TAG 46569F86A67FF0588E8455F1C520455EA9832A4B874E6990F16F7716E3CA8941
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqaservices.dto.QueryDeleteRequestDTO;
@@ -11,8 +12,11 @@ import com.tiptech.tipqaservices.dto.QueryUserSavedResponseDTO;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.Test;
-import static org.junit.Assert.*;
-import org.junit.Ignore;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 
 /**
  *

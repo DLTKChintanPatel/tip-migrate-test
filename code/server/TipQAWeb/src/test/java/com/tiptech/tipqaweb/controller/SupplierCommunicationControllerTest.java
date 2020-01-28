@@ -1,4 +1,4 @@
-// LINT_TAG 274BCC24AD59D23D1E42F2CAF25ED2A1352DBD16FFFDC31A407C0128EA236AA6
+// LINT_TAG 9C4B8D3FC95ACCE6B31F41A16F62C8F0527FD145EBD04046950E8BC58C0B253B
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -11,7 +11,11 @@ import com.tiptech.tipqadatamodel.dto.SupplierCommunicationSaveResponseDTO;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.Test;
-import static org.junit.Assert.*;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
+
 import org.junit.Ignore;
 
 /**

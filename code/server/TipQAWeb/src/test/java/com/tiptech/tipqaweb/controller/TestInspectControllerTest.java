@@ -1,3 +1,4 @@
+// LINT_TAG DE2E30B0006A462227711EF842C804525A743DB56607C8DA24A97359C088D215
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqaservices.dto.ComponentPartFromBOMRequestDTO;
@@ -6,8 +7,6 @@ import com.tiptech.tipqaservices.dto.ComponentRefDesFromBOMRequestDTO;
 import com.tiptech.tipqaservices.dto.ComponentRefDesFromBOMResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialReworkRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialReworkResponseDTO;
-import com.tiptech.tipqaservices.dto.SerialReworkScrapRequestDTO;
-import com.tiptech.tipqaservices.dto.SerialReworkScrapResponseDTO;
 import com.tiptech.tipqaservices.dto.SerialScrapRequestDTO;
 import com.tiptech.tipqaservices.dto.SerialScrapResponseDTO;
 import com.tiptech.tipqaservices.dto.SupplierFromReceiverRequestDTO;
@@ -21,8 +20,10 @@ import com.tiptech.tipqaservices.dto.TestInspectSaveResponseDTO;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.Test;
-import static org.junit.Assert.*;
-import org.junit.Ignore;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 
 /**
  *

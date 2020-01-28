@@ -1,4 +1,4 @@
-// LINT_TAG 2A8089CD3FCCB0CB3A5F57AA0676D607BCA6320E73E396CE20599293059FAE82
+// LINT_TAG B80AF58F2390CD8CF7BB00677F27D593B1C4065FA9FF5E1FD539FD7A279CE249
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,11 +8,9 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GDepartmentToAprovalsDAO;
 import com.tiptech.tipqadatamodel.dao.GDepartmentsDAO;
-import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.GDepartmentToAprovals;
 import com.tiptech.tipqadatamodel.domain.GDepartmentToAprovalsExt;
 import com.tiptech.tipqadatamodel.domain.GDepartments;
-import com.tiptech.tipqadatamodel.dto.FindFormLoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.GDepartmentToAprovalRelationsDetailsDTO;
 import com.tiptech.tipqadatamodel.dto.validationAssignToDataResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;

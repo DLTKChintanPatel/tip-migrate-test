@@ -1,3 +1,4 @@
+// LINT_TAG 87CBAC57B32855C0315CFBC3ECB54C45F12C6B275DD76446994F371B3E6393E7
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
@@ -5,8 +6,10 @@ import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.Test;
-import static org.junit.Assert.*;
-import org.junit.Ignore;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 
 /**
  *

@@ -1,3 +1,4 @@
+// LINT_TAG BC2C5305FB7A52E6453C2162EBEE8ED00797778DC644BBDB1E68CDD1A2B19EA7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,11 +6,9 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
-import com.tiptech.tipqadatamodel.domain.GDashboardChart;
 import java.io.Serializable;
 
 import java.util.List;
-import java.util.Map;
 
 /**
  *
@@ -19,12 +18,6 @@ public class ChartDTO extends BaseDTO implements Serializable {
     private String userType;
     private List<DashboardResponseDTO> prefDetails;
 
-    private String chartId;
-    private String chartName;
-    private String xAxisLabel;
-    private String yAxisLabel;
-    private String xAxisField;
-    private String yAxisField;
     
     public String getUserType() {
         return userType;

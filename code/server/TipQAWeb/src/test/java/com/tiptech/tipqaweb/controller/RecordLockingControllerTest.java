@@ -1,3 +1,4 @@
+// LINT_TAG 89EBADDA6E3268695AB4F569619AE84AB3A7D831D11BBFFDFFCD386DDAA94A23
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqaservices.dto.RecordLockingRequestDTO;
@@ -5,8 +6,11 @@ import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.Test;
-import static org.junit.Assert.*;
-import org.junit.Ignore;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
+
 
 /**
  *

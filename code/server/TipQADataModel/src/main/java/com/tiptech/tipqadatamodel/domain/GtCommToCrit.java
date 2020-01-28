@@ -1,4 +1,4 @@
-// LINT_TAG F7FA77AC9B9C20CCC0B0D4E6DF319DBA64E8C934E4E519BA77EC6A15BADCCDDF
+// LINT_TAG 3FA524E3A924E2185F28BCCF4BC4B486F673ECC2C9C47657A5B2F6C0A8311DD9
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -6,15 +6,8 @@ package com.tiptech.tipqadatamodel.domain;
 
 
 import com.opencsv.CSVReader;
-import com.opencsv.CSVWriter;
 import java.io.File;
 import java.io.FileReader;
-import java.io.FileWriter;
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.ResultSet;
-import java.sql.ResultSetMetaData;
-import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List; 
 

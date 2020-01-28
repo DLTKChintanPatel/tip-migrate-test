@@ -1,3 +1,4 @@
+// LINT_TAG 3BAA7C2185E67C01B341351DE0D8A02872AFEFA3BEE0B2ACCAE4FEC696111AD3
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqaservices.dto.SFSWorkListQueryRequestDTO;
@@ -5,8 +6,10 @@ import com.tiptech.tipqaservices.dto.SFSWorkListQueryResponseDTO;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.Test;
-import static org.junit.Assert.*;
-import org.junit.Ignore;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.fail;
 
 /**
  *

@@ -1,3 +1,4 @@
+// LINT_TAG 18B511212915D397F5981B832215FD9007085D98752EAE30C0AB63454C07DCBE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,7 +11,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.PropertyNamingStrategy;
 import com.fasterxml.jackson.databind.cfg.MapperConfig;
 import com.fasterxml.jackson.databind.introspect.AnnotatedMethod;
-import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierPerformanceCronDAO;
 import com.tiptech.tipqadatamodel.domain.SupplierMonthlyResultOptions;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;

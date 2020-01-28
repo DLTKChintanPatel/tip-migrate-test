@@ -1,4 +1,4 @@
-// LINT_TAG D0A6E8BF9406AD7CD40EED1189F559D851EA7ED8CA78B4BB8D204E94FF78E044
+// LINT_TAG 5701C626E3716064DE958A64320F4B4017F8562755A8511C192972F40BC9433A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
@@ -23,7 +23,6 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
-import org.apache.commons.lang3.tuple.ImmutablePair;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
