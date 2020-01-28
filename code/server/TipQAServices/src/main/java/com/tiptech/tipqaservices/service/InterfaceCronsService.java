@@ -1,4 +1,4 @@
-// LINT_TAG E12414AA678752F0615C815559E6AF115023D433E4BF537D984FAAFEF0FACB5E
+// LINT_TAG A3FBB4D9EC861D1B795736BA939F1AE705713199C4E67D1F81DE072BFDF3CA96
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -498,6 +498,9 @@ public class InterfaceCronsService extends InterfaceERPService {
         if(ncTaskPlanList != null && ncTaskPlanList.size() > 0){
               for(NcTaskPlan record : ncTaskPlanList){
                 Nonconform nonconformRecord = nonconformanceDAO.getNonconformance(record.getNcsn(), record.getBusinessUnit());
+                if ("VD".equals(nonconformRecord.getNcStatus())) {
+                    continue;
+                }
                 NcTaskCode ncTaskCode = nonconformanceGeneralDAO.getNcTaskCodeData(record.getTaskCode(), record.getBusinessUnit());
                 NcTypeHistDTO ncTypeHist = ncTypeDAO.getNcTypeHistForBu(nonconformRecord.getNcType(), nonconformRecord.getNcTypeRev() != null ? nonconformRecord.getNcTypeRev() : 0, record.getBusinessUnit());
                 if(ncTypeHist == null){
