@@ -15,6 +15,8 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  already_exists exception;
+  pragma exception_init(already_exists, -955);
 BEGIN
   filename := 'o190718a';
   res := update_begin_step(filename, '7.10.10');
@@ -29,19 +31,24 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate 
-	  'create table MATERIAL_EXPIR_SUP_OVERRIDE (
-	    MOD_LINK_FROM varchar2(20 char) not null,
-		MOD_LINK_PK number(10, 0) not null,
-		MOD_LINK_REV number(10, 0),
-		OVERRIDE_MTSN number(10, 0) not null,
-		OVERRIDE_ATTACHMENT_GRP number(10, 0) not null,
-		WHO_APPROVED varchar2(8 char) not null,
-		DATE_APPROVED date not null,
-		BUSINESS_UNIT varchar2(3 char) not null,
-		OVERRIDDEN_FOR varchar2(8 char)
-	  )'; 
-
+	  
+	   Begin
+		Execute Immediate
+			'create table MATERIAL_EXPIR_SUP_OVERRIDE (
+			MOD_LINK_FROM varchar2(20 char) not null,
+			MOD_LINK_PK number(10, 0) not null,
+			MOD_LINK_REV number(10, 0),
+			OVERRIDE_MTSN number(10, 0) not null,
+			OVERRIDE_ATTACHMENT_GRP number(10, 0) not null,
+			WHO_APPROVED varchar2(8 char) not null,
+			DATE_APPROVED date not null,
+			BUSINESS_UNIT varchar2(3 char) not null,
+			OVERRIDDEN_FOR varchar2(8 char)
+			)'; 
+		exception
+		  WHEN already_exists THEN
+			NULL; -- suppresses ORA-00955 exception
+		end;
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------

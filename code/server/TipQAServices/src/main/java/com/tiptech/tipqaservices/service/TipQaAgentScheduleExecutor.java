@@ -1,4 +1,4 @@
-// LINT_TAG ECA014E25AE986244942A00BBFB379ACA73CBDCADE3E7116A49CBB71EDA46725
+// LINT_TAG 851378379777F2059BD1189D33649C06B032A1A3EE72E1A4CD6E6BFA7F854247
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,14 +22,7 @@ package com.tiptech.tipqaservices.service;
 //import java.util.concurrent.ScheduledExecutorService;
 //import java.util.concurrent.TimeUnit;
 
-import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.concurrent.Future;
 
 /**
  * @author mob
@@ -37,21 +30,21 @@ import java.util.concurrent.Future;
  */
 @Service(value = "TipQaAgentScheduleExecutor")
 public class TipQaAgentScheduleExecutor implements Runnable {
-    private final static Logger logger = LogManager.getLogger(AgentScheduleExecutor.class);
+//    private final static Logger logger = LogManager.getLogger(AgentScheduleExecutor.class);
+//
+//    private final InterfaceToTipQaService interfaceToTipQaService;
+//    private final InterfaceDAO interfaceDAO;
+//
+//    private Map<String, Future<?>> threadMap = new HashMap<>();
 
-    private final InterfaceToTipQaService interfaceToTipQaService;
-    private final InterfaceDAO interfaceDAO;
-
-    private Map<String, Future<?>> threadMap = new HashMap<>();
-
-    @Autowired
-    public TipQaAgentScheduleExecutor(
-            InterfaceToTipQaService interfaceToTipQaService,
-            InterfaceDAO interfaceDAO
-    ) {
-        this.interfaceToTipQaService = interfaceToTipQaService;
-        this.interfaceDAO = interfaceDAO;
-    }
+//    @Autowired
+//    public TipQaAgentScheduleExecutor(
+//            InterfaceToTipQaService interfaceToTipQaService,
+//            InterfaceDAO interfaceDAO
+//    ) {
+////        this.interfaceToTipQaService = interfaceToTipQaService;
+////        this.interfaceDAO = interfaceDAO;
+//    }
 
     @Override
     // TODO uncomment after review

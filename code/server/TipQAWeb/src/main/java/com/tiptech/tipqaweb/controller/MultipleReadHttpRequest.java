@@ -1,3 +1,4 @@
+// LINT_TAG 6F419D94AFD08DF89861B9D3FCBCE67F58658D9013E32EA6BA57026FD8B446B1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,7 +8,6 @@ package com.tiptech.tipqaweb.controller;
 
 import java.io.BufferedReader;
 import java.io.ByteArrayInputStream;
-import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStreamReader;
 import javax.servlet.ReadListener;

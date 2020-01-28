@@ -1,3 +1,4 @@
+// LINT_TAG AC750E17FEB603A57160CA2B390C0BF72D5D2C66862F2CE6CF2DF09893FE9A11
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,7 +16,8 @@ import org.junit.AfterClass;
 import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.Test;
-import static org.junit.Assert.*;
+
+import static org.junit.Assert.assertEquals;
 
 /**
  *

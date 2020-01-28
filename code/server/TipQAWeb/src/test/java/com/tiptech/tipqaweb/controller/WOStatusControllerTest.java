@@ -1,3 +1,4 @@
+// LINT_TAG 9C39B9319A3198FCFAD994B0923EC6ED4785DD05F0AFFCC4E1C986343F392E38
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqaservices.dto.WOStatusRequestDTO;
@@ -7,8 +8,10 @@ import com.tiptech.tipqaservices.dto.WorkOrderHasRepairResponseDTO;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.Test;
-import static org.junit.Assert.*;
-import org.junit.Ignore;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 
 /**
  *
@@ -24,7 +27,7 @@ public class WOStatusControllerTest {
     private final String testGetWOStatus = "testGetWOStatus";
     private final String testGetWOHasRepairOrder = "testGetWOHasRepairOrder";
 
-    private final String nullRequest = "_NullRequest";
+//    private final String nullRequest = "_NullRequest";
     private final String emptyRequest = "_EmptyRequest";
 
     private final String testPassed = " Test Passed!";

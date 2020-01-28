@@ -1,3 +1,4 @@
+// LINT_TAG 68EAA78B07EE1ED417E128A5E9513F7EB300CEA17062E84218CE777D84B6910D
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqaservices.dto.DateRequestDTO;
@@ -5,8 +6,10 @@ import com.tiptech.tipqaservices.dto.DateResponseDTO;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.Test;
-import static org.junit.Assert.*;
-import org.junit.Ignore;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 
 /**
  *
@@ -21,7 +24,7 @@ public class WorkDayControllerTest {
 
     private final String testGetNextDateInRange = "testGetNextDateInRange";
 
-    private final String nullRequest = "_NullRequest";
+//    private final String nullRequest = "_NullRequest";
     private final String emptyRequest = "_EmptyRequest";
 
     private final String testPassed = " Test Passed!";

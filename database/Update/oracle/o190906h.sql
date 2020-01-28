@@ -15,6 +15,8 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  table_exists exception;
+  pragma exception_init(table_exists, -942);
 BEGIN
   filename := 'o190906h';
   res := update_begin_step(filename, '7.10.11');
@@ -29,788 +31,1223 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SN_ATTACHMENTS_TRG
 		BEFORE INSERT ON SN_ATTACHMENTS
 		FOR EACH ROW 
 		WHEN ((NEW.SN_ATTACHMENTS_PK IS NULL) OR (NEW.SN_ATTACHMENTS_PK < 1))
 		BEGIN
 		  :NEW.SN_ATTACHMENTS_PK := SN_ATTACHMENTS_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SN_ATTACH_HIST_TRG
 		BEFORE INSERT ON SN_ATTACH_HIST
 		FOR EACH ROW 
 		WHEN ((NEW.SN_ATTACH_HIST_PK IS NULL) OR (NEW.SN_ATTACH_HIST_PK < 1))
 		BEGIN
 		  :NEW.SN_ATTACH_HIST_PK := SN_ATTACH_HIST_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SN_BOM_LOWER_TRG
 		BEFORE INSERT ON SN_BOM_LOWER
 		FOR EACH ROW 
 		WHEN ((NEW.SN_BOM_LOWER_PK IS NULL) OR (NEW.SN_BOM_LOWER_PK < 1))
 		BEGIN
 		  :NEW.SN_BOM_LOWER_PK := SN_BOM_LOWER_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SN_BOM_UPPER_TRG
 		BEFORE INSERT ON SN_BOM_UPPER
 		FOR EACH ROW 
 		WHEN ((NEW.SN_BOM_UPPER_PK IS NULL) OR (NEW.SN_BOM_UPPER_PK < 1))
 		BEGIN
 		  :NEW.SN_BOM_UPPER_PK := SN_BOM_UPPER_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SN_BURNIN_POPUP_TRG
 		BEFORE INSERT ON SN_BURNIN_POPUP
 		FOR EACH ROW 
 		WHEN ((NEW.SN_BURNIN_POPUP_PK IS NULL) OR (NEW.SN_BURNIN_POPUP_PK < 1))
 		BEGIN
 		  :NEW.SN_BURNIN_POPUP_PK := SN_BURNIN_POPUP_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SN_CRIT_ATTACH_TRG
 		BEFORE INSERT ON SN_CRIT_ATTACH
 		FOR EACH ROW 
 		WHEN ((NEW.SN_CRIT_ATTACH_PK IS NULL) OR (NEW.SN_CRIT_ATTACH_PK < 1))
 		BEGIN
 		  :NEW.SN_CRIT_ATTACH_PK := SN_CRIT_ATTACH_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SN_CUSTOM_POPUP_TRG
 		BEFORE INSERT ON SN_CUSTOM_POPUP
 		FOR EACH ROW 
 		WHEN ((NEW.SN_CUSTOM_POPUP_PK IS NULL) OR (NEW.SN_CUSTOM_POPUP_PK < 1))
 		BEGIN
 		  :NEW.SN_CUSTOM_POPUP_PK := SN_CUSTOM_POPUP_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SN_DEFECTS_TRG
 		BEFORE INSERT ON SN_DEFECTS
 		FOR EACH ROW 
 		WHEN ((NEW.SN_DEFECTS_PK IS NULL) OR (NEW.SN_DEFECTS_PK < 1))
 		BEGIN
 		  :NEW.SN_DEFECTS_PK := SN_DEFECTS_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SN_DEFECT_POPUP_TRG
 		BEFORE INSERT ON SN_DEFECT_POPUP
 		FOR EACH ROW 
 		WHEN ((NEW.SN_DEFECT_POPUP_PK IS NULL) OR (NEW.SN_DEFECT_POPUP_PK < 1))
 		BEGIN
 		  :NEW.SN_DEFECT_POPUP_PK := SN_DEFECT_POPUP_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SN_DEV_HIST_RPT_TRG
 		BEFORE INSERT ON SN_DEV_HIST_RPT
 		FOR EACH ROW 
 		WHEN ((NEW.SN_DEV_HIST_RPT_PK IS NULL) OR (NEW.SN_DEV_HIST_RPT_PK < 1))
 		BEGIN
 		  :NEW.SN_DEV_HIST_RPT_PK := SN_DEV_HIST_RPT_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SN_ESS_DESCRIPTOR_TRG
 		BEFORE INSERT ON SN_ESS_DESCRIPTOR
 		FOR EACH ROW 
 		WHEN ((NEW.SN_ESS_DESCRIPTOR_PK IS NULL) OR (NEW.SN_ESS_DESCRIPTOR_PK < 1))
 		BEGIN
 		  :NEW.SN_ESS_DESCRIPTOR_PK := SN_ESS_DESCRIPTOR_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SN_ESS_DETAIL_TRG
 		BEFORE INSERT ON SN_ESS_DETAIL
 		FOR EACH ROW 
 		WHEN ((NEW.SN_ESS_DETAIL_PK IS NULL) OR (NEW.SN_ESS_DETAIL_PK < 1))
 		BEGIN
 		  :NEW.SN_ESS_DETAIL_PK := SN_ESS_DETAIL_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SN_ESS_FAILCODE_TRG
 		BEFORE INSERT ON SN_ESS_FAILCODE
 		FOR EACH ROW 
 		WHEN ((NEW.SN_ESS_FAILCODE_PK IS NULL) OR (NEW.SN_ESS_FAILCODE_PK < 1))
 		BEGIN
 		  :NEW.SN_ESS_FAILCODE_PK := SN_ESS_FAILCODE_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SN_ESS_TESTSET_TRG
 		BEFORE INSERT ON SN_ESS_TESTSET
 		FOR EACH ROW 
 		WHEN ((NEW.SN_ESS_TESTSET_PK IS NULL) OR (NEW.SN_ESS_TESTSET_PK < 1))
 		BEGIN
 		  :NEW.SN_ESS_TESTSET_PK := SN_ESS_TESTSET_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SN_GRP_TO_ATTACH_TRG
 		BEFORE INSERT ON SN_GRP_TO_ATTACH
 		FOR EACH ROW 
 		WHEN ((NEW.SN_GRP_TO_ATTACH_PK IS NULL) OR (NEW.SN_GRP_TO_ATTACH_PK < 1))
 		BEGIN
 		  :NEW.SN_GRP_TO_ATTACH_PK := SN_GRP_TO_ATTACH_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SN_HRS_TEMPLATE_TRG
 		BEFORE INSERT ON SN_HRS_TEMPLATE
 		FOR EACH ROW 
 		WHEN ((NEW.SN_HRS_TEMPLATE_PK IS NULL) OR (NEW.SN_HRS_TEMPLATE_PK < 1))
 		BEGIN
 		  :NEW.SN_HRS_TEMPLATE_PK := SN_HRS_TEMPLATE_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SN_LOWER_LEVEL_TRG
 		BEFORE INSERT ON SN_LOWER_LEVEL
 		FOR EACH ROW 
 		WHEN ((NEW.SN_LOWER_LEVEL_PK IS NULL) OR (NEW.SN_LOWER_LEVEL_PK < 1))
 		BEGIN
 		  :NEW.SN_LOWER_LEVEL_PK := SN_LOWER_LEVEL_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SN_MEMO_HIST_TRG
 		BEFORE INSERT ON SN_MEMO_HIST
 		FOR EACH ROW 
 		WHEN ((NEW.SN_MEMO_HIST_PK IS NULL) OR (NEW.SN_MEMO_HIST_PK < 1))
 		BEGIN
 		  :NEW.SN_MEMO_HIST_PK := SN_MEMO_HIST_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SN_MEMO_TEXT_TRG
 		BEFORE INSERT ON SN_MEMO_TEXT
 		FOR EACH ROW 
 		WHEN ((NEW.SN_MEMO_TEXT_PK IS NULL) OR (NEW.SN_MEMO_TEXT_PK < 1))
 		BEGIN
 		  :NEW.SN_MEMO_TEXT_PK := SN_MEMO_TEXT_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SN_OPER_GROUP_TRG
 		BEFORE INSERT ON SN_OPER_GROUP
 		FOR EACH ROW 
 		WHEN ((NEW.SN_OPER_GROUP_PK IS NULL) OR (NEW.SN_OPER_GROUP_PK < 1))
 		BEGIN
 		  :NEW.SN_OPER_GROUP_PK := SN_OPER_GROUP_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SN_PWADMIN_TRG
 		BEFORE INSERT ON SN_PWADMIN
 		FOR EACH ROW 
 		WHEN ((NEW.SN_PWADMIN_PK IS NULL) OR (NEW.SN_PWADMIN_PK < 1))
 		BEGIN
 		  :NEW.SN_PWADMIN_PK := SN_PWADMIN_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SN_SCHEDULE_TRG
 		BEFORE INSERT ON SN_SCHEDULE
 		FOR EACH ROW 
 		WHEN ((NEW.SN_SCHEDULE_PK IS NULL) OR (NEW.SN_SCHEDULE_PK < 1))
 		BEGIN
 		  :NEW.SN_SCHEDULE_PK := SN_SCHEDULE_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SN_SETUP_TRG
 		BEFORE INSERT ON SN_SETUP
 		FOR EACH ROW 
 		WHEN ((NEW.SN_SETUP_PK IS NULL) OR (NEW.SN_SETUP_PK < 1))
 		BEGIN
 		  :NEW.SN_SETUP_PK := SN_SETUP_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SN_SKILLS_TO_EMP_TRG
 		BEFORE INSERT ON SN_SKILLS_TO_EMP
 		FOR EACH ROW 
 		WHEN ((NEW.SN_SKILLS_TO_EMP_PK IS NULL) OR (NEW.SN_SKILLS_TO_EMP_PK < 1))
 		BEGIN
 		  :NEW.SN_SKILLS_TO_EMP_PK := SN_SKILLS_TO_EMP_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SN_SKILLS_TO_EMP_HIST_TRG
 		BEFORE INSERT ON SN_SKILLS_TO_EMP_HIST
 		FOR EACH ROW 
 		WHEN ((NEW.SN_SKILLS_TO_EMP_HIST_PK IS NULL) OR (NEW.SN_SKILLS_TO_EMP_HIST_PK < 1))
 		BEGIN
 		  :NEW.SN_SKILLS_TO_EMP_HIST_PK := SN_SKILLS_TO_EMP_HIST_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SN_SPEC_INSTRUCTIONS_TRG
 		BEFORE INSERT ON SN_SPEC_INSTRUCTIONS
 		FOR EACH ROW 
 		WHEN ((NEW.SN_SPEC_INSTRUCTIONS_PK IS NULL) OR (NEW.SN_SPEC_INSTRUCTIONS_PK < 1))
 		BEGIN
 		  :NEW.SN_SPEC_INSTRUCTIONS_PK := SN_SPEC_INSTRUCTIONS_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SN_TRANS_CURR_TRG
 		BEFORE INSERT ON SN_TRANS_CURR
 		FOR EACH ROW 
 		WHEN ((NEW.SN_TRANS_CURR_PK IS NULL) OR (NEW.SN_TRANS_CURR_PK < 1))
 		BEGIN
 		  :NEW.SN_TRANS_CURR_PK := SN_TRANS_CURR_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SN_TRANS_CURR_AUDIT_TRG
 		BEFORE INSERT ON SN_TRANS_CURR_AUDIT
 		FOR EACH ROW 
 		WHEN ((NEW.SN_TRANS_CURR_AUDIT_PK IS NULL) OR (NEW.SN_TRANS_CURR_AUDIT_PK < 1))
 		BEGIN
 		  :NEW.SN_TRANS_CURR_AUDIT_PK := SN_TRANS_CURR_AUDIT_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SN_TRANS_HIST_TRG
 		BEFORE INSERT ON SN_TRANS_HIST
 		FOR EACH ROW 
 		WHEN ((NEW.SN_TRANS_HIST_PK IS NULL) OR (NEW.SN_TRANS_HIST_PK < 1))
 		BEGIN
 		  :NEW.SN_TRANS_HIST_PK := SN_TRANS_HIST_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SN_TRANS_HIST_AUDIT_TRG
 		BEFORE INSERT ON SN_TRANS_HIST_AUDIT
 		FOR EACH ROW 
 		WHEN ((NEW.SN_TRANS_HIST_AUDIT_PK IS NULL) OR (NEW.SN_TRANS_HIST_AUDIT_PK < 1))
 		BEGIN
 		  :NEW.SN_TRANS_HIST_AUDIT_PK := SN_TRANS_HIST_AUDIT_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SN_TRANS_HIST_PART_MOD_TRG
 		BEFORE INSERT ON SN_TRANS_HIST_PART_MOD
 		FOR EACH ROW 
 		WHEN ((NEW.SN_TRANS_HIST_PART_MOD_PK IS NULL) OR (NEW.SN_TRANS_HIST_PART_MOD_PK < 1))
 		BEGIN
 		  :NEW.SN_TRANS_HIST_PART_MOD_PK := SN_TRANS_HIST_PART_MOD_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SN_TRANS_HIST_TOOLS_TRG
 		BEFORE INSERT ON SN_TRANS_HIST_TOOLS
 		FOR EACH ROW 
 		WHEN ((NEW.SN_TRANS_HIST_TOOLS_PK IS NULL) OR (NEW.SN_TRANS_HIST_TOOLS_PK < 1))
 		BEGIN
 		  :NEW.SN_TRANS_HIST_TOOLS_PK := SN_TRANS_HIST_TOOLS_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SN_TRANS_MATERIAL_TRG
 		BEFORE INSERT ON SN_TRANS_MATERIAL
 		FOR EACH ROW 
 		WHEN ((NEW.SN_TRANS_MATERIAL_PK IS NULL) OR (NEW.SN_TRANS_MATERIAL_PK < 1))
 		BEGIN
 		  :NEW.SN_TRANS_MATERIAL_PK := SN_TRANS_MATERIAL_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SN_TRANS_SPEC_INST_REL_TRG
 		BEFORE INSERT ON SN_TRANS_SPEC_INST_REL
 		FOR EACH ROW 
 		WHEN ((NEW.SN_TRANS_SPEC_INST_REL_PK IS NULL) OR (NEW.SN_TRANS_SPEC_INST_REL_PK < 1))
 		BEGIN
 		  :NEW.SN_TRANS_SPEC_INST_REL_PK := SN_TRANS_SPEC_INST_REL_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SN_UPPER_LEVEL_TRG
 		BEFORE INSERT ON SN_UPPER_LEVEL
 		FOR EACH ROW 
 		WHEN ((NEW.SN_UPPER_LEVEL_PK IS NULL) OR (NEW.SN_UPPER_LEVEL_PK < 1))
 		BEGIN
 		  :NEW.SN_UPPER_LEVEL_PK := SN_UPPER_LEVEL_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SN_WAVE_PARAM_TRG
 		BEFORE INSERT ON SN_WAVE_PARAM
 		FOR EACH ROW 
 		WHEN ((NEW.SN_WAVE_PARAM_PK IS NULL) OR (NEW.SN_WAVE_PARAM_PK < 1))
 		BEGIN
 		  :NEW.SN_WAVE_PARAM_PK := SN_WAVE_PARAM_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SN_WO_STAT_TRG
 		BEFORE INSERT ON SN_WO_STAT
 		FOR EACH ROW 
 		WHEN ((NEW.SN_WO_STAT_PK IS NULL) OR (NEW.SN_WO_STAT_PK < 1))
 		BEGIN
 		  :NEW.SN_WO_STAT_PK := SN_WO_STAT_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SPC_COMM_CRIT_TRG
 		BEFORE INSERT ON SPC_COMM_CRIT
 		FOR EACH ROW 
 		WHEN ((NEW.SPC_COMM_CRIT_PK IS NULL) OR (NEW.SPC_COMM_CRIT_PK < 1))
 		BEGIN
 		  :NEW.SPC_COMM_CRIT_PK := SPC_COMM_CRIT_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SPC_COMM_CRIT_HIST_TRG
 		BEFORE INSERT ON SPC_COMM_CRIT_HIST
 		FOR EACH ROW 
 		WHEN ((NEW.SPC_COMM_CRIT_HIST_PK IS NULL) OR (NEW.SPC_COMM_CRIT_HIST_PK < 1))
 		BEGIN
 		  :NEW.SPC_COMM_CRIT_HIST_PK := SPC_COMM_CRIT_HIST_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SPC_COMM_TO_CRIT_TRG
 		BEFORE INSERT ON SPC_COMM_TO_CRIT
 		FOR EACH ROW 
 		WHEN ((NEW.SPC_COMM_TO_CRIT_PK IS NULL) OR (NEW.SPC_COMM_TO_CRIT_PK < 1))
 		BEGIN
 		  :NEW.SPC_COMM_TO_CRIT_PK := SPC_COMM_TO_CRIT_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SPC_CRITERIA_TRG
 		BEFORE INSERT ON SPC_CRITERIA
 		FOR EACH ROW 
 		WHEN ((NEW.SPC_CRITERIA_PK IS NULL) OR (NEW.SPC_CRITERIA_PK < 1))
 		BEGIN
 		  :NEW.SPC_CRITERIA_PK := SPC_CRITERIA_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SPC_CRITERIA_HIST_TRG
 		BEFORE INSERT ON SPC_CRITERIA_HIST
 		FOR EACH ROW 
 		WHEN ((NEW.SPC_CRITERIA_HIST_PK IS NULL) OR (NEW.SPC_CRITERIA_HIST_PK < 1))
 		BEGIN
 		  :NEW.SPC_CRITERIA_HIST_PK := SPC_CRITERIA_HIST_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SPC_CRIT_ATTACH_TRG
 		BEFORE INSERT ON SPC_CRIT_ATTACH
 		FOR EACH ROW 
 		WHEN ((NEW.SPC_CRIT_ATTACH_PK IS NULL) OR (NEW.SPC_CRIT_ATTACH_PK < 1))
 		BEGIN
 		  :NEW.SPC_CRIT_ATTACH_PK := SPC_CRIT_ATTACH_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SPC_GRP_TO_ATTACH_TRG
 		BEFORE INSERT ON SPC_GRP_TO_ATTACH
 		FOR EACH ROW 
 		WHEN ((NEW.SPC_GRP_TO_ATTACH_PK IS NULL) OR (NEW.SPC_GRP_TO_ATTACH_PK < 1))
 		BEGIN
 		  :NEW.SPC_GRP_TO_ATTACH_PK := SPC_GRP_TO_ATTACH_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SPC_MACHINES_TRG
 		BEFORE INSERT ON SPC_MACHINES
 		FOR EACH ROW 
 		WHEN ((NEW.SPC_MACHINES_PK IS NULL) OR (NEW.SPC_MACHINES_PK < 1))
 		BEGIN
 		  :NEW.SPC_MACHINES_PK := SPC_MACHINES_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SPC_MEMO_HIST_TRG
 		BEFORE INSERT ON SPC_MEMO_HIST
 		FOR EACH ROW 
 		WHEN ((NEW.SPC_MEMO_HIST_PK IS NULL) OR (NEW.SPC_MEMO_HIST_PK < 1))
 		BEGIN
 		  :NEW.SPC_MEMO_HIST_PK := SPC_MEMO_HIST_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SPC_MEMO_TEXT_TRG
 		BEFORE INSERT ON SPC_MEMO_TEXT
 		FOR EACH ROW 
 		WHEN ((NEW.SPC_MEMO_TEXT_PK IS NULL) OR (NEW.SPC_MEMO_TEXT_PK < 1))
 		BEGIN
 		  :NEW.SPC_MEMO_TEXT_PK := SPC_MEMO_TEXT_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SPC_NUM_RESULT_TRG
 		BEFORE INSERT ON SPC_NUM_RESULT
 		FOR EACH ROW 
 		WHEN ((NEW.SPC_NUM_RESULT_PK IS NULL) OR (NEW.SPC_NUM_RESULT_PK < 1))
 		BEGIN
 		  :NEW.SPC_NUM_RESULT_PK := SPC_NUM_RESULT_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SPC_PWADMIN_TRG
 		BEFORE INSERT ON SPC_PWADMIN
 		FOR EACH ROW 
 		WHEN ((NEW.SPC_PWADMIN_PK IS NULL) OR (NEW.SPC_PWADMIN_PK < 1))
 		BEGIN
 		  :NEW.SPC_PWADMIN_PK := SPC_PWADMIN_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SPC_RESULT_TRG
 		BEFORE INSERT ON SPC_RESULT
 		FOR EACH ROW 
 		WHEN ((NEW.SPC_RESULT_PK IS NULL) OR (NEW.SPC_RESULT_PK < 1))
 		BEGIN
 		  :NEW.SPC_RESULT_PK := SPC_RESULT_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SPC_RESULT_ID_TRG
 		BEFORE INSERT ON SPC_RESULT_ID
 		FOR EACH ROW 
 		WHEN ((NEW.SPC_RESULT_ID_PK IS NULL) OR (NEW.SPC_RESULT_ID_PK < 1))
 		BEGIN
 		  :NEW.SPC_RESULT_ID_PK := SPC_RESULT_ID_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SPC_SESSION_TRG
 		BEFORE INSERT ON SPC_SESSION
 		FOR EACH ROW 
 		WHEN ((NEW.SPC_SESSION_PK IS NULL) OR (NEW.SPC_SESSION_PK < 1))
 		BEGIN
 		  :NEW.SPC_SESSION_PK := SPC_SESSION_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SPC_SETUP_TRG
 		BEFORE INSERT ON SPC_SETUP
 		FOR EACH ROW 
 		WHEN ((NEW.SPC_SETUP_PK IS NULL) OR (NEW.SPC_SETUP_PK < 1))
 		BEGIN
 		  :NEW.SPC_SETUP_PK := SPC_SETUP_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SPR_AGING_TRG
 		BEFORE INSERT ON SPR_AGING
 		FOR EACH ROW 
 		WHEN ((NEW.SPR_AGING_PK IS NULL) OR (NEW.SPR_AGING_PK < 1))
 		BEGIN
 		  :NEW.SPR_AGING_PK := SPR_AGING_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SPR_ANALYSIS_TRG
 		BEFORE INSERT ON SPR_ANALYSIS
 		FOR EACH ROW 
 		WHEN ((NEW.SPR_ANALYSIS_PK IS NULL) OR (NEW.SPR_ANALYSIS_PK < 1))
 		BEGIN
 		  :NEW.SPR_ANALYSIS_PK := SPR_ANALYSIS_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SPR_ANALYSIS_HIST_TRG
 		BEFORE INSERT ON SPR_ANALYSIS_HIST
 		FOR EACH ROW 
 		WHEN ((NEW.SPR_ANALYSIS_HIST_PK IS NULL) OR (NEW.SPR_ANALYSIS_HIST_PK < 1))
 		BEGIN
 		  :NEW.SPR_ANALYSIS_HIST_PK := SPR_ANALYSIS_HIST_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SPR_APPR_TRG
 		BEFORE INSERT ON SPR_APPR
 		FOR EACH ROW 
 		WHEN ((NEW.SPR_APPR_PK IS NULL) OR (NEW.SPR_APPR_PK < 1))
 		BEGIN
 		  :NEW.SPR_APPR_PK := SPR_APPR_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SPR_APPROVALS_TRG
 		BEFORE INSERT ON SPR_APPROVALS
 		FOR EACH ROW 
 		WHEN ((NEW.SPR_APPROVALS_PK IS NULL) OR (NEW.SPR_APPROVALS_PK < 1))
 		BEGIN
 		  :NEW.SPR_APPROVALS_PK := SPR_APPROVALS_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SPR_ATTACHMENTS_TRG
 		BEFORE INSERT ON SPR_ATTACHMENTS
 		FOR EACH ROW 
 		WHEN ((NEW.SPR_ATTACHMENTS_PK IS NULL) OR (NEW.SPR_ATTACHMENTS_PK < 1))
 		BEGIN
 		  :NEW.SPR_ATTACHMENTS_PK := SPR_ATTACHMENTS_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SPR_ATTACH_HIST_TRG
 		BEFORE INSERT ON SPR_ATTACH_HIST
 		FOR EACH ROW 
 		WHEN ((NEW.SPR_ATTACH_HIST_PK IS NULL) OR (NEW.SPR_ATTACH_HIST_PK < 1))
 		BEGIN
 		  :NEW.SPR_ATTACH_HIST_PK := SPR_ATTACH_HIST_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SPR_CATEGORY_TRG
 		BEFORE INSERT ON SPR_CATEGORY
 		FOR EACH ROW 
 		WHEN ((NEW.SPR_CATEGORY_PK IS NULL) OR (NEW.SPR_CATEGORY_PK < 1))
 		BEGIN
 		  :NEW.SPR_CATEGORY_PK := SPR_CATEGORY_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SPR_CRIT_ATTACH_TRG
 		BEFORE INSERT ON SPR_CRIT_ATTACH
 		FOR EACH ROW 
 		WHEN ((NEW.SPR_CRIT_ATTACH_PK IS NULL) OR (NEW.SPR_CRIT_ATTACH_PK < 1))
 		BEGIN
 		  :NEW.SPR_CRIT_ATTACH_PK := SPR_CRIT_ATTACH_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SPR_GRP_TO_ATTACH_TRG
 		BEFORE INSERT ON SPR_GRP_TO_ATTACH
 		FOR EACH ROW 
 		WHEN ((NEW.SPR_GRP_TO_ATTACH_PK IS NULL) OR (NEW.SPR_GRP_TO_ATTACH_PK < 1))
 		BEGIN
 		  :NEW.SPR_GRP_TO_ATTACH_PK := SPR_GRP_TO_ATTACH_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SPR_IDENTIFICATION_TRG
 		BEFORE INSERT ON SPR_IDENTIFICATION
 		FOR EACH ROW 
 		WHEN ((NEW.SPR_IDENTIFICATION_PK IS NULL) OR (NEW.SPR_IDENTIFICATION_PK < 1))
 		BEGIN
 		  :NEW.SPR_IDENTIFICATION_PK := SPR_IDENTIFICATION_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SPR_IDENTIFICATION_HIST_TRG
 		BEFORE INSERT ON SPR_IDENTIFICATION_HIST
 		FOR EACH ROW 
 		WHEN ((NEW.SPR_IDENTIFICATION_HIST_PK IS NULL) OR (NEW.SPR_IDENTIFICATION_HIST_PK < 1))
 		BEGIN
 		  :NEW.SPR_IDENTIFICATION_HIST_PK := SPR_IDENTIFICATION_HIST_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SPR_MEMO_HIST_TRG
 		BEFORE INSERT ON SPR_MEMO_HIST
 		FOR EACH ROW 
 		WHEN ((NEW.SPR_MEMO_HIST_PK IS NULL) OR (NEW.SPR_MEMO_HIST_PK < 1))
 		BEGIN
 		  :NEW.SPR_MEMO_HIST_PK := SPR_MEMO_HIST_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SPR_MEMO_TEXT_TRG
 		BEFORE INSERT ON SPR_MEMO_TEXT
 		FOR EACH ROW 
 		WHEN ((NEW.SPR_MEMO_TEXT_PK IS NULL) OR (NEW.SPR_MEMO_TEXT_PK < 1))
 		BEGIN
 		  :NEW.SPR_MEMO_TEXT_PK := SPR_MEMO_TEXT_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SPR_PROBLEM_TRG
 		BEFORE INSERT ON SPR_PROBLEM
 		FOR EACH ROW 
 		WHEN ((NEW.SPR_PROBLEM_PK IS NULL) OR (NEW.SPR_PROBLEM_PK < 1))
 		BEGIN
 		  :NEW.SPR_PROBLEM_PK := SPR_PROBLEM_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SPR_PROBLEM_HIST_TRG
 		BEFORE INSERT ON SPR_PROBLEM_HIST
 		FOR EACH ROW 
 		WHEN ((NEW.SPR_PROBLEM_HIST_PK IS NULL) OR (NEW.SPR_PROBLEM_HIST_PK < 1))
 		BEGIN
 		  :NEW.SPR_PROBLEM_HIST_PK := SPR_PROBLEM_HIST_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SPR_PROCESS_REPORT_TRG
 		BEFORE INSERT ON SPR_PROCESS_REPORT
 		FOR EACH ROW 
 		WHEN ((NEW.SPR_PROCESS_REPORT_PK IS NULL) OR (NEW.SPR_PROCESS_REPORT_PK < 1))
 		BEGIN
 		  :NEW.SPR_PROCESS_REPORT_PK := SPR_PROCESS_REPORT_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SPR_PRODUCT_CODE_TRG
 		BEFORE INSERT ON SPR_PRODUCT_CODE
 		FOR EACH ROW 
 		WHEN ((NEW.SPR_PRODUCT_CODE_PK IS NULL) OR (NEW.SPR_PRODUCT_CODE_PK < 1))
 		BEGIN
 		  :NEW.SPR_PRODUCT_CODE_PK := SPR_PRODUCT_CODE_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SPR_PROGRAMMING_TRG
 		BEFORE INSERT ON SPR_PROGRAMMING
 		FOR EACH ROW 
 		WHEN ((NEW.SPR_PROGRAMMING_PK IS NULL) OR (NEW.SPR_PROGRAMMING_PK < 1))
 		BEGIN
 		  :NEW.SPR_PROGRAMMING_PK := SPR_PROGRAMMING_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SPR_PROGRAMMING_HIST_TRG
 		BEFORE INSERT ON SPR_PROGRAMMING_HIST
 		FOR EACH ROW 
 		WHEN ((NEW.SPR_PROGRAMMING_HIST_PK IS NULL) OR (NEW.SPR_PROGRAMMING_HIST_PK < 1))
 		BEGIN
 		  :NEW.SPR_PROGRAMMING_HIST_PK := SPR_PROGRAMMING_HIST_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SPR_PWADMIN_TRG
 		BEFORE INSERT ON SPR_PWADMIN
 		FOR EACH ROW 
 		WHEN ((NEW.SPR_PWADMIN_PK IS NULL) OR (NEW.SPR_PWADMIN_PK < 1))
 		BEGIN
 		  :NEW.SPR_PWADMIN_PK := SPR_PWADMIN_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SPR_RELEASE_TRG
 		BEFORE INSERT ON SPR_RELEASE
 		FOR EACH ROW 
 		WHEN ((NEW.SPR_RELEASE_PK IS NULL) OR (NEW.SPR_RELEASE_PK < 1))
 		BEGIN
 		  :NEW.SPR_RELEASE_PK := SPR_RELEASE_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SPR_RELEASE_APP_VERSION_TRG
 		BEFORE INSERT ON SPR_RELEASE_APP_VERSION
 		FOR EACH ROW 
 		WHEN ((NEW.SPR_RELEASE_APP_VERSION_PK IS NULL) OR (NEW.SPR_RELEASE_APP_VERSION_PK < 1))
 		BEGIN
 		  :NEW.SPR_RELEASE_APP_VERSION_PK := SPR_RELEASE_APP_VERSION_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SPR_RELEASE_HIST_TRG
 		BEFORE INSERT ON SPR_RELEASE_HIST
 		FOR EACH ROW 
 		WHEN ((NEW.SPR_RELEASE_HIST_PK IS NULL) OR (NEW.SPR_RELEASE_HIST_PK < 1))
 		BEGIN
 		  :NEW.SPR_RELEASE_HIST_PK := SPR_RELEASE_HIST_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SPR_RELEASE_NOTIFY_TRG
 		BEFORE INSERT ON SPR_RELEASE_NOTIFY
 		FOR EACH ROW 
 		WHEN ((NEW.SPR_RELEASE_NOTIFY_PK IS NULL) OR (NEW.SPR_RELEASE_NOTIFY_PK < 1))
 		BEGIN
 		  :NEW.SPR_RELEASE_NOTIFY_PK := SPR_RELEASE_NOTIFY_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SPR_SCREEN_CODE_TRG
 		BEFORE INSERT ON SPR_SCREEN_CODE
 		FOR EACH ROW 
 		WHEN ((NEW.SPR_SCREEN_CODE_PK IS NULL) OR (NEW.SPR_SCREEN_CODE_PK < 1))
 		BEGIN
 		  :NEW.SPR_SCREEN_CODE_PK := SPR_SCREEN_CODE_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SPR_TASK_CODE_TRG
 		BEFORE INSERT ON SPR_TASK_CODE
 		FOR EACH ROW 
 		WHEN ((NEW.SPR_TASK_CODE_PK IS NULL) OR (NEW.SPR_TASK_CODE_PK < 1))
 		BEGIN
 		  :NEW.SPR_TASK_CODE_PK := SPR_TASK_CODE_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SPR_TASK_PLAN_TRG
 		BEFORE INSERT ON SPR_TASK_PLAN
 		FOR EACH ROW 
 		WHEN ((NEW.SPR_TASK_PLAN_PK IS NULL) OR (NEW.SPR_TASK_PLAN_PK < 1))
 		BEGIN
 		  :NEW.SPR_TASK_PLAN_PK := SPR_TASK_PLAN_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SPR_TASK_PLAN_HIST_TRG
 		BEFORE INSERT ON SPR_TASK_PLAN_HIST
 		FOR EACH ROW 
 		WHEN ((NEW.SPR_TASK_PLAN_HIST_PK IS NULL) OR (NEW.SPR_TASK_PLAN_HIST_PK < 1))
 		BEGIN
 		  :NEW.SPR_TASK_PLAN_HIST_PK := SPR_TASK_PLAN_HIST_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SPR_TEST_RESULTS_TRG
 		BEFORE INSERT ON SPR_TEST_RESULTS
 		FOR EACH ROW 
 		WHEN ((NEW.SPR_TEST_RESULTS_PK IS NULL) OR (NEW.SPR_TEST_RESULTS_PK < 1))
 		BEGIN
 		  :NEW.SPR_TEST_RESULTS_PK := SPR_TEST_RESULTS_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SPR_TEST_RESULTS_HIST_TRG
 		BEFORE INSERT ON SPR_TEST_RESULTS_HIST
 		FOR EACH ROW 
 		WHEN ((NEW.SPR_TEST_RESULTS_HIST_PK IS NULL) OR (NEW.SPR_TEST_RESULTS_HIST_PK < 1))
 		BEGIN
 		  :NEW.SPR_TEST_RESULTS_HIST_PK := SPR_TEST_RESULTS_HIST_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SPR_TEST_STATUS_TRG
 		BEFORE INSERT ON SPR_TEST_STATUS
 		FOR EACH ROW 
 		WHEN ((NEW.SPR_TEST_STATUS_PK IS NULL) OR (NEW.SPR_TEST_STATUS_PK < 1))
 		BEGIN
 		  :NEW.SPR_TEST_STATUS_PK := SPR_TEST_STATUS_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SPR_TYPE_TRG
 		BEFORE INSERT ON SPR_TYPE
 		FOR EACH ROW 
 		WHEN ((NEW.SPR_TYPE_PK IS NULL) OR (NEW.SPR_TYPE_PK < 1))
 		BEGIN
 		  :NEW.SPR_TYPE_PK := SPR_TYPE_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER SPR_TYPE_HIST_TRG
 		BEFORE INSERT ON SPR_TYPE_HIST
 		FOR EACH ROW 
 		WHEN ((NEW.SPR_TYPE_HIST_PK IS NULL) OR (NEW.SPR_TYPE_HIST_PK < 1))
 		BEGIN
 		  :NEW.SPR_TYPE_HIST_PK := SPR_TYPE_HIST_SEQ.NEXTVAL; 
-		END;'; 
+		END;';
+    exception 
+     WHEN table_exists THEN
+      NULL;
+    end; 
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

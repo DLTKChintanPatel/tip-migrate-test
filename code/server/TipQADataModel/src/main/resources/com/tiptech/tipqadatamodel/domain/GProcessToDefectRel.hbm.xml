@@ -71,13 +71,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "G_PROCESS_TO_DEFECT_REL_TRG" 
+        CREATE OR REPLACE TRIGGER "G_PROCESS_TO_DEFECT_REL_TRG" 
       BEFORE INSERT ON G_PROCESS_TO_DEFECT_REL
       FOR EACH ROW 
        WHEN ((NEW.G_PROCESS_TO_DEFECT_REL_PK IS NULL) OR (NEW.G_PROCESS_TO_DEFECT_REL_PK &lt; 1)) BEGIN
         :NEW.G_PROCESS_TO_DEFECT_REL_PK := G_PROCESS_TO_DEFECT_REL_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "G_PROCESS_TO_DEFECT_REL_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

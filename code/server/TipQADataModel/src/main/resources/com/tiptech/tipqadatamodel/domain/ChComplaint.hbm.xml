@@ -136,13 +136,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "CH_COMPLAINT_TRG" 
+        CREATE OR REPLACE TRIGGER "CH_COMPLAINT_TRG" 
       BEFORE INSERT ON CH_COMPLAINT
       FOR EACH ROW 
        WHEN ((NEW.CH_COMPLAINT_PK IS NULL) OR (NEW.CH_COMPLAINT_PK &lt; 1)) BEGIN
         :NEW.CH_COMPLAINT_PK := CH_COMPLAINT_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "CH_COMPLAINT_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

@@ -42,8 +42,14 @@ BEGIN
 	  execute immediate
 	  'update G_ITEM_MASTER_EXT set SEND_BUYER_MAT_OVER_CONS_NOTIF = ''F'' where SEND_BUYER_MAT_OVER_CONS_NOTIF is null';
 	  
-	  execute immediate
-	  'alter table TCM_SETUP add MATL_OVER_CONS_NOTIF_TEMPLATE varchar2(100 char)';
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'MATL_OVER_CONS_NOTIF_TEMPLATE'
+		  and upper(table_name) = 'TCM_SETUP';
+	  
+	  if (v_column_exists = 0) then
+		  execute immediate 'alter table TCM_SETUP add MATL_OVER_CONS_NOTIF_TEMPLATE varchar2(100 char)';
+	  end if;
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

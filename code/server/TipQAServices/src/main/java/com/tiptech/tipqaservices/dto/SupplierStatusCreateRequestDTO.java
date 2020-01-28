@@ -1,3 +1,4 @@
+// LINT_TAG EF8875D6E23DE2DBD8826CF17D6FAFAEA44D760836EDD51ED023E1BC38A4D0D1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,8 +6,6 @@
  */
 
 package com.tiptech.tipqaservices.dto;
-
-import java.util.Date;
 
 
 public class SupplierStatusCreateRequestDTO {

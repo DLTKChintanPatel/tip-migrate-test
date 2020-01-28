@@ -1,4 +1,4 @@
-// LINT_TAG 8AC75C46067567AB6BC274BFEC02D01C8A39CB6A3D0505FF62663CED9D961F53
+// LINT_TAG 305E99CF3796768D28706FCC5007A15F724987E3B8468631DA9CEBCAF51824FC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -28,7 +28,7 @@ public class TestInspectionCSVFileGenerateService {
     @Autowired
     CSVFileGenerateService csvFileGenerateService;
     
-    private static ArrayList<CSVField> header;
+    private static List<CSVField> header;
     
     static {
         header = new ArrayList<>();

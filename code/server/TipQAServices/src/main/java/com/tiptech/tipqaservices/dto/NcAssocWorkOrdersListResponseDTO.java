@@ -1,6 +1,6 @@
+// LINT_TAG 80D9AB40CDF9F3A50431DFEB829CBD1A6D2A7CFCCBCBF76626BD317FBC0230FA
 package com.tiptech.tipqaservices.dto;
 
-import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.NcAssocWorkOrder;
 import java.util.List;

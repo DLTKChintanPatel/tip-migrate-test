@@ -1,3 +1,4 @@
+// LINT_TAG CB1919503BB86A5C25B518BFCCFBAC638806092D27871C97E5617DD87DFD2E49
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,7 +6,6 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 /**

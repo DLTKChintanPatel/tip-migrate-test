@@ -1,13 +1,10 @@
-// LINT_TAG CBCFE74AC46F52602A5399356F47A8CEEC6A00EF56B7E21E318D6DB341DAA15F
+// LINT_TAG BD41418B7F1C73555BC7EFC6BBC3A1EBCB470F8C2BCCC0844B2B607C898BB427
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.dto;
-
-import lombok.Getter;
-import lombok.Setter;
 
 /**
  *
@@ -29,6 +26,8 @@ public class SFEInstructionDataRequestDTO extends BaseRequestDTO{
     private Long routeNumber;
     private Long planNumber;
     private Long planRevision;
+    private String mrpRouteRev;
+    private String alternate;
     private boolean isFromSFEInstruction;
     
     public SFEInstructionDataRequestDTO() {
@@ -154,6 +153,22 @@ public class SFEInstructionDataRequestDTO extends BaseRequestDTO{
 
     public void setRouteNumber(Long routeNumber) {
         this.routeNumber = routeNumber;
+    }
+
+    public String getMrpRouteRev() {
+        return mrpRouteRev;
+    }
+
+    public void setMrpRouteRev(String mrpRouteRev) {
+        this.mrpRouteRev = mrpRouteRev;
+    }
+
+    public String getAlternate() {
+        return alternate;
+    }
+
+    public void setAlternate(String alternate) {
+        this.alternate = alternate;
     }
 
     public boolean isIsFromSFEInstruction() {

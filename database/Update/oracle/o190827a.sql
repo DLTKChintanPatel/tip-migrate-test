@@ -14,6 +14,8 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  index_not_exists exception;
+  pragma exception_init(index_not_exists, -01418);
 BEGIN
   filename := 'o190827a';
   res := update_begin_step(filename, '7.10.11');
@@ -34,9 +36,15 @@ BEGIN
 	  Execute Immediate
 	  'Update G_DLL_CODETYPES set DESC_LENGTH = 255 where CODE_NAME = ''Causes''';
 	  
-	  Execute Immediate
-	  'DROP INDEX GDLLCODES001';
+	  begin
+		  Execute Immediate
+		  'DROP INDEX GDLLCODES001';
+	  exception
+		  WHEN index_not_exists THEN
+			NULL;
+	  end;
 	  
+	    
 	  Execute Immediate
 	  'CREATE UNIQUE INDEX GDLLCODES001 ON G_DLL_CODES (CODETYPE_SN, CODE_ID, BUSINESS_UNIT, PARENT_PK)';
 	  

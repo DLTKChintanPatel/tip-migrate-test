@@ -1,3 +1,4 @@
+// LINT_TAG E6F4D5A4415AC33FCC8DB25148F1DA4B6D5360C4F26FE43456D650C76B691E7C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -141,7 +142,9 @@ public class BidCalculatorService {
                 break;
             case "d12":
                 response = ratingFactors.getD12Month();
-                break;          
+                break;
+            default:
+                break;
         }
         
         return response;

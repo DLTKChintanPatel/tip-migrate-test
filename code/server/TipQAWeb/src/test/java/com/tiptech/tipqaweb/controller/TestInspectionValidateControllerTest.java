@@ -1,3 +1,4 @@
+// LINT_TAG 4635EC86A80265C9222B936ECD4C2FCE9D40ABD2C15C20EB8F3D0D91F20233B5
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqaservices.dto.TestInspectValidationRequestDTO;
@@ -5,8 +6,10 @@ import com.tiptech.tipqaservices.dto.TestInspectValidationResponseDTO;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.Test;
-import static org.junit.Assert.*;
-import org.junit.Ignore;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 
 /**
  *

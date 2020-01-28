@@ -213,13 +213,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "GT_TRANS_USE_TRG" 
+        CREATE OR REPLACE TRIGGER "GT_TRANS_USE_TRG" 
       BEFORE INSERT ON GT_TRANS_USE
       FOR EACH ROW 
        WHEN ((NEW.GT_TRANS_USE_PK IS NULL) OR (NEW.GT_TRANS_USE_PK &lt; 1)) BEGIN
         :NEW.GT_TRANS_USE_PK := GT_TRANS_USE_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "GT_TRANS_USE_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

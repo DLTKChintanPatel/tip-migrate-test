@@ -1,3 +1,4 @@
+// LINT_TAG F89746A6B0ABAE93B3B4C2CE19447CCE4806DD3A9E18F5D7396A9C2095A2CD4B
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqaservices.dto.GetLanguagePreferanceRequestDTO;
@@ -8,8 +9,11 @@ import com.tiptech.tipqaservices.dto.UpdateLanguagePreferanceResponseDTO;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.Test;
-import static org.junit.Assert.*;
-import org.junit.Ignore;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 
 /**
  *
@@ -77,7 +81,6 @@ public class LanguageControllerTest {
             //Arrange
             UpdateLanguagePreferanceRequestDTO req = null;
             LanguageController instance = new LanguageController();
-            UpdateLanguagePreferanceResponseDTO expResult = null;
 
             //Act
             UpdateLanguagePreferanceResponseDTO result = instance.updateLanguage(req);

@@ -72,13 +72,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "SFE_PRIORITY_TRG" 
+        CREATE OR REPLACE TRIGGER "SFE_PRIORITY_TRG" 
       BEFORE INSERT ON SFE_PRIORITY
       FOR EACH ROW 
        WHEN ((NEW.SFE_PRIORITY_PK IS NULL) OR (NEW.SFE_PRIORITY_PK &lt; 1)) BEGIN
         :NEW.SFE_PRIORITY_PK := SFE_PRIORITY_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "SFE_PRIORITY_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

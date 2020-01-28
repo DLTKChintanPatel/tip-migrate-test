@@ -1,4 +1,4 @@
-// LINT_TAG DF8EDA391FBFF3F0AE48CC5BE2C5F7C453D939559D16F317770C58DC577B3496
+// LINT_TAG 5C8E5B5079597EE6718CF58AD8D9AA0805440EF79B1CB20973A1F4A5CD8C38ED
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,7 +11,6 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
-import static java.util.Objects.isNull;
 
 /**
  *

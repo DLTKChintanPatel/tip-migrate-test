@@ -70,13 +70,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "CA_CATEGORY_TRG" 
+        CREATE OR REPLACE TRIGGER "CA_CATEGORY_TRG" 
       BEFORE INSERT ON CA_CATEGORY
       FOR EACH ROW 
        WHEN ((NEW.CA_CATEGORY_PK IS NULL) OR (NEW.CA_CATEGORY_PK &lt; 1)) BEGIN
         :NEW.CA_CATEGORY_PK := CA_CATEGORY_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "CA_CATEGORY_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

@@ -1,3 +1,4 @@
+// LINT_TAG DC54E9A3ECE1BB385E5D3B8D800D6E9EB55EFD3140CB3C56E9DEF01538A0FC18
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,8 +7,6 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import java.util.List;
-
-import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.springframework.stereotype.Repository;
@@ -38,7 +37,6 @@ public class GDashboardUserWebDAO extends BaseDAO {
 
     public List<GDashboardValueWeb> getgDashboardValueWeb(long itemId, String fieldName) {
         Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GDashboardValueWeb.class);
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT ITEM_ID, SNAPSHOT_DATETIME, VALUE, G_DASHBOARD_VALUE_WEB_PK, FIELDNAME from G_DASHBOARD_VALUE_WEB ");
         sql.append(" WHERE ITEM_ID = :itemId ");

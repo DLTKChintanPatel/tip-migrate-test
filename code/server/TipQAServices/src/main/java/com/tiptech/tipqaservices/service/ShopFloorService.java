@@ -1,4 +1,4 @@
-// LINT_TAG 31533CBA0C33C6EC36CD4180E7BD602E970E2D26A144E537DDA3986FC8A1A6A8
+// LINT_TAG 6CD0C506B712915A1AF7C979EF3C914EDAD7216E5DF78BA713C5638050D00235
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -765,7 +765,9 @@ public class ShopFloorService {
                         GRouteCode routeCode = routeCodeDAO.getRouteCodeByManufacturingPlan(specificInstructionToSave.getPlanNumber(), specificInstructionToSave.getPlanRevision(), businessUnits);
                         if(routeCode != null) {
                             specificInstructionToSave.setRouteCode(routeCode.getRouteCode());    
-                            specificInstructionToSave.setRouteNumber(routeCode.getRouteNumber());  
+                            specificInstructionToSave.setRouteNumber(routeCode.getRouteNumber());
+                            specificInstructionToSave.setMrpRouteRev(routeCode.getMrpRouteRev());
+                            specificInstructionToSave.setAlternate(routeCode.getAlternate());
                         }
                     }
                     invlaidRouteCombination = false;
@@ -805,6 +807,8 @@ public class ShopFloorService {
                 requestSpecificInstructionExistInDb.setSubStepOrder(specificInstructionToSave.getStepOrderSub());
                 requestSpecificInstructionExistInDb.setRouteCode(specificInstructionToSave.getRouteCode());
                 requestSpecificInstructionExistInDb.setRouteNumber(specificInstructionToSave.getRouteNumber());
+                requestSpecificInstructionExistInDb.setMrpRouteRev(specificInstructionToSave.getMrpRouteRev());
+                requestSpecificInstructionExistInDb.setAlternate(specificInstructionToSave.getAlternate());
                 List<SnSpecInstructions> fetchedSpecificInstruction = shopFloorDAO.getSpecificInstructionQueryResult(requestSpecificInstructionExistInDb, businessUnits).getSpecificInstructionList();
                 List<SnSpecInstructions> filteredSpecificInstruction = new ArrayList<>();
                 for(SnSpecInstructions ins: fetchedSpecificInstruction) {
@@ -940,7 +944,7 @@ public class ShopFloorService {
                 .filter(inst -> instructionsExt.stream().filter(ext -> ext.getSpecInstSn() == inst.getSpecInstSn() ).findFirst().isPresent()) 
                 .collect(Collectors.toList());
         }
-        if (!instructions.isEmpty()) {
+        if (!instructions.isEmpty() && !isNull(gWorkOrders)) {
             List<Long> specInstSnList = instructions.stream().map(SnSpecInstructions::getSpecInstSn).collect(Collectors.toList());
             final List<SnSpecInstructionsExt> instructionsExt = shopFloorDAO.getSpecInstructionExtByInstSnAndPlan(gWorkOrders.getPlanNumber(), gWorkOrders.getPlanRevision(), specInstSnList, buList);
             if (instructionsExt != null) {
@@ -2707,7 +2711,9 @@ public class ShopFloorService {
                     record.getBusinessUnit(),
                     record.getHostOrganization(),
                     record.getPlanNumber(),
-                    record.getPlanRevision()); 
+                    record.getPlanRevision(),
+                    record.getMrpRouteRev(),
+                    record.getAlternate()); 
             
             for(GRouteOperationSteps gRouteOperationStepsOld: gRouteOperationStepsOldList){
                 GRouteOperationSteps gRouteOperationStepsNew = new GRouteOperationSteps();
@@ -3137,7 +3143,7 @@ public class ShopFloorService {
         GetRouteOperationStepsForMassUpdateResponseDTO response = new GetRouteOperationStepsForMassUpdateResponseDTO();
         List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         response.setRouteOperationStepList(routeCodeDAO.getRouteOperationStepList(req.getRouteCode(),
-                req.getRouteRev(), req.getRouteNumber(), req.getRoutingSequenceId(), req.getBusinessUnit(), buList, req.getPlanNumber(), req.getPlanRevision()));
+                req.getRouteRev(), req.getRouteNumber(), req.getRoutingSequenceId(), req.getBusinessUnit(), buList, req.getPlanNumber(), req.getPlanRevision(), req.getMrpRouteRev(), req.getAlternate()));
         return response;
     }
 
@@ -3165,6 +3171,8 @@ public class ShopFloorService {
             cloneSpecificInstruction.setSpecInstRev(1L);
             cloneSpecificInstruction.setWhoModified(userInfo.getLoginId());
             cloneSpecificInstruction.setDateModified(dateUtils.getCurrentDBDate());
+            cloneSpecificInstruction.setAlternate(routeCode.getAlternate());
+            cloneSpecificInstruction.setMrpRouteRev(routeCode.getMrpRouteRev());
             saveObjectList.add(cloneSpecificInstruction);
         }
         shopFloorDAO.saveOrUpdateObjects(saveObjectList);
@@ -3207,6 +3215,7 @@ public class ShopFloorService {
         stepsRequestDTO.setRoutingSequenceId(routeCode.getRoutingSequenceId());
         stepsRequestDTO.setRouteRev(request.getNewRouteCodeRev());
         stepsRequestDTO.setRouteNumber(routeCode.getRouteNumber());
+        stepsRequestDTO.setMrpRouteRev(routeCode.getMrpRouteRev());
         stepsRequestDTO.setrStatus("A");
         
         RoutingDataRequestDTO oldStepsRequestDTO = new RoutingDataRequestDTO();

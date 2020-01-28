@@ -1,3 +1,4 @@
+// LINT_TAG 827EF08CAB2BC892DDBD66E6FE2EDB63C026A88C651F24897831991FB89D6B9D
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqaservices.dto.ViewConfigurationRequestDTO;
@@ -5,8 +6,10 @@ import com.tiptech.tipqaservices.dto.ViewConfigurationResponseDTO;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.Test;
-import static org.junit.Assert.*;
-import org.junit.Ignore;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 
 /**
  *
@@ -21,7 +24,7 @@ public class ViewConfigurationControllerTest {
 
     private final String testViewTracableConfiguration = "testViewTracableConfiguration";
 
-    private final String nullRequest = "_NullRequest";
+  //  private final String nullRequest = "_NullRequest";
     private final String emptyRequest = "_EmptyRequest";
 
     private final String testPassed = " Test Passed!";

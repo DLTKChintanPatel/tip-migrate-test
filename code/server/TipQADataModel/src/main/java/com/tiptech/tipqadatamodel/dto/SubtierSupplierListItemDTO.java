@@ -1,3 +1,4 @@
+// LINT_TAG 96EDA4AF015A31A37618BF5CCD9BFC7C195A0C9BFA75179208E7BD3CAEE576E0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -52,6 +53,11 @@ public class SubtierSupplierListItemDTO {
             this.gVendorPk = ((BigDecimal)queryResult[13]).longValue();
         }
     };
+
+    @Override
+    public int hashCode() {
+        return super.hashCode();
+    }
     
     @Override
     public boolean equals(Object obj) {

@@ -16,6 +16,7 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  v_column_exists number := 0;
 BEGIN
   filename := 'o190618c';
   res := update_begin_step(filename, '7.10.9');
@@ -30,9 +31,15 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'ALTER TABLE AM_PWADMIN ADD ALW_CREATE_SCHED_AUDIT VARCHAR2(1 CHAR) DEFAULT ''F'' NOT NULL';
+	Select count(*) into v_column_exists
+	from user_tab_cols
+	where upper(column_name) = 'ALW_CREATE_SCHED_AUDIT'
+	and upper(table_name) = 'AM_PWADMIN';
 	  
+	if (v_column_exists = 0) then
+		Execute Immediate 'ALTER TABLE AM_PWADMIN ADD ALW_CREATE_SCHED_AUDIT VARCHAR2(1 CHAR) DEFAULT ''F'' NOT NULL';  
+	end if;
+
 	  Execute Immediate
 	  'UPDATE
 		 AM_PWADMIN

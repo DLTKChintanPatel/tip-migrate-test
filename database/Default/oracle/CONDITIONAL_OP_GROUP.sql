@@ -5,7 +5,6 @@ begin
   dbms_output.put_line('CONDITIONAL_OP_GROUP');
 end;
 /
-ALTER TABLE CONDITIONAL_OP_GROUP DISABLE ALL TRIGGERS;
 
 insert into conditional_op_group (name) values ('numeric');
 insert into conditional_op_group (name) values ('text');
@@ -14,6 +13,5 @@ insert into conditional_op_group (name, query) values ('segName', 'select e.labe
 insert into conditional_op_group (name, query) values ('workCntr', 'select work_center as "VAL" from g_work_center where business_unit in ( :buList ) and r_status = ''A''');
 insert into conditional_op_group (name, query) values ('opCode', 'select operation_code as "VAL" from g_operation where business_unit in ( :buList ) and r_status = ''A''');
 insert into conditional_op_group (name, query) values ('opStatus', 'select status_code as "VAL" from g_operation_status where business_unit in ( :buList ) and r_status = ''A''');
-ALTER TABLE CONDITIONAL_OP_GROUP ENABLE ALL TRIGGERS;
 Commit;
 Exit;

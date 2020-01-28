@@ -1,3 +1,4 @@
+// LINT_TAG 7E44C0E02AE62E80414240C10E8A09AD356AACBCAE7A7487890AF6347573FDD6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,7 +6,6 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
-import org.apache.commons.lang3.StringUtils;
 
 /**
  *

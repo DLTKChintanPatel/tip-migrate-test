@@ -115,13 +115,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "STG_REPAIR_ORDER_TRG" 
+        CREATE OR REPLACE TRIGGER "STG_REPAIR_ORDER_TRG" 
       BEFORE INSERT ON STG_REPAIR_ORDER
       FOR EACH ROW 
        WHEN ((NEW.REPAIR_ORDER_ID IS NULL) OR (NEW.REPAIR_ORDER_ID &lt; 1)) BEGIN
        :NEW.REPAIR_ORDER_ID := STG_REPAIR_ORDER_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "STG_REPAIR_ORDER_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

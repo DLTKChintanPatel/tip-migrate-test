@@ -30,10 +30,10 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 	  Execute Immediate
-	  'ALTER TABLE STG_WORK_ORDER_OPERATION_STEPS MODIFY OPERATION_CODE varchar2(15 char) NULL';
+	  'ALTER TABLE STG_WORK_ORDER_OPERATION_STEPS MODIFY OPERATION_CODE varchar2(15 char)';
 	  
 	  Execute Immediate
-	  'ALTER TABLE STG_WORK_ORDER_OPERATION_STEPS MODIFY STEP_ORDER number(10,0) NULL';
+	  'ALTER TABLE STG_WORK_ORDER_OPERATION_STEPS MODIFY STEP_ORDER number(10,0)';
 	  
       -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

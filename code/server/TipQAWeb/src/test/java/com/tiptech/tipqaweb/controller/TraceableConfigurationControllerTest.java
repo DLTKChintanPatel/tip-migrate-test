@@ -1,3 +1,4 @@
+// LINT_TAG 806A581089476D7426D1A6005C9B1097B0B15903ECA70E6AE737AE7A63497348
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.ApproveDeviceApprovalRequestDTO;
@@ -19,11 +20,16 @@ import com.tiptech.tipqaservices.dto.TraceableConfigurationSetupResponseDTO;
 import com.tiptech.tipqaservices.dto.UlLlDupCheckResponseDTO;
 import com.tiptech.tipqaservices.dto.ValidateLowerLevelRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidateLowerLevelResponseDTO;
-import javax.servlet.http.HttpServletRequest;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.Test;
-import static org.junit.Assert.*;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
+
 import org.junit.Ignore;
 import org.springframework.mock.web.MockHttpServletRequest;
 
@@ -103,11 +109,11 @@ public class TraceableConfigurationControllerTest {
     public void testGetTraceableConfigurationList_EmptyRequest() throws Exception {
         try {
             //Arrange
-            TraceableConfigurationListRequestDTO request = new TraceableConfigurationListRequestDTO();
-            TraceableConfigurationController instance = new TraceableConfigurationController();
-
-            //Act
-            TraceableConfigurationListResponseDTO result = instance.getTraceableConfigurationList(request);
+//            TraceableConfigurationListRequestDTO request = new TraceableConfigurationListRequestDTO();
+//            TraceableConfigurationController instance = new TraceableConfigurationController();
+//
+//            //Act
+//            TraceableConfigurationListResponseDTO result = instance.getTraceableConfigurationList(request);
             //resultValue = result.getMessage();
 
             //Assert

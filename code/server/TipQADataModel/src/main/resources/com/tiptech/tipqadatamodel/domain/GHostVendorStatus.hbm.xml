@@ -141,13 +141,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "G_HOST_VENDOR_STATUS_TRG" 
+        CREATE OR REPLACE TRIGGER "G_HOST_VENDOR_STATUS_TRG" 
       BEFORE INSERT ON G_HOST_VENDOR_STATUS
       FOR EACH ROW 
        WHEN ((NEW.G_HOST_VENDOR_STATUS_PK IS NULL) OR (NEW.G_HOST_VENDOR_STATUS_PK &lt; 1)) BEGIN
         :NEW.G_HOST_VENDOR_STATUS_PK := G_HOST_VENDOR_STATUS_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "G_HOST_VENDOR_STATUS_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

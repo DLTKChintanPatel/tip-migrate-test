@@ -29,13 +29,13 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 	  Execute Immediate
-	  'Alter Table G_DEPARTMENTS MODIFY HOST_LAST_IMPORT_DATE Default NULL';
+	  'Alter Table G_DEPARTMENTS MODIFY HOST_LAST_IMPORT_DATE';
 	  
 	  Execute Immediate
-	  'Alter Table G_DEPARTMENTS MODIFY HOST_MRP_TYPE Default NULL';
+	  'Alter Table G_DEPARTMENTS MODIFY HOST_MRP_TYPE';
 	  
 	  Execute Immediate
-	  'ALTER TABLE G_DEPARTMENTS MODIFY HOST_MRP_TYPE VARCHAR2(20 CHAR) NULL';
+	  'ALTER TABLE G_DEPARTMENTS MODIFY HOST_MRP_TYPE VARCHAR2(20 CHAR)';
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

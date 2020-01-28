@@ -1,9 +1,9 @@
+// LINT_TAG B7596B6352600FA25AE5AAD95B5A9B66511B8A561C5ADC12429A76D32DB6BFBF
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierDAO;
 import com.tiptech.tipqadatamodel.domain.GVendor;
-import com.tiptech.tipqadatamodel.dto.SupplierSiteDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.SupplierSiteCodesRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierSiteCodesResponseDTO;

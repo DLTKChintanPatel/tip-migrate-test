@@ -15,6 +15,8 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  already_exists exception;
+  pragma exception_init(already_exists, -955);
 BEGIN
   filename := 'o190730c';
   res := update_begin_step(filename, '7.10.10');
@@ -29,27 +31,31 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate 
-	  'create table RI_NUM_CUST_DATA_CALC_HIST (
-	    RI_NUM_CUST_DATA_CALC_HIST_PK number(10,0) not null,
-	    WHO_MODIFIED varchar2(8 char) not null,
-	    DATE_MODIFIED date not null,
-	    REVISION number(10,0) not null,
-	    CRIT_FK number(10,0) not null,
-	    G_UI_ELEMENTS_FK number(10,0) not null,
-	    ELEMENT_ID number(10,0) not null,
-	    BUSINESS_UNIT varchar2(3 char) not null,
-	    CUSTOM_DATA_CALC CLOB,
-	    RI_NUM_RESULT_FK number(10,0) not null,
-	    MODULE_NAME varchar2(10 char) 
-	  )'; 
+	   Begin
+		Execute Immediate
+		'create table RI_NUM_CUST_DATA_CALC_HIST (
+		RI_NUM_CUST_DATA_CALC_HIST_PK number(10,0) not null,
+		WHO_MODIFIED varchar2(8 char) not null,
+		DATE_MODIFIED date not null,
+		REVISION number(10,0) not null,
+		CRIT_FK number(10,0) not null,
+		G_UI_ELEMENTS_FK number(10,0) not null,
+		ELEMENT_ID number(10,0) not null,
+		BUSINESS_UNIT varchar2(3 char) not null,
+		CUSTOM_DATA_CALC CLOB,
+		RI_NUM_RESULT_FK number(10,0) not null,
+		MODULE_NAME varchar2(10 char) 
+		)'; 
 
-	  Execute Immediate
-	  'Alter Table RI_NUM_CUST_DATA_CALC_HIST Add Constraint RI_NUM_CUST_DATA_CALC_HIST_PK Primary Key (RI_NUM_CUST_DATA_CALC_HIST_PK)';
+		Execute Immediate
+		'Alter Table RI_NUM_CUST_DATA_CALC_HIST Add Constraint RI_NUM_CUST_DATA_CALC_HIST_PK Primary Key (RI_NUM_CUST_DATA_CALC_HIST_PK)';
 	  
-	  Execute Immediate
-	  'CREATE SEQUENCE RI_NUM_CUST_DATA_CALC_HIST_SEQ MINVALUE 0 START WITH 1 INCREMENT BY 1 CACHE 20';
-	  
+		Execute Immediate
+		'CREATE SEQUENCE RI_NUM_CUST_DATA_CALC_HIST_SEQ MINVALUE 0 START WITH 1 INCREMENT BY 1 CACHE 20'; 
+		exception
+		  WHEN already_exists THEN
+			NULL; -- suppresses ORA-00955 exception
+		end;
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------

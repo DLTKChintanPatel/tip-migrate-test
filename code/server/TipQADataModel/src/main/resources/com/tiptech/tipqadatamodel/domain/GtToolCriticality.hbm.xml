@@ -78,13 +78,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "GT_TOOL_CRITICALITY_TRG" 
+        CREATE OR REPLACE TRIGGER "GT_TOOL_CRITICALITY_TRG" 
       BEFORE INSERT ON GT_TOOL_CRITICALITY
       FOR EACH ROW 
        WHEN ((NEW.GT_TOOL_CRITICALITY_PK IS NULL) OR (NEW.GT_TOOL_CRITICALITY_PK &lt; 1)) BEGIN
         :NEW.GT_TOOL_CRITICALITY_PK := GT_TOOL_CRITICALITY_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "GT_TOOL_CRITICALITY_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

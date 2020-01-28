@@ -62,13 +62,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "GT_COMM_TO_CRIT_TRG" 
+        CREATE OR REPLACE TRIGGER "GT_COMM_TO_CRIT_TRG" 
       BEFORE INSERT ON GT_COMM_TO_CRIT
       FOR EACH ROW 
        WHEN ((NEW.GT_COMM_TO_CRIT_PK IS NULL) OR (NEW.GT_COMM_TO_CRIT_PK &lt; 1)) BEGIN
         :NEW.GT_COMM_TO_CRIT_PK := GT_COMM_TO_CRIT_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "GT_COMM_TO_CRIT_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

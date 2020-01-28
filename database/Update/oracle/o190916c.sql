@@ -91,24 +91,48 @@ BEGIN
 	  if (v_column_exists = 0) then
 		  execute immediate 'ALTER TABLE G_ITEM_MASTER_EXT ADD SEND_BUYER_MAT_OVER_CONS_NOTIF VARCHAR2(1 CHAR)';
 	  end if;
+--
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'REQUIRE_MANUFACTURE_DATE'
+		  and upper(table_name) = 'G_ITEM_MASTER_EXT';
+
+	  if (v_column_exists = 0) then
+		  execute immediate 'ALTER TABLE G_ITEM_MASTER_EXT ADD REQUIRE_MANUFACTURE_DATE VARCHAR2(1 CHAR) DEFAULT ''F''';
+	  end if;
+
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'WARN_DAYS_PAST_MANUFACTURE'
+		  and upper(table_name) = 'G_ITEM_MASTER_EXT';
+
+	  if (v_column_exists = 0) then
+		  execute immediate 'ALTER TABLE G_ITEM_MASTER_EXT ADD WARN_DAYS_PAST_MANUFACTURE NUMBER(10) DEFAULT 0';
+	  end if;
+
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'MANUFACTURE_DATE'
+		  and upper(table_name) = 'TCM_INVENTORY';
+
+	  if (v_column_exists = 0) then
+		  execute immediate 'ALTER TABLE TCM_INVENTORY ADD MANUFACTURE_DATE DATE';
+	  end if;
 	  
+	   Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'MANUFACTURE_DATE'
+		  and upper(table_name) = 'TCM_INVENTORY_HIST';
+
+	  if (v_column_exists = 0) then
+		  execute immediate 'ALTER TABLE TCM_INVENTORY_HIST ADD MANUFACTURE_DATE DATE';
+	  end if;
+
 	  execute immediate
 	  'UPDATE G_ITEM_MASTER_EXT SET TCM_OVER_CONSUMPTION_VLD = ''N'' WHERE TCM_OVER_CONSUMPTION_VLD IS NULL';
 	  
 	  execute immediate
 	  'UPDATE G_ITEM_MASTER_EXT SET SEND_BUYER_MAT_OVER_CONS_NOTIF = ''F'' WHERE SEND_BUYER_MAT_OVER_CONS_NOTIF IS NULL';
-	  
-	  execute immediate
-	  'ALTER TABLE G_ITEM_MASTER_EXT ADD REQUIRE_MANUFACTURE_DATE VARCHAR2(1 CHAR) DEFAULT ''F''';
-	  
-	  execute immediate
-	  'ALTER TABLE G_ITEM_MASTER_EXT ADD WARN_DAYS_PAST_MANUFACTURE NUMBER(10) DEFAULT 0';
-	  
-	  execute immediate
-	  'ALTER TABLE TCM_INVENTORY ADD MANUFACTURE_DATE DATE';
-	  
-	  execute immediate
-	  'ALTER TABLE TCM_INVENTORY_HIST ADD MANUFACTURE_DATE DATE';
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

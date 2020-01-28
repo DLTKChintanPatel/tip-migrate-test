@@ -1,4 +1,4 @@
-// LINT_TAG E7614355514F31DAC1989802F7C059140744345C21FC5913CEF01845DF3F378A
+// LINT_TAG 76966C006465E79A7BCC68F689D69DD6E14C7417571F6D6A7D6535EF7B920BBA
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -36,6 +36,8 @@ public class SnSpecInstructions extends DomainBase {
     private Long stepOrderSub;
     private String partRevision;
     private Long routeNumber;
+    private String mrpRouteRev;
+    private String alternate;
 
     // ext fields
     private Long planNumber;
@@ -284,5 +286,21 @@ public class SnSpecInstructions extends DomainBase {
 
     public String getPlanningApprovalType() {
         return planningApprovalType;
+    }
+
+    public String getMrpRouteRev() {
+        return mrpRouteRev;
+    }
+
+    public void setMrpRouteRev(String mrpRouteRev) {
+        this.mrpRouteRev = mrpRouteRev;
+    }
+
+    public String getAlternate() {
+        return alternate;
+    }
+
+    public void setAlternate(String alternate) {
+        this.alternate = alternate;
     }
 }

@@ -1,3 +1,4 @@
+// LINT_TAG 1A1D006AB154CBF1E010B46A70EBA40A68435B156C2B61233E707E95C0AE91B1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,7 +6,6 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
-import com.tiptech.tipqadatamodel.domain.GDashboardConfigWeb;
 import java.util.List;
 import java.util.Map;
 

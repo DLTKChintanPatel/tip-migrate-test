@@ -55,13 +55,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "SPC_MEMO_HIST_TRG" 
+        CREATE OR REPLACE TRIGGER "SPC_MEMO_HIST_TRG" 
       BEFORE INSERT ON SPC_MEMO_HIST
       FOR EACH ROW 
        WHEN ((NEW.SPC_MEMO_HIST_PK IS NULL) OR (NEW.SPC_MEMO_HIST_PK &lt; 1)) BEGIN
         :NEW.SPC_MEMO_HIST_PK := SPC_MEMO_HIST_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "SPC_MEMO_HIST_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

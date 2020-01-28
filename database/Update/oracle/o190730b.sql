@@ -15,6 +15,7 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  v_column_exists number := 0;
 BEGIN
   filename := 'o190730b';
   res := update_begin_step(filename, '7.10.10');
@@ -29,9 +30,15 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'alter table G_UI_RECORDS_TO_ELEMENTS add G_UI_ELEMENTS_REVISION NUMBER (10,0)';
-	
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'G_UI_ELEMENTS_REVISION'
+		  and upper(table_name) = 'G_UI_RECORDS_TO_ELEMENTS';
+	  
+	  if (v_column_exists = 0) then
+		  execute immediate  'alter table G_UI_RECORDS_TO_ELEMENTS add G_UI_ELEMENTS_REVISION NUMBER (10,0)';
+	  end if;
+	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------

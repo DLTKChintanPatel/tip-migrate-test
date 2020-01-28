@@ -1,4 +1,4 @@
-// LINT_TAG 4F78057AFCFE7AA52552EB4146AB1E87D7FA97FFB0802681522C56B41ABC5E40
+// LINT_TAG EFBC5FFB9C0B68A076F481046946AC240A7584CEB28271D9BA3E674EE4E9F27D
 package com.tiptech.tipqadatamodel.util;
 
 import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
@@ -12,11 +12,9 @@ import java.util.Date;
 import java.util.EnumSet;
 import java.util.Objects;
 import org.hibernate.Session;
-import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
-import org.springframework.transaction.annotation.Transactional;
 
 /**
  *
@@ -31,10 +29,6 @@ public class DateUtils {
     
     @Autowired
     GWorkDaysDAO gWorkDaysDAO;
-    
-    @Autowired
-    private SessionFactory sessionFactory;
-
     
     public static final String oracleISOSql = "YYYY-MM-DD HH24:MI:SS";
     

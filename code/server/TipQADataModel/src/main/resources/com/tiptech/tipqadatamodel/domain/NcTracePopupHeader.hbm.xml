@@ -62,13 +62,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "NC_TRACE_POPUP_HEADER_TRG" 
+        CREATE OR REPLACE TRIGGER "NC_TRACE_POPUP_HEADER_TRG" 
       BEFORE INSERT ON NC_TRACE_POPUP_HEADER
       FOR EACH ROW 
        WHEN ((NEW.NC_TRACE_POPUP_HEADER_PK IS NULL) OR (NEW.NC_TRACE_POPUP_HEADER_PK &lt; 1)) BEGIN
         :NEW.NC_TRACE_POPUP_HEADER_PK := NC_TRACE_POPUP_HEADER_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "NC_TRACE_POPUP_HEADER_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

@@ -1,3 +1,4 @@
+// LINT_TAG AE2B7EFD3BC5F5E611524470C87C3130FDD1C76C17D875236B38B7090047D315
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,7 +16,6 @@ import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Objects;
 import static java.util.Objects.isNull;
 import java.util.stream.Collectors;
 import org.apache.logging.log4j.LogManager;
@@ -60,7 +60,7 @@ public class SupplierPerformanceQicService {
         
         List<SrVendorRateQic> resultList = new ArrayList<>();
         
-        if (!Objects.isNull(qicRankList) && !qicRankList.isEmpty()) {
+        if (!isNull(qicRankList) && !qicRankList.isEmpty()) {
 
             qicRankList.forEach((dto) -> {
                 SrVendorRateQic qicRecord = new SrVendorRateQic();

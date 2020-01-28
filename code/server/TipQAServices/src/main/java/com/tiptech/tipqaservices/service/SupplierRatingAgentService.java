@@ -1,3 +1,4 @@
+// LINT_TAG D646293FCC26664669FC8D61CCA6339F805D3DD8E92F207844E5BE0F87D68817
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,9 +23,7 @@ import static com.tiptech.tipqaservices.service.SupplierPerformanceCronService.l
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
-import java.util.HashMap;
 import java.util.List;
-import java.util.Map;
 import java.util.concurrent.Callable;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.ScheduledExecutorService;
@@ -157,14 +156,12 @@ public class SupplierRatingAgentService {
     public void startScheduled(SupplierPerformanceRequestDTO data) throws Exception{
 
         ScheduledExecutorService executor = scheduledTaskExecutorService.getInstance();
-        Map<Future<SupplierPerformanceResponseDTO>, Callable<SupplierPerformanceResponseDTO>> scheduledMap = new HashMap<>();
    
 /**     Executor service can accept runnable or callable, in this case I am using callable    **/
 //        ratingConfig = "{\"TSRMnthRsltOptions.Data\":{\"CalcTypeSet\":\"[ctVendor,ctPartNumber]\",\"SupplierNum\":\"MBUVENDOR\",\"PartNum\":\"11111\",\"CommCode\":\"\",\"PrintGrp\":\"\",\"MM\":\"01\",\"YYYY\":\"2015\",\"EndMM\":\"02\",\"EndYYYY\":\"2015\",\n" +
 //                        "\"RatingType\":\"ALL\",\"DateGreater\":\"1899-12-30\",\"DateLess\":\"1899-12-30\",\"MonthBtns\":\"trbRange\",\"WhatIf\":false,\"SRCategory\":\"\",\"SRCategory_Partnbr\":\"DEFAULT\",\"SRCategory_CommRef\":\"DEFAULT\",\n" +
 //                        "\"SiteLevelRating\":false,\"SiteCode\":\"\",\"IncludeChildSuppliers\":false,\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"mob\",\"ErrorLoggingName\":\"Warnings\"}}";
 
-        List<Future<SupplierPerformanceResponseDTO>> futures = new ArrayList<Future<SupplierPerformanceResponseDTO>>(10);
         
         SupplierMonthlyResultOptions supplierMonthlyResultOptions = getSuppliersRatingConfig(data);
         
@@ -258,28 +255,39 @@ public class SupplierRatingAgentService {
         }
     
 private void processOverrides( SupplierMonthlyResultOptions supplierMonthlyResultOptions, SupplierPerformanceRequestDTO request) {
-            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.supplierNum))
+            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.supplierNum)) {
                 request.setSupplier(supplierMonthlyResultOptions.supplierMonthlyResultConfig.supplierNum);
-            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.partNum))
+            }
+            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.partNum)) {
                 request.setPartNumber(supplierMonthlyResultOptions.supplierMonthlyResultConfig.partNum);
-            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.commCode))
+            }
+            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.commCode)) {
                 request.setCommodityCode(supplierMonthlyResultOptions.supplierMonthlyResultConfig.commCode);
-            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.printGrp))
+            }
+            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.printGrp)) {
                 request.setPrintGroup(supplierMonthlyResultOptions.supplierMonthlyResultConfig.printGrp);
-            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.mm))
+            }
+            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.mm)) {
                 request.setRatingMonth(supplierMonthlyResultOptions.supplierMonthlyResultConfig.mm);
-            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.yyyy))
+            }
+            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.yyyy)) {
                 request.setRatingYear(supplierMonthlyResultOptions.supplierMonthlyResultConfig.yyyy);
-            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.endMM))
+            }
+            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.endMM)) {
                 request.setRatingEndMonth(supplierMonthlyResultOptions.supplierMonthlyResultConfig.endMM);
-            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.endYYYY))
+            }
+            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.endYYYY)) {
                 request.setRatingEndYear(supplierMonthlyResultOptions.supplierMonthlyResultConfig.endYYYY);
-            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.srCategory_commRef))
+            }
+            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.srCategory_commRef)) {
                 request.setSrCategoryCommodity(supplierMonthlyResultOptions.supplierMonthlyResultConfig.srCategory_commRef);
-            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.srCategory_partNumber))
+            }
+            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.srCategory_partNumber)) {
                 request.setSrCategoryPartNumber(supplierMonthlyResultOptions.supplierMonthlyResultConfig.srCategory_partNumber);
-            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.siteCode))
+            }
+            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.siteCode)) {
                 request.setSiteCode(supplierMonthlyResultOptions.supplierMonthlyResultConfig.siteCode);
+            }
             
             //request.setSrCategoryCommodity(supplierMonthlyResultOptions.supplierMonthlyResultConfig.includeChildSuppliers);
             if ("ALL".equalsIgnoreCase(supplierMonthlyResultOptions.supplierMonthlyResultConfig.ratingType)){
@@ -313,14 +321,18 @@ private void processOverrides( SupplierMonthlyResultOptions supplierMonthlyResul
  
     private TimeUnit convertScheduleType( String scheduleType ) {
     
-        if ("MINUTES".equalsIgnoreCase(scheduleType))
+        if ("MINUTES".equalsIgnoreCase(scheduleType)) {
             return TimeUnit.MINUTES;
-        else if ("HOURS".equalsIgnoreCase(scheduleType))
+        }
+        else if ("HOURS".equalsIgnoreCase(scheduleType)) {
             return TimeUnit.HOURS;
-        else if ("DAYS".equalsIgnoreCase(scheduleType))
+        }
+        else if ("DAYS".equalsIgnoreCase(scheduleType)) {
             return TimeUnit.DAYS;
-        else
+        }
+        else {
             return TimeUnit.MINUTES;
+        }
     }
  
 }

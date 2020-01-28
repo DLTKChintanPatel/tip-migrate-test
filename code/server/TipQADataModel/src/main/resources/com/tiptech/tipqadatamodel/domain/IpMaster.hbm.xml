@@ -54,13 +54,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "IP_MASTER_TRG" 
+        CREATE OR REPLACE TRIGGER "IP_MASTER_TRG" 
       BEFORE INSERT ON IP_MASTER
       FOR EACH ROW 
        WHEN ((NEW.IP_MASTER_PK IS NULL) OR (NEW.IP_MASTER_PK &lt; 1)) BEGIN
         :NEW.IP_MASTER_PK := IP_MASTER_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "IP_MASTER_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

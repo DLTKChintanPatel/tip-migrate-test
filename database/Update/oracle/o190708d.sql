@@ -15,6 +15,7 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  v_column_exists number := 0;
 BEGIN
   filename := 'o190708d';
   res := update_begin_step(filename, '7.10.9');
@@ -29,8 +30,17 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'ALTER TABLE SN_BOM_LOWER ADD STEP_ORDER_SUB NUMERIC(10, 0)';
+	  
+
+
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'STEP_ORDER_SUB'
+		and upper(table_name) = 'SN_BOM_LOWER';
+		  
+		if (v_column_exists = 0) then
+			Execute Immediate 'ALTER TABLE SN_BOM_LOWER ADD STEP_ORDER_SUB NUMERIC(10, 0)';	  
+		end if;
 	
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
