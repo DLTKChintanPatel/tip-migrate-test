@@ -3,7 +3,7 @@
    Copyright (C) TIP Technologies, Inc. 1989-2020
     mods by: Enosis
        date: 01/24/2020
-      issue: TQ-1953
+      issue: TQ-1935 
        desc: Add ALTERNATE to the G_ROUTE_CODE table unique index.
 */
 

@@ -1,4 +1,4 @@
-// LINT_TAG 259F78E44F15ACB90E88D96AEBECB6AEF88F7970515E8B7EA986F6F297CB8C87
+// LINT_TAG 2880095E97A5F7B05139C6457B6FF8BCC45BBDA6E42EA3E68B1035D372828457
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4113,9 +4113,10 @@ public class InterfaceToTipQaDataService {
         //if (!Objects.equals(stgRouting.getMrpRouteRev(), gRouting.getMrpRouteRev())) {
         //    return true;
         //}
-        if (!Objects.equals(stgRouting.getAlternate(), gRouting.getAlternate())) {
-            return true;
-        }
+        // commenting out as it is a separate Route now
+//        if (!Objects.equals(stgRouting.getAlternate(), gRouting.getAlternate())) {
+//            return true;
+//        }
         return false;
     }
 
