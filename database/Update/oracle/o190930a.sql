@@ -18,7 +18,11 @@ DECLARE
   res NUMBER;
   v_sql LONG;
   already_exists exception;
+  const_already_exists exception;
+  constraint_not_exists exception;
   pragma exception_init(already_exists, -955);
+  pragma exception_init(const_already_exists, -02260);
+  pragma exception_init(constraint_not_exists, -02443);
 BEGIN
   filename := 'o190930a';
   res := update_begin_step(filename, '10.0.0.06');
@@ -173,12 +177,21 @@ BEGIN
 			NULL; -- suppresses ORA-00955 exception
 		end;
 
-		Execute Immediate
-		'Alter Table G_OPERATION_EXT Drop Constraint G_OPERATION_EXT_PK';
+		begin
+			v_sql := 'Alter Table G_OPERATION_EXT Drop Constraint G_OPERATION_EXT_PK';
+		  execute immediate v_sql;
+		exception
+		  WHEN constraint_not_exists THEN
+		  NULL;
+		end;
 
-		Execute Immediate
-		'Alter Table G_OPERATION_EXT Add Constraint G_OPERATION_EXT_PK Primary Key (OPERATION_CODE, REVISION, PLAN_NUMBER, PLAN_REVISION, BUSINESS_UNIT)';
-		
+		begin
+			v_sql := 'Alter Table G_OPERATION_EXT Add Constraint G_OPERATION_EXT_PK Primary Key (OPERATION_CODE, REVISION, PLAN_NUMBER, PLAN_REVISION, BUSINESS_UNIT)';
+		  execute immediate v_sql;
+		exception
+		  WHEN const_already_exists THEN
+		  NULL;
+		end;
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
