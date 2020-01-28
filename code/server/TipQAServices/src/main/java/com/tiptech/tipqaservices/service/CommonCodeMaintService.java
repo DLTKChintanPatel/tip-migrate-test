@@ -3906,7 +3906,7 @@ public class CommonCodeMaintService {
             sb.append(temp);
         }
 
-        List<GtProcessItemDTO> tlist = gtProcessDAO.queryGtProcessList(buList, qOptions, sb.toString(), req.getStatus(), req.getRadioChoice());
+        List<GtProcessItemDTO> tlist = gtProcessDAO.queryGtProcessList(buList, qOptions, sb.toString(), req.getStatus(), req.getRadioChoice(), req);
         for(GtProcessItemDTO item : tlist) {
             item.setInspStatus(req.getStatus());
         }
