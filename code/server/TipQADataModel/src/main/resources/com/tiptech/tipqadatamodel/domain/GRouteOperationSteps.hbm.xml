@@ -137,6 +137,12 @@
     <property name="planRevision" type="java.lang.Long">
       <column name="PLAN_REVISION" precision="10" scale="0" not-null="true"/>
     </property>
+    <property name="mrpRouteRev" type="string">
+        <column length="6" name="MRP_ROUTE_REV"/>
+    </property>
+    <property name="alternate" type="string">
+      <column length="10" name="ALTERNATE"/>
+    </property>
   </class>
 
   <database-object>
@@ -165,7 +171,7 @@
 
   <database-object>
     <create>
-      CREATE UNIQUE INDEX "G_ROUTE_OPERATION_STEPS001" ON "G_ROUTE_OPERATION_STEPS" ("ROUTE_CODE", "ROUTE_REV", "ROUTE_NUMBER", "STEP_ORDER", "STEP_ORDER_SUB", "ROUTING_SEQUENCE_ID", "HOST_ITEMID", "BUSINESS_UNIT", "PLAN_NUMBER", "PLAN_REVISION") 
+      CREATE UNIQUE INDEX "G_ROUTE_OPERATION_STEPS001" ON "G_ROUTE_OPERATION_STEPS" ("ROUTE_CODE", "ROUTE_REV", "ROUTE_NUMBER", "STEP_ORDER", "STEP_ORDER_SUB", "ROUTING_SEQUENCE_ID", "HOST_ITEMID", "BUSINESS_UNIT", "PLAN_NUMBER", "PLAN_REVISION", "MRP_ROUTE_REV", "ALTERNATE")
     </create>
     <drop></drop>
   </database-object>

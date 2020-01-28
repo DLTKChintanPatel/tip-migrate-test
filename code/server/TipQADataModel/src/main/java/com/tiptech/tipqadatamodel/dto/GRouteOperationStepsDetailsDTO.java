@@ -1,4 +1,4 @@
-// LINT_TAG D89F91D8DBA8E3F47DFBD65CA7E37C4E2343697E02B67871F000BE8C12F36DFC
+// LINT_TAG 15FAADE77C3665BC0F6D3FDF616A36E04EE87EEE43C85D3E2A6C93F47F30383D
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -27,6 +27,8 @@ public class GRouteOperationStepsDetailsDTO {
     private String deptCode;
     private String workCenter;
     private String priorityOverrideType;
+    private String mrpRouteRev;
+    private String alternate;
 
     public GRouteOperationStepsDetailsDTO() {
     }
@@ -61,7 +63,8 @@ public class GRouteOperationStepsDetailsDTO {
         this.deptCode = (String) element[i++];
         this.workCenter = (String) element[i++];
         this.priorityOverrideType = (String) element[i++];
-
+        this.mrpRouteRev = (String) element[i++];
+        this.alternate = (String) element[i++];
     }
 
     public Long getStepOrder() {
@@ -238,6 +241,22 @@ public class GRouteOperationStepsDetailsDTO {
 
     public void setPriorityOverrideType(String priorityOverrideType) {
         this.priorityOverrideType = priorityOverrideType;
+    }
+
+    public String getMrpRouteRev() {
+        return mrpRouteRev;
+    }
+
+    public void setMrpRouteRev(String mrpRouteRev) {
+        this.mrpRouteRev = mrpRouteRev;
+    }
+
+    public String getAlternate() {
+        return alternate;
+    }
+
+    public void setAlternate(String alternate) {
+        this.alternate = alternate;
     }
     
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 4D408A0C961BCB8B53397078CD3B3E46ACC7E9B1C70888B014549365C6C6FC98
+// LINT_TAG F0AFF685D29502C6924EE0517B3675B6D134A047357548C4D2F2004740321138
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.WorkOrderManufacturingDTO;
@@ -1675,13 +1675,17 @@ public class WorkOrderDAO extends BaseDAO {
         
         if (!StringHelper.isNullorEmpty(partRevision)) {
             sb.append("      AND G_MANUFACTURING_PLAN.PART_REVISION = :partRevision \n");
-        }
+        } 
         if (Strings.isNotBlank(alternate)) {
             sb.append("      AND G_MANUFACTURING_PLAN.ALTERNATE = :alternate \n");
+        } else {
+            sb.append("        AND G_MANUFACTURING_PLAN.ALTERNATE IS NULL ");
         }
         
         if (Strings.isNotBlank(mrpRouteRev)) {
             sb.append("      AND G_MANUFACTURING_PLAN.MRP_ROUTE_REV = :mrpRouteRev \n");
+        } else {
+            sb.append("        AND G_MANUFACTURING_PLAN.MRP_ROUTE_REV IS NULL ");
         }
         
         if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
