@@ -119,13 +119,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "RI_DATE_CODE_TRG" 
+        CREATE OR REPLACE TRIGGER "RI_DATE_CODE_TRG" 
       BEFORE INSERT ON RI_DATE_CODE
       FOR EACH ROW 
        WHEN ((NEW.RI_DATE_CODE_PK IS NULL) OR (NEW.RI_DATE_CODE_PK &lt; 1)) BEGIN
         :NEW.RI_DATE_CODE_PK := RI_DATE_CODE_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "RI_DATE_CODE_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

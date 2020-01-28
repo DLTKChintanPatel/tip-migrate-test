@@ -101,13 +101,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "IP_RESULT_TOOL_USAGE_TRG" 
+        CREATE OR REPLACE TRIGGER "IP_RESULT_TOOL_USAGE_TRG" 
       BEFORE INSERT ON IP_RESULT_TOOL_USAGE
       FOR EACH ROW 
        WHEN ((NEW.IP_RESULT_TOOL_USAGE_PK IS NULL) OR (NEW.IP_RESULT_TOOL_USAGE_PK &lt; 1)) BEGIN
         :NEW.IP_RESULT_TOOL_USAGE_PK := IP_RESULT_TOOL_USAGE_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "IP_RESULT_TOOL_USAGE_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

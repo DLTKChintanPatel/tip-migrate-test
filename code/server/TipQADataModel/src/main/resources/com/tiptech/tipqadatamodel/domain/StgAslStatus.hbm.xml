@@ -90,13 +90,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "STG_ASL_STATUS_TRG" 
+        CREATE OR REPLACE TRIGGER "STG_ASL_STATUS_TRG" 
       BEFORE INSERT ON STG_ASL_STATUS
       FOR EACH ROW 
        WHEN ((NEW.ASL_STATUS_ID IS NULL) OR (NEW.ASL_STATUS_ID &lt; 1)) BEGIN
        :NEW.ASL_STATUS_ID := STG_ASL_STATUS_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "STG_ASL_STATUS_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

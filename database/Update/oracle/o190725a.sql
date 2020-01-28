@@ -30,7 +30,7 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 	  Execute Immediate
-	  'ALTER TABLE G_PROJECT_TASK MODIFY TASK_NAME varchar2(60 char) NULL';
+	  'ALTER TABLE G_PROJECT_TASK MODIFY TASK_NAME varchar2(60 char)';
 	
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

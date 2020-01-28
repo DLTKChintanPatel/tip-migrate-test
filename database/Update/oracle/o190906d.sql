@@ -15,6 +15,8 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  table_exists exception;
+  pragma exception_init(table_exists, -942);
 BEGIN
   filename := 'o190906d';
   res := update_begin_step(filename, '7.10.11');
@@ -29,7 +31,8 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER DM_AGING_TRG
 		BEFORE INSERT ON DM_AGING
 		FOR EACH ROW 
@@ -37,8 +40,13 @@ BEGIN
 		BEGIN
 		  :NEW.DM_AGING_PK := DM_AGING_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER DM_APPR_TRG
 		BEFORE INSERT ON DM_APPR
 		FOR EACH ROW 
@@ -46,8 +54,13 @@ BEGIN
 		BEGIN
 		  :NEW.DM_APPR_PK := DM_APPR_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER DM_CATEGORY_TRG
 		BEFORE INSERT ON DM_CATEGORY
 		FOR EACH ROW 
@@ -55,8 +68,13 @@ BEGIN
 		BEGIN
 		  :NEW.DM_CATEGORY_PK := DM_CATEGORY_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER DM_CAT_TO_APROVALS_TRG
 		BEFORE INSERT ON DM_CAT_TO_APROVALS
 		FOR EACH ROW 
@@ -64,8 +82,13 @@ BEGIN
 		BEGIN
 		  :NEW.DM_CAT_TO_APROVALS_PK := DM_CAT_TO_APROVALS_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER DM_CHILD_DOCS_TRG
 		BEFORE INSERT ON DM_CHILD_DOCS
 		FOR EACH ROW 
@@ -73,8 +96,13 @@ BEGIN
 		BEGIN
 		  :NEW.DM_CHILD_DOCS_PK := DM_CHILD_DOCS_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER DM_CHILD_DOCS_HIST_TRG
 		BEFORE INSERT ON DM_CHILD_DOCS_HIST
 		FOR EACH ROW 
@@ -82,8 +110,13 @@ BEGIN
 		BEGIN
 		  :NEW.DM_CHILD_DOCS_HIST_PK := DM_CHILD_DOCS_HIST_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER DM_CRIT_ATTACH_TRG
 		BEFORE INSERT ON DM_CRIT_ATTACH
 		FOR EACH ROW 
@@ -91,8 +124,13 @@ BEGIN
 		BEGIN
 		  :NEW.DM_CRIT_ATTACH_PK := DM_CRIT_ATTACH_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER DM_DOCUMENT_TRG
 		BEFORE INSERT ON DM_DOCUMENT
 		FOR EACH ROW 
@@ -100,8 +138,13 @@ BEGIN
 		BEGIN
 		  :NEW.DM_DOCUMENT_PK := DM_DOCUMENT_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER DM_DOCUMENT_HIST_TRG
 		BEFORE INSERT ON DM_DOCUMENT_HIST
 		FOR EACH ROW 
@@ -109,8 +152,13 @@ BEGIN
 		BEGIN
 		  :NEW.DM_DOCUMENT_HIST_PK := DM_DOCUMENT_HIST_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER DM_DOCUMENT_TO_KEYWORD_TRG
 		BEFORE INSERT ON DM_DOCUMENT_TO_KEYWORD
 		FOR EACH ROW 
@@ -118,8 +166,13 @@ BEGIN
 		BEGIN
 		  :NEW.DM_DOCUMENT_TO_KEYWORD_PK := DM_DOCUMENT_TO_KEYWORD_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER DM_GRP_TO_ATTACH_TRG
 		BEFORE INSERT ON DM_GRP_TO_ATTACH
 		FOR EACH ROW 
@@ -127,8 +180,13 @@ BEGIN
 		BEGIN
 		  :NEW.DM_GRP_TO_ATTACH_PK := DM_GRP_TO_ATTACH_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER DM_MEMO_HIST_TRG
 		BEFORE INSERT ON DM_MEMO_HIST
 		FOR EACH ROW 
@@ -136,8 +194,13 @@ BEGIN
 		BEGIN
 		  :NEW.DM_MEMO_HIST_PK := DM_MEMO_HIST_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER DM_MEMO_TEXT_TRG
 		BEFORE INSERT ON DM_MEMO_TEXT
 		FOR EACH ROW 
@@ -145,8 +208,13 @@ BEGIN
 		BEGIN
 		  :NEW.DM_MEMO_TEXT_PK := DM_MEMO_TEXT_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER DM_NOTIFICATIONS_TRG
 		BEFORE INSERT ON DM_NOTIFICATIONS
 		FOR EACH ROW 
@@ -154,8 +222,13 @@ BEGIN
 		BEGIN
 		  :NEW.DM_NOTIFICATIONS_PK := DM_NOTIFICATIONS_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER DM_NOTIFICATIONS_HIST_TRG
 		BEFORE INSERT ON DM_NOTIFICATIONS_HIST
 		FOR EACH ROW 
@@ -163,8 +236,13 @@ BEGIN
 		BEGIN
 		  :NEW.DM_NOTIFICATIONS_HIST_PK := DM_NOTIFICATIONS_HIST_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER DM_PROCESS_REPORT_TRG
 		BEFORE INSERT ON DM_PROCESS_REPORT
 		FOR EACH ROW 
@@ -172,8 +250,13 @@ BEGIN
 		BEGIN
 		  :NEW.DM_PROCESS_REPORT_PK := DM_PROCESS_REPORT_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER DM_PWADMIN_TRG
 		BEFORE INSERT ON DM_PWADMIN
 		FOR EACH ROW 
@@ -181,8 +264,13 @@ BEGIN
 		BEGIN
 		  :NEW.DM_PWADMIN_PK := DM_PWADMIN_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER DM_RELEASED_TRG
 		BEFORE INSERT ON DM_RELEASED
 		FOR EACH ROW 
@@ -190,8 +278,13 @@ BEGIN
 		BEGIN
 		  :NEW.DM_RELEASED_PK := DM_RELEASED_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER DM_REPOSITORY_TRG
 		BEFORE INSERT ON DM_REPOSITORY
 		FOR EACH ROW 
@@ -199,8 +292,13 @@ BEGIN
 		BEGIN
 		  :NEW.DM_REPOSITORY_PK := DM_REPOSITORY_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER DM_SUBSCRIPTION_RELATION_TRG
 		BEFORE INSERT ON DM_SUBSCRIPTION_RELATION
 		FOR EACH ROW 
@@ -208,8 +306,13 @@ BEGIN
 		BEGIN
 		  :NEW.DM_SUBSCRIPTION_RELATION_PK := DM_SUBSCRIPTION_RELATION_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER DM_TYPE_TRG
 		BEFORE INSERT ON DM_TYPE
 		FOR EACH ROW 
@@ -217,8 +320,13 @@ BEGIN
 		BEGIN
 		  :NEW.DM_TYPE_PK := DM_TYPE_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER DM_TYPE_HIST_TRG
 		BEFORE INSERT ON DM_TYPE_HIST
 		FOR EACH ROW 
@@ -226,8 +334,13 @@ BEGIN
 		BEGIN
 		  :NEW.DM_TYPE_HIST_PK := DM_TYPE_HIST_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER DM_TYPE_TO_APROVALS_TRG
 		BEFORE INSERT ON DM_TYPE_TO_APROVALS
 		FOR EACH ROW 
@@ -235,8 +348,13 @@ BEGIN
 		BEGIN
 		  :NEW.DM_TYPE_TO_APROVALS_PK := DM_TYPE_TO_APROVALS_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER DM_TYPE_TO_CAT_REL_TRG
 		BEFORE INSERT ON DM_TYPE_TO_CAT_REL
 		FOR EACH ROW 
@@ -244,8 +362,13 @@ BEGIN
 		BEGIN
 		  :NEW.DM_TYPE_TO_CAT_REL_PK := DM_TYPE_TO_CAT_REL_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_ATTACHMENTS_TRG
 		BEFORE INSERT ON GT_ATTACHMENTS
 		FOR EACH ROW 
@@ -253,8 +376,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_ATTACHMENTS_PK := GT_ATTACHMENTS_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_ATTACH_HIST_TRG
 		BEFORE INSERT ON GT_ATTACH_HIST
 		FOR EACH ROW 
@@ -262,8 +390,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_ATTACH_HIST_PK := GT_ATTACH_HIST_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_CAL_CRITERIA_TRG
 		BEFORE INSERT ON GT_CAL_CRITERIA
 		FOR EACH ROW 
@@ -271,8 +404,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_CAL_CRITERIA_PK := GT_CAL_CRITERIA_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_CAL_CRITERIAHST_TRG
 		BEFORE INSERT ON GT_CAL_CRITERIAHST
 		FOR EACH ROW 
@@ -280,8 +418,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_CAL_CRITERIAHST_PK := GT_CAL_CRITERIAHST_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_CAL_RECORD_TRG
 		BEFORE INSERT ON GT_CAL_RECORD
 		FOR EACH ROW 
@@ -289,8 +432,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_CAL_RECORD_PK := GT_CAL_RECORD_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_CAL_RESULT_TRG
 		BEFORE INSERT ON GT_CAL_RESULT
 		FOR EACH ROW 
@@ -298,8 +446,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_CAL_RESULT_PK := GT_CAL_RESULT_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_CAL_RESULT_HIST_TRG
 		BEFORE INSERT ON GT_CAL_RESULT_HIST
 		FOR EACH ROW 
@@ -307,8 +460,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_CAL_RESULT_HIST_PK := GT_CAL_RESULT_HIST_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_CAL_STD_USED_TRG
 		BEFORE INSERT ON GT_CAL_STD_USED
 		FOR EACH ROW 
@@ -316,8 +474,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_CAL_STD_USED_PK := GT_CAL_STD_USED_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_CAL_STD_USED_HIST_TRG
 		BEFORE INSERT ON GT_CAL_STD_USED_HIST
 		FOR EACH ROW 
@@ -325,8 +488,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_CAL_STD_USED_HIST_PK := GT_CAL_STD_USED_HIST_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_CATEGORY_TRG
 		BEFORE INSERT ON GT_CATEGORY
 		FOR EACH ROW 
@@ -334,8 +502,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_CATEGORY_PK := GT_CATEGORY_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_COMM_CODE_TRG
 		BEFORE INSERT ON GT_COMM_CODE
 		FOR EACH ROW 
@@ -343,8 +516,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_COMM_CODE_PK := GT_COMM_CODE_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_COMM_CRIT_TRG
 		BEFORE INSERT ON GT_COMM_CRIT
 		FOR EACH ROW 
@@ -352,8 +530,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_COMM_CRIT_PK := GT_COMM_CRIT_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_COMM_CRIT_HIST_TRG
 		BEFORE INSERT ON GT_COMM_CRIT_HIST
 		FOR EACH ROW 
@@ -361,8 +544,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_COMM_CRIT_HIST_PK := GT_COMM_CRIT_HIST_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_COMM_TO_CRIT_TRG
 		BEFORE INSERT ON GT_COMM_TO_CRIT
 		FOR EACH ROW 
@@ -370,8 +558,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_COMM_TO_CRIT_PK := GT_COMM_TO_CRIT_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_CONSUMABLES_TRG
 		BEFORE INSERT ON GT_CONSUMABLES
 		FOR EACH ROW 
@@ -379,8 +572,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_CONSUMABLES_PK := GT_CONSUMABLES_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_CONSUMABLE_USE_TRG
 		BEFORE INSERT ON GT_CONSUMABLE_USE
 		FOR EACH ROW 
@@ -388,8 +586,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_CONSUMABLE_USE_PK := GT_CONSUMABLE_USE_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_CRIT_ATTACH_TRG
 		BEFORE INSERT ON GT_CRIT_ATTACH
 		FOR EACH ROW 
@@ -397,8 +600,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_CRIT_ATTACH_PK := GT_CRIT_ATTACH_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_CUST_TRANS_TRG
 		BEFORE INSERT ON GT_CUST_TRANS
 		FOR EACH ROW 
@@ -406,8 +614,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_CUST_TRANS_PK := GT_CUST_TRANS_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_FED_SUPPLY_CLASS_TRG
 		BEFORE INSERT ON GT_FED_SUPPLY_CLASS
 		FOR EACH ROW 
@@ -415,8 +628,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_FED_SUPPLY_CLASS_PK := GT_FED_SUPPLY_CLASS_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_FED_SUPPLY_CODE_TRG
 		BEFORE INSERT ON GT_FED_SUPPLY_CODE
 		FOR EACH ROW 
@@ -424,8 +642,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_FED_SUPPLY_CODE_PK := GT_FED_SUPPLY_CODE_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_GRP_TO_ATTACH_TRG
 		BEFORE INSERT ON GT_GRP_TO_ATTACH
 		FOR EACH ROW 
@@ -433,8 +656,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_GRP_TO_ATTACH_PK := GT_GRP_TO_ATTACH_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_INDUSTRIAL_SEC_CLASS_TRG
 		BEFORE INSERT ON GT_INDUSTRIAL_SEC_CLASS
 		FOR EACH ROW 
@@ -442,8 +670,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_INDUSTRIAL_SEC_CLASS_PK := GT_INDUSTRIAL_SEC_CLASS_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_INTERVAL_TRG
 		BEFORE INSERT ON GT_INTERVAL
 		FOR EACH ROW 
@@ -451,8 +684,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_INTERVAL_PK := GT_INTERVAL_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_INTERVAL_RESULT_TRG
 		BEFORE INSERT ON GT_INTERVAL_RESULT
 		FOR EACH ROW 
@@ -460,8 +698,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_INTERVAL_RESULT_PK := GT_INTERVAL_RESULT_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_INVENTORY_TRG
 		BEFORE INSERT ON GT_INVENTORY
 		FOR EACH ROW 
@@ -469,8 +712,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_INVENTORY_PK := GT_INVENTORY_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_INVENTORY_TRANS_TRG
 		BEFORE INSERT ON GT_INVENTORY_TRANS
 		FOR EACH ROW 
@@ -478,8 +726,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_INVENTORY_TRANS_PK := GT_INVENTORY_TRANS_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_LOCATION_TRG
 		BEFORE INSERT ON GT_LOCATION
 		FOR EACH ROW 
@@ -487,8 +740,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_LOCATION_PK := GT_LOCATION_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_MASTER_TRG
 		BEFORE INSERT ON GT_MASTER
 		FOR EACH ROW 
@@ -496,8 +754,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_MASTER_PK := GT_MASTER_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_MASTER_HIST_TRG
 		BEFORE INSERT ON GT_MASTER_HIST
 		FOR EACH ROW 
@@ -505,8 +768,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_MASTER_HIST_PK := GT_MASTER_HIST_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_MASTER_USAGE_TRG
 		BEFORE INSERT ON GT_MASTER_USAGE
 		FOR EACH ROW 
@@ -514,8 +782,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_MASTER_USAGE_PK := GT_MASTER_USAGE_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_MEMO_HIST_TRG
 		BEFORE INSERT ON GT_MEMO_HIST
 		FOR EACH ROW 
@@ -523,8 +796,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_MEMO_HIST_PK := GT_MEMO_HIST_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_MEMO_TEXT_TRG
 		BEFORE INSERT ON GT_MEMO_TEXT
 		FOR EACH ROW 
@@ -532,8 +810,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_MEMO_TEXT_PK := GT_MEMO_TEXT_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_NUM_RESULT_TRG
 		BEFORE INSERT ON GT_NUM_RESULT
 		FOR EACH ROW 
@@ -541,8 +824,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_NUM_RESULT_PK := GT_NUM_RESULT_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_PM_CRIT_TO_INTERVAL_TRG
 		BEFORE INSERT ON GT_PM_CRIT_TO_INTERVAL
 		FOR EACH ROW 
@@ -550,8 +838,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_PM_CRIT_TO_INTERVAL_PK := GT_PM_CRIT_TO_INTERVAL_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_PREVENT_MAINTENANCE_TRG
 		BEFORE INSERT ON GT_PREVENT_MAINTENANCE
 		FOR EACH ROW 
@@ -559,8 +852,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_PREVENT_MAINTENANCE_PK := GT_PREVENT_MAINTENANCE_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_PREVENT_MAINT_HIST_TRG
 		BEFORE INSERT ON GT_PREVENT_MAINTENANCE_HIST
 		FOR EACH ROW 
@@ -568,8 +866,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_PREVENT_MAINT_HIST_PK := GT_PREVENT_MAINT_HIST_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_PROGRAM_TO_LOGIN_TRG
 		BEFORE INSERT ON GT_PROGRAM_TO_LOGIN
 		FOR EACH ROW 
@@ -577,8 +880,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_PROGRAM_TO_LOGIN_PK := GT_PROGRAM_TO_LOGIN_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_PWADMIN_TRG
 		BEFORE INSERT ON GT_PWADMIN
 		FOR EACH ROW 
@@ -586,8 +894,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_PWADMIN_PK := GT_PWADMIN_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_REPAIR_TRG
 		BEFORE INSERT ON GT_REPAIR
 		FOR EACH ROW 
@@ -595,8 +908,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_REPAIR_PK := GT_REPAIR_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_REPAIR_CD_TRG
 		BEFORE INSERT ON GT_REPAIR_CD
 		FOR EACH ROW 
@@ -604,8 +922,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_REPAIR_CD_PK := GT_REPAIR_CD_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_RESULT_TOOL_USAGE_TRG
 		BEFORE INSERT ON GT_RESULT_TOOL_USAGE
 		FOR EACH ROW 
@@ -613,8 +936,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_RESULT_TOOL_USAGE_PK := GT_RESULT_TOOL_USAGE_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_RESULT_TOOL_USAGE_HIST_TRG
 		BEFORE INSERT ON GT_RESULT_TOOL_USAGE_HIST
 		FOR EACH ROW 
@@ -622,8 +950,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_RESULT_TOOL_USAGE_HIST_PK := GT_RESULT_TOOL_USAGE_HIST_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_RR_DETAIL_TRG
 		BEFORE INSERT ON GT_RR_DETAIL
 		FOR EACH ROW 
@@ -631,8 +964,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_RR_DETAIL_PK := GT_RR_DETAIL_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_RR_HEADER_TRG
 		BEFORE INSERT ON GT_RR_HEADER
 		FOR EACH ROW 
@@ -640,8 +978,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_RR_HEADER_PK := GT_RR_HEADER_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_RR_RESULTS_TRG
 		BEFORE INSERT ON GT_RR_RESULTS
 		FOR EACH ROW 
@@ -649,8 +992,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_RR_RESULTS_PK := GT_RR_RESULTS_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_SKILLS_TO_EMP_TRG
 		BEFORE INSERT ON GT_SKILLS_TO_EMP
 		FOR EACH ROW 
@@ -658,8 +1006,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_SKILLS_TO_EMP_PK := GT_SKILLS_TO_EMP_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_SKILLS_TO_EMP_HIST_TRG
 		BEFORE INSERT ON GT_SKILLS_TO_EMP_HIST
 		FOR EACH ROW 
@@ -667,8 +1020,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_SKILLS_TO_EMP_HIST_PK := GT_SKILLS_TO_EMP_HIST_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_STANDARDS_TRG
 		BEFORE INSERT ON GT_STANDARDS
 		FOR EACH ROW 
@@ -676,8 +1034,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_STANDARDS_PK := GT_STANDARDS_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_STATUS_TRG
 		BEFORE INSERT ON GT_STATUS
 		FOR EACH ROW 
@@ -685,8 +1048,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_STATUS_PK := GT_STATUS_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_STD_USED_TRG
 		BEFORE INSERT ON GT_STD_USED
 		FOR EACH ROW 
@@ -694,8 +1062,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_STD_USED_PK := GT_STD_USED_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_STD_USED_HIST_TRG
 		BEFORE INSERT ON GT_STD_USED_HIST
 		FOR EACH ROW 
@@ -703,8 +1076,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_STD_USED_HIST_PK := GT_STD_USED_HIST_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_STOCK_ROOM_TRG
 		BEFORE INSERT ON GT_STOCK_ROOM
 		FOR EACH ROW 
@@ -712,8 +1090,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_STOCK_ROOM_PK := GT_STOCK_ROOM_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_TOOL_CLASS_TRG
 		BEFORE INSERT ON GT_TOOL_CLASS
 		FOR EACH ROW 
@@ -721,8 +1104,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_TOOL_CLASS_PK := GT_TOOL_CLASS_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_TOOL_CRITICALITY_TRG
 		BEFORE INSERT ON GT_TOOL_CRITICALITY
 		FOR EACH ROW 
@@ -730,8 +1118,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_TOOL_CRITICALITY_PK := GT_TOOL_CRITICALITY_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_TOOL_FAMILY_TRG
 		BEFORE INSERT ON GT_TOOL_FAMILY
 		FOR EACH ROW 
@@ -739,8 +1132,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_TOOL_FAMILY_PK := GT_TOOL_FAMILY_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_TOOL_LIMITATIONS_TRG
 		BEFORE INSERT ON GT_TOOL_LIMITATIONS
 		FOR EACH ROW 
@@ -748,8 +1146,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_TOOL_LIMITATIONS_PK := GT_TOOL_LIMITATIONS_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_TOOL_USE_TRG
 		BEFORE INSERT ON GT_TOOL_USE
 		FOR EACH ROW 
@@ -757,8 +1160,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_TOOL_USE_PK := GT_TOOL_USE_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_TRANS_USE_TRG
 		BEFORE INSERT ON GT_TRANS_USE
 		FOR EACH ROW 
@@ -766,8 +1174,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_TRANS_USE_PK := GT_TRANS_USE_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_TRANS_USE_C_TRG
 		BEFORE INSERT ON GT_TRANS_USE_C
 		FOR EACH ROW 
@@ -775,8 +1188,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_TRANS_USE_C_PK := GT_TRANS_USE_C_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_TST_STATION_TRG
 		BEFORE INSERT ON GT_TST_STATION
 		FOR EACH ROW 
@@ -784,8 +1202,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_TST_STATION_PK := GT_TST_STATION_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_TST_STATION_HST_TRG
 		BEFORE INSERT ON GT_TST_STATION_HST
 		FOR EACH ROW 
@@ -793,8 +1216,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_TST_STATION_HST_PK := GT_TST_STATION_HST_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_TYPE_TRG
 		BEFORE INSERT ON GT_TYPE
 		FOR EACH ROW 
@@ -802,8 +1230,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_TYPE_PK := GT_TYPE_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_TYPE_HIST_TRG
 		BEFORE INSERT ON GT_TYPE_HIST
 		FOR EACH ROW 
@@ -811,8 +1244,13 @@ BEGIN
 		BEGIN
 		  :NEW.GT_TYPE_HIST_PK := GT_TYPE_HIST_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 
-		Execute Immediate
+	begin
+        Execute Immediate
 		'CREATE OR REPLACE TRIGGER GT_VEND_USE_TRG
 		BEFORE INSERT ON GT_VEND_USE
 		FOR EACH ROW 
@@ -820,6 +1258,10 @@ BEGIN
 		BEGIN
 		  :NEW.GT_VEND_USE_PK := GT_VEND_USE_SEQ.NEXTVAL; 
 		END;';
+    exception
+     WHEN table_exists THEN
+      NULL;
+    end;
 		
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

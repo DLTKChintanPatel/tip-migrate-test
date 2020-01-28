@@ -76,13 +76,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "G_DASHBOARD_USER_TRG" 
+        CREATE OR REPLACE TRIGGER "G_DASHBOARD_USER_TRG" 
       BEFORE INSERT ON G_DASHBOARD_USER
       FOR EACH ROW 
        WHEN ((NEW.G_DASHBOARD_USER_PK IS NULL) OR (NEW.G_DASHBOARD_USER_PK &lt; 1)) BEGIN
         :NEW.G_DASHBOARD_USER_PK := G_DASHBOARD_USER_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "G_DASHBOARD_USER_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

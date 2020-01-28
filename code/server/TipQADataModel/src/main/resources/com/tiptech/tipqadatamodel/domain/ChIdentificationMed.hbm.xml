@@ -70,13 +70,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "CH_IDENTIFICATION_MED_TRG" 
+        CREATE OR REPLACE TRIGGER "CH_IDENTIFICATION_MED_TRG" 
       BEFORE INSERT ON CH_IDENTIFICATION_MED
       FOR EACH ROW 
        WHEN ((NEW.CH_IDENTIFICATION_MED_PK IS NULL) OR (NEW.CH_IDENTIFICATION_MED_PK &lt; 1)) BEGIN
         :NEW.CH_IDENTIFICATION_MED_PK := CH_IDENTIFICATION_MED_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "CH_IDENTIFICATION_MED_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

@@ -305,13 +305,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "IP_COMM_CRIT_TRG" 
+        CREATE OR REPLACE TRIGGER "IP_COMM_CRIT_TRG" 
       BEFORE INSERT ON IP_COMM_CRIT
       FOR EACH ROW 
        WHEN ((NEW.IP_COMM_CRIT_PK IS NULL) OR (NEW.IP_COMM_CRIT_PK &lt; 1)) BEGIN
         :NEW.IP_COMM_CRIT_PK := IP_COMM_CRIT_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "IP_COMM_CRIT_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

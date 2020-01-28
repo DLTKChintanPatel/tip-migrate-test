@@ -4,6 +4,8 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  table_not_exists exception;
+  pragma exception_init(table_not_exists, -942);
 BEGIN
   filename := 'o191022b';
   res := update_begin_step(filename, '10.0.0.07');
@@ -18,9 +20,14 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'DROP TABLE RI_RECORD_EXT';
-	  -- ----------------------------------------------------------------------
+
+	  Begin
+	 		 Execute IMMEDIATE 'DROP TABLE RI_RECORD_EXT';
+	 exception
+		 WHEN table_not_exists THEN
+			NULL; 
+	 end;
+    -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------
 	  update_end_step(filename);

@@ -15,6 +15,8 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  already_exists EXCEPTION;
+  pragma exception_init(already_exists, -955);
 BEGIN
   filename := 'o190509k';
   res := update_begin_step(filename, '7.10.9');
@@ -29,21 +31,26 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate 
-	  'create table SN_SPEC_INSTRUCTIONS_EXT (
-	    SPEC_INST_SN number(10,0) not null,
-	    SPEC_INST_REV number(10,0) not null,
-	    BUSINESS_UNIT varchar2(3 char) not null,
-	    SN_SPEC_INSTRUCTIONS_PK number(10,0) not null,
-	    PLAN_NUMBER number(10,0),
-	    PLAN_REVISION number(10,0),
-	    PLAN_APPROVAL_STATUS varchar2(8 char),
-	    APPROVAL_MTSN number(10,0),
-	    ATTACH_GRP_APPR number(10,0) 
-	  )'; 
+	  BEGIN
+	   Execute Immediate 
+		  'create table SN_SPEC_INSTRUCTIONS_EXT (
+		    SPEC_INST_SN number(10,0) not null,
+		    SPEC_INST_REV number(10,0) not null,
+		    BUSINESS_UNIT varchar2(3 char) not null,
+		    SN_SPEC_INSTRUCTIONS_PK number(10,0) not null,
+		    PLAN_NUMBER number(10,0),
+		    PLAN_REVISION number(10,0),
+		    PLAN_APPROVAL_STATUS varchar2(8 char),
+		    APPROVAL_MTSN number(10,0),
+		    ATTACH_GRP_APPR number(10,0) 
+		  )'; 
 
-	  Execute Immediate
-	  'create unique index SN_SPEC_INSTRUCTIONS_EXT001 on SN_SPEC_INSTRUCTIONS_EXT (SPEC_INST_SN, SPEC_INST_REV, BUSINESS_UNIT)';
+		  Execute Immediate
+		  'create unique index SN_SPEC_INSTRUCTIONS_EXT001 on SN_SPEC_INSTRUCTIONS_EXT (SPEC_INST_SN, SPEC_INST_REV, BUSINESS_UNIT)';
+		  exception
+		  	WHEN already_exists THEN
+					NULL;
+		END;
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

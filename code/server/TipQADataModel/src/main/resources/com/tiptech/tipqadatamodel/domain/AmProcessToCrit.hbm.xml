@@ -74,13 +74,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "AM_PROCESS_TO_CRIT_TRG" 
+        CREATE OR REPLACE TRIGGER "AM_PROCESS_TO_CRIT_TRG" 
       BEFORE INSERT ON AM_PROCESS_TO_CRIT
       FOR EACH ROW 
        WHEN ((NEW.AM_PROCESS_TO_CRIT_PK IS NULL) OR (NEW.AM_PROCESS_TO_CRIT_PK &lt; 1)) BEGIN
         :NEW.AM_PROCESS_TO_CRIT_PK := AM_PROCESS_TO_CRIT_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "AM_PROCESS_TO_CRIT_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

@@ -15,6 +15,8 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  already_exists exception;
+  pragma exception_init(already_exists, -955);
 BEGIN
   filename := 'o190807a';
   res := update_begin_step(filename, '7.10.10');
@@ -29,33 +31,39 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate 
-	  'CREATE TABLE STG_WORK_CENTER (
-	    WORK_CENTER_ID number(10,0) NOT NULL,
-	    WORK_CENTER varchar2(30 char) NOT NULL,
-	    WC_DESC varchar2(40 char),
-	    R_STATUS varchar2(1 char) NOT NULL,
-	    BUSINESS_UNIT varchar2(3 char) NOT NULL,
-	    ERROR_CODE number(1,0),
-	    ERROR_MSG clob,
-	    HOST_ORGANIZATION varchar2(10 char),
-	    HOST_LAST_MODIFIED_DATE date,
-	    HOST_LAST_IMPORT_DATE date DEFAULT sysdate,
-	    HOST_MRP_TYPE varchar2(20 char) DEFAULT ''TIPQA'' NOT NULL
-	  )'; 
+	  Begin
+		Execute Immediate
+		'CREATE TABLE STG_WORK_CENTER (
+		WORK_CENTER_ID number(10,0) NOT NULL,
+		WORK_CENTER varchar2(30 char) NOT NULL,
+		WC_DESC varchar2(40 char),
+		R_STATUS varchar2(1 char) NOT NULL,
+		BUSINESS_UNIT varchar2(3 char) NOT NULL,
+		ERROR_CODE number(1,0),
+		ERROR_MSG clob,
+		HOST_ORGANIZATION varchar2(10 char),
+		HOST_LAST_MODIFIED_DATE date,
+		HOST_LAST_IMPORT_DATE date DEFAULT sysdate,
+		HOST_MRP_TYPE varchar2(20 char) DEFAULT ''TIPQA'' NOT NULL
+		)'; 
 
-	  Execute Immediate
-	  'ALTER TABLE STG_WORK_CENTER ADD CONSTRAINT STG_WORK_CENTER_PK PRIMARY KEY (WORK_CENTER_ID)';
+		Execute Immediate
+		'ALTER TABLE STG_WORK_CENTER ADD CONSTRAINT STG_WORK_CENTER_PK PRIMARY KEY (WORK_CENTER_ID)';
 	  
-	  Execute Immediate 
-	  'CREATE SEQUENCE STG_WORK_CENTER_SEQ MINVALUE 0 START WITH 1 INCREMENT BY 1 CACHE 20'; 
+		Execute Immediate 
+		'CREATE SEQUENCE STG_WORK_CENTER_SEQ MINVALUE 0 START WITH 1 INCREMENT BY 1 CACHE 20'; 
 
-	  Execute Immediate
-	  'CREATE OR REPLACE TRIGGER STG_WORK_CENTER_SEQ_TR BEFORE INSERT ON STG_WORK_CENTER FOR EACH ROW WHEN ((NEW.WORK_CENTER_ID IS NULL) OR (NEW.WORK_CENTER_ID = 0)) BEGIN :NEW.WORK_CENTER_ID := STG_WORK_CENTER_SEQ.NEXTVAL; END;';
+		Execute Immediate
+		'CREATE OR REPLACE TRIGGER STG_WORK_CENTER_SEQ_TR BEFORE INSERT ON STG_WORK_CENTER FOR EACH ROW WHEN ((NEW.WORK_CENTER_ID IS NULL) OR (NEW.WORK_CENTER_ID = 0)) BEGIN :NEW.WORK_CENTER_ID := STG_WORK_CENTER_SEQ.NEXTVAL; END;';
 	  
-	  Execute Immediate 
-	  'CREATE UNIQUE INDEX STG_WORK_CENTER001 ON STG_WORK_CENTER (WORK_CENTER, BUSINESS_UNIT)';
-	  
+		Execute Immediate 
+		'CREATE UNIQUE INDEX STG_WORK_CENTER001 ON STG_WORK_CENTER (WORK_CENTER, BUSINESS_UNIT)';
+	    
+		exception
+		  WHEN already_exists THEN
+			NULL; -- suppresses ORA-00955 exception
+		end;
+	   
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------

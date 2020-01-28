@@ -68,13 +68,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "STG_WORK_ORDER_CUSTOMER_SEQ_TR" 
+        CREATE OR REPLACE TRIGGER "STG_WORK_ORDER_CUSTOMER_SEQ_TR" 
       BEFORE INSERT ON STG_WORK_ORDER_CUSTOMER
       FOR EACH ROW 
        WHEN ((NEW.WORK_ORDER_CUSTOMER_ID IS NULL) OR (NEW.WORK_ORDER_CUSTOMER_ID &lt; 1)) BEGIN
        :NEW.WORK_ORDER_CUSTOMER_ID := STG_WORK_ORDER_CUSTOMER_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "STG_WORK_ORDER_CUSTOMER_SEQ_TR" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

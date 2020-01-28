@@ -163,13 +163,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "CH_CCA_TRG" 
+        CREATE OR REPLACE TRIGGER "CH_CCA_TRG" 
       BEFORE INSERT ON CH_CCA
       FOR EACH ROW 
        WHEN ((NEW.CH_CCA_PK IS NULL) OR (NEW.CH_CCA_PK &lt; 1)) BEGIN
         :NEW.CH_CCA_PK := CH_CCA_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "CH_CCA_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

@@ -67,13 +67,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "G_FRACAS_IDENTIFIER_TRG" 
+        CREATE OR REPLACE TRIGGER "G_FRACAS_IDENTIFIER_TRG" 
       BEFORE INSERT ON G_FRACAS_IDENTIFIER
       FOR EACH ROW 
        WHEN ((NEW.G_FRACAS_IDENTIFIER_PK IS NULL) OR (NEW.G_FRACAS_IDENTIFIER_PK &lt; 1)) BEGIN
         :NEW.G_FRACAS_IDENTIFIER_PK := G_FRACAS_IDENTIFIER_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "G_FRACAS_IDENTIFIER_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

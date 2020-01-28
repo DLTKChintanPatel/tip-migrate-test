@@ -85,13 +85,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "SFE_CLOCK_TRG" 
+        CREATE OR REPLACE TRIGGER "SFE_CLOCK_TRG" 
       BEFORE INSERT ON SFE_CLOCK
       FOR EACH ROW 
        WHEN ((NEW.SFE_CLOCK_PK IS NULL) OR (NEW.SFE_CLOCK_PK &lt; 1)) BEGIN
         :NEW.SFE_CLOCK_PK := SFE_CLOCK_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "SFE_CLOCK_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

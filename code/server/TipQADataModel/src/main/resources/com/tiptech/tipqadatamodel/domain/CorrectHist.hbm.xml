@@ -625,13 +625,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "CORRECT_HIST_TRG" 
+        CREATE OR REPLACE TRIGGER "CORRECT_HIST_TRG" 
       BEFORE INSERT ON CORRECT_HIST
       FOR EACH ROW 
        WHEN ((NEW.CORRECT_HIST_PK IS NULL) OR (NEW.CORRECT_HIST_PK &lt; 1)) BEGIN
         :NEW.CORRECT_HIST_PK := CORRECT_HIST_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "CORRECT_HIST_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

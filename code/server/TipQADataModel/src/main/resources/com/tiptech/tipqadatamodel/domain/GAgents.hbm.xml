@@ -58,13 +58,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "G_AGENTS_TRG" 
+        CREATE OR REPLACE TRIGGER "G_AGENTS_TRG" 
       BEFORE INSERT ON G_AGENTS
       FOR EACH ROW 
        WHEN ((NEW.AGENT_PK IS NULL) OR (NEW.AGENT_PK &lt; 1)) BEGIN
         :NEW.AGENT_PK := G_AGENTS_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "G_AGENTS_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

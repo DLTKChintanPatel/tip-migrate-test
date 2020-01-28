@@ -14,6 +14,7 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  v_column_exists number := 0;
 BEGIN
   filename := 'o190714a';
   res := update_begin_step(filename, '7.10.10');
@@ -28,8 +29,14 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'ALTER TABLE STG_SERIAL_NUM ADD TRACE_CODE VARCHAR2(60 CHAR)';
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'TRACE_CODE'
+		  and upper(table_name) = 'STG_SERIAL_NUM';
+	  
+	  if (v_column_exists = 0) then
+		  execute immediate 'ALTER TABLE STG_SERIAL_NUM ADD TRACE_CODE VARCHAR2(60 CHAR)';
+	  end if;
 	
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

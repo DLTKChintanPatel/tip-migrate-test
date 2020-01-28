@@ -15,6 +15,7 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  v_column_exists number := 0;
 BEGIN
   filename := 'o191021b';
   res := update_begin_step(filename, '10.0.0.06');
@@ -29,11 +30,23 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-	  Execute Immediate
-	  'alter table G_WORK_ORDER_OPERATION_STEPS add PLAN_NUMBER number(10,0) default ''0'' not null';
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'PLAN_NUMBER'
+		  and upper(table_name) = 'G_WORK_ORDER_OPERATION_STEPS';
 	  
-	  Execute Immediate
-	  'alter table G_WORK_ORDER_OPERATION_STEPS add PLAN_REVISION number(10,0) default ''0'' not null';
+	  if (v_column_exists = 0) then
+		  execute immediate 'alter table G_WORK_ORDER_OPERATION_STEPS add PLAN_NUMBER number(10,0) default ''0'' not null';
+	  end if;
+
+	  Select count(*) into v_column_exists
+		from user_tab_cols
+		where upper(column_name) = 'PLAN_REVISION'
+		  and upper(table_name) = 'G_WORK_ORDER_OPERATION_STEPS';
+	  
+	  if (v_column_exists = 0) then
+		  execute immediate 'alter table G_WORK_ORDER_OPERATION_STEPS add PLAN_REVISION number(10,0) default ''0'' not null';
+	  end if;
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

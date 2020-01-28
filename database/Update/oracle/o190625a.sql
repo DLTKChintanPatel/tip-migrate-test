@@ -15,6 +15,7 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE 
   filename varchar(10);
   res NUMBER;
+  v_rocord_exists number := 0;
 BEGIN
   filename := 'o190625a';
   res := update_begin_step(filename, '7.10.9');
@@ -29,11 +30,17 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
+	  Select count(*) into v_rocord_exists from CONDITIONAL_OPERATION where ID = 'DAYREMAIN';
+	  if (v_rocord_exists = 0) then
 	  Execute Immediate
 	  'INSERT INTO CONDITIONAL_OPERATION (ID, OP_GROUP_NAME, DISPLAY_KEY, VALUE_TYPE, VALUE_ALLOWED) VALUES(''DAYREMAIN'', ''tcmDate'', ''DAYS_REMAINING'', ''number'', ''T'')';
+	  end if;
 	  
+	  Select count(*) into v_rocord_exists from CONDITIONAL_OP_GROUP where NAME = 'tcmDate';
+	  if (v_rocord_exists = 0) then
 	  Execute Immediate
 	  'INSERT INTO CONDITIONAL_OP_GROUP (NAME) VALUES (''tcmDate'')';
+	  end if;
 	  
 	  Execute Immediate
 	  'UPDATE CONDITIONAL_FIELD SET OP_GROUP_NAME= ''tcmDate'' WHERE ID = ''shelfLifeExpirationDate'' AND MODULE_TYPE = ''SN''';

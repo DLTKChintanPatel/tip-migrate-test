@@ -70,13 +70,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "GT_FED_SUPPLY_CLASS_TRG" 
+        CREATE OR REPLACE TRIGGER "GT_FED_SUPPLY_CLASS_TRG" 
       BEFORE INSERT ON GT_FED_SUPPLY_CLASS
       FOR EACH ROW 
        WHEN ((NEW.GT_FED_SUPPLY_CLASS_PK IS NULL) OR (NEW.GT_FED_SUPPLY_CLASS_PK &lt; 1)) BEGIN
         :NEW.GT_FED_SUPPLY_CLASS_PK := GT_FED_SUPPLY_CLASS_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "GT_FED_SUPPLY_CLASS_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
