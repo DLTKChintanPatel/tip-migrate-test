@@ -255,28 +255,39 @@ public class SupplierRatingAgentService {
         }
     
 private void processOverrides( SupplierMonthlyResultOptions supplierMonthlyResultOptions, SupplierPerformanceRequestDTO request) {
-            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.supplierNum))
+            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.supplierNum)) {
                 request.setSupplier(supplierMonthlyResultOptions.supplierMonthlyResultConfig.supplierNum);
-            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.partNum))
+            }
+            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.partNum)) {
                 request.setPartNumber(supplierMonthlyResultOptions.supplierMonthlyResultConfig.partNum);
-            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.commCode))
+            }
+            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.commCode)) {
                 request.setCommodityCode(supplierMonthlyResultOptions.supplierMonthlyResultConfig.commCode);
-            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.printGrp))
+            }
+            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.printGrp)) {
                 request.setPrintGroup(supplierMonthlyResultOptions.supplierMonthlyResultConfig.printGrp);
-            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.mm))
+            }
+            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.mm)) {
                 request.setRatingMonth(supplierMonthlyResultOptions.supplierMonthlyResultConfig.mm);
-            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.yyyy))
+            }
+            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.yyyy)) {
                 request.setRatingYear(supplierMonthlyResultOptions.supplierMonthlyResultConfig.yyyy);
-            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.endMM))
+            }
+            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.endMM)) {
                 request.setRatingEndMonth(supplierMonthlyResultOptions.supplierMonthlyResultConfig.endMM);
-            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.endYYYY))
+            }
+            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.endYYYY)) {
                 request.setRatingEndYear(supplierMonthlyResultOptions.supplierMonthlyResultConfig.endYYYY);
-            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.srCategory_commRef))
+            }
+            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.srCategory_commRef)) {
                 request.setSrCategoryCommodity(supplierMonthlyResultOptions.supplierMonthlyResultConfig.srCategory_commRef);
-            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.srCategory_partNumber))
+            }
+            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.srCategory_partNumber)) {
                 request.setSrCategoryPartNumber(supplierMonthlyResultOptions.supplierMonthlyResultConfig.srCategory_partNumber);
-            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.siteCode))
+            }
+            if (!StringHelper.isNullorEmpty(supplierMonthlyResultOptions.supplierMonthlyResultConfig.siteCode)) {
                 request.setSiteCode(supplierMonthlyResultOptions.supplierMonthlyResultConfig.siteCode);
+            }
             
             //request.setSrCategoryCommodity(supplierMonthlyResultOptions.supplierMonthlyResultConfig.includeChildSuppliers);
             if ("ALL".equalsIgnoreCase(supplierMonthlyResultOptions.supplierMonthlyResultConfig.ratingType)){

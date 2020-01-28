@@ -1,4 +1,4 @@
-// LINT_TAG 5A45F380AD6F7E50BBED736C377833C5698EEA5889BD6FE52571A6B287A1A493
+// LINT_TAG AE2B7EFD3BC5F5E611524470C87C3130FDD1C76C17D875236B38B7090047D315
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -60,7 +60,7 @@ public class SupplierPerformanceQicService {
         
         List<SrVendorRateQic> resultList = new ArrayList<>();
         
-        if (!Objects.isNull(qicRankList) && !qicRankList.isEmpty()) {
+        if (!isNull(qicRankList) && !qicRankList.isEmpty()) {
 
             qicRankList.forEach((dto) -> {
                 SrVendorRateQic qicRecord = new SrVendorRateQic();
