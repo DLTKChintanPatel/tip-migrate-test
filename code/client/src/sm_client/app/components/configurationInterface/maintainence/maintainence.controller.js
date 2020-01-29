@@ -1,4 +1,4 @@
-// LINT_TAG E99DEE9C81E1883CB8E5905D904B02401FFEBFD0B5CF7B94BC21574F0DD28C51
+// LINT_TAG 45F913902F1031350EBBE662D98B91651538048749B4B455C38CFA4B7E5D27FE
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -19,6 +19,7 @@ class maintainenceController extends configurationInterface {
         this.daysList = [ "", "MON", "TUE", 'WED', 'THURS', 'FRI', 'SAT', 'SUN' ];
         this.monthList = [ 0, 1, 2, 3, 4, 5, 6, 7 ];
         this.queryData = {};
+        this.gridLabel = [];
         this.getActiveRecords();
         if ($stateParams) {
             this.queryData = $stateParams.agentData;
@@ -281,12 +282,14 @@ class maintainenceController extends configurationInterface {
                 this.agentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].ASL_STATUS;
                 agent = {
                     "grid": "asl"
                 };
                 this.agentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].ASL;
                 break;
             case "BOM":
                 agent = {
@@ -295,12 +298,14 @@ class maintainenceController extends configurationInterface {
                 this.agentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].BOM_UPPER;
                 agent = {
                     "grid": "bomLower"
                 };
                 this.agentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].BOM_LOWER;
                 break;
             case "Commodity":
                 agent = {
@@ -309,6 +314,7 @@ class maintainenceController extends configurationInterface {
                 this.agentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].COMMODITY_CODE;
                 break;
             case "Contract":
                 agent = {
@@ -317,6 +323,7 @@ class maintainenceController extends configurationInterface {
                 this.agentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].PROJECT;
                 break;
             case "Customer":
                 agent = {
@@ -325,18 +332,21 @@ class maintainenceController extends configurationInterface {
                 this.agentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].CUSTOMER;
                 agent = {
                     "grid": "customerSites"
                 };
                 this.agentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].CUSTOMER_SITES;
                 agent = {
                     "grid": "customerSiteContacts"
                 };
                 this.agentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].CUSTOMER_SITE_CONTACTS;
                 break;
             case "ItemMaster":
                 agent = {
@@ -345,6 +355,7 @@ class maintainenceController extends configurationInterface {
                 this.agentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].ITEM_MASTER;
                 break;
             case "Inventory":
                 agent = {
@@ -353,12 +364,14 @@ class maintainenceController extends configurationInterface {
                 this.agentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].SERIAL_TRANSACTIONS;
                 agent = {
                     "grid": "lotTransactions"
                 };
                 this.agentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].LOT_TRANSACTIONS;
                 break;
             case "POLine":
                 agent = {
@@ -367,12 +380,14 @@ class maintainenceController extends configurationInterface {
                 this.agentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].PO_LINE_ITEM;
                 agent = {
                     "grid": "poLineItemClause"
                 };
                 this.agentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].PO_LINE_ITEM_CLAUSE;
                 break;
             case "Receiver":
                 agent = {
@@ -381,12 +396,14 @@ class maintainenceController extends configurationInterface {
                 this.agentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].RECEIVER;
                 agent = {
                     "grid": "serialNum"
                 };
                 this.agentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].SERIAL_NUMBER;
                 break;
             case "RepairOrder":
                 agent = {
@@ -395,6 +412,7 @@ class maintainenceController extends configurationInterface {
                 this.agentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].REPAIR_ORDER;
                 break;
             case "Routing":
                 agent = {
@@ -403,12 +421,14 @@ class maintainenceController extends configurationInterface {
                 this.agentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].OPERATION;
                 agent = {
                     "grid": "routing"
                 };
                 this.agentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].ROUTING;
                 break;
             case "Vendor":
                 agent = {
@@ -417,12 +437,14 @@ class maintainenceController extends configurationInterface {
                 this.agentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].VENDOR;
                 agent = {
                     "grid": "vendorSites"
                 };
                 this.agentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].VENDOR_SITES;
                 break;
             case "WorkOrder":
                 agent = {
@@ -431,12 +453,14 @@ class maintainenceController extends configurationInterface {
                 this.agentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].WORK_ORDER;
                 agent = {
                     "grid": "workOrderOperationSteps"
                 };
                 this.agentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].WORK_ORDER_OPERATION_STEPS;
                 break;
             case "ASLOut":
                 agent = {
@@ -445,12 +469,14 @@ class maintainenceController extends configurationInterface {
                 this.agentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].VENDOR_PART_STATUS;
                 agent = {
                     "grid": "vendorCommodityStatus"
                 };
                 this.agentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].VENDOR_COMMODITY_STATUS;
                 break;
             case "ReceiverOut":
                 agent = {
@@ -459,12 +485,14 @@ class maintainenceController extends configurationInterface {
                 this.agentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].HOST_TRANSACTION;
                 agent = {
                     "grid": "gHostTransDisp"
                 };
                 this.agentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].HOST_TRANSACTION_DISPLAY;
                 break;
             case "MaterialTransactions":
                 agent = {
@@ -473,12 +501,14 @@ class maintainenceController extends configurationInterface {
                 this.agentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].HOST_TRANSACTION;
                 agent = {
                     "grid": "gHostTransDisp"
                 };
                 this.agentGrids.push(agent);
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].HOST_TRANSACTION_DISPLAY;
                 break;
             case "Operation":
                 agent = {
@@ -488,6 +518,7 @@ class maintainenceController extends configurationInterface {
                 this.gridAgentMaintenanceContainer[agent.grid] =
                     this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].HOST_TRANSACTION;
                 break;
             default:
                 break;
