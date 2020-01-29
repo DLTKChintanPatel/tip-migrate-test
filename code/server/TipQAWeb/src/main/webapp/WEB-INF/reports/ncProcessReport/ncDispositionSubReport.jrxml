@@ -262,6 +262,7 @@
 				<reportElement x="1" y="19" width="553" height="22" uuid="7165d825-672e-4609-80be-a6bb631b63ef">
 					<printWhenExpression><![CDATA[new Boolean($F{traceableItemsAlloc}!= null)]]></printWhenExpression>
 				</reportElement>
+				<textElement markup="html"/>
 				<textFieldExpression><![CDATA[$F{traceableItemsAlloc}]]></textFieldExpression>
 			</textField>
 		</band>
