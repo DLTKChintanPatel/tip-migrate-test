@@ -1,4 +1,4 @@
-// LINT_TAG DB2D1711072C94BC143BE4C42E6866750FF8C28F70BD77E0239C6220187A0FA8
+// LINT_TAG E3A729A9C5DE3CDC240C99621848DF9CC3E5C66EB0CEAC61A9DA7B3F81F202B6
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1974,8 +1974,26 @@ public class ManufacturingPlanService {
                                         element.setWhoModifiedStep(gWorkOrderResponse.getWhoModifiedRouting());
                                     }
                                 ); 
+                                workOrderDAO.saveOrUpdateObjects(gWorkOrderOperationStepses);
                             }
-                            workOrderDAO.saveOrUpdateObjects(gWorkOrderOperationStepses);
+                            
+                            
+                            List<SnSpecInstructions> instructionList = shopFloorDAO.getWorkinstructionListForWorkOrder(gWorkOrderResponse.getWorkOrder(), gWorkOrderResponse.getPlanNumber(), gWorkOrderResponse.getPlanRevision(), businessUnitList);
+                            if(instructionList != null && instructionList.size() > 0){
+                                instructionList = instructionList.stream()
+                                        .filter(element -> (element.getPlanApprovalStatus() == null || !element.getPlanApprovalStatus().equals("APPROVED")))
+                                        .collect(Collectors.toList());
+
+                                if(instructionList != null && instructionList.size() > 0){
+                                    instructionList.forEach(element -> {
+                                                        element.setPlanApprovalStatus(gWorkOrderResponse.getPlanApprovalStatus());
+                                                        element.setDateModified(gWorkOrderResponse.getDateModifiedRouting());
+                                                        element.setWhoModified(gWorkOrderResponse.getWhoModifiedRouting());
+                                                    }
+                                                ); 
+                                    shopFloorDAO.saveOrUpdateSpecificInstructionList(instructionList);
+                                }
+                            }
                          }
                          break;
                      default:

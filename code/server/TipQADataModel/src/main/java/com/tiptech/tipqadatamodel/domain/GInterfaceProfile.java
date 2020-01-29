@@ -11,6 +11,7 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.util.Date;
+import java.util.Objects;
 
 /**
  *
@@ -101,6 +102,45 @@ public class GInterfaceProfile extends DomainBase {
 
     public void setDateRevised(Date dateRevised) {
         this.dateRevised = dateRevised;
+    }
+
+    @Override
+    public int hashCode() {
+        int hash = 7;
+        hash = 89 * hash + Objects.hashCode(this.profileName);
+        hash = 89 * hash + Objects.hashCode(this.mrpType);
+        hash = 89 * hash + Objects.hashCode(this.mrpVersion);
+        hash = 89 * hash + Objects.hashCode(this.interfaceDbType);
+        hash = 89 * hash + Objects.hashCode(this.dbConnUrl);
+        hash = 89 * hash + Objects.hashCode(this.schemaName);
+        hash = 89 * hash + Objects.hashCode(this.schemaPassword);
+        hash = 89 * hash + Objects.hashCode(this.revisedBy);
+        hash = 89 * hash + Objects.hashCode(this.dateRevised);
+        return hash;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null) {
+            return false;
+        }
+        if (getClass() != obj.getClass()) {
+            return false;
+        }
+        final GInterfaceProfile other = (GInterfaceProfile) obj;
+        if (!Objects.equals(this.mrpType, other.mrpType)) {
+            return false;
+        }
+        if (!Objects.equals(this.mrpVersion, other.mrpVersion)) {
+            return false;
+        }
+        if (!Objects.equals(this.interfaceDbType, other.interfaceDbType)) {
+            return false;
+        }
+        return true;
     }
 
     

@@ -17,6 +17,7 @@ public class GtCalResultRequestDTO extends RequestDTO {
 
     private Long gtsn;
     private String businessUnit;
+    private String labelType;
 
     public GtCalResultRequestDTO() {
     }
@@ -35,6 +36,14 @@ public class GtCalResultRequestDTO extends RequestDTO {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public String getLabelType() {
+        return labelType;
+    }
+
+    public void setLabelType(String labelType) {
+        this.labelType = labelType;
     }
 
     @Override

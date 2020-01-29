@@ -1,4 +1,4 @@
-// LINT_TAG 2880095E97A5F7B05139C6457B6FF8BCC45BBDA6E42EA3E68B1035D372828457
+// LINT_TAG 36811C443F9459A827008D8521A165312CDDCE1A4A1292B6A2A56DC00957C5DB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -208,6 +208,7 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.persister.entity.AbstractEntityPersister;
+import org.hibernate.type.Type;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
@@ -224,6 +225,7 @@ import java.sql.Blob;
 import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
@@ -1316,21 +1318,41 @@ public class InterfaceToTipQaDataService {
         return response;
     }
 
+    public  List<String> getHibernatePropertyList(Object obj, List<String> objectProperties){
+        AbstractEntityPersister abstractEntityPersister = (AbstractEntityPersister) sessionFactory.getClassMetadata(obj.getClass());
+        String[] propertyNames =  abstractEntityPersister.getPropertyNames();
+        List<String> propertyNameList = new ArrayList<>();
+        Collections.addAll(propertyNameList, propertyNames);
+        Type type = abstractEntityPersister.getIdentifierType();
+        if(type.getClass().getName().equals("org.hibernate.type.EmbeddedComponentType")){
+            String[] keyPropertyNameList = (abstractEntityPersister).getPropertyNames();
+            Collections.addAll(propertyNameList, keyPropertyNameList);
+        } else{
+            String keyPropertyName = abstractEntityPersister.getIdentifierPropertyName();
+            propertyNameList.add(keyPropertyName);
+        }
+
+        return propertyNameList;
+    }
 
     /*Returns a map of DbFieldNames to ClassProperties*/
     public Map<String, String> getDbColToClassProp(Object obj, List<String> objectProperties) {
         Map<String, String> result = new HashMap<>();
+        List<String> propertyNameList = getHibernatePropertyList(obj, objectProperties);
+
         try {
             String dbField;
             for (String prop: objectProperties) {
                 try {
-                    dbField = ((AbstractEntityPersister) sessionFactory.getClassMetadata(obj.getClass())).getPropertyColumnNames(prop)[0];
-                    result.put(dbField, prop);
-                    
-                    String colReplace = dbField.replace("\"", "");   //Remove the quotes, we need PART_NUMBER, not "PART_NUMBER"
-                    colReplace = colReplace.replace("[", "");       //Remove the [, we need PART_NUMBER, not [PART_NUMBER
-                    colReplace = colReplace.replace("]", "");       //Remove the ], we need PART_NUMBER, not PART_NUMBER]
-                    result.put(colReplace, prop);
+                    if(propertyNameList.contains(prop)){
+                        dbField = ((AbstractEntityPersister) sessionFactory.getClassMetadata(obj.getClass())).getPropertyColumnNames(prop)[0];
+                        result.put(dbField, prop);
+
+                        String colReplace = dbField.replace("\"", "");   //Remove the quotes, we need PART_NUMBER, not "PART_NUMBER"
+                        colReplace = colReplace.replace("[", "");       //Remove the [, we need PART_NUMBER, not [PART_NUMBER
+                        colReplace = colReplace.replace("]", "");       //Remove the ], we need PART_NUMBER, not PART_NUMBER]
+                        result.put(colReplace, prop);
+                    }
                 } catch (Exception e) {
                     e.printStackTrace();
                 }
@@ -1464,7 +1486,7 @@ public class InterfaceToTipQaDataService {
 
                 Long allowType = settings.getOverwriteSetting();
 
-                if (allowType == DO_NOT_ALLOW) {
+                if (allowType == DO_NOT_ALLOW || mergedPropertiesToSkip.indexOf(propertyName) != -1) {
                     continue;
                 }
 
@@ -1996,6 +2018,8 @@ public class InterfaceToTipQaDataService {
                     }
 
                     if(newRecord) {
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                            "Work Order Evaluate Manufacture Plan: " + workOrder.toString(), logs);
                         evaluateManufacture(workOrder, routingInfo);
                     }
 
@@ -2067,14 +2091,22 @@ public class InterfaceToTipQaDataService {
                     String[] propertiesToSkip = null;
                     Boolean saveResult = false;
                     GWorkOrders gWorkOrder = stgWorkOrderDAO.getWorkOrder(businessUnit, stgWorkOrderRouteHeader.getWorkOrder());
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                            "Work Order Routing gWorkOrder record(2071): " + gWorkOrder.toString(), logs);
                     GItemMaster gItemMaster = stgWorkOrderDAO.getRouteInfo(gWorkOrder.getPartNumber(), businessUnit);
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                            "Work Order Routing gItemMaster record(2074): " + gItemMaster.toString(), logs);
                     boolean shouldAssociateERPRoutingAndSteps = shouldRunWoRoutingForMfg(gWorkOrder, gItemMaster, agentInfo, logId);
                     if (!shouldAssociateERPRoutingAndSteps) {
                         stgWorkOrderRouteHeader.setrStatus("C");
                         stgWorkOrderRouteHeaderDAO.saveWorkOrderRouteHeader(stgWorkOrderRouteHeader, false, logId, agentInfo, logs);
                         stgWorkOrderOperationStepsDAO.updateRStatusForRouteHeader(stgWorkOrderRouteHeader.getWorkOrderRouteHeaderId(), stgWorkOrderRouteHeader.getBusinessUnit());
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                            "Work Order Routing record: " + stgWorkOrderRouteHeader.getWorkOrder() + "SUPPRESSING ROUTING", logs);
                         continue;
                     }
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                            "Work Order Routing record: " + stgWorkOrderRouteHeader.getWorkOrder() + "associating ERP routing and steps", logs);
                     Boolean newWorkOrderRecord = !(gWorkOrder.getGWorkOrdersPk() > 0L);
                     String[] nullPropertyNames = null;
                     if(!newWorkOrderRecord) {

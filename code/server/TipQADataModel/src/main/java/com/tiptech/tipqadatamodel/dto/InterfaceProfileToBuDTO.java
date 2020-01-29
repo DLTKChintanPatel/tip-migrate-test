@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfile;
 import java.util.Date;
+import java.util.Objects;
 import org.springframework.beans.BeanUtils;
 
 /**
@@ -18,7 +19,7 @@ public class InterfaceProfileToBuDTO extends GInterfaceProfile {
     private String businessUnit;
 
     public InterfaceProfileToBuDTO() {
-        
+        super();
     }
     
     public InterfaceProfileToBuDTO(GInterfaceProfile interfaceProfile, String businessUnit) {
@@ -47,5 +48,32 @@ public class InterfaceProfileToBuDTO extends GInterfaceProfile {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
+
+    @Override
+    public int hashCode() {
+        int hash = 7* (super.hashCode());
+        hash = 47 * hash + Objects.hashCode(this.businessUnit);
+        return hash;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null) {
+            return false;
+        }
+        if (getClass() != obj.getClass()) {
+            return false;
+        }
+        final InterfaceProfileToBuDTO other = (InterfaceProfileToBuDTO) obj;
+        if (!Objects.equals(this.businessUnit, other.businessUnit)) {
+            return false;
+        }
+        return super.equals(obj);
+    }
+    
+    
 
 }

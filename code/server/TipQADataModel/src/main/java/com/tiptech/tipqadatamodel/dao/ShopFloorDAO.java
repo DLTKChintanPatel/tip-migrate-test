@@ -1,4 +1,4 @@
-// LINT_TAG 77006FDF6FFADBC4930D1B2B4099EC218BAEF2E6D435C744EE48889D3484D860
+// LINT_TAG 635B66458FD3FA823BDA4B14E795B521F3A83F4FA730F289F1FFD9AC1964115F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2055,5 +2055,35 @@ public class ShopFloorDAO extends BaseDAO {
             cr.add(Restrictions.eq("planningGroup", request.getPlanningGroup()));
         }
         return (List<GWorkOrdersPickList>) cr.list();
+    }
+    
+     public boolean saveOrUpdateSpecificInstructionList ( List<SnSpecInstructions> specificInstructions) {
+        Transaction transaction = null;
+        Session session = sessionFactory.openSession();
+        boolean isSuccess = false;
+        try {
+            transaction = session.beginTransaction();
+            transaction.setTimeout( 1000 );
+            for (SnSpecInstructions specificInstruction: specificInstructions) {
+                SnSpecInstructionsExt specificInstructionExt = new SnSpecInstructionsExt();
+                BeanUtils.copyProperties(specificInstruction, specificInstructionExt);
+                session.saveOrUpdate(specificInstructionExt);
+                session.update( specificInstruction );
+            }
+            
+            transaction.commit();
+            session.close();
+            isSuccess = false;
+        } catch ( Exception e ) {
+            if ( transaction != null ) {
+                transaction.rollback();
+            }
+
+            session.close();
+            isSuccess = false;
+            throw e;
+        }
+
+        return isSuccess;
     }
 }

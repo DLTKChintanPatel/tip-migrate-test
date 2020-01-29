@@ -96,9 +96,9 @@ public class Utils {
         String os = Settings.os;
         String dbUpdaterFolderPath;
         if(os.toLowerCase().contains("windows")) {
-            dbUpdaterFolderPath = System.getProperty("user.home") + "\\.dbupdater";
+            dbUpdaterFolderPath = System.getProperty("user.dir") + "\\dbupdater";
         } else {
-            dbUpdaterFolderPath = System.getProperty("user.home") + "/.dbupdater";
+            dbUpdaterFolderPath = System.getProperty("user.dir") + "/dbupdater";
         }
         return dbUpdaterFolderPath;
     }
