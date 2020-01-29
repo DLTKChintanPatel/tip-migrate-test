@@ -1,4 +1,4 @@
-// LINT_TAG 1ACC4B57410C5E8D997EF811CB2820A04EF345760B35B809AC2B2827E9FBC6FD
+// LINT_TAG C36606EE59701C0569041A47960DD82DB136BCF7CB7A8C24883664F53FCEAA27
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -324,7 +324,8 @@ class ShopFloorExecutionController extends ComponentController {
                     } else {
                         this.domain.selectedWorkOrderData.planApprovalStatus = 'NEW';
                     }
-                    this.refreshCurrentData(!data.forApprStatus);
+
+                    this.refreshCurrentData(true);
                     // if (!data.forApprStatus) {
                     //     var steps = data.operationStep && data.operationStep.split(", ");
                     //     this.stepsToColor = this.stepsToColor.concat(steps);
@@ -781,8 +782,8 @@ class ShopFloorExecutionController extends ComponentController {
         };
         gridConfig.onRowPrepared = (e) => {
             $log.info('onRowPrepared', e);
-            if (e.rowType == "data" && self.stepsToColor) {
-                let index = self.stepsToColor.findIndex(row => (row.stepOrder === e.data.stepOrder && row.stepOrderSub === e.data.stepOrderSub));
+            if (e.rowType == "data" && self.domain.stepsToColor) {
+                let index = self.domain.stepsToColor.findIndex(row => (row.stepOrder === e.data.stepOrder && row.stepOrderSub === e.data.stepOrderSub));
                 if (index > -1) {
                     e.rowElement.css('background-color', '#b76e79');
                 }
@@ -1025,13 +1026,13 @@ class ShopFloorExecutionController extends ComponentController {
         self.domain.selectedWorkOrderData = rowData;
         self.domain.currentOperationInfo = {};
         self.setHeaderInfo(rowData, self);
-        self.stepsToColor = [];
+        self.domain.stepsToColor = [];
 
         self.domain.disableWOButtons = this.hasViewOnlyAccess() || (rowData && rowData.planApprovalStatus != null &&
             rowData.planApprovalStatus != 'APPROVED');
         if (rowData) {
             let promise1 = self.doCheckItemMasterControl(self, showItemHoldWarning);
-            let promise2 = self.loadWoOperationsList(self.domain.selectedWorkOrderData, self);
+            let promise2 = self.loadWoOperationsList(self.domain.selectedWorkOrderData, self, fromNotification);
             let timeLapseWarningPromise = self.checkForTimeLapseWarning();
 
             // rjw: we need the record changed broadcast to fire after Operations are loaded,
@@ -1140,7 +1141,7 @@ class ShopFloorExecutionController extends ComponentController {
         }
     }
 
-    loadWoOperationsList(selectedWorkOrderData, thisScope) {
+    loadWoOperationsList(selectedWorkOrderData, thisScope, fromNotification) {
         var deferred = this.$q.defer();
         $log.info("loadWoOperationsList");
         let self = thisScope;
@@ -1187,13 +1188,25 @@ class ShopFloorExecutionController extends ComponentController {
                     self.scope.$broadcast('LOAD_OPERATIONS');
                     $log.info("broadcast LOAD_OPERATIONS");
                     if (data.data.operationListModifiedNotApproved && data.data.operationListModifiedNotApproved.length > 0) {
-                        self.stepsToColor = data.data.operationListModifiedNotApproved.map(row => ({ "stepOrder": row.operationStep, "stepOrderSub": row.operationStepSub }));
-                        let message = this.vari[0].WO_STEPS_CHANGED_NOTIFICATION_MESSAGE;
-                        message = message.replace('%wo%', selectedWorkOrderData.workOrder);
-                        message = message.replace('%loginid%', data.data.operationListModifiedNotApproved[0].loginId);
-                        message = message.replace('%fname%', data.data.operationListModifiedNotApproved[0].firstName);
-                        message = message.replace('%lname%', data.data.operationListModifiedNotApproved[0].lastName);
-                        this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        self.domain.stepsToColor = data.data.operationListModifiedNotApproved.map(row => ({ "stepOrder": row.operationStep, "stepOrderSub": row.operationStepSub }));
+                        if (fromNotification) {
+                            let dataGrid = getGridInstance(this.sfeOperationQuickGridContainer);
+                            dataGrid.refresh();
+                            dataGrid = getGridInstance(this.domain.opGridController);
+                            dataGrid.refresh();
+                        } else {
+                            let message = "";
+                            data.data.operationListModifiedNotApproved.forEach(row => {
+                                let rowMessage = this.vari[0].WO_INSTRUCTION_CHANGED_NOTIFICATION_MESSAGE;
+                                rowMessage = rowMessage.replace('%step%', row.operationStep);
+                                rowMessage = rowMessage.replace('%wo%', selectedWorkOrderData.workOrder);
+                                rowMessage = rowMessage.replace('%loginid%', row.loginId);
+                                rowMessage = rowMessage.replace('%fname%', row.firstName);
+                                rowMessage = rowMessage.replace('%lname%', row.lastName);
+                                message += rowMessage + "\n\n";
+                            });
+                            this.domain.messageDialogBoxService.show(message.slice(0, -2), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        }
                     }
                 }
                 deferred.resolve();
@@ -2724,8 +2737,8 @@ class ShopFloorExecutionController extends ComponentController {
 
         gridConfig.onRowPrepared = (e) => {
             $log.info('onRowPrepared', e);
-            if (e.rowType == "data" && self.stepsToColor) {
-                let index = self.stepsToColor.findIndex(row => (row.stepOrder === e.data.stepOrder && row.stepOrderSub === e.data.stepOrderSub));
+            if (e.rowType == "data" && self.domain.stepsToColor) {
+                let index = self.domain.stepsToColor.findIndex(row => (row.stepOrder === e.data.stepOrder && row.stepOrderSub === e.data.stepOrderSub));
                 if (index > -1) {
                     e.rowElement.css('background-color', '#b76e79');
                 }

@@ -1,4 +1,4 @@
-// LINT_TAG B5792945D17C04632C36A8BE69D645E4ED4EA753DDFDB588C92C9A1C1BC41910
+// LINT_TAG 3764FDCDE1E9C3A3C00D20E0A907728B3F5C04B97F2C1F58E101BF8D90185B86
 'use strict';
 
 // import 'DevExpress/css/dx.common.css!';
@@ -14,13 +14,18 @@ let treeListComponent = function () {
         "restrict":     'E',
         "controllerAs": 'vm',
         "scope":        {
-            "treelistcontainer": '=',
-            "treelistconfig":    '=',
-            "results":           '=',
-            "treelistcolumns":   '=',
-            "treelistcanedit":   '=',
-            "lang":              '=',
-            "pagescope":         '='
+            "treelistcontainer":            '=',
+            "treelistconfig":               '=',
+            "results":                      '=',
+            "treelistcolumns":              '=',
+            "treelistcanedit":              '=',
+            "lang":                         '=',
+            "pagescope":                    '=',
+            "stategenericname":             '=',
+            "selectedtreelistlayoutconfig": '=',
+            "securitygroups":               '=',
+            "savestate":                    '=',
+            "deletestate":                  '='
         },
         "bindToController": true
     };

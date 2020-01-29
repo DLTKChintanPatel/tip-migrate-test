@@ -1025,6 +1025,13 @@ class NcIdentificationController extends NonconformanceController {
             self.lookUpUIElementById.ncQtyNc.drawRedBorder = false;
         }
 
+        if (self.ncRecord.ncSummary && self.ncRecord.ncSummary.length > 255) {
+            self.warningMessage = self.vari[0].NC_SUMMARY_IS_TOO_LONG;
+            self.focusId = 'ncSummary';
+            angular.element('#warningMessNcIdent').modal('show');
+            defer.resolve(false);
+        }
+
         if (self.ncType && self.ncType.validateRouting && 'N' != self.ncType.validateRouting) {
             self.isValidRouting().then(validRouting => {
                 if (validRouting) {
