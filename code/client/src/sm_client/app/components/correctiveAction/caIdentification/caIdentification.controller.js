@@ -1805,6 +1805,14 @@ class CaIdentificationController extends CorrectiveActionController {
             return false;
         }
 
+        if (this.caRecord.caSummary && this.caRecord.caSummary.length > 255) {
+            this.warningMessage = self.vari[0].CA_SUMMARY_IS_TOO_LONG;
+            this.focusId = 'caSummary';
+            angular.element('#warningMessCaIdent').modal('show');
+            this.validData = false;
+            return false;
+        }
+
         // now create warning message list for "M" (warning message) types that can be skipped by user
         if (!this.userAcceptedClientWarnings) {
             if (this.caType.priorityValidate == "O" && this.caType.priorityRatingValidate == "M" && this.isNullOrEmpty(this.caRecord.caPriority)) {
