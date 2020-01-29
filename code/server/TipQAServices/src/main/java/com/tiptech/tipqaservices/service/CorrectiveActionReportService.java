@@ -622,6 +622,7 @@ public class CorrectiveActionReportService {
         }
         JRBeanCollectionDataSource footerLinesDataSource = new JRBeanCollectionDataSource(footerLines);
         parameters.put("footerLines", footerLinesDataSource);
+        parameters.put("summary", caRecord.getCaSummary());
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
 
         return jasperPrint;
