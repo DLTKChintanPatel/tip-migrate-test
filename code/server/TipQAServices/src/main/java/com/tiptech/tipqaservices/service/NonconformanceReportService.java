@@ -1083,8 +1083,26 @@ public class NonconformanceReportService {
                 if(traceableItems.length() > 0) {
                     traceableItems.append("  ");
                 }
-                traceableItems.append("S/N ");
-                traceableItems.append(searialItem.getSn());
+                if (!isNullorEmpty(searialItem.getSn())) {
+                    traceableItems.append("S/N ");
+                    traceableItems.append(searialItem.getSn());
+                }
+                if(!isNullorEmpty(searialItem.getLotCode())) {
+                    traceableItems.append("&nbsp");
+                    traceableItems.append(" Lot Code: ");
+                    traceableItems.append(searialItem.getLotCode());
+                }
+                if(!isNullorEmpty(searialItem.getDateCode())) {
+                    traceableItems.append("&nbsp");
+                    traceableItems.append(" Date Code: ");
+                    traceableItems.append(searialItem.getDateCode());
+                }
+                if(!isNullorEmpty(searialItem.getHeatCode())) {
+                    traceableItems.append("&nbsp");
+                    traceableItems.append(" Heat Code: ");
+                    traceableItems.append(searialItem.getHeatCode());
+                }
+                traceableItems.append("<br/>"); 
             }
             if(traceableItems != null && traceableItems.length() > 0) {
                 letter.setTraceableItems(traceableItems.toString());
@@ -1176,11 +1194,35 @@ public class NonconformanceReportService {
             letter.setInvestigation(StringHelper.filterMemoTextForPdf(letter.getInvestigation()));
             List<NcSerialMaster> ncSerialMasterList  = nonconformanceDAO.getNcSerialCreateFromNcSerialDisp(ncRecord.getNcsn(), ncLineD.getNcLetter(), ncLineD.getBusinessUnit(), true, ncLineD.getLineNumber());
             //Create list for traceable items
-            String traceableItems = "";
+//            String traceableItems = "";
+            StringBuilder traceableItems = new StringBuilder();
             for(NcSerialMaster searialItem : ncSerialMasterList){
-                traceableItems += searialItem.getSn()+"  ";
+//                traceableItems += searialItem.getSn()+"  ";
+                if (!isNullorEmpty(searialItem.getSn())) {
+                    traceableItems.append("S/N ");
+                    traceableItems.append(searialItem.getSn());
+                }
+                if (!isNullorEmpty(searialItem.getLotCode())) {
+                    traceableItems.append("&nbsp");
+                    traceableItems.append(" Lot Code: ");
+                    traceableItems.append(searialItem.getLotCode());
+                }
+                if (!isNullorEmpty(searialItem.getDateCode())) {
+                    traceableItems.append("&nbsp");
+                    traceableItems.append(" Date Code: ");
+                    traceableItems.append(searialItem.getDateCode());
+                }
+                if (!isNullorEmpty(searialItem.getHeatCode())) {
+                    traceableItems.append("&nbsp");
+                    traceableItems.append(" Heat Code: ");
+                    traceableItems.append(searialItem.getHeatCode());
+                }
+                traceableItems.append("<br/>");
             }
-            letter.setTraceableItemsAlloc(isNullorEmpty(traceableItems) ?  null : traceableItems);
+            if(traceableItems != null && traceableItems.length() > 0) {
+                 letter.setTraceableItemsAlloc(traceableItems.toString());
+            }
+//            letter.setTraceableItemsAlloc(isNullorEmpty(traceableItems) ?  null : traceableItems.toString());
             // attachments
             String attachments = "";
             if(!isNull(ncLineD.getAttachmentGrpInvestigation()) && (ncLineD.getAttachmentGrpInvestigation() > 0)){
@@ -1286,11 +1328,32 @@ public class NonconformanceReportService {
             }
             List<NcSerialMaster> ncSerialMasterList  = nonconformanceDAO.getNcSerialCreateFromNcSerialDisp(ncRecord.getNcsn(), nclineCls.getNcLetter(), nclineCls.getBusinessUnit(), true, nclineCls.getLineNumber());
             //Create list for traceable items
-            String traceableItems = "";
+            StringBuilder traceableItems = new StringBuilder();
             for(NcSerialMaster searialItem : ncSerialMasterList){
-                traceableItems += searialItem.getSn()+"  ";
+                if (!isNullorEmpty(searialItem.getSn())) {
+                    traceableItems.append("S/N ");
+                    traceableItems.append(searialItem.getSn());
+                }
+                if (!isNullorEmpty(searialItem.getLotCode())) {
+                    traceableItems.append("&nbsp");
+                    traceableItems.append(" Lot Code: ");
+                    traceableItems.append(searialItem.getLotCode());
+                }
+                if (!isNullorEmpty(searialItem.getDateCode())) {
+                    traceableItems.append("&nbsp");
+                    traceableItems.append(" Date Code: ");
+                    traceableItems.append(searialItem.getDateCode());
+                }
+                if (!isNullorEmpty(searialItem.getHeatCode())) {
+                    traceableItems.append("&nbsp");
+                    traceableItems.append(" Heat Code: ");
+                    traceableItems.append(searialItem.getHeatCode());
+                }
+                traceableItems.append("<br/>");
             }
-            letter.setTraceableItemsAlloc(isNullorEmpty(traceableItems) ?  null : traceableItems);
+            if (traceableItems != null && traceableItems.length() > 0) {
+                letter.setTraceableItemsAlloc(traceableItems.toString());
+            }
             closureData.add(letter);
         }
         if(printIfNoData && closureData.isEmpty()) {
