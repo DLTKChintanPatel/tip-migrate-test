@@ -9652,3 +9652,4 @@ VENDOR_PART_STATUS = Vendor Part Status
 VENDOR_COMMODITY_STATUS = Vendor Commodity Status
 HOST_TRANSACTION = Host Transaction
 HOST_TRANSACTION_DISPLAY = Host Transaction Display
+CA_SUMMARY_IS_TOO_LONG = CA Summary is too long. Please edit before saving.
