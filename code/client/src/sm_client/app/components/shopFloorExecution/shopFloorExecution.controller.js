@@ -1,4 +1,4 @@
-// LINT_TAG 5266DFC24729339FAEF054BCEE4A193D4DE5FA018CE4F2B6CFFA9443A66852BC
+// LINT_TAG C36606EE59701C0569041A47960DD82DB136BCF7CB7A8C24883664F53FCEAA27
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1195,12 +1195,17 @@ class ShopFloorExecutionController extends ComponentController {
                             dataGrid = getGridInstance(this.domain.opGridController);
                             dataGrid.refresh();
                         } else {
-                            let message = this.vari[0].WO_STEPS_CHANGED_NOTIFICATION_MESSAGE;
-                            message = message.replace('%wo%', selectedWorkOrderData.workOrder);
-                            message = message.replace('%loginid%', data.data.operationListModifiedNotApproved[0].loginId);
-                            message = message.replace('%fname%', data.data.operationListModifiedNotApproved[0].firstName);
-                            message = message.replace('%lname%', data.data.operationListModifiedNotApproved[0].lastName);
-                            this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            let message = "";
+                            data.data.operationListModifiedNotApproved.forEach(row => {
+                                let rowMessage = this.vari[0].WO_INSTRUCTION_CHANGED_NOTIFICATION_MESSAGE;
+                                rowMessage = rowMessage.replace('%step%', row.operationStep);
+                                rowMessage = rowMessage.replace('%wo%', selectedWorkOrderData.workOrder);
+                                rowMessage = rowMessage.replace('%loginid%', row.loginId);
+                                rowMessage = rowMessage.replace('%fname%', row.firstName);
+                                rowMessage = rowMessage.replace('%lname%', row.lastName);
+                                message += rowMessage + "\n\n";
+                            });
+                            this.domain.messageDialogBoxService.show(message.slice(0, -2), this.enums.MESSAGE_DIALOG_BOX.OK);
                         }
                     }
                 }
