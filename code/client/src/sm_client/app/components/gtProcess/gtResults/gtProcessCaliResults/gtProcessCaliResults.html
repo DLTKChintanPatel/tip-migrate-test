@@ -59,7 +59,7 @@
     <div class="row" style="margin-top:5px; margin-bottom:5px;">
         <div class="col-md-12">
             <button type="button" class="btn btn-primary" ng-disabled="vm.screenIsReadOnly()" ng-click="vm.openStandardRemarks()"> {{vm.vari[0].STANDARD_REMARK}} </button>
-            <button type="button" class="btn btn-primary" ng-click="vm.printLabel()" ng-if="vm.domain.gtSelectRow.inspStatus == 'C'"> {{vm.vari[0].PRINT_LABELS}} </button>
+            <button type="button" class="btn btn-primary" ng-click="vm.openCalibrationLabelOption()" ng-if="vm.domain.gtSelectRow.inspStatus == 'C'"> {{vm.vari[0].PRINT_LABELS}} </button>
             <button type="button" class="btn btn-primary" ng-click="vm.printCert()" ng-disabled="vm.domain.gtSelectRow.inspStatus != 'C' || vm.userData.gtData.gtPwadmin.allowPrintCert == 'F'"> {{vm.vari[0].PRINT_CERTIFICATE}} </button>
             <button type="button" class="btn btn-primary" ng-disabled="vm.screenIsReadOnly()" ng-click="vm.validateBeforeCompletion()"> {{vm.completeLabel}} </button>
             <button type="button" class="btn btn-primary" ng-disabled="!vm.allowGenerateNc() || vm.screenIsReadOnly()" ng-click="vm.generateNc()"> {{vm.vari[0].GENERATE_NC}} </button>
@@ -161,6 +161,43 @@
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Calibration Label Option-->
+<div class="modal" id="calibrationLabel" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width: 720px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h5 class="modal-title text-center">{{vm.vari[0].CALIBRATION_LABEL_OPTION}}</h5>
+                <div class="modal-title text-right">
+                    <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                    <button type="button" class="btn-sm btn-primary" ng-click="vm.printLabel()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border">{{vm.vari[0].LABEL_TYPES}}</legend>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <input type="radio" ng-model="vm.labelType" value="v1"/>
+                                    <label>{{vm.vari[0].CALIBRATION_LABEL_VERSION1}}</label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <input type="radio" ng-model="vm.labelType" value="v2"/>
+                                    <label>{{vm.vari[0].CALIBRATION_LABEL_VERSION2}}</label>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
             </div>
         </div>
     </div>

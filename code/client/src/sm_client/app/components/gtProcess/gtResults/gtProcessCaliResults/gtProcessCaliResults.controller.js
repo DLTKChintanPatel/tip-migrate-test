@@ -41,7 +41,6 @@ class GtProcessCaliResultsController extends GtResultController {
         this.findFormLoaded = {};
         this.$stateParams = $stateParams;
         this.loadDataFlag = true;
-
         let self = this;
         this.userData =  this.dataService.getUser().getUserData();
         // this.getAttachmentSettings();
@@ -1467,8 +1466,16 @@ class GtProcessCaliResultsController extends GtResultController {
         return params;
     }
 
+    openCalibrationLabelOption() {
+        angular.element('#calibrationLabel').modal('show');
+        if (!this.labelType) {
+            this.labelType = "v1";
+        }
+    }
+
     printLabel () {
         if (this.validateRequestData()) {
+            angular.element('#calibrationLabel').modal('hide');
             let form = this.constructDownloadForm();
             form.submit();
             document.body.removeChild(form);
@@ -1518,6 +1525,7 @@ class GtProcessCaliResultsController extends GtResultController {
         let params = {};
         params.gtsn = this.domain.gtSelectRow.gtsn;
         params.businessUnit = this.userData.businessUnit;
+        params.labelType = this.labelType;
         return params;
     }
 

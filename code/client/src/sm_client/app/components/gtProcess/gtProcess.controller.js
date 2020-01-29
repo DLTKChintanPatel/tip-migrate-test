@@ -62,7 +62,7 @@ class GtProcessController extends ComponentController {
         super.activate();
         this.init();
         this.getGtType();
-        this.getAssetStatusList();
+        this.getToolStatusList();
     }
 
     getGtType() {
@@ -83,7 +83,7 @@ class GtProcessController extends ComponentController {
         }
     }
 
-    getAssetStatusList() {
+    getToolStatusList() {
         if (!this.domain.statusList || this.domain.statusList.length == 0) {
             let params = {
                 "businessUnit": this.userData.businessUnit

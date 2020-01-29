@@ -1,4 +1,4 @@
-// LINT_TAG A9870E9D41E5B2CF6F4F3E6E8A5575A42AE211A97631EEC8E977CF2F67851D
+// LINT_TAG FF7C7E3C74016B312D91856BB959B5875A080C4C68A549158B6CDECBC92225DE
 'use strict';
 
 class TcmTransactionOutService {
@@ -24,6 +24,10 @@ class TcmTransactionOutService {
 
     getPnListByInventoryNumber(params) {
         return this.dataService.getPnListByInventoryNumber(params).then(result => result.data);
+    }
+
+    getWorkOrder(params) {
+        return this.dataService.getWorkOrder(params).then(result => result.data);
     }
 
     static factory(dataService) {
