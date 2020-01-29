@@ -255,6 +255,9 @@
                         <distributionFile>
                             <origin>sm_installation_root/TIPEncryptor.class</origin>
                         </distributionFile>
+						<distributionFile>
+                            <origin>sm_installation_root/DB-Updater.jar</origin>
+                        </distributionFile>
                     </distributionFileList>
                 </folder>
                 <folder>
@@ -262,6 +265,25 @@
                     <destination>${installdir}</destination>
                     <name>programfilesosx</name>
                     <platforms>osx</platforms>
+                </folder>
+				<folder>
+                    <destination>${installdir}/dbupdater/</destination>
+                    <name>dbupdater</name>
+                    <platforms>all</platforms>
+					<actionList>
+						<clearWindowsACL>
+							<files>${installdir}/dbupdater/*</files>
+						</clearWindowsACL>
+						<setWindowsACL>
+							<action>allow</action>
+							<files>${installdir}/*;${installdir}/dbupdater/*</files>
+							<permissions>file_read_data file_write_data file_execute</permissions>
+							<users>S-1-1-0</users>
+						</setWindowsACL>
+					</actionList>
+					<actionList>
+						<changePermissions permissions="0777" files="${installdir}/dbupdater/*"/>
+					</actionList>
                 </folder>
             </folderList>
             <startMenuShortcutList>
