@@ -1,4 +1,4 @@
-// LINT_TAG CC03DBF0F065F468B626EE3F649D14787BB15EC0535FB177E0C35322C3DAEEBD
+// LINT_TAG 720B9C692D3403E74F0AE36DBCB5026EAEB624A4C54D91C75B5F2A79D24F31A4
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -87,19 +87,19 @@ class TcmTransactionOutController extends ComponentController {
     showLocateMaterialModal() {
         let workOrderPromise = Promise.resolve();
         if (this.objectIsEmpty(this.currentRecord) /* || this.isNullOrEmpty(this.currentRecord.inventoryItemNumber */ ) {
-            workOrderPromise = Promise.resolve({message: 'INVALID_WO'});
+            workOrderPromise = Promise.resolve({ "message": 'INVALID_WO' });
         } else {
             workOrderPromise = this.tcmTransactionOutService.getWorkOrder({
-                workOrder: this.currentRecord.workOrder,
-                businessUnit: this.userData.businessUnit
+                "workOrder":    this.currentRecord.workOrder,
+                "businessUnit": this.userData.businessUnit
             });
         }
-        
+
         return workOrderPromise.then(data => {
-        if(data.message) {
-            return this.showWarningMessage('INVALID_WO');
-        } else {
-            let params = {
+            if (data.message) {
+                return this.showWarningMessage('INVALID_WO');
+            } else {
+                let params = {
                 //"inventoryItemNumber": null,
                 //"lotCode": this.currentRecord.lotCode,
                 //"container": this.currentRecord.container,
@@ -109,24 +109,24 @@ class TcmTransactionOutController extends ComponentController {
                 //"dateOfInventory": this.currentRecord.dateOfInventory,
                 //"workOrder": this.currentRecord.workOrder,
                 //"receiverNumber": this.currentRecord.receiverNumber,
-                "businessUnit": this.userData.businessUnit
-            };
-            return this.dataService.findInventoryItemNumberList(params).then(data => {
-                console.log(data);
-                if (data.data.message) {
-                    this.showWarningMessage(data.data.message);
-                } else {
-                    if (data.data.inventoryList && data.data.inventoryList.length > 0) {
-                        this.getTcmFilteredWorkOrderBomList();
-                        angular.element("#tcmFilteredWorkOrderBomModal").modal("show");
+                    "businessUnit": this.userData.businessUnit
+                };
+                return this.dataService.findInventoryItemNumberList(params).then(data => {
+                    console.log(data);
+                    if (data.data.message) {
+                        this.showWarningMessage(data.data.message);
                     } else {
-                        this.islocateMaterialDisabled = true;
-                        this.currentRecord.workOrder = null;
-                        this.showWarningMessage('NO_DATA_PROVIDED_FOR_REQUEST');
+                        if (data.data.inventoryList && data.data.inventoryList.length > 0) {
+                            this.getTcmFilteredWorkOrderBomList();
+                            angular.element("#tcmFilteredWorkOrderBomModal").modal("show");
+                        } else {
+                            this.islocateMaterialDisabled = true;
+                            this.currentRecord.workOrder = null;
+                            this.showWarningMessage('NO_DATA_PROVIDED_FOR_REQUEST');
+                        }
                     }
-                }
-            });
-        }
+                });
+            }
         });
     }
 
