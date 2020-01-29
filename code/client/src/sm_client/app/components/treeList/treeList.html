@@ -1,1 +1,79 @@
+<!-- Uncomment following line for filter builder -->
+<!-- <div id="popupContainer"></div> -->
 <div id="{{vm.treelistcontainer}}" dx-tree-list="vm.treelistconfig"></div>
+<div id="{{vm.treelistcontainer}}recordNumInfo" class="recordNumInfoSelector" style="display:none" ng-if="vm.lang">
+    <p style="display: inline"> {{vm.lang.RECORDS}}: </p><input id="{{vm.treelistcontainer}}recordNum" type="text"
+        class="form-control input-sm" readonly style="display: inline; width: 70px;">
+</div>
+<!-- Save Grid Config modal -->
+<div class="modal" id="{{vm.treelistcontainer}}Config" tabindex="-1" role="dialog" data-backdrop="static">
+        <div class="modal-dialog" role="document" style="width:225px; margin-top: 160px; margin-bottom: 5px;">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div>
+                                <label ng-attr-title="{{vm.lang.SAVE_TREE_LIST_CONFIG_AS}}" class="wrap-lablel" style="width:95px">{{vm.lang.SAVE_TREE_LIST_CONFIG_AS}}:</label>
+                                <input type="text" class="form-control" ng-change="vm.selectedtreelistlayoutconfig.canEdit = 'true'" ng-model="vm.selectedtreelistlayoutconfig.configName" name="none" autocomplete="off"/> 
+                            </div>
+                            <div>
+                                <input type="checkbox" ng-model="vm.selectedtreelistlayoutconfig.isPublic" ng-disabled="(!vm.selectedtreelistlayoutconfig.canEdit && !vm.selectedtreelistlayoutconfig.hasSecGroups) || !vm.selectedtreelistlayoutconfig.canEdit || !vm.selectedtreelistlayoutconfig.hasSecGroups">
+                                <label ng-attr-title="{{vm.lang.PUBLIC}}">{{vm.lang.PUBLIC}}</label>                           
+                            </div>
+                            <label ng-attr-title="{{vm.lang.SECURITY_GROUPS}}" class="wrap-lablel" style="width:95px">{{vm.lang.SECURITY_GROUPS}}</label>
+                            <div class="grid-save-dialog">
+                                <div ng-repeat="(group,enabled) in vm.securitygroups[vm.treelistcontainer]">
+                                    <input type="checkbox" ng-model="vm.securitygroups[vm.treelistcontainer][group]" ng-disabled="!vm.selectedtreelistlayoutconfig.canEdit || !vm.selectedtreelistlayoutconfig.isPublic"> {{group}}</br>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-sm" ng-click="vm.closeModal(vm.treelistcontainer+'Config')">{{vm.lang.CANCEL}}</button>
+                    <button type="button" class="btn-sm btn-primary" ng-disabled="!vm.selectedtreelistlayoutconfig.canEdit" ng-click="vm.savestate(false, vm.treelistcontainer, vm.stategenericname, vm.pagescope)">{{vm.lang.OK}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+<!-- General warning model -->
+<div class="modal" id="{{vm.treelistcontainer}}Warn" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-click="vm.closeModal(vm.treelistcontainer+'Warn')" ng-attr-title="{{vm.lang.OK }}"><div class="fixed-length" style="width: 30px;">{{vm.lang.OK}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Delete alert Modal -->
+<div class="modal" id="{{vm.treelistcontainer}}DeletePrompt" tabindex="-1" role="dialog" data-backdrop="static" >
+        <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+            <div class="modal-content">
+                <div class="modal-body" style="white-space:pre-line;">
+                    {{vm.pagescope.warningMessage}}
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-sm" ng-click="vm.closeModal(vm.treelistcontainer+'DeletePrompt')">{{vm.lang.CANCEL}}</button>
+                    <button type="button" class="btn-sm btn-primary" ng-click="vm.deletestate(vm.treelistcontainer, true, vm.pagescope)">{{vm.lang.OK}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+<!-- save alert Modal -->
+<div class="modal" id="{{vm.treelistcontainer}}SavePrompt" tabindex="-1" role="dialog" data-backdrop="static" >
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm" ng-click="vm.closeModal(vm.treelistcontainer+'SavePrompt')">{{vm.lang.CANCEL}}</button>
+                <button type="button" class="btn-sm btn-primary" ng-click="vm.savestate(true, vm.treelistcontainer, vm.stategenericname, vm.pagescope)">{{vm.lang.OK}}</button>
+            </div>
+        </div>
+    </div>
+</div>

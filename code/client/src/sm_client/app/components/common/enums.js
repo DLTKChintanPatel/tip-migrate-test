@@ -1,4 +1,4 @@
-// LINT_TAG BE3C9F6065D74132162CE8C00FBE09119556DE9ED58B4D57AAFDAE00273D73EF
+// LINT_TAG 11973CF3F8516334B82AF4F96958344D8191C287C3BA8ACCF342BF113FA76A39
 'use strict';
 
 class Enums {
@@ -1224,6 +1224,10 @@ class Enums {
         // Popup 78 - Supplier Recovery
         this.POP_UP_78_SUPPLIER_RECOVERY_CONTAINER = "caSupplierRecoveryContainer";
         this.POP_UP_78_SUPPLIER_RECOVERY_GENERIC_NAME = "caSupplierRecoveryGenericName";
+
+        // Manage indenture
+        this.TC_MANAGE_INDENTURE_CONTAINER = 'tcManageIndentureContainer';
+        this.TC_MANAGE_INDENTURE_GENERIC_NAME = 'tcManageIndentureGenericName';
     }
 }
 

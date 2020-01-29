@@ -31,7 +31,9 @@
                     </div>
 
                     <div id="showChart" ng-hide="vm.showChartView == 'false'">
-                        <tiptreelist treelistcontainer="vm.treeViewListGridContainer" treelistconfig="vm.treeListOptions" results="vm.tcIndenturedGridList"></tiptreelist>
+                        <tiptreelist treelistcontainer="vm.tcManageIndentureContainer" treelistconfig="vm.treeListOptions" results="vm.tcIndenturedGridList"
+                            stategenericname="vm.tcManageIndentureGenericName" selectedtreelistlayoutconfig="vm.selectedGridLayoutConfig[vm.tcManageIndentureContainer]"
+                            lang="vm.vari[0]" securitygroups="vm.securityGroups" savestate="vm.saveTreeListConfigOkClick" deletestate="vm.onGridConfigDeleteClick" pagescope="vm"></tiptreelist>
                     </div>
                     <div id="showNode" ng-hide="vm.showChartView == 'true'">
                         <div>
