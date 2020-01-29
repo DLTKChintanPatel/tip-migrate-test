@@ -285,6 +285,25 @@
 						<changePermissions permissions="0777" files="${installdir}/dbupdater/*"/>
 					</actionList>
                 </folder>
+				<folder>
+                    <destination>${installdir}/domainXmlFiles/</destination>
+                    <name>domainXmlFiles</name>
+                    <platforms>all</platforms>
+					<actionList>
+						<clearWindowsACL>
+							<files>${installdir}/domainXmlFiles/*</files>
+						</clearWindowsACL>
+						<setWindowsACL>
+							<action>allow</action>
+							<files>${installdir}/*;${installdir}/domainXmlFiles/*</files>
+							<permissions>file_read_data file_write_data file_execute</permissions>
+							<users>S-1-1-0</users>
+						</setWindowsACL>
+					</actionList>
+					<actionList>
+						<changePermissions permissions="0777" files="${installdir}/domainXmlFiles/*"/>
+					</actionList>
+                </folder>
             </folderList>
             <startMenuShortcutList>
                 <startMenuShortcut>
