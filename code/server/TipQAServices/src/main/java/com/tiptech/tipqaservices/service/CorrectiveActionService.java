@@ -2939,11 +2939,11 @@ public class CorrectiveActionService extends BaseDAO {
             if (!isNull(caCodeData)) {
                 List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getTaskPlanTemplateLowerData().get(i).getBusinessUnit());
                 List<CaTaskPlanTemplateLower> existingRecs = correctiveActionDAO.getCaTaskPlanTemplateLowerData(request.getTaskPlanTemplateLowerData().get(i).getTemplateUlsn(), businessUnits, request.getTaskPlanTemplateLowerData().get(i).getCorrectCode());
-                if(existingRecs.size() > 0 && request.getTaskPlanTemplateLowerData().get(i).isCodeEdited()){
-                    response = new CaTaskPlanTemplateNameResponseDTO();
-                    response.setMessage("DUPLICATE_CORRECTIVE_ACTION_CODE_EXIST");
-                    return response;
-                }
+//                if(existingRecs.size() > 0 && request.getTaskPlanTemplateLowerData().get(i).isCodeEdited()){
+//                    response = new CaTaskPlanTemplateNameResponseDTO();
+//                    response.setMessage("DUPLICATE_CORRECTIVE_ACTION_CODE_EXIST");
+//                    return response;
+//                }
                 if(!isNullorEmpty(request.getTaskPlanTemplateLowerData().get(i).getAssignTo())){
                      validationAssignToDataResponseDTO validationResp = nonconformanceService.validateAssignToData(request.getTaskPlanTemplateLowerData().get(i).getAssignTo());
                      if(!isNullorEmpty(validationResp.getMessage())){
