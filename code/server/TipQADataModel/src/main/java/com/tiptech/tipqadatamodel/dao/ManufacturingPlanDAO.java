@@ -1,4 +1,4 @@
-// LINT_TAG C7AB0B7C01E5D881670FD8D36B423CB0C9AC4E86D6F18B6D6866B5BE563494B5
+// LINT_TAG 3599425155A76E98C65B076F5DB3D38A5F2886022E57570A77106550AF414355
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -62,6 +62,9 @@ public class ManufacturingPlanDAO extends BaseDAO{
     
     @Autowired
     private WorkOrderDAO workOrderDAO;
+    
+    @Autowired
+    private ShopFloorDAO shopFloorDAO;
     
     public List<ManufacturingPlanDTO> getManufacturingPlanQueryList(QueryOptionsDTO qOptions, String rStatus, String businessUnit, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder(4096);
@@ -929,11 +932,33 @@ public class ManufacturingPlanDAO extends BaseDAO{
                         .collect(Collectors.toList());
 
                 if(gWorkOrderOperationStepses != null && gWorkOrderOperationStepses.size() > 0){
-                    gWorkOrderOperationStepses.forEach(element -> element.setPlanApprovalStatus("APPROVED"));
+                    gWorkOrderOperationStepses.forEach(element -> {
+                            element.setPlanApprovalStatus("APPROVED");
+                            element.setRouteRev(workOrder.getRouteRev());
+                            element.setDateModifiedStep(workOrder.getDateModifiedRouting());
+                            element.setWhoModifiedStep(workOrder.getWhoModifiedRouting());
+                        }
+                    );
                 }
                 workOrderDAO.saveOrUpdateObjects(gWorkOrderOperationStepses);
             }
             
+            List<SnSpecInstructions> instructionList = shopFloorDAO.getWorkinstructionListForWorkOrder(workOrder.getWorkOrder(), workOrder.getPlanNumber(), workOrder.getPlanRevision(), businessUnitList);
+            if(instructionList != null && instructionList.size() > 0){
+                instructionList = instructionList.stream()
+                        .filter(element -> !element.getPlanApprovalStatus().equals("APPROVED"))
+                        .collect(Collectors.toList());
+
+                if(instructionList != null && instructionList.size() > 0){
+                    instructionList.forEach(element -> {
+                                        element.setPlanApprovalStatus("APPROVED");
+                                        element.setDateModified(workOrder.getDateModifiedRouting());
+                                        element.setWhoModified(workOrder.getWhoModifiedRouting());
+                                    }
+                                ); 
+                    shopFloorDAO.saveOrUpdateSpecificInstructionList(instructionList);
+                }
+            }
             // apply routing
         }
         item.setPlanApprovalStatus("APPROVED"); // This item will be sent to client so that client can know the plan item is approved along with the revision

@@ -1,4 +1,4 @@
-// LINT_TAG F0AFF685D29502C6924EE0517B3675B6D134A047357548C4D2F2004740321138
+// LINT_TAG E673BB1E98614DE788E48905796E7AF611053D0EE8EE6322EA83FC257973F85
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.WorkOrderManufacturingDTO;
@@ -2437,31 +2437,31 @@ public class WorkOrderDAO extends BaseDAO {
     public List<WorkOrderOperationStepModifiedResponseDTO> getOperationStepsModifiedNotApproved(String workOrder, String businessUnit, Long routeRev) {
         StringBuilder sb = new StringBuilder(2048);
 
-        sb.append(" SELECT DISTINCT G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER, GWOA.WHO_MODIFIED_ROUTING, \n");
+        sb.append(" SELECT DISTINCT G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER, G_WORK_ORDER_OPERATION_STEPS.WHO_MODIFIED_STEP, \n");
         sb.append("     AC_IDS.FIRSTNAME, AC_IDS.LASTNAME, G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB \n");
-        sb.append(" FROM G_WORK_ORDER_OPERATION_STEPS \n ");
-        sb.append("     LEFT JOIN (SELECT GWOA_2.WORK_ORDER, GWOA_2.BUSINESS_UNIT, WHO_MODIFIED_ROUTING, GWOA_2.DATE_MODIFIED \n ");
-        sb.append("         FROM G_WORK_ORDERS_AUDIT INNER JOIN \n ");
-        sb.append("             (SELECT WORK_ORDER, PLAN_APPROVAL_STATUS, BUSINESS_UNIT, MAX(DATE_MODIFIED_ROUTING) DATE_MODIFIED \n ");
-        sb.append("              FROM G_WORK_ORDERS_AUDIT WHERE PLAN_APPROVAL_STATUS = 'APPROVED' \n ");
-        sb.append("              GROUP BY WORK_ORDER, PLAN_APPROVAL_STATUS, BUSINESS_UNIT) GWOA_2 \n ");
-        sb.append("          ON (G_WORK_ORDERS_AUDIT.WORK_ORDER = GWOA_2.WORK_ORDER  \n ");
-        sb.append("             AND G_WORK_ORDERS_AUDIT.BUSINESS_UNIT = GWOA_2.BUSINESS_UNIT  \n ");
-        sb.append("             AND G_WORK_ORDERS_AUDIT.PLAN_APPROVAL_STATUS = GWOA_2.PLAN_APPROVAL_STATUS  \n ");
-        sb.append("             AND G_WORK_ORDERS_AUDIT.DATE_MODIFIED_ROUTING = GWOA_2.DATE_MODIFIED)) GWOA  \n ");
-        sb.append("       ON (G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = GWOA.WORK_ORDER \n ");
-        sb.append("         AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = GWOA.BUSINESS_UNIT)  \n ");
-        sb.append("      LEFT JOIN AC_IDS ON GWOA.WHO_MODIFIED_ROUTING = AC_IDS.LOGINID  \n ");
-        sb.append(" WHERE G_WORK_ORDER_OPERATION_STEPS.STEP_SN IN   \n ");
-        sb.append("     (  SELECT MAX (STEP_SN) \n ");
-        sb.append("         FROM G_WORK_ORDER_OPERATION_STEPS \n ");
-        sb.append("         WHERE     WORK_ORDER = :workOrder \n ");
-        sb.append("             AND BUSINESS_UNIT = :businessUnit \n ");
-        sb.append("             AND ROUTE_REV <= :routeRev \n ");
-        sb.append("         GROUP BY GROUP_ID) \n ");
-        sb.append("     AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = :businessUnit) \n ");
-        sb.append("     AND (G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A') \n ");
-        sb.append("     AND (GWOA.DATE_MODIFIED <= G_WORK_ORDER_OPERATION_STEPS.DATE_MODIFIED_STEP) ");
+        sb.append(" FROM G_WORK_ORDER_OPERATION_STEPS  \n");
+        sb.append(" LEFT JOIN AC_IDS ON G_WORK_ORDER_OPERATION_STEPS.WHO_MODIFIED_STEP = AC_IDS.LOGINID\n");
+        sb.append(" LEFT JOIN G_WORK_ORDERS WO ON WO.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n");
+        sb.append("        AND WO.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT\n");
+        sb.append(" LEFT JOIN SN_SPEC_INSTRUCTIONS SPI ON SPI.WORK_ORDER = WO.WORK_ORDER\n");
+        sb.append("        AND SPI.PART_NUMBER = WO.PART_NUMBER\n");
+        sb.append("        AND SPI.PART_REVISION = WO.PART_REVISION\n");
+        sb.append("        AND SPI.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE\n");
+        sb.append("        AND SPI.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT\n");
+        sb.append(" LEFT JOIN SN_SPEC_INSTRUCTIONS_EXT SPIEX ON SPI.SPEC_INST_SN = SPIEX.SPEC_INST_SN\n");
+        sb.append("        AND SPI.SPEC_INST_REV = SPIEX.SPEC_INST_REV\n");
+        sb.append("        AND SPI.BUSINESS_UNIT = SPIEX.BUSINESS_UNIT\n");
+        sb.append(" WHERE G_WORK_ORDER_OPERATION_STEPS.STEP_SN IN    \n");
+        sb.append("     (  SELECT MAX (STEP_SN)  \n");
+        sb.append("         FROM G_WORK_ORDER_OPERATION_STEPS  \n");
+        sb.append("         WHERE     WORK_ORDER = :workOrder  \n");
+        sb.append("             AND BUSINESS_UNIT = :businessUnit  \n");
+        sb.append("             AND ROUTE_REV <= :routeRev  \n");
+        sb.append("         GROUP BY GROUP_ID)  \n");
+        sb.append("     AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = :businessUnit)  \n");
+        sb.append("     AND (G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A') \n");
+        sb.append("     AND (G_WORK_ORDER_OPERATION_STEPS.PLAN_APPROVAL_STATUS <> 'APPROVED' \n");
+        sb.append("          OR SPIEX.PLAN_APPROVAL_STATUS <> 'APPROVED') \n");
 
         String sql = sb.toString();
 
