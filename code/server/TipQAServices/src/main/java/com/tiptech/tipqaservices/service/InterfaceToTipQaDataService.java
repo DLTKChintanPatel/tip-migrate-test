@@ -1,4 +1,4 @@
-// LINT_TAG 9F05522165CBE0A313F9B24F8D4D63565A54360BC2AEE57578568870917D77A1
+// LINT_TAG 36811C443F9459A827008D8521A165312CDDCE1A4A1292B6A2A56DC00957C5DB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -190,8 +190,6 @@ import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentUpdateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.RoutingListDTO;
-import com.tiptech.tipqadatamodel.dto.RoutingListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnProcRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TcCreateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
@@ -210,6 +208,7 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.persister.entity.AbstractEntityPersister;
+import org.hibernate.type.Type;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import com.tiptech.tipqadatamodel.enums.UpdateKind;
@@ -226,6 +225,7 @@ import java.sql.Blob;
 import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
@@ -565,9 +565,11 @@ public class InterfaceToTipQaDataService {
                 } catch (Exception e) {
                     e.printStackTrace();
                     routingExists = false;
-                    logger.error(routingSql.toString(), e);
+                    logger.error(routingSql.toString() + ", orgIds ==> " + orgIds != null ? orgIds.toString() : "NULL", e);
                 } finally {
-                    session.close();
+                     if(session != null) {
+                        session.close();
+                    }
                 }
             }
             return routingExists;
@@ -630,7 +632,9 @@ public class InterfaceToTipQaDataService {
 
             organizationIds = (List<String>) query.list();
         } finally {
-            session.close();
+            if(session != null) {
+                session.close();
+            }
         }
         return organizationIds;
     }
@@ -767,6 +771,7 @@ public class InterfaceToTipQaDataService {
             qicRanks.setSupplierNumber(vNumber);
             qicRanks.setRank(100);
             qicRanks.setAttachmentGrp(0);
+            qicRanks.setRevision(qicRanks.getRevision() + 1);
 
             List<SrQicWeights> qicWeights = srSetupDAO.getQicWeights(srCategory, businessUnit);
             if(qicWeights.isEmpty()) {
@@ -1313,21 +1318,41 @@ public class InterfaceToTipQaDataService {
         return response;
     }
 
+    public  List<String> getHibernatePropertyList(Object obj, List<String> objectProperties){
+        AbstractEntityPersister abstractEntityPersister = (AbstractEntityPersister) sessionFactory.getClassMetadata(obj.getClass());
+        String[] propertyNames =  abstractEntityPersister.getPropertyNames();
+        List<String> propertyNameList = new ArrayList<>();
+        Collections.addAll(propertyNameList, propertyNames);
+        Type type = abstractEntityPersister.getIdentifierType();
+        if(type.getClass().getName().equals("org.hibernate.type.EmbeddedComponentType")){
+            String[] keyPropertyNameList = (abstractEntityPersister).getPropertyNames();
+            Collections.addAll(propertyNameList, keyPropertyNameList);
+        } else{
+            String keyPropertyName = abstractEntityPersister.getIdentifierPropertyName();
+            propertyNameList.add(keyPropertyName);
+        }
+
+        return propertyNameList;
+    }
 
     /*Returns a map of DbFieldNames to ClassProperties*/
     public Map<String, String> getDbColToClassProp(Object obj, List<String> objectProperties) {
         Map<String, String> result = new HashMap<>();
+        List<String> propertyNameList = getHibernatePropertyList(obj, objectProperties);
+
         try {
             String dbField;
             for (String prop: objectProperties) {
                 try {
-                    dbField = ((AbstractEntityPersister) sessionFactory.getClassMetadata(obj.getClass())).getPropertyColumnNames(prop)[0];
-                    result.put(dbField, prop);
-                    
-                    String colReplace = dbField.replace("\"", "");   //Remove the quotes, we need PART_NUMBER, not "PART_NUMBER"
-                    colReplace = colReplace.replace("[", "");       //Remove the [, we need PART_NUMBER, not [PART_NUMBER
-                    colReplace = colReplace.replace("]", "");       //Remove the ], we need PART_NUMBER, not PART_NUMBER]
-                    result.put(colReplace, prop);
+                    if(propertyNameList.contains(prop)){
+                        dbField = ((AbstractEntityPersister) sessionFactory.getClassMetadata(obj.getClass())).getPropertyColumnNames(prop)[0];
+                        result.put(dbField, prop);
+
+                        String colReplace = dbField.replace("\"", "");   //Remove the quotes, we need PART_NUMBER, not "PART_NUMBER"
+                        colReplace = colReplace.replace("[", "");       //Remove the [, we need PART_NUMBER, not [PART_NUMBER
+                        colReplace = colReplace.replace("]", "");       //Remove the ], we need PART_NUMBER, not PART_NUMBER]
+                        result.put(colReplace, prop);
+                    }
                 } catch (Exception e) {
                     e.printStackTrace();
                 }
@@ -1461,7 +1486,7 @@ public class InterfaceToTipQaDataService {
 
                 Long allowType = settings.getOverwriteSetting();
 
-                if (allowType == DO_NOT_ALLOW) {
+                if (allowType == DO_NOT_ALLOW || mergedPropertiesToSkip.indexOf(propertyName) != -1) {
                     continue;
                 }
 
@@ -1993,6 +2018,8 @@ public class InterfaceToTipQaDataService {
                     }
 
                     if(newRecord) {
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                            "Work Order Evaluate Manufacture Plan: " + workOrder.toString(), logs);
                         evaluateManufacture(workOrder, routingInfo);
                     }
 
@@ -2002,9 +2029,10 @@ public class InterfaceToTipQaDataService {
                         }
                         workOrder.setRouteRev(workOrder.getRouteRev() + 1);*/
                         
-                        if (!newRecord && shouldRunWoRoutingForMfg(workOrder, routingInfo, agentInfo, logId)) {
+                        if (!newRecord) {
                             workOrder.setRouteRev(workOrder.getRouteRev() + 1);
-                            gWorkOrderOperationStepsDAO.updateRouteRev(workOrder.getWorkOrder(), workOrder.getBusinessUnit(), workOrder.getRouteRev());
+                            //Setting the work order's route revision
+                            gWorkOrderOperationStepsDAO.updateWorkOrderRouteRev(workOrder.getWorkOrder(), workOrder.getBusinessUnit(), workOrder.getRouteRev());
                         }
                         workOrderDAO.saveGWorkOrders(workOrder);
                         stgWorkOrder.setrStatus("C");
@@ -2027,26 +2055,32 @@ public class InterfaceToTipQaDataService {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Orders", logs);
 
             // WO Pick List
-            if ((agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) &&
-                    oracleAgentOptions.activateWorkOrderPickList != null && oracleAgentOptions.activateWorkOrderPickList) ||
-                    (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) &&
-                            deltekToQAOptions.activateWorkOrderPickList) ||
-                    (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && 
-                            hostToQaOptions.activateWOPickList)) {
+            if ((agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue())
+                    && oracleAgentOptions != null
+                    && oracleAgentOptions.activateWorkOrderPickList != null
+                    && oracleAgentOptions.activateWorkOrderPickList)
+                    || (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue())
+                    && deltekToQAOptions != null
+                    && deltekToQAOptions.activateWorkOrderPickList != null
+                    && deltekToQAOptions.activateWorkOrderPickList)
+                    || (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType())
+                    && hostToQaOptions != null
+                    && hostToQaOptions.activateWOPickList != null
+                    && hostToQaOptions.activateWOPickList)) {
                 response = processSubAgentWOPickList(businessUnitObject, agentInfo, logId, logs);
             }
 
             // WO Customer
             if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) &&
-                    oracleAgentOptions.activateWOCustomer != null && oracleAgentOptions.activateWOCustomer == true) {
+                    oracleAgentOptions != null && oracleAgentOptions.activateWOCustomer != null && oracleAgentOptions.activateWOCustomer == true) {
                 response = processWorkOrderCustomerAgent(businessUnit, agentInfo, logId, logs);
             }
 
             // WO Routing
             if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) ||
                     (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) &&
-                    oracleAgentOptions.activateWORouting != null && oracleAgentOptions.activateWORouting == true) ||
-                    (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && hostToQaOptions.activateWORouting == true)) {
+                    oracleAgentOptions != null && oracleAgentOptions.activateWORouting != null && oracleAgentOptions.activateWORouting == true) ||
+                    (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && hostToQaOptions != null && hostToQaOptions.activateWORouting == true)) {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order Routing", logs);
 
                 List<StgWorkOrderRouteHeader> stgWorkOrderRouteHeaders = stgWorkOrderRouteHeaderDAO.getWorkOrderRouteHeader(businessUnit);
@@ -2057,14 +2091,22 @@ public class InterfaceToTipQaDataService {
                     String[] propertiesToSkip = null;
                     Boolean saveResult = false;
                     GWorkOrders gWorkOrder = stgWorkOrderDAO.getWorkOrder(businessUnit, stgWorkOrderRouteHeader.getWorkOrder());
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                            "Work Order Routing gWorkOrder record(2071): " + gWorkOrder.toString(), logs);
                     GItemMaster gItemMaster = stgWorkOrderDAO.getRouteInfo(gWorkOrder.getPartNumber(), businessUnit);
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                            "Work Order Routing gItemMaster record(2074): " + gItemMaster.toString(), logs);
                     boolean shouldAssociateERPRoutingAndSteps = shouldRunWoRoutingForMfg(gWorkOrder, gItemMaster, agentInfo, logId);
                     if (!shouldAssociateERPRoutingAndSteps) {
                         stgWorkOrderRouteHeader.setrStatus("C");
                         stgWorkOrderRouteHeaderDAO.saveWorkOrderRouteHeader(stgWorkOrderRouteHeader, false, logId, agentInfo, logs);
                         stgWorkOrderOperationStepsDAO.updateRStatusForRouteHeader(stgWorkOrderRouteHeader.getWorkOrderRouteHeaderId(), stgWorkOrderRouteHeader.getBusinessUnit());
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                            "Work Order Routing record: " + stgWorkOrderRouteHeader.getWorkOrder() + "SUPPRESSING ROUTING", logs);
                         continue;
                     }
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                            "Work Order Routing record: " + stgWorkOrderRouteHeader.getWorkOrder() + "associating ERP routing and steps", logs);
                     Boolean newWorkOrderRecord = !(gWorkOrder.getGWorkOrdersPk() > 0L);
                     String[] nullPropertyNames = null;
                     if(!newWorkOrderRecord) {
@@ -2079,7 +2121,7 @@ public class InterfaceToTipQaDataService {
                         gWorkOrder.setRouteRev( routeRev == null ? 1L : routeRev +1L);
                         try {
                             workOrderDAO.saveGWorkOrders(gWorkOrder);
-                            gWorkOrderOperationStepsDAO.updateRouteRev(gWorkOrder.getWorkOrder(), gWorkOrder.getBusinessUnit(), gWorkOrder.getRouteRev());
+                            gWorkOrderOperationStepsDAO.updateWorkOrderRouteRev(gWorkOrder.getWorkOrder(), gWorkOrder.getBusinessUnit(), gWorkOrder.getRouteRev());
                             saveResult = true;
                         } catch (Exception e) {
                             saveResult = false;
@@ -2186,16 +2228,16 @@ public class InterfaceToTipQaDataService {
             /*Work Order BOM*/
             if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) ||
                     (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) &&
-                    oracleAgentOptions.activateWOBOM != null && oracleAgentOptions.activateWOBOM == true)||
-                    (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && hostToQaOptions.activateWOBOM == true)) {
+                    oracleAgentOptions != null && oracleAgentOptions.activateWOBOM != null && oracleAgentOptions.activateWOBOM == true)||
+                    (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && hostToQaOptions != null && hostToQaOptions.activateWOBOM == true)) {
                 response =  processAgentWorkOrderBom(businessUnit, agentInfo, logId, oracleAgentOptions, logs);
             }
 
             // Wo Operations
             if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) ||
                     (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) &&
-                    oracleAgentOptions.activateWORouting != null && oracleAgentOptions.activateWORouting == true)||
-                    (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && hostToQaOptions.activateWORouting == true)) {
+                    oracleAgentOptions != null && oracleAgentOptions.activateWORouting != null && oracleAgentOptions.activateWORouting == true)||
+                    (EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType()) && hostToQaOptions != null && hostToQaOptions.activateWORouting == true)) {
                 processSubAgentOperations(businessUnit, agentInfo, logId, logs);
             }
             
@@ -2204,7 +2246,7 @@ public class InterfaceToTipQaDataService {
                     (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) || 
                     agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) ||
                     (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.TIPQA.getValue()) && 
-                        hostToQaOptions.activateWorkOrderSNAssign == true))) {
+                        hostToQaOptions != null && hostToQaOptions.activateWorkOrderSNAssign == true))) {
                 for (StgWorkOrder stgWorkOrder : stgWorkOrdersForSn) {
                      processSubAgentWoProcessSn(businessUnit, agentInfo, logId, stgWorkOrder);
                 }                   
@@ -2360,7 +2402,7 @@ public class InterfaceToTipQaDataService {
                     gWorkOrders.setPlanRevision(planWithMaxRevision.getPlanRevision());
                     gWorkOrders.setAlternate(planWithMaxRevision.getAlternate());
                     gWorkOrders.setMrpRouteRev(planWithMaxRevision.getMrpRouteRev());
-                    integrateRoutingWithWo(gWorkOrders, planWithMaxRevision.getPlanNumber(), businessUnitList);
+                    integrateRoutingWithWo(gWorkOrders, businessUnitList);
                 } else {
                     if (planWithMaxRevision.getPlanRevision() != 1 && !"T".equals(planWithMaxRevision.getPriorPlanOnHold())) {
                         for (WorkOrderManufacturingDTO record : woManufacturingList) {
@@ -2368,7 +2410,8 @@ public class InterfaceToTipQaDataService {
                                 gWorkOrders.setPlanNumber(record.getPlanNumber());
                                 gWorkOrders.setPlanRevision(record.getPlanRevision());
                                 gWorkOrders.setAlternate(record.getAlternate());
-                                integrateRoutingWithWo(gWorkOrders, record.getPlanNumber(), businessUnitList);
+                                gWorkOrders.setMrpRouteRev(record.getMrpRouteRev());
+                                integrateRoutingWithWo(gWorkOrders, businessUnitList);
                                 break;
                             }
                         }
@@ -2430,21 +2473,17 @@ public class InterfaceToTipQaDataService {
         return shouldRunWORoutingForMfgPlan;
     }
 
-    private void integrateRoutingWithWo(GWorkOrders workOrderNew, Long planNumber, List<String> businessUnitList) throws SQLException {
-        RoutingListRequestDTO routeListDTO = new RoutingListRequestDTO();
-        routeListDTO.setPlanNumber(planNumber);
-        routeListDTO.setBusinessUnit(workOrderNew.getBusinessUnit());
-        routeListDTO.setrStatus("A");
-        List<RoutingListDTO> routeListResponse = gRouteCodeDAO.getRouteCodeQuery(routeListDTO, businessUnitList);
-        if(!routeListResponse.isEmpty()) {
+    private void integrateRoutingWithWo(GWorkOrders workOrderNew, List<String> businessUnitList) throws SQLException {
+        GRouteCode routeListResponse = gRouteCodeDAO.getRouteCodeByManufacturingPlan(workOrderNew.getPlanNumber(), workOrderNew.getPlanRevision(), businessUnitList);
+        if(routeListResponse!=null) {
             workOrderNew.setRouteReleased("T");
-            workOrderNew.setTemplateRouteCodeUsed(routeListResponse.get(0).getRouteCode());
-            workOrderNew.setTemplateRoutingSeqIdUsed(routeListResponse.get(0).getRoutingSequenceId());
-            workOrderNew.setTemplateRouteRevUsed(routeListResponse.get(0).getRouteRev());
-            workOrderNew.setTemplateRouteNumberUsed(routeListResponse.get(0).getRouteNumber());
-            workOrderNew.setMrpRouteRev(routeListResponse.get(0).getMrpRouteRev());
-            workOrderNew.setWhoModifiedRouting(routeListResponse.get(0).getWhoModified());
-            workOrderNew.setDateModifiedRouting(routeListResponse.get(0).getDateModified());
+            workOrderNew.setTemplateRouteCodeUsed(routeListResponse.getRouteCode());
+            workOrderNew.setTemplateRoutingSeqIdUsed(routeListResponse.getRoutingSequenceId());
+            workOrderNew.setTemplateRouteRevUsed(routeListResponse.getRouteRev());
+            workOrderNew.setTemplateRouteNumberUsed(routeListResponse.getRouteNumber());
+            workOrderNew.setMrpRouteRev(routeListResponse.getMrpRouteRev());
+            workOrderNew.setWhoModifiedRouting(routeListResponse.getWhoModified());
+            workOrderNew.setDateModifiedRouting(routeListResponse.getDateModified());
             addWoOpStepRelation(workOrderNew, businessUnitList);
         }
     }
@@ -2453,10 +2492,13 @@ public class InterfaceToTipQaDataService {
         workOrderDAO.deleteWoStepRelation(workOrder.getWorkOrder(), null, businessUnits);
         Date now = dateUtils.getCurrentDBDate();
         if(!StringHelper.isNullorEmpty(workOrder.getTemplateRouteCodeUsed())) {
-            GRouteCode routeCode = gRouteCodeDAO.getRouteCode(workOrder.getTemplateRouteCodeUsed(), businessUnits, workOrder.getTemplateRoutingSeqIdUsed(), workOrder.getTemplateRouteNumberUsed(),workOrder.getPlanNumber(), workOrder.getPlanRevision());
+            GRouteCode routeCode = gRouteCodeDAO.getRouteCode(workOrder.getTemplateRouteCodeUsed(), businessUnits,
+                    workOrder.getTemplateRoutingSeqIdUsed(), workOrder.getTemplateRouteNumberUsed(),workOrder.getPlanNumber(),
+                    workOrder.getPlanRevision(), workOrder.getMrpRouteRev(), workOrder.getAlternate());
             List<GRouteOperationSteps> gOperationSteps = new ArrayList<>();
             if(routeCode != null) {
-                gOperationSteps.addAll(gRouteCodeDAO.getRouteOperationDetail(workOrder.getTemplateRouteCodeUsed(), routeCode.getRouteRev(), workOrder.getTemplateRoutingSeqIdUsed(), businessUnits, routeCode.getRouteNumber(),routeCode.getPlanNumber(), routeCode.getPlanRevision()));
+                gOperationSteps.addAll(gRouteCodeDAO.getRouteOperationDetail(workOrder.getTemplateRouteCodeUsed(), routeCode.getRouteRev(), workOrder.getTemplateRoutingSeqIdUsed(), businessUnits, routeCode.getRouteNumber(),routeCode.getPlanNumber(), routeCode.getPlanRevision(),
+                        routeCode.getMrpRouteRev(), routeCode.getAlternate()));
             }
             for(GRouteOperationSteps opSp : gOperationSteps) {
                 GWorkOrderOperationSteps gWorkOrderOperationSteps = new GWorkOrderOperationSteps();
@@ -4141,9 +4183,10 @@ public class InterfaceToTipQaDataService {
         //if (!Objects.equals(stgRouting.getMrpRouteRev(), gRouting.getMrpRouteRev())) {
         //    return true;
         //}
-        if (!Objects.equals(stgRouting.getAlternate(), gRouting.getAlternate())) {
-            return true;
-        }
+        // commenting out as it is a separate Route now
+//        if (!Objects.equals(stgRouting.getAlternate(), gRouting.getAlternate())) {
+//            return true;
+//        }
         return false;
     }
 
@@ -4170,8 +4213,11 @@ public class InterfaceToTipQaDataService {
                 long prevRouteRevision = 0;
                 
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Routing record: " + stgRouting.getOperationCode(), logs);
-                GRouteCode gRouting = stgRoutingDAO.getGRouting(stgRouting.getRouteCode(), stgRouting.getRoutingSequenceId(), 1L, businessUnit );
-                List<GRouteOperationSteps> gRouteOperationStepsList = stgRoutingDAO.getRouteOperationStepsList(stgRouting.getRouteCode(), 1L, stgRouting.getStepOrder(), 1L, 0L, stgRouting.getRoutingSequenceId(), businessUnit);
+                GRouteCode gRouting = stgRoutingDAO.getGRouting(stgRouting.getRouteCode(), stgRouting.getRoutingSequenceId(), 1L, businessUnit,
+                        stgRouting.getMrpRouteRev(), stgRouting.getAlternate());
+                List<GRouteOperationSteps> gRouteOperationStepsList = stgRoutingDAO.getRouteOperationStepsList(stgRouting.getRouteCode(), 1L, 
+                        stgRouting.getStepOrder(), 1L, 0L, stgRouting.getRoutingSequenceId(), businessUnit,
+                        stgRouting.getMrpRouteRev(), stgRouting.getAlternate());
 
                 Boolean newRecord = !(gRouting.getGRouteCodePk() > 0L);
 
@@ -4293,6 +4339,8 @@ public class InterfaceToTipQaDataService {
                             op.setHostMrpType(stgRouting.getHostMrpType());
                             op.setHostLastImportDate(stgRouting.getHostLastImportDate());
                             op.setHostOrganization(stgRouting.getHostOrganization());
+                            op.setMrpRouteRev(stgRouting.getMrpRouteRev());
+                            op.setAlternate(stgRouting.getAlternate());
                             
                             try {
                                 stgRoutingDAO.saveOrUpdateObject(op);
@@ -4338,7 +4386,7 @@ public class InterfaceToTipQaDataService {
                         businessUnitList.add(gRouting.getBusinessUnit());
                         
                         List<GRouteOperationSteps> operationSteps = routeCodeDAO.getRouteOperationDetail(gRouting.getRouteCode(), prevRouteRevision, gRouting.getRoutingSequenceId(), businessUnitList, 
-                            gRouting.getRouteNumber(), gRouting.getPlanNumber(), gRouting.getPlanRevision());
+                            gRouting.getRouteNumber(), gRouting.getPlanNumber(), gRouting.getPlanRevision(), gRouting.getMrpRouteRev(), gRouting.getAlternate());
                         
                          for (GRouteOperationSteps op: gRouteOperationStepsList){
                              for(GRouteOperationSteps opstep : operationSteps){

@@ -215,13 +215,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "AC_IDS_BUM_TRG" 
+        CREATE OR REPLACE TRIGGER "AC_IDS_BUM_TRG" 
       BEFORE INSERT ON AC_IDS_BUM
       FOR EACH ROW 
        WHEN ((NEW.AC_IDS_BUM_PK IS NULL) OR (NEW.AC_IDS_BUM_PK &lt; 1)) BEGIN
         :NEW.AC_IDS_BUM_PK := AC_IDS_BUM_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "AC_IDS_BUM_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

@@ -1,3 +1,4 @@
+// LINT_TAG 5A77E8D2F65B83D3D9A489F621186643622DFF866ABFF462E6BD0460669D399E
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqaservices.dto.DuplicateSrCategoryResponseDTO;
@@ -10,8 +11,10 @@ import com.tiptech.tipqaservices.dto.SrCategoryUpdateResponseDTO;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.Test;
-import static org.junit.Assert.*;
-import org.junit.Ignore;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 
 /**
  *
@@ -84,7 +87,6 @@ public class SupplierCategoryControllerTest {
             //Arrange
             SrCategoryListRequestDTO request = new SrCategoryListRequestDTO();
             SupplierCategoryController instance = new SupplierCategoryController();
-            SrCategoryListResponseDTO expResult = null;
 
             //Act
             SrCategoryListResponseDTO result = instance.getSupplierCategoryList(request);

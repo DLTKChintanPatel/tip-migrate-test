@@ -1,4 +1,4 @@
-// LINT_TAG CB9AB2868566E331BDB1906C21549784F911A36269AF1AD91465E76F1A05B423
+// LINT_TAG E3A729A9C5DE3CDC240C99621848DF9CC3E5C66EB0CEAC61A9DA7B3F81F202B6
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -391,7 +391,7 @@ public class ManufacturingPlanService {
         response.setgRouteCode(routeCode);
         if(routeCode != null) {
             response.setOperationSteps(gRouteCodeDAO.getRouteOperationDetail(routeCode.getRouteCode(), routeCode.getRouteRev(), routeCode.getRoutingSequenceId(), businessUnitList, routeCode.getRouteNumber(),
-                    routeCode.getPlanNumber(), routeCode.getPlanRevision()));
+                    routeCode.getPlanNumber(), routeCode.getPlanRevision(), routeCode.getMrpRouteRev(), routeCode.getAlternate()));
         }
         return response;
     }
@@ -523,9 +523,9 @@ public class ManufacturingPlanService {
         operationDAO.saveOrUpdate(updateChangeEventForRouting(routeNew, routeNew.getPlanNumber(), routeNew.getPlanRevision(), businessUnitList));
         
         response.setRouteCode(gRouteCodeDAO.getRouteCodeDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, "A",
-                routeNew.getPlanNumber(), routeNew.getPlanRevision()));
+                routeNew.getPlanNumber(), routeNew.getPlanRevision(), routeNew.getMrpRouteRev(), routeNew.getAlternate()));
         response.setOperationSteps(gRouteCodeDAO.getRouteOperationDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, routeNew.getRouteNumber(),
-                routeNew.getPlanNumber(), routeNew.getPlanRevision()));
+                routeNew.getPlanNumber(), routeNew.getPlanRevision(), routeNew.getMrpRouteRev(), routeNew.getAlternate()));
         return response;
     }
 
@@ -538,7 +538,8 @@ public class ManufacturingPlanService {
                 req.getRouteCode().getRouteNumber(),
                 req.getRouteCode().getPlanNumber(),
                 req.getRouteCode().getPlanRevision(),
-                req.getRouteCode().getMrpRouteRev());
+                req.getRouteCode().getMrpRouteRev(), 
+                req.getRouteCode().getAlternate());
         
         /*TQ-1174 Now, whenever a route code record will be added to a plan, a new route reocord will be created
         Even if it has plan number and plan revision of 0*/
@@ -574,7 +575,9 @@ public class ManufacturingPlanService {
                 businessUnitList,
                 req.getRouteCode().getRouteNumber(),
                 req.getRouteCode().getPlanNumber(),
-                req.getRouteCode().getPlanRevision());
+                req.getRouteCode().getPlanRevision(),
+                req.getRouteCode().getMrpRouteRev(),
+                req.getRouteCode().getAlternate());
         List<Object> saveObjectList = new ArrayList<>();
         Long planNumber = req.getPlanNumber();
         Long planRevision = req.getPlanRevision();
@@ -633,6 +636,8 @@ public class ManufacturingPlanService {
                         instruction.setDateModified(dateUtils.getCurrentDBDate());
                         instruction.setPartNumber(plan.getPartNumber());
                         instruction.setPartRevision(plan.getPartRevision());
+                        instruction.setMrpRouteRev(plan.getMrpRouteRev());
+                        instruction.setAlternate(plan.getAlternate());
                         instructionList.add(instruction);
                     }
 
@@ -674,9 +679,9 @@ public class ManufacturingPlanService {
         convertMockDataToCloneDataSegmentForOperation(captureList, operationList);
         
         response.setRouteCode(gRouteCodeDAO.getRouteCodeDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, "A",
-                routeNew.getPlanNumber(), routeNew.getPlanRevision(), routeCode.getMrpRouteRev()));
+                routeNew.getPlanNumber(), routeNew.getPlanRevision(), routeCode.getMrpRouteRev(), routeCode.getAlternate()));
         response.setOperationSteps(gRouteCodeDAO.getRouteOperationDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, routeNew.getRouteNumber(),
-                routeNew.getPlanNumber(), routeNew.getPlanRevision()));
+                routeNew.getPlanNumber(), routeNew.getPlanRevision(), routeNew.getMrpRouteRev(), routeNew.getAlternate()));
         operationDAO.saveOrUpdate(updateChangeEventForRouting(routeNew, routeNew.getPlanNumber(), routeNew.getPlanRevision(), businessUnitList));
         GManufacturingPlan gManufacturingPlan = manufacturingPlanDAO.getManufacturingPlan(req.getPlanNumber(), req.getPlanRevision(), businessUnitList, null);
         gManufacturingPlan.setAuditRevision(gManufacturingPlan.getAuditRevision() + 1);
@@ -693,7 +698,7 @@ public class ManufacturingPlanService {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         GRouteCode rc = req.getRouteCode();
         GRouteCode routeCode = gRouteCodeDAO.getRouteCodeDetail(rc.getRouteCode(), rc.getRouteRev(), rc.getRoutingSequenceId(), businessUnitList, "A",
-                rc.getPlanNumber(), rc.getPlanRevision());
+                rc.getPlanNumber(), rc.getPlanRevision(), rc.getMrpRouteRev(), rc.getAlternate());
         
         List<GRouteOperationSteps> steps = gRouteCodeDAO.getRouteOperationDetail(
                 routeCode.getRouteCode(),
@@ -702,7 +707,9 @@ public class ManufacturingPlanService {
                 businessUnitList,
                 routeCode.getRouteNumber(),
                 routeCode.getPlanNumber(),
-                routeCode.getPlanRevision());
+                routeCode.getPlanRevision(),
+                routeCode.getMrpRouteRev(),
+                routeCode.getAlternate());
         
         List<GRouteOperationSteps> addsteps = req.getOperationSteps();
         
@@ -790,6 +797,8 @@ public class ManufacturingPlanService {
             newstep.setPlanRevision(routeCode.getPlanRevision());
             newstep.setOperationCode(newop.getOperationCode());
             newstep.setOpcodeRevision(newop.getRevision());
+            newstep.setMrpRouteRev(routeCode.getMrpRouteRev());
+            newstep.setAlternate(routeCode.getAlternate());
             
             gRouteOperationStepsDAO.saveOrUpdateGRouteOperationSteps(newstep, true);
         }
@@ -810,7 +819,7 @@ public class ManufacturingPlanService {
         
         response.setRouteCode(newRouteCode);
         response.setOperationSteps(gRouteCodeDAO.getRouteOperationDetail(newRouteCode.getRouteCode(), newRouteCode.getRouteRev(), newRouteCode.getRoutingSequenceId(), businessUnitList, newRouteCode.getRouteNumber(),
-                newRouteCode.getPlanNumber(), newRouteCode.getPlanRevision()));
+                newRouteCode.getPlanNumber(), newRouteCode.getPlanRevision(), newRouteCode.getMrpRouteRev(), newRouteCode.getAlternate()));
         
         return response;
     }
@@ -835,7 +844,9 @@ public class ManufacturingPlanService {
                 businessUnitList,
                 req.getRouteCode().getRouteNumber(),
                 req.getRouteCode().getPlanNumber(),
-                req.getRouteCode().getPlanRevision()- decrementRevision);
+                req.getRouteCode().getPlanRevision()- decrementRevision,
+                req.getRouteCode().getMrpRouteRev(),
+                req.getRouteCode().getAlternate());
         if(fromUpdatePlan) {
             opSteps = steps.stream().map(step -> step).collect(Collectors.toList());
             steps.clear();
@@ -930,9 +941,9 @@ public class ManufacturingPlanService {
         operationDAO.saveOrUpdate(updateChangeEventForRouting(routeNew, routeNew.getPlanNumber(), routeNew.getPlanRevision(), businessUnitList));
         
         response.setRouteCode(gRouteCodeDAO.getRouteCodeDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, "A",
-                routeNew.getPlanNumber(), routeNew.getPlanRevision()));
+                routeNew.getPlanNumber(), routeNew.getPlanRevision(), routeNew.getMrpRouteRev(), routeNew.getAlternate()));
         response.setOperationSteps(gRouteCodeDAO.getRouteOperationDetail(routeNew.getRouteCode(), routeNew.getRouteRev(), routeNew.getRoutingSequenceId(), businessUnitList, routeNew.getRouteNumber(),
-                routeNew.getPlanNumber(), routeNew.getPlanRevision()));
+                routeNew.getPlanNumber(), routeNew.getPlanRevision(), routeNew.getMrpRouteRev(), routeNew.getAlternate()));
         return response;
     }
     
@@ -973,7 +984,9 @@ public class ManufacturingPlanService {
                 businessUnitList,
                 routeCode.getRouteNumber(),
                 planNumber,
-                planRevision);
+                planRevision,
+                routeCode.getMrpRouteRev(),
+                routeCode.getAlternate());
         // TODO: for each step remove plan number and revision
         RoutingUpdateRequestDTO applyReqDto = new RoutingUpdateRequestDTO();
         applyReqDto.setIsNew(false);
@@ -984,7 +997,7 @@ public class ManufacturingPlanService {
         gRouteCodeDAO.saveOrUpdateObjects(saveObjectList);
         
         response.setRouteCode(gRouteCodeDAO.getRouteCodeDetail(routeCode.getRouteCode(), routeCode.getRouteRev(), routeCode.getRoutingSequenceId(), businessUnitList, "A",
-                routeCode.getPlanNumber(), routeCode.getPlanRevision()));
+                routeCode.getPlanNumber(), routeCode.getPlanRevision(), routeCode.getMrpRouteRev(), routeCode.getAlternate()));
         
         return response;
     }
@@ -1170,6 +1183,7 @@ public class ManufacturingPlanService {
                     manufacturingPlan.getPartNumber(),
                     manufacturingPlan.getPartRevision(),
                     manufacturingPlan.getAlternate(),
+                    manufacturingPlan.getMrpRouteRev(),
                     businessUnitList);
             if (mfgPlanDTO != null) {
                 if(manufacturingPlan.getgManufacturingPlanPk() == 0) {
@@ -1262,7 +1276,9 @@ public class ManufacturingPlanService {
                         businessUnitList,
                         routeCodeToInactive.getRouteNumber(),
                         routeCodeToInactive.getPlanNumber(),
-                        routeCodeToInactive.getPlanRevision());
+                        routeCodeToInactive.getPlanRevision(),
+                        routeCodeToInactive.getMrpRouteRev(),
+                        routeCodeToInactive.getAlternate());
                 
                 if(stepsToInactive != null) {
                     for(GRouteOperationSteps step: stepsToInactive) {
@@ -1401,7 +1417,9 @@ public class ManufacturingPlanService {
                         businessUnitList,
                         priorPlanRouteCode.getRouteNumber(),
                         priorPlanRouteCode.getPlanNumber(),
-                        priorPlanRouteCode.getPlanRevision());
+                        priorPlanRouteCode.getPlanRevision(),
+                        priorPlanRouteCode.getMrpRouteRev(),
+                        priorPlanRouteCode.getAlternate());
                 
                 for(GWorkOrders workOrder : workOrders) {
                     workOrder.setTemplateRouteCodeUsed(priorPlanRouteCode.getRouteCode());
@@ -1558,7 +1576,9 @@ public class ManufacturingPlanService {
                         businessUnitList,
                         priorPlanRouteCode.getRouteNumber(),
                         priorPlanRouteCode.getPlanNumber(),
-                        priorPlanRouteCode.getPlanRevision());
+                        priorPlanRouteCode.getPlanRevision(),
+                        priorPlanRouteCode.getMrpRouteRev(),
+                        priorPlanRouteCode.getAlternate());
                 for(GRouteOperationSteps step: priorRouteSteps) {
                     operationList.add(step.getOperationCode());
                 }
@@ -1719,7 +1739,9 @@ public class ManufacturingPlanService {
                     businessUnitList,
                     priorPlanRouteCode.getRouteNumber(),
                     priorPlanRouteCode.getPlanNumber(),
-                    priorPlanRouteCode.getPlanRevision());
+                    priorPlanRouteCode.getPlanRevision(),
+                    priorPlanRouteCode.getMrpRouteRev(),
+                    priorPlanRouteCode.getAlternate());
 
             for (GWorkOrders workOrder : workOrders) {
                 workOrder.setTemplateRouteCodeUsed(priorPlanRouteCode.getRouteCode());
@@ -1952,8 +1974,26 @@ public class ManufacturingPlanService {
                                         element.setWhoModifiedStep(gWorkOrderResponse.getWhoModifiedRouting());
                                     }
                                 ); 
+                                workOrderDAO.saveOrUpdateObjects(gWorkOrderOperationStepses);
                             }
-                            workOrderDAO.saveOrUpdateObjects(gWorkOrderOperationStepses);
+                            
+                            
+                            List<SnSpecInstructions> instructionList = shopFloorDAO.getWorkinstructionListForWorkOrder(gWorkOrderResponse.getWorkOrder(), gWorkOrderResponse.getPlanNumber(), gWorkOrderResponse.getPlanRevision(), businessUnitList);
+                            if(instructionList != null && instructionList.size() > 0){
+                                instructionList = instructionList.stream()
+                                        .filter(element -> (element.getPlanApprovalStatus() == null || !element.getPlanApprovalStatus().equals("APPROVED")))
+                                        .collect(Collectors.toList());
+
+                                if(instructionList != null && instructionList.size() > 0){
+                                    instructionList.forEach(element -> {
+                                                        element.setPlanApprovalStatus(gWorkOrderResponse.getPlanApprovalStatus());
+                                                        element.setDateModified(gWorkOrderResponse.getDateModifiedRouting());
+                                                        element.setWhoModified(gWorkOrderResponse.getWhoModifiedRouting());
+                                                    }
+                                                ); 
+                                    shopFloorDAO.saveOrUpdateSpecificInstructionList(instructionList);
+                                }
+                            }
                          }
                          break;
                      default:
@@ -2113,7 +2153,9 @@ public class ManufacturingPlanService {
                     businessUnitList,
                     routeCode.getRouteNumber(),
                     routeCode.getPlanNumber(),
-                    routeCode.getPlanRevision());
+                    routeCode.getPlanRevision(),
+                    routeCode.getMrpRouteRev(),
+                    routeCode.getAlternate());
         }
         List<String> opCodesNotConsumed = new ArrayList<String>();
         for (GOperation opCode : gOperationList) {
@@ -2369,7 +2411,9 @@ public class ManufacturingPlanService {
                         businessUnitList,
                         priorPlanRouteCode.getRouteNumber(),
                         priorPlanRouteCode.getPlanNumber(),
-                        priorPlanRouteCode.getPlanRevision());
+                        priorPlanRouteCode.getPlanRevision(),
+                        priorPlanRouteCode.getMrpRouteRev(),
+                        priorPlanRouteCode.getAlternate());
 
                 for(GWorkOrders workOrder : workOrders) {
                     workOrder.setTemplateRouteCodeUsed(priorPlanRouteCode.getRouteCode());
@@ -2494,7 +2538,9 @@ public class ManufacturingPlanService {
                             routeCode.getBusinessUnit(),
                             businessUnitService.getBusinessUnitList(routeCode.getBusinessUnit()),
                             routeCode.getPlanNumber(),
-                            routeCode.getPlanRevision());
+                            routeCode.getPlanRevision(),
+                            routeCode.getMrpRouteRev(),
+                            routeCode.getAlternate());
     }
     
     private JRBeanCollectionDataSource fillManufacturingPlanRouteData(GetSpecificInstructiosForPlanRequestDTO request, List <AttachmentRequestDTO> attachmentList) {

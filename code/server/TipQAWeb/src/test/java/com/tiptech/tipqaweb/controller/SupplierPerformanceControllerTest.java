@@ -1,3 +1,4 @@
+// LINT_TAG 284A9E7F299C4655C0F3227999CEBA76D1D156984DA61E3FBAB00F6A190131E3
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -17,7 +18,11 @@ import com.tiptech.tipqaservices.dto.SupplierRatingListDTO;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.Test;
-import static org.junit.Assert.*;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
+
 import org.junit.Ignore;
 import org.springframework.http.ResponseEntity;
 

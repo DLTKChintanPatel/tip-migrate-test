@@ -1,4 +1,4 @@
-// LINT_TAG A60D1D0ABB8E98CEDC531089DF22027E14AEBEAFA69F765E0D3B9D8F0EA3469C
+// LINT_TAG 80E7FF954823DA8BA53B51268FE25C35BABD2BBF00637E05F2F86BBEA8E0AE83
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,6 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import org.apache.commons.lang3.StringUtils;
 
 public class WorkOrderRequestDTO extends BaseDTO {

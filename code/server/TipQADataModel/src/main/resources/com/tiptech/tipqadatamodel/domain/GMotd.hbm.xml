@@ -176,13 +176,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "G_MOTD_TRG" 
+        CREATE OR REPLACE TRIGGER "G_MOTD_TRG" 
       BEFORE INSERT ON G_MOTD
       FOR EACH ROW 
        WHEN ((NEW.G_MOTD_PK IS NULL) OR (NEW.G_MOTD_PK &lt; 1)) BEGIN
         :NEW.G_MOTD_PK := G_MOTD_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "G_MOTD_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

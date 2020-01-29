@@ -1,4 +1,4 @@
-// LINT_TAG 181D5FA12225AB0902DBF8369D0D8E0DB3B11F539566C485EB6CD1BF1FE42918
+// LINT_TAG F25C14A5693AAE7A44359E8599F9CD4A7307FEE797534C4F0CEADFA0CD53611E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,6 @@
  */
 package com.tiptech.tipqaservices.dto;
 
-import com.tiptech.tipqadatamodel.domain.DmCatToAprovals;
 import com.tiptech.tipqadatamodel.domain.GDepartmentToAprovals;
 import com.tiptech.tipqadatamodel.dto.RequestDTO;
 import java.util.List;

@@ -107,13 +107,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "SPC_SESSION_TRG" 
+        CREATE OR REPLACE TRIGGER "SPC_SESSION_TRG" 
       BEFORE INSERT ON SPC_SESSION
       FOR EACH ROW 
        WHEN ((NEW.SPC_SESSION_PK IS NULL) OR (NEW.SPC_SESSION_PK &lt; 1)) BEGIN
         :NEW.SPC_SESSION_PK := SPC_SESSION_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "SPC_SESSION_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

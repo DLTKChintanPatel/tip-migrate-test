@@ -1,3 +1,4 @@
+// LINT_TAG E9725591513194E79F28AB7F5B4CD8C34932A2574BC1ABE99D5DF819D664B2D0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,8 +8,6 @@ package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GtCalCriteria;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import java.math.BigDecimal;
-import java.util.Date;
 import java.util.List;
 
 /**

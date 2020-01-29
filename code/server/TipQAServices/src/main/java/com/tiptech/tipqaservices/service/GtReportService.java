@@ -544,7 +544,13 @@ public class GtReportService {
     public ReportResponseDTO generateGtLabel(GtCalResultRequestDTO request) throws JRException {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
-        String compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "gtLabel" + File.separator + "gtLabel.jasper";
+        String fileName;
+        if("v2".equals(request.getLabelType())) {
+            fileName = "gtLabel-0.5x1.5.jasper";
+        } else {
+            fileName = "gtLabel.jasper";
+        }
+        String compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "gtLabel" + File.separator + fileName;
         response = this.fillGtLabel(compiledReportFilePath, request);
         return response;
     }

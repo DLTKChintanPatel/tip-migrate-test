@@ -1,3 +1,4 @@
+// LINT_TAG 2CAE10AE5FA718AB51271A002ACA1C0E52F2C52F7E5457A5B7B9CDC5858C0D37
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqaservices.dto.CommonCriteriaLookupRequestDTO;
@@ -7,8 +8,10 @@ import com.tiptech.tipqaservices.dto.SingleCommonCriteriaLookupResponseDTO;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.Test;
-import static org.junit.Assert.*;
-import org.junit.Ignore;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 
 /**
  *

@@ -190,13 +190,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "RI_MASTER_TRG" 
+        CREATE OR REPLACE TRIGGER "RI_MASTER_TRG" 
       BEFORE INSERT ON RI_MASTER
       FOR EACH ROW 
        WHEN ((NEW.RI_MASTER_PK IS NULL) OR (NEW.RI_MASTER_PK &lt; 1)) BEGIN
         :NEW.RI_MASTER_PK := RI_MASTER_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "RI_MASTER_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

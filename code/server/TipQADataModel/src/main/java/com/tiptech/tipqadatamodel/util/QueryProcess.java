@@ -1,3 +1,4 @@
+// LINT_TAG 778DBE8167ED77C7423C4090B93E7A72C199208A2FFB004B6B6E967D7698E0B7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,10 +7,8 @@
 package com.tiptech.tipqadatamodel.util;
 
 import com.beust.jcommander.internal.Maps;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryTypeDTO;
-import java.io.StringReader;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -19,17 +18,16 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 import org.apache.commons.lang3.StringUtils;
-import org.apache.logging.log4j.Level;
 
 /**
  *
  * @author pkk
  */
 public final class QueryProcess {
-    
-    private static final Map<String,String> columnInfo;
-    private static final Map<String,String> opInfo;
-    private static final Map<String,String> joinInfo;
+
+//    private static final Map<String,String> columnInfo;
+//    private static final Map<String,String> opInfo;
+//    private static final Map<String,String> joinInfo;
     private static final Map<String,String> queryTypes;
     
     
@@ -55,7 +53,7 @@ public final class QueryProcess {
         tempInfo.put("18", "G_VENDOR_SITES.SITE_CODE");
         tempInfo.put("19", "G_VENDOR_SITES.HOST_SITE_ID");
         tempInfo.put("20", "SR_P_CODES.STATUS");
-        columnInfo = Collections.unmodifiableMap(tempInfo);
+      //  columnInfo = Collections.unmodifiableMap(tempInfo);
         
         tempInfo = new HashMap();
         tempInfo.put("1", "col LIKE 'snip%'");
@@ -81,14 +79,14 @@ public final class QueryProcess {
         tempInfo.put("21", "col = 'U'"); 
         tempInfo.put("22", "col = 'snip'");
         tempInfo.put("23", "col IN (snip)");
-        opInfo = Collections.unmodifiableMap(tempInfo);
+      //  opInfo = Collections.unmodifiableMap(tempInfo);
         
         tempInfo = new HashMap();
         tempInfo.put("SR_P_CODES","INNER JOIN SR_P_CODES ON (SR_P_CODES.SUPPLIER_NUMBER = G_VENDOR.V_NUMBER) AND (SR_P_CODES.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT) ");
         tempInfo.put("SR_COMMODITY_STATUS","");
         tempInfo.put("SR_PART_NUMBER_STATUS", "");
         tempInfo.put("G_VENDOR_SITES", "INNER JOIN G_VENDOR_SITES ON (G_VENDOR_SITES.V_NUMBER = G_VENDOR.V_NUMBER) AND (G_VENDOR_SITES.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT) AND (G_VENDOR_SITES.R_STATUS = 'A')");
-        joinInfo = Collections.unmodifiableMap(tempInfo);
+     //   joinInfo = Collections.unmodifiableMap(tempInfo);
         
         tempInfo = Maps.newHashMap();
         tempInfo.put("NC", "Nonconformance");

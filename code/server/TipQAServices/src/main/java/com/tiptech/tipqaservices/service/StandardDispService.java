@@ -1,3 +1,4 @@
+// LINT_TAG 3B9E29424EE5166857A3B251B70766425F444FE79CE83D64F653C80C46CB0096
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.StandardDispDAO;
@@ -25,7 +26,6 @@ public class StandardDispService {
             throw new IllegalArgumentException(objToString(request,StandardDispRequestDTO.class));
         }
         StandardDispResponseDTO response = new StandardDispResponseDTO();
-        String businessUnit = request.getBusinessUnit();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         
         boolean useNcFactoryRelationship = request.isUseNcFactoryRelationship();

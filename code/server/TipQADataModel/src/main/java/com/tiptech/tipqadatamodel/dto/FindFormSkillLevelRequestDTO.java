@@ -1,3 +1,4 @@
+// LINT_TAG 3043DEA2F3E63743133EE3BF06B2246F888B32CCB49575CB04A05AE5FA498A08
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,8 +6,6 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
-import java.math.BigDecimal;
-import java.util.Date;
 
 /**
  *

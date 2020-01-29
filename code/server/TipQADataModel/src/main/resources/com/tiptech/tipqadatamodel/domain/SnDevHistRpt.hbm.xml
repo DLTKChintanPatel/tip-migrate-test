@@ -108,13 +108,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "SN_DEV_HIST_RPT_TRG" 
+        CREATE OR REPLACE TRIGGER "SN_DEV_HIST_RPT_TRG" 
       BEFORE INSERT ON SN_DEV_HIST_RPT
       FOR EACH ROW 
        WHEN ((NEW.SN_DEV_HIST_RPT_PK IS NULL) OR (NEW.SN_DEV_HIST_RPT_PK &lt; 1)) BEGIN
         :NEW.SN_DEV_HIST_RPT_PK := SN_DEV_HIST_RPT_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "SN_DEV_HIST_RPT_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

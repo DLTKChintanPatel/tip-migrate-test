@@ -1,4 +1,4 @@
-// LINT_TAG FAA388E6040F5722E896130E8C96588B669728E1D7CCD9938289F845AD528A5B
+// LINT_TAG 7C9494787D60B4CDDCB971FD26696FF257D227FF4A4842F17D5AA1331349218A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -137,12 +137,11 @@ public class LicenseService {
         }
 
         //Sync up the G_AUDIT: Insert org Update on login, Delete on logout
-        if (!EnumTypes.MRP_TYPE.getInterfaceKeyIds().contains(moduleId)) {
-            if (!licenseDAO.syncAudit(client, moduleId, moduleIdFrom, loginId, businessUnit, isLogout)) {
+        if ( (!EnumTypes.MRP_TYPE.getInterfaceKeyIds().contains(moduleId)) &&
+             (!licenseDAO.syncAudit(client, moduleId, moduleIdFrom, loginId, businessUnit, isLogout))) {
                 licenseResponseDTO.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
                 licenseResponseDTO.setMessage(String.format("Error on sync up GAudit"));
                 return licenseResponseDTO;
-            }
         }
        
         return licenseResponseDTO;

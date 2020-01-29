@@ -239,13 +239,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "CALINE_CA_CO_TRG" 
+        CREATE OR REPLACE TRIGGER "CALINE_CA_CO_TRG" 
       BEFORE INSERT ON CALINE_CA_CO
       FOR EACH ROW 
        WHEN ((NEW.CALINE_CA_CO_PK IS NULL) OR (NEW.CALINE_CA_CO_PK &lt; 1)) BEGIN
         :NEW.CALINE_CA_CO_PK := CALINE_CA_CO_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "CALINE_CA_CO_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

@@ -73,13 +73,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "RI_TIME_TRG" 
+        CREATE OR REPLACE TRIGGER "RI_TIME_TRG" 
       BEFORE INSERT ON RI_TIME
       FOR EACH ROW 
        WHEN ((NEW.RI_TIME_PK IS NULL) OR (NEW.RI_TIME_PK &lt; 1)) BEGIN
         :NEW.RI_TIME_PK := RI_TIME_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "RI_TIME_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

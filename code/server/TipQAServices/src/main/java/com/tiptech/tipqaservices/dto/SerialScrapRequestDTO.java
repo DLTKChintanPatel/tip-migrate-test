@@ -1,9 +1,9 @@
+// LINT_TAG A7ACD3EC9C78F871668824ED167299C8ABBCBA4D9C2B5FF183DF0FED095D0BD1
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import java.util.List;
-import static java.util.Objects.isNull;
 
 public class SerialScrapRequestDTO extends BaseDTO{
     

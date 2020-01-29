@@ -1,3 +1,4 @@
+// LINT_TAG FD655A94D1655ABE041CD7965E49302FE3837FA2E2452F223F5F144DE417BC9C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -50,12 +51,10 @@ public class TcGetRequestDTO {
     
     public boolean validate() throws Exception {
         boolean result=false; 
-        if(businessUnit != null) {
-            if(
-                    (this.getUlsn() > 0)|| 
-                    (this.serialNumber != null && this.partNumber != null && this.partNumber.trim().length() > 0 && this.serialNumber.trim().length() > 0)) {
+        if(businessUnit != null &&
+                ((this.getUlsn() > 0)||
+                 (this.serialNumber != null && this.partNumber != null && this.partNumber.trim().length() > 0 && this.serialNumber.trim().length() > 0))) {
                 result = true;
-            }
         }
         if(!result) {
        

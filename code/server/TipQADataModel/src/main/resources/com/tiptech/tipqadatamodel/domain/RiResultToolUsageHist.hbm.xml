@@ -101,13 +101,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "RI_RESULT_TOOL_USAGE_HIST_TRG" 
+        CREATE OR REPLACE TRIGGER "RI_RESULT_TOOL_USAGE_HIST_TRG" 
       BEFORE INSERT ON RI_RESULT_TOOL_USAGE_HIST
       FOR EACH ROW 
        WHEN ((NEW.RI_RESULT_TOOL_USAGE_HIST_PK IS NULL) OR (NEW.RI_RESULT_TOOL_USAGE_HIST_PK &lt; 1)) BEGIN
         :NEW.RI_RESULT_TOOL_USAGE_HIST_PK := RI_RESULT_TOOL_USAGE_HIST_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "RI_RESULT_TOOL_USAGE_HIST_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

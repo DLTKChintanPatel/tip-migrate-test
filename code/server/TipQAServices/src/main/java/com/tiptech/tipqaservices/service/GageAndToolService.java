@@ -1,4 +1,4 @@
-// LINT_TAG E14E32CF7FBEAED8B87E872ADB1906294F4EDA8CA04C4AF38276F9CEC43FB659
+// LINT_TAG 34675E5361A2C8980BFA2C857D2DAB06DF1D209EC05950BF064FE49D8DC3EE22
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3117,7 +3117,7 @@ public class GageAndToolService {
                             prevMaintenance.setGtsn(null);
                             session.saveOrUpdate(prevMaintenance);
                             GtPreventMaintenanceHist gtPmHist = new GtPreventMaintenanceHist();
-                            PropertyHelper.copyProperties(prevMaintenance, gtPmHist);
+                            copyProperties(prevMaintenance, gtPmHist);
                             session.save(gtPmHist);
                         }
                     }

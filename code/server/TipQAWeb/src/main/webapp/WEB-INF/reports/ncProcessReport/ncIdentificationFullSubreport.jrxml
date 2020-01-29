@@ -92,7 +92,7 @@
 				<text><![CDATA[Part Number]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="43" y="85" width="71" height="20" uuid="4e439b17-140c-4859-b36f-c9d52e788046"/>
+				<reportElement x="44" y="73" width="71" height="20" uuid="4e439b17-140c-4859-b36f-c9d52e788046"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font size="8" isBold="true"/>
 				</textElement>
@@ -106,7 +106,7 @@
 				<text><![CDATA[Supplier]]></text>
 			</staticText>
 			<staticText>
-				<reportElement x="229" y="104" width="137" height="20" uuid="495aa7f6-5a71-4811-8473-b3d15d250002"/>
+				<reportElement x="270" y="104" width="96" height="20" uuid="495aa7f6-5a71-4811-8473-b3d15d250002"/>
 				<textElement textAlignment="Right" verticalAlignment="Middle">
 					<font size="8" isBold="true"/>
 				</textElement>
@@ -421,7 +421,7 @@
 				<textFieldExpression><![CDATA[$F{ncBuyer}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
-				<reportElement x="372" y="103" width="100" height="20" uuid="7eb9c64c-ffbc-4f3c-a4b9-e9cda3994a7b"/>
+				<reportElement x="390" y="104" width="100" height="20" uuid="7eb9c64c-ffbc-4f3c-a4b9-e9cda3994a7b"/>
 				<textElement verticalAlignment="Middle">
 					<font size="8"/>
 				</textElement>
@@ -507,9 +507,9 @@
 				<text><![CDATA[Reference Document]]></text>
 			</staticText>
 			<textField isBlankWhenNull="true">
-				<reportElement x="120" y="85" width="100" height="20" uuid="45440d27-fe80-4bd5-a8ea-9614a9652dc5"/>
+				<reportElement x="121" y="73" width="139" height="31" uuid="45440d27-fe80-4bd5-a8ea-9614a9652dc5"/>
 				<textElement verticalAlignment="Middle">
-					<font size="8"/>
+					<font fontName="SansSerif" size="8"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{workOrder}]]></textFieldExpression>
 			</textField>

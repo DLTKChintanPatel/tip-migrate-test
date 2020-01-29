@@ -1,3 +1,4 @@
+// LINT_TAG EC66691FD2F0E14A10ABEA945CFED70120D112CA859A34C0B9C7E1A59F0C9508
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,7 +8,6 @@ package com.tiptech.tipqadatamodel.util;
 
 import org.junit.After;
 import org.junit.AfterClass;
-import static org.junit.Assert.assertEquals;
 import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.Test;

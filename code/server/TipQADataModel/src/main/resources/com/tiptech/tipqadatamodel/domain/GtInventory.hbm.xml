@@ -136,13 +136,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "GT_INVENTORY_TRG" 
+        CREATE OR REPLACE TRIGGER "GT_INVENTORY_TRG" 
       BEFORE INSERT ON GT_INVENTORY
       FOR EACH ROW 
        WHEN ((NEW.GT_INVENTORY_PK IS NULL) OR (NEW.GT_INVENTORY_PK &lt; 1)) BEGIN
         :NEW.GT_INVENTORY_PK := GT_INVENTORY_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "GT_INVENTORY_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

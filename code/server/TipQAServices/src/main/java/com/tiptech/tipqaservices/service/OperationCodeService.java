@@ -1,4 +1,4 @@
-// LINT_TAG 8A9845F28BAECF921928DAE78A5B793B944F69BF691F7126FAC467B06F2EA268
+// LINT_TAG F2CDD935F2AB3918A132E791402691ED166C8DB5CC8AAA51B682BC28292927EC
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -172,7 +172,9 @@ public class OperationCodeService {
                                                 businessUnits,
                                                 steps.getRoutingSequenceId(),
                                                 request.getOperationRecord().getPlanNumber(),
-                                                request.getOperationRecord().getPlanRevision());
+                                                request.getOperationRecord().getPlanRevision(),
+                                                steps.getMrpRouteRev(), 
+                                                steps.getAlternate());
                                         if(routeCode != null && 
                                            "A".equals(routeCode.getRStatus()) && 
                                            steps.getRouteRev() == routeCode.getRouteRev()) {
@@ -442,25 +444,34 @@ public class OperationCodeService {
                 SaveOperationCodeDataRequestDTO operationRelationDataRequest = new SaveOperationCodeDataRequestDTO();
                 operationRelationDataRequest.setOperationRecord(newOperationRecord);
 
-                // specific instructions
-                List<SnSpecInstructions> oldInstructions = gRouteCodeDAO.getSnSpecInstForOperationAndPlan(req.getOldOperationCode(),
-                                req.getOldPlan().getPartNumber(), req.getOldPlan().getPartRevision(), req.getOldPlan().getPlanNumber(), req.getOldPlan().getPlanRevision(), businessUnitList);
-                for(SnSpecInstructions instruction : oldInstructions) {
-                    instruction.setSpecInstSn(0);
-                    instruction.setSnSpecInstructionsPk(0);
-                    instruction.setSpecInstRev(1);
-                    instruction.setPlanNumber(req.getNewPlanNumber());
-                    instruction.setPlanRevision(req.getNewPlanRevision());
-                    instruction.setPartNumber(req.getNewPlan().getPartNumber());
-                    instruction.setPartRevision(req.getNewPlan().getPartRevision());
-                    instruction.setPlanApprovalStatus("NEW");
-                    instruction.setBusinessUnit(userInfo.getBusinessUnit());
-                    instruction.setStepOrder(req.getStepOrder());
-                    instruction.setStepOrderSub(req.getStepOrderSub());
-                    instruction.setWhoModified(userInfo.getLoginId());
-                    instruction.setDateModified(dateUtils.getCurrentDBDate());
+                if (req.getOldPlan() != null
+                        && req.getOldPlan().getPlanNumber() > 0
+                        && req.getOldPlan().getPlanRevision() > 0) {
+                    // specific instructions
+                    List<SnSpecInstructions> oldInstructions = gRouteCodeDAO.getSnSpecInstForOperationAndPlan(
+                            req.getOldOperationCode(),
+                            req.getOldPlan().getPartNumber(),
+                            req.getOldPlan().getPartRevision(),
+                            req.getOldPlan().getPlanNumber(),
+                            req.getOldPlan().getPlanRevision(),
+                            businessUnitList);
+                    for (SnSpecInstructions instruction : oldInstructions) {
+                        instruction.setSpecInstSn(0);
+                        instruction.setSnSpecInstructionsPk(0);
+                        instruction.setSpecInstRev(1);
+                        instruction.setPlanNumber(req.getNewPlanNumber());
+                        instruction.setPlanRevision(req.getNewPlanRevision());
+                        instruction.setPartNumber(req.getNewPlan().getPartNumber());
+                        instruction.setPartRevision(req.getNewPlan().getPartRevision());
+                        instruction.setPlanApprovalStatus("NEW");
+                        instruction.setBusinessUnit(userInfo.getBusinessUnit());
+                        instruction.setStepOrder(req.getStepOrder());
+                        instruction.setStepOrderSub(req.getStepOrderSub());
+                        instruction.setWhoModified(userInfo.getLoginId());
+                        instruction.setDateModified(dateUtils.getCurrentDBDate());
 
-                    snSpecInstDAO.saveOrUpdateSnSpecInstruction(instruction);
+                        snSpecInstDAO.saveOrUpdateSnSpecInstruction(instruction);
+                    }
                 }
 
                 // data capture

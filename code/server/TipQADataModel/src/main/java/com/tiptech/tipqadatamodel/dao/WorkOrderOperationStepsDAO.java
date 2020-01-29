@@ -1,4 +1,4 @@
-// LINT_TAG E20EC58D015426A7A802B783B4A922BBDA4500075C5AB3D7CEC7FF8456510CB9
+// LINT_TAG 329778638E595E8C0A0B13C33F97C57B61F9DAC3DBEB77B1E6D384F74E9079F6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -127,16 +127,11 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
                     "                  G_ROUTE_OPERATION_STEPS.OPCODE_REVISION, \n" +
                     "                  G_ROUTE_OPERATION_STEPS.HOST_ORGANIZATION, \n" +
                     "                  G_ROUTE_CODE.PLAN_NUMBER,\n" +
-                    "                  G_ROUTE_CODE.PLAN_REVISION\n" +
+                    "                  G_ROUTE_CODE.PLAN_REVISION,\n" +
+                    "                  G_ROUTE_CODE.MRP_ROUTE_REV,\n" +
+                    "                  G_ROUTE_CODE.ALTERNATE\n" +
                     "    FROM G_ROUTE_CODE \n" +
-                    "         LEFT JOIN G_ROUTE_OPERATION_STEPS\n" +
-                    "             ON     (G_ROUTE_CODE.ROUTE_CODE = \n" +
-                    "                         G_ROUTE_OPERATION_STEPS.ROUTE_CODE)\n" +
-                    "                AND (G_ROUTE_CODE.ROUTE_REV = G_ROUTE_OPERATION_STEPS.ROUTE_REV)\n" +
-                    "                AND (G_ROUTE_CODE.BUSINESS_UNIT =\n" +
-                    "                         G_ROUTE_OPERATION_STEPS.BUSINESS_UNIT)\n" +
-                    "                AND (G_ROUTE_CODE.PLAN_NUMBER = G_ROUTE_OPERATION_STEPS.PLAN_NUMBER)\n" +
-                    "                AND (G_ROUTE_CODE.PLAN_REVISION = G_ROUTE_OPERATION_STEPS.PLAN_REVISION)\n" +
+                    GRouteCodeDAO.getSQLToJoinRouteOperationStepsAndRouteCode(null, null, true, null) +
                     "   WHERE G_ROUTE_OPERATION_STEPS.OPERATION_CODE = :operationCode \n" +
                     "         AND (G_ROUTE_OPERATION_STEPS.BUSINESS_UNIT IN (:businessUnitList))\n" +
                     "         AND G_ROUTE_CODE.R_STATUS = 'A'\n" +
@@ -154,7 +149,7 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
         return response;
     }
     
-    public List<GRouteOperationSteps> getGRouteOperationStepsRecord(String routeCode, long routeNumber, long routeRev, String busniessUnit, String hostOrganization, Long planNumber, Long planRevision){
+    public List<GRouteOperationSteps> getGRouteOperationStepsRecord(String routeCode, long routeNumber, long routeRev, String busniessUnit, String hostOrganization, Long planNumber, Long planRevision, String mrpRouteRev, String alternate){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GRouteOperationSteps.class);
         cr.add(Restrictions.eq("businessUnit", busniessUnit));
@@ -169,6 +164,19 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
         }
         cr.add(Restrictions.eq("planNumber", planNumber));
         cr.add(Restrictions.eq("planRevision", planRevision));
+        
+        if(mrpRouteRev != null) {
+            cr.add(Restrictions.eq("mrpRouteRev", mrpRouteRev));
+        } else {
+            cr.add(Restrictions.isNull("mrpRouteRev"));
+        }
+        
+        if(alternate != null) {
+            cr.add(Restrictions.eq("alternate", alternate));
+        } else {
+            cr.add(Restrictions.isNull("alternate"));
+        }
+        
         List<GRouteOperationSteps> record = cr.list(); 
         return record;
     }
@@ -190,6 +198,16 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
                         "       AND (STEP_ORDER = :stepOrder)\n" +
                         "       AND (STEP_ORDER_SUB = :stepOrderSub)\n" +
                         "       AND (BUSINESS_UNIT = :businessUnit)");
+            if(routeCodeTemplate.getMrpRouteRev() == null) {
+                sb.append(" AND       ( MRP_ROUTE_REV IS NULL )  ");
+            } else {
+                sb.append(" AND       ( MRP_ROUTE_REV = :mrpRouteRev )  ");
+            }
+            if(routeCodeTemplate.getAlternate()== null) {
+                sb.append(" AND       ( ALTERNATE IS NULL )  ");
+            } else {
+                sb.append(" AND       ( ALTERNATE = :alternate )  ");
+            }
 
             Session session = sessionFactory.getCurrentSession();
             SQLQuery query = session.createSQLQuery(sb.toString());
@@ -207,6 +225,12 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
             query.setParameter("operationCode", request.getOperationRecord().getOperationCode());
             query.setParameter("stepOrder", routeCodeTemplate.getStepOrder());
             query.setParameter("stepOrderSub", routeCodeTemplate.getStepOrderSub());
+            if(routeCodeTemplate.getMrpRouteRev() != null) {
+                query.setParameter("mrpRouteRev", routeCodeTemplate.getMrpRouteRev());
+            } 
+            if(routeCodeTemplate.getAlternate() != null) {
+                query.setParameter("alternate", routeCodeTemplate.getAlternate());
+            } 
             
             query.executeUpdate();
         }

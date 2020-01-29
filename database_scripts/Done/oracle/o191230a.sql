@@ -29,7 +29,7 @@ BEGIN
 		Execute Immediate
 		'CREATE TABLE AC_ID_ASSOCIATION (
 			LOGINID varchar2(8 char) NOT NULL,
-			ASSOCIATION varchar2(8 char) NOT NULL,
+			ASSOCIATION varchar2(12 char) NOT NULL,
 			ASSOCIATION_TYPE varchar2(12 char) NOT NULL,
 			AC_ID_ASSOCIATION_PK number(10,0) NOT NULL,
 			DATE_MODIFIED date,
@@ -49,7 +49,7 @@ BEGIN
 		Execute Immediate
 		'CREATE TABLE AC_ID_ASSOCIATION_AUDIT (
 			LOGINID varchar2(8 char) NOT NULL,
-			ASSOCIATION varchar2(8 char) NOT NULL,
+			ASSOCIATION varchar2(12 char) NOT NULL,
 			ASSOCIATION_TYPE varchar2(12 char) NOT NULL,
 			AC_ID_ASSOCIATION_AUDIT_PK number(10,0) NOT NULL,
 			DATE_MODIFIED date,

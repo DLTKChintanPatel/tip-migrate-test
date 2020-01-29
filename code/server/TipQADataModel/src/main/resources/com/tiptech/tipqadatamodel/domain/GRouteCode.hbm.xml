@@ -138,7 +138,7 @@
 
   <database-object>
     <create>
-      CREATE UNIQUE INDEX "G_ROUTE_CODE001" ON "G_ROUTE_CODE" ("ROUTE_CODE", "ROUTING_SEQUENCE_ID", "ROUTE_REV", "ROUTE_NUMBER", "BUSINESS_UNIT", "PLAN_NUMBER", "PLAN_REVISION", "MRP_ROUTE_REV") 
+      CREATE UNIQUE INDEX "G_ROUTE_CODE001" ON "G_ROUTE_CODE" ("ROUTE_CODE", "ROUTING_SEQUENCE_ID", "ROUTE_REV", "ROUTE_NUMBER", "BUSINESS_UNIT", "PLAN_NUMBER", "PLAN_REVISION", "MRP_ROUTE_REV", "ALTERNATE") 
     </create>
     <drop></drop>
   </database-object>
@@ -157,13 +157,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "G_ROUTE_CODE_TRG" 
+        CREATE OR REPLACE TRIGGER "G_ROUTE_CODE_TRG" 
       BEFORE INSERT ON G_ROUTE_CODE
       FOR EACH ROW 
        WHEN ((NEW.G_ROUTE_CODE_PK IS NULL) OR (NEW.G_ROUTE_CODE_PK &lt; 1)) BEGIN
         :NEW.G_ROUTE_CODE_PK := G_ROUTE_CODE_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "G_ROUTE_CODE_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

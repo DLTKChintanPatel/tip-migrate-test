@@ -1,3 +1,4 @@
+// LINT_TAG 30F0EAB13288DBA9660AC8A1DDE75AC4AB9DE6ED7BEAD32C109EA8A90383CF88
 package com.tiptech.tipqadatamodel.util;
 
 import java.sql.Connection;
@@ -78,13 +79,13 @@ public class ConnectionStats {
             final String dsName = dsObj.getClass().getName();
 
             connectionStats = "Unable to provide ConnectionStats for " + dsName;
-            if (dsName.equals("org.jboss.as.connector.subsystems.datasources.WildFlyDataSource")) {
+            if (("org.jboss.as.connector.subsystems.datasources.WildFlyDataSource").equals(dsName)) {
                 //Retreive ConnectionState from WildFlyDataSource
 
-            } else if (dsName.equals("weblogic.jdbc.common.internal.RmiDataSource")) {
+            } else if (("weblogic.jdbc.common.internal.RmiDataSource").equals(dsName)) {
                 //Retreive ConnectionState from WebLogicDataSource
 
-            } else if (dsName.equals("org.apache.tomcat.dbcp.dbcp2.BasicDataSource")) {
+            } else if (("org.apache.tomcat.dbcp.dbcp2.BasicDataSource").equals(dsName)) {
                 BasicDataSource ds = (BasicDataSource) ctx.lookup("java:comp/env/jdbc/tipqa");
                 connectionStats
                         = "JDBC URL: " + ds.getUrl()

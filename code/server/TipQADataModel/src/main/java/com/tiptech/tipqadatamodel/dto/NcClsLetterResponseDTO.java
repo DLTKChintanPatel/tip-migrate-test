@@ -1,3 +1,4 @@
+// LINT_TAG EBA7379CA42F12069880B10E0758D8FCC3413AF004D222E286251F5ADBC08021
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +7,7 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.NclineCls;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
+
 /**
  *
  * @author cbp

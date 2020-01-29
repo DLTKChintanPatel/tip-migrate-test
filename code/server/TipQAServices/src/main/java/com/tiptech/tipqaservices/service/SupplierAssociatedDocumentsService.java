@@ -1,3 +1,4 @@
+// LINT_TAG 61CC9F0805E445F774FF800B3AADCD86E2AD5699058196EBFB57D8AF3B29C699
 /**
  *
  * @author lgh
@@ -7,7 +8,6 @@ package com.tiptech.tipqaservices.service;
 import com.tiptech.tipqadatamodel.dao.SupplierAssociatedDocumentsDAO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierAssociatedDocumentsResponseDTO;
-import com.tiptech.tipqaservices.util.DebugUtility;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import java.util.List;
 import java.util.Map;
@@ -30,7 +30,7 @@ public class SupplierAssociatedDocumentsService {
         try {
             Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
             if(isNull(allowDenyMap)){
-                throw new IllegalArgumentException(DebugUtility.objToString(allowDenyMap, Map.class));
+                throw new IllegalArgumentException(objToString(allowDenyMap, Map.class));
             }
             List<String> dmTypes = allowDenyMap.get("DMTypesView");
             

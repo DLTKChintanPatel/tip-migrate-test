@@ -1,4 +1,4 @@
-// LINT_TAG E12414AA678752F0615C815559E6AF115023D433E4BF537D984FAAFEF0FACB5E
+// LINT_TAG A3FBB4D9EC861D1B795736BA939F1AE705713199C4E67D1F81DE072BFDF3CA96
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -413,21 +413,22 @@ public class InterfaceCronsService extends InterfaceERPService {
                                     java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
                               }
                           }
-                          
+                         
                           try {
-                            if((emailResponseAssigned != null && emailResponseAssigned.isSentSuccess()) || (emailResponseAudited != null && emailResponseAudited.isSentSuccess()) ){
-                               record.setNextEscDate(nextEscDate);
-                               if(emailResponseAssigned.getLastSuccessfulSentId().getLoginid() != null && !emailResponseAssigned.getLastSuccessfulSentId().getLoginid().isEmpty()){
-                                    record.setLastEscLoginid(emailResponseAssigned.getLastSuccessfulSentId().getLoginid());
-                               }else if(emailResponseAudited.getLastSuccessfulSentId().getLoginid() != null && !emailResponseAudited.getLastSuccessfulSentId().getLoginid().isEmpty()){
-                                    record.setLastEscLoginid(emailResponseAudited.getLastSuccessfulSentId().getLoginid());
-                               }
-                               record.setRevision(record.getRevision() + 1);
-                               auditDAO.updateAmRecord(record, false);
-                            }
+                              if ((emailResponseAssigned != null && emailResponseAssigned.isSentSuccess())
+                                      || (emailResponseAudited != null && emailResponseAudited.isSentSuccess())) {
+                                  record.setNextEscDate(nextEscDate);
+                                  if (emailResponseAssigned != null && emailResponseAssigned.getLastSuccessfulSentId() != null && emailResponseAssigned.getLastSuccessfulSentId().getLoginid() != null && !emailResponseAssigned.getLastSuccessfulSentId().getLoginid().isEmpty()) {
+                                      record.setLastEscLoginid(emailResponseAssigned.getLastSuccessfulSentId().getLoginid());
+                                  } else if (emailResponseAudited != null && emailResponseAudited.getLastSuccessfulSentId() != null && emailResponseAudited.getLastSuccessfulSentId().getLoginid() != null && !emailResponseAudited.getLastSuccessfulSentId().getLoginid().isEmpty()) {
+                                      record.setLastEscLoginid(emailResponseAudited.getLastSuccessfulSentId().getLoginid());
+                                  }
+                                  record.setRevision(record.getRevision() + 1);
+                                  auditDAO.updateAmRecord(record, false);
+                              }
                           } catch (Exception ex) {
-                            java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
-                          }                          
+                              java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
+                          }         
                           
                       } else {
                           Long escNotify = amType.getEscNotify()!= null ? amType.getEscNotify() : 0; 
@@ -498,6 +499,9 @@ public class InterfaceCronsService extends InterfaceERPService {
         if(ncTaskPlanList != null && ncTaskPlanList.size() > 0){
               for(NcTaskPlan record : ncTaskPlanList){
                 Nonconform nonconformRecord = nonconformanceDAO.getNonconformance(record.getNcsn(), record.getBusinessUnit());
+                if ("VD".equals(nonconformRecord.getNcStatus())) {
+                    continue;
+                }
                 NcTaskCode ncTaskCode = nonconformanceGeneralDAO.getNcTaskCodeData(record.getTaskCode(), record.getBusinessUnit());
                 NcTypeHistDTO ncTypeHist = ncTypeDAO.getNcTypeHistForBu(nonconformRecord.getNcType(), nonconformRecord.getNcTypeRev() != null ? nonconformRecord.getNcTypeRev() : 0, record.getBusinessUnit());
                 if(ncTypeHist == null){

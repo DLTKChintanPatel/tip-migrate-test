@@ -1,8 +1,8 @@
+// LINT_TAG 387B56E55E198ED00C72EE6B2A258CE13030E59A340239487825556F3F74F2D0
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
-import org.springframework.stereotype.Repository;
-import org.springframework.transaction.annotation.Transactional;
+
 
 public class DefectCodeDTO{
     private Long gDefectCodesPk;

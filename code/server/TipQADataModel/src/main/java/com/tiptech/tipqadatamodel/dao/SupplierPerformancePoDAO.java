@@ -1,3 +1,4 @@
+// LINT_TAG 57977F67DDC098376EBA03F7611810F882A58C91A37FFDC5ED9813632B43F952
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -66,6 +67,8 @@ public class SupplierPerformancePoDAO {
                 calcByCommodity = true;
                 joinIMForCommodity = "AND (P.BUSINESS_UNIT = G.BUSINESS_UNIT) AND (P.PART_NUMBER = G.PART_NUMBER) AND (P.PART_REVISION = G.PART_REVISION) "; 
                 break;
+            default:
+                break;
         }
         //vendor is by default
         sqlChildSupplier.append(" UNION SELECT DISTINCT V.PARENT_V_NUMBER as supplier, ");
@@ -122,6 +125,8 @@ public class SupplierPerformancePoDAO {
                 if (!StringHelper.isNullorEmpty(request.getSrCategoryCommodity()) && (request.getSrCategoryCommodity().equals("<ALL>"))) {
                     sqlCommon.append(" AND (V.SR_CATEGORY = :SR_CATEGORY_CC) ");
                 }
+                break;
+            default:
                 break;
         }
                 
@@ -181,6 +186,8 @@ public class SupplierPerformancePoDAO {
                 if (!StringHelper.isNullorEmpty(request.getSrCategoryCommodity()) && (request.getSrCategoryCommodity().equals("<ALL>"))) {
                     query.setParameter("SR_CATEGORY_CC", request.getSrCategoryCommodity());
                 }
+                break;
+            default:
                 break;
         }
 

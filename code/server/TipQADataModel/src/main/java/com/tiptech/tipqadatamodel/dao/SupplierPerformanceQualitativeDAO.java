@@ -1,3 +1,4 @@
+// LINT_TAG 99F194B0FE86F478F5EE38A269ECE9A0EC8A062B69C2C6E752671E746F3EA028
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -115,6 +116,8 @@ public class SupplierPerformanceQualitativeDAO {
                     sqlCommon.append(" AND (V.SR_CATEGORY = :SR_CATEGORY_CC) ");
                 }
                 break;
+            default:
+                break;
         }
                
         sql.append(sqlCommon); 
@@ -152,6 +155,8 @@ public class SupplierPerformanceQualitativeDAO {
                 if (!StringHelper.isNullorEmpty(request.getSrCategoryCommodity()) && (request.getSrCategoryCommodity().equals("<ALL>"))) {
                     query.setParameter("SR_CATEGORY_CC", request.getSrCategoryCommodity());
                 }
+                break;
+            default:
                 break;
         }
 

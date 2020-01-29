@@ -1,3 +1,4 @@
+// LINT_TAG 97994AA153EEA2A53F694F1CC7C6A46F857EA41356BA180428090BF8D6506E0B
 package com.tiptech.tipqadatamodel.dao;
 
 /**
@@ -6,7 +7,6 @@ package com.tiptech.tipqadatamodel.dao;
  */
 import com.tiptech.tipqadatamodel.domain.IntSnTransTmp;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
-import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;

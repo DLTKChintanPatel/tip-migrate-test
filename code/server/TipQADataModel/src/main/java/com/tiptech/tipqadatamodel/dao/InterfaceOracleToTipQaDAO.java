@@ -1,4 +1,4 @@
-// LINT_TAG 98EFDEF889BFEB127F2EA620A1333625D3436F008EB79C127AFCC42C865AC29E
+// LINT_TAG EB764DA6D83574A4AC4E72DA17341A6FB16CC9406F40DF3F79A1FEC8310CA2D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -853,8 +853,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgWorkOrder.setWarehouse(queryResult[17] != null ? String.valueOf(queryResult[17]) : "");
                         stgWorkOrder.setPlanningGroup(queryResult[18] != null ? String.valueOf(queryResult[18]) : "");
                         stgWorkOrder.setCompletionSubinventory(queryResult[19] != null ? String.valueOf(queryResult[19]) : "");
-                        stgWorkOrder.setMrpRouteRev(queryResult[20] != null ? String.valueOf(queryResult[20]) : "");
-                        stgWorkOrder.setAlternate(queryResult[21] != null ? String.valueOf(queryResult[21]) : "");
+                        stgWorkOrder.setMrpRouteRev((String)queryResult[20]);
+                        stgWorkOrder.setAlternate((String)queryResult[21]);
 
                         stgWorkOrder.setProject(project);
                         stgWorkOrder.setContract(contract);
@@ -4439,7 +4439,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             } finally {
                 agentLog.pushAgentLog(logs, true);
                 interfaceDAO.setAgentHostTableDate(hostDateObj, currentDate, lastRan);
-                session.close();
+                if(session != null) {
+                    session.close();
+                }
             }
         }
         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Sub Agent Receiver");

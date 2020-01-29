@@ -66,13 +66,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "AC_ID_ASSOCIATION_TRG" 
+        CREATE OR REPLACE TRIGGER "AC_ID_ASSOCIATION_TRG" 
       BEFORE INSERT ON AC_ID_ASSOCIATION
       FOR EACH ROW 
        WHEN ((NEW.AC_ID_ASSOCIATION_PK IS NULL) OR (NEW.AC_ID_ASSOCIATION_PK &lt; 1)) BEGIN
-        :NEW.AC_ID_ASSOCIATION_PK := AC_ID_CNTRY_CODE_REL_SEQ.NEXTVAL; 
+        :NEW.AC_ID_ASSOCIATION_PK := AC_ID_ASSOCIATION_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "AC_ID_ASSOCIATION_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

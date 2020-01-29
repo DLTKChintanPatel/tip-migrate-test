@@ -359,13 +359,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "SPR_TYPE_TRG" 
+        CREATE OR REPLACE TRIGGER "SPR_TYPE_TRG" 
       BEFORE INSERT ON SPR_TYPE
       FOR EACH ROW 
        WHEN ((NEW.SPR_TYPE_PK IS NULL) OR (NEW.SPR_TYPE_PK &lt; 1)) BEGIN
         :NEW.SPR_TYPE_PK := SPR_TYPE_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "SPR_TYPE_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

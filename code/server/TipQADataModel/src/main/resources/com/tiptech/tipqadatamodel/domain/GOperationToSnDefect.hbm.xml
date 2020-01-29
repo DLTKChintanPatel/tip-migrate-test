@@ -65,13 +65,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "G_OPERATION_TO_SN_DEFECT_TRG" 
+        CREATE OR REPLACE TRIGGER "G_OPERATION_TO_SN_DEFECT_TRG" 
       BEFORE INSERT ON G_OPERATION_TO_SN_DEFECT
       FOR EACH ROW 
        WHEN ((NEW.G_OPERATION_TO_SN_DEFECT_PK IS NULL) OR (NEW.G_OPERATION_TO_SN_DEFECT_PK &lt; 1)) BEGIN
         :NEW.G_OPERATION_TO_SN_DEFECT_PK := G_OPERATION_TO_SN_DEFECT_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "G_OPERATION_TO_SN_DEFECT_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

@@ -1,4 +1,4 @@
-// LINT_TAG 3453AAEEB324023C108C4ADD88F0A3453D6F59FA934FFCCA4085687CE2870F02
+// LINT_TAG D2385BEE09CD5BA03CAB029957183EB094911CF8013C771B3AB6CA045D664578
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,7 +8,6 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSampleLetters;
 import com.tiptech.tipqadatamodel.domain.GSampleLettersExt;
-import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import java.util.List;
 import javax.persistence.NoResultException;
 import javax.persistence.criteria.CriteriaBuilder;

@@ -1,3 +1,4 @@
+// LINT_TAG 9429AAB01A41075E2DF072E138361CA4946565575F6DCBF522A3E260AF3F3453
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,8 +8,6 @@ package com.tiptech.tipqadatamodel.dao;
 
 import static com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO.logger;
 import com.tiptech.tipqadatamodel.domain.DmCatToAprovals;
-import com.tiptech.tipqadatamodel.domain.DmCategory;
-import java.util.List;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;

@@ -1,4 +1,4 @@
-// LINT_TAG D66B8BA88A4CC36BA256C97AE6785A1AF71682587811A7A7B54C0D26A232EA1C
+// LINT_TAG 4E64B40B226583C7623B3D0F17EDC12A1BC71F3CA26A2616B7DA18E4AEB1D3D9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,20 +6,10 @@
  */
 package com.tiptech.tipqaservices.dto;
 
-import com.tiptech.tipqadatamodel.domain.GOperationStatus;
-import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
+
 import com.tiptech.tipqadatamodel.domain.IpPwadmin;
 import com.tiptech.tipqadatamodel.domain.IpSetup;
-import com.tiptech.tipqadatamodel.domain.IpTransact;
-import com.tiptech.tipqadatamodel.domain.IpType;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.IPInspectRecord;
-import com.tiptech.tipqadatamodel.dto.InspectionCriteriaDTO;
-import com.tiptech.tipqadatamodel.dto.IpToolUsageDTO;
-import com.tiptech.tipqadatamodel.dto.ipDuplicateDTO;
-import java.util.ArrayList;
-import java.util.List;
-
 /**
  *
  * @author Paul

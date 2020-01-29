@@ -1,3 +1,4 @@
+// LINT_TAG 86BF177C675CE3DF27E38AB36AA0D07B7EBC4E51AB4704349BB60CBD10F065F0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,16 +6,11 @@
  */
 package com.tiptech.tipqaweb.service;
 
-import java.util.Calendar;
-import java.util.Date;
 import org.junit.After;
 import org.junit.AfterClass;
 import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.Test;
-import static org.junit.Assert.*;
-import org.springframework.beans.factory.annotation.Autowire;
-import org.springframework.beans.factory.annotation.Autowired;
 
 /**
  *

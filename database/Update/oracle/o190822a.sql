@@ -15,6 +15,8 @@ whenever sqlerror exit sql.sqlcode;
 DECLARE
   filename varchar(10);
   res NUMBER;
+  already_exists exception;
+  pragma exception_init(already_exists, -955);
 BEGIN
   filename := 'o190822a';
   res := update_begin_step(filename, '7.10.11');
@@ -29,6 +31,7 @@ BEGIN
       -------------------------------------------------------------------------
       --                        Put all SQL statements here
       -------------------------------------------------------------------------
+	  Begin
       Execute Immediate
       'CREATE TABLE G_EMAIL_MSG_WEB (
         MSG_ID NUMBER(10,0) NOT NULL,
@@ -69,6 +72,10 @@ BEGIN
 
       Execute Immediate
       'CREATE OR REPLACE TRIGGER G_EMAIL_MSG_WEB_TRG BEFORE INSERT ON G_EMAIL_MSG_WEB FOR EACH ROW WHEN ((NEW.G_EMAIL_MSG_WEB_PK IS NULL) OR (NEW.G_EMAIL_MSG_WEB_PK = 0)) BEGIN :NEW.G_EMAIL_MSG_WEB_PK := G_EMAIL_MSG_WEB_SEQ.NEXTVAL; END;';
+	  exception
+		  WHEN already_exists THEN
+			NULL; -- suppresses ORA-00955 exception
+		end;
 
       ------------------------------------------------------------------------
       --This EXECUTE MUST be here to prevent this batch from running again

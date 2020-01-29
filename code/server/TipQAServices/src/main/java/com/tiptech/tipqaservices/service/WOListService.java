@@ -1,3 +1,4 @@
+// LINT_TAG 5E8ACDC94C5670742C2793C218FA4D26255B64B66443ADF4F90ABBA265000BE8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -129,12 +130,11 @@ public class WOListService {
                                                                     warehouse, lastOperation, serialNumber, dateReleased, workOrderStatus, 
                                                                     businessUnits, maxRecordCount, projectAccess, activateProjAccs, signNumOfPrjCh, 
                                                                     inclNullProjects, loginId);
-          if(woTempList.size() == 1){
-              if(woTempList.get(0).getMessageType().equals(EnumTypes.MESSAGE_TYPE.INFO)){
+          if(woTempList.size() == 1 && woTempList.get(0).getMessageType().equals(EnumTypes.MESSAGE_TYPE.INFO)){
                   response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
                   response.setMessage("So many records");
                   return response;
-              }
+
           }
           List<WorkListResults> woListResults = new ArrayList();
           for(WorkListResults woListItem : woTempList){

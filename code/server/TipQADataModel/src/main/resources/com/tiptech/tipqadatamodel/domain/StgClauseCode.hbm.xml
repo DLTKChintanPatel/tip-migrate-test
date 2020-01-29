@@ -77,13 +77,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "STG_CLAUSE_CODE_TRG" 
+        CREATE OR REPLACE TRIGGER "STG_CLAUSE_CODE_TRG" 
       BEFORE INSERT ON STG_CLAUSE_CODE
       FOR EACH ROW 
        WHEN ((NEW.CLAUSE_CODE_ID IS NULL) OR (NEW.CLAUSE_CODE_ID &lt; 1)) BEGIN
        :NEW.CLAUSE_CODE_ID := STG_CLAUSE_CODE_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "STG_CLAUSE_CODE_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

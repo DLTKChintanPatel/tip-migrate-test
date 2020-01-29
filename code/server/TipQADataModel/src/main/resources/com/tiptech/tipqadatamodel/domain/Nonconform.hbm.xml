@@ -652,13 +652,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "NONCONFORM_TRG" 
+        CREATE OR REPLACE TRIGGER "NONCONFORM_TRG" 
       BEFORE INSERT ON NONCONFORM
       FOR EACH ROW 
        WHEN ((NEW.NONCONFORM_PK IS NULL) OR (NEW.NONCONFORM_PK &lt; 1)) BEGIN
         :NEW.NONCONFORM_PK := NONCONFORM_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "NONCONFORM_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

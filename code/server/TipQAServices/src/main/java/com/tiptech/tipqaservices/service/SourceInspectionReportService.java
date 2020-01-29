@@ -1,3 +1,4 @@
+// LINT_TAG 55B59C73367A299A514E3842A8ACE324CB22AA0EB1CE62B809E781FF3DF1DB44
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,6 +28,8 @@ import java.io.UnsupportedEncodingException;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+
 import static java.util.Objects.isNull;
 import javax.imageio.ImageIO;
 import javax.servlet.ServletContext;
@@ -91,7 +94,7 @@ public class SourceInspectionReportService {
 
         String webAppContextPath = context.getRealPath("");
         String filePath = webAppContextPath + File.separator+"WEB-INF"+ File.separator+"reports"+File.separator+"siProcessReport"+File.separator + "siProcessReport.properties";
-        HashMap<String,String> languageMap = auditProcessReportService.getAuditProcessReportProperties(filePath);
+        Map<String,String> languageMap = auditProcessReportService.getAuditProcessReportProperties(filePath);
         
         //SI Identification Data
         ArrayList<LabelValuePairDTO> identificationData = new ArrayList<>();
@@ -134,7 +137,7 @@ public class SourceInspectionReportService {
         return response;
     }
    
-    private void fillIdentificationData(ArrayList<LabelValuePairDTO> headerContents, RiRecord riRecord, HashMap<String, String> languageMap) throws IllegalArgumentException, IllegalAccessException {
+    private void fillIdentificationData(List<LabelValuePairDTO> headerContents, RiRecord riRecord, Map<String, String> languageMap) throws IllegalArgumentException, IllegalAccessException {
 //        Field[] fields = AmRecord.class.getDeclaredFields();
 //        System.out.println(fields[0].getName()+" : " + fields[0].get(amRecord));
 
@@ -165,7 +168,7 @@ public class SourceInspectionReportService {
     }
    
     
-    private void fillSourceInspectionRows(ArrayList<CriteriaDetailReportDTO> criteriaRows, RiRecord riRecord, HashMap<String, String> languageMap) throws Exception{
+    private void fillSourceInspectionRows(List<CriteriaDetailReportDTO> criteriaRows, RiRecord riRecord, Map<String, String> languageMap) throws Exception{
         RiSetup siConfig = riSetupDAO.getSiConfig(riRecord.getBusinessUnit());
         SiIdentificationRequestDTO requestDto = new SiIdentificationRequestDTO();
         SiIdentificationResponseDTO responseDto = new SiIdentificationResponseDTO();
@@ -246,7 +249,7 @@ public class SourceInspectionReportService {
         }
     }
     
-    private void fillSourceInspectionResultData(ArrayList<LabelValuePairDTO> resultData, RiRecord riRecord, HashMap<String, String> languageMap){
+    private void fillSourceInspectionResultData(List<LabelValuePairDTO> resultData, RiRecord riRecord, Map<String, String> languageMap){
         if(!isNull(riRecord.getLotQty())){
             resultData.add(new LabelValuePairDTO(languageMap.get("lotQty"), String.valueOf(riRecord.getLotQty())));
         }  

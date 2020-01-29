@@ -1,3 +1,4 @@
+// LINT_TAG 9F9C7523914116036D1B5116BBDCFE6569357FC2095DBB12002AC714AF89D871
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqaservices.dto.ItemMasterHoldRequestDTO;
@@ -5,8 +6,10 @@ import com.tiptech.tipqaservices.dto.ItemMasterHoldResponseDTO;
 import org.junit.AfterClass;
 import org.junit.BeforeClass;
 import org.junit.Test;
-import static org.junit.Assert.*;
-import org.junit.Ignore;
+
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertTrue;
+import static org.junit.Assert.fail;
 
 /**
  *
@@ -21,7 +24,7 @@ public class ItemMasterHoldControllerTest {
 
     private final String testGetItemMasterOnHold = "testGetItemMasterOnHold";
 
-    private final String nullRequest = "_NullRequest";
+    //private final String nullRequest = "_NullRequest";
     private final String emptyRequest = "_EmptyRequest";
 
     private final String testPassed = " Test Passed!";

@@ -97,13 +97,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "STG_SERIAL_NUM_TRG" 
+        CREATE OR REPLACE TRIGGER "STG_SERIAL_NUM_TRG" 
       BEFORE INSERT ON STG_SERIAL_NUM
       FOR EACH ROW 
        WHEN ((NEW.SERIAL_NUM_ID IS NULL) OR (NEW.SERIAL_NUM_ID &lt; 1)) BEGIN
        :NEW.SERIAL_NUM_ID := STG_SERIAL_NUM_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "STG_SERIAL_NUM_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>

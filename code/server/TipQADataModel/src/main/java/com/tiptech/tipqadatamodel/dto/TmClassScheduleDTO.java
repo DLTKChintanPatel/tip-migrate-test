@@ -1,12 +1,10 @@
-// LINT_TAG B39A4CCCAAF1F300884CE981B191DEEB4545FCCD69EBAF364CEB78D2D1B6585B
+// LINT_TAG D603C82FD708B4CEF0906915D191BB4E60F70131E70D9F6A57AF185CA88A95CF
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;

@@ -1,7 +1,7 @@
+// LINT_TAG 7C3E4753656AA3F3652F39C59D2DDDDDD30D5F63BFF4529D9B1B93C6C17EBA58
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
-import java.util.Date;
 
 public class StandardDispDTO {
 //    private long GStandardDispPk;
@@ -15,10 +15,12 @@ public class StandardDispDTO {
     public StandardDispDTO(Object[] queryResult){
         this.shortDesc = (String)queryResult[0];
         this.businessUnit = (String)queryResult[1];
-        if (queryResult[2] != null)
-            this.standardDispMtsn = ((BigDecimal)queryResult[2]).longValueExact();
-        if (queryResult[3] != null)
-            this.attachmentGrp = ((BigDecimal)queryResult[3]).longValueExact();
+        if (queryResult[2] != null) {
+            this.standardDispMtsn = ((BigDecimal) queryResult[2]).longValueExact();
+        }
+        if (queryResult[3] != null) {
+            this.attachmentGrp = ((BigDecimal) queryResult[3]).longValueExact();
+        }
         this.factoryCode = (String)queryResult[4];
     }    
 //    public long getGStandardDispPk() {

@@ -1,4 +1,4 @@
-// LINT_TAG 9BD15FC02A4B1D55CCF130887D53A80A9A223AF28E94E7B3EC9E65443ABCC27E
+// LINT_TAG 8F6155750B04D91AF43F8BF3A7A561F63E15E3379B8B5C970D5DCC1B97DAA1F2
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImSetup;
@@ -215,8 +215,6 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("businessUnitList", businessUnitList);
         if (workOrder != null && !workOrder.equals("")) {
-            String tmp = "%";
-            workOrder = tmp + workOrder + tmp;
             query.setParameter("workOrder", workOrder);
         }
         List<Object[]> records = query.list();

@@ -1,3 +1,4 @@
+// LINT_TAG 53B0E3324A7961CF77F82FDBF0D800C7312FEC0D9FA95161E2D5220BBDE42FFF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -178,6 +179,8 @@ public class SupplierPerformanceBlendDAO {
             case COMMODITY:
                 sql.append("  AND (VR.COMM_REF = :COMMODITY) ");
                 break;
+            default:
+                break;
         }
         
         if (sYear.equals(eYear)) {
@@ -247,6 +250,8 @@ public class SupplierPerformanceBlendDAO {
                 break;
             case COMMODITY:
                 query.setParameter("COMMODITY", commodity);
+                break;
+            default:
                 break;
         }
         

@@ -29,10 +29,10 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 	  Execute Immediate
-	  'ALTER TABLE TCM_INV_STAT MODIFY DESCRIPTION VARCHAR2(80 CHAR) NULL';
+	  'ALTER TABLE TCM_INV_STAT MODIFY DESCRIPTION VARCHAR2(80 CHAR)';
 	  
 	  Execute Immediate
-	  'ALTER TABLE TCM_ALLOC_STAT MODIFY DESCRIPTION VARCHAR2(80 CHAR) NULL';
+	  'ALTER TABLE TCM_ALLOC_STAT MODIFY DESCRIPTION VARCHAR2(80 CHAR)';
 	   
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again

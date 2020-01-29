@@ -68,13 +68,12 @@
   <database-object>
     <create>
       
-        CREATE OR REPLACE EDITIONABLE TRIGGER "G_BIN_LOCATION_CODES_TRG" 
+        CREATE OR REPLACE TRIGGER "G_BIN_LOCATION_CODES_TRG" 
       BEFORE INSERT ON G_BIN_LOCATION_CODES
       FOR EACH ROW 
        WHEN ((NEW.G_BIN_LOCATION_CODES_PK IS NULL) OR (NEW.G_BIN_LOCATION_CODES_PK &lt; 1)) BEGIN
         :NEW.G_BIN_LOCATION_CODES_PK := G_BIN_LOCATION_CODES_SEQ.NEXTVAL; 
       END;
-      ALTER TRIGGER "G_BIN_LOCATION_CODES_TRG" ENABLE
     </create>
     <drop></drop>
     <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
