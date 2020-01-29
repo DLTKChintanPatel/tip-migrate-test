@@ -85,10 +85,20 @@ class TcmTransactionOutController extends ComponentController {
     }
 
     showLocateMaterialModal() {
+        let workOrderPromise = Promise.resolve();
         if (this.objectIsEmpty(this.currentRecord) /* || this.isNullOrEmpty(this.currentRecord.inventoryItemNumber */ ) {
-            this.showWarningMessage('INVALID_WO');
+            workOrderPromise = Promise.resolve({message: 'INVALID_WO'});
         } else {
-            console.log(this.currentRecord);
+            workOrderPromise = this.tcmTransactionOutService.getWorkOrder({
+                workOrder: this.currentRecord.workOrder,
+                businessUnit: this.userData.businessUnit
+            });
+        }
+        
+        return workOrderPromise.then(data => {
+        if(data.message) {
+            return this.showWarningMessage('INVALID_WO');
+        } else {
             let params = {
                 //"inventoryItemNumber": null,
                 //"lotCode": this.currentRecord.lotCode,
@@ -117,6 +127,7 @@ class TcmTransactionOutController extends ComponentController {
                 }
             });
         }
+        });
     }
 
     hideLocateMaterialModal() {
