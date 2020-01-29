@@ -1,4 +1,4 @@
-// LINT_TAG CC27C0E19AC350D640774C9F5609515DC03E3308254B4681D8D6DEF526A85120
+// LINT_TAG C41297EDACF79ACE8439ECF9DF296F59B954D80A3AE96BA0B0723678082EE931
 'use strict';
 
 class TreeListController {
@@ -146,5 +146,173 @@ export function getTreeListInstance(containerName) {
 //     $log.info( 'gridSelectRows' );
 //     getGridInstance( containerName ).selectRows( keys, preserve );
 // }
+
+export function initTreeStateStoring ( pageScope, treeListContainer, genericConfigName ) {
+    let config = {
+        "enabled":       true,
+        "savingTimeout": 5000,
+        "type":          'custom',
+        "customLoad":    () => {
+            return pageScope.dataService.getGridLayout( pageScope.getUser(), genericConfigName, null );
+        },
+        "customSave": ( e ) => {
+            return pageScope.dataService.setGridLayout( pageScope.getUser(), genericConfigName, null, e );
+        }
+    };
+    return config;
+}
+
+export function getTreeToolBarConfig ( thisGrid, pageScope, treeListContainer, genericConfigName, globalConfigList, lang, qyeryButton ) {
+    var dataGrid = thisGrid.component;
+    let configList = globalConfigList[treeListContainer] = [];
+    /**Uncomment following code for filter builder */
+    // let gridColumns = dataGrid._options.columns;
+    // let popup = $("#popupContainer").dxPopup({
+    //     title: "Filter Builder",
+    //     deferRendering: false,
+    //     contentTemplate: function($contentElement) {
+    //         filterBuilder = $("<div/>").dxFilterBuilder({
+    //             fields: gridColumns
+    //         }).appendTo($contentElement).dxFilterBuilder("instance");
+
+    //         $contentElement.dxScrollView({ direction: "both" });
+    //     },
+    //     onShowing: function() {
+    //         if(filterBuilder.option("value") != dataGrid.filter())
+    //             filterBuilder.option("value", dataGrid.filter());
+    //     },
+    //     toolbarItems: [
+    //         {
+    //             toolbar: "bottom",
+    //             location: "after",
+    //             widget: "dxButton",
+    //             options: {
+    //                 text: "OK",
+    //                 onClick: function(e) {
+    //                     var filter = filterBuilder.option("value");
+
+    //                     dataGrid.filter(filter);
+    //                     filterButton.option("type", filter ? "success" : "default");
+    //                     clearFilterButton.option("disabled", !filter);
+    //                     popup.hide();
+    //                 }
+    //             }
+    //         },
+    //         {
+    //             toolbar: "bottom",
+    //             location: "after",
+    //             widget: "dxButton",
+    //             options: {
+    //                 text: "Cancel",
+    //                 onClick: function(e) {
+    //                     popup.hide();
+    //                 }
+    //             }
+    //         }
+    //     ]
+    // }).dxPopup("instance");
+
+    var toolbar = [
+        {
+            "location": "after",
+            "widget":   "dxButton",
+            "options":  {
+                "hint":    lang.CLEAR_FILTERS,
+                "icon":    "clearformat",
+                "onClick": function ( e ) {
+                    dataGrid.clearFilter();
+                }
+            }
+        },
+        {
+            "location": "after",
+            "widget":   "dxSelectBox",
+            "options":  {
+                "width":         200,
+                "items":         configList,
+                "displayExpr":   "text",
+                "valueExpr":     "value",
+                // value: "config1",
+                "onInitialized": function ( e ) {
+                    pageScope.onInitializedGridConfigList( treeListContainer, genericConfigName, configList, e.component );
+                },
+                "onValueChanged": function ( e ) {
+                    pageScope.onValueChangedGridConfig( treeListContainer, dataGrid, e.value );
+                }
+            }
+        }, {
+            "location": "after",
+            "widget":   "dxButton",
+            "options":  {
+                "hint":    lang.SAVE_GRID_CONFIG,
+                "icon":    "save",
+                "onClick": function ( e ) {
+                    angular.element( '#' + treeListContainer + 'Config' ).modal( 'show' );
+                }
+            }
+        }, {
+            "location": "after",
+            "widget":   "dxButton",
+            "options":  {
+                "hint":    lang.DELETE_GRID_CONFIG,
+                "icon":    "trash",
+                "onClick": function ( e ) {
+                    pageScope.onGridConfigDeleteClick( treeListContainer );
+                }
+            }
+        }
+        /**Uncomment following code for filter builder */
+        // ,  {
+        //         location: "before",
+        //         widget: "dxButton",
+        //         options: {
+        //             text: "Filter Builder",
+        //             type: "success",
+        //             icon: "filter",
+        //             onClick: function(e) {
+        //                 popup.show();
+        //             },
+        //             onInitialized: function(e) {
+        //                 filterButton = e.component;
+        //             }
+        //         }
+        //     }, {
+        //         location: "before",
+        //         widget: "dxButton",
+        //         options: {
+        //             text: "Clear Filter",
+        //             onInitialized: function(e) {
+        //                 clearFilterButton = e.component;
+        //             },
+        //             onClick: function(e) {
+        //                 dataGrid.clearFilter();
+        //                 filterBuilder.option("value", null);
+        //                 e.component.option("disabled", true);
+        //                 filterButton.option("type", "default");
+        //             }
+        //         }
+        //     }
+    ];
+    if ( qyeryButton ) {
+        toolbar.push({
+            "location": "after",
+            "widget":   "dxButton",
+            "options":  {
+                "hint":    lang.QUERY_SUPPLIER_MASTER,
+                "icon":    "search",
+                "onClick": function ( e ) {
+                    pageScope.$state.go( 'app.suppliermaster.supplierquery' );
+                }
+            }
+        });
+        for ( var i = 0; i < toolbar.length; i++ ) {
+            thisGrid.toolbarOptions.items.unshift( toolbar[i] );
+        }
+    } else {
+        for ( var z = 0; z < toolbar.length; z++ ) {
+            thisGrid.toolbarOptions.items.unshift( toolbar[z] );
+        }
+    }
+}
 
 export default TreeListController;

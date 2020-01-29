@@ -1,10 +1,10 @@
-// LINT_TAG 62C542BA6D16AC37A39D51B83EBDF88266F03A36EA52C702E174D2389FA7134F
+// LINT_TAG 1AFCCC0113B1F1164C362DC559B800A6EA63CD14F2A07CAFEFBC28AE8BF175
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
 import TreeListController from '../../treeList/treeList.controller';
 import NodeViewController from '../../nodeView/nodeView.controller';
-import { treeListDoubleClick } from '../../treeList/treeList.controller';
+import { treeListDoubleClick, initTreeStateStoring, getTreeToolBarConfig } from '../../treeList/treeList.controller';
 
 class TcManageIndentureController extends TraceableConfigurationController {
     constructor (tcManageIndentureService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout, $compile ) {
@@ -17,7 +17,8 @@ class TcManageIndentureController extends TraceableConfigurationController {
         this.tcManageIndentureService = tcManageIndentureService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.traceableconfigurationdomain = traceableconfigurationdomain;
-        this.treeViewListGridContainer = 'treeViewListGridContainer';
+        this.tcManageIndentureContainer = this.enums.TC_MANAGE_INDENTURE_CONTAINER;
+        this.tcManageIndentureGenericName = this.enums.TC_MANAGE_INDENTURE_GENERIC_NAME;
         var self = this;
 
         //dynamic setting of column width
@@ -26,7 +27,7 @@ class TcManageIndentureController extends TraceableConfigurationController {
         this.showChartView = "true";
         this.nodeMap = {};
 
-        this.tcIndenturedGridContainer = "tcIndenturedGridContainer";
+        // this.tcIndenturedGridContainer = "tcIndenturedGridContainer";
         this.tcIndenturedGridList = traceableconfigurationdomain.manageIndenturedList.traceableIndenturedTreeView;
         this.tcIndenturedNodeList = traceableconfigurationdomain.manageIndenturedList.traceableIndenturedChartView;
         this.generateMap(this.tcIndenturedNodeList);
@@ -152,6 +153,13 @@ class TcManageIndentureController extends TraceableConfigurationController {
                 }
             }
         };
+        gridConfig.stateStoring = initTreeStateStoring( this, this.tcManageIndentureContainer, this.tcManageIndentureGenericName );
+        gridConfig.onToolbarPreparing = (e) => getTreeToolBarConfig(e,
+            this,
+            this.tcManageIndentureContainer,
+            this.tcManageIndentureGenericName,
+            this.gridConfigList,
+            this.vari[0]);
         return gridConfig;
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG B0AAF5F02F19DE31EBB00537C21AEF712008F7A21A6C558850E28175AA681382
+// LINT_TAG 5DF1E89D24784CE8C6AD88186F281668662B881DEEFF5A6D18CE616E770FFCA2
 /**
  * Base controller class
  */
@@ -6,6 +6,7 @@
 import $log from 'hlog';
 import lodash from 'lodash';
 import { getGridInstance, initGridStateStoring } from './grid/grid.controller';
+import { getTreeListInstance } from './treeList/treeList.controller';
 import GridController from './grid/grid.controller';
 import Enums from './common/enums';
 import { showInfoDrilldown } from './common/infoDrilldownForm/infoDrilldownForm.controller';
@@ -928,6 +929,76 @@ class ComponentController {
         }
 
         let gridSetting = getGridInstance(gridContainer).state();
+        //Create list of security group in which grid config is set as public
+        let securityGroups = [];
+        for (var element in self.securityGroups[gridContainer]) {
+            if (self.securityGroups[gridContainer][element]) {
+                securityGroups.push(element);
+            }
+        }
+        if (self.selectedGridLayoutConfig[gridContainer].isPublic && securityGroups.length == 0) {
+            this.warningMessage = this.lang.SELECT_SECURITY_GROUP;
+            angular.element('#' + gridContainer + 'Warn').modal('show');
+            return;
+        }
+        //Save the settings in database
+        self.dataService.updateGridLayoutCofig(self.getUser(), genericConfigName, self.selectedGridLayoutConfig[gridContainer].configPk, self.selectedGridLayoutConfig[gridContainer].configName, gridSetting, self.selectedGridLayoutConfig[gridContainer].isPublic, securityGroups).then(result => {
+            if (!result.data.message && result.data.success) {
+                let newConfig = {
+                    "configName":      self.selectedGridLayoutConfig[gridContainer].configName,
+                    "gUserSettingsPk": result.data.gUserSettingsPk,
+                    "isPublic":        self.selectedGridLayoutConfig[gridContainer].isPublic,
+                    "ldata":           gridSetting,
+                    "canEdit":         self.selectedGridLayoutConfig[gridContainer].canEdit,
+                    "securityGroups":  securityGroups
+                };
+                //Update the map with changed configuration
+                delete self.configListMap[gridContainer][result.data.gUserSettingsPk];
+                self.configListMap[gridContainer][result.data.gUserSettingsPk] = newConfig;
+                self.selectedGridLayoutConfig[gridContainer].configPk = result.data.gUserSettingsPk;
+
+                //If created config is new then add it in dropdown selection list
+                let found = false;
+                for (var elem in self.gridConfigList[gridContainer]) {
+                    if (self.gridConfigList[gridContainer][elem].value === self.selectedGridLayoutConfig[gridContainer].configPk) {
+                        found = true;
+                    }
+                }
+                if (!found) {
+                    self.gridConfigList[gridContainer].push({
+                        "value": self.selectedGridLayoutConfig[gridContainer].configPk,
+                        "text":  self.selectedGridLayoutConfig[gridContainer].configName
+                    });
+                    //Update the selectbox datasource
+                    self.selectBoxInstance[gridContainer].option("items", self.gridConfigList[gridContainer]);
+                    //Set current config as active in select box
+                    self.selectBoxInstance[gridContainer].option("value", self.selectedGridLayoutConfig[gridContainer].configPk);
+                }
+            }
+        });
+    }
+
+    saveTreeListConfigOkClick(confirm, gridContainer, genericConfigName, pageScope) {
+        angular.element('#' + gridContainer + 'Config').modal('hide');
+        angular.element('#' + gridContainer + 'SavePrompt').modal('hide');
+        let self = pageScope;
+        for (let config in self.configListMap[gridContainer]) {
+            if (self.configListMap[gridContainer][config].configName === self.selectedGridLayoutConfig[gridContainer].configName) {
+                if (!confirm) {
+                    this.warningMessage = this.lang.CONFIG_OVERWRITE_WARN;
+                    angular.element('#' + gridContainer + 'SavePrompt').modal('show');
+                    return;
+                } else {
+                    if (!self.configListMap[gridContainer][config].canEdit) {
+                        this.warningMessage = this.lang.CAN_NOT_CHANGE_WARN;
+                        angular.element('#' + gridContainer + 'Warn').modal('show');
+                        return;
+                    }
+                }
+            }
+        }
+
+        let gridSetting = getTreeListInstance(gridContainer).state();
         //Create list of security group in which grid config is set as public
         let securityGroups = [];
         for (var element in self.securityGroups[gridContainer]) {

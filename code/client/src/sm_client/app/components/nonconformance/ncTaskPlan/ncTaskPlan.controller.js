@@ -23,8 +23,12 @@ class NcTaskPlanController extends NonconformanceController {
         this.filter = $filter;
         this.parentScope = $scope.$parent.$parent.vm;
         this.canCompleteReopen = true;
+        this.ncDomainData = this.domain.getNcData();
         this.userData = this.dataService.getUser().getUserData();
         this.recordIsViewOnly = $stateParams.recordIsViewOnly != null ? $stateParams.recordIsViewOnly : true;//fromState Params
+        if (this.recordIsViewOnly == false && (this.ncDomainData.ncRecord.ncStatus == 'CLS' ||  this.ncDomainData.ncRecord.ncStatus == 'VD')) {
+            this.recordIsViewOnly = true;
+        }
         this.gridCanEdit = !this.recordIsViewOnly;
         this.isRowUpdated = false;
         this.currentRowIsReadOnly = false;
