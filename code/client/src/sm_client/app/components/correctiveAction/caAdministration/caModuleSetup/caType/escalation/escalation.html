@@ -54,9 +54,9 @@
                     </div>
                     <div class="col-sm-12">
                         <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.caTypeExt.notiTempltWarnUser"
-                            ng-change="vm.dataModified()" ng-disabled="vm.screenIsViewOnly"/>
+                            ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"/>
                         <span ng-click="vm.openNotificationTemplateFindForm('notiTempltWarnUser')"
-                            ng-hide="vm.screenIsViewOnly"
+                            ng-hide="vm.domain.isScreenReadOnly"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
@@ -112,9 +112,9 @@
                     </div>
                     <div class="col-sm-12">
                         <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.caTypeExt.notiTempltEscalation"
-                            ng-change="vm.dataModified()" ng-disabled="vm.screenIsViewOnly"/>
+                            ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"/>
                         <span ng-click="vm.openNotificationTemplateFindForm('notiTempltEscalation')"
-                            ng-hide="vm.screenIsViewOnly"
+                            ng-hide="vm.domain.isScreenReadOnly"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
