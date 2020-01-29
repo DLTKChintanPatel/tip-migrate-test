@@ -1,4 +1,4 @@
-// LINT_TAG B1450627D1242171EB1635A4ABB42CC44507522388055AAB8C77E51519DD4BE4
+// LINT_TAG DDCE2C5B1F5FFD6167B565B0E54969563376394E3B00DD22E4A0729BF3C3B5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.util.Date;
+import java.util.Objects;
 
 /**
  *
@@ -101,6 +102,45 @@ public class GInterfaceProfile extends DomainBase {
 
     public void setDateRevised(Date dateRevised) {
         this.dateRevised = dateRevised;
+    }
+
+    @Override
+    public int hashCode() {
+        int hash = 7;
+        hash = 89 * hash + Objects.hashCode(this.profileName);
+        hash = 89 * hash + Objects.hashCode(this.mrpType);
+        hash = 89 * hash + Objects.hashCode(this.mrpVersion);
+        hash = 89 * hash + Objects.hashCode(this.interfaceDbType);
+        hash = 89 * hash + Objects.hashCode(this.dbConnUrl);
+        hash = 89 * hash + Objects.hashCode(this.schemaName);
+        hash = 89 * hash + Objects.hashCode(this.schemaPassword);
+        hash = 89 * hash + Objects.hashCode(this.revisedBy);
+        hash = 89 * hash + Objects.hashCode(this.dateRevised);
+        return hash;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null) {
+            return false;
+        }
+        if (getClass() != obj.getClass()) {
+            return false;
+        }
+        final GInterfaceProfile other = (GInterfaceProfile) obj;
+        if (!Objects.equals(this.mrpType, other.mrpType)) {
+            return false;
+        }
+        if (!Objects.equals(this.mrpVersion, other.mrpVersion)) {
+            return false;
+        }
+        if (!Objects.equals(this.interfaceDbType, other.interfaceDbType)) {
+            return false;
+        }
+        return true;
     }
 
     

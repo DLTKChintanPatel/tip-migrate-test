@@ -1,4 +1,4 @@
-// LINT_TAG ABC0AD7B7835336224C37A7DA3D757CA9E961F69D8F6A3E73C707B1D8F5E406E
+// LINT_TAG 833A2ADAA5B3D505DB0B422F29EBF6BCA20DD192EB3C76FC9AF7B5F301730A05
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,8 +17,10 @@ import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
 import com.tiptech.tipqadatamodel.dto.GtProcessItemDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
@@ -55,7 +57,7 @@ public class GtProcessDAO extends BaseDAO {
     @Autowired
     private GtMasterDAO gtMasterDAO;
     
-    public List<GtProcessItemDTO> queryGtProcessList(List<String> buList, QueryOptionsDTO qOptions, String statusOptions, String inspStatus, String inspType) {
+    public List<GtProcessItemDTO> queryGtProcessList(List<String> buList, QueryOptionsDTO qOptions, String statusOptions, String inspStatus, String inspType, QueryRequestDTO req) {
         Session session = sessionFactory.getCurrentSession();
         
         List<GtProcessItemDTO> records = new ArrayList<>();
@@ -69,7 +71,12 @@ public class GtProcessDAO extends BaseDAO {
         sql.append("GT_CAL_RECORD.GTSN, \n");
         sql.append("GT_CAL_RECORD.START_DATE, \n");
         sql.append("GT_CAL_RECORD.COMPLETE_DATE, \n");
-        sql.append("GT_CAL_RECORD.CAL_DUE_DATE AS CR_CAL_DUE_DATE, \n");
+        //if inspection is in waiting status it should be looking at the gtMaster
+        if(!StringHelper.isNullorEmpty(req.getStatus()) && "W".equals(req.getStatus())) {
+            sql.append("GT_MASTER.CAL_DUE_DATE AS CR_CAL_DUE_DATE, \n"); 
+        } else {
+            sql.append("GT_CAL_RECORD.CAL_DUE_DATE AS CR_CAL_DUE_DATE, \n"); 
+        }
         sql.append("GT_CAL_RECORD.NEXT_CAL_DATE, \n");
         sql.append("GT_CAL_RECORD.END_LOGINID, \n");
         sql.append("GT_CAL_RECORD.V_NUMBER AS CR_V_NUMBER, \n");

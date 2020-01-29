@@ -1,4 +1,4 @@
-// LINT_TAG 68D9E6D60C0AD07CEABCDC9637E3A46DE08EA5652F1AA22CB38333EB7A2FC116
+// LINT_TAG 733BEDB218C15E3237CBBB2C4F03CF8BBEECE577EDBE286E5406D61577CE0BD4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfile;
 import java.util.Date;
+import java.util.Objects;
 import org.springframework.beans.BeanUtils;
 
 /**
@@ -18,7 +19,7 @@ public class InterfaceProfileToBuDTO extends GInterfaceProfile {
     private String businessUnit;
 
     public InterfaceProfileToBuDTO() {
-        
+        super();
     }
     
     public InterfaceProfileToBuDTO(GInterfaceProfile interfaceProfile, String businessUnit) {
@@ -47,5 +48,32 @@ public class InterfaceProfileToBuDTO extends GInterfaceProfile {
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
     }
+
+    @Override
+    public int hashCode() {
+        int hash = 7* (super.hashCode());
+        hash = 47 * hash + Objects.hashCode(this.businessUnit);
+        return hash;
+    }
+
+    @Override
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null) {
+            return false;
+        }
+        if (getClass() != obj.getClass()) {
+            return false;
+        }
+        final InterfaceProfileToBuDTO other = (InterfaceProfileToBuDTO) obj;
+        if (!Objects.equals(this.businessUnit, other.businessUnit)) {
+            return false;
+        }
+        return super.equals(obj);
+    }
+    
+    
 
 }

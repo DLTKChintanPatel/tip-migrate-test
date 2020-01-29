@@ -1,4 +1,4 @@
-// LINT_TAG 72E8F8349AB5A70200761BE423175B33E6ADB19B5C9AB4C50189285E75EF249F
+// LINT_TAG 8A23F4A1C32058723A683C5881908F7C61A799F97036A8C39365BE80E18E1A2C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentProcessRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AgentScheduleDTO;
+import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.util.AgentUtil;
@@ -94,8 +95,32 @@ public class AgentScheduleExecutor implements Runnable {
         }
         
         AgentScheduleDTO scheduleInfo = null;
+        List<InterfaceProfileToBuDTO> webInterfaceProfiles = interfaceDAO.getInterfaceProfilesForList(EnumTypes.MRP_TYPE.getAllMRPTypes());
+        if (webInterfaceProfiles == null || webInterfaceProfiles.isEmpty()) {
+            return;
+        }
+        boolean isValidWebAgent = false;
         for (AgentInfoDTO agent : agents) {    
-            try {      
+            try {
+                /** 
+                 * Logic to see if this is a Web Agent vs a thick client agent.
+                 * GD is using both web and thick client software now for different business units - hence this check would solve
+                 * and ensure Web does not update the thick client software schedule.
+                 */
+                isValidWebAgent = false;
+                for(InterfaceProfileToBuDTO webInterfaceProfile: webInterfaceProfiles) {
+                    if(agent.getBusinessUnit() != null && agent.getMrpType() != null && agent.getMrpVersion() != null &&
+                            agent.getBusinessUnit().equalsIgnoreCase(webInterfaceProfile.getBusinessUnit()) &&
+                            agent.getMrpType().equalsIgnoreCase(webInterfaceProfile.getMrpType()) &&
+                            agent.getMrpVersion().equalsIgnoreCase(webInterfaceProfile.getMrpVersion())
+                            ) {
+                        isValidWebAgent = true;
+                        break;
+                    }
+                }
+                if(!isValidWebAgent) {
+                    continue;
+                }
                 String scheduleType = AgentUtil.getScheduleType (agent);
                 String scheduleInterval = AgentUtil.getScheduleInterval (agent);
                 AgentProcessRequestDTO c = new AgentProcessRequestDTO(

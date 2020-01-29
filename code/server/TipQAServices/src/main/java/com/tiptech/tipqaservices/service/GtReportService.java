@@ -1,4 +1,4 @@
-// LINT_TAG 6A76047147141428781169D8E416F9C0A8C43E09977475DE351836584954820A
+// LINT_TAG 12D6484D483289F950AF3E7A4DC9FB02615C252BCE598FE34B8854751B35CDB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -544,7 +544,13 @@ public class GtReportService {
     public ReportResponseDTO generateGtLabel(GtCalResultRequestDTO request) throws JRException {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
-        String compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "gtLabel" + File.separator + "gtLabel.jasper";
+        String fileName;
+        if("v2".equals(request.getLabelType())) {
+            fileName = "gtLabel-0.5x1.5.jasper";
+        } else {
+            fileName = "gtLabel.jasper";
+        }
+        String compiledReportFilePath = webAppContextPath + "WEB-INF" + File.separator + "reports" + File.separator + "gtLabel" + File.separator + fileName;
         response = this.fillGtLabel(compiledReportFilePath, request);
         return response;
     }

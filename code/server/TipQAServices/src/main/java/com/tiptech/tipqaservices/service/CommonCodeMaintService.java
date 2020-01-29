@@ -1,4 +1,4 @@
-// LINT_TAG 12F6AD2C943B1791212661FC1A684BCDFE00F97822D0D606EC2D2B3A9171E15D
+// LINT_TAG C7C2162187266BA5FF10A70F9B2D15813D47F1DC8019EC4399DE820515A4054E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3906,7 +3906,7 @@ public class CommonCodeMaintService {
             sb.append(temp);
         }
 
-        List<GtProcessItemDTO> tlist = gtProcessDAO.queryGtProcessList(buList, qOptions, sb.toString(), req.getStatus(), req.getRadioChoice());
+        List<GtProcessItemDTO> tlist = gtProcessDAO.queryGtProcessList(buList, qOptions, sb.toString(), req.getStatus(), req.getRadioChoice(), req);
         for(GtProcessItemDTO item : tlist) {
             item.setInspStatus(req.getStatus());
         }

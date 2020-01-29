@@ -14,7 +14,6 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
-import java.net.URL;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
@@ -261,18 +260,15 @@ public class MainMenuActionListeners implements ActionListener {
             if(file.getName().toLowerCase().contains("tipqadatamodel")) {
                 Log.appendLog("Domain jar is found. \n");
                 Log.appendLog("Processing Domain jar. \n");
-                xmlFolderPath = Settings.directory+ "\\WEB-INF\\domainXmlFiles";
+                xmlFolderPath = System.getProperty("user.dir") + "\\domainXmlFiles";
                 if(Settings.os.contains("linux")) {
                     xmlFolderPath = xmlFolderPath.replaceAll("\\\\","/");
                 } 
-                File createDir = new File(xmlFolderPath);
-                boolean hasWritePermission = createDir.canWrite();
-                if(!hasWritePermission) {
-                    showError(Settings.os.contains("linux") ? Settings.ErrorMessage.PERMISSION_ERROR_LINUX.getValue() :
-                            Settings.ErrorMessage.PERMISSION_ERROR_WINDOWS.getValue() );
+                File xmlFolder = new File(xmlFolderPath);
+                if(!xmlFolder.exists()) {
+                    showError("Directory Not Found: " + xmlFolder);
                     return;
                 }
-                createDir.mkdirs();
                 final JarFile jar = new JarFile(file);
                 final Enumeration<JarEntry> entries = jar.entries();
                // Log.appendLog("Reading and copying hibernate files... \n");

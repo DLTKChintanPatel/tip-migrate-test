@@ -1,4 +1,4 @@
-// LINT_TAG 6CD0C506B712915A1AF7C979EF3C914EDAD7216E5DF78BA713C5638050D00235
+// LINT_TAG 1503B57149BF903E171FD68A377FC4E51549116E31D7E545E3F11ED8370AE9FF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -731,8 +731,9 @@ public class ShopFloorService {
 
                     // set it to make sure new SnSpecInstructions is saved
                     specificInstructionToSave.setSnSpecInstructionsPk(0);
-
+                        
                     specificInstructionToSave.setSpecInstRev(oldSpecInstruction.getSpecInstRev() + 1);
+                    specificInstructionToSave.setSpecInstMtsn(oldSpecInstruction.getSpecInstMtsn());
                     if(specificInstructionToSave.getSpecInstOrder() == null || specificInstructionToSave.getSpecInstOrder() <= 0L) {
                         specificInstructionToSave.setSpecInstOrder(1L);
                     }
@@ -842,10 +843,10 @@ public class ShopFloorService {
             }
             
             GManufacturingChangeRecord changeEvent = updateChangeEventForSpecInstruction(specificInstructionToSave);
-            shopFloorDAO.saveOrUpdateSpecificInstruction(specificInstructionToSave, true, changeEvent);
             GWorkOrders workOrder = workOrderDAO.getGWorkOrder(specificInstructionToSave.getWorkOrder(), businessUnits);
             if(workOrder != null && workOrder.getPlanNumber() != 0) {
                 workOrder.setPlanApprovalStatus("NEW");
+                specificInstructionToSave.setPlanApprovalStatus("NEW");
                 if(workOrder.getRouteRev() == null) {
                     workOrder.setRouteRev(0L);
                 }
@@ -854,6 +855,7 @@ public class ShopFloorService {
                 response.setPlanApprovalStatus("NEW");
             }
             
+            shopFloorDAO.saveOrUpdateSpecificInstruction(specificInstructionToSave, true, changeEvent);
             if (!isNull(specificInstructionToSave.getOperationCode()) && !isNull(specificInstructionToSave.getStepOrder()) && !isNull(specificInstructionToSave.getStepOrderSub())) {
                 GWorkOrderOperationSteps operationStep = workOrderDAO.getGWorkOrderOperationStep(specificInstructionToSave.getWorkOrder(), specificInstructionToSave.getOperationCode(), 
                         specificInstructionToSave.getStepOrder().toString(), specificInstructionToSave.getStepOrderSub().toString(), specificInstructionToSave.getBusinessUnit(), "");

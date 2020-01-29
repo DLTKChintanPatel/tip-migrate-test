@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.4.3.final using JasperReports Library version 6.4.3  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="gtTransactionOut" pageWidth="108" pageHeight="36" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="36" leftMargin="0" rightMargin="0" topMargin="1" bottomMargin="1" whenResourceMissingType="Error" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<property name="com.jaspersoft.studio.unit." value="mm"/>
+	<property name="com.jaspersoft.studio.unit.pageWidth" value="inch"/>
+	<property name="com.jaspersoft.studio.unit.pageHeight" value="inch"/>
+	<property name="com.jaspersoft.studio.unit.topMargin" value="mm"/>
+	<property name="com.jaspersoft.studio.unit.bottomMargin" value="mm"/>
+	<property name="com.jaspersoft.studio.unit.leftMargin" value="mm"/>
+	<property name="com.jaspersoft.studio.unit.rightMargin" value="mm"/>
+	<property name="com.jaspersoft.studio.unit.columnWidth" value="mm"/>
+	<property name="com.jaspersoft.studio.unit.columnSpacing" value="mm"/>
+	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<style name="BoldFont" isBold="true"/>
+	<parameter name="toolNum" class="java.lang.String"/>
+	<parameter name="locationCode" class="java.lang.String"/>
+	<parameter name="calDueDate" class="java.lang.String"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="toolNum" class="java.lang.String"/>
+	<field name="completeDate" class="java.util.Date"/>
+	<field name="nextCalDate" class="java.util.Date"/>
+	<field name="toolNumDesc" class="java.lang.String"/>
+	<group name="ReportContents" isReprintHeaderOnEachPage="true"/>
+	<title>
+		<band height="34">
+			<property name="com.jaspersoft.studio.unit.height" value="inch"/>
+			<textField>
+				<reportElement x="20" y="0" width="88" height="8" uuid="616d4d82-4041-40e7-8d81-3de225b7469b">
+					<property name="com.jaspersoft.studio.unit.height" value="inch"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{toolNum} != null ?  $F{toolNum} : " "]]></textFieldExpression>
+			</textField>
+			<textField pattern="MM/dd/yyyy" isBlankWhenNull="false">
+				<reportElement x="50" y="16" width="58" height="8" uuid="75914f0f-afcd-4461-986a-35ebb5613028">
+					<property name="com.jaspersoft.studio.unit.height" value="inch"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{completeDate} != null ?  $F{completeDate} : ""]]></textFieldExpression>
+			</textField>
+			<textField pattern="MM/dd/yyyy">
+				<reportElement x="50" y="24" width="58" height="8" uuid="a017fb88-78b1-44c2-a0ea-c3c90bd76ae1">
+					<property name="com.jaspersoft.studio.unit.height" value="inch"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{nextCalDate} != null ?  $F{nextCalDate} : ""]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="10" y="8" width="98" height="8" uuid="16042515-2e29-48fa-ad98-10ca039d121c">
+					<property name="com.jaspersoft.studio.unit.height" value="inch"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="6"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{toolNumDesc} != null ? $F{toolNumDesc} : " "]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="10" y="0" width="10" height="8" uuid="47e8b08b-6549-42c5-9f61-4adbfc593183">
+					<property name="com.jaspersoft.studio.unit.height" value="inch"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="6" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["ID: "]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="10" y="16" width="30" height="8" uuid="219a52b5-e27d-4a8b-a2b5-7b7c0d389072">
+					<property name="com.jaspersoft.studio.unit.height" value="inch"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="6" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Last Cal: "]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="10" y="24" width="30" height="8" uuid="c4ac8177-68cd-4cfa-979d-faf598d9045a">
+					<property name="com.jaspersoft.studio.unit.height" value="inch"/>
+				</reportElement>
+				<textElement textAlignment="Left" verticalAlignment="Middle">
+					<font size="6" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Next Cal: "]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+</jasperReport>
