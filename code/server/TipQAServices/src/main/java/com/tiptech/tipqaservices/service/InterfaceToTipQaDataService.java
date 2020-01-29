@@ -2030,6 +2030,8 @@ public class InterfaceToTipQaDataService {
                         workOrder.setRouteRev(workOrder.getRouteRev() + 1);*/
                         
                         if (!newRecord) {
+                            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                                "Work Order Record: " + workOrder.getWorkOrder() + " Updating Route Rev", logs);
                             workOrder.setRouteRev(workOrder.getRouteRev() + 1);
                             //Setting the work order's route revision
                             gWorkOrderOperationStepsDAO.updateWorkOrderRouteRev(workOrder.getWorkOrder(), workOrder.getBusinessUnit(), workOrder.getRouteRev());
