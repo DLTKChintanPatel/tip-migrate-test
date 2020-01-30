@@ -1,4 +1,4 @@
-// LINT_TAG 8F69AEFA2D2E4C50B22CFC844101DB8D03BADCE5DD2B0E49D79DA303A7C26590
+// LINT_TAG 3304CEBE0FDC2A6290B9933C35AA42230B4E5518AA51B72E69DA2AE4BBEA1C7B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1103,6 +1103,9 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     popUpTracebilityModal() {
+        if (this.partInfo) {
+            this.setTraceabilityDisabled(this.partInfo);
+        }
         if (!this.domain.isNcCreateInit) {
             if (this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncLotControlled == "T" && this.domain.ncData.ncRecord.ncSerials == "T") {
                 this.isTraceBySerial = true;
@@ -1155,7 +1158,11 @@ class NcIdentificationController extends NonconformanceController {
                     console.log(`SERIALS: ${JSON.stringify(self.workOrderSerials)}`);
                     if (foundSerial) {
                         self.isTraceBySerial = true;
-                        self.isTraceByLotDateHeat = false;
+                        if (self.isTraceByLotDateHeatDisabled) {
+                            self.isTraceByLotDateHeat = true;
+                        } else {
+                            self.isTraceByLotDateHeat = false;
+                        }
                         self.isTraceByNone = false;
                     } else if (this.partInfo) {
                         this.setTraceableByPart(this, this.partInfo);
@@ -1480,6 +1487,66 @@ class NcIdentificationController extends NonconformanceController {
         this.domain.setIsNcNonTraceble(this.isTraceByNone);
     }
 
+    traceByLotCancel() {
+        if (this.partInfo && this.partInfo.isValid) {
+            if (this.domain.ncTypeObject.invokeTraceControl == 'M' || this.domain.ncTypeObject.invokeTraceControl == 'P') {
+                if (this.partInfo.traceByLotCode == 'T' || this.partInfo.traceByDateCode == 'T' || this.partInfo.traceByHeatCode == 'T') {
+                    let failures = [];
+                    if (!this.traceByLotGridData || !this.traceByLotGridData.length) {
+                        if (this.partInfo.traceByLotCode == 'T') {
+                            failures.push(this.getVariMessage('LOT_CODE'));
+                        }
+                        if (this.partInfo.traceByDateCode == 'T') {
+                            failures.push(this.getVariMessage('DATE_CODE'));
+                        }
+                        if (this.partInfo.traceByHeatCode == 'T') {
+                            failures.push(this.getVariMessage('HEAT_CODE'));
+                        }
+                    } else {
+                        for (let item of this.traceByLotGridData) {
+                            if (this.partInfo.traceByLotCode == 'T') {
+                                if (!item.lotCode) {
+                                    if (failures.indexOf(this.getVariMessage('LOT_CODE')) == -1) {
+                                        failures.push(this.getVariMessage('LOT_CODE'));
+                                    }
+                                }
+                            }
+                            if (this.partInfo.traceByDateCode == 'T') {
+                                if (!item.dateCode) {
+                                    if (failures.indexOf(this.getVariMessage('DATE_CODE')) == -1) {
+                                        failures.push(this.getVariMessage('DATE_CODE'));
+                                    }
+                                }
+                            }
+                            if (this.partInfo.traceByHeatCode == 'T') {
+                                if (!item.heatCode) {
+                                    if (failures.indexOf(this.getVariMessage('HEAT_CODE')) == -1) {
+                                        failures.push(this.getVariMessage('HEAT_CODE'));
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    if (failures.length > 0) {
+                        let failureString = failures.join(', ');
+                        let template;
+                        if (this.domain.ncTypeObject.invokeTraceControl == 'P') {
+                            template = this.getVariMessage('PART_NUMBER_FOR_NC_REQUIRES_TRACEABLE_ELEMENTS_PREVENT');
+                            this.messageDialogBoxService.show(template.replace("%1%", failureString), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            template = this.getVariMessage('PART_NUMBER_FOR_NC_REQUIRES_TRACEABLE_ELEMENTS_WARN');
+                            this.messageDialogBoxService.show(template.replace("%1%", failureString), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                                if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    this.traceByLotOk();
+                                }
+                            });
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     traceByLotOk() {
         if (!this.traceByLotGridCanEdit) {
             angular.element('#traceByLot').modal('hide');
@@ -1500,6 +1567,30 @@ class NcIdentificationController extends NonconformanceController {
                 self.saveNcDataToDb();
             }
         });
+    }
+
+    traceBySerialCancel() {
+        if (this.partInfo && this.partInfo.isValid) {
+            if (this.domain.ncTypeObject.invokeTraceControl == 'M' || this.domain.ncTypeObject.invokeTraceControl == 'P') {
+                if (this.partInfo.traceBySerialNumber == 'T') {
+                    if (!this.traceBySerialGridData || !this.traceBySerialGridData.length) {
+                        let failureString = this.getVariMessage('SERIAL_NUMBER');
+                        let template;
+                        if (this.domain.ncTypeObject.invokeTraceControl == 'P') {
+                            template = this.getVariMessage('PART_NUMBER_FOR_NC_REQUIRES_TRACEABLE_ELEMENTS_PREVENT');
+                            this.messageDialogBoxService.show(template.replace("%1%", failureString), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            template = this.getVariMessage('PART_NUMBER_FOR_NC_REQUIRES_TRACEABLE_ELEMENTS_WARN');
+                            this.messageDialogBoxService.show(template.replace("%1%", failureString), this.enums.MESSAGE_DIALOG_BOX.YESNO).then(choice => {
+                                if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    this.traceBySerialOk();
+                                }
+                            });
+                        }
+                    }
+                }
+            }
+        }
     }
 
     traceBySerialOk() {
@@ -2292,6 +2383,18 @@ class NcIdentificationController extends NonconformanceController {
                     this.partInfoFromItemMaster(data.data.itemMaster);
                 }
             });
+        }
+    }
+
+    getItemMaster(partNumber) {
+        if (partNumber) {
+            let params = {
+                "partNumber":   partNumber,
+                "businessUnit": this.userData.businessUnit
+            };
+            return this.dataService.getItemMaster(params).then(data => data.data.itemMaster);
+        } else {
+            return this.$q.resolve(null);
         }
     }
 
@@ -3634,11 +3737,7 @@ class NcIdentificationController extends NonconformanceController {
                         this.ncRecord.ncModelNumber = data.modelNumber;
                         this.ncRecord.ncPartCriticality = data.partCriticalityCode;
 
-                        this.isTraceByLotDateHeatDisabled = (data.traceByLotCode == "T" || data.traceByHeatCode == "T" || data.traceByDateCode == "T") ? true : false;
-                        this.isTraceBySerialDisabled = (data.traceBySerialNumber == "T") ? true : false;
-                        if (this.isTraceByLotDateHeatDisabled || this.isTraceBySerialDisabled) {
-                            this.isTraceByNoneDisabled = true;
-                        }
+                        this.setTraceabilityDisabled(data);
 
                         this.ncRecord.ncSupplier = data.supplier;
                         this.ncRecord.siteCode = data.siteCode;
@@ -3647,6 +3746,20 @@ class NcIdentificationController extends NonconformanceController {
                         this.lookUpUIElementById.siteCode.isReadOnly = this.lookUpUIElementById.siteCode.isVisible == true ? true : this.lookUpUIElementById.siteCode.isReadOnly;
                     }
                 });
+        }
+    }
+
+    setTraceabilityDisabled (data) {
+        if (this.domain.ncTypeObject.invokeTraceControl == 'P') {
+            this.isTraceByLotDateHeatDisabled = (data.traceByLotCode == "T" || data.traceByHeatCode == "T" || data.traceByDateCode == "T") ? true : false;
+            this.isTraceBySerialDisabled = (data.traceBySerialNumber == "T") ? true : false;
+            if (this.isTraceByLotDateHeatDisabled || this.isTraceBySerialDisabled) {
+                this.isTraceByNoneDisabled = true;
+            }
+        } else {
+            this.isTraceByLotDateHeatDisabled = false;
+            this.isTraceBySerialDisabled = false;
+            this.isTraceByNoneDisabled = false;
         }
     }
 

@@ -1,10 +1,10 @@
-// LINT_TAG 787F8A60433C7C414706CD4A7F9984C0237EF8F3ACBC3C232C6F3010864CD774
+// LINT_TAG 508538F27266CA76DE6C9727ACB1F3D7E16792A708AF228E48268DE1A21C7FA3
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../../ncTypeSetup.controller';
 
 class ncTypeSetupIntegrationModuleController extends ncTypeSetupController {
-    constructor(ncTypeSetupIntegrationModuleService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout){
+    constructor(ncTypeSetupIntegrationModuleService, dataService, $state, nctypesetupdomain, $stateParams, $q, $scope, $timeout) {
         super('ncTypeSetupIntegrationModule', dataService, nctypesetupdomain, ncTypeSetupIntegrationModuleService, $state, $stateParams, $q, $scope, $timeout);
         // super.activate();
         this.dataService = dataService;
@@ -15,19 +15,19 @@ class ncTypeSetupIntegrationModuleController extends ncTypeSetupController {
         this.vari = this.dataService.returnLanguage();
         this.nmpOptions = [ {
             "id":   'N',
-            "name": this.vari[0].NMP_NO_MESSAGE 
+            "name": this.vari[0].NMP_NO_MESSAGE
         }, {
             "id":   'M',
-            "name": this.vari[0].NMP_MESSAGE 
+            "name": this.vari[0].NMP_MESSAGE
         }, {
             "id":   'P',
             "name": this.vari[0].NMP_PREVENT
         } ];
-        this.statusOptions = ['NEW','SPR','WCA','WPD','WD','WA','WCL'];
+        this.statusOptions = [ 'NEW', 'SPR', 'WCA', 'WPD', 'WD', 'WA', 'WCL' ];
         this.manageScreenAccess();
 
         let self = this;
-        
+
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         } );
@@ -43,48 +43,54 @@ class ncTypeSetupIntegrationModuleController extends ncTypeSetupController {
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
             self.manageScreenAccess();
         } );
+
+        if ($stateParams.focusId) {
+            $timeout(() => {
+                $(`#${$stateParams.focusId}`).focus();
+            }, 0);
+        }
     }
 
-    manageScreenAccess(){
-        this.screenIsViewOnly= false;
-        if(this.isNcTypeModuleViewOnly()){
+    manageScreenAccess() {
+        this.screenIsViewOnly = false;
+        if (this.isNcTypeModuleViewOnly()) {
             this.screenIsViewOnly = true;
         }
     }
 
-    useSerialFromSnEdit(val){
+    useSerialFromSnEdit(val) {
         this.domain.setEditedNcType('useSerialFromSn', val);
-        if(val == 'F'){
+        if (val == 'F') {
             this.domain.setNcTypeAndEditedType('forceSerialUse', 'F');
         }
     }
-    allowConfigUpdateRrEdit(val){
+    allowConfigUpdateRrEdit(val) {
         this.domain.setEditedNcType('allowConfigUpdateRr', this.domain.ncType.allowConfigUpdateRR);
-        if(val == 'F'){
+        if (val == 'F') {
             this.domain.setNcTypeAndEditedType('allowConfigUpdateNew', 'F');
             this.domain.setNcTypeAndEditedType('allowConfigUpdateWd', 'F');
-            this.domain.setNcTypeAndEditedType('allowConfigUpdateWcl','F');
-            this.domain.setNcTypeAndEditedType('allowConfigUpdateWo','F');
+            this.domain.setNcTypeAndEditedType('allowConfigUpdateWcl', 'F');
+            this.domain.setNcTypeAndEditedType('allowConfigUpdateWo', 'F');
         }
     }
 
-    usingCaTraceEdit(val){
+    usingCaTraceEdit(val) {
         this.domain.setEditedNcType('usingCaTrace', val);
-        if(val == 'F'){
+        if (val == 'F') {
             this.domain.setNcTypeAndEditedType('pventClsWOpnCa', 'F');
-            this.domain.setNcTypeAndEditedType('enablePartCostEvaluation','F');
+            this.domain.setNcTypeAndEditedType('enablePartCostEvaluation', 'F');
             this.enablePartCostEvaluationFalseExtend();
         }
     }
 
-    enablePartCostEvaluationEdit(val){
+    enablePartCostEvaluationEdit(val) {
         this.domain.setEditedNcType('enablePartCostEvaluation', val);
-        if(val == 'F'){
+        if (val == 'F') {
             this.enablePartCostEvaluationFalseExtend();
         }
     }
 
-    enablePartCostEvaluationFalseExtend(){        
+    enablePartCostEvaluationFalseExtend() {
         this.domain.setNcTypeAndEditedType('useTypeToCaTypeRel', 'F');
         this.domain.setNcTypeAndEditedType('partCost', null);
         this.domain.setNcTypeAndEditedType('pieceCostUsed', 'TP');
