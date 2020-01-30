@@ -944,7 +944,7 @@ public class CorrectiveActionService extends BaseDAO {
         }
         //Send email on assignedTo field change
         if(((!isNullorEmpty(caTaskPlanDTO.getAssignTo()) && caTaskPlanOrig.getAssignTo() !=null) && !caTaskPlanDTO.getAssignTo().equals(caTaskPlanOrig.getAssignTo())) || (!isNullorEmpty(caTaskPlanDTO.getAssignTo()) && isNullorEmpty(caTaskPlanOrig.getAssignTo()))){
-            notificationTemplateService.writeEmailRecordForCa(caRecord, "", false, caTaskPlanDTO.getAssignTo(), "");
+            notificationTemplateService.writeEmailRecordForCa(caRecord, "", "", false, caTaskPlanDTO.getAssignTo(), "");
             
         }
         //Clear escalation fields on clear of assigned to field
@@ -1833,7 +1833,7 @@ public class CorrectiveActionService extends BaseDAO {
                 } else {
                     //Update the subscribers of CA, it doesn't matter what we pass as loginIdToNotify
                     if("T".equals(caTypeObj.getUseEmailForCa())) {
-                        notificationTemplateService.writeEmailRecordForCa(correctObj, "", false, "", "");
+                        notificationTemplateService.writeEmailRecordForCa(correctObj, "", "", false, "", "");
                     }
                     
                 }
@@ -1886,7 +1886,7 @@ public class CorrectiveActionService extends BaseDAO {
                             caAppr.setAsmntOrder(new Long(0));
                             correctiveActionDAO.saveCaAppr(caAppr);
                         } else if ("T".equals(caTypeObj.getActivateParallelEmails()) && "T".equals(caTypeObj.getUseEmailForCa())) {
-                            notificationTemplateService.writeEmailRecordForCa(correctObj, "", false, "", "");
+                            notificationTemplateService.writeEmailRecordForCa(correctObj, "", "", false, "", "");
                         }
                         CaAppr caAppr = new CaAppr();
                         caAppr.setCasn(req.getCasn());
@@ -2029,7 +2029,7 @@ public class CorrectiveActionService extends BaseDAO {
                 updateCaRecordObjFields(correctObj, req.getNextState());
                 //Update the subscribers of CA, it doesn't matter what we pass as loginIdToNotify
                 if ("T".equals(caTypeObj.getUseEmailForCa())) {
-                    notificationTemplateService.writeEmailRecordForCa(correctObj, "", false, "", "");
+                    notificationTemplateService.writeEmailRecordForCa(correctObj, "", "", false, "", "");
                 }
                 break;
             default:
@@ -2159,7 +2159,7 @@ public class CorrectiveActionService extends BaseDAO {
             caTypeObj.setUseEmailForCa(gBusinessUnit.getUseEmailForCa());
         }
         if("T".equals(caTypeObj.getUseEmailForCa())) {
-            notificationTemplateService.writeEmailRecordForCa(correctiveActionRecord, caTypeObj.getNotiTempltReassigned(), false, "", req.getCcLoginId());
+            notificationTemplateService.writeEmailRecordForCa(correctiveActionRecord, caTypeObj.getNotiTempltReassigned(), req.getReassignComntText(), false, "", req.getCcLoginId());
         }
         
         return response;
@@ -2240,7 +2240,7 @@ public class CorrectiveActionService extends BaseDAO {
             }
         }
         if(sendEmail && "T".equals(caTypeObj.getUseEmailForCa())) {
-            notificationTemplateService.writeEmailRecordForCa(correctObj, caTypeObj.getNotiTempltReassigned(), false, assignedTo, "");
+            notificationTemplateService.writeEmailRecordForCa(correctObj, caTypeObj.getNotiTempltReassigned(), "", false, assignedTo, "");
         }
     }
 
@@ -3218,7 +3218,7 @@ public class CorrectiveActionService extends BaseDAO {
                 req.getComments(), userInfo.getLoginId(), fetched.getBusinessUnit());
         //Update the subscriber of CAs
         if("T".equals(caType.getUseEmailForCa())) {
-            notificationTemplateService.writeEmailRecordForCa(fetched, "", false, "", "");
+            notificationTemplateService.writeEmailRecordForCa(fetched, "", req.getComments(), false, "", "");
         }
         return response;
     }

@@ -1,5 +1,5 @@
-// LINT_TAG 41BCD440C9801A36A904FA00815521F43C4382EB7874FA5F0D335E279C8217AB
-// LINT_TAG 397EB83D69F042E7F3A9CEDBD7936EEB38186201FA674BB7F954FDE2C442A473
+// LINT_TAG 1703FCDE97A3C4EFF6B2A5BA88B03AA2C7DCF1C843CF407809E3C416FE540926
+// LINT_TAG 2B47762B1732BAFE292ED89E144416A6F7101762343DC674A47AD24F5A5D35C5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2015,7 +2015,7 @@ public class DMDocumentService {
             dmTypeExt.setUseEmailForDm(gBusinessUnit.getUseEmailForDm());
         }
         if("T".equals(dmTypeExt.getUseEmailForDm())) {
-            notificationTemplateService.writeEmailRecordForDm(dmDocumentRecord, dmTypeExt.getNotiTempltReassigned(), false);
+            notificationTemplateService.writeEmailRecordForDm(dmDocumentRecord, dmTypeExt.getNotiTempltReassigned(), req.getComments(), false);
         }
         
         return response;

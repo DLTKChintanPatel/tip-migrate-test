@@ -1,4 +1,4 @@
-// LINT_TAG A3FBB4D9EC861D1B795736BA939F1AE705713199C4E67D1F81DE072BFDF3CA96
+// LINT_TAG 352E0E949D998CE3B3BB38B18C4EA58A0904D34BD1FDB5F1F438D71C6782E9B7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -583,7 +583,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                             if (caEscalationRecord.getNextEscDate() != null && caEscalationRecord.getNextEscDate().compareTo(dateEscalationDue) == -1) {
                                 String templateDescription = caTypeHist.getNotiTempltEscalation();
                                 try {
-                                    emailResponse = notificationTemplateService.writeEmailRecordForCa(correctRecord, templateDescription, true, true);
+                                    emailResponse = notificationTemplateService.writeEmailRecordForCa(correctRecord, templateDescription, null, true, true);
                                     if(emailResponse != null && emailResponse.isSentSuccess()){
                                         correctRecord.setNextEscDate(dateEscalationDue);
                                         correctRecord.setLastEscLoginid(emailResponse.getLastSuccessfulSentId().getLoginid());
@@ -599,7 +599,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                         } else{
                             String templateDescription = caTypeHist.getNotiTempltWarnUser();
                             try {
-                                emailResponse = notificationTemplateService.writeEmailRecordForCa(correctRecord, templateDescription, false, false); 
+                                emailResponse = notificationTemplateService.writeEmailRecordForCa(correctRecord, templateDescription, null, false, false); 
                                 if(emailResponse != null && emailResponse.isSentSuccess()){
                                     correctRecord.setNextEscDate(dateEscalationDue);
                                     correctRecord.setRevision(correctRecord.getRevision() + 1);
@@ -712,7 +712,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                             if (dmEscalationRecord.getNextEscDate() != null && dmEscalationRecord.getNextEscDate().compareTo(dateEscalationDue) == -1) {
                                 String templateDescription = dmTypeHist.getDmTypeExtHist().getNotiTempltEscalation();
                                 try {
-                                    emailResponse = notificationTemplateService.writeEmailRecordForDm(dmDocumentRecord, templateDescription, true, true);
+                                    emailResponse = notificationTemplateService.writeEmailRecordForDm(dmDocumentRecord, templateDescription, null, true, true);
                                     if(emailResponse != null && emailResponse.isSentSuccess()){
                                         dmDocumentRecord.setNextEscDate(dateEscalationDue);
                                         dmDocumentRecord.setLastEscLoginid(emailResponse.getLastSuccessfulSentId().getLoginid());
@@ -726,7 +726,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                         } else{
                             String templateDescription = dmTypeHist.getDmTypeExtHist().getNotiTempltWarnUser();
                             try {
-                                emailResponse = notificationTemplateService.writeEmailRecordForDm(dmDocumentRecord, templateDescription, false, false);
+                                emailResponse = notificationTemplateService.writeEmailRecordForDm(dmDocumentRecord, templateDescription, null, false, false);
                                 if(emailResponse != null && emailResponse.isSentSuccess()){
                                     dmDocumentRecord.setNextEscDate(dateEscalationDue);
                                     dmDocumentRecord.setRevision(dmDocumentRecord.getRevision() + 1);
