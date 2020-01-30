@@ -875,6 +875,19 @@ class CaApprovalsController extends CorrectiveActionController {
         }
     }
 
+    drilldownRespFor(index) {
+        let datagrid = getGridInstance(this.caApprovalsGridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.findFormLoaded.infoDrillDown = true;
+                setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                    this.viewInfoDrilldown(data.presp, this.vari[0].RESPONSIBLE_APPRO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                }, 0);
+            });
+        }
+    }
+
     displayErrorMessage ( message ) {
         this.warningMessage = message;
         angular.element( '#warningMessCaAppr' ).modal( 'show' );

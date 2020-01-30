@@ -41,10 +41,16 @@ class caApprovalsService {
                 "sortOrder": "desc"
             },
             {
-                "alignment": 'center',
-                "dataField": 'presp',
-                "dataType":  'string',
-                "caption":   lang.RESPONSIBLE_APPRO
+                "alignment":    'center',
+                "dataField":    'presp',
+                "dataType":     'string',
+                "caption":      lang.RESPONSIBLE_APPRO,
+                "cellTemplate": (container, options) => {
+                    if (options.data.presp) {
+                        container.append(`${options.data.presp} `);
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownRespFor(${options.rowIndex})"></i>`)($scope));
+                    }
+                }
             },
             {
                 "alignment": 'center',

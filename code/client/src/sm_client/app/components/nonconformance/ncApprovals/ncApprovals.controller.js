@@ -1113,13 +1113,26 @@ class NcApprovalsController extends NonconformanceController {
     }
 
     drilldownApprovedBy(index) {
-        let datagrid = getGridInstance(this.ncActionHistoryGridContainer);
+        let datagrid = getGridInstance(this.ncApprovalsGridContainer);
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
                 this.findFormLoaded.infoDrillDown = true;
                 setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
-                    this.viewInfoDrilldown(data.approvedby, this.vari[0].APPROVED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                    this.viewInfoDrilldown(data.approvedby, this.vari[0].TRANSACTED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                }, 0);
+            });
+        }
+    }
+
+    drilldownRespFor(index) {
+        let datagrid = getGridInstance(this.ncApprovalsGridContainer);
+        let key = datagrid.getKeyByRowIndex(index);
+        if (key) {
+            datagrid.byKey(key).then(data => {
+                this.findFormLoaded.infoDrillDown = true;
+                setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+                    this.viewInfoDrilldown(data.presp, this.vari[0].RESP_FOR_APPROVAL, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
                 }, 0);
             });
         }
