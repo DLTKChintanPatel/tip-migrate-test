@@ -1,4 +1,4 @@
-// LINT_TAG E5AF118CB4A113F441A057742EFDFB35933106717C21845390D4FBD263306353
+// LINT_TAG 955523BDB2F74A8C530F62F91ECE691EEE6E7C54B388713A3A78FA430E588D16
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -28,7 +28,6 @@ import com.tiptech.tipqadatamodel.domain.AmRecord;
 import com.tiptech.tipqadatamodel.domain.AmRecordHist;
 import com.tiptech.tipqadatamodel.domain.AmType;
 import com.tiptech.tipqadatamodel.domain.AmTypeExt;
-import com.tiptech.tipqadatamodel.domain.CaTypeHist;
 import com.tiptech.tipqadatamodel.domain.ChIdentification;
 import com.tiptech.tipqadatamodel.domain.ChIdentificationAudit;
 import com.tiptech.tipqadatamodel.domain.ChType;
@@ -441,6 +440,12 @@ public class AccessControlService {
                         errorMessage += ":loginidsecuritygrouplist";
                     }
 
+                }
+                // check for valid default bu
+                GBusinessUnit dbu = businessUnitDao.getGBusinessUnit(acIdsDTO.getDfltBusinessUnit());
+                if (dbu == null) {
+                    isValid = false;
+                    errorMessage = "ENTER_VALID_DEFAULT_BU:loginiddetails";
                 }
             }
             
@@ -1011,7 +1016,9 @@ public class AccessControlService {
     }
     
     private void reassignCaForMassDoc(Session session, Correct correctObj, String businessUnit, CaTypeHistDTO caTypeObj, String assignedTo, boolean isProcessing, String whoModified) throws SQLException, Exception {
-        EnumTypes.EMAIL_TYPE emailType = EnumTypes.EMAIL_TYPE.ASSIGN;
+        //EnumTypes.EMAIL_TYPE emailType = EnumTypes.EMAIL_TYPE.ASSIGN;
+        logger.debug("reassignCaForMassDoc unused assignedTo: " + assignedTo);
+        logger.debug("reassignCaForMassDoc unused whoModified: " + whoModified);
         if ("T".equals(caTypeObj.getResetEscIfReassign()) || isProcessing) {
             correctObj.setLastEscLoginid("");
             //List all state in which escalation is required when processing or reassignment
@@ -1028,7 +1035,7 @@ public class AccessControlService {
                     Date dateToday = dateUtils.getCurrentDBDate();
                     correctObj.setNextEscDate(nextDateInRange.calculateNextDate(session, dateToday, escNotifyWa, businessUnit));
                 }
-                emailType = EnumTypes.EMAIL_TYPE.APPROVALS;
+                //emailType = EnumTypes.EMAIL_TYPE.APPROVALS;
             }
             if ("WFL".equals(correctObj.getCaStatus())) {
                 Integer escNotifyWFL = caTypeObj.getEscNotifyWfl();
