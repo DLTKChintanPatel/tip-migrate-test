@@ -137,7 +137,11 @@ class optionsController extends configurationInterface {
         //     return this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_EMAIL_TEMPLATE_OR_DEACTIVATE_EMAIL_NOTIFICATION, this.enums.MESSAGE_DIALOG_BOX.OK);
         // }
         let agentOptionsString = this.queryData.interfaceOptionsString;
-        let agentOptionsJson = JSON.parse(agentOptionsString);
+        let agentOptionsJson = {};
+        if (agentOptionsString != null && agentOptionsString != undefined && agentOptionsString != "") {
+            agentOptionsJson = JSON.parse(agentOptionsString);
+        }
+
         let allowedSnColumns = [ 'InvOrg',
             'WIPOperation',
             'WIPTransType',
@@ -240,7 +244,7 @@ class optionsController extends configurationInterface {
 
     notificationTemplateGridClickOK(template) {
         if (template) {
-            this.interfaceAgentOptionsData.emailTemplateWO = template.description;
+            this.interfaceAgentOptionsData.EmailTemplateWO = template.description;
             this.valueChanged();
         }
     }
