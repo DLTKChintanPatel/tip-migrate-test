@@ -686,7 +686,7 @@
 	<div class="row no-gutters">
 		<div class="col-xs-12 col-sm-12 col-lg-12 col-md-12">
 			<select id="{{vm.element.id}}" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-change="vm.element.ngChangeEvent()" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" 
-			ng-options="temp[vm.element.codePropertyName] as (temp[vm.element.codePropertyName] + ' - ' + (temp[vm.element.descriptionPropertyName] ? temp[vm.element.descriptionPropertyName] : '')) for temp in vm.element.dataSource[vm.element.dropdownselection]"
+			ng-options="temp[vm.element.codePropertyName] as ((temp[vm.element.codePropertyName] ? temp[vm.element.codePropertyName] + ' - ' : '') + (temp[vm.element.descriptionPropertyName] ? temp[vm.element.descriptionPropertyName] : '')) for temp in vm.element.dataSource[vm.element.dropdownselection]"
 			 ng-disabled="vm.element.isReadOnly"></select>
 		</div>
 	</div>
