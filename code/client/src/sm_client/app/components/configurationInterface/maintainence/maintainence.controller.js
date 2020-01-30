@@ -137,8 +137,15 @@ class maintainenceController extends configurationInterface {
                 this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgCustomerSitesData ? agentGridData.stgCustomerSitesData : [];
                 this.agentMaintenanceGrid[this.agentGrids[2].grid] = agentGridData.stgCustomerSiteContactsData ? agentGridData.stgCustomerSiteContactsData : [];
                 break;
+            case "Department":
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgDepartmentsData ? agentGridData.stgDepartmentsData : [];
+                break;
             case "ItemMaster":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgItemMasterData ? agentGridData.stgItemMasterData : [];
+                break;
+            case "Personnel":
+                this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgPersonnelData ? agentGridData.stgPersonnelData : [];
+                this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgPersonnelBumData ? agentGridData.stgPersonnelBumData : [];
                 break;
             case "POLine":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgPoLineItemData ? agentGridData.stgPoLineItemData : [];
@@ -348,6 +355,15 @@ class maintainenceController extends configurationInterface {
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].CUSTOMER_SITE_CONTACTS;
                 break;
+            case "Department":
+                agent = {
+                    "grid": "department"
+                };
+                this.agentGrids.push(agent);
+                this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
+                this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].DEPARTMENT;
+                break;
             case "ItemMaster":
                 agent = {
                     "grid": "itemMaster"
@@ -372,6 +388,22 @@ class maintainenceController extends configurationInterface {
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].LOT_TRANSACTIONS;
+                break;
+            case "Personnel":
+                agent = {
+                    "grid": "personnel"
+                };
+                this.agentGrids.push(agent);
+                this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
+                this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].PERSONNEL;
+                agent = {
+                    "grid": "personnelBum"
+                };
+                this.agentGrids.push(agent);
+                this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
+                this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].PERSONNEL_BUM;
                 break;
             case "POLine":
                 agent = {
@@ -596,12 +628,19 @@ class maintainenceController extends configurationInterface {
                 saveRequest.stgCustomerSitesData = toBeSavedOrUpdatedRows[1];
                 saveRequest.stgCustomerSiteContactsData = toBeSavedOrUpdatedRows[2];
                 break;
+            case "Department":
+                saveRequest.stgDepartmentsData = toBeSavedOrUpdatedRows[0];
+                break;
             case "ItemMaster":
                 saveRequest.stgItemMasterData = toBeSavedOrUpdatedRows[0];
                 break;
             case "Inventory":
                 saveRequest.stgSnTransactionsData = toBeSavedOrUpdatedRows[0];
                 saveRequest.stgLotTransactionsData = toBeSavedOrUpdatedRows[1];
+                break;
+            case "Personnel":
+                saveRequest.stgPersonnelData = toBeSavedOrUpdatedRows[0];
+                saveRequest.stgPersonnelBumData = toBeSavedOrUpdatedRows[1];
                 break;
             case "POLine":
                 saveRequest.stgPoLineItemData = toBeSavedOrUpdatedRows[0];
