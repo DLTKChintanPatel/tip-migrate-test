@@ -18,13 +18,13 @@
         </br>
         <div class="row margin-btn-rows">
 
-            <div class="col-sm-2 col-md-2" style="text-align:right; padding-top:8px">
+            <div class="col-sm-4 col-md-4" style="text-align:right; padding-top:8px">
                 <label class="wrap-lablel" style="width:170px;"
                     ng-attr-title="{{vm.vari[0].PURGE_SENT_RECORDS_OLDER_THAN}}">{{vm.vari[0].PURGE_SENT_RECORDS_OLDER_THAN}}</label>
             </div>
             <div class="col-sm-1 col-md-1" style="padding-left: 0;">
                 <div dx-number-box="{min:1, max:999, bindingOptions: { disabled: 'vm.screenIsViewOnly'} }"
-                    ng-change="vm.valueChanged()" ng-model="vm.TEmailOptions.SMTPEmailPurgeDays"></div>
+                    ng-change="vm.valueChanged()" ng-disabled="vm.screenIsViewOnly" ng-model="vm.TEmailOptions.SMTPEmailPurgeDays"></div>
             </div>
             <div class="col-sm-1 col-md-1" style="padding-left: 0; padding-top:8px">
                 <label class="wrap-lablel" style="width:170px;">{{vm.vari[0].DAYS}}</label>

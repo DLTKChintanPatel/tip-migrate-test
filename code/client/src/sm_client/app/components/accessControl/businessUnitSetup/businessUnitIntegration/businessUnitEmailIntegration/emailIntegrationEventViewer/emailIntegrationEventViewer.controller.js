@@ -24,6 +24,12 @@ class EmailIntegrationEventViewerController extends BusinessUnitEmailIntegration
         this.eventViewerEmailRecordGridConfig = this.getEventViewerEmailRecordGridConfig(this);
         this.messageDialogBoxService = messageDialogBoxService;
 
+        if (this.domain.accessType != "E") {
+            this.screenIsViewOnly = true;
+        } else {
+            this.screenIsViewOnly = false;
+        }
+
         $scope.$on('RECORD_CHANGED', (event, arg) => {
             this.getAgentDetailForEmail();
             this.getEmailMsg();

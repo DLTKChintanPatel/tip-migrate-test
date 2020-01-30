@@ -114,7 +114,7 @@
                     <input class="form-control" ng-disabled="true" ng-model="vm.agentInfoListEscalation.agentStatus" />
                 </div>
                 <div class="col-md-2">
-                    <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.refreshDataFields()"><i class="fa fa-refresh"></i></button>
+                    <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-disabled="vm.screenIsViewOnly" ng-click="vm.refreshDataFields()"><i class="fa fa-refresh"></i></button>
                 </div>
             </div>
             <div class="row margin-btn-rows">
