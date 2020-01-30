@@ -1,24 +1,24 @@
 <div class="white-bk">
     <div class = "row"> 
         <div class="col-md-2">
-            <button class="btn btn-default" ng-click="vm.getAgentMaintenanceGridData()">{{vm.vari[0].REFRESH}}</button>
+            <button class="btn btn-default" ng-disabled="vm.screenIsViewOnly" ng-click="vm.getAgentMaintenanceGridData()">{{vm.vari[0].REFRESH}}</button>
         </div>
         <div class="col-md-2">
-            <button class="btn btn-default" ng-disabled="vm.disableResendSelected()" ng-click="vm.saveAgentGridMaintenanceData(true,false)">{{vm.vari[0].RESEND_SELECTED}}</button>
+            <button class="btn btn-default" ng-disabled="vm.disableResendSelected() || vm.screenIsViewOnly" ng-click="vm.saveAgentGridMaintenanceData(true,false)">{{vm.vari[0].RESEND_SELECTED}}</button>
         </div>
         <div class="col-md-2">
-            <button class="btn btn-default" ng-disabled="vm.disablePurgeSelected()" ng-click="vm.saveAgentGridMaintenanceData(false,true)">{{vm.vari[0].PURGE_SELECTED}}</button>
+            <button class="btn btn-default" ng-disabled="vm.disablePurgeSelected() || vm.screenIsViewOnly" ng-click="vm.saveAgentGridMaintenanceData(false,true)">{{vm.vari[0].PURGE_SELECTED}}</button>
         </div>
         <div class="col-md-2">
             <label class="switch">
-                <input id="pending" type="checkbox" ng-click="vm.toggleShowPendingRecords()" ng-checked="vm.showPendingRecords" />
+                <input id="pending" type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-click="vm.toggleShowPendingRecords()" ng-checked="vm.showPendingRecords" />
                 <span class="slider round"></span>
             </label>
             <label>{{vm.vari[0].PENDING}}</label>
         </div>
         <div class="col-md-2">
             <label class="switch">
-                <input id="sent" type="checkbox" ng-click="vm.toggleShowSentRecords()"
+                <input id="sent" type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-click="vm.toggleShowSentRecords()"
                  ng-checked="vm.showSentRecords" />
                 <span class="slider round"></span>
             </label>
@@ -26,7 +26,7 @@
         </div>
         <div class="col-md-2">
             <label class="switch">
-                <input id="errors" type="checkbox" ng-click="vm.toggleShowErrorRecords()" ng-checked="vm.showErrorRecords" />
+                <input id="errors" type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-click="vm.toggleShowErrorRecords()" ng-checked="vm.showErrorRecords" />
                 <span class="slider round"></span>
             </label>
             <label>{{vm.vari[0].ERRORS}}</label>

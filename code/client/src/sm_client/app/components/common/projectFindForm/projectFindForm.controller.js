@@ -1,4 +1,4 @@
-// LINT_TAG 2C92204094FD30C853D10D8DF10EB408881AC4D4A3B417EC33CD01CC8185B39B
+// LINT_TAG CD7E2C73C92F78D96430BD442636749BF4EBD34A65F279AAE4D774BCE47C8162
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -74,12 +74,11 @@ class ProjectFindFormController {
             $log.info('onContentReady');
             superOnContentReady(e);
             if ( multiSelect ) {
-                getGridInstance( this.projectListGridContainer ).option( 'selection.mode', 'multiple' );
+                e.component.option( 'selection.mode', 'multiple' );
             } else {
-                getGridInstance( this.projectListGridContainer ).option( 'selection.mode', 'single' );
+                e.component.option( 'selection.mode', 'single' );
             }
-            var dataGrid = getGridInstance(this.projectListGridContainer);
-            var keys = dataGrid.getSelectedRowKeys();
+            var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
                 this.projectRowData = e.component.getSelectedRowsData(0)[0];
@@ -102,37 +101,37 @@ class ProjectFindFormController {
             {
                 "alignment": 'center',
                 "dataField": 'project',
-                "caption":   'Project'
+                "caption":   lang.PROJECT
             },
             {
                 "alignment": 'center',
                 "dataField": 'projectDesc',
-                "caption":   'Project Description'
+                "caption":   lang.PROJECT_DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'contract',
-                "caption":   'Contract'
+                "caption":   lang.CONTRACT
             },
             {
                 "alignment": 'center',
                 "dataField": 'contractType',
-                "caption":   'Contract Type'
+                "caption":   lang.CONTRACT_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'priorityRating',
-                "caption":   'Priority Rating'
+                "caption":   lang.PRIORITY_RATING
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   'Business Unit'
+                "caption":   lang.BUSINESS_UNIT
             },
             {
                 "alignment": 'center',
                 "dataField": 'appliesToFracas',
-                "caption":   'Applies To FRACAS'
+                "caption":   lang.APPLIES_TO_FRACAS
             },
         ];
         return columns;

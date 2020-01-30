@@ -1,4 +1,4 @@
-// LINT_TAG 1088CE93A80EB26305148CD18B74CF379C2F3D0D49D62390D578A7DB9C46FCEF
+// LINT_TAG D0182CE70671BC975C129313421520A6487AC7E0A1E53757830AD7FC5CD0F20
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -88,6 +88,8 @@ class ReassigneeFindFormController {
             } else if (fromModuleScreen == "NC_APPROVALS") {
                 parentScope.createNCApprovalGroup(this.userData.loginId);
             }
+        } else if (fromModuleScreen.startsWith("QB-")) {
+            parentScope.approvalGroupFindFormGridClickCancel();
         } else {
             angular.element('#reassignModel').modal('show');
         }
@@ -591,6 +593,10 @@ class ReassigneeFindFormController {
                     this.newWhoResp = assigneeRowData.loginId;
                 }
             }
+            if (fromModuleScreen.startsWith("QB-")) {
+                parentScope.approvalGroupFindFormGridClickOK(multiResults);
+                return;
+            }
             this.validateAssignee().then( () => {
                 $("#newAssigneeId").css("border-color", "");
                 this.errorShow = false;
@@ -905,6 +911,9 @@ export function openPersonApprovalGroupModal(pageScope, fromModule, approvalOnly
         default:
             funcModule = fromModule;
             break;
+    }
+    if (fromModule.startsWith("QB-")) {
+        funcModule = fromModule.substring(3, fromModule.length);
     }
     viewApprovalGroupOnly = approvalOnly;
     if (approvalOnly) {

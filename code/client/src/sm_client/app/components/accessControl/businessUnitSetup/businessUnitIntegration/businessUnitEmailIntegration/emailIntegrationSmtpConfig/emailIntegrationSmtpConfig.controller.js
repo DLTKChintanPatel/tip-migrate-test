@@ -24,6 +24,11 @@ class EmailIntegrationSmtpConfigController extends BusinessUnitEmailIntegrationC
 
         this.getAgentDetailForEmail();
         this.getAgentServerList();
+        if (this.domain.accessType != "E") {
+            this.screenIsViewOnly = true;
+        } else {
+            this.screenIsViewOnly = false;
+        }
     }
 
     valueChanged() {
