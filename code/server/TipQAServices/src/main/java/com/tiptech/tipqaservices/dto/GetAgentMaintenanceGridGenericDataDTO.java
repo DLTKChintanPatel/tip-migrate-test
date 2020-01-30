@@ -1,4 +1,4 @@
-// LINT_TAG AB13BF687820744AA96EAB29DE76BD4B347FC1E18C0C78466DA23E5C031E85A
+// LINT_TAG C5BC073F5799E72C0AC033646467DA73595D0D8237F987DBCC37971BC70611CB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -36,6 +36,7 @@ import com.tiptech.tipqadatamodel.domain.StgVendor;
 import com.tiptech.tipqadatamodel.domain.StgVendorSites;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrderOperationSteps;
+import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
 
 import java.util.List;
 
@@ -69,6 +70,7 @@ public class GetAgentMaintenanceGridGenericDataDTO {
     private List<StgDepartment> stgDepartmentsData;
     private List<StgPersonnel> stgPersonnelData;
     private List<StgPersonnelBum> stgPersonnelBumData;
+    private List<StgWorkOrderRouteHeader> stgWorkOrderRouteHeaderData;
     
     
     //Outbound agent data
@@ -317,5 +319,13 @@ public class GetAgentMaintenanceGridGenericDataDTO {
 
     public void setStgPersonnelBumData(List<StgPersonnelBum> stgPersonnelBumData) {
         this.stgPersonnelBumData = stgPersonnelBumData;
+    }
+
+    public List<StgWorkOrderRouteHeader> getStgWorkOrderRouteHeaderData() {
+        return stgWorkOrderRouteHeaderData;
+    }
+
+    public void setStgWorkOrderRouteHeaderData(List<StgWorkOrderRouteHeader> stgWorkOrderRouteHeaderData) {
+        this.stgWorkOrderRouteHeaderData = stgWorkOrderRouteHeaderData;
     }
 }

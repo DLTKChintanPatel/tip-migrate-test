@@ -1,4 +1,4 @@
-// LINT_TAG 5C9448D86C5E1BBF0155290396CAB2A0E0539BB36AB5A975297205F5CAD31E82
+// LINT_TAG D2AB65A8163E1F58F4F0B406DD954587D19D941F9C87C7696C19CCEA4F7084DB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -46,6 +46,7 @@ import com.tiptech.tipqadatamodel.domain.StgVendor;
 import com.tiptech.tipqadatamodel.domain.StgVendorSites;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrderOperationSteps;
+import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
 import com.tiptech.tipqadatamodel.domain.TEmailOptions;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentInfoListResponseDTO;
@@ -600,9 +601,11 @@ public class InterfaceService {
                 break;
             case "WorkOrder":
                 columnsSet1 = getAgentMaintenanceGridColumns(StgWorkOrder.class,"workOrder");
-                columnsSet2 = getAgentMaintenanceGridColumns(StgWorkOrderOperationSteps.class,"workOrderOperationSteps");
+                columnsSet2 = getAgentMaintenanceGridColumns(StgWorkOrderRouteHeader.class, "workOrderRouteHeader");
+                columnsSet3 = getAgentMaintenanceGridColumns(StgWorkOrderOperationSteps.class,"workOrderOperationSteps");
                 classes.add(columnsSet1);
                 classes.add(columnsSet2);
+                classes.add(columnsSet3);
                 break;
             //OutBound Agents
             case "ASLOut":
@@ -1527,6 +1530,36 @@ public class InterfaceService {
         }
         return stgSerialNumList;
     }
+    
+    public List<StgWorkOrderRouteHeader> filterStgWorkOrderRouteHeaderDataByHostMrpType(List<StgWorkOrderRouteHeader> stgWorkOrderRouteHeaderList, 
+            List<StgWorkOrder> stgWorkOrderList){
+        
+        List<StgWorkOrderRouteHeader> filterStgWorkOrderRouteHeaderList = new ArrayList<>();
+        for(StgWorkOrderRouteHeader stgWorkOrderRouteHeader : stgWorkOrderRouteHeaderList){
+            for(StgWorkOrder stgWorkOrder : stgWorkOrderList) {
+                if(stgWorkOrderRouteHeader.getWorkOrder().equals(stgWorkOrder.getWorkOrder()) && stgWorkOrderRouteHeader.getBusinessUnit().equals(stgWorkOrder.getBusinessUnit())){
+                    filterStgWorkOrderRouteHeaderList.add(stgWorkOrderRouteHeader);
+                    break;
+                }
+            }
+        }
+        return filterStgWorkOrderRouteHeaderList;
+    }
+    
+    public List<StgWorkOrderOperationSteps> filterStgWorkOrderOperationStepDataByHostMrpType(List<StgWorkOrderOperationSteps> stgWorkOrderOperationStepsList, 
+            List<StgWorkOrderRouteHeader> stgWorkOrderRouteHeaderList){
+        
+        List<StgWorkOrderOperationSteps> filterStgWorkOrderOperationStepList = new ArrayList<>();
+        for(StgWorkOrderOperationSteps stgWorkOrderOperationSteps : stgWorkOrderOperationStepsList){
+            for(StgWorkOrderRouteHeader stgWorkOrderRouteHeader : stgWorkOrderRouteHeaderList) {
+                if(stgWorkOrderRouteHeader.getWorkOrderRouteHeaderId() == stgWorkOrderOperationSteps.getWorkOrderRouteHeaderId()){
+                    filterStgWorkOrderOperationStepList.add(stgWorkOrderOperationSteps);
+                    break;
+                }
+            }
+        }
+        return filterStgWorkOrderOperationStepList;
+    }
 
     public List<StgPersonnelBum> filterStgBumDataByHostMrp(List<StgPersonnelBum> stgPersonnelBums, List<StgPersonnel> stgPersonnels) {
         List<StgPersonnelBum> filteredPersonnelBumList = new ArrayList<>();
@@ -1637,8 +1670,12 @@ public class InterfaceService {
                 case "WorkOrder":
                     List<StgWorkOrder> stgWorkOrderData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgWorkOrder.class, businessUnit, hostMrpType ,statuses, boundType, null);
                     gridResults.setStgWorkOrderData(stgWorkOrderData);
+                    List<StgWorkOrderRouteHeader> stgWorkOrderRouteHeaderData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgWorkOrderRouteHeader.class, businessUnit, hostMrpType, statuses, boundType, null);
+                    List<StgWorkOrderRouteHeader> filteredStgWorkOrderRouteHeader = filterStgWorkOrderRouteHeaderDataByHostMrpType(stgWorkOrderRouteHeaderData, stgWorkOrderData);
+                    gridResults.setStgWorkOrderRouteHeaderData(filteredStgWorkOrderRouteHeader);
                     List<StgWorkOrderOperationSteps> stgWorkOrderOperationStepData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgWorkOrderOperationSteps.class, businessUnit, null ,statuses, boundType, null);
-                    gridResults.setStgWorkOrderOperationSteps(stgWorkOrderOperationStepData);
+                    List<StgWorkOrderOperationSteps> filteredStgWorkOrderOperationStep = filterStgWorkOrderOperationStepDataByHostMrpType(stgWorkOrderOperationStepData, filteredStgWorkOrderRouteHeader);
+                    gridResults.setStgWorkOrderOperationSteps(filteredStgWorkOrderOperationStep);
                     break;
                 case "ASLOut":
                     List<GHostVendorPartStatus> gHostVendorPartStatusData = interfaceDAO.getStgGridDataByBuAndHostMrpType(GHostVendorPartStatus.class, businessUnit, hostMrpType, statuses, boundType, null);
