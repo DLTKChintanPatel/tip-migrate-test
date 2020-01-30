@@ -1,4 +1,4 @@
-// LINT_TAG 8728568EAA854B9853A4F513AF06106E12178B860F2FA215693B85CC09C896CF
+// LINT_TAG 3C9180A3939BA6C1037AFDC912FAD829948AD3801C9C8F1CD04F7321C1570C8B
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -96,6 +96,7 @@ class PoNumberFindFormController {
     }
 
     getPoNumberListGridConfig () {
+        let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getPoNumberListGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
@@ -108,17 +109,21 @@ class PoNumberFindFormController {
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady' );
             superOnContentReady( e );
-            var dataGrid = getGridInstance( this.poNumberListGridContainer );
-            var keys = dataGrid.getSelectedRowKeys();
+            if (self.multi) {
+                e.component.option( 'selection.mode', 'multiple' );
+            } else {
+                e.component.option( 'selection.mode', 'single' );
+            }
+            var keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 ) {
                 e.component.selectRowsByIndexes( 0 );
-                this.poNumberRowData = e.component.getSelectedRowsData( 0 )[0];
+                self.poNumberRowData = e.component.getSelectedRowsData( 0 )[0];
             }
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             this.poNumberRowData = e.data;
-            if (gridDoubleClick(e)) {
+            if (!self.multi && gridDoubleClick(e)) {
                 this.timeout(() => {
                     this.clickPoNumberOkFunction();
                 }, 0);
@@ -201,10 +206,11 @@ class PoNumberFindFormController {
     }
 }
 
-export function openPoNumberFindForm ( pageScope ) {
-    angular.element( '#fponumQuery' ).trigger( 'click' );
+export function openPoNumberFindForm ( pageScope, multi ) {
     parentScope = pageScope;
     modalScope.isSupplierSiteReadOnly = false;
+    modalScope.multi = multi;
+    angular.element( '#fponumQuery' ).trigger( 'click' );
     if (parentScope.name == "smAssociatedDocuments") {
         modalScope.findForm.supplier = parentScope.domain.currentSupplierNumber;
         modalScope.findForm.siteCode = parentScope.domain.currentSiteCode;
@@ -214,6 +220,7 @@ export function openPoNumberFindForm ( pageScope ) {
             modalScope.findForm.supplier = parentScope.userData.restrictSupplier;
         }
     }
+    modalScope.setGridMulti(multi);
 }
 
 export default PoNumberFindFormController;

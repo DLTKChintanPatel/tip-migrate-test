@@ -1,10 +1,11 @@
-// LINT_TAG BBA7C611D507F90A6B5ED16ED7C37F134E478AB5E77B3E7318D60CE872DD6C2B
+// LINT_TAG 16227A70338A7278227958B3D8789101027C096ACF46E7CC21CF0F8298E2B637
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 
 var parentScope = {};
+var pgff;
 
 class ProductGroupFindFormController {
     constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
@@ -16,6 +17,7 @@ class ProductGroupFindFormController {
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
+        pgff = this;
     }
 
     initialize() {
@@ -55,6 +57,7 @@ class ProductGroupFindFormController {
     }
 
     getProductGroupListGridConfig() {
+        let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.getProductGroupListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
@@ -70,19 +73,23 @@ class ProductGroupFindFormController {
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
             superOnContentReady(e);
-            var dataGrid = getGridInstance(this.productGroupListGridContainer);
-            var keys = dataGrid.getSelectedRowKeys();
+            if ( pgff.multi ) {
+                e.component.option( 'selection.mode', 'multiple' );
+            } else {
+                e.component.option( 'selection.mode', 'single' );
+            }
+            var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
-                this.productGroupRowData = e.component.getSelectedRowsData(0)[0];
+                self.productGroupRowData = e.component.getSelectedRowsData(0)[0];
             }
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            this.productGroupRowData = e.data;
+            self.productGroupRowData = e.data;
             if (gridDoubleClick(e)) {
-                this.timeout(() => {
-                    this.clickProductGroupOkFunction();
+                self.timeout(() => {
+                    self.clickProductGroupOkFunction();
                 }, 0);
             }
         };
@@ -94,17 +101,17 @@ class ProductGroupFindFormController {
             {
                 "alignment": 'center',
                 "dataField": 'productGroup',
-                "caption":   'Product Group'
+                "caption":   lang.PRODUCT_GROUP
             },
             {
                 "alignment": 'center',
                 "dataField": 'productGroupDesc',
-                "caption":   'Description'
+                "caption":   lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   'Business Unit'
+                "caption":   lang.BUSINESS_UNIT
             }
 
         ];
@@ -130,9 +137,10 @@ class ProductGroupFindFormController {
     }
 }
 
-export function openProductGroupFindForm(pageScope) {
+export function openProductGroupFindForm(pageScope, multi) {
     angular.element('#fprodgrpQuery').trigger('click');
     parentScope = pageScope;
+    pgff.multi = multi;
     // console.log(parentScope.getMultiPartObjectFromThis(fieldName));
 }
 
