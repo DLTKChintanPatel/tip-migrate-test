@@ -1,4 +1,4 @@
-// LINT_TAG CE09275A7CCD43A2138CEC04DB00E876B313285EAFE28B4C4756BCB2FFF4D0F8
+// LINT_TAG 8C85E6F21D1D8EB97E48BF7331EC1EFCC846221DF4F2F990C516649178051A82
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,9 +7,9 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AgentOptions;
-import com.tiptech.tipqadatamodel.domain.GAgentStatus;
 import com.tiptech.tipqadatamodel.domain.GAgentOverwriteSettings;
 import com.tiptech.tipqadatamodel.domain.GAgentServers;
+import com.tiptech.tipqadatamodel.domain.GAgentStatus;
 import com.tiptech.tipqadatamodel.domain.GCommCode;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GHostInfo;
@@ -26,6 +26,7 @@ import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
+import com.tiptech.tipqadatamodel.domain.StgPersonnel;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
@@ -866,7 +867,7 @@ public class InterfaceDAO {
         return response;
     }
     
-    public <T> List<T> getStgGridDataByBuAndHostMrpType(Class<T> domain, String businessUnit, String hostMrpType, List<String> statuses, String boundType,String moduleCode) {
+    public <T> List<T> getStgGridDataByBuAndHostMrpType(Class<T> domain, String businessUnit, String hostMrpType, List<String> statuses, String boundType,String moduleCode)  {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<T> criteria = builder.createQuery(domain);
@@ -899,7 +900,11 @@ public class InterfaceDAO {
         if(moduleCode != null) {
             predicates.add(builder.in(root.get("moduleCode")).value(moduleCode));
         }
-        predicates.add(builder.in(root.get("businessUnit")).value(businessUnit));
+        String businessUnitField = "businessUnit";
+        if(domain == StgPersonnel.class) {
+            businessUnitField = "dfltBusinessUnit";
+        }
+        predicates.add(builder.in(root.get(businessUnitField)).value(businessUnit));
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<T> response = session.createQuery(criteria).list();
         return response;

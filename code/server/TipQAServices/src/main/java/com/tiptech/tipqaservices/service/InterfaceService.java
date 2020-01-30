@@ -1,4 +1,4 @@
-// LINT_TAG 2A15789D5B671922BB8703C151AF692423B618DA378F71366CA4E16DAEDC975F
+// LINT_TAG 5C9448D86C5E1BBF0155290396CAB2A0E0539BB36AB5A975297205F5CAD31E82
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -28,9 +28,12 @@ import com.tiptech.tipqadatamodel.domain.StgCommCode;
 import com.tiptech.tipqadatamodel.domain.StgCustomer;
 import com.tiptech.tipqadatamodel.domain.StgCustomerSiteContacts;
 import com.tiptech.tipqadatamodel.domain.StgCustomerSites;
+import com.tiptech.tipqadatamodel.domain.StgDepartment;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.domain.StgLotTransactions;
 import com.tiptech.tipqadatamodel.domain.StgOperation;
+import com.tiptech.tipqadatamodel.domain.StgPersonnel;
+import com.tiptech.tipqadatamodel.domain.StgPersonnelBum;
 import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
 import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
 import com.tiptech.tipqadatamodel.domain.StgProject;
@@ -547,6 +550,10 @@ public class InterfaceService {
                 classes.add(columnsSet2);
                 classes.add(columnsSet3);
                 break;
+            case "Department":
+                columnsSet1 = getAgentMaintenanceGridColumns(StgDepartment.class, "department");
+                classes.add(columnsSet1);
+                break;
             case "ItemMaster":
                 columnsSet1 = getAgentMaintenanceGridColumns(StgItemMaster.class,"itemMaster");
                 classes.add(columnsSet1);
@@ -554,6 +561,12 @@ public class InterfaceService {
             case "Inventory":
                 columnsSet1 = getAgentMaintenanceGridColumns(StgSnTransactions.class,"snTransactions");
                 columnsSet2 = getAgentMaintenanceGridColumns(StgLotTransactions.class, "lotTransactions");
+                classes.add(columnsSet1);
+                classes.add(columnsSet2);
+                break;
+            case "Personnel":
+                columnsSet1 = getAgentMaintenanceGridColumns(StgPersonnel.class, "personnel");
+                columnsSet2 = getAgentMaintenanceGridColumns(StgPersonnelBum.class, "personnelBum");
                 classes.add(columnsSet1);
                 classes.add(columnsSet2);
                 break;
@@ -701,6 +714,16 @@ public class InterfaceService {
                     }
                 };
                 break;
+            case "department":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("businessUnit");
+                        add("hostMrpType");
+                        add("hostLastModifiedDate");
+                        add("hostLastImportDate");
+                    }
+                };
+                break;
             case "customerSites":
                 ignoredColumns = new ArrayList() {
                     {
@@ -734,6 +757,24 @@ public class InterfaceService {
                         add("hostMrpType");
                         add("hostLastModifiedDate");
                         add("hostLastImportDate");
+                    }
+                };
+                break;
+            case "personnel":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("dfltBusinessUnit");
+                        add("hostMrpType");
+                        add("hostLastModifiedDate");
+                        add("hostLastImportDate");
+                        add("stgPersonnelPk");
+                    }
+                };
+                break;
+            case "personnelBum":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("businessUnit");
                     }
                 };
                 break;
@@ -1132,6 +1173,15 @@ public class InterfaceService {
                     }
                 };
                 break;
+            case "department":
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("departmentId");
+                        add("errorCode");
+                        add("errorMsg");
+                    }
+                };
+                break;
             case "customerSites":
                 nonEditableColumns = new ArrayList() {
                     {
@@ -1156,6 +1206,27 @@ public class InterfaceService {
                         add("itemMasterId");
                         add("errorCode");
                         add("errorMsg");
+                    }
+                };
+                break;
+
+            case "personnel":
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("stgPersonnelId");
+                        add("errorCode");
+                        add("errorMsg");
+                        add("personnelId");
+                    }
+                };
+                break;
+            case "personnelBum":
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("personnelBumId");
+                        add("errorCode");
+                        add("errorMsg");
+                        add("personnelId");
                     }
                 };
                 break;
@@ -1457,6 +1528,21 @@ public class InterfaceService {
         return stgSerialNumList;
     }
 
+    public List<StgPersonnelBum> filterStgBumDataByHostMrp(List<StgPersonnelBum> stgPersonnelBums, List<StgPersonnel> stgPersonnels) {
+        List<StgPersonnelBum> filteredPersonnelBumList = new ArrayList<>();
+        for(StgPersonnel stgPersonnel: stgPersonnels) {
+            for(StgPersonnelBum stgPersonnelBum : stgPersonnelBums) {
+                if(
+                    stgPersonnel.getPersonnelId() != null
+                    &&  stgPersonnel.getPersonnelId().equals(stgPersonnelBum.getPersonnelId())
+                ) {
+                    filteredPersonnelBumList.add(stgPersonnelBum);
+                }
+            }
+        }
+        return filteredPersonnelBumList;
+    }
+
     public GetAgentMaintenanceGridDataResponseDTO getAgentMaintenanceGridData(GetAgentMaintenanceGridDataRequestDTO request) {
         GetAgentMaintenanceGridDataResponseDTO response = new GetAgentMaintenanceGridDataResponseDTO();
         if(request.getAgentType() != null && request.getBoundType() != null) {
@@ -1478,6 +1564,10 @@ public class InterfaceService {
                     List<StgBomLower> stgBomLowerData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgBomLower.class, businessUnit, null ,statuses, boundType, null);
                     gridResults.setStgBomLowerData(stgBomLowerData);
                     gridResults.setStgBomUpperData(stgBomUpperData);
+                    break;
+                case "Department":
+                    List<StgDepartment> departmentsData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgDepartment.class, businessUnit, hostMrpType, statuses, boundType, null);
+                    gridResults.setStgDepartmentsData(departmentsData);
                     break;
                 case "Commodity":
                     List<StgCommCode> stgCommCodeData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgCommCode.class, businessUnit, hostMrpType ,statuses, boundType, null);
@@ -1506,6 +1596,13 @@ public class InterfaceService {
                     List<StgLotTransactions> stgLotTransactionsData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgLotTransactions.class, businessUnit, hostMrpType, statuses, boundType, null);
                     gridResults.setStgSnTransactionsData(stgSnTransactionsData);
                     gridResults.setStgLotTransactionsData(stgLotTransactionsData);
+                    break;
+                case "Personnel":
+                    List<StgPersonnel> stgPersonnelData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgPersonnel.class, businessUnit, hostMrpType, statuses, boundType, null);
+                    List<StgPersonnelBum> stgPersonnelBumData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgPersonnelBum.class, businessUnit, null, statuses, boundType, null);
+                    stgPersonnelBumData = filterStgBumDataByHostMrp(stgPersonnelBumData, stgPersonnelData);
+                    gridResults.setStgPersonnelData(stgPersonnelData);
+                    gridResults.setStgPersonnelBumData(stgPersonnelBumData);
                     break;
                 case "POLine":
                     List<StgPoLineItem> stgPoLineItemData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgPoLineItem.class, businessUnit, hostMrpType ,statuses, boundType, null);
@@ -1597,12 +1694,19 @@ public class InterfaceService {
                     objects.addAll(req.getSavedOrUpdatedObj().getStgCustomerSitesData());
                     objects.addAll(req.getSavedOrUpdatedObj().getStgCustomerSiteContactsData());
                     break;
+                case "Department":
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgDepartmentsData());
+                    break;
                 case "ItemMaster":
                     objects.addAll(req.getSavedOrUpdatedObj().getStgItemMasterData());
                     break;
                 case "Inventory":
                     objects.addAll(req.getSavedOrUpdatedObj().getStgSnTransactionsData());
                     objects.addAll(req.getSavedOrUpdatedObj().getStgLotTransactionsData());
+                    break;
+                case "Personnel":
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgPersonnelData());
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgPersonnelBumData());
                     break;
                 case "POLine":
                     objects.addAll(req.getSavedOrUpdatedObj().getStgPoLineItemData());

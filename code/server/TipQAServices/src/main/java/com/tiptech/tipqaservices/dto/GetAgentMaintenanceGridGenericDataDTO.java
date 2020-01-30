@@ -1,4 +1,4 @@
-// LINT_TAG AA379B32162C801F8AB938B020E97A1BC747C496DECD17EE746B36DF89744855
+// LINT_TAG AB13BF687820744AA96EAB29DE76BD4B347FC1E18C0C78466DA23E5C031E85A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,9 +18,12 @@ import com.tiptech.tipqadatamodel.domain.StgCommCode;
 import com.tiptech.tipqadatamodel.domain.StgCustomer;
 import com.tiptech.tipqadatamodel.domain.StgCustomerSiteContacts;
 import com.tiptech.tipqadatamodel.domain.StgCustomerSites;
+import com.tiptech.tipqadatamodel.domain.StgDepartment;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.domain.StgLotTransactions;
 import com.tiptech.tipqadatamodel.domain.StgOperation;
+import com.tiptech.tipqadatamodel.domain.StgPersonnel;
+import com.tiptech.tipqadatamodel.domain.StgPersonnelBum;
 import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
 import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
 import com.tiptech.tipqadatamodel.domain.StgProject;
@@ -63,6 +66,9 @@ public class GetAgentMaintenanceGridGenericDataDTO {
     private List<StgWorkOrderOperationSteps> stgWorkOrderOperationSteps;
     private List<StgSnTransactions> stgSnTransactionsData;
     private List<StgLotTransactions> stgLotTransactionsData;
+    private List<StgDepartment> stgDepartmentsData;
+    private List<StgPersonnel> stgPersonnelData;
+    private List<StgPersonnelBum> stgPersonnelBumData;
     
     
     //Outbound agent data
@@ -287,5 +293,29 @@ public class GetAgentMaintenanceGridGenericDataDTO {
 
     public void setStgLotTransactionsData(List<StgLotTransactions> stgLotTransactionsData) {
         this.stgLotTransactionsData = stgLotTransactionsData;
+    }
+
+    public List<StgDepartment> getStgDepartmentsData() {
+        return stgDepartmentsData;
+    }
+
+    public void setStgDepartmentsData(List<StgDepartment> stgDepartmentsData) {
+        this.stgDepartmentsData = stgDepartmentsData;
+    }
+
+    public List<StgPersonnel> getStgPersonnelData() {
+        return stgPersonnelData;
+    }
+
+    public void setStgPersonnelData(List<StgPersonnel> stgPersonnelData) {
+        this.stgPersonnelData = stgPersonnelData;
+    }
+
+    public List<StgPersonnelBum> getStgPersonnelBumData() {
+        return stgPersonnelBumData;
+    }
+
+    public void setStgPersonnelBumData(List<StgPersonnelBum> stgPersonnelBumData) {
+        this.stgPersonnelBumData = stgPersonnelBumData;
     }
 }
