@@ -1,4 +1,4 @@
-// LINT_TAG 82F81CF8476B67081FBD7DE18F0A444390F9F2E59E1E63380161DDA6204E00AB
+// LINT_TAG AED752FEDD018B8DBAFC2C8C188C22421B0DC991DE44F9825BFD8D729D0A1636
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 
 import java.io.IOException;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -31,7 +32,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "StgWorkOrderRouteHeaderDAO")
 @Transactional
-public class StgWorkOrderRouteHeaderDAO {
+public class StgWorkOrderRouteHeaderDAO extends BaseDAO{
     final static Logger logger = LogManager.getLogger(StgWorkOrderDAO.class);
     
     @Autowired
@@ -120,5 +121,13 @@ public class StgWorkOrderRouteHeaderDAO {
         stgWorkOrderRouteHeader.setTemplateRouteCodeUsed(stgWorkOrderRouteHeader.validate("TEMPLATE_ROUTE_CODE_USED", stgWorkOrderRouteHeader.getTemplateRouteCodeUsed(), 3, false, logId, agentInfo, agentLog, currentTime, logs));
         stgWorkOrderRouteHeader.setWorkOrderStatus(stgWorkOrderRouteHeader.validate("WORK_ORDER_STATUS", stgWorkOrderRouteHeader.getWorkOrderStatus(), 3, true, logId, agentInfo, agentLog, currentTime, logs));
     }
-
+    
+    public List<StgWorkOrderRouteHeader> getWorkOrderRouteHeaderList(String workOrder, String rStatus, List<String> businessUnitList){
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "rStatus", rStatus));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        List<StgWorkOrderRouteHeader> response = queryList(StgWorkOrderRouteHeader.class, conditions);
+        return response;
+    }
 }

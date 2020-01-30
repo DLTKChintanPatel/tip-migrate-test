@@ -1,4 +1,4 @@
-// LINT_TAG EB69F13F3D5F04CE6E9CAB5D1D13EE4B86CCE4847E9BF51D1A57273589E691ED
+// LINT_TAG 8A9232576A3B0553260B23F7363374CBEE1EC4AD29C54489BDD65D17C0791F15
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -98,7 +98,6 @@ import com.tiptech.tipqadatamodel.domain.GCustomer;
 import com.tiptech.tipqadatamodel.domain.GCustomerSiteContacts;
 import com.tiptech.tipqadatamodel.domain.GCustomerSites;
 import com.tiptech.tipqadatamodel.domain.GDepartments;
-import com.tiptech.tipqadatamodel.domain.GHostTableDates;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDeliver;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
@@ -198,7 +197,6 @@ import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.ErrorHandler;
-import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.commons.lang.SerializationUtils;
 import org.apache.logging.log4j.LogManager;
@@ -518,102 +516,22 @@ public class InterfaceToTipQaDataService {
         }
         return false;
     }
-
-    public Boolean checkIfWoRoutingExists(AgentInfoDTO agentInfo) {
-        Date lastRan = null;
-        GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WO_ROUTING");
-        lastRan = hostDateObj.getDateModified();
-
-        if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue())) {
-            // Running oracle agent
-            StringBuilder routingSql = new StringBuilder(1024);
-            routingSql.append("select STEP_ORDER from TIPQA_WO_ROUTING_V ");
-            routingSql.append("WHERE 1=1 ");
-
-            OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
-            if (agentOptions.organizationID.isEmpty()) {
-                return false;
-            }
-            SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-            String[] orgCodes = agentOptions.organizationID.split(";");
-            List<String> orgIds = getOrganizationIds(sessionFactoryORA, orgCodes);
-            routingSql.append("AND ORGANIZATION_ID IN (:orgIds) ");
-
-            if (!Objects.isNull(lastRan)) {
-                routingSql.append("AND (LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
-            }
-
-            Boolean routingExists = false;
-
-            if (!Objects.isNull(sessionFactoryORA)) {
-                Session session = sessionFactoryORA.openSession();
-                try {
-                    SQLQuery query = session.createSQLQuery(routingSql.toString());
-                    query.setParameterList("orgIds", orgIds);
-                    if (!Objects.isNull(lastRan)) {
-                        query.setParameter("lastRan", lastRan);
-                    } else {
-                        lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
-                    }
-
-                    List results = query.getResultList();
-                    if (!results.isEmpty()) {
-                        routingExists = true;
-                    } else {
-                        routingExists = false;
-                    }
-                } catch (Exception e) {
-                    e.printStackTrace();
-                    routingExists = false;
-                    logger.error(routingSql.toString() + ", orgIds ==> " + orgIds != null ? orgIds.toString() : "NULL", e);
-                } finally {
-                     if(session != null) {
-                        session.close();
-                    }
-                }
-            }
-            return routingExists;
-        } else if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue())) {
-            DeltekToQAOptions agentOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
-            StringBuilder routingSql = new StringBuilder(1024);
-            routingSql.append("select STEP_ORDER from TIPQA_WO_ROUTINGS_V ");
-            routingSql.append("WHERE 1=1 ");
-
-            if (agentOptions.companyID.isEmpty()) {
-                return false;
-            }
-            String[] orgIds = agentOptions.companyID.split(";");
-            routingSql.append("AND HOSTORGANIZATION IN (:orgIds) ");
-
-            if (!Objects.isNull(lastRan)) {
-                routingSql.append("AND (LAST_UPDATE_DATE > :lastRan)");  //or LAST_UPDATE_DATE_SETS > :lastRan
-            }
-
-            SessionFactory sessionFactoryDeltek = HostConnectionUtils.getHostConnectionFactory(agentInfo);
-
-            Boolean routingExists = false;
-
-            if (!Objects.isNull(sessionFactoryDeltek)) {
-                Session session = sessionFactoryDeltek.openSession();
-                try {
-                    SQLQuery query = session.createSQLQuery(routingSql.toString());
-                    query.setParameterList("orgIds", orgIds);
-                    if (!Objects.isNull(lastRan)) {
-                        query.setParameter("lastRan", lastRan);
-                    } else {
-                        lastRan = DateUtils.getDateFromISOString("1970-01-01 00:00:00");
-                    }
-                    routingExists = ((Object) query.getSingleResult()) != null;
-                } catch (Exception e) {
-                    routingExists = false;
-                    logger.error(e);
-                } finally {
-                    session.close();
-                }
-            }
-            return routingExists;
+    public Boolean checkIfWoRoutingExists(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs, String workOrder, String businessUnit) {
+        Boolean routingExists = false;
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(businessUnit);
+        businessUnitList.add(businessUnitDAO.getGBusinessUnit(businessUnit).getParentBu());
+        try {
+            List<StgWorkOrderRouteHeader> stgWoRoutingHeaderList = stgWorkOrderRouteHeaderDAO.getWorkOrderRouteHeaderList(workOrder, "A", businessUnitList);
+            routingExists = !stgWoRoutingHeaderList.isEmpty();
+        } catch (Exception e) {
+            e.printStackTrace();
+            String stackTrace =  AgentUtil.getStackTraceMessage(e);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaDAO.processAgentWorkOrder Exception while checking Routing Exist Or not: " + e.getMessage(), logs, stackTrace);
         }
-        return false;
+
+        return routingExists;
     }
     
     public List<String> getOrganizationIds(SessionFactory sessionFactoryORA, String[] orgCodes) {
@@ -1950,8 +1868,6 @@ public class InterfaceToTipQaDataService {
             DeltekToQAOptions deltekToQAOptions = agentInfo.getInterfaceOptions().deltekToQAOptions;
             HostToQAOptions hostToQaOptions = agentInfo.getInterfaceOptions().getHostToQAOptionsData();
 
-            routingExists = checkIfWoRoutingExists(agentInfo);
-
             List<StgWorkOrder> stgWorkOrders = stgWorkOrderDAO.getWorkOrders(businessUnit);
             List<StgWorkOrder> stgWorkOrdersForSn = new ArrayList<>();
             
@@ -1970,6 +1886,7 @@ public class InterfaceToTipQaDataService {
                     if ("D".equals(stgWorkOrder.getTransType()) && !newRecord) {
                         workOrder.setRStatus("I");  //Inactivate the Work Order in main table
                     }
+                    routingExists = checkIfWoRoutingExists(agentInfo, logId, logs, stgWorkOrder.getWorkOrder(), businessUnit);
 
                     GItemMaster routingInfo = stgWorkOrderDAO.getRouteInfo(stgWorkOrder.getPartNumber(), businessUnit);
                   //  boolean shouldRunOperationStepsAgent = shouldRunWoRoutingForMfg(workOrder, routingInfo);
@@ -2112,6 +2029,8 @@ public class InterfaceToTipQaDataService {
                     Boolean newWorkOrderRecord = !(gWorkOrder.getGWorkOrdersPk() > 0L);
                     String[] nullPropertyNames = null;
                     if(!newWorkOrderRecord) {
+                        gWorkOrder.setTemplateRouteCodeUsed(stgWorkOrderRouteHeader.getTemplateRouteCodeUsed());
+                        gWorkOrder.setTemplateRouteRevUsed(stgWorkOrderRouteHeader.getTemplateRouteRevUsed());
 
                         gWorkOrder.setRoutingFromHost("T");
                         gWorkOrder.setRouteReleased("T");

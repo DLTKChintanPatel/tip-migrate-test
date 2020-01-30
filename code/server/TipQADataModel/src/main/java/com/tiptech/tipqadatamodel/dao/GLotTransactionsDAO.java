@@ -1,4 +1,4 @@
-// LINT_TAG 16525F87FA33E6C1843615D334586AACB026A4E68E7F2462CE4F58971B20EDD6
+// LINT_TAG CB8821BA6B7ED0FF84B385197815FBF2D1C27FC690CA2C9EFB5EFDAB582DCDC6
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GLotTransactions;
@@ -82,11 +82,14 @@ public class GLotTransactionsDAO {
             cr.add(Restrictions.or(Restrictions.eq("projectId", stgLotTransactions.getProjectId()),
                     Restrictions.isNull("taskId")));
         }
-
-        GLotTransactions gLotTransactions =  (GLotTransactions) cr.uniqueResult();
-        if(gLotTransactions == null) {
+        cr.setMaxResults(1);
+        List<GLotTransactions> gLotTransactionsList =  cr.list();
+        GLotTransactions gLotTransactions;
+        if(gLotTransactionsList == null || gLotTransactionsList.isEmpty()) {
             gLotTransactions = new GLotTransactions();
             gLotTransactions.setrStatus("A");
+        } else {
+            gLotTransactions = gLotTransactionsList.get(0);
         }
         return  gLotTransactions;
     }

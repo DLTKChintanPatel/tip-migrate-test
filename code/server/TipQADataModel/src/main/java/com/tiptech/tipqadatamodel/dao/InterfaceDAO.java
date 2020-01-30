@@ -1,4 +1,4 @@
-// LINT_TAG 8C85E6F21D1D8EB97E48BF7331EC1EFCC846221DF4F2F990C516649178051A82
+// LINT_TAG 8DDFA6E74D1DFC77421581E4249D822EFD4818A29FB7D7DE9F09B814B10741E0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,6 +12,7 @@ import com.tiptech.tipqadatamodel.domain.GAgentServers;
 import com.tiptech.tipqadatamodel.domain.GAgentStatus;
 import com.tiptech.tipqadatamodel.domain.GCommCode;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
+import com.tiptech.tipqadatamodel.domain.GDepartments;
 import com.tiptech.tipqadatamodel.domain.GHostInfo;
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfile;
@@ -27,6 +28,7 @@ import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
 import com.tiptech.tipqadatamodel.domain.StgPersonnel;
+import com.tiptech.tipqadatamodel.domain.TmPersonnel;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
@@ -732,7 +734,10 @@ public class InterfaceDAO {
             if(className != null) {
                 List<String> columns = utilDAO.getColumnsForEntity(className);
                 for(String column: columns) {
-                    if(ignoreColumnForOverwriteSettings(column)) {
+                    String colReplace = column.replace("\"", "");   //Remove the quotes, we need PART_NUMBER, not "PART_NUMBER"
+                    colReplace = colReplace.replace("[", "");       //Remove the [, we need PART_NUMBER, not [PART_NUMBER
+                    colReplace = colReplace.replace("]", "");       //Remove the ], we need PART_NUMBER, not PART_NUMBER]
+                    if(ignoreColumnForOverwriteSettings(colReplace)) {
                         continue;
                     }
                     GAgentOverwriteSettings newRecord = new GAgentOverwriteSettings();
@@ -740,9 +745,6 @@ public class InterfaceDAO {
                     newRecord.setAgentObject(agentType);
                     newRecord.setKeyField(getStagingKeyFieldForAgent(agentType));
                     newRecord.setKeyValue("<ALL>");
-                    String colReplace = column.replace("\"", "");   //Remove the quotes, we need PART_NUMBER, not "PART_NUMBER"
-                    colReplace = colReplace.replace("[", "");       //Remove the [, we need PART_NUMBER, not [PART_NUMBER
-                    colReplace = colReplace.replace("]", "");       //Remove the ], we need PART_NUMBER, not PART_NUMBER]
                     newRecord.setOverwriteField(colReplace);
                     newRecord.setOverwriteSetting(0);
                     newRecord.setBusinessUnit(businessUnit);
@@ -806,6 +808,10 @@ public class InterfaceDAO {
                 return GRepairOrders.class;
             case "Routing":
                 return GRouteCode.class;
+            case "Department":
+                return GDepartments.class;
+            case "Personnel":
+                return TmPersonnel.class;
             default:
                 return null;
         }
@@ -837,6 +843,10 @@ public class InterfaceDAO {
                 return "REPAIR_NUMBER";
             case "Routing":
                 return "ROUTE_CODE";
+            case "Department":
+                return "DEPT_NUMBER";
+            case "Personnel":
+                return "PERSONNEL_ID";
             default:
                 return null;
         }
