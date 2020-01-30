@@ -1,4 +1,4 @@
-// LINT_TAG 840CB7E766B1B03F6FAA09D3A9A599F5E07FCB939C7313B13E171835C051A00F
+// LINT_TAG AEBE260FBCDA76D6BE0B1E557834C74ECC19FBF377152BEFED89E931875257AD
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -71,12 +71,11 @@ class ContractFindFormController {
             $log.info('onContentReady');
             superOnContentReady(e);
             if ( multiSelect ) {
-                getGridInstance( this.contractListGridContainer ).option( 'selection.mode', 'multiple' );
+                e.component.option( 'selection.mode', 'multiple' );
             } else {
-                getGridInstance( this.contractListGridContainer ).option( 'selection.mode', 'single' );
+                e.component.option( 'selection.mode', 'single' );
             }
-            var dataGrid = getGridInstance(this.contractListGridContainer);
-            var keys = dataGrid.getSelectedRowKeys();
+            var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
                 this.contractRowData = e.component.getSelectedRowsData(0)[0];
@@ -99,37 +98,37 @@ class ContractFindFormController {
             {
                 "alignment": 'center',
                 "dataField": 'contract',
-                "caption":   'Contract'
+                "caption":   lang.CONTRACT
             },
             {
                 "alignment": 'center',
                 "dataField": 'contractType',
-                "caption":   'Contract Type'
+                "caption":   lang.CONTRACT_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'project',
-                "caption":   'Project'
+                "caption":   lang.PROJECT
             },
             {
                 "alignment": 'center',
                 "dataField": 'projectDesc',
-                "caption":   'Project Description'
+                "caption":   lang.PROJECT_DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'priorityRating',
-                "caption":   'Priority Rating'
+                "caption":   lang.PRIORITY_RATING
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption":   'Business Unit'
+                "caption":   lang.BUSINESS_UNIT
             },
             {
                 "alignment": 'center',
                 "dataField": 'appliesToFracas',
-                "caption":   'Applies To FRACAS'
+                "caption":   lang.APPLIES_TO_FRACAS
             },
         ];
         return columns;
@@ -143,6 +142,9 @@ class ContractFindFormController {
 
     contractGridClickCancel() {
         this.clearFields();
+        if (parentScope.contractFindFormGridClickCancel) {
+            parentScope.contractFindFormGridClickCancel();
+        }
     }
 
     clearFields() {
