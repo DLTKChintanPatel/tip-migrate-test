@@ -1,4 +1,4 @@
-// LINT_TAG ECDFC0BB1FEE9188805E5146791888A61018920B70BE855DAC6ABECADBEF7520
+// LINT_TAG ADB1662B0F2D585BDB85B105B1D00301BBFE4D6BDA74352F9690748E9C9C2D29
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -97,7 +97,7 @@ class NcTypeSetupController extends ComponentController {
         if (ncTypeReq.invokeTraceControl != 'N' && ncTypeReq.promptForTraceability != 'T') {
             this.warningMessage = this.getVariMessage('TRACEABILITY_PROMPT_REQUIRED_WHEN_ITEM_MASTER_TRACEABILITY_ENABLED');
             angular.element('#parentWarningMess').modal('show');
-            this.preventWarningClickOk = () => {
+            this.preventWarningMessageClickOk = () => {
                 this.focusIntegrationModuleField('promptForTraceability');
             };
             return;
