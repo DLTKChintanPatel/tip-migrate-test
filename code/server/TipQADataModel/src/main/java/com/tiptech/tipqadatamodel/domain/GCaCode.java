@@ -61,6 +61,14 @@ public class GCaCode  extends DomainBase {
        this.appliesToFracas = appliesToFracas;
        this.appliesToSpr = appliesToSpr;
     }
+
+    public GCaCode(long GCaCodePk, String correctCode, String correctLongDesc) {
+        this.GCaCodePk = GCaCodePk;
+        this.correctCode = correctCode;
+        this.correctLongDesc = correctLongDesc;
+    }
+    
+    
    
     public long getGCaCodePk() {
         return this.GCaCodePk;

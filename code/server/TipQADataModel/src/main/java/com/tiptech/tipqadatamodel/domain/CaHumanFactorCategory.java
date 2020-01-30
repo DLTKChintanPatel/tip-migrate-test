@@ -42,6 +42,14 @@ public class CaHumanFactorCategory  extends DomainBase {
        this.RStatus = RStatus;
        this.businessUnit = businessUnit;
     }
+
+    public CaHumanFactorCategory(long caHumanFactorCategoryPk, String humanFactorCategory, String humanFactorCategoryDesc) {
+        this.caHumanFactorCategoryPk = caHumanFactorCategoryPk;
+        this.humanFactorCategory = humanFactorCategory;
+        this.humanFactorCategoryDesc = humanFactorCategoryDesc;
+    }
+    
+    
    
     public long getCaHumanFactorCategoryPk() {
         return this.caHumanFactorCategoryPk;

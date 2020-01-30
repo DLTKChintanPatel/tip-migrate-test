@@ -46,6 +46,14 @@ public class GPartCriticality  extends DomainBase {
        this.RStatus = RStatus;
        this.businessUnit = businessUnit;
     }
+
+    public GPartCriticality(long GPartCriticalityPk, String partCriticalityCode, String partCriticalityDesc) {
+        this.GPartCriticalityPk = GPartCriticalityPk;
+        this.partCriticalityCode = partCriticalityCode;
+        this.partCriticalityDesc = partCriticalityDesc;
+    }
+    
+    
    
     public long getGPartCriticalityPk() {
         return this.GPartCriticalityPk;

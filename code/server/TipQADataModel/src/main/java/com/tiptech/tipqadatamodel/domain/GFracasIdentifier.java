@@ -44,6 +44,14 @@ public class GFracasIdentifier  extends DomainBase {
        this.RStatus = RStatus;
        this.businessUnit = businessUnit;
     }
+
+    public GFracasIdentifier(long GFracasIdentifierPk, String fracasIdentifier, String description) {
+        this.GFracasIdentifierPk = GFracasIdentifierPk;
+        this.fracasIdentifier = fracasIdentifier;
+        this.description = description;
+    }
+    
+    
    
     public long getGFracasIdentifierPk() {
         return this.GFracasIdentifierPk;
