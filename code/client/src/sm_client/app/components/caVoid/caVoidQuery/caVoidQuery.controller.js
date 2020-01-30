@@ -21,7 +21,7 @@ class CaVoidQueryController extends CaVoidController {
         this.caVoidQueryService = caVoidQueryService;
 
         this.query = this.newQuery();
-
+        this.query.caStatus = this.query.statusList.map(item => item.id);
         this.initialize();
     }
 
@@ -35,7 +35,7 @@ class CaVoidQueryController extends CaVoidController {
     newQuery() {
         let obj = {};
         obj.statusList = this.buildStatusList();
-        return obj;
+        return obj;       
     }
 
     buildStatusList() {
@@ -261,6 +261,7 @@ class CaVoidQueryController extends CaVoidController {
 
     clearQuery() {
         this.query = this.newQuery();
+        this.query.caStatus = this.query.statusList.map(item => item.id);
         this.initialize();
     }
 
