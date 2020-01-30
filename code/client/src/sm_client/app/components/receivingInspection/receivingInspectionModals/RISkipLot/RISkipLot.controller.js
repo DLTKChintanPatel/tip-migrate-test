@@ -294,7 +294,7 @@ class RISkipLotController extends ReceivingInspectionController {
 
     clickSkip() {
         let params = {};
-        params.lotResultText = this.resultText.trim();
+        params.lotResultText = this.resultText ? this.resultText.trim() : "";
         params.attachmentGrp = this.attachmentGrp;
         params.printLabels = this.misc.labelPrint;
         if(this.domain.riSetup.reqInspectorAttach == "T" && (!this.attachmentGrp || this.attachmentGrp == 0)) {

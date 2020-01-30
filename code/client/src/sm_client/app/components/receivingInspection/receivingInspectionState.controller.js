@@ -486,6 +486,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                 angular.element('#riinspwarningmodal').modal('show');
             } else {
                 angular.element('#riskiplotmodal').modal('hide');
+                angular.element('#riinitiationmodal').modal('hide');
                 this.domain.riIdentRec = data;
                 this.domain.modifiedRiIdentRec = angular.copy(this.domain.riIdentRec);
             }
