@@ -4,7 +4,7 @@
     mods by: Enosis
        date: 01/30/2020
       issue: TQ-1935
-       desc: Populate MRP_ROUTE_REV and ALTERNATE of G_ROUTE_OPERATION_STEPS AND SN_SPEC_INSTRUCTIONS from matching G_ROUTE_CODE
+       desc: Populate MRP_ROUTE_REV and ALTERNATE of SN_SPEC_INSTRUCTIONS from matching G_ROUTE_CODE
 */
 
 
