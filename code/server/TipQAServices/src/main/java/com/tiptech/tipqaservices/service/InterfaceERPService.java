@@ -1,4 +1,4 @@
-// LINT_TAG 37C0CEE5DF6660083091560AABE7D386F09A63C38E8039DB147B24FC62FA63EB
+// LINT_TAG C14E319646E86937EF20A201C0253F96FEAD2D2CC2C2CEB0935E8BC963B0BB20
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -117,28 +117,37 @@ public class InterfaceERPService extends BaseBackgroundService {
     }
 
     private Boolean canConnectionOpen(SessionFactory sessionFactory, AgentInfoDTO agentInfo) {
-        Session session = sessionFactory.openSession();
+        Session session = null;
+        boolean response = false;
 
-        String queryString = "";
-
-        InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
-        if (interfaceProfile.getInterfaceDbType().equals(EnumTypes.INTERFACE_DB_TYPE.ORACLE.getValue())) {
-            queryString = "SELECT 1 FROM dual";
-        } else if (interfaceProfile.getInterfaceDbType().equals(EnumTypes.INTERFACE_DB_TYPE.MSSQL.getValue())) {
-            queryString = "SELECT GETDATE()";
-        }
-
-        NativeQuery query = session.createNativeQuery(queryString);
-        boolean response = true;
         try {
-            query.uniqueResult();
-        } catch (Exception e) {
-            String errorMessage = e.getMessage();
-            if (errorMessage.contains("org.hibernate.exception.JDBCConnectionException")) {
-                response = false;
+            session = sessionFactory.openSession();
+            String queryString = "";
+
+            InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
+            if (interfaceProfile.getInterfaceDbType().equals(EnumTypes.INTERFACE_DB_TYPE.ORACLE.getValue())) {
+                queryString = "SELECT 1 FROM dual";
+            } else if (interfaceProfile.getInterfaceDbType().equals(EnumTypes.INTERFACE_DB_TYPE.MSSQL.getValue())) {
+                queryString = "SELECT GETDATE()";
+            }
+
+            NativeQuery query = session.createNativeQuery(queryString);
+
+            try {
+                response = true;
+                query.uniqueResult();
+            } catch (Exception e) {
+                String errorMessage = e.getMessage();
+                if (errorMessage.contains("org.hibernate.exception.JDBCConnectionException")) {
+                    response = false;
+                }
+            }
+        } finally {
+            if (session != null) {
+                session.close();
             }
         }
-        session.close();
+
         return response;
     }
     

@@ -1,4 +1,4 @@
-// LINT_TAG 2C88D00E6B02EAAEAC312B921E19BC02A4A406B19544FB27FF7139A89DFF0F9F
+// LINT_TAG 3A2E02894275D8785280E3FD61804EEF54C74B0AC8C4EF30B0AF47D4B2DD5E8
 package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
@@ -44,8 +44,9 @@ public class InterfaceERPToTipQaDAO extends BaseDAO{
 
         InterfaceProfileToBuDTO interfaceProfile = HostConnectionUtils.getHostInterfaceProfile(agentInfo);
 
-        Session session = sessionFactory.openSession();
+        Session session = null;
         try {
+            session = sessionFactory.openSession();
         StringBuilder sql = new StringBuilder(1024);
         sql.append("SELECT * ");
 
@@ -68,7 +69,10 @@ public class InterfaceERPToTipQaDAO extends BaseDAO{
         }
         return isPresent;
         } finally {
-        session.close();
+            if (session != null ) {
+                session.close();
+            }
+
         }
     }
 
@@ -81,12 +85,12 @@ public class InterfaceERPToTipQaDAO extends BaseDAO{
 
     public List<String> getOrganizationIds(SessionFactory sessionFactoryORA, String[] orgCodes) {
 
-        Session session;
+        Session session = null;
         SQLQuery query;
-        session = sessionFactoryORA.openSession();
+
 
         try{
-
+            session = sessionFactoryORA.openSession();
             StringJoiner sql = new StringJoiner(" ");
 
             sql.add("SELECT ORGANIZATION_ID FROM INV.MTL_PARAMETERS WHERE ORGANIZATION_CODE IN (:orgCodes)");
@@ -95,18 +99,22 @@ public class InterfaceERPToTipQaDAO extends BaseDAO{
 
             organizationIds = (List<String>) query.list();
         } finally {
-            session.close();
+            if (session != null) {
+                session.close();
+            }
+
         }
         return organizationIds;
     }
 
     public List<String> getOperatingUnits(SessionFactory sessionFactoryORA, String[] orgCodes) {
  
-        Session session;
+        Session session = null;
         SQLQuery query;
-        session = sessionFactoryORA.openSession();
+
 
         try {
+            session = sessionFactoryORA.openSession();
             StringJoiner sql = new StringJoiner(" ");
 
             sql.add("select OPERATING_UNIT from APPS.ORG_ORGANIZATION_DEFINITIONS where ORGANIZATION_CODE in (:orgCodes)");
@@ -116,7 +124,10 @@ public class InterfaceERPToTipQaDAO extends BaseDAO{
             operatingUnits = (List<String>) query.list();
 
         } finally {
-            session.close();
+            if (session != null) {
+                session.close();
+            }
+
         }
 
 
@@ -124,11 +135,11 @@ public class InterfaceERPToTipQaDAO extends BaseDAO{
     }
     
     public Map<String, String> getOrganizationIdsWithOrgCodes(SessionFactory sessionFactoryORA, String[] orgCodes) {
-        Session session = sessionFactoryORA.openSession();
+        Session session = null;
         Map<String, String> organizionIdCodeMap = new HashMap<>();
         
         try{
-
+            session = sessionFactoryORA.openSession();
             StringJoiner sql = new StringJoiner(" ");
 
             sql.add("SELECT ORGANIZATION_ID, ORGANIZATION_CODE FROM INV.MTL_PARAMETERS WHERE ORGANIZATION_CODE IN (:orgCodes)");
@@ -142,7 +153,10 @@ public class InterfaceERPToTipQaDAO extends BaseDAO{
                 organizionIdCodeMap.put(orgId, ordCode);
             }
         } finally {
-            session.close();
+            if (session != null) {
+                session.close();
+            }
+
         }
         return organizionIdCodeMap;
     }
