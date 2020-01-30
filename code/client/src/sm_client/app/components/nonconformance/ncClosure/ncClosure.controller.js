@@ -1363,6 +1363,10 @@ class ncClosureController extends NonconformanceController {
             $log.info( 'onContentReady', e );
             superOnContentReady(e);
             e.component.selectRowsByIndexes( 0 );
+            let keys = e.component.getSelectedRowKeys();
+            if (keys && keys.length > 0) {
+                this.getStandardClosureMemoText( keys[0] );
+            }
         };
         gridConfig.paging = {
             "pageSize": 3
@@ -1400,7 +1404,7 @@ class ncClosureController extends NonconformanceController {
     }
 
     appendStandardClosure() {
-        let currentText = angular.copy(this.ncLineItem.clsCommentsText);
+        let currentText = angular.copy(this.ncLineItem.clsCommentsText || "");
         currentText = currentText.replace(/<[^>]*>/g, '');
         if (currentText && this.standardClosureModalValue) {
             angular.element("#appendReplaceModal").modal("show");
