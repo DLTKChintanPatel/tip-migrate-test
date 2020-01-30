@@ -1,4 +1,4 @@
-// LINT_TAG 8A9232576A3B0553260B23F7363374CBEE1EC4AD29C54489BDD65D17C0791F15
+// LINT_TAG AB2E235115E4EFE007AC925944F1303AFD178A2A43E7D9AE44BE3DF5638D841
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1400,14 +1400,13 @@ public class InterfaceToTipQaDataService {
                     /*property not found in source Object*/
                     continue;
                 }
-                mergedPropertiesToSkip.add(propertyName);
+
 
                 Long allowType = settings.getOverwriteSetting();
 
                 if (allowType == DO_NOT_ALLOW || mergedPropertiesToSkip.indexOf(propertyName) != -1) {
                     continue;
                 }
-
                 else if (allowType == ALLOW) {
                     if (mapSourcePropToGetterMethod.get(propertyName).invoke(source) == null) {
                         mapTargetPropToSetterMethod.get(propertyName).invoke(target, (Object)null);
@@ -1420,6 +1419,7 @@ public class InterfaceToTipQaDataService {
                     mapTargetPropToSetterMethod.get(propertyName).invoke(
                             target, mapSourcePropToGetterMethod.get(propertyName).invoke(source));
                 }
+                mergedPropertiesToSkip.add(propertyName);
             }
 
             /*missMatchProperties: Stg properties to base properties map*/
