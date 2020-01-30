@@ -55,9 +55,15 @@ class ncApprovalsService {
                 "caption":   lang.REVISION
             },
             {
-                "alignment": 'center',
-                "dataField": 'presp',
-                "caption":   lang.RESP_FOR_APPROVAL
+                "alignment":    'center',
+                "dataField":    'presp',
+                "caption":      lang.RESP_FOR_APPROVAL,
+                "cellTemplate": (container, options) => {
+                    if (options.data.presp) {
+                        container.append(`${options.data.presp} `);
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownRespFor(${options.rowIndex})"></i>`)($scope));
+                    }
+                }
             },
             {
                 "alignment": 'center',
@@ -65,9 +71,15 @@ class ncApprovalsService {
                 "caption":   lang.TRANSACTION_COMPLETED
             },
             {
-                "alignment": 'center',
-                "dataField": 'approvedby',
-                "caption":   lang.TRANSACTED_BY,
+                "alignment":    'center',
+                "dataField":    'approvedby',
+                "caption":      lang.TRANSACTED_BY,
+                "cellTemplate": (container, options) => {
+                    if (options.data.approvedby) {
+                        container.append(`${options.data.approvedby} `);
+                        container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownApprovedBy(${options.rowIndex})"></i>`)($scope));
+                    }
+                }
             },
             {
                 "alignment": 'center',
