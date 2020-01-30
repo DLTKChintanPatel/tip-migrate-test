@@ -1,4 +1,4 @@
-// LINT_TAG 45F913902F1031350EBBE662D98B91651538048749B4B455C38CFA4B7E5D27FE
+// LINT_TAG ABF2E58CCF0EDE1B5DE03E8C19E31E6C01327651549B13BC55EC3BAAF6DC4F2F
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -172,7 +172,8 @@ class maintainenceController extends configurationInterface {
                 break;
             case "WorkOrder":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgWorkOrderData ? agentGridData.stgWorkOrderData : [];
-                this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgWorkOrderOperationSteps ? agentGridData.stgWorkOrderOperationSteps : [];
+                this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgWorkOrderRouteHeaderData ? agentGridData.stgWorkOrderRouteHeaderData : [];
+                this.agentMaintenanceGrid[this.agentGrids[2].grid] = agentGridData.stgWorkOrderOperationSteps ? agentGridData.stgWorkOrderOperationSteps : [];
                 break;
             case "ASLOut":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.gHostVendorPartStatusData ? agentGridData.gHostVendorPartStatusData : [];
@@ -486,6 +487,13 @@ class maintainenceController extends configurationInterface {
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].WORK_ORDER;
+                agent = {
+                    "grid": "workOrderRouteHeader"
+                };
+                this.agentGrids.push(agent);
+                this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
+                this.arrayOfGridColumns[agent.grid] = [];
+                this.gridLabel[agent.grid] = this.vari[0].WORK_ORDER_ROUTE_HEADER;
                 agent = {
                     "grid": "workOrderOperationSteps"
                 };
