@@ -1,4 +1,4 @@
-// LINT_TAG 1E19F1ACF728058DDF04A0BA23C025BCD09F617DFE22AD8FF7641D4308D14515
+// LINT_TAG 2B894F2C8C422177A331264D1F421BB2C0BE63B6F27675FBDDC23B592D3D878C
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -77,6 +77,7 @@ class SupplierFindFormController extends ComponentController {
     }
 
     getSupplierListGridConfig() {
+        let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.getSupplierListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
@@ -89,21 +90,24 @@ class SupplierFindFormController extends ComponentController {
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
             superOnContentReady(e);
-            var dataGrid = getGridInstance(this.supplierListGridContainer);
-
-            if (this.userData.activateSupplierBySiteCode && !dataGrid.columnOption('siteCode')) {
-                dataGrid.addColumn({
+            if ( self.multi ) {
+                e.component.option( 'selection.mode', 'multiple' );
+            } else {
+                e.component.option( 'selection.mode', 'single' );
+            }
+            if (self.userData.activateSupplierBySiteCode && !e.component.columnOption('siteCode')) {
+                e.component.addColumn({
                     "alignment":    'center',
                     "dataField":    'siteCode',
-                    "caption":      this.vari[0].SITE_CODE,
+                    "caption":      self.vari[0].SITE_CODE,
                     "visibleIndex": 2
                 });
             }
 
-            var keys = dataGrid.getSelectedRowKeys();
+            var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
-                this.supplierRowData = e.component.getSelectedRowsData(0)[0];
+                self.supplierRowData = e.component.getSelectedRowsData(0)[0];
             }
         };
         gridConfig['onRowClick'] = (e) => {
@@ -177,15 +181,27 @@ class SupplierFindFormController extends ComponentController {
     }
 
     supplierGridClickOK() {
-        parentScope.supplierFindFormGridClickOK(this.supplierRowData);
-        if (parentScope.validateSupplierAndGetSiteCodes) {
-            parentScope.validateSupplierAndGetSiteCodes();
+        if (this.siteReturn) {
+            let dataGrid = getGridInstance(this.supplierListGridContainer);
+            let selectedRows = dataGrid.getSelectedRowsData();
+            parentScope.siteCodeFindFormGridClickOK(selectedRows);
+        } else if (this.multi) {
+            let dataGrid = getGridInstance(this.supplierListGridContainer);
+            let selectedRows = dataGrid.getSelectedRowsData();
+            parentScope.supplierFindFormGridClickMultiOK(selectedRows);
+        } else {
+            parentScope.supplierFindFormGridClickOK(this.supplierRowData);
+            if (parentScope.validateSupplierAndGetSiteCodes) {
+                parentScope.validateSupplierAndGetSiteCodes();
+            }
         }
     }
 
     supplierGridClickCancel() {
         this.clearFields();
-        if (parentScope.supplierFindFormClickCancel) {
+        if (this.siteReturn && parentScope.siteCodeFindFormClickCancel) {
+            parentScope.siteCodeFindFormClickCancel();
+        } else if (parentScope.supplierFindFormClickCancel) {
             parentScope.supplierFindFormClickCancel();
         }
     }
@@ -196,9 +212,11 @@ class SupplierFindFormController extends ComponentController {
     }
 }
 
-export function openSupplierFindForm(pageScope, params) {
+export function openSupplierFindForm(pageScope, params, multi, siteReturn) {
     angular.element('#supplierQueryTab').trigger('click');
     parentScope = pageScope;
+    currentScope.multi = multi;
+    currentScope.siteReturn = siteReturn;
     currentScope.findForm.mfgOnly = undefined;
     currentScope.mfgReadOnly = false;
     if (params && params.mfgOnly) {
