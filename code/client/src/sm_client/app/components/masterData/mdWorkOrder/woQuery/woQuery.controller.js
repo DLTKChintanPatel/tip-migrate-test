@@ -24,7 +24,11 @@ class WOQueryController extends MasterDataController {
         this.domain = mdworkorderdomain;
         this.woQueryService = woQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.initMiscProperties();
+        if (this.domain.queryData && this.domain.queryData != null) {
+            //blank for now
+        } else {
+            this.initMiscProperties();
+        }
 
         var self = this;
         this.userData = this.dataService.getUser().getUserData();
@@ -45,7 +49,11 @@ class WOQueryController extends MasterDataController {
             }
         });
 
-        this.loadPreQueryData();
+        if (this.domain.queryData && this.domain.queryData != null) {
+            //blank for now
+        } else {
+            this.loadPreQueryData();
+        }
 
         // $scope.$on('WORK_ORDER_CREATE', function(event,arg){
         //     this.$state.go('app.masterdata.mdworkorder.workorder');
@@ -99,6 +107,7 @@ class WOQueryController extends MasterDataController {
                         }
                         this.gWarehouseList = gWarehouseList;
                     }
+                    this.domain.queryData = this.dataObject;
                 }
             });
     }
