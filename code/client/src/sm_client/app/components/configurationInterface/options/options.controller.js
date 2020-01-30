@@ -138,7 +138,7 @@ class optionsController extends configurationInterface {
         // }
         let agentOptionsString = this.queryData.interfaceOptionsString;
         let agentOptionsJson = {};
-        if (agentOptionsString && agentOptionsString != null && agentOptionsString != undefined && agentOptionsString != "") {
+        if (agentOptionsString != null && agentOptionsString != undefined && agentOptionsString != "") {
             agentOptionsJson = JSON.parse(agentOptionsString);
         }
 
