@@ -1,4 +1,4 @@
-// LINT_TAG 93E4A6627D3AB469C760B87C7FA57BF993672BB51B43E63414FAFFA4CFC8FCF7
+// LINT_TAG 4832961ACBDB7B497D030AD5A326D9961AA1D2F455681EB9D2ECF6F335EBB9C4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3294,7 +3294,7 @@ public class ComplaintHandlingService {
             chTypeExtObj.setUseEmailForCh(gBusinessUnit.getUseEmailForCh());
         }
         if("T".equals(chTypeExtObj.getUseEmailForCh())) {
-            notificationTemplateService.writeEmailRecordForCh(chRecordResp, chTypeExtObj.getNotiTempltReassigned(), false);
+            notificationTemplateService.writeEmailRecordForCh(chRecordResp, chTypeExtObj.getNotiTempltReassigned(), req.getReassignComntText(), false);
         }
         
         return response;

@@ -2632,7 +2632,9 @@ public class GageAndToolService {
                     }
                 }
                 gtCalRecordFromReq.setCalComplete("T");
-                gtCalRecordFromReq.setCompleteDate(today);
+                if(gtCalRecordFromReq.getCompleteDate() == null){
+                    gtCalRecordFromReq.setCompleteDate(today);
+                }
                 gtCalRecordFromReq.setEndLoginid(userInfo.getLoginId());
                 
                 gtMaster.setCertificateNum(gtCalRecordFromReq.getCertificateNum());
