@@ -309,7 +309,7 @@ class CaFollowUpController extends CorrectiveActionController {
                 "bindValue":               "caFlwActionDue",
                 "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
+                "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false
@@ -992,6 +992,7 @@ class CaFollowUpController extends CorrectiveActionController {
         let self = scope;
         // if (self.userData.isWebAdmin) {
         // }
+        self.caTypeDomain.currentSelectedRecord.forceDateActionDue = self.lookUpUIElementById.caFlwActionDue.forceRequired ? "T" : "F";
         self.updateCustomElementsValidations(self);
         self.caTypeDomain.recordEdited = true;
         self.caTypeDomain.saveDataDisable = false;
@@ -1363,6 +1364,10 @@ class CaFollowUpController extends CorrectiveActionController {
             $log.info( 'onContentReady' );
             superOnContentReady( e );
             e.component.selectRowsByIndexes( 0 );
+            let keys = e.component.getSelectedRowKeys();
+            if (keys && keys.length > 0) {
+                this.getStandardTextMemo( keys[0] );
+            }
         };
         gridConfig.paging = {
             "pageSize": 3
@@ -1400,7 +1405,7 @@ class CaFollowUpController extends CorrectiveActionController {
     }
 
     appendStandardText() {
-        let currentText = angular.copy(this.caRecord.followupText);
+        let currentText = angular.copy(this.caRecord.followupText || "");
         currentText = currentText.replace(/<[^>]*>/g, '');
         if (currentText && this.standardTextModalValue) {
             angular.element("#appendReplaceModal").modal("show");

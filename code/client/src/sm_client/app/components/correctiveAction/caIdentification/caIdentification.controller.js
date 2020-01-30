@@ -337,7 +337,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "ngChangeEventName":       "dataModified",
                 "zoomMemoEventName":       "openZoomMemoForm",
                 "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
+                "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false,
@@ -586,7 +586,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "bindValue":               "caLotQty",
                 "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
+                "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false
@@ -603,7 +603,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "bindValue":               "caQtyInsp",
                 "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
+                "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false
@@ -620,7 +620,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "bindValue":               "caQtyNc",
                 "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
+                "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false
@@ -997,7 +997,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 "bindValue":               "dateIdentified",
                 "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
+                "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false
@@ -2138,8 +2138,8 @@ class CaIdentificationController extends CorrectiveActionController {
 
             // Quantity related fields use the same Validate rule
             this.setElementState("caLotQty", this.caType.lockCaLotQty, this.caType.quantityValidate, this.caType.forceLotQty);
-            this.setElementState("caQtyInsp", this.caType.lockCaQtyInsp, this.caType.quantityValidate, "F", this.caType.forceInspectQty);
-            this.setElementState("caQtyNc", this.caType.lockCaQtyNc, this.caType.quantityValidate, "F", this.caType.forceNcQty);
+            this.setElementState("caQtyInsp", this.caType.lockCaQtyInsp, this.caType.quantityValidate, this.caType.forceInspectQty);
+            this.setElementState("caQtyNc", this.caType.lockCaQtyNc, this.caType.quantityValidate, this.caType.forceNcQty);
 
             // PO related fields use the same Validate rule
             this.setElementState("caPo", this.caType.lockPoFld, this.caType.poNumberValidate, "F");
@@ -2195,6 +2195,7 @@ class CaIdentificationController extends CorrectiveActionController {
             self.caType.lockSupplierFld = self.lookUpUIElementById.caSupplier.isLocked ? "T" : "F";
             self.caType.lockWorkCntrFld = self.lookUpUIElementById.workCenter.isLocked ? "T" : "F";
             self.caType.lockWorkSupervisorFld = self.lookUpUIElementById.workSupervisor.isLocked ? "T" : "F";
+            self.caType.forceCaSummary = self.lookUpUIElementById.caSummary.forceRequired ? "T" : "F";
             self.caType.pnValidate = self.lookUpUIElementById.caPn.validationType;
             self.caType.programValidate = self.lookUpUIElementById.caProgramcode.validationType;
             self.caType.projectValidate = self.lookUpUIElementById.caProject.validationType;
@@ -2203,6 +2204,10 @@ class CaIdentificationController extends CorrectiveActionController {
             self.caType.wcValidate = self.lookUpUIElementById.workCenter.validationType;
             self.caType.workSupervisorValidate = self.lookUpUIElementById.workSupervisor.validationType;
             self.caType.dateSubmitToCustValidate = self.lookUpUIElementById.dateSubmitToCust.validationType;
+            self.caType.forceCaDateIdentified = self.lookUpUIElementById.dateIdentified.forceRequired ? "T" : "F";
+            self.caType.forceLotQty = self.lookUpUIElementById.caLotQty.forceRequired ? "T" : "F";
+            self.caType.forceInspectQty = self.lookUpUIElementById.caQtyInsp.forceRequired ? "T" : "F";
+            self.caType.forceNcQty = self.lookUpUIElementById.caQtyNc.forceRequired ? "T" : "F";
             self.caTypeDomain.recordEdited = true;
             self.caTypeDomain.saveDataDisable = false;
         }
