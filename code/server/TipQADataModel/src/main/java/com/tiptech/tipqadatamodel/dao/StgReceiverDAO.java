@@ -1,4 +1,4 @@
-// LINT_TAG F9B0D3A86698160B32449E39029903ACE9CB4966B277983875BC607643C47DD
+// LINT_TAG C36EE63075EEDB38A4AD23780484B77C42B0931B2CB93A5B013A407E5737C17D
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
@@ -269,6 +269,7 @@ public class StgReceiverDAO {
         List<Predicate> predicates = new ArrayList<>();
         predicates.add(criteriaBuilder.equal(root.get("businessUnit"),businessUnit));
         predicates.add(criteriaBuilder.equal(root.get("receiverNum"), receiverNum));
+        predicates.add(criteriaBuilder.equal(root.get("rStatus"), "A"));
         criteria.set(root.get("rStatus"), "E").set(root.get("errorMsgClob"), base.stringToClob(errorMessage))
                 .set(root.get("errorCode"), 2)
                 .where(criteriaBuilder.and(predicates.toArray(new Predicate[predicates.size()])));
