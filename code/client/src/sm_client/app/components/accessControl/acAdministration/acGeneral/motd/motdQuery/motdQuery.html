@@ -22,13 +22,13 @@
                 <label class="wrap-lablel">{{vm.vari[0].DATE_FROM}}</label>
             </div>
             <div class="col-sm-5">
-                <input type="date" class="form-control" ng-model="vm.domain.queryData.expireDateFrom" ng-change="vm.dateChanged('expireDateFrom')">
+                <input type="date" class="form-control" ng-model="vm.domain.queryData.expireDateFrom" ng-blur="vm.dateChanged('expireDateFrom')">
             </div>
             <div class="col-sm-1">
                 <label class="wrap-lablel">{{vm.vari[0].DATE_TO}}</label>
             </div>
             <div class="col-sm-5" style="padding-left: 0 !important;">
-                <input type="date" class="form-control" ng-model="vm.domain.queryData.expireDateTo" ng-change="vm.dateChanged('expireDateTo')">
+                <input type="date" class="form-control" ng-model="vm.domain.queryData.expireDateTo" ng-blur="vm.dateChanged('expireDateTo')">
             </div>
         </div>
     </fieldset>
@@ -43,7 +43,7 @@
     <fieldset class="scheduler-border">
         <legend class="scheduler-border">{{ vm.vari[0].MOTD_APPLIES_TO}}</legend>
         <div class="row margin-btn-rows">
-            <button class="btn" title="{{vm.vari[0].MOTD_CHECK_ALL}}" ng-click="vm.checkBoxToggled()">{{vm.vari[0].MOTD_CHECK_ALL}}</button>     
+            <button class="btn" title="{{vm.vari[0].MOTD_CHECK_ALL}}" ng-click="vm.checkAll()">{{vm.vari[0].MOTD_CHECK_ALL}}</button>     
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-2">
@@ -104,11 +104,11 @@
                     <div id="appliesToTm" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToTm"></div>
                 </div>
                 <div class="row margin-btn-rows">
-                    <label style="width: 30px" for="tm">{{vm.vari[0].SFE_MODULE}}</label>
+                    <label style="width: 30px" for="sfe">{{vm.vari[0].SFE_MODULE}}</label>
                     <div id="appliesToSfe" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToSfe"></div>
                 </div>
                 <!-- <div class="row margin-btn-rows">
-                    <label for="tm">{{vm.vari[0].SPR_MODULE}}</label>
+                    <label style="width: 30px" for="spr">{{vm.vari[0].SPR_MODULE}}</label>
                     <div id="appliesToSpr" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToSpr"></div>
                 </div> -->
             </div>
