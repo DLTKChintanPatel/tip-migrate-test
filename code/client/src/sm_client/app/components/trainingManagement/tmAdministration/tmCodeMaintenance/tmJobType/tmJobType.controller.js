@@ -59,8 +59,8 @@ class TmJobTypeController extends TrainingManagementController {
             .then( data => {
                 $log.info( 'tmjobCode: ', data );
                 if ( data.data.message ) {
-                    if ( data.data.message == "DUPLICATE_JOB_CODE" ) {
-                        this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].DUPLICATE_JOB_CODE);
+                    if ( data.data.message == "DUPLICATE_JOB_TYPE" ) {
+                        this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].DUPLICATE_JOB_CODE_EXIST);
                         angular.element('#warningMess').modal('show');
                     } else {
                         this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);

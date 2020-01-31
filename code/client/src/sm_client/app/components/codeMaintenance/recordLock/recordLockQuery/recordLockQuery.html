@@ -49,10 +49,11 @@
         </div>
     </div>
     <div class="row">
-        <div class="col-md-6 col-sm-12">
+        <div class="col-md-3 col-sm-12">
             <div class="equal-margin">
                 <label>{{vm.vari[0].MODULE}}</label>
-                <input type="text" maxlength="3" class="form-control input-sm" ng-model="vm.domain.queryData.moduleCode" capitalize="true" name="none" autocomplete="off"/>
+                <!-- <input type="text" maxlength="3" class="form-control input-sm" ng-model="vm.domain.queryData.moduleCode" capitalize="true" name="none" autocomplete="off"/> -->
+                <select class="form-control" ng-model="vm.domain.queryData.moduleCode" ng-options="module for module in vm.domain.moduleList"></select>
             </div>
         </div>
     </div>

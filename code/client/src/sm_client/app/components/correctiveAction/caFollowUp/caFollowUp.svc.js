@@ -22,6 +22,10 @@ class caFollowUpService {
         return this.dataService.isTaskPlansCompleted( request ).then( result => result.data );
     }
 
+    getStandardTextList(request) {
+        return this.dataService.getStandardTextList(request).then(result => result.data);
+    }
+
     getStandardTextGridColumns ( lang ) {
         let columns = [
             {
