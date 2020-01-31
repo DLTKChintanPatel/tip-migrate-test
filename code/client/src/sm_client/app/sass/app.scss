@@ -4711,3 +4711,12 @@ div.camera-modal > div.modal-dialog {
 a.title, a > span.title {
   color: white !important;
 }
+
+/**following changes are for AC > Business Unit > Interface > Overwrite Settings grid so that the lookup button is not overlapped by scroll bar*/
+#gridAgentOverwriteSettingsContainer .dx-scrollbar-vertical {  
+  width: 10px !important;  
+}  
+
+#gridAgentOverwriteSettingsContainer .dx-scrollbar-vertical .dx-scrollable-scroll {  
+  width: 10px !important;  
+}
