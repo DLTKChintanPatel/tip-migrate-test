@@ -1,4 +1,4 @@
-// LINT_TAG E3215593E6A41859E512F218272EAF9889AD070CA3B97399BEA3DC7AE265FD4C
+// LINT_TAG E938E48D433AFBA04F119660C83C4E2B5EC4DF703F71F08C7987FF74EC817A3B
 'use strict';
 
 class overwriteSettingsService {
@@ -19,6 +19,12 @@ class overwriteSettingsService {
                 "dataField":    'overwriteField',
                 "caption":      lang.OVERWRITE_FIELD,
                 "allowEditing": false,
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'keyValue',
+                "caption":      lang.KEY_VALUE,
+                "allowEditing": false
             },
             {
                 "alignment": 'center',
