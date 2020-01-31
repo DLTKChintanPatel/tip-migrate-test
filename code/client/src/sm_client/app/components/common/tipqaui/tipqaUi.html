@@ -504,7 +504,7 @@
 </div>
 <div ng-if="vm.element.elementType == 'checkbox' && !vm.element.embeddedHtml" ng-show="vm.element.isVisible">
 	<div class="row form-inline">
-		<div class="col-sm-12" style="margin-top:31px; margin-bottom:1px" ng-class="{'required-field': vm.element.drawRedBorder}" >
+		<div class="col-sm-12" style="margin-top:31px; margin-bottom:1px" ng-class="{'required-field2': vm.element.drawRedBorder}" >
 			<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
 			<div style="float: right;" ng-if="vm.element.typeCodeSetup" ng-include="'./app/common/html/global/validationSetup.html'"></div>
 			<input id="{{vm.element.id}}" type="checkbox" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-readonly="vm.element.isReadOnly" ng-disabled="vm.element.isReadOnly || vm.element.isDisabled" ng-click="vm.element.ngClickEvent(vm.element)" ng-change="vm.element.ngChangeEvent()" ng-true-value="'T'" ng-false-value="'F'"/>
