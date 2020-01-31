@@ -1,4 +1,4 @@
-// LINT_TAG ABF2E58CCF0EDE1B5DE03E8C19E31E6C01327651549B13BC55EC3BAAF6DC4F2F
+// LINT_TAG F6428B8FF6E3C79D8A1199646395449CC7C2AFA7826359D2EA34DD415E6D0466
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -158,6 +158,9 @@ class maintainenceController extends configurationInterface {
             case "Receiver":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgReceiverData ? agentGridData.stgReceiverData : [];
                 this.agentMaintenanceGrid[this.agentGrids[1].grid] = agentGridData.stgSerialNumData ? agentGridData.stgSerialNumData : [];
+                if (this.queryData.mrpType === "TIPQA") {
+                    this.agentMaintenanceGrid[this.agentGrids[2].grid] = agentGridData.stgReceiverDatesData ? agentGridData.stgReceiverDatesData : [];
+                }
                 break;
             case "RepairOrder":
                 this.agentMaintenanceGrid[this.agentGrids[0].grid] = agentGridData.stgRepairOrderData ? agentGridData.stgRepairOrderData : [];
@@ -437,6 +440,15 @@ class maintainenceController extends configurationInterface {
                 this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
                 this.arrayOfGridColumns[agent.grid] = [];
                 this.gridLabel[agent.grid] = this.vari[0].SERIAL_NUMBER;
+                if (this.queryData.mrpType === "TIPQA") {
+                    agent = {
+                        "grid": "receiverDates"
+                    };
+                    this.agentGrids.push(agent);
+                    this.gridAgentMaintenanceContainer[agent.grid] = this.basicGridContainerName + agent.grid;
+                    this.arrayOfGridColumns[agent.grid] = [];
+                    this.gridLabel[agent.grid] = this.vari[0].RECEIVER_DATES;
+                }
                 break;
             case "RepairOrder":
                 agent = {
@@ -657,6 +669,9 @@ class maintainenceController extends configurationInterface {
             case "Receiver":
                 saveRequest.stgReceiverData = toBeSavedOrUpdatedRows[0];
                 saveRequest.stgSerialNumData = toBeSavedOrUpdatedRows[1];
+                if (this.queryData.mrpType === "TIPQA") {
+                    saveRequest.stgReceiverDatesData = toBeSavedOrUpdatedRows[2];
+                }
                 break;
             case "RepairOrder":
                 saveRequest.stgRepairOrderData = toBeSavedOrUpdatedRows[0];
