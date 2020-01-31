@@ -1,4 +1,4 @@
-// LINT_TAG A54908CF24CADA6ABBBA4D671643363413A5F1440C3081FCD3ED5B3973B70440
+// LINT_TAG A02AE6F17CCC48A1CDE72FB68065854E978CA78108830F6F5554775B46FD02F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -168,6 +168,7 @@ import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
 import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
 import com.tiptech.tipqadatamodel.domain.StgProject;
 import com.tiptech.tipqadatamodel.domain.StgReceiver;
+import com.tiptech.tipqadatamodel.domain.StgReceiverDates;
 import com.tiptech.tipqadatamodel.domain.StgRepairOrder;
 import com.tiptech.tipqadatamodel.domain.StgRouting;
 import com.tiptech.tipqadatamodel.domain.StgSerialNum;
@@ -4593,7 +4594,6 @@ public class InterfaceToTipQaDataService {
 
     private void processSubAgentReceiver(String businessUnit, AgentInfoDTO agentInfo, long logId) throws Exception {
         List<AgentLogDTO> logs = new ArrayList<>();
-
         try {
             List<StgReceiver> stgReceivers = stgReceiverDAO.getReceiverList(businessUnit);
             for (StgReceiver stgReceiver : stgReceivers) {
@@ -4611,7 +4611,11 @@ public class InterfaceToTipQaDataService {
                         if (response) {
                             updateTraceableTransactions(businessUnit, agentInfo, logId, stgReceiver, logs);
                             processSubAgentPoDistribution(businessUnit, agentInfo, logId, stgReceiver, logs);
+                            if(EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType())) {
+                                processSubAgentReceiverDates(businessUnit, agentInfo, logId, stgReceiver, logs);
+                            }
                         }
+
                     }
                 }catch(Exception e){
                     saveResult = false;
@@ -4625,6 +4629,66 @@ public class InterfaceToTipQaDataService {
         } finally {
             agentLog.pushAgentLog(logs, true);
         }
+    }
+
+    private void processSubAgentReceiverDates(String businessUnit, AgentInfoDTO agentInfo ,long logId,
+                                              StgReceiver receiver, List<AgentLogDTO> logs) throws Exception {
+        if(!matchLotQtyWithReceiverDates(receiver.getReceiverNum(), receiver.getLotQty(), businessUnit)) {
+            String errorMessage = "Receiver Number: "+ receiver.getReceiverNum() + " Either there is no corresponding LOT_QTY " +
+                    "or the sum of the LOT_QTY in STG_RECEIVER_DATES doesn't match with the STG_RECEIVER table LOT_QTY";
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                    errorMessage, logs);
+            stgReceiverDAO.updateReceiverDateError(receiver.getReceiverNum(), errorMessage, businessUnit);
+            return;
+        }
+
+        List<StgReceiverDates> stgReceiverDates = stgReceiverDAO.getStgReceiverDates(receiver.getReceiverNum(), businessUnit);
+        if(!stgReceiverDates.isEmpty()) {
+            stgReceiverDAO.deleteExistingReceiverDatesRecord(receiver.getReceiverNum(), businessUnit);
+        }
+        for(StgReceiverDates receiverDate: stgReceiverDates) {
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    "Receiver Dates Record: Receiver Num " + receiver.getReceiverNum(), logs);
+            SrReceiver srReceiver = getDefaultSrReceiver();
+            copyProperties(receiver, srReceiver);
+            copyProperties(receiverDate, srReceiver);
+            boolean saveResult = true;
+            String errorMessage = null;
+            try {
+                srReceiverDAO.updateSaveSrReceiver(srReceiver, true);
+            } catch (Exception e) {
+                saveResult = false;
+                errorMessage = e.getMessage();
+                e.printStackTrace();
+            }
+            ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, receiverDate);
+            receiverDate.setrStatus(saveResult ? "C" : "E");
+            stgReceiverDAO.saveReceiverDates(receiverDate, false, logId, agentInfo, logs);
+        }
+    }
+
+    private SrReceiver getDefaultSrReceiver() {
+        SrReceiver srReceiver = new SrReceiver();
+        srReceiver.setLotQty(BigDecimal.ZERO);
+        srReceiver.setCombined("F");
+        srReceiver.setQuantityDelivered(BigDecimal.ZERO);
+        srReceiver.setQtyOpen(BigDecimal.ZERO);
+        srReceiver.setQtyAccepted(BigDecimal.ZERO);
+        srReceiver.setQtyRejected(BigDecimal.ZERO);
+        srReceiver.setQtyScrap(BigDecimal.ZERO);
+        srReceiver.setQtyMrb(BigDecimal.ZERO);
+        srReceiver.setQtyDestroyed(BigDecimal.ZERO);
+        srReceiver.setRStatus("A");
+        return srReceiver;
+    }
+
+    private boolean matchLotQtyWithReceiverDates(String receiverNum, BigDecimal lotQty, String businessUnit) {
+        boolean isMatch = true;
+        BigDecimal totalLotQty = stgReceiverDAO.getTotalLotFromReceiverDates(receiverNum, businessUnit);
+        if(totalLotQty.compareTo(lotQty) != 0) {
+            isMatch = false;
+        }
+        return isMatch;
     }
 
     private void processTransactionTypeCorrect(AgentInfoDTO agentInfo, StgReceiver stgReceiver,String businessUnit,
@@ -5015,13 +5079,15 @@ public class InterfaceToTipQaDataService {
             } finally {
                 session.close();
             }
-            srReceiverDAO.updateSaveSrReceiver(srReceiver, isNewSrReceiberRecord);
-            if(isCombined) {
-                String receiptNumParam = stgReceiver.getReceiptNum();
-                if(prefixReceiver) {
-                    receiptNumParam = stgReceiver.getWarehouse()+"-"+receiptNumParam;
+            if(!EnumTypes.MRP_TYPE.TIPQA.getValue().equals(agentInfo.getMrpType())) {
+                srReceiverDAO.updateSaveSrReceiver(srReceiver, isNewSrReceiberRecord);
+                if (isCombined) {
+                    String receiptNumParam = stgReceiver.getReceiptNum();
+                    if (prefixReceiver) {
+                        receiptNumParam = stgReceiver.getWarehouse() + "-" + receiptNumParam;
+                    }
+                    srReceiverDAO.updateSrReceiverRecordWithReiptNum(receiptNumParam, stgReceiver.getReceiverNum(), businessUnit);
                 }
-                srReceiverDAO.updateSrReceiverRecordWithReiptNum(receiptNumParam, stgReceiver.getReceiverNum(), businessUnit);
             }
             response = true;
         }

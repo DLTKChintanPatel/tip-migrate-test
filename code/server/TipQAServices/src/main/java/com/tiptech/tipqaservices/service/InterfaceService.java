@@ -1,4 +1,4 @@
-// LINT_TAG D2AB65A8163E1F58F4F0B406DD954587D19D941F9C87C7696C19CCEA4F7084DB
+// LINT_TAG 92D944063222329A7B120BE2EFE88E2CE9BCD3BA0198E585162694835587DCFE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -38,6 +38,7 @@ import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
 import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
 import com.tiptech.tipqadatamodel.domain.StgProject;
 import com.tiptech.tipqadatamodel.domain.StgReceiver;
+import com.tiptech.tipqadatamodel.domain.StgReceiverDates;
 import com.tiptech.tipqadatamodel.domain.StgRepairOrder;
 import com.tiptech.tipqadatamodel.domain.StgRouting;
 import com.tiptech.tipqadatamodel.domain.StgSerialNum;
@@ -580,8 +581,10 @@ public class InterfaceService {
             case "Receiver":
                 columnsSet1 = getAgentMaintenanceGridColumns(StgReceiver.class,"receiver");
                 columnsSet2 = getAgentMaintenanceGridColumns(StgSerialNum.class,"serialNum");
+                columnsSet3 = getAgentMaintenanceGridColumns(StgReceiverDates.class, "receiverDates");
                 classes.add(columnsSet1);
                 classes.add(columnsSet2);
+                classes.add(columnsSet3);
                 break;
             case "RepairOrder":
                 columnsSet1 = getAgentMaintenanceGridColumns(StgRepairOrder.class,"repairOrder");
@@ -826,6 +829,14 @@ public class InterfaceService {
                         add("hostMrpType");
                         add("hostLastModifiedDate");
                         add("hostLastImportDate");
+                    }
+                };
+                break;
+            case "receiverDates":
+                ignoredColumns = new ArrayList() {
+                    {
+                        add("businessUnit");
+                        add("hostLastModifiedDate");
                     }
                 };
                 break;
@@ -1269,6 +1280,15 @@ public class InterfaceService {
                     }
                 };
                 break;
+            case "receiverDates":
+                nonEditableColumns = new ArrayList() {
+                    {
+                        add("stgReceiverDatesId");
+                        add("errorCode");
+                        add("errorMsg");
+                    }
+                };
+                break;
             case "repairOrder":
                 nonEditableColumns = new ArrayList() {
                     {
@@ -1576,6 +1596,18 @@ public class InterfaceService {
         return filteredPersonnelBumList;
     }
 
+    private List<StgReceiverDates> filterStgReceiverDatesDataByHostMrp(List<StgReceiverDates> receiverDates, List<StgReceiver> receivers) {
+        List<StgReceiverDates> filtertedReceiverDates = new ArrayList<>();
+        for(StgReceiver stgReceiver : receivers) {
+            for(StgReceiverDates stgReceiverDates : receiverDates) {
+                if(stgReceiver.getReceiverNum().equals(stgReceiverDates.getReceiverNum())) {
+                    filtertedReceiverDates.add(stgReceiverDates);
+                }
+            }
+        }
+        return filtertedReceiverDates;
+    }
+
     public GetAgentMaintenanceGridDataResponseDTO getAgentMaintenanceGridData(GetAgentMaintenanceGridDataRequestDTO request) {
         GetAgentMaintenanceGridDataResponseDTO response = new GetAgentMaintenanceGridDataResponseDTO();
         if(request.getAgentType() != null && request.getBoundType() != null) {
@@ -1649,6 +1681,9 @@ public class InterfaceService {
                     List<StgSerialNum> stgSerialNumData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgSerialNum.class, businessUnit, hostMrpType ,statuses, boundType, null);
                     List<StgSerialNum> stgSerialNumDataByHostMrptype = filterStgReceiverByHostMrpType(stgSerialNumData, stgReceiverData);
                     gridResults.setStgSerialNumData(stgSerialNumDataByHostMrptype);
+                    List<StgReceiverDates> stgReceiverDatesData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgReceiverDates.class, businessUnit, null, statuses, boundType, null);
+                    stgReceiverDatesData = filterStgReceiverDatesDataByHostMrp(stgReceiverDatesData, stgReceiverData);
+                    gridResults.setStgReceiverDatesData(stgReceiverDatesData);
                     break;
                 case "RepairOrder":
                     List<StgRepairOrder> stgRepairOrderData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgRepairOrder.class, businessUnit, hostMrpType ,statuses, boundType, null);
@@ -1752,6 +1787,7 @@ public class InterfaceService {
                 case "Receiver":
                     objects.addAll(req.getSavedOrUpdatedObj().getStgReceiverData());
                     objects.addAll(req.getSavedOrUpdatedObj().getStgSerialNumData());
+                    objects.addAll(req.getSavedOrUpdatedObj().getStgReceiverDatesData());
                     break;
                 case "RepairOrder":
                     objects.addAll(req.getSavedOrUpdatedObj().getStgRepairOrderData());

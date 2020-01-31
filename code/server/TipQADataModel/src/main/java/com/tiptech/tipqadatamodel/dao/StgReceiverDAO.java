@@ -1,11 +1,13 @@
-// LINT_TAG 7A3A8724B364C3872BBBD31FA1A071EC065F42BB62FA2D3CE2EC7A55CA867BD4
+// LINT_TAG F9B0D3A86698160B32449E39029903ACE9CB4966B277983875BC607643C47DD
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDeliver;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
+import com.tiptech.tipqadatamodel.domain.StgBase;
 import com.tiptech.tipqadatamodel.domain.StgReceiver;
+import com.tiptech.tipqadatamodel.domain.StgReceiverDates;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
@@ -15,18 +17,28 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import org.springframework.transaction.annotation.Transactional;
+
+import javax.persistence.criteria.CriteriaBuilder;
+import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.CriteriaUpdate;
+import javax.persistence.criteria.Predicate;
+import javax.persistence.criteria.Root;
 
 @Repository(value = "StgReceiverDAO")
 @Transactional
@@ -229,6 +241,107 @@ public class StgReceiverDAO {
             return null;
         }
         return  queryResult.get(0);
+    }
+
+    public BigDecimal getTotalLotFromReceiverDates(String receiverNum, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<BigDecimal> criteria = builder.createQuery(BigDecimal.class);
+        Root<StgReceiverDates> root = criteria.from(StgReceiverDates.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(builder.equal(root.get("businessUnit"),businessUnit));
+        predicates.add(builder.equal(root.get("receiverNum"), receiverNum));
+        predicates.add(builder.equal(root.get("rStatus"), "A"));
+        criteria.select(builder.sum(root.<BigDecimal> get("lotQty"))).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        BigDecimal totalLot = session.createQuery(criteria).getSingleResult();
+        if(totalLot == null) {
+            totalLot = BigDecimal.ZERO;
+        }
+        return totalLot;
+    }
+
+    public void updateReceiverDateError(String receiverNum, String errorMessage, String businessUnit) throws SQLException {
+        Session session = sessionFactory.getCurrentSession();
+        StgBase base = new StgBase();
+        CriteriaBuilder criteriaBuilder = session.getCriteriaBuilder();
+        CriteriaUpdate criteria = criteriaBuilder.createCriteriaUpdate(StgReceiverDates.class);
+        Root root = criteria.from(StgReceiverDates.class);
+        List<Predicate> predicates = new ArrayList<>();
+        predicates.add(criteriaBuilder.equal(root.get("businessUnit"),businessUnit));
+        predicates.add(criteriaBuilder.equal(root.get("receiverNum"), receiverNum));
+        criteria.set(root.get("rStatus"), "E").set(root.get("errorMsgClob"), base.stringToClob(errorMessage))
+                .set(root.get("errorCode"), 2)
+                .where(criteriaBuilder.and(predicates.toArray(new Predicate[predicates.size()])));
+        session.createQuery(criteria).executeUpdate();
+    }
+
+    public List<StgReceiverDates> getStgReceiverDates(String receiverNum, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(StgReceiverDates.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("rStatus", "A"));
+        cr.add(Restrictions.eq("receiverNum", receiverNum));
+        cr.addOrder(Order.asc("stgReceiverDatesId"));
+        List<StgReceiverDates> response = (List<StgReceiverDates>) cr.list();
+        return response;
+    }
+
+    public void deleteExistingReceiverDatesRecord(String receiverNum, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("DELETE FROM SR_RECEIVER ");
+        sql.append(" WHERE RECEIVER_NUM = :receiverNum ");
+        sql.append(" AND BUSINESS_UNIT = :businessUnit");
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("receiverNum", receiverNum);
+        query.setParameter("businessUnit", businessUnit);
+        query.executeUpdate();
+    }
+
+    public Boolean saveReceiverDates(StgReceiverDates stgReceiverDates, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo,
+                                     List<AgentLogDTO> logs) throws IOException, SQLException{
+        Boolean response = false;
+        Transaction tx = null;
+        Session session = null;
+        try {
+            session = sessionFactory.openSession();
+            validateReceiverDates(stgReceiverDates, logId, agentInfo, logs);
+            if(stgReceiverDates.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
+                tx = session.beginTransaction();
+                tx.setTimeout(1000);
+                if (isNewRecord) {
+                    session.save(stgReceiverDates);
+                }
+                else{
+                    session.update(stgReceiverDates);
+                }
+                tx.commit();
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                        "Saved ReceiverDates: " + stgReceiverDates.getReceiverNum() ,logs);
+            }
+            response = true;
+        } catch (Exception e) {
+            stgReceiverDates.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "Saved Receiver: " + stgReceiverDates.getReceiverNum() + "; Exception: " + e.getMessage(),logs);
+            logger.error(e);
+            if (tx != null) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
+        return  response;
+    }
+
+    public void validateReceiverDates(StgReceiverDates receiverDates, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO>logs) throws SQLException, IOException {
+        Date currentTime = dateUtils.getCurrentDBDate();
+        receiverDates.setReceiverNum(receiverDates.validate("RECEIVER_NUM", receiverDates.getReceiverNum(), 50, true, logId, agentInfo, agentLog, currentTime, logs));
+        receiverDates.setBusinessUnit(receiverDates.validate("BUSINESS_UNIT", receiverDates.getBusinessUnit(), 3, true, logId, agentInfo, agentLog, currentTime, logs));
+        receiverDates.setrStatus(receiverDates.validate("R_STATUS", receiverDates.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
     }
 
 }

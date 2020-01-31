@@ -9660,3 +9660,4 @@ PART_NUMBER_FOR_NC_REQUIRES_TRACEABLE_ELEMENTS_WARN = The Part Number Associated
 WORK_ORDER_ROUTE_HEADER = Work Order Route Header
 ENTER_VALID_DEFAULT_BU = Please enter a valid Default Business Unit before proceeding.
 KEY_VALUE = Key Value
+RECEIVER_DATES = Receiver Dates
