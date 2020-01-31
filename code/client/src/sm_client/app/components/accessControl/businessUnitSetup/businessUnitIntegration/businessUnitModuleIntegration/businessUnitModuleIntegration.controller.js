@@ -1,4 +1,4 @@
-// LINT_TAG D08F88FA1466866C4061B8B98E15E0E781F22110063F81F9FACA0071DC35DD09
+// LINT_TAG 97AFCD20296BB39C6487667B39D1A97202BF8135ADDE4ADFE42E066F304C0E72
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
@@ -28,7 +28,16 @@ class BusinessUnitModuleIntegrationController extends BusinessUnitSetupControlle
             self.loadData();
         } );
 
-        this.contractTypeArray = [ "O", "L", "V" ];
+        this.contractTypeArray = [ {
+            "id":   'O',
+            "name": this.vari[0].O_TO_TURN_VALIDATIONS_OFF
+        }, {
+            "id":   'L',
+            "name": this.vari[0].L_TO_TURN_LOOKUPS_ON
+        }, {
+            "id":   'V',
+            "name": this.vari[0].V_TO_TURN_VALIDATIONS_ON
+        } ];
         this.limitArray = [ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 ];
     }
 
@@ -110,6 +119,17 @@ class BusinessUnitModuleIntegrationController extends BusinessUnitSetupControlle
             this.domain.currentBuRecord.skillLevelWoClose = selectedRowData.skillLevel;
             this.dataModified();
         }
+    }
+
+    softWarningMessageClickYes() {
+        this.dataModified();
+        angular.element("#businessIntegrationSMWarningModal").modal("hide");
+    }
+
+    softWarningMessageClickNo() {
+        angular.element("#businessIntegrationSMWarningModal").modal("hide");
+        this.domain.currentBuRecord.activateSupplierBySiteCode = 'F';
+        this.domain.currentBuRecord.defaultSiteCode = this.domain.originalRecord.defaultSiteCode;
     }
 }
 
