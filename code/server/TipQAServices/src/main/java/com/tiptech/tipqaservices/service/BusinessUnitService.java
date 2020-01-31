@@ -1,4 +1,4 @@
-// LINT_TAG 2C7DC100124E2CF1F2BC8A57DA6A4419EC673DB5D698D8F4D2F04B71632C969F
+// LINT_TAG E634E36103EDF6FFCC67CB016ABCD4CBFA61E759B74375ACC009ABE8F7E9B312
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -361,7 +361,7 @@ public class BusinessUnitService {
                 PropertyHelper.copyProperties(buObj, buDTO);
                 buDTO.setReportHeaderImageFromBlob(buObj.getReportHeaderImage());    
                 if(buDTO.getBuIsMasterBu().equals("T") || isNullorEmpty(buDTO.getParentBu()) || buDTO.getParentBu().equals(buDTO.getBusinessUnit()) || userHistory){
-                    buDTO.setParentId(String.valueOf(0));
+                    buDTO.setParentId(null);
                 }
                 else{
                     buDTO.setParentId(buDTO.getParentBu());
