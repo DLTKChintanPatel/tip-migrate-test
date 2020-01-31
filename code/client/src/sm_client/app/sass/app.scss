@@ -2637,6 +2637,12 @@ $screen-md-min: 992px !default;
   border-color: red !important;
   border-width: 1px !important;
 }
+
+.required-field2 {
+  border-color: red !important;
+  border-style: solid !important;
+  border-width: 1px !important;
+}
 // auditIdentification.html -------------------
 .panel-heading a:after {
     font-family:'Glyphicons Halflings';
