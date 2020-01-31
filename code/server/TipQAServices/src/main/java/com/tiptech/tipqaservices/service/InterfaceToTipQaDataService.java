@@ -1,4 +1,4 @@
-// LINT_TAG DF1CD5EBB91AD297DCC45BC459C6AEA5DA58DC9BE13242F727AE093C75776D64
+// LINT_TAG DD2A2D5827F2EEBC7A07F5A5CD94BFDD374D76B6F95A5F0B352F88AF42DB3705
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5407,8 +5407,10 @@ public class InterfaceToTipQaDataService {
                 Boolean newRecord = !(tmPersonnel.getTmPersonnelPk() > 0L);
 
                 if ("A".equals(tmPersonnel.getRStatus())) {
+                    
+                    String[] defaultAuditPropToSkip = {"commentsTextString"};
                     applyOverwriteSettings(logId, agentInfo, stgPersonnel, tmPersonnel, newRecord,
-                        new HashMap<>(), getNullPropertyNames(stgPersonnel));
+                        new HashMap<>(), defaultAuditPropToSkip);
                     
                     if ("D".equals(stgPersonnel.getTransType()) && !newRecord) {
                         tmPersonnel.setRStatus("I");
@@ -5427,12 +5429,8 @@ public class InterfaceToTipQaDataService {
 
                     /*Inserting into TmPersonnelAudit*/
                     TmPersonnelAudit tmPersonnelAudit = new TmPersonnelAudit();
-                    String[] tmPersonnelNullPropertyNames = getNullPropertyNames(tmPersonnel);
-                     String[] defaultAuditPropToSkip = {"commentsTextString"};
-                     String[] propertiesToSkip = Stream.concat(Arrays.stream(tmPersonnelNullPropertyNames), Arrays.stream(defaultAuditPropToSkip))
-                                        .toArray(String[]::new);
                     applyOverwriteSettings(logId, agentInfo,tmPersonnel, tmPersonnelAudit,
-                            true, new HashMap<>(), propertiesToSkip);
+                            true, new HashMap<>(), defaultAuditPropToSkip);
                     tmPersonnelAuditDAO.saveOrUpdatePersonnel(tmPersonnelAudit, true, agentInfo, logId, logs);
 
                     /*Update AcIds*/
