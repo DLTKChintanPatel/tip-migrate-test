@@ -1,4 +1,4 @@
-// LINT_TAG 6CD63EBA14F163CB203A9043DECDF68DCA3E6773734ACD6E841D647AD4271E61
+// LINT_TAG C9CBE42076D42A095D106DEB7E2DB78BD1EFA4390769B3EE79F98F2C7F3C327D
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -22,11 +22,11 @@ let businessUnitSrMonthlyResult = angular.module( 'app.businessUnitSrMonthlyResu
     messageDialogBox.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
+        $urlRouterProvider.when('/app/accesscontrol/businessunitsetup/businessunitintegration/businessunitsrmonthlyresult', '/app/accesscontrol/businessunitsetup/businessunitintegration/businessunitsrmonthlyresult/agentlog');
         $urlRouterProvider.otherwise( '/' );
 
         $stateProvider
             .state('app.accesscontrol.businessunitsetup.businessunitintegration.businessunitsrmonthlyresult', {
-                "abstract": true,
                 "url":      '/businessunitsrmonthlyresult',
                 "template": '<businessunitsrmonthlyresult></businessunitsrmonthlyresult>'
             } );

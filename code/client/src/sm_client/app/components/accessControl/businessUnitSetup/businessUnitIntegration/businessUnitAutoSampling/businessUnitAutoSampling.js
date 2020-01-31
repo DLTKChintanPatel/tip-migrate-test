@@ -1,4 +1,4 @@
-// LINT_TAG BA0D9A1CC403C083665CFC3154DD668A5CD8B74CB69A8DF4994D8CC2604E9FC3
+// LINT_TAG A1B5001D6CF34E0533533015CA7963B043E44C6DBD2506F2C1B53D43162E3389
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -22,11 +22,11 @@ let businessUnitAutoSampling = angular.module( 'app.businessUnitAutoSampling', [
     messageDialogBox.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
+        $urlRouterProvider.when('/app/accesscontrol/businessunitsetup/businessunitintegration/businessunitautosampling', '/app/accesscontrol/businessunitsetup/businessunitintegration/businessunitautosampling/agentlog');
         $urlRouterProvider.otherwise( '/' );
 
         $stateProvider
             .state('app.accesscontrol.businessunitsetup.businessunitintegration.businessunitautosampling', {
-                "abstract": true,
                 "url":      '/businessunitautosampling',
                 "template": '<businessunitautosampling></businessunitautosampling>'
             } );
