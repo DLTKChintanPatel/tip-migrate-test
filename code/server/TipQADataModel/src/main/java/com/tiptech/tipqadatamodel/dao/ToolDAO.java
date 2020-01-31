@@ -314,6 +314,7 @@ public class ToolDAO extends BaseDAO {
         sql.append("  and GT_MASTER.GTYPE = :GTYPE ");
         sql.append("  and GT_MASTER.STOCK_ROOM = :STOCK_ROOM ");
         sql.append("  and GT_MASTER.BUSINESS_UNIT =:BU ");
+        sql.append("  and GT_MASTER.BUSINESS_UNIT =  GT_MASTER.BUSINESS_UNIT ");
         sql.append("  and GT_STATUS.PREVENT_TRANS_CHK_OUT = 'T' ");
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
