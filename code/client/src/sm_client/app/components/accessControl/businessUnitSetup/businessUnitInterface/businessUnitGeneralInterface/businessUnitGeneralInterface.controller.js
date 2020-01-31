@@ -1,4 +1,4 @@
-// LINT_TAG D8B203F3371AFF427952EC15513A9F116EF931171E615B0F588921B7B136D714
+// LINT_TAG 430A7BA68021A819414EAF78477B540E44916A6C7ADF1A18B0704401F52BCEB1
 'use strict';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
 import { openSecurityGroupFindForm } from '../../../../common/securityGroupFindForm/securityGroupFindForm.controller';
@@ -244,6 +244,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         if (selectedRows != null && selectedRows[0] != null) {
             this.domain.currentBuRecord.securityGroupDefault =
                 selectedRows[0].securityGroup;
+            this.dataModified();
         }
         angular.element("#securityGroupQuery").modal("hide");
     }
