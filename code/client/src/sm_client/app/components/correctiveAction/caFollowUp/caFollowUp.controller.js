@@ -1,4 +1,4 @@
-// LINT_TAG D38BC19B438EB858196F2D3C8FF1F581E9ABBE3F61F733A279339006C574EECE
+// LINT_TAG 456EB616536A304F131B92F7A2DA0C0D28C0803DA0725A4879568E104486FADB
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -262,6 +262,9 @@ class CaFollowUpController extends CorrectiveActionController {
                 "isReadOnly":              false,
                 "dataSourceName":          "caRecord",
                 "bindValue":               "caFlwOk",
+                "isRequired":              true,
+                "drawRedBorder":           false,
+                "embeddedHtml":            false,
                 "ngChangeEventName":       "setResetVerified",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -470,6 +473,8 @@ class CaFollowUpController extends CorrectiveActionController {
                 "isReadOnly":              false,
                 "dataSourceName":          "caRecord",
                 "bindValue":               "pcaEffectivityVerified",
+                "isRequired":              this.caType.effectiveness === 'T' && this.caType.typeStyle === 'T',
+                "drawRedBorder":           false,
                 "ngChangeEventName":       "setResetPca",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -519,6 +524,8 @@ class CaFollowUpController extends CorrectiveActionController {
                 "isReadOnly":              false,
                 "dataSourceName":          "caRecord",
                 "bindValue":               "effectVerified",
+                "isRequired":              this.caType.effectiveness === 'T',
+                "drawRedBorder":           false,
                 "ngChangeEventName":       "setResetEffectiveness",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
@@ -566,6 +573,8 @@ class CaFollowUpController extends CorrectiveActionController {
                 "dataSourceName":          "caRecord",
                 "attachmentSettingsName":  "effectivenessAttachSettings",
                 "attachmentSaveEventName": "saveEffectivenessAttachments",
+                "isRequired":              this.caType.mustEnterEffectivenessText === 'T' && this.caType.effectiveness === 'T',
+                "drawRedBorder":           false,
                 "ngChangeEventName":       "updateEffectivenessText",
                 "bindValue":               "effectivenessText",
                 "zoomMemoEventName":       "openZoomMemoForm",
@@ -1240,8 +1249,9 @@ class CaFollowUpController extends CorrectiveActionController {
     validateCaFlw () {
         let self = this;
         this.warningMessage = '';
-        if ( this.caRecord.caFlwOk === 'F' ) {
+        if ( this.caRecord.caFlwOk !== 'T' ) {
             this.warningMessage = this.vari[0].CHECK_VERIFIED_WARN;
+            this.lookUpUIElementById['caFlwOk'].drawRedBorder = true;
         } else if ( this.caRecord.effectVerified === 'F' && this.caType.effectiveness === 'T' ) {
             this.warningMessage = this.vari[0].CHECK_EFFECTIVNESS_VERIFIED_WARN;
         } else if ( this.caRecord.pcaEffectivityVerified === 'F' && this.caType.effectiveness === 'T' && this.caType.typeStyle === 'T' ) {
@@ -1273,6 +1283,10 @@ class CaFollowUpController extends CorrectiveActionController {
         if ( this.lookUpUIElementById.effectivenessText.isRequired && this.isNullOrEmpty( this.caRecord.effectivenessText ) ) {
             this.lookUpUIElementById.effectivenessText.drawRedBorder = true;
         }
+        this.lookUpUIElementById.pcaEffectivityVerified.drawRedBorder = false;
+        if ( this.lookUpUIElementById.pcaEffectivityVerified.isRequired && (this.isNullOrEmpty( this.caRecord.pcaEffectVerified ) || this.caRecord.pcaEffectVerified == "F")) {
+            this.lookUpUIElementById.pcaEffectivityVerified.drawRedBorder = true;
+        }
 
         if ( this.warningMessage ) {
             angular.element( '#warningMessCaFlw' ).modal( 'show' );
@@ -1299,6 +1313,14 @@ class CaFollowUpController extends CorrectiveActionController {
                 this.warningMessage = this.warningMessage.replace("%1%", element.label);
             } else {
                 this.warningMessage = this.warningMessage.replace("%1%", this.vari[0][element.displayLabelID]);
+            }
+        } else if (element.isRequired) {
+            if (this.isNullOrEmpty(element.dataSource[element.bindValue])) {
+                this.lookUpUIElementById[element.id].drawRedBorder = true;
+            } else if ( element.id === 'caFlwOk' && this.caRecord.caFlwOk === 'F' ) {
+                this.lookUpUIElementById[element.id].drawRedBorder = true;
+            } else {
+                this.lookUpUIElementById[element.id].drawRedBorder = false;
             }
         } else {
             this.lookUpUIElementById[element.id].drawRedBorder = false;
