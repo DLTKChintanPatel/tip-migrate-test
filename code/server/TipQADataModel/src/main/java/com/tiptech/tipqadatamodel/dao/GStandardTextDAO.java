@@ -146,6 +146,10 @@ public class GStandardTextDAO extends BaseDAO{
             predicates.add(builder.equal(root.get("appliesToCaCause"), standardText.getAppliesToCaCause()));
         }
         
+        if(!StringHelper.isNullorEmpty(standardText.getAppliesToCaFollowup())){
+            predicates.add(builder.equal(root.get("appliesToCaFollowup"), standardText.getAppliesToCaFollowup()));
+        }
+        
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<GStandardText> response = session.createQuery(criteria).getResultList();
 

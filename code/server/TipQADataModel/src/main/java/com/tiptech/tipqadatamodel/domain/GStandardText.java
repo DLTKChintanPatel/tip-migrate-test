@@ -38,6 +38,7 @@ public class GStandardText  extends DomainBase {
      private String appliesToChClose;
      private String appliesToCaDiscrepancy;
      private String appliesToCaCause;
+     private String appliesToCaFollowup;
      @JsonProperty("RStatus")
      private String RStatus;
 
@@ -289,9 +290,13 @@ public class GStandardText  extends DomainBase {
         this.RStatus = RStatus;
     }
 
+    public String getAppliesToCaFollowup() {
+        return appliesToCaFollowup;
+    }
 
-
-
+    public void setAppliesToCaFollowup(String appliesToCaFollowup) {
+        this.appliesToCaFollowup = appliesToCaFollowup;
+    }
 }
 
 
