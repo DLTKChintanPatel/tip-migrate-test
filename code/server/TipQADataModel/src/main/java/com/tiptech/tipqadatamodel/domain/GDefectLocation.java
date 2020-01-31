@@ -61,6 +61,14 @@ public class GDefectLocation  extends DomainBase {
        this.appliesToRi = appliesToRi;
        this.appliesToSfe = appliesToSfe;
     }
+
+    public GDefectLocation(long GDefectLocationPk, String defectLocation, String defectLocDesc) {
+        this.GDefectLocationPk = GDefectLocationPk;
+        this.defectLocation = defectLocation;
+        this.defectLocDesc = defectLocDesc;
+    }
+    
+    
    
     public long getGDefectLocationPk() {
         return this.GDefectLocationPk;

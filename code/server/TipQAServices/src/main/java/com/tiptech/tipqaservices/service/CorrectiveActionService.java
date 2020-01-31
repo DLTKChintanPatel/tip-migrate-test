@@ -747,11 +747,35 @@ public class CorrectiveActionService extends BaseDAO {
         List<CaLinkedDocuments> caDocuments = caLinkedDocumentsDAO.getCaDocuments(request.getBusinessUnit(), request.getCasn());
 
         List<CaCategory> caCategory = caCategoryDAO.getCaCategories(businessUnitList, caTypes.getType(), caTypes.getUseCaToCategory());
+        if(!isNull(caCategory) && caCategory.size() > 0){
+            CaCategory caCat = new CaCategory(0, "", "", "A", "");
+            caCategory.add(caCat);
+        }
         List<GProcessCodes> caProcessCodes = gProcessCodesDAO.getCaProcessCodes(businessUnitList, caTypes.getType(), caTypes.getUseCaToProcess());
+        if(!isNull(caProcessCodes) && caProcessCodes.size() > 0){
+            GProcessCodes  gProc = new GProcessCodes(0, "", "");
+            caProcessCodes.add(gProc);
+        }
         List<GDefectLocation> caDefectLocation = defectLocationDAO.getCaDefectLocation(businessUnitList, caTypes.getType(), caTypes.getUseCaToDefectLocation());
+        if(!isNull(caDefectLocation) && caDefectLocation.size() > 0){
+            GDefectLocation  gDef = new GDefectLocation(0, "", "");
+            caDefectLocation.add(gDef);
+        }
         List<GCaCode> caCode = gCaCodeDAO.getCaCodeForCa(businessUnitList, caTypes.getType(), caTypes.getUseCaToCa());
+        if(!isNull(caCode) && caCode.size() > 0){
+            GCaCode caCodeObj = new GCaCode(0, "", "");
+            caCode.add(caCodeObj);
+        }
         List<GCauseCodes> caCauseCodes = gCauseCodesDAO.getCaCauseCodesForCa(businessUnitList, caTypes.getType(), caTypes.getUseCaToCc());
+        if(!isNull(caCauseCodes) && caCauseCodes.size() > 0){
+            GCauseCodes causeCodeObj = new GCauseCodes(0, "", "");
+            caCauseCodes.add(causeCodeObj);
+        }
         List<GRiskAssessmentLevel> riskAssessmentLevel = gRiskAssessmentLevelDAO.getRiskAssessmentLevel(businessUnitList);
+        if(!isNull(riskAssessmentLevel) && riskAssessmentLevel.size() > 0){
+            GRiskAssessmentLevel riskAsses = new GRiskAssessmentLevel(0, "", "");
+            riskAssessmentLevel.add(riskAsses);
+        }
         List<String> subtierSuppliers = new ArrayList<>();
         List<CalineD> calineD = calineDDAO.getCalineDForCa(request.getBusinessUnit(), request.getCasn());
         List<CalineCaCo> calineCaCo = calineCaCoDAO.getCalineCaCoForCa(request.getBusinessUnit(), request.getCasn());
@@ -791,8 +815,20 @@ public class CorrectiveActionService extends BaseDAO {
             }
         }
         List<GFracasIdentifier> fracasIdentifierList = fracasIdentifierDAO.getAcitveOrDeactiveFracasIdentifier(businessUnitList, "A");
+        if(!isNull(fracasIdentifierList) && fracasIdentifierList.size() > 0){
+            GFracasIdentifier fracasObj = new GFracasIdentifier(0, "", "");
+            fracasIdentifierList.add(fracasObj);
+        }
         List<GPartCriticality> partCriticalityList = partCriticalityDAO.getPartCriticalityList(businessUnitList);
+        if(!isNull(partCriticalityList) && partCriticalityList.size() > 0){
+            GPartCriticality partCrit = new GPartCriticality(0, "", "");
+            partCriticalityList.add(partCrit);
+        }
         List<CaHumanFactorCategory> humanFactorCategoryList = caHumanFactorCategoryDAO.getCaHumanFactorCategories(businessUnitList);
+        if(!isNull(humanFactorCategoryList) && humanFactorCategoryList.size() > 0){
+            CaHumanFactorCategory humanFactCat = new CaHumanFactorCategory(0, "", "");
+            humanFactorCategoryList.add(humanFactCat);
+        }
 
         response.setCaClosure(CaClosure);
 //        response.setCaTaskPlan(caTaskPlan);
@@ -2937,7 +2973,7 @@ public class CorrectiveActionService extends BaseDAO {
         for (int i = 0; i < request.getTaskPlanTemplateLowerData().size() && isNull(response); i++) {
             GCaCode caCodeData = correctiveActionDAO.getCaCodeData(request.getTaskPlanTemplateLowerData().get(i).getCorrectCode(), request.getTaskPlanTemplateLowerData().get(i).getBusinessUnit());
             if (!isNull(caCodeData)) {
-                List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getTaskPlanTemplateLowerData().get(i).getBusinessUnit());
+//                List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getTaskPlanTemplateLowerData().get(i).getBusinessUnit());
 //                List<CaTaskPlanTemplateLower> existingRecs = correctiveActionDAO.getCaTaskPlanTemplateLowerData(request.getTaskPlanTemplateLowerData().get(i).getTemplateUlsn(), businessUnits, request.getTaskPlanTemplateLowerData().get(i).getCorrectCode());
 //                if(existingRecs.size() > 0 && request.getTaskPlanTemplateLowerData().get(i).isCodeEdited()){
 //                    response = new CaTaskPlanTemplateNameResponseDTO();

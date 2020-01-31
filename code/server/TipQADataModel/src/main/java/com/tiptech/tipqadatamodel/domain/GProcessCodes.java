@@ -75,6 +75,14 @@ public class GProcessCodes  extends DomainBase {
        this.customerApproval = customerApproval;
        this.specialProcess = specialProcess;
     }
+
+    public GProcessCodes(long GProcessCodesPk, String processCode, String processDesc) {
+        this.GProcessCodesPk = GProcessCodesPk;
+        this.processCode = processCode;
+        this.processDesc = processDesc;
+    }
+    
+    
    
     public long getGProcessCodesPk() {
         return this.GProcessCodesPk;
