@@ -77,8 +77,9 @@ class OutToTransferController extends CheckOutTransactionController {
 
     loadToolTypeStockRoomCombination() {
         let params = {
-            "businessUnit":  this.userData.businessUnit,
-            "securityGroup": this.userData.securityGroups[0],
+            "businessUnit":      this.userData.businessUnit,
+            "securityGroup":     this.userData.securityGroups[0],
+            "securityGroupList": this.userData.securityGroups
         };
         this.dataService.getSecGrpToGtTypeRelList(params)
             .then(data => {
@@ -86,7 +87,7 @@ class OutToTransferController extends CheckOutTransactionController {
                     let warningMessage = data.data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.gtTypeStockRoomList = data.data.securityGrpToGtTypeRelList || [];
+                    this.gtTypeStockRoomList = data.data.securityGrpToGtTypeRelListAllGroups || [];
                     this.domain.outToTransferInfo.newToolType = this.userData.gtData.gtype;
                     this.updateSockRoomList(this.userData.gtData ? this.userData.gtData.stockRoom : "");
                 }
