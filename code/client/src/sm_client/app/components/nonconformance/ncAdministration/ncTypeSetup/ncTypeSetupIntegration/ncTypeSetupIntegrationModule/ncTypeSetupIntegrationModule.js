@@ -1,3 +1,4 @@
+// LINT_TAG 7670317B9A523E71CB7AB9FA12DC1E4A4BC7130FB12497BB8343A5BB322B0A2A
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -17,7 +18,10 @@ let nctypesetupintegrationmodule = angular.module( 'nctypesetupintegrationmodule
             .state( 'app.nctypesetup.nctypesetupintegration.module', {
                 //"abstract": true,
                 "url":      '/module',
-                "template": '<nctypesetupintegrationmodule></nctypesetupintegrationmodule>'
+                "template": '<nctypesetupintegrationmodule></nctypesetupintegrationmodule>',
+                "params":   {
+                    "focusId": null
+                }
             } );
     } )
     .directive( 'nctypesetupintegrationmodule', ncTypeSetupIntegrationModuleComponent )

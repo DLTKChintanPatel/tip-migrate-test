@@ -480,11 +480,10 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.gridcanedit = true" ng-attr-title="{{vm.vari[0].CANCEL }}">
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.gridcanedit = true; vm.traceByLotCancel();" ng-attr-title="{{vm.vari[0].CANCEL }}">
                     <div class="fixed-length" style="width: 50px;">{{ vm.vari[0].CANCEL }}</div>
                 </button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"
-                    ng-click="vm.traceByLotOk()">
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.traceByLotOk()">
                     <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
                 </button>
             </div>
@@ -589,10 +588,10 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-click="vm.traceBySerialCancel()">
                     <div class="fixed-length" style="width: 50px;">{{ vm.vari[0].CANCEL }}</div>
                 </button>
-                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-disabled="vm.disOkRemoveSerialBtn" ng-click="vm.traceBySerialOk()">
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-disabled="false" ng-click="vm.traceBySerialOk()">
                     <div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div>
                 </button>
             </div>

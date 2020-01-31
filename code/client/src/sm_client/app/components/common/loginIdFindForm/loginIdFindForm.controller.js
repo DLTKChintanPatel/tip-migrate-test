@@ -1,4 +1,4 @@
-// LINT_TAG 3E95CD690724515190032880AE31207B59FB24024873E458317F5CCBAC63376F
+// LINT_TAG 2B7DEEAB96DBFA50567AB30CC9C5202F73440E5C13366E8B7AF86D4181BF87E3
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -84,12 +84,11 @@ class LoginIdFindFormController {
             $log.info('onContentReady');
             superOnContentReady(e);
             if ( multiSelect ) {
-                getGridInstance( this.loginIdListGridContainer ).option( 'selection.mode', 'multiple' );
+                e.component.option( 'selection.mode', 'multiple' );
             } else {
-                getGridInstance( this.loginIdListGridContainer ).option( 'selection.mode', 'single' );
+                e.component.option( 'selection.mode', 'single' );
             }
-            var dataGrid = getGridInstance(this.loginIdListGridContainer);
-            var keys = dataGrid.getSelectedRowKeys();
+            var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
                 this.loginIdRowData = e.component.getSelectedRowsData(0)[0];
@@ -112,7 +111,7 @@ class LoginIdFindFormController {
             {
                 "alignment":    'center',
                 "dataField":    'loginId',
-                "caption":      'Login Id',
+                "caption":      lang.LOGIN_ID,
                 "cellTemplate": (container, options) => {
                     if (options.data.loginId) {
                         container.append(`${options.data.loginId} `);
@@ -123,37 +122,37 @@ class LoginIdFindFormController {
             {
                 "alignment": 'center',
                 "dataField": 'firstName',
-                "caption":   'First Name'
+                "caption":   lang.FIRST_NAME
             },
             {
                 "alignment": 'center',
                 "dataField": 'lastName',
-                "caption":   'Last Name'
+                "caption":   lang.LAST_NAME
             },
             {
                 "alignment": 'center',
                 "dataField": 'inspStamp',
-                "caption":   'Inspection Stamp'
+                "caption":   lang.INSPECTION_STAMP
             },
             {
                 "alignment": 'center',
                 "dataField": 'phone',
-                "caption":   'Phone Number'
+                "caption":   lang.PHONE_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'phoneExtension',
-                "caption":   'Phone Extension'
+                "caption":   lang.PHONE_EXTENSION
             },
             {
                 "alignment": 'center',
                 "dataField": 'email',
-                "caption":   'Email Address'
+                "caption":   lang.EMAIL_ADDRESS
             },
             {
                 "alignment":    'center',
                 "dataField":    'partBuyer',
-                "caption":      'Buyer',
+                "caption":      lang.BUYER,
                 "cellTemplate": (container, options) => {
                     if (options.data.partBuyer) {
                         container.append(`${options.data.partBuyer} `);
@@ -164,7 +163,7 @@ class LoginIdFindFormController {
             {
                 "alignment":    'center',
                 "dataField":    'partPlanner',
-                "caption":      'Planner',
+                "caption":      lang.PLANNER,
                 "cellTemplate": (container, options) => {
                     if (options.data.partPlanner) {
                         container.append(`${options.data.partPlanner} `);
@@ -175,7 +174,7 @@ class LoginIdFindFormController {
             {
                 "alignment": 'center',
                 "dataField": 'deptNum',
-                "caption":   'Department Number'
+                "caption":   lang.DEPARTMENT_NUMBER
             },
 
         ];
@@ -190,6 +189,9 @@ class LoginIdFindFormController {
 
     loginIdGridClickCancel() {
         this.clearFields();
+        if (parentScope.loginIdFindFormGridClickCancel) {
+            parentScope.loginIdFindFormGridClickCancel();
+        }
     }
 
     clearFields() {

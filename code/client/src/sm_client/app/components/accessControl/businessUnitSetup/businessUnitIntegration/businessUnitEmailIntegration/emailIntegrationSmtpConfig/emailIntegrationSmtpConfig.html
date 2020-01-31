@@ -6,7 +6,7 @@
             </div>
             <div class="col-md-2 col-sm-2">
                 <span>
-                    <select class="form-control" ng-model="vm.agentInfoListEmail.agentServer" ng-change = "vm.valueChanged()">
+                    <select class="form-control" ng-model="vm.agentInfoListEmail.agentServer" ng-change = "vm.valueChanged()" ng-disabled="vm.screenIsViewOnly || !vm.recordEdited">
                         <option ng-repeat="select in vm.agentServerList" value="{{select}}">{{select}}</option>
                     </select>
                 </span>

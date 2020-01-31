@@ -1,4 +1,4 @@
-// LINT_TAG EB7ED2FD162785D75B0F698223F7FD267B864C6EC8CC15D653A75BAA23D90432
+// LINT_TAG BE144AF9B944C2D72E592BDCD4B64A7C8A3548BC9190FDEDD50744B8BBA03123
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../../../grid/grid.controller';
@@ -23,6 +23,12 @@ class EmailIntegrationEventViewerController extends BusinessUnitEmailIntegration
         this.eventViewerEmailRecordGridContainer = this.enums.EVENT_VIEWER_EMAIL_RECORD_GRID_CONTAINER;
         this.eventViewerEmailRecordGridConfig = this.getEventViewerEmailRecordGridConfig(this);
         this.messageDialogBoxService = messageDialogBoxService;
+
+        if (this.domain.accessType != "E") {
+            this.screenIsViewOnly = true;
+        } else {
+            this.screenIsViewOnly = false;
+        }
 
         $scope.$on('RECORD_CHANGED', (event, arg) => {
             this.getAgentDetailForEmail();
@@ -125,7 +131,9 @@ class EmailIntegrationEventViewerController extends BusinessUnitEmailIntegration
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results'
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
+            superOnContentReady(e);
         };
         gridConfig.onRowClick = (e) => {
             this.currentSelectedMsg = e.data;

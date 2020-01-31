@@ -395,10 +395,10 @@ class ncClosureController extends NonconformanceController {
             }
             this.updateWithNcRecord(this.ncRecord);
             if ( this.ncData.nclinesCls && this.ncData.nclinesCls.length > 0 ) {
-                let currentNumber = 0;
-                if (this.currentNumber && this.currentNumber > -1) {
-                    this.ncLineItem = this.getNCLine( this.currentNumber );
-                    this.scope.currentNumber = this.currentNumber;
+                 let currentNumber = 0;
+                if (currentNumber > -1) {
+                    this.ncLineItem = this.getNCLine( currentNumber );
+                    this.scope.currentNumber = currentNumber;
                 } else {
                     if (this.domain.currentSelectedLetter) {
                         currentNumber = this.getCurrentSelectedLetterIndex();

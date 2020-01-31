@@ -1,4 +1,4 @@
-// LINT_TAG 8B5052AA112B8483834A8DD19A895671730197C431DDD1F9A61BBBF2F57788A8
+// LINT_TAG ADB1662B0F2D585BDB85B105B1D00301BBFE4D6BDA74352F9690748E9C9C2D29
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -37,6 +37,16 @@ class NcTypeSetupController extends ComponentController {
         } );
 
         this.getNcProcessReportTypeList();
+    }
+
+    focusIntegrationModuleField(id) {
+        if (this.$state.current.name == 'app.nctypesetup.nctypesetupintegration.module') {
+            setTimeout(() => {
+                $(`#${id}`).focus();
+            }, 100);
+        } else {
+            this.$state.go('app.nctypesetup.nctypesetupintegration.module', { "focusId": id });
+        }
     }
 
     // save data
@@ -82,6 +92,15 @@ class NcTypeSetupController extends ComponentController {
                 ncTypeReq[prop] = this.domain.ncType[prop];
                 // }
             }
+        }
+
+        if (ncTypeReq.invokeTraceControl != 'N' && ncTypeReq.promptForTraceability != 'T') {
+            this.warningMessage = this.getVariMessage('TRACEABILITY_PROMPT_REQUIRED_WHEN_ITEM_MASTER_TRACEABILITY_ENABLED');
+            angular.element('#parentWarningMess').modal('show');
+            this.preventWarningMessageClickOk = () => {
+                this.focusIntegrationModuleField('promptForTraceability');
+            };
+            return;
         }
 
         let params = {
