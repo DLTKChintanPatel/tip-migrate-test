@@ -117,6 +117,12 @@ public class AgentScheduleExecutor implements Runnable {
                         isValidWebAgent = true;
                         break;
                     }
+                    if(!isValidWebAgent && 
+                            agent.getBusinessUnit().equalsIgnoreCase(webInterfaceProfile.getBusinessUnit()) &&
+                            ("CRONS".equals(agent.getInterfaceType()) || "REPORTS".equals(agent.getInterfaceType()))) {
+                        isValidWebAgent = true; //Case where this is a web BU. Then we need to let the Web  CRONS and Reports take over
+                        break;
+                    }
                 }
                 if(!isValidWebAgent) {
                     continue;
