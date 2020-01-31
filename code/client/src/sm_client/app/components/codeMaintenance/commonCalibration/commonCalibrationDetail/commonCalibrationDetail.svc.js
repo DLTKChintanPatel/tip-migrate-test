@@ -1,4 +1,4 @@
-// LINT_TAG 55D9DB7989A948674337DD8082994A5FCF8EF54338A5A59539246317CE10B98F
+// LINT_TAG 2DB71104D86930E8C51FEFC8487CD1E91655684103D9D18AFA828EFBBCB060BE
 'use strict';
 
 class commonCalibrationDetailService {
@@ -20,10 +20,6 @@ class commonCalibrationDetailService {
 
     getIpCommonCriteriaHistory(request) {
         return this.dataService.getIpCommonCriteriaHistory(request).then(result => result.data);
-    }
-
-    getRequiredToolsGridList(params) {
-        return this.dataService.getGtCriteriaReqToolList(params).then(result => result.data);
     }
 
     getrequiredToolsGridColumns(lang) {

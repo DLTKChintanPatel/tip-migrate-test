@@ -1,4 +1,4 @@
-// LINT_TAG 9DDB575672438A0A582A1D0955A6EDD06C412BF870DBD772DB5ACA2205B5946E
+// LINT_TAG FA0BAF81A5EC27FE16C70D545E69467EB84D7416EDDC3837EA20A7E43AFA5B8C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -17,6 +17,9 @@ class CommonCalibrationController extends ComponentController {
         if ($stateParams && $stateParams.accessType) {
             this.domain.accessType = $stateParams.accessType;
         }
+
+        this.domain.requiredToolsList = [];
+
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
@@ -300,6 +303,7 @@ class CommonCalibrationController extends ComponentController {
         if (useHist) {
             params.useHist = useHist;
         }
+        params.requiredToolsList = this.domain.requiredToolsList;
         this.commonCalibrationService.saveOrUpdateCommonCalibration( params ).then( data =>{
             $log.info( "saveOrUpdateCommonCalibration: ", data );
             if ( data.message ) {

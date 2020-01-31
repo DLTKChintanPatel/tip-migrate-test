@@ -1,4 +1,4 @@
-// LINT_TAG ABE0D0075904E96E697B5EFE3634D14A18AEFA139608CF98AAC9B51817094BE6
+// LINT_TAG 505D411197EDD355D71CE42B3903A7C9412FA28235BF09A4C3FADC2CCBC1C1B3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -12,6 +12,7 @@ class IpCommonCriteriaController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.critCodeScope = $scope;
         this.$state = $state;
+        this.domain.requiredToolsList = [];
         this.vari = this.dataService.returnLanguage();
 
         if ( !this.vari ) {
@@ -301,6 +302,22 @@ class IpCommonCriteriaController extends ComponentController {
         return objToBeMergedWith;
     }
 
+    getRequiredToolsGridList(record) {
+        let params = {
+            "critSn":       0,
+            "critCode":     record.critCode,
+            "critRev":      record.critRev,
+            "businessUnit": record.businessUnit
+        };
+        this.ipCommonCriteriaService.getRequiredToolsGridList(params).then(res => {
+            if (res.message) {
+                this.showWarningMessage(res.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.requiredToolsList = res.ipCritRequiredToolsList ? res.ipCritRequiredToolsList : [];
+            }
+        });
+    }
+
     saveDataToDb () {
         $log.info( "saveDataToDb" );
         let params = {
@@ -309,7 +326,7 @@ class IpCommonCriteriaController extends ComponentController {
             "isCreating":           ( this.domain.modifiedCritRecord.ipCommCritPk != 0 && this.domain.modifiedCritRecord.ipCommCritPk > 0 ) ? false : true,
             "isUpdating":           this.domain.modifiedCritRecord.ipCommCritPk > 0 ? true : false,
             "userAcceptedWarnings": this.domain.userAcceptedWarnings,
-            "requiredToolsList":    this.domain.modifiedCritRecord.requiredToolsList,
+            "requiredToolsList":    this.domain.requiredToolsList,
             "customElement":        this.domain.customDataEdited ? this.domain.segmentRecord : null
         };
         return this.ipCommonCriteriaService.saveIpCommonCriteria( params ).then( data =>{

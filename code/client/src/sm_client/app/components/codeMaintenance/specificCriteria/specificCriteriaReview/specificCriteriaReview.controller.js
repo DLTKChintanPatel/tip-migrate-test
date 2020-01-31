@@ -1,4 +1,4 @@
-// LINT_TAG 9DC910110367CE2C03D978DB79FDE211CD5269872D6D7D1440C7F57A5199DE9C
+// LINT_TAG EBE5C28DEB5ECF1ECBACF86F2126BF2493AA5321FFD840870CBDBE2498535DC3
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -84,6 +84,7 @@ class SpecificCriteriaReviewController extends SpecificCriteriaController {
             if (this.critRecord.isReviewTextRevised == 'F') {
                 this.loadReviewCommentMemoText();
             }
+            this.getRequiredToolsGridList(this.critRecord);
         }
         this.manageScreenAccess();
         setTimeout( function () {

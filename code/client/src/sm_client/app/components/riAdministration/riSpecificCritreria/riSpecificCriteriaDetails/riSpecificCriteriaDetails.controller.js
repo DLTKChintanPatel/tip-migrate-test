@@ -1,4 +1,4 @@
-// LINT_TAG E20F28E32BDA1D2FB2BA55155E651DBA42C591873B65FB826BBACC022BE20E74
+// LINT_TAG 607997049BCC7A4F624F5F52BCA737E6BFEA55252B8D03D83AF69DBD3E11159C
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -77,6 +77,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
 
         $scope.$on( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function ( event, arg ) {
             self.isDataModified = false;
+            self.requiredToolChanged = false;
             self.domain.customDataEdited = false;
             // self.rispecificcriteriadomain.requiredToolsListNeedsLoading = true;
             self.emptyDescriptionFields();

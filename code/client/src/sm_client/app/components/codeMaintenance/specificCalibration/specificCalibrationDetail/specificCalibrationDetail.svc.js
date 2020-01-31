@@ -1,4 +1,4 @@
-// LINT_TAG B99B29D05F227B0600D1DFB2FC313CD7D0ABF0E492E3B1633901CED4BA7F7C66
+// LINT_TAG EC4543BF1CE853BEED424F4FEC430215573E3B14EF04F5A092EDC5BFB11C588C
 'use strict';
 
 class specificCalibrationDetailService {
@@ -37,10 +37,6 @@ class specificCalibrationDetailService {
             }
         ];
         return columns;
-    }
-
-    getRequiredToolsGridList(params) {
-        return this.dataService.getGtCriteriaReqToolList(params).then(result => result.data);
     }
 
     getListGridColumns ( lang ) {

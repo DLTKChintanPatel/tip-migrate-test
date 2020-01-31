@@ -1,4 +1,4 @@
-// LINT_TAG 9BC304023180FBCC34E3926DA39D9D1AA36AA50CBECE8180E2715C5891D73196
+// LINT_TAG 52E25D4D239ACED9B7984F08AC08CEF9EAA190477561A3DB84D51D364F9212BA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -14,6 +14,7 @@ class SpecificCalibrationController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.critCodeScope = $scope;
         this.$state = $state;
+        this.domain.requiredToolsList = [];
         this.vari = this.dataService.returnLanguage();
         if ($stateParams && $stateParams.accessType) {
             this.domain.accessType = $stateParams.accessType;
@@ -271,6 +272,7 @@ class SpecificCalibrationController extends ComponentController {
         if (useHist) {
             params.useHist = useHist;
         }
+        params.requiredToolsList = this.domain.requiredToolsList;
         //this.specificCalibrationService.SaveOrUpdateSpecificCalibration( params ).then( data =>{
         this.specificCalibrationService.SaveOrUpdateSpecificCalibration( params ).then( data =>{
             $log.info( "saveDataToDb result: ", data );

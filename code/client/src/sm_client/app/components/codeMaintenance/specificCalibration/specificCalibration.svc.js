@@ -1,4 +1,4 @@
-// LINT_TAG 72DF015FFEF27282F1749A0C49E0EA22C52E7E1410866BD09D6CB5E0DAE46283
+// LINT_TAG AEDC7ABC46C24FAD2F8FFF3AA945D33FF05243A041499382DC6F37D3635DD784
 'use strict';
 import $log from 'hlog';
 
@@ -23,10 +23,14 @@ class specificCalibrationService {
         return this.dataService.deleteSpecificCalibration(params).then(data => data.data);
     }
 
+    getRequiredToolsGridList(params) {
+        return this.dataService.getGtCriteriaReqToolList(params).then(result => result.data);
+    }
+
     static factory(dataService) {
         return new specificCalibrationService(dataService);
     }
 }
 
-specificCalibrationService.factory.$inject = ['dataService'];
+specificCalibrationService.factory.$inject = [ 'dataService' ];
 export default specificCalibrationService;

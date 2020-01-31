@@ -274,7 +274,7 @@
                     <div class="col-sm-6">
                         <div>
                             <!-- <label><div dx-check-box="vm.checkBoxState" ng-change="vm.dataChanged()" ng-model="vm.toolNumbersRequired" ></div> {{vm.vari[0].REQUIRE_TOOL_NUMBER_ENTRY}}</label> -->
-                            <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.toolNumbersRequired" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.requiredToolChanged()"> {{vm.vari[0].REQUIRE_TOOL_NUMBER_ENTRY}}</label>
+                            <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-model="vm.critRecord.toolNumbersRequired" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.handleRequiredToolChanged()"> {{vm.vari[0].REQUIRE_TOOL_NUMBER_ENTRY}}</label>
                         </div>                
                         <div class="col-sm-12" >
                             <label class="fixed-length" ng-attr-title="{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}">{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED }}</label>
@@ -305,7 +305,7 @@
                             <div class="row">
                                 <div class="col-md-12 col-sm-12 col-xs-12">
                                     <tipgrid gridcontainer="vm.requiredToolsGridContainer" gridconfig="vm.requiredToolsGridConfig"
-                                        results="vm.requiredToolsList" stategenericname="vm.requiredToolsGenericName"
+                                        results="vm.domain.requiredToolsList" stategenericname="vm.requiredToolsGenericName"
                                         selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.requiredToolsGridContainer]" lang="vm.vari[0]"
                                         securitygroups="vm.securityGroups" pagescope="vm">
                                     </tipgrid>
