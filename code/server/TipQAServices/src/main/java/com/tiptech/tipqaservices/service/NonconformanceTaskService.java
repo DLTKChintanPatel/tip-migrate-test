@@ -2,10 +2,12 @@
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
+import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlan;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
@@ -71,6 +73,9 @@ public class NonconformanceTaskService {
     
     @Autowired
     private UserInfo userInfo;
+    
+    @Autowired
+    private GCauseCodesDAO gCauseCodesDAO;
     
     @Autowired
     private NotificationTemplateService notificationTemplateService;
@@ -275,7 +280,9 @@ public class NonconformanceTaskService {
                 
                 if(ncTypeHist.getAutoCloseAfterTaskPlan().equals("T")){
                     if (nonconformanceService.isPventClsWOpenCaOk(ncRecord, ncTypeHist) && nonconformanceService.isPhysicalAccountabilityOk(ncRecord, ncTypeHist)) {
-                            nonconformanceService.insertDataInIntermediateStatses(ncRecord, true);
+                            List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(ncRecord.getBusinessUnit());
+                            List<GCauseCodes> ncCauseCodes = gCauseCodesDAO.getCauseCodesForNc(businessUnitList, ncTypeHist.getTypeCode(), ncTypeHist.getUseCcToTypeRel());
+                            nonconformanceService.insertDataInIntermediateStatses(ncRecord, true, ncCauseCodes, ncTypeHist);
                         ncRecord.setNcStatus("CLS");
                         ncRecord.setNcDateCls(dateUtils.getCurrentDBDate());
                         ncResponse = nonconformanceService.updateNc(ncRecord, null, false, "PROCESS", "", true);                        
