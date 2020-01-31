@@ -1,4 +1,4 @@
-// LINT_TAG AB2E235115E4EFE007AC925944F1303AFD178A2A43E7D9AE44BE3DF5638D841
+// LINT_TAG A54908CF24CADA6ABBBA4D671643363413A5F1440C3081FCD3ED5B3973B70440
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1404,7 +1404,7 @@ public class InterfaceToTipQaDataService {
 
                 Long allowType = settings.getOverwriteSetting();
 
-                if (allowType == DO_NOT_ALLOW || mergedPropertiesToSkip.indexOf(propertyName) != -1) {
+                if (mergedPropertiesToSkip.indexOf(propertyName) != -1) { //DO_NOT_ALLOW is also handled as code will skip the else conditions 
                     continue;
                 }
                 else if (allowType == ALLOW) {
