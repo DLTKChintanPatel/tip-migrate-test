@@ -737,7 +737,7 @@ public class InterfaceDAO {
                     String colReplace = column.replace("\"", "");   //Remove the quotes, we need PART_NUMBER, not "PART_NUMBER"
                     colReplace = colReplace.replace("[", "");       //Remove the [, we need PART_NUMBER, not [PART_NUMBER
                     colReplace = colReplace.replace("]", "");       //Remove the ], we need PART_NUMBER, not PART_NUMBER]
-                    if(ignoreColumnForOverwriteSettings(colReplace)) {
+                    if(ignoreColumnForOverwriteSettings(colReplace, agentType)) {
                         continue;
                     }
                     GAgentOverwriteSettings newRecord = new GAgentOverwriteSettings();
@@ -852,7 +852,7 @@ public class InterfaceDAO {
         }
     }
     
-    public Boolean ignoreColumnForOverwriteSettings(String columnName) {
+    public Boolean ignoreColumnForOverwriteSettings(String columnName, String agentType) {
         Boolean response = false;
         if(columnName == null) {
             response = true;
@@ -870,6 +870,13 @@ public class InterfaceDAO {
             ignoredColumns.add("MODIFIED_BY");
             ignoredColumns.add("DATE_MODIFIED");
             ignoredColumns.add("MODIFIED_DATE");
+            ignoredColumns.add("DATE_REVISED");
+            ignoredColumns.add("REVISED_BY");
+            switch(agentType){
+                case "Department":
+                    ignoredColumns.add("DEPT_NUMBER");
+                    break;
+            }
             response = ignoredColumns.contains(columnName);
             response = response || columnName.endsWith("_GRP");
             response = response || columnName.endsWith("_MTSN");

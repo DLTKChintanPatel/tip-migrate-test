@@ -1,4 +1,4 @@
-// LINT_TAG F34F0071A7A2C20CC340EC48A2EBD4F03A82C27006FB109CAB9F05C254C94048
+// LINT_TAG 842320A6694BEF58FC59B4FF76D9F6E8E9616721DBE5282996807C53E21C5AD6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3877,7 +3877,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgOperation.setTransType("A");
                         stgOperation.setrStatus("A");
                         stgOperation.setBusinessUnit(agentInfo.getBusinessUnit());
-
+                        stgOperation.setHostMrpType(agentInfo.getMrpType());
                         stgOperation.setOrganizationId(queryResult[1].toString());
                         stgOperation.setOperationCode(queryResult[2].toString().toUpperCase());
                         stgOperation.setOperationDesc((queryResult[3] != null) ? queryResult[3].toString() : "");

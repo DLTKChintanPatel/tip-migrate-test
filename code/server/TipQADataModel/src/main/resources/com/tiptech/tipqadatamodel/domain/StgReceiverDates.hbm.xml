@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<!-- Generated Mar 28, 2019 6:13:00 PM -->
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.StgReceiverDates" optimistic-lock="version" table="STG_RECEIVER_DATES">
+        <comment></comment>
+        <id name="stgReceiverDatesId" type="long">
+            <column name="STG_RECEIVER_DATES_ID" precision="10" scale="0" not-null="true"/>
+        </id>
+        <property name="receiverNum" type="string">
+          <column name="RECEIVER_NUM" length="50" not-null="true"/>
+        </property>
+        <property name="businessUnit" type="string">
+          <column name="BUSINESS_UNIT" length="3" not-null="true"/>
+        </property>
+        <property name="dateOrgPromised" type="timestamp">
+          <column name="DATE_ORG_PROMISED" length="8"/>
+        </property>
+        <property name="scheduleDate" type="timestamp">
+          <column name="SCHEDULE_DATE" length="8"/>
+        </property>
+        <property name="lotQty" type="big_decimal">
+          <column name="LOT_QTY" precision="14" scale="4"/>
+        </property>
+        <property name="rStatus" type="string">
+          <column name="R_STATUS" length="1" not-null="true" default="A"/>
+        </property>
+        <property name="errorCode" type="java.lang.Integer">
+          <column name="ERROR_CODE" precision="1" scale="0"/>
+        </property>
+        <property name="errorMsgClob" type="clob">
+            <column name="ERROR_MSG"/>
+        </property>
+        <property name="hostLastImportDate" type="timestamp">
+          <column name="HOST_LAST_IMPORT_DATE" length="8"/>
+        </property>
+        <property name="shipmentNum" type="java.lang.Long">
+          <column name="SHIPMENT_NUM" precision="10" scale="0" not-null="true" default="1"/>
+        </property>
+    </class>
+
+    <database-object>
+        <create>
+            CREATE UNIQUE INDEX "STG_RECEIVER_DATES_ID" ON "STG_RECEIVER" ("STG_RECEIVER_DATES")
+        </create>
+        <drop></drop>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE SEQUENCE  "STG_RECEIVER_DATES_SEQ"  MINVALUE 0 MAXVALUE 9999999999999999999999999999 INCREMENT BY 1 START WITH 1 CACHE 20 NOORDER  NOCYCLE  NOPARTITION
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
+
+    <database-object>
+        <create>
+
+            CREATE OR REPLACE TRIGGER "STG_RECEIVER_DATES_TRG"
+            BEFORE INSERT ON STG_RECEIVER_DATES
+            FOR EACH ROW
+            WHEN ((NEW.STG_RECEIVER_DATES_ID IS NULL) OR (NEW.STG_RECEIVER_DATES_ID &lt; 1)) BEGIN
+            :NEW.STG_RECEIVER_DATES_ID := STG_RECEIVER_DATES_SEQ.NEXTVAL;
+            END;
+        </create>
+        <drop></drop>
+        <dialect-scope name="com.tiptech.tipqadatamodel.util.TipOracleDialect"></dialect-scope>
+    </database-object>
+
+</hibernate-mapping>
+

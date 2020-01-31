@@ -59,6 +59,9 @@
             <comment>Date Revised: The date the revision was posted to the system.</comment>
           </column>
         </property>
+        <property name="hostMrpType" type="string">
+            <column name="HOST_MRP_TYPE" length="20" not-null="true" default="'TIPQA'"/>
+        </property>
     </class>
 
   <database-object>

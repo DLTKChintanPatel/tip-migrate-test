@@ -1,4 +1,4 @@
-// LINT_TAG C5BC073F5799E72C0AC033646467DA73595D0D8237F987DBCC37971BC70611CB
+// LINT_TAG B341B0215287154C86BB88BC1EFC461FD128BD3643CE6E10591B3D49F0942349
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -28,6 +28,7 @@ import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
 import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
 import com.tiptech.tipqadatamodel.domain.StgProject;
 import com.tiptech.tipqadatamodel.domain.StgReceiver;
+import com.tiptech.tipqadatamodel.domain.StgReceiverDates;
 import com.tiptech.tipqadatamodel.domain.StgRepairOrder;
 import com.tiptech.tipqadatamodel.domain.StgRouting;
 import com.tiptech.tipqadatamodel.domain.StgSerialNum;
@@ -71,6 +72,7 @@ public class GetAgentMaintenanceGridGenericDataDTO {
     private List<StgPersonnel> stgPersonnelData;
     private List<StgPersonnelBum> stgPersonnelBumData;
     private List<StgWorkOrderRouteHeader> stgWorkOrderRouteHeaderData;
+    private List<StgReceiverDates> stgReceiverDatesData;
     
     
     //Outbound agent data
@@ -327,5 +329,13 @@ public class GetAgentMaintenanceGridGenericDataDTO {
 
     public void setStgWorkOrderRouteHeaderData(List<StgWorkOrderRouteHeader> stgWorkOrderRouteHeaderData) {
         this.stgWorkOrderRouteHeaderData = stgWorkOrderRouteHeaderData;
+    }
+
+    public List<StgReceiverDates> getStgReceiverDatesData() {
+        return stgReceiverDatesData;
+    }
+
+    public void setStgReceiverDatesData(List<StgReceiverDates> stgReceiverDatesData) {
+        this.stgReceiverDatesData = stgReceiverDatesData;
     }
 }
