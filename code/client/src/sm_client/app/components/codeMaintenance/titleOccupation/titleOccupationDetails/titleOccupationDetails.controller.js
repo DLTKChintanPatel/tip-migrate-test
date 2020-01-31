@@ -87,11 +87,15 @@ class TitleOccupationDetailsController extends TitleOccupationController {
         this.domain.createNewDisable = true;
         this.domain.navigationDisabled = true;
         this.domain.isCreatingNewTitleOccupation = true;
+        this.domain.newRecord = true;
         this.screenIsViewOnly = false;
     }
 
     cancelChanges() {
         this.domain.currentSelectedTitleOccupationRecord = angular.copy(this.originalTitleOccupation);
+        if(this.domain.newRecord == true) {
+            this.domain.currentSelectedTitleOccupationRecord = this.domain.originalTitleOccupationRecord;
+        }
         this.domain.isCreatingNewTitleOccupation = false;
         this.domain.isDataModified = false;
         this.initializeVariables();
@@ -166,6 +170,7 @@ class TitleOccupationDetailsController extends TitleOccupationController {
                     this.originalTitleOccupation = angular.copy(this.titleOccupationRecord);
                     this.updateTitleOccupationGridData();
                     this.checkForEditable();
+                    this.domain.newRecord = false;
                 }
             });
         }
