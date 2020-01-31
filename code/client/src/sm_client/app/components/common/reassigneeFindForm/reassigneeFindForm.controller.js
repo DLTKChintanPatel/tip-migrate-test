@@ -52,6 +52,15 @@ class ReassigneeFindFormController {
         this.showReassignCommentRequired = false;
     }
 
+    clearFields() {
+        this.newWhoResp = "";
+        this.ccLoginId = "";
+        this.reassignComntText = "";
+        this.isNewAssigneeValid = false;
+        this.errorShow = false;
+        this.isFromCC = false;
+    }
+
     loadContacts() {
         this.defaultContacts = parentScope.defaultContacts;
         if (!this.newWhoResp && this.defaultContacts && this.defaultContacts.length > 0) {
@@ -854,6 +863,7 @@ export function openReassignModal(parentType, pageScope, fromModule, showCCLogin
         selectContact = defaultContacts[0].id;
     }
     thisScope.showCCLoginFld = false;
+    thisScope.clearFields();
     if (fromModuleScreen == "NC" || fromModuleScreen == "CA") {
         thisScope.showCCLoginFld = showCCLoginFld ? true : false;
     }
