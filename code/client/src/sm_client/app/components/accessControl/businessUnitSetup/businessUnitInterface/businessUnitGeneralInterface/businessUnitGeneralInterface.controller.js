@@ -1,4 +1,4 @@
-// LINT_TAG D8B203F3371AFF427952EC15513A9F116EF931171E615B0F588921B7B136D714
+// LINT_TAG F9B2B96124523A0CD554182CA2406F3BF0014B3DA3CAC32775F5BE78CEF702E0
 'use strict';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
 import { openSecurityGroupFindForm } from '../../../../common/securityGroupFindForm/securityGroupFindForm.controller';
@@ -13,6 +13,8 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         this.srCategoryList = [];
         this.ipTypeCodeList = [];
         this.acPwadmin = {};
+        this.isProfileEditable = true;
+        this.allowProfileAdd = true;
         this.screenIsViewOnly =
             !this.userData.menuAccessMap.ACtsAcBumInterface487 ||
             this.userData.menuAccessMap.ACtsAcBumInterface487.accessType != "E";
@@ -35,7 +37,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         this.getModuleSetupData();
     }
 
-    listAllowedMRPTypes() {
+    listAllowedMRPTypes(editMRP) {
         var allowedMrpTypes = [];
         console.log(this.mrpTypes);
         const mapForMrps = {
@@ -47,19 +49,22 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
             "TIPQA":       "iGeneric"
         };
         var selectedMrps = this.interfaceProfiles.map(currentMrpTypes => currentMrpTypes.mrpType);
-        var canCreateAnyMRP = (selectedMrps.length == 0 || (selectedMrps.length == 1 && selectedMrps[0] == "TIPQA"));
-        this.mrpTypes.forEach(currentMRPType => {
-            if (this.domain.currentSelectedRecord.licenseInfo[mapForMrps[currentMRPType]]) {
-                if (canCreateAnyMRP) {
-                    allowedMrpTypes.push(currentMRPType);
-                } else if (selectedMrps.includes(currentMRPType)) {
+        var canCreateAnyMRP = (selectedMrps.length == 0 || (selectedMrps.length == 1 && selectedMrps[0] == "TIPQA") || (!this.isNullOrEmpty(editMRP) && editMRP != "TIPQA"));
+        var canCreateAnyGeneric = (selectedMrps.length == 0 || !selectedMrps.includes("TIPQA") || (!this.isNullOrEmpty(editMRP) && editMRP == "TIPQA"));
+
+        if (canCreateAnyMRP) {
+            this.mrpTypes.forEach(currentMRPType => {
+                if (currentMRPType != "TIPQA" && this.domain.currentSelectedRecord.licenseInfo[mapForMrps[currentMRPType]]) {
                     allowedMrpTypes.push(currentMRPType);
                 }
-            }
-        });
-        if (!allowedMrpTypes.includes("TIPQA") && this.domain.currentSelectedRecord.licenseInfo[mapForMrps["TIPQA"]]) {
+            });
+        }
+
+        if (canCreateAnyGeneric && !allowedMrpTypes.includes("TIPQA") && this.domain.currentSelectedRecord.licenseInfo[mapForMrps["TIPQA"]]) {
             allowedMrpTypes.push("TIPQA");
         }
+
+        this.allowProfileAdd = this.interfaceProfiles.length > 1 ? false : true;
 
         this.mrpTypes = allowedMrpTypes;
     }
@@ -98,14 +103,14 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         });
     }
 
-    getMrpTypes() {
+    getMrpTypes(editMRP) {
         this.dataService.getMrpTypes().then(data => {
             if (data.data.message) {
                 this.warningMessage = data.data.message;
             } else {
                 this.mrpTypes = data.data.mrpTypes;
             }
-            this.listAllowedMRPTypes();
+            this.listAllowedMRPTypes(editMRP);
         });
     }
 
@@ -145,6 +150,8 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
 
     addInterfaceProfile() {
         this.queryData = {};
+        this.isProfileEditable = true;
+        this.getMrpTypes();
         angular.element("#interfaceProfileModal").modal("show");
     }
 
@@ -207,7 +214,9 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
 
     editProfile(query) {
         this.queryData = query;
+        this.isProfileEditable = false;
         this.geMrpVersions();
+        this.getMrpTypes(query.mrpType);
         angular.element("#interfaceProfileModal").modal("show");
     }
 
@@ -244,6 +253,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         if (selectedRows != null && selectedRows[0] != null) {
             this.domain.currentBuRecord.securityGroupDefault =
                 selectedRows[0].securityGroup;
+            this.dataModified();
         }
         angular.element("#securityGroupQuery").modal("hide");
     }

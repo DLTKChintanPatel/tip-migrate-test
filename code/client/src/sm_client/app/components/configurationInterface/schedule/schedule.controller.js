@@ -1,4 +1,4 @@
-// LINT_TAG 3608E26527D44A90E3739F166F1475FC506B7BF5EE1D8BCB86238E8959FA58CC
+// LINT_TAG 2FC174633B2F0D6AA13FF2D46514EC1F2C4AB7E42BC001E4CA28F29020A81EA3
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -53,7 +53,22 @@ class scheduleController extends configurationInterface {
             this.refreshDataFields();
         });
     }
-
+    hourMinuteTimeValidation() {
+        if (this.interfaceAgentOptionsData.ScheduleType == 'Minutes') {
+            if (this.ScheduleIntervalNumber <= 0) {
+                this.ScheduleIntervalNumber = 1;
+            } else if (this.ScheduleIntervalNumber > 2147483647) {
+                this.ScheduleIntervalNumber = 2147483647;
+            }
+        } else if (this.interfaceAgentOptionsData.ScheduleType == 'Hours') {
+            if (this.ScheduleIntervalNumber <= 0) {
+                this.ScheduleIntervalNumber = 1;
+            } else if (this.ScheduleIntervalNumber > 2147483647) {
+                this.ScheduleIntervalNumber = 2147483647;
+            }
+        }
+        this.valueChanged();
+    }
     scheduleTypeChange() {
         if (this.interfaceAgentOptionsData.ScheduleType) {
             if ( this.interfaceAgentOptionsData.ScheduleType == this.clonedInterfaceAgentOptionsData.ScheduleType ) {

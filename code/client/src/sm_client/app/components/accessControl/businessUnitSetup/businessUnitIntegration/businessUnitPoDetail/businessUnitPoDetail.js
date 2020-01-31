@@ -1,4 +1,4 @@
-// LINT_TAG F5E124B5F50130EBF85AADD9C38FA621A803BC45C1B875271E1038EFACED7CC3
+// LINT_TAG B65ECBBD68CBB405A618B3BBE6E6D721BCBF09302EA7AC33A23234C7BBD9045C
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -22,11 +22,11 @@ let businessUnitPoDetail = angular.module( 'app.businessUnitPoDetail', [
     messageDialogBox.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
+        $urlRouterProvider.when('/app/accesscontrol/businessunitsetup/businessunitintegration/businessunitpodetail', '/app/accesscontrol/businessunitsetup/businessunitintegration/businessunitpodetail/agentlog');
         $urlRouterProvider.otherwise( '/' );
 
         $stateProvider
             .state('app.accesscontrol.businessunitsetup.businessunitintegration.businessunitpodetail', {
-                "abstract": true,
                 "url":      '/businessunitpodetail',
                 "template": '<businessunitpodetail></businessunitpodetail>'
             } );

@@ -134,10 +134,10 @@
                     <button class="btn btn-default" ng-show="vm.domain.runOnceEnabled"
                         ng-disabled="vm.screenIsViewOnly || vm.objectIsEmpty(vm.domain.currentSelectedAgent) || vm.domain.currentSelectedAgent.agentStatus != 'Stopped'"
                         ng-click="vm.runOnce()">{{vm.vari[0].RUN_ONCE}}</button>
-                    <button class="btn btn-default"
+                    <button class="btn btn-default" ng-hide = "vm.domain.saveCloseDisabled"
                         ng-disabled="vm.screenIsViewOnly || !vm.domain.recordEdited"
                         ng-click="vm.saveChanges(vm.domain.currentSelectedAgent.agentStatus)">{{vm.vari[0].SAVE}}</button>
-                    <button class="btn btn-default"
+                    <button class="btn btn-default" ng-hide = "vm.domain.saveCloseDisabled"
                         ng-disabled="!vm.domain.recordEdited"
                         ng-click="vm.cancelChanges()">{{vm.vari[0].CANCEL}}</button>
                 </div>

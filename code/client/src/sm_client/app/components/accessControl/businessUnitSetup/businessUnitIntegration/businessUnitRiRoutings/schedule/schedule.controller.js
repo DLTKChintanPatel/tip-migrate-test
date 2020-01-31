@@ -1,4 +1,4 @@
-// LINT_TAG C64B0577C3FC5AD822B63F9257441C1E16F6E4A0F269F0C0F896C8F946B40F71
+// LINT_TAG 18EC377F58DD0A16B869D432C09C5550F855C2A1DD54037BEDC304287C09B540
 'use strict';
 import $log from 'hlog';
 import businessUnitRiRoutings from '../businessUnitRiRoutings.controller';
@@ -54,7 +54,7 @@ class scheduleController extends businessUnitRiRoutings {
                 this.convertStringToTime(timeList.slice(1));
             } else if (this.interfaceAgentOptionsData.ScheduleType == 'Monthly') {
                 let i = 0;
-                this.ScheduleDay = Number.parseInt(timeList[i++]);
+                this.ScheduleDate = Number.parseInt(timeList[i++]);
                 this.convertStringToTime(timeList.slice(1));
             } else if (this.interfaceAgentOptionsData.ScheduleType != 'Daily') {
                 this.ScheduleDay = '';

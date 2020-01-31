@@ -1,4 +1,4 @@
-// LINT_TAG FEC569DFDFB913836D1C8827B8E9D72177F1F1362AAF5CCEF63A79D3776B0F3
+// LINT_TAG 1C17952442A69C120C26E0FC33E5362E92BD8691BABC997DFA89DA3FBFC15DD1
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -22,6 +22,7 @@ let businessUnitEmailIntegration = angular.module('businessUnitEmailIntegration'
     emailIntegrationSmtpConfig.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
+        $urlRouterProvider.when('/app/accesscontrol/businessunitsetup/businessunitintegration/businessunitemailintegration', '/app/accesscontrol/businessunitsetup/businessunitintegration/businessunitemailintegration/emailintegrationeventviewer');
         $urlRouterProvider.otherwise('/');
 
         $stateProvider

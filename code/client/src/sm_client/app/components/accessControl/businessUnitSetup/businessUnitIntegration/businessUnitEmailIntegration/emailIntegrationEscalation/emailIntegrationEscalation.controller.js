@@ -1,4 +1,4 @@
-// LINT_TAG 3CFC7DD18BAC3E24F5E703C2ACC91E192AAF47AE7873FC2016C04A13B835A842
+// LINT_TAG 88A264A462BEAC96D10AC8BE4239A00E4F15C2A16E38928F4BB6451F53240683
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -44,13 +44,13 @@ class EmailIntegrationEscalationController extends BusinessUnitEmailIntegrationC
         this.recordEdited = true;
     }
     convertScheduleTimeToString() {
-        if (this.OriginalTEscalationOptions.ScheduleType == 'Daily' && this.ScheduleTime) {
+        if (this.TEscalationOptions.ScheduleType == 'Daily' && this.ScheduleTime) {
             return this.convertTimeToString();
-        } else if (this.OriginalTEscalationOptions.ScheduleType == 'Weekly') {
+        } else if (this.TEscalationOptions.ScheduleType == 'Weekly') {
             return '' + this.daysList.indexOf(this.ScheduleDay) + ((this.ScheduleTime) ? (':' + this.convertTimeToString()) : '');
-        } else if (this.OriginalTEscalationOptions.ScheduleType == 'Monthly') {
+        } else if (this.TEscalationOptions.ScheduleType == 'Monthly') {
             return '' + this.ScheduleDate + ((this.ScheduleTime) ? (':' + this.convertTimeToString()) : '');
-        } else if (this.OriginalTEscalationOptions.ScheduleType != 'Daily' ) {
+        } else if (this.TEscalationOptions.ScheduleType != 'Daily' ) {
             return '' + this.ScheduleIntervalNumber;
         } else {
             return '';
@@ -69,7 +69,7 @@ class EmailIntegrationEscalationController extends BusinessUnitEmailIntegrationC
                 this.convertStringToTime(timeList.slice(1));
             } else if (this.OriginalTEscalationOptions.ScheduleType == 'Monthly') {
                 let i = 0;
-                this.ScheduleDay = Number.parseInt(timeList[i++]);
+                this.ScheduleDate = Number.parseInt(timeList[i++]);
                 this.convertStringToTime(timeList.slice(1));
             } else if (this.OriginalTEscalationOptions.ScheduleType != 'Daily') {
                 this.ScheduleDay = '';
@@ -204,6 +204,23 @@ class EmailIntegrationEscalationController extends BusinessUnitEmailIntegrationC
     lookupAssignedTo() {
         openLoginIdFindForm(this, false);
         angular.element('#loginIdQuery').modal('show');
+    }
+
+    hourMinuteTimeValidation() {
+        if (this.TEscalationOptions.ScheduleType == 'Minutes') {
+            if (this.ScheduleIntervalNumber <= 0) {
+                this.ScheduleIntervalNumber = 1;
+            } else if (this.ScheduleIntervalNumber > 2147483647) {
+                this.ScheduleIntervalNumber = 2147483647;
+            }
+        } else if (this.TEscalationOptions.ScheduleType == 'Hours') {
+            if (this.ScheduleIntervalNumber <= 0) {
+                this.ScheduleIntervalNumber = 1;
+            } else if (this.ScheduleIntervalNumber > 2147483647) {
+                this.ScheduleIntervalNumber = 2147483647;
+            }
+        }
+        this.valueChanged();
     }
 
     loginIdFindFormGridClickOK(rows) {
