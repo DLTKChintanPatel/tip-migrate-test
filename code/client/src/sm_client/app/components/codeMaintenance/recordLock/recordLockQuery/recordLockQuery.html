@@ -36,13 +36,13 @@
                         <label class="wrap-lablel">{{vm.vari[0].DATE_FROM}}</label>
                     </div>
                     <div class="col-sm-5">
-                        <input type="date" class="form-control" ng-model="vm.domain.queryData.lockDateFrom" ng-change="vm.dateChanged('lockDateFrom')">
+                        <input type="date" class="form-control" ng-model="vm.domain.queryData.lockDateFrom" ng-blur="vm.dateChanged('lockDateFrom')">
                     </div>
                     <div class="col-sm-1">
                         <label class="wrap-lablel">{{vm.vari[0].DATE_TO}}</label>
                     </div>
                     <div class="col-sm-5" style="padding-left: 0 !important;">
-                        <input type="date" class="form-control" ng-model="vm.domain.queryData.lockDateTo" ng-change="vm.dateChanged('lockDateTo')">
+                        <input type="date" class="form-control" ng-model="vm.domain.queryData.lockDateTo" ng-blur="vm.dateChanged('lockDateTo')">
                     </div>
                 </div>
             </div>
@@ -65,12 +65,14 @@
             </div>
         </div>
     </div>
-    <div class="row">
+    
+    <!-- 39467 - Commented  -->
+    <!-- <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
                 <label>{{vm.vari[0].LOCKED_FOR_OFFLINE}}</label>
                 <div id="lockedForOfflineCheckBox" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.lockedForOffline"></div>
             </div>
         </div>
-    </div>
+    </div> -->
 </div>
