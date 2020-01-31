@@ -1,4 +1,4 @@
-// LINT_TAG C8FDDA51F441356097341BDC0067FDFDE400CEFA8E43EAF8C46DE2D069A26211
+// LINT_TAG 6424DCC2297A8F8FEFDD987FC853E513EF3E0EA709DF62B6040C2403783D7F7
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../businessUnitSetup.controller';
@@ -80,8 +80,11 @@ class BusinessUnitListController extends BusinessUnitSetupController {
             this.domain.setCurrentRecord(e.selectedRowsData[0]);
             this.domain.currentRecordIndex = this.getRowIndex(e.currentSelectedRowKeys[0]);
         };
+
+        let superGridConfig = gridConfig.onContentReady;
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady', e, self);
+            superGridConfig(e);
             if (self.domain.currentBuRecord && self.domain.currentBuRecord.businessUnit) {
                 e.component.selectRows([ self.domain.currentBuRecord.businessUnit ], false);
             } else {
