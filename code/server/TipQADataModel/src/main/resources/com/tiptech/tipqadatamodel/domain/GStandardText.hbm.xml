@@ -116,6 +116,9 @@
     <property name="appliesToCaCause" type="string">
       <column length="1" name="APPLIES_TO_CA_CAUSE" not-null="true"/>
     </property>
+    <property name="appliesToCaFollowup" type="string">
+      <column length="1" name="APPLIES_TO_CA_FOLLOWUP" default="'F'"/>
+    </property>
     <property name="RStatus" type="string">
       <column length="1" name="R_STATUS" not-null="true"/>
     </property>
