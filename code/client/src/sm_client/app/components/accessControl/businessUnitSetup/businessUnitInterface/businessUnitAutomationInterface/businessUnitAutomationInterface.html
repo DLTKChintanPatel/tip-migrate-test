@@ -14,7 +14,7 @@
                 <div class="row">    
                     <div class="col-sm-12" style="padding-left:40px">
                         <label>
-                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.autoProcessRiCertNotPnF" ng-true-value="'T'" ng-false-value="'F'" >
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.autoProcessRiCertClose == 'F'" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.autoProcessRiCertNotPnF" ng-true-value="'T'" ng-false-value="'F'" >
                             {{vm.vari[0].AUTO_PROCESS_RI_CERT_NOT_PN_F}}
                         </label>
                     </div>
@@ -22,7 +22,7 @@
                 <div class="row">  
                     <div class="col-sm-12" style="padding-left:40px">
                         <label>
-                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.autoProcessSupplierApproved" ng-true-value="'T'" ng-false-value="'F'" >
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.autoProcessRiCertClose == 'F'" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.autoProcessSupplierApproved" ng-true-value="'T'" ng-false-value="'F'" >
                             {{vm.vari[0].AUTO_PROCESS_SUPPLIER_APPROVED}}
                         </label>                                    
                     </div>
@@ -91,7 +91,7 @@
                 <div class="row">
                     <div class="col-sm-12" style="padding-left:40px">
                         <label>
-                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.workOrderAsLotCode" ng-true-value="'T'" ng-false-value="'F'" >
+                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.autoCreateLotConfiguration == 'F'" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.workOrderAsLotCode" ng-true-value="'T'" ng-false-value="'F'" >
                             {{vm.vari[0].WORK_ORDER_AS_LOT_CODE}}
                         </label>                                    
                     </div>
