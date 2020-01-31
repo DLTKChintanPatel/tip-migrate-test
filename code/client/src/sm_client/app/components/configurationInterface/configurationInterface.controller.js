@@ -1,4 +1,4 @@
-// LINT_TAG B7D427339B5626B5078660B46756ECFB5DC911188228AF3CF70F1578887DCDAB
+// LINT_TAG 288BF42DE5A355F2C477EA3AD54BD1F9B4BA6ADC4DD6177290274B0DF07C91D8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -23,6 +23,7 @@ class configurationInterfaceController extends ComponentController {
         }
 
         this.domain.runOnceEnabled = this.name == 'agentLog';
+        this.domain.saveCloseDisabled = this.name == 'agentLog';
         this.screenIsViewOnly = !this.userData.menuAccessMap.ACtsAcBumInterface487 || this.userData.menuAccessMap.ACtsAcBumInterface487.accessType != 'E';
 
         this.messageDialogBoxService = messageDialogBoxService;
