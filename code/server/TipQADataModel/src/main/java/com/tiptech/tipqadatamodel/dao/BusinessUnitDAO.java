@@ -1,10 +1,11 @@
-// LINT_TAG 3073E9B9B263FB59AEA27B7365345B3BA5B1CA47E2EBFDDE83FBF88D71D0CCDC
+// LINT_TAG 6EB9A9E79ED88C3BDA1BB20B3B17F185D2C8CA199B65E548067CD77E76ABA937
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.AcIdsBumAudit;
+import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.dto.MasterBUDTO;
@@ -545,6 +546,15 @@ public class BusinessUnitDAO extends BaseDAO {
 //            .add(Projections.max("typeRev")));
         List<GtType> response = cr.list();
         return response;
+    }
+    
+    
+    public AcSecurityGroup getSecurityGroup(String securityGroup, String businessUnit, Session session) {
+        Criteria cr = session.createCriteria(AcSecurityGroup.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("securityGroup", securityGroup));
+        AcSecurityGroup acSecurityGroup = (AcSecurityGroup) cr.uniqueResult();
+        return acSecurityGroup;
     }
     
 }

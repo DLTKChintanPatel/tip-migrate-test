@@ -1,4 +1,4 @@
-// LINT_TAG 5B3D36BEC7CE851B81B3E8E3152386FDAA70BBBEA08407CDBABE7ECE3B56BBCF
+// LINT_TAG 2C7DC100124E2CF1F2BC8A57DA6A4419EC673DB5D698D8F4D2F04B71632C969F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -407,6 +407,13 @@ public class BusinessUnitService {
             if (reqBuObj.getReportImageFilename() == null ) {
                 buFromDb.setReportImageFilename(null);
                 buFromDb.setReportHeaderImage(null);
+            }
+            if(!isNullorEmpty(reqBuObj.getSecurityGroupDefault())) {
+                AcSecurityGroup securityGroupDefault = businessUnitDao.getSecurityGroup(reqBuObj.getSecurityGroupDefault(), reqBuObj.getBusinessUnit(), session);
+                if(securityGroupDefault == null) {
+                    response.setMessage("PLEASE_ENTER_A_VALID_SECURITY_GROUP_BEFORE_CONTINUING");
+                    return response;
+                }
             }
             buFromDb.setBusinessUnitRev(buFromDb.getBusinessUnitRev() + 1);
             buFromDb.setRevisedBy(userInfo.getLoginId());
