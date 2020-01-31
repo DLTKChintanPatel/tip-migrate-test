@@ -1,4 +1,4 @@
-// LINT_TAG AB8CF58C14FE4FD4882BB292E37A231DA83C100E8A222D5CB18FC4BD66279D27
+// LINT_TAG 2D14F94D2B40863C0361CD478F7FF9348B442435975DE565982E95F221982485
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -18,6 +18,7 @@ let businessUnitInterface = angular.module('businessUnitInterface', [
         'ui.bootstrap', 'dx', 'ngSanitize', 'ui.sortable','treeList'
     ])
     .config(($stateProvider, $urlRouterProvider) => {
+        $urlRouterProvider.when('/app/accesscontrol/businessunitsetup/businessunitinterface', '/app/accesscontrol/businessunitsetup/businessunitinterface/businessunitgeneralinterface');
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
