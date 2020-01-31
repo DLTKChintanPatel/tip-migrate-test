@@ -30,7 +30,8 @@
                         ng-attr-title="{{vm.vari[0].ADMINISTRATOR}}">{{vm.vari[0].ADMINISTRATOR}}</label>
                 </div>
                 <div class="col-md-3 has-feedback">
-                    <input type="text" class="form-control " ng-disabled="vm.screenIsViewOnly"
+                    <input type="text" class="form-control " ng-disabled="vm.screenIsViewOnly" ng-change="vm.valueChanged()"
+                        maxlength="8"
                         ng-model="vm.TEscalationOptions.AdminLoginId" autocomplete="off"><span ng-hide="vm.screenIsViewOnly"
                         ng-click="vm.lookupAssignedTo()"
                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px);"
@@ -72,7 +73,7 @@
                 <div ng-if="vm.TEscalationOptions.ScheduleType == 'Minutes' || vm.TEscalationOptions.ScheduleType == 'Hours'">
                     <div class="col-md-2" style="padding-left: 0;">
                         <input ng-disabled="vm.screenIsViewOnly" type="number" class="form-control"
-                            ng-change="vm.valueChanged()"
+                            ng-change="vm.hourMinuteTimeValidation()"
                             onkeypress="return event.charCode >= 48 && event.charCode <= 57"
                             ng-model="vm.ScheduleIntervalNumber" style="color: rgb(153, 153, 153);">
                     </div>

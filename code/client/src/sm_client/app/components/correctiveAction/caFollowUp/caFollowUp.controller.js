@@ -309,7 +309,7 @@ class CaFollowUpController extends CorrectiveActionController {
                 "bindValue":               "caFlwActionDue",
                 "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
+                "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false
@@ -992,6 +992,7 @@ class CaFollowUpController extends CorrectiveActionController {
         let self = scope;
         // if (self.userData.isWebAdmin) {
         // }
+        self.caTypeDomain.currentSelectedRecord.forceDateActionDue = self.lookUpUIElementById.caFlwActionDue.forceRequired ? "T" : "F";
         self.updateCustomElementsValidations(self);
         self.caTypeDomain.recordEdited = true;
         self.caTypeDomain.saveDataDisable = false;
@@ -1345,11 +1346,43 @@ class CaFollowUpController extends CorrectiveActionController {
                 if ( data.message ) {
                     this.$state.go( 'error', { "data": data.message } );
                 } else {
-                    if ( data.standardTexts ) {
-                        this.standardTextGridData = data.standardTexts;
-                    } else {
-                        this.standardTextGridData = [];
-                    }
+                    this.standardTextGridData = data.standardTexts;
+                    let params1 = {
+                        "standardText": {
+                            "businessUnit": this.userData.businessUnit,
+                            "RStatus":      'A'
+                        },
+                        "businessUnit": this.userData.businessUnit,
+                        "rStatus":      'A'
+                    };
+                    this.caFollowUpService.getStandardTextList(params1).then(data1 => {
+                        if ( data1.message ) {
+                            this.$state.go( 'error', { "data": data1.message } );
+                        } else {
+                            for (let standardText of data1.standardTextList) {
+                                if (standardText.appliesToCaFollowup == 'T') {
+                                    //Avoid duplicate insertions into the array
+                                    if (!this.standardTextGridData.some(e => (
+                                        e.messagenum === standardText.shortDesc &&
+                                            e.businessUnit === standardText.businessUnit))) {
+                                        this.standardTextGridData.push({
+                                            "moduleType":             "G",
+                                            "messagenum":             standardText.shortDesc,
+                                            "standMessMtsn":          standardText.standardTextMtsn,
+                                            "attachmentGrp":          standardText.attachmentGrp,
+                                            "attachmentGrpTemmplate": standardText.attachmentGrpTemplate,
+                                            "businessUnit":           standardText.businessUnit
+                                        });
+                                    }
+                                }
+                            }
+                        }
+                    });
+                    // if ( data.standardTexts ) {
+                    //     this.standardTextGridData = data.standardTexts;
+                    // } else {
+                    //     this.standardTextGridData = [];
+                    // }
                 }
             } );
         angular.element( '#standardTextSelect' ).modal( 'show' );
@@ -1363,6 +1396,10 @@ class CaFollowUpController extends CorrectiveActionController {
             $log.info( 'onContentReady' );
             superOnContentReady( e );
             e.component.selectRowsByIndexes( 0 );
+            let keys = e.component.getSelectedRowKeys();
+            if (keys && keys.length > 0) {
+                this.getStandardTextMemo( keys[0] );
+            }
         };
         gridConfig.paging = {
             "pageSize": 3
@@ -1382,7 +1419,7 @@ class CaFollowUpController extends CorrectiveActionController {
     getStandardTextMemo ( selectedRowData ) {
         $log.info( 'getStandardTextMemo()', angular.toJson( selectedRowData ) );
         let standardTextMemoReqDto = {
-            "moduleType":   "CA",
+            "moduleType":   selectedRowData.moduleType || "CA",
             "rStatus":      "A",
             "mtsn":         selectedRowData.standMessMtsn,
             "businessUnit": selectedRowData.businessUnit
@@ -1396,11 +1433,12 @@ class CaFollowUpController extends CorrectiveActionController {
             this.standardTextModalValue = '';
         }
         this.standardTextAttachSettings.businessUnit = selectedRowData.businessUnit;
+        this.standardTextAttachSettings.moduleType = selectedRowData.moduleType || "CA";
         this.standardTextAttachSettings.attachmentGrp = selectedRowData.attachmentGrp || 0;
     }
 
     appendStandardText() {
-        let currentText = angular.copy(this.caRecord.followupText);
+        let currentText = angular.copy(this.caRecord.followupText || "");
         currentText = currentText.replace(/<[^>]*>/g, '');
         if (currentText && this.standardTextModalValue) {
             angular.element("#appendReplaceModal").modal("show");

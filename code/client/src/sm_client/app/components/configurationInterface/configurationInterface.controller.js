@@ -1,4 +1,4 @@
-// LINT_TAG 171D739CB381FE571C636287DA06F9D9882841B8624B0CB65D165B39300DF00F
+// LINT_TAG 288BF42DE5A355F2C477EA3AD54BD1F9B4BA6ADC4DD6177290274B0DF07C91D8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -23,6 +23,7 @@ class configurationInterfaceController extends ComponentController {
         }
 
         this.domain.runOnceEnabled = this.name == 'agentLog';
+        this.domain.saveCloseDisabled = this.name == 'agentLog';
         this.screenIsViewOnly = !this.userData.menuAccessMap.ACtsAcBumInterface487 || this.userData.menuAccessMap.ACtsAcBumInterface487.accessType != 'E';
 
         this.messageDialogBoxService = messageDialogBoxService;
@@ -140,7 +141,12 @@ class configurationInterfaceController extends ComponentController {
 
     goBackToBusinessScreen() {
         if (!this.domain.recordEdited) {
-            this.$state.go('app.accesscontrol.businessunitsetup.businessunitinterface.businessunitgeneralinterface');
+            if (this.$state.current.name.includes("configurationinterface.hostmapping")) {
+                this.domain.hostOrganizationMapOpen = false;
+                this.$state.go('app.configurationinterface.agentlog');
+            } else {
+                this.$state.go('app.accesscontrol.businessunitsetup.businessunitinterface.businessunitgeneralinterface');
+            }
         }
     }
 

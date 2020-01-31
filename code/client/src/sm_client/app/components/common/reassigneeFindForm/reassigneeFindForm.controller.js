@@ -1,4 +1,4 @@
-// LINT_TAG D0182CE70671BC975C129313421520A6487AC7E0A1E53757830AD7FC5CD0F20
+// LINT_TAG 3BD75FB0DD82AAA200C7A6BED35D8B8DD727A82D9485BDED662DC798616236D0
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -49,6 +49,16 @@ class ReassigneeFindFormController {
         this.searchBy = 'person';
         this.isNewAssigneeValid = false;
         this.errorShow = false;
+        this.showReassignCommentRequired = false;
+    }
+
+    clearFields() {
+        this.newWhoResp = "";
+        this.ccLoginId = "";
+        this.reassignComntText = "";
+        this.isNewAssigneeValid = false;
+        this.errorShow = false;
+        this.isFromCC = false;
     }
 
     loadContacts() {
@@ -336,6 +346,8 @@ class ReassigneeFindFormController {
     }
 
     reassignCmntOkClick() {
+        this.showReassignCommentRequired = false;
+        $("#reassignCmntTextArea").css("border-color", "");
         if (fromModuleScreen == "NC" && parentScope.ncType.forceReassignComment == 'T') {
             if (!this.reassignComntText || this.reassignComntText.length == 0) {
                 $("#reassignCmntTextArea").css("border-color", "red");
@@ -348,6 +360,7 @@ class ReassigneeFindFormController {
             }
         } else if (fromModuleScreen == "CA" && parentScope.caType.forceReassignComment == 'T') {
             if (!this.reassignComntText || this.reassignComntText.length == 0) {
+                this.showReassignCommentRequired = true;
                 $("#reassignCmntTextArea").css("border-color", "red");
                 return;
             }
@@ -850,10 +863,15 @@ export function openReassignModal(parentType, pageScope, fromModule, showCCLogin
         selectContact = defaultContacts[0].id;
     }
     thisScope.showCCLoginFld = false;
+    thisScope.clearFields();
     if (fromModuleScreen == "NC" || fromModuleScreen == "CA") {
         thisScope.showCCLoginFld = showCCLoginFld ? true : false;
     }
+    thisScope.timeout(() => {
+        thisScope.showReassignCommentRequired = false;
+    }, 0);
     angular.element('#approvalGroupQueryTab').trigger('click');
+    $("#reassignCmntTextArea").css("border-color", "");
     switch (fromModuleScreen) {
         case "NC":
             if (pageScope.ncType.reasCmntPrmpt != 'T') {

@@ -35,8 +35,9 @@ class StandardTextQueryController extends StandardTextController {
         item.appliesToIpFaiScope = item.appliesToIpFaiScopeValue == null ? null : (item.appliesToIpFaiScopeValue == true ? 'T' : 'F');
         item.appliesToRiCriteria = item.appliesToRiCriteriaValue == null ? null : (item.appliesToRiCriteriaValue == true ? 'T' : 'F');
         item.appliesToRiResult = item.appliesToRiResultValue == null ? null : (item.appliesToRiResultValue == true ? 'T' : 'F');
-        item.appliesToCaDiscrepancy = item.appliesToCaDiscrepancy == null ? null : (item.appliesToCaDiscrepancy == true ? 'T' : 'F');
-        item.appliesToCaCause = item.appliesToCaCause == null ? null : (item.appliesToCaCause == true ? 'T' : 'F');
+        item.appliesToCaDiscrepancy = item.appliesToCaDiscrepancyValue == null ? null : (item.appliesToCaDiscrepancyValue == true ? 'T' : 'F');
+        item.appliesToCaCause = item.appliesToCaCauseValue == null ? null : (item.appliesToCaCauseValue == true ? 'T' : 'F');
+        item.appliesToCaFollowup = item.appliesToCaFollowupValue == null ? null : (item.appliesToCaFollowupValue == true ? 'T' : 'F');
     }
 
     queryData() {

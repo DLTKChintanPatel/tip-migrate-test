@@ -139,9 +139,10 @@ class RIInitiationController extends ReceivingInspectionController {
             });
         }
         this.assignUILayoutDataSources(this.criticalView);
-        if (this.domain.riSetup.deactivateFaiForCots == 'T') {
-            this.inspectionParams.iitype = this.domain.riSetup.inspTypeDflt ? this.domain.riSetup.inspTypeDflt : 'L';
-        } else if (this.domain.riSetup.activateFirstArticle == 'T') {
+        // if (this.domain.riSetup.deactivateFaiForCots == 'T') {
+        //     this.inspectionParams.iitype = this.domain.riSetup.inspTypeDflt ? this.domain.riSetup.inspTypeDflt : 'L';
+        // } else 
+        if (this.domain.riSetup.activateFirstArticle == 'T') {
             let params = {
                 "businessUnit": this.domain.currentSelectedRI.businessUnit ? this.domain.currentSelectedRI.businessUnit : this.userData.businessUnit,
                 "partNumber":   this.domain.currentSelectedRI.partNumber,

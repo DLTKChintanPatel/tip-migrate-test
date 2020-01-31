@@ -531,7 +531,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "bindValue":               "costOfQuality",
                 "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
+                "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false
@@ -1755,6 +1755,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             self.updateCustomElementsValidations(self);
             self.caType.lockHumanFactorCategory = self.lookUpUIElementById.humanFactorCategory.isLocked ? "T" : "F";
             self.caType.validateHumanFactorCategory = self.lookUpUIElementById.humanFactorCategory.validationType;
+            self.caType.forceCostOfQuality = self.lookUpUIElementById.costOfQuality.forceRequired ? "T" : "F";
             self.caTypeDomain.recordEdited = true;
             self.caTypeDomain.saveDataDisable = false;
         }
@@ -1910,6 +1911,10 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             $log.info( 'onContentReady' );
             superOnContentReady( e );
             e.component.selectRowsByIndexes( 0 );
+            let keys = e.component.getSelectedRowKeys();
+            if (keys && keys.length > 0) {
+                this.getStandardTextMemo( keys[0] );
+            }
         };
         gridConfig.paging = {
             "pageSize": 3
@@ -1948,7 +1953,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     }
 
     appendStandardText() {
-        let currentText = angular.copy(this.caLineItem.causeDescription);
+        let currentText = angular.copy(this.caLineItem.causeDescription || "");
         currentText = currentText.replace(/<[^>]*>/g, '');
         if (currentText && this.standardTextModalValue) {
             angular.element("#appendReplaceModal").modal("show");

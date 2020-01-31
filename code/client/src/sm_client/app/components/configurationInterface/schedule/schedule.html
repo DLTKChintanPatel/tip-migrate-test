@@ -63,7 +63,7 @@
                 </div>    
                 <div ng-if="vm.interfaceAgentOptionsData.ScheduleType == 'Minutes' || vm.interfaceAgentOptionsData.ScheduleType == 'Hours'">
                     <div class="col-md-2" style="padding-left: 0;">
-                        <input ng-disabled="vm.screenIsViewOnly" type="number" class="form-control" ng-change="vm.valueChanged()" onkeypress="return event.charCode >= 48 && event.charCode <= 57" ng-model="vm.ScheduleIntervalNumber" style="color: rgb(153, 153, 153);">
+                        <input ng-disabled="vm.screenIsViewOnly" type="number" class="form-control" ng-change="vm.hourMinuteTimeValidation()" onkeypress="return event.charCode >= 48 && event.charCode <= 57" ng-model="vm.ScheduleIntervalNumber" style="color: rgb(153, 153, 153);">
                     </div>
                 </div>  
                 <div ng-if="vm.interfaceAgentOptionsData.ScheduleType == 'Daily' || vm.interfaceAgentOptionsData.ScheduleType == 'Weekly' || vm.interfaceAgentOptionsData.ScheduleType == 'Monthly'">

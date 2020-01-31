@@ -320,7 +320,7 @@ class CaTaskPlanController extends CorrectiveActionController {
             if ( !this.followElement.isReadOnly && this.caRecord.caStatus === 'WFL' && this.isNullOrEmpty( this.followupText ) && this.caData.caTypes.reqFollowupCommentTask != 'N' ) {
                 if ( this.caData.caTypes.reqFollowupCommentTask === 'M' ) {
                     this.warningMessage = this.vari[0].YES_NO_VARIABLE;
-                    this.warningMessage = this.warningMessage.replace( "%1%", this.vari[0][this.lookUpUIElementById[key].displayLabelID] );
+                    this.warningMessage = this.warningMessage.replace( "%1%", this.vari[0].FOLLOW_UP_COMMENTS );
                     angular.element( '#warningMessYesNoCaTask' ).modal( 'show' );
                 }
                 if ( this.caData.caTypes.reqFollowupCommentTask === 'P' ) {

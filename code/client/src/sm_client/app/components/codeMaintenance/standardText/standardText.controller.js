@@ -178,6 +178,7 @@ class StandardTextController extends ComponentController {
         item.appliesToRiResultValue = item.appliesToRiResult == 'T' ? true : false;
         item.appliesToCaDiscrepancyValue = item.appliesToCaDiscrepancy == 'T' ? true : false;
         item.appliesToCaCauseValue = item.appliesToCaCause == 'T' ? true : false;
+        item.appliesToCaFollowupValue = item.appliesToCaFollowup == 'T' ? true : false;
     }
 
     convertDataForServer(item) {
@@ -198,6 +199,7 @@ class StandardTextController extends ComponentController {
         item.appliesToRiResult = item.appliesToRiResultValue == true ? 'T' : 'F';
         item.appliesToCaDiscrepancy = item.appliesToCaDiscrepancyValue == true ? 'T' : 'F';
         item.appliesToCaCause = item.appliesToCaCauseValue == true ? 'T' : 'F';
+        item.appliesToCaFollowup = item.appliesToCaFollowupValue == true ? 'T' : 'F';
     }
 }
 

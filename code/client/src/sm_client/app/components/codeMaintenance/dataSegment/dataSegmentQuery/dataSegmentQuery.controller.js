@@ -18,6 +18,10 @@ class DataSegmentQueryController extends DataSegmentController {
         this.domain = datasegmentdomain;
         this.domain.clear();
         this.warningMessage = "";
+
+        if ($stateParams && $stateParams.accessType && $stateParams.accessType) {
+            this.domain.viewOnly = $stateParams.accessType != "E";
+        }
         this.initializeVariables();
         this.setUserAccess();
         let self1 = this;

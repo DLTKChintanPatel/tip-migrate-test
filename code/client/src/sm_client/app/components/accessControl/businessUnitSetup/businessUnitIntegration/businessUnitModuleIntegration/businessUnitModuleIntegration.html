@@ -68,8 +68,8 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].EMAIL_SETTINGS}}">{{vm.vari[0].EMAIL_SETTINGS}}</legend>
                 <div class="row margin-btn-rows">
                     <div class="col-md-4 col-sm-4 col-xs-12 has-feedback">
-                        <label>{{vm.vari[0].USER_LOCKED_OUT_SEND_ADMIN_EMAIL_TO_LOGIN_ID }}  <span><input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.adminEmailLoginid"  >
-                            <span ng-click="!vm.screenIsViewOnly && vm.openLoginIdFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 40px"
+                        <label>{{vm.vari[0].USER_LOCKED_OUT_SEND_ADMIN_EMAIL_TO_LOGIN_ID }}  <span><input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.adminEmailLoginid" maxlength="8" tolowercase="true">
+                            <span ng-click="!vm.screenIsViewOnly && vm.openLoginIdFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 85px); top: 20px"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span> </span></label>
                     </div>
                 </div>
@@ -85,7 +85,7 @@
                         <label style="float:right">{{vm.vari[0].WEB_HELP_ROOT_DIRECTORY}}</label>
                     </div>
                     <div class="col-md-5 col-sm-4 col-xs-6">
-                        <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.webHelpRootDir" ></span>
+                        <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.webHelpRootDir" maxlength="125"></span>
                     </div>
                     <div class="col-md-4 col-sm-4 col-xs-11">
                         <label style="float:right"> {{vm.vari[0].ALL_PRINT_OPERATIONS_WILL_GENERATE_CSV }} </label>
@@ -99,7 +99,7 @@
                         <label style="float:right">{{vm.vari[0].BUSINESS_SPECIFIC_HELP_FILE}}</label>
                     </div>
                     <div class="col-md-5 col-sm-4 col-xs-6">
-                        <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.businessHelpFile" ></span>
+                        <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.businessHelpFile" maxlength="255"></span>
                     </div>
                     <div class="col-md-4 col-sm-4 col-xs-11">
                         <label style="float:right"> {{vm.vari[0].DEFAULT_TO_CODE_39_EXTENDED }} </label>
@@ -125,7 +125,7 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SUPPLIER_RATING_SETTINGS}}">{{vm.vari[0].SUPPLIER_RATING_SETTINGS}}</legend>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-3 col-xs-12">
-                        <label> {{vm.vari[0].ACTIVATE_SUPPLIER_BY_SITE_CODE }} <span><input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.activateSupplierBySiteCode == 'T'" ng-change="vm.dataModified();vm.showSMWarningMessage()" ng-model="vm.domain.currentBuRecord.activateSupplierBySiteCode" ng-true-value="'T'" ng-false-value="'F'" > </span></label>
+                        <label> {{vm.vari[0].ACTIVATE_SUPPLIER_BY_SITE_CODE }} <span><input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.activateSupplierBySiteCode == 'T'" ng-change="vm.showSMWarningMessage()" ng-model="vm.domain.currentBuRecord.activateSupplierBySiteCode" ng-true-value="'T'" ng-false-value="'F'" > </span></label>
                     </div>
                     <div class="col-md-2 col-sm-2 col-xs-9" ng-if="vm.domain.currentBuRecord.activateSupplierBySiteCode == 'T'">
                         <label style="float:right"> {{vm.vari[0].DEFAULT_SITE_CODE }} </label>
@@ -228,7 +228,7 @@
                         <label style="float:right"> {{vm.vari[0].UID_BARCODE_DELIMETER }} </label>
                     </div>
                     <div class="col-md-1 col-sm-1 col-xs-4">
-                        <input type="input" ng-disabled="vm.screenIsViewOnly" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.uidDelimiter" >
+                        <input type="input" ng-disabled="vm.screenIsViewOnly" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.uidDelimiter" maxlength="3">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -250,9 +250,8 @@
                     </div>
                     <div class="col-md-2 col-sm-2 col-xs-4">
                         <span>
-                            <select class="form-control" ng-model="vm.domain.currentBuRecord.contractTypeValidate" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataChanged()">
-                                <option ng-repeat="select in vm.contractTypeArray" value="{{select}}">{{select}}</option>
-                            </select> 
+                            <select class="form-control" ng-model="vm.domain.currentBuRecord.contractTypeValidate" ng-disabled="vm.screenIsViewOnly"
+                                ng-change="vm.dataModified()" ng-options="type.id as type.name for type in vm.contractTypeArray"></select>
                         </span>            
                     </div>
                     <div class="col-md-5 col-sm-5 col-xs-11">
@@ -336,7 +335,7 @@
                                     <label style="float:right"> {{vm.vari[0].SKILL_LEVEL }}</label>
                                 </div>
                                 <div class="col-md-5 col-sm-4 col-xs-4 has-feedback" ng-if="vm.domain.currentBuRecord.activateSkillLevelWoClose == 'T'">
-                                    <input type="input" ng-disabled="vm.screenIsViewOnly" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.skillLevelWoClose" >
+                                    <input type="input" ng-disabled="vm.screenIsViewOnly" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.skillLevelWoClose" maxlength="10">
                                     <span ng-click="!vm.screenIsViewOnly && vm.openSkillLevelFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
@@ -419,7 +418,7 @@
 </div>
 
 <!-- Yes/No Modal -->
-<div class="modal2" id="businessIntegrationSMWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2" id="businessIntegrationSMWarningModal" tabindex="-1" role="dialog" data-backdrop="static" data-keyboard="false" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">

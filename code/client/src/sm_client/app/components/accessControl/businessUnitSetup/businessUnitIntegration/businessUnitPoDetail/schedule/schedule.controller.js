@@ -1,4 +1,4 @@
-// LINT_TAG 8269AF9080C9FE373C3307B6D8BA6B137470DF1364B403D142160AE50E790465
+// LINT_TAG 3801222054EFEDB25CAB1056B45A77AF0DA90C12DA43B47E84CB180B888B19C
 'use strict';
 import $log from 'hlog';
 import businessUnitPoDetail from '../businessUnitPoDetail.controller';
@@ -53,7 +53,7 @@ class scheduleController extends businessUnitPoDetail {
                 this.convertStringToTime(timeList.slice(1));
             } else if (this.interfaceAgentOptionsData.ScheduleType == 'Monthly') {
                 let i = 0;
-                this.ScheduleDay = Number.parseInt(timeList[i++]);
+                this.ScheduleDate = Number.parseInt(timeList[i++]);
                 this.convertStringToTime(timeList.slice(1));
             } else if (this.interfaceAgentOptionsData.ScheduleType != 'Daily') {
                 this.ScheduleDay = '';

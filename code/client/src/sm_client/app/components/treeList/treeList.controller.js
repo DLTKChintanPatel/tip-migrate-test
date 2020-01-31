@@ -1,5 +1,83 @@
-// LINT_TAG C41297EDACF79ACE8439ECF9DF296F59B954D80A3AE96BA0B0723678082EE931
+// LINT_TAG 4A2895FE4E197882E2E0FEF0BD6C789C13586131EA4D257BF942CF76AD8D2ECB
 'use strict';
+
+function getColumnIndex ( columns, dataIndex ) {
+    for ( let i = 0; i < columns.length; i++ ) {
+        if ( columns[i].index == dataIndex ) {
+            return i;
+        }
+    }
+}
+
+function initDragging ( gridInstance ) {
+    $( ".dx-treeview-node-container" ).find( '.dx-treeview-node' ).draggable( {
+        "cursor": "move",
+        "helper": 'clone',
+        "scroll": true,
+        "start":  function ( event, ui ) {
+            var $originalRow = $( this ),
+                $clonedRow = ui.helper;
+            var $originalRowCells = $originalRow.children(),
+                $clonedRowCells = $clonedRow.children();
+            for ( var i = 0; i < $originalRowCells.length; i++ ) {
+                $($clonedRowCells.get(i)).width($($originalRowCells.get(i)).width());
+            }
+            $clonedRow
+                .width( $originalRow.width() )
+                .addClass( 'drag-helper' );
+        }
+    } );
+
+    $( ".dx-treeview-node-container" ).find( '.dx-treeview-node' ).droppable( {
+        "hoverClass": 'column-chooser-drop-hover',
+        "drop":       function ( event, ui ) {
+            let start = new Date().getTime();
+            gridInstance.beginUpdate();
+            let columnChooserView = gridInstance.getView( "columnChooserView" );
+            let visibleColumns = columnChooserView._columnsController._columns;
+            let draggingRowKey = getColumnIndex( visibleColumns, ui.draggable.data( "itemId" ) );
+            let targetRowKey = getColumnIndex( visibleColumns, $( event.target ).data( "itemId" ) );
+
+            let draggingIndex = null;
+            let targetIndex = null;
+            let dragginColumn = gridInstance.columnOption( ui.draggable.data( "itemId" ) );
+            let targetColumn = gridInstance.columnOption( $( event.target ).data( "itemId" ) );
+
+            draggingIndex = draggingRowKey;
+            targetIndex = targetRowKey;
+            var draggingDirection = ( targetColumn.visibleIndex < dragginColumn.visibleIndex ) ? 1 : -1;
+            var moveTo = angular.copy( visibleColumns[targetColumn.visibleIndex] );
+            for ( var dataIndex = 0; dataIndex < visibleColumns.length; dataIndex++ ) {
+                if ( ( visibleColumns[dataIndex].visibleIndex > Math.min( targetColumn.visibleIndex, dragginColumn.visibleIndex ) ) && ( visibleColumns[dataIndex].visibleIndex < Math.max( targetColumn.visibleIndex, dragginColumn.visibleIndex ) ) ) {
+                    let updatedIndex = visibleColumns[dataIndex].visibleIndex + draggingDirection;
+                    visibleColumns[dataIndex].visibleIndex = updatedIndex;
+                    // gridInstance.columnOption(visibleColumns[dataIndex].dataField, "visibleIndex", updatedIndex);
+                }
+            }
+            visibleColumns[targetIndex].visibleIndex = visibleColumns[targetIndex].visibleIndex + draggingDirection;
+            visibleColumns[draggingIndex].visibleIndex = moveTo.visibleIndex;
+            // gridInstance.columnOption(visibleColumns[targetIndex].dataField, "visibleIndex",  visibleColumns[targetIndex].visibleIndex + draggingDirection);
+            // gridInstance.columnOption(visibleColumns[draggingIndex].dataField, "visibleIndex",  moveTo.visibleIndex);
+            let allOptions = gridInstance.option();
+            allOptions.customizeColumns( visibleColumns, true );
+            columnChooserView._updateList( true );
+            gridInstance.option("columns", visibleColumns);
+            end = new Date().getTime();
+            time = end - start;
+            console.log("D&D Time9: -" + time);
+            gridInstance.endUpdate();
+            end = new Date().getTime();
+            time = end - start;
+            console.log("D&D Time10: -" + time);
+            gridInstance.refresh();
+            end = new Date().getTime();
+            time = end - start;
+            console.log("D&D Time11: -" + time);
+
+            // gridInstance.repaint();
+        }
+    } );
+}
 
 class TreeListController {
     constructor($stateParams, $state, $q, $scope) {
@@ -60,14 +138,17 @@ class TreeListController {
             "wordWrapEnabled": true,
             "onContentReady":  (e) => {
                 console.info('onContentReady super');
-                //let gridInstance = e.component;
+                let gridInstance = e.component;
                 let columnChooserView = e.component.getView("columnChooserView");
                 if (!columnChooserView._popupContainer) {
                     columnChooserView._initializePopupContainer();
                     columnChooserView.render();
                     columnChooserView._popupContainer.on("shown", function (evt) {
                         console.info('column chooser open event' + evt);
+                        initDragging( gridInstance );
                     });
+                } else {
+                    initDragging( gridInstance );
                 }
             },
             "customizeColumns": (columns) => {

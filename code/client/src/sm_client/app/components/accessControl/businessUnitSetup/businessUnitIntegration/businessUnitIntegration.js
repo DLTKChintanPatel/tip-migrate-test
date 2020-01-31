@@ -1,4 +1,4 @@
-// LINT_TAG A8E2359D47729147DBADA1F40668F0C7F5016F62E6AD98D76AFE6C12885C215F
+// LINT_TAG DAE28E6CBDFA6CBFA9F14BE6BB79FCAB8704578DC8796D4E0C754D51C0C75D2E
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -33,6 +33,7 @@ let businessUnitIntegration = angular.module('businessUnitIntegration', [
     businessUnitAutoSampling.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
+        $urlRouterProvider.when('/app/accesscontrol/businessunitsetup/businessunitintegration', '/app/accesscontrol/businessunitsetup/businessunitintegration/businessunitmoduleintegration');
         $urlRouterProvider.otherwise('/');
 
         $stateProvider

@@ -73,7 +73,15 @@
                                     <label>{{vm.vari[0].CA_DISCREPANCY}}</label>
                                 </div>
                                 <div class="col-sm-2">
-                                    <div id="queryTabCheckBox16" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToCaDiscrepancy" class="dx-check-box-font-fix"></div>
+                                    <div id="queryTabCheckBox16" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToCaDiscrepancyValue" class="dx-check-box-font-fix"></div>
+                                </div>
+                            </div>
+                            <div class="row equal-margin">
+                                <div class="col-sm-10 text-right">
+                                    <label>{{vm.vari[0].CA_FOLLOWUP}}</label>
+                                </div>
+                                <div class="col-sm-2">
+                                    <div id="queryTabCheckBox18" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToCaFollowupValue" class="dx-check-box-font-fix"></div>
                                 </div>
                             </div>
                         </div>
@@ -147,7 +155,7 @@
                                     <label>{{vm.vari[0].CA_CAUSE}}</label>
                                 </div>
                                 <div class="col-sm-2">
-                                    <div id="queryTabCheckBox17" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToCaCause" class="dx-check-box-font-fix"></div>
+                                    <div id="queryTabCheckBox17" dx-check-box="{value: null, onValueChanged: checkBoxToggled}" ng-model="vm.domain.queryData.appliesToCaCauseValue" class="dx-check-box-font-fix"></div>
                                 </div>
                             </div>
                         </div>

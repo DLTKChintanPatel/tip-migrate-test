@@ -1016,7 +1016,7 @@ class DataSegmentDetailController extends DataSegmentController {
         };
         gridConfig.editing = {
             "mode":          'row',
-            'allowUpdating': 'true'
+            'allowUpdating': '!vm.domain.viewOnly'
         };
         gridConfig.sorting = {
             "mode": "none"
@@ -1296,14 +1296,14 @@ class DataSegmentDetailController extends DataSegmentController {
             {
                 "alignment":    'center',
                 "dataField":    'displayOrder',
-                "allowEditing": true,
+                "allowEditing": !this.domain.viewOnly,
                 "caption":      lang.DISPLAY_ORDER
             },
             {
 
                 "alignment":    'center',
                 "dataField":    'testName',
-                "allowEditing": true,
+                "allowEditing": !this.domain.viewOnly,
                 "caption":      lang.TEST_NAME
             },
             {
@@ -1323,9 +1323,10 @@ class DataSegmentDetailController extends DataSegmentController {
                 },
             },
             {
-                "alignment": 'center',
-                "dataField": 'valueDesc',
-                "caption":   lang.VALUE_DESCRIPTION
+                "alignment":    'center',
+                "dataField":    'valueDesc',
+                "caption":      lang.VALUE_DESCRIPTION,
+                "allowEditing": !this.domain.viewOnly,
             },
             {
                 "alignment": 'center',
@@ -1343,20 +1344,23 @@ class DataSegmentDetailController extends DataSegmentController {
                 "caption":   lang.DEVICE_ID
             },
             {
-                "alignment": 'center',
-                "dataField": 'toleranceMin',
-                "caption":   lang.TOLERANCE_MIN
+                "alignment":    'center',
+                "dataField":    'toleranceMin',
+                "caption":      lang.TOLERANCE_MIN,
+                "allowEditing": !this.domain.viewOnly,
             },
             {
-                "alignment": 'center',
-                "dataField": 'toleranceMax',
-                "caption":   lang.TOLERANCE_MAX
+                "alignment":    'center',
+                "dataField":    'toleranceMax',
+                "caption":      lang.TOLERANCE_MAX,
+                "allowEditing": !this.domain.viewOnly,
             },
             {
-                "alignment": 'center',
-                "dataField": 'formula',
-                "caption":   lang.FORMULA,
-                "minWidth":  300
+                "alignment":    'center',
+                "dataField":    'formula',
+                "caption":      lang.FORMULA,
+                "minWidth":     300,
+                "allowEditing": !this.domain.viewOnly,
             }
         ];
         return columns;
@@ -1369,7 +1373,7 @@ class DataSegmentDetailController extends DataSegmentController {
         gridConfig.wordWrapEnabled = true;
         gridConfig['bindingOptions'] = {
             "dataSource":            'vm.results',
-            'editing.allowUpdating': 'true'
+            'editing.allowUpdating': '!vm.domain.viewOnly'
         };
         gridConfig['filterRow'] = {
             "visible": false
