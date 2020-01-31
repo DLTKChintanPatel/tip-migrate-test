@@ -11,18 +11,19 @@ class RecordLockDomain {
     clear () {
         AP.set( this, {} );
         this.queryData = {
-            recordLocked: true,
-            includeChild: false
+            "recordLocked": true,
+            "includeChild": false
         };
         this.recordEdited = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
         this.currentRecordLockGridResults = [];
+        this.moduleList = [ "AC", "AM", "CA", "CH", "DM", "GT", "IP", "MD", "NC", "RI", "SFE", "SN", "SPC", "SR", "TCM", "TM", "" ];
     }
 
     dumpToLog () {
         $log.info( 'recordLockDomain ', AP.get( this ) );
-    }   
+    }
 
     static factory () {
         return new RecordLockDomain();
