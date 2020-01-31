@@ -1,4 +1,4 @@
-// LINT_TAG 92D944063222329A7B120BE2EFE88E2CE9BCD3BA0198E585162694835587DCFE
+// LINT_TAG EC3AA9FCEA170E2AA8009441E81B703BD97B5F6B938A5BDEED335EC7379929F8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -858,7 +858,6 @@ public class InterfaceService {
                         add("businessUnit");
                         add("hostImportedAt");
                         add("hostModifiedAt");
-                        add("hostMrpType");
                         add("hostLastModifiedDate");
                         add("hostLastImportDate");
                         add("lastUpdateDate");
@@ -1690,7 +1689,7 @@ public class InterfaceService {
                     gridResults.setStgRepairOrderData(stgRepairOrderData);
                     break;
                 case "Routing":
-                    List<StgOperation> stgOperationData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgOperation.class, businessUnit, null ,statuses, boundType, null);
+                    List<StgOperation> stgOperationData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgOperation.class, businessUnit, hostMrpType ,statuses, boundType, null);
                     gridResults.setStgOperationData(stgOperationData);
                     List<StgRouting> stgRouteCodeData = interfaceDAO.getStgGridDataByBuAndHostMrpType(StgRouting.class, businessUnit, hostMrpType ,statuses, boundType, null);
                     gridResults.setStgRouteCodeData(stgRouteCodeData);
