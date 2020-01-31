@@ -1,4 +1,4 @@
-// LINT_TAG A4F50C3D4F72CB34E362BADA5EA9750DC51C68263A40609D7B329805C8ECF448
+// LINT_TAG 7E0C85EBC4EC44F946D461DAC1D73651FA9A63166BBD5995242C51207B571C6E
 'use strict';
 import $log from 'hlog';
 import businessUnitAutoSampling from '../businessUnitAutoSampling.controller';
@@ -54,7 +54,7 @@ class scheduleController extends businessUnitAutoSampling {
                 this.convertStringToTime(timeList.slice(1));
             } else if (this.interfaceAgentOptionsData.ScheduleType == 'Monthly') {
                 let i = 0;
-                this.ScheduleDay = Number.parseInt(timeList[i++]);
+                this.ScheduleDate = Number.parseInt(timeList[i++]);
                 this.convertStringToTime(timeList.slice(1));
             } else if (this.interfaceAgentOptionsData.ScheduleType != 'Daily') {
                 this.ScheduleDay = '';
