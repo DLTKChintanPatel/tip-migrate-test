@@ -1,4 +1,4 @@
-// LINT_TAG 5B14FABAC74A90C16C1CA76EED0245ED5384D35F68ED91BCD6E2486BF187942A
+// LINT_TAG BBDD20DC7FA3AE1A31BCC29B71E99B886879C3C72342E9A61EA87C54D8B186C3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqadatamodel.dto;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.dao.BusinessUnitHelperDAO;
 import com.tiptech.tipqadatamodel.domain.AgentOptions;
 import com.tiptech.tipqadatamodel.domain.InterfaceOptions;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -16,6 +17,7 @@ import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqadatamodel.util.TipUtils;
+
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.sql.SQLException;
@@ -98,6 +100,10 @@ public class AgentInfoDTO {
         }
         else {
             this.agentOptionsString = (String)queryResult[14];
+        }
+
+        if(agentOptionsString == null || agentOptionsString.isEmpty()){
+            this.agentOptionsString = BusinessUnitHelperDAO.getAgentOptions(this.agentType);
         }
         this.agentOptions = jsonToTypeOptions(AgentOptions.class, this.agentOptionsString);
         this.revisedBy = (String)queryResult[15];
