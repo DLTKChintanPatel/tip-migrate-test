@@ -71,17 +71,17 @@ class AcWorkDayController extends ComponentController {
     triggerDelete() {
         let params = {
             'workDay': this.domain.currentSelectedRecord
-        }
+        };
         this.dataService.deleteWorkDay(params).then( data => {
             $log.info("deleteWorkDay: ", data);
             let idx;
-            if(data.data.success) {
+            if (data.data.success) {
                 idx = this.domain.currentGridResults.indexOf(this.domain.currentSelectedRecord);
-                if(idx >= 0) {
+                if (idx >= 0) {
                     this.domain.currentGridResults.splice(idx, 1);
                 }
                 idx = this.domain.acwdGridData.indexOf(this.domain.currentSelectedRecord);
-                if(idx >= 0) {
+                if (idx >= 0) {
                     this.domain.acwdGridData.splice(idx, 1);
                 }
                 this.domain.currentSelectedRecord = (this.domain.currentGridResults.length > 0 ? this.domain.currentGridResults[0] : null);
@@ -89,8 +89,6 @@ class AcWorkDayController extends ComponentController {
                 this.scope.$broadcast('WORK_DAY_RECORD_CHANGE');
             }
         });
-       
-        
     }
 
     saveData() {
@@ -103,21 +101,21 @@ class AcWorkDayController extends ComponentController {
 
     addRangeClickOk() {
         //validate
-        if(!this.newStart) {
+        if (!this.newStart) {
             let message = this.vari[0].ENTER_START_END;
             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                 $('#sdate').focus();
             });
             return;
         }
-        if(!this.newEnd) {
+        if (!this.newEnd) {
             let message = this.vari[0].ENTER_START_END;
             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                 $('#edate').focus();
             });
             return;
         }
-        if(this.newEnd < this.newStart) {
+        if (this.newEnd < this.newStart) {
             let message = this.vari[0].END_BEFORE_START;
             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                 $('#edate').focus();
@@ -138,8 +136,8 @@ class AcWorkDayController extends ComponentController {
         var self = this;
         this.dataService.newWorkDays(params).then( data => {
             $log.info("addRangeClickOK: ", data);
-            if(data.data.message) {
-                let warningMessage = self.getVariMessage(data.message);
+            if (data.data.message) {
+                let warningMessage = self.getVariMessage(data.data.message);
                 self.messageDialogBoxService.show(warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                     if (self.sdate) {
                         $('#edate').focus();
@@ -161,7 +159,6 @@ class AcWorkDayController extends ComponentController {
             }
         });
     }
-
 }
 
 export default AcWorkDayController;
