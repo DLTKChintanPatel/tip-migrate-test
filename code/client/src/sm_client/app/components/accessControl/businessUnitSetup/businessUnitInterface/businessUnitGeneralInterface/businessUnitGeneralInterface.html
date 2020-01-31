@@ -217,7 +217,7 @@
                         <label style="float:right" ng-attr-title="{{vm.vari[0].PROFILE_NAME}}">{{vm.vari[0].PROFILE_NAME}}</label>
                     </div>
                     <div class="col-md-5 col-sm-6">
-                        <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.queryData.profileName"/>
+                        <input type="input" class="form-control" ng-disabled="vm.screenIsViewOnly || (!vm.screenIsViewOnly && !vm.isProfileEditable)" ng-model="vm.queryData.profileName"/>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">

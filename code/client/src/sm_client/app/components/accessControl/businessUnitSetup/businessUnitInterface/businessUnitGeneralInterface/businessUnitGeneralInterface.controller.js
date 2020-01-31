@@ -1,4 +1,4 @@
-// LINT_TAG D8B203F3371AFF427952EC15513A9F116EF931171E615B0F588921B7B136D714
+// LINT_TAG 8243C883ED10F98BE4B37E7E4A1B2DF281B4D1B3CB305AE5CEB39694E0D8A9AC
 'use strict';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
 import { openSecurityGroupFindForm } from '../../../../common/securityGroupFindForm/securityGroupFindForm.controller';
@@ -13,6 +13,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
         this.srCategoryList = [];
         this.ipTypeCodeList = [];
         this.acPwadmin = {};
+        this.isProfileEditable = true;
         this.screenIsViewOnly =
             !this.userData.menuAccessMap.ACtsAcBumInterface487 ||
             this.userData.menuAccessMap.ACtsAcBumInterface487.accessType != "E";
@@ -145,6 +146,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
 
     addInterfaceProfile() {
         this.queryData = {};
+        this.isProfileEditable = true;
         angular.element("#interfaceProfileModal").modal("show");
     }
 
@@ -207,6 +209,7 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
 
     editProfile(query) {
         this.queryData = query;
+        this.isProfileEditable = false;
         this.geMrpVersions();
         angular.element("#interfaceProfileModal").modal("show");
     }
