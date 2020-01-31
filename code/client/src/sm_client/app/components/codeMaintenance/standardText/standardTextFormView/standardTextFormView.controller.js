@@ -100,6 +100,7 @@ class StandardTextFormViewController extends StandardTextController {
             "appliesToRiResultValue":      false,
             "appliesToCaDiscrepancyValue": false,
             "appliesToCaCauseValue":       false,
+            "appliesToCaFollowupValue":    false,
             "standardTextComments":        ''
         };
     }

@@ -135,6 +135,12 @@
                                 <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.record.appliesToCaCauseValue"></div>
                             </div>
                         </div>
+                        <div class="row">
+                            <div class="col-sm-12 text-right">
+                                <label>{{vm.vari[0].CA_FOLLOWUP}}</label>
+                                <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.record.appliesToCaFollowupValue"></div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </fieldset>
