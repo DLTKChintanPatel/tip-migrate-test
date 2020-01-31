@@ -8,6 +8,7 @@ class DataSegmentDomain {
         AP.set( this, {} );
         this.mapSource = [];
         this.memoMap = new Map();
+        this.viewOnly = true;
         this.dataSegmentGridData = [];
         this.retrievalMethods = [
             {
