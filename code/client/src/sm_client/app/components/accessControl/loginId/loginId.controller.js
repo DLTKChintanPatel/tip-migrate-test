@@ -1,4 +1,4 @@
-// LINT_TAG FF7544269B25A4C4E690D8D53435DC3798EA07B55F51C0A6075492DF4226AD36
+// LINT_TAG E33F31A579AD535720CBE2BFE4BAE9AFA440A45371F6E3EC37EE1E43F44B070E
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -827,7 +827,7 @@ class LoginIdController extends ComponentController {
         var deferred = $.Deferred();
         var warningMessage = this.domain.validateAssociationRowData();
         if (warningMessage) {
-            this.messageDialogBoxService.show(this.vari[0][warningMessage], this.enums.MESSAGE_DIALOG_BOX.OK);
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             deferred.reject();
         } else {
             // remove items that are deleted and then added again

@@ -205,13 +205,13 @@ class CaTypeDomain {
         item.editUnitEffOnFlwTabValue =  item.editUnitEffOnFlwTab == 'T' ? true : false;
         item.editPopupWoReverseFlwValue =  item.editPopupWoReverseFlw == 'T' ? true : false;
 
-        item.forceCaSummary = item.forceCaSummary == 'T' ? true : false;
-        item.forceCaDateIdentified = item.forceCaDateIdentified == 'T' ? true : false;
-        item.forceDateActionDue = item.forceDateActionDue == 'T' ? true : false;
-        item.forceLotQty = item.forceLotQty == 'T' ? true : false;
-        item.forceInspectQty = item.forceInspectQty == 'T' ? true : false;
-        item.forceNcQty = item.forceNcQty == 'T' ? true : false;
-        item.forceCostOfQuality = item.forceCostOfQuality == 'T' ? true : false;
+        // item.forceCaSummary = item.forceCaSummary == 'T' ? true : false;
+        // item.forceCaDateIdentified = item.forceCaDateIdentified == 'T' ? true : false;
+        // item.forceDateActionDue = item.forceDateActionDue == 'T' ? true : false;
+        // item.forceLotQty = item.forceLotQty == 'T' ? true : false;
+        // item.forceInspectQty = item.forceInspectQty == 'T' ? true : false;
+        // item.forceNcQty = item.forceNcQty == 'T' ? true : false;
+        // item.forceCostOfQuality = item.forceCostOfQuality == 'T' ? true : false;
         item.promptDateExtendedComment = item.promptDateExtendedComment == 'T' ? true : false;
         item.requireDateExtendedComment = item.requireDateExtendedComment == 'T' ? true : false;
     }
@@ -308,13 +308,12 @@ class CaTypeDomain {
         item.editUnitEffOnFlwTab =  item.editUnitEffOnFlwTabValue == true ? 'T' : 'F';
         item.editPopupWoReverseFlw =  item.editPopupWoReverseFlwValue == true ? 'T' : 'F';
 
-        item.forceCaSummary = item.forceCaSummary == true ? 'T' : 'F';
-        item.forceCaDateIdentified = item.forceCaDateIdentified == true ? 'T' : 'F';
-        item.forceDateActionDue = item.forceDateActionDue == true ? 'T' : 'F';
-        item.forceLotQty = item.forceLotQty == true ? 'T' : 'F';
-        item.forceInspectQty = item.forceInspectQty == true ? 'T' : 'F';
-        item.forceNcQty = item.forceNcQty == true ? 'T' : 'F';
-        item.forceCostOfQuality = item.forceCostOfQuality == true ? 'T' : 'F';
+        // item.forceCaDateIdentified = item.forceCaDateIdentified == true ? 'T' : 'F';
+        // item.forceDateActionDue = item.forceDateActionDue == true ? 'T' : 'F';
+        // item.forceLotQty = item.forceLotQty == true ? 'T' : 'F';
+        // item.forceInspectQty = item.forceInspectQty == true ? 'T' : 'F';
+        // item.forceNcQty = item.forceNcQty == true ? 'T' : 'F';
+        // item.forceCostOfQuality = item.forceCostOfQuality == true ? 'T' : 'F';
         item.promptDateExtendedComment = item.promptDateExtendedComment == true ? 'T' : 'F';
         item.requireDateExtendedComment = item.requireDateExtendedComment == true ? 'T' : 'F';
     }

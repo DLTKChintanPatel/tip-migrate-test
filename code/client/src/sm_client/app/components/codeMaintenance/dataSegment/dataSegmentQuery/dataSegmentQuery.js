@@ -11,18 +11,21 @@ import dataSegmentQueryComponent from './dataSegmentQuery.component';
 import dataSegmentQueryService from './dataSegmentQuery.svc';
 
 let dataSegmentQuery = angular.module('dataSegmentQuery', [
-	'ui.router','dx','ngSanitize','app.common', 'grid'
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.datasegment.datasegmentquery', {
-                url: '/datasegmentquery',
-                template: '<datasegmentquery></datasegmentquery>'
+                "url":      '/datasegmentquery',
+                "template": '<datasegmentquery></datasegmentquery>',
+                "params":   {
+                    "accessType": null,
+                },
             });
     })
-.directive('datasegmentquery', dataSegmentQueryComponent)
-.factory('dataSegmentQueryService', dataSegmentQueryService.factory);
+    .directive('datasegmentquery', dataSegmentQueryComponent)
+    .factory('dataSegmentQueryService', dataSegmentQueryService.factory);
 
 export default dataSegmentQuery;

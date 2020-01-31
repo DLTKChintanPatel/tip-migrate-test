@@ -395,10 +395,10 @@ class ncClosureController extends NonconformanceController {
             }
             this.updateWithNcRecord(this.ncRecord);
             if ( this.ncData.nclinesCls && this.ncData.nclinesCls.length > 0 ) {
-                let currentNumber = 0;
-                if (this.currentNumber && this.currentNumber > -1) {
-                    this.ncLineItem = this.getNCLine( this.currentNumber );
-                    this.scope.currentNumber = this.currentNumber;
+                 let currentNumber = 0;
+                if (currentNumber > -1) {
+                    this.ncLineItem = this.getNCLine( currentNumber );
+                    this.scope.currentNumber = currentNumber;
                 } else {
                     if (this.domain.currentSelectedLetter) {
                         currentNumber = this.getCurrentSelectedLetterIndex();
@@ -1363,6 +1363,10 @@ class ncClosureController extends NonconformanceController {
             $log.info( 'onContentReady', e );
             superOnContentReady(e);
             e.component.selectRowsByIndexes( 0 );
+            let keys = e.component.getSelectedRowKeys();
+            if (keys && keys.length > 0) {
+                this.getStandardClosureMemoText( keys[0] );
+            }
         };
         gridConfig.paging = {
             "pageSize": 3
@@ -1400,7 +1404,7 @@ class ncClosureController extends NonconformanceController {
     }
 
     appendStandardClosure() {
-        let currentText = angular.copy(this.ncLineItem.clsCommentsText);
+        let currentText = angular.copy(this.ncLineItem.clsCommentsText || "");
         currentText = currentText.replace(/<[^>]*>/g, '');
         if (currentText && this.standardClosureModalValue) {
             angular.element("#appendReplaceModal").modal("show");

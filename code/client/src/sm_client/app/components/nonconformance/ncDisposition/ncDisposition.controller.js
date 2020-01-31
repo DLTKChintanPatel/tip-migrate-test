@@ -4025,6 +4025,10 @@ class ncDispositionController extends NonconformanceController {
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             superOnContentReady( e );
+            let keys = e.component.getSelectedRowKeys();
+            if (keys && keys.length > 0) {
+                this.getStandardDispoMemoText( keys[0] );
+            }
         };
         gridConfig.paging = {
             "pageSize": 3
@@ -4063,7 +4067,7 @@ class ncDispositionController extends NonconformanceController {
     }
 
     appendStandardDispo() {
-        let currentText = angular.copy(this.ncLineItem.dispDescription);
+        let currentText = angular.copy(this.ncLineItem.dispDescription || "");
         currentText = currentText.replace(/<[^>]*>/g, '');
         if (currentText && this.standardDispoModalValue) {
             angular.element("#appendReplaceModal").modal("show");
