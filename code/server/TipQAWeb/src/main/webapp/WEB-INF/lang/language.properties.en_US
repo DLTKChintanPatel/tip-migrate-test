@@ -3515,7 +3515,7 @@ SELECT_WORK_ORDER_MATERIAL_ALLOCATION_RECORDS=Select Work Order Material Allocat
 SLD_WC_DATE_SHIPPED=WC - Date Shipped
 USE_CA_TYPE_TO_PROCESS_CODE_RELATION=Use CA Type to Process Code Relation
 ASSET_STATUS=Asset Status
-FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE=FromDate must be less than or equal to ToDate
+FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE= "From Date" must be less than or equal to "To Date"
 TREAT_BLANK_DATES_AS_ON_TIME=Treat Blank Dates as on Time
 SHOW_DEPARTMENT=Show Department
 STATUS_UPDATES=Status Updates
@@ -9663,4 +9663,5 @@ KEY_VALUE = Key Value
 RECEIVER_DATES = Receiver Dates
 CA_FOLLOWUP = CA Follow Up Tab Comments
 APPLIES_TO_CA_FOLLOWUP = Applies To CA Follow Up Tab
+DUPLICATE_WORK_DAY_EXIST = A duplicate for one or more of these dates already exists in the database. Please re-enter.
 
