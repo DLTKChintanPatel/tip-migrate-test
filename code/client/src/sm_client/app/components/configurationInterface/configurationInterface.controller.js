@@ -1,4 +1,4 @@
-// LINT_TAG 171D739CB381FE571C636287DA06F9D9882841B8624B0CB65D165B39300DF00F
+// LINT_TAG B7D427339B5626B5078660B46756ECFB5DC911188228AF3CF70F1578887DCDAB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -140,7 +140,12 @@ class configurationInterfaceController extends ComponentController {
 
     goBackToBusinessScreen() {
         if (!this.domain.recordEdited) {
-            this.$state.go('app.accesscontrol.businessunitsetup.businessunitinterface.businessunitgeneralinterface');
+            if (this.$state.current.name.includes("configurationinterface.hostmapping")) {
+                this.domain.hostOrganizationMapOpen = false;
+                this.$state.go('app.configurationinterface.agentlog');
+            } else {
+                this.$state.go('app.accesscontrol.businessunitsetup.businessunitinterface.businessunitgeneralinterface');
+            }
         }
     }
 
