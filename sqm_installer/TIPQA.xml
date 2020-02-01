@@ -1260,7 +1260,9 @@ SMPP_PASSWORD = ${smppPassword}
 		maxWaitMillis="10000"
 		logAbandoned="true"
 		removeAbandonedOnBorrow="true"
-		removeAbandonedTimeout="300" 
+		removeAbandonedOnMaintenance="true"
+		timeBetweenEvictionRunsMillis="600000"
+		removeAbandonedTimeout="60" 
 		/&gt;
 &lt;/Context&gt;</text>
             <ruleList>
@@ -1304,7 +1306,9 @@ SMPP_PASSWORD = ${smppPassword}
 		maxWaitMillis="10000"
 		logAbandoned="true"
 		removeAbandonedOnBorrow="true"
-		removeAbandonedTimeout="300" 
+		removeAbandonedOnMaintenance="true"
+		timeBetweenEvictionRunsMillis="600000"
+		removeAbandonedTimeout="60" 
 		/&gt;
 &lt;/Context&gt;
 </text>

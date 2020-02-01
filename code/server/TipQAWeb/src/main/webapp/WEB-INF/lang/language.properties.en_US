@@ -9665,3 +9665,4 @@ CA_FOLLOWUP = CA Follow Up Tab Comments
 APPLIES_TO_CA_FOLLOWUP = Applies To CA Follow Up Tab
 DUPLICATE_WORK_DAY_EXIST = A duplicate for one or more of these dates already exists in the database. Please re-enter.
 
+SPR_MODULE = SPR

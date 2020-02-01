@@ -1,4 +1,4 @@
-// LINT_TAG D1A4118A53AC93932097D63BA3BD6C683E21FFB54B5BB5F04A22EC46DEC35667
+// LINT_TAG A1F0277CFFB4974EA7C7C046AB87A6D27BF2F39A68295E4CBA3482D1FEBE164E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -1826,11 +1826,15 @@ public class AccessControlDAO extends BaseDAO {
         }
         
         if (expireDateTo != null) {
-            cr.add(Restrictions.le("expireDate", expireDateTo));
+            cr.add(Restrictions.lt("expireDate", expireDateTo));
         }
         
         if (!isNullorEmpty(appliesToAc)) {
             cr.add(Restrictions.eq("appliesToAc", appliesToAc));
+        }
+        
+        if (!isNullorEmpty(readEveryLogin)) {
+            cr.add(Restrictions.eq("readEveryLogin", readEveryLogin));
         }
 
         if (!isNullorEmpty(appliesToCa)) {
@@ -1838,7 +1842,7 @@ public class AccessControlDAO extends BaseDAO {
         }
 
         if (!isNullorEmpty(appliesToGt)) {
-            cr.add(Restrictions.eq("appliesToGt,", appliesToGt));
+            cr.add(Restrictions.eq("appliesToGt", appliesToGt));
         }
 
         if (!isNullorEmpty(appliesToIp)) {
