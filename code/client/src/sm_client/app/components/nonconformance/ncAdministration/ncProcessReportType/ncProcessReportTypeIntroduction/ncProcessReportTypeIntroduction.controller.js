@@ -194,7 +194,7 @@ class ncProcessReportTypeIntroductionController extends ncProcessReportTypeContr
             "bindValue":     'reportMemoText',
         };
 
-        this.zoomElement = this.pageHeaderElement;
+        this.zoomElement = this.reportMemoTextElement;
         angular.element( "#zoomMemo" ).modal( "show" );
         openZoomMemoForm( this );
     }
@@ -207,7 +207,7 @@ class ncProcessReportTypeIntroductionController extends ncProcessReportTypeContr
             "bindValue":     'introductionMemoText',
         };
 
-        this.zoomElement = this.pageIntroElement;
+        this.zoomElement = this.introductionMemoTextElement;
         angular.element( "#zoomMemo" ).modal( "show" );
         openZoomMemoForm( this );
     }
