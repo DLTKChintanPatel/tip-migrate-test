@@ -1,4 +1,4 @@
-// LINT_TAG C61B7D91A02AEE748DEFC7D746AEB3D171D339036EA86696CB7D23E4530D519E
+// LINT_TAG 3AC56BE02FDAE8D45B9903C780BABD6C4E191A7AA61D2BAC3263B7F568297C92
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -148,13 +148,13 @@ class WorkShiftController extends ComponentController {
         if (this.domain.currentWorkShiftGridResults.length == 0) {
             this.domain.currentRecordIndex = 0;
             this.domain.currentSelectedRecord = null;
-            this.segmentScope.$broadcast('DELETE_WORK_SHIFT_RECORD');
         } else if (this.domain.currentRecordIndex == this.domain.currentWorkShiftGridResults.length) {
             this.domain.currentRecordIndex--;
             this.setRecord(this.domain.currentWorkShiftGridResults[this.domain.currentRecordIndex]);
         } else {
             this.setRecord(this.domain.currentWorkShiftGridResults[this.domain.currentRecordIndex]);
         }
+        this.segmentScope.$broadcast('DELETE_WORK_SHIFT_RECORD');
     }
 
     createNewWorkShift() {
