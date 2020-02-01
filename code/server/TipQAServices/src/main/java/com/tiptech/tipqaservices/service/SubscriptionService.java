@@ -15,6 +15,7 @@ import com.tiptech.tipqadatamodel.dto.NcSubscriptionUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.NcSubscriptionListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcSubscriptionSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionDeleteRequestDTO;
+import com.tiptech.tipqadatamodel.dto.validationAssignToDataResponseDTO;
 import com.tiptech.tipqaservices.dto.CaSubscriptionListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaSubscriptionSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.ChSubscriptionListResponseDTO;
@@ -24,6 +25,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+
 
 @Service(value = "SubscriptionService")
 @Scope("singleton")
@@ -40,20 +43,43 @@ public class SubscriptionService {
     @Autowired
     private UserInfo userInfo;
     
+    @Autowired
+    private NonconformanceService nonconformanceService;
+    
+    
     public NcSubscriptionListResponseDTO getNcSubscriptionList(NcSubscriptionListRequestDTO req){
         NcSubscriptionListResponseDTO response = new NcSubscriptionListResponseDTO();
         response.setSubscriptions(subscriptionDAO.getNcSubscriptionList(null, req));
         return response;
     }
     
-    public BaseDTO updateNcSubscriptionRelation(NcSubscriptionUpdateRequestDTO req) {
-        return subscriptionDAO.updateNcSubscriptionRelation(req, userInfo.getLoginId());
+    public BaseDTO updateNcSubscriptionRelation(NcSubscriptionUpdateRequestDTO req) throws Exception {
+        BaseDTO response = null;
+        validationAssignToDataResponseDTO validationResp = nonconformanceService.validateAssignToData(req.getLoginId().toLowerCase());
+        if(isNullorEmpty(validationResp.getMessage())){
+            response = subscriptionDAO.updateNcSubscriptionRelation(req, userInfo.getLoginId());
+        }
+        else{
+            response = new BaseDTO();
+            response.setMessage(validationResp.getMessage());
+        }
+        return response ;
     }
     
-    public BaseDTO saveNcSubscriptionRelation(NcSubscriptionSaveRequestDTO req) {
-        req.getRelation().setWhoModified(userInfo.getLoginId());
-        req.getRelation().setDateModified(utilDAO.getDBCurrentDate());
-        return subscriptionDAO.saveNcSubscriptionRelation(req.getRelation());
+    public BaseDTO saveNcSubscriptionRelation(NcSubscriptionSaveRequestDTO req) throws Exception {
+        BaseDTO response = null;
+        validationAssignToDataResponseDTO validationResp = nonconformanceService.validateAssignToData(req.getRelation().getLoginid().toLowerCase());
+        if(isNullorEmpty(validationResp.getMessage())){
+            req.getRelation().setWhoModified(userInfo.getLoginId());
+            req.getRelation().setDateModified(utilDAO.getDBCurrentDate());
+            response = subscriptionDAO.saveNcSubscriptionRelation(req.getRelation());
+        }
+        else{
+            response = new BaseDTO();
+            response.setMessage(validationResp.getMessage());
+        }
+        
+        return response;
     }
     
     public BaseDTO deleteNcSubscriptionRelation(NcSubscriptionDeleteRequestDTO req) {
@@ -66,14 +92,33 @@ public class SubscriptionService {
         return response;
     }
     
-    public BaseDTO updateCaSubscriptionRelation(CaSubscriptionUpdateRequestDTO req) {
-        return subscriptionDAO.updateCaSubscriptionRelation(req, userInfo.getLoginId());
+    public BaseDTO updateCaSubscriptionRelation(CaSubscriptionUpdateRequestDTO req) throws Exception {
+        BaseDTO response = null;
+        validationAssignToDataResponseDTO validationResp = nonconformanceService.validateAssignToData(req.getLoginId().toLowerCase());
+        if(isNullorEmpty(validationResp.getMessage())){
+            response = subscriptionDAO.updateCaSubscriptionRelation(req, userInfo.getLoginId());
+        }
+        else{
+            response = new BaseDTO();
+            response.setMessage(validationResp.getMessage());
+        }
+        return response ;
     }
     
-    public BaseDTO saveCaSubscriptionRelation(CaSubscriptionSaveRequestDTO req) {
-        req.getRelation().setWhoModified(userInfo.getLoginId());
-        req.getRelation().setDateModified(utilDAO.getDBCurrentDate());
-        return subscriptionDAO.saveCaSubscriptionRelation(req.getRelation());
+    public BaseDTO saveCaSubscriptionRelation(CaSubscriptionSaveRequestDTO req) throws Exception {
+        BaseDTO response = null;
+        validationAssignToDataResponseDTO validationResp = nonconformanceService.validateAssignToData(req.getRelation().getLoginid().toLowerCase());
+        if(isNullorEmpty(validationResp.getMessage())){
+            req.getRelation().setWhoModified(userInfo.getLoginId());
+            req.getRelation().setDateModified(utilDAO.getDBCurrentDate());
+            response = subscriptionDAO.saveCaSubscriptionRelation(req.getRelation());
+        }
+        else{
+            response = new BaseDTO();
+            response.setMessage(validationResp.getMessage());
+        }
+        
+        return response;
     }
     
     public BaseDTO deleteCaSubscriptionRelation(CaSubscriptionDeleteRequestDTO req) {
