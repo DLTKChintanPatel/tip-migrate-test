@@ -213,7 +213,7 @@
                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.showAuthor"/>
                             <label>{{vm.vari[0].SHOW_AUTHOR_APP}}</label>
                         </div>
-                        <div class="col-md-10">
+                        <div class="col-md-9">
                             <label>{{vm.vari[0].AUTHOR}}</label>
                             <input type="text" maxlength="255" class="form-control" ng-model="vm.domain.currentSelectedRecord.author" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off">
                         </div>
@@ -223,7 +223,7 @@
                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.showAuthTile"/>
                             <label>{{vm.vari[0].SHOW_AUTHORS_TITLE_APP}}</label>
                         </div>
-                        <div class="col-md-10">
+                        <div class="col-md-9">
                             <label>{{vm.vari[0].SHOW_AUTHORS_TITLE}}</label>
                             <input type="text" maxlength="255" class="form-control" ng-model="vm.domain.currentSelectedRecord.authTitle" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off">
                         </div>
@@ -240,9 +240,12 @@
                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.showCloseMtsn"/>
                             <label>{{vm.vari[0].SHOW_CLOSING}}</label>
                         </div>
-                        <div class="col-md-10">
+                        <div class="col-md-9">
                                 <!-- closeMtsn -->
                             <div id="closingMemoContainer" dx-html-editor="vm.getEditorConfigClose()"></div>
+                        </div>
+                        <div class="col-md-1">
+                            <label ng-click="vm.openZoomMemo()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                         </div>
                     </div>
                 </div>
@@ -257,9 +260,12 @@
                             <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.addPageFooter"/>
                             <label>{{vm.vari[0].SHOW_FOOTER}}</label>
                         </div>
-                        <div class="col-md-10">
+                        <div class="col-md-9">
                                 <!-- pageFooterMtsn -->
                             <div id="reportMemoContainer" dx-html-editor="vm.getEditorConfigReport()"></div>
+                        </div>
+                        <div class="col-md-1">
+                            <label ng-click="vm.openZoomMemo1()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                         </div>
                     </div>
                 </div>
@@ -267,3 +273,4 @@
         </div>
     </fieldset>
 </div>
+<tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>

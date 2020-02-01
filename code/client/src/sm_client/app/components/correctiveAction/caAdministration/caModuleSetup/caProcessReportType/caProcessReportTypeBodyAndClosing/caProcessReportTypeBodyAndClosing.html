@@ -133,6 +133,9 @@
                     <div class="col-sm-9">
                         <div id="closeMemoContainer" dx-html-editor="vm.getEditorConfigForClose()"></div>
                     </div>
+                    <div class="col-sm-1">
+                        <label ng-click="vm.openZoomMemo()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                    </div>
                 </div>
             </fieldset>
         </div>
@@ -149,8 +152,12 @@
                     <div class="col-sm-9">
                         <div id="pageFooterMemoContainer" dx-html-editor="vm.getEditorConfigForFooter()"></div>
                     </div>
+                    <div class="col-sm-1">
+                        <label ng-click="vm.openZoomMemo1()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
+                    </div>
                 </div>
             </fieldset>
         </div>
     </div>
 </div>
+<tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>
