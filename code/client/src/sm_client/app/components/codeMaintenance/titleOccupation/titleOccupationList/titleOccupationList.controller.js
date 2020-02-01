@@ -16,6 +16,7 @@ class TitleOccupationListController extends TitleOccupationController {
         this.domain.createNewDisable = false;
         this.domain.deleteDisable = false;
         this.domain.reactivateDisable = true;
+        this.domain.newRecord = false;
         this.titleOccupationListGridContainer = this.enums.TITLE_OCCUPATION_LIST_GRID_CONTAINER;
         this.titleOccupationListGridCanEdit = false;
         this.titleOccupationListGenericName = this.enums.TITLE_OCCUPATION_LIST_GENERIC_NAME;
@@ -116,7 +117,8 @@ class TitleOccupationListController extends TitleOccupationController {
                     e.component.selectRowsByIndexes(0);
                     self.titleOccupationRowData = e.component.getSelectedRowsData(0)[0];
                     if(self.titleOccupationRowData){
-                        this.domain.currentSelectedTitleOccupationRecord = self.titleOccupationRowData
+                        this.domain.currentSelectedTitleOccupationRecord = self.titleOccupationRowData;
+                        this.domain.originalTitleOccupationRecord = this.domain.currentSelectedTitleOccupationRecord;
                     }
                 } else if ( lastSelectedRow ){
                     this.changeSelectedRow();
@@ -185,6 +187,7 @@ class TitleOccupationListController extends TitleOccupationController {
         this.domain.deleteDisable = true;
         this.domain.createNewDisable = true;
         this.domain.navigationDisabled = true;
+        this.domain.newRecord = true;
         this.domain.currentSelectedTitleOccupationRecord = Object.assign(angular.copy(this.domain.currentSelectedTitleOccupationRecord), {
             personnelTitle: '',
             personnelTitleDesc: '',

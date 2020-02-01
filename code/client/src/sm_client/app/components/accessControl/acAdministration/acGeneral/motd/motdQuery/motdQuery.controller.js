@@ -1,4 +1,4 @@
-// LINT_TAG CA8CD585296C8C7C407DF274EB0448D714201064AC06778B483EFAD9160B1D99
+// LINT_TAG F6F96C6C5DB0993F74DE058F4C5EAE19ED287FC639BCDEBCE23FEE257DC992FE
 'use strict';
 import $log from 'hlog';
 import MotdController from '../motd.controller';
@@ -18,45 +18,41 @@ class MotdQueryController extends MotdController {
         $log.info( 'clearQuery' );
         this.domain.queryData = {
             "motdTitle":       null,
-            "expireDate":      null,
-            "readEveryLogin":  false,
-            "appliesToAc":     false,
-            "appliesToCa":     false,
-            "appliesToGt":     false,
-            "appliesToIp":     false,
-            "appliesToNc":     false,
-            "appliesToRi":     false,
-            "appliesToSn":     false,
-            "appliesToSpc":    false,
-            "appliesToSr":     false,
-            "appliesToAm":     false,
-            "appliesToCh":     false,
-            "appliesToTm":     false,
-            "appliesToDm":     false,
-            "appliesToDmv":    false,
-            "appliesToSpr":    false,
-            "appliesToSfe":    false,
-            "dmvUnrestricted": false
+            "expireDateFrom":  null,
+            "expireDateTo":    null,
+            "readEveryLogin":  undefined,
+            "appliesToAc":     undefined,
+            "appliesToCa":     undefined,
+            "appliesToGt":     undefined,
+            "appliesToIp":     undefined,
+            "appliesToNc":     undefined,
+            "appliesToRi":     undefined,
+            "appliesToSn":     undefined,
+            "appliesToSpc":    undefined,
+            "appliesToSr":     undefined,
+            "appliesToAm":     undefined,
+            "appliesToCh":     undefined,
+            "appliesToTm":     undefined,
+            "appliesToDm":     undefined,
+            "appliesToDmv":    undefined,
+            "appliesToSpr":    undefined,
+            "appliesToSfe":    undefined,
+            "dmvUnrestricted": undefined
         };
     }
 
     queryData() {
         $log.info( 'queryData' );
-        let expireDateTo = angular.copy(this.domain.queryData.expireDateTo);
-        let expireDateFrom = angular.copy(this.domain.queryData.expireDateFrom);
-        expireDateTo = this.dateToFrmtDate(expireDateTo);
-        expireDateFrom = this.dateToFrmtDate(expireDateFrom);
-
-        if (expireDateFrom && !expireDateTo) {
-            expireDateTo = expireDateFrom;
-        } else if (!expireDateFrom && expireDateTo) {
-            expireDateFrom = expireDateTo;
+        let expireDateTo = null;
+        let expireDateFrom = null;
+        if (this.domain.queryData.expireDateFrom) {
+            expireDateFrom = this.dateToFrmtDate(this.domain.queryData.expireDateFrom);
+        }
+        if (this.domain.queryData.expireDateTo) {
+            expireDateTo = this.dateToFrmtDate(this.domain.queryData.expireDateTo);
         }
 
-        // expireDateTo = expireDateTo ? moment(new Date(expireDateTo)).add(1, 'days').subtract(1, 'second').toDate() : null;
-
         let params = {
-            "motdSn":          this.domain.queryData.motdSn,
             "motdTitle":       this.domain.queryData.motdTitle,
             "expireDateFrom":  expireDateFrom,
             "expireDateTo":    expireDateTo,
@@ -116,11 +112,36 @@ class MotdQueryController extends MotdController {
         } );
     }
 
+    checkAll() {
+        this.domain.queryData.appliesToAc = true;
+        this.domain.queryData.appliesToAm = true;
+        this.domain.queryData.appliesToCa = true;
+        this.domain.queryData.appliesToCh = true;
+        this.domain.queryData.appliesToDm = true;
+        this.domain.queryData.appliesToGt = true;
+        this.domain.queryData.appliesToIp = true;
+        this.domain.queryData.appliesToNc = true;
+        this.domain.queryData.appliesToRi = true;
+        this.domain.queryData.appliesToSn = true;
+        this.domain.queryData.appliesToSpc = true;
+        this.domain.queryData.appliesToSr = true;
+        this.domain.queryData.appliesToTm = true;
+        this.domain.queryData.appliesToSfe = true;
+        //this.domain.queryData.appliesToSpr = true;
+    }
+
     dateChanged(dateField) {
-        if (this.domain.queryData.expireDateFrom  && this.domain.queryData.expireDateTo && this.domain.queryData.expireDateFrom  > this.domain.queryData.expireDateTo) {
-            this.domain.queryData[dateField] = null;
-            let warningMessage = this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE ? this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE : "FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE";
-            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+        $log.info("dateChanged: ", dateField);
+        let checkDate = null;
+        if (this.domain.queryData && this.domain.queryData[dateField]) {
+            checkDate = new Date(this.domain.queryData[dateField]);
+        }
+        if (checkDate && checkDate.getFullYear() > 1903) {
+            if (this.domain.queryData.expireDateFrom  && this.domain.queryData.expireDateTo && this.domain.queryData.expireDateFrom  > this.domain.queryData.expireDateTo) {
+                this.domain.queryData[dateField] = null;
+                let warningMessage = this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE ? this.vari[0].FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE : "FROMDATE_MUST_BE_LESS_THAN_OR_EQUAL_TO_TODATE";
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
         }
     }
 }
