@@ -1680,7 +1680,7 @@ class NonconformanceController extends ComponentController {
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openLoginIdFindForm(${options.rowIndex})">`;
                             template += `</i>`;
-                            cellElement.append(self.$compile(template)(self.ncscope));
+                            cellElement.append(this.$compile(template)(this.ncscope));
                         };
                     }
                 } else if (col.dataField === 'subscriptionIdent') {
