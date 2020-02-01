@@ -1167,7 +1167,11 @@ public class AccessControlService {
     public SaveMotdDTO saveOrUpdateMotd(SaveMotdDTO request, Boolean isDelete) throws SQLException {
         SaveMotdDTO response = new SaveMotdDTO();
         GMotd motd = request.getMotd();
-        if (!isNull(motd)) {
+        GMotd motdTitle = request.getMotd();
+        motdTitle = accessControlDAO.getMotdTitle(motdTitle.getMotdTitle(), motdTitle.getBusinessUnit());
+        if (motdTitle != null && !isDelete) {
+            response.setMessage("DUPLICATE_MESSAGE_OF_THE_DAY_TITLE");
+        } else {
             if(motd.isCommentsUpdated()){
                 motd.setMotdMtsn(memoService.saveMemo("G", userInfo.getBusinessUnit(), motd.getMotdCommentText(), motd.getMotdMtsn()));
             }

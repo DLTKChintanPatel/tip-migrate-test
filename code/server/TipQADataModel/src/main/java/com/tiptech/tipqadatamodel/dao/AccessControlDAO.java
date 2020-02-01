@@ -1954,6 +1954,15 @@ public class AccessControlDAO extends BaseDAO {
         return response;
     }
     
+    public GMotd getMotdTitle(String motdTitle, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GMotd.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("motdTitle", motdTitle));
+        GMotd response = (GMotd) cr.uniqueResult();
+        return response;
+    }
+    
     public MotdLastReadResponseDTO getMotdLastRead(String businessUnit, String loginId, String moduleCode) throws SQLException {
         MotdLastReadResponseDTO response = new MotdLastReadResponseDTO();
         List<GMotd> motdList = null;
