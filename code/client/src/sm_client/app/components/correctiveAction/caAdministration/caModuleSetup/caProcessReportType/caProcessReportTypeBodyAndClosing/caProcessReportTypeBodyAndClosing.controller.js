@@ -2,6 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import CaProcessReportTypeController from '../caProcessReportType.controller';
+import { openZoomMemoForm } from '../../../../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class CaProcessReportTypeBodyAndClosingController extends CaProcessReportTypeController {
     constructor(caProcessReportTypeBodyAndClosingService, dataService, $state, caProcessReportTypeDomain, $stateParams, $q, $scope, $location, $timeout, caProcessReportTypeService, messageDialogBoxService) {
@@ -147,6 +148,32 @@ class CaProcessReportTypeBodyAndClosingController extends CaProcessReportTypeCon
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    openZoomMemo( ) {
+        this.closeTextElement = {
+            "id":            "pageHeader",
+            "isReadOnly":    this.domain.isScreenReadOnly,
+            "dataSource":     this.domain.currentSelectedRecord,
+            "bindValue":     'closeText',
+        };
+
+        this.zoomElement = this.closeTextElement;
+        angular.element( "#zoomMemo" ).modal( "show" );
+        openZoomMemoForm( this );
+    }
+
+    openZoomMemo1( ) {
+        this.pageFooterElement = {
+            "id":            "pageIntro",
+            "isReadOnly":    this.domain.isScreenReadOnly,
+            "dataSource":    this.domain.currentSelectedRecord,
+            "bindValue":     'pageFooterText',
+        };
+
+        this.zoomElement = this.pageFooterElement;
+        angular.element( "#zoomMemo" ).modal( "show" );
+        openZoomMemoForm( this );
     }
 }
 

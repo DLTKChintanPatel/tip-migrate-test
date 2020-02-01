@@ -2,6 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import ncProcessReportTypeController from '../ncProcessReportType.controller';
+import { openZoomMemoForm } from '../../../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class ncProcessReportTypeBodyController extends ncProcessReportTypeController {
     constructor(ncProcessReportTypeBodyService, dataService, $state, ncprocessreporttypedomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -227,6 +228,32 @@ class ncProcessReportTypeBodyController extends ncProcessReportTypeController {
 
     isMemoesViewOnly(){
         return this.domain.viewOnly || this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit;
+    }
+
+    openZoomMemo( ) {
+        this.closingMemoTextElement = {
+            "id":            "pageHeader",
+            "isReadOnly":    this.domain.isScreenReadOnly,
+            "dataSource":     this.domain.currentSelectedRecord,
+            "bindValue":     'closingMemoText',
+        };
+
+        this.zoomElement = this.closingMemoTextElement;
+        angular.element( "#zoomMemo" ).modal( "show" );
+        openZoomMemoForm( this );
+    }
+
+    openZoomMemo1( ) {
+        this.reportFooterMemoTextElement = {
+            "id":            "pageIntro",
+            "isReadOnly":    this.domain.isScreenReadOnly,
+            "dataSource":    this.domain.currentSelectedRecord,
+            "bindValue":     'reportFooterMemoText',
+        };
+
+        this.zoomElement = this.reportFooterMemoTextElement;
+        angular.element( "#zoomMemo" ).modal( "show" );
+        openZoomMemoForm( this );
     }
     
 }
