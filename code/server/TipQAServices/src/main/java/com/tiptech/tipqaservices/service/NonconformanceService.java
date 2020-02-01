@@ -5305,10 +5305,13 @@ public class NonconformanceService {
             if((loginId.equals(loginId.toLowerCase()))){
                 AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(loginId, bu);
                 AcIds acIds = businessUnitDAO.getAcIds(loginId);
-                acIds.setCommentsText(null);    //JSON serialization fails if Comments Text not null
+//                acIds.setCommentsText(null);    //JSON serialization fails if Comments Text not null
                 response.setId(acIds);
                 if( isNull(acIdsBum) || !acIds.getRStatus().equals("A") ) {
                     response.setMessage("INVALID_LOGINID");
+                }
+                else{
+                    acIds.setCommentsText(null); 
                 }
             } else if((loginId.equals(loginId.toUpperCase()))) {
                 List<String> buList = businessUnitService.getChildParentBusinessUnitList(bu);
