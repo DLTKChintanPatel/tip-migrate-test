@@ -1,7 +1,7 @@
-// LINT_TAG 13E50CBBAAD269A169BFC59143249C2AA378279148303099DC20D28154791CA0
+// LINT_TAG 8406A4B2A6DC8C5EF8292822EBE2884A7A77429ED2F368F5C285C77328E9F0AE
 'use strict';
 import $log from 'hlog';
-import WorkShiftController from '../workShift.controller'
+import WorkShiftController from '../workShift.controller';
 import GridController from './../../../grid/grid.controller';
 import {
     getGridInstance,
@@ -14,11 +14,12 @@ import {
 
 class WorkShiftListController extends WorkShiftController {
     constructor(workShiftListService, dataService, $state, workShiftDomain, $stateParams, $q, $scope, $location, $timeout, workShiftService) {
-        super("workShiftList", workShiftListService, dataService, $state, workShiftDomain, $stateParams, $q, $scope)
+        super("workShiftList", workShiftListService, dataService, $state, workShiftDomain, $stateParams, $q, $scope);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
+        this.timeout = $timeout;
         this.workShiftListService = workShiftListService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.workShiftService = workShiftService;
@@ -32,30 +33,42 @@ class WorkShiftListController extends WorkShiftController {
 
         $scope.$on('WORK_SHIFT_RECORD_CHANGED', function (event, arg) {
             self.changeSelectedRow();
+            self.timeout(() => {
+                getGridInstance(self.workShiftGridContainer).refresh();
+            }, 0);
         });
         $scope.$on('DELETE_WORK_SHIFT_RECORD', function (event, arg) {
             self.workShiftListData = self.domain.originalGridData;
             self.changeSelectedRow();
+            self.timeout(() => {
+                getGridInstance(self.workShiftGridContainer).refresh();
+            }, 0);
         });
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.domain.originalGridData.slice(),
-            paginate: false
+            "store":    this.domain.originalGridData.slice(),
+            "paginate": false
         });
         this.loadData();
     }
 
     loadData() {
         if (this.domain.originalGridData) {
-            this.workShiftListData = this.domain.originalGridData;
+            this.workShiftListData = angular.copy(this.domain.originalGridData);
         } else {
             this.workShiftListData = [];
         }
-        this.workShiftGridConfig = this.getListGridConfig(this);
+        if (!this.workShiftGridConfig) {
+            this.workShiftGridConfig = this.getListGridConfig(this);
+        }
+        this.timeout(() => {
+            getGridInstance(this.workShiftGridContainer).refresh();
+        }, 0);
     }
 
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.workShiftGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedRecord, false);
+        this.domain.currentRowIndex = dataGrid.getRowIndexByKey(this.domain.currentSelectedRecord);
     }
 
     getListGridConfig(self) {
@@ -64,14 +77,14 @@ class WorkShiftListController extends WorkShiftController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -90,7 +103,8 @@ class WorkShiftListController extends WorkShiftController {
                     e.component.selectRowsByIndexes(0);
                     self.workShiftRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.workShiftRowData) {
-                        this.domain.currentSelectedRecord = self.workShiftRowData
+                        this.domain.currentSelectedRecord = self.workShiftRowData;
+                        this.changeSelectedRow();
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -125,7 +139,7 @@ class WorkShiftListController extends WorkShiftController {
             if (gridDoubleClick(e)) {
                 this.$state.go('app.codemaintenance.workshift.workshiftformview');
             } else {
-                this.domain.currentSelectedRecord = e.data
+                this.domain.currentSelectedRecord = e.data;
                 this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
                 this.changeSelectedRow();
             }
