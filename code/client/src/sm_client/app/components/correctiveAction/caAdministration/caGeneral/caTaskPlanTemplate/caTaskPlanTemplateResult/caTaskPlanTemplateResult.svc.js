@@ -29,6 +29,11 @@ class caTaskPlanTemplateResultService {
                 "caption":      lang.TASK_SEQUENCE,
                 "allowEditing": true
             },
+            {
+                "alignment": 'center',
+                "dataField": 'assignTo',
+                "caption":   lang.ASSIGNED_TO
+            },
             // {
             //     "alignment":    'center',
             //     "dataField":    'skillLevel' ? 'skillLevel' : null,
@@ -78,11 +83,6 @@ class caTaskPlanTemplateResultService {
                 "caption":      lang.BUSINESS_UNIT,
                 "allowEditing": false,
                 "cssClass":     'readonly'
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'assignTo',
-                "caption":   lang.ASSIGNED_TO
             },
         ];
         return columns;
