@@ -1,4 +1,4 @@
-// LINT_TAG A27A13E6817494DF56B6585F0FB717BF7CF8ADD6E6BC012BA7DD2CDB29DF2CD3
+// LINT_TAG 2E680A542E5858914E59B6930582C1E2075F283983C217CFFB6161027FD66722
 'use strict';
 import $log from 'hlog';
 import MotdController from '../motd.controller';
@@ -37,6 +37,7 @@ class MotdDetailController extends MotdController {
         this.timeout(() => {
             record.expireDate = this.frmtDateToDate(record.expireDate);
             this.record = angular.copy(record);
+            this.record.isScreenReadOnly = this.record.businessUnit != this.userData.businessUnit || this.domain.readOnly;
             this.loadMotdMemo(this.record.motdMtsn);
             this.initializeAttachmentBar();
         }, 0);
@@ -53,7 +54,7 @@ class MotdDetailController extends MotdController {
 
     initializeAttachmentBar() {
         this.motdAttachmentSettings = {
-            "isViewOnly":          this.readOnly,
+            "isViewOnly":          this.record.businessUnit != this.userData.businessUnit || this.domain.readOnly,
             "moduleType":          "G",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -99,7 +100,6 @@ class MotdDetailController extends MotdController {
         delete params.motd.expireDateValue;
         params.motd.expireDate = this.dateToFrmtDate(params.motd.expireDate);
         this.motdDetailService.saveOrUpdateMotd(params).then(data => {
-           
             if (data.message == "DUPLICATE_MESSAGE_OF_THE_DAY_TITLE") {
                 let warningMessage = this.vari[0].DUPLICATE_MESSAGE_OF_DAY_TITLE_EXIST;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -221,7 +221,6 @@ class MotdDetailController extends MotdController {
                 }
             });
         };
-        editorConfig.readOnly = 'vm.record.isScreenReadOnly';
         editorConfig.bindingOptions = {
             "value":    'vm.record.motdCommentText',
             "readOnly": 'vm.record.isScreenReadOnly',

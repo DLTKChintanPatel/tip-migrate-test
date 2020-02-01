@@ -1,4 +1,4 @@
-// LINT_TAG 6001A891F9750BA87134FB0DAF5459726DCA1B2F12BE0EF5DE562C4182D31375
+// LINT_TAG D507BF6FE95E36EEB8B40CB4FC81AD6FF4A52EF96EAC825DCE40CAB5DB3BB4E1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -24,6 +24,8 @@ class MotdController extends ComponentController {
         } else {
             this.domain.accessType = 'V';
         }
+
+        this.domain.readOnly = this.domain.accessType != 'E';
 
         console.log("Motd:", this);
         if (!this.vari) {
