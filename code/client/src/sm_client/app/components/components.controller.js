@@ -1,4 +1,4 @@
-// LINT_TAG 5DF1E89D24784CE8C6AD88186F281668662B881DEEFF5A6D18CE616E770FFCA2
+// LINT_TAG 4B8DC20B63BADCD8F3962420B6E86B4CC287D814CDE8019BB6D6B604ED015D81
 /**
  * Base controller class
  */
@@ -1130,6 +1130,36 @@ class ComponentController {
         }
     }
 
+    //Convert date object into detailed date string (mm/dd/yyy hh:mm:ss)
+    dateToFrmtDateDetailedCorrectHours(dateObj) {
+        if (dateObj) {
+            let date = new Date(dateObj);
+            let str = "" + (date.getMonth() + 1);
+            let pad = "00";
+            let month = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getDate();
+            let day = pad.substring(0, pad.length - str.length) + str;
+            pad = "0000";
+            str = "" + date.getFullYear();
+            let year = pad.substring(0, pad.length - str.length) + str;
+            pad = "00";
+            let initHours = date.getHours();
+            let adjustedHours = initHours == 0 ? 12 : (initHours > 12 ? initHours - 12 : initHours);
+            str = "" + adjustedHours;
+            let hours = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getMinutes();
+            let minutes = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getSeconds();
+            let seconds = pad.substring(0, pad.length - str.length) + str;
+            let amOrPm = initHours >= 12 ? ' pm' : ' am';
+
+            let frmtDate = (month + '/' + day + '/' + year + " " + hours + ":" + minutes + ":" + seconds + amOrPm);
+            return frmtDate;
+        } else {
+            return null;
+        }
+    }
+
     //Convert date object into detailed date string (mm/dd/yyy HH:mm:ss)
     dateToFrmtDateDetailedWithoutAmPm(dateObj) {
         if (dateObj) {
@@ -1611,7 +1641,7 @@ class ComponentController {
         let message = this.vari[0].RECORD_LOCK_INFO_MESSAGE;
         message = message.replace('%1%', recordLockInfoObj.lockedBy);
         message = message.replace('%2%', recordLockInfoObj.lockedByName);
-        message = message.replace('%3%', recordLockInfoObj.dateLocked);
+        message = message.replace('%3%', this.dateToFrmtDateDetailedCorrectHours(this.frmtDateToDate(recordLockInfoObj.dateLocked)));
 
         return message;
     }
