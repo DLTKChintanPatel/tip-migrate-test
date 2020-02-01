@@ -366,21 +366,6 @@ public class SecurityGroupService {
     public SecGrpToGtTypeRelResponseDTO getSecToGtTypeRelList(SecGrpRelListRequestDTO request) {
         SecGrpToGtTypeRelResponseDTO response = new SecGrpToGtTypeRelResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        List<AcGtAccess> secGrpToGtTypes = securityDao.getSecGrpRelList(request.getSecurityGroup(), request.getBusinessUnit(), AcGtAccess.class);
-        for(Iterator<AcGtAccess> iterator = secGrpToGtTypes.iterator(); iterator.hasNext(); ){
-            AcGtAccess currentRelation = iterator.next();
-            GtType gtType = gtTypeDao.getGtType(currentRelation.getGtype(), request.getBusinessUnit(), businessUnits);
-            GtStockRoom stockRoom = gtStockRoomDao.getStockRoom(currentRelation.getStockRoom(),"A", request.getBusinessUnit(), businessUnits);
-            if( gtType == null || stockRoom == null ) {
-               iterator.remove(); 
-            }
-            else{
-                currentRelation.setStockRoomDesc(!isNull(stockRoom) ? stockRoom.getStockRoomDesc() : "");
-                currentRelation.setGtTypeDesc(!isNull(gtType) ? gtType.getGtypeDesc() : "");
-            }
-        }
-        response.setSecurityGrpToGtTypeRelList(secGrpToGtTypes);
-        
         //added for gt transactions - we need to be looking at all security groups not the first added
         List<AcGtAccess> secGrpToGtTypesAll = securityDao.getSecGrpRelList(request.getSecurityGroupList(), request.getBusinessUnit(), AcGtAccess.class);
         for(Iterator<AcGtAccess> iteratorAll = secGrpToGtTypesAll.iterator(); iteratorAll.hasNext(); ){
