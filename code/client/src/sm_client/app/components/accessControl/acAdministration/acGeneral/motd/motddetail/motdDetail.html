@@ -6,7 +6,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
                 <label>{{vm.vari[0].MOTD_TITLE}}</label>
-                <input type="text" maxlength="40" class="form-control input-sm" ng-model="vm.record.motdTitle" ng-change="vm.valueChanged()"/>
+                <input type="text" maxlength="40" class="form-control input-sm" ng-disabled="vm.record.businessUnit != vm.userData.businessUnit || vm.domain.readOnly" ng-model="vm.record.motdTitle" ng-change="vm.valueChanged()"/>
             </div>
         </div>
     </div>
@@ -14,7 +14,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
                 <label class="wrap-lablel">{{vm.vari[0].MOTD_EXPIRE_DATE}}</label>
-                <input type="date" class="form-control" ng-model="vm.record.expireDate" ng-change="vm.valueChanged()">
+                <input type="date" class="form-control" ng-disabled="vm.record.businessUnit != vm.userData.businessUnit || vm.domain.readOnly" ng-model="vm.record.expireDate" ng-change="vm.valueChanged()">
             </div>
         </div>
     </div>
@@ -22,7 +22,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin">
                 <label>{{vm.vari[0].MOTD_READ_EVERY_LOGIN}}</label>
-                <div id="readEveryLogin" dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit || vm.readOnly'}}" ng-model="vm.record.readEveryLogin" ng-change="vm.valueChanged()"></div>
+                <div id="readEveryLogin" dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit || vm.domain.readOnly'}}" ng-model="vm.record.readEveryLogin" ng-change="vm.valueChanged()"></div>
             </div>
         </div>
     </div>
@@ -33,63 +33,63 @@
             <div class="col-sm-2">
                 <div class="row margin-btn-rows">
                     <label style="width: 30px" for="ac">{{vm.vari[0].AC_MODULE}}</label>
-                    <div id="appliesToAc" dx-check-box="{value: false}" ng-model="vm.record.appliesToAc" ng-change="vm.valueChanged()"></div>
+                    <div id="appliesToAc" dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit || vm.domain.readOnly'}}" ng-model="vm.record.appliesToAc" ng-change="vm.valueChanged()"></div>
                 </div>
                 <div class="row margin-btn-rows">
                     <label style="width: 30px" for="am">{{vm.vari[0].AM_MODULE}}</label>
-                    <div id="appliesToAm" dx-check-box="{value: false}" ng-model="vm.record.appliesToAm" ng-change="vm.valueChanged()"></div>
+                    <div id="appliesToAm" dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit || vm.domain.readOnly'}}" ng-model="vm.record.appliesToAm" ng-change="vm.valueChanged()"></div>
                 </div>
                 <div class="row margin-btn-rows">
                     <label style="width: 30px" for="ca">{{vm.vari[0].CA_MODULE}}</label>
-                    <div id="appliesToCa" dx-check-box="{value: false}" ng-model="vm.record.appliesToCa" ng-change="vm.valueChanged()"></div>
+                    <div id="appliesToCa" dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit || vm.domain.readOnly'}}" ng-model="vm.record.appliesToCa" ng-change="vm.valueChanged()"></div>
                 </div>
                 <div class="row margin-btn-rows">
                     <label style="width: 30px" for="ch">{{vm.vari[0].CH_MODULE}}</label>
-                    <div id="appliesToCh" dx-check-box="{value: false}" ng-model="vm.record.appliesToCh" ng-change="vm.valueChanged()"></div>
+                    <div id="appliesToCh" dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit || vm.domain.readOnly'}}" ng-model="vm.record.appliesToCh" ng-change="vm.valueChanged()"></div>
                 </div>
                 <div class="row margin-btn-rows">
                     <label style="width: 30px" for="dm">{{vm.vari[0].DM_MODULE}}</label>
-                    <div id="appliesToDm" dx-check-box="{value: false}" ng-model="vm.record.appliesToDm" ng-change="vm.valueChanged()"></div>
+                    <div id="appliesToDm" dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit || vm.domain.readOnly'}}" ng-model="vm.record.appliesToDm" ng-change="vm.valueChanged()"></div>
                 </div>
             </div>
             <div class="col-sm-2">
                 <div class="row margin-btn-rows">
                     <label style="width: 30px" for="gt">{{vm.vari[0].GT_MODULE}}</label>
-                    <div id="appliesToGt" dx-check-box="{value: false}" ng-model="vm.record.appliesToGt" ng-change="vm.valueChanged()"></div>
+                    <div id="appliesToGt" dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit || vm.domain.readOnly'}}" ng-model="vm.record.appliesToGt" ng-change="vm.valueChanged()"></div>
                 </div>
                 <div class="row margin-btn-rows">
                     <label style="width: 30px" for="ip">{{vm.vari[0].IP_MODULE}}</label>
-                    <div id="appliesToIp" dx-check-box="{value: false}" ng-model="vm.record.appliesToIp" ng-change="vm.valueChanged()"></div>
+                    <div id="appliesToIp" dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit || vm.domain.readOnly'}}" ng-model="vm.record.appliesToIp" ng-change="vm.valueChanged()"></div>
                 </div>
                 <div class="row margin-btn-rows">
                     <label style="width: 30px" for="nc">{{vm.vari[0].NC_MODULE}}</label>
-                    <div id="appliesToNc" dx-check-box="{value: false}" ng-model="vm.record.appliesToNc" ng-change="vm.valueChanged()"></div>
+                    <div id="appliesToNc" dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit || vm.domain.readOnly'}}" ng-model="vm.record.appliesToNc" ng-change="vm.valueChanged()"></div>
                 </div>
                 <div class="row margin-btn-rows">
                     <label style="width: 30px" for="ri">{{vm.vari[0].RI_MODULE}}</label>
-                    <div id="appliesToRi" dx-check-box="{value: false}" ng-model="vm.record.appliesToRi" ng-change="vm.valueChanged()"></div>
+                    <div id="appliesToRi" dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit || vm.domain.readOnly'}}" ng-model="vm.record.appliesToRi" ng-change="vm.valueChanged()"></div>
                 </div>
                 <div class="row margin-btn-rows">
                     <label style="width: 30px" for="sn">{{vm.vari[0].SN_MODULE}}</label>
-                    <div id="appliesToSn" dx-check-box="{value: false}" ng-model="vm.record.appliesToSn" ng-change="vm.valueChanged()"></div>
+                    <div id="appliesToSn" dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit || vm.domain.readOnly'}}" ng-model="vm.record.appliesToSn" ng-change="vm.valueChanged()"></div>
                 </div>
             </div>
             <div class="col-sm-2">
                 <div class="row margin-btn-rows">
                     <label style="width: 30px" for="spc">{{vm.vari[0].SPC_MODULE}}</label>
-                    <div id="appliesToSpc" dx-check-box="{value: false}" ng-model="vm.record.appliesToSpc" ng-change="vm.valueChanged()"></div>
+                    <div id="appliesToSpc" dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit || vm.domain.readOnly'}}" ng-model="vm.record.appliesToSpc" ng-change="vm.valueChanged()"></div>
                 </div>
                 <div class="row margin-btn-rows">
                     <label style="width: 30px" for="sr">{{vm.vari[0].SR_MODULE}}</label>
-                    <div id="appliesToSr" dx-check-box="{value: false}" ng-model="vm.record.appliesToSr" ng-change="vm.valueChanged()"></div>
+                    <div id="appliesToSr" dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit || vm.domain.readOnly'}}" ng-model="vm.record.appliesToSr" ng-change="vm.valueChanged()"></div>
                 </div>
                 <div class="row margin-btn-rows">
                     <label style="width: 30px" for="tm">{{vm.vari[0].TM_MODULE}}</label>
-                    <div id="appliesToTm" dx-check-box="{value: false}" ng-model="vm.record.appliesToTm" ng-change="vm.valueChanged()"></div>
+                    <div id="appliesToTm" dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit || vm.domain.readOnly'}}" ng-model="vm.record.appliesToTm" ng-change="vm.valueChanged()"></div>
                 </div>
                 <div class="row margin-btn-rows">
                     <label style="width: 30px" for="tm">{{vm.vari[0].SFE_MODULE}}</label>
-                    <div id="appliesToSfe" dx-check-box="{value: false}" ng-model="vm.record.appliesToSfe" ng-change="vm.valueChanged()"></div>
+                    <div id="appliesToSfe" dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit || vm.domain.readOnly'}}" ng-model="vm.record.appliesToSfe" ng-change="vm.valueChanged()"></div>
                 </div>
                 <!-- <div class="row margin-btn-rows">
                     <label for="tm">{{vm.vari[0].SPR_MODULE}}</label>
@@ -104,11 +104,11 @@
             <div class="col-sm-2">
                 <div class="row margin-btn-rows">
                     <label style="width: 85px" for="ac">{{vm.vari[0].MOTD_DM_VIEWER}}</label>
-                    <div id="appliesToDmv" dx-check-box="{value: false}" ng-model="vm.record.appliesToDmv" ng-change="vm.valueChanged()"></div>
+                    <div id="appliesToDmv" dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit || vm.domain.readOnly'}}" ng-model="vm.record.appliesToDmv" ng-change="vm.valueChanged()"></div>
                 </div>
                 <div class="row margin-btn-rows">
                     <label style="width: 85px" for="am">{{vm.vari[0].UNRESTRICTED}}</label>
-                    <div id="dmvUnrestricted" dx-check-box="{value: false}" ng-model="vm.record.dmvUnrestricted" ng-change="vm.valueChanged()"></div>
+                    <div id="dmvUnrestricted" dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit || vm.domain.readOnly'}}" ng-model="vm.record.dmvUnrestricted" ng-change="vm.valueChanged()"></div>
                 </div>
             </div>
         </div>
@@ -126,7 +126,7 @@
             <div style="border: 1px solid #e2e0e1; padding: 10px;">
                 <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].MOTD}}">{{vm.vari[0].MOTD}}</label>
                 <!-- <textarea id="motdMemo" class="form-control" ng-disabled="vm.record.isScreenReadOnly" ng-change="vm.motdTextUpdated()" rows="15" ng-model="vm.record.motdCommentText"></textarea> -->
-                <div id="motdMemoContainer" dx-html-editor="vm.getEditorConfig()"></div>
+                <div id="motdMemoContainer" dx-html-editor="vm.getEditorConfig()" record="vm.record"></div>
                 <attachmentbar class="dropup" settings="vm.motdAttachmentSettings" save-parent="vm.saveMotdAttachment(attachmentGrp)"></attachmentbar>
             </div>
         </div>
