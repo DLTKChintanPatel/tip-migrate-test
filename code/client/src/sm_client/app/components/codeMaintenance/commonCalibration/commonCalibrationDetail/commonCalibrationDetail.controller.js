@@ -1,4 +1,4 @@
-// LINT_TAG 99E3868B48A006312794DF3929F59C33D277C3A815324FF992B0B2BD7BABADE4
+// LINT_TAG 75F6CD4837BE7648FBCF73D783958B6ADC850085B103CBC3BB8BFB4530562A5E
 'use strict';
 import $log from 'hlog';
 import CommonCalibrationController from '../commonCalibration.controller';
@@ -44,9 +44,9 @@ class CommonCalibrationListController extends CommonCalibrationController {
         this.searchOnAssetNumber = true;
         this.searchOnAssetFamily = false;
         this.requiredToolsEdit = false;
-        this.requiredToolChanged = false;
+        this.domain.requiredToolChanged = false;
         this.customEditField = {};
-        this.domain.requiredToolsLisit = [];
+        this.domain.requiredToolsList = [];
         this.warningMessage = "";
 
         this.requiredToolsGridContainer = this.enums.REQUIRED_TOOLS_GRID_CONTAINER;
@@ -81,6 +81,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
 
         $scope.$on('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function (event, arg) {
             self.isDataModified = false;
+            self.domain.requiredToolChanged = false;
             self.emptyDescriptionFields();
             self.loadDataOnScreen();
         });
@@ -138,7 +139,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
             }
             this.customEditField.assetName = selectedRows[0].toolNum;
             this.assetRecordType = 'N';
-            this.requiredToolChanged = true;
+            this.domain.requiredToolChanged = true;
         }
     }
 
@@ -153,7 +154,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
             }
             this.customEditField.assetName = selectedRows[0].toolFamily;
             this.assetRecordType = 'F';
-            this.requiredToolChanged = true;
+            this.domain.requiredToolChanged = true;
         }
     }
 
@@ -230,6 +231,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
                 this.toolNumberBtnDisable.save = false;
                 this.toolNumberBtnDisable.cancel = false;
                 this.dataChanged();
+                this.domain.requiredToolChanged = true;
             }
         };
 
@@ -245,7 +247,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
     }
 
     addNewRequiredTool() {
-        this.requiredToolChanged = true;
+        this.domain.requiredToolChanged = true;
         this.toolNumberBtnDisable.add = true;
         this.toolNumberBtnDisable.delete = true;
         this.toolNumberBtnDisable.save = false;
@@ -257,7 +259,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
     }
 
     deleteRequiredTool() {
-        this.requiredToolChanged = false;
+        this.domain.requiredToolChanged = false;
         this.domain.requiredToolsList.splice(this.reToolsEditRowIndex, 1);
         if (this.domain.requiredToolsList.length == 0) {
             this.toolNumberBtnDisable.delete = true;
@@ -293,7 +295,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
         this.toolNumberBtnDisable.delete = false;
         this.toolNumberBtnDisable.save = true;
         this.toolNumberBtnDisable.cancel = true;
-        this.requiredToolChanged = false;
+        this.domain.requiredToolChanged = false;
     }
 
     initAttachmentBars() {
@@ -1097,7 +1099,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
             case "stateChange":
                 super.cleanup();
                 $log.info("goingtostate=", super.getGoingToState());
-                if (this.isDataModified || this.requiredToolChanged) {
+                if (this.isDataModified || this.domain.requiredToolChanged) {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     angular.element('#commonCalibrationDetailWarningModal').modal('show');

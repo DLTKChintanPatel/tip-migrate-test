@@ -1,4 +1,4 @@
-// LINT_TAG B12ABC5B1C750A1DC1EAE22A05CC961BA89B19F2C472D86A110FE5C58905C78C
+// LINT_TAG 34FEFF96EFA88E7D269234DD5A70D379AD925FF1C967E9F9EF758E650CFB4B63
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -31,7 +31,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.searchOnAssetNumber = true;
         this.searchOnAssetFamily = false;
         this.requiredToolsEdit = false;
-        this.requiredToolChanged = false;
+        this.domain.requiredToolChanged = false;
         this.customEditField = {};
         this.toolNumberBtnDisable = {
             "add":    true,
@@ -71,14 +71,14 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
 
         $scope.$on( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function ( event, arg ) {
             self.isDataModified = false;
-            self.requiredToolChanged = false;
+            self.domain.requiredToolChanged = false;
             self.emptyDescriptionFields();
             self.loadDataOnScreen();
         } );
 
         $scope.$on('WORK_INSTRUCTIONS_CLEARED', function(event, arg) {
             self.isDataModified = false;
-            self.requiredToolChanged = false;
+            self.domain.requiredToolChanged = false;
             self.specificcriteriadomain.criteriaGridData = [];
             self.specificcriteriadomain.selectedListRow = {};
             self.specificcriteriadomain.modifiedCritRecord = null;
@@ -153,7 +153,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     assetNumberFindFormGridClickOK(selectedRows) {
         angular.element('#assetNumberQuery').modal("hide");
         if (selectedRows && selectedRows.length > 0) {
-            if (this.requiredToolsList.filter((data)=> {
+            if (this.domain.requiredToolsList.filter((data)=> {
                 return data.assetName === selectedRows[0].toolNum;
             }).length > 0) {
                 this.riRecordToolsDuplicateWarning = this.vari[0].THE_SELECTED_ASSET_NUMBER_ALREADY_EXISTS;
@@ -162,14 +162,14 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             }
             this.customEditField.assetName = selectedRows[0].toolNum;
             this.assetRecordType = 'N';
-            this.requiredToolChanged = true;
+            this.domain.requiredToolChanged = true;
         }
     }
 
     assetFamilyFindFormGridClickOK(selectedRows) {
         angular.element('#assetFamilyQuery').modal("hide");
         if (selectedRows && selectedRows.length > 0) {
-            if (this.requiredToolsList.filter((data)=> {
+            if (this.domain.requiredToolsList.filter((data)=> {
                 return data.assetName === selectedRows[0].toolFamily;
             }) > 0) {
                 angular.element("#riRecordToolsWarning").modal("show");
@@ -177,7 +177,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             }
             this.customEditField.assetName = selectedRows[0].toolFamily;
             this.assetRecordType = 'F';
-            this.requiredToolChanged = true;
+            this.domain.requiredToolChanged = true;
         }
     }
 
@@ -746,7 +746,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             if ( this.isDataModified && !this.isScreenReadOnly ) {
                 // this.assignBooleanFieldToStringProperty();
                 this.critRecord.dateExpires = this.dateToFrmtDate( this.critRecord.dateExpires );
-                // this.critRecord.requiredToolsList = this.requiredToolsList;
+                // this.critRecord.requiredToolsList = this.domain.requiredToolsList;
                 this.specificcriteriadomain.modifiedCritRecord = this.critRecord;
             } else {
                 this.specificcriteriadomain.modifiedCritRecord = this.specificcriteriadomain.modifiedCritRecord ? this.specificcriteriadomain.modifiedCritRecord : null;
@@ -845,7 +845,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.instructionAttachSettings.attachmentGrp = 0;
         this.visibleAttachmentSettings.attachmentGrp = 0;
         this.isToolNumberDisable = true;
-        this.requiredToolsList = [];
+        this.domain.requiredToolsList = [];
         if (isFromCopyHeader) {
             this.copyHeaderFromCurrentRecord();
         }
@@ -1075,7 +1075,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                if (this.isDataModified || this.requiredToolChanged) {
+                if (this.isDataModified || this.domain.requiredToolChanged) {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     angular.element( '#specCriteriaDetailWarningModal' ).modal( 'show' );
@@ -1204,6 +1204,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 this.toolNumberBtnDisable.delete = true;
                 this.toolNumberBtnDisable.save = false;
                 this.toolNumberBtnDisable.cancel = false;
+                this.domain.requiredToolChanged = true;
             }
         };
         //**End */
@@ -1220,7 +1221,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
     }
 
     addNewRequiredTool() {
-        this.requiredToolChanged = true;
+        this.domain.requiredToolChanged = true;
         this.toolNumberBtnDisable.add = true;
         this.toolNumberBtnDisable.delete = true;
         this.toolNumberBtnDisable.save = false;
@@ -1271,7 +1272,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.toolNumberBtnDisable.delete = false;
         this.toolNumberBtnDisable.save = true;
         this.toolNumberBtnDisable.cancel = true;
-        this.requiredToolChanged = false;
+        this.domain.requiredToolChanged = false;
     }
     componentPartFind () {
         openPartNumberFindForm( this, true );

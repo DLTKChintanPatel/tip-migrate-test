@@ -1,4 +1,4 @@
-// LINT_TAG FA0BAF81A5EC27FE16C70D545E69467EB84D7416EDDC3837EA20A7E43AFA5B8C
+// LINT_TAG 750996BE7B47BECED9411AEBC24595AD31E2F1258A236989043B4783C9C7CB29
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -19,12 +19,33 @@ class CommonCalibrationController extends ComponentController {
         }
 
         this.domain.requiredToolsList = [];
+        this.domain.requiredToolChanged = false;
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
 
         this.getIpSetup();
+    }
+
+    isSaveDisabled () {
+        return this.domain.saveDataDisable || this.domain.requiredToolChanged;
+    }
+
+    getRequiredToolsGridList(record) {
+        let params = {
+            "critSn":       record.critSn,
+            "critCode":     record.critCode,
+            "critRev":      record.critRev,
+            "businessUnit": record.businessUnit
+        };
+        this.commonCalibrationService.getRequiredToolsGridList(params).then(res => {
+            if (res.message) {
+                this.showWarningMessage(res.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.requiredToolsList = res.gtCritRequiredTools ? res.gtCritRequiredTools : [];
+            }
+        });
     }
 
     showWarningMessage(msg, decision) {

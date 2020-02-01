@@ -1,4 +1,4 @@
-// LINT_TAG 505D411197EDD355D71CE42B3903A7C9412FA28235BF09A4C3FADC2CCBC1C1B3
+// LINT_TAG F7AFE125A3114D0D6821822868DB32E2D3B676F65CACF72621B0A98A48E27647
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -13,6 +13,7 @@ class IpCommonCriteriaController extends ComponentController {
         this.critCodeScope = $scope;
         this.$state = $state;
         this.domain.requiredToolsList = [];
+        this.domain.requiredToolChanged = false;
         this.vari = this.dataService.returnLanguage();
 
         if ( !this.vari ) {
@@ -85,6 +86,10 @@ class IpCommonCriteriaController extends ComponentController {
         this.domain.headerData.critCode = critRecord ? critRecord.critCode : "";
         this.domain.headerData.critStatus = critRecord ? critRecord.critStatus : "";
         this.domain.headerData.businessUnit = critRecord ? critRecord.businessUnit : "";
+    }
+
+    isSaveDisabled () {
+        return this.domain.saveDataDisable || this.domain.requiredToolChanged;
     }
 
     checkIfUnsavedDataAvailable () {

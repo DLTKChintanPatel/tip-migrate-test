@@ -1,4 +1,4 @@
-// LINT_TAG AEDC7ABC46C24FAD2F8FFF3AA945D33FF05243A041499382DC6F37D3635DD784
+// LINT_TAG 641B516918C6C2BD6C56F07DE7E3DADA71A0C0623B2000C7AA74C5F18D795C44
 'use strict';
 import $log from 'hlog';
 
@@ -21,10 +21,6 @@ class specificCalibrationService {
 
     deleteSpecificCalibration(params) {
         return this.dataService.deleteSpecificCalibration(params).then(data => data.data);
-    }
-
-    getRequiredToolsGridList(params) {
-        return this.dataService.getGtCriteriaReqToolList(params).then(result => result.data);
     }
 
     static factory(dataService) {

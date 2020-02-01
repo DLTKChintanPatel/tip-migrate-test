@@ -1,4 +1,4 @@
-// LINT_TAG 52E25D4D239ACED9B7984F08AC08CEF9EAA190477561A3DB84D51D364F9212BA
+// LINT_TAG E28491978534193B2C2D805AC1102687A28D658606DD3F0CA646F003C1CEC590
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -7,6 +7,7 @@ import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetN
 class SpecificCalibrationController extends ComponentController {
     constructor ( name, dataService, specificcalibrationdomain, specificCalibrationService, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
         super( name, dataService, $state, $q, $scope );
+        this.$scope = $scope;
         this.domain = specificcalibrationdomain;
         this.specificCalibrationService = specificCalibrationService;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -15,6 +16,8 @@ class SpecificCalibrationController extends ComponentController {
         this.critCodeScope = $scope;
         this.$state = $state;
         this.domain.requiredToolsList = [];
+        this.domain.requiredToolChanged = false;
+        this.domain.saveDisable = false;
         this.vari = this.dataService.returnLanguage();
         if ($stateParams && $stateParams.accessType) {
             this.domain.accessType = $stateParams.accessType;
@@ -29,6 +32,14 @@ class SpecificCalibrationController extends ComponentController {
     showWarningMessage(msg, decision) {
         return this.messageDialogBoxService.show(this.getVariMessage(msg), decision);
     }
+
+    // isSaveDisabled () {
+    //     $log.info('this.domain.saveDataDisable', this.domain.saveDataDisable);
+    //     $log.info('this.domain.requiredToolChanged', this.domain.requiredToolChanged);
+    //     let myValue = this.domain.saveDataDisable || this.domain.requiredToolChanged;
+    //     $log.info('this.domain.saveDataDisable || this.domain.requiredToolChanged', myValue);
+    //     return myValue;
+    // }
 
     getIpSetup () {
         if (  !this.domain.ipSetup ||  !this.domain.ipSetup.ipsetupSn ) {

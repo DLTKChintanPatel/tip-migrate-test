@@ -1,4 +1,4 @@
-// LINT_TAG 874E06016A2D3D9E1C2F72EF315928ABFBA50C59D1C4B7E0205D48B30363D44F
+// LINT_TAG 17EFEC4C00301670FA2731AB648F3059FA4C7D64C693F6499FC4C8BEEFBBB4CA
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -31,7 +31,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.reqToolsDuplicateWarning = "";
         this.domain.requiredToolsList = [];
         this.requiredToolsEdit = false;
-        this.requiredToolChanged = false;
+        this.domain.requiredToolChanged = false;
 
         this.customEditField = {};
         this.toolNumberBtnDisable = {
@@ -69,7 +69,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
 
         $scope.$on( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function ( event, arg ) {
             self.isDataModified = false;
-            self.requiredToolChanged = false;
+            self.domain.requiredToolChanged = false;
             self.domain.customDataEdited = false;
             self.emptyDescriptionFields();
             self.loadDataOnScreen();
@@ -273,7 +273,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             }
             this.customEditField.assetName = selectedRows[0].toolNum;
             this.assetRecordType = 'N';
-            this.requiredToolChanged = true;
+            this.domain.requiredToolChanged = true;
         }
     }
 
@@ -288,7 +288,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             }
             this.customEditField.assetName = selectedRows[0].toolFamily;
             this.assetRecordType = 'F';
-            this.requiredToolChanged = true;
+            this.domain.requiredToolChanged = true;
         }
     }
 
@@ -370,6 +370,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                 this.toolNumberBtnDisable.delete = true;
                 this.toolNumberBtnDisable.save = false;
                 this.toolNumberBtnDisable.cancel = false;
+                this.domain.requiredToolChanged = true;
             }
         };
         //Setup the data items
@@ -383,7 +384,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
     }
 
     addNewRequiredTool() {
-        this.requiredToolChanged = true;
+        this.domain.requiredToolChanged = true;
         this.toolNumberBtnDisable.add = true;
         this.toolNumberBtnDisable.delete = true;
         this.toolNumberBtnDisable.save = false;
@@ -394,7 +395,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
     }
 
     deleteRequiredTool() {
-        this.requiredToolChanged = false;
+        this.domain.requiredToolChanged = false;
         this.domain.requiredToolsList.splice(this.reToolsEditRowIndex, 1);
         if (this.domain.requiredToolsList.length == 0) this.toolNumberBtnDisable.delete = true;
         if (this.critRecord.minimumNumberToolsRequired > 0) {
@@ -429,7 +430,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.toolNumberBtnDisable.delete = false;
         this.toolNumberBtnDisable.save = true;
         this.toolNumberBtnDisable.cancel = true;
-        this.requiredToolChanged = false;
+        this.domain.requiredToolChanged = false;
     }
 
     // enableDisableFrequencyFields () {
@@ -1229,7 +1230,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                if ( this.isDataModified || this.requiredToolChanged ) {
+                if ( this.isDataModified || this.domain.requiredToolChanged ) {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     angular.element( '#ipCommonCriteriaDetailWarningModal' ).modal( 'show' );

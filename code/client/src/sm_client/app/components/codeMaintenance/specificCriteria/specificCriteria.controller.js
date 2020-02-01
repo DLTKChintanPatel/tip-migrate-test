@@ -1,4 +1,4 @@
-// LINT_TAG CFB52BF1DF5E0068253499EBDC3F06117F2CBA1884EB28FE970578B38F14C25B
+// LINT_TAG A1F7E7829E75953930660B3D181DBBAD2CB98946CD4768DC30A006C30403917F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -27,6 +27,7 @@ class SpecificCriteriaController extends ComponentController {
         this.specificCriteriaService = specificcriteriaservice;
         this.messageDialogBoxService = messageDialogBoxService;
         this.domain.requiredToolsList = [];
+        this.domain.requiredToolChanged = false;
         this.vari = this.dataService.returnLanguage();
         // this.specificcriteriadomain = specificcriteriadomain
         this.$timeout = $timeout;
@@ -82,9 +83,13 @@ class SpecificCriteriaController extends ComponentController {
             if (res.message) {
                 this.showWarningMessage(res.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.requiredToolsList = res.ipCritRequiredToolsList ? res.ipCritRequiredToolsList : [];
+                this.domain.requiredToolsList = res.ipCritRequiredToolsList ? res.ipCritRequiredToolsList : [];
             }
         });
+    }
+
+    isSaveDisabled () {
+        return this.checkSaveDataFlag() || this.domain.requiredToolChanged;
     }
 
     getIpSetup () {

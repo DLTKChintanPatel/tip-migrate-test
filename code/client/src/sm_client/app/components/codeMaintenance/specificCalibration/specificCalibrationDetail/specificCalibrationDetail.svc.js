@@ -1,4 +1,4 @@
-// LINT_TAG EC4543BF1CE853BEED424F4FEC430215573E3B14EF04F5A092EDC5BFB11C588C
+// LINT_TAG DAAC24F08D25A56D43C01291C735A933637438513D2FAFC891A6D865F5CBA0D3
 'use strict';
 
 class specificCalibrationDetailService {
@@ -20,6 +20,10 @@ class specificCalibrationDetailService {
 
     getSpecificCalibrationHist(request) {
         return this.dataService.getSpecificCalibrationHist(request).then(result => result.data);
+    }
+
+    getRequiredToolsGridList(params) {
+        return this.dataService.getGtCriteriaReqToolList(params).then(result => result.data);
     }
 
     getrequiredToolsGridColumns(lang) {
