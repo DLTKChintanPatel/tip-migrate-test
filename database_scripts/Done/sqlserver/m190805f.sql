@@ -9,34 +9,55 @@
  New Fields: 
 */
 
-CREATE TABLE CA_TYPE_EXT (
-  CA_TYPE_PK numeric(10,0) NOT NULL,
-  BUSINESS_UNIT nvarchar(3) NOT NULL,
-  TYPE_CODE nvarchar(2) NOT NULL,
-  TYPE_REV numeric(10,0) NOT NULL,
-  USE_EMAIL_FOR_CA nvarchar(1) DEFAULT 'T',
-  NOTI_TEMPLT_ESCALATION nvarchar(100) DEFAULT 'Default CA Escalation Template',
-  NOTI_TEMPLT_WARN_USER nvarchar(100) DEFAULT 'Default CA Escalation Template',
-  NOTI_TEMPLT_REASSIGNED nvarchar(100) DEFAULT 'Default CA Notification Template'
-);
+DECLARE @filename varchar(10)
+DECLARE @res int
+select @filename = 'm190805f'
 
-ALTER TABLE CA_TYPE_EXT ADD CONSTRAINT CA_TYPE_EXT_PK PRIMARY KEY (CA_TYPE_PK);
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.10';
+if @res = 1
+Begin
+  PRINT 'skipped ' + @filename 
+  RETURN
+End
+Else
+Begin
+	PRINT 'execute ' + @filename
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+	CREATE TABLE CA_TYPE_EXT (
+	  CA_TYPE_PK numeric(10,0) NOT NULL,
+	  BUSINESS_UNIT nvarchar(3) NOT NULL,
+	  TYPE_CODE nvarchar(2) NOT NULL,
+	  TYPE_REV numeric(10,0) NOT NULL,
+	  USE_EMAIL_FOR_CA nvarchar(1) DEFAULT 'T',
+	  NOTI_TEMPLT_ESCALATION nvarchar(100) DEFAULT 'Default CA Escalation Template',
+	  NOTI_TEMPLT_WARN_USER nvarchar(100) DEFAULT 'Default CA Escalation Template',
+	  NOTI_TEMPLT_REASSIGNED nvarchar(100) DEFAULT 'Default CA Notification Template'
+	);
 
-CREATE TABLE CA_TYPE_EXT_HIST (
-  CA_TYPE_HIST_PK numeric(10,0) NOT NULL,
-  BUSINESS_UNIT nvarchar(3) NOT NULL,
-  TYPE_CODE nvarchar(2) NOT NULL,
-  TYPE_REV numeric(10,0) NOT NULL,
-  USE_EMAIL_FOR_CA nvarchar(1) DEFAULT 'T',
-  NOTI_TEMPLT_ESCALATION nvarchar(100) DEFAULT 'Default CA Escalation Template',
-  NOTI_TEMPLT_WARN_USER nvarchar(100) DEFAULT 'Default CA Escalation Template',
-  NOTI_TEMPLT_REASSIGNED nvarchar(100) DEFAULT 'Default CA Notification Template'
-);
+	ALTER TABLE CA_TYPE_EXT ADD CONSTRAINT CA_TYPE_EXT_PK PRIMARY KEY (CA_TYPE_PK);
+	
+	CREATE TABLE CA_TYPE_EXT_HIST (
+	  CA_TYPE_HIST_PK numeric(10,0) NOT NULL,
+	  BUSINESS_UNIT nvarchar(3) NOT NULL,
+	  TYPE_CODE nvarchar(2) NOT NULL,
+	  TYPE_REV numeric(10,0) NOT NULL,
+	  USE_EMAIL_FOR_CA nvarchar(1) DEFAULT 'T',
+	  NOTI_TEMPLT_ESCALATION nvarchar(100) DEFAULT 'Default CA Escalation Template',
+	  NOTI_TEMPLT_WARN_USER nvarchar(100) DEFAULT 'Default CA Escalation Template',
+	  NOTI_TEMPLT_REASSIGNED nvarchar(100) DEFAULT 'Default CA Notification Template'
+	);
 
-ALTER TABLE CA_TYPE_EXT_HIST ADD CONSTRAINT CA_TYPE_EXT_HIST_PK PRIMARY KEY (CA_TYPE_HIST_PK);
+	ALTER TABLE CA_TYPE_EXT_HIST ADD CONSTRAINT CA_TYPE_EXT_HIST_PK PRIMARY KEY (CA_TYPE_HIST_PK);
+	
+	INSERT INTO G_NOTIFICATION_TEMPLATE (DESCRIPTION,BUSINESS_UNIT,MODULE_TYPE,SUBJECT,FROM_EMAIL,CONTENT) SELECT DISTINCT 'Default CA Notification Template',BUSINESS_UNIT,'CA','TIPQA Alert','SMTP_USERNAME','Corrective Action Default Notification CA Document &lt;CA Number&gt; at Status &lt;CA Status&gt; in Business Unit &lt;CORRECT.BUSINESS_UNIT&gt; was assigned to &lt;CORRECT.CA_WHO_RESP&gt; (&lt;AC_IDS.FIRSTNAME, LASTNAME, EMAIL&gt;) on &lt;CORRECT.DATE_MODIFIED&gt;' FROM G_BUSINESS_UNIT WHERE R_STATUS = 'A'; 
 
-INSERT INTO G_NOTIFICATION_TEMPLATE (DESCRIPTION,BUSINESS_UNIT,MODULE_TYPE,SUBJECT,FROM_EMAIL,CONTENT) SELECT DISTINCT 'Default CA Notification Template',BUSINESS_UNIT,'CA','TIPQA Alert','SMTP_USERNAME','Corrective Action Default Notification CA Document &lt;CA Number&gt; at Status &lt;CA Status&gt; in Business Unit &lt;CORRECT.BUSINESS_UNIT&gt; was assigned to &lt;CORRECT.CA_WHO_RESP&gt; (&lt;AC_IDS.FIRSTNAME, LASTNAME, EMAIL&gt;) on &lt;CORRECT.DATE_MODIFIED&gt;' FROM G_BUSINESS_UNIT WHERE R_STATUS = 'A'; 
+	INSERT INTO G_NOTIFICATION_TEMPLATE (DESCRIPTION,BUSINESS_UNIT,MODULE_TYPE,SUBJECT,FROM_EMAIL,CONTENT) SELECT DISTINCT 'Default CA Escalation Template',BUSINESS_UNIT,'CA','TIPQA Alert','SMTP_USERNAME','Corrective &lt;CA Number&gt; Part Number &lt;Part Number&gt; in Business Unit &lt;CORRECT.BUSINESS_UNIT&gt; is assigned to &lt;CORRECT.CA_WHO_RESP&gt; (&lt;AC_IDS.FIRSTNAME, LASTNAME, EMAIL&gt;) with action overdue and has been escalated.' FROM G_BUSINESS_UNIT WHERE R_STATUS = 'A';
 
-INSERT INTO G_NOTIFICATION_TEMPLATE (DESCRIPTION,BUSINESS_UNIT,MODULE_TYPE,SUBJECT,FROM_EMAIL,CONTENT) SELECT DISTINCT 'Default CA Escalation Template',BUSINESS_UNIT,'CA','TIPQA Alert','SMTP_USERNAME','Corrective &lt;CA Number&gt; Part Number &lt;Part Number&gt; in Business Unit &lt;CORRECT.BUSINESS_UNIT&gt; is assigned to &lt;CORRECT.CA_WHO_RESP&gt; (&lt;AC_IDS.FIRSTNAME, LASTNAME, EMAIL&gt;) with action overdue and has been escalated.' FROM G_BUSINESS_UNIT WHERE R_STATUS = 'A';
-
-Insert Into SQL_UPDATE values ('m190805f', '7.10.10', GETDATE(), GETDATE());
+	-- ----------------------------------------------------------------------
+	-- This EXECUTE MUST be here to prevent this batch from running again
+	-- ----------------------------------------------------------------------
+  execute update_end_step @p_update_filename = @filename;
+end
+go

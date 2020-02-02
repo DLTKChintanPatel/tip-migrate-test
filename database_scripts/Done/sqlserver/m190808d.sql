@@ -9,9 +9,46 @@
  New Fields: N/A
 */
 
-alter table G_UI_ELEMENTS add CARRY_FORWARD_DATA nvarchar(1);
-GO
-update G_UI_ELEMENTS set CARRY_FORWARD_DATA = 'F';
-alter table G_UI_ELEMENTS alter column CARRY_FORWARD_DATA nvarchar(1) not null;
+DECLARE @filename varchar(10)
+DECLARE @res int
+select @filename = 'm190808d'
 
-Insert Into SQL_UPDATE values ('m190808d', '7.10.10', GETDATE(), GETDATE());
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.10';
+if @res = 1
+Begin
+  PRINT 'skipped ' + @filename 
+  RETURN
+End
+Else
+Begin
+	PRINT 'execute ' + @filename
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+	alter table G_UI_ELEMENTS add CARRY_FORWARD_DATA nvarchar(1);
+	
+
+end
+go
+DECLARE @filename varchar(10)
+DECLARE @res int
+select @filename = 'm190808d'
+
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.10';
+if @res = 0
+Begin
+	PRINT 'execute ' + @filename
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+
+	
+	update G_UI_ELEMENTS set CARRY_FORWARD_DATA = 'F';
+	alter table G_UI_ELEMENTS alter column CARRY_FORWARD_DATA nvarchar(1) not null;
+	
+	-- ----------------------------------------------------------------------
+	-- This EXECUTE MUST be here to prevent this batch from running again
+	-- ----------------------------------------------------------------------
+  execute update_end_step @p_update_filename = @filename;
+end
+go

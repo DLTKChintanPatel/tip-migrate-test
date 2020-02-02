@@ -9,18 +9,39 @@
  New Fields: 
 */
 
-CREATE TABLE DM_TYPE_EXT_HIST (
-  DM_TYPE_HIST_PK NUMERIC(10,0) NOT NULL,
-  DM_TYPE_PK NUMERIC(10,0) NOT NULL,
-  TYPE_REV NUMERIC(10,0) NOT NULL,
-  BUSINESS_UNIT NVARCHAR(3) NOT NULL,
-  TYPE_CODE NVARCHAR(2) NOT NULL,		
-  USE_EMAIL_FOR_DM NVARCHAR(1),	
-  NOTI_TEMPLT_WARN_USER NVARCHAR(100),
-  NOTI_TEMPLT_REASSIGNED NVARCHAR(100),
-  NOTI_TEMPLT_ESCALATION NVARCHAR(100)
-);
+DECLARE @filename varchar(10)
+DECLARE @res int
+select @filename = 'm190801c'
 
-ALTER TABLE DM_TYPE_EXT_HIST ADD CONSTRAINT  DM_TYPE_EXT_HIST_PK PRIMARY KEY (DM_TYPE_HIST_PK);
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.10';
+if @res = 1
+Begin
+  PRINT 'skipped ' + @filename 
+  RETURN
+End
+Else
+Begin
+	PRINT 'execute ' + @filename
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+	CREATE TABLE DM_TYPE_EXT_HIST (
+	  DM_TYPE_HIST_PK NUMERIC(10,0) NOT NULL,
+	  DM_TYPE_PK NUMERIC(10,0) NOT NULL,
+	  TYPE_REV NUMERIC(10,0) NOT NULL,
+	  BUSINESS_UNIT NVARCHAR(3) NOT NULL,
+	  TYPE_CODE NVARCHAR(2) NOT NULL,		
+	  USE_EMAIL_FOR_DM NVARCHAR(1),	
+	  NOTI_TEMPLT_WARN_USER NVARCHAR(100),
+	  NOTI_TEMPLT_REASSIGNED NVARCHAR(100),
+	  NOTI_TEMPLT_ESCALATION NVARCHAR(100)
+	);
 
-Insert Into SQL_UPDATE values ('m190801c', '7.10.10', GETDATE(), GETDATE());
+	ALTER TABLE DM_TYPE_EXT_HIST ADD CONSTRAINT  DM_TYPE_EXT_HIST_PK PRIMARY KEY (DM_TYPE_HIST_PK);
+	
+	-- ----------------------------------------------------------------------
+	-- This EXECUTE MUST be here to prevent this batch from running again
+	-- ----------------------------------------------------------------------
+  execute update_end_step @p_update_filename = @filename;
+end
+go

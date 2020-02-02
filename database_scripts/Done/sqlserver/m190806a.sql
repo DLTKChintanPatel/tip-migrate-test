@@ -9,25 +9,45 @@
  New Fields: 
 */
 
-CREATE TABLE STG_DEPARTMENT (
-  DEPARTMENT_ID numeric(10,0) IDENTITY(1,1) NOT NULL,
-  BUSINESS_UNIT nvarchar(3) NOT NULL,
-  DEPT_CODE nvarchar(20) NOT NULL,
-  DEPT_NUMBER nvarchar(20) NOT NULL,
-  DEPT_NAME nvarchar(20),
-  R_STATUS nvarchar(1) DEFAULT 'A' NOT NULL,
-  TRANS_TYPE nvarchar(1) NOT NULL,
-  ERROR_CODE numeric(1,0),
-  ERROR_MSG nvarchar(MAX),
-  HOST_LAST_MODIFIED_DATE datetime,
-  HOST_LAST_IMPORT_DATE datetime DEFAULT getdate() NOT NULL,
-  HOST_MRP_TYPE nvarchar(20) DEFAULT 'TIPQA' NOT NULL,
-  HOST_ORGANIZATION nvarchar(10)
-);
+DECLARE @filename varchar(10)
+DECLARE @res int
+select @filename = 'm190806a'
 
-ALTER TABLE STG_DEPARTMENT ADD CONSTRAINT STG_DEPARTMENT_PK PRIMARY KEY (DEPARTMENT_ID);
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.10';
+if @res = 1
+Begin
+  PRINT 'skipped ' + @filename 
+  RETURN
+End
+Else
+Begin
+	PRINT 'execute ' + @filename
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+	CREATE TABLE STG_DEPARTMENT (
+	  DEPARTMENT_ID numeric(10,0) IDENTITY(1,1) NOT NULL,
+	  BUSINESS_UNIT nvarchar(3) NOT NULL,
+	  DEPT_CODE nvarchar(20) NOT NULL,
+	  DEPT_NUMBER nvarchar(20) NOT NULL,
+	  DEPT_NAME nvarchar(20),
+	  R_STATUS nvarchar(1) DEFAULT 'A' NOT NULL,
+	  TRANS_TYPE nvarchar(1) NOT NULL,
+	  ERROR_CODE numeric(1,0),
+	  ERROR_MSG nvarchar(MAX),
+	  HOST_LAST_MODIFIED_DATE datetime,
+	  HOST_LAST_IMPORT_DATE datetime DEFAULT getdate() NOT NULL,
+	  HOST_MRP_TYPE nvarchar(20) DEFAULT 'TIPQA' NOT NULL,
+	  HOST_ORGANIZATION nvarchar(10)
+	);
 
-CREATE UNIQUE INDEX STG_DEPARTMENT001 ON STG_DEPARTMENT (DEPARTMENT_ID, BUSINESS_UNIT);
-CREATE INDEX STG_DEPARTMENT002 ON STG_DEPARTMENT (BUSINESS_UNIT);
-
-Insert Into SQL_UPDATE values ('m190806a', '7.10.10', GETDATE(), GETDATE());
+	ALTER TABLE STG_DEPARTMENT ADD CONSTRAINT STG_DEPARTMENT_PK PRIMARY KEY (DEPARTMENT_ID);
+	
+	CREATE UNIQUE INDEX STG_DEPARTMENT001 ON STG_DEPARTMENT (DEPARTMENT_ID, BUSINESS_UNIT);
+	CREATE INDEX STG_DEPARTMENT002 ON STG_DEPARTMENT (BUSINESS_UNIT);
+	-- ----------------------------------------------------------------------
+	-- This EXECUTE MUST be here to prevent this batch from running again
+	-- ----------------------------------------------------------------------
+  execute update_end_step @p_update_filename = @filename;
+end
+go
