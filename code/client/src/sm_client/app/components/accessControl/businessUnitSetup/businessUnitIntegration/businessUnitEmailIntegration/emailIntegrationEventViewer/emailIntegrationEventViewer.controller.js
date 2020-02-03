@@ -206,6 +206,7 @@ class EmailIntegrationEventViewerController extends BusinessUnitEmailIntegration
     }
 
     emailModalShow() {
+        this.modalMessageText = (this.currentSelectedMsg.messageText ? this.currentSelectedMsg.messageText : '') + (this.currentSelectedMsg.messageText2 ? this.currentSelectedMsg.messageText2 : '');
         angular.element('#emailViewerModal').modal('show');
     }
 
