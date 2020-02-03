@@ -189,7 +189,11 @@ class acSecurityGroupApprovalRelController extends acSecurityGroupController {
             "mode":          'cell',
             "allowUpdating": true,
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+            e.component.beginUpdate();
+            superOnContentReady(e, true);
             $log.info('onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0 && !self.newRec) {
@@ -199,6 +203,7 @@ class acSecurityGroupApprovalRelController extends acSecurityGroupController {
             } else {
                 e.component.selectRowsByIndexes(self.newRec);
             }
+            e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
@@ -292,6 +297,38 @@ class acSecurityGroupApprovalRelController extends acSecurityGroupController {
                     ];
                 }
             });
+        };
+
+        gridConfig.onRowUpdating = ( e ) =>{
+            $log.info( 'onRowUpdating', e );
+            let d = $.Deferred();
+            e.cancel = d.promise();
+
+            if ( ( e.oldData.approvalGroup != e.newData.approvalGroup ) && e.newData.approvalGroup ) {
+                let params = {
+                    "isSearchByPerson":                 false,
+                    "isSearchByApprGrp":                true,
+                    "isSearchByCommCode":               false,
+                    "isSearchByEndUsePartModelNumber":  false,
+                    "apprGrp":                          e.newData.approvalGroup,  
+                    "businessUnit":                     this.userData.businessUnit
+                };
+
+                this.dataService.findAssigneeList( params ).then( data =>{
+                    if (data.data.message) {
+                        this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        if (data.data.assigneeRecordList.length > 0 && data.data.assigneeRecordList[0].groupName) {
+                            e.key.approvalGroupDesc = data.data.assigneeRecordList[0].groupName;
+                        } else {
+                            e.key.approvalGroupDesc = "";
+                        }
+                        d.resolve();
+                    }
+                } );
+            } else {
+                d.resolve();
+            }
         };
 
         gridConfig.onEditorPreparing = (e) => {
