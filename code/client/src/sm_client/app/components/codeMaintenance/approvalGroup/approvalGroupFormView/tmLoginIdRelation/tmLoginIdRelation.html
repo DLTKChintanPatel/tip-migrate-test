@@ -9,7 +9,7 @@
                     ng-click="vm.addRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="(vm.objectIsEmpty(vm.domain.currentSelectedRecord) || vm.relationDataEdited == true  || vm.domain.screenIsViewOnly || vm.disableDeleteButton)"
+                <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.isDeleteButtonDisabled()"
                     ng-click="vm.deleteRelationWarning()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
