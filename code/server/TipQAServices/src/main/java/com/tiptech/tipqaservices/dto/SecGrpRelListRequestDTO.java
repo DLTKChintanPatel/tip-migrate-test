@@ -8,12 +8,22 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.util.List;
 
 
 public class SecGrpRelListRequestDTO {
     
     private String securityGroup;
+    private List<String> securityGroupList;
     private String businessUnit;
+
+    public List<String> getSecurityGroupList() {
+        return securityGroupList;
+    }
+
+    public void setSecurityGroupList(List<String> securityGroupList) {
+        this.securityGroupList = securityGroupList;
+    }
 
     public String getSecurityGroup() {
         return securityGroup;

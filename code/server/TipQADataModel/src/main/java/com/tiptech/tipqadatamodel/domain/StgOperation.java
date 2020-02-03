@@ -1,4 +1,4 @@
-// LINT_TAG 28345F268CF83CE8F2BA8EAF363A4D834C07BBAEACA15002896C043102D3CB08
+// LINT_TAG 624088007E73DE431AEE13D6810144626F29333ED1AFED0597EBB2C508249509
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,4 +27,5 @@ public class StgOperation extends StgBase {
     private long standardOperationId;
     private String whoModified;
     private Date dateModified;
+    private String hostMrpType;
 }

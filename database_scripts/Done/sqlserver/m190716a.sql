@@ -9,10 +9,32 @@
  New Fields: 
 */
 
-ALTER TABLE STG_PROJECT DROP COLUMN APPLIES_TO_FRACAS;
+DECLARE @filename varchar(10)
+DECLARE @res int
+select @filename = 'm190716a'
 
-ALTER TABLE G_AGENT_LOG_DETAIL ADD AGENT_LOG_DETAIL_ID NUMERIC(10,0) IDENTITY(1,1) NOT NULL;
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.10';
+if @res = 1
+Begin
+  PRINT 'skipped ' + @filename 
+  RETURN
+End
+Else
+Begin
+	PRINT 'execute ' + @filename
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+	ALTER TABLE STG_PROJECT DROP COLUMN APPLIES_TO_FRACAS;
+	
+	ALTER TABLE G_AGENT_LOG_DETAIL ADD AGENT_LOG_DETAIL_ID NUMERIC(10,0) IDENTITY(1,1) NOT NULL;
+	
+	alter table G_AGENT_LOG_DETAIL add constraint G_AGENT_LOG_DETAIL_PK Primary Key(AGENT_LOG_DETAIL_ID);
+	
+	-- ----------------------------------------------------------------------
+	-- This EXECUTE MUST be here to prevent this batch from running again
+	-- ----------------------------------------------------------------------
+  execute update_end_step @p_update_filename = @filename;
+end
+go
 
-alter table G_AGENT_LOG_DETAIL add constraint G_AGENT_LOG_DETAIL_PK Primary Key(AGENT_LOG_DETAIL_ID);
-
-Insert Into SQL_UPDATE values ('m190716a', '7.10.10', GETDATE(), GETDATE());

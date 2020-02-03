@@ -1,4 +1,4 @@
-// LINT_TAG 5B3D36BEC7CE851B81B3E8E3152386FDAA70BBBEA08407CDBABE7ECE3B56BBCF
+// LINT_TAG E634E36103EDF6FFCC67CB016ABCD4CBFA61E759B74375ACC009ABE8F7E9B312
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -361,7 +361,7 @@ public class BusinessUnitService {
                 PropertyHelper.copyProperties(buObj, buDTO);
                 buDTO.setReportHeaderImageFromBlob(buObj.getReportHeaderImage());    
                 if(buDTO.getBuIsMasterBu().equals("T") || isNullorEmpty(buDTO.getParentBu()) || buDTO.getParentBu().equals(buDTO.getBusinessUnit()) || userHistory){
-                    buDTO.setParentId(String.valueOf(0));
+                    buDTO.setParentId(null);
                 }
                 else{
                     buDTO.setParentId(buDTO.getParentBu());
@@ -407,6 +407,13 @@ public class BusinessUnitService {
             if (reqBuObj.getReportImageFilename() == null ) {
                 buFromDb.setReportImageFilename(null);
                 buFromDb.setReportHeaderImage(null);
+            }
+            if(!isNullorEmpty(reqBuObj.getSecurityGroupDefault())) {
+                AcSecurityGroup securityGroupDefault = businessUnitDao.getSecurityGroup(reqBuObj.getSecurityGroupDefault(), reqBuObj.getBusinessUnit(), session);
+                if(securityGroupDefault == null) {
+                    response.setMessage("PLEASE_ENTER_A_VALID_SECURITY_GROUP_BEFORE_CONTINUING");
+                    return response;
+                }
             }
             buFromDb.setBusinessUnitRev(buFromDb.getBusinessUnitRev() + 1);
             buFromDb.setRevisedBy(userInfo.getLoginId());

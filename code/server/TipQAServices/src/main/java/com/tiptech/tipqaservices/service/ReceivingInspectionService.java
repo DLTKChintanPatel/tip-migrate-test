@@ -1,4 +1,4 @@
-// LINT_TAG 5D3A6C0F234764FB65D2309325D4843D1F541877D3188C9648F144A1FCDADA20
+// LINT_TAG B76F920BF0D904C6D7E145A70A5106073BF4FA9B73DB88CD39D543DBA0A7025E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -263,6 +263,7 @@ import java.util.TreeSet;
 import org.apache.logging.log4j.Level;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
+import org.apache.commons.beanutils.BeanUtils;
 import org.w3c.dom.Document;
 import org.xml.sax.InputSource;
 
@@ -4734,6 +4735,12 @@ public class ReceivingInspectionService {
                 fa.setBusinessUnit(busUnit);
                 fa.setOriginatingBusinessUnit(businessUnit);
                 fa.setRisn(req.getRisn());
+                if("T".equals(fa.getFaiComplete())) {
+                    fa.setCompletedBy(userInfo.getLoginId());
+                    fa.setDateCompleted(now);
+                }
+                fa.setDateModified(now);
+                fa.setWhoModified(userInfo.getLoginId());
             }
             if(req.isFaiScopeMemoChanged()) {
                 long mtsn = memosDAO.updateMemo(session, "RI", req.getFaiScopeMemoText(), req.getBusinessUnit(), fa.getFaiScopeMtsn());
@@ -5229,16 +5236,16 @@ public class ReceivingInspectionService {
     public RIIdentificationRecordDTO skipRiInspect(RiSkipLotRequestDTO req) throws Exception {
         RIIdentificationRecordDTO response = new RIIdentificationRecordDTO();
         
+        RiRecord riRecord = receivingDAO.getRiRecord(req.getBusinessUnit(), req.getRisn(), null);
         Session session = sessionFactory.getCurrentSession();
 
-        RiRecord riRecord = receivingDAO.getRiRecord(session, req.getBusinessUnit(), req.getRisn(), null);
         RiSetup riSetup = riSetupDAO.getSiConfig(session, req.getBusinessUnit());
-        
+
         if("T".equals(riSetup.getReqInspectorAttach()) && (req.getAttachmentGrp() == null || req.getAttachmentGrp() == 0)) {
             response.setMessage("REQ_ONE_ATTACHMENT");
             return response;
         }
-        
+
         if("P".equals(riSetup.getReqInspectorRemarks()) && StringUtils.isEmpty(req.getLotResultText())) {
             response.setMessage("INSPECT_REMARKS_HARD");
             return response;
@@ -5258,27 +5265,50 @@ public class ReceivingInspectionService {
             response.setMessage("SKIPLOT_PROCESSING_NOT_VALID");
             return response;
         }
-        
+
         //  confirm we can skip
         if(riMaster.getQualLotsReq() == null || riMaster.getQualLotsReq() <= 0) {
             response.setMessage("SKIPLOT_PROCESSING_NOT_VALID");
             return response;
         }
-        
+
         if(riMaster.getQualLotsCompl() == null || riMaster.getQualLotsCompl() < riMaster.getQualLotsReq()) {
             response.setMessage("SKIPLOT_PROCESSING_NOT_VALID");
             return response;
         }
-        
+
         Long lotsSkipped = (riMaster.getLotsSkipped() != null ? riMaster.getLotsSkipped() : 0);
         Long skipLots = (riMaster.getSkipFrequency() != null ? riMaster.getSkipFrequency() : 0);
         if(lotsSkipped >= skipLots) {
             response.setMessage("SKIPLOT_PROCESSING_NOT_VALID");
             return response;
         }
-        
+
+        // save memo
+        String memoText = req.getLotResultText();
+        if(memoText != null){
+            memoText = memoText.trim();
+        } else {
+            memoText = "";
+        }
+        long mtsn = memosDAO.updateMemo(session, "RI", memoText, req.getBusinessUnit(), 0);
+
+        riRecord.setLotResultMtsn(mtsn);
+
+        // updateRelation riRecord
+        riRecord.setInspStatus("C");
+        riRecord.setIitype("S");
+        Long attachGrp = (req.getAttachmentGrp() != null ? req.getAttachmentGrp() : 0);
+        riRecord.setAttachmentGrp(attachGrp);
+        if(req.getAttachmentGrp() != null && req.getAttachmentGrp() > 0) {
+            riRecord.setHasInspectorAttach("T");
+        }
+
+        receivingDAO.saveRiRecord(session, riRecord);
+        response.setRiRecord(riRecord);
+
         // updateRelation riTransact(s)
-        
+
         List<RiTransact> tlist = req.getTransactList();
         if(tlist != null && !tlist.isEmpty()) {
             for(RiTransact item : req.getTransactList()) {
@@ -5294,37 +5324,11 @@ public class ReceivingInspectionService {
             response.setMessage(res.getMessage());
         }
         response.setTransactList(res.getTransactList());
-                
-        // save memo
-        String memoText = req.getLotResultText();
-        if(memoText != null){
-            memoText = memoText.trim();
-        } else {
-            memoText = "";
-        }
-        long mtsn = memosDAO.updateMemo(session, "RI", memoText, req.getBusinessUnit(), 0);
-        
-        riRecord.setLotResultMtsn(mtsn);
-        
-        // updateRelation riRecord
-        riRecord.setInspStatus("C");
-        riRecord.setIitype("S");
-        Long attachGrp = (req.getAttachmentGrp() != null ? req.getAttachmentGrp() : 0);
-        riRecord.setAttachmentGrp(attachGrp);
-        if(req.getAttachmentGrp() != null && req.getAttachmentGrp() > 0) {
-            riRecord.setHasInspectorAttach("T");
-        }
-        
-        receivingDAO.saveRiRecord(session, riRecord);
-        response.setRiRecord(riRecord);
-        
         // updateRelation riMaster
         riMaster.setLotsSkipped(riMaster.getLotsSkipped() + 1);
         riMaster.setLastSkipDate(dateUtils.getCurrentDBDate());
         riMaster.setLastSkipSn(riRecord.getRisn());
         riMasterDAO.saveRiMaster(session, riMaster, userInfo.getLoginId());
-        
-        // TODO Label Print? 
         
         return response;
     }

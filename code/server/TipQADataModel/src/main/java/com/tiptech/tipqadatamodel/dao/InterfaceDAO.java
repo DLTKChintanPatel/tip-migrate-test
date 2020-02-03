@@ -1,4 +1,4 @@
-// LINT_TAG CE09275A7CCD43A2138CEC04DB00E876B313285EAFE28B4C4756BCB2FFF4D0F8
+// LINT_TAG 919188894036FC6DD7BF99E5D5350093C70443885C62CDFB09AC23CDF0370EEF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,12 +6,12 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.AgentOptions;
-import com.tiptech.tipqadatamodel.domain.GAgentStatus;
 import com.tiptech.tipqadatamodel.domain.GAgentOverwriteSettings;
 import com.tiptech.tipqadatamodel.domain.GAgentServers;
+import com.tiptech.tipqadatamodel.domain.GAgentStatus;
 import com.tiptech.tipqadatamodel.domain.GCommCode;
 import com.tiptech.tipqadatamodel.domain.GCustomer;
+import com.tiptech.tipqadatamodel.domain.GDepartments;
 import com.tiptech.tipqadatamodel.domain.GHostInfo;
 import com.tiptech.tipqadatamodel.domain.GHostTableDates;
 import com.tiptech.tipqadatamodel.domain.GInterfaceProfile;
@@ -26,6 +26,8 @@ import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
+import com.tiptech.tipqadatamodel.domain.StgPersonnel;
+import com.tiptech.tipqadatamodel.domain.TmPersonnel;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InterfaceProfileToBuDTO;
@@ -642,15 +644,9 @@ public class InterfaceDAO {
         return true;
     }
 
-    public boolean changeNextStartTimeForActivatedAgent(long optionPk, String optionString) {
+    public boolean changeNextStartTimeForActivatedAgent(long optionString, String scheduleType, String scheduleInterval) {
         try {
-            AgentInfoDTO dto = new AgentInfoDTO();
-            AgentOptions agentOptions = dto.jsonToTypeOptions(AgentOptions.class, optionString);
-            GAgentStatus agentStatus = agentStatusDAO.getStatusByOptionPK(optionPk);
-            String scheduleInterval = agentOptions.interfaceAgentOptions.scheduleInterval;
-            String scheduleType = agentOptions.interfaceAgentOptions.scheduleType;
-
-
+            GAgentStatus agentStatus = agentStatusDAO.getStatusByOptionPK(optionString);
             boolean shouldUpdateNextStartTime = (agentStatus.getAgentStatus().equals(EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue())
                     || agentStatus.getAgentStatus().equals(EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue()))
                     && !(Strings.isBlank(scheduleInterval))
@@ -731,7 +727,10 @@ public class InterfaceDAO {
             if(className != null) {
                 List<String> columns = utilDAO.getColumnsForEntity(className);
                 for(String column: columns) {
-                    if(ignoreColumnForOverwriteSettings(column)) {
+                    String colReplace = column.replace("\"", "");   //Remove the quotes, we need PART_NUMBER, not "PART_NUMBER"
+                    colReplace = colReplace.replace("[", "");       //Remove the [, we need PART_NUMBER, not [PART_NUMBER
+                    colReplace = colReplace.replace("]", "");       //Remove the ], we need PART_NUMBER, not PART_NUMBER]
+                    if(ignoreColumnForOverwriteSettings(colReplace, agentType)) {
                         continue;
                     }
                     GAgentOverwriteSettings newRecord = new GAgentOverwriteSettings();
@@ -739,9 +738,6 @@ public class InterfaceDAO {
                     newRecord.setAgentObject(agentType);
                     newRecord.setKeyField(getStagingKeyFieldForAgent(agentType));
                     newRecord.setKeyValue("<ALL>");
-                    String colReplace = column.replace("\"", "");   //Remove the quotes, we need PART_NUMBER, not "PART_NUMBER"
-                    colReplace = colReplace.replace("[", "");       //Remove the [, we need PART_NUMBER, not [PART_NUMBER
-                    colReplace = colReplace.replace("]", "");       //Remove the ], we need PART_NUMBER, not PART_NUMBER]
                     newRecord.setOverwriteField(colReplace);
                     newRecord.setOverwriteSetting(0);
                     newRecord.setBusinessUnit(businessUnit);
@@ -805,6 +801,10 @@ public class InterfaceDAO {
                 return GRepairOrders.class;
             case "Routing":
                 return GRouteCode.class;
+            case "Department":
+                return GDepartments.class;
+            case "Personnel":
+                return TmPersonnel.class;
             default:
                 return null;
         }
@@ -836,12 +836,16 @@ public class InterfaceDAO {
                 return "REPAIR_NUMBER";
             case "Routing":
                 return "ROUTE_CODE";
+            case "Department":
+                return "DEPT_NUMBER";
+            case "Personnel":
+                return "PERSONNEL_ID";
             default:
                 return null;
         }
     }
     
-    public Boolean ignoreColumnForOverwriteSettings(String columnName) {
+    public Boolean ignoreColumnForOverwriteSettings(String columnName, String agentType) {
         Boolean response = false;
         if(columnName == null) {
             response = true;
@@ -859,6 +863,15 @@ public class InterfaceDAO {
             ignoredColumns.add("MODIFIED_BY");
             ignoredColumns.add("DATE_MODIFIED");
             ignoredColumns.add("MODIFIED_DATE");
+            ignoredColumns.add("DATE_REVISED");
+            ignoredColumns.add("REVISED_BY");
+            switch(agentType){
+                case "Department":
+                    ignoredColumns.add("DEPT_NUMBER");
+                    break;
+                default:
+                    break;
+            }
             response = ignoredColumns.contains(columnName);
             response = response || columnName.endsWith("_GRP");
             response = response || columnName.endsWith("_MTSN");
@@ -866,7 +879,7 @@ public class InterfaceDAO {
         return response;
     }
     
-    public <T> List<T> getStgGridDataByBuAndHostMrpType(Class<T> domain, String businessUnit, String hostMrpType, List<String> statuses, String boundType,String moduleCode) {
+    public <T> List<T> getStgGridDataByBuAndHostMrpType(Class<T> domain, String businessUnit, String hostMrpType, List<String> statuses, String boundType,String moduleCode)  {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<T> criteria = builder.createQuery(domain);
@@ -899,7 +912,11 @@ public class InterfaceDAO {
         if(moduleCode != null) {
             predicates.add(builder.in(root.get("moduleCode")).value(moduleCode));
         }
-        predicates.add(builder.in(root.get("businessUnit")).value(businessUnit));
+        String businessUnitField = "businessUnit";
+        if(domain == StgPersonnel.class) {
+            businessUnitField = "dfltBusinessUnit";
+        }
+        predicates.add(builder.in(root.get(businessUnitField)).value(businessUnit));
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<T> response = session.createQuery(criteria).list();
         return response;

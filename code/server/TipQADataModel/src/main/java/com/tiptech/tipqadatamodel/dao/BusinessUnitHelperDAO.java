@@ -1,4 +1,4 @@
-// LINT_TAG 98BC1DC5A75476A61018107E54D32EBC4B1D2C9234398B6A7825CD712ECEDC9B
+// LINT_TAG D0E252146A4F6EB7C9BD041A9F8F068BA1EE6B1844A42F3389DE4F423741FB68
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2185,12 +2185,10 @@ public class BusinessUnitHelperDAO {
         query.setParameter("AGENT_OPTIONS_PK", agentOptionsPk);
         query.executeUpdate();        
     }
-    
-    public long insertAgentOptions(Session session, String agentName, Connection conn, java.sql.Timestamp creationDate) throws SQLException{
-        StringBuilder sb = new StringBuilder(2000);
-        
+
+    public static String getAgentOptions(String agentName){
+
         String agentOptions = "";
-        
         switch (agentName.toLowerCase()){
             case "aparchive":
                 agentOptions = "{\"TAPArchiveOptions.Data\":{\"ArchiveProfileName\":\"\",\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
@@ -2200,10 +2198,10 @@ public class BusinessUnitHelperDAO {
                 break;
             case "autosamp":
                 agentOptions = "{\"TAutoSampOptions.Data\":{\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
-                break;  
+                break;
             case "dashboard":
                 agentOptions = "{\"TDashboardOptions.Data\":{\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
-                break;     
+                break;
             case "dpm":
                 agentOptions = "{\"TDPMOptions.Data\":{\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
                 break;
@@ -2212,28 +2210,28 @@ public class BusinessUnitHelperDAO {
                 break;
             case "escalation":
                 agentOptions = "{\"TEscalationOptions.Data\":{\"SendCC\":false,\"IncludeAutoAssignee\":false,\"IncludeAutoCCList\":false,\"IncludeAntiFool\":false,\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
-                break;    
+                break;
             case "gtcal":
                 agentOptions = "{\"TGTCalOptions.Data\":{\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
-                break;  
+                break;
             case "podetail":
                 agentOptions = "{\"TPODetailOptions.Data\":{\"ReprocessRouteCode\":false,\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
-                break; 
+                break;
             case "riroutings":
                 agentOptions = "{\"TRIRoutingsOptions.Data\":{\"HostProfileName\":\"\",\"TableName\":\"\",\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
-                break;     
+                break;
             case "snproc":
                 agentOptions = "{\"TSNProcOptions.Data\":{\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
                 break;
             case "riwarning":
                 agentOptions = "{\"TRIWarningOptions.Data\":{\"EmailRecipient\":\"\",\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
-                break;     
+                break;
             case "srmnthrslt":
                 agentOptions = "{\"TSRMnthRsltOptions.Data\":{\"CalcTypeSet\":\"[]\",\"SupplierNum\":\"\",\"PartNum\":\"\",\"CommCode\":\"\",\"PrintGrp\":\"\",\"MM\":\"\",\"YYYY\":\"\",\"EndMM\":\"\",\"EndYYYY\":\"\",\"RatingType\":\"ALL\",\"DateGreater\":\"1899-12-30\",\"DateLess\":\"1899-12-30\",\"MonthBtns\":\"trbPrevious\",\"WhatIf\":false,\"SRCategory\":\"\",\"SRCategory_Partnbr\":\"\",\"SRCategory_CommRef\":\"\",\"SiteLevelRating\":false,\"SiteCode\":\"\",\"IncludeChildSuppliers\":false,\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
                 break;
             case "srrating":
                 agentOptions = "{\"TSRRatingOptions.Data\":{\"MonthBtns\":\"trbPrevious\",\"PrevMM\":\"\",\"MM\":\"\",\"PrevYYYY\":\"\",\"YYYY\":\"\",\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
-                break;    
+                break;
             case "qaacknowledge":
                 agentOptions = "{\"TQAAcknowledgeOptions.Data\":{\"ProcessName\":\"\",\"TableName\":\"\",\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
                 break;
@@ -2242,46 +2240,53 @@ public class BusinessUnitHelperDAO {
                 break;
             case "qatransaction":
                 agentOptions = "{\"TQATransactionOptions.Data\":{\"ProcessName\":\"\",\"TableName\":\"\",\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
-                break;  
+                break;
             case "inforinbound":
                 agentOptions = "{\"TInforToQAOptions.Data\":{\"HostProfileName\":\"\",\"CompanyID\":\"\",\"DbLinkName\":\"\",\"SubsitutePartNumber\":\"\",\"ActivateWorkOrderSNAssign\":false,\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
-                break;  
+                break;
             case "inforoutbound":
                 agentOptions = "{\"TQAToInforOptions.Data\":{\"HostProfileName\":\"\",\"CompanyID\":\"\",\"DbLinkName\":\"\",\"SubsitutePartNumber\":\"\",\"ActivateWorkOrderSNAssign\":false,\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
-                break; 
+                break;
             case "deltekinbound":
                 agentOptions = "{\"TDeltekToQAOptions.Data\":{\"StartDate\":\"\",\"RevisionControl\":false,\"UnitOfMeasureControl\":false,\"SiteCodeUFR\":\"\",\"SubstitutePartNumber\":\"\",\"POLineTypes\":\"\",\"ActivateWorkOrderPickList\":false,\"Organizations\":[],\"NLCharsForOrgFilter\":0,\"Warehouses\":[],\"ActivateLoginCP\":false,\"ActivateCPADMIN\":false,\"ActivateSecurityGroup\":false,\"LoginIDLength\":0,\"HostProfileName\":\"\",\"CompanyID\":\"\",\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
-                break;  
+                break;
             case "deltekoutbound":
                 agentOptions = "{\"TQAToDeltekOptions.Data\":{\"WebServiceURL\":\"\",\"WSTokenUsername\":\"\",\"WSTokenPassword\":\"\",\"DeltekSystem\":\"\",\"OrderPmtDispCode\":\"\",\"DefaultPIDForAutoRI\":\"\",\"HostProfileName\":\"\",\"CompanyID\":\"\",\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
-                break;    
+                break;
             case "msdaxinbound":
                 agentOptions = "{\"TMSDAXToQAOptions.Data\":{\"StartDate\":\"\",\"PurgeIntTables\":false,\"NoOfDaysToPurge\":0,\"HostProfileName\":\"\",\"CompanyID\":\"\",\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
-                break;  
+                break;
             case "msdaxoutbound":
                 agentOptions = "{\"TQAToMSDAXOptions.Data\":{\"HostProfileName\":\"\",\"CompanyID\":\"\",\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
-                break; 
+                break;
             case "oracleinbound":
                 agentOptions = "{\"TOracleToQAOptions.Data\":{\"Project\":\"\",\"ParentBU\":\"\",\"StartDate\":\"\",\"ProjTblName\":\"\",\"CustSitePhoneType\":\"\",\"CustSiteFaxType\":\"\",\"CustSiteContactPhoneType\":\"\",\"CustSiteContactFaxType\":\"\",\"PrefixReceiver\":false,\"AttachmentCategories\":\"\",\"AttachmentTitleFilter\":\"\",\"SubstitutePartNumber\":\"\",\"RepairTypes\":\"\",\"RepairOrderStartDate\":\"\",\"ExplodeBOM\":false,\"SNAssignFrom\":0,\"SNAssignTransTypeList\":[],\"ActivateWorkOrderPickList\":false,\"ActivateWOBOM\":false,\"ActivateWORouting\":false,\"ActivateAttachments\":false,\"AttachmentUsageType\":\"\",\"AttachmentOrganization\":\"\",\"ActivateReceiverDistributions\":false,\"ActivateRISerials\":false,\"ActivateReceiverInternal\":false,\"EmbeddedSNAssign\":false,\"ActivateWOCustomer\":false,\"MasterItemOrganization\":\"\",\"HostProfileName\":\"\",\"CommCode\":\"\",\"OrganizationID\":\"\",\"CombineReceivers\":false,\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
-                break;  
+                break;
             case "oracleoutbound":
                 agentOptions = "{\"TQAToOracleOptions.Data\":{\"TransactionOption\":0,\"HostProfileName\":\"\",\"CommCode\":\"\",\"OrganizationID\":\"\",\"CombineReceivers\":false,\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
-                break;     
+                break;
             case "skiplot":
                 agentOptions = "{\"TSkipLotOptions.Data\":{\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
-                break;   
+                break;
             case "srtomanu":
                 agentOptions = "{\"TSRToManuOptions.Data\":{\"FTPSettings\":{\"PerformFTP\":false,\"FileName\":\"\",\"LocalPath\":\"\",\"FTPServer\":\"\",\"ServerDirectory\":\"\",\"FTPUserName\":\"\",\"FTPPwd\":\"\"},\"ProcessName\":\"\",\"TableName\":\"\",\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
-                break;    
+                break;
             case "tipqainbound":
                 agentOptions = "{\"THostToQAOptions.Data\":{\"CreateMatchingOperation\":false,\"ActivateWorkOrderSNAssign\":false,\"NoOfDaysToPurge\":0,\"ActivateWOPickList\":false,\"ActivateWOBOM\":false,\"ActivateWORouting\":false,\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
-                break;     
+                break;
             default:
                 agentOptions = "{\"TInterfaceAgentOptions.Data\":{\"OverwriteSettings\":[],\"ScheduleInterval\":\"\",\"ScheduleType\":\"\",\"LogFileSize\":1,\"AdminLoginId\":\"\",\"ErrorLoggingName\":\"\"}}";
                 break;
         }
+
+        return agentOptions;
+    }
+    
+    public long insertAgentOptions(Session session, String agentName, Connection conn, java.sql.Timestamp creationDate) throws SQLException{
+        StringBuilder sb = new StringBuilder(2000);
         
-        
+        String agentOptions = getAgentOptions(agentName);
+
         long agentOptionsPk = 0L;
         
         if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){

@@ -1,8 +1,9 @@
-// LINT_TAG D6DF4CA70934AE330576FABB592623D815311FE4750DFBB359CBCBE30953FC1C
+// LINT_TAG FBC583DAEFD0C60EDC4B2C1ED86DB7B05F25FAB374712862FDD26048720C0ABE
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GSnTransactions;
 import com.tiptech.tipqadatamodel.domain.StgSnTransactions;
+import java.util.List;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -31,10 +32,14 @@ public class GSnTransactionsDAO {
         cr.add(Restrictions.eq("taskId",stgSnTransactions.getTaskId()));
         cr.add(Restrictions.eq("lotNumber",stgSnTransactions.getLotNumber()));
         cr.add(Restrictions.eq("planningGroup",stgSnTransactions.getPlanningGroup()));
-        GSnTransactions gSnTransactions =  (GSnTransactions) cr.uniqueResult();
-        if(gSnTransactions == null) {
+        cr.setMaxResults(1);
+        List<GSnTransactions> gSnTransactionsList =  cr.list();
+        GSnTransactions gSnTransactions;
+        if(gSnTransactionsList == null || gSnTransactionsList.isEmpty()) {
             gSnTransactions = new GSnTransactions();
             gSnTransactions.setrStatus("A");
+        } else {
+            gSnTransactions = gSnTransactionsList.get(0);
         }
         return  gSnTransactions;
     }

@@ -8,16 +8,6 @@
        desc: Need fields for Manufacturing Plan to be put in SFE PwAdmin
  New Fields: ALW_EDIT_MFG_PLAN, ALW_PRIOR_RLS_PLAN, ALW_RMV_HOLD, ALW_ASSOC_MFG_PLAN, ALW_ADD_REQUIREMENT
 */
-/*
-   Quality Database Modification SQL Script
-   Copyright (C) TIP Technologies, Inc. 1989-2019
-    mods by: Paul
-       date: 11/16/2019
-   versions: 10.0.0.07
-      issue: NA
-       desc: Control for allowing access to sn notification template management, WR 38440
- New Fields:
-*/
 DECLARE 
   filename varchar(10);
   res NUMBER;

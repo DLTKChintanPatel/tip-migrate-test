@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.dao.NonconformanceGeneralDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.SprTypeDAO;
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
+import com.tiptech.tipqadatamodel.domain.AcIdSecgrpRel;
 import com.tiptech.tipqadatamodel.domain.AcPwadmin;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroup;
 import com.tiptech.tipqadatamodel.domain.AcSecurityGroupExt;
@@ -365,20 +366,21 @@ public class SecurityGroupService {
     public SecGrpToGtTypeRelResponseDTO getSecToGtTypeRelList(SecGrpRelListRequestDTO request) {
         SecGrpToGtTypeRelResponseDTO response = new SecGrpToGtTypeRelResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        List<AcGtAccess> secGrpToGtTypes = securityDao.getSecGrpRelList(request.getSecurityGroup(), request.getBusinessUnit(), AcGtAccess.class);
-        for(Iterator<AcGtAccess> iterator = secGrpToGtTypes.iterator(); iterator.hasNext(); ){
-            AcGtAccess currentRelation = iterator.next();
+        //added for gt transactions - we need to be looking at all security groups not the first added
+        List<AcGtAccess> secGrpToGtTypesAll = securityDao.getSecGrpRelList(request.getSecurityGroupList(), request.getBusinessUnit(), AcGtAccess.class);
+        for(Iterator<AcGtAccess> iteratorAll = secGrpToGtTypesAll.iterator(); iteratorAll.hasNext(); ){
+            AcGtAccess currentRelation = iteratorAll.next();
             GtType gtType = gtTypeDao.getGtType(currentRelation.getGtype(), request.getBusinessUnit(), businessUnits);
             GtStockRoom stockRoom = gtStockRoomDao.getStockRoom(currentRelation.getStockRoom(),"A", request.getBusinessUnit(), businessUnits);
             if( gtType == null || stockRoom == null ) {
-               iterator.remove(); 
+               iteratorAll.remove(); 
             }
             else{
                 currentRelation.setStockRoomDesc(!isNull(stockRoom) ? stockRoom.getStockRoomDesc() : "");
                 currentRelation.setGtTypeDesc(!isNull(gtType) ? gtType.getGtypeDesc() : "");
             }
         }
-        response.setSecurityGrpToGtTypeRelList(secGrpToGtTypes);
+        response.setSecurityGrpToGtTypeRelListAllGroups(secGrpToGtTypesAll);
         return response;
     }
     

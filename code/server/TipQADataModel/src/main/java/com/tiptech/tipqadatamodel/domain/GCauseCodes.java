@@ -90,6 +90,14 @@ public class GCauseCodes  extends DomainBase {
        this.updateSkipLotCls = updateSkipLotCls;
        this.costpointDisposition = costpointDisposition;
     }
+
+    public GCauseCodes(long GCauseCodesPk, String causeCode, String causeLongDesc) {
+        this.GCauseCodesPk = GCauseCodesPk;
+        this.causeCode = causeCode;
+        this.causeLongDesc = causeLongDesc;
+    }
+    
+    
    
     public long getGCauseCodesPk() {
         return this.GCauseCodesPk;

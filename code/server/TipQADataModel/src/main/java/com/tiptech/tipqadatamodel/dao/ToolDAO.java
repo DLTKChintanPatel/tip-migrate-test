@@ -1,4 +1,4 @@
-// LINT_TAG 15FBF33B9C569606B5E7036EA6B1D58567CCE3F86626F83CEB2AB1725DF00D1
+// LINT_TAG E41060659C3A42D2FDEE1BD4652F056896232F211474AA4C6B8BC0FA7E961C4
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtIntervalResult;
@@ -314,6 +314,7 @@ public class ToolDAO extends BaseDAO {
         sql.append("  and GT_MASTER.GTYPE = :GTYPE ");
         sql.append("  and GT_MASTER.STOCK_ROOM = :STOCK_ROOM ");
         sql.append("  and GT_MASTER.BUSINESS_UNIT =:BU ");
+        sql.append("  and GT_MASTER.BUSINESS_UNIT =  GT_STATUS.BUSINESS_UNIT ");
         sql.append("  and GT_STATUS.PREVENT_TRANS_CHK_OUT = 'T' ");
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());

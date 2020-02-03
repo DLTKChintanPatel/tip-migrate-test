@@ -9,19 +9,43 @@
  New Fields: Add G_NOTIFICATION_TEMPLATE table
 */
 
-CREATE TABLE G_NOTIFICATION_TEMPLATE (
-  G_NOTIFICATION_TEMPLATE_PK NUMERIC(10,0) IDENTITY(1,1) NOT NULL,
-  DESCRIPTION NVARCHAR(100) NOT NULL,
-  BUSINESS_UNIT NVARCHAR(3) NOT NULL,
-  MODULE_TYPE NVARCHAR(20) NOT NULL,
-  SUBJECT NVARCHAR(255),
-  FROM_EMAIL NVARCHAR(100) NOT NULL,
-  CONTENT_MTSN NUMERIC(10,0) NOT NULL,
-  REVISED_BY NVARCHAR(20),
-  DATE_REVISED DATETIME
-);
+DECLARE @filename varchar(10)
+DECLARE @res int
+select @filename = 'm190725b'
 
-ALTER TABLE G_NOTIFICATION_TEMPLATE ADD CONSTRAINT G_NOTIFICATION_TEMPLATE_PK PRIMARY KEY (G_NOTIFICATION_TEMPLATE_PK);
-CREATE UNIQUE INDEX G_NOTIFICATION_TEMPLATE0001 ON G_NOTIFICATION_TEMPLATE (BUSINESS_UNIT,MODULE_TYPE,DESCRIPTION);
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.10';
+if @res = 1
+Begin
+  PRINT 'skipped ' + @filename 
+  RETURN
+End
+Else
+Begin
+	PRINT 'execute ' + @filename
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+	CREATE TABLE G_NOTIFICATION_TEMPLATE (
+	  G_NOTIFICATION_TEMPLATE_PK NUMERIC(10,0) IDENTITY(1,1) NOT NULL,
+	  DESCRIPTION NVARCHAR(100) NOT NULL,
+	  BUSINESS_UNIT NVARCHAR(3) NOT NULL,
+	  MODULE_TYPE NVARCHAR(20) NOT NULL,
+	  SUBJECT NVARCHAR(255),
+	  FROM_EMAIL NVARCHAR(100) NOT NULL,
+	  CONTENT_MTSN NUMERIC(10,0) NOT NULL,
+	  REVISED_BY NVARCHAR(20),
+	  DATE_REVISED DATETIME
+	);
 
-Insert Into SQL_UPDATE values ('m190725b', '7.10.10', GETDATE(), GETDATE());
+	ALTER TABLE G_NOTIFICATION_TEMPLATE ADD CONSTRAINT G_NOTIFICATION_TEMPLATE_PK PRIMARY KEY (G_NOTIFICATION_TEMPLATE_PK);
+	
+	CREATE UNIQUE INDEX G_NOTIFICATION_TEMPLATE0001 ON G_NOTIFICATION_TEMPLATE (BUSINESS_UNIT,MODULE_TYPE,DESCRIPTION);
+	
+	-- ----------------------------------------------------------------------
+	-- This EXECUTE MUST be here to prevent this batch from running again
+	-- ----------------------------------------------------------------------
+  execute update_end_step @p_update_filename = @filename;
+end
+go
+	
+

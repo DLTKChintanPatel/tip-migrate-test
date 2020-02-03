@@ -8,8 +8,32 @@
  New Fields: HOST_MRP_TYPE, HOST_ORGANIZATION, HOST_LAST_IMPORT_DATE
 */
 
-ALTER TABLE SR_VALID_STATUS ADD HOST_MRP_TYPE NVARCHAR(20);
-ALTER TABLE SR_VALID_STATUS ADD HOST_ORGANIZATION NVARCHAR(10);
-ALTER TABLE SR_VALID_STATUS ADD HOST_LAST_IMPORT_DATE DATETIME;
+DECLARE @filename varchar(10)
+DECLARE @res int
+select @filename = 'm190710a'
 
-Insert Into SQL_UPDATE values ('m190710a', '7.10.10', GETDATE(), GETDATE());
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.10';
+if @res = 1
+Begin
+  PRINT 'skipped ' + @filename 
+  RETURN
+End
+Else
+Begin
+	PRINT 'execute ' + @filename
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------	
+	ALTER TABLE SR_VALID_STATUS ADD HOST_MRP_TYPE NVARCHAR(20);
+	
+	ALTER TABLE SR_VALID_STATUS ADD HOST_ORGANIZATION NVARCHAR(10);
+	
+	ALTER TABLE SR_VALID_STATUS ADD HOST_LAST_IMPORT_DATE DATETIME;
+	
+	-- ----------------------------------------------------------------------
+	-- This EXECUTE MUST be here to prevent this batch from running again
+	-- ----------------------------------------------------------------------
+  execute update_end_step @p_update_filename = @filename;
+end
+go
+

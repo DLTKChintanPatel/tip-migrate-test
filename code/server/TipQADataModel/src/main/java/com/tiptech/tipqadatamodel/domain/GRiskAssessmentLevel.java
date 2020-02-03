@@ -44,6 +44,14 @@ public class GRiskAssessmentLevel  extends DomainBase {
        this.RStatus = RStatus;
        this.businessUnit = businessUnit;
     }
+
+    public GRiskAssessmentLevel(long GRiskAssessmentLevelPk, String riskAssessmentLevel, String riskAssessmentDescription) {
+        this.GRiskAssessmentLevelPk = GRiskAssessmentLevelPk;
+        this.riskAssessmentLevel = riskAssessmentLevel;
+        this.riskAssessmentDescription = riskAssessmentDescription;
+    }
+    
+    
    
     public long getGRiskAssessmentLevelPk() {
         return this.GRiskAssessmentLevelPk;

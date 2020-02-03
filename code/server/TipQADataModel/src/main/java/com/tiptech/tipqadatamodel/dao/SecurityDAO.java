@@ -1213,6 +1213,15 @@ public class SecurityDAO extends BaseDAO {
         return securityGroupRelObjList;
     }
     
+    public <T> List<T> getSecGrpRelList(List<String> securityGroup, String businessUnit, Class<T> classType) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(classType);
+        cr.add(Restrictions.in("securityGroup", securityGroup));
+        cr.add(Restrictions.in("businessUnit", businessUnit));
+        List<T> securityGroupRelObjList = (List<T>) cr.list();
+        return securityGroupRelObjList;
+    }
+    
     public AcIdSecgrpRel getAcIdSecgrpRel(String businessUnit, String loginid) {
         Session session = sessionFactory.getCurrentSession();
         return getAcIdSecgrpRel(session, businessUnit, loginid);
@@ -1226,7 +1235,7 @@ public class SecurityDAO extends BaseDAO {
         AcIdSecgrpRel acIdSecgrpRel = (AcIdSecgrpRel) cr.uniqueResult();
         return acIdSecgrpRel;
     }
-
+    
     public List<SecGroupLoginRelDTO> getSecGrpToLoginIdList(String securityGroup, String businessUnit) {
         List<SecGroupLoginRelDTO> response = new ArrayList<>();
         StringBuilder sb = new StringBuilder(2000);

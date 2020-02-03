@@ -8,9 +8,31 @@
        desc: Add additional fields to the G_HOST_VENDOR... tables for capturing errors
 */
 
-ALTER TABLE G_HOST_VENDOR_COMMODITY_STATUS ADD ERROR_CODE NUMERIC(1,0);
-ALTER TABLE G_HOST_VENDOR_COMMODITY_STATUS ADD ERROR_MSG NVARCHAR(MAX);
+DECLARE @filename varchar(10)
+DECLARE @res int
+select @filename = 'm190827d'
 
-ALTER TABLE G_HOST_VENDOR_PART_STATUS ADD ERROR_CODE NUMERIC(1,0);
-
-Insert Into SQL_UPDATE values ('m190827d', '7.10.11', GETDATE(), GETDATE());
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.11';
+if @res = 1
+Begin
+  PRINT 'skipped ' + @filename 
+  RETURN
+End
+Else
+Begin
+	PRINT 'execute ' + @filename
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+	ALTER TABLE G_HOST_VENDOR_COMMODITY_STATUS ADD ERROR_CODE NUMERIC(1,0);
+	
+	ALTER TABLE G_HOST_VENDOR_COMMODITY_STATUS ADD ERROR_MSG NVARCHAR(MAX);
+	
+	ALTER TABLE G_HOST_VENDOR_PART_STATUS ADD ERROR_CODE NUMERIC(1,0);
+	
+	-- ----------------------------------------------------------------------
+	-- This EXECUTE MUST be here to prevent this batch from running again
+	-- ----------------------------------------------------------------------
+  execute update_end_step @p_update_filename = @filename;
+end
+go

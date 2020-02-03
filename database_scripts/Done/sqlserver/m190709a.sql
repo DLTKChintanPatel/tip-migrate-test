@@ -9,6 +9,29 @@
  New Fields: 
 */
 
-ALTER TABLE SN_LOWER_LEVEL ADD STEP_ORDER_SUB numeric(10, 0);
+DECLARE @filename varchar(10)
+DECLARE @res int
+select @filename = 'm190709a'
 
-Insert Into SQL_UPDATE values ('m190709a', '7.10.10', GETDATE(), GETDATE());
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.10';
+if @res = 1
+Begin
+  PRINT 'skipped ' + @filename 
+  RETURN
+End
+Else
+Begin
+	PRINT 'execute ' + @filename
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+		
+	ALTER TABLE SN_LOWER_LEVEL ADD STEP_ORDER_SUB numeric(10, 0);
+	
+	-- ----------------------------------------------------------------------
+	-- This EXECUTE MUST be here to prevent this batch from running again
+	-- ----------------------------------------------------------------------
+  execute update_end_step @p_update_filename = @filename;
+end
+go
+

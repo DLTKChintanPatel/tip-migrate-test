@@ -1,4 +1,4 @@
-// LINT_TAG AA379B32162C801F8AB938B020E97A1BC747C496DECD17EE746B36DF89744855
+// LINT_TAG B341B0215287154C86BB88BC1EFC461FD128BD3643CE6E10591B3D49F0942349
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,13 +18,17 @@ import com.tiptech.tipqadatamodel.domain.StgCommCode;
 import com.tiptech.tipqadatamodel.domain.StgCustomer;
 import com.tiptech.tipqadatamodel.domain.StgCustomerSiteContacts;
 import com.tiptech.tipqadatamodel.domain.StgCustomerSites;
+import com.tiptech.tipqadatamodel.domain.StgDepartment;
 import com.tiptech.tipqadatamodel.domain.StgItemMaster;
 import com.tiptech.tipqadatamodel.domain.StgLotTransactions;
 import com.tiptech.tipqadatamodel.domain.StgOperation;
+import com.tiptech.tipqadatamodel.domain.StgPersonnel;
+import com.tiptech.tipqadatamodel.domain.StgPersonnelBum;
 import com.tiptech.tipqadatamodel.domain.StgPoLineItem;
 import com.tiptech.tipqadatamodel.domain.StgPoLineItemClause;
 import com.tiptech.tipqadatamodel.domain.StgProject;
 import com.tiptech.tipqadatamodel.domain.StgReceiver;
+import com.tiptech.tipqadatamodel.domain.StgReceiverDates;
 import com.tiptech.tipqadatamodel.domain.StgRepairOrder;
 import com.tiptech.tipqadatamodel.domain.StgRouting;
 import com.tiptech.tipqadatamodel.domain.StgSerialNum;
@@ -33,6 +37,7 @@ import com.tiptech.tipqadatamodel.domain.StgVendor;
 import com.tiptech.tipqadatamodel.domain.StgVendorSites;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrder;
 import com.tiptech.tipqadatamodel.domain.StgWorkOrderOperationSteps;
+import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
 
 import java.util.List;
 
@@ -63,6 +68,11 @@ public class GetAgentMaintenanceGridGenericDataDTO {
     private List<StgWorkOrderOperationSteps> stgWorkOrderOperationSteps;
     private List<StgSnTransactions> stgSnTransactionsData;
     private List<StgLotTransactions> stgLotTransactionsData;
+    private List<StgDepartment> stgDepartmentsData;
+    private List<StgPersonnel> stgPersonnelData;
+    private List<StgPersonnelBum> stgPersonnelBumData;
+    private List<StgWorkOrderRouteHeader> stgWorkOrderRouteHeaderData;
+    private List<StgReceiverDates> stgReceiverDatesData;
     
     
     //Outbound agent data
@@ -287,5 +297,45 @@ public class GetAgentMaintenanceGridGenericDataDTO {
 
     public void setStgLotTransactionsData(List<StgLotTransactions> stgLotTransactionsData) {
         this.stgLotTransactionsData = stgLotTransactionsData;
+    }
+
+    public List<StgDepartment> getStgDepartmentsData() {
+        return stgDepartmentsData;
+    }
+
+    public void setStgDepartmentsData(List<StgDepartment> stgDepartmentsData) {
+        this.stgDepartmentsData = stgDepartmentsData;
+    }
+
+    public List<StgPersonnel> getStgPersonnelData() {
+        return stgPersonnelData;
+    }
+
+    public void setStgPersonnelData(List<StgPersonnel> stgPersonnelData) {
+        this.stgPersonnelData = stgPersonnelData;
+    }
+
+    public List<StgPersonnelBum> getStgPersonnelBumData() {
+        return stgPersonnelBumData;
+    }
+
+    public void setStgPersonnelBumData(List<StgPersonnelBum> stgPersonnelBumData) {
+        this.stgPersonnelBumData = stgPersonnelBumData;
+    }
+
+    public List<StgWorkOrderRouteHeader> getStgWorkOrderRouteHeaderData() {
+        return stgWorkOrderRouteHeaderData;
+    }
+
+    public void setStgWorkOrderRouteHeaderData(List<StgWorkOrderRouteHeader> stgWorkOrderRouteHeaderData) {
+        this.stgWorkOrderRouteHeaderData = stgWorkOrderRouteHeaderData;
+    }
+
+    public List<StgReceiverDates> getStgReceiverDatesData() {
+        return stgReceiverDatesData;
+    }
+
+    public void setStgReceiverDatesData(List<StgReceiverDates> stgReceiverDatesData) {
+        this.stgReceiverDatesData = stgReceiverDatesData;
     }
 }

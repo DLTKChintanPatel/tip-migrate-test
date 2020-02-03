@@ -15,6 +15,15 @@ import java.util.List;
 public class SecGrpToGtTypeRelResponseDTO extends BaseDTO{
     
     private List<AcGtAccess> securityGrpToGtTypeRelList;
+    private List<AcGtAccess> securityGrpToGtTypeRelListAllGroups; 
+
+    public List<AcGtAccess> getSecurityGrpToGtTypeRelListAllGroups() {
+        return securityGrpToGtTypeRelListAllGroups;
+    }
+
+    public void setSecurityGrpToGtTypeRelListAllGroups(List<AcGtAccess> securityGrpToGtTypeRelListAllGroups) {
+        this.securityGrpToGtTypeRelListAllGroups = securityGrpToGtTypeRelListAllGroups;
+    }
 
     public List<AcGtAccess> getSecurityGrpToGtTypeRelList() {
         return securityGrpToGtTypeRelList;

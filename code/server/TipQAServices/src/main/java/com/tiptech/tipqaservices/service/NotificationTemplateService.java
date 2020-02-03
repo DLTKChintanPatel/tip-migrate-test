@@ -1,5 +1,5 @@
 
-// LINT_TAG 9D6E51438E2AA05E69E134EAE1ACBA798636A82E6718BE93FB4B6281AC339A7B
+// LINT_TAG 54F804685909BC1086BCF08E9843E941019C1E18854058723F89DD541922F77B
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -33,6 +33,8 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.ApprovalGroupToLoginDTO;
+import com.tiptech.tipqadatamodel.dto.CaSubscriptionInfoDTO;
+import com.tiptech.tipqadatamodel.dto.CaSubscriptionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.EmailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionInfoDTO;
@@ -451,6 +453,20 @@ public class NotificationTemplateService {
         }
     }
     
+    private void getCaSubscriptions(long casn, String bu, Set<String> subLogins, Map<String,String> emailByLogin, Map<String,String> nameByLogin  ) {
+        CaSubscriptionListRequestDTO req = new CaSubscriptionListRequestDTO();
+        req.setCasn(casn);
+        req.setBusinessUnit(bu);
+        List<CaSubscriptionInfoDTO> subscriptions = subscriptionDAO.getCaSubscriptionList(null, req);
+        for(CaSubscriptionInfoDTO dto : subscriptions) {
+            String login = dto.getLoginId();
+            subLogins.add(login);
+            emailByLogin.put(login, dto.getEmail());
+            String fullName = StringHelper.getConcatenatedString(dto.getFirstName(), dto.getLastName());
+            nameByLogin.put(login, fullName);
+        }
+    }
+    
     private boolean buildEmailStrings(List<String> emails, StringBuilder sb1, StringBuilder sb2, int limit) {
         boolean result = true;
         for (String email : emails) {
@@ -672,7 +688,7 @@ public class NotificationTemplateService {
             text = text.replace(generateKeyForFields("NONCONFORM.WHO_MODIFIED"), sanitizeString(ncRecord.getWhoModified()));
             text = text.replace(generateKeyForFields("WHO_MODIFIED.FIRSTNAME_LASTNAME_EMAIL"), getLoginIdDetailsString(ncRecord.getWhoModified()));
 
-            if (StringUtils.isEmpty(comments)) {
+            if (StringHelper.isNullorEmpty(comments)) {
                 text = text.replace(generateKeyForFields("WITH_COMMENTS"), "without comment");
             } else {
                 text = text.replace(generateKeyForFields("WITH_COMMENTS"), "with comment: " + comments);
@@ -722,14 +738,14 @@ public class NotificationTemplateService {
     }
     
     @Transactional
-    public boolean writeEmailRecordForCa(Correct caRecord, String templateDescription, boolean escalation, String toId, String ccLoginId) throws Exception {
+    public boolean writeEmailRecordForCa(Correct caRecord, String templateDescription, String comments, boolean escalation, String toId, String ccLoginId) throws Exception {
         boolean res = false;
         Transaction tx = null;
         try (org.hibernate.Session session = sessionFactory.openSession()) {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             
-            res = writeEmailRecordForCa(session, caRecord, templateDescription, escalation, toId, ccLoginId);
+            res = writeEmailRecordForCa(session, caRecord, templateDescription, comments, escalation, toId, ccLoginId);
             
             tx.commit();
         }  catch (Exception e) {
@@ -738,7 +754,7 @@ public class NotificationTemplateService {
         return res;
     }
 
-    public boolean writeEmailRecordForCa(org.hibernate.Session session, Correct caRecord, String templateDescription, boolean escalation, String toId, String ccLoginId) throws Exception {
+    public boolean writeEmailRecordForCa(org.hibernate.Session session, Correct caRecord, String templateDescription, String comments, boolean escalation, String toId, String ccLoginId) throws Exception {
         boolean result = false;
         if (caRecord != null) {
             if (templateDescription == null || templateDescription.isEmpty()) {
@@ -798,6 +814,8 @@ public class NotificationTemplateService {
                 }
             }
             
+            getCaSubscriptions(caRecord.getCasn(), caRecord.getBusinessUnit(), ccLogins, emailByLogin, nameByLogin);
+            
             if (StringUtils.isNotEmpty(ccLoginId)) {
                 if (TipUtils.isApprovalGroup(ccLoginId)) {
                     approvalGroupLogins(session, ccLoginId, caRecord.getBusinessUnit(), primaryLogins, ccLogins, emailByLogin, nameByLogin, 0, true);
@@ -816,7 +834,7 @@ public class NotificationTemplateService {
             
             if (!primaryLogins.isEmpty()) {
                 String formattedWhoResp = formatWhoResp(primaryLogins, emailByLogin, nameByLogin);
-                populateTemplateFieldsForCA(notificationTemplate, caRecord, emailOptions, formattedWhoResp);
+                populateTemplateFieldsForCA(notificationTemplate, caRecord, comments, emailOptions, formattedWhoResp);
                 
                 String sep = System.lineSeparator();
                 String primlog = StringHelper.getConcatenatedString(new ArrayList<String>(primaryLogins), sep);
@@ -862,16 +880,16 @@ public class NotificationTemplateService {
         return result;
     }
 
-    public void populateTemplateFieldsForCA(GNotificationTemplate template, Correct caRecord, TEmailOptions emailOptions, String formattedWhoResp) {
-        template.setContentText(populateFieldsForCA(template.getContentText(), caRecord, false, emailOptions, formattedWhoResp));
-        template.setSubject(populateFieldsForCA(template.getSubject(), caRecord, true, emailOptions, formattedWhoResp));
+    public void populateTemplateFieldsForCA(GNotificationTemplate template, Correct caRecord, String comments, TEmailOptions emailOptions, String formattedWhoResp) {
+        template.setContentText(populateFieldsForCA(template.getContentText(), caRecord, false, comments, emailOptions, formattedWhoResp));
+        template.setSubject(populateFieldsForCA(template.getSubject(), caRecord, true, comments, emailOptions, formattedWhoResp));
         // to handle default notifications
         if ("SMTP_USERNAME".equals(template.getFromEmail())) {
             template.setFromEmail(emailOptions.smtpUserName);
         }
     }
 
-    public String populateFieldsForCA(String text, Correct caRecord, boolean forSubject, TEmailOptions emailOptions, String formattedWhoResp) {
+    public String populateFieldsForCA(String text, Correct caRecord, boolean forSubject, String comments, TEmailOptions emailOptions, String formattedWhoResp) {
 
         if (text.contains(generateKeyForFields("Record Link"))) {
             if (emailOptions.smtpHttpEmailOverrideServer != null && !emailOptions.smtpHttpEmailOverrideServer.isEmpty()) {
@@ -906,6 +924,15 @@ public class NotificationTemplateService {
             text = text.replace(generateKeyForFields("AC_IDS.FIRSTNAME, LASTNAME, EMAIL"), formattedWhoResp);
             text = text.replace(generateKeyForFields("CORRECT.DATE_MODIFIED"), getDateString(caRecord.getDateModified()));
             text = text.replace(generateKeyForFields("CORRECT.BUSINESS_UNIT"), caRecord.getBusinessUnit());
+            text = text.replace(generateKeyForFields("CORRECT.CA_SUMMARY"), sanitizeString(caRecord.getCaSummary()));
+            text = text.replace(generateKeyForFields("CORRECT.WHO_MODIFIED"), sanitizeString(caRecord.getWhoModified()));
+            text = text.replace(generateKeyForFields("WHO_MODIFIED.FIRSTNAME_LASTNAME_EMAIL"), getLoginIdDetailsString(caRecord.getWhoModified()));
+            
+            if (StringHelper.isNullorEmpty(comments)) {
+                text = text.replace(generateKeyForFields("WITH_COMMENTS"), "without comment");
+            } else {
+                text = text.replace(generateKeyForFields("WITH_COMMENTS"), "with comment: " + comments);
+            }
         }
         return text;
     }
@@ -929,7 +956,7 @@ public class NotificationTemplateService {
         return msg;
     }
     
-    public void writeEmailRecordForCh(ChIdentification chRecord, String templateDescription, boolean escalation) throws Exception {
+    public void writeEmailRecordForCh(ChIdentification chRecord, String templateDescription, String comments, boolean escalation) throws Exception {
         if (chRecord != null) {
             if (templateDescription == null || templateDescription.isEmpty()) {
                 templateDescription = escalation ? "Default CH Escalation Template" : "Default CH Notification Template";
@@ -944,7 +971,7 @@ public class NotificationTemplateService {
             List<String> businessUnitList = new ArrayList<>();
             businessUnitList.add(chRecord.getBusinessUnit());
             GNotificationTemplate notificationTemplate = notificationTemplateDAO.getNotificationTemplate(templateDescription, "CH", businessUnitList);
-            populateTemplateFieldsForCH(notificationTemplate, chRecord, emailOptions);
+            populateTemplateFieldsForCH(notificationTemplate, chRecord, comments, emailOptions);
 
             AcIds acIds = businessUnitDAO.getAcIds(chRecord.getChWhoResp());
             if(acIds != null) {
@@ -962,16 +989,16 @@ public class NotificationTemplateService {
         }
     }
     
-    public void populateTemplateFieldsForCH(GNotificationTemplate template, ChIdentification chRecord, TEmailOptions emailOptions) {
-        template.setContentText(populateFieldsForCH(template.getContentText(), chRecord, false, emailOptions));
-        template.setSubject(populateFieldsForCH(template.getSubject(), chRecord, true, emailOptions));
+    public void populateTemplateFieldsForCH(GNotificationTemplate template, ChIdentification chRecord, String comments, TEmailOptions emailOptions) {
+        template.setContentText(populateFieldsForCH(template.getContentText(), chRecord, false, comments, emailOptions));
+        template.setSubject(populateFieldsForCH(template.getSubject(), chRecord, true, comments, emailOptions));
         // to handle default notifications
         if("SMTP_USERNAME".equals(template.getFromEmail())) {
             template.setFromEmail(emailOptions.smtpUserName);
         }
     }
     
-    public String populateFieldsForCH(String text, ChIdentification chRecord, boolean forSubject, TEmailOptions emailOptions) {
+    public String populateFieldsForCH(String text, ChIdentification chRecord, boolean forSubject, String comments, TEmailOptions emailOptions) {
         if(text.contains(generateKeyForFields("Record Link"))) {
             if (emailOptions.smtpHttpEmailOverrideServer != null && !emailOptions.smtpHttpEmailOverrideServer.isEmpty()){
                 String recordLink = " <baseUrl>?state=app.complainthandling.chidentification&chsn=<chsn>&businessUnit=<businessUnit> ";
@@ -1017,6 +1044,7 @@ public class NotificationTemplateService {
         if (!forSubject) {
             // Extra fields to support default Notifications
             text = text.replace(generateKeyForFields("CH_IDENTIFICATION.CANUMBER"), chRecord.getChnumber());
+            text = text.replace(generateKeyForFields("CH_IDENTIFICATION.CHNUMBER"), chRecord.getChnumber());
             text = text.replace(generateKeyForFields("Ch Number"), chRecord.getChnumber());
             text = text.replace(generateKeyForFields("Ch Status"), chRecord.getChStatus());
             text = text.replace(generateKeyForFields("CUSTOMER_NUMBER"), sanitizeString(chRecord.getCustomerNumber()));
@@ -1026,11 +1054,20 @@ public class NotificationTemplateService {
             text = text.replace(generateKeyForFields("CH_IDENTIFICATION.BUSINESS_UNIT"), chRecord.getBusinessUnit());
             text = text.replace(generateKeyForFields("CH IDENTIFICATION BUSINESS UNIT"), chRecord.getBusinessUnit());
             text = text.replace(generateKeyForFields("CH_IDENTIFICATION.DATE_MODIFIED"), getDateString(chRecord.getDateModified()));
+            text = text.replace(generateKeyForFields("CH_IDENTIFICATION.CH_SUMMARY"), sanitizeString(chRecord.getChSummary()));
+            text = text.replace(generateKeyForFields("CH_IDENTIFICATION.WHO_MODIFIED"), sanitizeString(chRecord.getWhoModified()));
+            text = text.replace(generateKeyForFields("CH_IDENTIFICATION.FIRSTNAME_LASTNAME_EMAIL"), getLoginIdDetailsString(chRecord.getWhoModified()));
+            
+            if (StringHelper.isNullorEmpty(comments)) {
+                text = text.replace(generateKeyForFields("WITH_COMMENTS"), "without comment");
+            } else {
+                text = text.replace(generateKeyForFields("WITH_COMMENTS"), "with comment: " + comments);
+            }
         }
         return text;
     }
        
-     public void writeEmailRecordForDm(DmDocument dmRecord, String templateDescription, boolean escalation) throws Exception {
+     public void writeEmailRecordForDm(DmDocument dmRecord, String templateDescription, String comments, boolean escalation) throws Exception {
         if (dmRecord != null) {
             if (templateDescription == null || templateDescription.isEmpty()) {
                 templateDescription = escalation ? "Default DM Escalation Template" : "Default DM Notification Template";
@@ -1045,7 +1082,7 @@ public class NotificationTemplateService {
             List<String> businessUnitList = new ArrayList<>();
             businessUnitList.add(dmRecord.getBusinessUnit());
             GNotificationTemplate notificationTemplate = notificationTemplateDAO.getNotificationTemplate(templateDescription, "DM", businessUnitList);
-            populateTemplateFieldsForDM(notificationTemplate, dmRecord, emailOptions);
+            populateTemplateFieldsForDM(notificationTemplate, dmRecord, comments, emailOptions);
 
             AcIds acIds = businessUnitDAO.getAcIds(dmRecord.getWhoResp());
             if(acIds != null) {
@@ -1063,16 +1100,16 @@ public class NotificationTemplateService {
         }
     }
      
-     public void populateTemplateFieldsForDM(GNotificationTemplate template, DmDocument dmRecord, TEmailOptions emailOptions) {
-        template.setContentText(populateFieldsForDM(template.getContentText(), dmRecord, false, emailOptions));
-        template.setSubject(populateFieldsForDM(template.getSubject(), dmRecord, true, emailOptions));
+     public void populateTemplateFieldsForDM(GNotificationTemplate template, DmDocument dmRecord, String comments, TEmailOptions emailOptions) {
+        template.setContentText(populateFieldsForDM(template.getContentText(), dmRecord, false, comments, emailOptions));
+        template.setSubject(populateFieldsForDM(template.getSubject(), dmRecord, true, comments, emailOptions));
         // to handle default notifications
         if("SMTP_USERNAME".equals(template.getFromEmail())) {
             template.setFromEmail(emailOptions.smtpUserName);
         }
     }
      
-      public String populateFieldsForDM(String text, DmDocument dmRecord, boolean forSubject, TEmailOptions emailOptions) {
+      public String populateFieldsForDM(String text, DmDocument dmRecord, boolean forSubject, String comments, TEmailOptions emailOptions) {
        if(text.contains(generateKeyForFields("Record Link"))) {
             if (emailOptions.smtpHttpEmailOverrideServer != null && !emailOptions.smtpHttpEmailOverrideServer.isEmpty()){
                 String recordLink = " <baseUrl>?state=app.documentmanagement.dmprocess.dmlist&dmsn=<dmsn>&businessUnit=<businessUnit> ";
@@ -1099,6 +1136,14 @@ public class NotificationTemplateService {
             text = text.replace(generateKeyForFields("DM_DOCUMENT.OWNER"), sanitizeString(dmRecord.getOwner()));
             text = text.replace(generateKeyForFields("DM_OWNER.FIRSTNAME_LASTNAME_EMAIL"), getLoginIdDetailsString(dmRecord.getOwner()));
             text = text.replace(generateKeyForFields("DM_DOCUMENT.DM_WHO_RESP"), sanitizeString(dmRecord.getWhoResp()));
+            text = text.replace(generateKeyForFields("DM_DOCUMENT.WHO_MODIFIED"), sanitizeString(dmRecord.getWhoModified()));
+            text = text.replace(generateKeyForFields("WHO_MODIFIED.FIRSTNAME_LASTNAME_EMAIL"), getLoginIdDetailsString(dmRecord.getWhoModified()));
+            
+            if (StringHelper.isNullorEmpty(comments)) {
+                text = text.replace(generateKeyForFields("WITH_COMMENTS"), "without comment");
+            } else {
+                text = text.replace(generateKeyForFields("WITH_COMMENTS"), "with comment: " + comments);
+            }
         }
         return text;
     }
@@ -1131,7 +1176,7 @@ public class NotificationTemplateService {
         return emailResponse;
     }
     
-    public EmailResponseDTO writeEmailRecordForCa(Correct caRecord, String templateDescription, boolean escalation, boolean sendToSupervisor) throws Exception {
+    public EmailResponseDTO writeEmailRecordForCa(Correct caRecord, String templateDescription, String comments, boolean escalation, boolean sendToSupervisor) throws Exception {
         Boolean response = false;
         AcIds acIds = null;
         EmailResponseDTO emailResponse = new EmailResponseDTO();
@@ -1146,7 +1191,7 @@ public class NotificationTemplateService {
         if (StringUtils.isEmpty(toId)) {
             toId = caRecord.getCaWhoResp();
         }
-        response = writeEmailRecordForCa(caRecord, templateDescription, escalation, toId, "");
+        response = writeEmailRecordForCa(caRecord, templateDescription, comments, escalation, toId, "");
         acIds = businessUnitDAO.getAcIds(toId);
         if(response) {
             emailResponse.setSentSuccess(response);
@@ -1169,7 +1214,7 @@ public class NotificationTemplateService {
         } else {
             acIds = businessUnitDAO.getAcIds(chRecord.getChWhoResp());
         }
-        response = writeEmailRecordForCh(chRecord, templateDescription, escalation, acIds);
+        response = writeEmailRecordForCh(chRecord, templateDescription, comments, escalation, acIds);
         if(response) {
             emailResponse.setLastSuccessfulSentId(acIds);
             emailResponse.setSentSuccess(response);
@@ -1180,7 +1225,7 @@ public class NotificationTemplateService {
         if(approvalToLoginRel != null && approvalToLoginRel.size() >  0) {
             for(GApprGroupsToLoginRel relRecord : approvalToLoginRel) {
                 acIds = businessUnitDAO.getAcIds(relRecord.getLoginid());
-                boolean sent = writeEmailRecordForCh(chRecord, templateDescription, escalation, acIds);
+                boolean sent = writeEmailRecordForCh(chRecord, templateDescription, comments, escalation, acIds);
                 if(sent) {
                     emailResponse.setLastSuccessfulSentId(acIds);
                     emailResponse.setSentSuccess(sent);
@@ -1191,7 +1236,7 @@ public class NotificationTemplateService {
     }
     
     
-    public Boolean writeEmailRecordForCh(ChIdentification chRecord, String templateDescription, boolean escalation, AcIds acIds) throws Exception {
+    public Boolean writeEmailRecordForCh(ChIdentification chRecord, String templateDescription, String comments, boolean escalation, AcIds acIds) throws Exception {
             Boolean response = false;
             if (chRecord != null && acIds != null) {
                 if (templateDescription == null || templateDescription.isEmpty()) {
@@ -1207,7 +1252,7 @@ public class NotificationTemplateService {
                 List<String> businessUnitList = new ArrayList<>();
                 businessUnitList.add(chRecord.getBusinessUnit());
                 GNotificationTemplate notificationTemplate = notificationTemplateDAO.getNotificationTemplate(templateDescription, "CH", businessUnitList);
-                populateTemplateFieldsForCH(notificationTemplate, chRecord, emailOptions);
+                populateTemplateFieldsForCH(notificationTemplate, chRecord, comments, emailOptions);
                 Date today = dateUtils.getCurrentDBDate();
                 List<String> toEmails = new ArrayList<>();
                 toEmails.add(acIds.getEmail());
@@ -1224,7 +1269,7 @@ public class NotificationTemplateService {
             return response;
     }
 
-    public EmailResponseDTO writeEmailRecordForDm(DmDocument dmRecord, String templateDescription, boolean escalation, boolean sendToSupervisor) throws Exception {
+    public EmailResponseDTO writeEmailRecordForDm(DmDocument dmRecord, String templateDescription, String comments, boolean escalation, boolean sendToSupervisor) throws Exception {
         Boolean response = false;
         EmailResponseDTO emailResponse = new EmailResponseDTO();
         emailResponse.setSentSuccess(false);
@@ -1237,7 +1282,7 @@ public class NotificationTemplateService {
         } else {
             acIds = businessUnitDAO.getAcIds(dmRecord.getWhoResp());
         }
-        response = writeEmailRecordForDm(dmRecord, templateDescription, escalation, acIds);
+        response = writeEmailRecordForDm(dmRecord, templateDescription, comments, escalation, acIds);
         if(response) {
             emailResponse.setLastSuccessfulSentId(acIds);
             emailResponse.setSentSuccess(response);
@@ -1248,7 +1293,7 @@ public class NotificationTemplateService {
         if(approvalToLoginRel != null && approvalToLoginRel.size() >  0) {
             for(GApprGroupsToLoginRel relRecord : approvalToLoginRel) {
                 acIds = businessUnitDAO.getAcIds(relRecord.getLoginid());
-                boolean sent = writeEmailRecordForDm(dmRecord, templateDescription, escalation, acIds);
+                boolean sent = writeEmailRecordForDm(dmRecord, templateDescription, comments, escalation, acIds);
                 if(sent) {
                     emailResponse.setLastSuccessfulSentId(acIds);
                     emailResponse.setSentSuccess(sent);
@@ -1258,7 +1303,7 @@ public class NotificationTemplateService {
         return emailResponse;
     }
     
-    public Boolean writeEmailRecordForDm(DmDocument dmRecord, String templateDescription, boolean escalation, AcIds acIds) throws Exception {
+    public Boolean writeEmailRecordForDm(DmDocument dmRecord, String templateDescription, String comments, boolean escalation, AcIds acIds) throws Exception {
         Boolean response = false;
         if (dmRecord != null && acIds != null) {
             if (templateDescription == null || templateDescription.isEmpty()) {
@@ -1274,7 +1319,7 @@ public class NotificationTemplateService {
             List<String> businessUnitList = new ArrayList<>();
             businessUnitList.add(dmRecord.getBusinessUnit());
             GNotificationTemplate notificationTemplate = notificationTemplateDAO.getNotificationTemplate(templateDescription, "DM", businessUnitList);
-            populateTemplateFieldsForDM(notificationTemplate, dmRecord, emailOptions);
+            populateTemplateFieldsForDM(notificationTemplate, dmRecord, comments, emailOptions);
 
             Date today = dateUtils.getCurrentDBDate();
             List<String> toEmails = new ArrayList<>();
@@ -1615,7 +1660,7 @@ public class NotificationTemplateService {
                 }
             }
             
-            getNcSubscriptions(amRecord.getAmsn(), amRecord.getBusinessUnit(), ccLogins, emailByLogin, nameByLogin);
+//            getNcSubscriptions(amRecord.getAmsn(), amRecord.getBusinessUnit(), ccLogins, emailByLogin, nameByLogin);
             
             if (StringUtils.isNotEmpty(ccLoginId)) {
                 if (TipUtils.isApprovalGroup(ccLoginId)) {
@@ -1715,6 +1760,15 @@ public class NotificationTemplateService {
         text = text.replace(generateKeyForFields("Sequence Number"), sanitizeString(Long.toString(amRecord.getAmsn())));
         text = text.replace(generateKeyForFields("Audit Due Date"), sanitizeString(getDateString(amRecord.getScheduledDate())));
         text = text.replace(generateKeyForFields("Summary"), sanitizeString(amRecord.getSummary()));
+        text = text.replace(generateKeyForFields("ASSIGNED_TO.FIRSTNAME_LASTNAME_EMAIL"), getLoginIdDetailsString(amRecord.getAssignedTo()));
+        text = text.replace(generateKeyForFields("AM_RECORD.WHO_MODIFIED"), sanitizeString(amRecord.getWhoModified()));
+        text = text.replace(generateKeyForFields("WHO_MODIFIED.FIRSTNAME_LASTNAME_EMAIL"), getLoginIdDetailsString(amRecord.getWhoModified()));
+        text = text.replace(generateKeyForFields("AM_RECORD.DATE_MODIFIED"), getDateString(amRecord.getDateModified()));
+        if (StringHelper.isNullorEmpty(comments)) {
+            text = text.replace(generateKeyForFields("WITH_COMMENTS"), "without comment");
+        } else {
+            text = text.replace(generateKeyForFields("WITH_COMMENTS"), "with comment: " + comments);
+        }
         return text;
     }
 

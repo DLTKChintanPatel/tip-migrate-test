@@ -1,4 +1,4 @@
-// LINT_TAG E5AF118CB4A113F441A057742EFDFB35933106717C21845390D4FBD263306353
+// LINT_TAG 89625B57EB2CE91D133787E98BBC10E36FD8EC4242BDD6B69DB478EBACEC57F8
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -27,7 +27,7 @@ import com.tiptech.tipqadatamodel.domain.AcPersonnelTitle;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
 import com.tiptech.tipqadatamodel.domain.AmRecordHist;
 import com.tiptech.tipqadatamodel.domain.AmType;
-import com.tiptech.tipqadatamodel.domain.CaTypeHist;
+import com.tiptech.tipqadatamodel.domain.AmTypeExt;
 import com.tiptech.tipqadatamodel.domain.ChIdentification;
 import com.tiptech.tipqadatamodel.domain.ChIdentificationAudit;
 import com.tiptech.tipqadatamodel.domain.ChType;
@@ -56,6 +56,7 @@ import com.tiptech.tipqadatamodel.domain.TmPersonnelAudit;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBum;
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBumAudit;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.CaTypeHistDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdExportLicenseDTO;
 import com.tiptech.tipqadatamodel.dto.LoginIdMassUpdateRequestDTO;
@@ -125,9 +126,8 @@ import com.tiptech.tipqaservices.util.NextDateInRange;
 import java.lang.reflect.Constructor;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Date;
-import java.util.Iterator;
-import java.util.Set;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.stereotype.Service;
@@ -214,7 +214,7 @@ public class AccessControlService {
     private BusinessUnitDAO businessUnitDao;
     
     @Autowired
-    private ApprovalGroupService approvalGroupService;
+    private NotificationTemplateService notificationTemplateService;
     
     public LoginIdQueryResponseDTO getLoginIdQueryResult(LoginIdQueryRequestDTO request) {
         LoginIdQueryResponseDTO response = new LoginIdQueryResponseDTO();
@@ -441,6 +441,12 @@ public class AccessControlService {
                         errorMessage += ":loginidsecuritygrouplist";
                     }
 
+                }
+                // check for valid default bu
+                GBusinessUnit dbu = businessUnitDao.getGBusinessUnit(acIdsDTO.getDfltBusinessUnit());
+                if (dbu == null) {
+                    isValid = false;
+                    errorMessage = "ENTER_VALID_DEFAULT_BU:loginiddetails";
                 }
             }
             
@@ -929,16 +935,12 @@ public class AccessControlService {
             int escNotify = amType.getEscNotify().intValue();
             amRecord.setNextEscDate(nextDateInRange.calculateNextDate(session, dateToday, escNotify, amRecord.getBusinessUnit()));
         }
-        
+        AmTypeExt amTypeExObj = amType.getAmTypeExt();
         BeanUtils.copyProperties(amRecord, amRecordHist);
         session.update(amRecord);
         session.save(amRecordHist);
-        if(!isNullorEmpty(newAssignedTo)){
-                emailService.createEmailRecord(session, Long.toString(amRecord.getAmsn()), "AM", amRecord.getAssignedTo(), amRecord.getAuditStatus(), 
-                             userInfo.getLoginId(), userInfo.getBusinessUnit(), null, null, 
-                             null, amRecord.getAmsn(), 0, null,  null,
-                             null, null,  false,
-                             false,"", "", "", null, null, "REASSIGN");
+        if(!isNullorEmpty(newAssignedTo) && amTypeExObj != null){
+            notificationTemplateService.writeEmailRecordForAm(amRecord, amTypeExObj.getNotiTempltAssigned(), "", false, newAssignedTo, ""); 
         }
     }
     
@@ -999,7 +1001,7 @@ public class AccessControlService {
             caRecord.setCaWhoResp(newAssignedTo);
             docRecord.setAssigned(newAssignedTo);
             List<String> businessUnitList = businessUnitService.getBusinessUnitListWithSession(session, caRecord.getBusinessUnit());
-            CaTypeHist caTypeObj = caTypeDAO.getCaType(session, businessUnitList, caRecord.getTypeRev(), caRecord.getCaType());
+            CaTypeHistDTO caTypeObj = caTypeDAO.getCaTypeHistDTO(session, caRecord.getCaType(), caRecord.getTypeRev(), businessUnitList);
             this.reassignCaForMassDoc(session, caRecord, caRecord.getBusinessUnit(), caTypeObj, newAssignedTo, false, whoModified);
         }
         else if(!isNullorEmpty(newAuthor)){
@@ -1014,9 +1016,10 @@ public class AccessControlService {
         session.save(caRecordHist);
     }
     
-    private void reassignCaForMassDoc(Session session, Correct correctObj, String businessUnit, CaTypeHist caTypeObj, String assignedTo, boolean isProcessing, String whoModified) throws SQLException, Exception {
-        List<String> buList = businessUnitService.getBusinessUnitListWithSession(session, businessUnit);
-        EnumTypes.EMAIL_TYPE emailType = EnumTypes.EMAIL_TYPE.ASSIGN;
+    private void reassignCaForMassDoc(Session session, Correct correctObj, String businessUnit, CaTypeHistDTO caTypeObj, String assignedTo, boolean isProcessing, String whoModified) throws SQLException, Exception {
+        //EnumTypes.EMAIL_TYPE emailType = EnumTypes.EMAIL_TYPE.ASSIGN;
+        logger.debug("reassignCaForMassDoc unused assignedTo: " + assignedTo);
+        logger.debug("reassignCaForMassDoc unused whoModified: " + whoModified);
         if ("T".equals(caTypeObj.getResetEscIfReassign()) || isProcessing) {
             correctObj.setLastEscLoginid("");
             //List all state in which escalation is required when processing or reassignment
@@ -1033,7 +1036,7 @@ public class AccessControlService {
                     Date dateToday = dateUtils.getCurrentDBDate();
                     correctObj.setNextEscDate(nextDateInRange.calculateNextDate(session, dateToday, escNotifyWa, businessUnit));
                 }
-                emailType = EnumTypes.EMAIL_TYPE.APPROVALS;
+                //emailType = EnumTypes.EMAIL_TYPE.APPROVALS;
             }
             if ("WFL".equals(correctObj.getCaStatus())) {
                 Integer escNotifyWFL = caTypeObj.getEscNotifyWfl();
@@ -1050,16 +1053,12 @@ public class AccessControlService {
                 }
             }
         }
-        Set loginIdsToNotify = approvalGroupService.getLoginIdsForNotification(session, EnumTypes.MODULE_NAME.CA, emailType, buList, assignedTo);
-        if (loginIdsToNotify != null) {
-            Iterator<String> loginIdsToNotifyIter = loginIdsToNotify.iterator();
-            while (loginIdsToNotifyIter.hasNext()) {
-                 emailService.createEmailRecord(session, correctObj.getCanumber(), "CA", loginIdsToNotifyIter.next(), correctObj.getCaStatus(),
-                        whoModified, businessUnit, null, null,
-                        null, correctObj.getCasn(), 0, null, correctObj.getCaDateReq(),
-                        correctObj.getCaExtension(), correctObj.getCaActionBy(), false,
-                        false, "", "", "", correctObj.getCaSummary(), null, "REASSIGN");
-            }
+        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(correctObj.getBusinessUnit());
+        if((caTypeObj.getUseEmailForCa() == null || caTypeObj.getUseEmailForCa().isEmpty()) && gBusinessUnit != null) {           
+            caTypeObj.setUseEmailForCa(gBusinessUnit.getUseEmailForCa());
+        }
+        if("T".equals(caTypeObj.getUseEmailForCa())) {
+            notificationTemplateService.writeEmailRecordForCa(correctObj, caTypeObj.getNotiTempltReassigned(), null, false, "", null);
         }
     }
     
@@ -1139,11 +1138,18 @@ public class AccessControlService {
     public MotdQueryResponseDTO getMotdQueryResult(MotdQueryRequestDTO request) {
         MotdQueryResponseDTO response = new MotdQueryResponseDTO();
         String businessUnit = userInfo.getBusinessUnit();
+        Date expireTo = null;
+        if (request.getExpireDateTo() != null) {
+            Calendar c = Calendar.getInstance(); 
+            c.setTime(request.getExpireDateTo()); 
+            c.add(Calendar.DATE, 1);
+            expireTo = c.getTime(); 
+        }
         response.setMotdList(accessControlDAO.getMotdQueryResult(
                 businessUnit,
                 request.getMotdTitle(),
                 request.getExpireDateFrom(),
-                request.getExpireDateTo(),
+                expireTo,
                 request.getReadEveryLogin(),
                 request.getAppliesToAc(),
                 request.getAppliesToCa(),
@@ -1169,7 +1175,11 @@ public class AccessControlService {
     public SaveMotdDTO saveOrUpdateMotd(SaveMotdDTO request, Boolean isDelete) throws SQLException {
         SaveMotdDTO response = new SaveMotdDTO();
         GMotd motd = request.getMotd();
-        if (!isNull(motd)) {
+        GMotd motdTitle = request.getMotd();
+        motdTitle = accessControlDAO.getMotdTitle(motdTitle.getMotdTitle(), motdTitle.getBusinessUnit());
+        if (motdTitle != null && !isDelete) {
+            response.setMessage("DUPLICATE_MESSAGE_OF_DAY_TITLE_EXIST");
+        } else {
             if(motd.isCommentsUpdated()){
                 motd.setMotdMtsn(memoService.saveMemo("G", userInfo.getBusinessUnit(), motd.getMotdCommentText(), motd.getMotdMtsn()));
             }

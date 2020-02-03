@@ -8,10 +8,36 @@
        desc: Add Export Classification fields to AC_EXPORT_LICENSE and AUDIT
 */
 
-alter table AC_EXPORT_LICENSE add EXPORT_CLASSIFICATION_US nvarchar(50);
-alter table AC_EXPORT_LICENSE add EXPORT_CLASSIFICATION_UK nvarchar(50); 
+DECLARE @filename varchar(10)
+DECLARE @res int
+select @filename = 'm190722a'
 
-alter table AC_EXPORT_LICENSE_AUDIT add EXPORT_CLASSIFICATION_US nvarchar(50);
-alter table AC_EXPORT_LICENSE_AUDIT add EXPORT_CLASSIFICATION_UK nvarchar(50); 
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.10';
+if @res = 1
+Begin
+  PRINT 'skipped ' + @filename 
+  RETURN
+End
+Else
+Begin
+	PRINT 'execute ' + @filename
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+		
+	alter table AC_EXPORT_LICENSE add EXPORT_CLASSIFICATION_US nvarchar(50);
+	
+	alter table AC_EXPORT_LICENSE add EXPORT_CLASSIFICATION_UK nvarchar(50); 
+	
 
-Insert Into SQL_UPDATE values ('m190722a', '7.10.10', GETDATE(), GETDATE());
+	alter table AC_EXPORT_LICENSE_AUDIT add EXPORT_CLASSIFICATION_US nvarchar(50);
+	
+	alter table AC_EXPORT_LICENSE_AUDIT add EXPORT_CLASSIFICATION_UK nvarchar(50); 
+	
+
+	-- ----------------------------------------------------------------------
+	-- This EXECUTE MUST be here to prevent this batch from running again
+	-- ----------------------------------------------------------------------
+  execute update_end_step @p_update_filename = @filename;
+end
+go

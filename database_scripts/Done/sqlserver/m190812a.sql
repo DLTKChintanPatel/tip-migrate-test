@@ -8,6 +8,27 @@
        desc: Add new column in TCM_PWADMIN table.
 */
 
-ALTER TABLE TCM_PWADMIN ADD ALLOW_TRANS_ALLOC_LAB_WORK nvarchar(1) NOT NULL DEFAULT 'F';
+DECLARE @filename varchar(10)
+DECLARE @res int
+select @filename = 'm190812a'
 
-Insert Into SQL_UPDATE values ('m190812a', '7.10.10', GETDATE(), GETDATE());
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.10';
+if @res = 1
+Begin
+  PRINT 'skipped ' + @filename 
+  RETURN
+End
+Else
+Begin
+	PRINT 'execute ' + @filename
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+	ALTER TABLE TCM_PWADMIN ADD ALLOW_TRANS_ALLOC_LAB_WORK nvarchar(1) NOT NULL DEFAULT 'F';
+	
+	-- ----------------------------------------------------------------------
+	-- This EXECUTE MUST be here to prevent this batch from running again
+	-- ----------------------------------------------------------------------
+  execute update_end_step @p_update_filename = @filename;
+end
+go

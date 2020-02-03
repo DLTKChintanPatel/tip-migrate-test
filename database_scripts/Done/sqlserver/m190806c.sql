@@ -9,8 +9,33 @@
  New Fields: 
 */
 
-ALTER TABLE G_DEPARTMENTS ADD HOST_LAST_IMPORT_DATE datetime DEFAULT getdate();
-ALTER TABLE G_DEPARTMENTS ADD HOST_MRP_TYPE nvarchar(20) DEFAULT 'TIPQA' NOT NULL;
-ALTER TABLE G_DEPARTMENTS ADD HOST_ORGANIZATION nvarchar(10);
+DECLARE @filename varchar(10)
+DECLARE @res int
+select @filename = 'm190806c'
 
-Insert Into SQL_UPDATE values ('m190806c', '7.10.10', GETDATE(), GETDATE());
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.10';
+if @res = 1
+Begin
+  PRINT 'skipped ' + @filename 
+  RETURN
+End
+Else
+Begin
+	PRINT 'execute ' + @filename
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+		
+	ALTER TABLE G_DEPARTMENTS ADD HOST_LAST_IMPORT_DATE datetime DEFAULT getdate();
+	
+	ALTER TABLE G_DEPARTMENTS ADD HOST_MRP_TYPE nvarchar(20) DEFAULT 'TIPQA' NOT NULL;
+	
+	ALTER TABLE G_DEPARTMENTS ADD HOST_ORGANIZATION nvarchar(10);
+	
+
+	-- ----------------------------------------------------------------------
+	-- This EXECUTE MUST be here to prevent this batch from running again
+	-- ----------------------------------------------------------------------
+  execute update_end_step @p_update_filename = @filename;
+end
+go
