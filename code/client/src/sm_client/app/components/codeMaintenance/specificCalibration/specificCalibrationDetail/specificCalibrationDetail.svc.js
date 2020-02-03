@@ -1,4 +1,4 @@
-// LINT_TAG B99B29D05F227B0600D1DFB2FC313CD7D0ABF0E492E3B1633901CED4BA7F7C66
+// LINT_TAG DAAC24F08D25A56D43C01291C735A933637438513D2FAFC891A6D865F5CBA0D3
 'use strict';
 
 class specificCalibrationDetailService {
@@ -22,6 +22,10 @@ class specificCalibrationDetailService {
         return this.dataService.getSpecificCalibrationHist(request).then(result => result.data);
     }
 
+    getRequiredToolsGridList(params) {
+        return this.dataService.getGtCriteriaReqToolList(params).then(result => result.data);
+    }
+
     getrequiredToolsGridColumns(lang) {
         let columns = [
             {
@@ -37,10 +41,6 @@ class specificCalibrationDetailService {
             }
         ];
         return columns;
-    }
-
-    getRequiredToolsGridList(params) {
-        return this.dataService.getGtCriteriaReqToolList(params).then(result => result.data);
     }
 
     getListGridColumns ( lang ) {

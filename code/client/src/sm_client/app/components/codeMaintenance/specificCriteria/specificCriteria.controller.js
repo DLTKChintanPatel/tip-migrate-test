@@ -1,4 +1,4 @@
-// LINT_TAG E789DE3E812D43811560E070240BCF2DBB48BCDF61DAFCF38A90039FB5DBE096
+// LINT_TAG A1F7E7829E75953930660B3D181DBBAD2CB98946CD4768DC30A006C30403917F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -26,6 +26,8 @@ class SpecificCriteriaController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.specificCriteriaService = specificcriteriaservice;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.domain.requiredToolsList = [];
+        this.domain.requiredToolChanged = false;
         this.vari = this.dataService.returnLanguage();
         // this.specificcriteriadomain = specificcriteriadomain
         this.$timeout = $timeout;
@@ -68,6 +70,26 @@ class SpecificCriteriaController extends ComponentController {
         if (this.userData.restrictCustomer) {
             this.domain.headerData.customerNumber = this.userData.restrictCustomer;
         }
+    }
+
+    getRequiredToolsGridList(record) {
+        let params = {
+            "critSn":       record.critSn,
+            "critCode":     record.critCode,
+            "critRev":      record.critRev,
+            "businessUnit": record.businessUnit
+        };
+        this.dataService.getIpCriteriaReqToolList(params).then(result => result.data).then(res => {
+            if (res.message) {
+                this.showWarningMessage(res.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.requiredToolsList = res.ipCritRequiredToolsList ? res.ipCritRequiredToolsList : [];
+            }
+        });
+    }
+
+    isSaveDisabled () {
+        return this.checkSaveDataFlag() || this.domain.requiredToolChanged;
     }
 
     getIpSetup () {
@@ -441,13 +463,14 @@ class SpecificCriteriaController extends ComponentController {
     saveDataToDb () {
         $log.info( "saveDataToDb" );
         let params = {
-            "critRecord":           this.domain.modifiedCritRecord,
+            "critRecord":           angular.copy(this.domain.modifiedCritRecord),
             "businessUnit":         this.userData.businessUnit,
             "isCreating":           ( this.domain.modifiedCritRecord.ipCriteriaPk != 0 && this.domain.modifiedCritRecord.ipCriteriaPk > 0 ) ? false : true,
             "isUpdating":           this.domain.modifiedCritRecord.ipCriteriaPk > 0 ? true : false,
             "userAcceptedWarnings": this.domain.userAcceptedWarnings,
             "customElement":        this.domain.customDataEdited ? this.domain.segmentRecord : null
         };
+        params.critRecord.requiredToolsList = this.domain.requiredToolsList;
         return this.dataService.saveIpCriteriaRecord( params ).then( data =>{
             let isSuccess = false;
             $log.info( "saveDataToDb result: ", data );

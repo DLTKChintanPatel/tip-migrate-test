@@ -1,4 +1,4 @@
-// LINT_TAG 9DDB575672438A0A582A1D0955A6EDD06C412BF870DBD772DB5ACA2205B5946E
+// LINT_TAG 750996BE7B47BECED9411AEBC24595AD31E2F1258A236989043B4783C9C7CB29
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -17,11 +17,35 @@ class CommonCalibrationController extends ComponentController {
         if ($stateParams && $stateParams.accessType) {
             this.domain.accessType = $stateParams.accessType;
         }
+
+        this.domain.requiredToolsList = [];
+        this.domain.requiredToolChanged = false;
+
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
 
         this.getIpSetup();
+    }
+
+    isSaveDisabled () {
+        return this.domain.saveDataDisable || this.domain.requiredToolChanged;
+    }
+
+    getRequiredToolsGridList(record) {
+        let params = {
+            "critSn":       record.critSn,
+            "critCode":     record.critCode,
+            "critRev":      record.critRev,
+            "businessUnit": record.businessUnit
+        };
+        this.commonCalibrationService.getRequiredToolsGridList(params).then(res => {
+            if (res.message) {
+                this.showWarningMessage(res.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.domain.requiredToolsList = res.gtCritRequiredTools ? res.gtCritRequiredTools : [];
+            }
+        });
     }
 
     showWarningMessage(msg, decision) {
@@ -300,6 +324,7 @@ class CommonCalibrationController extends ComponentController {
         if (useHist) {
             params.useHist = useHist;
         }
+        params.requiredToolsList = this.domain.requiredToolsList;
         this.commonCalibrationService.saveOrUpdateCommonCalibration( params ).then( data =>{
             $log.info( "saveOrUpdateCommonCalibration: ", data );
             if ( data.message ) {

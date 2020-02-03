@@ -1,4 +1,4 @@
-// LINT_TAG 5F5FCADD2F10FB02A5A9FF0BAC6713D7129FFB0F352AC2EABAA8EE87DBC33967
+// LINT_TAG B759AC91B62799A2C45C1F28D2A9975FF415975DA51E3F217F71409B5C7ED909
 'use strict';
 
 class ipCommonCriteriaDetailService {
@@ -270,10 +270,6 @@ class ipCommonCriteriaDetailService {
                 "caption":      lang.ASSET_TYPE
             } ];
         return columns;
-    }
-
-    getRequiredToolsGridList(params) {
-        return this.dataService.getIpCriteriaReqToolList(params).then(result => result.data);
     }
 
     static factory ( dataService ) {
