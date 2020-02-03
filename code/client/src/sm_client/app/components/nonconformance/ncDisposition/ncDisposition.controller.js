@@ -1070,6 +1070,10 @@ class ncDispositionController extends NonconformanceController {
             // if (this.ncType.activateTaskPlanningDis == 'F') {
             //     this.setElementState("detailTaskPlanReq", "F", "D", "F", "F");
             // }
+            for (let i = 0; i < this.NCDrawerView.length; i++) {
+                //this flag is needed to skip the validation of those which are moved to drawer
+                this.lookUpUIElementById[this.NCDrawerView[i].id].isHidden = true;
+            }
         } else {
             setTimeout(() => this.enableDisableFields(), 0);
         }
@@ -1323,7 +1327,7 @@ class ncDispositionController extends NonconformanceController {
                 return;
             }
 
-            if (this.lookUpUIElementById.ncInvestigation.isVisible) {
+            if (this.lookUpUIElementById.ncInvestigation.isVisible && !this.lookUpUIElementById.ncInvestigation.isHidden) {
                 if (this.isRequired("ncInvestigation", this.ncLineItem.ncInvestigation, this.vari[0].NC_INVEST_REQUIRED)) {
                     this.checkModifyNclineD();
                     deferred.reject('nclines not valid');
