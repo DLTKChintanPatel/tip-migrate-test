@@ -76,6 +76,7 @@ class acSecurityGroupDispCdRelController extends acSecurityGroupController {
                     } else {
                         this.secGrpToDispCdRelationGridData = [];
                     }
+                    this.disableDeleteButton = !(this.secGrpToDispCdRelationGridData.length > 0) ;
                     getGridInstance(this.gridListContainer).refresh();
                 }
             });
@@ -136,6 +137,8 @@ class acSecurityGroupDispCdRelController extends acSecurityGroupController {
                     }
                     let dataGrid = getGridInstance(this.gridListContainer);
                     dataGrid.selectRows(this.selectedRelation, false);
+                } else {
+                    this.disableDeleteButton = true;
                 }
                 this.secGrpToDispCdRelationGridData = data.data.securityGrpToDispCdRelList;
                 getGridInstance(this.gridListContainer).refresh();
@@ -189,7 +192,10 @@ class acSecurityGroupDispCdRelController extends acSecurityGroupController {
             "mode":          'cell',
             "allowUpdating": true,
         };
-        gridConfig.onContentReady = (e) => {
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            e.component.beginUpdate();
+            superOnContentReady( e, true );
             $log.info('onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0 && !self.newRec) {
@@ -199,6 +205,7 @@ class acSecurityGroupDispCdRelController extends acSecurityGroupController {
             } else {
                 e.component.selectRowsByIndexes(self.newRec);
             }
+            e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
@@ -208,7 +215,7 @@ class acSecurityGroupDispCdRelController extends acSecurityGroupController {
             } else {
                 e.component.selectRowsByIndexes(self.selectedRelationIndex);
             }
-            if ((e.selectedRowsData.length > 0) && (e.selectedRowsData[0].businessUnit != self.userData.businessUnit)) {
+            if (!e.selectedRowsData || e.selectedRowsData.length == 0 ||  ((e.selectedRowsData.length > 0) && (e.selectedRowsData[0].businessUnit != self.userData.businessUnit))) {
                 self.disableDeleteButton = true;
             } else {
                 self.disableDeleteButton = false;
@@ -419,6 +426,7 @@ class acSecurityGroupDispCdRelController extends acSecurityGroupController {
                         this.relationNewRecord = false;
                         this.multiSelectFindForm = false;
                     }
+                    this.disableDeleteButton = false;
                     this.secGrpToDispCdRelationGridData = result.data.securityGrpToDispCdRelList;
                     getGridInstance(this.gridListContainer).refresh();
                 }

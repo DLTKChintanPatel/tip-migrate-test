@@ -76,6 +76,7 @@ class acSecurityGroupApprovalRelController extends acSecurityGroupController {
                     } else {
                         this.secGrpToApprRelationGridData = [];
                     }
+                    this.disableDeleteButton = !(this.secGrpToApprRelationGridData.length > 0) ;
                     getGridInstance(this.gridListContainer).refresh();
                 }
             });
@@ -136,6 +137,8 @@ class acSecurityGroupApprovalRelController extends acSecurityGroupController {
                     }
                     let dataGrid = getGridInstance(this.gridListContainer);
                     dataGrid.selectRows(this.selectedRelation, false);
+                } else {
+                    this.disableDeleteButton = true;
                 }
                 this.secGrpToApprRelationGridData = data.data.securityGrpToApprRelList;
                 getGridInstance(this.gridListContainer).refresh();
@@ -189,8 +192,10 @@ class acSecurityGroupApprovalRelController extends acSecurityGroupController {
             "mode":          'cell',
             "allowUpdating": true,
         };
-        gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            e.component.beginUpdate();
+            superOnContentReady( e, true );
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0 && !self.newRec) {
                 e.component.selectRowsByIndexes(0);
@@ -199,6 +204,7 @@ class acSecurityGroupApprovalRelController extends acSecurityGroupController {
             } else {
                 e.component.selectRowsByIndexes(self.newRec);
             }
+            e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
@@ -208,7 +214,7 @@ class acSecurityGroupApprovalRelController extends acSecurityGroupController {
             } else {
                 e.component.selectRowsByIndexes(self.selectedRelationIndex);
             }
-            if ((e.selectedRowsData.length > 0) && (e.selectedRowsData[0].businessUnit != self.userData.businessUnit)) {
+            if (!e.selectedRowsData || e.selectedRowsData.length == 0 || ((e.selectedRowsData.length > 0) && (e.selectedRowsData[0].businessUnit != self.userData.businessUnit))) {
                 self.disableDeleteButton = true;
             } else {
                 self.disableDeleteButton = false;
@@ -419,6 +425,7 @@ class acSecurityGroupApprovalRelController extends acSecurityGroupController {
                         this.relationNewRecord = false;
                         this.multiSelectFindForm = false;
                     }
+                    this.disableDeleteButton = false;
                     this.secGrpToApprRelationGridData = result.data.securityGrpToApprRelList;
                     getGridInstance(this.gridListContainer).refresh();
                 }
