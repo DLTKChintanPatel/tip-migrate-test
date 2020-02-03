@@ -1,4 +1,4 @@
-// LINT_TAG 34FEFF96EFA88E7D269234DD5A70D379AD925FF1C967E9F9EF758E650CFB4B63
+// LINT_TAG 3CCCF448F074DB592198EFEF5071CCE5420904616CCD501E08E3C5C8464B7F47
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -72,6 +72,8 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         $scope.$on( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function ( event, arg ) {
             self.isDataModified = false;
             self.domain.requiredToolChanged = false;
+            self.domain.customDataEdited = false;
+            self.cancelEdit();
             self.emptyDescriptionFields();
             self.loadDataOnScreen();
         } );
@@ -1229,6 +1231,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.customEditField.assetName = "";
         let datagrid = getGridInstance(this.requiredToolsGridContainer);
         datagrid.addRow();
+        this.domain.saveDataDisable = true;
     }
 
     deleteRequiredTool() {

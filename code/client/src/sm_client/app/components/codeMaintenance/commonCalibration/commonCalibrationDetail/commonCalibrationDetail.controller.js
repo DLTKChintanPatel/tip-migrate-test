@@ -1,4 +1,4 @@
-// LINT_TAG 75F6CD4837BE7648FBCF73D783958B6ADC850085B103CBC3BB8BFB4530562A5E
+// LINT_TAG 72833183B1124A83D75CC36CADBD282862F56FA7456D826BD344DCA9E00F69B3
 'use strict';
 import $log from 'hlog';
 import CommonCalibrationController from '../commonCalibration.controller';
@@ -82,6 +82,8 @@ class CommonCalibrationListController extends CommonCalibrationController {
         $scope.$on('CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function (event, arg) {
             self.isDataModified = false;
             self.domain.requiredToolChanged = false;
+            self.domain.customDataEdited = false;
+            self.cancelEdit();
             self.emptyDescriptionFields();
             self.loadDataOnScreen();
         });
@@ -255,7 +257,8 @@ class CommonCalibrationListController extends CommonCalibrationController {
         this.customEditField.assetName = "";
         let datagrid = getGridInstance(this.requiredToolsGridContainer);
         datagrid.addRow();
-        this.dataChanged();
+        this.domain.saveDataDisable = true;
+        // this.dataChanged();
     }
 
     deleteRequiredTool() {
@@ -286,6 +289,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
             this.domain.requiredToolsList[this.reToolsEditRowIndex].saveItem = true;
         }
         this.cancelEdit();
+        this.dataChanged();
     }
 
     cancelEdit() {

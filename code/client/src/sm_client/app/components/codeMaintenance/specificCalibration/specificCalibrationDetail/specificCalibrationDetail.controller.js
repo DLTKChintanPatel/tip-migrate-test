@@ -1,4 +1,4 @@
-// LINT_TAG 7BF8AC3EC6FC8E18F9EE2C44B9EC491584C627FB60B261570F0BDC94D3917117
+// LINT_TAG B0BFAA4F32CBA866C4A9100C37546221FE9442D4553284ABF9479367D7A32C6B
 'use strict';
 import $log from 'hlog';
 import SpecificCalibrationController from '../specificCalibration.controller';
@@ -84,6 +84,8 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
         $scope.$on( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function ( event, arg ) {
             self.isDataModified = false;
             self.specificcalibrationdomain.requiredToolChanged = false;
+            self.specificcalibrationdomain.customDataEdited = false;
+            self.cancelEdit();
             self.emptyDescriptionFields();
             self.loadDataOnScreen();
             self.updateSaveDisable();
@@ -134,7 +136,7 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
     }
 
     updateSaveDisable () {
-        this.specificcalibrationdomain.saveDisable = this.specificcalibrationdomain.saveDataDisable || this.specificcalibrationdomain.requiredToolChanged;
+        // this.specificcalibrationdomain.saveDisable = this.specificcalibrationdomain.saveDataDisable || this.specificcalibrationdomain.requiredToolChanged;
     }
 
     getRequiredToolsGridList(critRecord) {
@@ -284,7 +286,8 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
         this.customEditField.assetName = "";
         let datagrid = getGridInstance(this.requiredToolsGridContainer);
         datagrid.addRow();
-        this.dataChanged();
+        this.specificcalibrationdomain.saveDataDisable = true;
+        // this.dataChanged();
     }
 
     deleteRequiredTool() {
@@ -315,6 +318,7 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
             this.specificcalibrationdomain.requiredToolsList[this.reToolsEditRowIndex].saveItem = true;
         }
         this.cancelEdit();
+        this.dataChanged();
     }
 
     cancelEdit() {

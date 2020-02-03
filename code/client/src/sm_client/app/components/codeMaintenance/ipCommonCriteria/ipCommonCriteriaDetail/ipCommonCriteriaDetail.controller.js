@@ -1,4 +1,4 @@
-// LINT_TAG 17EFEC4C00301670FA2731AB648F3059FA4C7D64C693F6499FC4C8BEEFBBB4CA
+// LINT_TAG E640D9E9323AE8AD09C69CC5AD659F774548C3226A016CE6C1FA36BAD5C1A25F
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -71,6 +71,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             self.isDataModified = false;
             self.domain.requiredToolChanged = false;
             self.domain.customDataEdited = false;
+            self.cancelEdit();
             self.emptyDescriptionFields();
             self.loadDataOnScreen();
         } );
@@ -392,6 +393,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.customEditField.assetName = "";
         let datagrid = getGridInstance(this.requiredToolsGridContainer);
         datagrid.addRow();
+        this.domain.saveDataDisable = true;
     }
 
     deleteRequiredTool() {

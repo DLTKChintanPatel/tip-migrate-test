@@ -1,4 +1,4 @@
-// LINT_TAG E28491978534193B2C2D805AC1102687A28D658606DD3F0CA646F003C1CEC590
+// LINT_TAG BD3D2643A005D4DD5DDE5B1514B2784674D772CF49F2A01E15320026935274F2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -33,13 +33,11 @@ class SpecificCalibrationController extends ComponentController {
         return this.messageDialogBoxService.show(this.getVariMessage(msg), decision);
     }
 
-    // isSaveDisabled () {
-    //     $log.info('this.domain.saveDataDisable', this.domain.saveDataDisable);
-    //     $log.info('this.domain.requiredToolChanged', this.domain.requiredToolChanged);
-    //     let myValue = this.domain.saveDataDisable || this.domain.requiredToolChanged;
-    //     $log.info('this.domain.saveDataDisable || this.domain.requiredToolChanged', myValue);
-    //     return myValue;
-    // }
+    isSaveDisabled () {
+        let mySaveDisabled = this.domain.saveDataDisable || this.domain.requiredToolChanged;
+        $log.info('mySaveDisabled', mySaveDisabled);
+        return mySaveDisabled;
+    }
 
     getIpSetup () {
         if (  !this.domain.ipSetup ||  !this.domain.ipSetup.ipsetupSn ) {
