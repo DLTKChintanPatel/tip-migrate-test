@@ -1,4 +1,4 @@
-// LINT_TAG 46061360BAE006E8418BB8E090D23B7569BCE21F7A7B929F50D1E7B63F47F661
+// LINT_TAG ED5C34E3CCCAB97DEB708ECB8AC482E74A0140050CEE09AEEFFE794DDCA6EDF5
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../../approvalGroup.controller';
@@ -28,6 +28,7 @@ class NcLoginIdRelationController extends ApprovalGroupController {
         if (this.domain.currentSelectedRecord) {
             this.loadNcLoginIdRelationGridData();
         }
+        this.getLoginIdInfoList();
         // this.getNcTypeList();
         this.relationDataEdited = false;
         this.relationNewRecord = false;
@@ -159,6 +160,9 @@ class NcLoginIdRelationController extends ApprovalGroupController {
 
     //Find Form Start
     openLoginIdFindForm(index) {
+        if (this.domain.screenIsViewOnly) {
+            return;
+        }
         let datagrid = getGridInstance(this.gridListContainer);
         this.gridKey = datagrid.getKeyByRowIndex(index);
         this.gridDataCopyBeforeInserting = angular.copy(this.ncLoginIdRelationGridData);
@@ -254,7 +258,9 @@ class NcLoginIdRelationController extends ApprovalGroupController {
             "mode":          'cell',
             "allowUpdating": true,
         };
+        var onContentReadySuper = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
+            onContentReadySuper(e);
             $log.info('onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0 && !self.newRec) {
@@ -350,7 +356,20 @@ class NcLoginIdRelationController extends ApprovalGroupController {
                                     'style': "text-transform: lowercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value ? e.value.toLowerCase() : '');
+                                    let loginId = e.value ? e.value.toLowerCase() : '';
+                                    options.setValue(loginId);
+                                    let loginInfo = self.loginIdLookUp.find(item => {
+                                        if (item.loginId === loginId) {
+                                            return item;
+                                        }
+                                    });
+                                    if (loginInfo) {
+                                        options.data.firstName = loginInfo.firstName;
+                                        options.data.lastName = loginInfo.lastName;
+                                    } else {
+                                        options.data.firstName = '';
+                                        options.data.lastName = '';
+                                    }
                                     self.dataModified(true, true);
                                 }
                             });
@@ -382,21 +401,21 @@ class NcLoginIdRelationController extends ApprovalGroupController {
             //         self.dataModified(true, true);
             //     };
             // }
-            if ( e.dataField == "useAsPrimary" ) {
+            if ( e.parentType === "dataRow" && e.dataField == "useAsPrimary" ) {
                 e.editorOptions.onValueChanged = function ( args ) {
                     $log.info( 'onValueChanged', args );
                     e.row.data.useAsPrimary = args.value == true ? 'T' : 'F';
                     self.dataModified(true, false);
                 };
             }
-            if ( e.dataField == "useAsEscalation" ) {
+            if ( e.parentType === "dataRow" && e.dataField == "useAsEscalation" ) {
                 e.editorOptions.onValueChanged = function ( args ) {
                     $log.info( 'onValueChanged', args );
                     e.row.data.useAsEscalation = args.value == true ? 'T' : 'F';
                     self.dataModified(true, false);
                 };
             }
-            if ( e.dataField == "appliesToApprovals" ) {
+            if ( e.parentType === "dataRow" && e.dataField == "appliesToApprovals" ) {
                 e.editorOptions.onValueChanged = function ( args ) {
                     $log.info( 'onValueChanged', args );
                     e.row.data.appliesToApprovals = args.value == true ? 'T' : 'F';
@@ -499,6 +518,32 @@ class NcLoginIdRelationController extends ApprovalGroupController {
         let currentDate = new Date();
         currentDate = this.dateToFrmtDate(currentDate);
         return currentDate;
+    }
+
+    isDeleteButtonDisabled() {
+        var datagrid = getGridInstance(this.gridListContainer);
+        var keys = datagrid ? datagrid.getSelectedRowKeys() : [];
+        return this.objectIsEmpty(this.domain.currentSelectedRecord) ||
+            this.relationDataEdited == true  ||
+            this.domain.screenIsViewOnly ||
+            this.disableDeleteButton ||
+            !this.ncLoginIdRelationGridData ||
+            this.ncLoginIdRelationGridData.length == 0 ||
+            keys.length == 0;
+    }
+
+    getLoginIdInfoList() {
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.getLoginIdList(params).then(data => {
+            if (data.data.message) {
+                this.warningMessage = data.data.message;
+                angular.element('#ncLoginIdRelationWarningModal').modal('show');
+            } else {
+                this.loginIdLookUp = data.data.loginIdList;
+            }
+        });
     }
 }
 

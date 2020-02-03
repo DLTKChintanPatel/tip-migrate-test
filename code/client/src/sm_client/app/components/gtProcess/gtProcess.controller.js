@@ -819,5 +819,9 @@ class GtProcessController extends ComponentController {
         }
         return params;
     }
+
+    clearStatusList() {
+        this.domain.statusList = [];
+    }
 }
 export default GtProcessController;

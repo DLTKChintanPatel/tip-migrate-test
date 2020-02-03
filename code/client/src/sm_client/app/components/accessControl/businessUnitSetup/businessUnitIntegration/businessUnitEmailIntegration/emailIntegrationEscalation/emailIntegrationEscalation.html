@@ -144,7 +144,7 @@
                         ng-disabled="vm.screenIsViewOnly || vm.agentInfoListEscalation.agentStatus == 'RunOnce'">
                         {{vm.agentInfoListEscalation.agentStatus == 'Stopped' || vm.agentInfoListEscalation.agentStatus == 'RunOnce' ? vm.vari[0].ENABLE : vm.vari[0].DISABLE}}
                     </button>
-                    <button class="btn btn-default"
+                    <button class="btn btn-primary"
                     ng-disabled="vm.screenIsViewOnly || vm.agentInfoListEscalation.agentStatus != 'Stopped'"
                     ng-attr-title="{{vm.vari[0].RUN_ONCE}}"
                     ng-click="vm.triggerRunOnce()">

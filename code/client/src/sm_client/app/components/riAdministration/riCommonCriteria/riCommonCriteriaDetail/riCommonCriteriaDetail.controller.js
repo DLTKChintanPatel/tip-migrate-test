@@ -1,4 +1,4 @@
-// LINT_TAG 4A38FDDADF1D9E000E0DAC2C01F97BBC940D22807AC9DFAAE6F5768AB666AA0A
+// LINT_TAG 42C9D04CE9BDB32531195553BD415183C089EF9353EA33DEC579AD99D4F9F8BD
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -69,6 +69,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         $scope.$on( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function ( event, arg ) {
             // self.domain.requiredToolsListNeedsLoading = true;
             self.isDataModified = false;
+            self.requiredToolChanged = false;
             self.emptyDescriptionFields();
             self.loadDataOnScreen();
         } );
@@ -1050,6 +1051,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             }
             this.customEditField.assetName = selectedRows[0].toolFamily;
             this.assetRecordType = 'F';
+            this.requiredToolChanged = true;
         }
     }
 

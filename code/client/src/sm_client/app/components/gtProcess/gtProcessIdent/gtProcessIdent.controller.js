@@ -507,6 +507,7 @@ class GtProcessIdentController extends GtProcessController {
         switch (eventType) {
             case "stateChange":
                 super.cleanup();
+                // let goingToState = super.getGoingToState();
                 $log.info("goingtostate=", super.getGoingToState());
                 // this.saveData();
                 if (this.domain.gtProcessIdent && this.domain.gtProcessIdent.gtsn > 0) {
@@ -514,6 +515,9 @@ class GtProcessIdentController extends GtProcessController {
                 }
                 this.domain.lockedByOther = false;
                 this.notificationService.unsubscribe("GT" + this.domain.gtProcessIdent.gtsn + this.userData.businessUnit, this);
+                if (!super.getGoingToState().includes("app.gtprocess")) {
+                    this.clearStatusList();
+                }
                 doLogout = false;
                 break;
             case "tip:download":

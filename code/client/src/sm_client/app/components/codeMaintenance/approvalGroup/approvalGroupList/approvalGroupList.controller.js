@@ -1,4 +1,4 @@
-// LINT_TAG 235DE9BA26177AEE0D53F48084B225F70D02322719C7296F439C36F866727CAB
+// LINT_TAG FEEE0E2866BA7A610BD959F80EC248F4D172E3D60D68BF066944447367C44F1B
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../approvalGroup.controller';
@@ -16,63 +16,60 @@ class ApprovalGroupListController extends ApprovalGroupController {
         this.approvalGroupListGridContainer = this.enums.APPROVAL_GROUP_LIST_GRID_CONTAINER;
         this.approvalGroupListGenericName = this.enums.APPROVAL_GROUP_LIST_GENERIC_NAME;
         this.approvalGroupListGridCanEdit = false;
-        this.approvalGroupGridData =[]
+        this.approvalGroupGridData = [];
         this.warningMessage = "";
         this.domain.createNewDisable = false;
         this.domain.deleteDisable = true;
         this.domain.saveDataDisable = true;
         this.loadData();
-        let self1 = this
+        let self1 = this;
         $scope.$on('LANGUAGE_READY', function ( event ) {
             self1.vari = self.dataService.returnLanguage();
             self1.approvalGroupListGridConfig = self1.listGetGridConfig(self1);
         });
-        $scope.$on('RECORD_CHANGED', function( event ){
+        $scope.$on('RECORD_CHANGED', function( event ) {
             self1.changeSelectedRow();
-         });
-
-        this.mapSource = new DevExpress.data.DataSource({
-            store: this.domain.approvalGroupGridData,
-            paginate: false
         });
 
+        this.mapSource = new DevExpress.data.DataSource({
+            "store":    this.domain.approvalGroupGridData,
+            "paginate": false
+        });
     }
 
-    loadData(){
-        if(this.domain.approvalGroupGridData){
-            this.approvalGroupGridData = this.domain.approvalGroupGridData
+    loadData() {
+        if (this.domain.approvalGroupGridData) {
+            this.approvalGroupGridData = this.domain.approvalGroupGridData;
+        } else {
+            this.approvalGroupGridData = [];
         }
-        else{
-            this.approvalGroupGridData = []
-        }
-        this.approvalGroupListGridConfig = this.listGetGridConfig(this)
-        
+        this.approvalGroupListGridConfig = this.listGetGridConfig(this);
     }
 
     listGetGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.approvalGroupListService.getListGridColumns(this.vari[0]);
         gridConfig.scrolling = {
-            mode: 'virtual'
-        }
+            "mode": 'virtual'
+        };
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = (e) => {   
+        gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
-            superOnContentReady(e); 
+            superOnContentReady(e);
             let dataGrid = getGridInstance(self.approvalGroupListGridContainer);
 
-            if(this.domain.approvalGroupGridData.length > 0) {
+            if (this.domain.approvalGroupGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.domain.currentSelectedRecord;
                 let keys = dataGrid.getSelectedRowKeys();
-                if ( keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow,{})) ) {
+                if ( keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {})) ) {
                     e.component.selectRowsByIndexes(0);
                     let rowData = e.component.getSelectedRowsData(0)[0];
-                    if(rowData){
+                    if (rowData) {
                         this.domain.currentRecordIndex = 0;
                         this.domain.currentSelectedRecord = rowData;
                         this.domain.deleteDisable = (this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit);
@@ -81,48 +78,48 @@ class ApprovalGroupListController extends ApprovalGroupController {
                     this.changeSelectedRow();
                 }
 
-                self.mapSource.filter(filter ? filter: null);
-                self.mapSource.sort(sortOptions ? sortOptions:null);
+                self.mapSource.filter(filter ? filter : null);
+                self.mapSource.sort(sortOptions ? sortOptions : null);
 
                 self.domain.originalGridData = self.mapSource.store()._array;
 
                 let self_ = this;
-                if (filter || sortOptions){
+                if (filter || sortOptions) {
                     self_.mapSource.load()
-                    .done(function (items) {
-                        $log.info('My filtered datasource', items);
-                        self_.domain.originalGridData = items;
-                        if(!self_.domain.firstLoad){
-                            self_.domain.currentRecordIndex = 0;
-                            self_.setRecord(( self.domain.originalGridData[self_.domain.currentRecordIndex]), self.parentScope);
-                            self_.changeSelectedRow();
-                        }
-                        else{
-                            self_.domain.firstLoad = false;
-                        }
-                    });
+                        .done(function (items) {
+                            $log.info('My filtered datasource', items);
+                            self_.domain.originalGridData = items;
+                            if (!self_.domain.firstLoad) {
+                                self_.domain.currentRecordIndex = 0;
+                                self_.setRecord(( self.domain.originalGridData[self_.domain.currentRecordIndex]), self.parentScope);
+                                self_.changeSelectedRow();
+                            } else {
+                                self_.domain.firstLoad = false;
+                            }
+                        });
                 }
             }
-        }
+        };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            this.domain.currentSelectedRecord = e.data
+            this.domain.currentSelectedRecord = e.data;
             this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
             this.changeSelectedRow();
             if (gridDoubleClick(e)) {
-                this.$state.go("app.approvalgroup.approvalgroupformview.ncloginidrelation");
+                this.$state.go("app.approvalgroup.approvalgroupformview.amloginidrelation");
             }
-        }
+        };
         gridConfig.stateStoring = initGridStateStoring(self, self.approvalGroupListGridContainer, self.approvalGroupListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.approvalGroupListGridContainer, self.approvalGroupListGenericName, self.gridConfigList, self.vari[0]);
-        }
+        };
         return gridConfig;
     }
 
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.approvalGroupListGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedRecord, false);
+        dataGrid.navigateToRow(this.domain.currentSelectedRecord);
         this.domain.deleteDisable = (this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit);
     }
 }

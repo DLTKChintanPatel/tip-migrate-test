@@ -399,6 +399,21 @@ class GtProcessListController extends GtProcessController {
         let dataGrid = getGridInstance( this.gtProcessGridContainer );
         dataGrid.selectRows( [ this.domain.gtSelectRow ], false );
     }
+
+    cleanup(eventType, event) {
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        switch (eventType) {
+            case "stateChange":
+                $log.info("goingtostate=", super.getGoingToState());
+                if (!super.getGoingToState().includes("app.gtprocess")) {
+                    this.clearStatusList();
+                }
+                doLogout = false;
+                break;
+        }
+        return doLogout;
+    }
 }
 
 export default GtProcessListController;

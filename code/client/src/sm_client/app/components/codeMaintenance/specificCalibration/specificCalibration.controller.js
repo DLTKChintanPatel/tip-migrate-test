@@ -1,4 +1,4 @@
-// LINT_TAG 9BC304023180FBCC34E3926DA39D9D1AA36AA50CBECE8180E2715C5891D73196
+// LINT_TAG BD3D2643A005D4DD5DDE5B1514B2784674D772CF49F2A01E15320026935274F2
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -7,6 +7,7 @@ import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetN
 class SpecificCalibrationController extends ComponentController {
     constructor ( name, dataService, specificcalibrationdomain, specificCalibrationService, $state, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
         super( name, dataService, $state, $q, $scope );
+        this.$scope = $scope;
         this.domain = specificcalibrationdomain;
         this.specificCalibrationService = specificCalibrationService;
         this.messageDialogBoxService = messageDialogBoxService;
@@ -14,6 +15,9 @@ class SpecificCalibrationController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.critCodeScope = $scope;
         this.$state = $state;
+        this.domain.requiredToolsList = [];
+        this.domain.requiredToolChanged = false;
+        this.domain.saveDisable = false;
         this.vari = this.dataService.returnLanguage();
         if ($stateParams && $stateParams.accessType) {
             this.domain.accessType = $stateParams.accessType;
@@ -27,6 +31,12 @@ class SpecificCalibrationController extends ComponentController {
 
     showWarningMessage(msg, decision) {
         return this.messageDialogBoxService.show(this.getVariMessage(msg), decision);
+    }
+
+    isSaveDisabled () {
+        let mySaveDisabled = this.domain.saveDataDisable || this.domain.requiredToolChanged;
+        $log.info('mySaveDisabled', mySaveDisabled);
+        return mySaveDisabled;
     }
 
     getIpSetup () {
@@ -271,6 +281,7 @@ class SpecificCalibrationController extends ComponentController {
         if (useHist) {
             params.useHist = useHist;
         }
+        params.requiredToolsList = this.domain.requiredToolsList;
         //this.specificCalibrationService.SaveOrUpdateSpecificCalibration( params ).then( data =>{
         this.specificCalibrationService.SaveOrUpdateSpecificCalibration( params ).then( data =>{
             $log.info( "saveDataToDb result: ", data );

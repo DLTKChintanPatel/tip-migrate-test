@@ -71,13 +71,13 @@
                 <div class="col-md-8 col-sm-12">
                     <div class="row" id="radioset">
                         <div class="col-md-3 col-sm-6">
-                            <input type="radio" id="radio2" ng-model="vm.domain.currentSelectedRecord.exportType" name="radio" value="P" ng-disabled="vm.isScreenReadOnly"><label>{{vm.vari[0].PERMANENT_EXPORT}}</label>
+                            <input type="radio" id="radio2" ng-model="vm.domain.currentSelectedRecord.exportType" ng-change="vm.dataModified()" name="radio" value="P" ng-disabled="vm.isScreenReadOnly"><label>{{vm.vari[0].PERMANENT_EXPORT}}</label>
                         </div>
                         <div class="col-md-3 col-sm-6">
-                            <input type="radio" id="radio3" ng-model="vm.domain.currentSelectedRecord.exportType" name="radio" value="T" ng-disabled="vm.isScreenReadOnly"><label>{{vm.vari[0].TEMPORARY_EXPORT}}</label>
+                            <input type="radio" id="radio3" ng-model="vm.domain.currentSelectedRecord.exportType" ng-change="vm.dataModified()" name="radio" value="T" ng-disabled="vm.isScreenReadOnly"><label>{{vm.vari[0].TEMPORARY_EXPORT}}</label>
                         </div>
                         <div class="col-md-3 col-sm-6">
-                            <input type="radio" id="radio4" ng-model="vm.domain.currentSelectedRecord.exportType" name="radio" value="I" ng-disabled="vm.isScreenReadOnly"><label>{{vm.vari[0].TEMPORARY_IMPORT}}</label>
+                            <input type="radio" id="radio4" ng-model="vm.domain.currentSelectedRecord.exportType" ng-change="vm.dataModified()" name="radio" value="I" ng-disabled="vm.isScreenReadOnly"><label>{{vm.vari[0].TEMPORARY_IMPORT}}</label>
                         </div>
                     </div>
                 </div>

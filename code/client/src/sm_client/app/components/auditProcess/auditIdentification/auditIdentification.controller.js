@@ -368,7 +368,7 @@ class AuditIdentificationController extends AuditProcessController {
                 }
                 let combinedArrayOfAllSection = [ this.criticalView, this.standardView, this.adminDrawerView ];
                 this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-                this.lookUpUIElementById["4"].elementType = this.userData.restrictSupplier ? "dropdown" : "searchableinput"; //for Supplier
+                this.lookUpUIElementById[4].elementType = this.userData.restrictSupplier ? "dropdown" : "searchableinput"; //for Supplier
                 this.assingViewDataSources(this.criticalView, this.standardView, this.adminDrawerView);
                 this.applyMenuItemAccess();
                 this.enableDisableFields();

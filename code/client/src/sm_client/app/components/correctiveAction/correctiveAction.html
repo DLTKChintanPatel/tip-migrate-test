@@ -279,7 +279,7 @@
                             <button class="btn" title="Back" ng-disabled="!vm.allowCaSubscriptionPrev()" ng-click="vm.prevCaSubscription()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
                             <button class="btn" title="Forward" ng-disabled="!vm.allowCaSubscriptionNext()" ng-click="vm.nextCaSubscription()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
                             <button class="btn" title="End" ng-disabled="!vm.allowCaSubscriptionLast()" ng-click="vm.lastCaSubscription()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-                            <button class="btn" title="New" ng-disabled="!vm.canCreateCaSubscription()" ng-click="vm.createCaSubscription()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+                            <button class="btn" title="New" ng-disabled="!vm.canCreateCaSubscription()" ng-click="vm.createCaSubscription(true)"><i class="glyphicon glyphicon-plus noMargin"></i></button>
                             <button class="btn" title="Delete" ng-disabled="!vm.canDeleteCaSubscription()" ng-click="vm.deleteCaSubscription()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                             <button class="btn" title="Save" ng-disabled="!vm.canSaveCaSubscription()" ng-click="vm.saveCaSubscription()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                             <button class="btn" title="Cancel" ng-disabled="!vm.canCancelCaSubscription()" ng-click="vm.cancelCaSubscriptionChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>

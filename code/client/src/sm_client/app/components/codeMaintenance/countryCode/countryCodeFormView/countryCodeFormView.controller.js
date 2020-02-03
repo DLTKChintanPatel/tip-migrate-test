@@ -1,4 +1,4 @@
-// LINT_TAG 648229B2D0051902A014D22B18403B4A3BACE9FFE7094DDEB4D6959D621708E4
+// LINT_TAG DB2B609E42C4ADF729609601B1276A898FA6370E1BBA3AE30AF282660E1A48B9
 'use strict';
 import $log from 'hlog';
 import CountryCodeController from '../countryCode.controller'
@@ -29,7 +29,7 @@ class CountryCodeFormViewController extends CountryCodeController {
         } );
 
         $scope.$on('COUNTRY_CODE_RECORD_CHANGED', function (event, arg) {
-            self.changeRecordTo(self.domain.currentSelectedRecord);
+            self.$state.go("app.codemaintenance.countrycode.countrycodelist");
         });
 
         $scope.$on('CANCEL_COUNTRY_CODE_CHANGES', function() {

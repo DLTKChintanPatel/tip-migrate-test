@@ -1340,6 +1340,9 @@ class GtProcessPmResultsController extends GtResultController {
                     if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
                         super.unlockRecord(this.domain.gtSelectRow.gtsn);
                     }
+                    if (!super.getGoingToState().includes("app.gtprocess")) {
+                        this.clearStatusList();
+                    }
                 }
                 doLogout = false;
                 break;

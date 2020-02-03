@@ -1,4 +1,4 @@
-// LINT_TAG 4F7413ECB8FBBACAB9B803B09BDE1747D06FD0CAD54B4C4EF9B7470DDDF04236
+// LINT_TAG 421EF6F2AE38DB4FF024EBE23C7C127A47B262F4067A07F5BB48F39B7688CE35
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -62,8 +62,10 @@ class ExportLicenseGridViewController extends ExportLicenseController {
         gridConfig.editing = {
             "mode": 'row'
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (self.domain.exportLicenseListGridData.length > 0) {
                 if ( keys.length == 0 &&  self.domain.currentSelectedRecord == null) {

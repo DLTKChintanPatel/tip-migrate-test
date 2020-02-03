@@ -1378,6 +1378,9 @@ class GtProcessCaliResultsController extends GtResultController {
                     }
                     this.domain.lockedByOther = false;
                     this.notificationService.unsubscribe("GT" + this.domain.gtSelectRow.gtsn + this.userData.businessUnit, this);
+                    if (!super.getGoingToState().includes("app.gtprocess")) {
+                        this.clearStatusList();
+                    }
                 }
                 doLogout = false;
                 break;

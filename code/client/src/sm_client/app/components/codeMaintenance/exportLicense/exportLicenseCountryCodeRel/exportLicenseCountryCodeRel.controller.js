@@ -1,4 +1,4 @@
-// LINT_TAG 7D1004C269D5AFD31198B97456CFC6BDDA3A7AD79376441EBD1EDE241D3333F3
+// LINT_TAG 1A40D5DB5292E9F4F228C5DD74112BFFDC2AC7EE514F2CD5A91CAC0E2C873FB5
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -439,10 +439,8 @@ class ExportLicenseCountryCodeRelController extends ExportLicenseController {
             this.selectMultiple = false;
             let datagrid = getGridInstance(this.countryCodeRelationListGridContainer);
             this.gridDataKey = datagrid.getKeyByRowIndex(index);
-            if (this.gridDataKey.acExportLicenseDetailPk == 0) {
-                angular.element("#countryCodeQuery").modal("show");
-                openCountryCodeFindForm(this, false);
-            }
+            angular.element("#countryCodeQuery").modal("show");
+            openCountryCodeFindForm(this, false);
         }
     }
 

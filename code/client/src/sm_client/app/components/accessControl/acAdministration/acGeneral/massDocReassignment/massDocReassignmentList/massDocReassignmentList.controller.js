@@ -1,4 +1,4 @@
-// LINT_TAG 87E5F9CC253915B440E7080AFC63A763FAAD41B81AE2B68C10F9796557FF6682
+// LINT_TAG D2782DA5E3BDB3721D8631431D201A691BF863A62DADBB7BB2B7B4A3FB62C0D6
 'use strict';
 import $log from 'hlog';
 import MassDocReassignmentController from '../massDocReassignment.controller';
@@ -233,6 +233,7 @@ class MassDocReassignmentListController extends MassDocReassignmentController {
             "newAuthor":     this.domain.newAuthor,
             "businessUnit":  this.userData.businessUnit
         };
+        let self = this;
         this.massDocReassignmentListService.updateMassRecReassignment(params).then(data =>{
             if (data.message) {
                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -240,7 +241,7 @@ class MassDocReassignmentListController extends MassDocReassignmentController {
             } else {
                 if (data.docList) {
                     for (let i = 0;i < selectedRowDataList.length;i++) {
-                        this.domain.currentGridResults[this.domain.currentGridResults.indexOf(selectedRowDataList[i])] = data.docList[i];
+                        self.massDocReassignmentList[self.massDocReassignmentList.indexOf(selectedRowDataList[i])] = data.docList[i];
                     }
                 }
             }

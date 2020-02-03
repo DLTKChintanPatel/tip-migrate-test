@@ -1,4 +1,4 @@
-// LINT_TAG 355ED633C775113B6E6C3BB810D666AFE47F86BCD8431A29D14329AE3E119E1E
+// LINT_TAG E640D9E9323AE8AD09C69CC5AD659F774548C3226A016CE6C1FA36BAD5C1A25F
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -29,7 +29,10 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
 
         this.searchOnAssetType = "assetNumber";
         this.reqToolsDuplicateWarning = "";
+        this.domain.requiredToolsList = [];
         this.requiredToolsEdit = false;
+        this.domain.requiredToolChanged = false;
+
         this.customEditField = {};
         this.toolNumberBtnDisable = {
             "add":    true,
@@ -66,7 +69,9 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
 
         $scope.$on( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function ( event, arg ) {
             self.isDataModified = false;
+            self.domain.requiredToolChanged = false;
             self.domain.customDataEdited = false;
+            self.cancelEdit();
             self.emptyDescriptionFields();
             self.loadDataOnScreen();
         } );
@@ -257,26 +262,10 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         return property == "T" ? true : false;
     }
 
-    getRequiredToolsGridList(record) {
-        let params = {
-            "critSn":       0,
-            "critCode":     record.critCode,
-            "critRev":      record.critRev,
-            "businessUnit": record.businessUnit
-        };
-        this.ipCommonCriteriaDetailService.getRequiredToolsGridList(params).then(res => {
-            if (res.message) {
-                this.showWarningMessage(res.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else {
-                this.requiredToolsList = res.ipCritRequiredToolsList ? res.ipCritRequiredToolsList : [];
-            }
-        });
-    }
-
     assetNumberFindFormGridClickOK(selectedRows) {
         angular.element('#assetNumberQuery').modal("hide");
         if (selectedRows && selectedRows.length > 0) {
-            if (this.requiredToolsList.filter((data)=> {
+            if (this.domain.requiredToolsList.filter((data)=> {
                 return data.assetName === selectedRows[0].toolNum;
             }).length > 0) {
                 this.reqToolsDuplicateWarning = this.vari[0].THE_SELECTED_ASSET_NUMBER_ALREADY_EXISTS;
@@ -285,13 +274,14 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             }
             this.customEditField.assetName = selectedRows[0].toolNum;
             this.assetRecordType = 'N';
+            this.domain.requiredToolChanged = true;
         }
     }
 
     assetFamilyFindFormGridClickOK(selectedRows) {
         angular.element('#assetFamilyQuery').modal("hide");
         if (selectedRows && selectedRows.length > 0) {
-            if (this.requiredToolsList.filter((data)=> {
+            if (this.domain.requiredToolsList.filter((data)=> {
                 return data.assetName === selectedRows[0].toolFamily;
             }) > 0) {
                 angular.element("#riRecordToolsWarning").modal("show");
@@ -299,6 +289,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             }
             this.customEditField.assetName = selectedRows[0].toolFamily;
             this.assetRecordType = 'F';
+            this.domain.requiredToolChanged = true;
         }
     }
 
@@ -380,6 +371,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                 this.toolNumberBtnDisable.delete = true;
                 this.toolNumberBtnDisable.save = false;
                 this.toolNumberBtnDisable.cancel = false;
+                this.domain.requiredToolChanged = true;
             }
         };
         //Setup the data items
@@ -393,6 +385,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
     }
 
     addNewRequiredTool() {
+        this.domain.requiredToolChanged = true;
         this.toolNumberBtnDisable.add = true;
         this.toolNumberBtnDisable.delete = true;
         this.toolNumberBtnDisable.save = false;
@@ -400,11 +393,13 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.customEditField.assetName = "";
         let datagrid = getGridInstance(this.requiredToolsGridContainer);
         datagrid.addRow();
+        this.domain.saveDataDisable = true;
     }
 
     deleteRequiredTool() {
-        this.requiredToolsList.splice(this.reToolsEditRowIndex, 1);
-        if (this.requiredToolsList.length == 0) this.toolNumberBtnDisable.delete = true;
+        this.domain.requiredToolChanged = false;
+        this.domain.requiredToolsList.splice(this.reToolsEditRowIndex, 1);
+        if (this.domain.requiredToolsList.length == 0) this.toolNumberBtnDisable.delete = true;
         if (this.critRecord.minimumNumberToolsRequired > 0) {
             this.critRecord.minimumNumberToolsRequired = this.critRecord.minimumNumberToolsRequired - 1;
         }
@@ -415,16 +410,16 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             let NewRecord = {};
             NewRecord.assetName = this.customEditField.assetName;
             NewRecord.assetType = this.assetRecordType;
-            this.requiredToolsList.push(angular.copy(NewRecord));
+            this.domain.requiredToolsList.push(angular.copy(NewRecord));
             this.customEditField.assetName = '';
             this.assetRecordType = '';
-            if (this.critRecord.minimumNumberToolsRequired < this.requiredToolsList.length) {
+            if (this.critRecord.minimumNumberToolsRequired < this.domain.requiredToolsList.length) {
                 this.critRecord.minimumNumberToolsRequired = this.critRecord.minimumNumberToolsRequired + 1;
             }
         } else {
             this.requiredToolsEdit = false;
-            this.requiredToolsList[this.reToolsEditRowIndex].assetName = this.customEditField.assetName;
-            this.requiredToolsList[this.reToolsEditRowIndex].assetType = this.assetRecordType;
+            this.domain.requiredToolsList[this.reToolsEditRowIndex].assetName = this.customEditField.assetName;
+            this.domain.requiredToolsList[this.reToolsEditRowIndex].assetType = this.assetRecordType;
         }
         this.cancelEdit();
         this.dataChanged();
@@ -437,6 +432,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.toolNumberBtnDisable.delete = false;
         this.toolNumberBtnDisable.save = true;
         this.toolNumberBtnDisable.cancel = true;
+        this.domain.requiredToolChanged = false;
     }
 
     // enableDisableFrequencyFields () {
@@ -717,7 +713,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         }
     }
 
-    requiredToolChanged () {
+    handleRequiredToolChanged () {
         if ( this.critRecord.toolNumbersRequired == "T" ) {
             this.critRecord.minimumNumberToolsRequired = 1;
             this.isToolNumberDisable = false;
@@ -850,7 +846,6 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             if ( this.isDataModified && !this.isScreenReadOnly ) {
                 // this.assignBooleanFieldToStringProperty();
                 // this.critRecord.dateExpires = this.dateToFrmtDate( this.critRecord.dateExpires );
-                this.critRecord.requiredToolsList = this.requiredToolsList;
                 this.ipcommoncriteriadomain.modifiedCritRecord = this.critRecord;
             } else {
                 this.ipcommoncriteriadomain.modifiedCritRecord = this.ipcommoncriteriadomain.modifiedCritRecord ? this.ipcommoncriteriadomain.modifiedCritRecord : null;
@@ -940,7 +935,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.instructionAttachSettings.attachmentGrp = 0;
         this.visibleAttachmentSettings.attachmentGrp = 0;
         this.isToolNumberDisable = true;
-        this.requiredToolsList = [];
+        this.domain.requiredToolsList = [];
         //$( "#instructionsMemo" ).html( "" );
         this.critRecord.instText = "";
         this.emptyDescriptionFields();
@@ -1237,7 +1232,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                if ( this.checkGoingToStateToSaveModifiedData() && ( this.isDataModified || this.ipcommoncriteriadomain.modifiedCritRecord ) ) {
+                if ( this.isDataModified || this.domain.requiredToolChanged ) {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     angular.element( '#ipCommonCriteriaDetailWarningModal' ).modal( 'show' );

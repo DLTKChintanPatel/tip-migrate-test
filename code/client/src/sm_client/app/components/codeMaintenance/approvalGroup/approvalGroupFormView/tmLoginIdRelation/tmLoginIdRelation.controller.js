@@ -1,4 +1,4 @@
-// LINT_TAG 4B1F7E427FCC4EDEB0BCECC6E047B52E782F517E94A35EAD48F4ADB37C89A76E
+// LINT_TAG 8C9CB815968E296B1575ED7DB70BE6DE43BFD369F7FFBB0FCFE59C46AEB911
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../../approvalGroup.controller';
@@ -28,6 +28,7 @@ class TmLoginIdRelationController extends ApprovalGroupController {
         if (this.domain.currentSelectedRecord) {
             this.loadTmLoginIdRelationGridData();
         }
+        this.getLoginIdInfoList();
         // this.getNcTypeList();
         this.relationDataEdited = false;
         this.relationNewRecord = false;
@@ -159,6 +160,9 @@ class TmLoginIdRelationController extends ApprovalGroupController {
 
     //Find Form Start
     openLoginIdFindForm(index) {
+        if (this.domain.screenIsViewOnly) {
+            return;
+        }
         let datagrid = getGridInstance(this.gridListContainer);
         this.gridKey = datagrid.getKeyByRowIndex(index);
         this.gridDataCopyBeforeInserting = angular.copy(this.tmLoginIdRelationGridData);
@@ -252,7 +256,9 @@ class TmLoginIdRelationController extends ApprovalGroupController {
             "mode":          'cell',
             "allowUpdating": true,
         };
+        var onContentReadySuper = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
+            onContentReadySuper(e);
             $log.info('onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0 && !self.newRec) {
@@ -347,7 +353,20 @@ class TmLoginIdRelationController extends ApprovalGroupController {
                                     'style': "text-transform: lowercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value ? e.value.toLowerCase() : '');
+                                    let loginId = e.value ? e.value.toLowerCase() : '';
+                                    options.setValue(loginId);
+                                    let loginInfo = self.loginIdLookUp.find(item => {
+                                        if (item.loginId === loginId) {
+                                            return item;
+                                        }
+                                    });
+                                    if (loginInfo) {
+                                        options.data.firstName = loginInfo.firstName;
+                                        options.data.lastName = loginInfo.lastName;
+                                    } else {
+                                        options.data.firstName = '';
+                                        options.data.lastName = '';
+                                    }
                                     self.dataModified(true, true);
                                 }
                             });
@@ -379,21 +398,21 @@ class TmLoginIdRelationController extends ApprovalGroupController {
             //         self.dataModified(true, true);
             //     };
             // }
-            if ( e.dataField == "useAsPrimary" ) {
+            if ( e.parentType === "dataRow" && e.dataField == "useAsPrimary" ) {
                 e.editorOptions.onValueChanged = function ( args ) {
                     $log.info( 'onValueChanged', args );
                     e.row.data.useAsPrimary = args.value == true ? 'T' : 'F';
                     self.dataModified(true, false);
                 };
             }
-            if ( e.dataField == "useAsEscalation" ) {
+            if ( e.parentType === "dataRow" && e.dataField == "useAsEscalation" ) {
                 e.editorOptions.onValueChanged = function ( args ) {
                     $log.info( 'onValueChanged', args );
                     e.row.data.useAsEscalation = args.value == true ? 'T' : 'F';
                     self.dataModified(true, false);
                 };
             }
-            if ( e.dataField == "appliesToApprovals" ) {
+            if ( e.parentType === "dataRow" && e.dataField == "appliesToApprovals" ) {
                 e.editorOptions.onValueChanged = function ( args ) {
                     $log.info( 'onValueChanged', args );
                     e.row.data.appliesToApprovals = args.value == true ? 'T' : 'F';
@@ -496,6 +515,32 @@ class TmLoginIdRelationController extends ApprovalGroupController {
         let currentDate = new Date();
         currentDate = this.dateToFrmtDate(currentDate);
         return currentDate;
+    }
+
+    isDeleteButtonDisabled() {
+        var datagrid = getGridInstance(this.gridListContainer);
+        var keys = datagrid ? datagrid.getSelectedRowKeys() : [];
+        return this.objectIsEmpty(this.domain.currentSelectedRecord) ||
+            this.relationDataEdited == true  ||
+            this.domain.screenIsViewOnly ||
+            this.disableDeleteButton ||
+            !this.tmLoginIdRelationGridData ||
+            this.tmLoginIdRelationGridData.length == 0 ||
+            keys.length == 0;
+    }
+
+    getLoginIdInfoList() {
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.getLoginIdList(params).then(data => {
+            if (data.data.message) {
+                this.warningMessage = data.data.message;
+                angular.element('#tmLoginIdRelationWarningModal').modal('show');
+            } else {
+                this.loginIdLookUp = data.data.loginIdList;
+            }
+        });
     }
 }
 

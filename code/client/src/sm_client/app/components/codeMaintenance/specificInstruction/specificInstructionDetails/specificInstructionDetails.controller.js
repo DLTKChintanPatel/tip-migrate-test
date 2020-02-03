@@ -569,6 +569,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     }
 
     loadSpecificInstrucion () {
+        this.specificInstructionRecord.specificInstruction = "";
         if ( this.specificInstructionRecord ) {
             let self = this;
             let specificInstrucionRequestDto = {
@@ -581,7 +582,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 this.specificInstructionDetailsService.getMemoText( specificInstrucionRequestDto )
                     .then( data => {
                         self.isSpecificInstructionCommentUpdated = false;
-                        self.specificInstructionRecord.specificInstruction = data.memoHtml;
+                        self.specificInstructionRecord.specificInstruction = angular.copy(data.memoHtml);
                         self.loadElements();
                         self.domain.cancelDataModified();
                     } );
@@ -915,7 +916,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             if (!existsInCapture) {
                 this.customDataCaptureView.push(elementToView);
             }
-            this.specificInstructionRecord.specificInstruction = this.specificInstructionRecord.specificInstruction.replace( '<span style="display:none">%&amp;@&amp;%</span>', '<span id="' + elementToView.elementId + '" class="customElement" contenteditable="false" ng-model="input"></span>' );
+            this.specificInstructionRecord.specificInstruction = this.specificInstructionRecord.specificInstruction.replace( '<span style="display:none">%&amp;@&amp;%</span>', '&nbsp<span id="' + elementToView.elementId + '" class="customElement" contenteditable="false" ng-model="input"></span>&nbsp' );
             setTimeout(() => {
                 let html = angular.element(`<span ng-repeat="element in vm.customDataCaptureView | filter:{elementId:${elementToView.elementId}}"><tipqaui element="element" lang="vm.vari[0]"></tipqaui></span>`);
                 let element = document.getElementById(elementToView.elementId);

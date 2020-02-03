@@ -1,4 +1,4 @@
-// LINT_TAG C0610531D038FB471D4A7234596A0D1EB40B6BCF601DF94C6C26E3D65CF81C59
+// LINT_TAG 17107BF85FFE48E382DD42F407C3DDD8A12B06862A577C6F75449B5F7A5740A
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -174,6 +174,8 @@ class ExportLicenseFormViewController extends ExportLicenseController {
                     this.currentSelecteAuditMemoText = data.data.text;
                 }
             });
+        } else {
+            this.currentSelecteAuditMemoText = "";
         }
     }
 
@@ -234,6 +236,10 @@ class ExportLicenseFormViewController extends ExportLicenseController {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getExportLicenseAuditGridColumns(this.vari[0]);
         gridConfig.height = 300;
+        gridConfig.paging = {
+            "enabled":  false,
+            "pageSize": 10
+        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
@@ -365,7 +371,7 @@ class ExportLicenseFormViewController extends ExportLicenseController {
                 } else {
                     this.auditExportLicenseRelations = data.data.exportLicenseRelations;
 
-                    this.auditLoginIdRelationListGridData = this.auditExportLicenseRelations ? this.auditExportLicenseRelations.filter(this.getCountryRecordsFromDomain) : [];
+                    this.auditLoginIdRelationListGridData = this.auditExportLicenseRelations ? this.auditExportLicenseRelations.filter(this.getLoginRecordsFromDomain) : [];
                     this.auditCountryCodeRelationList = this.auditExportLicenseRelations ? this.auditExportLicenseRelations.filter(this.getCountryRecordsFromDomain) : [];
                     this.auditUpperPartNumRelList = this.auditExportLicenseRelations ? this.auditExportLicenseRelations.filter(this.getUpperPartRecordsFromDomain) : [];
                     this.auditLowerPartNumRelList = this.auditExportLicenseRelations ? this.auditExportLicenseRelations.filter(this.getLowerPartRecordsFromDomain) : [];
@@ -451,7 +457,7 @@ class ExportLicenseFormViewController extends ExportLicenseController {
             },
             {
                 "alignment":    'center',
-                "dataField":    'partDescription',
+                "dataField":    'partDesc',
                 "allowEditing": false,
                 "caption":      lang.DESCRIPTION,
                 "cssClass":     'readonly'
@@ -510,7 +516,7 @@ class ExportLicenseFormViewController extends ExportLicenseController {
             },
             {
                 "alignment":    'center',
-                "dataField":    'partDescription',
+                "dataField":    'partDesc',
                 "allowEditing": false,
                 "caption":      lang.DESCRIPTION,
                 "cssClass":     'readonly'
@@ -594,6 +600,16 @@ class ExportLicenseFormViewController extends ExportLicenseController {
         return columns;
     }
 
+    scrollToSelectedListRow(dataGrid, rowIndex) {
+        if (rowIndex >= 0) {
+            let pgSize = dataGrid.pageSize();
+            let pageIndex = Math.floor(rowIndex / pgSize);
+            if (pageIndex !== dataGrid.pageIndex()) {
+                dataGrid.pageIndex(pageIndex);
+            }
+        }
+    }
+
     prevRecord() {
         if (this.auditExportLicenseGridData && this.auditExportLicenseGridData.length > 1 && this.currentAuditExportLicenseRecordIndex > 0) {
             this.currentAuditExportLicenseRecordIndex--;
@@ -641,6 +657,7 @@ class ExportLicenseFormViewController extends ExportLicenseController {
     updateGridRow() {
         let dataGrid = getGridInstance(this.auditExportLicenseGridContainer);
         dataGrid.selectRows(this.currentSelecteAuditExportLicenseRecord, false);
+        this.scrollToSelectedListRow(dataGrid, this.auditExportLicenseGridData.indexOf(this.currentSelecteAuditExportLicenseRecord));
     }
 
     updateDatesInRequestObject() {

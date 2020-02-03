@@ -1447,9 +1447,16 @@ class GtProcessToolCriteriaController extends GtProcessController {
                                 }
                                 this.domain.lockedByOther = false;
                                 this.notificationService.unsubscribe("GT" + this.domain.gtSelectRow.gtsn + this.userData.businessUnit, this);
+                                if (!super.getGoingToState().includes("app.gtprocess")) {
+                                    this.clearStatusList();
+                                }
                             }
                         });
                         break;
+                    } else {
+                        if (!super.getGoingToState().includes("app.gtprocess")) {
+                            this.clearStatusList();
+                        }
                     }
                 }
                 super.cleanup();

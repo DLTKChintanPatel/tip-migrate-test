@@ -100,10 +100,7 @@ class MotdDetailController extends MotdController {
         delete params.motd.expireDateValue;
         params.motd.expireDate = this.dateToFrmtDate(params.motd.expireDate);
         this.motdDetailService.saveOrUpdateMotd(params).then(data => {
-            if (data.message == "DUPLICATE_MESSAGE_OF_THE_DAY_TITLE") {
-                let warningMessage = this.vari[0].DUPLICATE_MESSAGE_OF_DAY_TITLE_EXIST;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else if (data.message) {
+            if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else if (data.motd) {
