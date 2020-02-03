@@ -1,4 +1,4 @@
-// LINT_TAG 5FDBC7212D13AD8C1830B5FBE288E0C8DE38F8102787CAF46678A3D4A6BE2FA1
+// LINT_TAG 2B65EFC72862290B16DC9B82EDC21764D3F06A93C5DFEA198D2FD9D5E43C2C62
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -156,6 +156,9 @@ class ExportLicenseController extends ComponentController {
             this.warningMessage = this.vari[0].PLEASE_ENTER_EXPORT_LICENSE;
             angular.element('#elWarningModal').modal('show');
         }
+
+        var duplicateParts = this.getDuplicateParts();
+        isValid = duplicateParts.length == 0;
         return isValid;
     }
 
@@ -296,6 +299,39 @@ class ExportLicenseController extends ComponentController {
 
     getReplacedWarningMessage(warningMessage, patterToBePlaced, dataValue) {
         return warningMessage.replace(patterToBePlaced, dataValue);
+    }
+
+    getDuplicateParts() {
+        var upperParts = this.domain.exportLicenseRelations.filter(this.getUpperPartRecordsFromDomain).map(x => x.partNumber);
+        var upperDuplicates = this.getDuplicateRecords(upperParts);
+        if (upperDuplicates.length > 0) {
+            this.warningMessage = this.vari[0].DUPLICATE_UPPER_PART_NUMBER_RECORDS_EXISTS;
+            this.warningMessage = this.warningMessage.replace("%1%", duplicateParts.join());
+            angular.element('#elWarningModal').modal('show');
+            return upperDuplicates;
+        }
+
+        var lowerParts = this.domain.exportLicenseRelations.filter(this.getLowerPartRecordsFromDomain).map(x => x.partNumber);
+        var lowerDuplicates = this.getDuplicateRecords(lowerParts);
+        if (lowerDuplicates.length > 0) {
+            this.warningMessage = this.vari[0].DUPLICATE_LOWER_PART_NUMBER_RECORDS_EXISTS;
+            this.warningMessage = this.warningMessage.replace("%1%", duplicateParts.join());
+            angular.element('#elWarningModal').modal('show');
+            return lowerDuplicates;
+        }
+
+        return null;
+    }
+
+    getDuplicateRecords(list) {
+        list.sort();
+        let results = [];
+        for (let i = 0; i < list.length - 1; i++) {
+            if (list[i + 1] == list[i]) {
+                results.push(list[i]);
+            }
+        }
+        return results;
     }
 }
 
