@@ -1,4 +1,4 @@
-// LINT_TAG C06F168F3E19024965CC489D9AD534BC1EE30DFEEAFDDE98B4ED7C4651860DF6
+// LINT_TAG 7C2CA0D2BAF901587D286B735E760768207D848ABCBD8B51D579268795DA71D3
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../approvalGroup.controller';
@@ -27,9 +27,9 @@ class ApprovalGroupListController extends ApprovalGroupController {
             self1.vari = self.dataService.returnLanguage();
             self1.approvalGroupListGridConfig = self1.listGetGridConfig(self1);
         });
-        $scope.$on('RECORD_CHANGED', function( event ){
+        $scope.$on('RECORD_CHANGED', function( event ) {
             self1.changeSelectedRow();
-         });
+        });
 
         this.mapSource = new DevExpress.data.DataSource({
             store: this.domain.approvalGroupGridData,
@@ -38,8 +38,8 @@ class ApprovalGroupListController extends ApprovalGroupController {
 
     }
 
-    loadData(){
-        if(this.domain.approvalGroupGridData){
+    loadData() {
+        if (this.domain.approvalGroupGridData) {
             this.approvalGroupGridData = this.domain.approvalGroupGridData
         }
         else{
@@ -57,22 +57,22 @@ class ApprovalGroupListController extends ApprovalGroupController {
         }
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = (e) => {   
+        gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
-            superOnContentReady(e); 
+            superOnContentReady(e);
             let dataGrid = getGridInstance(self.approvalGroupListGridContainer);
 
-            if(this.domain.approvalGroupGridData.length > 0) {
+            if (this.domain.approvalGroupGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
                 let lastSelectedRow = self.domain.currentSelectedRecord;
                 let keys = dataGrid.getSelectedRowKeys();
-                if ( keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow,{})) ) {
+                if ( keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {})) ) {
                     e.component.selectRowsByIndexes(0);
                     let rowData = e.component.getSelectedRowsData(0)[0];
-                    if(rowData){
+                    if (rowData) {
                         this.domain.currentRecordIndex = 0;
                         this.domain.currentSelectedRecord = rowData;
                         this.domain.deleteDisable = (this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit);
@@ -81,26 +81,26 @@ class ApprovalGroupListController extends ApprovalGroupController {
                     this.changeSelectedRow();
                 }
 
-                self.mapSource.filter(filter ? filter: null);
-                self.mapSource.sort(sortOptions ? sortOptions:null);
+                self.mapSource.filter(filter ? filter : null);
+                self.mapSource.sort(sortOptions ? sortOptions : null);
 
                 self.domain.originalGridData = self.mapSource.store()._array;
 
                 let self_ = this;
-                if (filter || sortOptions){
+                if (filter || sortOptions) {
                     self_.mapSource.load()
-                    .done(function (items) {
-                        $log.info('My filtered datasource', items);
-                        self_.domain.originalGridData = items;
-                        if(!self_.domain.firstLoad){
-                            self_.domain.currentRecordIndex = 0;
-                            self_.setRecord(( self.domain.originalGridData[self_.domain.currentRecordIndex]), self.parentScope);
-                            self_.changeSelectedRow();
+                        .done(function (items) {
+                            $log.info('My filtered datasource', items);
+                            self_.domain.originalGridData = items;
+                            if (!self_.domain.firstLoad) {
+                                self_.domain.currentRecordIndex = 0;
+                                self_.setRecord(( self.domain.originalGridData[self_.domain.currentRecordIndex]), self.parentScope);
+                                self_.changeSelectedRow();
                         }
                         else{
-                            self_.domain.firstLoad = false;
-                        }
-                    });
+                                self_.domain.firstLoad = false;
+                            }
+                        });
                 }
             }
         }
@@ -123,6 +123,7 @@ class ApprovalGroupListController extends ApprovalGroupController {
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.approvalGroupListGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedRecord, false);
+        dataGrid.navigateToRow(this.domain.currentSelectedRecord);
         this.domain.deleteDisable = (this.domain.currentSelectedRecord.businessUnit != this.userData.businessUnit);
     }
 }
