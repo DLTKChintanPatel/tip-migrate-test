@@ -1,4 +1,4 @@
-// LINT_TAG 75814473C3059A35894731FCAE31DD2A87E15F2A1C94DFB355D3492A5C805D8F
+// LINT_TAG B4AB45BA311C5C385CB0417AB5A5B6377A88AD85268B9DB8E77CD849EBD73D1D
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../../approvalGroup.controller';
@@ -159,6 +159,9 @@ class CaLoginIdRelationController extends ApprovalGroupController {
 
     //Find Form Start
     openLoginIdFindForm(index) {
+        if (this.domain.screenIsViewOnly) {
+            return;
+        }
         let datagrid = getGridInstance(this.gridListContainer);
         this.gridKey = datagrid.getKeyByRowIndex(index);
         this.gridDataCopyBeforeInserting = angular.copy(this.caLoginIdRelationGridData);
