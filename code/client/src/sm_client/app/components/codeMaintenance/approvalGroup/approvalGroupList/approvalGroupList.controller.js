@@ -1,4 +1,4 @@
-// LINT_TAG 7C2CA0D2BAF901587D286B735E760768207D848ABCBD8B51D579268795DA71D3
+// LINT_TAG FEEE0E2866BA7A610BD959F80EC248F4D172E3D60D68BF066944447367C44F1B
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../approvalGroup.controller';
@@ -16,13 +16,13 @@ class ApprovalGroupListController extends ApprovalGroupController {
         this.approvalGroupListGridContainer = this.enums.APPROVAL_GROUP_LIST_GRID_CONTAINER;
         this.approvalGroupListGenericName = this.enums.APPROVAL_GROUP_LIST_GENERIC_NAME;
         this.approvalGroupListGridCanEdit = false;
-        this.approvalGroupGridData =[]
+        this.approvalGroupGridData = [];
         this.warningMessage = "";
         this.domain.createNewDisable = false;
         this.domain.deleteDisable = true;
         this.domain.saveDataDisable = true;
         this.loadData();
-        let self1 = this
+        let self1 = this;
         $scope.$on('LANGUAGE_READY', function ( event ) {
             self1.vari = self.dataService.returnLanguage();
             self1.approvalGroupListGridConfig = self1.listGetGridConfig(self1);
@@ -32,29 +32,26 @@ class ApprovalGroupListController extends ApprovalGroupController {
         });
 
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.domain.approvalGroupGridData,
-            paginate: false
+            "store":    this.domain.approvalGroupGridData,
+            "paginate": false
         });
-
     }
 
     loadData() {
         if (this.domain.approvalGroupGridData) {
-            this.approvalGroupGridData = this.domain.approvalGroupGridData
+            this.approvalGroupGridData = this.domain.approvalGroupGridData;
+        } else {
+            this.approvalGroupGridData = [];
         }
-        else{
-            this.approvalGroupGridData = []
-        }
-        this.approvalGroupListGridConfig = this.listGetGridConfig(this)
-        
+        this.approvalGroupListGridConfig = this.listGetGridConfig(this);
     }
 
     listGetGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.approvalGroupListService.getListGridColumns(this.vari[0]);
         gridConfig.scrolling = {
-            mode: 'virtual'
-        }
+            "mode": 'virtual'
+        };
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -96,27 +93,26 @@ class ApprovalGroupListController extends ApprovalGroupController {
                                 self_.domain.currentRecordIndex = 0;
                                 self_.setRecord(( self.domain.originalGridData[self_.domain.currentRecordIndex]), self.parentScope);
                                 self_.changeSelectedRow();
-                        }
-                        else{
+                            } else {
                                 self_.domain.firstLoad = false;
                             }
                         });
                 }
             }
-        }
+        };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
-            this.domain.currentSelectedRecord = e.data
+            this.domain.currentSelectedRecord = e.data;
             this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
             this.changeSelectedRow();
             if (gridDoubleClick(e)) {
                 this.$state.go("app.approvalgroup.approvalgroupformview.amloginidrelation");
             }
-        }
+        };
         gridConfig.stateStoring = initGridStateStoring(self, self.approvalGroupListGridContainer, self.approvalGroupListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.approvalGroupListGridContainer, self.approvalGroupListGenericName, self.gridConfigList, self.vari[0]);
-        }
+        };
         return gridConfig;
     }
 
