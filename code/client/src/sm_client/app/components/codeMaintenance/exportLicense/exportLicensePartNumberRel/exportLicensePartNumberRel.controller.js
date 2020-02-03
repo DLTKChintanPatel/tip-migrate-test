@@ -1,4 +1,4 @@
-// LINT_TAG 5FA59E38F203020F357287359017626DDCB460AB7C8DEDA3FA8036ADBD64D2FA
+// LINT_TAG DF8BB81C1CADB48B9A5C29D28A1C5BB8EFFF9E65B7D09432D50165A7F33EC4AB
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from '../exportLicense.controller';
@@ -364,22 +364,23 @@ class ExportLicensePartNumberRelController extends ExportLicenseController {
 
     openGridSinglePartNumberFieldModal() {
         this.selectMultiple = true;
+        this.isFromLower = false;
         openPartNumberFindForm(this, true);
     }
 
     openGridMultiplePartNumberFieldModal() {
         this.selectMultiple = true;
+        this.isFromLower = false;
         openPartNumberFindForm(this, false);
     }
 
     openGridUpperPartFieldModal(index) {
         if (!this.isScreenReadOnlyGrid) {
             this.selectMultiple = false;
+            this.isFromLower = false;
             let datagrid = getGridInstance(this.partNumberRelationListGridContainer);
             this.gridDataKey = datagrid.getKeyByRowIndex(index);
-            if (this.gridDataKey.acExportLicenseDetailPk == 0) {
-                openPartNumberFindForm(this, false);
-            }
+            openPartNumberFindForm(this, false);
         }
     }
 
@@ -867,11 +868,9 @@ class ExportLicensePartNumberRelController extends ExportLicenseController {
         if (!this.isScreenReadOnlyGrid) {
             let datagrid = getGridInstance(this.lowerPartNumberRelationListGridContainer);
             this.gridDataKey = datagrid.getKeyByRowIndex(index);
-            if (this.gridDataKey.acExportLicenseDetailPk == 0) {
-                openPartNumberFindForm(this, true);
-                this.selectMultiple = false;
-                this.isFromLower = true;
-            }
+            openPartNumberFindForm(this, true);
+            this.selectMultiple = false;
+            this.isFromLower = true;
         }
     }
 
