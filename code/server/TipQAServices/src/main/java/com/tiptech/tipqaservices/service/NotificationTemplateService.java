@@ -33,6 +33,8 @@ import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.ApprovalGroupToLoginDTO;
+import com.tiptech.tipqadatamodel.dto.CaSubscriptionInfoDTO;
+import com.tiptech.tipqadatamodel.dto.CaSubscriptionListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.EmailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcSubscriptionInfoDTO;
@@ -451,6 +453,20 @@ public class NotificationTemplateService {
         }
     }
     
+    private void getCaSubscriptions(long casn, String bu, Set<String> subLogins, Map<String,String> emailByLogin, Map<String,String> nameByLogin  ) {
+        CaSubscriptionListRequestDTO req = new CaSubscriptionListRequestDTO();
+        req.setCasn(casn);
+        req.setBusinessUnit(bu);
+        List<CaSubscriptionInfoDTO> subscriptions = subscriptionDAO.getCaSubscriptionList(null, req);
+        for(CaSubscriptionInfoDTO dto : subscriptions) {
+            String login = dto.getLoginId();
+            subLogins.add(login);
+            emailByLogin.put(login, dto.getEmail());
+            String fullName = StringHelper.getConcatenatedString(dto.getFirstName(), dto.getLastName());
+            nameByLogin.put(login, fullName);
+        }
+    }
+    
     private boolean buildEmailStrings(List<String> emails, StringBuilder sb1, StringBuilder sb2, int limit) {
         boolean result = true;
         for (String email : emails) {
@@ -797,6 +813,8 @@ public class NotificationTemplateService {
                     }
                 }
             }
+            
+            getCaSubscriptions(caRecord.getCasn(), caRecord.getBusinessUnit(), ccLogins, emailByLogin, nameByLogin);
             
             if (StringUtils.isNotEmpty(ccLoginId)) {
                 if (TipUtils.isApprovalGroup(ccLoginId)) {
@@ -1642,7 +1660,7 @@ public class NotificationTemplateService {
                 }
             }
             
-            getNcSubscriptions(amRecord.getAmsn(), amRecord.getBusinessUnit(), ccLogins, emailByLogin, nameByLogin);
+//            getNcSubscriptions(amRecord.getAmsn(), amRecord.getBusinessUnit(), ccLogins, emailByLogin, nameByLogin);
             
             if (StringUtils.isNotEmpty(ccLoginId)) {
                 if (TipUtils.isApprovalGroup(ccLoginId)) {
