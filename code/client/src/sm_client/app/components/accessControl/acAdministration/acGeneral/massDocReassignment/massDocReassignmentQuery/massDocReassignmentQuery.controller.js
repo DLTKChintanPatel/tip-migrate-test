@@ -1,4 +1,4 @@
-// LINT_TAG C3939F0B9206D9CE75C84DA85014EEDE2FF26B10CB53303089844234C5700B1B
+// LINT_TAG B2BB896886A2F467248EA59273D336C0A285E89A3AE88363691819319BE2D853
 'use strict';
 import $log from 'hlog';
 import MassDocReassignmentController from '../massDocReassignment.controller';
@@ -134,9 +134,11 @@ class MassDocReassignmentQueryController extends MassDocReassignmentController {
         this.initializeVariables();
     }
 
-    openLoginIdFindFormModal(){
-        angular.element("#loginIdQuery").modal("show");
-        openLoginIdFindForm(this, false);
+    openLoginIdFindFormModal() {
+        if (this.domain.queryObject.queryBy == 'AUTHOR') {
+            angular.element("#loginIdQuery").modal("show");
+            openLoginIdFindForm(this, false);
+        }
     }
 
     loginIdFindFormGridClickOK(selectedRowData){
@@ -146,8 +148,10 @@ class MassDocReassignmentQueryController extends MassDocReassignmentController {
         }
     }
 
-    openAssignedToFindForm(){
-        openPersonApprovalGroupModal(this, "MASS_DOC_REASSIGNMENT", false, false);
+    openAssignedToFindForm() {
+        if (this.domain.queryObject.queryBy == 'ASSIGNED') {
+            openPersonApprovalGroupModal(this, "MASS_DOC_REASSIGNMENT", false, false);
+        }
     }
 
     approvalGroupFindFormGridClickOK(assignedToValue){
