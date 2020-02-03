@@ -4,7 +4,7 @@
             <h4>{{ vm.vari[0].EXPORT_LICENSE}}</h4>
         </div>
         <div class="col-sm-3">
-            <span ng-if="vm.domain.currentSelectedRecord.rstatus == 'I'">
+            <span ng-if="vm.domain.currentSelectedRecord.rstatus == 'I' && !vm.domain.viewOnly">
                 <button class="btn btn-primary btn-md" type="button" ng-click="vm.reactivate()">{{vm.vari[0].REACTIVATE}}</button>
             </span>
         </div>
