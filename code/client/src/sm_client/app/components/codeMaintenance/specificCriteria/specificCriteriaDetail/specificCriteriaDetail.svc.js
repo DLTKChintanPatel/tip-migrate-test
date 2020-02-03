@@ -1,4 +1,4 @@
-// LINT_TAG 52A1104A26ACACEA41838435B128D7E2BA96084B129739009EA47AC4796CF1F4
+// LINT_TAG 21BBE8EAF4A1370650E3FB6C78A44B9750F1E890FA517FF9008558AABD9EE6B5
 'use strict';
 
 class specificCriteriaListService {
@@ -347,10 +347,6 @@ class specificCriteriaListService {
 
     addNewRequiredTool() {
 
-    }
-
-    getRequiredToolsGridList(params) {
-        return this.dataService.getIpCriteriaReqToolList(params).then(result => result.data);
     }
 
     static factory ( dataService ) {

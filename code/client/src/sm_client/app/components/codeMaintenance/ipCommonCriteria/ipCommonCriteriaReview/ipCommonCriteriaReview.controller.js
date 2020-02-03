@@ -1,4 +1,4 @@
-// LINT_TAG 87ABC716C2C31D502A0A1DAE33FEF34446390F8A14FA2339B6F9D0CD8CFDD2D0
+// LINT_TAG EDAFB46C1A1DE7AF7D7C20EFBB97C05728A9CCE811666AF98A10EB424D830DF0
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -66,6 +66,8 @@ class IpCommonCriteriaReviewController extends IpCommonCriteriaController {
                 let reviewApprComments = (this.critRecord.reviewText) ? this.critRecord.reviewText : "";
                 // $( "#reviewApprovalComments" ).html( reviewApprComments );
             }
+
+            this.getRequiredToolsGridList(this.critRecord);
         }
         this.manageScreenAccess();
         setTimeout( function () {

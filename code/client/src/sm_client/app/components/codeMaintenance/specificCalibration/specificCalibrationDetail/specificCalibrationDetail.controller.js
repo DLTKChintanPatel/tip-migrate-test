@@ -1,4 +1,4 @@
-// LINT_TAG 78DCDD057BA580072066EE6624A505876CAAA685236CCDD54DC9F2B4B16C4EEF
+// LINT_TAG B0BFAA4F32CBA866C4A9100C37546221FE9442D4553284ABF9479367D7A32C6B
 'use strict';
 import $log from 'hlog';
 import SpecificCalibrationController from '../specificCalibration.controller';
@@ -46,8 +46,9 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
         this.searchOnAssetNumber = true;
         this.searchOnAssetFamily = false;
         this.requiredToolsEdit = false;
+        this.specificcalibrationdomain.requiredToolChanged = false;
         this.customEditField = {};
-        this.requiredToolsList = [];
+        this.specificcalibrationdomain.requiredToolsList = [];
         this.warningMessage = "";
 
         this.requiredToolsGridContainer = this.enums.REQUIRED_TOOLS_GRID_CONTAINER;
@@ -82,8 +83,12 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
 
         $scope.$on( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function ( event, arg ) {
             self.isDataModified = false;
+            self.specificcalibrationdomain.requiredToolChanged = false;
+            self.specificcalibrationdomain.customDataEdited = false;
+            self.cancelEdit();
             self.emptyDescriptionFields();
             self.loadDataOnScreen();
+            self.updateSaveDisable();
         } );
 
         //this.frequencyTypeList = [ "", "D", "W", "M", "Y" ];
@@ -126,6 +131,12 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
                 self.dataChanged();
             }
         } );
+
+        this.updateSaveDisable();
+    }
+
+    updateSaveDisable () {
+        // this.specificcalibrationdomain.saveDisable = this.specificcalibrationdomain.saveDataDisable || this.specificcalibrationdomain.requiredToolChanged;
     }
 
     getRequiredToolsGridList(critRecord) {
@@ -139,8 +150,8 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
             if (res.message) {
                 this.showWarningMessage(res.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                this.requiredToolsList = res.gtCritRequiredTools ? res.gtCritRequiredTools : [];
-                this.toolNumberBtnDisable.delete = !this.critRecord || this.critRecord.toolNumbersRequired === 'F' || this.requiredToolsList.length == 0;
+                this.specificcalibrationdomain.requiredToolsList = res.gtCritRequiredTools ? res.gtCritRequiredTools : [];
+                this.toolNumberBtnDisable.delete = !this.critRecord || this.critRecord.toolNumbersRequired === 'F' || this.specificcalibrationdomain.requiredToolsList.length == 0;
             }
         });
     }
@@ -148,7 +159,7 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
     assetNumberFindFormGridClickOK(selectedRows) {
         angular.element('#assetNumberQuery').modal("hide");
         if (selectedRows && selectedRows.length > 0) {
-            if (this.requiredToolsList.filter((data)=> {
+            if (this.specificcalibrationdomain.requiredToolsList.filter((data)=> {
                 return data.assetName === selectedRows[0].toolNum;
             }).length > 0) {
                 this.showWarningMessage("THE_SELECTED_ASSET_NUMBER_ALREADY_EXISTS", this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -156,13 +167,15 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
             }
             this.customEditField.assetName = selectedRows[0].toolNum;
             this.assetRecordType = 'N';
+            this.specificcalibrationdomain.requiredToolChanged = true;
+            this.updateSaveDisable();
         }
     }
 
     assetFamilyFindFormGridClickOK(selectedRows) {
         angular.element('#assetFamilyQuery').modal("hide");
         if (selectedRows && selectedRows.length > 0) {
-            if (this.requiredToolsList.filter((data)=> {
+            if (this.specificcalibrationdomain.requiredToolsList.filter((data)=> {
                 return data.assetName === selectedRows[0].toolFamily;
             }).length > 0) {
                 this.showWarningMessage("THE_SELECTED_ASSET_FAMILY_ALREADY_EXISTS", this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -170,6 +183,8 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
             }
             this.customEditField.assetName = selectedRows[0].toolFamily;
             this.assetRecordType = 'F';
+            this.specificcalibrationdomain.requiredToolChanged = true;
+            this.updateSaveDisable();
         }
     }
 
@@ -245,6 +260,7 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
                 this.toolNumberBtnDisable.delete = true;
                 this.toolNumberBtnDisable.save = false;
                 this.toolNumberBtnDisable.cancel = false;
+                this.specificcalibrationdomain.requiredToolChanged = true;
                 this.dataChanged();
             }
         };
@@ -262,6 +278,7 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
     }
 
     addNewRequiredTool() {
+        this.specificcalibrationdomain.requiredToolChanged = true;
         this.toolNumberBtnDisable.add = true;
         this.toolNumberBtnDisable.delete = true;
         this.toolNumberBtnDisable.save = false;
@@ -269,12 +286,14 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
         this.customEditField.assetName = "";
         let datagrid = getGridInstance(this.requiredToolsGridContainer);
         datagrid.addRow();
-        this.dataChanged();
+        this.specificcalibrationdomain.saveDataDisable = true;
+        // this.dataChanged();
     }
 
     deleteRequiredTool() {
-        this.requiredToolsList.splice(this.reToolsEditRowIndex, 1);
-        if (this.requiredToolsList.length == 0) {
+        this.specificcalibrationdomain.requiredToolChanged = false;
+        this.specificcalibrationdomain.requiredToolsList.splice(this.reToolsEditRowIndex, 1);
+        if (this.specificcalibrationdomain.requiredToolsList.length == 0) {
             this.toolNumberBtnDisable.delete = true;
         }
         this.dataChanged();
@@ -286,19 +305,20 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
             NewRecord.assetName = this.customEditField.assetName;
             NewRecord.assetType = this.assetRecordType;
             NewRecord.saveItem = true;
-            this.requiredToolsList.push(angular.copy(NewRecord));
+            this.specificcalibrationdomain.requiredToolsList.push(angular.copy(NewRecord));
             this.customEditField.assetName = '';
             this.assetRecordType = '';
-            if (this.critRecord.minimumNumberToolsRequired < this.requiredToolsList.length) {
+            if (this.critRecord.minimumNumberToolsRequired < this.specificcalibrationdomain.requiredToolsList.length) {
                 this.critRecord.minimumNumberToolsRequired = this.critRecord.minimumNumberToolsRequired + 1;
             }
         } else {
             this.requiredToolsEdit = false;
-            this.requiredToolsList[this.reToolsEditRowIndex].assetName = this.customEditField.assetName;
-            this.requiredToolsList[this.reToolsEditRowIndex].assetType = this.assetRecordType;
-            this.requiredToolsList[this.reToolsEditRowIndex].saveItem = true;
+            this.specificcalibrationdomain.requiredToolsList[this.reToolsEditRowIndex].assetName = this.customEditField.assetName;
+            this.specificcalibrationdomain.requiredToolsList[this.reToolsEditRowIndex].assetType = this.assetRecordType;
+            this.specificcalibrationdomain.requiredToolsList[this.reToolsEditRowIndex].saveItem = true;
         }
         this.cancelEdit();
+        this.dataChanged();
     }
 
     cancelEdit() {
@@ -308,6 +328,8 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
         this.toolNumberBtnDisable.delete = false;
         this.toolNumberBtnDisable.save = true;
         this.toolNumberBtnDisable.cancel = true;
+        this.specificcalibrationdomain.requiredToolChanged = false;
+        this.updateSaveDisable();
     }
 
     instTextEdited() {
@@ -649,7 +671,7 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
         }
     }
 
-    requiredToolChanged () {
+    handleRequiredToolChanged () {
         if ( this.critRecord.toolNumbersRequired == "T" ) {
             this.critRecord.minimumNumberToolsRequired = 1;
             this.isToolNumberDisable = false;
@@ -778,7 +800,7 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
                 // this.critRecord.dateExpires = this.dateToFrmtDate( this.critRecord.dateExpires );
                 this.specificcalibrationdomain.modifiedCritRecord = this.critRecord;
                 this.specificcalibrationdomain.modifiedCritRecord.toolNum = this.specificcalibrationdomain.toolNum;
-                this.critRecord.requiredToolsList = this.requiredToolsList;
+                this.critRecord.requiredToolsList = this.specificcalibrationdomain.requiredToolsList;
             } else {
                 this.specificcalibrationdomain.modifiedCritRecord = this.specificcalibrationdomain.modifiedCritRecord ? this.specificcalibrationdomain.modifiedCritRecord : null;
                 if (this.specificcalibrationdomain.modifiedCritRecord) {
@@ -813,6 +835,7 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
             this.specificcalibrationdomain.deleteDisable = true;
             this.updateButtons();
         }
+        this.updateSaveDisable();
     }
 
     createNewCrit () {
@@ -1095,7 +1118,7 @@ class SpecificCalibrationListController extends SpecificCalibrationController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                if ( this.checkGoingToStateToSaveModifiedData() && ( this.isDataModified || this.specificcalibrationdomain.modifiedCritRecord ) ) {
+                if (this.isDataModified || this.specificcalibrationdomain.requiredToolChanged) {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     angular.element( '#specificCalibrationDetailWarningModal' ).modal( 'show' );

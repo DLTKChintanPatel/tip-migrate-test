@@ -1,4 +1,4 @@
-// LINT_TAG 72DF015FFEF27282F1749A0C49E0EA22C52E7E1410866BD09D6CB5E0DAE46283
+// LINT_TAG 641B516918C6C2BD6C56F07DE7E3DADA71A0C0623B2000C7AA74C5F18D795C44
 'use strict';
 import $log from 'hlog';
 
@@ -28,5 +28,5 @@ class specificCalibrationService {
     }
 }
 
-specificCalibrationService.factory.$inject = ['dataService'];
+specificCalibrationService.factory.$inject = [ 'dataService' ];
 export default specificCalibrationService;
