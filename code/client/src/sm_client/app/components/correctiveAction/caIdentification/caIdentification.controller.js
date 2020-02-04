@@ -3778,6 +3778,8 @@ class CaIdentificationController extends CorrectiveActionController {
         for (let j = 0; j < parentLines.length; j++) {
             for (let i = 0; i < selectedLetters.length; i++) {
                 if (parentLines[j].ncLetter == selectedLetters[i].ncLetter) {
+                    parentLines[j].isTextRevised = "F";
+                    parentLines[j].isInvestTextRevised = "F";
                     parentLines[j].canumber = caRecord.canumber;
                 }
             }
