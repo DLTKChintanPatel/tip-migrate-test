@@ -101,6 +101,17 @@ class AcSecurityGroupController extends ComponentController {
             });
     }
 
+    reactivateSelectedRecord() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].SECURITY_GROUP);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.reactivateSegment();
+                }
+            });
+    }
+
     reactivateSegment() {
         let params = {
             "isNewSecurityGroup": false,

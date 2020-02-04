@@ -1,4 +1,4 @@
-// LINT_TAG 44B4CE49F3F032A2D0D81F3A7297A80BB39C42916F2D54497A9DBB0F4867B664
+// LINT_TAG FB127FFA6B17E052ADBC931651AC107764BBF21FD0018E322900BD9F08505DB1
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -69,8 +69,9 @@ class acSecurityGroupGtTypeRelController extends acSecurityGroupController {
 
     loadSecGrpToGtTypeRelationGridData() {
         let params = {
-            "businessUnit":  this.userData.businessUnit,
-            "securityGroup": this.domain.currentSelectedRecord.securityGroup,
+            "businessUnit":      this.userData.businessUnit,
+            "securityGroup":     this.domain.currentSelectedRecord.securityGroup,
+            "securityGroupList": [ this.domain.currentSelectedRecord.securityGroup ]
         };
         this.dataService.getSecGrpToGtTypeRelList(params)
             .then(data => {
@@ -84,6 +85,7 @@ class acSecurityGroupGtTypeRelController extends acSecurityGroupController {
                     } else {
                         this.secGrpToGtTypeRelationGridData = [];
                     }
+                    this.disableDeleteButton = !(this.secGrpToGtTypeRelationGridData.length > 0) ;
                     this.gridDataCopyBeforeInserting = angular.copy(this.secGrpToGtTypeRelationGridData);
                     getGridInstance(this.gridListContainer).refresh();
                 }
@@ -145,6 +147,8 @@ class acSecurityGroupGtTypeRelController extends acSecurityGroupController {
                     }
                     let dataGrid = getGridInstance(this.gridListContainer);
                     dataGrid.selectRows(this.selectedRelation, false);
+                } else {
+                    this.disableDeleteButton = true;
                 }
                 this.secGrpToGtTypeRelationGridData = data.data.securityGrpToGtTypeRelList;
                 getGridInstance(this.gridListContainer).refresh();
@@ -192,9 +196,12 @@ class acSecurityGroupGtTypeRelController extends acSecurityGroupController {
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": true,
+            "allowUpdating": !this.domain.viewOnly,
         };
-        gridConfig.onContentReady = (e) => {
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            e.component.beginUpdate();
+            superOnContentReady( e, true );
             $log.info('onContentReady', e);
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0 && !self.newRec) {
@@ -204,6 +211,7 @@ class acSecurityGroupGtTypeRelController extends acSecurityGroupController {
             } else {
                 e.component.selectRowsByIndexes(self.newRec);
             }
+            e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
@@ -213,7 +221,7 @@ class acSecurityGroupGtTypeRelController extends acSecurityGroupController {
             } else {
                 e.component.selectRowsByIndexes(self.selectedRelationIndex);
             }
-            if ((e.selectedRowsData.length > 0) && (e.selectedRowsData[0].businessUnit != self.userData.businessUnit)) {
+            if (!e.selectedRowsData || e.selectedRowsData.length == 0 || ((e.selectedRowsData.length > 0) && (e.selectedRowsData[0].businessUnit != self.userData.businessUnit))) {
                 self.disableDeleteButton = true;
             } else {
                 self.disableDeleteButton = false;
@@ -400,6 +408,7 @@ class acSecurityGroupGtTypeRelController extends acSecurityGroupController {
                     }
                     this.relationDataEdited = false;
                     this.relationNewRecord = false;
+                    this.disableDeleteButton = false;
                     this.secGrpToGtTypeRelationGridData = result.data.securityGrpToGtTypeRelList;
                     this.gridDataCopyBeforeInserting = angular.copy(this.secGrpToGtTypeRelationGridData);
                     getGridInstance(this.gridListContainer).refresh();

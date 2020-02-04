@@ -1,4 +1,4 @@
-// LINT_TAG BEDBAA85F51733038F1D1E9774808A20198916883B958A8861AC22BEB9E457C3
+// LINT_TAG 9FF4B3CE2161D291772C97F2BF9C4852D75B4BD9E590D1C22BE15B7F408F4570
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -111,7 +111,7 @@ class loginIdListController extends LoginIdController {
                         this.domain.currentSelectedLoginIdRecord = self.loginIdRowData;
                         this.loadLoginIdDetails();
                     }
-                } else if ( lastSelectedRow ) {
+                } else if ( !this.selectedLoginids && lastSelectedRow ) {
                     this.changeSelectedRow();
                 }
 

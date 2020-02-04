@@ -1,4 +1,4 @@
-// LINT_TAG EEF955109B3B49871374EC698916D4840079F9CC5CC383D0D3CD5E76F1E87D10
+// LINT_TAG 6AEAA1132641B4F6408EE52765B1782DDD285629724683C881C9208AA50B93EB
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -32,6 +32,7 @@ class acSecurityGroupAmTypeRelController extends acSecurityGroupController {
         this.disableDeleteButton = false;
         this.multiSelectFindForm = false;
         this.newRec = 0;
+        this.selectedRelationIndex = 0;
         this.continueModel = [];
 
         if (!this.vari) {
@@ -81,6 +82,7 @@ class acSecurityGroupAmTypeRelController extends acSecurityGroupController {
                     } else {
                         this.secGrpToAmTypeRelationGridData = [];
                     }
+                    this.disableDeleteButton = !(this.secGrpToAmTypeRelationGridData.length > 0) ;
                     this.gridDataCopyBeforeInserting = angular.copy(this.secGrpToAmTypeRelationGridData);
                     getGridInstance(this.gridListContainer).refresh();
                 }
@@ -146,6 +148,8 @@ class acSecurityGroupAmTypeRelController extends acSecurityGroupController {
                     }
                     let dataGrid = getGridInstance(this.gridListContainer);
                     dataGrid.selectRows(this.selectedRelation, false);
+                } else {
+                    this.disableDeleteButton = true;
                 }
                 this.secGrpToAmTypeRelationGridData = data.data.securityGrpToAmTypeRelList;
                 getGridInstance(this.gridListContainer).refresh();
@@ -193,10 +197,13 @@ class acSecurityGroupAmTypeRelController extends acSecurityGroupController {
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": true,
+            "allowUpdating": !self.domain.viewOnly,
         };
-        gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info(`onContentReady start: ${new Date().getTime() - this.domain.startMs}`);
+            e.component.beginUpdate();
+            superOnContentReady( e, true );
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0 && !self.newRec) {
                 e.component.selectRowsByIndexes(0);
@@ -205,6 +212,7 @@ class acSecurityGroupAmTypeRelController extends acSecurityGroupController {
             } else {
                 e.component.selectRowsByIndexes(self.newRec);
             }
+            e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
@@ -214,7 +222,7 @@ class acSecurityGroupAmTypeRelController extends acSecurityGroupController {
             } else {
                 e.component.selectRowsByIndexes(self.selectedRelationIndex);
             }
-            if ((e.selectedRowsData.length > 0) && (e.selectedRowsData[0].businessUnit != self.userData.businessUnit)) {
+            if (!e.selectedRowsData || e.selectedRowsData.length == 0 || ((e.selectedRowsData.length > 0) && (e.selectedRowsData[0].businessUnit != self.userData.businessUnit))) {
                 self.disableDeleteButton = true;
             } else {
                 self.disableDeleteButton = false;
@@ -225,7 +233,7 @@ class acSecurityGroupAmTypeRelController extends acSecurityGroupController {
         };
 
         gridConfig.onCellClick = (e) => {
-            if (e.data && e.data.businessUnit != self.userData.businessUnit) {
+            if ((e.data && e.data.businessUnit != self.userData.businessUnit) || self.domain.viewOnly) {
                 self.disableDeleteButton = true;
                 e.component.columnOption("auditTypeCode", "allowEditing", false);
             } else {
@@ -400,6 +408,7 @@ class acSecurityGroupAmTypeRelController extends acSecurityGroupController {
                     }
                     this.relationDataEdited = false;
                     this.relationNewRecord = false;
+                    this.disableDeleteButton = false;
                     this.secGrpToAmTypeRelationGridData = result.data.securityGrpToAmTypeRelList;
                     this.gridDataCopyBeforeInserting = angular.copy(this.secGrpToAmTypeRelationGridData);
                     getGridInstance(this.gridListContainer).refresh();

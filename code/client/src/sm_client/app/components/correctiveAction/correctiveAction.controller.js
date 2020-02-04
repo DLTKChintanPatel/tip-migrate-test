@@ -1520,7 +1520,7 @@ class CorrectiveActionController extends ComponentController {
     }
 
     canCreateCaSubscription() {
-        if (!this.caSubscriptionModified && this.domain.getCaPwadmin() && (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T' ||
+        if ( !this.caSubscriptionModified &&  this.domain.getCaPwadmin() && (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T' ||
                                              this.domain.getCaPwadmin().allowSubscribeAllLogin === 'T')) {
             if (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T' && 'T' != this.domain.getCaPwadmin().allowSubscribeAllLogin) {
                 for (let row of this.caSubscriptionGridData) {

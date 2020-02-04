@@ -1,4 +1,4 @@
-// LINT_TAG 4D469474CBBD8CAF9A40DFC8676A99E2C396339B92174FB50E87BE0E1FFA091
+// LINT_TAG A3BC6251A5E2D1AE751F8BEB4854FA062F03F9CFA7902272FAEC08011B46CBEE
 'use strict';
 
 class loginIdListService {
@@ -6,116 +6,114 @@ class loginIdListService {
         this.dataService = dataService;
     }
 
-    getListGridColumns(lang){
+    getListGridColumns(lang) {
         let self = this;
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'loginid',
-                caption: lang.LOGIN_ID
+                "alignment": 'center',
+                "dataField": 'loginid',
+                "caption":   lang.LOGIN_ID
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             },
             {
-                alignment: 'center',
-                dataField: 'firstname',
-                caption: lang.FIRST_NAME
+                "alignment": 'center',
+                "dataField": 'firstname',
+                "caption":   lang.FIRST_NAME
             },
             {
-                alignment: 'center',
-                dataField: 'lastname',
-                caption: lang.LAST_NAME
+                "alignment": 'center',
+                "dataField": 'lastname',
+                "caption":   lang.LAST_NAME
             },
             {
-                alignment: 'center',
-                dataField: 'dfltBusinessUnit',
-                caption: lang.DEFAULT_BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'dfltBusinessUnit',
+                "caption":   lang.DEFAULT_BUSINESS_UNIT
             },
             {
-                alignment: 'center',
-                dataField: 'departmentNum',
-                caption: lang.DEPARTMENT_NUMBER
+                "alignment": 'center',
+                "dataField": 'departmentNum',
+                "caption":   lang.DEPARTMENT_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'supervisor',
-                caption: lang.SUPERVISOR
+                "alignment": 'center',
+                "dataField": 'supervisor',
+                "caption":   lang.SUPERVISOR
             },
             {
-                alignment: 'center',
-                dataField: 'inspStampId',
-                caption: lang.INSPECTION_STAMP
+                "alignment": 'center',
+                "dataField": 'inspStampId',
+                "caption":   lang.INSPECTION_STAMP
             },
             {
-                alignment: 'center',
-                dataField: 'restrictAccessToCustomer',
-                caption: lang.RESTRICT_ACCESS_TO_CUSTOMER
+                "alignment": 'center',
+                "dataField": 'restrictAccessToCustomer',
+                "caption":   lang.RESTRICT_ACCESS_TO_CUSTOMER
             },
             {
-                alignment: 'center',
-                dataField: 'customerName',
-                caption: lang.CUSTOMER_NAME
+                "alignment": 'center',
+                "dataField": 'customerName',
+                "caption":   lang.CUSTOMER_NAME
             },
             {
-                alignment: 'center',
-                dataField: 'lastLoggedInDate',
-                caption: lang.DATE_LAST_LOGGED_IN,
-                calculateCellValue: function (data) {
-                    return self.dateToFrmtDate(data.lastLoggedInDate);
-                },
-                dataType : 'date'
+                "alignment": 'center',
+                "dataField": 'lastLoggedInDate',
+                "caption":   lang.DATE_LAST_LOGGED_IN,
+                "dataType":  'datetime',
+                "format":    "MM/dd/yyyy HH:mm a"
             },
             {
-                alignment: 'center',
-                dataField: 'failedLogins',
-                caption: lang.FAILED_LOGIN_COUNT
+                "alignment": 'center',
+                "dataField": 'failedLogins',
+                "caption":   lang.FAILED_LOGIN_COUNT
             },
             {
-                alignment: 'center',
-                dataField: 'forceChangeNextLogin',
-                caption: lang.FORCE_CHANGE_NEXT_LOGIN,
-                calculateCellValue: function (data) {
+                "alignment":          'center',
+                "dataField":          'forceChangeNextLogin',
+                "caption":            lang.FORCE_CHANGE_NEXT_LOGIN,
+                "calculateCellValue": function (data) {
                     let cellvalue = data.forceChangeNextLogin ? 'T' : 'F';
                     return cellvalue;
                 }
             },
             {
-                alignment: 'center',
-                dataField: 'partBuyer',
-                caption: lang.PART_BUYER
+                "alignment": 'center',
+                "dataField": 'partBuyer',
+                "caption":   lang.PART_BUYER
             },
             {
-                alignment: 'center',
-                dataField: 'partPlanner',
-                caption: lang.PART_PLANNER
+                "alignment": 'center',
+                "dataField": 'partPlanner',
+                "caption":   lang.PART_PLANNER
             },
             {
-                alignment: 'center',
-                dataField: 'loginidAlias',
-                caption: lang.LOGIN_ALIAS
+                "alignment": 'center',
+                "dataField": 'loginidAlias',
+                "caption":   lang.LOGIN_ALIAS
             },
             {
-                alignment: 'center',
-                dataField: 'personnelId',
-                caption: lang.PERSONNEL_ID
+                "alignment": 'center',
+                "dataField": 'personnelId',
+                "caption":   lang.PERSONNEL_ID
             },
             {
-                alignment: 'center',
-                dataField: 'showPartCost',
-                caption: lang.SHOW_PART_COST
+                "alignment": 'center',
+                "dataField": 'showPartCost',
+                "caption":   lang.SHOW_PART_COST
             },
             {
-                alignment: 'center',
-                dataField: 'printPartCost',
-                caption: lang.PRINT_PART_COST
+                "alignment": 'center',
+                "dataField": 'printPartCost',
+                "caption":   lang.PRINT_PART_COST
             },
             {
-                alignment: 'center',
-                dataField: 'rstatus',
-                caption: lang.STATUS
+                "alignment": 'center',
+                "dataField": 'rstatus',
+                "caption":   lang.STATUS
             }
         ];
         return columns;
