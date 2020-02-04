@@ -4,24 +4,24 @@
             <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="(vm.objectIsEmpty(vm.domain.currentSelectedRecord) || vm.domain.screenIsViewOnly)" ng-click="vm.openGtTypeGroupFindFormToInsertMultiple()">{{vm.vari[0].INSERT_MULTIPLE}}</button>
         </div> -->
         <div class="col-md-9 col-xs-12">
-            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.allowCombAccessToTooltypes" ng-disabled="vm.objectIsEmpty(vm.domain.currentSelectedRecord) || vm.objectIsEmpty(vm.domain.currentSelectedRecord.securityGroup)"/>
+            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.allowCombAccessToTooltypes" ng-disabled="vm.objectIsEmpty(vm.domain.currentSelectedRecord) || vm.objectIsEmpty(vm.domain.currentSelectedRecord.securityGroup) || vm.domain.viewOnly "/>
             <label>{{vm.vari[0].ALLOW_USERS_COMBINED_ACCESS_TO_TOOL_TYPES}}</label>
         </div>
         <div class="col-md-3 col-xs-12">
             <div class="pull-right">
-                <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="(vm.objectIsEmpty(vm.domain.currentSelectedRecord) || vm.relationDataEdited == true || vm.domain.screenIsViewOnly)"
+                <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="(vm.objectIsEmpty(vm.domain.currentSelectedRecord) || vm.relationDataEdited == true || vm.domain.viewOnly)"
                     ng-click="vm.addSecurityGroupRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="(vm.objectIsEmpty(vm.domain.currentSelectedRecord) || vm.relationDataEdited == true  || vm.domain.screenIsViewOnly || vm.disableDeleteButton)"
+                <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="(vm.objectIsEmpty(vm.domain.currentSelectedRecord) || vm.relationDataEdited == true  || vm.domain.viewOnly|| vm.disableDeleteButton)"
                     ng-click="vm.deleteSecurityGroupRelation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.relationDataEdited == false || vm.domain.screenIsViewOnly"
+                <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.relationDataEdited == false || vm.domain.viewOnly"
                     ng-click="vm.saveSecurityGroupRelation()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.relationDataEdited == false || vm.domain.screenIsViewOnly"
+                <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.relationDataEdited == false || vm.domain.viewOnly"
                     ng-click="vm.rowCancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>

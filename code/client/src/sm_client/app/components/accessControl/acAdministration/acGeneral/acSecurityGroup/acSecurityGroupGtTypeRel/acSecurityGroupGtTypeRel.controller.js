@@ -1,4 +1,4 @@
-// LINT_TAG 44B4CE49F3F032A2D0D81F3A7297A80BB39C42916F2D54497A9DBB0F4867B664
+// LINT_TAG FB127FFA6B17E052ADBC931651AC107764BBF21FD0018E322900BD9F08505DB1
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -196,7 +196,7 @@ class acSecurityGroupGtTypeRelController extends acSecurityGroupController {
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": true,
+            "allowUpdating": !this.domain.viewOnly,
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
