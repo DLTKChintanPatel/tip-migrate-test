@@ -1,4 +1,4 @@
-// LINT_TAG 4BB59A00E2506B1DB21CC249E817AEFDA5C391B94772D49BA8983D24BDE2AE09
+// LINT_TAG E22626B328F8198F73BDDAC90FDA9D957E397A836CC477836353D73B7FF4B1D4
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -83,7 +83,7 @@ class LoginIdQueryController extends LoginIdController {
             "countryCodeId":            this.domain.loginIdQuery.countryCodeId,
             "accesToBusinessUnit":      this.domain.loginIdQuery.accesToBusinessUnit,
             "supplier":                 this.domain.loginIdQuery.supplier,
-            "site":                     this.domain.loginIdQuery.site,
+            "siteCode":                 this.domain.loginIdQuery.siteCode,
             "restrictAccessToCustomer": this.domain.loginIdQuery.restrictAccessToCustomer,
             "project":                  this.domain.loginIdQuery.project,
             "rStatus":                  this.domain.loginIdQuery.activeRecords == true ? "A" : (this.domain.loginIdQuery.activeRecords == false ? "I" : this.domain.loginIdQuery.activeRecords)
