@@ -376,6 +376,11 @@ class mdRoutingOpStepController extends mdRoutingController {
             } else {
                 e.cancel = true;
             }
+            if (self.userData.consolidatedSecurityGroup.allowModifyAltOperation != 'T') {
+                e.component.columnOption("altOperation", "allowEditing", false);
+            } else {
+                e.component.columnOption("altOperation", "allowEditing", true);
+            }
         };
 
         gridConfig.onEditingStart = ( e ) => {
