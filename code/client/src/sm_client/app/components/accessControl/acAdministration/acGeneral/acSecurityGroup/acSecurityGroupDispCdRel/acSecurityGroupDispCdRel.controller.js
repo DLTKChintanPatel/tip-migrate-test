@@ -1,4 +1,4 @@
-// LINT_TAG CDA50284DF3B31A2D3958337C5884E390B7CF6D099E7E4EAF2E290825BFDF7DD
+// LINT_TAG F342D44C6C9A48ED3ED72F73BF758E57D0BB441D11A1AD6C04AEC9465D729915
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -337,7 +337,7 @@ class acSecurityGroupDispCdRelController extends acSecurityGroupController {
     //For Multiple
     dispositionCodeFindFormGridClickOK(data) {
         this.gridKey.disCode = data.disCode;
-        this.gridKey.disCodeDesc = data.disLongDesc;
+        this.gridKey.dispCdDesc = data.disLongDesc;
         this.gridKey.businessUnit = this.userData.businessUnit;
         this.gridKey.origBusinessUnit = data.businessUnit;
         this.gridKey.whoModified = this.userData.loginId;
