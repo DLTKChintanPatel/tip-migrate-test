@@ -1,4 +1,4 @@
-// LINT_TAG EEF955109B3B49871374EC698916D4840079F9CC5CC383D0D3CD5E76F1E87D10
+// LINT_TAG 6AEAA1132641B4F6408EE52765B1782DDD285629724683C881C9208AA50B93EB
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -197,7 +197,7 @@ class acSecurityGroupAmTypeRelController extends acSecurityGroupController {
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": true,
+            "allowUpdating": !self.domain.viewOnly,
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -233,7 +233,7 @@ class acSecurityGroupAmTypeRelController extends acSecurityGroupController {
         };
 
         gridConfig.onCellClick = (e) => {
-            if (e.data && e.data.businessUnit != self.userData.businessUnit) {
+            if ((e.data && e.data.businessUnit != self.userData.businessUnit) || self.domain.viewOnly) {
                 self.disableDeleteButton = true;
                 e.component.columnOption("auditTypeCode", "allowEditing", false);
             } else {

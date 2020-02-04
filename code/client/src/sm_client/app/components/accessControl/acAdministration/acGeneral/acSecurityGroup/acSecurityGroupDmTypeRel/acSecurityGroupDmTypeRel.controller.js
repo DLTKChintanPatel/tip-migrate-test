@@ -1,4 +1,4 @@
-// LINT_TAG 57278E6CCB7980E2C51AABB71CB8AAA8AF005B9F2DCBF9092A1D5D0B891E4754
+// LINT_TAG BBC65B6C7B28C145D13A7F7376F4ACC68F25FADB7A2BE9D4F5A48E5F0077BDC1
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -197,7 +197,7 @@ class acSecurityGroupDmTypeRelController extends acSecurityGroupController {
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": true,
+            "allowUpdating": !self.domain.viewOnly,
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -233,7 +233,7 @@ class acSecurityGroupDmTypeRelController extends acSecurityGroupController {
         };
 
         gridConfig.onCellClick = (e) => {
-            if (e.data && e.data.businessUnit != self.userData.businessUnit) {
+            if ((e.data && e.data.businessUnit != self.userData.businessUnit) || self.domain.viewOnly) {
                 self.disableDeleteButton = true;
                 e.component.columnOption("dmTypeCode", "allowEditing", false);
             } else {
