@@ -315,7 +315,7 @@ class CaTypeDomain {
         // item.forceNcQty = item.forceNcQty == true ? 'T' : 'F';
         // item.forceCostOfQuality = item.forceCostOfQuality == true ? 'T' : 'F';
         item.promptDateExtendedComment = item.promptDateExtendedComment == true ? 'T' : 'F';
-        item.requireDateExtendedComment = item.requireDateExtendedComment == true ? 'T' : 'F';
+        item.requireDateExtendedComment = (item.requireDateExtendedComment == 'T' && item.requireDateExtendedComment == true) ? 'T' : 'F';
     }
 
     dumpToLog () {
