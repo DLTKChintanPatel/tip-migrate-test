@@ -57,13 +57,13 @@
         </div>
         <tipadminuidrawer ng-show="vm.isFromNcUIConfig && vm.userData.isWebAdmin" sortable-obptions="vm.sortableOptionsNCDrawer"
             elements-array="vm.NCDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
-        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsGeneralView" ng-model="vm.generalView">
+        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsGeneralView" ng-model="vm.generalView" ng-if="vm.isFromNcUIConfig || (vm.generalView && vm.generalView.length > 0)">
             <div ng-class="{'form-group  col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" ng-repeat="element in vm.generalView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>
             <div style="clear: both;"></div>
         </div>
-        <div class="panel panel-default panel-border tipitem margin-betn-divs" id="panel1">
+        <div class="panel panel-default panel-border tipitem margin-betn-divs" id="panel1" ng-if="vm.isFromNcUIConfig || (vm.subAssyView && vm.subAssyView.length > 0)">
             <div class="panel-heading">
                 <h4 class="panel-title">
                     <a data-toggle="collapse" data-target="#subAssayCollapse" class="collapsed">{{vm.vari[0].SUBASSY_COMPONENT_PN_INFO}}</a>
@@ -81,7 +81,7 @@
                 </div>
             </div>
         </div>
-        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsStandardView" ng-model="vm.standardView">
+        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsStandardView" ng-model="vm.standardView" ng-if="vm.isFromNcUIConfig || (vm.standardView && vm.standardView.length > 0)">
             <div class="form-group col-xs-12 col-sm-6 col-md-6" ng-hide="vm.isNcNonTraceable">
                 <button class="btn" title="Save" ng-disabled="vm.saveCancelQtyDisable" ng-click="vm.saveQtyEditClick()" ><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button class="btn" title="Cancel" ng-disabled="vm.saveCancelQtyDisable" ng-click="vm.cancelQtyEditChanges()" ><i class="glyphicon glyphicon-remove noMargin"></i></button>    

@@ -12,35 +12,35 @@
 
         <tipadminuidrawer ng-show="vm.isFromCaUIConfig && vm.userData.isWebAdmin" sortable-obptions="vm.sortableOptionsAdminDrawer" elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
 
-        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsFollowUpView" ng-model="vm.followUpView">
+        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsFollowUpView" ng-model="vm.followUpView" ng-if="vm.followUpView && (vm.isFromCaUIConfig || ( vm.followUpView.length > 0))">
             <b><span ng-if="vm.caType.typeStyle === 'T'">D7 </span>{{vm.vari[0].FOLLOW_UP}}</b><br/><br/>
             <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.followUpView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>
             <div style="clear: both;"></div>
         </div>
-        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsReinspectionResultView" ng-model="vm.reinspectionResultView">
+        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsReinspectionResultView" ng-model="vm.reinspectionResultView" ng-if="vm.isFromCaUIConfig || (vm.reinspectionResultView && vm.reinspectionResultView.length > 0)">
              <b>{{vm.vari[0].REINSPECTION_RESULTS}}</b><br/><br/>
             <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.reinspectionResultView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>
             <div style="clear: both;"></div>
         </div>
-        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsEffectivityView" ng-model="vm.effectivityView">
+        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsEffectivityView" ng-model="vm.effectivityView" ng-if="vm.isFromCaUIConfig || (vm.effectivityView && vm.effectivityView.length > 0)">
             <b>{{vm.vari[0].EFFECTIVITY}}</b><br/><br/>
             <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.effectivityView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>
             <div style="clear: both;"></div>
         </div>
-        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsD6PermanentCorrectiveView" ng-model="vm.d6PermanentCorrectiveView" ng-if="vm.caType.typeStyle === 'T' && vm.caType.effectiveness === 'T'">
+        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsD6PermanentCorrectiveView" ng-model="vm.d6PermanentCorrectiveView" ng-if="vm.caType.typeStyle === 'T' && vm.caType.effectiveness === 'T' && (vm.isFromCaUIConfig || ( vm.d6PermanentCorrectiveView && vm.d6PermanentCorrectiveView.length > 0))">
             <b><span ng-if="vm.caType.typeStyle === 'T'">D6 </span>{{vm.vari[0].CORRECTIVE_ACTION_EFFECTIVITY}}</b><br/><br/>
             <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.d6PermanentCorrectiveView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>
             <div style="clear: both;"></div>
         </div>
-        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsD7EffectivenessView" ng-model="vm.d7EffectivenessView" ng-if="vm.caType.effectiveness === 'T'">
+        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsD7EffectivenessView" ng-model="vm.d7EffectivenessView" ng-if="vm.caType.effectiveness === 'T' && (vm.isFromCaUIConfig || ( vm.d7EffectivenessView && vm.d7EffectivenessView.length > 0))">
             <b><span ng-if="vm.caType.typeStyle === 'T'">D7 </span>{{vm.vari[0].EFFECTIVENESS}}</b><br/><br/>
             <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.d7EffectivenessView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>

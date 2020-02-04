@@ -28,13 +28,13 @@
 
         <tipadminuidrawer ng-show="vm.isFromCaUIConfig && vm.userData.isWebAdmin" sortable-obptions="vm.sortableOptionsAdminDrawer" elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
 
-        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsGeneralView" ng-model="vm.generalView">
+        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsGeneralView" ng-model="vm.generalView" ng-if="vm.isFromCaUIConfig || (vm.generalView && vm.generalView.length > 0)">
             <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.generalView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>
             <div style="clear: both;"></div>
         </div>
-        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsTeamRecognitionView" ng-model="vm.teamRecognitionView" ng-if="vm.caType.typeStyle === 'T'">
+        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsTeamRecognitionView" ng-model="vm.teamRecognitionView" ng-if="vm.caType.typeStyle === 'T' && (vm.isFromCaUIConfig || ( vm.teamRecognitionView && vm.teamRecognitionView.length > 0))">
              <b>{{vm.vari[0].D8_TEAM_RECOGNITION}}</b><br/><br/>
             <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.teamRecognitionView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
