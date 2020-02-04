@@ -1,4 +1,4 @@
-// LINT_TAG 4B8DC20B63BADCD8F3962420B6E86B4CC287D814CDE8019BB6D6B604ED015D81
+// LINT_TAG 3D08C9CEB8E78F1470041DBA99A7618737111EDAE498B43750FC63E3248913F5
 /**
  * Base controller class
  */
@@ -818,6 +818,8 @@ class ComponentController {
                         return el.value !== self.selectedGridLayoutConfig[gridContainer].configPk;
                     });
                     self.selectBoxInstance[gridContainer].option("items", self.gridConfigList[gridContainer]);
+                    self.selectedgridlayoutconfig.configName = "";
+                    delete self.configListMap[gridContainer][self.selectedGridLayoutConfig[gridContainer].configPk];
                 }
             });
         }
