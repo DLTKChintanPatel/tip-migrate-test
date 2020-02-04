@@ -21,3 +21,5 @@ DbUpdater/DBUpdaterApplication/.classpath
 DbUpdater/DBUpdaterApplication/.project
 DbUpdater/DBUpdaterApplication/.settings/
 DbUpdater/.idea/
+DbUpdater/dbupdater/
+DbUpdater/domainXmlFiles/
