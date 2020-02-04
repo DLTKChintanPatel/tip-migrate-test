@@ -13,7 +13,7 @@
     </div>
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
-            <div dx-check-box='{value: true, text: vm.vari[0].REPLACEMENT_ACTION}' ng-model="vm.record.isReplacementAction" ng-change="vm.dataModified()" class="dx-check-box-font-fix"></div>
+            <div dx-check-box='{value: true, text: vm.vari[0].REPLACEMENT_ACTION, bindingOptions: {disabled: "vm.domain.isScreenReadOnly"}}' ng-model="vm.record.isReplacementAction" ng-change="vm.dataModified()" class="dx-check-box-font-fix"></div>
         </div>
     </div>
     <div class="row equal-margin">
