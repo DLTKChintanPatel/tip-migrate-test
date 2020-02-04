@@ -7567,6 +7567,7 @@ EMAIL_RECEIPIENT=Email Recipient
 QMI_RATING=Qualitative Analysis Rating
 THIS_IS_A_VERIFICATION_MESSAGE=This is a verification message
 YES_NO_VARIABLE=The %1% entered is not valid. Do you wish to continue?
+YES_NO_VARIABLE_EMPTY=You have not entered %1% the. Do you wish to continue?
 DATE_LAST_SURVEYED_FROM=Date Last Surveyed From
 DEFAULT_MANDATORY_REPLACEMENT=Default Mandatory Replacement
 WCL_CA_LETTER=WCL - CA Letter
