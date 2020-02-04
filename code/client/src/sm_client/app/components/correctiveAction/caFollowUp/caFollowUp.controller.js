@@ -777,7 +777,7 @@ class CaFollowUpController extends CorrectiveActionController {
         if ( this.savedDataWarningMsgs.length ) {
             let key = this.savedDataWarningMsgs[0];
             this.focusId = key;
-            this.warningMessage = this.vari[0].YES_NO_VARIABLE;
+            this.warningMessage = (key == "followupText") ? this.vari[0].YES_NO_VARIABLE_EMPTY : this.vari[0].YES_NO_VARIABLE;
             this.warningMessage = this.warningMessage.replace( "%1%", this.vari[0][this.lookUpUIElementById[key].displayLabelID] );
             angular.element( '#warningMessYesNoCaFlw' ).modal( 'show' );
             return false;
