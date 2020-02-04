@@ -1,4 +1,4 @@
-// LINT_TAG BE556D352DF145366A235036CC107FF84B7807D614F64C546CAD308D1B37CEDD
+// LINT_TAG 14E37414CA9AB6DB095C36EBD9C606457ABC5E2A569A7EE9E113711C00AEB3C9
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -226,7 +226,7 @@ class acSecurityGroupApprovalRelController extends acSecurityGroupController {
         };
 
         gridConfig.onCellClick = (e) => {
-            if (e.data && e.data.businessUnit != self.userData.businessUnit) {
+            if ((e.data && e.data.businessUnit != self.userData.businessUnit) || self.domain.viewOnly) {
                 self.disableDeleteButton = true;
                 e.component.columnOption("approvalGroup", "allowEditing", false);
             } else {
@@ -266,7 +266,7 @@ class acSecurityGroupApprovalRelController extends acSecurityGroupController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.viewOnly) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openApprovalGroupFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
@@ -283,7 +283,7 @@ class acSecurityGroupApprovalRelController extends acSecurityGroupController {
                                     self.relationDataEdited = true;
                                 }
                             });
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.viewOnly) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openApprovalGroupFindForm(${options.rowIndex})">`;
@@ -308,12 +308,12 @@ class acSecurityGroupApprovalRelController extends acSecurityGroupController {
 
             if ( ( e.oldData.approvalGroup != e.newData.approvalGroup ) && e.newData.approvalGroup ) {
                 let params = {
-                    "isSearchByPerson":                 false,
-                    "isSearchByApprGrp":                true,
-                    "isSearchByCommCode":               false,
-                    "isSearchByEndUsePartModelNumber":  false,
-                    "apprGrp":                          e.newData.approvalGroup,  
-                    "businessUnit":                     this.userData.businessUnit
+                    "isSearchByPerson":                false,
+                    "isSearchByApprGrp":               true,
+                    "isSearchByCommCode":              false,
+                    "isSearchByEndUsePartModelNumber": false,
+                    "apprGrp":                         e.newData.approvalGroup,
+                    "businessUnit":                    this.userData.businessUnit
                 };
 
                 this.dataService.findAssigneeList( params ).then( data =>{

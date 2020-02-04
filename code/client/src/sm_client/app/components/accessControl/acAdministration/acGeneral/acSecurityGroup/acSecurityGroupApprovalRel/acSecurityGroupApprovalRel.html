@@ -5,19 +5,19 @@
         </div> -->
         <div class="col-md-12">
             <div class="pull-right">
-                <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="(vm.objectIsEmpty(vm.domain.currentSelectedRecord) || vm.relationDataEdited == true || vm.domain.screenIsViewOnly)"
+                <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="(vm.objectIsEmpty(vm.domain.currentSelectedRecord) || vm.relationDataEdited == true || vm.domain.viewOnly)"
                     ng-click="vm.addSecurityGroupRelation()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="(vm.objectIsEmpty(vm.domain.currentSelectedRecord) || vm.relationDataEdited == true  || vm.domain.screenIsViewOnly || vm.disableDeleteButton)"
+                <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="(vm.objectIsEmpty(vm.domain.currentSelectedRecord) || vm.relationDataEdited == true  || vm.domain.viewOnly || vm.disableDeleteButton)"
                     ng-click="vm.deleteSecurityGroupRelation()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.relationDataEdited == false || vm.domain.screenIsViewOnly"
+                <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.relationDataEdited == false || vm.domain.viewOnly"
                     ng-click="vm.saveSecurityGroupRelation()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.relationDataEdited == false || vm.domain.screenIsViewOnly"
+                <button class="btn btn-sm" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="vm.relationDataEdited == false || vm.domain.viewOnly"
                     ng-click="vm.rowCancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
