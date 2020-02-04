@@ -1,4 +1,4 @@
-// LINT_TAG F342D44C6C9A48ED3ED72F73BF758E57D0BB441D11A1AD6C04AEC9465D729915
+// LINT_TAG E56B137E3E4D03098F0DCE6EE4D519BA851D5BF2FEDA1037E9A6A0447477C8C8
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -190,7 +190,7 @@ class acSecurityGroupDispCdRelController extends acSecurityGroupController {
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": true,
+            "allowUpdating": !self.domain.viewOnly,
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -226,7 +226,7 @@ class acSecurityGroupDispCdRelController extends acSecurityGroupController {
         };
 
         gridConfig.onCellClick = (e) => {
-            if (e.data && e.data.businessUnit != self.userData.businessUnit) {
+            if ((e.data && e.data.businessUnit != self.userData.businessUnit) || self.domain.viewOnly) {
                 self.disableDeleteButton = true;
                 e.component.columnOption("disCode", "allowEditing", false);
             } else {
@@ -266,7 +266,7 @@ class acSecurityGroupDispCdRelController extends acSecurityGroupController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.viewOnly) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openDisCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
@@ -283,7 +283,7 @@ class acSecurityGroupDispCdRelController extends acSecurityGroupController {
                                     self.relationDataEdited = true;
                                 }
                             });
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.viewOnly) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openDisCodeFindForm(${options.rowIndex})">`;

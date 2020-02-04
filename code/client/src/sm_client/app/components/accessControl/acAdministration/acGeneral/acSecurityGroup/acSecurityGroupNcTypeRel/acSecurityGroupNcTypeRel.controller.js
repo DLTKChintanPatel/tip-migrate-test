@@ -1,4 +1,4 @@
-// LINT_TAG 15F572892A5E7B35DD08D503E0F2A0D66BFDAC38B9A4C8EDA8A5C2C037172ED
+// LINT_TAG 13C6C5FC5E6CD82C31CAAF1A23A9301713B4835359F66AE52C7AEF473662CA8A
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -198,7 +198,7 @@ class acSecurityGroupNcTypeRelController extends acSecurityGroupController {
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": true,
+            "allowUpdating": !self.domain.viewOnly,
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -234,7 +234,7 @@ class acSecurityGroupNcTypeRelController extends acSecurityGroupController {
         };
 
         gridConfig.onCellClick = (e) => {
-            if (e.data && e.data.businessUnit != self.userData.businessUnit) {
+            if ((e.data && e.data.businessUnit != self.userData.businessUnit) || self.domain.viewOnly) {
                 self.disableDeleteButton = true;
                 e.component.columnOption("ncType", "allowEditing", false);
             } else {
