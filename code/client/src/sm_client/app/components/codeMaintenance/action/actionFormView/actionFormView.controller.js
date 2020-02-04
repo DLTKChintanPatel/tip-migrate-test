@@ -1,4 +1,4 @@
-// LINT_TAG 4DCCC9F584AB352F8FB5FF309F5D6B905C40D796C30EBE9A94686F20D60CA969
+// LINT_TAG F5EA39471AA799751CE40549F5D664B7EEEE16782E4BB8ACAF27CA2FA7310EA4
 'use strict';
 import $log from 'hlog';
 import ActionController from '../action.controller';
@@ -24,7 +24,7 @@ class ActionFormViewController extends ActionController {
                 self.changeRecordTo(self.domain.currentSelectedRecord);
             }
         });
-        
+
         $scope.$on('SAVE_RI_CLAUSE_CHANGES', (event) => {
             this.saveData();
         });
@@ -41,7 +41,7 @@ class ActionFormViewController extends ActionController {
             }
         }, 0);
     }
-    
+
     getNewActionRecord() {
         return {
             "businessUnit": this.userData.businessUnit,
@@ -53,6 +53,11 @@ class ActionFormViewController extends ActionController {
         if (!this.record.actionCode || !this.record.actionCode.trim()) {
             this.messageDialogBoxService.show(this.vari[0].MISSING_ACTION_CODE, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
                 $('#actionCode').focus();
+            });
+            return true;
+        } else if (!this.record.actionCodeDesc || !this.record.actionCodeDesc.trim()) {
+            this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_DESCRIPTION_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                $('#actionCodeDesc').focus();
             });
             return true;
         }
