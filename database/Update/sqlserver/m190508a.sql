@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	alter table G_UI_ELEMENTS add DATA_CAPTURE_LEVEL nvarchar(1);
+  IF COL_LENGTH('G_UI_ELEMENTS','DATA_CAPTURE_LEVEL') IS NULL
+    alter table G_UI_ELEMENTS add DATA_CAPTURE_LEVEL nvarchar(1);
 	
 end
 go
