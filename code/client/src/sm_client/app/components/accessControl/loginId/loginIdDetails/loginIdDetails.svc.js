@@ -255,11 +255,6 @@ class LoginIdDetailsService {
         let columns = [
             {
                 "alignment": 'center',
-                "dataField": 'association',
-                "caption":   lang.ASSOCIATION
-            },
-            {
-                "alignment": 'center',
                 "dataField": 'associationType',
                 "caption":   lang.ASSOCIATION_TYPE,
                 "lookup":    {
@@ -267,6 +262,11 @@ class LoginIdDetailsService {
                     "valueExpr":   "dbValue",
                     "displayExpr": "dispValue"
                 }
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'association',
+                "caption":   lang.ASSOCIATION
             }
         ];
 

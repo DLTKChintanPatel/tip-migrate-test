@@ -3,10 +3,10 @@
         <div class="col-sm-12 col-md-12 text-center">
             <button class="btn" title="New" ng-disabled="vm.domain.isScreenReadOnly" ng-click="vm.createNewSecurityGroup()" ng-disabled="!vm.domain.currentSelectedLoginIdRecord.loginid"><i class="glyphicon glyphicon-plus noMargin"></i></button>
             <button class="btn" title="Delete" ng-disabled="vm.domain.isScreenReadOnly" ng-click="vm.deleteSecurityGroup()" ng-disabled="!vm.domain.currentSelectedLoginIdRecord.loginid"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-            <button class="btn btn-md  btn-primary" ng-attr-title="{{vm.vari[0].ALL_BUSINESS_UNITS}}" ng-click="vm.openAllBusinessUnits()" ng-disabled="!vm.domain.currentSelectedLoginIdRecord.loginid">{{
-                vm.vari[0].ALL_BUSINESS_UNITS }}</button>
             <button class="btn btn-md  btn-primary" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.openAuditTrails()" ng-disabled="!vm.domain.currentSelectedLoginIdRecord.loginid">{{
                 vm.vari[0].AUDIT_TRAIL }}</button>
+            <button class="btn btn-md  btn-primary" ng-attr-title="{{vm.vari[0].ALL_BUSINESS_UNITS}}" ng-click="vm.openAllBusinessUnits()" ng-disabled="!vm.domain.currentSelectedLoginIdRecord.loginid">{{
+                vm.vari[0].ALL_BUSINESS_UNITS }}</button>
         </div>
     </div>
     <div class="row">

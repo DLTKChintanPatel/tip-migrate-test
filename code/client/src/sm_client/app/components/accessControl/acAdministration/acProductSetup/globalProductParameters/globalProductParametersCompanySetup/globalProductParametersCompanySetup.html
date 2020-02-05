@@ -74,7 +74,7 @@
                         <label for="lock">{{vm.vari[0].LOCK_USERS_OUT_IF_MAX_USER_EXCEEDED}}</label>
                         <input id="lock" type="checkbox" ng-true-value="'T'" ng-false-value="'F'"
                             ng-model="vm.domain.currentSelectedRecord.denyOverMaxCnt"
-                            ng-change="vm.domain.recordIsEdited()">
+                            ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.domain.viewOnly">
                     </div>
                 </fieldset>
             </div>

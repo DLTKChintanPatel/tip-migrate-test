@@ -1,4 +1,4 @@
-// LINT_TAG BE7CA675DF499AC4DB8903ED08D588BD5C099EB05FCEAC65F5A4A7CBD4ADE5F3
+// LINT_TAG 8232910E5DB30ABC1BC6F5B8D3EB561A583F30A9A6031C818B93DCAE225AAB90
 'use strict';
 import $log from 'hlog';
 import FactoryCodeController from '../factoryCode.controller';
@@ -50,8 +50,12 @@ class FactoryCodeListController extends FactoryCodeController {
         gridConfig.editing = {
             "mode": 'row'
         };
+
+        let superOnContentReady = gridConfig.onContentReady;
+
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady(e);
             var keys = e.component.getSelectedRowKeys();
             if (self.domain.originalGridData.length > 0) {
                 if ( keys.length == 0 && self.domain.currentSelectedRecord == null) {

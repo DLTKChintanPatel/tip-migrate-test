@@ -1,4 +1,4 @@
-// LINT_TAG 3F4CD6D7832F18D7C4D3A0E595064702332CC3518EC3373DF4AC0E5613C44E1F
+// LINT_TAG 4850025813074780C83828C1057599FDE6BE4C77812BC6B59C319C7ED4352E9E
 'use strict';
 import $log from 'hlog';
 import globalProductParametersController from '../globalProductParameters.controller';
@@ -35,10 +35,6 @@ class globalProductParametersActivationController extends globalProductParameter
                 angular.element('#warningMess').modal('show');
             }
         } );
-
-        if ($stateParams && $stateParams.accessType) {
-            this.domain.viewOnly = $stateParams.accessType != "E";
-        }
     }
 
     getGSetup() {
@@ -61,15 +57,20 @@ class globalProductParametersActivationController extends globalProductParameter
             });
     }
 
-    openLoginIdForm() {
+    openLoginIdForm(whereFrm) {
         angular.element("#loginIdQuery").modal("show");
+        this.loginIdFindFormCalledFrm = whereFrm;
         openLoginIdFindForm(this, false);
     }
 
     loginIdFindFormGridClickOK(selectedRowsData) {
         angular.element("#loginIdQuery").modal("hide");
         if (selectedRowsData && selectedRowsData.length > 0) {
-            this.domain.currentSelectedRecord.inactiveUserNotify = selectedRowsData[0].loginId;
+            if (this.loginIdFindFormCalledFrm == 'notifyUser') {
+                this.domain.currentSelectedRecord.inactiveUserNotify = selectedRowsData[0].loginId;
+            } else if (this.loginIdFindFormCalledFrm == 'restrictUser') {
+                this.domain.currentSelectedRecord.restrictAccessId = selectedRowsData[0].loginId;
+            }
             this.domain.recordIsEdited();
         }
     }
