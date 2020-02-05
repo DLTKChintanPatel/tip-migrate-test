@@ -1,4 +1,4 @@
-// LINT_TAG 9D2675E67DB76B07D810654D1A2B9334A07A7A04E0E32C42932E3998FB8AE837
+// LINT_TAG 98A8BC3D083C250F6DFEA0EF9558BDF307FF7628B7A1E87185FC8C3DA8F95F03
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -206,6 +206,19 @@ public class UserService {
         gSetup.setFrcPasswordChg(new Long(90));
         short inactiveDays = 365; 
         gSetup.setPasswdInactiveNumDays(inactiveDays);
+        
+        //If login is restricted to a single loginid
+        if("T".equals(gSetup.getRestrictAccess()) && !loginId.equals(gSetup.getRestrictAccessId())) {
+            userLoginResponseDTO.setLoginId(loginId);
+            AcIds allowedId = businessUnitDAO.getAcIds(gSetup.getRestrictAccessId());
+            String errorMessage = "Users other than "
+                    + allowedId.getLoginid()
+                    +"[" +allowedId.getFirstname()
+                    +" "+allowedId.getLastname()+"] "
+                    +"are restricted access to the application. Refer \"Global Product Parameters\" setup.";
+            userLoginResponseDTO.setMessage(errorMessage); //TODO
+            return userLoginResponseDTO;
+        }
         
         //Commented incorrect logic to check inactive login id we need to use Last Login Date (instead of last password change date)
 //        if(gSetup.getPasswdInactiveNumDays() != null && gSetup.getPasswdInactiveNumDays() > 0) {
