@@ -1,4 +1,4 @@
-// LINT_TAG DB6A3622628BD457814FD3C9AB1C1064089822169D1DBABD8B36A6D944B3D2D0
+// LINT_TAG 4850025813074780C83828C1057599FDE6BE4C77812BC6B59C319C7ED4352E9E
 'use strict';
 import $log from 'hlog';
 import globalProductParametersController from '../globalProductParameters.controller';
@@ -57,15 +57,20 @@ class globalProductParametersActivationController extends globalProductParameter
             });
     }
 
-    openLoginIdForm() {
+    openLoginIdForm(whereFrm) {
         angular.element("#loginIdQuery").modal("show");
+        this.loginIdFindFormCalledFrm = whereFrm;
         openLoginIdFindForm(this, false);
     }
 
     loginIdFindFormGridClickOK(selectedRowsData) {
         angular.element("#loginIdQuery").modal("hide");
         if (selectedRowsData && selectedRowsData.length > 0) {
-            this.domain.currentSelectedRecord.inactiveUserNotify = selectedRowsData[0].loginId;
+            if (this.loginIdFindFormCalledFrm == 'notifyUser') {
+                this.domain.currentSelectedRecord.inactiveUserNotify = selectedRowsData[0].loginId;
+            } else if (this.loginIdFindFormCalledFrm == 'restrictUser') {
+                this.domain.currentSelectedRecord.restrictAccessId = selectedRowsData[0].loginId;
+            }
             this.domain.recordIsEdited();
         }
     }
