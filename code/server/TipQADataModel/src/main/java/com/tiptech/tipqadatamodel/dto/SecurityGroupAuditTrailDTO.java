@@ -1,11 +1,17 @@
 // LINT_TAG C80B5CA8730AB0EF275BC2701DEB07F54D2688CB2024CE31543DDAC86AEE26C
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.Date;
 
 public class SecurityGroupAuditTrailDTO {
     private String revisedBy;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date dateRevised;
     private String securityGroup;
     private String securityDesc;
