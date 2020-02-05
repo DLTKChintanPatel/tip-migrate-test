@@ -1,4 +1,4 @@
-// LINT_TAG CD5C8A37A8E331FB90419E03783BCEF10D6B27D00B489481089FF6A17F45421A
+// LINT_TAG 81CBFC8455FB77BC2129DED9BFA52941A3D9277BE07DC0894C515FBFD15E004B
 'use strict';
 import $log from 'hlog';
 import { openFactoryFindForm } from '../../../common/factoryFindForm/factoryFindForm.controller';
@@ -139,50 +139,83 @@ class RIInitiationController extends ReceivingInspectionController {
             });
         }
         this.assignUILayoutDataSources(this.criticalView);
-        // if (this.domain.riSetup.deactivateFaiForCots == 'T') {
-        //     this.inspectionParams.iitype = this.domain.riSetup.inspTypeDflt ? this.domain.riSetup.inspTypeDflt : 'L';
-        // } else 
-        if (this.domain.riSetup.activateFirstArticle == 'T') {
-            let params = {
-                "businessUnit": this.domain.currentSelectedRI.businessUnit ? this.domain.currentSelectedRI.businessUnit : this.userData.businessUnit,
-                "partNumber":   this.domain.currentSelectedRI.partNumber,
-                "partRevision": this.domain.riSetup.ignorePartRev != 'T' ? this.domain.currentSelectedRI.partRevision : null,
-                "vnumber":      this.domain.currentSelectedRI.supplier,
-                "siteCode":     this.domain.currentSelectedRI.siteCode,
-                "manufacturer": this.domain.currentSelectedRI.manufacturer,
-                "includeMbu":   false // this.userData.businessUnitObj.inspMbuLevel == 'T'
-            };
-            this.dataService.queryRiFai(params).then(data => {
-                this.inspectionParams.faiIncomplete = 'T';
-                this.inspectionParams.iitype = 'F';
-                if (data.data.riFaiList && data.data.riFaiList.length > 0) {
-                    for (let fai of data.data.riFaiList) {
-                        if (fai.faiComplete == 'T') {
-                            this.inspectionParams.faiIncomplete = 'F';
-                            if (this.domain.riSetup.newFaiMonthsNoReceipts) {
-                                if (fai.dateCompleted) {
-                                    let diff = Math.floor((new Date().getTime() - this.frmtDateToDate(fai.dateCompleted).getTime()) / (1000 * 60 * 60 * 24 * 30));
-                                    if (diff > intValue(this.domain.riSetup.newFaiMonthsNoReceipts)) {
-                                        this.inspectionParams.iitype = this.domain.riSetup.inspTypeDflt ? this.domain.riSetup.inspTypeDflt : 'L';
+        let params1 = {
+            "businessUnit": this.domain.currentSelectedRI.businessUnit ? this.domain.currentSelectedRI.businessUnit : this.userData.businessUnit,
+            "partNumber":   this.domain.currentSelectedRI.partNumber
+        };
+        this.dataService.getItemMaster(params1).then(result => result.data).then(data1 => {
+            if (data1.message) {
+                this.messageDialogBoxService.show(this.getVariMessage(data1.message), this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else if (this.domain.riSetup.deactivateFaiForCots == 'T' && data1.itemMaster.cotsItem == 'T') {
+                this.inspectionParams.iitype = this.domain.riSetup.inspTypeDflt ? this.domain.riSetup.inspTypeDflt : 'L';
+            } else if (this.domain.riSetup.activateFirstArticle == 'T') {
+                let params = {
+                    "businessUnit": this.domain.currentSelectedRI.businessUnit ? this.domain.currentSelectedRI.businessUnit : this.userData.businessUnit,
+                    "partNumber":   this.domain.currentSelectedRI.partNumber,
+                    "partRevision": this.domain.riSetup.ignorePartRev != 'T' ? this.domain.currentSelectedRI.partRevision : null,
+                    "vnumber":      this.domain.currentSelectedRI.supplier,
+                    "siteCode":     this.domain.currentSelectedRI.siteCode,
+                    "manufacturer": this.domain.currentSelectedRI.manufacturer,
+                    "includeMbu":   false // this.userData.businessUnitObj.inspMbuLevel == 'T'
+                };
+                this.dataService.queryRiFai(params).then(data => {
+                    this.inspectionParams.faiIncomplete = 'T';
+                    this.inspectionParams.iitype = 'F';
+                    let reactivateDate = null;
+                    let doReactivate = false;
+                    let reactivateReason = null;
+                    if (data.data.riFaiList && data.data.riFaiList.length > 0) {
+                        for (let fai of data.data.riFaiList) {
+                            let dateCompleted = this.frmtDateToDate(fai.dateCompleted);
+                            if (!reactivateDate || dateCompleted.getTime() > reactivateDate.getTime()) {
+                                reactivateDate = dateCompleted;
+                                doReactivate = fai.faiComplete == 'T' && fai.forceFiOnNextR == 'T';
+                                reactivateReason = fai.reasonForReactivation;
+                            }
+                            if (fai.faiComplete == 'T') {
+                                this.inspectionParams.faiIncomplete = 'F';
+                                if (this.domain.riSetup.newFaiMonthsNoReceipts) {
+                                    if (fai.dateCompleted) {
+                                        let diff = Math.floor((new Date().getTime() - dateCompleted.getTime()) / (1000 * 60 * 60 * 24 * 30));
+                                        if (diff < parseInt(this.domain.riSetup.newFaiMonthsNoReceipts)) {
+                                            this.inspectionParams.iitype = this.domain.riSetup.inspTypeDflt ? this.domain.riSetup.inspTypeDflt : 'L';
+                                        }
                                     }
+                                } else {
+                                    this.inspectionParams.iitype = this.domain.riSetup.inspTypeDflt ? this.domain.riSetup.inspTypeDflt : 'L';
                                 }
-                            } else {
-                                this.inspectionParams.iitype = this.domain.riSetup.inspTypeDflt ? this.domain.riSetup.inspTypeDflt : 'L';
                             }
                         }
+                        if (doReactivate) {
+                            let line1 = this.getVariMessage('REACTIVATED_FAI_1');
+                            let line2 = this.getVariMessage('REACTIVATED_FAI_2').replace('%1%', reactivateReason ? reactivateReason : '');
+                            let line3 = this.getVariMessage('REACTIVATED_FAI_3');
+                            this.messageDialogBoxService.show(`${line1}\n\n${line2}\n\n${line3}`, this.enums.MESSAGE_DIALOG_BOX.YESNOCANCEL).then(choice => {
+                                if (choice == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                    this.inspectionParams.iitype = 'F';
+                                } else if (choice == this.enums.MESSAGE_DIALOG_BOX.NO) {
+                                    this.inspectionParams.iitype = 'L';
+                                } else if (choice == this.enums.MESSAGE_DIALOG_BOX.CANCEL) {
+                                    this.cancelChanges();
+                                    angular.element('#riinitiationmodal').modal('hide');
+                                }
+                                this.modalHeader = this.vari[0][this.headerList[this.inspectionParams.iitype]];
+                            });
+                        }
+                    } else {
+                        this.inspectionParams.faiIncomplete = 'F';
                     }
-                } else {
-                    this.inspectionParams.faiIncomplete = 'F';
-                }
-                if (this.inspectionParams.iitype == 'F') {
-                    this.initialFaiMessage();
-                }
-                this.modalHeader = this.vari[0][this.headerList[this.inspectionParams.iitype]];
-            });
-            this.inspectionParams.iitype = this.domain.riSetup.inspTypeDflt ? this.domain.riSetup.inspTypeDflt : 'L';
-        } else {
-            this.inspectionParams.iitype = this.domain.riSetup.inspTypeDflt ? this.domain.riSetup.inspTypeDflt : 'L';
-        }
+                    if (this.inspectionParams.iitype == 'F' && !doReactivate) {
+                        this.initialFaiMessage();
+                    }
+                    this.modalHeader = this.vari[0][this.headerList[this.inspectionParams.iitype]];
+                });
+                this.inspectionParams.iitype = this.domain.riSetup.inspTypeDflt ? this.domain.riSetup.inspTypeDflt : 'L';
+            } else {
+                this.inspectionParams.iitype = this.domain.riSetup.inspTypeDflt ? this.domain.riSetup.inspTypeDflt : 'L';
+            }
+            this.modalHeader = this.vari[0][this.headerList[this.inspectionParams.iitype]];
+        });
         this.modalHeader = this.vari[0][this.headerList[this.inspectionParams.iitype]];
     }
 

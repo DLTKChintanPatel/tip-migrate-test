@@ -1,4 +1,4 @@
-// LINT_TAG 68E11D5F3D6C69260F97E021E422573E444AFF042B2366A1780ED5C485F86B12
+// LINT_TAG DBF77CC294B0749537F1882F20641AF636D9D02D8F02AFCED1EB01BB7238DB6
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -655,6 +655,9 @@ class RIResultController extends ReceivingInspectionController {
     }
 
     initializeFaiCompletion() {
+        this.riFirstArticle.faiComplete = this.riFirstArticle.faiComplete ? this.riFirstArticle.faiComplete : 'F';
+        this.riFirstArticle.partType = this.riFirstArticle.partType ? this.riFirstArticle.partType : 'D';
+        this.riFirstArticle.faiType = this.riFirstArticle.faiType ? this.riFirstArticle.faiType : 'P';
         angular.element('#faiCompletionModal').modal('show');
         this.updateSiteCode();
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 8FF65A0699193076081D1114CF8390AF0A17279CC642067B521FC72F5C58E08B
+// LINT_TAG F6D6A6952D4F3CC67BE81F7CBFB2DACE9615D06E13EC13D4B1AD97141D54D3A0
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -13,6 +13,7 @@ class RiFaiController extends ComponentController {
         super( name, dataService, $state, $q, $scope );
         this.domain = rifaidomain;
         this.service = riFaiService;
+        this.timeout = $timeout;
 
         this.$state = $state;
 
