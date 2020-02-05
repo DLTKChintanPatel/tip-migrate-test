@@ -1,4 +1,4 @@
-// LINT_TAG B76F920BF0D904C6D7E145A70A5106073BF4FA9B73DB88CD39D543DBA0A7025E
+// LINT_TAG F467AFF32060C3FBE82CEE8D5F044EC60FF4340185BF0280E115A5010636BBD
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -263,7 +263,6 @@ import java.util.TreeSet;
 import org.apache.logging.log4j.Level;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
-import org.apache.commons.beanutils.BeanUtils;
 import org.w3c.dom.Document;
 import org.xml.sax.InputSource;
 
@@ -4739,6 +4738,7 @@ public class ReceivingInspectionService {
                     fa.setCompletedBy(userInfo.getLoginId());
                     fa.setDateCompleted(now);
                 }
+                fa.setFirstDate(now);
                 fa.setDateModified(now);
                 fa.setWhoModified(userInfo.getLoginId());
             }

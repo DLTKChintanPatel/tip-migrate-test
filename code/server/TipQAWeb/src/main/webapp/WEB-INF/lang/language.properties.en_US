@@ -9668,3 +9668,6 @@ DUPLICATE_WORK_DAY_EXIST = A duplicate for one or more of these dates already ex
 DUPLICATE_MESSAGE_OF_DAY_TITLE_EXIST = A duplicate Message of the Day Title already exists in the database. Please re-enter.
 DUPLICATE_UPPER_PART_NUMBER_RECORDS_EXISTS = The Following Upper Part Number are duplicate: (%1%)
 DUPLICATE_LOWER_PART_NUMBER_RECORDS_EXISTS = The Following Lower Part Number are duplicate: (%1%)
+REACTIVATED_FAI_1 = Although a previously completed First Article Inspection may be on file, this inspection has been flagged to Reactivate the First Article Inspection.
+REACTIVATED_FAI_2 = Reason for Reactivation: (%1%)
+REACTIVATED_FAI_3 = Do you wish to continue?
