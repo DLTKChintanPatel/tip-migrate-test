@@ -1,4 +1,4 @@
-// LINT_TAG 567FBE52CE855FB14FAECDE23B2454FB9D8A1C79AF0E8C4D83D75DAF57DEB804
+// LINT_TAG 4AE3CA544F6AF44F65E2250B11C2B9DF414D249FAFAB1638A5E5D4928A233BB2
 'use strict';
 import $log from 'hlog';
 import MenuItemAccessController from '../menuItemAccess.controller';
@@ -279,9 +279,9 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
         gridConfig.groupPanel = {
             "visible": false
         };
-        gridConfig.scrolling = {
-            "mode": 'infinite'
-        };
+        //gridConfig.scrolling = {
+        //   "mode": 'infinite'
+        //};
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results',

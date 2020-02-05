@@ -38,8 +38,7 @@ class loginIdProjectAccessService {
                 "dataField":          'dateModified',
                 "caption":            lang.DATE_REVISED,
                 "allowEditing":       false,
-                "calculateCellValue": data => self.dataService.dateToFrmtDateDetailed(data.dateModified),
-                "dataType":           'date'
+                "dataType":           'datetime'
             }
         ];
         return columns;
@@ -57,8 +56,7 @@ class loginIdProjectAccessService {
                 "alignment":          'center',
                 "dataField":          'dateModified',
                 "caption":            lang.DATE_REVISED,
-                "calculateCellValue": data => self.dataService.dateToFrmtDateDetailed(data.dateModified),
-                "dataType":           'date'
+                "dataType":           'datetime',
             },
             {
                 "alignment": 'center',

@@ -88,9 +88,9 @@ class securityGroupListController extends LoginIdController {
                     data.securityGroupList = data.securityGroupList.map(row => {
                         row.securityDesc = this.vari[0][row.securityDesc] ? this.vari[0][row.securityDesc] : row.securityDesc;
                         row.allowMaintainPublicGrids = (row.allowMaintainPublicGrids == 'T') ? true : false;
-                        if (row.dateModified) {
-                            row.dateModified = this.dateToFrmtDateDetailed(row.dateModified);
-                        }
+                        // if (row.dateModified) {
+                        //     row.dateModified = this.dateToFrmtDateDetailed(row.dateModified);
+                        // }
                         return row;
                     });
                     this.domain.securityGroupGridData = data.securityGroupList;
@@ -346,7 +346,7 @@ class securityGroupListController extends LoginIdController {
                     data.auditTrail = data.auditTrail.map(row => {
                         row.securityDesc = this.vari[0][row.securityDesc];
                         row.managePublicGridSettings = (row.managePublicGridSettings == 'T') ? true : false;
-                        row.dateRevised = this.dateToFrmtDateDetailed(row.dateRevised);
+                        // row.dateRevised = this.dateToFrmtDateDetailed(row.dateRevised);
                         return row;
                     });
                     this.auditTrailData = data.auditTrail;

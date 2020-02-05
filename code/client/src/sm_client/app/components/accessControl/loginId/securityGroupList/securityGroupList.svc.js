@@ -30,7 +30,7 @@ class securityGroupListService {
                 alignment: 'center',
                 dataField: 'dateModified',
                 caption: lang.DATE_REVISED,
-                dataType : 'date'
+                dataType : 'datetime'
             },
         ];
         return columns;
@@ -71,7 +71,7 @@ class securityGroupListService {
                 alignment: 'center',
                 dataField: 'dateRevised',
                 caption: lang.DATE_REVISED,
-                dataType : 'date'
+                dataType : 'datetime'
             },
             {
                 alignment: 'center',
