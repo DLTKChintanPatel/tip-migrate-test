@@ -24,7 +24,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE STG_SERIAL_NUM (
+  if Not exists (select * from sysobjects where name = 'STG_SERIAL_NUM')
+    CREATE TABLE STG_SERIAL_NUM (
 		SERIAL_NUM_ID NUMERIC(10,0) IDENTITY(1,1) NOT NULL,
 		RECEIVER_NUM NVARCHAR(50) NOT NULL,
 		BUSINESS_UNIT NVARCHAR(3) NOT NULL,
@@ -47,7 +48,8 @@ Begin
 		ACTION NVARCHAR(1),
 		HOST_ORDER_NUMBER NVARCHAR(50)
 	);
-	ALTER TABLE STG_SERIAL_NUM ADD CONSTRAINT STG_SERIAL_NUM_PK PRIMARY KEY(SERIAL_NUM_ID);
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'STG_SERIAL_NUM')
+    ALTER TABLE STG_SERIAL_NUM ADD CONSTRAINT STG_SERIAL_NUM_PK PRIMARY KEY(SERIAL_NUM_ID);
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

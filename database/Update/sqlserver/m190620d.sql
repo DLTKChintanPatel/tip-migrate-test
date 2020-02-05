@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE STG_PO_LINE_ITEM_CLAUSE(
+  if Not exists (select * from sysobjects where name = 'STG_PO_LINE_ITEM_CLAUSE')
+    CREATE TABLE STG_PO_LINE_ITEM_CLAUSE(
 	  PO_LINE_ITEM_CLAUSE_ID NUMERIC(10,0) IDENTITY(1,1) NOT NULL,
 	  BUSINESS_UNIT NVARCHAR(3) NOT NULL,
 	  PO_NUMBER NVARCHAR(20) NOT NULL,
@@ -59,7 +60,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE STG_PO_LINE_ITEM_CLAUSE ADD CONSTRAINT STG_PO_LINE_ITEM_CLAUSE_PK PRIMARY KEY(PO_LINE_ITEM_CLAUSE_ID);
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'STG_PO_LINE_ITEM_CLAUSE')
+    ALTER TABLE STG_PO_LINE_ITEM_CLAUSE ADD CONSTRAINT STG_PO_LINE_ITEM_CLAUSE_PK PRIMARY KEY(PO_LINE_ITEM_CLAUSE_ID);
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

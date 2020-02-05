@@ -27,7 +27,8 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 	
-	ALTER TABLE STG_ASL ADD COMMODITY_CODE NVARCHAR(81);
+  IF COL_LENGTH('STG_ASL','COMMODITY_CODE') IS NULL
+    ALTER TABLE STG_ASL ADD COMMODITY_CODE NVARCHAR(81);
 
     -- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

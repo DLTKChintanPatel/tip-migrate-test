@@ -25,11 +25,14 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE STG_PROJECT ALTER COLUMN TASK_ID numeric(10, 0) NULL;
-	
-	ALTER TABLE STG_PROJECT ALTER COLUMN TASK_NUMBER nvarchar(30) NULL;
-	
-	ALTER TABLE STG_PROJECT ALTER COLUMN TASK_NAME nvarchar(60) NULL;
+    IF COL_LENGTH('STG_PROJECT','TASK_ID') IS NOT NULL
+      ALTER TABLE STG_PROJECT ALTER COLUMN TASK_ID numeric(10, 0) NULL;
+
+    IF COL_LENGTH('STG_PROJECT','TASK_NUMBER') IS NOT NULL
+      ALTER TABLE STG_PROJECT ALTER COLUMN TASK_NUMBER nvarchar(30) NULL;
+
+    IF COL_LENGTH('STG_PROJECT','TASK_NAME') IS NOT NULL
+      ALTER TABLE STG_PROJECT ALTER COLUMN TASK_NAME nvarchar(60) NULL;
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

@@ -24,7 +24,7 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE STG_LOT_TRANSACTIONS ALTER COLUMN SUBINVENTORY nvarchar(20) NOT NULL;
+    ALTER TABLE STG_LOT_TRANSACTIONS ALTER COLUMN SUBINVENTORY nvarchar(20) NOT NULL;
 	execute update_end_step @p_update_filename = @filename;
 end
 go

@@ -25,8 +25,11 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE RI_CRITERIA ADD MACHINE_CAPABLE nvarchar(1);
+  IF COL_LENGTH('RI_CRITERIA','MACHINE_CAPABLE') IS NULL
+    ALTER TABLE RI_CRITERIA ADD MACHINE_CAPABLE nvarchar(1);
+  IF COL_LENGTH('RI_CRITERIA','MACHINE_DATA_RETRIEVAL_METHOD') IS NULL
     ALTER TABLE RI_CRITERIA ADD MACHINE_DATA_RETRIEVAL_METHOD nvarchar(1);
+  IF COL_LENGTH('RI_CRITERIA','MACHINE_DATA_DEVICE_ID') IS NULL
     ALTER TABLE RI_CRITERIA ADD MACHINE_DATA_DEVICE_ID nvarchar(40);
 	
 end

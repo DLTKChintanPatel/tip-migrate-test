@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE SN_SETUP_EXT ADD ENABLE_LOWER_TRACE_CONF_EMAIL nvarchar(1) DEFAULT('F') NOT NULL;
+  IF COL_LENGTH('SN_SETUP_EXT','ENABLE_LOWER_TRACE_CONF_EMAIL') IS NULL
+    ALTER TABLE SN_SETUP_EXT ADD ENABLE_LOWER_TRACE_CONF_EMAIL nvarchar(1) DEFAULT('F') NOT NULL;
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

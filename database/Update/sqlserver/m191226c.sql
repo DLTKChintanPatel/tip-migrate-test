@@ -24,7 +24,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE G_ITEM_MASTER_EXT ADD SUPPRESS_MAT_ALLOC_TO_HOST NVARCHAR(1) DEFAULT 'F';
+  IF COL_LENGTH('G_ITEM_MASTER_EXT','SUPPRESS_MAT_ALLOC_TO_HOST') IS NULL
+    ALTER TABLE G_ITEM_MASTER_EXT ADD SUPPRESS_MAT_ALLOC_TO_HOST NVARCHAR(1) DEFAULT 'F';
 	
 end
 go

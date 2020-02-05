@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE STG_WORK_ORDER (
+  if Not exists (select * from sysobjects where name = 'STG_WORK_ORDER')
+    CREATE TABLE STG_WORK_ORDER (
 	  WORK_ORDER_ID numeric(10,0) IDENTITY(1,1) NOT NULL,
 	  WORK_ORDER nvarchar(50) NOT NULL,
 	  BUSINESS_UNIT nvarchar(3) NOT NULL,
@@ -74,7 +75,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE STG_WORK_ORDER ADD CONSTRAINT STG_WORK_ORDER_PK PRIMARY KEY (WORK_ORDER_ID);
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'STG_WORK_ORDER')
+    ALTER TABLE STG_WORK_ORDER ADD CONSTRAINT STG_WORK_ORDER_PK PRIMARY KEY (WORK_ORDER_ID);
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

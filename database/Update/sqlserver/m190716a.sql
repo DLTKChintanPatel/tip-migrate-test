@@ -25,11 +25,14 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE STG_PROJECT DROP COLUMN APPLIES_TO_FRACAS;
+  IF COL_LENGTH('STG_PROJECT','APPLIES_TO_FRACAS') IS NOT NULL
+    ALTER TABLE STG_PROJECT DROP COLUMN APPLIES_TO_FRACAS;
 	
-	ALTER TABLE G_AGENT_LOG_DETAIL ADD AGENT_LOG_DETAIL_ID NUMERIC(10,0) IDENTITY(1,1) NOT NULL;
+  IF COL_LENGTH('G_AGENT_LOG_DETAIL','AGENT_LOG_DETAIL_ID') IS NULL
+    ALTER TABLE G_AGENT_LOG_DETAIL ADD AGENT_LOG_DETAIL_ID NUMERIC(10,0) IDENTITY(1,1) NOT NULL;
 	
-	alter table G_AGENT_LOG_DETAIL add constraint G_AGENT_LOG_DETAIL_PK Primary Key(AGENT_LOG_DETAIL_ID);
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'G_AGENT_LOG_DETAIL')
+    alter table G_AGENT_LOG_DETAIL add constraint G_AGENT_LOG_DETAIL_PK Primary Key(AGENT_LOG_DETAIL_ID);
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

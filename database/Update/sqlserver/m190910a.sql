@@ -25,7 +25,9 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE G_OPERATION_HIST ADD PLAN_NUMBER numeric(10,0);
+  IF COL_LENGTH('G_OPERATION_HIST','PLAN_NUMBER') IS NULL
+    ALTER TABLE G_OPERATION_HIST ADD PLAN_NUMBER numeric(10,0);
+  IF COL_LENGTH('G_OPERATION_HIST','PLAN_REVISION') IS NULL
     ALTER TABLE G_OPERATION_HIST ADD PLAN_REVISION numeric(10,0);
 
     -- ----------------------------------------------------------------------

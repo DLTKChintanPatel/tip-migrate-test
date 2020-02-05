@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	alter table STG_WORK_ORDER add CONTRACT nvarchar(130);
+  IF COL_LENGTH('STG_WORK_ORDER','CONTRACT') IS NULL
+    alter table STG_WORK_ORDER add CONTRACT nvarchar(130);
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

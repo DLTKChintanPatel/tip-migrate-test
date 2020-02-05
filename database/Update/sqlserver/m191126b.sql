@@ -25,8 +25,10 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE G_PART_CRITICALITY ADD REVISED_BY nvarchar(8) null;
-	ALTER TABLE G_PART_CRITICALITY ADD DATE_REVISED datetime null;
+  IF COL_LENGTH('G_PART_CRITICALITY','REVISED_BY') IS NULL
+    ALTER TABLE G_PART_CRITICALITY ADD REVISED_BY nvarchar(8) null;
+  IF COL_LENGTH('G_PART_CRITICALITY','DATE_REVISED') IS NULL
+    ALTER TABLE G_PART_CRITICALITY ADD DATE_REVISED datetime null;
 	
 	execute update_end_step @p_update_filename = @filename;
 end

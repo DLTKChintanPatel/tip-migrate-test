@@ -26,7 +26,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE G_OPERATION_EXT ADD ALLOW_PROCESS_PRERELEASE_TCM NVARCHAR(1);
+  IF COL_LENGTH('G_OPERATION_EXT','ALLOW_PROCESS_PRERELEASE_TCM') IS NULL
+    ALTER TABLE G_OPERATION_EXT ADD ALLOW_PROCESS_PRERELEASE_TCM NVARCHAR(1);
 
 	execute update_end_step @p_update_filename = @filename;
 end

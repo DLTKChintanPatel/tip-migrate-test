@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE RI_TRANSACT ADD INVENTORY_ITEM_NUMBER nvarchar(60);
+  IF COL_LENGTH('RI_TRANSACT','INVENTORY_ITEM_NUMBER') IS NULL
+    ALTER TABLE RI_TRANSACT ADD INVENTORY_ITEM_NUMBER nvarchar(60);
 	
 end
 go
@@ -43,6 +44,7 @@ Begin
 	-- ----------------------------------------------------------------------
 	UPDATE RI_TRANSACT SET INVENTORY_ITEM_NUMBER = (SELECT INVENTORY_ITEM_NUMBER FROM RI_TRANSACT_EXT WHERE RI_TRANSACT.RI_TRANSACT_PK = RI_TRANSACT_EXT.RI_TRANSACT_PK);
 	
+  if exists (select * from sysobjects where name = 'RI_TRANSACT_EXT')
     DROP TABLE RI_TRANSACT_EXT;
 	
 	-- ----------------------------------------------------------------------

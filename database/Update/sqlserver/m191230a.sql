@@ -24,7 +24,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE AC_ID_ASSOCIATION (
+  if Not exists (select * from sysobjects where name = 'AC_ID_ASSOCIATION')
+    CREATE TABLE AC_ID_ASSOCIATION (
 		LOGINID nvarchar(8) NOT NULL,
 		ASSOCIATION nvarchar(12) NOT NULL,
 		ASSOCIATION_TYPE nvarchar(12) NOT NULL,
@@ -34,7 +35,8 @@ Begin
 		CONSTRAINT AC_ID_ASSOCIATION_PK PRIMARY KEY (AC_ID_ASSOCIATION_PK)
 	);
 	
-	CREATE TABLE AC_ID_ASSOCIATION_AUDIT (
+  if Not exists (select * from sysobjects where name = 'AC_ID_ASSOCIATION_AUDIT')
+    CREATE TABLE AC_ID_ASSOCIATION_AUDIT (
 		LOGINID nvarchar(8) NOT NULL,
 		ASSOCIATION nvarchar(12) NOT NULL,
 		ASSOCIATION_TYPE nvarchar(12) NOT NULL,
@@ -59,7 +61,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE UNIQUE INDEX AC_ID_ASSOCIATION001 ON AC_ID_ASSOCIATION (ASSOCIATION, ASSOCIATION_TYPE);
+  if Not exists (select * from sysindexes where name = 'AC_ID_ASSOCIATION001')
+    CREATE UNIQUE INDEX AC_ID_ASSOCIATION001 ON AC_ID_ASSOCIATION (ASSOCIATION, ASSOCIATION_TYPE);
 	
 	INSERT INTO AC_ID_ASSOCIATION (LOGINID, ASSOCIATION, ASSOCIATION_TYPE, DATE_MODIFIED, WHO_MODIFIED) SELECT LOGINID, PART_BUYER, 'BUYER', DATE_MODIFIED, WHO_MODIFIED FROM AC_IDS WHERE PART_BUYER IS NOT NULL AND PART_BUYER <> '';
 

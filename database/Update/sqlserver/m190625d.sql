@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	Alter Table TCM_INV_STAT Add DFLT_OPN_CNTNR_TRNCTN nvarchar(1);
+  IF COL_LENGTH('TCM_INV_STAT','DFLT_OPN_CNTNR_TRNCTN') IS NULL
+    Alter Table TCM_INV_STAT Add DFLT_OPN_CNTNR_TRNCTN nvarchar(1);
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

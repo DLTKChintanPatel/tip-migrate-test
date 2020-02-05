@@ -24,9 +24,11 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE G_BUSINESS_UNIT ADD ALLOW_MULTI_TIME NVARCHAR(1) DEFAULT 'F' WITH VALUES;
+  IF COL_LENGTH('G_BUSINESS_UNIT','ALLOW_MULTI_TIME') IS NULL
+    ALTER TABLE G_BUSINESS_UNIT ADD ALLOW_MULTI_TIME NVARCHAR(1) DEFAULT 'F' WITH VALUES;
 
-	ALTER TABLE SFE_CLOCK ADD CLOCK_FROM_MACHINE NVARCHAR(100);
+  IF COL_LENGTH('SFE_CLOCK','CLOCK_FROM_MACHINE') IS NULL
+    ALTER TABLE SFE_CLOCK ADD CLOCK_FROM_MACHINE NVARCHAR(100);
 	
 	execute update_end_step @p_update_filename = @filename;
 end

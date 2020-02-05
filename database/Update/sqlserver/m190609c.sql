@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE STG_ASL_STATUS (
+  if Not exists (select * from sysobjects where name = 'STG_ASL_STATUS')
+    CREATE TABLE STG_ASL_STATUS (
 	  ASL_STATUS_ID NUMERIC(10) IDENTITY (1,1) NOT NULL,
 	  STATUS_CODE NVARCHAR(3) NOT NULL,
 	  STATUS NVARCHAR(20) NOT NULL,
@@ -54,7 +55,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE STG_ASL_STATUS ADD CONSTRAINT STG_ASL_STATUS_PK PRIMARY KEY(ASL_STATUS_ID);
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'STG_ASL_STATUS')
+    ALTER TABLE STG_ASL_STATUS ADD CONSTRAINT STG_ASL_STATUS_PK PRIMARY KEY(ASL_STATUS_ID);
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

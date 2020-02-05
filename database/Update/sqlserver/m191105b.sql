@@ -24,7 +24,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE AM_TYPE_EXT (
+  if Not exists (select * from sysobjects where name = 'AM_TYPE_EXT')
+    CREATE TABLE AM_TYPE_EXT (
 		AM_TYPE_PK NUMERIC(10,0) NOT NULL,
 		BUSINESS_UNIT NVARCHAR(3) NOT NULL,
 		AUDIT_TYPE_CODE NVARCHAR(10) NOT NULL,

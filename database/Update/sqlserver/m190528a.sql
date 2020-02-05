@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE SN_LOWER_LEVEL_EXT (
+  if Not exists (select * from sysobjects where name = 'SN_LOWER_LEVEL_EXT')
+    CREATE TABLE SN_LOWER_LEVEL_EXT (
 	  SN_LOWER_LEVEL_PK numeric(10,0) NOT NULL,
 	  CONTAINER nvarchar(50),
 	  INVENTORY_ITEM_NUMBER nvarchar(20),
@@ -46,7 +47,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE SN_LOWER_LEVEL_EXT ADD CONSTRAINT SN_LOWER_LEVEL_EXT_PK PRIMARY KEY (SN_LOWER_LEVEL_PK);
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'SN_LOWER_LEVEL_EXT')
+    ALTER TABLE SN_LOWER_LEVEL_EXT ADD CONSTRAINT SN_LOWER_LEVEL_EXT_PK PRIMARY KEY (SN_LOWER_LEVEL_PK);
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

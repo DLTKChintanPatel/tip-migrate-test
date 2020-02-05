@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE STG_ROUTE_CODE (
+  if Not exists (select * from sysobjects where name = 'STG_ROUTE_CODE')
+    CREATE TABLE STG_ROUTE_CODE (
 	  ROUTE_CODE_ID numeric(10,0) IDENTITY(1,1) NOT NULL,
 	  ROUTE_CODE nvarchar(32) NOT NULL,
 	  OPERATION_CODE nvarchar(15) NOT NULL,
@@ -68,7 +69,8 @@ Begin
 	  ALTERNATE NVARCHAR(10)
 	);
 	
-	CREATE TABLE STG_OPERATION (
+  if Not exists (select * from sysobjects where name = 'STG_OPERATION')
+    CREATE TABLE STG_OPERATION (
 	  OPERATION_ID numeric(10,0) IDENTITY(1,1) NOT NULL,
 	  BUSINESS_UNIT nvarchar(3) NOT NULL,
 	  TRANS_TYPE nvarchar(1) NOT NULL,
@@ -98,9 +100,11 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE STG_ROUTE_CODE ADD CONSTRAINT STG_ROUTE_CODE_PK PRIMARY KEY (ROUTE_CODE_ID);
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'STG_ROUTE_CODE')
+    ALTER TABLE STG_ROUTE_CODE ADD CONSTRAINT STG_ROUTE_CODE_PK PRIMARY KEY (ROUTE_CODE_ID);
 	
-	ALTER TABLE STG_OPERATION ADD CONSTRAINT STG_OPERATION_PK PRIMARY KEY (OPERATION_ID);
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'STG_OPERATION')
+    ALTER TABLE STG_OPERATION ADD CONSTRAINT STG_OPERATION_PK PRIMARY KEY (OPERATION_ID);
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

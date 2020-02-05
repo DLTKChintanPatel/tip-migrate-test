@@ -25,9 +25,12 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE SFE_CLOCK ADD WORK_SHIFT nvarchar(20);
+  IF COL_LENGTH('SFE_CLOCK','WORK_SHIFT') IS NULL
+    ALTER TABLE SFE_CLOCK ADD WORK_SHIFT nvarchar(20);
 
+  IF COL_LENGTH('SN_TRANS_HIST','WORK_SHIFT') IS NULL
     ALTER TABLE SN_TRANS_HIST ADD WORK_SHIFT nvarchar(20);
+  IF COL_LENGTH('SN_TRANS_HIST_AUDIT','WORK_SHIFT') IS NULL
     ALTER TABLE SN_TRANS_HIST_AUDIT ADD WORK_SHIFT nvarchar(20);
 
     -- ----------------------------------------------------------------------

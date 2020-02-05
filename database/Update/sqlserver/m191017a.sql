@@ -14,7 +14,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE RI_TRANSACT_HIST ADD INVENTORY_ITEM_NUMBER NVARCHAR(60);
+  IF COL_LENGTH('RI_TRANSACT_HIST','INVENTORY_ITEM_NUMBER') IS NULL
+    ALTER TABLE RI_TRANSACT_HIST ADD INVENTORY_ITEM_NUMBER NVARCHAR(60);
 	
 	execute update_end_step @p_update_filename = @filename;
 end

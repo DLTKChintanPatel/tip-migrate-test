@@ -24,19 +24,25 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	alter table IP_SETUP add ENABLE_IP_CRITERIA_IMPORT nvarchar(1) default 'F';
+  IF COL_LENGTH('IP_SETUP','ENABLE_IP_CRITERIA_IMPORT') IS NULL
+    alter table IP_SETUP add ENABLE_IP_CRITERIA_IMPORT nvarchar(1) default 'F';
 	
-	alter table RI_SETUP add ENABLE_RI_CRITERIA_IMPORT nvarchar(1) default 'F';
-	
-
-	alter table IP_PWADMIN add ALLOW_IP_CRITERIA_IMPORT nvarchar(1) default 'F';
-	
-	alter table IP_PWADMIN add ALLOW_IP_RESULTS_IMPORT nvarchar(1) default 'F'; 
+  IF COL_LENGTH('RI_SETUP','ENABLE_RI_CRITERIA_IMPORT') IS NULL
+    alter table RI_SETUP add ENABLE_RI_CRITERIA_IMPORT nvarchar(1) default 'F';
 	
 
-	alter table RI_PWADMIN add ALLOW_RI_CRITERIA_IMPORT nvarchar(1) default 'F';
+  IF COL_LENGTH('IP_PWADMIN','ALLOW_IP_CRITERIA_IMPORT') IS NULL
+    alter table IP_PWADMIN add ALLOW_IP_CRITERIA_IMPORT nvarchar(1) default 'F';
 	
-	alter table RI_PWADMIN add ALLOW_RI_RESULTS_IMPORT nvarchar(1) default 'F';
+  IF COL_LENGTH('IP_PWADMIN','ALLOW_IP_RESULTS_IMPORT') IS NULL
+    alter table IP_PWADMIN add ALLOW_IP_RESULTS_IMPORT nvarchar(1) default 'F';
+	
+
+  IF COL_LENGTH('RI_PWADMIN','ALLOW_RI_CRITERIA_IMPORT') IS NULL
+    alter table RI_PWADMIN add ALLOW_RI_CRITERIA_IMPORT nvarchar(1) default 'F';
+	
+  IF COL_LENGTH('RI_PWADMIN','ALLOW_RI_RESULTS_IMPORT') IS NULL
+    alter table RI_PWADMIN add ALLOW_RI_RESULTS_IMPORT nvarchar(1) default 'F';
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

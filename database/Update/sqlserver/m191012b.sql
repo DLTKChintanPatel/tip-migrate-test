@@ -26,7 +26,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE G_WORK_ORDERS ADD PLANNING_APPROVAL_TYPE NVARCHAR(50);
+  IF COL_LENGTH('G_WORK_ORDERS','PLANNING_APPROVAL_TYPE') IS NULL
+    ALTER TABLE G_WORK_ORDERS ADD PLANNING_APPROVAL_TYPE NVARCHAR(50);
 	
 	execute update_end_step @p_update_filename = @filename;
 end

@@ -24,8 +24,10 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE NC_TYPE_EXT ADD LOCK_PN_REV_FLD_GEN NVARCHAR(1);
-	ALTER TABLE NC_TYPE_EXT_HIST ADD LOCK_PN_REV_FLD_GEN NVARCHAR(1);
+  IF COL_LENGTH('NC_TYPE_EXT','LOCK_PN_REV_FLD_GEN') IS NULL
+    ALTER TABLE NC_TYPE_EXT ADD LOCK_PN_REV_FLD_GEN NVARCHAR(1);
+  IF COL_LENGTH('NC_TYPE_EXT_HIST','LOCK_PN_REV_FLD_GEN') IS NULL
+    ALTER TABLE NC_TYPE_EXT_HIST ADD LOCK_PN_REV_FLD_GEN NVARCHAR(1);
 	
 end
 go
@@ -42,10 +44,14 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 	UPDATE NC_TYPE_EXT SET LOCK_PN_REV_FLD_GEN = 'F';
-	ALTER TABLE NC_TYPE_EXT ALTER COLUMN LOCK_PN_REV_FLD_GEN NVARCHAR(1) not null;
+  
+  IF COL_LENGTH('NC_TYPE_EXT','LOCK_PN_REV_FLD_GEN') IS NOT NULL
+    ALTER TABLE NC_TYPE_EXT ALTER COLUMN LOCK_PN_REV_FLD_GEN NVARCHAR(1) not null;
 	
 	UPDATE NC_TYPE_EXT_HIST SET LOCK_PN_REV_FLD_GEN = 'F';
-	ALTER TABLE NC_TYPE_EXT_HIST ALTER COLUMN LOCK_PN_REV_FLD_GEN NVARCHAR(1) not null;
+  
+  IF COL_LENGTH('NC_TYPE_EXT_HIST','LOCK_PN_REV_FLD_GEN') IS NOT NULL
+    ALTER TABLE NC_TYPE_EXT_HIST ALTER COLUMN LOCK_PN_REV_FLD_GEN NVARCHAR(1) not null;
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------

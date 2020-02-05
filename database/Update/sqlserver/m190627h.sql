@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE RI_SUB_TIER_ASSOCIATION (
+  if Not exists (select * from sysobjects where name = 'RI_SUB_TIER_ASSOCIATION')
+    CREATE TABLE RI_SUB_TIER_ASSOCIATION (
 	  RI_SUB_TIER_ASSOCIATION_PK numeric(10,0) NOT NULL IDENTITY(1,1),
 	  RI_RECORD_PK numeric(10,0) NOT NULL,
 	  BUSINESS_UNIT nvarchar(3) NOT NULL,
@@ -47,8 +48,10 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	Alter Table RI_SUB_TIER_ASSOCIATION Add Constraint RI_SUB_TIER_ASSOCIATION_PK Primary Key (RI_SUB_TIER_ASSOCIATION_PK);
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'RI_SUB_TIER_ASSOCIATION')
+    Alter Table RI_SUB_TIER_ASSOCIATION Add Constraint RI_SUB_TIER_ASSOCIATION_PK Primary Key (RI_SUB_TIER_ASSOCIATION_PK);
 
+  if Not exists (select * from sysindexes where name = 'RI_SUB_TIER_ASSOCIATION')
     CREATE UNIQUE INDEX RI_SUB_TIER_ASSOCIATION ON RI_SUB_TIER_ASSOCIATION (RI_RECORD_PK, BUSINESS_UNIT, SUB_TIER_SUPPLIER_NAME, SUB_TIER_SUPPLIER_NUMBER);
 
 	-- ----------------------------------------------------------------------

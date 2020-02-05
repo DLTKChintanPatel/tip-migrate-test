@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE MATERIAL_EXPIR_SUP_OVERRIDE(
+  if Not exists (select * from sysobjects where name = 'MATERIAL_EXPIR_SUP_OVERRIDE')
+    CREATE TABLE MATERIAL_EXPIR_SUP_OVERRIDE(
 	  MOD_LINK_FROM nvarchar(20) NOT NULL,
 	  MOD_LINK_PK numeric(10,0) NOT NULL,
 	  MOD_LINK_REV numeric(10,0),

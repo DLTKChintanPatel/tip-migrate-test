@@ -24,7 +24,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE TCM_INV_STAT ADD ALW_TRANS_ALLOC_LAB_WORK_ONLY nvarchar(1) NOT NULL DEFAULT 'F';
+  IF COL_LENGTH('TCM_INV_STAT','ALW_TRANS_ALLOC_LAB_WORK_ONLY') IS NULL
+    ALTER TABLE TCM_INV_STAT ADD ALW_TRANS_ALLOC_LAB_WORK_ONLY nvarchar(1) NOT NULL DEFAULT 'F';
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

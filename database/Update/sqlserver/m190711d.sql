@@ -24,7 +24,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE STG_RECEIVER (
+  if Not exists (select * from sysobjects where name = 'STG_RECEIVER')
+    CREATE TABLE STG_RECEIVER (
 	  RECEIVER_ID NUMERIC(10,0) IDENTITY(1,1) NOT NULL,
 	  RECEIVER_NUM NVARCHAR(50) NOT NULL,
 	  BUSINESS_UNIT NVARCHAR(3) NOT NULL,
@@ -77,7 +78,8 @@ Begin
 	  STEP_ORDER_DESC NVARCHAR(60)
 	);
 
-	ALTER TABLE STG_RECEIVER ADD CONSTRAINT STG_RECEIVER_PK PRIMARY KEY(RECEIVER_ID);
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'STG_RECEIVER')
+    ALTER TABLE STG_RECEIVER ADD CONSTRAINT STG_RECEIVER_PK PRIMARY KEY(RECEIVER_ID);
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

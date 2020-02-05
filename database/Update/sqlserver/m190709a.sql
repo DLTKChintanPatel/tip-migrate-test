@@ -26,7 +26,8 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 		
-	ALTER TABLE SN_LOWER_LEVEL ADD STEP_ORDER_SUB numeric(10, 0);
+  IF COL_LENGTH('SN_LOWER_LEVEL','STEP_ORDER_SUB') IS NULL
+    ALTER TABLE SN_LOWER_LEVEL ADD STEP_ORDER_SUB numeric(10, 0);
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

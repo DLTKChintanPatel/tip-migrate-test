@@ -25,14 +25,18 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 		
-	alter table AC_EXPORT_LICENSE add EXPORT_CLASSIFICATION_US nvarchar(50);
+  IF COL_LENGTH('AC_EXPORT_LICENSE','EXPORT_CLASSIFICATION_US') IS NULL
+    alter table AC_EXPORT_LICENSE add EXPORT_CLASSIFICATION_US nvarchar(50);
 	
-	alter table AC_EXPORT_LICENSE add EXPORT_CLASSIFICATION_UK nvarchar(50); 
+  IF COL_LENGTH('AC_EXPORT_LICENSE','EXPORT_CLASSIFICATION_UK') IS NULL
+    alter table AC_EXPORT_LICENSE add EXPORT_CLASSIFICATION_UK nvarchar(50);
 	
 
-	alter table AC_EXPORT_LICENSE_AUDIT add EXPORT_CLASSIFICATION_US nvarchar(50);
+  IF COL_LENGTH('AC_EXPORT_LICENSE_AUDIT','EXPORT_CLASSIFICATION_US') IS NULL
+    alter table AC_EXPORT_LICENSE_AUDIT add EXPORT_CLASSIFICATION_US nvarchar(50);
 	
-	alter table AC_EXPORT_LICENSE_AUDIT add EXPORT_CLASSIFICATION_UK nvarchar(50); 
+  IF COL_LENGTH('AC_EXPORT_LICENSE_AUDIT','EXPORT_CLASSIFICATION_UK') IS NULL
+    alter table AC_EXPORT_LICENSE_AUDIT add EXPORT_CLASSIFICATION_UK nvarchar(50);
 	
 
 	-- ----------------------------------------------------------------------

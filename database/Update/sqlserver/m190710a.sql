@@ -24,11 +24,14 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------	
-	ALTER TABLE SR_VALID_STATUS ADD HOST_MRP_TYPE NVARCHAR(20);
+  IF COL_LENGTH('SR_VALID_STATUS','HOST_MRP_TYPE') IS NULL
+    ALTER TABLE SR_VALID_STATUS ADD HOST_MRP_TYPE NVARCHAR(20);
 	
-	ALTER TABLE SR_VALID_STATUS ADD HOST_ORGANIZATION NVARCHAR(10);
+  IF COL_LENGTH('SR_VALID_STATUS','HOST_ORGANIZATION') IS NULL
+    ALTER TABLE SR_VALID_STATUS ADD HOST_ORGANIZATION NVARCHAR(10);
 	
-	ALTER TABLE SR_VALID_STATUS ADD HOST_LAST_IMPORT_DATE DATETIME;
+  IF COL_LENGTH('SR_VALID_STATUS','HOST_LAST_IMPORT_DATE') IS NULL
+    ALTER TABLE SR_VALID_STATUS ADD HOST_LAST_IMPORT_DATE DATETIME;
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

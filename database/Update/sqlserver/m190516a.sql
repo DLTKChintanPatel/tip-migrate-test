@@ -25,7 +25,9 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE G_MANUFACTURING_PLAN ADD ALTERNATE nvarchar(10);
+  IF COL_LENGTH('G_MANUFACTURING_PLAN','ALTERNATE') IS NULL
+    ALTER TABLE G_MANUFACTURING_PLAN ADD ALTERNATE nvarchar(10);
+  IF COL_LENGTH('G_MANUFACTURING_PLAN_AUDIT','ALTERNATE') IS NULL
     ALTER TABLE G_MANUFACTURING_PLAN_AUDIT ADD ALTERNATE nvarchar(10);
 	
 	-- ----------------------------------------------------------------------

@@ -24,7 +24,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE STG_VENDOR_SITES ADD HOST_SITE_ID nvarchar(40);
+  IF COL_LENGTH('STG_VENDOR_SITES','HOST_SITE_ID') IS NULL
+    ALTER TABLE STG_VENDOR_SITES ADD HOST_SITE_ID nvarchar(40);
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

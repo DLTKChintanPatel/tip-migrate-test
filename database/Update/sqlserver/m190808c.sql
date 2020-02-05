@@ -25,14 +25,16 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE POPUP_MIGRATION_STATUS (
+  if Not exists (select * from sysobjects where name = 'POPUP_MIGRATION_STATUS')
+    CREATE TABLE POPUP_MIGRATION_STATUS (
 	  FORM_ID numeric(10,0) NOT NULL,
 	  MODULE nvarchar(3) NOT NULL,
 	  BUSINESS_UNIT nvarchar(3) NOT NULL,
 	  DATE_COMPLETED datetime
 	);
 
-	CREATE UNIQUE INDEX POPUP_MIGRATION_STATUS001 ON POPUP_MIGRATION_STATUS (FORM_ID, MODULE, BUSINESS_UNIT);
+  if Not exists (select * from sysindexes where name = 'POPUP_MIGRATION_STATUS001')
+    CREATE UNIQUE INDEX POPUP_MIGRATION_STATUS001 ON POPUP_MIGRATION_STATUS (FORM_ID, MODULE, BUSINESS_UNIT);
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

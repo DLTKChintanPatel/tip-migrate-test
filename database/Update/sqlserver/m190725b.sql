@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE G_NOTIFICATION_TEMPLATE (
+  if Not exists (select * from sysobjects where name = 'G_NOTIFICATION_TEMPLATE')
+    CREATE TABLE G_NOTIFICATION_TEMPLATE (
 	  G_NOTIFICATION_TEMPLATE_PK NUMERIC(10,0) IDENTITY(1,1) NOT NULL,
 	  DESCRIPTION NVARCHAR(100) NOT NULL,
 	  BUSINESS_UNIT NVARCHAR(3) NOT NULL,
@@ -37,9 +38,11 @@ Begin
 	  DATE_REVISED DATETIME
 	);
 
-	ALTER TABLE G_NOTIFICATION_TEMPLATE ADD CONSTRAINT G_NOTIFICATION_TEMPLATE_PK PRIMARY KEY (G_NOTIFICATION_TEMPLATE_PK);
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'G_NOTIFICATION_TEMPLATE')
+    ALTER TABLE G_NOTIFICATION_TEMPLATE ADD CONSTRAINT G_NOTIFICATION_TEMPLATE_PK PRIMARY KEY (G_NOTIFICATION_TEMPLATE_PK);
 	
-	CREATE UNIQUE INDEX G_NOTIFICATION_TEMPLATE0001 ON G_NOTIFICATION_TEMPLATE (BUSINESS_UNIT,MODULE_TYPE,DESCRIPTION);
+  if Not exists (select * from sysindexes where name = 'G_NOTIFICATION_TEMPLATE0001')
+    CREATE UNIQUE INDEX G_NOTIFICATION_TEMPLATE0001 ON G_NOTIFICATION_TEMPLATE (BUSINESS_UNIT,MODULE_TYPE,DESCRIPTION);
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

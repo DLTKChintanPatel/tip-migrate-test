@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE G_UI_RECORDS_TO_ELEMENTS ADD G_UI_ELEMENTS_REVISION numeric(10,0);
+  IF COL_LENGTH('G_UI_RECORDS_TO_ELEMENTS','G_UI_ELEMENTS_REVISION') IS NULL
+    ALTER TABLE G_UI_RECORDS_TO_ELEMENTS ADD G_UI_ELEMENTS_REVISION numeric(10,0);
 
     -- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

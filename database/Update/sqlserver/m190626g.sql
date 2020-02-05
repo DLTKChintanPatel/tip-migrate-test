@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE RI_CRIT_REQ_TOOLS (
+  if Not exists (select * from sysobjects where name = 'RI_CRIT_REQ_TOOLS')
+    CREATE TABLE RI_CRIT_REQ_TOOLS (
 	  RI_CRIT_REQ_TOOLS_PK numeric(10,0) IDENTITY(1,1) NOT NULL,
 	  CRIT_SN numeric(10,0) NOT NULL,
 	  CRIT_CODE nvarchar(20) NOT NULL,
@@ -49,7 +50,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	Alter Table RI_CRIT_REQ_TOOLS Add Constraint RI_CRIT_REQ_TOOLS_PK Primary Key (RI_CRIT_REQ_TOOLS_PK);
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'RI_CRIT_REQ_TOOLS')
+    Alter Table RI_CRIT_REQ_TOOLS Add Constraint RI_CRIT_REQ_TOOLS_PK Primary Key (RI_CRIT_REQ_TOOLS_PK);
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

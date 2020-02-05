@@ -24,7 +24,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE STG_REPAIR_ORDER (
+  if Not exists (select * from sysobjects where name = 'STG_REPAIR_ORDER')
+    CREATE TABLE STG_REPAIR_ORDER (
 	  REPAIR_ORDER_ID numeric(10,0) IDENTITY(1,1) NOT NULL,
 	  REPAIR_NUMBER nvarchar(30) NOT NULL,
 	  WORK_ORDER nvarchar(50) not null,
@@ -69,7 +70,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	alter table STG_REPAIR_ORDER add constraint STG_REPAIR_ORDER_PK primary key (REPAIR_ORDER_ID);
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'STG_REPAIR_ORDER')
+    alter table STG_REPAIR_ORDER add constraint STG_REPAIR_ORDER_PK primary key (REPAIR_ORDER_ID);
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

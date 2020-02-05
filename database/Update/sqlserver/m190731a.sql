@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE STG_BOM_UPPER ALTER COLUMN UL_PART_REV NVARCHAR(10) NULL;
+    IF COL_LENGTH('STG_BOM_UPPER','UL_PART_REV') IS NOT NULL
+      ALTER TABLE STG_BOM_UPPER ALTER COLUMN UL_PART_REV NVARCHAR(10) NULL;
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

@@ -24,7 +24,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE STG_LOCATION_CODES(
+  if Not exists (select * from sysobjects where name = 'STG_LOCATION_CODES')
+    CREATE TABLE STG_LOCATION_CODES(
 		LOCATION_CODES_ID NUMERIC(10,0) IDENTITY(1,1) NOT NULL,	
 		BUSINESS_UNIT NVARCHAR(3) NOT NULL,
 		LOCATION_CODE NVARCHAR(60) NOT NULL,
@@ -40,7 +41,8 @@ Begin
 		ERROR_CODE NUMERIC(1,0) ,
 		ERROR_MSG NVARCHAR(MAX)
 	);
-	ALTER TABLE STG_LOCATION_CODES ADD CONSTRAINT STG_LOCATION_CODES_PK PRIMARY KEY(LOCATION_CODES_ID);
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'STG_LOCATION_CODES')
+    ALTER TABLE STG_LOCATION_CODES ADD CONSTRAINT STG_LOCATION_CODES_PK PRIMARY KEY(LOCATION_CODES_ID);
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

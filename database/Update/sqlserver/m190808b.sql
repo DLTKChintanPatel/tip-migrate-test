@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE STG_OPERATION ALTER COLUMN ORGANIZATION_ID nvarchar(10) NULL;
+    IF COL_LENGTH('STG_OPERATION','ORGANIZATION_ID') IS NOT NULL
+      ALTER TABLE STG_OPERATION ALTER COLUMN ORGANIZATION_ID nvarchar(10) NULL;
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

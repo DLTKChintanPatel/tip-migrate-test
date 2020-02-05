@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE OPERATION_TIME_LAPSE_DATA(
+  if Not exists (select * from sysobjects where name = 'OPERATION_TIME_LAPSE_DATA')
+    CREATE TABLE OPERATION_TIME_LAPSE_DATA(
 	  OPERATION_TIME_LAPSE_DATA_PK numeric(10,0) IDENTITY(1,1) NOT NULL,
 	  G_OPERATION_PK numeric(10,0) NOT NULL,
 	  G_UI_ELEMENT_PK numeric(10,0) NOT NULL,
@@ -50,7 +51,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	Alter Table OPERATION_TIME_LAPSE_DATA Add Constraint OPERATION_TIME_LAPSE_DATA_PK Primary Key (OPERATION_TIME_LAPSE_DATA_PK);
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'OPERATION_TIME_LAPSE_DATA')
+    Alter Table OPERATION_TIME_LAPSE_DATA Add Constraint OPERATION_TIME_LAPSE_DATA_PK Primary Key (OPERATION_TIME_LAPSE_DATA_PK);
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

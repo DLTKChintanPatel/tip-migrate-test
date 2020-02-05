@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE STG_VENDOR (
+  if Not exists (select * from sysobjects where name = 'STG_VENDOR')
+    CREATE TABLE STG_VENDOR (
 	  VENDOR_ID NUMERIC(10,0) IDENTITY(1,1) NOT NULL,
 	  V_NUMBER NVARCHAR(30) NOT NULL,
 	  V_NAME NVARCHAR(80),
@@ -60,7 +61,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE STG_VENDOR ADD CONSTRAINT STG_VENDOR_PK PRIMARY KEY(VENDOR_ID);
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'STG_VENDOR')
+    ALTER TABLE STG_VENDOR ADD CONSTRAINT STG_VENDOR_PK PRIMARY KEY(VENDOR_ID);
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

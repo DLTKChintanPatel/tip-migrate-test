@@ -24,8 +24,11 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE TCM_INV_STAT ALTER COLUMN DESCRIPTION NVARCHAR(80) NULL;
-    ALTER TABLE TCM_ALLOC_STAT ALTER COLUMN DESCRIPTION NVARCHAR(80) NULL;
+    IF COL_LENGTH('TCM_INV_STAT','DESCRIPTION') IS NOT NULL
+      ALTER TABLE TCM_INV_STAT ALTER COLUMN DESCRIPTION NVARCHAR(80) NULL;
+    
+    IF COL_LENGTH('TCM_ALLOC_STAT','DESCRIPTION') IS NOT NULL
+      ALTER TABLE TCM_ALLOC_STAT ALTER COLUMN DESCRIPTION NVARCHAR(80) NULL;
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

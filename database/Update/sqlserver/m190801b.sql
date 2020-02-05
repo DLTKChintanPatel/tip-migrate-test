@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE G_LOGGED_IN_USERS ADD R_STATUS nvarchar(1) DEFAULT 'A' NOT NULL;
+  IF COL_LENGTH('G_LOGGED_IN_USERS','R_STATUS') IS NULL
+    ALTER TABLE G_LOGGED_IN_USERS ADD R_STATUS nvarchar(1) DEFAULT 'A' NOT NULL;
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

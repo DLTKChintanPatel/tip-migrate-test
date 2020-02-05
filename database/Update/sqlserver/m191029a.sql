@@ -26,7 +26,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE G_WORK_ORDER_OPERATION_STEPS ADD PLAN_APPROVAL_STATUS NVARCHAR(8);
+  IF COL_LENGTH('G_WORK_ORDER_OPERATION_STEPS','PLAN_APPROVAL_STATUS') IS NULL
+    ALTER TABLE G_WORK_ORDER_OPERATION_STEPS ADD PLAN_APPROVAL_STATUS NVARCHAR(8);
 	execute update_end_step @p_update_filename = @filename;
 end
 go

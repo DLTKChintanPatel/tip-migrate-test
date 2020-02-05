@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE SN_CUSTOM_DATA ADD SCREEN_NAME nvarchar(80) NOT NULL DEFAULT 'shopData';
+  IF COL_LENGTH('SN_CUSTOM_DATA','SCREEN_NAME') IS NULL
+    ALTER TABLE SN_CUSTOM_DATA ADD SCREEN_NAME nvarchar(80) NOT NULL DEFAULT 'shopData';
 	
 	execute update_end_step @p_update_filename = @filename;
 end

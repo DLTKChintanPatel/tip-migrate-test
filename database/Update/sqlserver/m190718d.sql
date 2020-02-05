@@ -24,14 +24,16 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	Create Table AC_EXPORT_CLASSIFICATION (
+  if Not exists (select * from sysobjects where name = 'AC_EXPORT_CLASSIFICATION')
+    Create Table AC_EXPORT_CLASSIFICATION (
 	  EXPORT_CLASSIFICATION NVARCHAR(50) NOT NULL,
 	  EXPORT_CLASSIFICATION_DESC NVARCHAR(255),
 	  R_STATUS NVARCHAR(1) NOT NULL,
 	  BUSINESS_UNIT NVARCHAR(3) NOT NULL
 	);
 
-	ALTER TABLE AC_EXPORT_CLASSIFICATION ADD CONSTRAINT AC_EXPORT_CLASSIFICATION_PK PRIMARY KEY (EXPORT_CLASSIFICATION, BUSINESS_UNIT);
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'AC_EXPORT_CLASSIFICATION')
+    ALTER TABLE AC_EXPORT_CLASSIFICATION ADD CONSTRAINT AC_EXPORT_CLASSIFICATION_PK PRIMARY KEY (EXPORT_CLASSIFICATION, BUSINESS_UNIT);
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

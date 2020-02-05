@@ -24,7 +24,9 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE TCM_INVENTORY ADD SUPPLIER NVARCHAR(30);
+  IF COL_LENGTH('TCM_INVENTORY','SUPPLIER') IS NULL
+    ALTER TABLE TCM_INVENTORY ADD SUPPLIER NVARCHAR(30);
+  IF COL_LENGTH('TCM_INVENTORY_HIST','SUPPLIER') IS NULL
     ALTER TABLE TCM_INVENTORY_HIST ADD SUPPLIER NVARCHAR(30);
 	
 	-- ----------------------------------------------------------------------

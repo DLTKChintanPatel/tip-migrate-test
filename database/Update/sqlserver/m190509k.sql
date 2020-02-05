@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE SN_SPEC_INSTRUCTIONS_EXT(
+  if Not exists (select * from sysobjects where name = 'SN_SPEC_INSTRUCTIONS_EXT')
+    CREATE TABLE SN_SPEC_INSTRUCTIONS_EXT(
 	  SPEC_INST_SN numeric(10, 0) NOT NULL,
 	  SPEC_INST_REV numeric(10, 0) NOT NULL,
 	  BUSINESS_UNIT nvarchar(3) NOT NULL,
@@ -51,7 +52,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE UNIQUE INDEX SN_SPEC_INSTRUCTIONS_EXT001 ON SN_SPEC_INSTRUCTIONS_EXT (SPEC_INST_SN, SPEC_INST_REV, BUSINESS_UNIT);
+  if Not exists (select * from sysindexes where name = 'SN_SPEC_INSTRUCTIONS_EXT001')
+    CREATE UNIQUE INDEX SN_SPEC_INSTRUCTIONS_EXT001 ON SN_SPEC_INSTRUCTIONS_EXT (SPEC_INST_SN, SPEC_INST_REV, BUSINESS_UNIT);
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

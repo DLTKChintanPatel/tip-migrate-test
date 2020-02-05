@@ -24,13 +24,17 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	alter table G_TRANSACT_LOG add ATTACHMENT_GRP numeric(10,0);
+  IF COL_LENGTH('G_TRANSACT_LOG','ATTACHMENT_GRP') IS NULL
+    alter table G_TRANSACT_LOG add ATTACHMENT_GRP numeric(10,0);
 	
-	alter table G_TRANSACT_LOG add PROPRIETARY nvarchar(1); 
+  IF COL_LENGTH('G_TRANSACT_LOG','PROPRIETARY') IS NULL
+    alter table G_TRANSACT_LOG add PROPRIETARY nvarchar(1);
 	
-	alter table G_TRANSACT_LOG add PO_NUMBER nvarchar(20);
+  IF COL_LENGTH('G_TRANSACT_LOG','PO_NUMBER') IS NULL
+    alter table G_TRANSACT_LOG add PO_NUMBER nvarchar(20);
 	
-	alter table G_TRANSACT_LOG add PO_LINE numeric(10,0);
+  IF COL_LENGTH('G_TRANSACT_LOG','PO_LINE') IS NULL
+    alter table G_TRANSACT_LOG add PO_LINE numeric(10,0);
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

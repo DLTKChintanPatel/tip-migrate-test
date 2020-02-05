@@ -26,7 +26,9 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	alter table SN_CUSTOM_DATA add SERIAL_NUM nvarchar(40);
+  IF COL_LENGTH('SN_CUSTOM_DATA','SERIAL_NUM') IS NULL
+    alter table SN_CUSTOM_DATA add SERIAL_NUM nvarchar(40);
+  IF COL_LENGTH('SN_CUSTOM_DATA','SN_TRANS_HIST_SNSN') IS NULL
     alter table SN_CUSTOM_DATA add SN_TRANS_HIST_SNSN numeric(10, 0);
 	
 end
@@ -44,7 +46,9 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 	UPDATE SN_CUSTOM_DATA SET SN_TRANS_HIST_SNSN = 0;
+  IF COL_LENGTH('SN_CUSTOM_DATA','SN_TRANS_HIST_SNSN') IS NOT NULL
     alter table SN_CUSTOM_DATA alter column SN_TRANS_HIST_SNSN numeric(10, 0) not null;
+  if exists (select * from sysindexes where name = 'SN_CUSTOM_DATA001')
     drop index SN_CUSTOM_DATA.SN_CUSTOM_DATA001;
 
 	-- ----------------------------------------------------------------------

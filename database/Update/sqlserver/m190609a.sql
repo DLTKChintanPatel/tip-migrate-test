@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE STG_ITEM_MASTER (
+  if Not exists (select * from sysobjects where name = 'STG_ITEM_MASTER')
+    CREATE TABLE STG_ITEM_MASTER (
 	  ITEM_MASTER_ID NUMERIC(10,0) identity(1,1) not null,
 	  PART_NUMBER NVARCHAR(50) NOT NULL,
 	  PART_DESC NVARCHAR(240),
@@ -114,7 +115,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	alter table STG_ITEM_MASTER add constraint STG_ITEM_MASTER_PK primary key (ITEM_MASTER_ID);
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'STG_ITEM_MASTER')
+    alter table STG_ITEM_MASTER add constraint STG_ITEM_MASTER_PK primary key (ITEM_MASTER_ID);
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

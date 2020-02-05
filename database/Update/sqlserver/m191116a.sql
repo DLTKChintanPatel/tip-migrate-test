@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE SN_SETUP_EXT ADD NOTIFY_TEMPLATE NVARCHAR(100);
+  IF COL_LENGTH('SN_SETUP_EXT','NOTIFY_TEMPLATE') IS NULL
+    ALTER TABLE SN_SETUP_EXT ADD NOTIFY_TEMPLATE NVARCHAR(100);
 	
 	execute update_end_step @p_update_filename = @filename;
 end

@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE OP_CRIT_REQ_TOOLS (
+  if Not exists (select * from sysobjects where name = 'OP_CRIT_REQ_TOOLS')
+    CREATE TABLE OP_CRIT_REQ_TOOLS (
 	  OP_CRIT_REQ_TOOLS_Pk numeric(10,0) IDENTITY(1,1) NOT NULL,
 	  OPERATION_CODE nvarchar(15) NOT NULL,
 	  REVISION numeric(10,0) NOT NULL,
@@ -48,7 +49,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	Alter Table OP_CRIT_REQ_TOOLS Add Constraint OP_CRIT_REQ_TOOLS_PK Primary Key (OP_CRIT_REQ_TOOLS_PK);
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'OP_CRIT_REQ_TOOLS')
+    Alter Table OP_CRIT_REQ_TOOLS Add Constraint OP_CRIT_REQ_TOOLS_PK Primary Key (OP_CRIT_REQ_TOOLS_PK);
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

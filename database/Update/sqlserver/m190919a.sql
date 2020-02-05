@@ -24,7 +24,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	DROP INDEX TCM_INVENTORY.TCM_INVENTORY0001;
+  if exists (select * from sysindexes where name = 'TCM_INVENTORY0001')
+    DROP INDEX TCM_INVENTORY.TCM_INVENTORY0001;
 	
 end
 go
@@ -40,7 +41,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE UNIQUE INDEX TCM_INVENTORY0001 ON TCM_INVENTORY (INVENTORY_ITEM_NUMBER, PART_NUMBER ,BUSINESS_UNIT);
+  if Not exists (select * from sysindexes where name = 'TCM_INVENTORY0001')
+    CREATE UNIQUE INDEX TCM_INVENTORY0001 ON TCM_INVENTORY (INVENTORY_ITEM_NUMBER, PART_NUMBER ,BUSINESS_UNIT);
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

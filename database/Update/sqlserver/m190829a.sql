@@ -31,7 +31,8 @@ Begin
                           and sr.stock_room = gt_stock_room_ext.stock_room
                           group by sr.business_unit, sr.stock_room);
 						  
-	ALTER TABLE GT_STOCK_ROOM_EXT ADD CONSTRAINT PK_GT_STOCK_ROOM_EXT PRIMARY KEY (BUSINESS_UNIT, STOCK_ROOM);
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'GT_STOCK_ROOM_EXT')
+    ALTER TABLE GT_STOCK_ROOM_EXT ADD CONSTRAINT PK_GT_STOCK_ROOM_EXT PRIMARY KEY (BUSINESS_UNIT, STOCK_ROOM);
 
     -- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

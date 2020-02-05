@@ -24,7 +24,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE STG_PROJECT ADD HOST_LAST_MODIFIED_DATE DATETIME;
+  IF COL_LENGTH('STG_PROJECT','HOST_LAST_MODIFIED_DATE') IS NULL
+    ALTER TABLE STG_PROJECT ADD HOST_LAST_MODIFIED_DATE DATETIME;
 
     -- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

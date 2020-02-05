@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE STG_WORK_CENTER (
+  if Not exists (select * from sysobjects where name = 'STG_WORK_CENTER')
+    CREATE TABLE STG_WORK_CENTER (
 	  WORK_CENTER_ID numeric(10,0) IDENTITY(1,1) NOT NULL,
 	  WORK_CENTER nvarchar(30)   NOT NULL,
 	  WC_DESC nvarchar(40)   NULL,
@@ -39,9 +40,11 @@ Begin
 	  HOST_MRP_TYPE nvarchar(20)   DEFAULT 'TIPQA' NOT NULL
 	);
 
-	ALTER TABLE STG_WORK_CENTER ADD CONSTRAINT STG_WORK_CENTER_PK PRIMARY KEY (WORK_CENTER_ID);
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'STG_WORK_CENTER')
+    ALTER TABLE STG_WORK_CENTER ADD CONSTRAINT STG_WORK_CENTER_PK PRIMARY KEY (WORK_CENTER_ID);
 	
-	CREATE UNIQUE INDEX STG_WORK_CENTER001 ON STG_WORK_CENTER (WORK_CENTER, BUSINESS_UNIT);
+  if Not exists (select * from sysindexes where name = 'STG_WORK_CENTER001')
+    CREATE UNIQUE INDEX STG_WORK_CENTER001 ON STG_WORK_CENTER (WORK_CENTER, BUSINESS_UNIT);
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

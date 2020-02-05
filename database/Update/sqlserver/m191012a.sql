@@ -27,9 +27,11 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	DROP INDEX G_ROUTE_CODE001 ON G_ROUTE_CODE;
+  if exists (select * from sysindexes where name = 'G_ROUTE_CODE001')
+    DROP INDEX G_ROUTE_CODE001 ON G_ROUTE_CODE;
 
-	CREATE UNIQUE INDEX G_ROUTE_CODE001 ON G_ROUTE_CODE (ROUTE_CODE, ROUTING_SEQUENCE_ID, ROUTE_REV, ROUTE_NUMBER, BUSINESS_UNIT, PLAN_NUMBER, PLAN_REVISION);
+  if Not exists (select * from sysindexes where name = 'G_ROUTE_CODE001')
+    CREATE UNIQUE INDEX G_ROUTE_CODE001 ON G_ROUTE_CODE (ROUTE_CODE, ROUTING_SEQUENCE_ID, ROUTE_REV, ROUTE_NUMBER, BUSINESS_UNIT, PLAN_NUMBER, PLAN_REVISION);
 	
 	execute update_end_step @p_update_filename = @filename;
 end

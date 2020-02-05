@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE G_PROJECT_TASK ADD PROJECT_ID NUMERIC(10,0);
+  IF COL_LENGTH('G_PROJECT_TASK','PROJECT_ID') IS NULL
+    ALTER TABLE G_PROJECT_TASK ADD PROJECT_ID NUMERIC(10,0);
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
@@ -46,7 +47,9 @@ Begin
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
 	UPDATE G_PROJECT_TASK SET PROJECT_ID = 0;
-	alter table G_PROJECT_TASK alter column PROJECT_ID numeric(10, 0) not null;
+    
+	IF COL_LENGTH('G_PROJECT_TASK','PROJECT_ID') IS NOT NULL
+		alter table G_PROJECT_TASK alter column PROJECT_ID numeric(10, 0) not null;
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
 	-- ----------------------------------------------------------------------

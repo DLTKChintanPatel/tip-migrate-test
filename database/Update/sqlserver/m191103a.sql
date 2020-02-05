@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE STG_PO_LINE_ITEM ADD PROCESS_DATE datetime;
+  IF COL_LENGTH('STG_PO_LINE_ITEM','PROCESS_DATE') IS NULL
+    ALTER TABLE STG_PO_LINE_ITEM ADD PROCESS_DATE datetime;
 	execute update_end_step @p_update_filename = @filename;
 end
 go

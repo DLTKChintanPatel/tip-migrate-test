@@ -25,12 +25,17 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE RI_SUB_TIER_ASSOCIATION ADD REVISED_BY nvarchar(8); 
-	ALTER TABLE RI_SUB_TIER_ASSOCIATION ADD DATE_REVISED datetime;
-	ALTER TABLE RI_SUB_TIER_ASSOCIATION ADD RI_RECORD_REVISION numeric(10, 0);
-	ALTER TABLE RI_SUB_TIER_ASSOCIATION ADD R_STATUS nvarchar(1);
+  IF COL_LENGTH('RI_SUB_TIER_ASSOCIATION','REVISED_BY') IS NULL
+    ALTER TABLE RI_SUB_TIER_ASSOCIATION ADD REVISED_BY nvarchar(8);
+  IF COL_LENGTH('RI_SUB_TIER_ASSOCIATION','DATE_REVISED') IS NULL
+    ALTER TABLE RI_SUB_TIER_ASSOCIATION ADD DATE_REVISED datetime;
+  IF COL_LENGTH('RI_SUB_TIER_ASSOCIATION','RI_RECORD_REVISION') IS NULL
+    ALTER TABLE RI_SUB_TIER_ASSOCIATION ADD RI_RECORD_REVISION numeric(10, 0);
+  IF COL_LENGTH('RI_SUB_TIER_ASSOCIATION','R_STATUS') IS NULL
+    ALTER TABLE RI_SUB_TIER_ASSOCIATION ADD R_STATUS nvarchar(1);
 
-	CREATE TABLE RI_SUB_TIER_ASSO_AUDIT (
+  if Not exists (select * from sysobjects where name = 'RI_SUB_TIER_ASSO_AUDIT')
+    CREATE TABLE RI_SUB_TIER_ASSO_AUDIT (
 		RI_SUB_TIER_ASSO_AUDIT_PK numeric(10,0) NOT NULL IDENTITY(1,1),
 		RI_RECORD_PK numeric(10,0) NOT NULL,
 		BUSINESS_UNIT nvarchar(3) NOT NULL,
@@ -57,7 +62,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE RI_SUB_TIER_ASSO_AUDIT ADD CONSTRAINT RI_SUB_TIER_ASSO_AUDIT_PK PRIMARY KEY (RI_SUB_TIER_ASSO_AUDIT_PK);
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'RI_SUB_TIER_ASSO_AUDIT')
+    ALTER TABLE RI_SUB_TIER_ASSO_AUDIT ADD CONSTRAINT RI_SUB_TIER_ASSO_AUDIT_PK PRIMARY KEY (RI_SUB_TIER_ASSO_AUDIT_PK);
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
