@@ -1,4 +1,4 @@
-// LINT_TAG 47769380C62E6D80CB1F92B4E7090A9744D8B8B8432CD8922D1E729A6B82C67A
+// LINT_TAG 8D7D43902D67437F8BC47F7EED40FACF5C86D5127376165DF59848DDE6318F04
 'use strict';
 //import $log from 'hlog';
 import globalProductParametersController from '../globalProductParameters.controller';
@@ -20,12 +20,10 @@ class globalProductParametersCompanySetupController extends globalProductParamet
         this.enabledModulesListGridContainer = "enabledModulesListGridContainer";
         this.enabledModulesListGridConfig = this.getListGridConfig(this);
 
-
-        
-        if( !this.domain.currentSelectedRecord || !this.domain.currentSelectedRecord.gsetupSn){
+        if ( !this.domain.currentSelectedRecord || !this.domain.currentSelectedRecord.gsetupSn) {
             this.getGSetup();
         }
-        
+
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
             // if(self.record.securityGroup && self.record.securityGroup != ""){
             //     self.saveSecurityGroup(self.record);
@@ -38,7 +36,7 @@ class globalProductParametersCompanySetupController extends globalProductParamet
         $scope.$on( '$stateChangeStart', function ( event, toState, toParams, fromState, fromParams ) {
             if ( self.domain.recordEdited ) {
                 event.preventDefault();
-                self.scope.$emit("SET_WARNING_MESS",self.vari[0].SAVE_DATA_WARNING);
+                self.scope.$emit("SET_WARNING_MESS", self.vari[0].SAVE_DATA_WARNING);
                 angular.element('#warningMess').modal('show');
             }
         } );
@@ -46,14 +44,13 @@ class globalProductParametersCompanySetupController extends globalProductParamet
 
     getGSetup() {
         let params = {
-        }
+        };
         this.dataService.getGSetup(params)
             .then(result => {
                 if (result.data.message) {
                     this.warningMessage = result.data.message;
                     angular.element('#globalCompanySetupWarningModal').modal('show');
-                }
-                else {
+                } else {
                     if (result.data.gsetupSn) {
                         this.domain.currentSelectedRecord = result.data;
                     } else {
@@ -64,14 +61,13 @@ class globalProductParametersCompanySetupController extends globalProductParamet
             });
     }
 
-
     getListGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = self.globalProductParametersCompanySetupService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = self.globalProductParametersCompanySetupService.getListGridColumns(this.vari[0], self.domain.viewOnly);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.paging = {
             "enabled": false
@@ -80,11 +76,11 @@ class globalProductParametersCompanySetupController extends globalProductParamet
             "mode": "virtual"
         };
         gridConfig.editing = {
-            mode: 'cell'
-        }
+            "mode": 'cell'
+        };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results',
+            "dataSource":            'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit',
         };
         let superOnContentReady = gridConfig.onContentReady;
@@ -95,15 +91,14 @@ class globalProductParametersCompanySetupController extends globalProductParamet
         gridConfig.onCellClick = (e) =>{
             // $log.info('onCellClick ', e);
             e.component.selectRows(e.key, false);
-        }
+        };
         gridConfig.onRowUpdated = (e) => {
             // $log.info('onRowUpdated', e);
             this.domain.recordIsEdited();
-        }
+        };
 
         return gridConfig;
     }
-
 }
 
 export default globalProductParametersCompanySetupController;

@@ -1,4 +1,4 @@
-// LINT_TAG 939F6892FECB95AD476E4B684B6BDA27DC5A7E3E68551797CE000772F268F605
+// LINT_TAG C039DE6D93646FDD067E85EF655AA78FC6678ADFE4E51C3E9BBDF3567B2A2FEC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -32,6 +32,10 @@ class GlobalProductParametersController extends ComponentController {
                 this.springlogout();
             }
         });
+
+        if ($stateParams && $stateParams.accessType) {
+            this.domain.viewOnly = $stateParams.accessType != "E";
+        }
     }
 
     cancelData() {
