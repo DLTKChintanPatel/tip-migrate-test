@@ -3313,8 +3313,13 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     navigateToCorrectiveAction() {
-        let casn = this.getSnFromNumber(this.ncLineItem.canumber);
-        this.$state.go('app.correctiveaction.caidentification', { "casn": casn, "caReturnState": this.$state.current.name });
+        if (this.getUserCanViewPage(this, this.userData.menuAccessMap.CAfrmCaProcess1)) {
+            let casn = this.getSnFromNumber(this.ncLineItem.canumber);
+            this.$state.go('app.correctiveaction.caidentification', { "casn": casn, "caReturnState": this.$state.current.name });
+        } else {
+            this.warningMessage = this.vari[0].NOT_AUTHORIZED_CA_NEW;
+            angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
+        }
     }
 
     openPopup75() {
