@@ -380,7 +380,6 @@ public class SecurityGroupService {
             }
         }
         response.setSecurityGrpToGtTypeRelList(secGrpToGtTypes);
-        
         //added for gt transactions - we need to be looking at all security groups not the first added
         List<AcGtAccess> secGrpToGtTypesAll = securityDao.getSecGrpRelList(request.getSecurityGroupList(), request.getBusinessUnit(), AcGtAccess.class);
         for(Iterator<AcGtAccess> iteratorAll = secGrpToGtTypesAll.iterator(); iteratorAll.hasNext(); ){

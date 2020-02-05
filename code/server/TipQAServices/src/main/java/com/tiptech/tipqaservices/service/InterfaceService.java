@@ -1,4 +1,4 @@
-// LINT_TAG EC3AA9FCEA170E2AA8009441E81B703BD97B5F6B938A5BDEED335EC7379929F8
+// LINT_TAG FC17FC066EEEA2FEDA27EAFCE6953C96148A532D91E6C40415F73D4297D14CCF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -371,14 +371,17 @@ public class InterfaceService {
                 String jsonString = mapper.writeValueAsString(res);
                 request.setAgentOptions(jsonString);
             }
-            
             interfaceDAO.updateAgentOptions(
                     agentStatus.getAgentOptionsPk(),
                     request.getAgentOptions(),
                     dateUtils.getCurrentDBDate(),
                     userInfo.getLoginId()
             );
-            interfaceDAO.changeNextStartTimeForActivatedAgent(agentStatus.getAgentOptionsPk(), request.getAgentOptions());
+            AgentInfoDTO agentInfoDTO = fillUpAgentInfoDTOForScheduleInfo(agentStatus.getAgentType(),
+                    agentStatus.getInterfaceType(), request.getAgentOptions());
+            String scheduleType = AgentUtil.getScheduleType(agentInfoDTO);
+            String scheduleInterval = AgentUtil.getScheduleInterval(agentInfoDTO);
+            interfaceDAO.changeNextStartTimeForActivatedAgent(agentStatus.getAgentOptionsPk(), scheduleType, scheduleInterval);
             if(request.getAgentServer() != null) {
                 interfaceDAO.updateAgentServerForAgent(request.getAgentStatusPk(), request.getAgentServer());
             }
@@ -405,7 +408,15 @@ public class InterfaceService {
         }
         return response;
     }
-    
+
+    private AgentInfoDTO fillUpAgentInfoDTOForScheduleInfo(String agentType, String interfaceType, String agentOptionsString) throws IOException, SQLException {
+        AgentInfoDTO agentInfoDTO = new AgentInfoDTO();
+        agentInfoDTO.setInterfaceType(interfaceType);
+        agentInfoDTO.setAgentType(agentType);
+        agentInfoDTO.setAgentOptions(agentInfoDTO.jsonToTypeOptions(AgentOptions.class, agentOptionsString));
+        return  agentInfoDTO;
+    }
+
     public GetAgentOverwriteSettingsResponseDTO getAgentOverwriteSettings(GetAgentOverwriteSettingsRequestDTO req) {
         GetAgentOverwriteSettingsResponseDTO response = new GetAgentOverwriteSettingsResponseDTO();
         response.setOverwriteSettings(interfaceDAO.getAgentOverwriteSettings(req.getInterfaceType(), req.getAgentType(), req.getBusinessUnit()));

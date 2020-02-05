@@ -6,6 +6,6 @@ begin
 end;
 /
 
-Insert into G_AGENT_SERVERS (AGENT_SERVERS_PK,AGENT_SERVER) values (1,'MWI-PRECISION');
+Insert into G_AGENT_SERVERS (AGENT_SERVER) values ('MWI-PRECISION');
 Commit;
 Exit;

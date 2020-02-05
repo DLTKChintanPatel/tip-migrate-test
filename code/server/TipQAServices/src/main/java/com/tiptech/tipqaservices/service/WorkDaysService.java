@@ -1,4 +1,4 @@
-// LINT_TAG B7F64B914E4D3A73F57470C5EA09DEEBD4A1DA774A0CDBEEDE220F9A8E48DBCA
+// LINT_TAG 4E75B094DD03B1863884C4D39A6058C5BDDE89E278FAB949C7FD813DA3FE636D
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GWorkDaysDAO;
@@ -121,44 +121,60 @@ public class WorkDaysService {
         c.set(Calendar.SECOND, 0);
         c.set(Calendar.MILLISECOND, 0);
         
+        List<GWorkDays> validWorkDaysList = new ArrayList<>();
+        boolean foundDuplicate = false;
+        
         while(!c.after(e)) {
             GWorkDays rec = gWorkDaysDAO.getGWorkDays(session, req.getBusinessUnit(), c.getTime());
             if(rec == null) {
                 rec = new GWorkDays();
                 rec.setBusinessUnit(req.getBusinessUnit());
                 rec.setCalendarDate(c.getTime());
+                switch(c.get(DAY_OF_WEEK)) {
+                    case SUNDAY:
+                        rec.setWorkDay(req.isSun() ? "T" : "F");
+                        break;
+                    case MONDAY:
+                        rec.setWorkDay(req.isMon() ? "T" : "F");
+                        break;
+                    case TUESDAY:
+                        rec.setWorkDay(req.isTue() ? "T" : "F");
+                        break;
+                    case WEDNESDAY:
+                        rec.setWorkDay(req.isWed() ? "T" : "F");
+                        break;
+                    case THURSDAY:
+                        rec.setWorkDay(req.isThu() ? "T" : "F");
+                        break;
+                    case FRIDAY:
+                        rec.setWorkDay(req.isFri() ? "T" : "F");
+                        break;
+                    case SATURDAY:
+                        rec.setWorkDay(req.isSat() ? "T" : "F");
+                        break;
+                    default:
+                        System.err.println("Unknown day of week!");
+                        rec.setWorkDay("F");
+                        break;
+                }
+                validWorkDaysList.add(rec);
             }
-            switch(c.get(DAY_OF_WEEK)) {
-                case SUNDAY:
-                    rec.setWorkDay(req.isSun() ? "T" : "F");
-                    break;
-                case MONDAY:
-                    rec.setWorkDay(req.isMon() ? "T" : "F");
-                    break;
-                case TUESDAY:
-                    rec.setWorkDay(req.isTue() ? "T" : "F");
-                    break;
-                case WEDNESDAY:
-                    rec.setWorkDay(req.isWed() ? "T" : "F");
-                    break;
-                case THURSDAY:
-                    rec.setWorkDay(req.isThu() ? "T" : "F");
-                    break;
-                case FRIDAY:
-                    rec.setWorkDay(req.isFri() ? "T" : "F");
-                    break;
-                case SATURDAY:
-                    rec.setWorkDay(req.isSat() ? "T" : "F");
-                    break;
-                default:
-                    System.err.println("Unknown day of week!");
-                    rec.setWorkDay("F");
-                    break;
+            else {
+                foundDuplicate = true;
+                break;
             }
-            gWorkDaysDAO.saveWorkDays(session, rec);
-            results.add(rec);
-            
+                        
             c.add(DAY_OF_MONTH, 1);
+        }
+        
+        if(foundDuplicate){
+            response.setMessage("DUPLICATE_WORK_DAY_EXIST");
+        }
+        else{
+            for(GWorkDays gWoday : validWorkDaysList){
+                gWorkDaysDAO.saveWorkDays(session, gWoday);
+                results.add(gWoday);
+            }
         }
         
         response.setRecords(results);

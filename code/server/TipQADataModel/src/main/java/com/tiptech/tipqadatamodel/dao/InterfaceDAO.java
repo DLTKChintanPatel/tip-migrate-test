@@ -1,4 +1,4 @@
-// LINT_TAG 8DDFA6E74D1DFC77421581E4249D822EFD4818A29FB7D7DE9F09B814B10741E0
+// LINT_TAG 919188894036FC6DD7BF99E5D5350093C70443885C62CDFB09AC23CDF0370EEF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,6 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.AgentOptions;
 import com.tiptech.tipqadatamodel.domain.GAgentOverwriteSettings;
 import com.tiptech.tipqadatamodel.domain.GAgentServers;
 import com.tiptech.tipqadatamodel.domain.GAgentStatus;
@@ -645,15 +644,9 @@ public class InterfaceDAO {
         return true;
     }
 
-    public boolean changeNextStartTimeForActivatedAgent(long optionPk, String optionString) {
+    public boolean changeNextStartTimeForActivatedAgent(long optionString, String scheduleType, String scheduleInterval) {
         try {
-            AgentInfoDTO dto = new AgentInfoDTO();
-            AgentOptions agentOptions = dto.jsonToTypeOptions(AgentOptions.class, optionString);
-            GAgentStatus agentStatus = agentStatusDAO.getStatusByOptionPK(optionPk);
-            String scheduleInterval = agentOptions.interfaceAgentOptions.scheduleInterval;
-            String scheduleType = agentOptions.interfaceAgentOptions.scheduleType;
-
-
+            GAgentStatus agentStatus = agentStatusDAO.getStatusByOptionPK(optionString);
             boolean shouldUpdateNextStartTime = (agentStatus.getAgentStatus().equals(EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue())
                     || agentStatus.getAgentStatus().equals(EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue()))
                     && !(Strings.isBlank(scheduleInterval))
@@ -875,6 +868,8 @@ public class InterfaceDAO {
             switch(agentType){
                 case "Department":
                     ignoredColumns.add("DEPT_NUMBER");
+                    break;
+                default:
                     break;
             }
             response = ignoredColumns.contains(columnName);

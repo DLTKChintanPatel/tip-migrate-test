@@ -9,4 +9,28 @@
     New Fields: BUSINESS_UNIT
 */
 
-ALTER TABLE STG_ASL_STATUS ADD BUSINESS_UNIT NVARCHAR(3);
+DECLARE @filename varchar(10)
+DECLARE @res int
+select @filename = 'm190708a'
+
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.9';
+if @res = 1
+Begin
+  PRINT 'skipped ' + @filename 
+  RETURN
+End
+Else
+Begin
+	PRINT 'execute ' + @filename
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+	ALTER TABLE STG_ASL_STATUS ADD BUSINESS_UNIT NVARCHAR(3);
+	
+	-- ----------------------------------------------------------------------
+	-- This EXECUTE MUST be here to prevent this batch from running again
+	-- ----------------------------------------------------------------------
+  execute update_end_step @p_update_filename = @filename;
+end
+go
+	

@@ -1,4 +1,4 @@
-// LINT_TAG 94495A9C05A2AE9E3A9211C423BE087C56746EC4C6EB087A1B32950ECED6AF34
+// LINT_TAG 8D94231B1E91BFC3EB0BD9B8CD7CDD223D603A1C296C6E1C6F8CA2F0BCF97CF0
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -38,6 +38,7 @@ public class GStandardText  extends DomainBase {
      private String appliesToChClose;
      private String appliesToCaDiscrepancy;
      private String appliesToCaCause;
+     private String appliesToCaFollowup;
      @JsonProperty("RStatus")
      private String RStatus;
 
@@ -289,9 +290,13 @@ public class GStandardText  extends DomainBase {
         this.RStatus = RStatus;
     }
 
+    public String getAppliesToCaFollowup() {
+        return appliesToCaFollowup;
+    }
 
-
-
+    public void setAppliesToCaFollowup(String appliesToCaFollowup) {
+        this.appliesToCaFollowup = appliesToCaFollowup;
+    }
 }
 
 

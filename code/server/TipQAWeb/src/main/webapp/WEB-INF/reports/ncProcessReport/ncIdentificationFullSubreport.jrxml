@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.4.3.final using JasperReports Library version 6.4.3  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncDailyActivityLog" pageWidth="595" pageHeight="860" whenNoDataType="AllSectionsNoDetail" columnWidth="595" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
-	<property name="ireport.zoom" value="1.1000000000000005"/>
+	<property name="ireport.zoom" value="1.2100000000000006"/>
 	<property name="ireport.x" value="0"/>
-	<property name="ireport.y" value="209"/>
+	<property name="ireport.y" value="0"/>
 	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<style name="BoldFont" isBold="true"/>
+	<parameter name="showPartStdCost" class="java.lang.Boolean"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -75,6 +75,7 @@
 	<field name="ncDocumentPriority" class="java.lang.String"/>
 	<field name="modLinkFrom" class="java.lang.String"/>
 	<field name="ncModelNumber" class="java.lang.String"/>
+	<field name="ncPnCost" class="java.math.BigDecimal"/>
 	<detail>
 		<band height="739" splitType="Immediate">
 			<staticText>
@@ -800,6 +801,24 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{ncPnDesc}]]></textFieldExpression>
 			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement isPrintRepeatedValues="false" x="389" y="314" width="100" height="20" uuid="6c408142-5ff5-4b01-b084-402ba76fb859">
+					<printWhenExpression><![CDATA[$P{showPartStdCost}]]></printWhenExpression>
+				</reportElement>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ncPnCost}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement isPrintRepeatedValues="false" x="303" y="314" width="79" height="20" uuid="d516472d-584e-438d-a49f-63ea8542d843">
+					<printWhenExpression><![CDATA[$P{showPartStdCost}]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Part Standard Cost]]></text>
+			</staticText>
 		</band>
 	</detail>
 </jasperReport>

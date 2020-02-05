@@ -9,13 +9,34 @@
  New Fields: N/A
 */
 
-CREATE TABLE POPUP_MIGRATION_STATUS (
-  FORM_ID numeric(10,0) NOT NULL,
-  MODULE nvarchar(3) NOT NULL,
-  BUSINESS_UNIT nvarchar(3) NOT NULL,
-  DATE_COMPLETED datetime
-);
+DECLARE @filename varchar(10)
+DECLARE @res int
+select @filename = 'm190808c'
 
-CREATE UNIQUE INDEX POPUP_MIGRATION_STATUS001 ON POPUP_MIGRATION_STATUS (FORM_ID, MODULE, BUSINESS_UNIT);
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.10';
+if @res = 1
+Begin
+  PRINT 'skipped ' + @filename 
+  RETURN
+End
+Else
+Begin
+	PRINT 'execute ' + @filename
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+	CREATE TABLE POPUP_MIGRATION_STATUS (
+	  FORM_ID numeric(10,0) NOT NULL,
+	  MODULE nvarchar(3) NOT NULL,
+	  BUSINESS_UNIT nvarchar(3) NOT NULL,
+	  DATE_COMPLETED datetime
+	);
 
-Insert Into SQL_UPDATE values ('m190808c', '7.10.10', GETDATE(), GETDATE());
+	CREATE UNIQUE INDEX POPUP_MIGRATION_STATUS001 ON POPUP_MIGRATION_STATUS (FORM_ID, MODULE, BUSINESS_UNIT);
+
+	-- ----------------------------------------------------------------------
+	-- This EXECUTE MUST be here to prevent this batch from running again
+	-- ----------------------------------------------------------------------
+  execute update_end_step @p_update_filename = @filename;
+end
+go

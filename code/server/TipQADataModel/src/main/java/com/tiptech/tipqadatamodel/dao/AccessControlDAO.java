@@ -1,4 +1,4 @@
-// LINT_TAG D1A4118A53AC93932097D63BA3BD6C683E21FFB54B5BB5F04A22EC46DEC35667
+// LINT_TAG B850855DF3DBD605D660AC5A6B5624C1F934592AC796D1F3689DB01C21323317
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -122,7 +122,7 @@ public class AccessControlDAO extends BaseDAO {
         }
 
         if (!isNullorEmpty(request.getCountryCodeId())) {
-            sql.append(" AND (AC_IDS.LOGINID IN (SELECT LOGINID FROM AC_ID_COUNTRY_CODE_REL WHERE (COUNTRY_CODE = :countryCodeId)))");
+            sql.append(" AND (AC_IDS.LOGINID IN (SELECT LOGINID FROM AC_ID_COUNTRY_CODE_REL WHERE (COUNTRY_CODE like :countryCodeId)))");
         }
 
         if (!isNullorEmpty(request.getProject())) {
@@ -1826,11 +1826,15 @@ public class AccessControlDAO extends BaseDAO {
         }
         
         if (expireDateTo != null) {
-            cr.add(Restrictions.le("expireDate", expireDateTo));
+            cr.add(Restrictions.lt("expireDate", expireDateTo));
         }
         
         if (!isNullorEmpty(appliesToAc)) {
             cr.add(Restrictions.eq("appliesToAc", appliesToAc));
+        }
+        
+        if (!isNullorEmpty(readEveryLogin)) {
+            cr.add(Restrictions.eq("readEveryLogin", readEveryLogin));
         }
 
         if (!isNullorEmpty(appliesToCa)) {
@@ -1838,7 +1842,7 @@ public class AccessControlDAO extends BaseDAO {
         }
 
         if (!isNullorEmpty(appliesToGt)) {
-            cr.add(Restrictions.eq("appliesToGt,", appliesToGt));
+            cr.add(Restrictions.eq("appliesToGt", appliesToGt));
         }
 
         if (!isNullorEmpty(appliesToIp)) {
@@ -1950,6 +1954,15 @@ public class AccessControlDAO extends BaseDAO {
         Criteria cr = session.createCriteria(GMotd.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("motdSn", sn));
+        GMotd response = (GMotd) cr.uniqueResult();
+        return response;
+    }
+    
+    public GMotd getMotdTitle(String motdTitle, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GMotd.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("motdTitle", motdTitle));
         GMotd response = (GMotd) cr.uniqueResult();
         return response;
     }

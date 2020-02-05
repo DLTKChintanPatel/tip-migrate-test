@@ -1,4 +1,4 @@
-// LINT_TAG DCD6ACFC35DB14AA447F1E29F7B7E734675078844E4B990322CD311AE67FE0BD
+// LINT_TAG 89526878937780DD849FC7FC406BC4D30292D044A3FC26B8EB301D87DEE046D4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,6 +25,7 @@ import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -630,6 +631,10 @@ public class NonconformanceReportService {
         parameters.put("ncClosureDataSource", ncClosureDataSource);
         parameters.put("ncActionHistoryDataSource", ncActionHistoryDataSource);
         parameters.put("ncTaskPlanDataSource", ncTaskPlanDataSource);
+
+        AcIdsBum acIdsBum = accessConterolDAO.getAcIdsBumByLoginIdAndBusinessUnit(userInfo.getLoginId(), request.getBusinessUnit());
+        String showPartCostAcIdsBum = acIdsBum != null ?  acIdsBum.getPrintPartCost() : "F";
+        parameters.put("showPartStdCost", "T".equals(ncProcessReport.getShowPartCost()) && "T".equals(showPartCostAcIdsBum));
         parameters.put("showGraphicHeader", request.isHeaderImage() ? "T": "F");
         
         if (!isNull(ncProcessReport.getIntroMtsn())) {

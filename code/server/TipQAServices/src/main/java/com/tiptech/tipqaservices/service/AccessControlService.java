@@ -1,4 +1,4 @@
-// LINT_TAG 955523BDB2F74A8C530F62F91ECE691EEE6E7C54B388713A3A78FA430E588D16
+// LINT_TAG 89625B57EB2CE91D133787E98BBC10E36FD8EC4242BDD6B69DB478EBACEC57F8
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -126,6 +126,7 @@ import com.tiptech.tipqaservices.util.NextDateInRange;
 import java.lang.reflect.Constructor;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Date;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -1137,11 +1138,18 @@ public class AccessControlService {
     public MotdQueryResponseDTO getMotdQueryResult(MotdQueryRequestDTO request) {
         MotdQueryResponseDTO response = new MotdQueryResponseDTO();
         String businessUnit = userInfo.getBusinessUnit();
+        Date expireTo = null;
+        if (request.getExpireDateTo() != null) {
+            Calendar c = Calendar.getInstance(); 
+            c.setTime(request.getExpireDateTo()); 
+            c.add(Calendar.DATE, 1);
+            expireTo = c.getTime(); 
+        }
         response.setMotdList(accessControlDAO.getMotdQueryResult(
                 businessUnit,
                 request.getMotdTitle(),
                 request.getExpireDateFrom(),
-                request.getExpireDateTo(),
+                expireTo,
                 request.getReadEveryLogin(),
                 request.getAppliesToAc(),
                 request.getAppliesToCa(),
@@ -1167,7 +1175,11 @@ public class AccessControlService {
     public SaveMotdDTO saveOrUpdateMotd(SaveMotdDTO request, Boolean isDelete) throws SQLException {
         SaveMotdDTO response = new SaveMotdDTO();
         GMotd motd = request.getMotd();
-        if (!isNull(motd)) {
+        GMotd motdTitle = request.getMotd();
+        motdTitle = accessControlDAO.getMotdTitle(motdTitle.getMotdTitle(), motdTitle.getBusinessUnit());
+        if (motdTitle != null && !isDelete) {
+            response.setMessage("DUPLICATE_MESSAGE_OF_DAY_TITLE_EXIST");
+        } else {
             if(motd.isCommentsUpdated()){
                 motd.setMotdMtsn(memoService.saveMemo("G", userInfo.getBusinessUnit(), motd.getMotdCommentText(), motd.getMotdMtsn()));
             }

@@ -8,6 +8,26 @@
        desc: 
 */
 
-DROP INDEX STG_WORK_CENTER001 on STG_WORK_CENTER;
+DECLARE @filename varchar(10)
+DECLARE @res int
+select @filename = 'm190820a'
 
-Insert Into SQL_UPDATE values ('m190820a', '7.10.11', GETDATE(), GETDATE());
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.11';
+if @res = 1
+Begin
+  PRINT 'skipped ' + @filename 
+  RETURN
+End
+Else
+Begin
+	PRINT 'execute ' + @filename
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+	DROP INDEX STG_WORK_CENTER001 on STG_WORK_CENTER;
+	-- ----------------------------------------------------------------------
+	-- This EXECUTE MUST be here to prevent this batch from running again
+	-- ----------------------------------------------------------------------
+  execute update_end_step @p_update_filename = @filename;
+end
+go
