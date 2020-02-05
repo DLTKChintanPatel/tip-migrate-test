@@ -1,4 +1,4 @@
-// LINT_TAG 95C9E12199D0756B3DC457B34E5D0C556D4F30A46C43AE47E354D0753BB2F172
+// LINT_TAG 99D374515477ED4FB17BA379DE4DD4D256D5611E938DA545BF522359B7A58364
 'use strict';
 import $log from 'hlog';
 import globalProductParametersController from '../globalProductParameters.controller';
@@ -43,10 +43,6 @@ class globalProductParametersHistoryController extends globalProductParametersCo
                 angular.element('#warningMess').modal('show');
             }
         });
-
-        if ($stateParams && $stateParams.accessType) {
-            this.domain.viewOnly = $stateParams.accessType != "E";
-        }
     }
 
     getHistoryGridData() {

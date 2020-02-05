@@ -1,4 +1,4 @@
-// LINT_TAG 364661298EA89E3995AFA4B0D724810555ED6F759BE39949991A4C9E23F2B7D9
+// LINT_TAG 4AE3CA544F6AF44F65E2250B11C2B9DF414D249FAFAB1638A5E5D4928A233BB2
 'use strict';
 import $log from 'hlog';
 import MenuItemAccessController from '../menuItemAccess.controller';
@@ -9,7 +9,8 @@ import {
     gridDoubleClick,
     getQueryConfig,
     getToolBarConfig,
-    initGridStateStoring
+    initGridStateStoring,
+    gridScrollToRow
 } from '../../../grid/grid.controller';
 import lodash from 'lodash';
 import { openAccessControlModule } from '../../../common/moduleSetup/accessControlModule/accessControlModule.controller';
@@ -125,6 +126,7 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
     setRecord(record) {
         this.currentSelectedMenuItemAccessRecord = record;
         this.changeSelectedRow();
+        gridScrollToRow(this.menuItemAccessListGridContainer, this.currentRecordIndex);
     }
 
     prevRecord() {
@@ -277,9 +279,9 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
         gridConfig.groupPanel = {
             "visible": false
         };
-        gridConfig.scrolling = {
-            "mode": 'infinite'
-        };
+        //gridConfig.scrolling = {
+        //   "mode": 'infinite'
+        //};
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results',

@@ -27,27 +27,27 @@
         <tipadminuidrawer ng-show="vm.isFromNcUIConfig && vm.userData.isWebAdmin" sortable-obptions="vm.sortableOptionsNCDrawer"
             elements-array="vm.NCDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer>
         <div>
-            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.criticalView">
+            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.criticalView" ng-if="vm.isFromNcUIConfig || (vm.criticalView && vm.criticalView.length > 0)">
                 <div ng-class="{'form-group  col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" ng-repeat="element in vm.criticalView">
                     <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                 </div>
                 <div style="clear: both;"></div>
             </div>
-            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsQuantityView" ng-model="vm.quantityView">
+            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsQuantityView" ng-model="vm.quantityView" ng-if="vm.isFromNcUIConfig || (vm.quantityView && vm.quantityView.length > 0)">
                 <b>{{vm.vari[0].QUANTITY}}</b><br /><br />
                 <div ng-class="{'form-group  col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" ng-repeat="element in vm.quantityView">
                     <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                 </div>
                 <div style="clear: both;"></div>
             </div>
-            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsPartView" ng-model="vm.partView">
+            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsPartView" ng-model="vm.partView" ng-if="vm.isFromNcUIConfig || (vm.partView && vm.partView.length > 0)">
                 <b>{{vm.vari[0].ITEM_DETAILS}}</b><br /><br />
                 <div ng-class="{'form-group  col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" ng-repeat="element in vm.partView">
                     <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                 </div>
                 <div style="clear: both;"></div>
             </div>
-            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsStandardView" ng-model="vm.standardView">
+            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsStandardView" ng-model="vm.standardView" ng-if="vm.isFromNcUIConfig || (vm.standardView && vm.standardView.length > 0)">
                 <div ng-class="{'form-group  col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" ng-repeat="element in vm.standardView">
                     <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                 </div>

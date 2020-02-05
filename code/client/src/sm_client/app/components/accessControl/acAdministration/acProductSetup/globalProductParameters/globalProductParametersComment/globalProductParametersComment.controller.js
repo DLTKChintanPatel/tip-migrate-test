@@ -1,4 +1,4 @@
-// LINT_TAG F609DBB3E380EE180C537019C094DC5E4DEF83A520CD9426D7D86F3B7AFAB71B
+// LINT_TAG 5D8C7F94D95639AE063B2DDCAB0D79644B398F61085C50D4D77D72907AC6713A
 'use strict';
 import $log from 'hlog';
 import globalProductParametersController from '../globalProductParameters.controller';
@@ -14,7 +14,7 @@ class globalProductParametersCommentController extends globalProductParametersCo
 
         // hard coded bu of "???" as gSetup is not bu specific
         this.globalParamsAttachmentSettings = {
-            "isViewOnly":          false,
+            "isViewOnly":          this.domain.viewOnly,
             "moduleType":          "AC",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
@@ -62,7 +62,7 @@ class globalProductParametersCommentController extends globalProductParametersCo
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
         editorConfig.height = 350;
-        // editorConfig.readOnly = 'vm.screenIsViewOnly';
+        editorConfig.readOnly = this.domain.viewOnly;
         editorConfig.onContentReady = (e) => {
             $log.info('onContentReady');
             let instance = e.component;

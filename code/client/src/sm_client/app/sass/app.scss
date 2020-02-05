@@ -4719,9 +4719,10 @@ a.title, a > span.title {
 }
 
 /**following changes are for AC > Business Unit > Interface > Overwrite Settings grid so that the lookup button is not overlapped by scroll bar*/
-#gridAgentOverwriteSettingsContainer {
-  .dx-scrollbar-vertical,
-  .dx-scrollbar-vertical .dx-scrollable-scroll {  
-    width: 10px !important;  
-  }
-}
+#gridAgentOverwriteSettingsContainer, #menuItemAccessListGridContainer {
+     .dx-scrollbar-vertical,
+     .dx-scrollbar-vertical .dx-scrollable-scroll {
+         width: 10px !important;
+     }
+ }
+

@@ -182,6 +182,7 @@ class CorrectiveActionController extends ComponentController {
         this.domain.setReassignEnabled(this.domain.userHasEditAccess &&
             this.Scope.name.indexOf( 'calist' ) == -1 &&
             this.domain.getCaRecord() &&
+            this.domain.getCaRecord().casn > 0 &&
             (!this.domain.getCaRecord().isCaViewOnly || this.domain.getCaRecord().isCaViewOnly == false ) &&
             this.domain.getCaRecord().caStatus != 'CLS' &&  this.domain.getCaRecord().caStatus != 'VD' &&
             this.domain.getCaPwadmin() && this.domain.getCaPwadmin().alwReassign == 'T');
