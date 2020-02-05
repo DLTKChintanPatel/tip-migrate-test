@@ -1,4 +1,4 @@
-// LINT_TAG 364661298EA89E3995AFA4B0D724810555ED6F759BE39949991A4C9E23F2B7D9
+// LINT_TAG 567FBE52CE855FB14FAECDE23B2454FB9D8A1C79AF0E8C4D83D75DAF57DEB804
 'use strict';
 import $log from 'hlog';
 import MenuItemAccessController from '../menuItemAccess.controller';
@@ -9,7 +9,8 @@ import {
     gridDoubleClick,
     getQueryConfig,
     getToolBarConfig,
-    initGridStateStoring
+    initGridStateStoring,
+    gridScrollToRow
 } from '../../../grid/grid.controller';
 import lodash from 'lodash';
 import { openAccessControlModule } from '../../../common/moduleSetup/accessControlModule/accessControlModule.controller';
@@ -125,6 +126,7 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
     setRecord(record) {
         this.currentSelectedMenuItemAccessRecord = record;
         this.changeSelectedRow();
+        gridScrollToRow(this.menuItemAccessListGridContainer, this.currentRecordIndex);
     }
 
     prevRecord() {
