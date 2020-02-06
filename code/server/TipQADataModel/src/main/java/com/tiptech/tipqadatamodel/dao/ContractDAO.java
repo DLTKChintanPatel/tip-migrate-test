@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GProgramProjectRel;
 import com.tiptech.tipqadatamodel.dto.FindFormProjectListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetContractRequestDTO;
+import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.util.ArrayList;
 import java.util.List;
@@ -22,6 +23,7 @@ import org.hibernate.criterion.DetachedCriteria;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -32,6 +34,9 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "ContractDAO")
 public class ContractDAO extends BaseDAO {
+    
+    @Autowired
+    private ProjectAccess projectAccess;
 
     @Transactional
     public GContract getContract(String aContract, String businessUnit, List<String> businessUnits) {
@@ -112,12 +117,8 @@ public class ContractDAO extends BaseDAO {
                                 sql.append( " (PROJECT = :project) AND \n" );
                             }                           
                         }
-
-                        sql.append("  (   project NOT IN\n" +
-                        "               (SELECT PROJECT\n" +
-                        "                      FROM G_PROJECT_ID_REL\n" +
-                        "                     WHERE (LOGINID = :loginid) AND (BUSINESS_UNIT IN :businessUnits))\n" +
-                        "            OR (project IS NULL))\n" );
+                        sql.append( " 1 = 1 \n" );
+                        sql.append(projectAccess.createProjectSQL("PROJECT", gContract.getLoginId(), gContract.getBusinessUnit(), true) );
                         if(!isNullorEmpty(gContract.getContract())){
                             if(gContract.getContract().contains("%") || gContract.getContract().contains("_")) {
                                 sql.append(" AND (CONTRACT LIKE :contract)\n" );
@@ -154,7 +155,7 @@ public class ContractDAO extends BaseDAO {
             Session session = sessionFactory.getCurrentSession();
             SQLQuery query = session.createSQLQuery(sql.toString());
             query.addEntity(GContract.class);
-            query.setParameter("loginid", gContract.getLoginId());
+//            query.setParameter("loginid", gContract.getLoginId());
             
             if(!isNullorEmpty(gContract.getProject())){
                 query.setParameter("project", gContract.getProject());
