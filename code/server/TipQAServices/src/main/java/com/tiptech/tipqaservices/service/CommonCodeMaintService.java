@@ -1,4 +1,4 @@
-// LINT_TAG C7C2162187266BA5FF10A70F9B2D15813D47F1DC8019EC4399DE820515A4054E
+// LINT_TAG F2A4B5F2363F8B02E4459449DEC2E5CF3C69A0F978C8B2CDD143B957D188251D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4838,6 +4838,8 @@ public class CommonCodeMaintService {
         if(contract != null && request.isIsNew()) {
             response.setMessage("DUPLICATE_PROJECT");
         } else {
+            request.getContract().setDateRevised(dateUtils.getCurrentDBDate());
+            request.getContract().setRevisedBy(userInfo.getLoginId());
             contractDAO.saveOrUpdate(request.getContract());
             response.setContract(contractDAO.getProject(request.getContract().getProject(), businessUnits));
         }
