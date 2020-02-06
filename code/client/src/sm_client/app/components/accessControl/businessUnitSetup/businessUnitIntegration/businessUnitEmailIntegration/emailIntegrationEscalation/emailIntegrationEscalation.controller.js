@@ -1,4 +1,4 @@
-// LINT_TAG 88A264A462BEAC96D10AC8BE4239A00E4F15C2A16E38928F4BB6451F53240683
+// LINT_TAG 65927B88C7C3B2CC6564F56E0B8BAC16D0448F5DA2DEB5D8B65BD2B46C11F042
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -256,7 +256,7 @@ class EmailIntegrationEscalationController extends BusinessUnitEmailIntegrationC
 
         let params = {
             "agentStatusPk":    agent.agentStatusPk,
-            "scheduleInterval": this.TEscalationOptions.ScheduleInterval,
+            "scheduleInterval": this.convertScheduleTimeToString(),
             "scheduleType":     this.TEscalationOptions.ScheduleType,
             "businessUnit":     this.userData.businessUnit,
             "mrpType":          agent.mrpType,
