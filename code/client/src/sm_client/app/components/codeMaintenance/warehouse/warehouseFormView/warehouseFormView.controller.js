@@ -1,4 +1,4 @@
-// LINT_TAG 26C36960739EDA45D0F054B4391BB9CADCADF641E2FF11104138F15A89A668EC
+// LINT_TAG D347681F16C1415FA5D410A28289AB6B24DC914AF2D08739A9C03B1D0DC33609
 'use strict';
 import $log from 'hlog';
 import WarehouseController from '../warehouse.controller';
@@ -70,6 +70,11 @@ class WarehouseFormViewController extends WarehouseController {
 
     saveData() {
         if (this.validationCheck()) {
+            return;
+        }
+        if (this.isNullOrEmpty(this.record.warehouse)) {
+            this.warningMessage = this.vari[0]["PLEASE_ENTER_A_WAREHOUSE_BEFORE_CONTINUING"];
+            angular.element('#warningWarehouseForm').modal('show');
             return;
         }
         let params = {
