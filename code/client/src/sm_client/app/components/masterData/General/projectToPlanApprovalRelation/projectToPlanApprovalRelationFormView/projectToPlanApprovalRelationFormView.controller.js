@@ -1,4 +1,4 @@
-// LINT_TAG C60C3F0578A91449AE5F6C7E978D847E787E7E47F71BA7B686C0CC00D208C958
+// LINT_TAG 3F7787797382F5C6DF5F2009F505BB59DE9DF1B05FD8BEA77AB41795C21203FE
 'use strict';
 
 import $log from 'hlog';
@@ -147,7 +147,7 @@ class ProjectToPlanApprovalRelationFormViewController extends ProjectToPlanAppro
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnit  && !self.domain.isScreenReadOnly) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridLoginIdFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
