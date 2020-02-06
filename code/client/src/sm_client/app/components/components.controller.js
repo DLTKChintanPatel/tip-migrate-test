@@ -818,8 +818,8 @@ class ComponentController {
                         return el.value !== self.selectedGridLayoutConfig[gridContainer].configPk;
                     });
                     self.selectBoxInstance[gridContainer].option("items", self.gridConfigList[gridContainer]);
-                    this.selectedgridlayoutconfig.configName = "";
                     delete self.configListMap[gridContainer][self.selectedGridLayoutConfig[gridContainer].configPk];
+                    self.selectedGridLayoutConfig[gridContainer] = {};
                 }
             });
         }
