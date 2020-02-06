@@ -1,5 +1,5 @@
-// LINT_TAG 1703FCDE97A3C4EFF6B2A5BA88B03AA2C7DCF1C843CF407809E3C416FE540926
-// LINT_TAG 2B47762B1732BAFE292ED89E144416A6F7101762343DC674A47AD24F5A5D35C5
+// LINT_TAG 549942BD33A7DD34728F73FDC157B74259B555CAD7CD0305F0AEC23069783032
+// LINT_TAG 13CF2F06C0329AF40E36898CF65569369C83737A5B56E21096FC97905CE55D16
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -153,6 +153,8 @@ import java.lang.reflect.InvocationTargetException;
 import java.sql.Blob;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.Date;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
@@ -1813,6 +1815,21 @@ public class DMDocumentService {
          
         return response;
      }
+        
+    private void sortDmApprs(List<DmAppr> apprs) {
+        Comparator<DmAppr> comparator = new Comparator<DmAppr>() {
+            @Override
+            public int compare(DmAppr appr1, DmAppr appr2) {
+                int comparison = appr1.getPresp().compareTo(appr2.getPresp());
+                if (comparison != 0) {
+                    return comparison;
+                } else {
+                    return appr1.getAsmntOrder().compareTo(appr2.getAsmntOrder());
+                }
+            }
+        };
+        Collections.sort(apprs, comparator);
+    }
      
     public List<DmAppr> getDmWaApprovalList(String typeCode, long dmsn, String docRev, String businessUnit, String deptNumber){
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
@@ -1820,16 +1837,22 @@ public class DMDocumentService {
         
         //get list from type
         List<DmTypeToAprovals> appToType = dmApprDAO.getDmApprToType(businessUnits, typeCode);
+        List<DmAppr> apprs = new ArrayList<>();
         for(DmTypeToAprovals typeTemp : appToType){
             if(typeTemp.getApprovals().equals("T")){
                 DmAppr tempAppr = new DmAppr( dmsn, typeTemp.getApprovalGroup(), docRev, typeTemp.getAsmntOrder(), businessUnit);
-                dmApprGroup.add(tempAppr);
+                apprs.add(tempAppr);
             }
+        }
+        sortDmApprs(apprs);
+        for (DmAppr appr : apprs) {
+            dmApprGroup.add(appr);
         }
         
         //get list from category 
         List<DmTypeToCatRel> typeToCat = dmDocumentDAO.getDmDocumentCatList(typeCode, businessUnits);
         List<String> catTypes = new ArrayList<>();
+        apprs = new ArrayList<>();
         for(DmTypeToCatRel typeTemp : typeToCat){
             catTypes.add(typeTemp.getDmCategory());
         }
@@ -1838,20 +1861,29 @@ public class DMDocumentService {
             for(DmCatToAprovals typeTemp : catToApprovals){
                 if(typeTemp.getApprovals().equals("T")){
                     DmAppr tempAppr = new DmAppr( dmsn, typeTemp.getApprovalGroup(), docRev, typeTemp.getAsmntOrder(), businessUnit);
-                    dmApprGroup.add(tempAppr);
+                    apprs.add(tempAppr);
                 }
             }
         }
+        sortDmApprs(apprs);
+        for (DmAppr appr : apprs) {
+            dmApprGroup.add(appr);
+        }
         
         //get list from departmentNumber
+        apprs = new ArrayList<>();
         if(!isNullorEmpty(deptNumber)){
             List<GDepartmentToAprovals> typeToDep = dmDocumentDAO.getDmDocumentDepartToAppList(deptNumber, businessUnits);
             for(GDepartmentToAprovals typeTemp : typeToDep){
                 if(typeTemp.getApprovals().equals("T")){
                     DmAppr tempAppr = new DmAppr( dmsn, typeTemp.getApprovalGroup(), docRev, typeTemp.getAsmntOrder(), businessUnit);
-                    dmApprGroup.add(tempAppr);
+                    apprs.add(tempAppr);
                 }
             }
+        }
+        sortDmApprs(apprs);
+        for (DmAppr appr : apprs) {
+            dmApprGroup.add(appr);
         }
         
         //default to current user if no dmTypeToApprovals
@@ -1861,6 +1893,7 @@ public class DMDocumentService {
         }
         List<DmAppr> response = new ArrayList<>();
         response.addAll(dmApprGroup);
+        Collections.reverse(response);
         return response;
     }
     
