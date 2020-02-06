@@ -1,4 +1,4 @@
-// LINT_TAG 558813333A010B398AEC5AD8C5651D470E407EC2C4F8AE366E5A3150FD063D94
+// LINT_TAG 3E1332A5019BB566DE03727D24470BBDEC3AFDD7C6A066163CC1429CBB3D1967
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -137,11 +137,6 @@ public class RiMasterDAO extends BaseDAO {
     @Transactional
     public RiMaster saveRiMaster(RiMaster riMaster, String login) throws Exception {
         Session session = sessionFactory.getCurrentSession();
-        if(riMaster != null) {
-            session.evict(riMaster);
-        } else {
-            session.clear();
-        }
         return saveRiMaster(session, riMaster, login);
     }
     
