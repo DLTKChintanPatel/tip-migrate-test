@@ -7,6 +7,7 @@ var parentScope = {};
 var moduleType = "";
 var self = {};
 var multiSelect = false;
+var gridContainer = null;
 class DefectCodeFindFormController {
     constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
         this.name = 'defectCodeFindForm';
@@ -14,6 +15,7 @@ class DefectCodeFindFormController {
         this.scope = $scope;
         this.timeout = $timeout;
         this.defectCodeListGridContainer = 'defectCodeListGridContainer';
+        gridContainer = this.defectCodeListGridContainer;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
@@ -343,6 +345,16 @@ export function openDefectCodeFindForm(pageScope, type,  selectionModeMultiple) 
         }
     } else {
         multiSelect = false;
+    }
+    if (gridContainer) {
+        var gridInst = getGridInstance( gridContainer );
+        if (gridInst) {
+            if ( multiSelect ) {
+                gridInst.option( 'selection.mode', 'multiple' );
+            } else {
+                gridInst.option( 'selection.mode', 'single' );
+            }
+        }
     }
     angular.element('#defectCodeQuery').trigger('click');
 }
