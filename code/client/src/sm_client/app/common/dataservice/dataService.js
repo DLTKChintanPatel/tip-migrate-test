@@ -1,4 +1,4 @@
-// LINT_TAG 246649F177CB7970CF181B79B36D4C665EAF0683EF9A05B74CCF36C0B1A989BC
+// LINT_TAG 41D175BF57D42E1EF1F6CD999AEE509A3192D11536DF96BF732368DDDE684100
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8513,6 +8513,10 @@ class DataService {
 
     printGtAssetsCurrInUseReport(params) {
         return this.doPut('/gt/generateAssetsCurrInUseReport', params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    inactivateOrActiveCustomer(params) {
+        return this.doPut('cm/inactivateOrActiveCustomer', params);
     }
 
     static factory($q, $http, restService) {
