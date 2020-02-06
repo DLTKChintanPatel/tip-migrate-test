@@ -6,13 +6,13 @@
                     <div class="row">
                         <div class="col-md-12 has-feedback">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DEFECT_LOCATION}}">{{vm.vari[0].DEFECT_LOCATION}}</label>
-                            <input type="text" class="form-control uppercase" ng-model="vm.queryData.defectLocation" ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off"><span ng-click="vm.openDefectLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            <input type="text" class="form-control uppercase" ng-model="vm.queryData.defectLocation" name="none" autocomplete="off"><span ng-click="vm.openDefectLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                     </div>
                     <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                                <input type="text" class="form-control" ng-model="vm.queryData.defectLocDesc" ng-disabled="vm.domain.screenIsViewOnly" autocomplete="off"  name="none"/>
+                                <input type="text" class="form-control" ng-model="vm.queryData.defectLocDesc" autocomplete="off"  name="none"/>
                             </div>
                         </div>
                 </div>
@@ -20,8 +20,8 @@
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn btn-md btn-primary" ng-disabled="vm.domain.screenIsViewOnly" ng-click="vm.clearDefectLocation()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" ng-disabled="vm.domain.screenIsViewOnly" ng-click="vm.queryDefectLocation()">{{vm.vari[0].OK}}</button>
+                <button class="btn btn-md btn-primary" ng-click="vm.clearDefectLocation()">{{vm.vari[0].CLEAR}}</button>
+                <button class="btn btn-md btn-primary" ng-click="vm.queryDefectLocation()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>
