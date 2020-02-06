@@ -9672,3 +9672,4 @@ REACTIVATED_FAI_1 = Although a previously completed First Article Inspection may
 REACTIVATED_FAI_2 = Reason for Reactivation: (%1%)
 REACTIVATED_FAI_3 = Do you wish to continue?
 PLEASE_ENTER_A_WAREHOUSE_BEFORE_CONTINUING = Please enter a Warehouse before continuing
+DUPLICATE_SAMPLE_METHOD = A duplicate Sample Method already exists in the database. Please re-enter.
