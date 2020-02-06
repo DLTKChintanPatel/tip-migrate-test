@@ -1,4 +1,4 @@
-// LINT_TAG A1F0277CFFB4974EA7C7C046AB87A6D27BF2F39A68295E4CBA3482D1FEBE164E
+// LINT_TAG B850855DF3DBD605D660AC5A6B5624C1F934592AC796D1F3689DB01C21323317
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -122,7 +122,7 @@ public class AccessControlDAO extends BaseDAO {
         }
 
         if (!isNullorEmpty(request.getCountryCodeId())) {
-            sql.append(" AND (AC_IDS.LOGINID IN (SELECT LOGINID FROM AC_ID_COUNTRY_CODE_REL WHERE (COUNTRY_CODE = :countryCodeId)))");
+            sql.append(" AND (AC_IDS.LOGINID IN (SELECT LOGINID FROM AC_ID_COUNTRY_CODE_REL WHERE (COUNTRY_CODE like :countryCodeId)))");
         }
 
         if (!isNullorEmpty(request.getProject())) {

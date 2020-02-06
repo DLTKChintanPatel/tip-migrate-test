@@ -1,4 +1,4 @@
-// LINT_TAG D2385BEE09CD5BA03CAB029957183EB094911CF8013C771B3AB6CA045D664578
+// LINT_TAG 6CA090731BE6A246F6414143F1FDC2BE24FE4DC1A477611F44269A3C0D715DC9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -103,6 +103,14 @@ public class GSampleLettersDAO extends BaseDAO{
         }
         
 
+        return response;
+    }
+
+    public GSampleLetters getGSampleLettersByIdentifier(long gSampleLettersPk) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(GSampleLetters.class);
+        ca.add(Restrictions.eq("gSampleLettersPk", gSampleLettersPk));
+        GSampleLetters response = (GSampleLetters) ca.uniqueResult();
         return response;
     }
 }

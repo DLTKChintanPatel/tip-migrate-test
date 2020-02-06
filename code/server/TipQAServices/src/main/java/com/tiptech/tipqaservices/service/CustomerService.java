@@ -1,4 +1,4 @@
-// LINT_TAG ECA2F93F57B8257D10B7F5236291AE9777CA3755019AE12A3AC4806A1194DA91
+// LINT_TAG 39B094C7C346DFD7F8883D31E0DC9EE82E24E2AB5CFFEE39E31128A9810BDCD3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -281,7 +281,7 @@ public class CustomerService {
         String bu = request.getBusinessUnit();
         buList.add(bu);
         GCustomer gCustomer = customerDAO.getCustomerRecord(request.getCustomerNumber(), buList);
-        gCustomer.setRStatus(request.getCustomerNumber());
+        gCustomer.setRStatus(request.getRStatus());
         customerDAO.saveUpdateCustomerData(gCustomer);
         return response;
     }

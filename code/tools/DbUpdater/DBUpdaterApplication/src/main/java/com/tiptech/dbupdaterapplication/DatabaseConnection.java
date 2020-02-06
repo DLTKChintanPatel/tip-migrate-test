@@ -146,6 +146,8 @@ public class DatabaseConnection {
         }
 
         
+        long startTime = System.nanoTime();
+
         for(File file : listOfFiles) {
             if (file.isFile()) {
                 runSQLFile(connectionSettings, serverName, file, rt);
@@ -153,6 +155,11 @@ public class DatabaseConnection {
                 swingWorker.publish(counter);
             }
         }
+
+        long endTime = System.nanoTime();
+
+        calculateTotalTimeConsumption(startTime, endTime);
+
         Log.appendLog("Done");
     }
 
@@ -281,5 +288,25 @@ public class DatabaseConnection {
     public static SessionFactory getSessionFactory()throws Exception {
         ConnectionSettings connectionSettings = DatabaseConnection.generateConnection();
         return DatabaseConnection.getSessionFactoryForConfiguration(connectionSettings);
+    }
+
+    private static void calculateTotalTimeConsumption(long startTime, long endTime){
+        long duration = (endTime - startTime) / 1000000000;
+        long hh = duration / 3600;
+        duration = duration % 3600;
+        long mm = duration / 60;
+        long ss = duration % 60;
+        String logMsg = "Total Time Consumption:";
+
+        if (hh > 0) {
+            logMsg = logMsg.concat(" " + String.valueOf(hh) + "h");
+        }
+        if (mm > 0) {
+            logMsg = logMsg.concat(" " + String.valueOf(mm) + "m");
+        }
+
+        logMsg = logMsg.concat(" " + String.valueOf(ss) + "s");
+
+        Log.appendLog(logMsg);
     }
 }
