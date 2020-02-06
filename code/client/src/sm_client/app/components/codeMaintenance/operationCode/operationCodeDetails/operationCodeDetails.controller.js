@@ -733,7 +733,7 @@ class OperationCodeDetailsController extends OperationCodeController {
     }
 
     disableCommonOperation() {
-        let disableCO = this.domain.isScreenReadOnly || this.operationRecord.planNumber || this.isPlanApproved;
+        let disableCO = this.screenIsViewOnly || this.operationRecord.planNumber || this.isPlanApproved;
         if (this.$state.current.name.includes('app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode')) {
             return this.isNew || disableCO;
         } else {

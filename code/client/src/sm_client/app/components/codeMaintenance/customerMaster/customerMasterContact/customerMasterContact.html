@@ -21,11 +21,11 @@
                 <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="(vm.contactDataEdited == true || vm.screenViewOnly)"
+                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="(vm.contactDataEdited == true || vm.screenViewOnly || vm.siteDataList.length == 0)"
                     ng-click="vm.addContact()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="(vm.contactDataEdited == true  || vm.screenViewOnly)"
+                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="(vm.contactDataEdited == true || vm.siteDataList.length == 0  || vm.screenViewOnly)"
                     ng-click="vm.deleteContact()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
