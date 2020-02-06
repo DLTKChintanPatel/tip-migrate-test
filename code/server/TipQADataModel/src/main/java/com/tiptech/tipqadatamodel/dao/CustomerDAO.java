@@ -1,4 +1,4 @@
-// LINT_TAG A81FC109EB1D930805E13181DD8DBF63432C49117515345BBF6AAD2493C57494
+// LINT_TAG BEDB3A810C23527B7579F7A949720B0B43E060AC269AA54E118C6E3CF985D0A2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -230,9 +230,9 @@ public class CustomerDAO {
 
         if (!StringHelper.isNullorEmpty(req.getCustomerName())) {
             if (req.getCustomerName().contains("%") || req.getCustomerName().contains("_")) {
-                detachedCr.add(Restrictions.like("customerName2", req.getCustomerName()));
+                cr.add(Restrictions.like("customerName", req.getCustomerName()));
             } else {
-                detachedCr.add(Restrictions.eq("customerName2", req.getCustomerName()));
+                cr.add(Restrictions.eq("customerName", req.getCustomerName()));
             }
         }
 
