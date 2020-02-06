@@ -9671,3 +9671,4 @@ DUPLICATE_LOWER_PART_NUMBER_RECORDS_EXISTS = The Following Lower Part Number are
 REACTIVATED_FAI_1 = Although a previously completed First Article Inspection may be on file, this inspection has been flagged to Reactivate the First Article Inspection.
 REACTIVATED_FAI_2 = Reason for Reactivation: (%1%)
 REACTIVATED_FAI_3 = Do you wish to continue?
+PLEASE_ENTER_A_WAREHOUSE_BEFORE_CONTINUING = Please enter a Warehouse before continuing
