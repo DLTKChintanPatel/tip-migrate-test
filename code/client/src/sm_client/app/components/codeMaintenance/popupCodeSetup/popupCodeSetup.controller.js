@@ -1,4 +1,4 @@
-// LINT_TAG D9D05BAB28AC5EBBAD3F44EEADD2B2A9B03121EA3601BF247C92F2E8DD2B55E2
+// LINT_TAG A5A8969DFAF1A2C231E41A4657891CF231E2DC2F404EA46372E7D9A38CDA89E5
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -355,7 +355,7 @@ class PopupCodeSetupController extends CodeMaintenanceController {
     savePopupData(params) {
         this.dataService.savePopupCodeSetupData(params).then(data => {
             if (data.data.message) {
-                let warningMessage = result.data.message;
+                let warningMessage = data.data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.popupCodeSetupDataEdited = false;

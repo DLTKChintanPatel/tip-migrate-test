@@ -1,10 +1,10 @@
-// LINT_TAG E625E35A58F4D59056A35AA3FDD965292B18D9EA12F9AAEBAB463E3EFFA7BEF7
+// LINT_TAG 9674C42D450A5D5B36C2953A519A969680A4C1D39BC598F8D21C125BFE472E85
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 
 class WarehouseController extends ComponentController {
-    constructor(name, warehouseService, dataService, $state, warehouseDomain, $stateParams, $q, $scope, $timeout) {
+    constructor(name, warehouseService, dataService, $state, warehouseDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope);
         this.domain = warehouseDomain;
         this.Scope = $scope.vm;
@@ -16,7 +16,7 @@ class WarehouseController extends ComponentController {
         if (!this.vari) {
             this.initLanguage($timeout);
         }
-
+        this.messageDialogBoxService = messageDialogBoxService;
         let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
@@ -101,26 +101,34 @@ class WarehouseController extends ComponentController {
     }
 
     reactivateSelectedRecord() {
-        let params = {
-            "warehouseRecord": {
-                ...this.domain.currentSelectedRecord,
-                "costpointLeftpadRisn": this.domain.currentSelectedRecord.costpointLeftpadRisn ? 'T' : 'F',
-                "reqBaanAutomation":    this.domain.currentSelectedRecord.reqBaanAutomation ? 'T' : 'F',
-                "autoCompleteReceiver": this.domain.currentSelectedRecord.autoCompleteReceiver ? 'T' : 'F',
-                "rstatus":              'A'
-            },
-            "isNew": false
-        };
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].WAREHOUSE);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    // this.scope.$broadcast('REACTIVATE_RECORD');
+                    let params = {
+                        "warehouseRecord": {
+                            ...this.domain.currentSelectedRecord,
+                            "costpointLeftpadRisn": this.domain.currentSelectedRecord.costpointLeftpadRisn ? 'T' : 'F',
+                            "reqBaanAutomation":    this.domain.currentSelectedRecord.reqBaanAutomation ? 'T' : 'F',
+                            "autoCompleteReceiver": this.domain.currentSelectedRecord.autoCompleteReceiver ? 'T' : 'F',
+                            "rstatus":              'A'
+                        },
+                        "isNew": false
+                    };
 
-        this.warehouseService.deleteOrReactivateWarehouseRecord(params).then(data => {
-            if (data.message) {
-                let message = data.message;
-                this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                angular.element('#warningWarehouse').modal('show');
-            } else {
-                this.removeFromGrid();
-            }
-        });
+                    this.warehouseService.deleteOrReactivateWarehouseRecord(params).then(data => {
+                        if (data.message) {
+                            let message = data.message;
+                            this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                            angular.element('#warningWarehouse').modal('show');
+                        } else {
+                            this.removeFromGrid();
+                        }
+                    });
+                }
+            });
     }
 
     deleteSelectedRecord() {

@@ -26,7 +26,7 @@
 
                 <button class="btn btn-primary" title="Reactivate" ng-disabled="!vm.canReactivate()"
                     ng-hide="!vm.domain.currentSelectedRecord.RStatus || vm.domain.currentSelectedRecord.RStatus != 'I'"
-                    ng-click="vm.reactivateSelectedRecord()"> {{ vm.vari[0].REACTIVATE }} </i></button>
+                    ng-click="vm.openReactiveConfirmModel()"> {{ vm.vari[0].REACTIVATE }} </i></button>
             </div>
         </div>
     </div>
@@ -67,7 +67,7 @@
                 {{vm.warningMessage}}
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.deleteSelectedRecord()">{{vm.vari[0].YES}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.confirmDelete()">{{vm.vari[0].YES}}</button>
                 <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
             </div>
         </div>

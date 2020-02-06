@@ -1,4 +1,4 @@
-// LINT_TAG 9408E019BCFA6E3D68D4B5FD54CA7B39BF20633F140C98496463665EA196F0BF
+// LINT_TAG 935B76A282582C521C1EABE35344586858C257411480C3661028BF73BAD7823E
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller';
@@ -67,8 +67,10 @@ class CustomerMasterListController extends CustomerMasterController {
         gridConfig.editing = {
             "mode": 'row'
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
+            superOnContentReady( e );
             var keys = e.component.getSelectedRowKeys();
             if (self.domain.customerListGridData.length > 0) {
                 if ( keys.length == 0 &&  self.domain.currentSelectedRecord == null) {

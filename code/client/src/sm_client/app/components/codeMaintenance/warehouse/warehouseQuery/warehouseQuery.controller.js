@@ -1,13 +1,13 @@
-// LINT_TAG 9CBE071AB8B581EDA4B8B90D22B9A015091D991F6CD2A3AA8ED36F71B979B3DF
+// LINT_TAG C7CD67DE3A685D1508D02C37D8B1E6793E2068F18783FE4E4798E6966317840F
 'use strict';
 import $log from 'hlog';
-import WarehouseController from '../warehouse.controller'
+import WarehouseController from '../warehouse.controller';
 import {
     openLocationFindForm
 } from '../../../common/locationFindForm/locationFindForm.controller';
 class WarehouseQueryController extends WarehouseController {
-    constructor(warehouseQueryService, dataService, $state, warehouseDomain, $stateParams, $q, $scope, $location, $timeout, warehouseService) {
-        super("warehouseQuery", warehouseQueryService, dataService, $state, warehouseDomain, $stateParams, $q, $scope, $timeout)
+    constructor(warehouseQueryService, dataService, $state, warehouseDomain, $stateParams, $q, $scope, $location, $timeout, warehouseService, messageDialogBoxService) {
+        super("warehouseQuery", warehouseQueryService, dataService, $state, warehouseDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

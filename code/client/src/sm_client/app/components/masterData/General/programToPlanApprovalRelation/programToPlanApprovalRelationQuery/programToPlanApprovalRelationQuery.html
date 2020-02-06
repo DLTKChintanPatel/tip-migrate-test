@@ -6,19 +6,19 @@
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 equal-margin">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROGRAM}}">{{vm.vari[0].PROGRAM}}</label>
-                            <input type="text" class="form-control uppercase" ng-disabled="vm.domain.screenIsViewOnly" ng-model="vm.domain.queryData.programCode">
+                            <input type="text" class="form-control uppercase" ng-model="vm.domain.queryData.programCode">
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 equal-margin">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                            <input type="text" ng-disabled="vm.domain.screenIsViewOnly" class="form-control" ng-model="vm.domain.queryData.programDesc">
+                            <input type="text" class="form-control" ng-model="vm.domain.queryData.programDesc">
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 equal-margin">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOGIN_ID}}">{{vm.vari[0].LOGIN_ID}}</label>
-                            <input type="text" ng-disabled="vm.domain.screenIsViewOnly" class="form-control" ng-model="vm.domain.queryData.loginId">
+                            <input type="text" class="form-control" ng-model="vm.domain.queryData.loginId">
                         </div>
                     </div>
                 </div>
@@ -26,8 +26,8 @@
         </div>
         <div class="col-md-4">
             <div class="pull-right">
-                <button class="btn btn-md btn-primary" ng-disabled="vm.domain.screenIsViewOnly" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn btn-md btn-primary" ng-disabled="vm.domain.screenIsViewOnly" ng-click="vm.getQueryData()">{{vm.vari[0].OK}}</button>
+                <button class="btn btn-md btn-primary" ng-click="vm.clearQuery()">{{vm.vari[0].CLEAR}}</button>
+                <button class="btn btn-md btn-primary" ng-click="vm.getQueryData()">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>

@@ -3,15 +3,15 @@
 import template from './sampleMethodToSampleSizeFormView.html!text';
 import controller from './sampleMethodToSampleSizeFormView.controller';
 
-let sampleMethodToSampleSizeFormViewComponent = function(){
-	return {
-		template,
-		controller,
-		restrict: 'E',
-		controllerAs: 'vm',
-		scope: {},
-		bindToController: true
-	};
+let sampleMethodToSampleSizeFormViewComponent = function() {
+    return {
+        template,
+        controller,
+        "restrict":         'E',
+        "controllerAs":     'vm',
+        "scope":            {},
+        "bindToController": true
+    };
 };
 
 export default sampleMethodToSampleSizeFormViewComponent;

@@ -1,10 +1,10 @@
-// LINT_TAG D65DD1F2392653A068FC1A054D1EB010F7AD7034D04A6894ACE0E8A30F41B51C
+// LINT_TAG 88A5FA2AB5EA980186A09FAFD3414818F86F4B6EAB547D88057A76EC240B5D48
 'use strict';
-import WarehouseController from './warehouse.controller'
+import WarehouseController from './warehouse.controller';
 
 class WarehouseStateController extends WarehouseController {
-    constructor(dataService, warehouseDomain, warehouseService, $state, $stateParams, $q, $scope, $timeout) {
-        super('warehouse', warehouseService, dataService, $state, warehouseDomain, $stateParams, $q, $scope, $timeout);
+    constructor(dataService, warehouseDomain, warehouseService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+        super('warehouse', warehouseService, dataService, $state, warehouseDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.activate();
     }

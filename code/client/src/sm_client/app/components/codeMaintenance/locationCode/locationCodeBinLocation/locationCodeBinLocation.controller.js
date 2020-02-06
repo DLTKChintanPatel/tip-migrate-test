@@ -1,4 +1,4 @@
-// LINT_TAG 53F0C7D5E93A415EE7CB2964A7BA3AED962A68C4C006D5E997D2CB283FBAE9A7
+// LINT_TAG 5E4A648C65B7A0740915478758B21FF6FC83DF8922FF1E93345B4015151674EF
 'use strict';
 import $log from 'hlog';
 import LocationCodeController from '../locationCode.controller';
@@ -110,7 +110,7 @@ class LocationCodeBinLocationController extends LocationCodeController {
                             container.append(` `);
                         }
                         let selectedRelationIndex = options.component.getRowIndexByKey(this.selectedRelationKey);
-                        if (!(self.domain.viewOnly || self.domain.currentSelectedRecord.RStatus == 'I' || self.currentSelectedRecord.businessUnit !== self.userData.businessUnit || (self.domain.recordEdited && options.rowIndex != selectedRelationIndex))) {
+                        if (!(self.domain.viewOnly || self.domain.currentSelectedRecord.RStatus == 'I' || (self.currentSelectedRecord && self.currentSelectedRecord.businessUnit !== self.userData.businessUnit) || (self.domain.recordEdited && options.rowIndex != selectedRelationIndex))) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openBinLocationFindForm(${options.rowIndex})"></i>`)(self.$scope));
                         }
                     };
@@ -129,12 +129,12 @@ class LocationCodeBinLocationController extends LocationCodeController {
                                 }
                             });
                         let selectedRelationIndex = options.component.getRowIndexByKey(this.selectedRelationKey);
-                        if (!(self.domain.viewOnly || self.domain.currentSelectedRecord.RStatus == 'I' || self.currentSelectedRecord.businessUnit !== self.userData.businessUnit || (self.domain.recordEdited && options.rowIndex != selectedRelationIndex))) {
+                        if (!(self.domain.viewOnly || self.domain.currentSelectedRecord.RStatus == 'I' || (self.currentSelectedRecord && self.currentSelectedRecord.businessUnit !== self.userData.businessUnit) || (self.domain.recordEdited && options.rowIndex != selectedRelationIndex))) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openBinLocationFindForm(${options.rowIndex})">`;
                             template += `</i>`;
-                            cellElement.append(self.$compile(template)(self.scope));
+                            cellElement.append(self.$compile(template)(self.$scope));
                         }
                     };
                 }

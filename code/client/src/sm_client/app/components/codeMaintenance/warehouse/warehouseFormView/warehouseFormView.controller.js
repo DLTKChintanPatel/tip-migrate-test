@@ -1,4 +1,4 @@
-// LINT_TAG 26C36960739EDA45D0F054B4391BB9CADCADF641E2FF11104138F15A89A668EC
+// LINT_TAG 573317CAC24907FFEE9E62EC175223F8E76DFB6B1F1CF819EA3329D6318A8943
 'use strict';
 import $log from 'hlog';
 import WarehouseController from '../warehouse.controller';
@@ -6,8 +6,8 @@ import {
     openLocationFindForm
 } from '../../../common/locationFindForm/locationFindForm.controller';
 class WarehouseFormViewController extends WarehouseController {
-    constructor(warehouseFormViewService, dataService, $state, warehouseDomain, $stateParams, $q, $scope, $location, $timeout, warehouseService) {
-        super("warehouseFormView", warehouseFormViewService, dataService, $state, warehouseDomain, $stateParams, $q, $scope, $timeout);
+    constructor(warehouseFormViewService, dataService, $state, warehouseDomain, $stateParams, $q, $scope, $location, $timeout, warehouseService, messageDialogBoxService) {
+        super("warehouseFormView", warehouseFormViewService, dataService, $state, warehouseDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -70,6 +70,11 @@ class WarehouseFormViewController extends WarehouseController {
 
     saveData() {
         if (this.validationCheck()) {
+            return;
+        }
+        if (this.isNullOrEmpty(this.record.warehouse)) {
+            this.warningMessage = this.vari[0]["PLEASE_ENTER_A_WAREHOUSE_BEFORE_CONTINUING"];
+            angular.element('#warningWarehouseForm').modal('show');
             return;
         }
         let params = {

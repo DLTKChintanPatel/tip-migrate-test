@@ -1,4 +1,4 @@
-// LINT_TAG B9B32A4E77ADB70E3C3F9DDD96ED7EC7364D69189FCCACDF6B63866DC8BB05C8
+// LINT_TAG E9950FE82357B533E07C3C8FE61B1A82699E1172B44F0E45ADC22F054989D063
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -18,7 +18,7 @@ class WOListController extends MasterDataController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.woListGridContainer = 'woListGridContainer';
         this.woListgridCanEdit = this.gridCanEdit;
-        
+
         var self = this;
         if ( this.vari ) {
             this.woListGridConfig = this.listGetGridConfig( this );
@@ -29,13 +29,13 @@ class WOListController extends MasterDataController {
             } );
         }
 
-        if(this.domain.getCurrentGridResults()){
+        if (this.domain.getCurrentGridResults()) {
             this.woListGridData = this.domain.getCurrentGridResults();
             this.mapSource = new DevExpress.data.DataSource( {
                 "store":    this.woListGridData,
                 "paginate": false
             } );
-        }else{
+        } else {
             this.woListGridData = [];
         }
 
@@ -53,26 +53,24 @@ class WOListController extends MasterDataController {
             }
         });
 
-        $scope.$on( 'WO_RECORD_CHANGED', function (event,arg) {
+        $scope.$on( 'WO_RECORD_CHANGED', function (event, arg) {
             self.changeSelectedRow();
         } );
 
-        $scope.$on( 'WORK_ORDER_CHANGED', function (event,arg) {
+        $scope.$on( 'WORK_ORDER_CHANGED', function (event, arg) {
             self.updateGridRow();
         } );
-        
-        
+
         // $scope.$on('WORK_ORDER_CREATE', function(event,arg){
-        //     this.$state.go('app.masterdata.mdworkorder.workorder'); 
+        //     this.$state.go('app.masterdata.mdworkorder.workorder');
         // });
     }
 
-    
-    updateGridRow(){
+    updateGridRow() {
         let dataGrid = getGridInstance( this.woListGridContainer );
         dataGrid.selectRows(this.domain.selectedListRow, false );
     }
-    
+
     listGetGridConfig ( self ) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.woListService.getListGridColumns( this.vari[0] );
@@ -98,7 +96,10 @@ class WOListController extends MasterDataController {
             'editing.allowDeleting': 'vm.gridcanedit',
             'editing.allowAdding':   'vm.gridcanedit',
         };
+
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
+            superOnContentReady(e, true);
             var dataGrid = getGridInstance( this.woListGridContainer );
             if ( this.domain.getCurrentGridResults().length > 0 ) {
                 let filter = dataGrid.getCombinedFilter();
@@ -115,7 +116,7 @@ class WOListController extends MasterDataController {
                 } else if ( lastSelectedRow ) {
                     this.changeSelectedRow();
                 }
-                
+
                 this.mapSource.filter( filter ? filter : null );
                 this.mapSource.sort( sortOptions ? sortOptions : null );
 
@@ -139,12 +140,12 @@ class WOListController extends MasterDataController {
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
- 
+
         };
         gridConfig.onRowClick = ( e ) => {
-            if(e.data) {
+            if (e.data) {
                 if (gridDoubleClick(e)) {
-                    this.$state.go('app.masterdata.mdworkorder.workorder'); 
+                    this.$state.go('app.masterdata.mdworkorder.workorder');
                 } else {
                     this.domain.currentWoRecordIndex = this.domain.currentGridResults.indexOf( e.data );
                     //this.domain.currentGridResults([this.domain.currentWORecordIndex]);
@@ -165,7 +166,6 @@ class WOListController extends MasterDataController {
         let dataGrid = getGridInstance( this.woListGridContainer );
         dataGrid.selectRows( this.domain.selectedListRow, false );
     }
-  
 }
 
 export default WOListController;

@@ -1,3 +1,4 @@
+// LINT_TAG DBCDAC80E588E0F0DE291D7E8223D1B69AC5A990069227CCFEFC46BD28CFA2A7
 'use strict';
 
 import ComponentController from '../../../components.controller';
@@ -17,6 +18,8 @@ class ProjectToPlanApprovalRelationController extends ComponentController {
 
         if (this.userData.menuAccessMap.MDfrmProjectToPlanApprovalRelation953.accessType == "V" || !this.userData.menuAccessMap.MDfrmProjectToPlanApprovalRelation953.accessType) {
             this.domain.isScreenReadOnly = true;
+        } else {
+            this.domain.isScreenReadOnly = false;
         }
     }
 

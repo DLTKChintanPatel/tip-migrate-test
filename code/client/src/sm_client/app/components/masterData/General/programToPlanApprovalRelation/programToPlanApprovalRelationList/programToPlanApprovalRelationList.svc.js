@@ -1,4 +1,4 @@
-// LINT_TAG 35CF186A99133DEB9CAA54A608520EDFE18744E8571CDCD49616630AE472E2DB
+// LINT_TAG 8F391AF3BE6170C8E7DBD4BBE8DEBE2F360A583719D7C5111031743236628677
 'use strict';
 
 class ProgramToPlanApprovalRelationListService {
@@ -20,7 +20,7 @@ class ProgramToPlanApprovalRelationListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'dateModified',
+                "dataField": 'dateRevised',
                 "caption":   lang.DATE_REVISED,
             },
             {

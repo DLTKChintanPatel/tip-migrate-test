@@ -1,4 +1,4 @@
-// LINT_TAG 329EC10B349C603568A9092941D41DCE417B83B0BE187389FB074C0AF4342451
+// LINT_TAG 8CC798E24C73543B7D3BEB55899C87BB712E665145D82FA0276671F69673D060
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -111,9 +111,16 @@ class ManufacturerController extends ComponentController {
 
     openDeleteConfirmModal() {
         this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        this.confirmDelete = this.deleteSelectedRecord;
         angular.element("#cmWarningDelete").modal('show');
     }
-
+    openReactiveConfirmModel() {
+        let message = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        message = message.replace("%1%", this.vari[0].MANUFACTURER);
+        this.warningMessage = message;
+        this.confirmDelete = this.reactivateSelectedRecord;
+        angular.element("#cmWarningDelete").modal('show');
+    }
     reactivateSelectedRecord() {
         this.deleteSelectedRecord(true);
     }

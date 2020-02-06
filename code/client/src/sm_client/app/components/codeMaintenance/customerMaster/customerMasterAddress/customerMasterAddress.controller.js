@@ -1,4 +1,4 @@
-// LINT_TAG D4AB4B7E6BEA115BE0A7FDEA58CCA7F508E7013D6203872A12B7E1070837895C
+// LINT_TAG 26608B6B9BD36A8A870F479F133B9AB634EB05369F6EB605068D3BB128900352
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller';
@@ -129,9 +129,9 @@ class CustomerMasterAddressController extends CustomerMasterController {
 
     deleteAddressData() {
         let params = {
-            "gCustomerSitesPk": this.selectedAddress.gCustomerSitesPk,
+            "gcustomerSitesPk": this.selectedAddress.gcustomerSitesPk,
             "customerNumber":   this.selectedAddress.customerNumber,
-            "RStatus":          this.selectedAddress.RStatus,
+            "rstatus":          this.selectedAddress.RStatus,
             "businessUnit":     this.selectedAddress.businessUnit
         };
         this.dataService.deleteCustomerAddress(params).then(data => {
@@ -140,6 +140,7 @@ class CustomerMasterAddressController extends CustomerMasterController {
                 angular.element('#warningMess').modal('show');
             } else {
                 this.addressDataObj = data.data.gCustomerSites;
+                this.domain.selectedCustomerSiteData = data.data.gCustomerSites;
                 if (this.addressDataObj.length > 0) {
                     if (this.selectedAddressIndex == 0) {
                         this.selectedAddress = this.addressDataObj[this.selectedAddressIndex];

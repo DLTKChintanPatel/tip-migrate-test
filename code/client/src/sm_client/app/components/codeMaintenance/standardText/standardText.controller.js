@@ -1,4 +1,4 @@
-// LINT_TAG 90A866067568308B4A6F7EB9CD36C4C22341632C481EF6737C216DEFEE59E919
+// LINT_TAG 27C55AD89BE497B69D0D641024F5619B734BF5028D6C81F2E04E0859FF21BEC7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -93,6 +93,17 @@ class StandardTextController extends ComponentController {
             .then(response => {
                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord('I');
+                }
+            });
+    }
+
+    reactivateSelectedRecord() {
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].STANDARD_TEXT);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteOrReactivateSelectedRecord('A');
                 }
             });
     }

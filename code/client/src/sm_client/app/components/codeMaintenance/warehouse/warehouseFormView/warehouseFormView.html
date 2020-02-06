@@ -13,7 +13,7 @@
             <div class="equal-margin has-feedback">
                 <label>{{vm.vari[0].DEFAULT_LOCATION_CODE}}</label>
                 <input type="text" class="form-control uppercase" ng-model="vm.record.location" ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()"
-                    maxlength='60'  name="none" autocomplete="off"/><span ng-click="vm.openLocationFindForm('location')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    maxlength='60'  name="none" autocomplete="off"/><span ng-click="vm.openLocationFindForm('location')"  ng-hide="vm.isReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
     </div>
@@ -68,7 +68,7 @@
                                     <label>{{vm.vari[0].ACCEPT_LOCATION_CODE}}</label>
                                     <input type="text" class="form-control uppercase" ng-model="vm.record.locationAccept"
                                         ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='60'  name="none" autocomplete="off"/>
-                                    <span ng-click="vm.openLocationFindForm('locationAccept')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                                    <span ng-click="vm.openLocationFindForm('locationAccept')" ng-hide="vm.isReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                                         <i class="fa fa-ellipsis-v"></i>
                                     </span>
                                 </div>
@@ -79,7 +79,7 @@
                                 <div class="equal-margin has-feedback">
                                     <label>{{vm.vari[0].REJECT_RTV_LOCATION_CODE}}</label>
                                     <input type="text" class="form-control uppercase" ng-model="vm.record.locationReject"
-                                        ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='60'  name="none" autocomplete="off"/><span ng-click="vm.openLocationFindForm('locationReject')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                        ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='60'  name="none" autocomplete="off"/><span ng-click="vm.openLocationFindForm('locationReject')" ng-hide="vm.isReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div>
                         </div>
@@ -88,7 +88,7 @@
                                 <div class="equal-margin has-feedback">
                                     <label>{{vm.vari[0].MRB_LOCATION_CODE}}</label>
                                     <input type="text" class="form-control uppercase" ng-model="vm.record.locationMrb"
-                                        ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='60'  name="none" autocomplete="off"/><span ng-click="vm.openLocationFindForm('locationMrb')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                        ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='60'  name="none" autocomplete="off"/><span ng-click="vm.openLocationFindForm('locationMrb')" ng-hide="vm.isReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div>
                         </div>
@@ -97,7 +97,7 @@
                                 <div class="equal-margin has-feedback">
                                     <label>{{vm.vari[0].SCRAP_LOCATION_CODE}}</label>
                                     <input type="text" class="form-control uppercase" ng-model="vm.record.locationScrap"
-                                        ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='60'  name="none" autocomplete="off"/><span ng-click="vm.openLocationFindForm('locationScrap')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                        ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='60'  name="none" autocomplete="off"/><span ng-click="vm.openLocationFindForm('locationScrap')" ng-hide="vm.isReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div>
                         </div>
@@ -106,7 +106,7 @@
                                 <div class="equal-margin has-feedback">
                                     <label>{{vm.vari[0].DIT_LOCATION_CODE}}</label>
                                     <input type="text" class="form-control uppercase" ng-model="vm.record.locationDit"
-                                        ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='60'  name="none" autocomplete="off"/><span ng-click="vm.openLocationFindForm('locationDit')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                        ng-disabled="vm.isReadOnly()" ng-change="vm.valueChanged()" maxlength='60'  name="none" autocomplete="off"/><span ng-click="vm.openLocationFindForm('locationDit')" ng-hide="vm.isReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
                             </div>
                         </div>
