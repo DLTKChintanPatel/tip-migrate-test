@@ -1,3 +1,4 @@
+// LINT_TAG 8D129391D5E0C607B3B8A72F5C7BB924ABA67B19040E5D61123CEC9EA9AC0D91
 'use strict';
 
 import ProjectToPlanApprovalRelationController from '../projectToPlanApprovalRelation.controller';
@@ -55,10 +56,10 @@ class ProjectToPlanApprovalRelationListController extends ProjectToPlanApprovalR
             "mode": 'row'
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
 
         gridConfig.onContentReady = (e) => {
@@ -73,7 +74,7 @@ class ProjectToPlanApprovalRelationListController extends ProjectToPlanApprovalR
                     e.component.selectRows(this.domain.currentSelectedProjectCodeRecord, false);
                 }
             }
-        }
+        };
 
         gridConfig.onSelectionChanged = (e) => {
             this.domain.currentSelectedProjectCodeRecord = e.component.getSelectedRowsData()[0];
@@ -93,29 +94,29 @@ class ProjectToPlanApprovalRelationListController extends ProjectToPlanApprovalR
     getListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'project',
-                caption: lang.PROJECT,
+                "alignment": 'center',
+                "dataField": 'project',
+                "caption":   lang.PROJECT,
             },
             {
-                alignment: 'center',
-                dataField: 'contract',
-                caption: lang.CONTRACT,
+                "alignment": 'center',
+                "dataField": 'contract',
+                "caption":   lang.CONTRACT,
             },
             {
-                alignment: 'center',
-                dataField: 'priorityRating',
-                caption: lang.PRIORITY_RATING
+                "alignment": 'center',
+                "dataField": 'priorityRating',
+                "caption":   lang.PRIORITY_RATING
             },
             {
-                alignment: 'center',
-                dataField: 'dateModified',
-                caption: lang.DATE_REVISED,
+                "alignment": 'center',
+                "dataField": 'dateRevised',
+                "caption":   lang.DATE_REVISED,
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT,
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT,
             }
         ];
         return columns;
