@@ -3768,6 +3768,10 @@ class NonconformanceController extends ComponentController {
         this.domain.currentSelectedLine = "";
         this.domain.currentSelectedLetter = "";
     }
+
+    getUserCanViewPage ( thisScope, normalTab ) {
+        return ( !thisScope.objectIsEmpty( normalTab ) && normalTab.accessType != 'N' );
+    }
 }
 
 export default NonconformanceController;
