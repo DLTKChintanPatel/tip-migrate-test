@@ -137,7 +137,7 @@ class SampleMethodToSampleSizeFormViewController extends SampleMethodToSampleSiz
                     self.mapSource.load()
                         .done(function (items) {
                             $log.info('My filtered datasource', items);
-                            self.domain.currentsampleMethodToSampleSizeGridResults = items;
+                            self.domain.currentSampleMethodToSampleSizeGridResults = items;
                             if (!self.domain.firstLoad) {
                                 self.domain.currentSizeRecordIndex = 0;
                                 self.setRecord(self.domain.currentSampleMethodToSampleSizeGridResults[self.domain.currentSizeRecordIndex]);
