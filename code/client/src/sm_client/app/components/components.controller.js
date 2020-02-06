@@ -798,13 +798,13 @@ class ComponentController {
 
     //Grid stuff
     onGridConfigDeleteClick(gridContainer, confirm, pageScope) {
+        let self = pageScope;
         angular.element('#' + gridContainer + 'DeletePrompt').modal('hide');
-        if (!confirm) {
+        if (!confirm &&  self.gridConfigList[gridContainer].length > 0) {
             this.warningMessage = this.vari[0].DELETE_CONFIG_WARN;
             angular.element('#' + gridContainer + 'DeletePrompt').modal('show');
             return;
         }
-        let self = pageScope;
         if (!self.selectedGridLayoutConfig[gridContainer].canEdit) {
             $log.warn('You can not delete this public config.');
             this.warningMessage = this.lang.CAN_NOT_DELETE_WARN;
@@ -818,8 +818,8 @@ class ComponentController {
                         return el.value !== self.selectedGridLayoutConfig[gridContainer].configPk;
                     });
                     self.selectBoxInstance[gridContainer].option("items", self.gridConfigList[gridContainer]);
-                    this.selectedgridlayoutconfig.configName = "";
                     delete self.configListMap[gridContainer][self.selectedGridLayoutConfig[gridContainer].configPk];
+                    self.selectedGridLayoutConfig[gridContainer] = {};
                 }
             });
         }

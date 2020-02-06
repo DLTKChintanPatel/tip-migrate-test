@@ -1,4 +1,4 @@
-// LINT_TAG D9121C3767A100E77F31519D338AE5B8F61FF008DDBD6BBA7DB771A7C0E43ACA
+// LINT_TAG 7641FD1B553E5B14FEE1EBC71A08CDD4C9CB962425CB5CF9EBE2EC338B5AD0B1
 'use strict';
 import $log from 'hlog';
 import PlanningApprovalTypeController from '../planningApprovalType.controller';
@@ -20,19 +20,21 @@ class PlanningApprovalTypeListController extends PlanningApprovalTypeController 
         this.domain = planningApprovalTypeDomain;
 
         this.gridParameters = {
-            "containerName":            this.enums.PLANNING_APPROVAL_TYPE_GRID_CONTAINER,
-            "stateGenericName":         this.enums.PLANNING_APPROVAL_TYPE_GRID_GENERIC_NAME,
-            "lang":                     this.vari[0],
-            "securityGroups":           this.securityGroups,
-            "savestate":                this.saveGridConfigOkClick,
-            "deletestate":              this.onGridConfigDeleteClick,
-            "selectedgridlayoutconfig":
-                this.selectedGridLayoutConfig[
-                    this.enums.PLANNING_APPROVAL_TYPE_GRID_CONTAINER]
+            "containerName":    this.enums.PLANNING_APPROVAL_TYPE_GRID_CONTAINER,
+            "stateGenericName": this.enums.PLANNING_APPROVAL_TYPE_GRID_GENERIC_NAME,
+            "lang":             this.vari[0],
+            "securityGroups":   this.securityGroups,
+            "savestate":        this.saveGridConfigOkClick,
+            "deletestate":      this.onGridConfigDeleteClick
         };
         let self = this;
 
         this.gridParameters.gridConfig = this.getListGridConfig(this);
+
+        $timeout(() => {
+            this.gridParameters.selectedgridlayoutconfig = this.selectedGridLayoutConfig[
+                this.enums.PLANNING_APPROVAL_TYPE_GRID_CONTAINER];
+        }, 0);
 
         $scope.$on('LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();

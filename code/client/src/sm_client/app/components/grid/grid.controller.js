@@ -621,7 +621,7 @@ export function getToolBarConfig ( thisGrid, pageScope, gridContainer, genericCo
                 "hint":    lang.DELETE_GRID_CONFIG,
                 "icon":    "trash",
                 "onClick": function ( e ) {
-                    pageScope.onGridConfigDeleteClick( gridContainer );
+                    pageScope.onGridConfigDeleteClick( gridContainer, false, pageScope );
                 }
             }
         }
