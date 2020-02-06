@@ -35,7 +35,7 @@ class loginIdProjectAccessController extends LoginIdController {
         this.loadData();
         this.setMenuItemAccess("ACtsProjAccess319");
         var self = this;
-        this.loginIdProjectAccessGridCanEdit = !(self.domain.isScreenReadOnly);
+        this.loginIdProjectAccessGridCanEdit = false;
         self.result = {};
         $scope.$on('tip:logout', () => {
             $log.info("loginIdProjectAccess tip:logout");
