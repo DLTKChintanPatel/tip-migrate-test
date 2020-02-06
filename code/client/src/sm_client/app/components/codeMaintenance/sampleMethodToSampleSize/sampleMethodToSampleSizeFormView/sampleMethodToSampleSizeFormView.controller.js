@@ -131,7 +131,7 @@ class SampleMethodToSampleSizeFormViewController extends SampleMethodToSampleSiz
                 self.mapSource.filter(filter ? filter : null);
                 self.mapSource.sort(sortOptions ? sortOptions : null);
 
-                self.domain.currentsampleMethodToSampleSizeGridResults = self.mapSource.store()._array;
+                self.domain.currentSampleMethodToSampleSizeGridResults = self.mapSource.store()._array;
 
                 if (filter || sortOptions) {
                     self.mapSource.load()
@@ -140,7 +140,7 @@ class SampleMethodToSampleSizeFormViewController extends SampleMethodToSampleSiz
                             self.domain.currentsampleMethodToSampleSizeGridResults = items;
                             if (!self.domain.firstLoad) {
                                 self.domain.currentSizeRecordIndex = 0;
-                                self.setRecord(self.domain.currentsampleMethodToSampleSizeGridResults[self.domain.currentSizeRecordIndex]);
+                                self.setRecord(self.domain.currentSampleMethodToSampleSizeGridResults[self.domain.currentSizeRecordIndex]);
                                 self.changeSelectedRow();
                             } else {
                                 self.domain.firstLoad = false;
@@ -247,12 +247,13 @@ class SampleMethodToSampleSizeFormViewController extends SampleMethodToSampleSiz
 
         if (this.domain.currentSampleMethodToSampleSizeGridResults && this.domain.currentSampleMethodToSampleSizeGridResults.length > 1) {
             this.domain.currentSizeRecordIndex = this.domain.currentSampleMethodToSampleSizeGridResults.length - 1;
-            this.setRecordSize(this.domain.currentSampleMethodToSampleSizeGridResults[this.domain.currentSizeRecordIndex]);
+            this.setRecord(this.domain.currentSampleMethodToSampleSizeGridResults[this.domain.currentSizeRecordIndex]);
         }
     }
 
     setRecord(record) {
         this.domain.currentSelectedSizeRecord = record;
+        this.changeSelectedRow();
     }
 
     canAddSize() {
