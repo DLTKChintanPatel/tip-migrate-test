@@ -1,4 +1,4 @@
-// LINT_TAG 4333DDD8F3861191145B251E5DA68A995609800A5D4DCE4197DE863ADC0DD831
+// LINT_TAG A5272C2589CC345D0D6FEFB29987A8A831E41BA05958FA84825514BED1739DB8
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3869,15 +3869,27 @@ public class NonconformanceService {
     
     private void resetRiMasterRelSkipLot(List<GCauseCodes> ncCauseCodes, Nonconform ncRec, String oldStatus) throws Exception{
         RiSetup riSetup = riSetupDAO.getSiConfig(ncRec.getBusinessUnit());
-        if(!isNull(riSetup) && "T".equals(riSetup.getSkipLotMrb()) && ("WCA".equals(ncRec.getNcStatus()) || "WCL".equals(ncRec.getNcStatus()) || "CLS".equals(ncRec.getNcStatus()))){
+        if(!isNull(riSetup) && !isNullorEmpty(ncRec.getNcSupplier()) && !isNullorEmpty(ncRec.getNcPn()) && "T".equals(riSetup.getSkipLotMrb()) && ("WCA".equals(ncRec.getNcStatus()) || "WCL".equals(ncRec.getNcStatus()) || "CLS".equals(ncRec.getNcStatus()))){
             HashMap<String, GCauseCodes> causeCodeMap = new HashMap<>();
             for(GCauseCodes gCauseCodes : ncCauseCodes){
                 if(isNull(causeCodeMap.get(gCauseCodes.getCauseCode()))){
                     causeCodeMap.put(gCauseCodes.getCauseCode(), gCauseCodes);
                 }
             }
+            GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(ncRec.getBusinessUnit());
             List<Ncline> nclineList = null;
-            RiMaster riMaster = riMasterDAO.getRiMaster( ncRec.getNcPn(),  ncRec.getNcSupplier(),  ncRec.getNcPnRev(),  ncRec.getSiteCode(),  ncRec.getBusinessUnit());
+            String partNumber = ncRec.getNcPn();
+            String supplier = ncRec.getNcSupplier();
+            String partRevision = ncRec.getNcPnRev();
+            String siteCode = ncRec.getSiteCode();
+            String partFamily = isNullorEmpty(ncRec.getPartFamily()) ? riSetup.getDfltKeyRelVal(): ncRec.getPartFamily();
+            if("T".equals(riSetup.getIgnorePartRev()) || isNullorEmpty(partRevision)) {
+                partRevision = riSetup.getSubstPartRev();
+            }
+            if(!"T".equals(gBusinessUnit.getActivateSupplierBySiteCode())) {
+                siteCode = gBusinessUnit.getDefaultSiteCode();
+            }
+            RiMaster riMaster = riMasterDAO.getRiMasterForSkipLot( partNumber,  supplier,  partRevision,  siteCode,  partFamily, ncRec.getBusinessUnit(), gBusinessUnit.getActivateSupplierBySiteCode());
             if(!isNull(riMaster)){
                 if("WCA".equals(ncRec.getNcStatus())){
                     nclineList = nonconformanceDAO.getNclines(ncRec.getNcsn(), ncRec.getBusinessUnit());

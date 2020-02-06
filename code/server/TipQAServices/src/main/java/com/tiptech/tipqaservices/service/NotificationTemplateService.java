@@ -1,5 +1,5 @@
 
-// LINT_TAG 54F804685909BC1086BCF08E9843E941019C1E18854058723F89DD541922F77B
+// LINT_TAG 8021281D0237185F1FCA3258645B2CAAE9E383E4A9EA9A18E6E02C93A8DE8392
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -925,6 +925,9 @@ public class NotificationTemplateService {
             text = text.replace(generateKeyForFields("CORRECT.DATE_MODIFIED"), getDateString(caRecord.getDateModified()));
             text = text.replace(generateKeyForFields("CORRECT.BUSINESS_UNIT"), caRecord.getBusinessUnit());
             text = text.replace(generateKeyForFields("CORRECT.CA_SUMMARY"), sanitizeString(caRecord.getCaSummary()));
+            text = text.replace(generateKeyForFields("CORRECT.DATE_RESPONSE_DUE"), getDateString(caRecord.getCaDateReq()));
+            text = text.replace(generateKeyForFields("CORRECT.DATE_EXTENDED"), getDateString(caRecord.getCaExtension()));
+            text = text.replace(generateKeyForFields("CORRECT.DATE_ACTION_DUE"), getDateString(caRecord.getCaFlwActionDue()));
             text = text.replace(generateKeyForFields("CORRECT.WHO_MODIFIED"), sanitizeString(caRecord.getWhoModified()));
             text = text.replace(generateKeyForFields("WHO_MODIFIED.FIRSTNAME_LASTNAME_EMAIL"), getLoginIdDetailsString(caRecord.getWhoModified()));
             
