@@ -1,4 +1,4 @@
-// LINT_TAG 77D77D720B1E7351AC624CDADCC50176AC4D81B90E144F8BF48D032D907DAD1D
+// LINT_TAG F10E6E92BDD57E338B6A7DC9BEAF03D57E1EFFCDD9D190218AE9E0921320A34E
 'use strict';
 import $log from 'hlog';
 import WarehouseController from '../warehouse.controller';
@@ -10,8 +10,8 @@ import {
 } from './../../../grid/grid.controller';
 
 class WarehousePartNumberController extends WarehouseController {
-    constructor(warehousePartNumberService, dataService, $state, warehouseDomain, $stateParams, $q, $scope, $location, $timeout, warehouseService) {
-        super("warehousePartNumber", warehousePartNumberService, dataService, $state, warehouseDomain, $stateParams, $q, $scope, $timeout);
+    constructor(warehousePartNumberService, dataService, $state, warehouseDomain, $stateParams, $q, $scope, $location, $timeout, warehouseService, messageDialogBoxService) {
+        super("warehousePartNumber", warehousePartNumberService, dataService, $state, warehouseDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

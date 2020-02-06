@@ -1,4 +1,4 @@
-// LINT_TAG 11FA62A9D36DB0184AD53D24D5502A444273151CAE415A2BAC8E22A59C510558
+// LINT_TAG 98C21DC0D2FB089FA14F07994784F9E8E2426171AF7BD1F208C800FA418037F8
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -14,16 +14,18 @@ import warehouseFormView from './warehouseFormView/warehouseFormView';
 import warehousePartNumber from './warehousePartNumber/warehousePartNumber';
 import warehouseService from './warehouse.svc';
 import warehouseDomain from './warehouse.domain';
+import messageDialogboxService from './../../messageDialogBox/messageDialogBox';
 
 import 'angular-ui-sortable';
 let warehouse = angular.module('warehouse', [
-        'ui.router',
-        'ui.bootstrap',
-        warehouseQuery.name,
-        warehouseList.name,
-        warehouseFormView.name,
-        warehousePartNumber.name
-    ])
+    'ui.router',
+    'ui.bootstrap',
+    warehouseQuery.name,
+    warehouseList.name,
+    warehouseFormView.name,
+    warehousePartNumber.name,
+    messageDialogboxService.name
+])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
 
