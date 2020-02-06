@@ -42,7 +42,12 @@ class OperationCodeQueryController extends OperationCodeController {
             "S": this.vari[0].SIMPLE_TEST_INSPECTION,
             "N": this.vari[0].NORMAL_MANUFACTURING,
         };
-        this.reqSfeWitnessList = [ '', 'N', 'M', 'P' ];
+        this.reqSfeWitnessList = [
+            { "value": '', "name": '' },
+            { "value": 'N', "name": 'No Message' },
+            { "value": 'M', "name": 'Warning Message' },
+            { "value": 'P', "name": 'Prevent Message' }
+        ];
         this.launchExternalType = "";
         this.activeRecords = true;
         this.appliesToIp = undefined;
@@ -65,6 +70,9 @@ class OperationCodeQueryController extends OperationCodeController {
         this.domain.deleteDisable = true;
         this.domain.createNewDisable = false;
         this.allowProcessPreReleaseTcm = undefined;
+        this.reqSfeWitness = "";
+        this.planNumber = undefined;
+        this.commonOperation = undefined;
     }
 
     performQuery() {
