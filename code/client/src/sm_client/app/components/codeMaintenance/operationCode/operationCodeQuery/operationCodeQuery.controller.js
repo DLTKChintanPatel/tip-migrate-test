@@ -44,9 +44,9 @@ class OperationCodeQueryController extends OperationCodeController {
         };
         this.reqSfeWitnessList = [
             { "value": '', "name": '' },
-            { "value": 'N', "name": 'No Message' },
-            { "value": 'M', "name": 'Warning Message' },
-            { "value": 'P', "name": 'Prevent Message' }
+            { "value": 'N', "name": this.vari[0].NMP_NO_MESSAGE },
+            { "value": 'M', "name": this.vari[0].WARNING_MESSAGE },
+            { "value": 'P', "name": this.vari[0].PREVENT_MESSAGE }
         ];
         this.launchExternalType = "";
         this.activeRecords = true;
