@@ -1,4 +1,4 @@
-// LINT_TAG F2A4B5F2363F8B02E4459449DEC2E5CF3C69A0F978C8B2CDD143B957D188251D
+// LINT_TAG 86B4B87AB6980717440477A0AE396A234C581DD4B5D1B7BBC96A4BF72505563A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5042,7 +5042,8 @@ public class CommonCodeMaintService {
     public GetInspToLotQtyListResponseDTO InspToLotQtySaveOrUpdate(InspToLotQtySaveOrUpdateRequestDTO request) throws SQLException {
         GetInspToLotQtyListResponseDTO response = new GetInspToLotQtyListResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-        GSampleLetters letter = gSampleLettersDAO.getGSampleLetters(businessUnitList, request.getInspectionLevel(), request.getSampleLetter().getCodeLetter());
+        GSampleLetters letter = getGSampleLettersData(businessUnitList, request.getInspectionLevel(), request.getSampleLetter().getCodeLetter(), request.getSampleLetter().getgSampleLettersPk());
+
         if(request.isIsNew() && letter != null && !request.isUseHistory()) {
             //duplicate record already exists in history
             response.setMessage("DUPLICATE_LOT_EXISTS_REACTIVATE");
@@ -5064,7 +5065,7 @@ public class CommonCodeMaintService {
             letterRecord.setInspectionLevel(request.getInspectionLevel());
             gSampleLettersDAO.saveOrUpdate(letterRecord);
             GSampleLettersExt extLetter = new GSampleLettersExt();
-            letterRecord = gSampleLettersDAO.getGSampleLetters(businessUnitList, letterRecord.getInspectionLevel(), letterRecord.getCodeLetter());
+            letterRecord = getGSampleLettersData(businessUnitList, letterRecord.getInspectionLevel(), letterRecord.getCodeLetter(), letterRecord.getgSampleLettersPk());
             copyProperties(letterRecord, extLetter);
             extLetter.setDateRevised(dateUtils.getCurrentDBDate());
             extLetter.setRevisedBy(userInfo.getLoginId());
@@ -5979,5 +5980,16 @@ public class CommonCodeMaintService {
             }
         }
         return response;
+    }
+
+    private GSampleLetters getGSampleLettersData(List<String> businessUnitList, String inspectLevel, String codeLetter, long gSampleLettersPk){
+        GSampleLetters letter = new GSampleLetters();
+        if(gSampleLettersPk > 0){
+            letter = gSampleLettersDAO.getGSampleLettersByIdentifier(gSampleLettersPk);
+        }else{
+            letter = gSampleLettersDAO.getGSampleLetters(businessUnitList, inspectLevel, codeLetter);
+        }
+
+        return letter;
     }
 }
