@@ -1,4 +1,4 @@
-// LINT_TAG 1E1EAC94109CBCFFE93B369B73CB5CB99DD77F7305E38DB06F0259445FEAF74D
+// LINT_TAG CDFADE126F16C548F622E10FBA4FB28DA8D567E46B5843C55DFDBF1747CB27CE
 'use strict';
 
 class genericNotificationTemplateService {
@@ -31,7 +31,10 @@ class genericNotificationTemplateService {
                 { 'displayKey': 'CORRECT.CA_SUMMARY', 'displayValue': 'CA Summary' },
                 { 'displayKey': 'CORRECT.WHO_MODIFIED', 'displayValue': 'Revised By' },
                 { 'displayKey': 'WHO_MODIFIED.FIRSTNAME_LASTNAME_EMAIL', 'displayValue': 'Revised By Details' },
-                { 'displayKey': 'WITH_COMMENTS', 'displayValue': 'Comments' }
+                { 'displayKey': 'WITH_COMMENTS', 'displayValue': 'Comments' },
+                { 'displayKey': 'CORRECT.DATE_RESPONSE_DUE', 'displayValue': 'Date Response Due' },
+                { 'displayKey': 'CORRECT.DATE_EXTENDED', 'displayValue': 'Date Extended' },
+                { 'displayKey': 'CORRECT.DATE_ACTION_DUE', 'displayValue': 'Date Action Due' }
             ];
         }
         if (moduleType == 'NC') {
