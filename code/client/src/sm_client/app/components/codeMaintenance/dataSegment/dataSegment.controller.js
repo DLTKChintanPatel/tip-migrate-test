@@ -17,6 +17,13 @@ class DataSegmentController extends ComponentController {
         this.dataSegmentService = datasegmentservice;
         this.vari = this.dataService.returnLanguage();
 
+        if ($stateParams && $stateParams.accessType) {
+            this.domain.accessType = $stateParams.accessType;
+            if (this.domain.accessType != "E") {
+                this.domain.viewOnly = true;
+            }
+        }
+
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
