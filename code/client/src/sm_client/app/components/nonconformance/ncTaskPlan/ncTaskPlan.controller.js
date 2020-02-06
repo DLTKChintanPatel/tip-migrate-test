@@ -1,4 +1,4 @@
-// LINT_TAG D59E03BDE50F9953B32A30B725F7B1E2A9844D3BBC8063BAAB5F85730C6F05B5
+// LINT_TAG 57B53607B67EC0BE60AF9CB98A2E609BFE5B5D060927473BC4CB9DBFBC5553A
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -238,7 +238,7 @@ class NcTaskPlanController extends NonconformanceController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.isEditable == true) {
+                        if (options.data.isEditable == true && self.ncPwadmin.allowEditAssignedTo == "T") {
                             container.append(self1.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})"></i>`)(self1.ncscope));
                         }
                     };

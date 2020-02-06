@@ -1,4 +1,4 @@
-// LINT_TAG D148F71E915D7E259793510D037AC572FFE084093F20866E72DF8D3216090637
+// LINT_TAG 35CAC7CB81D7C99C6649458A1E7B0E6FC24592B1609770C3F32ECCD05DE541C
 'use strict';
 import $log from 'hlog';
 
@@ -184,7 +184,7 @@ class ncTaskPlanService {
                 "alignment":    'center',
                 "dataField":    'assignTo',
                 "caption":      lang.ASSIGNED_TO,
-                "allowEditing": true,
+                "allowEditing": self.domain.pwAdmin.allowEditAssignedTo == "T",
             },
             {
                 "alignment":    'center',
