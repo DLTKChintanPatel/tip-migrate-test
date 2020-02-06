@@ -6,7 +6,7 @@
                 <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="vm.checkInDisabled()" ng-click="vm.checkInSelected()">{{vm.vari[0].CHECK_IN}}</button>
                 <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="vm.checkInDisabled()" ng-click="vm.releaseSelected()">{{vm.vari[0].RELEASE}}</button>
                 <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="vm.unReleaseDisabled()" ng-click="vm.unReleaseSelected()">{{vm.vari[0].UNRELEASE}}</button>
-                <button class="btn btn-sm btn-primary" type="button" name="button" ng-if="vm.createNcRecCopyAllowed()" ng-click="vm.createNcRecCopy()" >{{vm.vari[0].COPY_NC}}</button>
+                <button class="btn btn-sm btn-primary" type="button" name="button" ng-if="vm.createNcRecCopyAllowed()" ng-click="vm.createNcRecCopy()" ng-disabled="!vm.domain.userHasEditAccess" >{{vm.vari[0].COPY_NC}}</button>
                 <button class="btn btn-sm btn-primary" type="button" name="button" ng-if="vm.massCommentsReassignEnable()" ng-click="vm.openMassCommentReass()" >{{vm.vari[0].MASS_COMMENTS_REASSIGN}}</button>
             </div>
         </div>
