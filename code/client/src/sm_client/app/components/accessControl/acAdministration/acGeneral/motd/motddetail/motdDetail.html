@@ -41,7 +41,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <label style="width: 30px" for="ca">{{vm.vari[0].CA_MODULE}}</label>
-                    <div id="appliesToCa" dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit || vm.domain.readOnly'}}" ng-model="vm.record.appliesToCa" ng-change="vm.valueChanged()"></div>
+                    <div id="appliesToCa" dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit || vm.domain.readOnly || vm.caModSpecificMotd'}}" ng-model="vm.record.appliesToCa" ng-change="vm.valueChanged()"></div>
                 </div>
                 <div class="row margin-btn-rows">
                     <label style="width: 30px" for="ch">{{vm.vari[0].CH_MODULE}}</label>
@@ -63,7 +63,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <label style="width: 30px" for="nc">{{vm.vari[0].NC_MODULE}}</label>
-                    <div id="appliesToNc" dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit || vm.domain.readOnly'}}" ng-model="vm.record.appliesToNc" ng-change="vm.valueChanged()"></div>
+                    <div id="appliesToNc" dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit || vm.domain.readOnly || vm.ncModSpecificMotd'}}" ng-model="vm.record.appliesToNc" ng-change="vm.valueChanged()"></div>
                 </div>
                 <div class="row margin-btn-rows">
                     <label style="width: 30px" for="ri">{{vm.vari[0].RI_MODULE}}</label>
