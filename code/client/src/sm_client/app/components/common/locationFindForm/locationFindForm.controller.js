@@ -7,6 +7,7 @@ import { openLoginIdFindForm } from '../loginIdFindForm/loginIdFindForm.controll
 var parentScope = {};
 var lookupParams = {};
 var multiSelect = false;
+var gridContainer = null;
 
 //Possible module types [AM,CA,CH,DM,GT,IP,NC,RI,SN,TM]
 
@@ -17,6 +18,7 @@ class LocationFindFormController {
         this.dataService = dataService;
         this.scope = $scope;
         this.locationListGridContainer = 'locationListGridContainer';
+        gridContainer = this.locationListGridContainer ;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.loginIdType = null;
@@ -78,6 +80,7 @@ class LocationFindFormController {
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
+            e.component.beginUpdate();
             superOnContentReady(e);
             if ( multiSelect ) {
                 getGridInstance( this.locationListGridContainer ).option( 'selection.mode', 'multiple' );
@@ -90,6 +93,7 @@ class LocationFindFormController {
                 e.component.selectRowsByIndexes(0);
                 this.locationRowData = e.component.getSelectedRowsData(0)[0];
             }
+            e.component.endUpdate();
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
@@ -355,6 +359,16 @@ export function openLocationFindForm(pageScope, params, selectionModeMultiple) {
         }
     } else {
         multiSelect = false;
+    }
+    if (gridContainer) {
+        var gridInst = getGridInstance( gridContainer );
+        if (gridInst) {
+            if ( multiSelect ) {
+                gridInst.option( 'selection.mode', 'multiple' );
+            } else {
+                gridInst.option( 'selection.mode', 'single' );
+            }
+        }
     }
 }
 
