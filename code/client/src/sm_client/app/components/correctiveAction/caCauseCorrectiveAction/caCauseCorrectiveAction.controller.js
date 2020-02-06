@@ -972,6 +972,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             this.setElementState( "causeDescription", "F", "O", this.caType.mustEnterCauseDesc == "P" ? "T" : "F", this.caType.editCauseDescOnCauseTab );
             this.setElementState( "correctiveActionDescription", "F", "O", this.caType.mustEnterCaDesc == "P" ? "T" : "F", this.caType.editCaDescOnCauseTab );
             this.setElementState( "preventiveActionDescription", "F", "O", this.caType.mustEnterPaDesc == "P" ? "T" : "F", this.caType.editPrevDescOnCauseTab);
+            this.setElementState( "firstPassYield",  this.caPwadmin.allowFirstPassYield == "F" ? "T" : "F", "O",  "F", this.caType.editPrevDescOnCauseTab);
+            this.setElementState( "firstPassApprovalDate", this.caPwadmin.allowFirstPassYield == "F" ? "T" : "F", "O", "F", this.caType.editPrevDescOnCauseTab);
         }
         this.setElementState( "actionDueDate", this.domain.getCaPwadmin().allowDateActionEdit == 'T' ? 'F' : 'T', "O", "F" );
         setTimeout(() =>{

@@ -790,7 +790,7 @@ class caDiscrepancyController extends CorrectiveActionController {
 
             this.setElementState( "descriptionText", "F", "O", caType.mustEnterDiscrepancyDesc == "P" ? "T" : "F", this.caType.editDiscDescOnDiscrepTab );
             this.setElementState( "d2ProblemDefined", "F", this.caType.typeStyle == "T" ? "O" : "D", "F" );
-            this.setElementState( "dateContainmentDue", this.domain.getCaPwadmin().allowDateContainEdit != 'T', "O", "F" );
+            this.setElementState( "dateContainmentDue", this.caPwadmin.allowDateContainEdit == "F" ? "T" : "F", "O", "F" );
             this.setElementState( "caCategory", caType.lockCategoryFld, caType.categoryValidate, caType.fillCatNew, this.caType.editCatOnDiscrepTab );
             this.setElementState( "processCode", caType.lockProcessFld, caType.processValidate, caType.fillPcNew, this.caType.editProcessOnDiscrepTab );
             this.setElementState( "defectLocation", caType.lockDefLocFld, caType.defLocValidate, "F", this.caType.editDefLocOnDiscrepTab );
@@ -798,15 +798,16 @@ class caDiscrepancyController extends CorrectiveActionController {
                 this.setElementState( "containmentText", "F", "O", caType.mustEnterContainmentText );
             }
             if ( caType.useRiskAssessment === 'T' ) {
-                this.setElementState( "riskAssessmentLevel", "F", "O", "T" );
+                this.setElementState( "riskAssessmentLevel", this.caPwadmin.allowEditRiskAssessment == "F" ? "T" : "F", "O", "T" );
+                this.setElementState( "riskCompleted", this.caPwadmin.allowEditRiskAssessment == "F" ? "T" : "F", "O", "F" );
             }
             setTimeout(() =>{
                 $('#descriptionText').attr('contenteditable', !this.lookUpUIElementById["descriptionText"].isReadOnly);
                 $('#containmentText').attr('contenteditable', !this.lookUpUIElementById["containmentText"].isReadOnly);
             });
         }
-        this.setElementState( "eraText", "F", "O", "F" );
-        this.setElementState( "riskAssessmentText", "F", "O", "F" );
+        this.setElementState( "eraText", "F", "O", "F" );  
+        this.setElementState( "riskAssessmentText", this.caPwadmin.allowEditRiskAssessment == "F" ? "T" : "F", "O", "F" );
         setTimeout(() =>{
             $('#eraText').attr('contenteditable', !this.lookUpUIElementById["eraText"].isReadOnly);
             $('#riskAssessmentText').attr('contenteditable', !this.lookUpUIElementById["riskAssessmentText"].isReadOnly);
