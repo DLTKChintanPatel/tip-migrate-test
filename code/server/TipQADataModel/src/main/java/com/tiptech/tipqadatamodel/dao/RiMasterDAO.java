@@ -1,4 +1,4 @@
-// LINT_TAG 6408A69B7EE5B5E1BB26B6F22D8D1D61BCBF2C9C461EB42BA10B63DFC05553D9
+// LINT_TAG 558813333A010B398AEC5AD8C5651D470E407EC2C4F8AE366E5A3150FD063D94
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -97,25 +97,18 @@ public class RiMasterDAO extends BaseDAO {
     }
     
     @Transactional
-    public RiMaster getRiMaster(String partNumber, String supplier, String partRevision, String siteCode, String businessUnit) {
+    public RiMaster getRiMasterForSkipLot(String partNumber, String supplier, String partRevision, String siteCode, String partFamily, String businessUnit, String activateSupplierBySitecode) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<RiMaster> criteria = builder.createQuery(RiMaster.class);
         Root<RiMaster> root = criteria.from(RiMaster.class);
         List<Predicate> predicates = new ArrayList<>();
-
         predicates.add(builder.equal(root.get("businessUnit"), businessUnit));
-        
-        if(!isNullorEmpty(partNumber)) {
-            predicates.add(builder.equal(root.get("partNumber"), partNumber));
-        }
-//        if(!isNullorEmpty(partRevision)) {
-//            predicates.add(builder.equal(root.get("partRevision"), partRevision));
-//        }
-        if(!isNullorEmpty(supplier)) {
-            predicates.add(builder.equal(root.get("supplier"), supplier));
-        }
-        if(!isNullorEmpty(siteCode)) {
+        predicates.add(builder.equal(root.get("partNumber"), partNumber));
+        predicates.add(builder.equal(root.get("partRevision"), partRevision));
+        predicates.add(builder.equal(root.get("supplier"), supplier));
+        predicates.add(builder.equal(root.get("partFamily"), partFamily));
+        if("T".equals(activateSupplierBySitecode)) {
             predicates.add(builder.equal(root.get("siteCode"), siteCode));
         }
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
@@ -144,8 +137,11 @@ public class RiMasterDAO extends BaseDAO {
     @Transactional
     public RiMaster saveRiMaster(RiMaster riMaster, String login) throws Exception {
         Session session = sessionFactory.getCurrentSession();
-        session.evict(riMaster);
-        session.clear();
+        if(riMaster != null) {
+            session.evict(riMaster);
+        } else {
+            session.clear();
+        }
         return saveRiMaster(session, riMaster, login);
     }
     
@@ -207,8 +203,12 @@ public class RiMasterDAO extends BaseDAO {
             if(riMaster.getRiMasterPk() == orig.getRiMasterPk()){
                 orig.setRiMasterPk(0);
             }
-            session.evict(orig);
-            session.clear();
+            
+            if(orig != null) {
+                session.evict(orig);
+            } else {
+                session.clear();
+            }            
             riMaster.setRiMasterPk(pk);
             session.update(riMaster);
         }
