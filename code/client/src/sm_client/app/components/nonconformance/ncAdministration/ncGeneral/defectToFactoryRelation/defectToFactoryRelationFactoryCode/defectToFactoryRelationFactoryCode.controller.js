@@ -1,4 +1,4 @@
-// LINT_TAG 42054E8A277A23E05C8CEA16BF18A2FBF5804DC7C7ED331D08B6BF89E4F9E3A4
+// LINT_TAG 57866B84FCBDF8AD84FB152A9D5B13A0E8DBF7B061D0F0BC991265959E18F90C
 'use strict';
 import $log from 'hlog';
 import defectToFactoryRelationController from '../defectToFactoryRelation.controller';
@@ -325,21 +325,18 @@ class defectToFactoryRelationFactoryCodeController extends defectToFactoryRelati
         this.gridDataCopyBeforeInserting = angular.copy(this.defectToFactoryRelationGridData);
         this.oldRecord = this.LocationGridkey;
 
-        let findFormParams = {};
-        findFormParams.moduleType = "NC";
+        let moduleType = "NC";
 
         this.multiSelectFactoryFindForm = false;
         angular.element('#factoryQuery').modal('show');
-        openFactoryFindForm(this, findFormParams, false);
+        openFactoryFindForm(this, moduleType, false);
     }
 
     openFactoryFindForm() {
         angular.element('#factoryQuery').modal('show');
-        let findFormParams = {};
-        findFormParams.moduleType = "NC";
-
+        let moduleType = "NC";
         this.multiSelectFactoryFindForm = true;
-        openFactoryFindForm(this, findFormParams, true);
+        openFactoryFindForm(this, moduleType, true);
     }
 
     factoryFindFormGridClickOK(data) {
