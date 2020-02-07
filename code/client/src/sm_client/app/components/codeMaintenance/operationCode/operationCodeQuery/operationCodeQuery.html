@@ -9,11 +9,11 @@
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" class="form-control" ng-model="vm.operationDesc" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" name="none" autocomplete="off">
+                <input type="text" class="form-control" ng-model="vm.operationDesc" maxlength="60" ng-readonly="vm.isSrSetupReadOnly" ng-change="vm.updateField()" name="none" autocomplete="off">
             </div>
             <div class=" equal-margin has-feedback">
                 <label>{{vm.vari[0].ROUTE_CODE }}</label>
-                <input type="text" ng-model="vm.routeCode" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" capitalize="true" name="none" autocomplete="off"/><span ng-click="vm.openRouteCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <input type="text" ng-model="vm.routeCode" maxlength="32" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" capitalize="true" name="none" autocomplete="off"/><span ng-click="vm.openRouteCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
             <div class="equal-margin">
                 <label>{{vm.vari[0].OPERATION_METHOD }}</label>
@@ -87,7 +87,7 @@
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SEGMENT_NAME}}">{{vm.vari[0].SEGMENT_NAME}}</label>
-                <input type="text" class="form-control" ng-model="vm.segmentName" name="none" autocomplete="off">
+                <input type="text" maxlength="40" class="form-control" ng-model="vm.segmentName" name="none" autocomplete="off">
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PLAN_NUMBER}}">{{vm.vari[0].PLAN_NUMBER}}</label>

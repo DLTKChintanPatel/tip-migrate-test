@@ -45,7 +45,7 @@
             <div class="col-md-7 col-sm-12">
                 <div class="equal-margin">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FIRST_NAME}}">{{vm.vari[0].FIRST_NAME}}</label>
-                    <input type="text" class="form-control" ng-disabled="vm.screenViewOnly || !vm.selectedContact" ng-change="vm.dataModified()" ng-model="vm.selectedContact.firstName" name="none" autocomplete="off">
+                    <input type="text" maxlength="40" class="form-control" ng-disabled="vm.screenViewOnly || !vm.selectedContact" ng-change="vm.dataModified()" ng-model="vm.selectedContact.firstName" name="none" autocomplete="off">
                 </div>
             </div>
         </div>
@@ -54,7 +54,7 @@
                 <div class="equal-margin">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LAST_NAME}}">{{vm.vari[0].LAST_NAME}}</label><span
                     class="required">*</span>
-                    <input type="text" class="form-control" ng-disabled="vm.screenViewOnly || !vm.selectedContact" ng-change="vm.dataModified()" ng-model="vm.selectedContact.lastName" required name="none" autocomplete="off">
+                    <input type="text" maxlength="50" class="form-control" ng-disabled="vm.screenViewOnly || !vm.selectedContact" ng-change="vm.dataModified()" ng-model="vm.selectedContact.lastName" required name="none" autocomplete="off">
                 </div>
             </div>
         </div>
@@ -62,7 +62,7 @@
             <div class="col-md-7 col-sm-12">
                 <div class="equal-margin">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PHONE}}">{{vm.vari[0].PHONE}}</label>
-                    <input type="text" class="form-control" ng-disabled="vm.screenViewOnly || !vm.selectedContact" ng-change="vm.dataModified()" ng-model="vm.selectedContact.phoneNumber" name="none" autocomplete="off">
+                    <input type="text" maxlength="25" class="form-control" ng-disabled="vm.screenViewOnly || !vm.selectedContact" ng-change="vm.dataModified()" ng-model="vm.selectedContact.phoneNumber" name="none" autocomplete="off">
                 </div>
             </div>
         </div>
@@ -70,7 +70,7 @@
             <div class="col-md-7 col-sm-12">
                 <div class="equal-margin">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].FAX_NUMBER}}">{{vm.vari[0].FAX_NUMBER}}</label>
-                    <input type="text" class="form-control" ng-disabled="vm.screenViewOnly || !vm.selectedContact" ng-change="vm.dataModified()" ng-model="vm.selectedContact.faxNumber" name="none" autocomplete="off">
+                    <input type="text" maxlength="25" class="form-control" ng-disabled="vm.screenViewOnly || !vm.selectedContact" ng-change="vm.dataModified()" ng-model="vm.selectedContact.faxNumber" name="none" autocomplete="off">
                 </div>
             </div>
         </div>
@@ -78,7 +78,7 @@
             <div class="col-md-7 col-sm-12">
                 <div class="equal-margin">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].EMAIL}}">{{vm.vari[0].EMAIL}}</label>
-                    <input type="text" class="form-control" ng-disabled="vm.screenViewOnly || !vm.selectedContact" ng-change="vm.dataModified()" ng-model="vm.selectedContact.emailAddress" name="none" autocomplete="off">
+                    <input type="text" maxlength="240" class="form-control" ng-disabled="vm.screenViewOnly || !vm.selectedContact" ng-change="vm.dataModified()" ng-model="vm.selectedContact.emailAddress" name="none" autocomplete="off">
                 </div>
             </div>
         </div>
@@ -86,7 +86,7 @@
             <div class="col-md-7 col-sm-12">
                 <div class="equal-margin">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].HOST_CONTACT_ID}}">{{vm.vari[0].HOST_CONTACT_ID}}</label>
-                    <input type="text" class="form-control" ng-disabled="vm.screenViewOnly || !vm.selectedContact" ng-change="vm.dataModified()" ng-model="vm.selectedContact.hostContactId" readonly name="none" autocomplete="off">
+                    <input type="text" maxlength="20" class="form-control" ng-disabled="vm.screenViewOnly || !vm.selectedContact" ng-change="vm.dataModified()" ng-model="vm.selectedContact.hostContactId" readonly name="none" autocomplete="off">
                 </div>
             </div>
         </div>

@@ -1,4 +1,4 @@
-// LINT_TAG F05488B828A5F5C36AEA24A7CC7025C6C4AB3546C55AE9F98B672218E9256700
+// LINT_TAG C29E32B6321C7547DE7BF4A28FFC54F38B9F890F6C44298A0556F804DBAEBFA
 'use strict';
 
 class InspectionLevelListService {
@@ -7,17 +7,17 @@ class InspectionLevelListService {
     }
 
     getInspectionLevelListCurrentGridColumns(lang) {
-        let columns = [{
-                alignment: 'center',
-                dataField: 'inspectionLevel',
-                caption: lang.INSPECTION_LEVEL
-            },
-            {
-                alignment: 'center',
-                dataField: 'inspLevelName',
-                caption: lang.DESCRIPTION
-            }
-        ]
+        let columns = [ {
+            "alignment": 'center',
+            "dataField": 'inspectionLevel',
+            "caption":   lang.INSPECTION_LEVEL
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'inspLevelName',
+            "caption":   lang.DESCRIPTION
+        }
+        ];
         return columns;
     }
 
@@ -26,5 +26,5 @@ class InspectionLevelListService {
     }
 }
 
-InspectionLevelListService.factory.$inject = ['dataService'];
+InspectionLevelListService.factory.$inject = [ 'dataService' ];
 export default InspectionLevelListService;

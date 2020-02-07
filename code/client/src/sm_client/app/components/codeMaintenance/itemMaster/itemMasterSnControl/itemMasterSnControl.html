@@ -39,27 +39,27 @@
             <div class="col-md-6 col-sm-12">
                 <div class="row margin-btn-rows">
                     <div class="col-md-12 col-sm-12">
-                        <label>{{vm.vari[0].STARTING_SERIAL_NUMBER}} </label> <span> <input type="text" id="startSn" class="form-control" ng-change="vm.dataChanged()"  ng-disabled="vm.isScreenReadOnly"  ng-model="vm.itemMasterRecord.startingSerialNumber" capitalize="true" name="startSn" autocomplete="off"></span>
+                        <label>{{vm.vari[0].STARTING_SERIAL_NUMBER}} </label> <span> <input type="text" maxlength="40" id="startSn" class="form-control" ng-change="vm.dataChanged()"  ng-disabled="vm.isScreenReadOnly"  ng-model="vm.itemMasterRecord.startingSerialNumber" capitalize="true" name="startSn" autocomplete="off"></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-12 col-sm-12">
-                        <label>{{vm.vari[0].LAST_SERIAL_NUMBER_USED}} </label><span> <input type="text" id="lastSn" class="form-control" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly"  ng-model="vm.itemMasterRecord.lastSerialNumberUsed" capitalize="true" name="lastSn" autocomplete="off"></span>
+                        <label>{{vm.vari[0].LAST_SERIAL_NUMBER_USED}} </label><span> <input type="text" maxlength="40" id="lastSn" class="form-control" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly"  ng-model="vm.itemMasterRecord.lastSerialNumberUsed" capitalize="true" name="lastSn" autocomplete="off"></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-12 col-sm-12">
-                        <label>{{vm.vari[0].ENDING_SERIAL_NUMBER}} </label><span> <input type="text" id="endSn" class="form-control" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly"  ng-model="vm.itemMasterRecord.endingSerialNumber" capitalize="true" name="endSn" autocomplete="off"></span>
+                        <label>{{vm.vari[0].ENDING_SERIAL_NUMBER}} </label><span> <input type="text" maxlength="40" id="endSn" class="form-control" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly"  ng-model="vm.itemMasterRecord.endingSerialNumber" capitalize="true" name="endSn" autocomplete="off"></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-12 col-sm-12 has-feedback">
-                        <label>{{vm.vari[0].PART_FAMILY}} </label><span> <input type="text" ng-blur="vm.validatePnFamily()" id="partFamily" class="form-control" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.itemMasterRecord.serialNumberUniqueness != 'F'"  ng-model="vm.itemMasterRecord.partFamily" capitalize="true" name="partFamily" autocomplete="off"><span ng-click="vm.openPartFind()" ng-disabled="vm.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
+                        <label>{{vm.vari[0].PART_FAMILY}} </label><span> <input type="text" maxlength="50" ng-blur="vm.validatePnFamily()" id="partFamily" class="form-control" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.itemMasterRecord.serialNumberUniqueness != 'F'"  ng-model="vm.itemMasterRecord.partFamily" capitalize="true" name="partFamily" autocomplete="off"><span ng-click="vm.openPartFind()" ng-disabled="vm.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-12 col-sm-12">
-                        <label>{{vm.vari[0].SN_PATTERN_FORMAT}} </label><span> <input type="text" class="form-control" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly"  ng-model="vm.itemMasterRecord.patternNumber" name="none" capitalize="true" autocomplete="off"></span>
+                        <label>{{vm.vari[0].SN_PATTERN_FORMAT}} </label><span> <input type="text" maxlength="40" class="form-control" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly"  ng-model="vm.itemMasterRecord.patternNumber" name="none" capitalize="true" autocomplete="off"></span>
                     </div>
                 </div>
             </div>

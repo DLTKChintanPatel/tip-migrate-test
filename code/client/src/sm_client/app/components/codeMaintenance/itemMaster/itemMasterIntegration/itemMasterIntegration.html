@@ -9,7 +9,7 @@
                             <label><span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.proprietary" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].PROPRITERY_EXPORT_RESTRICTED}}</span></label>
                         </div>
                         <div class="margin-btn-rows has-feedback">
-                            <label>{{vm.vari[0].COUNTRY_CODE}} </label><span><input type="text" class="form-control" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.countryCode" capitalize="true" name="none" autocomplete="off"><span ng-disabled="vm.isScreenReadOnly" ng-click="vm.openCountryCodeFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
+                            <label>{{vm.vari[0].COUNTRY_CODE}} </label><span><input type="text" maxlength="3" class="form-control" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.countryCode" capitalize="true" name="none" autocomplete="off"><span ng-disabled="vm.isScreenReadOnly" ng-click="vm.openCountryCodeFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
                         </div>
                         <div class="margin-btn-rows has-feedback">
                             <label>{{vm.vari[0].TCM_OVER_CONSUMPTION_VALIDATION }} </label> 
@@ -22,10 +22,10 @@
                     </div>
                     <div class="col-md-6 col-sm-12">
                         <div class="margin-btn-rows">
-                            <label>{{vm.vari[0].TARIFF_CODE}} </label><span><input type="text" class="form-control" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly"  ng-model="vm.itemMasterRecord.tariffCode" name="none" autocomplete="off"></span>
+                            <label>{{vm.vari[0].TARIFF_CODE}} </label><span><input type="text" maxlength="20" class="form-control" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly"  ng-model="vm.itemMasterRecord.tariffCode" name="none" autocomplete="off"></span>
                         </div>
                         <div class="margin-btn-rows has-feedback">
-                            <label>{{vm.vari[0].DESIGN_AUTHORITY}} </label><span><input type="text" class="form-control" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly"  ng-model="vm.itemMasterRecord.designAuthority" capitalize="true" name="none" autocomplete="off"><span ng-disabled="vm.isScreenReadOnly" ng-click="vm.openDesignAuthFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
+                            <label>{{vm.vari[0].DESIGN_AUTHORITY}} </label><span><input type="text" maxlength="10" class="form-control" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly"  ng-model="vm.itemMasterRecord.designAuthority" capitalize="true" name="none" autocomplete="off"><span ng-disabled="vm.isScreenReadOnly" ng-click="vm.openDesignAuthFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
                         </div>
                         <div class="margin-btn-rows has-feedback">
                             <div ng-hide="vm.itemMasterRecord.tcmOverConsumptionVld == 'N'">

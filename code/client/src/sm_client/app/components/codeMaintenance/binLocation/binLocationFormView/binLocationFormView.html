@@ -11,7 +11,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="120" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit" class="form-control" ng-model="vm.record.binLocationCodeDesc" ng-change="vm.domain.recordIsEdited()"  autocomplete="off" name="none"/>
+                <input type="text" maxlength="60" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit" class="form-control" ng-model="vm.record.binLocationCodeDesc" ng-change="vm.domain.recordIsEdited()"  autocomplete="off" name="none"/>
             </div>
         </div>
     </div>

@@ -12,14 +12,14 @@
         <div class="col-md-9 col-sm-12">
             <div class="row margin-btn-rows">
                 <div class="col-md-12">
-                    <label>{{vm.vari[0].PART_NUMBER}} </label> <span> <input type="text" class="form-control" ng-model="vm.itemmasterdomain.queryObj.partNumber" capitalize="true" name="none" autocomplete="off"/></span>
+                    <label>{{vm.vari[0].PART_NUMBER}} </label> <span> <input type="text" maxlength="50" class="form-control" ng-model="vm.itemmasterdomain.queryObj.partNumber" capitalize="true" name="none" autocomplete="off"/></span>
                 </div>  
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-3">
                     <div class="row margin-btn-rows">
                         <div class="col-md-12">
-                            <label>{{vm.vari[0].PART_REVISION}} </label> <span><input type="text" class="form-control" ng-model="vm.itemmasterdomain.queryObj.partRevision" capitalize="true" name="none" autocomplete="off"></span>
+                            <label>{{vm.vari[0].PART_REVISION}} </label> <span><input type="text" maxlength="10" class="form-control" ng-model="vm.itemmasterdomain.queryObj.partRevision" capitalize="true" name="none" autocomplete="off"></span>
                         </div>
                     </div>
                 </div>
@@ -33,36 +33,36 @@
                 <div class="col-md-3">
                     <div class="row margin-btn-rows">
                         <div class="col-md-12">
-                            <label>{{vm.vari[0].BUYER}} </label> <span><input type="text" class="form-control" ng-model="vm.itemmasterdomain.queryObj.partBuyer" capitalize="true" name="none" autocomplete="off"></span>
+                            <label>{{vm.vari[0].BUYER}} </label> <span><input type="text" maxlength="12" class="form-control" ng-model="vm.itemmasterdomain.queryObj.partBuyer" capitalize="true" name="none" autocomplete="off"></span>
                         </div>
                     </div>
                 </div>
                 <div class="col-md-3">
                     <div class="row margin-btn-rows">
                         <div class="col-md-12">
-                            <label>{{vm.vari[0].PLANNER}} </label> <span><input type="text" class="form-control" ng-model="vm.itemmasterdomain.queryObj.partPlanner" capitalize="true" name="none" autocomplete="off"></span>
+                            <label>{{vm.vari[0].PLANNER}} </label> <span><input type="text" maxlength="12" class="form-control" ng-model="vm.itemmasterdomain.queryObj.partPlanner" capitalize="true" name="none" autocomplete="off"></span>
                         </div>
                     </div>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-6 col-sm-12">
-                        <label>{{vm.vari[0].DESCRIPTION }} </label> <textarea class="form-control" cols="3" rows="5" ng-model="vm.itemmasterdomain.queryObj.partDesc"></textarea>
+                        <label>{{vm.vari[0].DESCRIPTION }} </label> <textarea class="form-control" maxlength="240" cols="3" rows="5" ng-model="vm.itemmasterdomain.queryObj.partDesc"></textarea>
                 </div>
                 <div class="col-md-6 col-sm-12">
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 col-sm-12 has-feedback">
-                            <label>{{vm.vari[0].PRODUCT_GROUP }} </label> <span><input type="text" class="form-control" ng-model="vm.itemmasterdomain.queryObj.prodGroup" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openProdGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
+                            <label>{{vm.vari[0].PRODUCT_GROUP }} </label> <span><input type="text" maxlength="16" class="form-control" ng-model="vm.itemmasterdomain.queryObj.prodGroup" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openProdGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 col-sm-12 has-feedback">
-                            <label>{{vm.vari[0].PRODUCT_SUB_GROUP }} </label> <span><input type="text" class="form-control" ng-model="vm.itemmasterdomain.queryObj.productSubgroup" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openProductSubGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
+                            <label>{{vm.vari[0].PRODUCT_SUB_GROUP }} </label> <span><input type="text" maxlength="10" class="form-control" ng-model="vm.itemmasterdomain.queryObj.productSubgroup" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openProductSubGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 col-sm-12">
-                            <label>{{vm.vari[0].DRAWING_NUMBER }} </label> <span><input type="text" class="form-control" ng-model="vm.itemmasterdomain.queryObj.drawingNumber" capitalize="true" name="none" autocomplete="off"></span>
+                            <label>{{vm.vari[0].DRAWING_NUMBER }} </label> <span><input type="text" maxlength="30" class="form-control" ng-model="vm.itemmasterdomain.queryObj.drawingNumber" capitalize="true" name="none" autocomplete="off"></span>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -81,12 +81,12 @@
                 <div class="col-md-6 col-sm-12">
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 col-sm-12">
-                            <label>{{vm.vari[0].PART_CRITICALITY_CODE }} </label> <span><input type="text" class="form-control"  ng-model="vm.itemmasterdomain.queryObj.partCriticalityCode" capitalize="true" name="none" autocomplete="off"></span>
+                            <label>{{vm.vari[0].PART_CRITICALITY_CODE }} </label> <span><input type="text" maxlength="15" class="form-control"  ng-model="vm.itemmasterdomain.queryObj.partCriticalityCode" capitalize="true" name="none" autocomplete="off"></span>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 col-sm-12 has-feedback">
-                            <label>{{vm.vari[0].COMMODITY_CODE }} </label> <span><input type="text" class="form-control" ng-model="vm.itemmasterdomain.queryObj.commRefNum" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openCommodityCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
+                            <label>{{vm.vari[0].COMMODITY_CODE }} </label> <span><input type="text" maxlength="81" class="form-control" ng-model="vm.itemmasterdomain.queryObj.commRefNum" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openCommodityCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -128,7 +128,7 @@
                 <span style="padding:0 !important">{{vm.vari[0].REVISION}}</span>
                 <div class="row margin-btn-rows">
                     <div class="col-md-10">
-                        <label>{{vm.vari[0].REVISED_BY }} </label> <span><input type="text" class="form-control" ng-model="vm.itemmasterdomain.queryObj.whoModified" name="none" autocomplete="off"></span>
+                        <label>{{vm.vari[0].REVISED_BY }} </label> <span><input type="text" maxlength="8" class="form-control" ng-model="vm.itemmasterdomain.queryObj.whoModified" name="none" autocomplete="off"></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -199,29 +199,29 @@
         <div class="col-md-7 col-sm-12">
             <div class="row margin-btn-rows">
                 <div class="col-md-12 col-sm-12">
-                    <label>{{vm.vari[0].END_USE_PART_NUMBER}} </label><span><input type="text" class="form-control"  ng-model="vm.itemmasterdomain.queryObj.modelNumber" name="none" autocomplete="off"></span>
+                    <label>{{vm.vari[0].END_USE_PART_NUMBER}} </label><span><input type="text" maxlength="50" class="form-control"  ng-model="vm.itemmasterdomain.queryObj.modelNumber" name="none" autocomplete="off"></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-6 col-sm-12">
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 col-sm-12">
-                            <label>{{vm.vari[0].ITEM_CLASS_CODE}} </label><span><input type="text" class="form-control" ng-model="vm.itemmasterdomain.queryObj.classCode" name="none" autocomplete="off"></span>
+                            <label>{{vm.vari[0].ITEM_CLASS_CODE}} </label><span><input type="text" maxlength="6" class="form-control" ng-model="vm.itemmasterdomain.queryObj.classCode" name="none" autocomplete="off"></span>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 col-sm-12">
-                            <label>{{vm.vari[0].INVENTORY_CODE}} </label><span><input type="text" class="form-control" ng-model="vm.itemmasterdomain.queryObj.invCode" name="none" autocomplete="off"></span>
+                            <label>{{vm.vari[0].INVENTORY_CODE}} </label><span><input type="text" maxlength="30" class="form-control" ng-model="vm.itemmasterdomain.queryObj.invCode" name="none" autocomplete="off"></span>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 col-sm-12 has-feedback">
-                            <label>{{vm.vari[0].PART_GROUP}} </label><span><input type="text" class="form-control" ng-model="vm.itemmasterdomain.queryObj.partGroup" name="none" autocomplete="off"><span ng-click="vm.openPartGroupForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
+                            <label>{{vm.vari[0].PART_GROUP}} </label><span><input type="text" maxlength="40" class="form-control" ng-model="vm.itemmasterdomain.queryObj.partGroup" name="none" autocomplete="off"><span ng-click="vm.openPartGroupForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 col-sm-12 has-feedback">
-                            <label>{{vm.vari[0].FACTORY_CODE}} </label><span><input type="text" class="form-control" ng-model="vm.itemmasterdomain.queryObj.factoryCode" name="none" autocomplete="off"><span ng-click="vm.openFactoryForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
+                            <label>{{vm.vari[0].FACTORY_CODE}} </label><span><input type="text" maxlength="10" class="form-control" ng-model="vm.itemmasterdomain.queryObj.factoryCode" name="none" autocomplete="off"><span ng-click="vm.openFactoryForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
                         </div>
                     </div>
                 </div>
@@ -262,7 +262,7 @@
                     <label><div id="hazmatControlled" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.hazmatControlled"></div> {{vm.vari[0].HAZMAT_CONTROLLED}}</label>
                 </div>
                 <div class="col-md-4 col-sm-6">
-                    <label>{{vm.vari[0].MSDS_NUMBER}} </label><span><input type="text" class="form-control"  ng-model="vm.itemmasterdomain.queryObj.msdsNumber" capitalize="true" name="none" autocomplete="off"></span>
+                    <label>{{vm.vari[0].MSDS_NUMBER}} </label><span><input type="text" maxlength="10" class="form-control"  ng-model="vm.itemmasterdomain.queryObj.msdsNumber" capitalize="true" name="none" autocomplete="off"></span>
                 </div>
                 <div class="col-md-4 col-sm-6">
                     <label><div id="cotsItem" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.cotsItem"></div> {{vm.vari[0].COTS_ITEM}}</label>
@@ -291,22 +291,22 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-12 col-sm-12 has-feedback">
-                    <label>{{vm.vari[0].ROUTE_CODE}} </label><span><input type="text" class="form-control" ng-model="vm.itemmasterdomain.queryObj.routeCodeSn" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openRouteFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
+                    <label>{{vm.vari[0].ROUTE_CODE}} </label><span><input type="text" maxlength="32" class="form-control" ng-model="vm.itemmasterdomain.queryObj.routeCodeSn" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openRouteFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-12 col-sm-12">
-                    <label>{{vm.vari[0].SUPPLIER_PART_NUMBER}} </label><span><input type="text" class="form-control" ng-model="vm.itemmasterdomain.queryObj.supplierPartNumber" capitalize="true" name="none" autocomplete="off"></span>
+                    <label>{{vm.vari[0].SUPPLIER_PART_NUMBER}} </label><span><input type="text" maxlength="50" class="form-control" ng-model="vm.itemmasterdomain.queryObj.supplierPartNumber" capitalize="true" name="none" autocomplete="off"></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-12 col-sm-12">
-                    <label>{{vm.vari[0].MANUFACTURING_PART_NUMBER}} </label><span><input type="text" class="form-control" ng-model="vm.itemmasterdomain.queryObj.mfgPartNumber" capitalize="true" name="none" autocomplete="off"></span>
+                    <label>{{vm.vari[0].MANUFACTURING_PART_NUMBER}} </label><span><input type="text" maxlength="50" class="form-control" ng-model="vm.itemmasterdomain.queryObj.mfgPartNumber" capitalize="true" name="none" autocomplete="off"></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-12 col-sm-12">
-                    <label>{{vm.vari[0].NATIONAL_STOCK_NUMBER}} </label><span><input type="text" class="form-control"  ng-model="vm.itemmasterdomain.queryObj.nationalStockNumber" capitalize="true" name="none" autocomplete="off"></span>
+                    <label>{{vm.vari[0].NATIONAL_STOCK_NUMBER}} </label><span><input type="text" maxlength="15" class="form-control"  ng-model="vm.itemmasterdomain.queryObj.nationalStockNumber" capitalize="true" name="none" autocomplete="off"></span>
                 </div>
             </div>
         </div>
@@ -362,15 +362,15 @@
                         <label><div id="proprietary" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.proprietary"></div> {{vm.vari[0].PROPRITERY_EXPORT_RESTRICTED}}</label>
                     </div>
                     <div class="col-md-6 col-sm-12">
-                        <label>{{vm.vari[0].TARIFF_CODE}} </label><span><input type="text" class="form-control"  ng-model="vm.itemmasterdomain.queryObj.tariffCode" name="none" autocomplete="off"></span>
+                        <label>{{vm.vari[0].TARIFF_CODE}} </label><span><input type="text" maxlength="20" class="form-control"  ng-model="vm.itemmasterdomain.queryObj.tariffCode" name="none" autocomplete="off"></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-12">
-                        <label>{{vm.vari[0].COUNTRY_CODE}} </label><span><input type="text" class="form-control" ng-model="vm.itemmasterdomain.queryObj.countryCode" capitalize="true" name="none" autocomplete="off"></span>
+                        <label>{{vm.vari[0].COUNTRY_CODE}} </label><span><input type="text" maxlength="3" class="form-control" ng-model="vm.itemmasterdomain.queryObj.countryCode" capitalize="true" name="none" autocomplete="off"></span>
                     </div>
                     <div class="col-md-6 col-sm-12">
-                        <label>{{vm.vari[0].DESIGN_AUTHORITY}} </label><span><input type="text" class="form-control"  ng-model="vm.itemmasterdomain.queryObj.designAuthority" capitalize="true" name="none" autocomplete="off"></span>
+                        <label>{{vm.vari[0].DESIGN_AUTHORITY}} </label><span><input type="text" maxlength="10" class="form-control"  ng-model="vm.itemmasterdomain.queryObj.designAuthority" capitalize="true" name="none" autocomplete="off"></span>
                     </div>
                 </div>
             </div>
@@ -379,7 +379,7 @@
             <div class="margin-betn-divs">
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-12">
-                        <label>{{vm.vari[0].END_USE_PART_MODEL_NUMBER_LOGIN_ID}} </label><span><input type="text" class="form-control"  ng-model="vm.itemmasterdomain.queryObj.endUsePartModelNumberLoginId" name="none" autocomplete="off"></span>
+                        <label>{{vm.vari[0].END_USE_PART_MODEL_NUMBER_LOGIN_ID}} </label><span><input type="text" maxlength="8" class="form-control"  ng-model="vm.itemmasterdomain.queryObj.endUsePartModelNumberLoginId" name="none" autocomplete="off"></span>
                     </div>
                     <div class="col-md-6 col-sm-12">
                         <label><div id="emailReceipt" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.emailReceipt"></div> {{vm.vari[0].EMAIL_RECEIPIENT}}</label>
@@ -412,17 +412,17 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-12 col-sm-12">
-                        <label>{{vm.vari[0].STARTING_SERIAL_NUMBER}} </label> <span> <input type="text" class="form-control"  ng-model="vm.itemmasterdomain.queryObj.startingSerialNumber" capitalize="true" name="none" autocomplete="off"></span>
+                        <label>{{vm.vari[0].STARTING_SERIAL_NUMBER}} </label> <span> <input type="text" maxlength="40" class="form-control"  ng-model="vm.itemmasterdomain.queryObj.startingSerialNumber" capitalize="true" name="none" autocomplete="off"></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-12 col-sm-12">
-                        <label>{{vm.vari[0].LAST_SERIAL_NUMBER_USED}} </label><span> <input type="text" class="form-control"  ng-model="vm.itemmasterdomain.queryObj.lastSerialNumberUsed" capitalize="true" name="none" autocomplete="off"></span>
+                        <label>{{vm.vari[0].LAST_SERIAL_NUMBER_USED}} </label><span> <input type="text" maxlength="40" class="form-control"  ng-model="vm.itemmasterdomain.queryObj.lastSerialNumberUsed" capitalize="true" name="none" autocomplete="off"></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-12 col-sm-12">
-                        <label>{{vm.vari[0].ENDING_SERIAL_NUMBER}} </label><span> <input type="text" class="form-control"  ng-model="vm.itemmasterdomain.queryObj.endingSerialNumber" capitalize="true" name="none" autocomplete="off"></span>
+                        <label>{{vm.vari[0].ENDING_SERIAL_NUMBER}} </label><span> <input type="text" maxlength="40" class="form-control"  ng-model="vm.itemmasterdomain.queryObj.endingSerialNumber" capitalize="true" name="none" autocomplete="off"></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -445,12 +445,12 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-12 col-sm-12 has-feedback">
-                        <label>{{vm.vari[0].PART_FAMILY}} </label><span> <input type="text" class="form-control"  ng-model="vm.itemmasterdomain.queryObj.partFamily" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
+                        <label>{{vm.vari[0].PART_FAMILY}} </label><span> <input type="text" class="form-control" maxlength="50" ng-model="vm.itemmasterdomain.queryObj.partFamily" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-12 col-sm-12">
-                        <label>{{vm.vari[0].SN_PATTERN_FORMAT}} </label><span> <input type="text" class="form-control"  ng-model="vm.itemmasterdomain.queryObj.patternNumber" name="none" autocomplete="off"></span>
+                        <label>{{vm.vari[0].SN_PATTERN_FORMAT}} </label><span> <input type="text" maxlength="40" class="form-control"  ng-model="vm.itemmasterdomain.queryObj.patternNumber" name="none" autocomplete="off"></span>
                     </div>
                 </div>
             </div>

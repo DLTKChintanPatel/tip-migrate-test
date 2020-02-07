@@ -16,11 +16,11 @@
                 </div>
                 <div class="equal-margin">
                     <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                    <input type="text" class="form-control" ng-model="vm.operationRecord.operationDesc" ng-change="vm.dataModified()" ng-readonly="vm.screenIsViewOnly || vm.isPlanApproved" name="none" autocomplete="off">
+                    <input type="text" maxlength="60" class="form-control" ng-model="vm.operationRecord.operationDesc" ng-change="vm.dataModified()" ng-readonly="vm.screenIsViewOnly || vm.isPlanApproved" name="none" autocomplete="off">
                 </div>
                 <div class=" equal-margin has-feedback">
                     <label>{{vm.vari[0].ROUTE_CODE }}</label>
-                    <input type="text" ng-model="vm.operationRecord.routeCode" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-readonly="vm.screenIsViewOnly || vm.isPlanApproved" ng-change="vm.dataModified()"  capitalize="true" name="none" autocomplete="off"/><span ng-click="!vm.screenIsViewOnly && vm.openRouteCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
+                    <input type="text" maxlength="32" ng-model="vm.operationRecord.routeCode" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-readonly="vm.screenIsViewOnly || vm.isPlanApproved" ng-change="vm.dataModified()"  capitalize="true" name="none" autocomplete="off"/><span ng-click="!vm.screenIsViewOnly && vm.openRouteCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
                 </div>
                 <div class="equal-margin">
                     <label>{{vm.vari[0].OPERATION_METHOD }}</label>
@@ -66,7 +66,7 @@
         <div class="col-md-4 col-sm-4">  
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
-                <input type="text" class="form-control" ng-model="vm.operationRecord.whoModified" readonly name="none" autocomplete="off">    
+                <input type="text" maxlength="8" class="form-control" ng-model="vm.operationRecord.whoModified" readonly name="none" autocomplete="off">    
             </div>
             <div>
                 <div class="equal-margin">
