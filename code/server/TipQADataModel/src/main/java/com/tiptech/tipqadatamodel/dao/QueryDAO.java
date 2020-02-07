@@ -1,4 +1,4 @@
-// LINT_TAG C877E621DFC47AE77E871A3FD68F187D71218F5D0265BBABDE12E9385AF31748
+// LINT_TAG 1A13755C942DEBE0AC23A03EB9CB28AD92B1942114AF78D0DE1FDC9B78F70285
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -485,7 +485,7 @@ public class QueryDAO extends BaseDAO {
             newq.setqType( qType );
             newq.setqDefault( qDefault );
             newq.setConditions( conditions );
-            newq.setSavePublic(savePublic);
+            newq.setSavePublic(savePublic != null ? savePublic : "F");
             session.save( newq );
             return newq;
         } else {
@@ -510,7 +510,9 @@ public class QueryDAO extends BaseDAO {
                 myq.setConditions(conditions);
                 myq.setName(name);
                 myq.setqDefault(qDefault);
-                myq.setSavePublic(savePublic);
+                if (savePublic != null) {
+                    myq.setSavePublic(savePublic);
+                }
                 //session.save(myq);
             } catch (NoResultException e) {
                 return null;
