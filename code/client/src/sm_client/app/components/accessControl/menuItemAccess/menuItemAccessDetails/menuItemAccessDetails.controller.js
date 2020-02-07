@@ -124,9 +124,10 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
     }
 
     setRecord(record) {
+        let dataGrid = getGridInstance(this.menuItemAccessListGridContainer);
         this.currentSelectedMenuItemAccessRecord = record;
         this.changeSelectedRow();
-        gridScrollToRow(this.menuItemAccessListGridContainer, this.currentRecordIndex);
+        this.scrollToSelectedListRow(dataGrid, this.currentRecordIndex);
     }
 
     prevRecord() {
@@ -154,6 +155,16 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
         if (this.menuItemAccessGridData && this.menuItemAccessGridData.length > 1) {
             this.currentRecordIndex = this.menuItemAccessGridData.length - 1;
             this.setRecord(this.menuItemAccessGridData[this.currentRecordIndex]);
+        }
+    }
+
+    scrollToSelectedListRow ( dataGrid, rowIndex ) {
+        if (rowIndex >= 0) {
+            let pgSize = dataGrid.pageSize();
+            let pageIndex = Math.floor(rowIndex / pgSize);
+            if (pageIndex !== dataGrid.pageIndex()) {
+                dataGrid.pageIndex(pageIndex);
+            }
         }
     }
 
@@ -264,6 +275,10 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
         gridConfig.allowColumnReordering = false;
         gridConfig.export = {
             "enabled": false
+        };
+        gridConfig.paging = {
+            "enabled":  false,
+            "pageSize": 16
         };
         gridConfig.editing = {
             "mode":          'cell',

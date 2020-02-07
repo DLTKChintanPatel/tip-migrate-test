@@ -27,10 +27,10 @@
             <button class="btn" title="Back" ng-disabled="!vm.domain.saveDataDisable" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
             <button class="btn" title="Forward" ng-disabled="!vm.domain.saveDataDisable" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
             <button class="btn" title="End" ng-disabled="!vm.domain.saveDataDisable"  ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-            <button class="btn" title="New" ng-disabled="(vm.domain.currentSelectedOperationRecord && vm.domain.currentSelectedOperationRecord.rstatus == 'I') || vm.domain.createNewDisable || (vm.isFromMfgPlan 
+            <button class="btn" title="New" ng-disabled="(vm.domain.currentSelectedOperationRecord && vm.domain.currentSelectedOperationRecord.rstatus == 'I') || vm.domain.accessType != 'E' || vm.domain.createNewDisable || (vm.isFromMfgPlan 
             && (vm.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != 'NEW'
             || vm.mdManufacturingPlanDomain.currentSelectedRecord.rStatus == 'I'))" ng-click="vm.createNewOperationCode()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-            <button class="btn" title="Delete" ng-disabled="vm.domain.deleteDisable || (vm.isFromMfgPlan &&
+            <button class="btn" title="Delete" ng-disabled="vm.domain.deleteDisable || vm.domain.accessType != 'E'  || (vm.isFromMfgPlan &&
             (vm.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus == 'APPROVED'
             || vm.mdManufacturingPlanDomain.currentSelectedRecord.rStatus == 'I'))" ng-click="vm.triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
             <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable" ng-click="vm.saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
