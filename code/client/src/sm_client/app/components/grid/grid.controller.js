@@ -1,4 +1,4 @@
-// LINT_TAG FEC4CF09EBC8EBBA50B70B984060BFB8E4AF645952DF696136327C85115E208E
+// LINT_TAG A353BD5BF536BEF2E9F7759A9A73FEA0EE39F76909BEC1D638878173F62FC19E
 'use strict';
 import $log from 'hlog';
 import PivotGridController from '../pivotGrid/pivotGrid.controller';
@@ -585,6 +585,7 @@ export function getToolBarConfig ( thisGrid, pageScope, gridContainer, genericCo
                 "icon":    "clearformat",
                 "onClick": function ( e ) {
                     dataGrid.clearFilter();
+                    pageScope.flashSelectedGridConfig(gridContainer, pageScope);
                 }
             }
         },

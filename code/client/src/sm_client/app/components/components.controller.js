@@ -1,4 +1,4 @@
-// LINT_TAG E02EB7EDC1C9C6EDDE0EAB0B5FE726FB79F7A4A3343B2B4F48C63FE8DFFADD8D
+// LINT_TAG 25D2729BD15121A121955CDE75497189D346FEF7E5B6E5EE33256663F1040592
 /**
  * Base controller class
  */
@@ -978,6 +978,35 @@ class ComponentController {
                 }
             }
         });
+    }
+
+    flashSelectedGridConfig(gridContainer, pageScope) {
+        let self = pageScope;
+        let newConfig = {
+            "configName":   "",
+            "configPk":     0,
+            "canEdit":      true,
+            "hasSecGroups": true
+        };
+        //Update the map with changed configuration
+        delete self.configListMap[gridContainer][newConfig.configPk];
+        self.configListMap[gridContainer][newConfig.configPk] = newConfig;
+        self.selectedGridLayoutConfig[gridContainer] = newConfig;
+
+        self.gridConfigList[gridContainer] = self.gridConfigList[gridContainer].filter(function(x) {
+            if (x.value !== newConfig.configPk) {
+                return x;
+            }
+        });
+
+        self.gridConfigList[gridContainer].push({
+            "value": self.selectedGridLayoutConfig[gridContainer].configPk,
+            "text":  self.selectedGridLayoutConfig[gridContainer].configName
+        });
+        //Update the selectbox datasource
+        self.selectBoxInstance[gridContainer].option("items", self.gridConfigList[gridContainer]);
+        //Set current config as active in select box
+        self.selectBoxInstance[gridContainer].option("value", self.selectedGridLayoutConfig[gridContainer].configPk);
     }
 
     saveTreeListConfigOkClick(confirm, gridContainer, genericConfigName, pageScope) {

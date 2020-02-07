@@ -1,4 +1,4 @@
-// LINT_TAG 69BC783494D81753899EFAC2906E6ACAC950A23BB2D2748F6DF71A8EC9C286E2
+// LINT_TAG E575500F821E0074BAECE1D50E73078C7727FA2467F0F5F4742C0971B98B9D91
 
 'use strict';
 import $log from 'hlog';
@@ -234,6 +234,16 @@ class ItemMasterController extends ComponentController {
                         this.messageDialogBoxService.show(this.vari[0][data.data.message], this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                             this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', data.data.message );
                         });
+                    } else if (data.data.message.includes("A_DUPLICATE_PART_NUMBER_RECORD_ALREADY_EXISTS")) {
+                        let key = data.data.message.substr(0, 45);
+                        let variable = data.data.message.substr(-1);
+                        let message = this.vari[0][key];
+                        if (variable == 'A') {
+                            message = message.replace('%1%', 'Active');
+                        } else if (variable == 'I') {
+                            message = message.replace("%1%", "Inactive");
+                        }
+                        this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
                         this.warningMessage = data.data.message;
                         angular.element( "#itemMasterParentWarningModal" ).modal( "show" );
