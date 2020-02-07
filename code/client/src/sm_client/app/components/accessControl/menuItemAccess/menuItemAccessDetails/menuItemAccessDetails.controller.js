@@ -1,4 +1,4 @@
-// LINT_TAG 4AE3CA544F6AF44F65E2250B11C2B9DF414D249FAFAB1638A5E5D4928A233BB2
+// LINT_TAG C01543AF16A050C3E27AECDF8D65D084DD87D82F6215AC26D8D8DFB4FC2D6E37
 'use strict';
 import $log from 'hlog';
 import MenuItemAccessController from '../menuItemAccess.controller';
@@ -124,9 +124,10 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
     }
 
     setRecord(record) {
+        let dataGrid = getGridInstance(this.menuItemAccessListGridContainer);
         this.currentSelectedMenuItemAccessRecord = record;
         this.changeSelectedRow();
-        gridScrollToRow(this.menuItemAccessListGridContainer, this.currentRecordIndex);
+        this.scrollToSelectedListRow(dataGrid, this.currentRecordIndex);
     }
 
     prevRecord() {
@@ -154,6 +155,16 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
         if (this.menuItemAccessGridData && this.menuItemAccessGridData.length > 1) {
             this.currentRecordIndex = this.menuItemAccessGridData.length - 1;
             this.setRecord(this.menuItemAccessGridData[this.currentRecordIndex]);
+        }
+    }
+
+    scrollToSelectedListRow ( dataGrid, rowIndex ) {
+        if (rowIndex >= 0) {
+            let pgSize = dataGrid.pageSize();
+            let pageIndex = Math.floor(rowIndex / pgSize);
+            if (pageIndex !== dataGrid.pageIndex()) {
+                dataGrid.pageIndex(pageIndex);
+            }
         }
     }
 
@@ -245,7 +256,12 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.menuItemAccessList) {
-                    this.menuItemAccessGridData = this.buildHierarchyList(data.menuItemAccessList);
+                    //TODO Archive maintenance and  Purge maintenance
+                    //39580 Removed Archive maintenance and Purge maintenance and Archive/Purge submenu from list 
+                    let tempMenuItemAccessList = [ 860, 861, 939 ];
+                    let filterMenuItemAccessList = data.menuItemAccessList.filter(element => !tempMenuItemAccessList.includes(element.menuId));
+                    this.menuItemAccessGridData = this.buildHierarchyList(filterMenuItemAccessList);
+                    // this.menuItemAccessGridData = this.buildHierarchyList(data.menuItemAccessList);
                     this.unChangedMenuItemAccessData = lodash.cloneDeep(this.menuItemAccessGridData);
                     this.menuItemAccessListGridConfig = this.listGetGridConfig(this);
                 } else {
@@ -264,6 +280,10 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
         gridConfig.allowColumnReordering = false;
         gridConfig.export = {
             "enabled": false
+        };
+        gridConfig.paging = {
+            "enabled":  false,
+            "pageSize": 16
         };
         gridConfig.editing = {
             "mode":          'cell',

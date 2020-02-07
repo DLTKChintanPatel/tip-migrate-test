@@ -1,4 +1,4 @@
-// LINT_TAG 6ED86B1E8D056F6E8C291188EA35A06FF04E9E474E6C17487AA684ECD5DA77D7
+// LINT_TAG BB07A0169F8FD9B78D2DAE9ECCC5F280C5BDC53DDE25D1A7B612D43551F88E0F
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -196,7 +196,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
                         } else {
                             container.append(`${""} `);
                         }
-                        container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.${lookupMethodMap[col.dataField]}(${options.rowIndex})"></i>`)(self.scope));
+                        container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-hide="vm.domain.isScreenReadOnly" ng-click="vm.${lookupMethodMap[col.dataField]}(${options.rowIndex})"></i>`)(self.scope));
                     };
                     col.editCellTemplate = (cellElement, options) => {
                         $('<div>')
@@ -212,7 +212,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
                             });
                         let template = "";
                         template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
-                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.${lookupMethodMap[col.dataField]}(${options.rowIndex})">`;
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-hide="vm.domain.isScreenReadOnly" ng-click="vm.${lookupMethodMap[col.dataField]}(${options.rowIndex})">`;
                         template += `</i>`;
                         cellElement.append(self.$compile(template)(self.scope));
                     };
@@ -533,10 +533,10 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
                 }
             });
         };
-        editorConfig.readOnly = 'vm.isScreenReadOnly';
+        editorConfig.readOnly = 'vm.domain.isScreenReadOnly';
         editorConfig.bindingOptions = {
             "value":    'vm.domain.currentSelectedLowerRecord.memoText',
-            "readOnly": 'vm.isScreenReadOnly',
+            "readOnly": 'vm.domain.isScreenReadOnly',
             "disabled": 'false'
         };
         return editorConfig;

@@ -1,4 +1,4 @@
-// LINT_TAG DDA48C8FEF6E4CD42E33D95D50B9800648A57B809B187E895F298310895DA278
+// LINT_TAG BBFF925F0B8158DBF2B26B1CB6CFEE806F8FAF4A9CA1C4F981A1E4F591F0E2E4
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -146,6 +146,9 @@ class ItemMasterSnControl extends ItemMasterController {
     }
 
     openPartFind () {
+        if (vm.isScreenReadOnly || vm.itemMasterRecord.serialNumberUniqueness != 'F') {
+            return;
+        }
         openPartNumberFindForm( this, true );
     }
 

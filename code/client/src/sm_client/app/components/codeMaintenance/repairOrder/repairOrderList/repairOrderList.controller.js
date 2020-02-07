@@ -1,4 +1,4 @@
-// LINT_TAG C1B03383C2155050697C3C9AE9B0280C756DF49137A98224F479807B1BFFEE2F
+// LINT_TAG 44D9AC20ED6A1B7763198DC7A79D42D4B7E7124EACBF40185A715C8A45A6AB47
 'use strict';
 import $log from 'hlog';
 import RepairOrderController from '../repairOrder.controller';
@@ -49,7 +49,9 @@ class RepairOrderListController extends RepairOrderController {
         gridConfig.editing = {
             "mode": 'row'
         };
+        const defaultContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
+            defaultContentReady(e);
             $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
             if (self.domain.originalGridData.length > 0) {

@@ -27,7 +27,7 @@
             <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                 <label for="partNumber">{{vm.vari[0].PART_NUMBER}}</label>
                 <div class="input-group add-on" style="width: 100%;">
-                    <input id="partNumber" type="text" class="form-control input" list="partNumberMRUList" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-blur="vm.validateAndPopulatePartNumData()" ng-model="vm.workOrderData.partNumber"  capitalize="true" name="partNumber" autocomplete="off"/>
+                    <input id="partNumber" type="text" maxlength="50" class="form-control input" list="partNumberMRUList" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-blur="vm.validateAndPopulatePartNumData()" ng-model="vm.workOrderData.partNumber"  capitalize="true" name="partNumber" autocomplete="off"/>
                     <datalist id="partNumberMRUList">
                         <option ng-repeat="partNumberMRUData in vm.partNumberMRUValues" value="{{partNumberMRUData}}"></option>
                     </datalist>
@@ -170,7 +170,7 @@
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="planningGroup">{{vm.vari[0].PLANNING_GROUP}}</label>
-                <input type="text" class="form-control input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.planningGroup">
+                <input type="text" maxlength="30" class="form-control input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.planningGroup">
             </div>
             <!-- Should not be on Form View tab only on query -->
             <!-- <div class="col-sm-12 col-md-4 col-lg-4">
@@ -201,11 +201,11 @@
         <div class="row">
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="taskName">{{vm.vari[0].TASK_NAME}}</label>
-                <input type="text" class="form-control input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.taskName">
+                <input type="text" maxlength="60" class="form-control input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.taskName">
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="projectDesc">{{vm.vari[0].PROJECT_DESC}}</label>
-                <input type="text" class="form-control input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.projectDesc">
+                <input type="text" maxlength="50" class="form-control input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.projectDesc">
             </div>
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="priority">{{vm.vari[0].PRIORITY}}</label>

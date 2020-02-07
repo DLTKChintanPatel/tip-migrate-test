@@ -1,4 +1,4 @@
-// LINT_TAG DB8592B1FB922827CBBED75BE859F0C5D6E3E6D29B9D7DAA5C001A8489A76012
+// LINT_TAG 28F5E330D2F702C7136ED6C2A7665F84A8D34D258A198CF8E6560CEE0E963186
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -765,7 +765,7 @@ class GtProcessCaliResultsController extends GtResultController {
                 return;
             }
         }
-        if (this.domain.gtType.reqNcCalComplete == 'T' && this.domain.gtType.passOrFail == 'F' && !this.currentCalibRec.ncNumber) {
+        if (this.domain.gtType.reqNcCalComplete == 'T' && this.currentCalibRec.passOrFail == 'F' && !this.currentCalibRec.ncNumber) {
             this.warningMessage = this.vari[0].FAILED_INSP_CANNOT_BE_COMPLETED_WITH_NO_LINKED_NC;
             angular.element("#gtCalibResultsWarningModal").modal("show");
             return;

@@ -46,7 +46,7 @@
                         <label>{{vm.vari[0].NOTIFICATION_DESCRIPTION}}</label>
                     </div>
                     <div class="col-md-5" style="padding-left: 0px">
-                        <input type="text" class="form-control"
+                        <input type="text" maxlength="100" class="form-control"
                         ng-model="vm.currentSelectedTemplate.description"
                         ng-change="vm.valueChanged()" ng-disabled="vm.readOnly || !vm.newRecord"/>
                     </div>
@@ -66,7 +66,7 @@
                         <label>{{vm.vari[0].SUBJECT}}</label>
                     </div>
                     <div class="col-md-10" style="padding-left: 0px">
-                        <input id="notificationTemplateSubject" type="text" class="form-control" ng-focus="vm.subjectFocused()"
+                        <input id="notificationTemplateSubject" maxlength="255" type="text" class="form-control" ng-focus="vm.subjectFocused()"
                             ng-model="vm.currentSelectedTemplate.subject"
                             ng-change="vm.valueChanged()"
                             ng-disabled="vm.readOnly" />

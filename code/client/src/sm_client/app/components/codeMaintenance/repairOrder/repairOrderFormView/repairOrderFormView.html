@@ -16,7 +16,7 @@
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label><span class="required">*</span>
                             <div class="input-group add-on" style="width: 100%;">
                                 <input type="text" maxlength="50" id="partNumber" class="form-control input" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.partNumber" capitalize="true" name="partNumber" autocomplete="off">
-                                <span ng-click="vm.openPartNumberFind()" style="pointer-events: auto;cursor:pointer" class="form-control-feedback">
+                                <span ng-click="vm.openPartNumberFind()" style="pointer-events: auto;cursor:pointer; z-index: 20;" class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
                                 </span>
                             </div>
@@ -53,7 +53,7 @@
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER_NUMBER}}">{{vm.vari[0].CUSTOMER_NUMBER}}</label>
                             <div class="input-group add-on" style="width: 100%;">
                                 <input type="text" maxlength="30" class="form-control" ng-disabled="vm.userData.restrictCustomer" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.customerNumber" capitalize="true" name="none" autocomplete="off">
-                                <span ng-click="vm.openCustomerFind()" style="pointer-events: auto;cursor:pointer" class="form-control-feedback">
+                                <span ng-click="vm.openCustomerFind()" style="pointer-events: auto;cursor:pointer; z-index: 20;" class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
                                 </span>
                             </div>

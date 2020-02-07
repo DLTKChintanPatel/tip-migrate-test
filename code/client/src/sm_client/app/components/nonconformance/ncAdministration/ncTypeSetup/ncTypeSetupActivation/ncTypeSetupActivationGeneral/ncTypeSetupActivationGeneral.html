@@ -30,12 +30,12 @@
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ADMINISTRATOR}}">{{vm.vari[0].ADMINISTRATOR}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.ncType.typeAdmin" ng-disabled="vm.screenIsViewOnly"
+                <input type="text" maxlength="8" class="form-control" ng-model="vm.domain.ncType.typeAdmin" ng-disabled="vm.screenIsViewOnly"
                 ng-change="vm.domain.setEditedNcType('typeAdmin', vm.domain.ncType.typeAdmin);"  name="none" autocomplete="off">
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REPORT_TITLE}}">{{vm.vari[0].REPORT_TITLE}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.ncType.typeSpecTitle" ng-disabled="vm.screenIsViewOnly"
+                <input type="text" maxlength="70" class="form-control" ng-model="vm.domain.ncType.typeSpecTitle" ng-disabled="vm.screenIsViewOnly"
                 ng-change="vm.domain.setEditedNcType('typeSpecTitle', vm.domain.ncType.typeSpecTitle);"  name="none" autocomplete="off">
             </div>
         </fieldset>

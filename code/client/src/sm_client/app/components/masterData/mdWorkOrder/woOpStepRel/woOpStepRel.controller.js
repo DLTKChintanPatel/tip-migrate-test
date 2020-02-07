@@ -1,4 +1,4 @@
-// LINT_TAG DD908BA12FE5CE34A163CD47029607DD7BDDA4FA73F4A7874CAE253C3D64C3B7
+// LINT_TAG 3B74F1FF0080FE1619D236BFE280646D0B860989B2674AF390CD75CA8560F378
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -389,8 +389,10 @@ class WOOpStepRelController extends MasterDataController {
                 e.component.selectRowsByIndexes(self.newRec);
             }
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
+            superOnContentReady(e, true);
             if (self.opRecordedEdited == false) {
                 self.selectedStepIndex = self.opStepListGridData.indexOf(e.selectedRowsData[0]);
                 self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
@@ -697,8 +699,8 @@ class WOOpStepRelController extends MasterDataController {
 
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
-
-            // if (e.dataField == "operationCode") {
+            if (e.row) {
+                // if (e.dataField == "operationCode") {
             //     e.editorElement.addClass( "uppercase" );
             //     e.editorOptions.onValueChanged = function (args) {
             //         $log.info('onValueChanged', args);
@@ -743,208 +745,209 @@ class WOOpStepRelController extends MasterDataController {
             //         self.domain.recordEdited = true;
             //         self.opRecordedEdited = true;
             //     };
-            if (e.dataField == "priorityOverrideType") {
-                e.editorElement.addClass( "uppercase" );
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    if (!self.opRecordedEdited) {
-                        self.selectedStepCopy = angular.copy(self.selectedStep);
-                    }
-                    e.row.data.priorityOverrideType = args.value.toUpperCase();
-                    self.domain.recordEdited = true;
-                    self.opRecordedEdited = true;
-                };
-            } else if (e.dataField == "altOperation") {
-                e.editorElement.addClass( "uppercase" );
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    if (!self.opRecordedEdited) {
-                        self.selectedStepCopy = angular.copy(self.selectedStep);
-                    }
-                    e.row.data.altOperation = args.value.toUpperCase();
-                    self.domain.recordEdited = true;
-                    self.opRecordedEdited = true;
-                };
-            } else if (e.dataField == "operationHours") {
-                e.editorElement.addClass( "uppercase" );
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    if (!self.opRecordedEdited) {
-                        self.selectedStepCopy = angular.copy(self.selectedStep);
-                    }
-                    e.row.data.operationHours = args.value.toUpperCase();
-                    self.domain.recordEdited = true;
-                    self.opRecordedEdited = true;
-                };
-            } else if (e.dataField == "reworkType") {
-                e.editorElement.addClass( "uppercase" );
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    if (!self.opRecordedEdited) {
-                        self.selectedStepCopy = angular.copy(self.selectedStep);
-                    }
-                    e.row.data.reworkType = args.value.toUpperCase();
-                    self.domain.recordEdited = true;
-                    self.opRecordedEdited = true;
-                };
-            } else if (e.dataField == "reworkStep") {
-                e.editorElement.addClass( "uppercase" );
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    if (!self.opRecordedEdited) {
-                        self.selectedStepCopy = angular.copy(self.selectedStep);
-                    }
-                    e.row.data.reworkStep = args.value.toUpperCase();
-                    self.domain.recordEdited = true;
-                    self.opRecordedEdited = true;
-                };
-            // } else if (e.dataField == "workCenter") {
-            //     e.editorElement.addClass( "uppercase" );
-            //     e.editorOptions.onValueChanged = function (args) {
-            //         $log.info('onValueChanged', args);
-            //         if (!self.opRecordedEdited) {
-            //             self.selectedStepCopy = angular.copy(self.selectedStep);
-            //         }
-            //         e.row.data.workCenter = args.value.toUpperCase();
-            //         self.domain.recordEdited = true;
-            //         self.opRecordedEdited = true;
-            //     };
-            // } else if (e.dataField == "deptCode") {
-            //     e.editorElement.addClass( "uppercase" );
-            //     e.editorOptions.onValueChanged = function (args) {
-            //         $log.info('onValueChanged', args);
-            //         if (!self.opRecordedEdited) {
-            //             self.selectedStepCopy = angular.copy(self.selectedStep);
-            //         }
-            //         e.row.data.deptCode = args.value.toUpperCase();
-            //         self.domain.recordEdited = true;
-            //         self.opRecordedEdited = true;
-            //     };
-            } else if (e.dataField == "opControlOsp") {
-                e.editorElement.addClass( "uppercase" );
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    if (!self.opRecordedEdited) {
-                        self.selectedStepCopy = angular.copy(self.selectedStep);
-                    }
-                    e.row.data.opControlOsp = args.value.toUpperCase();
-                    self.domain.recordEdited = true;
-                    self.opRecordedEdited = true;
-                };
-            } else if (e.dataField == "opControlManufacturing") {
-                e.editorElement.addClass( "uppercase" );
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    if (!self.opRecordedEdited) {
-                        self.selectedStepCopy = angular.copy(self.selectedStep);
-                    }
-                    e.row.data.opControlManufacturing = args.value.toUpperCase();
-                    self.domain.recordEdited = true;
-                    self.opRecordedEdited = true;
-                };
-            } else if (e.dataField == "opControlInspection") {
-                e.editorElement.addClass( "uppercase" );
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    if (!self.opRecordedEdited) {
-                        self.selectedStepCopy = angular.copy(self.selectedStep);
-                    }
-                    e.row.data.opControlInspection = args.value.toUpperCase();
-                    self.domain.recordEdited = true;
-                    self.opRecordedEdited = true;
-                };
-            } else if (e.dataField == "qtyMfg") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    if (!self.opRecordedEdited) {
-                        self.selectedStepCopy = angular.copy(self.selectedStep);
-                    }
-                    e.row.data.qtyMfg = args.value;
-                    self.domain.recordEdited = true;
-                    self.opRecordedEdited = true;
-                };
-            } else if (e.dataField == "qtyNcr") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    if (!self.opRecordedEdited) {
-                        self.selectedStepCopy = angular.copy(self.selectedStep);
-                    }
-                    e.row.data.qtyNcr = args.value;
-                    self.domain.recordEdited = true;
-                    self.opRecordedEdited = true;
-                };
-            } else if (e.dataField == "qtyScrap") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    if (!self.opRecordedEdited) {
-                        self.selectedStepCopy = angular.copy(self.selectedStep);
-                    }
-                    e.row.data.qtyScrap = args.value;
-                    self.domain.recordEdited = true;
-                    self.opRecordedEdited = true;
-                };
-            } else if (e.dataField == "qtyAccepted") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    if (!self.opRecordedEdited) {
-                        self.selectedStepCopy = angular.copy(self.selectedStep);
-                    }
-                    e.row.data.qtyAccepted = args.value;
-                    self.domain.recordEdited = true;
-                    self.opRecordedEdited = true;
-                };
-            } else if (e.dataField == "launchExternalType") {
-                e.editorElement.addClass( "uppercase" );
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    if (!self.opRecordedEdited) {
-                        self.selectedStepCopy = angular.copy(self.selectedStep);
-                    }
-                    e.row.data.launchExternalType = args.value.toUpperCase();
-                    self.domain.recordEdited = true;
-                    self.opRecordedEdited = true;
-                };
-            } else if (e.dataField == "operationStatus") {
-                e.editorElement.addClass( "uppercase" );
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    if (!self.opRecordedEdited) {
-                        self.selectedStepCopy = angular.copy(self.selectedStep);
-                    }
-                    e.row.data.operationStatus = args.value.toUpperCase();
-                    self.domain.recordEdited = true;
-                    self.opRecordedEdited = true;
-                };
-            } else if (e.dataField == "stepOrderSub") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    if (!self.opRecordedEdited) {
-                        self.selectedStepCopy = angular.copy(self.selectedStep);
-                    }
-                    e.row.data.stepOrderSub = args.value;
-                    self.domain.recordEdited = true;
-                    self.opRecordedEdited = true;
-                };
-            } else if (e.dataField == "stepOrderDesc") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    if (!self.opRecordedEdited) {
-                        self.selectedStepCopy = angular.copy(self.selectedStep);
-                    }
-                    e.row.data.stepOrderDesc = args.value;
-                    self.domain.recordEdited = true;
-                    self.opRecordedEdited = true;
-                };
-            } else if (e.dataField == "stepOrder") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    if (!self.opRecordedEdited) {
-                        self.selectedStepCopy = angular.copy(self.selectedStep);
-                    }
-                    e.row.data.stepOrder = args.value;
-                    self.domain.recordEdited = true;
-                    self.opRecordedEdited = true;
-                };
+                if (e.dataField == "priorityOverrideType") {
+                    e.editorElement.addClass( "uppercase" );
+                    e.editorOptions.onValueChanged = function (args) {
+                        $log.info('onValueChanged', args);
+                        if (!self.opRecordedEdited) {
+                            self.selectedStepCopy = angular.copy(self.selectedStep);
+                        }
+                        e.row.data.priorityOverrideType = args.value.toUpperCase();
+                        self.domain.recordEdited = true;
+                        self.opRecordedEdited = true;
+                    };
+                } else if (e.dataField == "altOperation") {
+                    e.editorElement.addClass( "uppercase" );
+                    e.editorOptions.onValueChanged = function (args) {
+                        $log.info('onValueChanged', args);
+                        if (!self.opRecordedEdited) {
+                            self.selectedStepCopy = angular.copy(self.selectedStep);
+                        }
+                        e.row.data.altOperation = args.value.toUpperCase();
+                        self.domain.recordEdited = true;
+                        self.opRecordedEdited = true;
+                    };
+                } else if (e.dataField == "operationHours") {
+                    e.editorElement.addClass( "uppercase" );
+                    e.editorOptions.onValueChanged = function (args) {
+                        $log.info('onValueChanged', args);
+                        if (!self.opRecordedEdited) {
+                            self.selectedStepCopy = angular.copy(self.selectedStep);
+                        }
+                        e.row.data.operationHours = args.value.toUpperCase();
+                        self.domain.recordEdited = true;
+                        self.opRecordedEdited = true;
+                    };
+                } else if (e.dataField == "reworkType") {
+                    e.editorElement.addClass( "uppercase" );
+                    e.editorOptions.onValueChanged = function (args) {
+                        $log.info('onValueChanged', args);
+                        if (!self.opRecordedEdited) {
+                            self.selectedStepCopy = angular.copy(self.selectedStep);
+                        }
+                        e.row.data.reworkType = args.value.toUpperCase();
+                        self.domain.recordEdited = true;
+                        self.opRecordedEdited = true;
+                    };
+                } else if (e.dataField == "reworkStep") {
+                    e.editorElement.addClass( "uppercase" );
+                    e.editorOptions.onValueChanged = function (args) {
+                        $log.info('onValueChanged', args);
+                        if (!self.opRecordedEdited) {
+                            self.selectedStepCopy = angular.copy(self.selectedStep);
+                        }
+                        e.row.data.reworkStep = args.value.toUpperCase();
+                        self.domain.recordEdited = true;
+                        self.opRecordedEdited = true;
+                    };
+                    // } else if (e.dataField == "workCenter") {
+                    //     e.editorElement.addClass( "uppercase" );
+                    //     e.editorOptions.onValueChanged = function (args) {
+                    //         $log.info('onValueChanged', args);
+                    //         if (!self.opRecordedEdited) {
+                    //             self.selectedStepCopy = angular.copy(self.selectedStep);
+                    //         }
+                    //         e.row.data.workCenter = args.value.toUpperCase();
+                    //         self.domain.recordEdited = true;
+                    //         self.opRecordedEdited = true;
+                    //     };
+                    // } else if (e.dataField == "deptCode") {
+                    //     e.editorElement.addClass( "uppercase" );
+                    //     e.editorOptions.onValueChanged = function (args) {
+                    //         $log.info('onValueChanged', args);
+                    //         if (!self.opRecordedEdited) {
+                    //             self.selectedStepCopy = angular.copy(self.selectedStep);
+                    //         }
+                    //         e.row.data.deptCode = args.value.toUpperCase();
+                    //         self.domain.recordEdited = true;
+                    //         self.opRecordedEdited = true;
+                    //     };
+                } else if (e.dataField == "opControlOsp") {
+                    e.editorElement.addClass( "uppercase" );
+                    e.editorOptions.onValueChanged = function (args) {
+                        $log.info('onValueChanged', args);
+                        if (!self.opRecordedEdited) {
+                            self.selectedStepCopy = angular.copy(self.selectedStep);
+                        }
+                        e.row.data.opControlOsp = args.value.toUpperCase();
+                        self.domain.recordEdited = true;
+                        self.opRecordedEdited = true;
+                    };
+                } else if (e.dataField == "opControlManufacturing") {
+                    e.editorElement.addClass( "uppercase" );
+                    e.editorOptions.onValueChanged = function (args) {
+                        $log.info('onValueChanged', args);
+                        if (!self.opRecordedEdited) {
+                            self.selectedStepCopy = angular.copy(self.selectedStep);
+                        }
+                        e.row.data.opControlManufacturing = args.value.toUpperCase();
+                        self.domain.recordEdited = true;
+                        self.opRecordedEdited = true;
+                    };
+                } else if (e.dataField == "opControlInspection") {
+                    e.editorElement.addClass( "uppercase" );
+                    e.editorOptions.onValueChanged = function (args) {
+                        $log.info('onValueChanged', args);
+                        if (!self.opRecordedEdited) {
+                            self.selectedStepCopy = angular.copy(self.selectedStep);
+                        }
+                        e.row.data.opControlInspection = args.value.toUpperCase();
+                        self.domain.recordEdited = true;
+                        self.opRecordedEdited = true;
+                    };
+                } else if (e.dataField == "qtyMfg") {
+                    e.editorOptions.onValueChanged = function (args) {
+                        $log.info('onValueChanged', args);
+                        if (!self.opRecordedEdited) {
+                            self.selectedStepCopy = angular.copy(self.selectedStep);
+                        }
+                        e.row.data.qtyMfg = args.value;
+                        self.domain.recordEdited = true;
+                        self.opRecordedEdited = true;
+                    };
+                } else if (e.dataField == "qtyNcr") {
+                    e.editorOptions.onValueChanged = function (args) {
+                        $log.info('onValueChanged', args);
+                        if (!self.opRecordedEdited) {
+                            self.selectedStepCopy = angular.copy(self.selectedStep);
+                        }
+                        e.row.data.qtyNcr = args.value;
+                        self.domain.recordEdited = true;
+                        self.opRecordedEdited = true;
+                    };
+                } else if (e.dataField == "qtyScrap") {
+                    e.editorOptions.onValueChanged = function (args) {
+                        $log.info('onValueChanged', args);
+                        if (!self.opRecordedEdited) {
+                            self.selectedStepCopy = angular.copy(self.selectedStep);
+                        }
+                        e.row.data.qtyScrap = args.value;
+                        self.domain.recordEdited = true;
+                        self.opRecordedEdited = true;
+                    };
+                } else if (e.dataField == "qtyAccepted") {
+                    e.editorOptions.onValueChanged = function (args) {
+                        $log.info('onValueChanged', args);
+                        if (!self.opRecordedEdited) {
+                            self.selectedStepCopy = angular.copy(self.selectedStep);
+                        }
+                        e.row.data.qtyAccepted = args.value;
+                        self.domain.recordEdited = true;
+                        self.opRecordedEdited = true;
+                    };
+                } else if (e.dataField == "launchExternalType") {
+                    e.editorElement.addClass( "uppercase" );
+                    e.editorOptions.onValueChanged = function (args) {
+                        $log.info('onValueChanged', args);
+                        if (!self.opRecordedEdited) {
+                            self.selectedStepCopy = angular.copy(self.selectedStep);
+                        }
+                        e.row.data.launchExternalType = args.value.toUpperCase();
+                        self.domain.recordEdited = true;
+                        self.opRecordedEdited = true;
+                    };
+                } else if (e.dataField == "operationStatus") {
+                    e.editorElement.addClass( "uppercase" );
+                    e.editorOptions.onValueChanged = function (args) {
+                        $log.info('onValueChanged', args);
+                        if (!self.opRecordedEdited) {
+                            self.selectedStepCopy = angular.copy(self.selectedStep);
+                        }
+                        e.row.data.operationStatus = args.value.toUpperCase();
+                        self.domain.recordEdited = true;
+                        self.opRecordedEdited = true;
+                    };
+                } else if (e.dataField == "stepOrderSub") {
+                    e.editorOptions.onValueChanged = function (args) {
+                        $log.info('onValueChanged', args);
+                        if (!self.opRecordedEdited) {
+                            self.selectedStepCopy = angular.copy(self.selectedStep);
+                        }
+                        e.row.data.stepOrderSub = args.value;
+                        self.domain.recordEdited = true;
+                        self.opRecordedEdited = true;
+                    };
+                } else if (e.dataField == "stepOrderDesc") {
+                    e.editorOptions.onValueChanged = function (args) {
+                        $log.info('onValueChanged', args);
+                        if (!self.opRecordedEdited) {
+                            self.selectedStepCopy = angular.copy(self.selectedStep);
+                        }
+                        e.row.data.stepOrderDesc = args.value;
+                        self.domain.recordEdited = true;
+                        self.opRecordedEdited = true;
+                    };
+                } else if (e.dataField == "stepOrder") {
+                    e.editorOptions.onValueChanged = function (args) {
+                        $log.info('onValueChanged', args);
+                        if (!self.opRecordedEdited) {
+                            self.selectedStepCopy = angular.copy(self.selectedStep);
+                        }
+                        e.row.data.stepOrder = args.value;
+                        self.domain.recordEdited = true;
+                        self.opRecordedEdited = true;
+                    };
+                }
             }
         };
 

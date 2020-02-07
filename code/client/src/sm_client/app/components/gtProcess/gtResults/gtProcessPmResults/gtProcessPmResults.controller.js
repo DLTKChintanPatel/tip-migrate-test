@@ -1,4 +1,4 @@
-// LINT_TAG BC4EABF4ED5C85FE1698476E80FF63982E5CD828E4FC96A6EDA5E4C5AF104731
+// LINT_TAG A7F8B91B5443E82EBCFDAE56D04CFCC210F9D125C7015D0AF05315B4AAF53B2A
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -785,7 +785,7 @@ class GtProcessPmResultsController extends GtResultController {
                 return;
             }
         }
-        if (this.domain.gtType.reqNcCalComplete == 'T' && this.domain.gtType.passOrFail == 'F' && !this.currentPrevMaintRec.ncNumber) {
+        if (this.domain.gtType.reqNcCalComplete == 'T' && this.currentPrevMaintRec.passOrFail == 'F' && !this.currentPrevMaintRec.ncNumber) {
             this.warningMessage = this.vari[0].FAILED_INSP_CANNOT_BE_COMPLETED_WITH_NO_LINKED_NC;
             angular.element("#gtPrevMaintResultsWarningModal").modal("show");
             return;
