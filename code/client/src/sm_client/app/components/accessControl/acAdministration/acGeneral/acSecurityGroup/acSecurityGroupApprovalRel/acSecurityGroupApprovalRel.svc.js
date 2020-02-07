@@ -1,4 +1,4 @@
-// LINT_TAG 2F1C175B6DF804A7DEBF2A9D3378E64C04B66276CB6FC37AE87A1E4D642E9CC8
+// LINT_TAG E070F56033DD6FC142A6448379663B828AA5F05CAB80AB1292EEAD4E82E0D19
 'use strict';
 import $log from 'hlog';
 
@@ -16,6 +16,7 @@ class acSecurityGroupApprovalRelService {
                 "caption":       lang.APPROVAL_GROUP,
                 //"validationRules": [{ type: "required" }],
                 "customizeText": (e) => e.value ? e.value.toUpperCase() : null,
+                "maxLength":     8
             },
             {
                 "alignment":          'center',

@@ -3,39 +3,39 @@
         <div class="col-md-4 col-sm-4">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LOGIN_ID}}">{{vm.vari[0].LOGIN_ID}}</label>
-                <input type="text" class="form-control"  ng-model="vm.domain.loginIdQuery.loginid" tolowercase="true" name="none" autocomplete="off">
+                <input type="text" maxlength="8" class="form-control"  ng-model="vm.domain.loginIdQuery.loginid" tolowercase="true" name="none" autocomplete="off">
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PERSONNEL_ID}}">{{vm.vari[0].PERSONNEL_ID}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.loginIdQuery.personnelId" capitalize="true" name="none" autocomplete="off">
+                <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.loginIdQuery.personnelId" capitalize="true" name="none" autocomplete="off">
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LOGIN_ALIAS}}">{{vm.vari[0].LOGIN_ALIAS}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.loginIdQuery.loginidAlias" name="none" autocomplete="off">
+                <input type="text" maxlength="50" class="form-control" ng-model="vm.domain.loginIdQuery.loginidAlias" name="none" autocomplete="off">
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].FIRST_NAME}}">{{vm.vari[0].FIRST_NAME}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.loginIdQuery.firstname" name="none" autocomplete="off">
+                <input type="text" maxlength="80" class="form-control" ng-model="vm.domain.loginIdQuery.firstname" name="none" autocomplete="off">
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LAST_NAME}}">{{vm.vari[0].LAST_NAME}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.loginIdQuery.lastname" name="none" autocomplete="off">
+                <input type="text" maxlength="80" class="form-control" ng-model="vm.domain.loginIdQuery.lastname" name="none" autocomplete="off">
             </div>
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DEPARTMENT_NUMBER}}">{{vm.vari[0].DEPARTMENT_NUMBER}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.loginIdQuery.departmentNumber" maxlength="20" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openDepartmentFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.loginIdQuery.departmentNumber" maxlength="20" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openDepartmentFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SUPERVISOR_LOGIN_ID}}">{{vm.vari[0].SUPERVISOR_LOGIN_ID}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.loginIdQuery.supervisorId" tolowercase="true" name="none" autocomplete="off">
+                <input type="text" maxlength="8" class="form-control" ng-model="vm.domain.loginIdQuery.supervisorId" tolowercase="true" name="none" autocomplete="off">
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].INSPECTION_STAMP}}">{{vm.vari[0].INSPECTION_STAMP}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.loginIdQuery.inspStampId" name="none" autocomplete="off">
+                <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.loginIdQuery.inspStampId" name="none" autocomplete="off">
             </div>
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SECURITY_GROUP}}">{{vm.vari[0].SECURITY_GROUP}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.loginIdQuery.securityGroupId" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openSecurityGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.loginIdQuery.securityGroupId" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openSecurityGroupFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].COUNTRY_CODE}}">{{vm.vari[0].COUNTRY_CODE}}</label>
@@ -45,7 +45,7 @@
         <div class="col-md-5 col-sm-5">
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].EMAIL}}">{{vm.vari[0].EMAIL}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.loginIdQuery.email" name="none" autocomplete="off">
+                <input type="text" maxlength="100" class="form-control" ng-model="vm.domain.loginIdQuery.email" name="none" autocomplete="off">
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ACCESS_TO_BUSINESS_UNIT}}">{{vm.vari[0].ACCESS_TO_BUSINESS_UNIT}}</label>
@@ -80,20 +80,20 @@
                 <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].RESTRICT_ACCESS_TO_SUPPLIER_AND_SITE}}">{{vm.vari[0].RESTRICT_ACCESS_TO_SUPPLIER_AND_SITE}}</label>
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
-                    <input type="text" class="form-control" ng-model="vm.domain.loginIdQuery.supplier" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" maxlength="30" class="form-control" ng-model="vm.domain.loginIdQuery.supplier" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="equal-margin">
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SITE}}">{{vm.vari[0].SITE}}</label>
-                    <input type="text" class="form-control" ng-model="vm.domain.loginIdQuery.siteCode" capitalize="true" name="none" autocomplete="off">
+                    <input type="text" maxlength="15" class="form-control" ng-model="vm.domain.loginIdQuery.siteCode" capitalize="true" name="none" autocomplete="off">
                 </div>
             </div>
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].RESTRICT_ACCESS_TO_CUSTOMER}}">{{vm.vari[0].RESTRICT_ACCESS_TO_CUSTOMER}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.loginIdQuery.restrictAccessToCustomer" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <input type="text" maxlength="30" class="form-control" ng-model="vm.domain.loginIdQuery.restrictAccessToCustomer" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PROJECT}}">{{vm.vari[0].PROJECT}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.loginIdQuery.project" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <input type="text" maxlength="50" class="form-control" ng-model="vm.domain.loginIdQuery.project" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openProjectFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
         </div>
         <div class="col-md-3 col-sm-3">
