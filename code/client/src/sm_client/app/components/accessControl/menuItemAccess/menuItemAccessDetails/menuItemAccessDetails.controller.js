@@ -256,7 +256,12 @@ class MenuItemAccessDetailsController extends MenuItemAccessController {
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 if (data.menuItemAccessList) {
-                    this.menuItemAccessGridData = this.buildHierarchyList(data.menuItemAccessList);
+                    //TODO Archive maintenance and  Purge maintenance
+                    //39580 Removed Archive maintenance and Purge maintenance and Archive/Purge submenu from list 
+                    let tempMenuItemAccessList = [ 860, 861, 939 ];
+                    let filterMenuItemAccessList = data.menuItemAccessList.filter(element => !tempMenuItemAccessList.includes(element.menuId));
+                    this.menuItemAccessGridData = this.buildHierarchyList(filterMenuItemAccessList);
+                    // this.menuItemAccessGridData = this.buildHierarchyList(data.menuItemAccessList);
                     this.unChangedMenuItemAccessData = lodash.cloneDeep(this.menuItemAccessGridData);
                     this.menuItemAccessListGridConfig = this.listGetGridConfig(this);
                 } else {
