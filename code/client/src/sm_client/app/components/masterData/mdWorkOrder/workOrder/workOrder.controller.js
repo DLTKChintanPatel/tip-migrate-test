@@ -1,4 +1,4 @@
-// LINT_TAG BA12C15C42760A4DB22CC7DC05ABA6FD1CDFAD63844A8C656553906FF1565F5F
+// LINT_TAG ADA888F4797D0AB00EC93CF73848370701C22B1EB781AA6C956F6B2DAD5D093B
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -479,6 +479,7 @@ class WorkOrderController extends MasterDataController {
         angular.element('#partNumberQuery').modal('hide');
         this.workOrderData.partNumber = data[0].partNumber;
         this.populatePartData(data[0]);
+        this.dataChanged();
         // this.validateAndPopulatePartNumData();
     }
 
@@ -490,6 +491,7 @@ class WorkOrderController extends MasterDataController {
     projectFindFormGridClickOK(data) {
         angular.element('#projectQuery').modal('hide');
         this.workOrderData.project = data[0].project;
+        this.dataChanged();
     }
 
     openContractFindForm() {
@@ -500,6 +502,7 @@ class WorkOrderController extends MasterDataController {
     contractFindFormGridClickOK (data) {
         angular.element('#contractQuery').modal('hide');
         this.workOrderData.contract = data[0].contract;
+        this.dataChanged();
     }
 
     queryProductGroup() {
@@ -510,6 +513,7 @@ class WorkOrderController extends MasterDataController {
     productGroupFindFormGridClickOK(data) {
         angular.element('#productGroupQuery').modal('hide');
         this.workOrderData.productGroup = data[0].productGroup;
+        this.dataChanged();
     }
 
     openProductSubGroupFindForm() {
@@ -520,6 +524,7 @@ class WorkOrderController extends MasterDataController {
     productSubGroupFindFormGridClickOK(data) {
         angular.element('#productSubGroupQuery').modal('hide');
         this.workOrderData.productSubgroup = data[0].productSubgroup;
+        this.dataChanged();
     }
 
     openCustomerFindForm() {
@@ -530,6 +535,7 @@ class WorkOrderController extends MasterDataController {
     customerFindFormGridClickOK(data) {
         angular.element('#customerQuery').modal('hide');
         this.workOrderData.customerId = data[0].customer;
+        this.dataChanged();
     }
 
     openRouteCode() {
@@ -551,6 +557,7 @@ class WorkOrderController extends MasterDataController {
         this.workOrderData.woRoutingTemplateRev = "";
         this.skipSpecificRouting = false;
         this.domain.recordEdited = true;
+        this.dataChanged();
     }
 
     // End Find Form
