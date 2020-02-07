@@ -1,4 +1,4 @@
-// LINT_TAG A1861F6AC90D777C5A49EB2610AE613C8608F514732C1B1E1B7B89782D9D1BB3
+// LINT_TAG FD7BE2DD70F21DAA26A7D3165E4624139256286641DE473D03378261BB743376
 'use strict';
 
 class outByEmployee {
@@ -66,11 +66,13 @@ class outByEmployee {
         },
         {
             "alignment": 'center',
+            "dataType":  'date',
             "dataField": 'lastCalDate',
             "caption":   lang.LAST_CAL_DATE
         },
         {
             "alignment": 'center',
+            "dataType":  'date',
             "dataField": 'recalcCalStatusDate',
             "caption":   lang.RECALCULATE_CALIBRATION_STATUS_DATE
         },
@@ -78,6 +80,12 @@ class outByEmployee {
             "alignment": 'center',
             "dataField": 'locationCode',
             "caption":   lang.LAST_ISSUED_TO_LOCATION_CODE
+        },
+        {
+            "alignment": 'center',
+            "dataType":  'string',
+            "dataField": 'locationCmnts',
+            "caption":   lang.LOCATION_COMMENTS
         },
         {
             "alignment": 'center',

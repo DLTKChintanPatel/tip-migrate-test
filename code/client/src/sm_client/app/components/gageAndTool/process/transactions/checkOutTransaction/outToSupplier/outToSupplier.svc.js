@@ -1,4 +1,4 @@
-// LINT_TAG DE27561635A60EAEE23A7D4825993C39F8FB7208982FB1CFF9CF1A7E0A9A52D7
+// LINT_TAG 797BF0972525C3DC290D88013F42E18798EDFF624581C58C743483142512835F
 'use strict';
 
 class outToSupplier {
@@ -66,11 +66,13 @@ class outToSupplier {
         },
         {
             "alignment": 'center',
+            "dataType":  'date',
             "dataField": 'lastCalDate',
             "caption":   lang.LAST_CAL_DATE
         },
         {
             "alignment": 'center',
+            "dataType":  'date',
             "dataField": 'recalcCalStatusDate',
             "caption":   lang.RECALCULATE_CALIBRATION_STATUS_DATE
         },
@@ -78,6 +80,12 @@ class outToSupplier {
             "alignment": 'center',
             "dataField": 'locationCode',
             "caption":   lang.LAST_ISSUED_TO_LOCATION_CODE
+        },
+        {
+            "alignment": 'center',
+            "dataType":  'string',
+            "dataField": 'locationCmnts',
+            "caption":   lang.LOCATION_COMMENTS
         },
         {
             "alignment": 'center',
