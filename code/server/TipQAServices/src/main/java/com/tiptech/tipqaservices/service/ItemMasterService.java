@@ -1,4 +1,4 @@
-// LINT_TAG 5B6F60DB85654810096A44A915CEF37BC66A3595DA40C4DE9511D33AE9DBF039
+// LINT_TAG E56161BF9A944B0F676CA527597564ED21E9BE4E3511272DEDB01E984AD168B2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -197,7 +197,14 @@ public class ItemMasterService {
 //                    request.setRevision(itemMasterRecord.getR);
                 }
             }else if(req.isIsCreating()){
-                itemMasterRecord = new GItemMaster();
+                GItemMaster existingItemMasterRecord = itemDAO.getItemMasterActiveInactive(request.getPartNumber()
+                        , businessUnitList);
+                if(existingItemMasterRecord != null) {
+                    String responseMessage = "A_DUPLICATE_PART_NUMBER_RECORD_ALREADY_EXISTS "+  existingItemMasterRecord.getRStatus();
+                    response.setMessage(responseMessage);
+                } else {
+                    itemMasterRecord = new GItemMaster();
+                }
             }
             if(isNullorEmpty(response.getMessage()) && (itemMasterRecord != null)){          
 
