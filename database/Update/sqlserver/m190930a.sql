@@ -82,12 +82,17 @@ Begin
 	alter table SN_SPEC_INSTRUCTIONS_EXT alter column PLAN_REVISION NUMERIC(10, 0) NOT NULL;
 	Alter Table SN_SPEC_INSTRUCTIONS_EXT add default(0) for PLAN_REVISION;
 
-	create unique index GOPERATION001 on G_OPERATION(OPERATION_CODE, PLAN_NUMBER, PLAN_REVISION, BUSINESS_UNIT);
-	create unique index G_OPERATION_HIST001 on G_OPERATION_HIST(OPERATION_CODE, REVISION, PLAN_NUMBER, PLAN_REVISION, BUSINESS_UNIT);
-	CREATE UNIQUE INDEX G_OPERATION_TO_SKILL001 ON G_OPERATION_TO_SKILL (OPERATION_CODE, PLAN_NUMBER, PLAN_REVISION, SKILL_LEVEL, BUSINESS_UNIT);
-	CREATE UNIQUE INDEX G_OPERATION_TO_SN_DEFECT001 ON G_OPERATION_TO_SN_DEFECT (OPERATION_CODE, PLAN_NUMBER, PLAN_REVISION, DEFECTCODE, BUSINESS_UNIT);
+  if Not exists (select * from sysindexes where name = 'GOPERATION001')
+    create unique index GOPERATION001 on G_OPERATION(OPERATION_CODE, PLAN_NUMBER, PLAN_REVISION, BUSINESS_UNIT);
+  if Not exists (select * from sysindexes where name = 'G_OPERATION_HIST001')
+    create unique index G_OPERATION_HIST001 on G_OPERATION_HIST(OPERATION_CODE, REVISION, PLAN_NUMBER, PLAN_REVISION, BUSINESS_UNIT);
+  if Not exists (select * from sysindexes where name = 'G_OPERATION_TO_SKILL001')
+    CREATE UNIQUE INDEX G_OPERATION_TO_SKILL001 ON G_OPERATION_TO_SKILL (OPERATION_CODE, PLAN_NUMBER, PLAN_REVISION, SKILL_LEVEL, BUSINESS_UNIT);
+  if Not exists (select * from sysindexes where name = 'G_OPERATION_TO_SN_DEFECT001')
+    CREATE UNIQUE INDEX G_OPERATION_TO_SN_DEFECT001 ON G_OPERATION_TO_SN_DEFECT (OPERATION_CODE, PLAN_NUMBER, PLAN_REVISION, DEFECTCODE, BUSINESS_UNIT);
 
-	Alter Table G_OPERATION_EXT Drop Constraint G_OPERATION_EXT_PK;
+  if exists (select * from information_schema.table_constraints where constraint_name = 'G_OPERATION_EXT_PK')
+    Alter Table G_OPERATION_EXT Drop Constraint G_OPERATION_EXT_PK;
 	
 end
 go
@@ -103,7 +108,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	Alter Table G_OPERATION_EXT Add Constraint G_OPERATION_EXT_PK Primary Key (OPERATION_CODE, REVISION, PLAN_NUMBER, PLAN_REVISION, BUSINESS_UNIT);
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'G_OPERATION_EXT')
+    Alter Table G_OPERATION_EXT Add Constraint G_OPERATION_EXT_PK Primary Key (OPERATION_CODE, REVISION, PLAN_NUMBER, PLAN_REVISION, BUSINESS_UNIT);
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

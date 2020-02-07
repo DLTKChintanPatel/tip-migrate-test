@@ -28,9 +28,11 @@ Begin
 	INTO AC_MENU_WEB
 	FROM AC_MENU;
 
-	ALTER TABLE AC_MENU_WEB ADD CONSTRAINT AC_MENU_WEB_PK PRIMARY KEY (MENU_ID);
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'AC_MENU_WEB')
+    ALTER TABLE AC_MENU_WEB ADD CONSTRAINT AC_MENU_WEB_PK PRIMARY KEY (MENU_ID);
 
-	CREATE INDEX AC_MENU_WEB001 ON AC_MENU_WEB (MODULE_TYPE, MODULE_SEQ);
+  if Not exists (select * from sysindexes where name = 'AC_MENU_WEB001')
+    CREATE INDEX AC_MENU_WEB001 ON AC_MENU_WEB (MODULE_TYPE, MODULE_SEQ);
 	
 end
 go

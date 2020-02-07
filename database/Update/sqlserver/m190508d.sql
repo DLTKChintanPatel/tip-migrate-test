@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE RI_SETUP ADD PROMPT_TO_ASSOCIATE_INVENTORY nvarchar(2) DEFAULT 'F';
+  IF COL_LENGTH('RI_SETUP','PROMPT_TO_ASSOCIATE_INVENTORY') IS NULL
+    ALTER TABLE RI_SETUP ADD PROMPT_TO_ASSOCIATE_INVENTORY nvarchar(2) DEFAULT 'F';
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

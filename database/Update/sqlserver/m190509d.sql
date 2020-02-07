@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE GD_PROJECT_TO_LOGIN(
+  if Not exists (select * from sysobjects where name = 'GD_PROJECT_TO_LOGIN')
+    CREATE TABLE GD_PROJECT_TO_LOGIN(
 	  GD_PROJECT_TO_LOGIN_PK numeric(10, 0) IDENTITY(1,1) NOT NULL,
 	  PROJECT nvarchar(50) NOT NULL,
 	  LOGINID nvarchar(8) NOT NULL,
@@ -49,8 +50,10 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	Alter Table GD_PROJECT_TO_LOGIN Add Constraint GD_PROJECT_TO_LOGIN_PK Primary Key (GD_PROJECT_TO_LOGIN_PK);
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'GD_PROJECT_TO_LOGIN')
+    Alter Table GD_PROJECT_TO_LOGIN Add Constraint GD_PROJECT_TO_LOGIN_PK Primary Key (GD_PROJECT_TO_LOGIN_PK);
   
+  if Not exists (select * from sysindexes where name = 'GD_PROJECT_TO_LOGIN001')
     CREATE UNIQUE INDEX GD_PROJECT_TO_LOGIN001 ON GD_PROJECT_TO_LOGIN (PROJECT, LOGINID, BUSINESS_UNIT);
 
 	-- ----------------------------------------------------------------------

@@ -25,7 +25,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	CREATE TABLE G_PLAN_APPR(
+  if Not exists (select * from sysobjects where name = 'G_PLAN_APPR')
+    CREATE TABLE G_PLAN_APPR(
 	  G_PLAN_APPR_PK numeric(10,0) IDENTITY(1,1) NOT NULL,
 	  APPROVEDBY nvarchar(8),
 	  ASMNT_ORDER numeric(10,0),
@@ -55,7 +56,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	Alter Table G_PLAN_APPR Add Constraint G_PLAN_APPR_PK Primary Key (G_PLAN_APPR_PK);
+  if Not exists (select * from information_schema.table_constraints where constraint_type = 'PRIMARY KEY' and table_name = 'G_PLAN_APPR')
+    Alter Table G_PLAN_APPR Add Constraint G_PLAN_APPR_PK Primary Key (G_PLAN_APPR_PK);
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

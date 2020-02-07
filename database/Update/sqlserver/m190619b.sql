@@ -41,7 +41,8 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE G_PROJECT ALTER COLUMN HOST_PROJECT_ID numeric(10, 0) NULL; 
+    IF COL_LENGTH('G_PROJECT','HOST_PROJECT_ID') IS NOT NULL
+    ALTER TABLE G_PROJECT ALTER COLUMN HOST_PROJECT_ID numeric(10, 0) NULL;
 
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again
