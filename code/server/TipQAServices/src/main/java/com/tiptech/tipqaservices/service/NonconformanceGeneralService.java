@@ -1,4 +1,4 @@
-// LINT_TAG E73D773464C76E09CE66169DF9BE525A6A2C1B8958DCF425519D907AED9FE592
+// LINT_TAG 16F348623AA0B1AA65E8A5009936682F22249F794D42219DC4AF9222563FE600
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
@@ -982,8 +982,9 @@ public class NonconformanceGeneralService extends BaseDAO {
 
     public DayOfWeekDataResponseDTO deleteDayData(DeleteDayOfWeekRequestDTO request) {
         DayOfWeekDataResponseDTO response = new DayOfWeekDataResponseDTO();
-
-        nonconformanceGeneralDAO.deleteDayData(request.getDow(), request.getBusinessUnit());
+        List<String> businessUnitList = new ArrayList<>();
+        businessUnitList.add(request.getBusinessUnit())
+        nonconformanceGeneralDAO.deleteDayData(request.getDow(), businessUnitList);
         DayOfWeekRequestDTO dayOfWeekRequestDTO = new DayOfWeekRequestDTO();
         dayOfWeekRequestDTO.setBusinessUnit(request.getBusinessUnit());
         response = getDayOfWeekData(dayOfWeekRequestDTO);
