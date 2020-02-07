@@ -179,6 +179,7 @@
                                 <input type="checkbox"
                                     ng-change="vm.manufacturingPlanRequiredChanged()"
                                     ng-model="vm.domain.headerData.manufacturingPlanRequired"
+                                    ng-disabled="vm.isScreenReadOnly"
                                     ng-true-value="'yes'" 
                                     ng-false-value="'no'">{{vm.vari[0].MANUFACTURING_PLAN_REQUIRED_FIELD}}
                             </label>
@@ -200,6 +201,7 @@
                         <div class="row margin-btn-rows">
                             <div class="col-md-12">
                                 <label><span><input type="checkbox" ng-change="vm.dataChanged()"
+                                        ng-disabled="vm.isScreenReadOnly"
                                         ng-model="vm.itemMasterRecord.limitEditUserToChangeInventoryStatusOnly"
                                         ng-true-value="'T'" ng-false-value="'F'">{{vm.vari[0].LIMIT_EDIT_USER_TO_CHANGE_INVENTORY_STATUS_ONLY}}</span></label>
                             </div>
