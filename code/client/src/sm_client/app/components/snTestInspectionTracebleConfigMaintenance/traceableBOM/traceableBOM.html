@@ -188,7 +188,7 @@
                     <attachmentbar class="dropdown" 
                         settings="vm.commentsAttachSettings" 
                         save-parent="vm.commentAttachmentSaveEvent(attachmentGrp)" 
-                        ng-disabled="!vm.domain.newRecord">
+                        ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.newRecord">
                     </attachmentbar>
                 </div>
             </div>
