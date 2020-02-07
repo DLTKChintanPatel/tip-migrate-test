@@ -49,7 +49,7 @@
                     <label>{{vm.vari[0].PART_NUMBER}}</label>
                 </div>
                 <div class="col-sm-5">
-                    <input type="text" class="form-control" 
+                    <input type="text" class="form-control" maxlength="50" 
                         ng-model="vm.domain.currentSelectedRecord.ulPartNumber" 
                         ng-disabled="!vm.domain.newRecord"
                      name="none" autocomplete="off">
@@ -107,7 +107,7 @@
                     <label>{{vm.vari[0].DESIGN_REVISION}}</label>
                 </div>
                 <div class="col-sm-2">
-                    <input type="text" class="form-control" 
+                    <input type="text" class="form-control" maxlength="10" 
                         ng-model="vm.domain.currentSelectedRecord.ulPartRev"
                         ng-disabled="!vm.domain.newRecord"
                      name="none" autocomplete="off"  capitalize="true">
@@ -128,7 +128,7 @@
                     <label>{{vm.vari[0].WORK_ORDER}}</label>
                 </div>
                 <div class="col-sm-5">
-                    <input type="text" class="form-control" 
+                    <input type="text" class="form-control" maxlength="50" 
                         ng-model="vm.domain.currentSelectedRecord.workOrder"
                         ng-disabled="!vm.domain.newRecord || !vm.domain.currentSelectedRecord.ulPartNumber"
                      name="none" autocomplete="off">
@@ -230,7 +230,7 @@
                 <div class="row" style="margin-bottom: 10px !important;">
                     <div class="col-sm-12">
                         <label>{{vm.vari[0].PART_NUMBER}}</label>
-                        <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.ulPartNumber" name="none" autocomplete="off">
+                        <input type="text" maxlength="50" class="form-control" ng-model="vm.domain.currentSelectedRecord.ulPartNumber" name="none" autocomplete="off">
                         <!-- <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.ulPartNumber"> -->
                         <span ng-click="vm.openPartNumberFind()" list="partNumberMRUList" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);padding-top: 26px" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
@@ -243,14 +243,14 @@
                 <div class="row" style="margin-bottom: 10px !important;">
                     <div class="col-sm-6">
                         <label>{{vm.vari[0].DESIGN_REVISION}}</label>
-                        <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.ulPartRev" name="none" autocomplete="off">
+                        <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.currentSelectedRecord.ulPartRev" name="none" autocomplete="off">
                         <!-- <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.ulPartRev"> -->
                     </div>
                 </div>
                 <div class="row" style="margin-bottom: 10px !important;">
                     <div class="col-sm-12">
                         <label>{{vm.vari[0].WORK_ORDER}}</label>
-                        <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.workOrder" name="none" autocomplete="off">
+                        <input type="text" maxlength="50" class="form-control" ng-model="vm.domain.currentSelectedRecord.workOrder" name="none" autocomplete="off">
                         <!-- <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.workOrder"> -->
                         <span ng-click="vm.openWorkOrderFind()" list="workOrderMRUList" style="pointer-events: auto;cursor:pointer; left: calc(100% - 46px);padding-top: 26px" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
@@ -287,7 +287,7 @@
                 <div class="row" style="margin-bottom: 10px !important;">
                     <div class="col-sm-12">
                         <label>{{vm.vari[0].PART_NUMBER}}</label>
-                        <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.ulPartNumber" name="none" autocomplete="off">
+                        <input type="text" maxlength="50" class="form-control" ng-model="vm.domain.currentSelectedRecord.ulPartNumber" name="none" autocomplete="off">
                         <span ng-click="vm.openPartNumberFind()" list="partNumberMRUList" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);padding-top: 26px" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                             <datalist id="partNumberMRUList">
@@ -299,13 +299,13 @@
                 <div class="row" style="margin-bottom: 10px !important;">
                     <div class="col-sm-6">
                         <label>{{vm.vari[0].DESIGN_REVISION}}</label>
-                        <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.ulPartRev" name="none" autocomplete="off">
+                        <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.currentSelectedRecord.ulPartRev" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row" style="margin-bottom: 10px !important;">
                     <div class="col-sm-12">
                         <label>{{vm.vari[0].WORK_ORDER}}</label>
-                        <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.workOrder" name="none" autocomplete="off">
+                        <input type="text" maxlength="50" class="form-control" ng-model="vm.domain.currentSelectedRecord.workOrder" name="none" autocomplete="off">
                         <span ng-click="vm.openWorkOrderFind()" list="workOrderMRUList" style="pointer-events: auto;cursor:pointer; left: calc(100% - 46px);padding-top: 26px" class="form-control-feedback">
                             <i class="fa fa-ellipsis-v"></i>
                             <datalist id="workOrderMRUList">

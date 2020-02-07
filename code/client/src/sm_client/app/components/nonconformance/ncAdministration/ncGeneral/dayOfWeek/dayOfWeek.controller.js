@@ -1,4 +1,4 @@
-// LINT_TAG 7580790D6FC163A83AEE8EABA4C288D45C2E8BDC9FE98644A68CF5DB0D8A3107
+// LINT_TAG 399FF5EB2A2EDC90190E42CF6F691A290DE4B19BAEBD446284FD9EDE4ED2559A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -192,7 +192,7 @@ class DayOfWeekController extends ComponentController {
     }
 
     dataChanged() {
-        this.dayDataEdited = true
+        this.dayDataEdited = true;
         this.disabledNavigationBar = true;
     }
 
@@ -304,7 +304,7 @@ class DayOfWeekController extends ComponentController {
         return result;
     }
 
-    storingDayList(data){
+    storingDayList(data) {
         this.dayOfWeekListDataInDb = angular.copy(data.data.dayOfWeekList);
         this.dayOfWeekListData = angular.copy(data.data.dayOfWeekList);
         this.getWeekOffDays();

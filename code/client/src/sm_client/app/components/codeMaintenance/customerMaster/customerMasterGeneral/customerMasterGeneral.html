@@ -4,7 +4,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER}}">{{vm.vari[0].CUSTOMER}}</label><span class="required">*</span>
-                    <input type="text" class="form-control uppercase" ng-disabled="vm.screenViewOnly || vm.generalDataObj.GCustomerPk != 0" ng-change="vm.dataModified()" ng-model="vm.generalDataObj.customerNumber" name="none" autocomplete="off"><span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback" ng-if="!vm.screenViewOnly" ng-hide="vm.screenViewOnly || vm.generalDataObj.GCustomerPk != 0"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" maxlength="30" class="form-control uppercase" ng-disabled="vm.screenViewOnly || vm.generalDataObj.GCustomerPk != 0" ng-change="vm.dataModified()" ng-model="vm.generalDataObj.customerNumber" name="none" autocomplete="off"><span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback" ng-if="!vm.screenViewOnly" ng-hide="vm.screenViewOnly || vm.generalDataObj.GCustomerPk != 0"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
         </div>
@@ -12,7 +12,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER_NAME}}">{{vm.vari[0].CUSTOMER_NAME}}</label><span class="required">*</span>
-                    <input type="text" class="form-control" ng-disabled="vm.screenViewOnly" ng-change="vm.dataModified()" ng-model="vm.generalDataObj.customerName" name="none" autocomplete="off">
+                    <input type="text" maxlength="80" class="form-control" ng-disabled="vm.screenViewOnly" ng-change="vm.dataModified()" ng-model="vm.generalDataObj.customerName" name="none" autocomplete="off">
                 </div>
             </div>
         </div>
@@ -20,7 +20,7 @@
             <div class="col-md-4 col-sm-12">
                 <div class="equal-margin">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ENTERPRISE_IDENTIFIER}}">{{vm.vari[0].ENTERPRISE_IDENTIFIER}}</label>
-                    <input type="text" class="form-control uppercase" ng-disabled="vm.screenViewOnly" ng-change="vm.dataModified()" ng-model="vm.generalDataObj.enterpriseIdentifier" name="none" autocomplete="off">
+                    <input type="text" maxlength="10" class="form-control uppercase" ng-disabled="vm.screenViewOnly" ng-change="vm.dataModified()" ng-model="vm.generalDataObj.enterpriseIdentifier" name="none" autocomplete="off">
                 </div>
             </div>
         </div>
@@ -28,7 +28,7 @@
             <div class="col-md-2 col-sm-12">
                 <div class="equal-margin">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].HOST_CUSTOMER_ID}}">{{vm.vari[0].HOST_CUSTOMER_ID}}</label>
-                    <input type="text" class="form-control" ng-model="vm.generalDataObj.hostCustomerId" readonly name="none" autocomplete="off">
+                    <input type="text" maxlength="20" class="form-control" ng-model="vm.generalDataObj.hostCustomerId" readonly name="none" autocomplete="off">
                 </div>
             </div>
         </div>

@@ -57,7 +57,7 @@
                                     <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.restrictAccess">
                                 </div>
                                 <div class="col-md-10 col-sm-10" ng-if="vm.domain.currentSelectedRecord.restrictAccess == 'T'">
-                                    <input type="text" class="form-control" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.restrictAccessId" name="none" autocomplete="off">
+                                    <input type="text" maxlength="8" class="form-control" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.restrictAccessId" name="none" autocomplete="off">
                                     <span class="form-control-feedback" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);"
                                         ng-click="!vm.domain.viewOnly && vm.openLoginIdForm('restrictUser')"><i class="fa fa-ellipsis-v" /></span>
                                 </div>
@@ -69,7 +69,7 @@
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ORGANIZATION_NAME}}">{{vm.vari[0].ORGANIZATION_NAME}}</label>
                         </div>
                         <div class="col-sm-5 col-md-5" style="padding-left: 0;">
-                            <input type="text" class="form-control" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.organizationName" name="none" autocomplete="off">
+                            <input type="text" maxlength="50" class="form-control" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.organizationName" name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -88,7 +88,7 @@
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].LOGOUT_AFTER_SOME_TIME}}">{{vm.vari[0].LOGOUT_AFTER_SOME_TIME}}</label>
                         </div>
                         <div class="col-sm-3 col-md-3" style="padding-left: 0;">
-                            <input type="text" class="form-control" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.inactiveUserTime" name="none" autocomplete="off">
+                            <input type="text" maxlength="3" class="form-control" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.inactiveUserTime" name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -96,7 +96,7 @@
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].NOTIFY_ADMIN_ON_LOGOUT}}">{{vm.vari[0].NOTIFY_ADMIN_ON_LOGOUT}}</label>
                         </div>
                         <div class="col-sm-3 col-md-3 has-feedback" style="padding-left: 0;" >
-                            <input type="text" class="form-control" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.inactiveUserNotify" name="none" autocomplete="off">
+                            <input type="text" maxlength="8" class="form-control" ng-disabled="vm.domain.viewOnly" ng-change="vm.domain.recordIsEdited()" ng-model="vm.domain.currentSelectedRecord.inactiveUserNotify" name="none" autocomplete="off">
                             <span ng-click="!vm.domain.viewOnly && vm.openLoginIdForm('notifyUser')" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                         </div>
                     </div>

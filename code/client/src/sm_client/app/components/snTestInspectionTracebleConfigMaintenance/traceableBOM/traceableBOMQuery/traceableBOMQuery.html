@@ -16,7 +16,7 @@
                     <div class="row">
                         <div class="col-sm-12 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
-                            <input type="text" class="form-control uppercase" ng-model="vm.domain.query.ulPartNumber" name="none" autocomplete="off">
+                            <input type="text" maxlength="50" class="form-control uppercase" ng-model="vm.domain.query.ulPartNumber" name="none" autocomplete="off">
                             <span ng-click="vm.openUlPartNumberFind()" list="partNumberMRUList" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                                 <datalist id="partNumberMRUList">
@@ -28,13 +28,13 @@
                     <div class="row">
                         <div class="col-sm-6 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_REVISION}}">{{vm.vari[0].PART_REVISION}}</label>
-                            <input type="text" class="form-control" ng-model="vm.domain.query.ulPartRevision" name="none" autocomplete="off">
+                            <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.query.ulPartRevision" name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-6 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY}}</label>
-                            <input type="text" class="form-control" ng-model="vm.domain.query.ulRevisedBy" name="none" autocomplete="off">
+                            <input type="text" maxlength="8" class="form-control" ng-model="vm.domain.query.ulRevisedBy" name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="row">
@@ -52,19 +52,19 @@
                     <div class="row">
                         <div class="col-sm-6 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ALTERNATE}}">{{vm.vari[0].ALTERNATE}}</label>
-                            <input type="text" class="form-control" ng-model="vm.domain.query.ulAlternate" name="none" autocomplete="off">
+                            <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.query.ulAlternate" name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-6 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].HOST_ORG}}">{{vm.vari[0].HOST_ORG}}</label>
-                            <input type="text" class="form-control" ng-model="vm.domain.query.ulHostOrg" name="none" autocomplete="off">
+                            <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.query.ulHostOrg" name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-12 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
-                            <input type="text" class="form-control" ng-model="vm.domain.query.ulWorkOrder" capitalize="true" name="none" autocomplete="off">
+                            <input type="text" maxlength="50" class="form-control" ng-model="vm.domain.query.ulWorkOrder" capitalize="true" name="none" autocomplete="off">
                             <span ng-click="vm.openUlWorkOrderFind()" list="workOrderMRUList" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                                 <datalist id="workOrderMRUList">
@@ -76,13 +76,13 @@
                     <div class="row">
                         <div class="col-sm-6 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].BOM_CONFIGURATION_ID}}">{{vm.vari[0].BOM_CONFIGURATION_ID}}</label>
-                            <input type="text" class="form-control" ng-model="vm.domain.query.ulBomConfigId" name="none" autocomplete="off">
+                            <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.query.ulBomConfigId" name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-6 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_CRITICALITY_CODE}}">{{vm.vari[0].PART_CRITICALITY_CODE}}</label>
-                            <input type="text" class="form-control" ng-model="vm.domain.query.ulPartCriticalityCode" name="none" autocomplete="off">
+                            <input type="text" maxlength="15" class="form-control" ng-model="vm.domain.query.ulPartCriticalityCode" name="none" autocomplete="off">
                             <span ng-click="vm.openUlPartCriticalityFind()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
@@ -91,7 +91,7 @@
                     <div class="row">
                         <div class="col-sm-6 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PLANNER}}">{{vm.vari[0].PLANNER}}</label>
-                            <input type="text" class="form-control" ng-model="vm.domain.query.ulPlanner" name="none" autocomplete="off">
+                            <input type="text" maxlength="12" class="form-control" ng-model="vm.domain.query.ulPlanner" name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="row">
@@ -115,7 +115,7 @@
                     <div class="row">
                         <div class="col-sm-12 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
-                            <input type="text" class="form-control uppercase" ng-model="vm.domain.query.llPartNumber" name="none" autocomplete="off">
+                            <input type="text" maxlength="50" class="form-control uppercase" ng-model="vm.domain.query.llPartNumber" name="none" autocomplete="off">
                             <span ng-click="vm.openLlPartNumberFind()" list="partNumberMRUList" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                                 <datalist id="partNumberMRUList">
@@ -127,7 +127,7 @@
                     <div class="row">
                         <div class="col-sm-6 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PART_CRITICALITY_CODE}}">{{vm.vari[0].PART_CRITICALITY_CODE}}</label>
-                            <input type="text" class="form-control" ng-model="vm.domain.query.llPartCriticalityCode" name="none" autocomplete="off">
+                            <input type="text" maxlength="15" class="form-control" ng-model="vm.domain.query.llPartCriticalityCode" name="none" autocomplete="off">
                             <span ng-click="vm.openLlPartCriticalityFind()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
@@ -136,7 +136,7 @@
                     <div class="row">
                         <div class="col-sm-6 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PLANNER}}">{{vm.vari[0].PLANNER}}</label>
-                            <input type="text" class="form-control" ng-model="vm.domain.query.llplanner" name="none" autocomplete="off">
+                            <input type="text" maxlength="12" class="form-control" ng-model="vm.domain.query.llplanner" name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="row">
@@ -280,7 +280,7 @@
                     <div class="row">
                         <div class="col-sm-12 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PHANTOM_NEXT_ASSEMBLY}}">{{vm.vari[0].PHANTOM_NEXT_ASSEMBLY}}</label>
-                            <input type="text" class="form-control" ng-model="vm.domain.query.llPhantomNextAssembly" name="none" autocomplete="off">
+                            <input type="text" maxlength="50" class="form-control" ng-model="vm.domain.query.llPhantomNextAssembly" name="none" autocomplete="off">
                             <span ng-click="vm.openPhantomPartNumberFind()" style="pointer-events: auto;cursor:pointer; padding-right:20px;" class="form-control-feedback">
                                 <i class="fa fa-ellipsis-v"></i>
                             </span>
@@ -289,7 +289,7 @@
                     <div class="row">
                         <div class="col-sm-12 equal-margin has-feedback">
                             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ECP_NUMBER}}">{{vm.vari[0].ECP_NUMBER}}</label>
-                            <input type="text" class="form-control" ng-model="vm.domain.query.llEcpNumber" name="none" autocomplete="off">
+                            <input type="text" maxlength="30" class="form-control" ng-model="vm.domain.query.llEcpNumber" name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="row">

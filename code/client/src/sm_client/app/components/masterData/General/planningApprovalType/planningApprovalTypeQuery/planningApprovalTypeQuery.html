@@ -6,13 +6,13 @@
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 equal-margin">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].APPROVAL_TYPE}}">{{vm.vari[0].APPROVAL_TYPE}}</label>
-                            <input type="text" class="form-control uppercase"  ng-model="vm.domain.queryModel.approvalType">
+                            <input type="text" maxlength="50" class="form-control uppercase"  ng-model="vm.domain.queryModel.approvalType">
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 equal-margin">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                            <input type="text"  class="form-control" ng-model="vm.domain.queryModel.approvalDesc">
+                            <input type="text"  maxlength="240" class="form-control" ng-model="vm.domain.queryModel.approvalDesc">
                         </div>
                     </div>
                     <div class="row margin-btn-rows">

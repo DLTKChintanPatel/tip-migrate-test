@@ -3,7 +3,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_GROUP}}">{{vm.vari[0].PART_GROUP}}</label><span class="red-color" ng-hide="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.newRecord != true">*</span>
-                <input type="text" maxlength="10" id="partGroup" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.newRecord != true" class="form-control" ng-model="vm.record.partGroup" ng-change="vm.domain.recordIsEdited()" capitalize="true" name="partGroup" autocomplete="off">
+                <input type="text" maxlength="20" id="partGroup" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.newRecord != true" class="form-control" ng-model="vm.record.partGroup" ng-change="vm.domain.recordIsEdited()" capitalize="true" name="partGroup" autocomplete="off">
             </div>
         </div>
     </div>
@@ -12,7 +12,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                    <input type="text" maxlength="60" class="form-control" ng-model="vm.record.partGroupDesc" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off">
+                    <input type="text" maxlength="50" class="form-control" ng-model="vm.record.partGroupDesc" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off">
                 </div>
             </div>
         </div>
