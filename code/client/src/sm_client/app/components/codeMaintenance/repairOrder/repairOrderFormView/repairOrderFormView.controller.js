@@ -1,4 +1,4 @@
-// LINT_TAG 4CDCD59411CB3F8B465EAB6CA0B46C46B0B92D26161446101D6018433CAC74BE
+// LINT_TAG 6B98C7236C0AFE048E738BD1E908833EDB119536BDF2FC306A896EF750DA20CA
 'use strict';
 import RepairOrderController from '../repairOrder.controller';
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -75,7 +75,7 @@ class RepairOrderFormViewController extends RepairOrderController {
                 "useAutogenTraceInRi": "F",
                 "useProgramMrbAppr":   "F",
                 "RStatus":             "A",
-                "customerNumber":      self.userData.restrictCustomer ? this.userData.restrictCustomer : ""
+                "customerNumber":      self.userData.restrictCustomer ? self.userData.restrictCustomer : ""
             };
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
