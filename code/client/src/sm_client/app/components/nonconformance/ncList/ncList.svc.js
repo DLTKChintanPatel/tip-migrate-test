@@ -1,4 +1,4 @@
-// LINT_TAG 150476225EE9DA587720AB2B4BE389808A8881D8AFB0A9799B8EC822107E8A21
+// LINT_TAG B537C40820F06E6E5BA68A6D953649E566E8D549366717A10CE48BCC86C8B727
 'use strict';
 import $log from 'hlog';
 
@@ -484,6 +484,12 @@ class ncListService {
                 "dataField": 'ncFailChainLvl',
                 "dataType":  'number',
                 "caption":   lang.FAIL_CHAIN_LEVEL
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'binLocationCode',
+                "dataType":  'string',
+                "caption":   lang.BIN_LOCATION_CODE
             }
         ];
         return columns;
