@@ -1,4 +1,4 @@
-// LINT_TAG C84DB08E97ABB6D4FBD664D763F07A0E6613AF4AE993AF379B45AF16296D51E4
+// LINT_TAG 7525699645ABE733FEAAD99CE866D68D6F830E53FA955D17CB544A7B6BDFBCAD
 'use strict';
 import $log from 'hlog';
 // import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -354,8 +354,8 @@ class WOQueryController extends MasterDataController {
         this.dataObject.mdRoutingTemplateRev = "";
         this.dataObject.mdRoutingNum = "";
         this.dataObject.mdMRPRev = "";
-        this.dataObject.routingReleased = "";
-        this.dataObject.fromHost = "";
+        this.dataObject.routingReleased = true;
+        this.dataObject.fromHost = true;
         this.dataObject.mdWOTemplateUsed = "";
         this.dataObject.mdWOTemplateRev = "";
         this.dataObject.mdRoutingType = "";
@@ -365,6 +365,11 @@ class WOQueryController extends MasterDataController {
         this.dataObject.mdDateCompletionScheduledTo = null;
         this.dataObject.mdDateAddedToSystemFrom = null;
         this.dataObject.mdDateAddedToSystemTo = null;
+        this.dataObject.planNumber = "";
+        this.dataObject.planRevision = "";
+        this.dataObject.alternate = "";
+        this.dataObject.taskName = "";
+        this.dataObject.planningGroup = "";
     }
 
     selectAllOpenStatus() {
