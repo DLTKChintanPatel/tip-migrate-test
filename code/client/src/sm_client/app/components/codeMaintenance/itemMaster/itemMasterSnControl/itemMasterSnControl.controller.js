@@ -146,7 +146,7 @@ class ItemMasterSnControl extends ItemMasterController {
     }
 
     openPartFind () {
-        if (vm.isScreenReadOnly || vm.itemMasterRecord.serialNumberUniqueness != 'F') {
+        if (this.isScreenReadOnly || this.itemMasterRecord.serialNumberUniqueness != 'F') {
             return;
         }
         openPartNumberFindForm( this, true );

@@ -111,6 +111,7 @@ class CountryCodeController extends ComponentController {
                             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
                             this.removeFromGrid();
+                            this.setRecord(this.domain.currentCountryCodeGridResults[this.domain.currentRecordIndex]);
                         }
                     });
                 }
@@ -131,6 +132,7 @@ class CountryCodeController extends ComponentController {
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromGrid();
+                this.$state.go("app.codemaintenance.countrycode.countrycodelist", {}, { "reload": "app.codemaintenance.countrycode.countrycodelist" });
             }
         });
     }
@@ -144,7 +146,6 @@ class CountryCodeController extends ComponentController {
         } else if (this.domain.currentRecordIndex == this.domain.currentCountryCodeGridResults.length) {
             this.domain.currentRecordIndex--;
         }
-        this.setRecord(this.domain.currentCountryCodeGridResults[this.domain.currentRecordIndex]);
     }
 
     createNewCountryCode() {
