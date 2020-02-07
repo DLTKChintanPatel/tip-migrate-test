@@ -1,4 +1,4 @@
-// LINT_TAG D9E4CA89CE3A27AA57CEE4D027EB61D2918A45383D0DC2C279580B2ED4FF93BE
+// LINT_TAG EFFA2573B80AE50F6B4780650EC9CD4199E636182F0D8391F9A7D2799A72D257
 'use strict';
 import $log from 'hlog';
 import MasterDataController from '../masterData.controller';
@@ -6,7 +6,7 @@ import GridController from '../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../grid/grid.controller';
 
 class MDWorkOrderController extends MasterDataController {
-    constructor( dataService, mdworkorderdomain, mdWorkOrderService, $state, $stateParams, $q, $scope, $timeout, $location) {
+    constructor( dataService, mdworkorderdomain, mdWorkOrderService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService) {
         super("mdWorkOrder", dataService, mdworkorderdomain, mdWorkOrderService, $state, $stateParams, $q, $scope, $timeout);
         this.scope = $scope;
         this.location = $location;
@@ -15,6 +15,7 @@ class MDWorkOrderController extends MasterDataController {
         this.mdWorkOrderService = mdWorkOrderService;
         this.userData = this.dataService.getUser().getUserData();
         this.parentScope = $scope.$parent.$parent.vm;
+        this.messageDialogBoxService = messageDialogBoxService;
 
         if (this.objectIsEmpty(this.domain.mdSetup)) {
             this.getMdSetup();
@@ -307,27 +308,34 @@ class MDWorkOrderController extends MasterDataController {
     }
 
     reactiveWorkOrder() {
-        this.domain.selectedListRow.rstatus = "A";
-        let params = {
-            "businessUnit":    this.userData.businessUnit,
-            "isNew":           false,
-            "workOrderRecord": this.convertDatesForServer(this.domain.selectedListRow)
-        };
-        this.dataService.saveOrUpdateWorkOrderData(params).then(data => {
-            if (data.data.message) {
-                this.warningMessage = data.data.message;
-                angular.element("#workOrderDetailsWarningModal").modal("show");
-            } else {
-                if (this.domain.currentGridResults && this.domain.currentGridResults.length > 0) {
-                    let rowIndex = this.domain.currentGridResults.indexOf(this.domain.selectedListRow);
-                    if (rowIndex > -1) {
-                        this.domain.currentGridResults.splice(rowIndex, 1);
-                    }
+        let warningMessage = this.vari[0].REACTIVATE_CONFIRMATION_MESSAGE;
+        warningMessage = warningMessage.replace("%1%", this.vari[0].WORK_ORDER);
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.domain.selectedListRow.rstatus = "A";
+                    let params = {
+                        "businessUnit":    this.userData.businessUnit,
+                        "isNew":           false,
+                        "workOrderRecord": this.convertDatesForServer(this.domain.selectedListRow)
+                    };
+                    this.dataService.saveOrUpdateWorkOrderData(params).then(data => {
+                        if (data.data.message) {
+                            this.warningMessage = data.data.message;
+                            angular.element("#workOrderDetailsWarningModal").modal("show");
+                        } else {
+                            if (this.domain.currentGridResults && this.domain.currentGridResults.length > 0) {
+                                let rowIndex = this.domain.currentGridResults.indexOf(this.domain.selectedListRow);
+                                if (rowIndex > -1) {
+                                    this.domain.currentGridResults.splice(rowIndex, 1);
+                                }
+                            }
+                            this.domain.selectedListRow = {};
+                            this.$state.go("app.masterdata.mdworkorder.wolist");
+                        }
+                    });
                 }
-                this.domain.selectedListRow = {};
-                this.$state.go("app.masterdata.mdworkorder.wolist");
-            }
-        });
+            });
     }
 
     allowApprovalTab() {
