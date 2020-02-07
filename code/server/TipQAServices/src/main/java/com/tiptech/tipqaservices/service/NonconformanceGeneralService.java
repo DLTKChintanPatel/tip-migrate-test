@@ -983,7 +983,7 @@ public class NonconformanceGeneralService extends BaseDAO {
     public DayOfWeekDataResponseDTO deleteDayData(DeleteDayOfWeekRequestDTO request) {
         DayOfWeekDataResponseDTO response = new DayOfWeekDataResponseDTO();
         List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add(request.getBusinessUnit())
+        businessUnitList.add(request.getBusinessUnit());
         nonconformanceGeneralDAO.deleteDayData(request.getDow(), businessUnitList);
         DayOfWeekRequestDTO dayOfWeekRequestDTO = new DayOfWeekRequestDTO();
         dayOfWeekRequestDTO.setBusinessUnit(request.getBusinessUnit());
