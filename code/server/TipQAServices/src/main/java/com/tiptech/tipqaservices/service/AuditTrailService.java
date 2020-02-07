@@ -1,10 +1,10 @@
-// LINT_TAG EF9A153359960013D594005C47CEA2FD96C3D7D269FAAEFB6C910A89967CFE8F
+// LINT_TAG DDF23B3B6F513960FC2B5C894492EFDB4A88B07D840791AE06D69751ECE0C3D7
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AuditTrailDAO;
 import com.tiptech.tipqadatamodel.domain.AmRecordHist;
 import com.tiptech.tipqadatamodel.domain.AmResultHist;
-import com.tiptech.tipqadatamodel.domain.CaFollowupHist;
+import com.tiptech.tipqadatamodel.domain.CaAppr;
 import com.tiptech.tipqadatamodel.domain.CaSuprecPopDetailAudit;
 import com.tiptech.tipqadatamodel.domain.CaSuprecPopHeaderAudit;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlanHist;
@@ -93,6 +93,8 @@ public class AuditTrailService {
         //Corrective action audit trail config
         Map caHistTables = new LinkedHashMap();
         caHistTables.put(CorrectHist.class, "casn");
+        addMemoAttach(CorrectHist.class.getSimpleName(), "FOLLOW_UP_COMMENTS", "followupMtsn", "attachGrpFlw");
+        addMemoAttach(CorrectHist.class.getSimpleName(), "EFFECTIVENESS_COMMENTS", "effectMtsn", "effectAttachmentGrp");
         caHistTables.put(CalineDHist.class, "casn");
         addMemoAttach(CalineDHist.class.getSimpleName(), "DISCREPANCY_DESCRIPTION", "discrepMtsn", "attachmentGrp");
         addMemoAttach(CalineDHist.class.getSimpleName(), "ERA_COMMENTS", "eraMtsn", "eraAttachmentGrp");
@@ -102,9 +104,8 @@ public class AuditTrailService {
         addMemoAttach(CalineCaCoHist.class.getSimpleName(), "ROOT_CAUSE_ANALYSIS", "causeMtsn", "attachGrpCause");
         addMemoAttach(CalineCaCoHist.class.getSimpleName(), "CORRECTIVE_ACTION_DESCRIPTION", "correctMtsn", "attachGrpCa");
         addMemoAttach(CalineCaCoHist.class.getSimpleName(), "PREVENTIVE_ACTION_DESCRIPTION", "preventMtsn", "attachGrpPa");
-        caHistTables.put(CaFollowupHist.class, "casn");
-        addMemoAttach(CaFollowupHist.class.getSimpleName(), "FOLLOW_UP_COMMENTS", "followupMtsn", "attachGrpFlw");
-        addMemoAttach(CaFollowupHist.class.getSimpleName(), "EFFECTIVENESS_COMMENTS", "effectMtsn", "effectAttachmentGrp");
+        caHistTables.put(CaAppr.class, "casn");
+//        caHistTables.put(CaFollowupHist.class, "casn");
         caHistTables.put(CaTaskPlanHist.class, "casn");
         addMemoAttach(CaTaskPlanHist.class.getSimpleName(), "CA_PA_DESCRIPTION", "taskPlanMtsn", "attachGrpTaskPlan");
         addMemoAttach(CaTaskPlanHist.class.getSimpleName(), "FOLLOW_UP_COMMENTS", "followupMtsn", "attachGrpFollowup");
