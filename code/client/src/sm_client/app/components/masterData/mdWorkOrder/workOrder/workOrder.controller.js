@@ -1,4 +1,4 @@
-// LINT_TAG 210117978D01D0CD3E33537EFA2419F5BFE10AFA42F088C1A3D5362DFFC7FAEA
+// LINT_TAG BA12C15C42760A4DB22CC7DC05ABA6FD1CDFAD63844A8C656553906FF1565F5F
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -269,7 +269,7 @@ class WorkOrderController extends MasterDataController {
     }
 
     checkViewOnlyState() {
-        this.viewOnlyState = false;
+        this.viewOnlyState = this.domain.screenIsViewOnly;
         if (!this.domain.active && !this.domain.newRecord) {
             this.viewOnlyState = true;
         }
