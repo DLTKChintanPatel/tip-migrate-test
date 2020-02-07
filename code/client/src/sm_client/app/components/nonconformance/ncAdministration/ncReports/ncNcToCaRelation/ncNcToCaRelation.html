@@ -17,15 +17,15 @@
         </div>
         <div class="col-md-8 has-feedback">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOCATION_CODE}}">{{vm.vari[0].LOCATION_CODE}}</label>
-            <input type="text" class="form-control" ng-model="vm.record.locationCode" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            <input type="text" maxlength="130" class="form-control" ng-model="vm.record.locationCode" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
         </div>
         <div class="col-md-8 has-feedback">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
-            <input type="text" class="form-control" ng-model="vm.record.partNumber" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            <input type="text" maxlength="50" class="form-control" ng-model="vm.record.partNumber" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
         </div>
         <div class="col-md-8 has-feedback">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PROCESS_CODE}}">{{vm.vari[0].PROCESS_CODE}}</label>
-            <input type="text" class="form-control" ng-model="vm.record.processCode" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openProcessCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            <input type="text" maxlength="20" class="form-control" ng-model="vm.record.processCode" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openProcessCodeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
         </div>
     </div>
     <div class="row">

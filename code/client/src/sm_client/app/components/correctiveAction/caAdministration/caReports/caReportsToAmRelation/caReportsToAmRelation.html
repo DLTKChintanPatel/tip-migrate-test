@@ -19,7 +19,7 @@
                     <div class="col-md-6">
                         <label class="wrap-lablel"
                             ng-attr-title="{{vm.vari[0].CA_NUMBER}}">{{vm.vari[0].CA_NUMBER}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.caNumber" capitalize="true"
+                        <input type="text" maxlength="10" class="form-control" ng-model="vm.record.caNumber" capitalize="true"
                             name="none" autocomplete="off">
                     </div>
                     <div class="col-md-6" style="padding-top: 10px;">
@@ -32,7 +32,7 @@
                     <div class="col-md-6">
                         <label class="wrap-lablel"
                             ng-attr-title="{{vm.vari[0].LOCATION_CODE}}">{{vm.vari[0].LOCATION_CODE}}</label>
-                        <input type="text" class="form-control" ng-model="vm.record.caLocation" capitalize="true"
+                        <input type="text" maxlength="60" class="form-control" ng-model="vm.record.caLocation" capitalize="true"
                             name="none" autocomplete="off"><span ng-click="vm.openLocationFindForm()"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
                             class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
@@ -42,7 +42,7 @@
                     <div class="col-md-6">
                         <label class="wrap-lablel"
                             ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
-                        <input type="text" class="form-control" list="partNumberMRUList"
+                        <input type="text" maxlength="50" class="form-control" list="partNumberMRUList"
                             ng-model="vm.record.caPartNumber" capitalize="true" name="none" autocomplete="off"><span
                             ng-click="vm.openPartNumberFindForm()"
                             style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"

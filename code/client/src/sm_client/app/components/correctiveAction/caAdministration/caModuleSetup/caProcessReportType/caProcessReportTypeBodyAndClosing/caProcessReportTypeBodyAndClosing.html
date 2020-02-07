@@ -99,7 +99,7 @@
                         <label>{{vm.vari[0].AUTHOR}}</label>
                     </div>
                     <div class="col-sm-9 text-left">
-                        <input type="text" maxlength="225" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.author" ng-change="vm.dataModified()" name="none" autocomplete="off">
+                        <input type="text" maxlength="40" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-model="vm.domain.currentSelectedRecord.author" ng-change="vm.dataModified()" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row equal-margin">
@@ -115,7 +115,7 @@
                         <label>{{vm.vari[0].TITLE}}</label>
                     </div>
                     <div class="col-sm-9 text-left">
-                        <input type="text" maxlength="225" class="form-control" ng-model="vm.domain.currentSelectedRecord.authTitle" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" name="none" autocomplete="off">
+                        <input type="text" maxlength="60" class="form-control" ng-model="vm.domain.currentSelectedRecord.authTitle" ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly" name="none" autocomplete="off">
                     </div>
                 </div>
             </fieldset>

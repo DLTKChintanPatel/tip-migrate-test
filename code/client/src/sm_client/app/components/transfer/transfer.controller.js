@@ -115,17 +115,57 @@ class TransferController extends ComponentController {
         if ((this.userData.licenseInfo.nc && (this.userData.moduleId != this.enums.MODULE_NAME.SFE))) {
             if (this.userData.menuAccessMap.NCfrmNcProcess65 && url && url.searchParams) {
                 let state = url.searchParams.get("state");
-                if (state && state.includes("app.nonconformance")) {
-                    let params = {
-                        "ncsn": url.searchParams.get("ncsn")
-                    };
-                    if (state !== "" && params.ncsn !== "") {
-                        //url.search = "";
-                        //window.location.replace(url.href);
+                if (state.includes("app.nonconformance")) {
+                    let module = url.searchParams.get("module");
+                    if (module == "TC") {
+                        let query = url.searchParams.get("query") ? JSON.parse(url.searchParams.get("query")) : null;
+                        if (query) {
+                            let paramsToNC = { "data": { "params": query } } ;
+                            this.$state.go(state, paramsToNC, { "inherit": false });
+                            return;
+                        }
+                    } else {
+                        let params = {
+                            "ncsn": url.searchParams.get("ncsn")
+                        };
+                        if (state !== "" && params.ncsn !== "") {
+                            //url.search = "";
+                            //window.location.replace(url.href);
 
-                        //Clear the url-params by setting inherit to false
-                        this.$state.go(state, params, { "inherit": false });
-                        return;
+                            //Clear the url-params by setting inherit to false
+                            this.$state.go(state, params, { "inherit": false });
+                            return;
+                        }
+                    }
+                }
+            }
+
+            if (this.userData.menuAccessMap.RIfrmRIInspect2 && url && url.searchParams) {
+                let state = url.searchParams.get("state");
+                if (state.includes("app.receivinginspection")) {
+                    let module = url.searchParams.get("module");
+                    if (module == "TC") {
+                        let query = url.searchParams.get("query") ? JSON.parse(url.searchParams.get("query")) : null;
+                        if (query) {
+                            let paramsToRI = { "data": { "params": query } } ;
+                            this.$state.go(state, paramsToRI, { "inherit": false });
+                            return;
+                        }
+                    }
+                }
+            }
+
+            if (this.userData.menuAccessMap.IPfrmIpInspect4 && url && url.searchParams) {
+                let state = url.searchParams.get("state");
+                if (state.includes("app.ipinspect")) {
+                    let module = url.searchParams.get("module");
+                    if (module == "TC") {
+                        let query = url.searchParams.get("query") ? JSON.parse(url.searchParams.get("query")) : null;
+                        if (query) {
+                            let paramsToIP = { "data": { "params": query } } ;
+                            this.$state.go(state, paramsToIP, { "inherit": false });
+                            return;
+                        }
                     }
                 }
             }

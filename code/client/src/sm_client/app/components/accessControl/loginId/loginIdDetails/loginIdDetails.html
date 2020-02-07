@@ -73,7 +73,7 @@
                         <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].EMAIL}}">{{vm.vari[0].EMAIL}}</label>
                     </div>
                     <div class="col-sm-9 col-md-9" style="padding-left: 0;">
-                        <input type="text" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.email" name="none" autocomplete="off">
+                        <input type="text" class="form-control" maxlength="100" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.loginIdDataChenged()" ng-model="vm.domain.currentSelectedLoginIdDetail.email" name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row equal-margin">

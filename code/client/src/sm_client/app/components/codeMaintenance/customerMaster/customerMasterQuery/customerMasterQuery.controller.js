@@ -55,7 +55,7 @@ class CustomerMasterQueryController extends CustomerMasterController {
             "customerName":         this.domain.queryData.customerName,
             "city":                 this.domain.queryData.city,
             "state":                this.domain.queryData.state,
-            "county":               this.domain.queryData.county,
+            "country":              this.domain.queryData.country,
             "hostAddressId":        this.domain.queryData.hostAddressId,
             "appliesToFracas":      this.domain.queryData.appliesToFracas === false ? 'F' : this.domain.queryData.appliesToFracas === true ? "T" : null,
             "issuingAgencyCode":    this.domain.queryData.issuingAgencyCode,
