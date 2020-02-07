@@ -1,4 +1,4 @@
-// LINT_TAG 4B368B3680AE598B9825BD640265E2728429512A0C0435B255CA75E1A320EDD3
+// LINT_TAG 9CF7D9EF874167B761A667869B55F2805B74C75ADE5A352CD04C451CD76D38BC
 'use strict';
 import $log from 'hlog';
 import RepairOrderController from '../repairOrder.controller';
@@ -54,10 +54,10 @@ class RepairOrderQueryController extends RepairOrderController {
                 "customerNumber":       this.domain.queryData.customerNumber,
                 "serviceRequestNumber": this.domain.queryData.serviceRequestNumber,
                 "requestType":          this.domain.queryData.requestType,
-                "dateCreated":          this.domain.queryData.dateCreated,
-                "dateClosed":           this.domain.queryData.dateClosed,
-                "resolveByDate":        this.domain.queryData.resolveByDate,
-                "promiseDate":          this.domain.queryData.promiseDate,
+                "dateCreated":          this.dateToFrmtDate(this.domain.queryData.dateCreated),
+                "dateClosed":           this.dateToFrmtDate(this.domain.queryData.dateClosed),
+                "resolveByDate":        this.dateToFrmtDate(this.domain.queryData.resolveByDate),
+                "promiseDate":          this.dateToFrmtDate(this.domain.queryData.promiseDate),
                 "unitOfMeasure":        this.domain.queryData.unitOfMeasure,
                 "quantity":             this.domain.queryData.quantity,
                 "qtyReceived":          this.domain.queryData.qtyReceived,

@@ -1,4 +1,4 @@
-// LINT_TAG 8F0DFDA0279FAA7ED5BFE651451121F749A058E19ECE44A7A840E502B419CB5E
+// LINT_TAG 1FFF439550487D8EC523A701AB328A893290B9F41FE40265C0422D79269471DD
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -733,7 +733,7 @@ class OperationCodeDetailsController extends OperationCodeController {
     }
 
     disableCommonOperation() {
-        let disableCO = this.domain.isScreenReadOnly || this.operationRecord.planNumber || this.isPlanApproved;
+        let disableCO = this.screenIsViewOnly || this.operationRecord.planNumber || this.isPlanApproved;
         if (this.$state.current.name.includes('app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode')) {
             return this.isNew || disableCO;
         } else {

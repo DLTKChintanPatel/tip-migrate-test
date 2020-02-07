@@ -1,4 +1,4 @@
-// LINT_TAG 5E9EC01A727C8A0A93BF4D49C9F6BE783D061F75474BA25CAB76159EE6EBEDBE
+// LINT_TAG F4A03EB706B02349070F224554CD03F564F393991072D2D8636EC0AF13C1AFB9
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -16,6 +16,13 @@ class DataSegmentController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.dataSegmentService = datasegmentservice;
         this.vari = this.dataService.returnLanguage();
+
+        if ($stateParams && $stateParams.accessType) {
+            this.domain.accessType = $stateParams.accessType;
+            if (this.domain.accessType != "E") {
+                this.domain.viewOnly = true;
+            }
+        }
 
         if ( !this.vari ) {
             this.initLanguage( $timeout );

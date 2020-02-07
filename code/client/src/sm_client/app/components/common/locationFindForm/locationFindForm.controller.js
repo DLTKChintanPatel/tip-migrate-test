@@ -1,4 +1,4 @@
-// LINT_TAG 817CF508B13AB4DABF976B1372DB259527D29080BE1810F2DEAE95107175B409
+// LINT_TAG FB4FD0638B049333338F4A02323C9C30B3A8F009E46B6FAE45FF3655344FF802
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -7,6 +7,7 @@ import { openLoginIdFindForm } from '../loginIdFindForm/loginIdFindForm.controll
 var parentScope = {};
 var lookupParams = {};
 var multiSelect = false;
+var gridContainer = null;
 
 //Possible module types [AM,CA,CH,DM,GT,IP,NC,RI,SN,TM]
 
@@ -17,6 +18,7 @@ class LocationFindFormController {
         this.dataService = dataService;
         this.scope = $scope;
         this.locationListGridContainer = 'locationListGridContainer';
+        gridContainer = this.locationListGridContainer ;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.loginIdType = null;
@@ -78,6 +80,7 @@ class LocationFindFormController {
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
+            e.component.beginUpdate();
             superOnContentReady(e);
             if ( multiSelect ) {
                 getGridInstance( this.locationListGridContainer ).option( 'selection.mode', 'multiple' );
@@ -90,6 +93,7 @@ class LocationFindFormController {
                 e.component.selectRowsByIndexes(0);
                 this.locationRowData = e.component.getSelectedRowsData(0)[0];
             }
+            e.component.endUpdate();
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
@@ -355,6 +359,16 @@ export function openLocationFindForm(pageScope, params, selectionModeMultiple) {
         }
     } else {
         multiSelect = false;
+    }
+    if (gridContainer) {
+        var gridInst = getGridInstance( gridContainer );
+        if (gridInst) {
+            if ( multiSelect ) {
+                gridInst.option( 'selection.mode', 'multiple' );
+            } else {
+                gridInst.option( 'selection.mode', 'single' );
+            }
+        }
     }
 }
 

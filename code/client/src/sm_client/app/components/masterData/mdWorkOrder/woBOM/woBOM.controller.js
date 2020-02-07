@@ -1,3 +1,4 @@
+// LINT_TAG BAC6C866DD8D037C33BAAF906D5D54AB4C383CEB8848110D13FD92E6319031
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -17,7 +18,7 @@ class WOBOMController extends MasterDataController {
         this.parentScope = $scope.$parent.$parent.vm;
         this.woBOMGridContainer = 'woBOMGridContainer';
         this.woBOMGridCanEdit = this.gridCanEdit;
-        
+
         var self = this;
         if ( this.vari ) {
             this.woBOMGridConfig = this.listGetGridConfig( this );
@@ -53,7 +54,7 @@ class WOBOMController extends MasterDataController {
         this.activate();
     }
 
-    activate(){
+    activate() {
         super.activate();
         this.getWoBOM();
     }
@@ -83,11 +84,13 @@ class WOBOMController extends MasterDataController {
             'editing.allowDeleting': 'vm.gridcanedit',
             'editing.allowAdding':   'vm.gridcanedit',
         };
-        gridConfig.onContentReady = ( e ) => {
 
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            superOnContentReady(e, true);
         };
         gridConfig.onSelectionChanged = ( e ) => {
- 
+
         };
         gridConfig.onRowClick = ( e ) => {
 
@@ -101,28 +104,25 @@ class WOBOMController extends MasterDataController {
         return gridConfig;
     }
 
-
-    getWoBOM(){
-        if(this.domain.selectedListRow) {
+    getWoBOM() {
+        if (this.domain.selectedListRow) {
             let request = {
-                "workOrder": this.domain.selectedListRow.workOrder,
+                "workOrder":    this.domain.selectedListRow.workOrder,
                 "businessUnit": this.userData.businessUnit,
-                "partNumber":  this.domain.selectedListRow.partNumber
-            }
+                "partNumber":   this.domain.selectedListRow.partNumber
+            };
 
             this.woBOMService.getWoBOM(request)
                 .then(data => {
                     $log.info('Received: ', data);
                     if (data.message && data.messageType == 'ERROR') {
-                        self.$state.go('error', { data: data.message });
-                    } 
-                    else{
+                        self.$state.go('error', { "data": data.message });
+                    } else {
                         this.woBOMGridData = data.snBomLower;
                     }
-            });
+                });
         }
     }
-  
 }
 
 export default WOBOMController;

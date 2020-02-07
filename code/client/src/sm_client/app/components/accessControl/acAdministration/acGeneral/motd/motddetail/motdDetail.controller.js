@@ -1,4 +1,4 @@
-// LINT_TAG 2E680A542E5858914E59B6930582C1E2075F283983C217CFFB6161027FD66722
+// LINT_TAG D1EF24E27F0358B6817D0B8D6DFC401909D4C0299B8216DBDF42E1FEF7BFEAC2
 'use strict';
 import $log from 'hlog';
 import MotdController from '../motd.controller';
@@ -13,6 +13,8 @@ class MotdDetailController extends MotdController {
         this.motdDetailService = motdDetailService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.timeout = $timeout;
+        this.getCaPwadmin();
+        this.getNcPwadmin();
         let self = this;
         this.changeRecordTo(this.domain.selectedRow);
 
@@ -30,6 +32,44 @@ class MotdDetailController extends MotdController {
 
         $scope.$on('SAVE_MOTD_CHANGES', (event) => {
             this.saveData();
+        });
+    }
+
+    getCaPwadmin() {
+        let params = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.getCaPwAdmin(params).then(data => {
+            $log.info('get pwadmin: ', data);
+            if (data.data.message) {
+                let warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.caPwAdmin = data.data.caPwadmin;
+                if (this.caPwAdmin.modSpecificMotd != "T") {
+                    this.caModSpecificMotd = true;
+                }
+            }
+        });
+    }
+
+    getNcPwadmin() {
+        let params = {
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.getNcPwAdmin(params).then(data => {
+            $log.info('get pwadmin: ', data);
+            if (data.data.message) {
+                let warningMessage = this.vari[0][data.data.message] ? this.vari[0][data.data.message] : data.data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.ncPwAdmin = data.data.ncPwAdmin;
+                if (this.ncPwAdmin.modSpecificMotd != "T") {
+                    this.ncModSpecificMotd = true;
+                }
+            }
         });
     }
 

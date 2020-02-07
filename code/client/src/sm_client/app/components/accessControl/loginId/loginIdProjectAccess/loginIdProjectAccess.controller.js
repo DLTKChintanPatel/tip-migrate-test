@@ -1,4 +1,4 @@
-// LINT_TAG DAEC295CB67BAE42FF63285EC8DD2599C3339F5ED4B29D51A27DBFB9DAB7C3D3
+// LINT_TAG B5B935CE3E1EF18F1AC53C712430E9C675E485DDD47947FCA6BD0A226B7421C3
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -35,7 +35,7 @@ class loginIdProjectAccessController extends LoginIdController {
         this.loadData();
         this.setMenuItemAccess("ACtsProjAccess319");
         var self = this;
-        this.loginIdProjectAccessGridCanEdit = !(self.domain.isScreenReadOnly);
+        this.loginIdProjectAccessGridCanEdit = false;
         self.result = {};
         $scope.$on('tip:logout', () => {
             $log.info("loginIdProjectAccess tip:logout");
@@ -58,10 +58,9 @@ class loginIdProjectAccessController extends LoginIdController {
         $scope.$on('CANCEL_EDIT_MODE', this.cancelEditMode.bind(this));
 
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.loginIdProjectAccessGridData.slice(),
-            paginate: false
-        })
-
+            "store":    this.loginIdProjectAccessGridData.slice(),
+            "paginate": false
+        });
     }
 
     loadData() {
@@ -76,17 +75,17 @@ class loginIdProjectAccessController extends LoginIdController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
-        }
+            "enabled": true
+        };
         gridConfig.scrolling = {
-            mode: 'infinite'
-        }
+            "mode": 'infinite'
+        };
 
-        gridConfig.height = 500
+        gridConfig.height = 500;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results',
+            "dataSource":            'vm.results',
             "editing.allowUpdating": 'vm.gridcanedit'
-        }
+        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
@@ -104,7 +103,7 @@ class loginIdProjectAccessController extends LoginIdController {
                     e.component.selectRowsByIndexes(0);
                     self.projectAccessRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.projectAccessRowData) {
-                        this.domain.currentSelectedProjectAccessRecord = self.projectAccessRowData
+                        this.domain.currentSelectedProjectAccessRecord = self.projectAccessRowData;
                     }
                 } else {
                     this.changeSelectedRow();
@@ -123,30 +122,28 @@ class loginIdProjectAccessController extends LoginIdController {
                             if (!self.domain.firstLoad) {
                                 self.currentSelectedProjectAccessRecord = self.loginIdProjectAccessGridData[0];
                                 self.changeSelectedRow();
-                            }
-                            else {
+                            } else {
                                 self.domain.firstLoad = false;
                             }
                         });
                 }
             }
-        }
+        };
 
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-
-        }
+        };
 
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             this.domain.currentSelectedProjectAccessRecord = e.data;
             this.changeSelectedRow();
-        }
+        };
 
         gridConfig.stateStoring = initGridStateStoring(self, self.loginIdProjectAccessGridContainer, self.loginIdProjectAccessGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.loginIdProjectAccessGridContainer, self.loginIdProjectAccessGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
-        }
+        };
 
         return gridConfig;
     }
@@ -154,8 +151,8 @@ class loginIdProjectAccessController extends LoginIdController {
     loadLoginIdProjectAccess() {
         if (this.domain.currentSelectedLoginIdRecord && this.domain.currentSelectedLoginIdRecord.loginid) {
             const params = {
-                loginId: this.domain.currentSelectedLoginIdRecord.loginid,
-                businessUnit: this.domain.currentSelectedLoginIdRecord.businessUnit
+                "loginId":      this.domain.currentSelectedLoginIdRecord.loginid,
+                "businessUnit": this.domain.currentSelectedLoginIdRecord.businessUnit
             };
 
             this.loginIdProjectAccessService.getLoginIdProjectAccess(params)
@@ -203,7 +200,7 @@ class loginIdProjectAccessController extends LoginIdController {
             if (Array.isArray(this.domain.deletedProjectAccessList)) {
                 this.domain.deletedProjectAccessList.push(deletedProjectAccess);
             } else {
-                this.domain.deletedProjectAccessList = [deletedProjectAccess];
+                this.domain.deletedProjectAccessList = [ deletedProjectAccess ];
             }
         }
 
@@ -225,8 +222,7 @@ class loginIdProjectAccessController extends LoginIdController {
         this.dataModified();
     }
 
-    projectFindFormGridClickOK([data]) {
-
+    projectFindFormGridClickOK([ data ]) {
         this.dataService.getCurrentDBTime().then(result => {
             const isDuplicate = this.loginIdProjectAccessGridData &&
                 this.loginIdProjectAccessGridData.some(row => row.project === data.project);
@@ -238,21 +234,21 @@ class loginIdProjectAccessController extends LoginIdController {
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 const newProjectAccess = {
-                    project: data.project,
-                    contract: data.contract,
-                    whoModified: this.dataService.getUser().getUserData().loginId,
-                    dateModified: result.data.currentDate,
-                    priorityRating: data.priorityRating,
-                    new: true,
-                    rStatus: this.domain.currentBusinessUnitDetail.projectAccess == "D"? "I" :"A",
-                    loginId: this.domain.currentSelectedLoginIdRecord.loginid,
-                    businessUnit: this.domain.currentSelectedLoginIdRecord.businessUnit
+                    "project":        data.project,
+                    "contract":       data.contract,
+                    "whoModified":    this.dataService.getUser().getUserData().loginId,
+                    "dateModified":   result.data.currentDate,
+                    "priorityRating": data.priorityRating,
+                    "new":            true,
+                    "rStatus":        this.domain.currentBusinessUnitDetail.projectAccess == "D" ? "I" : "A",
+                    "loginId":        this.domain.currentSelectedLoginIdRecord.loginid,
+                    "businessUnit":   this.domain.currentSelectedLoginIdRecord.businessUnit
                 };
 
                 if (Array.isArray(this.domain.newProjectAccessList)) {
                     this.domain.newProjectAccessList.push(newProjectAccess);
                 } else {
-                    this.domain.newProjectAccessList = [newProjectAccess];
+                    this.domain.newProjectAccessList = [ newProjectAccess ];
                 }
 
                 // if (!this.loginIdProjectAccessGridData.length) {
@@ -280,25 +276,21 @@ class loginIdProjectAccessController extends LoginIdController {
         gridConfig.height = 350;
         gridConfig.stateStoring = initGridStateStoring(self, self.projectHistoryGridContainer, self.projectHistoryGridGenericName);
         gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(
-                e,
+            getToolBarConfig(e,
                 self,
                 self.projectHistoryGridContainer,
                 self.projectHistoryGenericName,
                 self.gridConfigList,
-                self.vari[0]
-            );
-        }
+                self.vari[0]);
+        };
         return gridConfig;
     }
-
-
 
     openAuditTrailModal() {
         this.projectHistoryGridConfig = this.getAuditTrailGridConfig();
         const params = {
-            loginId: this.domain.currentSelectedLoginIdRecord.loginid,
-            businessUnit: this.domain.currentSelectedLoginIdRecord.businessUnit
+            "loginId":      this.domain.currentSelectedLoginIdRecord.loginid,
+            "businessUnit": this.domain.currentSelectedLoginIdRecord.businessUnit
         };
         this.projectHistoryData = [];
         this.loginIdProjectAccessService.getLoginIdProjectAccessAuditTrail(params).then(data => {
@@ -318,28 +310,24 @@ class loginIdProjectAccessController extends LoginIdController {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.loginIdProjectAccessService.getAllBusinessUnitsGridColumns(this.vari[0]);
         gridConfig.height = 350;
-        gridConfig.stateStoring = initGridStateStoring(
-            this,
+        gridConfig.stateStoring = initGridStateStoring(this,
             this.allBusinessUnitsGridContainer,
-            this.allBusinessUnitsGridGenericName
-        );
+            this.allBusinessUnitsGridGenericName);
         gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(
-                e,
+            getToolBarConfig(e,
                 this,
                 this.allBusinessUnitsGridContainer,
                 this.allBusinessUnitsGenericName,
                 this.gridConfigList,
-                this.vari[0]
-            );
-        }
+                this.vari[0]);
+        };
         return gridConfig;
     }
 
     openAllBusinessUnitsModal() {
         this.allBusinessUnitsGridConfig = this.getAllBusinessUnitsGridConfig();
         const params = {
-            loginId: this.domain.currentSelectedLoginIdRecord.loginid
+            "loginId": this.domain.currentSelectedLoginIdRecord.loginid
         };
         this.allBusinessUnitsData = [];
         this.loginIdProjectAccessService.getLoginIdProjectAccessAllBusinessUnits(params).then(data => {
@@ -404,11 +392,10 @@ class loginIdProjectAccessController extends LoginIdController {
         this.loadLoginIdProjectAccess();
     }
 
-    projectAccessChanged(){
+    projectAccessChanged() {
         this.domain.currentBusinessUnitDataModified = true;
         this.dataModified();
     }
-
 }
 
 export default loginIdProjectAccessController;

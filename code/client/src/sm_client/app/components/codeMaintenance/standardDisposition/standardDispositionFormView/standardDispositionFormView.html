@@ -3,7 +3,7 @@
         <div class="col-lg-6 col-md-12 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="120" ng-disabled="vm.domain.viewOnly || !vm.domain.newRecord || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit" class="form-control" ng-model="vm.record.shortDesc" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off">
+                <input type="text" maxlength="30" ng-disabled="vm.domain.viewOnly || !vm.domain.newRecord || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit" class="form-control" ng-model="vm.record.shortDesc" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off">
             </div>
         </div>
     </div>

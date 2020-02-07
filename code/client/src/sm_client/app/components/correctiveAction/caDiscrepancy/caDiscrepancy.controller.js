@@ -1,4 +1,4 @@
-// LINT_TAG 52903AFE65B3E6766F9FEE1037A992A715FF8BD648C197E2DBE875428F8AF32E
+// LINT_TAG 3F61C6215F2B27B13A38D824486ACF506AEEB82200F82BE8DFA18261097B4D4F
 
 'use strict';
 import $log from 'hlog';
@@ -790,7 +790,7 @@ class caDiscrepancyController extends CorrectiveActionController {
 
             this.setElementState( "descriptionText", "F", "O", caType.mustEnterDiscrepancyDesc == "P" ? "T" : "F", this.caType.editDiscDescOnDiscrepTab );
             this.setElementState( "d2ProblemDefined", "F", this.caType.typeStyle == "T" ? "O" : "D", "F" );
-            this.setElementState( "dateContainmentDue", this.domain.getCaPwadmin().allowDateContainEdit != 'T', "O", "F" );
+            this.setElementState( "dateContainmentDue", this.caPwadmin.allowDateContainEdit == "F" ? "T" : "F", "O", "F" );
             this.setElementState( "caCategory", caType.lockCategoryFld, caType.categoryValidate, caType.fillCatNew, this.caType.editCatOnDiscrepTab );
             this.setElementState( "processCode", caType.lockProcessFld, caType.processValidate, caType.fillPcNew, this.caType.editProcessOnDiscrepTab );
             this.setElementState( "defectLocation", caType.lockDefLocFld, caType.defLocValidate, "F", this.caType.editDefLocOnDiscrepTab );
@@ -798,15 +798,16 @@ class caDiscrepancyController extends CorrectiveActionController {
                 this.setElementState( "containmentText", "F", "O", caType.mustEnterContainmentText );
             }
             if ( caType.useRiskAssessment === 'T' ) {
-                this.setElementState( "riskAssessmentLevel", "F", "O", "T" );
+                this.setElementState( "riskAssessmentLevel", this.caPwadmin.allowEditRiskAssessment == "F" ? "T" : "F", "O", "T" );
+                this.setElementState( "riskCompleted", this.caPwadmin.allowEditRiskAssessment == "F" ? "T" : "F", "O", "F" );
             }
             setTimeout(() =>{
                 $('#descriptionText').attr('contenteditable', !this.lookUpUIElementById["descriptionText"].isReadOnly);
                 $('#containmentText').attr('contenteditable', !this.lookUpUIElementById["containmentText"].isReadOnly);
             });
         }
-        this.setElementState( "eraText", "F", "O", "F" );
-        this.setElementState( "riskAssessmentText", "F", "O", "F" );
+        this.setElementState( "eraText", "F", "O", "F" );  
+        this.setElementState( "riskAssessmentText", this.caPwadmin.allowEditRiskAssessment == "F" ? "T" : "F", "O", "F" );
         setTimeout(() =>{
             $('#eraText').attr('contenteditable', !this.lookUpUIElementById["eraText"].isReadOnly);
             $('#riskAssessmentText').attr('contenteditable', !this.lookUpUIElementById["riskAssessmentText"].isReadOnly);

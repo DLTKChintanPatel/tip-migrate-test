@@ -98,11 +98,11 @@
                         <div class="col-md-3 col-sm-9">
                             <div class="col-sm-6" style="padding: 0;">
                                 <label >{{vm.vari[0].LINE_QUANTITY}}</label>
-                                <input id="lineQty" type="number" class="form-control input-sm" ng-model="vm.newNcLines[0].lineQty" ng-class="[{'required-field': vm.redBorder['lineQty']}]" ng-change="vm.setChanged()"/>
+                                <input id="lineQty" type="number" class="form-control input-sm" ng-model="vm.newNcLines[0].lineQty" ng-class="[{'required-field': vm.redBorder['lineQty']}]" ng-change="vm.setChanged()" min="0"/>
                             </div>
                             <div class="col-sm-6" style="padding: 0;">
                                 <label >{{vm.vari[0].DEFECT_QTY}}</label><span ng-show="vm.typeCode.forceDefectQty == 'T'" class="required">*</span>
-                                <input id="defectQty" type="number" class="form-control input-sm" ng-model="vm.newNcLines[0].defectQty" ng-class="[{'required-field': vm.redBorder['defectQty']}]" ng-change="vm.setChanged()"/>
+                                <input id="defectQty" type="number" class="form-control input-sm" ng-model="vm.newNcLines[0].defectQty" ng-class="[{'required-field': vm.redBorder['defectQty']}]" ng-change="vm.setChanged()" min="0"/>
                             </div>
                         </div>
                     </div>
@@ -298,15 +298,15 @@
                         </div>
                         <div class="col-md-2 col-sm-6" >
                             <label >{{vm.vari[0].LOT_QTY}}</label>
-                            <input id="ncLotQty" type="number" class="form-control input-sm" ng-model="vm.newNc.ncLotQty" ng-class="[{'required-field': vm.redBorder['ncLotQty']}]" ng-change="vm.setChanged()"/>
+                            <input id="ncLotQty" type="number" class="form-control input-sm" ng-model="vm.newNc.ncLotQty" ng-class="[{'required-field': vm.redBorder['ncLotQty']}]" ng-change="vm.setChanged()" min="0" />
                         </div>
                         <div class="col-md-2 col-sm-6" >
                             <label >{{vm.vari[0].QUANTITY_INSPECTED}}</label><span ng-show="vm.typeCode.forceInspectQty == 'T'" class="required">*</span>
-                            <input id="ncQtyInsp" type="number" class="form-control input-sm" ng-model="vm.newNc.ncQtyInsp" ng-class="[{'required-field': vm.redBorder['ncQtyInsp']}]" ng-change="vm.setChanged()"/>
+                            <input id="ncQtyInsp" type="number" class="form-control input-sm" ng-model="vm.newNc.ncQtyInsp" ng-class="[{'required-field': vm.redBorder['ncQtyInsp']}]" ng-change="vm.setChanged()" min="0"/>
                         </div>
                         <div class="col-md-2 col-sm-6" >
                             <label >{{vm.vari[0].QTY_NC}}</label>
-                            <input id="ncQtyNc" type="number" class="form-control input-sm" ng-model="vm.newNc.ncQtyNc" ng-class="[{'required-field': vm.redBorder['ncQtyNc']}]" ng-change="vm.setChanged()"/>
+                            <input id="ncQtyNc" type="number" class="form-control input-sm" ng-model="vm.newNc.ncQtyNc" ng-class="[{'required-field': vm.redBorder['ncQtyNc']}]" ng-change="vm.setChanged()" min="0" />
                         </div>
                     </div>
                     <div class="row">

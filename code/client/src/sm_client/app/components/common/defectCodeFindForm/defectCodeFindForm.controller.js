@@ -1,4 +1,4 @@
-// LINT_TAG 6DEC3A10D78D8D80B10666582ACC607A2C6002C13B9AF7D2FD535AF8148B3996
+// LINT_TAG 7C3019B05AF102A750C26F01C487A40F1E79EF605DC124A28F0B6247E0C7163F
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -7,6 +7,7 @@ var parentScope = {};
 var moduleType = "";
 var self = {};
 var multiSelect = false;
+var gridContainer = null;
 class DefectCodeFindFormController {
     constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
         this.name = 'defectCodeFindForm';
@@ -14,6 +15,7 @@ class DefectCodeFindFormController {
         this.scope = $scope;
         this.timeout = $timeout;
         this.defectCodeListGridContainer = 'defectCodeListGridContainer';
+        gridContainer = this.defectCodeListGridContainer;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
@@ -343,6 +345,16 @@ export function openDefectCodeFindForm(pageScope, type,  selectionModeMultiple) 
         }
     } else {
         multiSelect = false;
+    }
+    if (gridContainer) {
+        var gridInst = getGridInstance( gridContainer );
+        if (gridInst) {
+            if ( multiSelect ) {
+                gridInst.option( 'selection.mode', 'multiple' );
+            } else {
+                gridInst.option( 'selection.mode', 'single' );
+            }
+        }
     }
     angular.element('#defectCodeQuery').trigger('click');
 }

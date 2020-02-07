@@ -54,7 +54,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-12 col-sm-12 has-feedback">
-                        <label>{{vm.vari[0].PART_FAMILY}} </label><span> <input type="text" maxlength="50" ng-blur="vm.validatePnFamily()" id="partFamily" class="form-control" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.itemMasterRecord.serialNumberUniqueness != 'F'"  ng-model="vm.itemMasterRecord.partFamily" capitalize="true" name="partFamily" autocomplete="off"><span ng-click="vm.openPartFind()" ng-disabled="vm.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
+                        <label>{{vm.vari[0].PART_FAMILY}} </label><span> <input type="text" maxlength="50" ng-blur="vm.validatePnFamily()" id="partFamily" class="form-control" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.itemMasterRecord.serialNumberUniqueness != 'F'"  ng-model="vm.itemMasterRecord.partFamily" capitalize="true" name="partFamily" autocomplete="off"><span ng-click="vm.openPartFind()" ng-hide="vm.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">

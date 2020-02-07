@@ -1,4 +1,4 @@
-// LINT_TAG 5A6817E91B3530B7231262941532DD50F93E48E10C381D59D181FB94A8128D6C
+// LINT_TAG 9411F1F8CF78F12CE40BAE73BD763CCB19C8F74B1644D87C19ED23556F6E8012
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -42,7 +42,12 @@ class OperationCodeQueryController extends OperationCodeController {
             "S": this.vari[0].SIMPLE_TEST_INSPECTION,
             "N": this.vari[0].NORMAL_MANUFACTURING,
         };
-        this.reqSfeWitnessList = [ '', 'N', 'M', 'P' ];
+        this.reqSfeWitnessList = [
+            { "value": '', "name": '' },
+            { "value": 'N', "name": this.vari[0].NMP_NO_MESSAGE },
+            { "value": 'M', "name": this.vari[0].WARNING_MESSAGE },
+            { "value": 'P', "name": this.vari[0].PREVENT_MESSAGE }
+        ];
         this.launchExternalType = "";
         this.activeRecords = true;
         this.appliesToIp = undefined;
@@ -65,6 +70,9 @@ class OperationCodeQueryController extends OperationCodeController {
         this.domain.deleteDisable = true;
         this.domain.createNewDisable = false;
         this.allowProcessPreReleaseTcm = undefined;
+        this.reqSfeWitness = "";
+        this.planNumber = undefined;
+        this.commonOperation = undefined;
     }
 
     performQuery() {

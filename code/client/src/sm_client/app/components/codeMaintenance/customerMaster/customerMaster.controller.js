@@ -1,4 +1,4 @@
-// LINT_TAG 8D3A3B7D710341A7395443998F9A105BFD5DC9EBF8BFD7A179BD324FF2176FBC
+// LINT_TAG 7841995DF55D02DE4A378D86F49441F8E8A291AFC232EC5FDCA6650F2D88584F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -151,38 +151,40 @@ class CustomerMasterController extends ComponentController {
     }
 
     loadCustomerSiteData(onClick) {
-        $log.info('loadCustomerSiteData');
-        let params = {
-            "customerNumber": this.domain.currentSelectedRecord.customerNumber,
-            "RStatus":        this.domain.currentSelectedRecord.RStatus,
-            "businessUnit":   this.userData.businessUnit
-        };
-        this.dataService.getCustomerSites(params)
-            .then(data => {
-                $log.info('getCustomerSites: ', data);
-                if (data.data.message) {
-                    this.customerScope.$emit("SET_WARNING_MESS", data.data.message);
-                    angular.element('#warningMess').modal('show');
-                } else {
-                    this.domain.selectedCustomerSiteData = data.data.customerSitesData;
-                    this.domain.selectedCustomerPartRel = data.data.customerPartNumberRel;
-                    if (onClick) {
-                        if (this.userData.menuAccessMap.MDtsGCustGeneral964) {
-                            this.navToGeneralTab();
-                        } else if (this.userData.menuAccessMap.MDtsGCustAddress964) {
-                            this.$state.go('app.codemaintenance.customermaster.customermasteraddress');
-                        } else if (this.userData.menuAccessMap.MDtsGCustContact964) {
-                            this.$state.go('app.codemaintenance.customermaster.customermastercontact');
-                        } else if (this.userData.menuAccessMap.MDtsGCustPartRel964) {
-                            this.$state.go('app.codemaintenance.customermaster.customermasterpartnumber');
-                        } else {
-                            this.navToQueryTab();
-                        }
+        if (this.domain.currentSelectedRecord) {
+            $log.info('loadCustomerSiteData');
+            let params = {
+                "customerNumber": this.domain.currentSelectedRecord.customerNumber,
+                "RStatus":        this.domain.currentSelectedRecord.RStatus,
+                "businessUnit":   this.userData.businessUnit
+            };
+            this.dataService.getCustomerSites(params)
+                .then(data => {
+                    $log.info('getCustomerSites: ', data);
+                    if (data.data.message) {
+                        this.customerScope.$emit("SET_WARNING_MESS", data.data.message);
+                        angular.element('#warningMess').modal('show');
                     } else {
-                        this.customerScope.$broadcast('CUSTOMER_CHANGED');
+                        this.domain.selectedCustomerSiteData = data.data.customerSitesData;
+                        this.domain.selectedCustomerPartRel = data.data.customerPartNumberRel;
+                        if (onClick) {
+                            if (this.userData.menuAccessMap.MDtsGCustGeneral964) {
+                                this.navToGeneralTab();
+                            } else if (this.userData.menuAccessMap.MDtsGCustAddress964) {
+                                this.$state.go('app.codemaintenance.customermaster.customermasteraddress');
+                            } else if (this.userData.menuAccessMap.MDtsGCustContact964) {
+                                this.$state.go('app.codemaintenance.customermaster.customermastercontact');
+                            } else if (this.userData.menuAccessMap.MDtsGCustPartRel964) {
+                                this.$state.go('app.codemaintenance.customermaster.customermasterpartnumber');
+                            } else {
+                                this.navToQueryTab();
+                            }
+                        } else {
+                            this.customerScope.$broadcast('CUSTOMER_CHANGED');
+                        }
                     }
-                }
-            });
+                });
+        }
     }
 
     prevRecord() {
