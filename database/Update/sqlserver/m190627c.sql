@@ -11,7 +11,7 @@
 
 DECLARE @filename varchar(10)
 DECLARE @res int
-select @filename = 'm190508c'
+select @filename = 'm190627c'
 
 execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.9';
 if @res = 1
