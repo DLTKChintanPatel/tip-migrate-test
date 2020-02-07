@@ -45,6 +45,7 @@ class caVoidFormController extends caVoidController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
+                "maxlength":      10,
                 "bindValue":      "canumber"
             },
             {
@@ -57,6 +58,7 @@ class caVoidFormController extends caVoidController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
+                "maxlength":      10,
                 "bindValue":      "canumber"
             },
             {
@@ -69,6 +71,7 @@ class caVoidFormController extends caVoidController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
+                "maxlength":      2,
                 "bindValue":      "caRev"
             },
             {
@@ -81,6 +84,7 @@ class caVoidFormController extends caVoidController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
+                "maxlength":      3,
                 "bindValue":      "caStatus"
             },
             {
@@ -129,6 +133,7 @@ class caVoidFormController extends caVoidController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
+                "maxlength":      10,
                 "bindValue":      "caWhoResp"
             },
             {
@@ -141,6 +146,7 @@ class caVoidFormController extends caVoidController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
+                "maxlength":      50,
                 "bindValue":      "workOrder"
             },
             {
@@ -153,6 +159,7 @@ class caVoidFormController extends caVoidController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
+                "maxlength":      50,
                 "bindValue":      "caRecNum"
             },
             {
@@ -165,6 +172,7 @@ class caVoidFormController extends caVoidController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
+                "maxlength":      255,
                 "bindValue":      "caSummary"
             },
             {
@@ -177,6 +185,7 @@ class caVoidFormController extends caVoidController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
+                "maxlength":      20,
                 "bindValue":      "caPo"
             },
             {
@@ -213,6 +222,7 @@ class caVoidFormController extends caVoidController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
+                "maxlength":      50,
                 "bindValue":      "caSupPn"
             },
             {
@@ -225,6 +235,7 @@ class caVoidFormController extends caVoidController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
+                "maxlength":      50,
                 "bindValue":      "caPn"
             },
             {

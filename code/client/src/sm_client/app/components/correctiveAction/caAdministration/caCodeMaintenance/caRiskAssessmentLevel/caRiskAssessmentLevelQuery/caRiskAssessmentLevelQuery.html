@@ -14,7 +14,7 @@
         <div class="col-md-4 col-sm-6">
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].RISK_ASSESSMENT_LEVEL}}">{{vm.vari[0].RISK_ASSESSMENT_LEVEL}}</label>
-                <input type="text" class="form-control" ng-model="vm.domain.queryData.riskAssessmentLevel" capitalize="true" ng-enter="vm.performQuery()" name="none" autocomplete="off">
+                <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.riskAssessmentLevel" capitalize="true" ng-enter="vm.performQuery()" name="none" autocomplete="off">
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>

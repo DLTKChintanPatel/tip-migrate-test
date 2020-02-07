@@ -2,32 +2,32 @@
     <div class="row">
         <div class="equal-margin col-md-6 col-sm-12">
             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].EXPORT_LICENSE}}">{{vm.vari[0].EXPORT_LICENSE}}</label>
-            <input type="text" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportLicense" ng-disabled="vm.isScreenReadOnly" capitalize="true" name="none" autocomplete="off">
+            <input type="text" maxlength="20" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportLicense" ng-disabled="vm.isScreenReadOnly" capitalize="true" name="none" autocomplete="off">
         </div>
     </div>
     <div class="row">
         <div class="equal-margin col-md-8 col-sm-12">
             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-            <input type="text" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportLicenseDesc" ng-disabled="vm.isScreenReadOnly" autocomplete="off"  name="none"/>
+            <input type="text" maxlength="60" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportLicenseDesc" ng-disabled="vm.isScreenReadOnly" autocomplete="off"  name="none"/>
         </div>
     </div>
     <div class="row">
         <div class="equal-margin col-md-6 col-sm-12">
             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].ISSUING_AGENCY}}">{{vm.vari[0].ISSUING_AGENCY}}</label>
-            <input type="text" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportAgency" ng-disabled="vm.isScreenReadOnly" autocomplete="off"  name="none"/>
+            <input type="text" maxlength="15" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportAgency" ng-disabled="vm.isScreenReadOnly" autocomplete="off"  name="none"/>
         </div>
     </div>
     <div class="row">
         <div class="equal-margin col-md-4 col-sm-12">
             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].DESTINATION_COUNTRY}}">{{vm.vari[0].DESTINATION_COUNTRY}}</label>
-            <input type="text" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportDestCountry" ng-disabled="vm.isScreenReadOnly" autocomplete="off"  name="none"/>
+            <input type="text" maxlength="3" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.exportDestCountry" ng-disabled="vm.isScreenReadOnly" autocomplete="off"  name="none"/>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].EXPORT_CLASSIFICATION_US}}">{{vm.vari[0].EXPORT_CLASSIFICATION_US}}</label>
-                <input type="text" class="form-control  has-feedback" maxlength="50" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly"
+                <input type="text" maxlength="50" class="form-control  has-feedback" maxlength="50" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly"
                     ng-model="vm.domain.currentSelectedRecord.exportClassificationUs"  capitalize="true"
                     name="none" autocomplete="off"><span ng-disabled="vm.isScreenReadOnly" ng-click="vm.openExportClassificationUsFind()"
                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px); margin-top: -5px"
@@ -41,7 +41,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].EXPORT_CLASSIFICATION_UK}}">{{vm.vari[0].EXPORT_CLASSIFICATION_UK}}</label>
-                <input type="text" class="form-control  has-feedback" maxlength="50" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly"
+                <input type="text" maxlength="50" class="form-control  has-feedback" maxlength="50" ng-change="vm.dataModified()" ng-disabled="vm.isScreenReadOnly"
                     ng-model="vm.domain.currentSelectedRecord.exportClassificationUk"  capitalize="true"
                     name="none" autocomplete="off"><span ng-disabled="vm.isScreenReadOnly" ng-click="vm.openExportClassificationUkFind()"
                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 36px); margin-top: -5px"
@@ -87,7 +87,7 @@
     <div class="row">
         <div class="equal-margin col-md-6 col-sm-12">
             <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].PM_DDTC_APPLICANT_REGISTRANT_CODE}}">{{vm.vari[0].PM_DDTC_APPLICANT_REGISTRANT_CODE}}</label>
-            <input type="text" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.pmddtcCode" ng-disabled="vm.isScreenReadOnly" name="none" autocomplete="off">
+            <input type="text" maxlength="10" class="form-control uppercase" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.pmddtcCode" ng-disabled="vm.isScreenReadOnly" name="none" autocomplete="off">
         </div>
     </div>
     <div class="row">

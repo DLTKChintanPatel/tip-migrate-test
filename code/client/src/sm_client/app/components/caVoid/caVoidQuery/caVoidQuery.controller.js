@@ -35,7 +35,7 @@ class CaVoidQueryController extends CaVoidController {
     newQuery() {
         let obj = {};
         obj.statusList = this.buildStatusList();
-        return obj;       
+        return obj;
     }
 
     buildStatusList() {
@@ -63,6 +63,7 @@ class CaVoidQueryController extends CaVoidController {
                 "drawRedBorder":    false,
                 "dataSourceName":   "query",
                 "bindValue":        "canumber",
+                "maxlength":        10,
                 "ngClickEventName": "openCaNumberFindForm"
             },
             {
@@ -78,6 +79,7 @@ class CaVoidQueryController extends CaVoidController {
                 "dropdownselection": "statusList",
                 "bindValue":         "caStatus",
                 "allOpenEventName":  "allOpenCaStatus",
+                "maxlength":         3,
                 "clearEventName":    "clearCaStatus"
             },
             {
@@ -91,6 +93,7 @@ class CaVoidQueryController extends CaVoidController {
                 "drawRedBorder":    false,
                 "dataSourceName":   "query",
                 "bindValue":        "caPn",
+                "maxlength":        50,
                 "ngClickEventName": "lookupPartNumber"
             },
             {
@@ -104,6 +107,7 @@ class CaVoidQueryController extends CaVoidController {
                 "drawRedBorder":    false,
                 "dataSourceName":   "query",
                 "bindValue":        "caCommodity",
+                "maxlength":        81,
                 "ngClickEventName": "lookupCommodity"
             },
             {
@@ -117,6 +121,7 @@ class CaVoidQueryController extends CaVoidController {
                 "drawRedBorder":    false,
                 "dataSourceName":   "query",
                 "bindValue":        "caWhoResp",
+                "maxlength":        10,
                 "ngClickEventName": "lookupAssignedTo"
             },
             {
@@ -130,6 +135,7 @@ class CaVoidQueryController extends CaVoidController {
                 "drawRedBorder":    false,
                 "dataSourceName":   "query",
                 "bindValue":        "caRecNum",
+                "maxlength":        50,
                 "ngClickEventName": "lookupReceiver"
             },
             {
@@ -142,6 +148,7 @@ class CaVoidQueryController extends CaVoidController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
+                "maxlength":      20,
                 "bindValue":      "caPo"
             },
             {
@@ -167,6 +174,7 @@ class CaVoidQueryController extends CaVoidController {
                 "drawRedBorder":    false,
                 "dataSourceName":   "query",
                 "bindValue":        "caSupplier",
+                "maxlength":        30,
                 "ngClickEventName": "lookupSupplier"
             },
             {
@@ -179,6 +187,7 @@ class CaVoidQueryController extends CaVoidController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
+                "maxlength":      50,
                 "bindValue":      "caSupPn"
             },
             {
@@ -191,6 +200,7 @@ class CaVoidQueryController extends CaVoidController {
                 "isRequired":     false,
                 "drawRedBorder":  false,
                 "dataSourceName": "query",
+                "maxlength":      30,
                 "bindValue":      "caFailChain"
             },
             {
@@ -216,6 +226,7 @@ class CaVoidQueryController extends CaVoidController {
                 "drawRedBorder":    false,
                 "dataSourceName":   "query",
                 "bindValue":        "workOrder",
+                "maxlength":        50,
                 "ngClickEventName": "lookupWorkOrder"
             }
         ];
