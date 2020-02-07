@@ -108,7 +108,7 @@
                         <div class="col-md-3 col-sm-12">
                             <div class="equal-margin">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].STATE}}">{{vm.vari[0].STATE}}</label>
-                                <input type="text" class="form-control uppercase" ng-disabled="vm.screenViewOnly" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.State" name="none" autocomplete="off">
+                                <input type="text" class="form-control" ng-disabled="vm.screenViewOnly" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.state" name="none" autocomplete="off" capitalize="true">
                             </div>
                         </div>
                         <div class="col-md-4 col-sm-12">
@@ -126,7 +126,7 @@
                         <div class="col-md-5 col-sm-12">
                             <div class="equal-margin">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COUNTY}}">{{vm.vari[0].COUNTY}}</label>
-                                <input type="text" class="form-control uppercase" ng-disabled="vm.screenViewOnly" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.county" name="none" autocomplete="off">
+                                <input type="text" class="form-control" ng-disabled="vm.screenViewOnly" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.county" name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="col-md-2 col-sm-12">
@@ -145,7 +145,7 @@
                     <div class="equal-margin">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COUNTRY}}">{{vm.vari[0].COUNTRY}}</label><span
                             class="required">*</span>
-                        <input type="text" class="form-control uppercase" ng-disabled="vm.screenViewOnly" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.country"
+                        <input type="text" class="form-control " ng-disabled="vm.screenViewOnly" ng-change="vm.dataModified()" ng-model="vm.selectedAddress.country"
                             required name="none" autocomplete="off">
                     </div>
                 </div>
