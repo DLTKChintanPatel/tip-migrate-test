@@ -338,7 +338,8 @@ class TcManageIndentureController extends TraceableConfigurationController {
         };
         cond.conditions[0].criteriaValue = ncList.map(elem => elem.ncnumber);
         params.conditions = JSON.stringify(cond);
-        this.$state.go('app.nonconformance.nclist', { "data": { "params": params } } );
+        // this.$state.go('app.nonconformance.nclist', { "data": { "params": params } } );
+        this.openInNewWindow('app.nonconformance.nclist', params);
     }
 
     generateRiQueryDataAndMove(riRecList) {
@@ -357,7 +358,8 @@ class TcManageIndentureController extends TraceableConfigurationController {
         };
         cond.conditions[0].criteriaValue = riRecList.map(elem => elem.receiverNumber);
         params.conditions = JSON.stringify(cond);
-        this.$state.go('app.receivinginspection.receivinginspectionlist', { "data": { "params": params } } );
+        // this.$state.go('app.receivinginspection.receivinginspectionlist', { "data": { "params": params } } );
+        this.openInNewWindow('app.receivinginspection.receivinginspectionlist', params);
     }
 
     generateIpQueryDataAndMove(ipRecList) {
@@ -376,7 +378,19 @@ class TcManageIndentureController extends TraceableConfigurationController {
         };
         cond.conditions[0].criteriaValue = ipRecList.map(elem => elem.ipsn);
         params.conditions = JSON.stringify(cond);
-        this.$state.go('app.ipinspect.ipinspectlist', { "data": { "params": params } } );
+        // this.$state.go('app.ipinspect.ipinspectlist', { "data": { "params": params } } );
+        this.openInNewWindow('app.ipinspect.ipinspectlist', params);
+    }
+
+    openInNewWindow(state, query) {
+        let link = window.location.href;
+        let split = link.split("/", 3);
+        let clipboardLink = "%http%//%url%/TipQAWeb/views/login.html?state=%state%&query=%query%&module=TC";
+        clipboardLink = clipboardLink.replace("%http%", split[0]);
+        clipboardLink = clipboardLink.replace("%url%", split[2]);
+        clipboardLink = clipboardLink.replace("%state%", state);
+        clipboardLink = clipboardLink.replace("%query%", JSON.stringify(query));
+        window.open(clipboardLink, "_blank");
     }
 }
 
