@@ -1,4 +1,4 @@
-// LINT_TAG 833A2ADAA5B3D505DB0B422F29EBF6BCA20DD192EB3C76FC9AF7B5F301730A05
+// LINT_TAG C20D0A705744128EFB94F6DA5338A9A41CEECB6CA0B3863B24FFBF15055BE27
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -138,8 +138,13 @@ public class GtProcessDAO extends BaseDAO {
         if( "W".equals(inspStatus) ) {
             sql.append( "AND (GT_CAL_RECORD.GTSN = 0) \n"); //Our intention is to not join with this table if status is W
         }
-        sql.append( "LEFT JOIN GT_PREVENT_MAINTENANCE ON (GT_MASTER.TOOL_NUM = GT_PREVENT_MAINTENANCE.TOOL_NUM) ");
-        sql.append( "AND (GT_MASTER.BUSINESS_UNIT = GT_PREVENT_MAINTENANCE.BUSINESS_UNIT) \n");
+        if(("P".equals(inspType) && ("W".equals(inspStatus) || "S".equals(inspStatus))) || "C".equals(inspType)) {	//Load from GT_PREVENT_MAINTENANCE if status is W or S else GT_PREVENT_MAINTENANCE_HIST
+            sql.append( "LEFT JOIN GT_PREVENT_MAINTENANCE ON (GT_MASTER.TOOL_NUM = GT_PREVENT_MAINTENANCE.TOOL_NUM) ");
+            sql.append( "AND (GT_MASTER.BUSINESS_UNIT = GT_PREVENT_MAINTENANCE.BUSINESS_UNIT) \n");
+        } else {
+            sql.append( "LEFT JOIN GT_PREVENT_MAINTENANCE_HIST ON (GT_MASTER.TOOL_NUM = GT_PREVENT_MAINTENANCE_HIST.TOOL_NUM) ");
+            sql.append( "AND (GT_MASTER.BUSINESS_UNIT = GT_PREVENT_MAINTENANCE_HIST.BUSINESS_UNIT) \n");
+        }
         if("C".equals(inspType)) {  
             sql.append( "AND (1 = 2) \n"); //Don't worry about join if it's calibration
         }
