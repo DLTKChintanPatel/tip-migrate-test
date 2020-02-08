@@ -15,7 +15,7 @@ class CaEscalationController extends ComponentController {
         this.Scope = $scope;
         this.vari = this.dataService.returnLanguage();
 
-        if (this.userData.menuAccessMap.NCfrmNcEscalation199.accessType == "V" || !this.userData.menuAccessMap.NCfrmNcEscalation199.accessType) {
+        if (this.userData.menuAccessMap.CAfrmCaEscalation160.accessType == "V" || !this.userData.menuAccessMap.CAfrmCaEscalation160.accessType) {
             this.domain.screenIsViewOnly = true;
         }
     }
