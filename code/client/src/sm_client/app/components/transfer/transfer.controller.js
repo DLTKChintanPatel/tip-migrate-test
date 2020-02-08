@@ -120,6 +120,7 @@ class TransferController extends ComponentController {
                     if (module == "TC") {
                         let query = url.searchParams.get("query") ? JSON.parse(url.searchParams.get("query")) : null;
                         if (query) {
+                            document.title = "TIPQA - " + this.vari[0].NONCONFORMANCE;
                             let paramsToNC = { "data": { "params": query } } ;
                             this.$state.go(state, paramsToNC, { "inherit": false });
                             return;
@@ -133,6 +134,7 @@ class TransferController extends ComponentController {
                             //window.location.replace(url.href);
 
                             //Clear the url-params by setting inherit to false
+                            document.title = "TIPQA - " + this.vari[0].NONCONFORMANCE;
                             this.$state.go(state, params, { "inherit": false });
                             return;
                         }
@@ -147,6 +149,7 @@ class TransferController extends ComponentController {
                     if (module == "TC") {
                         let query = url.searchParams.get("query") ? JSON.parse(url.searchParams.get("query")) : null;
                         if (query) {
+                            document.title = "TIPQA - " + this.vari[0].RECEIVING_INSPECTION;
                             let paramsToRI = { "data": { "params": query } } ;
                             this.$state.go(state, paramsToRI, { "inherit": false });
                             return;
@@ -162,6 +165,7 @@ class TransferController extends ComponentController {
                     if (module == "TC") {
                         let query = url.searchParams.get("query") ? JSON.parse(url.searchParams.get("query")) : null;
                         if (query) {
+                            document.title = "TIPQA - " + this.vari[0].IN_PROCESS_INSPECTION;
                             let paramsToIP = { "data": { "params": query } } ;
                             this.$state.go(state, paramsToIP, { "inherit": false });
                             return;
@@ -169,7 +173,6 @@ class TransferController extends ComponentController {
                     }
                 }
             }
-
             //This is for redirecting to CA identification from other app
             if (this.userData.menuAccessMap.CAfrmCaProcess1 && url && url.searchParams) {
                 let state = url.searchParams.get("state");

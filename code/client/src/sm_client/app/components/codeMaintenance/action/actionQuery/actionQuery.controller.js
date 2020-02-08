@@ -1,11 +1,11 @@
 // LINT_TAG 87567FED113466977929032DAA62F007353D297688B4FC3692139FB3E89261ED
 'use strict';
 import $log from 'hlog';
-import ActionController from '../action.controller'
+import ActionController from '../action.controller';
 
 class ActionQueryController extends ActionController {
     constructor(actionQueryService, dataService, $state, actionDomain, $stateParams, $q, $scope, $location, $timeout, actionService, messageDialogBoxService) {
-        super("actionQuery", actionService, dataService, $state, actionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("actionQuery", actionService, dataService, $state, actionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.actionQueryService = actionQueryService;
@@ -23,23 +23,23 @@ class ActionQueryController extends ActionController {
                 this.springlogout();
             }
         });
-    } 
+    }
 
-    clearQuery(){
+    clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.query = {
-            active: true
+            "active": true
         };
     }
 
-    query(){
+    query() {
         $log.info( 'query' );
         let params = {
-            actionCode: this.domain.query.actionCode,
-            actionCodeDesc: this.domain.query.actionCodeDesc,
-            isReplacementAction: this.domain.query.isReplacementAction === true ? 'T' : this.domain.query.isReplacementAction === false ? 'F' : null,
-            RStatus: this.domain.query.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit
+            "actionCode":          this.domain.query.actionCode,
+            "actionCodeDesc":      this.domain.query.actionCodeDesc,
+            "isReplacementAction": this.domain.query.isReplacementAction === true ? 'T' : this.domain.query.isReplacementAction === false ? 'F' : null,
+            "RStatus":             this.domain.query.active == true ? "A" : "I",
+            "businessUnit":        this.userData.businessUnit
         };
         this.actionQueryService.listActionCodes( params )
             .then( data => {
@@ -56,7 +56,6 @@ class ActionQueryController extends ActionController {
                 }
             } );
     }
-  
 }
 
 export default ActionQueryController;

@@ -491,7 +491,7 @@ class TraceableBOMController extends ComponentController {
     }
 
     loadUlMemoText (element) {
-        $(element).attr('contenteditable', !this.isScreenReadOnly &&  this.domain.currentSelectedRecord ? true : false); //this.domain.newRecord
+        $(element).attr('contenteditable', !this.domain.isScreenReadOnly &&  this.domain.currentSelectedRecord ? true : false); //this.domain.newRecord
 
         var deferred = this.$q.defer();
         // crit instruction
