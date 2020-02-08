@@ -3,11 +3,11 @@
         <div class="col-md-8 col-sm-8">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{ vm.vari[0].TITLE_OCCUPATION }}">{{ vm.vari[0].TITLE_OCCUPATION }}</label>
-                <input type="text" class="form-control" ng-model="vm.titleOccupationQuery.personnelTitle" capitalize="true" name="none" autocomplete="off">
+                <input type="text" maxlength="40" class="form-control" ng-model="vm.titleOccupationQuery.personnelTitle" capitalize="true" name="none" autocomplete="off">
             </div>
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{ vm.vari[0].DESCRIPTION }}">{{ vm.vari[0].DESCRIPTION }}</label>
-                <input type="text" class="form-control" ng-model="vm.titleOccupationQuery.personnelTitleDesc" name="none" autocomplete="off">
+                <input type="text" maxlength="80" class="form-control" ng-model="vm.titleOccupationQuery.personnelTitleDesc" name="none" autocomplete="off">
             </div>
         </div>
         <div class="col-md-4 col-sm-4">

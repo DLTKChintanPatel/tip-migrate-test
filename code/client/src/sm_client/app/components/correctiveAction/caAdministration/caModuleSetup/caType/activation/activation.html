@@ -333,7 +333,7 @@
                                     <label>{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
                                 </div>
                                 <div class="col-md-6 col-sm-6">
-                                    <input type="text" class="form-control" ng-model="vm.domain.currentSelectedRecord.caTypeExt.notiTempltReassigned"
+                                    <input type="text" maxlength="100" class="form-control" ng-model="vm.domain.currentSelectedRecord.caTypeExt.notiTempltReassigned"
                                         ng-change="vm.dataModified()" ng-disabled="vm.screenIsViewOnly"/>
                                     <span ng-click="vm.openNotificationTemplateFindForm()"
                                         ng-hide="vm.screenIsViewOnly"

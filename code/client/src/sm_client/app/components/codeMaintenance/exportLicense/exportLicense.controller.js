@@ -306,7 +306,7 @@ class ExportLicenseController extends ComponentController {
         var upperDuplicates = this.getDuplicateRecords(upperParts);
         if (upperDuplicates.length > 0) {
             this.warningMessage = this.vari[0].DUPLICATE_UPPER_PART_NUMBER_RECORDS_EXISTS;
-            this.warningMessage = this.warningMessage.replace("%1%", duplicateParts.join());
+            this.warningMessage = this.warningMessage.replace("%1%", upperDuplicates.join());
             angular.element('#elWarningModal').modal('show');
             return upperDuplicates;
         }
@@ -315,12 +315,12 @@ class ExportLicenseController extends ComponentController {
         var lowerDuplicates = this.getDuplicateRecords(lowerParts);
         if (lowerDuplicates.length > 0) {
             this.warningMessage = this.vari[0].DUPLICATE_LOWER_PART_NUMBER_RECORDS_EXISTS;
-            this.warningMessage = this.warningMessage.replace("%1%", duplicateParts.join());
+            this.warningMessage = this.warningMessage.replace("%1%", lowerDuplicates.join());
             angular.element('#elWarningModal').modal('show');
             return lowerDuplicates;
         }
 
-        return null;
+        return [];
     }
 
     getDuplicateRecords(list) {

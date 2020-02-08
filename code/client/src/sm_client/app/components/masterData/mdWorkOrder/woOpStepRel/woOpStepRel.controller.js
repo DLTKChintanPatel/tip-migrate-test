@@ -378,8 +378,9 @@ class WOOpStepRelController extends MasterDataController {
             "mode":          'cell',
             "allowUpdating": self.domain.active && !this.isScreenReadOnly,
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
-            $log.info('onContentReady', e);
+            superOnContentReady(e, true);
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0 && !self.newRec) {
                 e.component.selectRowsByIndexes(0);
@@ -389,10 +390,8 @@ class WOOpStepRelController extends MasterDataController {
                 e.component.selectRowsByIndexes(self.newRec);
             }
         };
-        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            superOnContentReady(e, true);
             if (self.opRecordedEdited == false) {
                 self.selectedStepIndex = self.opStepListGridData.indexOf(e.selectedRowsData[0]);
                 self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
