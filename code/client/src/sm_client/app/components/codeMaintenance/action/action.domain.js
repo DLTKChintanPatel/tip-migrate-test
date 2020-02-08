@@ -15,23 +15,23 @@ class ActionDomain {
         this.currentSelectedRecord = {};
         this.originalGridData = [];
         this.originalGridDataResults = [];
-        this.isScreenReadOnly =false;
+        this.isScreenReadOnly = false;
         this.query = {
-            active: true
+            "active": true
         };
         this.mapSource = {};
     }
 
     createMapSource() {
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.originalGridData.slice(),
-            paginate: false
+            "store":    this.originalGridData.slice(),
+            "paginate": false
         });
     }
 
     dumpToLog () {
         $log.info( 'actionDomain ', AP.get( this ) );
-    }   
+    }
 
     static factory () {
         return new ActionDomain();
