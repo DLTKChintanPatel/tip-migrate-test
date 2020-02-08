@@ -385,7 +385,7 @@ class TcManageIndentureController extends TraceableConfigurationController {
     openInNewWindow(state, query) {
         let link = window.location.href;
         let split = link.split("/", 3);
-        let clipboardLink = "%http%//%url%/TipQAWeb/views/login.html?state=%state%&query=%query%&module=TC";
+        let clipboardLink = "%http%//%url%/TipQAWeb/views/index.spa.html?state=%state%&query=%query%&module=TC";
         clipboardLink = clipboardLink.replace("%http%", split[0]);
         clipboardLink = clipboardLink.replace("%url%", split[2]);
         clipboardLink = clipboardLink.replace("%state%", state);
