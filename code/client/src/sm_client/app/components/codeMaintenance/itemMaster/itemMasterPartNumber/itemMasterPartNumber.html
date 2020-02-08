@@ -87,7 +87,7 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 col-sm-12">
-                            <label>{{vm.vari[0].RECEIVING_OPPORUNITY_COUNT }} </label> <span><input type="number" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" class="form-control"  ng-model="vm.itemMasterRecord.recevingOpportunityCount"></span>
+                            <label>{{vm.vari[0].RECEIVING_OPPORUNITY_COUNT }} </label> <span><input type="number" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"  max="9999" min="0" class="form-control"  ng-model="vm.itemMasterRecord.recevingOpportunityCount"></span>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -160,7 +160,7 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 col-sm-12">
-                            <label>{{vm.vari[0].ROUTING_NUMBER}} </label><span><input id="routeNumber" type="number"
+                            <label>{{vm.vari[0].ROUTING_NUMBER}} </label><span><input id="routeNumber" type="number" max="999999999" min="0"
                                     ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()"
                                     ng-model="vm.itemMasterRecord.routeNumber"></span>
                         </div>
@@ -221,7 +221,7 @@
                         <div class="row margin-btn-rows">
                             <div class="col-md-10">
                                 <label>{{vm.vari[0].LIFE_CYCLE_DURATION }} </label><br>
-                                <input type="number"
+                                <input type="number" max="999999999" min="0"
                                        ng-disabled="vm.isScreenReadOnly"
                                        ng-change="vm.dataChanged()"
                                        class="form-control"
@@ -231,14 +231,14 @@
                         <div class="row margin-btn-rows">
                             <div class="col-md-6 col-sm-6">
                                 <label>{{vm.vari[0].SHELF_LIFE_DAYS}} </label><br>
-                                <input type="number" class="form-control"
+                                <input type="number" class="form-control" max="999999999" min="0"
                                        ng-disabled="vm.isScreenReadOnly"
                                        ng-change="vm.dataChanged()"
                                        ng-model="vm.itemMasterRecord.shelfLife">
                             </div>
                             <div class="col-md-6 col-sm-6">
                                 <label>{{vm.vari[0].SHELF_LIFE_WARNING_DAYS}} </label><br>
-                                <input type="number"
+                                <input type="number" max="999999999" min="0"
                                        class="form-control"
                                        ng-disabled="vm.isScreenReadOnly"
                                        ng-change="vm.dataChanged()"
@@ -248,7 +248,7 @@
                         <div class="row margin-btn-rows">
                             <div class="col-md-6 col-sm-6">
                                 <label>{{vm.vari[0].SHELF_LIFE_DAYS_WIP}} </label><br>
-                                <input type="number"
+                                <input type="number" max="999999999" min="0"
                                        class="form-control"
                                        ng-disabled="vm.isScreenReadOnly"
                                        ng-change="vm.dataChanged()"
@@ -270,8 +270,8 @@
                         <div class="row margin-btn-rows">
                             <div class="col-md-10">
                                 <label>{{vm.vari[0].DAYS_PAST_MANUFACTURE_TO_WARN }} </label><br>
-                                <input type="number"
-                                       ng-disabled="vm.isScreenReadOnly"
+                                <input type="number" max="999999999" min="0"
+                                       ng-disabled="vm.isScreenReadOnly" 
                                        ng-change="vm.dataChanged()"
                                        class="form-control"
                                        ng-model="vm.itemMasterRecord.warnDaysPastManufacture">
@@ -293,7 +293,7 @@
                         <div class="row margin-btn-rows">
                             <div class="col-md-6 col-sm-6">
                                 <label>{{vm.vari[0].ROOM_LIFE_MINUTES}} </label><br>
-                                <input type="number"
+                                <input type="number" max="999999999" min="0"
                                        class="form-control"
                                        ng-disabled="vm.isScreenReadOnly"
                                        ng-change="vm.dataChanged()"
@@ -301,7 +301,7 @@
                             </div>
                             <div class="col-md-6 col-sm-6">
                                 <label>{{vm.vari[0].ROOM_LIFE_WARNING_MINUTES}} </label><br>
-                                <input type="number"
+                                <input type="number" max="999999999" min="0"
                                        class="form-control"
                                        ng-disabled="vm.isScreenReadOnly"
                                        ng-change="vm.dataChanged()"
@@ -311,7 +311,7 @@
                         <div class="row margin-btn-rows">
                             <div class="col-md-6 col-sm-6">
                                 <label>{{vm.vari[0].COOLER_LIFE_MINUTES}} </label><br>
-                                <input type="number"
+                                <input type="number" max="999999999" min="0"
                                        class="form-control"
                                        ng-disabled="vm.isScreenReadOnly"
                                        ng-change="vm.dataChanged()"
@@ -319,7 +319,7 @@
                             </div>
                             <div class="col-md-6 col-sm-6">
                                 <label>{{vm.vari[0].COOLER_LIFE_WARNING_MINUTES}} </label><br>
-                                <input type="number"
+                                <input type="number" max="999999999" min="0"
                                        class="form-control"
                                        ng-disabled="vm.isScreenReadOnly"
                                        ng-change="vm.dataChanged()"
@@ -329,7 +329,7 @@
                         <div class="row margin-btn-rows">
                             <div class="col-md-6 col-sm-6">
                                 <label>{{vm.vari[0].MINIMUM_WARMUP_MINUTES}}</label><br>
-                                <input type="number" class="form-control"
+                                <input type="number" class="form-control" max="999999999" min="0"
                                        ng-disabled="vm.isScreenReadOnly"
                                        ng-change="vm.dataChanged()"
                                        ng-model="vm.itemMasterRecord.minimumWarmupMinutes">
@@ -338,7 +338,7 @@
                         <div class="row margin-btn-rows">
                             <div class="col-md-6 col-sm-6">
                                 <label>{{vm.vari[0].REQUALIFICATION_LIMIT}} </label><br>
-                                <input type="number"
+                                <input type="number" max="999999999" min="0"
                                        class="form-control"
                                        ng-disabled="vm.isScreenReadOnly"
                                        ng-change="vm.dataChanged()"
