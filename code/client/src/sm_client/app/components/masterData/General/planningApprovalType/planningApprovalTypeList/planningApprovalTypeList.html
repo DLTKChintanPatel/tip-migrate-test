@@ -1,13 +1,13 @@
 <div role="tabpanel" class="tab-pane active white-bk" id="tab_identification">
     <tipgrid 
-        gridcontainer="vm.gridParameters.containerName" 
+        gridcontainer="vm.planningApprovalTypeGridContainer" 
         gridconfig="vm.gridParameters.gridConfig" 
-        stategenericname="vm.gridParameters.stateGenericName"
-        selectedgridlayoutconfig="vm.gridParameters.selectedgridlayoutconfig" 
-        lang="vm.gridParameters.lang"
-        securitygroups="vm.gridParameters.securityGroups" 
-        savestate="vm.gridParameters.savestate" 
-        deletestate="vm.gridParameters.deletestate"
+        stategenericname="vm.planningApprovalTypeGridGenericName"
+        selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.planningApprovalTypeGridContainer]" 
+        lang="vm.vari[0]"
+        securitygroups= "vm.securityGroups"
+        savestate="vm.saveGridConfigOkClick"
+        deletestate="vm.onGridConfigDeleteClick"
         pagescope="vm", 
         results="vm.domain.gridData">
 </div>
