@@ -97,6 +97,7 @@ class CorrectiveActionController extends ComponentController {
                         this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                         this.displayErrorMessage(this.warningMessage);
                     } else {
+                        this.customDataDivArray = [];
                         if (data.elements && data.elements.length > 0) {
                             this.hasCustomElement = true;
                             this.isCustomElementUpdated = false;
@@ -104,6 +105,7 @@ class CorrectiveActionController extends ComponentController {
                                 data.elements[i].isCustomElement = true;
                                 this.prepareElementToDisplay(data.elements[i]);
                                 this.adminDrawerView.push(data.elements[i]);
+                                this.customDataDivArray.push(data.elements[i].id);
                             }
                         }
                     }
