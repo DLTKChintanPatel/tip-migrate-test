@@ -51,7 +51,7 @@
             <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.returnToModule()" ng-if="vm.domain.allowPreviousModule">{{vm.vari[0].DONE}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.reassignCaPrompt()" ng-disabled="!vm.isReassignEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REASSIGN}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].REVERSE}}" ng-disabled="!vm.allowReverse()" ng-click="vm.reverseCa()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].REVERSE}}</button>
-            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].SUBSCRIPTION}}" ng-disabled="!vm.allowSubscription()" ng-click="vm.showCaSubscription()">{{vm.vari[0].SUBSCRIPTION}}</button>
+            <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].SUBSCRIPTION}}" ng-disabled="!vm.allowSubscription() || vm.caStatus == 'VD'" ng-click="vm.showCaSubscription()">{{vm.vari[0].SUBSCRIPTION}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.process()" ng-disabled="!vm.isProcessEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].PROCESS}}</button>
             <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.returnToParent()" ng-if="vm.domain.getCaReturnState()">{{vm.vari[0].DONE}}</button>
         </div>

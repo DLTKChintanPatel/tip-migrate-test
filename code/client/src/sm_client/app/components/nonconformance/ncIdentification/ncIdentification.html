@@ -6,7 +6,7 @@
                 <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled ="vm.isStatusViewOnly || vm.disTraceability" ng-click="vm.tracebilityModal()">{{vm.vari[0].ADDREMOVE_TRACEABILITY}}</button> 
                 <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="vm.isStatusViewOnly || vm.isFromNcUIConfig || vm.ncRecord.ncRev != 'A' || !vm.canEditThisStatus || vm.assocWoCount > 1 || vm.assocaitedReceiversGridData.length > 1 " ng-click="vm.openNcTypeChangeModal()">{{vm.vari[0].CHANGE_TYPE}}</button>
                 <button class="btn btn-sm btn-primary" ng-click="vm.releaseHoldNc()"  ng-if="(vm.ncPwAdmin.allowUserHoldNc == 'T' ? true : false) && (vm.ncIsOnHold )">{{vm.vari[0].RELEASE_HOLD}}</button>
-                <button class="btn btn-sm btn-primary" ng-click="vm.holdNc()" ng-if="(vm.ncPwAdmin.allowUserHoldNc == 'T' ? true : false) && (!vm.ncIsOnHold)" ng-disabled="!vm.domain.userHasEditAccess">{{vm.vari[0].HOLD_NC}}</button>
+                <button class="btn btn-sm btn-primary" ng-click="vm.holdNc()" ng-if="(vm.ncPwAdmin.allowUserHoldNc == 'T' ? true : false) && (!vm.ncIsOnHold)" ng-disabled="!vm.domain.userHasEditAccess || vm.ncRecord.nStatus == 'VD'">{{vm.vari[0].HOLD_NC}}</button>
                 <label ng-attr-title="{{vm.vari[0].ON_HOLD}}">{{vm.vari[0].ON_HOLD}}</label> <input type="checkbox" class="sqm-checkbox" ng-model="vm.ncIsOnHold" ng-disabled="true" />
                 <label ng-attr-title="{{vm.vari[0].HELD_BY}}">{{vm.vari[0].HELD_BY}}</label> <input class="input-sm" type="text" ng-model="vm.ncHoldRel.whoModified" ng-disabled="true"  name="none" autocomplete="off"/>
                 <label ng-attr-title="{{vm.vari[0].DATE_HELD}}">{{vm.vari[0].DATE_HELD}}</label> <input class="input-sm" type="text" ng-model="vm.ncHoldRel.dateModified"  ng-disabled="true"  name="none" autocomplete="off"/>
@@ -18,7 +18,7 @@
                     <!-- <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isWorkflowEnabled"
                         ng-click="vm.openWorkflowModal()">{{vm.vari[0].WORKFLOW}}</button> -->
                     <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!(vm.ncPwAdmin.allowPhysicalAccountProcess=='T') || !(vm.ncType.physicalAccountability=='T')"
-                        ng-click="vm.openPhysicalAccountability()" ng-disabled="!vm.domain.userHasEditAccess">{{vm.vari[0].PHYSICAL_ACCOUNTABILITY}}</button>
+                        ng-click="vm.openPhysicalAccountability()" ng-disabled="!vm.domain.userHasEditAccess || vm.ncRecord.nStatus == 'VD'">{{vm.vari[0].PHYSICAL_ACCOUNTABILITY}}</button>
                     <!-- ng-disabled="physical accountability button: !(vm.ncPwAdmin.allowPhysicalAccountProcess=='T') || !(vm.ncType.physicalAccountability=='T')" -->
                 </div>
             </div>
