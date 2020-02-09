@@ -1,4 +1,4 @@
-// LINT_TAG 1AFCCC0113B1F1164C362DC559B800A6EA63CD14F2A07CAFEFBC28AE8BF175
+// LINT_TAG F1D9265644A43D9E60883FE309634C3A58EDD21786DF095EE1BD655FEEE619EA
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -385,7 +385,7 @@ class TcManageIndentureController extends TraceableConfigurationController {
     openInNewWindow(state, query) {
         let link = window.location.href;
         let split = link.split("/", 3);
-        let clipboardLink = "%http%//%url%/TipQAWeb/views/index.spa.html?state=%state%&query=%query%&module=TC";
+        let clipboardLink = "%http%//%url%/TipQAWeb/views/index.spa.html?state=%state%&query=%query%&module=TC#!/app/transfer";
         clipboardLink = clipboardLink.replace("%http%", split[0]);
         clipboardLink = clipboardLink.replace("%url%", split[2]);
         clipboardLink = clipboardLink.replace("%state%", state);
