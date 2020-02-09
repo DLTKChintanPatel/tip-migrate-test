@@ -20,6 +20,24 @@ class ProgramToPlanApprovalRelationController extends ComponentController {
         if ( this.userData.menuAccessMap.MDfrmProgramToPlanAprovalRelation953.accessType == "V" || !this.userData.menuAccessMap.MDfrmProgramToPlanAprovalRelation953.accessType ) {
             this.domain.screenIsViewOnly = true;
         }
+
+        let self = this;
+        $scope.$on('UPDATE_LANG', function (event, arg) {
+            self.vari = self.dataService.returnLanguage();
+        });
+
+        $scope.$on('tip:logout', (event) => {
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if (angular.isUndefined(doLogout)) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
     }
 
     showWarningMessage(msg, decision) {
