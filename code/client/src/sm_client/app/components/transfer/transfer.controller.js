@@ -115,7 +115,7 @@ class TransferController extends ComponentController {
         if ((this.userData.licenseInfo.nc && (this.userData.moduleId != this.enums.MODULE_NAME.SFE))) {
             if (this.userData.menuAccessMap.NCfrmNcProcess65 && url && url.searchParams) {
                 let state = url.searchParams.get("state");
-                if (state.includes("app.nonconformance")) {
+                if (state && state.includes("app.nonconformance")) {
                     let module = url.searchParams.get("module");
                     if (module == "TC") {
                         let query = url.searchParams.get("query") ? JSON.parse(url.searchParams.get("query")) : null;
@@ -144,7 +144,7 @@ class TransferController extends ComponentController {
 
             if (this.userData.menuAccessMap.RIfrmRIInspect2 && url && url.searchParams) {
                 let state = url.searchParams.get("state");
-                if (state.includes("app.receivinginspection")) {
+                if (state && state.includes("app.receivinginspection")) {
                     let module = url.searchParams.get("module");
                     if (module == "TC") {
                         let query = url.searchParams.get("query") ? JSON.parse(url.searchParams.get("query")) : null;
@@ -160,7 +160,7 @@ class TransferController extends ComponentController {
 
             if (this.userData.menuAccessMap.IPfrmIpInspect4 && url && url.searchParams) {
                 let state = url.searchParams.get("state");
-                if (state.includes("app.ipinspect")) {
+                if (state && state.includes("app.ipinspect")) {
                     let module = url.searchParams.get("module");
                     if (module == "TC") {
                         let query = url.searchParams.get("query") ? JSON.parse(url.searchParams.get("query")) : null;
