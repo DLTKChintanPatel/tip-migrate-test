@@ -359,6 +359,19 @@
 		</div>
 	</div>
 </div>
+<div ng-if="vm.element.elementType == 'textareaForTextSummary'" ng-show="vm.element.isVisible">
+	<div class="row">
+		<div class="col-sm-12">
+			<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label>
+			<span ng-show="vm.element.isRequired" class="required">*</span>
+			<div style="float: right;" ng-if="vm.element.typeCodeSetup" ng-include="'./app/common/html/global/validationSetup.html'"></div>
+			<div style="float: right;" ng-if="!vm.element.typeCodeSetup">
+				<span ng-click="vm.element.zoomMemoEvent(vm.element)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-fullscreen"></span>
+			</div>
+			<textarea id="{{vm.element.id}}" name="{{vm.element.bindValue}}" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-click="vm.element.ngClickEvent(vm.element)" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" style="height:83px;overflow-y: auto"  ng-change="vm.element.ngChangeEvent()" ng-readonly="vm.element.isReadOnly"></textarea>
+		</div>
+	</div>
+</div>
 <div ng-if="vm.element.elementType == 'QBdropdown'" ng-show="vm.element.isVisible">
 	<div class="row">
 		<div class="col-sm-12">

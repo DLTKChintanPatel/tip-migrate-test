@@ -920,7 +920,7 @@ class NcIdentificationController extends NonconformanceController {
     /**Set screen in view only mode */
     setScreenViewOnly(canEditThisStatus) {
         this.setIsStatusViewOnly(true, canEditThisStatus);
-        $('#ncSummary').attr('contenteditable', false);
+        // $('#ncSummary').attr('contenteditable', false);
         this.customDataDivArray.map(e =>{
             $("#" + e).attr('contenteditable', false);
         });
@@ -2127,7 +2127,7 @@ class NcIdentificationController extends NonconformanceController {
                     }
                 }
             }
-            let canEditThisStatus = this.ncRecord.ncStatus == "NEW" || this.ncRecord.ncStatus == "SPR" || this.ncRecord.ncStatus == "WPD" || this.canEditWithoutReverse;
+            let canEditThisStatus = userCanEdit && (this.ncRecord.ncStatus == "NEW" || this.ncRecord.ncStatus == "SPR" || this.ncRecord.ncStatus == "WPD" || this.canEditWithoutReverse) ;
             if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && this.ncRecord.ncWhoResp && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC)) || (this.domain.isNCOnHold())) {
                 this.setScreenViewOnly(canEditThisStatus);
             }
@@ -2212,7 +2212,7 @@ class NcIdentificationController extends NonconformanceController {
         this.setElementState("ncRecNum", "F", this.ncType.rNmbrValidate, "F");
         this.setElementState("ncReferenceDoc", "F", this.ncType.refDocValidate, this.ncType.forceReferenceDoc);
         this.setElementState("ncSummary", "F", "O", this.ncType.forceNcSummary);
-        $('#ncSummary').attr('contenteditable', !this.lookUpUIElementById["ncSummary"].isReadOnly);
+        // $('#ncSummary').attr('contenteditable', !this.lookUpUIElementById["ncSummary"].isReadOnly);
         this.setElementState("ncSupplier", this.ncType.lockSupplierFld, this.ncType.snValidate, "F", this.ncType.editSupplierWoReverse);
         this.setElementState("ncSupPn", "F", this.domain.isNcCreating && !this.isFromNcUIConfig ? "D" : this.ncType.supplierPartValidate, "F");
         this.setElementState("operationCode", this.ncType.lockOperFld, this.ncType.operValidate, "F");
@@ -2594,7 +2594,7 @@ class NcIdentificationController extends NonconformanceController {
 
         this.criticalView = [ {
             "id":                      "ncSummary",
-            "elementType":             "textarea",
+            "elementType":             "textareaForTextSummary",
             "displayLabelID":          "NC_SUMMARY",
             "isVisible":               true,
             "isReadOnly":              false,
