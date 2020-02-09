@@ -1710,8 +1710,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                     }
                     // rjw: following NC pattern as we will be layering in other things like edit without reversing soon
                     let userCanEdit = (this.domain.userHasEditAccess && this.caRecord && this.caRecord.caStatus && !this.caData.recordAlreadyLocked);
-                    let canEditWithoutReverse = (this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin().alwEditWoRev  == 'T') ||
-                                                (this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin().alwEditWoRevCls  == 'T');
+                    let canEditWithoutReverse = this.caRecord.caStatus != 'VD' && ((this.caRecord.caStatus != 'CLS' && this.domain.getCaPwadmin().alwEditWoRev  == 'T') ||
+                                                (this.caRecord.caStatus == 'CLS' && this.domain.getCaPwadmin().alwEditWoRevCls  == 'T'));
                     this.canEditThisStatus = userCanEdit && (this.caRecord.caStatus == "WCA" || canEditWithoutReverse);
                     this.canEditWithoutReverse = canEditWithoutReverse;
                     this.setIsStatusViewOnly(!this.canEditThisStatus);
