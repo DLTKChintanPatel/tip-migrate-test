@@ -88,6 +88,7 @@ class NcIdentificationController extends NonconformanceController {
         this.associatedWoListGridContainer = 'associatedWoListGridContainer';
         this.supplierListGridData = [];
         this.continueWithoutSaving = false;
+        this.isQtySectionVisible = true;
         this.traceGridData = [];
         this.traceGridDataIndexMap = [];
         this.assignGridData = [];
@@ -2099,6 +2100,7 @@ class NcIdentificationController extends NonconformanceController {
                 }
                 this.loadCustomElementsData();
                 this.updateViews();
+                this.showHideQtySection();
             });
         });
     }
@@ -6506,6 +6508,12 @@ class NcIdentificationController extends NonconformanceController {
                 showInfoDrilldown(this, caption, params);
             }, 0);
         }
+    }
+
+    showHideQtySection() {
+        setTimeout(()=>{
+            this.isQtySectionVisible = this.quantityView && this.quantityView.length > 0;
+        });
     }
 }
 
