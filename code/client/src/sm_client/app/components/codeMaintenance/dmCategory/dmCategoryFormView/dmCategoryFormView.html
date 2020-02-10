@@ -18,13 +18,13 @@
             <div class="equal-margin form-group">
                 <label class="wrap-lablel"
                     ng-attr-title="{{vm.vari[0].DM_CATEGORY_CODE}}">{{vm.vari[0].DM_CATEGORY_CODE}}</label>
-                <input type="text" class="form-control" ng-disabled="vm.disabledState.dmCategory"
+                <input type="text" class="form-control" ng-disabled="vm.disabledState.dmCategory" maxlength="30"
                     class="form-control input-sm" ng-model="vm.record.dmCategory" ng-change="vm.valueChanged()"
                     capitalize="true" name="none" autocomplete="off">
             </div>
             <div class="equal-margin form-group">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" class="form-control" ng-disabled="vm.disabledState.dmCategoryDesc"
+                <input type="text" class="form-control" ng-disabled="vm.disabledState.dmCategoryDesc" maxlength="40"
                     class="form-control input-sm" ng-model="vm.record.dmCategoryDesc" ng-change="vm.valueChanged()" name="none" autocomplete="off">
             </div>
             <div class="equal-margin form-group"></div>

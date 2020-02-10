@@ -11,7 +11,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUPPLIER_STATUS}}">{{vm.vari[0].SUPPLIER_STATUS}}</label>
-                <input type="text" maxlength="25" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.newRecord != true" class="form-control uppercase" ng-model="vm.record.supplierStatus" ng-change="vm.domain.recordIsEdited()" capitalize="true" name="none" autocomplete="off">
+                <input type="text" maxlength="20" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.domain.newRecord != true" class="form-control uppercase" ng-model="vm.record.supplierStatus" ng-change="vm.domain.recordIsEdited()" capitalize="true" name="none" autocomplete="off">
             </div>
         </div>
     </div>
@@ -19,7 +19,7 @@
         <div class="col-md-6 col-sm-12">
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                <input type="text" maxlength="50" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit" class="form-control" ng-model="vm.record.statusDesc" ng-change="vm.domain.recordIsEdited()"  autocomplete="off" name="none"/>
+                <input type="text" maxlength="30" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.record.businessUnit != vm.userData.businessUnit" class="form-control" ng-model="vm.record.statusDesc" ng-change="vm.domain.recordIsEdited()"  autocomplete="off" name="none"/>
             </div>
         </div>
     </div>
