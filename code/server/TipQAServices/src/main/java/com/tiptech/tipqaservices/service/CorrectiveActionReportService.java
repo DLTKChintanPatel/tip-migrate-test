@@ -1,4 +1,4 @@
-// LINT_TAG B6EF20A7D38759204C05761C597BF0B8C764DD953D17CADE30844C16CB9B357
+// LINT_TAG B01508DAE86E6E0F086D1974DD792530CAA752558E9173456FDFF9C77193027
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -530,7 +530,7 @@ public class CorrectiveActionReportService {
         //CA Task Plan Data        
         ArrayList<CaTaskPlanReportDTO> caTaskPlanData = new ArrayList<>();
         fillTaskPlanData(session, caTaskPlanData, caRecord, attachmentsList, request);
-        JRBeanCollectionDataSource caTaskPlanDataSource = new JRBeanCollectionDataSource(caTaskPlanData);
+        JRBeanCollectionDataSource caTaskPlanDataSource = caTaskPlanData.size() > 0 ? new JRBeanCollectionDataSource(caTaskPlanData) : null;
         
         
         Map parameters = new HashMap();
