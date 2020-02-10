@@ -1,4 +1,4 @@
-// LINT_TAG A49AF9F0FAE7076277A5A2055EFD12FA7A0A26DC20BA395ACD4A958DA1735DDA
+// LINT_TAG 9020FDF3F9DD61EA485ACADC5C8616FA9021493955E56DFBC3846F06BF49D3A7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -146,15 +146,6 @@ public class StgBase extends DomainBase {
 
     public void setErrorCode(Integer errorCode) {
         this.errorCode = errorCode;
-        if(errorCode == null || errorCode == 0) {
-            this.agentStat = EnumTypes.AGENT_STAT.SUCCESS;
-        }
-        else if(errorCode == 1) {
-            this.agentStat = EnumTypes.AGENT_STAT.WARNING;
-        }
-        else if(errorCode == 2) {
-            this.agentStat = EnumTypes.AGENT_STAT.FAILURE;
-        }
     }
 
     public String getErrorMsg() {
