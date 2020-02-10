@@ -1,4 +1,4 @@
-// LINT_TAG CE98F3F82E7F36D2A43E7B2F1F10EE5C87805A7EF49E522829EB9CCA4722D04D
+// LINT_TAG 499971A12A67E538F02EA48F3F12268897C8AD1BD0A472881AA8910C3CFDA869
 'use strict';
 import $log from 'hlog';
 import caEscalationController from '../caEscalation.controller';
@@ -67,25 +67,37 @@ class caEscalationListController extends caEscalationController {
         gridConfig.bindingOptions = {
             'dataSource': 'vm.results',
         };
+
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.paging = {
+            "enabled":  false,
+            "pageSize": 8
+        };
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
+            superOnContentReady(e, true);
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0 && self.domain.selectedEscalation == null) {
                 e.component.selectRowsByIndexes(0);
                 self.domain.selectedEscalationIndex = 0;
                 self.domain.selectedEscalation = (self.domain.EscalationList && self.domain.EscalationList.length > 0) ? self.domain.EscalationList[0] : {};
-            } else {
-                // if (self.domain.EscalationList.length > 0) {
+            } else if (keys.length == 0) {
                 e.component.selectRowsByIndexes(self.domain.EscalationList.indexOf(self.domain.selectedEscalation));
                 self.domain.selectedEscalationIndex = self.domain.EscalationList.indexOf(self.domain.selectedEscalation);
                 self.domain.selectedEscalation = self.domain.EscalationList[self.domain.EscalationList.indexOf(self.domain.selectedEscalation)];
-                //}
             }
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             self.domain.selectedEscalationIndex = self.domain.EscalationList.indexOf(e.selectedRowsData[0]);
             self.domain.selectedEscalation = self.domain.EscalationList[self.domain.EscalationList.indexOf(e.selectedRowsData[0])];
+            let scrollToRow = self.domain.selectedEscalationIndex ;
+            let gridInstance = getGridInstance(this.gridListContainer);
+            var pageSize = gridInstance.pageSize();
+            var pageIndex = Math.floor(scrollToRow / pageSize) + ((scrollToRow % pageSize) ? 0 : -1);
+            if (pageIndex !== gridInstance.pageIndex()) {
+                gridInstance.pageIndex(pageIndex);
+            }
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
@@ -119,7 +131,7 @@ class caEscalationListController extends caEscalationController {
             },
             {
                 "alignment": 'center',
-                "dataField": 'dateResponseReceived',
+                "dataField": 'caDateReq',
                 "dataType":  'date',
                 "caption":   lang.DATE_RESPONSE_DUE,
             },

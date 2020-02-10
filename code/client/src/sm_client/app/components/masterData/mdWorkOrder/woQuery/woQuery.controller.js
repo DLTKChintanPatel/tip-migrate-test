@@ -346,7 +346,7 @@ class WOQueryController extends MasterDataController {
         this.dataObject.mdFracasIdentifier = "";
         this.dataObject.mdWareHouse = "";
         this.dataObject.mdSerialNumber = "";
-        this.dataObject.mdCurrentSNAssignment = true;
+        this.dataObject.mdCurrentSNAssignment = undefined;
         this.dataObject.mdPartStandardCost = "";
         this.dataObject.mdActualCost = "";
         this.dataObject.mdTotalIncurCost = "";
@@ -354,8 +354,8 @@ class WOQueryController extends MasterDataController {
         this.dataObject.mdRoutingTemplateRev = "";
         this.dataObject.mdRoutingNum = "";
         this.dataObject.mdMRPRev = "";
-        this.dataObject.routingReleased = true;
-        this.dataObject.fromHost = true;
+        this.dataObject.routingReleased = undefined;
+        this.dataObject.fromHost = undefined;
         this.dataObject.mdWOTemplateUsed = "";
         this.dataObject.mdWOTemplateRev = "";
         this.dataObject.mdRoutingType = "";

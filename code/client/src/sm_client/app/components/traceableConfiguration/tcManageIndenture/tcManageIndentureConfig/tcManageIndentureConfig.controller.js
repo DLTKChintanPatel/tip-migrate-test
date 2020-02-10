@@ -1,4 +1,4 @@
-// LINT_TAG 182279B7EA6B1D729B92CA1AED8DF7A7AA987267462FBE08E1BBBAC4D6CFDE9A
+// LINT_TAG 94EF8FE395A25A2B45B6D98BEE734A191E7A4645DE0C4AE139D2DEFEFB0C96B0
 'use strict';
 import $log from 'hlog';
 import TcManageIndentureController from '../tcManageIndenture.controller';
@@ -8,8 +8,8 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../.
 class TcManageIndentureConfigController extends TcManageIndentureController {
     constructor (tcManageIndentureConfigService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout ) {
         super(tcManageIndentureConfigService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout );
-        
-        this.tcManageIndentureConfigService = tcManageIndentureConfigService; 
+
+        this.tcManageIndentureConfigService = tcManageIndentureConfigService;
         this.dataService = dataService;
         this.traceableconfigurationdomain = traceableconfigurationdomain;
         this.manageIndenturedConfig = [];
@@ -18,76 +18,74 @@ class TcManageIndentureConfigController extends TcManageIndentureController {
 
         this.initAttachmentBars();
 
-        if(this.traceableconfigurationdomain.manageIndenturedListsData){
+        if (this.traceableconfigurationdomain.manageIndenturedListsData) {
             this.manageIndenturedConfig = angular.copy(this.traceableconfigurationdomain.manageIndenturedListsData.serialRelation);
-            if(this.manageIndenturedConfig) {
+            if (this.manageIndenturedConfig) {
                 this.serialAssignAttachSettings.attachmentGrp = angular.copy(this.manageIndenturedConfig.custSnAttachmentGrp);
             }
             this.memoText = this.traceableconfigurationdomain.manageIndenturedMemoText;
-            if(!this.traceableconfigurationdomain.manageIndenturedListsData.serialRelation){
+            if (!this.traceableconfigurationdomain.manageIndenturedListsData.serialRelation) {
                 this.setScreenViewOnly();
             }
-        }else{
+        } else {
             this.setScreenViewOnly();
         }
-        if(this.traceableconfigurationdomain.manageIndenturedSelectedRow){
+        if (this.traceableconfigurationdomain.manageIndenturedSelectedRow) {
             this.manageIndenturedSelectedRow = angular.copy(this.traceableconfigurationdomain.manageIndenturedSelectedRow);
         }
         this.loadUi();
-        
 
         $scope.$on( 'tcManageIndentureRowChange', () => {
             this.manageIndenturedSelectedRow = angular.copy(this.traceableconfigurationdomain.manageIndenturedSelectedRow);
             this.manageIndenturedConfig = angular.copy(this.traceableconfigurationdomain.manageIndenturedListsData.serialRelation);
             this.serialAssignAttachSettings.attachmentGrp = 0;
             this.memoText = this.traceableconfigurationdomain.manageIndenturedMemoText;
-            if(this.traceableconfigurationdomain.manageIndenturedListsData.serialRelation){
+            if (this.traceableconfigurationdomain.manageIndenturedListsData.serialRelation) {
                 this.serialAssignAttachSettings.attachmentGrp = angular.copy(this.manageIndenturedConfig.custSnAttachmentGrp);
-            }else{
+            } else {
                 this.setScreenViewOnly();
             }
-            
+
             this.loadUi();
         });
-
     }
 
-    loadUi(){
+    loadUi() {
         this.defaultUiFields();
-		let combinedArrayOfAllSection = [ this.snRelation, this.securityControlled, this.detailView];        this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+        let combinedArrayOfAllSection = [ this.snRelation, this.securityControlled, this.detailView ];        this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
         this.assingViewDataSources(this.snRelation, this.securityControlled, this.detailView);
     }
 
-    assingViewDataSources(snRelation,securityControlled, detailView) {
+    assingViewDataSources(snRelation, securityControlled, detailView) {
         this.assignUILayoutDataSources(snRelation);
         this.assignUILayoutDataSources(securityControlled);
         this.assignUILayoutDataSources(detailView);
     }
 
-    saveSerialNumRel(){
+    saveSerialNumRel() {
         let params = {
-            gSerialAssign: this.manageIndenturedConfig,
-            memoText: this.memoText.text,
-            memoEdited: this.memoTextEdited    
-        }
+            "gSerialAssign": this.manageIndenturedConfig,
+            "memoText":      this.memoText.text,
+            "memoEdited":    this.memoTextEdited
+        };
         params.gSerialAssign.whoModified = this.userData.loginId;
         this.dataService.updateGSerialAssign(params)
-        .then(data => {
-            if (data.message) {
-                this.warningMessage = data.message;
-                angular.element('#warningMessageTcDetail').modal('show');
-            } else {
-                this.manageIndenturedConfig  = data.data.serialAssign;
-                this.traceableconfigurationdomain.manageIndenturedListsData.serialRelation = this.manageIndenturedConfig;
-                this.traceableconfigurationdomain.manageIndenturedListsData.serialRelation = data.data.serialAssign;
-                this.traceableconfigurationdomain.manageIndenturedMemoText = this.memoText;
-                this.memoTextEdited = false;
-                this.loadUi();
-            }
-        });
+            .then(data => {
+                if (data.message) {
+                    this.warningMessage = data.message;
+                    angular.element('#warningMessageTcDetail').modal('show');
+                } else {
+                    this.manageIndenturedConfig  = data.data.serialAssign;
+                    this.traceableconfigurationdomain.manageIndenturedListsData.serialRelation = this.manageIndenturedConfig;
+                    this.traceableconfigurationdomain.manageIndenturedListsData.serialRelation = data.data.serialAssign;
+                    this.traceableconfigurationdomain.manageIndenturedMemoText = this.memoText;
+                    this.memoTextEdited = false;
+                    this.loadUi();
+                }
+            });
     }
 
-    cancelSerialNumRel(){
+    cancelSerialNumRel() {
         this.manageIndenturedConfig = this.traceableconfigurationdomain.manageIndenturedListsData.serialRelation;
         this.loadUi();
     }
@@ -99,7 +97,6 @@ class TcManageIndentureConfigController extends TcManageIndentureController {
     }
 
     initAttachmentBars () {
-
         this.serialAssignAttachSettings = {
             "isViewOnly":          false,
             "moduleType":          "SN",
@@ -114,255 +111,255 @@ class TcManageIndentureConfigController extends TcManageIndentureController {
         this.setupAttachBars( this.serialAssignAttachSettings );
     }
 
-    serialAssignAttachments(attachmentGrp){
+    serialAssignAttachments(attachmentGrp) {
         this.manageIndenturedConfig.custSnAttachmentGrp = attachmentGrp;
     }
 
     defaultUiFields() {
         this.snRelation = [
             {
-                id: 1,
-                elementType: "input",
-                displayLabelID: "OPERATOR",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "manageIndenturedConfig",
-                bindValue: "operator",
-                
+                "id":             1,
+                "elementType":    "input",
+                "displayLabelID": "OPERATOR",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "dataSourceName": "manageIndenturedConfig",
+                "bindValue":      "operator",
+
             },
             {
-                id: 2,
-                elementType: "input",
-                displayLabelID: "ASSIGN_REVISION",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "manageIndenturedConfig",
-                bindValue: "revision",
-                
+                "id":             2,
+                "elementType":    "input",
+                "displayLabelID": "ASSIGN_REVISION",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "dataSourceName": "manageIndenturedConfig",
+                "bindValue":      "revision",
+
             },
             {
-                id: 3,
-                elementType: "input",
-                displayLabelID: "PART_NUMBER",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "manageIndenturedConfig",
-                bindValue: "partNumber",
-                
+                "id":             3,
+                "elementType":    "input",
+                "displayLabelID": "PART_NUMBER",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "dataSourceName": "manageIndenturedConfig",
+                "bindValue":      "partNumber",
+
             },
             {
-                id: 4,
-                elementType: "input",
-                displayLabelID: "END_USE_PART_MODEL_NUMBER",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "manageIndenturedConfig",
-                bindValue: "",
-                
+                "id":             4,
+                "elementType":    "input",
+                "displayLabelID": "END_USE_PART_MODEL_NUMBER",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "dataSourceName": "manageIndenturedConfig",
+                "bindValue":      "",
+
             },
             {
-                id: 5,
-                elementType: "input",
-                displayLabelID: "CUSTOMER_SERIAL_NUMBER",
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "manageIndenturedConfig",
-                bindValue: "customerNumber",
-                
+                "id":             5,
+                "elementType":    "input",
+                "displayLabelID": "CUSTOMER_SERIAL_NUMBER",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "dataSourceName": "manageIndenturedConfig",
+                "bindValue":      "customerNumber",
+
             },
             {
-                id: 6,
-                elementType: "input",
-                displayLabelID: "WORK_ORDER",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "manageIndenturedConfig",
-                bindValue: "workOrder",
-                
+                "id":             6,
+                "elementType":    "input",
+                "displayLabelID": "WORK_ORDER",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "dataSourceName": "manageIndenturedConfig",
+                "bindValue":      "workOrder",
+
             },
             {
-                id: 7,
-                elementType: "input",
-                displayLabelID: "SALES_ORDER_NUMBER",
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "manageIndenturedConfig",
-                bindValue: "salesOrderNum",
-                
+                "id":             7,
+                "elementType":    "input",
+                "displayLabelID": "SALES_ORDER_NUMBER",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "dataSourceName": "manageIndenturedConfig",
+                "bindValue":      "salesOrderNum",
+
             },
             {
-                id: 8,
-                elementType: "input",
-                displayLabelID: "SALES_ORDER_LINE_NUMBER",
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "manageIndenturedConfig",
-                bindValue: "",
-                
+                "id":             8,
+                "elementType":    "input",
+                "displayLabelID": "SALES_ORDER_LINE_NUMBER",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "dataSourceName": "manageIndenturedConfig",
+                "bindValue":      "",
+
             },
             {
-                id: 9,
-                elementType: "input",
-                displayLabelID: "ASSET_IDENTIFIER",
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "manageIndenturedConfig",
-                bindValue: "assetId",
-                
+                "id":             9,
+                "elementType":    "input",
+                "displayLabelID": "ASSET_IDENTIFIER",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "dataSourceName": "manageIndenturedConfig",
+                "bindValue":      "assetId",
+
             },
             {
-                id: 10,
-                elementType: "input",
-                displayLabelID: "ASSET_NUMBER",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "manageIndenturedConfig",
-                bindValue: "assetNumber",
-                
+                "id":             10,
+                "elementType":    "input",
+                "displayLabelID": "ASSET_NUMBER",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "dataSourceName": "manageIndenturedConfig",
+                "bindValue":      "assetNumber",
+
             },
         ];
         this.securityControlled = [
             {
-                id: 11,
-                elementType: "input",
-                displayLabelID: "CUSTOMER",
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "manageIndenturedConfig",
-                bindValue: "customerNumber",
-                
+                "id":             11,
+                "elementType":    "input",
+                "displayLabelID": "CUSTOMER",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "dataSourceName": "manageIndenturedConfig",
+                "bindValue":      "customerNumber",
+
             },
             {
-                id: 12,
-                elementType: "input",
-                displayLabelID: "PROJECT",
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "manageIndenturedConfig",
-                bindValue: "project",
-                
+                "id":             12,
+                "elementType":    "input",
+                "displayLabelID": "PROJECT",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "dataSourceName": "manageIndenturedConfig",
+                "bindValue":      "project",
+
             },
             {
-                id: 13,
-                elementType: "input",
-                displayLabelID: "CONTRACT",
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "manageIndenturedConfig",
-                bindValue: "contract",
-                
+                "id":             13,
+                "elementType":    "input",
+                "displayLabelID": "CONTRACT",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "dataSourceName": "manageIndenturedConfig",
+                "bindValue":      "contract",
+
             },
             {
-                id: 14,
-                elementType: "input",
-                displayLabelID: "CONTRACT_LINE",
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "manageIndenturedConfig",
-                bindValue: "contractLine",
-                
+                "id":             14,
+                "elementType":    "input",
+                "displayLabelID": "CONTRACT_LINE",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "dataSourceName": "manageIndenturedConfig",
+                "bindValue":      "contractLine",
+
             },
             {
-                id: 15,
-                elementType: "input",
-                displayLabelID: "LOCATION_CODE",
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "manageIndenturedConfig",
-                bindValue: "locateCode",
-                
+                "id":             15,
+                "elementType":    "input",
+                "displayLabelID": "LOCATION_CODE",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "dataSourceName": "manageIndenturedConfig",
+                "bindValue":      "locateCode",
+
             },
             {
-                id: 16,
-                elementType: "input",
-                displayLabelID: "LAST_OPERATION",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "manageIndenturedConfig",
-                bindValue: "lastOperation",
-                
+                "id":             16,
+                "elementType":    "input",
+                "displayLabelID": "LAST_OPERATION",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "dataSourceName": "manageIndenturedConfig",
+                "bindValue":      "lastOperation",
+
             },
         ];
         this.detailView = [
             {
-                id: 18,
-                elementType: "input",
-                displayLabelID: "LOT_CODE",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "manageIndenturedSelectedRow",
-                bindValue: "lotCode",
-                
+                "id":             18,
+                "elementType":    "input",
+                "displayLabelID": "LOT_CODE",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "dataSourceName": "manageIndenturedSelectedRow",
+                "bindValue":      "lotCode",
+
             },
             {
-                id: 19,
-                elementType: "input",
-                displayLabelID: "HEAT_CODE",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "manageIndenturedSelectedRow",
-                bindValue: "heatCode",
-                
+                "id":             19,
+                "elementType":    "input",
+                "displayLabelID": "HEAT_CODE",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "dataSourceName": "manageIndenturedSelectedRow",
+                "bindValue":      "heatCode",
+
             },
             {
-                id: 20,
-                elementType: "input",
-                displayLabelID: "DATE_CODE",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "manageIndenturedSelectedRow",
-                bindValue: "dateCode",
-                
+                "id":             20,
+                "elementType":    "input",
+                "displayLabelID": "DATE_CODE",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "dataSourceName": "manageIndenturedSelectedRow",
+                "bindValue":      "dateCode",
+
             },
             {
-                id: 21,
-                elementType: "input",
-                displayLabelID: "TRACE_CODE",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "manageIndenturedSelectedRow",
-                bindValue: "traceCode",
-                
+                "id":             21,
+                "elementType":    "input",
+                "displayLabelID": "TRACE_CODE",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "dataSourceName": "manageIndenturedSelectedRow",
+                "bindValue":      "traceCode",
+
             },
             {
-                id: 22,
-                elementType: "input",
-                displayLabelID: "WORK_ORDER",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "manageIndenturedSelectedRow",
-                bindValue: "workOrder",
-                
+                "id":             22,
+                "elementType":    "input",
+                "displayLabelID": "WORK_ORDER",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "dataSourceName": "manageIndenturedSelectedRow",
+                "bindValue":      "workOrder",
+
             },
             {
-                id: 23,
-                elementType: "input",
-                displayLabelID: "RECEIVER_NUMBER",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "manageIndenturedSelectedRow",
-                bindValue: "receiverNumber",
-                
+                "id":             23,
+                "elementType":    "input",
+                "displayLabelID": "RECEIVER_NUMBER",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "dataSourceName": "manageIndenturedSelectedRow",
+                "bindValue":      "receiverNumber",
+
             },
             {
-                id: 24,
-                elementType: "input",
-                displayLabelID: "SERIAL_NUMBER",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "manageIndenturedSelectedRow",
-                bindValue: "serialNumber",
-                
+                "id":             24,
+                "elementType":    "input",
+                "displayLabelID": "SERIAL_NUMBER",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "dataSourceName": "manageIndenturedSelectedRow",
+                "bindValue":      "serialNumber",
+
             },
             {
-                id: 25,
-                elementType: "input",
-                displayLabelID: "PART_NUMBER",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "manageIndenturedSelectedRow",
-                bindValue: "partNumber",
-                
+                "id":             25,
+                "elementType":    "input",
+                "displayLabelID": "PART_NUMBER",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "dataSourceName": "manageIndenturedSelectedRow",
+                "bindValue":      "partNumber",
+
             },
             // {
             //     id: 26,
@@ -372,66 +369,66 @@ class TcManageIndentureConfigController extends TcManageIndentureController {
             //     isReadOnly: true,
             //     dataSourceName: "manageIndenturedSelectedRow",
             //     bindValue: "",
-                
+
             // },
             {
-                id: 27,
-                elementType: "input",
-                displayLabelID: "DESIGN_REVISION",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "manageIndenturedSelectedRow",
-                bindValue: "llDesignRevision",
-                
+                "id":             27,
+                "elementType":    "input",
+                "displayLabelID": "DESIGN_REVISION",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "dataSourceName": "manageIndenturedSelectedRow",
+                "bindValue":      "llDesignRevision",
+
             },
             {
-                id: 28,
-                elementType: "input",
-                displayLabelID: "CUSTOMER_CODE",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "manageIndenturedSelectedRow",
-                bindValue: "llCustCode",
-                
+                "id":             28,
+                "elementType":    "input",
+                "displayLabelID": "CUSTOMER_CODE",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "dataSourceName": "manageIndenturedSelectedRow",
+                "bindValue":      "llCustCode",
+
             },
             {
-                id: 29,
-                elementType: "input",
-                displayLabelID: "REFERENCE_DESIGNATOR",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "manageIndenturedSelectedRow",
-                bindValue: "llRefDesignator",
-                
+                "id":             29,
+                "elementType":    "input",
+                "displayLabelID": "REFERENCE_DESIGNATOR",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "dataSourceName": "manageIndenturedSelectedRow",
+                "bindValue":      "llRefDesignator",
+
             },
             {
-                id: 30,
-                elementType: "input",
-                displayLabelID: "SOFTWARE_TYPE",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "manageIndenturedSelectedRow",
-                bindValue: "softwareType",  
+                "id":             30,
+                "elementType":    "input",
+                "displayLabelID": "SOFTWARE_TYPE",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "dataSourceName": "manageIndenturedSelectedRow",
+                "bindValue":      "softwareType",
             },
             {
-                id: 31,
-                elementType: "input",
-                displayLabelID: "ITEM_TYPE",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "manageIndenturedSelectedRow",
-                bindValue: "itemType",
-                
+                "id":             31,
+                "elementType":    "input",
+                "displayLabelID": "ITEM_TYPE",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "dataSourceName": "manageIndenturedSelectedRow",
+                "bindValue":      "itemType",
+
             },
             {
-                id: 32,
-                elementType: "input",
-                displayLabelID: "SOFTWARE_NAME",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "manageIndenturedSelectedRow",
-                bindValue: "softwareCscName",
-                
+                "id":             32,
+                "elementType":    "input",
+                "displayLabelID": "SOFTWARE_NAME",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "dataSourceName": "manageIndenturedSelectedRow",
+                "bindValue":      "softwareCscName",
+
             },
             // {
             //     id: 33,
@@ -441,7 +438,7 @@ class TcManageIndentureConfigController extends TcManageIndentureController {
             //     isReadOnly: true,
             //     dataSourceName: "manageIndenturedSelectedRow",
             //     bindValue: "",
-                
+
             // },
             // {
             //     id: 34,
@@ -451,7 +448,7 @@ class TcManageIndentureConfigController extends TcManageIndentureController {
             //     isReadOnly: true,
             //     dataSourceName: "manageIndenturedSelectedRow",
             //     bindValue: "",
-                
+
             // },
             // {
             //     id: 35,
@@ -461,17 +458,17 @@ class TcManageIndentureConfigController extends TcManageIndentureController {
             //     isReadOnly: true,
             //     dataSourceName: "manageIndenturedSelectedRow",
             //     bindValue: "",
-                
+
             // },
             {
-                id: 36,
-                elementType: "input",
-                displayLabelID: "SOFTWARE_VERSION",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "manageIndenturedSelectedRow",
-                bindValue: "softwareVersion",
-                
+                "id":             36,
+                "elementType":    "input",
+                "displayLabelID": "SOFTWARE_VERSION",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "dataSourceName": "manageIndenturedSelectedRow",
+                "bindValue":      "softwareVersion",
+
             },
             // {
             //     id: 37,
@@ -481,91 +478,90 @@ class TcManageIndentureConfigController extends TcManageIndentureController {
             //     isReadOnly: true,
             //     dataSourceName: "manageIndenturedSelectedRow",
             //     bindValue: "",
-                
+
             // },
             {
-                id: 38,
-                elementType: "input",
-                displayLabelID: "BUILD_COMMENT",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "manageIndenturedSelectedRow",
-                bindValue: "buildComment",
-                
+                "id":             38,
+                "elementType":    "input",
+                "displayLabelID": "BUILD_COMMENT",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "dataSourceName": "manageIndenturedSelectedRow",
+                "bindValue":      "buildComment",
+
             },
             {
-                id: 39,
-                elementType: "input",
-                displayLabelID: "DRAWING_REVISION",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "manageIndenturedSelectedRow",
-                bindValue: "drawingRev",
-                
+                "id":             39,
+                "elementType":    "input",
+                "displayLabelID": "DRAWING_REVISION",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "dataSourceName": "manageIndenturedSelectedRow",
+                "bindValue":      "drawingRev",
+
             },
             {
-                id: 40,
-                elementType: "input",
-                displayLabelID: "DRAWING_NUMBER",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "manageIndenturedSelectedRow",
-                bindValue: "drawingNumber",
-                
+                "id":             40,
+                "elementType":    "input",
+                "displayLabelID": "DRAWING_NUMBER",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "dataSourceName": "manageIndenturedSelectedRow",
+                "bindValue":      "drawingNumber",
+
             },
             {
-                id: 41,
-                elementType: "input",
-                displayLabelID: "SUPPLIER",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "manageIndenturedSelectedRow",
-                bindValue: "supplier",
-                
+                "id":             41,
+                "elementType":    "input",
+                "displayLabelID": "SUPPLIER",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "dataSourceName": "manageIndenturedSelectedRow",
+                "bindValue":      "supplier",
+
             },
             {
-                id: 42,
-                elementType: "input",
-                displayLabelID: "FAI_NUMBER",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "manageIndenturedSelectedRow",
-                bindValue: "faiNumber",
-                
+                "id":             42,
+                "elementType":    "input",
+                "displayLabelID": "FAI_NUMBER",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "dataSourceName": "manageIndenturedSelectedRow",
+                "bindValue":      "faiNumber",
+
             },
             {
-                id: 43,
-                elementType: "input",
-                displayLabelID: "PLANNER",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "manageIndenturedSelectedRow",
-                bindValue: "partPlanner",
-                
+                "id":             43,
+                "elementType":    "input",
+                "displayLabelID": "PLANNER",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "dataSourceName": "manageIndenturedSelectedRow",
+                "bindValue":      "partPlanner",
+
             },
             {
-                id: 44,
-                elementType: "input",
-                displayLabelID: "PHANTOM_NEXT_ASSEMBLY",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "manageIndenturedSelectedRow",
-                bindValue: "phantomNextAssembly",
-                
+                "id":             44,
+                "elementType":    "input",
+                "displayLabelID": "PHANTOM_NEXT_ASSEMBLY",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "dataSourceName": "manageIndenturedSelectedRow",
+                "bindValue":      "phantomNextAssembly",
+
             },
             {
-                id: 45,
-                elementType: "input",
-                displayLabelID: "ECP_NUMBER",
-                isVisible: true,
-                isReadOnly: true,
-                dataSourceName: "manageIndenturedSelectedRow",
-                bindValue: "ecpNumber",
-                
+                "id":             45,
+                "elementType":    "input",
+                "displayLabelID": "ECP_NUMBER",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "dataSourceName": "manageIndenturedSelectedRow",
+                "bindValue":      "ecpNumber",
+
             },
         ];
     }
-
 }
 
 export default TcManageIndentureConfigController;

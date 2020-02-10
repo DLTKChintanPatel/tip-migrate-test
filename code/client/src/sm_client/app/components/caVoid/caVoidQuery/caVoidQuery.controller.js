@@ -1,4 +1,4 @@
-// LINT_TAG DC0A674686BD0D9A344283097F3CF215E57FACF7DCAA7F69C42A36EE66346DE9
+// LINT_TAG 308E5BAD3B7C58D3D9A20A3920E09FF1C5B77E1904A40BDC42E8510CF41C1C09
 'use strict';
 import $log from 'hlog';
 import CaVoidController from '../caVoid.controller';
@@ -351,6 +351,8 @@ class CaVoidQueryController extends CaVoidController {
 
     allOpenCaStatus(element) {
         this.query.caStatus = this.query.statusList.map(item => item.id);
+        let index = this.query.caStatus.indexOf('CLS');
+        this.query.caStatus.splice(index, 1);
     }
 
     clearCaStatus(element) {

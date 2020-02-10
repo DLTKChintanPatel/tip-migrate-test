@@ -1,4 +1,4 @@
-// LINT_TAG 4AD72232C3DE5482AF703C7D836BF79EAB5B7BDDA67B28C24E895904072D00E
+// LINT_TAG E6D032D56CD32D34C18273103673D4ACE8CFCC1C28606521193C902F6BAADD2F
 /**
  * Base controller class
  */
@@ -1161,7 +1161,7 @@ class ComponentController {
         }
     }
 
-    //Convert date object into detailed date string (mm/dd/yyy hh:mm:ss)
+    //Convert date object into detailed date string (mm/dd/yyy hh:mm:ss am/pm) with no milliseconds and a correct 12 hour date
     dateToFrmtDateDetailedCorrectHours(dateObj) {
         if (dateObj) {
             let date = new Date(dateObj);

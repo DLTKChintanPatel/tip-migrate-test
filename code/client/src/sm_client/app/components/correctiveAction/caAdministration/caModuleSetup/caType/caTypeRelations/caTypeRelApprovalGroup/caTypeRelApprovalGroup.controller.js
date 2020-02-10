@@ -1,4 +1,4 @@
-// LINT_TAG 93FD94CFB802F2F29E0AED8B22040E8E22599F6CFADDC46B0E20C2949C0E9DCA
+// LINT_TAG 15811A37FC5C11FC9FC27523FA2C2E8990A5EACB272C9B156064C85DCA51CD0E
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -121,11 +121,13 @@ class CaTypeRelApprovalGroupController extends CaTypeController {
                 self.disableDeleteButton = true;
                 e.component.columnOption("groupId", "allowEditing", false);
                 e.component.columnOption("asmntOrder", "allowEditing", false);
+                e.component.columnOption("asmntOrder", "cssClass", "readOnly");
                 e.component.columnOption("locateCode", "allowEditing", false);
             } else {
                 self.disableDeleteButton = false;
                 e.component.columnOption("groupId", "allowEditing", true);
                 e.component.columnOption("asmntOrder", "allowEditing", true);
+                e.component.columnOption("asmntOrder", "cssClass", "");
                 e.component.columnOption("locateCode", "allowEditing", true);
             }
             if (self.domain.relationDataEdited == false) {

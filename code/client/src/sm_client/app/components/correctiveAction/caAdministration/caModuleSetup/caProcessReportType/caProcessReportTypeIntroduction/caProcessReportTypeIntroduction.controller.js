@@ -153,8 +153,9 @@ class CaProcessReportTypeIntroductionController extends CaProcessReportTypeContr
         this.pageHeaderElement = {
             "id":            "pageHeader",
             "isReadOnly":    this.domain.isScreenReadOnly,
-            "dataSource":     this.domain.currentSelectedRecord,
+            "dataSource":    this.domain.currentSelectedRecord,
             "bindValue":     'pageHeaderText',
+            "ngChangeEvent": this.dataModified,
         };
         this.zoomElement = this.pageHeaderElement;
         angular.element( "#zoomMemo" ).modal( "show" );
@@ -167,6 +168,7 @@ class CaProcessReportTypeIntroductionController extends CaProcessReportTypeContr
             "isReadOnly":    this.domain.isScreenReadOnly,
             "dataSource":    this.domain.currentSelectedRecord,
             "bindValue":     'introText',
+            "ngChangeEvent": this.dataModified,
         };
 
         this.zoomElement = this.pageIntroElement;
