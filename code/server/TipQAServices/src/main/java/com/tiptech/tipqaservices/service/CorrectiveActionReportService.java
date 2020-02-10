@@ -1,4 +1,4 @@
-// LINT_TAG 32DDF2197F39038F235E41686B4668E67ABBDE8011C49A3CFD2E819162133CC9
+// LINT_TAG B6EF20A7D38759204C05761C597BF0B8C764DD953D17CADE30844C16CB9B357
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1452,14 +1452,14 @@ public class CorrectiveActionReportService {
                 map.put("groupTable", null);
                 map.put("joinGroup", null);
                 map.put("groupDesc", null);
-                map.put("groupHeader", "Department Number");
+                map.put("groupHeader", "Date of Action");
                 break;
             case "beforeStat":
                 map.put("joinCa", "aging.BEFORE_STAT");
                 map.put("groupTable", null);
                 map.put("joinGroup", null);
                 map.put("groupDesc", null);
-                map.put("groupHeader", "Department Number");
+                map.put("groupHeader", "Before Status");
                 break;
             default:
                 break;
