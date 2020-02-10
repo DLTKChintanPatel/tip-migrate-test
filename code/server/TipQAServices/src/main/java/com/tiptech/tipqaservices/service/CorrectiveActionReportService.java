@@ -1,4 +1,4 @@
-// LINT_TAG 32DDF2197F39038F235E41686B4668E67ABBDE8011C49A3CFD2E819162133CC9
+// LINT_TAG F19C7DE86A8B87F594A8C772C3E0CE39754002090FD88F8F5F00145A218D86C7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.dao.CalineCaCoDAO;
 import com.tiptech.tipqadatamodel.dao.CalineClsDAO;
 import com.tiptech.tipqadatamodel.dao.CalineDDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
+import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
 import com.tiptech.tipqadatamodel.domain.CAtoNCRelationDTO;
@@ -28,6 +29,7 @@ import com.tiptech.tipqadatamodel.domain.CalineCaCo;
 import com.tiptech.tipqadatamodel.domain.CalineCls;
 import com.tiptech.tipqadatamodel.domain.CalineD;
 import com.tiptech.tipqadatamodel.domain.Correct;
+import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.domain.TEmailOptions;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
@@ -169,6 +171,9 @@ public class CorrectiveActionReportService {
     private SessionFactory sessionFactory;
     
     @Autowired
+    private GVendorDAO gVendorDAO;
+    
+    @Autowired
     private SupplierMasterDAO supplierMasterDAO;
     
     @Autowired
@@ -272,16 +277,16 @@ public class CorrectiveActionReportService {
         //get report header dto
         CaProcessReportFullDTO reportType = correctiveActionDAO.getCaProcessReport(session, request.getReportType(), businessUnitList);
         if("T".equals(reportType.getAddPageHeader())){
-            reportType.setPageHeaderText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(session, new MemoRequestDTO("CA", "A", reportType.getPageHeaderMtsn(), reportType.getBusinessUnit()), reportType.getBusinessUnit(), false).getMemoHtml()));
+            reportType.setPageHeaderText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(session, new MemoRequestDTO("CA", "A", isNull(reportType.getPageHeaderMtsn()) ? 0 :reportType.getPageHeaderMtsn() , reportType.getBusinessUnit()), reportType.getBusinessUnit(), false).getMemoHtml()));
         }
         if("T".equals(reportType.getShowIntroMtsn())){
-            reportType.setIntroText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(session, new MemoRequestDTO("CA", "A", reportType.getIntroMtsn(), reportType.getBusinessUnit()), reportType.getBusinessUnit(), false).getMemoHtml()));
+            reportType.setIntroText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(session, new MemoRequestDTO("CA", "A", isNull(reportType.getIntroMtsn()) ? 0 : reportType.getIntroMtsn(), reportType.getBusinessUnit()), reportType.getBusinessUnit(), false).getMemoHtml()));
         }
         if("T".equals(reportType.getAddPageFooter())){
-            reportType.setPageFooterText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(session, new MemoRequestDTO("CA", "A", reportType.getPageFooterMtsn(), reportType.getBusinessUnit()), reportType.getBusinessUnit(), false).getMemoHtml()));
+            reportType.setPageFooterText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(session, new MemoRequestDTO("CA", "A", isNull(reportType.getPageFooterMtsn()) ? 0 : reportType.getPageFooterMtsn(), reportType.getBusinessUnit()), reportType.getBusinessUnit(), false).getMemoHtml()));
         }
         if("T".equals(reportType.getShowCloseMtsn())){
-            reportType.setCloseText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(session, new MemoRequestDTO("CA", "A", reportType.getCloseMtsn(), reportType.getBusinessUnit()), reportType.getBusinessUnit(), false).getMemoHtml()));
+            reportType.setCloseText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(session, new MemoRequestDTO("CA", "A", isNull(reportType.getCloseMtsn()) ? 0 : reportType.getCloseMtsn(), reportType.getBusinessUnit()), reportType.getBusinessUnit(), false).getMemoHtml()));
         }
         
         String webAppContextPath = context.getRealPath("");
@@ -530,7 +535,7 @@ public class CorrectiveActionReportService {
         //CA Task Plan Data        
         ArrayList<CaTaskPlanReportDTO> caTaskPlanData = new ArrayList<>();
         fillTaskPlanData(session, caTaskPlanData, caRecord, attachmentsList, request);
-        JRBeanCollectionDataSource caTaskPlanDataSource = new JRBeanCollectionDataSource(caTaskPlanData);
+        JRBeanCollectionDataSource caTaskPlanDataSource = caTaskPlanData.size() > 0 ? new JRBeanCollectionDataSource(caTaskPlanData) : null;
         
         
         Map parameters = new HashMap();
@@ -546,10 +551,27 @@ public class CorrectiveActionReportService {
         parameters.put("introductionAttention", "T".equals(reportType.getShowAttention()) ? reportType.getAttention() : "");
         parameters.put("introduction", "T".equals(reportType.getShowIntroMtsn()) ? reportType.getIntroText() : "");
         if("N".equals(reportType.getCaRptIntExt()) && !StringHelper.isNullorEmpty(caRecord.getCaSupplier())){
-            parameters.put("supplierName", caRecord.getCaSupplier());
+            GVendor supplier = gVendorDAO.getGVendor(caRecord.getCaSupplier(), caRecord.getBusinessUnit());
+            parameters.put("supplierName", supplier.getVName());
             if(!StringHelper.isNullorEmpty(caRecord.getSiteCode())){
                 SiteDetailsResultDTO site = supplierMasterDAO.getSiteDetails(session, caRecord.getBusinessUnit(), caRecord.getCaSupplier(), caRecord.getSiteCode());
-                parameters.put("supplierAddress", site.getAdd1());
+                String address = "";
+                if (!StringHelper.isNullorEmpty(site.getAdd1())) {
+                    address = site.getAdd1();
+                }
+                if (!StringHelper.isNullorEmpty(site.getAdd2())) {
+                    if (address.length() > 0) {
+                        address = address.concat("<br>");
+                    }
+                    address = address.concat(site.getAdd2());
+                }
+                if (!StringHelper.isNullorEmpty(site.getAdd3())) {
+                    if (address.length() > 0) {
+                        address = address.concat("<br>");
+                    }
+                    address = address.concat(site.getAdd3());
+                }
+                parameters.put("supplierAddress", address);
                 parameters.put("supplierState", site.getCity() + ", " + site.getState() + " " + site.getZip()); 
             } 
         }
@@ -662,7 +684,9 @@ public class CorrectiveActionReportService {
             reportService.createLableValuePairForReport(letterContent1, caLetter, reportLabels, "discrepancy");
             
             ArrayList<LabelValuePairDTO> letterContent2 = new ArrayList<>();
-            reportService.createLableValuePairForReport(letterContent2, caLetter, reportLabels, "discrepancy.era");
+            if ("T".equals(caLetter.getEraImplemented())) {
+                reportService.createLableValuePairForReport(letterContent2, caLetter, reportLabels, "discrepancy.era");
+            }
             
             ArrayList<LabelValuePairDTO> letterContent3 = new ArrayList<>();
             reportService.createLableValuePairForReport(letterContent3, caLetter, reportLabels, "discrepancy.containment");
@@ -1244,7 +1268,7 @@ public class CorrectiveActionReportService {
                 map.put("joinGroup", "PROJECT");
                 map.put("groupDesc", "PROJECT_DESC");
                 map.put("columnHeader2", "Project");
-                map.put("columnHeader3", null);
+                map.put("columnHeader3", "Description");
                 break;
             case "contract":
                 map.put("joinCa", "ca.CA_CONTRACT");
@@ -1252,7 +1276,7 @@ public class CorrectiveActionReportService {
                 map.put("joinGroup", "CONTRACT");
                 map.put("groupDesc", "PROJECT_DESC");
                 map.put("columnHeader2", "Contract");
-                map.put("columnHeader3", null);
+                map.put("columnHeader3", "Description");
                 break;
             case "workCenter":
                 map.put("joinCa", "ca.WORK_CENTER");
@@ -1452,14 +1476,14 @@ public class CorrectiveActionReportService {
                 map.put("groupTable", null);
                 map.put("joinGroup", null);
                 map.put("groupDesc", null);
-                map.put("groupHeader", "Department Number");
+                map.put("groupHeader", "Date of Action");
                 break;
             case "beforeStat":
                 map.put("joinCa", "aging.BEFORE_STAT");
                 map.put("groupTable", null);
                 map.put("joinGroup", null);
                 map.put("groupDesc", null);
-                map.put("groupHeader", "Department Number");
+                map.put("groupHeader", "Before Status");
                 break;
             default:
                 break;

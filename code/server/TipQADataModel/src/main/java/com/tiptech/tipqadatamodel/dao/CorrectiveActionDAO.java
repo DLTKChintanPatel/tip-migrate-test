@@ -1,4 +1,4 @@
-// LINT_TAG 74EC32D0C4BA51544B7C827B22F771F2E53A617605A08A850EF625DD5887755A
+// LINT_TAG 433D6A43DA4681A79C52F7C04E2DF35C99B85BD7D575B8CF990B7B93A36BA294
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2650,7 +2650,11 @@ public class CorrectiveActionDAO extends BaseDAO {
             cr.add(Restrictions.in("caType", caTypeList));
         }
         if (!isNullorEmpty(request.getCanumber())) {
-            cr.add(Restrictions.eq("canumber", request.getCanumber()));
+            if (request.getCanumber().contains("%") || request.getCanumber().contains("_")) {
+                cr.add(Restrictions.ilike("canumber", request.getCanumber()));
+            } else {
+                cr.add(Restrictions.eq("canumber", request.getCanumber()));
+            }
         }
         if (request.getSelectedNcStatus().size() > 0) {
             cr.add(Restrictions.in("caStatus", request.getSelectedNcStatus()));
