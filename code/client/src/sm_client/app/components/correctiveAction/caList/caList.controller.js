@@ -108,6 +108,9 @@ class CaListController extends CorrectiveActionController {
         $scope.$on( 'CA_RECORD_CHANGED', function () {
             self.changeSelectedRow(false);
         } );
+        if (this.domain.currentGridResults && this.domain.currentGridResults.length > 0 && this.domain.currentCaRecordIndex >= 0 ) {
+            this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex], this.scope );
+        }
     }
 
     applyMenuItemAccess () {
