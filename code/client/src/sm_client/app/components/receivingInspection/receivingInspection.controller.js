@@ -1,4 +1,4 @@
-// LINT_TAG E5CA050AC09350B2095D9800F9FEBF9BC51A6B01F223CF6343155F9CAD651AA7
+// LINT_TAG 3B9E50CB028ACE62D064619BF700813D04B5510F25A53B6AB5139D235F08D13
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -666,10 +666,10 @@ class ReceivingInspectionController extends ComponentController {
         }
     }
 
-    getNextAvailableHostOrderNumber(hostNumberByQty) {
+    getNextAvailableHostOrderNumber(hostNumberByQty, qtySn) {
         for (let hostOrderNumber in hostNumberByQty) {
             if (hostNumberByQty[hostOrderNumber]) {
-                hostNumberByQty[hostOrderNumber] = hostNumberByQty[hostOrderNumber] - (element.qtySn ? element.qtySn : 1);
+                hostNumberByQty[hostOrderNumber] = hostNumberByQty[hostOrderNumber] - (qtySn ? qtySn : 1);
                 return hostOrderNumber;
             }
         }
