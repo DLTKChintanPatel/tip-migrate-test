@@ -1,4 +1,4 @@
-// LINT_TAG B4F660BEDD7F8667583147FB573B130B2E83E819C2272FF9068B536A7D6D2C44
+// LINT_TAG 499971A12A67E538F02EA48F3F12268897C8AD1BD0A472881AA8910C3CFDA869
 'use strict';
 import $log from 'hlog';
 import caEscalationController from '../caEscalation.controller';
@@ -131,7 +131,7 @@ class caEscalationListController extends caEscalationController {
             },
             {
                 "alignment": 'center',
-                "dataField": 'dateResponseReceived',
+                "dataField": 'caDateReq',
                 "dataType":  'date',
                 "caption":   lang.DATE_RESPONSE_DUE,
             },
