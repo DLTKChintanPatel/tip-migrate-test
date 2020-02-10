@@ -1,4 +1,4 @@
-// LINT_TAG 65DB789CF6B5FE5BE9B7DDD37071CA43BD333D4FD868362C79EF4D2A2DBD6319
+// LINT_TAG 2094A1C3A045A47B9CEF7A4F21F911D1220F8D197FB7B75B79FE1F29256F2859
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -84,7 +84,7 @@ class CACategoryController extends ComponentController {
                     this.domain.caCategoryGridData.splice(idx, 1);
                     if (this.domain.caCategoryGridData.length > 0) {
                         this.domain.currentRecordIndex = 0;
-                        this.domain.currentSelectedRecord = this.domain.caCategoryGridData[0];
+                        this.setRecord(this.domain.caCategoryGridData[0]);
                     } else {
                         this.domain.currentRecordIndex = -1;
                         this.domain.currentSelectedRecord = {};
