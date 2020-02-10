@@ -61,7 +61,7 @@
             </div>
             <div style="clear: both;"></div>
         </div>
-        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsFirstPassYieldView" ng-model="vm.firstPassYieldView" ng-if="vm.caData.caTypes.activateFirstPass === 'T' && (vm.isFromCaUIConfig || (vm.firstPassYieldView && vm.firstPassYieldView.length > 0))">
+        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsFirstPassYieldView" ng-model="vm.firstPassYieldView" ng-if="vm.caData.caPwadmin.allowFirstPassYield === 'T' && (vm.isFromCaUIConfig || (vm.firstPassYieldView && vm.firstPassYieldView.length > 0))">
             <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.firstPassYieldView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>

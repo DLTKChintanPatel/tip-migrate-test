@@ -1,4 +1,4 @@
-// LINT_TAG 834476B7EF5669D3F708FF4D99FDADE2EC0FD9A7AFF533A85FA13259677EAC9
+// LINT_TAG D9202F3EFC5F53CE8FCF496B70B3F6D63DD8AB7178F9BFF22C47033FE952335C
 'use strict';
 import $log from 'hlog';
 import caTaskPlanTemplateController from '../caTaskPlanTemplate.controller';
@@ -104,8 +104,11 @@ class caTaskPlanTemplateListController extends caTaskPlanTemplateController {
         gridConfig.editing = {
             "mode": 'row'
         };
+
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
+            superOnContentReady(e, true);
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0 && self.domain.selectedTemplateName == null) {
                 e.component.selectRowsByIndexes(0);

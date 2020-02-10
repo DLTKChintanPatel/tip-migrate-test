@@ -2565,6 +2565,7 @@ class NonconformanceController extends ComponentController {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                     angular.element('#warningMessNc').modal('show');
                 } else {
+                    this.customDataDivArray = [];
                     if (data.elements && data.elements.length > 0) {
                         this.hasCustomElement = true;
                         this.isCustomElementUpdated = false;
@@ -2577,6 +2578,7 @@ class NonconformanceController extends ComponentController {
                             } else {
                                 this.NCDrawerView.push(data.elements[i]);
                             }
+                            this.customDataDivArray.push(data.elements[i].id);
                         }
                     }
                 }

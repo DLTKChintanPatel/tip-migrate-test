@@ -88,6 +88,7 @@ class NcIdentificationController extends NonconformanceController {
         this.associatedWoListGridContainer = 'associatedWoListGridContainer';
         this.supplierListGridData = [];
         this.continueWithoutSaving = false;
+        this.isQtySectionVisible = true;
         this.traceGridData = [];
         this.traceGridDataIndexMap = [];
         this.assignGridData = [];
@@ -919,7 +920,10 @@ class NcIdentificationController extends NonconformanceController {
     /**Set screen in view only mode */
     setScreenViewOnly(canEditThisStatus) {
         this.setIsStatusViewOnly(true, canEditThisStatus);
-        $('#ncSummary').attr('contenteditable', false);
+        // $('#ncSummary').attr('contenteditable', false);
+        this.customDataDivArray.map(e =>{
+            $("#" + e).attr('contenteditable', false);
+        });
         let combinedArrayOfAllSection = [ this.criticalView, this.quantityView, this.standardView, this.partView, this.NCDrawerView ];
         super.setScreenViewOnly(combinedArrayOfAllSection);
         if (this.ncData.message) {
@@ -2096,6 +2100,7 @@ class NcIdentificationController extends NonconformanceController {
                 }
                 this.loadCustomElementsData();
                 this.updateViews();
+                this.showHideQtySection();
             });
         });
     }
@@ -2122,7 +2127,7 @@ class NcIdentificationController extends NonconformanceController {
                     }
                 }
             }
-            let canEditThisStatus = this.ncRecord.ncStatus == "NEW" || this.ncRecord.ncStatus == "SPR" || this.ncRecord.ncStatus == "WPD" || this.canEditWithoutReverse;
+            let canEditThisStatus = userCanEdit && (this.ncRecord.ncStatus == "NEW" || this.ncRecord.ncStatus == "SPR" || this.ncRecord.ncStatus == "WPD" || this.canEditWithoutReverse) ;
             if (!userCanEdit || !this.canEditThisStatus || (this.userData.restrictSupplier && this.ncRecord.ncWhoResp && !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, this.ncRecord.ncWhoResp, this.enums.MODULE_NAME.NC)) || (this.domain.isNCOnHold())) {
                 this.setScreenViewOnly(canEditThisStatus);
             }
@@ -2207,7 +2212,7 @@ class NcIdentificationController extends NonconformanceController {
         this.setElementState("ncRecNum", "F", this.ncType.rNmbrValidate, "F");
         this.setElementState("ncReferenceDoc", "F", this.ncType.refDocValidate, this.ncType.forceReferenceDoc);
         this.setElementState("ncSummary", "F", "O", this.ncType.forceNcSummary);
-        $('#ncSummary').attr('contenteditable', !this.lookUpUIElementById["ncSummary"].isReadOnly);
+        // $('#ncSummary').attr('contenteditable', !this.lookUpUIElementById["ncSummary"].isReadOnly);
         this.setElementState("ncSupplier", this.ncType.lockSupplierFld, this.ncType.snValidate, "F", this.ncType.editSupplierWoReverse);
         this.setElementState("ncSupPn", "F", this.domain.isNcCreating && !this.isFromNcUIConfig ? "D" : this.ncType.supplierPartValidate, "F");
         this.setElementState("operationCode", this.ncType.lockOperFld, this.ncType.operValidate, "F");
@@ -2589,7 +2594,7 @@ class NcIdentificationController extends NonconformanceController {
 
         this.criticalView = [ {
             "id":                      "ncSummary",
-            "elementType":             "textarea",
+            "elementType":             "textareaForTextSummary",
             "displayLabelID":          "NC_SUMMARY",
             "isVisible":               true,
             "isReadOnly":              false,
@@ -2639,6 +2644,7 @@ class NcIdentificationController extends NonconformanceController {
             "ngChangeEventName":       "receiverModified",
             "ngClickEventName":        "openNcReceiverFindForm",
             "ngClickEvent2Name":       "openAssociatedReceiverModal",
+            "maxlength":               50,
             "isAddButtonEnable":       false,
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
@@ -2659,6 +2665,7 @@ class NcIdentificationController extends NonconformanceController {
             "ngChangeEventName":       "poModified",
             "ngBlurEventName":         "lookUpPO",
             "ngClickEventName":        "insertPoNumber",
+            "maxlength":               20,
             "isLockIconVisible":       true,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     true,
@@ -2750,6 +2757,7 @@ class NcIdentificationController extends NonconformanceController {
             "ngClickEventName":        "openLoginIdFindForm",
             "isDrilldown":             true,
             "drilldownClickEventName": "drilldownSupervisor",
+            "maxlength":               8,
             "isLockIconVisible":       true,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     true,
@@ -2767,6 +2775,7 @@ class NcIdentificationController extends NonconformanceController {
             "bindValue":               "ncSupPn",
             "ngChangeEventName":       "dataModified",
             "ngClickEventName":        "openSupPartFindForm",
+            "maxlength":               50,
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -3039,6 +3048,7 @@ class NcIdentificationController extends NonconformanceController {
             "ngClickEventName":        "insertPartNumber",
             "ngBlurEventName":         "findPartNumberDetails",
             "ngChangeEventName":       "dataModified",
+            "maxlength":               50,
             "isLockIconVisible":       true,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     true,
@@ -3082,6 +3092,7 @@ class NcIdentificationController extends NonconformanceController {
             "isReadOnly":              true, // never editable
             "dataSourceName":          "ncRecord",
             "bindValue":               "ncCommodity",
+            "maxlength":               81,
             "isLockIconVisible":       true,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     true,
@@ -3234,6 +3245,7 @@ class NcIdentificationController extends NonconformanceController {
             "ngChangeEventName":       "dataModified",
             "isDrilldown":             true,
             "drilldownClickEventName": "drilldownBuyer",
+            "maxlength":               12,
             "isLockIconVisible":       true,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -3252,6 +3264,7 @@ class NcIdentificationController extends NonconformanceController {
             "ngChangeEventName":       "dataModified",
             "isDrilldown":             true,
             "drilldownClickEventName": "drilldownPlanner",
+            "maxlength":               12,
             "isLockIconVisible":       true,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
@@ -3391,6 +3404,7 @@ class NcIdentificationController extends NonconformanceController {
             "bindValue":               "ncProject",
             "ngChangeEventName":       "dataModified",
             "ngClickEventName":        "openProjectFindForm",
+            "maxlength":               50,
             "isLockIconVisible":       true,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     true,
@@ -3512,6 +3526,7 @@ class NcIdentificationController extends NonconformanceController {
             "bindValue":               "ncLocation",
             "ngChangeEventName":       "dataModified",
             "ngClickEventName":        "openLocationFindForm",
+            "maxlength":               60,
             "isLockIconVisible":       true,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     true,
@@ -3580,6 +3595,7 @@ class NcIdentificationController extends NonconformanceController {
             "bindValue":               "binLocationCode",
             "ngChangeEventName":       "dataModified",
             "ngClickEventName":        "openBinLocationFindForm",
+            "maxlength":               60,
             "isLockIconVisible":       false,
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     true,
@@ -6503,6 +6519,12 @@ class NcIdentificationController extends NonconformanceController {
                 showInfoDrilldown(this, caption, params);
             }, 0);
         }
+    }
+
+    showHideQtySection() {
+        setTimeout(()=>{
+            this.isQtySectionVisible = this.quantityView && this.quantityView.length > 0;
+        });
     }
 }
 

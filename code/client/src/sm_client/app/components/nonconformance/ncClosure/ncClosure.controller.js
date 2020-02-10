@@ -886,6 +886,9 @@ class ncClosureController extends NonconformanceController {
         this.setIsStatusViewOnly( true );
         this.clsAttachSettings.isViewOnly = true;
         $('#clsCommentsText').attr('contenteditable', false);
+        this.customDataDivArray.map(e =>{
+            $("#" + e).attr('contenteditable', false);
+        });
         let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.NCDrawerView, this.popupView ];
         super.setScreenViewOnly( combinedArrayOfAllSection );
     }

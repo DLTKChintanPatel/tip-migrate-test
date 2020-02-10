@@ -1,4 +1,4 @@
-// LINT_TAG BB882A1B7BCF2CDFBADB5DA05D7CE6A1D2A2558F1D0EDBF57CDD5CF689A621AE
+// LINT_TAG 7BFFFA55E0F3BB786DB825EAA04C7D52773684D5680173141AA7823D4C0EDF97
 'use strict';
 import $log from 'hlog';
 import CACategoryController from './../caCategory.controller';
@@ -44,8 +44,8 @@ class CACategoryFormViewController extends CACategoryController {
             self.setUserAccess();
         } );
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
-            if (self.segmentRecord.caCategory === '' && self.segmentRecord.caCategory === null) {
-                let warningMessage = self.vari[0].PLEASE_ENTER_CATEGORY;
+            if (!self.segmentRecord.caCategory || self.segmentRecord.caCategory === '') {
+                self.warningMessage = self.vari[0].PLEASE_ENTER_CATEGORY;
                 angular.element("#warningModal").modal("show");
             } else {
                 self.saveFormData();
@@ -72,7 +72,7 @@ class CACategoryFormViewController extends CACategoryController {
 
     setUserAccess() {
         this.screenIsViewOnly = false;
-        if (this.segmentRecord && !angular.equals(this.segmentRecord, {})) {
+        if (this.segmentRecord && !this.isAnEmptyRecord(this.segmentRecord)) {
             this.screenIsViewOnly = (this.userData.businessUnit != this.segmentRecord.businessUnit);
             this.domain.createNewDisable = false;
             this.domain.deleteDisable = this.screenIsViewOnly ? true : false;
@@ -158,11 +158,13 @@ class CACategoryFormViewController extends CACategoryController {
         this.segmentRecord.rstatus = "A";
         this.segmentRecord.revisedBy = this.userData.loginId;
         this.isNew = true;
+        this.domain.saveDataDisable = false;
         this.setUserAccess();
     }
 
     saveFormData() {
         if (this.segmentRecord.caCategory) {
+            this.segmentRecord.dateRevised = this.dateToFrmtDateDetailedWithoutAmPm(this.segmentRecord.dateRevised);
             this.saveRecord(this.segmentRecord).then(() => {
                 this.loadData();
                 this.setUserAccess();
@@ -210,6 +212,10 @@ class CACategoryFormViewController extends CACategoryController {
                 break;
         }
         return doLogout;
+    }
+
+    isAnEmptyRecord(record) {
+        return ( !record.caCategory || !record.caCategoryDesc );
     }
 }
 

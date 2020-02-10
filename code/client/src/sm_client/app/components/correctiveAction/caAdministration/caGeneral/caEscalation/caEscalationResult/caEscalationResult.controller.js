@@ -1,4 +1,4 @@
-// LINT_TAG 1FA1F182EA50B33C87FEDB66B9B6F295CEE34347D57C2A64E6414E48E35D6316
+// LINT_TAG 95D276309BCC1F13DEB6A5F13CBB8CB1516CDAA3995C1AF8FC13ED4A201D18B7
 'use strict';
 import $log from 'hlog';
 import caEscalationController from '../caEscalation.controller';
@@ -26,7 +26,7 @@ class caEscalationResultController extends caEscalationController {
             this.copySelectedEscalation = this.domain.selectedEscalation;
             this.nextEscDate = this.frmtDateToDate( this.resultObject.nextEscDate, true);
             this.caFlwActionDue = this.frmtDateToDate( this.resultObject.caFlwActionDue, true);
-            this.dateResponseReceived = this.frmtDateToDate( this.resultObject.dateResponseReceived, true);
+            this.caDateReq = this.frmtDateToDate( this.resultObject.caDateReq, true);
             this.caExtension = this.frmtDateToDate( this.resultObject.caExtension, true);
             this.customerDueDate = this.frmtDateToDate( this.resultObject.customerDueDate, true);
             this.lastEscLoginid = this.resultObject.lastEscLoginid;
@@ -36,7 +36,7 @@ class caEscalationResultController extends caEscalationController {
             self.resultObject = self.domain.selectedEscalation;
             self.nextEscDate = self.frmtDateToDate( self.resultObject.nextEscDate, true );
             self.caFlwActionDue = self.frmtDateToDate( self.resultObject.caFlwActionDue, true);
-            self.dateResponseReceived = self.frmtDateToDate( self.resultObject.dateResponseReceived, true);
+            self.caDateReq = self.frmtDateToDate( self.resultObject.caDateReq, true);
             self.caExtension = self.frmtDateToDate( self.resultObject.caExtension, true);
             self.customerDueDate = self.frmtDateToDate( self.resultObject.customerDueDate, true);
             self.lastEscLoginid = self.resultObject.lastEscLoginid;
@@ -52,7 +52,7 @@ class caEscalationResultController extends caEscalationController {
             self.resultObject = self.copySelectedEscalation;
             self.nextEscDate = self.frmtDateToDate( self.resultObject.nextEscDate, true );
             self.caFlwActionDue = self.frmtDateToDate( self.resultObject.caFlwActionDue, true);
-            self.dateResponseReceived = self.frmtDateToDate( self.resultObject.dateResponseReceived, true);
+            self.caDateReq = self.frmtDateToDate( self.resultObject.caDateReq, true);
             self.caExtension = self.frmtDateToDate( self.resultObject.caExtension, true);
             self.customerDueDate = self.frmtDateToDate( self.resultObject.customerDueDate, true);
             self.lastEscLoginid = self.resultObject.lastEscLoginid;

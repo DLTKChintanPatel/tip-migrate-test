@@ -1,4 +1,4 @@
-// LINT_TAG A3BC6251A5E2D1AE751F8BEB4854FA062F03F9CFA7902272FAEC08011B46CBEE
+// LINT_TAG CF8985E5A3720A7F448040109153AC18D218D0C594105BDA3C3CA0EFFF8BD9A1
 'use strict';
 
 class loginIdListService {
@@ -63,7 +63,7 @@ class loginIdListService {
                 "alignment": 'center',
                 "dataField": 'lastLoggedInDate',
                 "caption":   lang.DATE_LAST_LOGGED_IN,
-                "dataType":  'datetime',
+                "dataType":  'date',
                 "format":    "MM/dd/yyyy HH:mm a"
             },
             {

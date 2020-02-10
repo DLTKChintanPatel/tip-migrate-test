@@ -2,11 +2,11 @@
     <div id="NCIdentificationParentId" class="white-bk">
         <div class="row" style="margin-left: 0px;margin-right: 0px">
             <div class="col-sm-8">
-                <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled ="vm.isStatusViewOnly || vm.disSerial" ng-click="vm.updateSerial()">{{vm.vari[0].ADDREMOVE_SN}}</button>
-                <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled ="vm.isStatusViewOnly || vm.disTraceability" ng-click="vm.tracebilityModal()">{{vm.vari[0].ADDREMOVE_TRACEABILITY}}</button> 
+                <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled ="!vm.domain.userHasEditAccess || vm.isStatusViewOnly || vm.disSerial" ng-click="vm.updateSerial()">{{vm.vari[0].ADDREMOVE_SN}}</button>
+                <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled ="!vm.domain.userHasEditAccess || vm.isStatusViewOnly || vm.disTraceability" ng-click="vm.tracebilityModal()">{{vm.vari[0].ADDREMOVE_TRACEABILITY}}</button> 
                 <button class="btn btn-sm btn-primary" type="button" name="button" ng-disabled="vm.isStatusViewOnly || vm.isFromNcUIConfig || vm.ncRecord.ncRev != 'A' || !vm.canEditThisStatus || vm.assocWoCount > 1 || vm.assocaitedReceiversGridData.length > 1 " ng-click="vm.openNcTypeChangeModal()">{{vm.vari[0].CHANGE_TYPE}}</button>
                 <button class="btn btn-sm btn-primary" ng-click="vm.releaseHoldNc()"  ng-if="(vm.ncPwAdmin.allowUserHoldNc == 'T' ? true : false) && (vm.ncIsOnHold )">{{vm.vari[0].RELEASE_HOLD}}</button>
-                <button class="btn btn-sm btn-primary" ng-click="vm.holdNc()" ng-if="(vm.ncPwAdmin.allowUserHoldNc == 'T' ? true : false) && (!vm.ncIsOnHold)" ng-disabled="!vm.domain.userHasEditAccess || vm.ncRecord.nStatus == 'VD'">{{vm.vari[0].HOLD_NC}}</button>
+                <button class="btn btn-sm btn-primary" ng-click="vm.holdNc()" ng-if="(vm.ncPwAdmin.allowUserHoldNc == 'T' ? true : false) && (!vm.ncIsOnHold)" ng-disabled="!vm.domain.userHasEditAccess || vm.ncRecord.ncStatus == 'VD'">{{vm.vari[0].HOLD_NC}}</button>
                 <label ng-attr-title="{{vm.vari[0].ON_HOLD}}">{{vm.vari[0].ON_HOLD}}</label> <input type="checkbox" class="sqm-checkbox" ng-model="vm.ncIsOnHold" ng-disabled="true" />
                 <label ng-attr-title="{{vm.vari[0].HELD_BY}}">{{vm.vari[0].HELD_BY}}</label> <input class="input-sm" type="text" ng-model="vm.ncHoldRel.whoModified" ng-disabled="true"  name="none" autocomplete="off"/>
                 <label ng-attr-title="{{vm.vari[0].DATE_HELD}}">{{vm.vari[0].DATE_HELD}}</label> <input class="input-sm" type="text" ng-model="vm.ncHoldRel.dateModified"  ng-disabled="true"  name="none" autocomplete="off"/>
@@ -33,7 +33,7 @@
                 </div>
                 <div style="clear: both;"></div>
             </div>
-            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsQuantityView" ng-model="vm.quantityView" ng-if="vm.isFromNcUIConfig || (vm.quantityView && vm.quantityView.length > 0)">
+            <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsQuantityView" ng-model="vm.quantityView" ng-if="vm.isFromNcUIConfig || vm.isQtySectionVisible">
                 <b>{{vm.vari[0].QUANTITY}}</b><br /><br />
                 <div ng-class="{'form-group  col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" ng-repeat="element in vm.quantityView">
                     <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
