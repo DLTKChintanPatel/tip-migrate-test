@@ -1177,7 +1177,7 @@ public class AccessControlService {
         GMotd motd = request.getMotd();
         GMotd motdTitle = request.getMotd();
         motdTitle = accessControlDAO.getMotdTitle(motdTitle.getMotdTitle(), motdTitle.getBusinessUnit());
-        if (motdTitle != null && !isDelete) {
+        if (motdTitle != null  && isNull(motd.getMotdMtsn()) && !isDelete) {
             response.setMessage("DUPLICATE_MESSAGE_OF_DAY_TITLE_EXIST");
         } else {
             if(motd.isCommentsUpdated()){
