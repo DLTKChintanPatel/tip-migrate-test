@@ -1,4 +1,4 @@
-// LINT_TAG B01508DAE86E6E0F086D1974DD792530CAA752558E9173456FDFF9C77193027
+// LINT_TAG 17942018D1FF7C2F35E3D0A03CABAB8B3530F9B5035C669266041007EEC8E5C6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1244,7 +1244,7 @@ public class CorrectiveActionReportService {
                 map.put("joinGroup", "PROJECT");
                 map.put("groupDesc", "PROJECT_DESC");
                 map.put("columnHeader2", "Project");
-                map.put("columnHeader3", null);
+                map.put("columnHeader3", "Description");
                 break;
             case "contract":
                 map.put("joinCa", "ca.CA_CONTRACT");
@@ -1252,7 +1252,7 @@ public class CorrectiveActionReportService {
                 map.put("joinGroup", "CONTRACT");
                 map.put("groupDesc", "PROJECT_DESC");
                 map.put("columnHeader2", "Contract");
-                map.put("columnHeader3", null);
+                map.put("columnHeader3", "Description");
                 break;
             case "workCenter":
                 map.put("joinCa", "ca.WORK_CENTER");
