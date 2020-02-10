@@ -1,4 +1,4 @@
-// LINT_TAG 2039FB8E90AE796C908011A66D86C363D36E18A3B8462B807672B65C21D6FB9F
+// LINT_TAG 98AF0EEF450C1BD899F017691C0E9741306F6DC850427D75437CEFEE0F820C9C
 'use strict';
 import $log from 'hlog';
 import caVoidController from '../caVoid.controller';
@@ -33,7 +33,8 @@ class caVoidListController extends caVoidController {
             "enabled": false
         };
         gridConfig.paging = {
-            "enabled": false
+            "enabled":  false,
+            "pageSize": 8
         };
         gridConfig.scrolling = {
             "mode": "virtual"

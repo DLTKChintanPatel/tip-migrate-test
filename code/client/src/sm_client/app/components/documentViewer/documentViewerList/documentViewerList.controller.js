@@ -1,4 +1,4 @@
-// LINT_TAG 2ACFB0FAE3AA58CE6443D013E0EEC349C22CF9834C97BF966DB38CE819F8BA0E
+// LINT_TAG 988DCE1AE362C7BDBDB9ABFC1F99C0F48C7247625F50B477C1F5484F54F9EFCB
 'use strict';
 import $log from 'hlog';
 import DocumentViewerController from '../documentViewer.controller';
@@ -86,12 +86,16 @@ class DocumentViewerListController extends DocumentViewerController {
         gridConfig.scrolling = {
             "mode": 'virtual'
         };
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
+            e.component.beginUpdate();
+            superOnContentReady(e);
             $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 ) {
                 e.component.selectRowsByIndexes( 0 );
             }
+            e.component.endUpdate();
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );

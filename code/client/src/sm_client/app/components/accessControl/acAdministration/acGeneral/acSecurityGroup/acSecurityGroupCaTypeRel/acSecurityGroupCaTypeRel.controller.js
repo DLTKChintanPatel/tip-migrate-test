@@ -32,7 +32,6 @@ class acSecurityGroupCaTypeRelController extends acSecurityGroupController {
         this.disableDeleteButton = false;
         this.multiSelectFindForm = false;
         this.newRec = 0;
-        this.selectedRelationIndex = 0;
         this.continueModel = [];
 
         if (!this.vari) {
@@ -153,6 +152,7 @@ class acSecurityGroupCaTypeRelController extends acSecurityGroupController {
                     this.disableDeleteButton = true;
                 }
                 this.secGrpToCaTypeRelationGridData = data.data.securityGrpToCaTypeRelList;
+                this.gridDataCopyBeforeInserting = angular.copy(this.secGrpToCaTypeRelationGridData);
                 getGridInstance(this.gridListContainer).refresh();
             }
         });
@@ -168,24 +168,24 @@ class acSecurityGroupCaTypeRelController extends acSecurityGroupController {
     }
 
     rowCancelChanges() {
-        if (this.selectedRelation.gsecToCaTypePk == 0) {
-            this.secGrpToCaTypeRelationGridData.splice(this.selectedRelationIndex, 1);
-            if (this.secGrpToCaTypeRelationGridData.length > 0) {
-                if (this.selectedRelationIndex == 0) {
-                    this.selectedRelation = this.secGrpToCaTypeRelationGridData[this.selectedRelationIndex];
-                } else {
-                    this.selectedRelationIndex--;
-                    this.newRec = this.selectedRelationIndex;
-                    this.selectedRelation = this.secGrpToCaTypeRelationGridData[this.selectedRelationIndex];
-                }
-                let dataGrid = getGridInstance(this.gridListContainer);
-                dataGrid.selectRows(this.selectedRelation, false);
-            }
-        } else {
-            this.selectedRelation = this.selectedRelationCopy;
-            this.secGrpToCaTypeRelationGridData[this.selectedRelationIndex] = this.selectedRelationCopy;
-        }
-
+        // if (this.selectedRelation.gsecToCaTypePk == 0) {
+        //     this.secGrpToCaTypeRelationGridData.splice(this.selectedRelationIndex, 1);
+        //     if (this.secGrpToCaTypeRelationGridData.length > 0) {
+        //         if (this.selectedRelationIndex == 0) {
+        //             this.selectedRelation = this.secGrpToCaTypeRelationGridData[this.selectedRelationIndex];
+        //         } else {
+        //             this.selectedRelationIndex--;
+        //             this.newRec = this.selectedRelationIndex;
+        //             this.selectedRelation = this.secGrpToCaTypeRelationGridData[this.selectedRelationIndex];
+        //         }
+        //         let dataGrid = getGridInstance(this.gridListContainer);
+        //         dataGrid.selectRows(this.selectedRelation, false);
+        //     }
+        // } else {
+        //     this.selectedRelation = this.selectedRelationCopy;
+        //     this.secGrpToCaTypeRelationGridData[this.selectedRelationIndex] = this.selectedRelationCopy;
+        // }
+        this.loadSecGrpToCaTypeRelationGridData();
         this.relationDataEdited = false;
         this.relationNewRecord = false;
     }
@@ -228,6 +228,7 @@ class acSecurityGroupCaTypeRelController extends acSecurityGroupController {
             } else {
                 self.disableDeleteButton = false;
             }
+            getGridInstance( this.gridListContainer ).repaint();
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
@@ -268,11 +269,11 @@ class acSecurityGroupCaTypeRelController extends acSecurityGroupController {
 
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
-            if (!e.row) {
-                return;
-            }
-            self.selectedRelationIndex = e.row.rowIndex;
-            self.selectedRow = self.secGrpToCaTypeRelationGridData[self.selectedRelationIndex];
+            // if (!e.row) {
+            //     return;
+            // }
+            // self.selectedRelationIndex = e.row.rowIndex;
+            // self.selectedRow = self.secGrpToCaTypeRelationGridData[self.selectedRelationIndex];
             // e.component.selectRowsByIndexes( this.selectedRelationIndex );
 
             if ( e.dataField == "caType" ) {

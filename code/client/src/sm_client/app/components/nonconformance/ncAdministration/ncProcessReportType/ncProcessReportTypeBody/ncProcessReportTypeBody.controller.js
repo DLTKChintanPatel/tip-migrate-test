@@ -58,6 +58,16 @@ class ncProcessReportTypeBodyController extends ncProcessReportTypeController {
                 self.springlogout();
             }
         });
+
+        this.closingMemoEdit = () => {
+            this.domain.currentSelectedRecord.closingEdited = true;
+            this.domain.recordIsEdited();
+        }; 
+    
+        this.reportMemoEdit = () => {
+            this.domain.currentSelectedRecord.footerEdited = true;
+            this.domain.recordIsEdited();
+        };
     }
 
     recordChange(){
@@ -121,16 +131,6 @@ class ncProcessReportTypeBodyController extends ncProcessReportTypeController {
                 this.domain.currentSelectedRecord.reportFooterMemoText = "";
             }
         }
-    }
-
-    closingMemoEdit(){
-        this.domain.currentSelectedRecord.closingEdited = true;
-        this.domain.recordIsEdited();
-    }
-
-    reportMemoEdit(){
-        this.domain.currentSelectedRecord.footerEdited = true;
-        this.domain.recordIsEdited();
     }
 
     changeShowCa(){
@@ -234,8 +234,9 @@ class ncProcessReportTypeBodyController extends ncProcessReportTypeController {
         this.closingMemoTextElement = {
             "id":            "pageHeader",
             "isReadOnly":    this.domain.isScreenReadOnly,
-            "dataSource":     this.domain.currentSelectedRecord,
+            "dataSource":    this.domain.currentSelectedRecord,
             "bindValue":     'closingMemoText',
+            "ngChangeEvent": this.closingMemoEdit,
         };
 
         this.zoomElement = this.closingMemoTextElement;
@@ -249,6 +250,7 @@ class ncProcessReportTypeBodyController extends ncProcessReportTypeController {
             "isReadOnly":    this.domain.isScreenReadOnly,
             "dataSource":    this.domain.currentSelectedRecord,
             "bindValue":     'reportFooterMemoText',
+            "ngChangeEvent": this.reportMemoEdit,
         };
 
         this.zoomElement = this.reportFooterMemoTextElement;

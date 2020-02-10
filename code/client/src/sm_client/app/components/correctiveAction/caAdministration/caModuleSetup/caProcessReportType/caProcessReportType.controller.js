@@ -39,6 +39,11 @@ class CaProcessReportTypeController extends ComponentController {
         if (!this.$state.previousState.name.includes("app.caprocessreporttype")) {
             this.domain.clear();
         }
+
+        this.dataModified = () => {
+            this.domain.recordEdited = true;
+            this.domain.saveDataDisable = false;
+        };
     }
 
     setIsReadOnlyValue() {
@@ -54,11 +59,6 @@ class CaProcessReportTypeController extends ComponentController {
         this.setIsReadOnlyValue();
         this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
         this.Scope.$broadcast('CA_PROCESS_REPORT_TYPE_RECORD_CHANGED');
-    }
-
-    dataModified() {
-        this.domain.recordEdited = true;
-        this.domain.saveDataDisable = false;
     }
 
     prevRecord() {

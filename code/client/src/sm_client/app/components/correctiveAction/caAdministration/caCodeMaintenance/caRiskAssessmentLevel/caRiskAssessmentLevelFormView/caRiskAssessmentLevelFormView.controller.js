@@ -1,4 +1,4 @@
-// LINT_TAG 6412D1E13935D3E6CC4E8D302917A739F82F385671582D35F9E88992C519EBDD
+// LINT_TAG 54390F07909B2D9498FB21AC1C977CCB425A51A14637DCFD813FC18123D001D9
 'use strict';
 import $log from 'hlog';
 import CARiskAssessmentLevelController from '../caRiskAssessmentLevel.controller';
@@ -45,9 +45,9 @@ class CARiskAssessmentLevelFormViewController extends CARiskAssessmentLevelContr
             self.setUserAccess();
         } );
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
-            if (self.segmentRecord.riskAssessmentLevel === '' || self.segmentRecord.riskAssessmentLevel === null) {
-                let warningMessage = self.vari[0].PLEASE_ENTER_RISK_ASSESSMENT_LEVEL;
-                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            if (!self.segmentRecord.riskAssessmentLevel || self.segmentRecord.riskAssessmentLevel === '') {
+                self.warningMessage = self.vari[0].PLEASE_ENTER_RISK_ASSESSMENT_LEVEL;
+                self.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 self.saveFormData();
                 console.log('save: ' + 'riskAssessmentLevelFormView');
@@ -74,7 +74,7 @@ class CARiskAssessmentLevelFormViewController extends CARiskAssessmentLevelContr
     setUserAccess() {
         if (this.domain.activeQuery) {
             this.screenIsViewOnly = false;
-            if (this.segmentRecord && !angular.equals(this.segmentRecord, {})) {
+            if (this.segmentRecord && !this.isNotAnEmptyRecord(this.segmentRecord)) {
                 this.screenIsViewOnly = (this.userData.businessUnit != this.segmentRecord.businessUnit);
                 this.domain.createNewDisable = false;
                 this.domain.deleteDisable = this.screenIsViewOnly ? true : false;
@@ -150,11 +150,13 @@ class CARiskAssessmentLevelFormViewController extends CARiskAssessmentLevelContr
         this.segmentRecord.displayOrder = 1;
         this.segmentRecord.revisedBy = this.userData.loginId;
         this.isNew = true;
+        this.domain.saveDataDisable = false;
         this.setUserAccess();
     }
 
     saveFormData() {
         if (this.segmentRecord.riskAssessmentLevel) {
+            this.segmentRecord.dateRevised = this.dateToFrmtDateDetailedWithoutAmPm(this.segmentRecord.dateRevised);
             this.saveRecord(this.segmentRecord).then( () => {
                 this.loadData();
                 this.setUserAccess();
@@ -203,6 +205,10 @@ class CARiskAssessmentLevelFormViewController extends CARiskAssessmentLevelContr
                 break;
         }
         return doLogout;
+    }
+
+    isNotAnEmptyRecord(record) {
+        return ( !record.riskAssessmentLevel || !record.riskAssessmentDescription );
     }
 }
 

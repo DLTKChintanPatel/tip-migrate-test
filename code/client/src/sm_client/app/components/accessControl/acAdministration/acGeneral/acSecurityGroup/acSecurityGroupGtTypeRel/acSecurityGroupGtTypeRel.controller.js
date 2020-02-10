@@ -127,6 +127,7 @@ class acSecurityGroupGtTypeRelController extends acSecurityGroupController {
         let params = {
             "secGrpToGtTypeRelList": [],
             "securityGroup":         this.domain.currentSelectedRecord.securityGroup,
+            "securityGroupList":     [ this.domain.currentSelectedRecord.securityGroup ],
             "businessUnit":          this.userData.businessUnit,
             "isDeleting":            true
         };
@@ -151,6 +152,7 @@ class acSecurityGroupGtTypeRelController extends acSecurityGroupController {
                     this.disableDeleteButton = true;
                 }
                 this.secGrpToGtTypeRelationGridData = data.data.securityGrpToGtTypeRelList;
+                this.gridDataCopyBeforeInserting = angular.copy(this.secGrpToGtTypeRelationGridData);
                 getGridInstance(this.gridListContainer).refresh();
             }
         });
@@ -166,24 +168,24 @@ class acSecurityGroupGtTypeRelController extends acSecurityGroupController {
     }
 
     rowCancelChanges() {
-        if (this.selectedRelation.acGtAccessPk == 0) {
-            this.secGrpToGtTypeRelationGridData.splice(this.selectedRelationIndex, 1);
-            if (this.secGrpToGtTypeRelationGridData.length > 0) {
-                if (this.selectedRelationIndex == 0) {
-                    this.selectedRelation = this.secGrpToGtTypeRelationGridData[this.selectedRelationIndex];
-                } else {
-                    this.selectedRelationIndex--;
-                    this.newRec = this.selectedRelationIndex;
-                    this.selectedRelation = this.secGrpToGtTypeRelationGridData[this.selectedRelationIndex];
-                }
-                let dataGrid = getGridInstance(this.gridListContainer);
-                dataGrid.selectRows(this.selectedRelation, false);
-            }
-        } else {
-            this.selectedRelation = this.selectedRelationCopy;
-            this.secGrpToGtTypeRelationGridData[this.selectedRelationIndex] = this.selectedRelationCopy;
-        }
-
+        // if (this.selectedRelation.acGtAccessPk == 0) {
+        //     this.secGrpToGtTypeRelationGridData.splice(this.selectedRelationIndex, 1);
+        //     if (this.secGrpToGtTypeRelationGridData.length > 0) {
+        //         if (this.selectedRelationIndex == 0) {
+        //             this.selectedRelation = this.secGrpToGtTypeRelationGridData[this.selectedRelationIndex];
+        //         } else {
+        //             this.selectedRelationIndex--;
+        //             this.newRec = this.selectedRelationIndex;
+        //             this.selectedRelation = this.secGrpToGtTypeRelationGridData[this.selectedRelationIndex];
+        //         }
+        //         let dataGrid = getGridInstance(this.gridListContainer);
+        //         dataGrid.selectRows(this.selectedRelation, false);
+        //     }
+        // } else {
+        //     this.selectedRelation = this.selectedRelationCopy;
+        //     this.secGrpToGtTypeRelationGridData[this.selectedRelationIndex] = this.selectedRelationCopy;
+        // }
+        this.loadSecGrpToGtTypeRelationGridData();
         this.relationDataEdited = false;
         this.relationNewRecord = false;
     }
@@ -382,6 +384,7 @@ class acSecurityGroupGtTypeRelController extends acSecurityGroupController {
                     }
                 }
                 params.securityGroup = this.domain.currentSelectedRecord.securityGroup;
+                params.securityGroupList = [ this.domain.currentSelectedRecord.securityGroup ];
             } else {
                 let warningMessage = this.vari[0].WARN_ENTER_VALID_STOCK_ROOM;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
