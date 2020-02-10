@@ -1,4 +1,4 @@
-// LINT_TAG BF34CBEBAFFD64F1718E7BC1BAF12859AC10197B9F6D7755BBC54C01405BD2BC
+// LINT_TAG 5D987AB19938CE3A1212A01549EAFCD731ECA280150E3055C8A1F19D1EFE909D
 'use strict';
 
 class RITraceabilityService {
@@ -84,6 +84,12 @@ class RITraceabilityService {
                 "dataField":    "inventoryItemNumber",
                 "caption":      lang.INVENTORY_ITEM_NUMBER,
                 "allowEditing": true
+            },
+            {
+                "alignment":    "center",
+                "dataField":    "hostOrderNumber",
+                "caption":      lang.HOST_ORDER_NUMBER,
+                "allowEditing": false
             },
         ];
     }

@@ -1,4 +1,4 @@
-// LINT_TAG AE196C3CAFAB2F23B7B809363A8271641A14ACC2E71A1B793B61AD48A1491C78
+// LINT_TAG E5CA050AC09350B2095D9800F9FEBF9BC51A6B01F223CF6343155F9CAD651AA7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -648,23 +648,39 @@ class ReceivingInspectionController extends ComponentController {
         return this.isSerialized() || (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.isLotControlled == 'T');
     }
 
+    updateHostOrderNumber(transactList) {
+        let hostNumberByQty = {};
+        if (this.domain.modifiedRiIdentRec.deliveryDateDetail && this.domain.modifiedRiIdentRec.deliveryDateDetail.length > 0) {
+            for (let shipment of this.domain.modifiedRiIdentRec.deliveryDateDetail) {
+                if (shipment.hostOrderNumber && !hostNumberByQty[shipment.hostOrderNumber]) {
+                    hostNumberByQty[shipment.hostOrderNumber] = shipment.lotQty;
+                } else if (shipment.hostOrderNumber) {
+                    hostNumberByQty[shipment.hostOrderNumber] = hostNumberByQty[shipment.hostOrderNumber] + shipment.lotQty;
+                }
+            }
+            if (!this.objectIsEmpty(hostNumberByQty)) {
+                transactList.forEach(element => {
+                    element.hostOrderNumber = this.getNextAvailableHostOrderNumber(hostNumberByQty, element.qtySn);
+                });
+            }
+        }
+    }
+
+    getNextAvailableHostOrderNumber(hostNumberByQty) {
+        for (let hostOrderNumber in hostNumberByQty) {
+            if (hostNumberByQty[hostOrderNumber]) {
+                hostNumberByQty[hostOrderNumber] = hostNumberByQty[hostOrderNumber] - (element.qtySn ? element.qtySn : 1);
+                return hostOrderNumber;
+            }
+        }
+        return null;
+    }
+
     saveRITransactList(serialOnly = false, deleteMissing) {
         deleteMissing == null ? deleteMissing = false : deleteMissing;
         this.saveFunction = this.saveRITransactList;
         return this.$q((resolve, reject) => {
-            if (this.domain.modifiedRiIdentRec.deliveryDateDetail && this.domain.modifiedRiIdentRec.deliveryDateDetail.length > 0) {
-                let idx = this.domain.modifiedRiIdentRec.deliveryDateDetail.findIndex( item => {
-                    return item.hostOrderNumber ? true : false;
-                });
-                if (idx >= 0) {
-                    let hostOrderNumber = this.domain.modifiedRiIdentRec.deliveryDateDetail[idx].hostOrderNumber;
-                    this.transactList.forEach(element => {
-                        if (!element.hostOrderNumber) {
-                            element.hostOrderNumber = hostOrderNumber;
-                        }
-                    });
-                }
-            }
+            this.updateHostOrderNumber(this.transactList);
             let params = {
                 "serialOnly":           !!serialOnly,
                 "businessUnit":         this.domain.modifiedRiIdentRec.riRecord.businessUnit,
