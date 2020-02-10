@@ -1,4 +1,4 @@
-// LINT_TAG 609985E7ADA9ED77EC7A2F0FB39884C1630B1C6741707E5249A55DD5071193A
+// LINT_TAG BEED774207ECDFAFDF2627E2BB69247B62383B9208E7BD9705D040201AE6D088
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,6 +26,7 @@ public class QSavedQuery extends DomainBase {
     private String savePublic;
     
     public QSavedQuery() {
+        this.savePublic = "F";
     }
     
     public QSavedQuery(long id, String ownerId, String name, String qType, String qDefault, String conditions) {
@@ -35,6 +36,7 @@ public class QSavedQuery extends DomainBase {
         this.qType = qType;
         this.qDefault = qDefault;
         this.conditions = conditions;
+        this.savePublic = "F";
     }
 
     public long getId() {

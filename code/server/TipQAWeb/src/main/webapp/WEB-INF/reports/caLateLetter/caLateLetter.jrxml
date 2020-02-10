@@ -63,6 +63,7 @@
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="0" y="170" width="555" height="53" uuid="c6aebc8a-dfe3-4836-aa9b-0307161a36f6"/>
+				<textElement markup="html"/>
 				<textFieldExpression><![CDATA[$P{intro}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
@@ -144,6 +145,7 @@
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="0" y="10" width="555" height="35" uuid="75de04bf-e693-4ec3-a636-aa7da15d93c1"/>
+				<textElement markup="html"/>
 				<textFieldExpression><![CDATA[$P{close}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">

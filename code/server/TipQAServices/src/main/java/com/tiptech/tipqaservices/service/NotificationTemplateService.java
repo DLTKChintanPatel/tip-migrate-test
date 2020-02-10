@@ -1,5 +1,5 @@
 
-// LINT_TAG 8021281D0237185F1FCA3258645B2CAAE9E383E4A9EA9A18E6E02C93A8DE8392
+// LINT_TAG 80E7F00918418F96DEFD24EFB33B1BA346D0173C30B215AFED0188F8666CEA36
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -798,7 +798,7 @@ public class NotificationTemplateService {
                 }
             }
             
-            if (!toId.equals(caRecord.getCaWhoResp())) {
+            if (!toId.equals(caRecord.getCaWhoResp()) && !escalation) {
                 toId = caRecord.getCaWhoResp();
                 if (TipUtils.isApprovalGroup(toId)) {
                     approvalGroupLogins(session, toId, caRecord.getBusinessUnit(), primaryLogins, ccLogins, emailByLogin, nameByLogin, 0, false);
@@ -813,8 +813,9 @@ public class NotificationTemplateService {
                     }
                 }
             }
-            
-            getCaSubscriptions(caRecord.getCasn(), caRecord.getBusinessUnit(), ccLogins, emailByLogin, nameByLogin);
+                    if(!escalation) {
+			getCaSubscriptions(caRecord.getCasn(), caRecord.getBusinessUnit(), ccLogins, emailByLogin, nameByLogin);
+                    }
             
             if (StringUtils.isNotEmpty(ccLoginId)) {
                 if (TipUtils.isApprovalGroup(ccLoginId)) {
@@ -1186,15 +1187,19 @@ public class NotificationTemplateService {
         emailResponse.setSentSuccess(false);
         String toId = "";
         if (sendToSupervisor) {
-            AcIdsBum acIdsBums = businessUnitDAO.getAcIdsBum(caRecord.getCaWhoResp(), caRecord.getBusinessUnit()); 
+            AcIdsBum acIdsBums = businessUnitDAO.getAcIdsBum(caRecord.getLastEscLoginid(), caRecord.getBusinessUnit()); 
             if(acIdsBums != null){
                 toId = acIdsBums.getSupervisor();
             }
-        }
-        if (StringUtils.isEmpty(toId)) {
+        } else {
             toId = caRecord.getCaWhoResp();
         }
-        response = writeEmailRecordForCa(caRecord, templateDescription, comments, escalation, toId, "");
+        if(!StringHelper.isNullorEmpty(toId)) {
+            response = writeEmailRecordForCa(caRecord, templateDescription, comments, escalation, toId, "");
+        } else {
+            emailResponse.setSupervisorNotFound(true); // 39589: if there is no AC_IDS_BUM.SUPERVISOR then the email and date next escalation will stop
+            emailResponse.setSentSuccess(true); // mocking
+        }
         acIds = businessUnitDAO.getAcIds(toId);
         if(response) {
             emailResponse.setSentSuccess(response);

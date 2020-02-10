@@ -1,3 +1,4 @@
+// LINT_TAG 2B5CA69ACD1AAE3737F04B693257098284267CF8D0F4AE775E86699499B5F9D8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -117,6 +118,7 @@ public class SFEQueryDAO {
             dto.setqDefault( "F" );
             dto.setqType( qType );
             dto.setConditions( qres.getConditions() );
+            dto.setSavePublic( "F" );
         }
 
         return dto;
