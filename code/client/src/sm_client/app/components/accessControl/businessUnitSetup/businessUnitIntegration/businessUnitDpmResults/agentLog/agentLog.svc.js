@@ -1,4 +1,4 @@
-// LINT_TAG 33C5643F98E8ADA35F2DADC537D4496FCB310DC921A281C9A2042221E0102883
+// LINT_TAG DE65940D7C854E91984B9619687D62AD68BFF4669476EEAEB495C5CF3D82972A
 'use strict';
 
 class agentLogService {
@@ -13,7 +13,7 @@ class agentLogService {
                 "dataField":      'logDate',
                 "caption":        lang.LOG_DATE,
                 "dataType":       'datetime',
-                "format":         "dd/MM/yyyy hh:mm:ss a",
+                "format":         "MM/dd/yyyy hh:mm:ss a",
                 "width":          100,
                 "allowSorting":   false,
                 "allowFiltering": false,

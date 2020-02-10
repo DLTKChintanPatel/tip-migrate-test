@@ -1,4 +1,4 @@
-// LINT_TAG F20A38A476249EC2670B3800BE32EACCB23030D2B10EFF3EE0CEB1A93899556E
+// LINT_TAG F774416A2350E4B81EA4B01B6647B98BA459C743313D471F4CEDFC81458810CA
 'use strict';
 
 class CaTypeRelApprovalGroupService {
@@ -27,12 +27,10 @@ class CaTypeRelApprovalGroupService {
                 caption: lang.APPROVAL_GROUP
             },
             {
-                alignment: 'center',
-                dataField: 'asmntOrder',
-                caption: lang.ASSIGNMENT_ORDER,
-                dataType: 'number',
-                allowEditing: false,
-                cssClass:     'readonly'
+                "alignment": 'center',
+                "dataField": 'asmntOrder',
+                "caption":   lang.ASSIGNMENT_ORDER,
+                "dataType":  'number'
             },
             {
                 alignment: 'center',

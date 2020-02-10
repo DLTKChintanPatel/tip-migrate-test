@@ -50,6 +50,16 @@ class ncProcessReportTypeIntroductionController extends ncProcessReportTypeContr
                 self.springlogout();
             }
         });
+
+        this.reportMemoEdit = () => {
+            this.domain.currentSelectedRecord.headerEdited = true;
+            this.domain.recordIsEdited();
+        };
+    
+        this.introductionMemoEdit = () => {
+            this.domain.currentSelectedRecord.introductionEdited = true;
+            this.domain.recordIsEdited();
+        };
     }
 
     recordChange() {
@@ -104,16 +114,6 @@ class ncProcessReportTypeIntroductionController extends ncProcessReportTypeContr
                 this.domain.currentSelectedRecord.introductionMemoText = "";
             }
         }
-    }
-
-    reportMemoEdit() {
-        this.domain.currentSelectedRecord.headerEdited = true;
-        this.domain.recordIsEdited();
-    }
-
-    introductionMemoEdit() {
-        this.domain.currentSelectedRecord.introductionEdited = true;
-        this.domain.recordIsEdited();
     }
 
     cleanup ( eventType, event ) {
@@ -190,8 +190,9 @@ class ncProcessReportTypeIntroductionController extends ncProcessReportTypeContr
         this.reportMemoTextElement = {
             "id":            "reportMemoText",
             "isReadOnly":    this.domain.isScreenReadOnly,
-            "dataSource":     this.domain.currentSelectedRecord,
+            "dataSource":    this.domain.currentSelectedRecord,
             "bindValue":     'reportMemoText',
+            "ngChangeEvent": this.reportMemoEdit,
         };
 
         this.zoomElement = this.reportMemoTextElement;
@@ -205,6 +206,7 @@ class ncProcessReportTypeIntroductionController extends ncProcessReportTypeContr
             "isReadOnly":    this.domain.isScreenReadOnly,
             "dataSource":    this.domain.currentSelectedRecord,
             "bindValue":     'introductionMemoText',
+            "ngChangeEvent": this.introductionMemoEdit,
         };
 
         this.zoomElement = this.introductionMemoTextElement;
