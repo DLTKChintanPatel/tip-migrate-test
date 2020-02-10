@@ -1,4 +1,4 @@
-// LINT_TAG CE98F3F82E7F36D2A43E7B2F1F10EE5C87805A7EF49E522829EB9CCA4722D04D
+// LINT_TAG 4AD81D4818404DC8A1AA4B03C5E3248F5CD67A7BCD1908626419EE86B99892AE
 'use strict';
 import $log from 'hlog';
 import caEscalationController from '../caEscalation.controller';
@@ -67,8 +67,11 @@ class caEscalationListController extends caEscalationController {
         gridConfig.bindingOptions = {
             'dataSource': 'vm.results',
         };
+
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
+            superOnContentReady(e, true);
             var keys = e.component.getSelectedRowKeys();
             if (keys.length == 0 && self.domain.selectedEscalation == null) {
                 e.component.selectRowsByIndexes(0);
