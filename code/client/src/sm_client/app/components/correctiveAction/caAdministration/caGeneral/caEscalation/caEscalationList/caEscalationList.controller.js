@@ -1,4 +1,4 @@
-// LINT_TAG 4AD81D4818404DC8A1AA4B03C5E3248F5CD67A7BCD1908626419EE86B99892AE
+// LINT_TAG B4F660BEDD7F8667583147FB573B130B2E83E819C2272FF9068B536A7D6D2C44
 'use strict';
 import $log from 'hlog';
 import caEscalationController from '../caEscalation.controller';
@@ -69,6 +69,10 @@ class caEscalationListController extends caEscalationController {
         };
 
         let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.paging = {
+            "enabled":  false,
+            "pageSize": 8
+        };
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
             superOnContentReady(e, true);
@@ -77,18 +81,23 @@ class caEscalationListController extends caEscalationController {
                 e.component.selectRowsByIndexes(0);
                 self.domain.selectedEscalationIndex = 0;
                 self.domain.selectedEscalation = (self.domain.EscalationList && self.domain.EscalationList.length > 0) ? self.domain.EscalationList[0] : {};
-            } else {
-                // if (self.domain.EscalationList.length > 0) {
+            } else if (keys.length == 0) {
                 e.component.selectRowsByIndexes(self.domain.EscalationList.indexOf(self.domain.selectedEscalation));
                 self.domain.selectedEscalationIndex = self.domain.EscalationList.indexOf(self.domain.selectedEscalation);
                 self.domain.selectedEscalation = self.domain.EscalationList[self.domain.EscalationList.indexOf(self.domain.selectedEscalation)];
-                //}
             }
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             self.domain.selectedEscalationIndex = self.domain.EscalationList.indexOf(e.selectedRowsData[0]);
             self.domain.selectedEscalation = self.domain.EscalationList[self.domain.EscalationList.indexOf(e.selectedRowsData[0])];
+            let scrollToRow = self.domain.selectedEscalationIndex ;
+            let gridInstance = getGridInstance(this.gridListContainer);
+            var pageSize = gridInstance.pageSize();
+            var pageIndex = Math.floor(scrollToRow / pageSize) + ((scrollToRow % pageSize) ? 0 : -1);
+            if (pageIndex !== gridInstance.pageIndex()) {
+                gridInstance.pageIndex(pageIndex);
+            }
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
