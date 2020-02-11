@@ -1,4 +1,4 @@
-// LINT_TAG 2697BEAA91732DC97D4855E7DF909DCF03CDCE8665E7BF8CDE9AA0CCF26AF7D3
+// LINT_TAG EAC094C3A19DCE818BDBA1CB8CD4239B4C2A72138F4E58158796FB8050B42E5A
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -158,11 +158,7 @@ class CaTypeRelReportTypeController extends CaTypeController {
 
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
-            superCustomizeColumns(columns);
-            if (refreshColumnOnly) {
-                return;
-            }
-            $.each(columns, (index_, col) => {
+            $.each( columns, function ( index, col ) {
                 if (col.dataField === 'caRptType') {
                     col.lookup = {
                         "dataSource": function (options) {
