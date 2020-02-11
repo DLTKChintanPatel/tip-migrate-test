@@ -20,7 +20,7 @@
                     <div class="col-md-6">
                         <label>
                             {{vm.vari[0].MUST_COMPLETE}}
-                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.frcCmpltDisPop" ng-true-value="'T'" ng-false-value="'F'" > 
+                            <input type="checkbox" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.frcCmpltDisPop" ng-true-value="'T'" ng-false-value="'F'" > 
                         </label>                                  
                     </div>
                 </div>
@@ -34,7 +34,7 @@
                     <div class="col-md-6">
                         <label>
                             {{vm.vari[0].MUST_COMPLETE}}
-                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.frcCmpltCaPop" ng-true-value="'T'" ng-false-value="'F'" > 
+                            <input type="checkbox" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.frcCmpltCaPop" ng-true-value="'T'" ng-false-value="'F'" > 
                         </label>                                  
                     </div>
                 </div>
@@ -48,7 +48,7 @@
                     <div class="col-md-6">
                         <label>
                             {{vm.vari[0].MUST_COMPLETE}}
-                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.frcCmpltFlwPop" ng-true-value="'T'" ng-false-value="'F'" > 
+                            <input type="checkbox" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.frcCmpltFlwPop" ng-true-value="'T'" ng-false-value="'F'" > 
                         </label>                                  
                     </div>
                 </div>
