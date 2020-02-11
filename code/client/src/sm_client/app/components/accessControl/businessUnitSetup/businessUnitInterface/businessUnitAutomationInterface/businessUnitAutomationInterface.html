@@ -6,7 +6,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
                         <label>
-                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.autoProcessRiCertClose" ng-true-value="'T'" ng-false-value="'F'" >
+                            <input type="checkbox" ng-click="vm.changeChildCheckboxes()" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.autoProcessRiCertClose" ng-true-value="'T'" ng-false-value="'F'" >
                             {{vm.vari[0].AUTO_PROCESS_RI_CERT_CLOSE}}
                         </label>                                      
                     </div>
@@ -83,7 +83,7 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <label>
-                            <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.autoCreateLotConfiguration" ng-true-value="'T'" ng-false-value="'F'" >
+                            <input type="checkbox" ng-click="vm.changeChildCheckboxes()" ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.autoCreateLotConfiguration" ng-true-value="'T'" ng-false-value="'F'" >
                             {{vm.vari[0].AUTO_CREATE_LOT_CONFIGURATION}}
                         </label>                                    
                     </div>
