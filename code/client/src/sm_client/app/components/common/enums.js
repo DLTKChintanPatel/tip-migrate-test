@@ -1,4 +1,4 @@
-// LINT_TAG B0F9AAA0DFCA1B2178615ABDEDA051844339253D168F80A402992A8884032D90
+// LINT_TAG 4577D9A3F4E872C2772F561432ABE6DFDED6B35488D2E1704357C09A639A8655
 'use strict';
 
 class Enums {
@@ -1234,6 +1234,17 @@ class Enums {
 
         // CA Type Relation Report Type
         this.CA_TYPE_REL_TASK_PLAN_TEMPLATE_GENERIC_NAME = "caTypeRelTaskPlanTemplateGenericName";
+        //CA Type Relation Corrective Action Grid
+        this.CA_TYPE_REL_CORRECTIVE_ACTION_GENERIC_NAME = "caTypeRelCorrectiveActionGenericName";
+
+        //CA Type Relation Defect Location Grid
+        this.CA_TYPE_REL_DEFECT_LOC_GENERIC_NAME = "caTypeRelDefectLocationGenericName";
+
+        //CA Type Relation Factory Code Grid
+        this.CA_TYPE_REL_FACTORY_CODE_GENERIC_NAME =  "caTypeRelFactoryCodeGenericName";
+
+        //CA Type Relation Process Code Grid
+        this.CA_TYPE_REL_PROC_CODE_GENERIC_NAME =  "caTypeRelProcessCodeGenericName";
     }
 }
 
