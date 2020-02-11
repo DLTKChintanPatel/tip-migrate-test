@@ -1,4 +1,4 @@
-// LINT_TAG 187FEEC0DBA1F8F9DE8761AB0033D660981A4E1CF7EDC4AAF018BB118282E6FD
+// LINT_TAG 56C5077BA86A85C746504BD4B0E030FA255902DF26D61B70E5CEEF9A806BAEF1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1228,12 +1228,20 @@ public class DMDocumentDAO extends BaseDAO {
         return dmDocument;
     }
     
-    
-     public DmDocument getDmDocument(String businessUnit, long dmsn,long dmDocumentPk ,String dmType,String fileNme, String docTitle ) {
+    public DmDocument getDmDocument(String businessUnit, long dmsn ) {
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(DmDocument.class);
         ca.add(Restrictions.eq("businessUnit", businessUnit));
-        if (dmsn > 0) {
+        ca.add(Restrictions.eq("dmsn", dmsn));
+        DmDocument dmDocument = (DmDocument) ca.uniqueResult();
+        return dmDocument;
+    }
+    
+    public DmDocument getDmDocument(String businessUnit, long dmsn,long dmDocumentPk ,String dmType,String fileNme, String docTitle ) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(DmDocument.class);
+        ca.add(Restrictions.eq("businessUnit", businessUnit));
+        if (dmDocumentPk == 0) {
             ca.add(Restrictions.eq("dmsn", dmsn));
         }
         if (dmDocumentPk > 0) {
@@ -1285,18 +1293,17 @@ public class DMDocumentDAO extends BaseDAO {
         return dmChildDocs;
     }
     
-    public DmChildDocs getDmChildDocument(long dmsn, long chilDmsn, List<String> businessUnits) {
+    public DmChildDocs getDmParentDocument(long chilDmsn, List<String> businessUnits) {
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(DmChildDocs.class);
-        if(dmsn>0){
-            ca.add(Restrictions.eq("dmsn", dmsn));
-        }
-        if (chilDmsn>0) {
-            ca.add(Restrictions.eq("childDmsn", chilDmsn));
-        }
+        ca.add(Restrictions.eq("childDmsn", chilDmsn));
         ca.add(Restrictions.in("businessUnit", businessUnits));
-        DmChildDocs dmChildDocs = (DmChildDocs) ca.uniqueResult();
-        return dmChildDocs;
+        List<DmChildDocs> dmChildDocs = (List<DmChildDocs>)ca.list();
+        if (dmChildDocs.size() > 0) {
+            return dmChildDocs.get(0);
+        } else {
+            return null;
+        }
     }
     
     public List<DmSubscriptionRelation> getDmSubscriptionRel(long dmsn, String loginid, List<String> businessUnits) {
