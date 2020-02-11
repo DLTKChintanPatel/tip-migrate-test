@@ -353,7 +353,8 @@ class acSecurityGroupGtTypeRelController extends acSecurityGroupController {
         let params = {
             "secGrpToGtTypeRelList": [],
             "securityGroup":         null,
-            "businessUnit":          this.userData.businessUnit
+            "businessUnit":          this.userData.businessUnit,
+            "securityGroupList":     [ this.domain.currentSelectedRecord.securityGroup ]
         };
         for (var i = 0; i < data.length; i++) {
             if (data[i].gtype && data[i].stockRoom) {
@@ -384,7 +385,6 @@ class acSecurityGroupGtTypeRelController extends acSecurityGroupController {
                     }
                 }
                 params.securityGroup = this.domain.currentSelectedRecord.securityGroup;
-                params.securityGroupList = [ this.domain.currentSelectedRecord.securityGroup ];
             } else {
                 let warningMessage = this.vari[0].WARN_ENTER_VALID_STOCK_ROOM;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
