@@ -1,4 +1,4 @@
-// LINT_TAG B92520418C41994437A3C2D3061DC3AB0237211736A3AFD850E5181A003CB45C
+// LINT_TAG B8BD72FA79B810E796BF768CF8A690E470401755F42174F10B7949DB2359F4A1
 'use strict';
 
 class Enums {
@@ -661,6 +661,18 @@ class Enums {
         this.CA_TYPE_LIST_GRID_CONTAINER = "caTypeListGridContainer";
         this.CA_TYPE_LIST_GRID_GENERIC_NAME = "caTypeListGridGenericName";
 
+        //CA Type Approval Group Relation
+        this.CA_TYPE_REL_APPROVAL_GROUP_LIST_GRID_CONTAINER = "caTypeRelApprovalGroupGridContainer";
+        this.CA_TYPE_REL_APPROVAL_GROUP_LIST_GRID_GENERIC_NAME = "caTypeRelApprovalGroupGridGenericName";
+
+        //CA Type Category Code Relation
+        this.CA_TYPE_REL_CATEGORY_CODE_LIST_GRID_CONTAINER = "caTypeRelCategoryCodeGridContainer";
+        this.CA_TYPE_REL_CATEGORY_CODE_LIST_GRID_GENERIC_NAME = "caTypeRelCategoryCodeGridGenericName";
+
+        // CA Type Cause Code Relation
+        this.CA_TYPE_REL_CAUSE_CODE_LIST_GRID_CONTAINER = "caTypeRelCauseCodeGridContainer";
+        this.CA_TYPE_REL_CAUSE_CODE_LIST_GRID_GENERIC_NAME = "caTypeRelCauseCodeGridGenericName";
+
         //CA Process Report Type
         this.CA_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER = "caProcessReportTypeListGridContainer";
         this.CA_PROCESS_REPORT_TYPE_LIST_GRID_GENERIC_NAME = "caProcessReportTypeListGridGenericName";
@@ -839,6 +851,10 @@ class Enums {
         // procedure Code action
         this.PROCEDURE_CODE_LIST_GENERIC_NAME = "procedureCodeListGenericName";
         this.PROCEDURE_CODE_LIST_GRID_CONTAINER = "procedureCodeGridContainer";
+
+        // Code Maint Work Order Type List
+        this.WORK_ORDER_TYPE_LIST_GRID_CONTAINER = "workOrderTypeListGridContainer";
+        this.WORK_ORDER_TYPE_LIST_GRID_GENERIC_NAME = "workOrderTypeListGridGenericName";
 
         // DM TYPE
 
