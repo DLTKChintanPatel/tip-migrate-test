@@ -1,4 +1,4 @@
-// LINT_TAG 2B14DF34B45D8329318B1E809B0A2B2C4CC7D96C39775E8E4171578C2EE050AC
+// LINT_TAG 9FFD525433A1A3469A0F77049073BF282C4CB449586FAE48703D1AD8674D2824
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -28,7 +28,8 @@ class CaTypeRelCauseCodeController extends CaTypeController {
         this.selectedRelationIndex = 0;
         this.selectedRelation = {};
         this.selectMultipleRelation = false;
-        this.gridContainer = "caTypeRelCauseCode";
+        this.gridContainer = this.enums.CA_TYPE_REL_CAUSE_CODE_LIST_GRID_CONTAINER;
+        this.gridContainerGenericName = this.enums.CA_TYPE_REL_CAUSE_CODE_LIST_GRID_GENERIC_NAME;
         if (this.userData.menuAccessMap.CAtsCauseCodeRelations182 && this.userData.menuAccessMap.CAtsCauseCodeRelations182.accessType == 'E') {
             this.relationIsScreenReadOnly = false;
         } else {
@@ -78,8 +79,10 @@ class CaTypeRelCauseCodeController extends CaTypeController {
             "dataSource": 'vm.results'
         };
 
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
+            superOnContentReady(e);
             if (self.gridData.length > 0) {
                 var keys = e.component.getSelectedRowKeys();
                 if (keys.length == 0 && !self.selectedRelationIndex) {
@@ -195,6 +198,11 @@ class CaTypeRelCauseCodeController extends CaTypeController {
             //         self.domain.relationDataEdited = true;
             //     };
             // }
+        };
+
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridContainer, self.gridContainerGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.gridContainer, self.gridContainerGenericName, self.gridConfigList, self.vari[0]);
         };
 
         return gridConfig;
