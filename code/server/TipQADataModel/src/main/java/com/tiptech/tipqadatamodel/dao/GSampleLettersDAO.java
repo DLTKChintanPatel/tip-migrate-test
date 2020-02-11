@@ -1,4 +1,4 @@
-// LINT_TAG 6CA090731BE6A246F6414143F1FDC2BE24FE4DC1A477611F44269A3C0D715DC9
+// LINT_TAG DBB25D6594E605DD589BC5767E2558F07B8CF8BE4748B7A98BBD3F56317FCB8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,7 @@ import javax.persistence.criteria.Root;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -80,7 +81,15 @@ public class GSampleLettersDAO extends BaseDAO{
         ca.add(Restrictions.in("businessUnit", busUnit));
         ca.add(Restrictions.eq("inspectionLevel", inspectLevel));
         ca.add(Restrictions.eq("codeLetter", codeLetter));
-        GSampleLetters response = (GSampleLetters) ca.uniqueResult();
+        ca.addOrder(Order.desc("gSampleLettersPk"));
+        List<GSampleLetters> list = ca.list();
+        
+        GSampleLetters response = null;
+        
+        if(list.size() > 0){
+            response = list.get(0);
+        }
+        
         return response;
     }
     
