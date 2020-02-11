@@ -1,4 +1,4 @@
-// LINT_TAG D1EF24E27F0358B6817D0B8D6DFC401909D4C0299B8216DBDF42E1FEF7BFEAC2
+// LINT_TAG 3EC634D5010CADAE91487E47B446221268171E946A627E6D659BA42209A45441
 'use strict';
 import $log from 'hlog';
 import MotdController from '../motd.controller';
@@ -17,6 +17,7 @@ class MotdDetailController extends MotdController {
         this.getNcPwadmin();
         let self = this;
         this.changeRecordTo(this.domain.selectedRow);
+        this.toggledCheck = true;
 
         $scope.$on('MOTD_RECORD_CHANGED', function (event, arg) {
             self.changeRecordTo(self.domain.selectedRow);
@@ -264,6 +265,46 @@ class MotdDetailController extends MotdController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    checkAll() {
+        this.record.appliesToAc = true;
+        this.record.appliesToAm = true;
+        this.record.appliesToCa = true;
+        this.record.appliesToCh = true;
+        this.record.appliesToDm = true;
+        this.record.appliesToGt = true;
+        this.record.appliesToIp = true;
+        this.record.appliesToNc = true;
+        this.record.appliesToRi = true;
+        this.record.appliesToSn = true;
+        this.record.appliesToSpc = true;
+        this.record.appliesToSr = true;
+        this.record.appliesToTm = true;
+        this.record.appliesToSfe = true;
+        this.toggledCheck = false;
+        this.valueChanged();
+        //this.record.appliesToSpr = true;
+    }
+
+    uncheckAll() {
+        this.record.appliesToAc = false;
+        this.record.appliesToAm = false;
+        this.record.appliesToCa = false;
+        this.record.appliesToCh = false;
+        this.record.appliesToDm = false;
+        this.record.appliesToGt = false;
+        this.record.appliesToIp = false;
+        this.record.appliesToNc = false;
+        this.record.appliesToRi = false;
+        this.record.appliesToSn = false;
+        this.record.appliesToSpc = false;
+        this.record.appliesToSr = false;
+        this.record.appliesToTm = false;
+        this.record.appliesToSfe = false;
+        this.toggledCheck = true;
+        this.valueChanged();
+        //this.record.appliesToSpr = false;
     }
 }
 
