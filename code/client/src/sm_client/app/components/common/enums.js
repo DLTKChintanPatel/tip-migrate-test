@@ -1,4 +1,4 @@
-// LINT_TAG 11973CF3F8516334B82AF4F96958344D8191C287C3BA8ACCF342BF113FA76A39
+// LINT_TAG B26FA4F84EE80B438FB8FE047C3349F5D628B0925505DF9771814826913B67B
 'use strict';
 
 class Enums {
@@ -622,6 +622,9 @@ class Enums {
         this.SFE_WORK_ORDER_PRIORITY_GRID_CONTAINER = "sfeWorkOrderPriorityGridContainer";
         this.SFE_WORK_ORDER_PRIORITY_GRID_GENERIC_NAME = "sfeWorkOrderPriorityGridGenericName";
 
+        this.WORK_CENTER_LIST_GENERIC_NAME = "workCenterdGenericName";
+        this.CUSTOMER_MASTER_LIST_GENERIC_NAME = "customerMasterListGenericName";
+
         //Approval Group Maintenance
         this.APPROVAL_GROUP_LIST_GRID_CONTAINER = "approvalGroupListGridContainer";
         this.APPROVAL_GROUP_LIST_GENERIC_NAME = "approvalGroupList";
@@ -658,6 +661,18 @@ class Enums {
         //Ca Type List
         this.CA_TYPE_LIST_GRID_CONTAINER = "caTypeListGridContainer";
         this.CA_TYPE_LIST_GRID_GENERIC_NAME = "caTypeListGridGenericName";
+
+        //CA Type Approval Group Relation
+        this.CA_TYPE_REL_APPROVAL_GROUP_LIST_GRID_CONTAINER = "caTypeRelApprovalGroupGridContainer";
+        this.CA_TYPE_REL_APPROVAL_GROUP_LIST_GRID_GENERIC_NAME = "caTypeRelApprovalGroupGridGenericName";
+
+        //CA Type Category Code Relation
+        this.CA_TYPE_REL_CATEGORY_CODE_LIST_GRID_CONTAINER = "caTypeRelCategoryCodeGridContainer";
+        this.CA_TYPE_REL_CATEGORY_CODE_LIST_GRID_GENERIC_NAME = "caTypeRelCategoryCodeGridGenericName";
+
+        // CA Type Cause Code Relation
+        this.CA_TYPE_REL_CAUSE_CODE_LIST_GRID_CONTAINER = "caTypeRelCauseCodeGridContainer";
+        this.CA_TYPE_REL_CAUSE_CODE_LIST_GRID_GENERIC_NAME = "caTypeRelCauseCodeGridGenericName";
 
         //CA Process Report Type
         this.CA_PROCESS_REPORT_TYPE_LIST_GRID_CONTAINER = "caProcessReportTypeListGridContainer";
@@ -837,6 +852,10 @@ class Enums {
         // procedure Code action
         this.PROCEDURE_CODE_LIST_GENERIC_NAME = "procedureCodeListGenericName";
         this.PROCEDURE_CODE_LIST_GRID_CONTAINER = "procedureCodeGridContainer";
+
+        // Code Maint Work Order Type List
+        this.WORK_ORDER_TYPE_LIST_GRID_CONTAINER = "workOrderTypeListGridContainer";
+        this.WORK_ORDER_TYPE_LIST_GRID_GENERIC_NAME = "workOrderTypeListGridGenericName";
 
         // DM TYPE
 
@@ -1190,6 +1209,7 @@ class Enums {
 
         // Email Integration Event Viewer
         this.EVENT_VIEWER_EMAIL_RECORD_GRID_CONTAINER = 'eventViewerEmailRecordGridContainer';
+        this.EVENT_VIEWER_EMAIL_RECORD_GENERIC_NAME = 'eventViewerEmailRecordGenericName';
 
         // Popup 75
         this.POP_UP_75_SERIAL_NUM_CONTAINER = "popUp75SerialNumContainer";
@@ -1228,6 +1248,23 @@ class Enums {
         // Manage indenture
         this.TC_MANAGE_INDENTURE_CONTAINER = 'tcManageIndentureContainer';
         this.TC_MANAGE_INDENTURE_GENERIC_NAME = 'tcManageIndentureGenericName';
+
+        // CA Type Relation Report Type
+        this.CA_TYPE_REL_REPORT_TYPE_LIST_GENERIC_NAME = "caTypeRelReportTypeListGenericName";
+
+        // CA Type Relation Report Type
+        this.CA_TYPE_REL_TASK_PLAN_TEMPLATE_GENERIC_NAME = "caTypeRelTaskPlanTemplateGenericName";
+        //CA Type Relation Corrective Action Grid
+        this.CA_TYPE_REL_CORRECTIVE_ACTION_GENERIC_NAME = "caTypeRelCorrectiveActionGenericName";
+
+        //CA Type Relation Defect Location Grid
+        this.CA_TYPE_REL_DEFECT_LOC_GENERIC_NAME = "caTypeRelDefectLocationGenericName";
+
+        //CA Type Relation Factory Code Grid
+        this.CA_TYPE_REL_FACTORY_CODE_GENERIC_NAME =  "caTypeRelFactoryCodeGenericName";
+
+        //CA Type Relation Process Code Grid
+        this.CA_TYPE_REL_PROC_CODE_GENERIC_NAME =  "caTypeRelProcessCodeGenericName";
     }
 }
 

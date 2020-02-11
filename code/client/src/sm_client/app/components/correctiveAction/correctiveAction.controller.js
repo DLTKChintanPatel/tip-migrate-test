@@ -1,4 +1,4 @@
-// LINT_TAG 28DF6D2760373B5F3853AB0E58AC7EEEF35245DFE9493C68ACADC4ED96AE8DF5
+// LINT_TAG CD1BF9787F1BA154606F64A5B14C949EE56198DD8A9DD46C613F705141061901
 import * as dx from 'DevExpress';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -2399,6 +2399,11 @@ class CorrectiveActionController extends ComponentController {
 
     downloadProcessReport() {
         this.downloadReport();
+    }
+
+    // check the view-only user in caType screen
+    isViewOnlyUIConfig() {
+        return this.isFromCaUIConfig && this.caTypeDomain && this.caTypeDomain.isScreenReadOnly ? true : false;
     }
 }
 

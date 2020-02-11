@@ -1,4 +1,4 @@
-// LINT_TAG 177CEE688CCF07937F5A3781200F8732AC3A5DA69188244D9158A4450C699DE1
+// LINT_TAG 8E28B39605C81F1069175FC20B428CE5C08DE46D3C7CF75AE3BF54083B52ECB3
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -29,6 +29,7 @@ class CaTypeRelDefectLocationController extends CaTypeController {
         this.selectedRelation = {};
         this.selectMultipleRelation = false;
         this.gridContainer = "caTypeRelDefectLocation";
+        this.gridGenericName = this.enums.CA_TYPE_REL_DEFECT_LOC_GENERIC_NAME;
         if (this.userData.menuAccessMap.CAtsDefectLocationRelations182 && this.userData.menuAccessMap.CAtsDefectLocationRelations182.accessType == 'E') {
             this.relationIsScreenReadOnly = false;
         } else {
@@ -78,8 +79,10 @@ class CaTypeRelDefectLocationController extends CaTypeController {
             "dataSource": 'vm.results'
         };
 
+        let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
+            superOnContentReady(e);
             if (self.gridData.length > 0) {
                 var keys = e.component.getSelectedRowKeys();
                 if (keys.length == 0 && !self.selectedRelationIndex) {
@@ -197,6 +200,11 @@ class CaTypeRelDefectLocationController extends CaTypeController {
             // }
         };
 
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridContainer, self.gridGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.gridContainer, self.gridGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
+        };
+
         return gridConfig;
     }
 
@@ -218,7 +226,7 @@ class CaTypeRelDefectLocationController extends CaTypeController {
         if (selectedRows && selectedRows.length > 0) {
             let exist = selectedRows.some(item => this.gridData.some(item2 => item2.defectLocation == item.defectLocation));
             if (exist) {
-                let warningMessage = this.vari[0].DUPLICATE_CA_TYPE_TO_CAUSE_CD_REL;
+                let warningMessage = this.vari[0].DUPLICATE_CA_TYPE_TO_DEFECT_LOC_REL;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 let self = this;

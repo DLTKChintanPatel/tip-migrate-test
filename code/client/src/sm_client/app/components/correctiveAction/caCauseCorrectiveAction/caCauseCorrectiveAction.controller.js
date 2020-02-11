@@ -1,4 +1,4 @@
-// LINT_TAG A46FD7E8A79A44DCB417C6BEA14D4C70BE668C6F380CFB7CB8C0AFE6141E95DC
+// LINT_TAG 797A4A25577A88A5A0F0244D64A26D419EF2886A6A6629413FA3CC12F925E460
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -258,7 +258,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         };
 
         //Disable drag and drop when accessType is 'N' or 'V'
-        if ( !this.userData.isWebAdmin  || !this.isFromCaUIConfig) {
+        if ( !this.userData.isWebAdmin  || !this.isFromCaUIConfig || this.isViewOnlyUIConfig()) {
             this.sortableOptionsAdminDrawerView = {
                 "disabled": true
             };
@@ -284,10 +284,11 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     }
 
     initAttachmentBars () {
+        let isViewOnly = this.isViewOnlyUIConfig();
         this.causeAttachSettings = {
-            "isViewOnly":          false,
+            "isViewOnly":          isViewOnly,
             "moduleType":          "CA",
-            "canInsertAttachment": true,
+            "canInsertAttachment": !isViewOnly,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
             "canShowProprietary":  false,
@@ -296,9 +297,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             "viewingDoc":          false
         };
         this.correctiveActionAttachSettings = {
-            "isViewOnly":          false,
+            "isViewOnly":          isViewOnly,
             "moduleType":          "CA",
-            "canInsertAttachment": true,
+            "canInsertAttachment": !isViewOnly,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
             "canShowProprietary":  false,
@@ -307,9 +308,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             "viewingDoc":          false
         };
         this.preventiveActionAttachSettings = {
-            "isViewOnly":          false,
+            "isViewOnly":          isViewOnly,
             "moduleType":          "CA",
-            "canInsertAttachment": true,
+            "canInsertAttachment": !isViewOnly,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
             "canShowProprietary":  false,
@@ -541,7 +542,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "elementType":             "checkbox",
                 "displayLabelID":          "PREVENTIVE_ACTION",
                 "isVisible":               true,
-                "isReadOnly":              false,
+                "isReadOnly":              this.isViewOnlyUIConfig(),
                 "dataSourceName":          "caLineItem",
                 "bindValue":               "preventiveAction",
                 "ngChangeEventName":       "dataModified",
@@ -556,7 +557,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "elementType":             "checkbox",
                 "displayLabelID":          "CORRECTIVE_ACTION",
                 "isVisible":               true,
-                "isReadOnly":              false,
+                "isReadOnly":              this.isViewOnlyUIConfig(),
                 "dataSourceName":          "caLineItem",
                 "bindValue":               "correctiveAction",
                 "ngChangeEventName":       "dataModified",
@@ -652,6 +653,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "attachmentSaveEventName": "saveCauseAttachments",
                 "ngChangeEventName":       "updateCauseDescription",
                 "zoomMemoEventName":       "openZoomMemoForm",
+                "disableResize":           this.isViewOnlyUIConfig(),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -675,6 +677,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "attachmentSaveEventName": "saveCorrectiveActionAttachments",
                 "ngChangeEventName":       "updateCorrectiveActionDescription",
                 "zoomMemoEventName":       "openZoomMemoForm",
+                "disableResize":           this.isViewOnlyUIConfig(),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -698,6 +701,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "attachmentSaveEventName": "savePreventiveActionAttachments",
                 "ngChangeEventName":       "updatePreventiveActionDescription",
                 "zoomMemoEventName":       "openZoomMemoForm",
+                "disableResize":           this.isViewOnlyUIConfig(),
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
@@ -839,6 +843,19 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             },
 
         ];
+
+        if (this.isViewOnlyUIConfig()) {
+            this.disableValidationIcons(this.adminDrawerView);
+            this.disableValidationIcons(this.generalView);
+            this.disableValidationIcons(this.subTierSupplierView);
+            this.disableValidationIcons(this.firstPassYieldView);
+            this.disableValidationIcons(this.causeDescriptionView);
+            this.disableValidationIcons(this.correctiveActionDescView);
+            this.disableValidationIcons(this.preventiveActionDescView);
+            this.disableValidationIcons(this.rootCauseView);
+            this.disableValidationIcons(this.humanFactorView);
+            this.disableValidationIcons(this.permanentView);
+        }
     }
 
     drilldownRevisedBy () {
@@ -1274,7 +1291,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     }
 
     activateTaskPlanningWarning (confirm) {
-        if ( this.caLineItem.detailTaskPlanReq === 'T' ) { 
+        if ( this.caLineItem.detailTaskPlanReq === 'T' ) {
             if (confirm) {
                 this.activateTaskPlanning();
             } else {
@@ -1312,7 +1329,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         }
         this.enableDisableFields();
     }
-    
+
     resetMemoTextFlags () {
         console.log( "resetMemoTextFlags" );
         if ( this.caData.calineCaCo ) {
@@ -2114,7 +2131,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             }
         }
     }
-    
+
     getEditorConfigContent() {
         let editorConfig = this.getDefaultHtmlEditorConfig();
         editorConfig.height = 350;

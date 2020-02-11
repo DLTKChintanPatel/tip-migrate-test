@@ -77,7 +77,7 @@
                     </div>
                     <div class="col-sm-4">
                         <input type="text" maxlength="8" class="form-control" ng-disabled="vm.domain.currentSelectedRecord.autoAssignAuthorWclValue || vm.domain.isScreenReadOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.waitClsAssignmnt" name="none" autocomplete="off" ng-blur="vm.validateLoginId('waitClsAssignmnt')">
-                        <span ng-click="vm.openAssigneeFind('WaitclsAssignmnt')" ng-hide="vm.domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <span ng-click="vm.openAssigneeFind('waitClsAssignmnt')" ng-hide="vm.domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                     <div class="col-sm-4 has-feedback">
                         <input type="text" maxlength="8" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.waitClsAssignmntCc" name="none" autocomplete="off" ng-blur="vm.validateLoginId('waitClsAssignmntCc')">
@@ -334,9 +334,9 @@
                                 </div>
                                 <div class="col-md-6 col-sm-6">
                                     <input type="text" maxlength="100" class="form-control" ng-model="vm.domain.currentSelectedRecord.caTypeExt.notiTempltReassigned"
-                                        ng-change="vm.dataModified()" ng-disabled="vm.screenIsViewOnly"/>
+                                        ng-change="vm.dataModified()" ng-disabled="vm.domain.isScreenReadOnly"/>
                                     <span ng-click="vm.openNotificationTemplateFindForm()"
-                                        ng-hide="vm.screenIsViewOnly"
+                                        ng-hide="vm.domain.isScreenReadOnly"
                                         style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                         class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>
@@ -346,7 +346,7 @@
                                     <label ng-attr-title="{{vm.vari[0].SEND_EMAILS_WITH_CA_REASSIGNMENTS}}">
                                         <input type="checkbox" ng-model="vm.domain.currentSelectedRecord.caTypeExt.useEmailForCa"
                                         ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()"/>
+                                        ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()"/>
                                         {{vm.vari[0].SEND_EMAILS_WITH_CA_REASSIGNMENTS}}
                                     </label>
                                 </div>

@@ -1,4 +1,4 @@
-// LINT_TAG DD5FF45F9643479896329B1A183667798A99F0B518713C68F9DC6A0E37E88DCA
+// LINT_TAG 703092C73F70B6B4E2B7E91D47131CC5E5359ECFA74E7701AE274AB98D618AEB
 'use strict';
 import $log from 'hlog';
 import InspectionLevelToLotQtyController from '../inspectionLevelToLotQty.controller';
@@ -225,6 +225,7 @@ class InspectionLevelLotQtyRelController extends InspectionLevelToLotQtyControll
                 this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.domain.relationDataEdited = false;
+                this.domain.newRecord = false;
                 this.domain.inspectionLevelLotQtyRelGridData = data.sampleLetterList;
                 this.originalGridData = angular.copy(data.sampleLetterList);
                 this.currentSelectedRecord = this.domain.inspectionLevelLotQtyRelGridData[0];
