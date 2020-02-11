@@ -1,4 +1,4 @@
-// LINT_TAG 588993AC202367EE40C0A08FBA7C7CD3E070C745EA6E2C6F688C2AA7F22EFB55
+// LINT_TAG E19ADBEB6E98ADB6891BB0AA16BE96BCE4946499ACC4AC2A9D396F403BE4F274
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -504,7 +504,12 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
 
             String organizationID = agentOptions.organizationID;
-
+            if (organizationID.isEmpty()) {
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                        "Item Master agent Error: 'Organization Code' is null ");
+                return false;
+            }
+            
             Date lastRan = null;
             GHostTableDates hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "ITEM_MASTER");
             lastRan = hostDateObj.getDateModified();
@@ -4360,7 +4365,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     String hostOrganizationID =  queryResult[12 - salesOrderIndex].toString();
                     String wareHouse = orgIdCodeMap.get(hostOrganizationID);
-                    if( !isNull(agentOptions.prefixReceiver) && agentOptions.prefixReceiver) {
+                    if(StringHelper.isNullorEmpty(wareHouse)) {
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, "Sub Agent Receiver Record Warning : Warehouse not found for the Receipt Number: " + stgReceiver.getReceiptNum() + "; Receiver Number: " + stgReceiver.getReceiverNum(), logs);
+                    }
+                    if( !isNull(agentOptions.prefixReceiver) && agentOptions.prefixReceiver && !isNull(wareHouse)) {
                         receiverNum = wareHouse + "-" + receiverNum;
                     }
                     stgReceiver.setReceiverNum(receiverNum);
@@ -4794,6 +4802,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     SQLQuery query = sessionORA.createSQLQuery(sql.toString());
                     query.setParameterList("SUBINVETORIES", agentOptions.subInventories.split(";"));
                     organizationIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
+                    if (organizationIds.isEmpty()) {
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                            "SnTransaction agent Error: 'Organization ID' is null ");
+                        return false;
+                    }
                     query.setParameterList("ORGIDS",organizationIds);
                     if (!isNull(lastRan)) {
                         query.setParameter("lastRan", lastRan);
@@ -4945,6 +4958,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     SQLQuery query = sessionORA.createSQLQuery(sql.toString());
                     query.setParameterList("SUBINVETORIES", agentOptions.subInventories.split(";"));
                     organizationIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
+                    if (organizationIds.isEmpty()) {
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                            "LotTransaction agent Error: 'Organization Id' is null ");
+                        return false;
+                    }
                     query.setParameterList("ORGIDS",organizationIds);
                     if (!isNull(lastRan)) {
                         query.setParameter("lastRan", lastRan);
