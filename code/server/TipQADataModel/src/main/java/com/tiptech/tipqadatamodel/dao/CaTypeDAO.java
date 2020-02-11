@@ -1,4 +1,4 @@
-// LINT_TAG FFF9A8681D5C50B76305AF672C81DD427C98C707AF96AFE5B6BC30048B750A2F
+// LINT_TAG 745F36AFE87F8CB7BD6385EE64EB821AA212AB197839A6C3FFA3F3F426CF7B86
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1079,7 +1079,7 @@ public class CaTypeDAO extends BaseDAO {
     public Boolean deleteCaTypeProcessCdRelRecord(String caType, String processCode, String businessUnit) {
         StringBuilder sb = new StringBuilder(2048);
         sb.append("DELETE \n");
-        sb.append(" FROM CA_TYPE_PROCESS_CD_REL CA_TYPE_PROCESS_CD_REL \n");
+        sb.append(" FROM CA_TYPE_PROCESS_CD_REL\n");
         sb.append(" WHERE CA_TYPE_PROCESS_CD_REL.CA_TYPE = (:caType) \n");
         sb.append(" AND CA_TYPE_PROCESS_CD_REL.PROCESS_CODE = (:processCode) \n");
         sb.append(" AND CA_TYPE_PROCESS_CD_REL.BUSINESS_UNIT = (:businessUnit) \n");
