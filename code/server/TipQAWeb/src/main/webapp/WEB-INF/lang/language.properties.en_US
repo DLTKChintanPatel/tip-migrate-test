@@ -9678,3 +9678,5 @@ DOCUMENT_REASSIGNMENT = Document Reassignment
 CORRECTHIST=Corrective Action / Follow Up
 CAAPPR=Approvals
 FIND_STANDARD_TEXT = Find Standard Text
+DUPLICATE_CA_TYPE_TO_CA_REL = A duplicate CA Type to Corrective Action Relationship already exists. Please select a different relationship.
+DUPLICATE_CA_TYPE_TO_DEFECT_LOC_REL = A duplicate CA Type to Defect Location Relationship already exists. Please select a different relationship.

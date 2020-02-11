@@ -1,4 +1,4 @@
-// LINT_TAG 8C1CFE57585323A21062E373B4EB8A5F23E3988C13DD5AC854BFFDAAD8B0683B
+// LINT_TAG E168B9EF4FA33AE1813AD5BEDAC0EED0E9F16445A15412ACD57C9ED0933084D8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -865,7 +865,7 @@ public class CaTypeDAO extends BaseDAO {
     public Boolean deleteCaTypeDefectLocRelRecord(String caType, String defectLocation, String businessUnit) {
         StringBuilder sb = new StringBuilder(2048);
         sb.append("DELETE \n");
-        sb.append(" FROM CA_TYPE_DEFECT_LOCATION_REL CA_TYPE_DEFECT_LOCATION_REL \n");
+        sb.append(" FROM CA_TYPE_DEFECT_LOCATION_REL\n");
         sb.append(" WHERE CA_TYPE_DEFECT_LOCATION_REL.CA_TYPE = (:caType) \n");
         sb.append(" AND CA_TYPE_DEFECT_LOCATION_REL.DEFECT_LOCATION = (:defectLocation) \n");
         sb.append(" AND CA_TYPE_DEFECT_LOCATION_REL.BUSINESS_UNIT = (:businessUnit) \n");
