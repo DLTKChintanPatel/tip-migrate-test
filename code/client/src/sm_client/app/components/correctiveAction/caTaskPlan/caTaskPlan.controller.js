@@ -609,6 +609,12 @@ class CaTaskPlanController extends CorrectiveActionController {
         if ( this.caPwadmin.alwEditTaskPlanFlw === "F" && this.caRecord.caStatus === "WFL" ) {
             this.gridCanEdit = false;
         }
+        if (this.caRecord.caStatus === "WA" ) { // Badri sent email to fix in NC and CA on WA status
+            this.canCompleteReopen = false;
+            this.canAddFollowupComments = false;
+            this.followUpAttachSettings.isViewOnly = true;
+            this.gridCanEdit = false;
+        }
 
         if (this.gridCanEdit) {
             //Lock the record
