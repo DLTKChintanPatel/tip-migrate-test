@@ -1,4 +1,4 @@
-// LINT_TAG 4577D9A3F4E872C2772F561432ABE6DFDED6B35488D2E1704357C09A639A8655
+// LINT_TAG B92520418C41994437A3C2D3061DC3AB0237211736A3AFD850E5181A003CB45C
 'use strict';
 
 class Enums {
@@ -621,6 +621,8 @@ class Enums {
 
         this.SFE_WORK_ORDER_PRIORITY_GRID_CONTAINER = "sfeWorkOrderPriorityGridContainer";
         this.SFE_WORK_ORDER_PRIORITY_GRID_GENERIC_NAME = "sfeWorkOrderPriorityGridGenericName";
+
+        this.WORK_CENTER_LIST_GENERIC_NAME = "workCenterdGenericName";
 
         //Approval Group Maintenance
         this.APPROVAL_GROUP_LIST_GRID_CONTAINER = "approvalGroupListGridContainer";
