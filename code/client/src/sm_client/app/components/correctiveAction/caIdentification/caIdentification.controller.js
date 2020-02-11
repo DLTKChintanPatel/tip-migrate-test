@@ -1,4 +1,4 @@
-// LINT_TAG 25F7C7AC463531794BDA4F00527ECDE625A1DFC8B0CEA1B741E4403C176A8B44
+// LINT_TAG 94AEBB9D82596FC1228CB0E355051467EE6F24046DD4FB9EE71816A97CF686EE
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1770,6 +1770,8 @@ class CaIdentificationController extends CorrectiveActionController {
                 this.warningMessage = this.vari[0].NOT_AUTHORIZED_CA_NEW;
                 this.$state.go('error', { "data": this.warningMessage });
             }
+        } else {
+            this.domain.userHasEditAccess = !this.caTypeDomain.isScreenReadOnly;
         }
     }
 
