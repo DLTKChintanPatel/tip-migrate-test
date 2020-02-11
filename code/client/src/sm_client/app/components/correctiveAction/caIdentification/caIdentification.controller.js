@@ -1,4 +1,4 @@
-// LINT_TAG 94AEBB9D82596FC1228CB0E355051467EE6F24046DD4FB9EE71816A97CF686EE
+// LINT_TAG 2A13F03815E5850E27E9C2A134AB326E614508F7480A082C5C7B4BD0B007195E
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -281,7 +281,7 @@ class CaIdentificationController extends CorrectiveActionController {
         };
 
         //Disable drag and drop when accessType is 'N' or 'V'
-        if ( !this.userData.isWebAdmin  || !this.isFromCaUIConfig) {
+        if ( !this.userData.isWebAdmin  || !this.isFromCaUIConfig || this.isViewOnlyUIConfig()) {
             this.sortableOptionsAdminDrawer = {
                 "disabled": true
             };
@@ -1309,6 +1309,13 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isValidationIconVisible": false
             },
         ];
+        if (this.isViewOnlyUIConfig()) {
+            this.disableValidationIcons(this.adminDrawerView);
+            this.disableValidationIcons(this.criticalView);
+            this.disableValidationIcons(this.quantityView);
+            this.disableValidationIcons(this.partView);
+            this.disableValidationIcons(this.standardView);
+        }
     }
 
     drilldownCaInspector() {
