@@ -1,4 +1,4 @@
-// LINT_TAG 4377232043A62DEA7A1E954D86D4EBFEF1CBF6D999EF7A00E0EA0A8DAC03A9F6
+// LINT_TAG B26FA4F84EE80B438FB8FE047C3349F5D628B0925505DF9771814826913B67B
 'use strict';
 
 class Enums {
@@ -1209,6 +1209,7 @@ class Enums {
 
         // Email Integration Event Viewer
         this.EVENT_VIEWER_EMAIL_RECORD_GRID_CONTAINER = 'eventViewerEmailRecordGridContainer';
+        this.EVENT_VIEWER_EMAIL_RECORD_GENERIC_NAME = 'eventViewerEmailRecordGenericName';
 
         // Popup 75
         this.POP_UP_75_SERIAL_NUM_CONTAINER = "popUp75SerialNumContainer";
