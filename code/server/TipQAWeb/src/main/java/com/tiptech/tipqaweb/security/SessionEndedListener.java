@@ -1,4 +1,4 @@
-// LINT_TAG F85697A3D1F70D5E71E990D3D53F4FCA8F5D712B3266D0702453A0A9154A0363
+// LINT_TAG 98B7197B324B47C23C9B6FFA1C007017850EE148A10C5DCF9A17C9C78A053A08
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.service.NotificationService;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import javax.servlet.ServletContext;
+import javax.servlet.http.HttpSession;
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.LogManager;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -36,6 +37,9 @@ public class SessionEndedListener implements ApplicationListener<SessionDestroye
     @Autowired
     private NotificationService notificationService;
     
+    @Autowired
+    private HttpSession session;
+    
     @Override
     public void onApplicationEvent(SessionDestroyedEvent event) {
         for (SecurityContext securityContext : event.getSecurityContexts()) {
@@ -48,11 +52,24 @@ public class SessionEndedListener implements ApplicationListener<SessionDestroye
                 UserLoginRequestDTO userLoginRequestDTO = new UserLoginRequestDTO();
                 userLoginRequestDTO.setLoginId(user.getUsername());
                 userLoginRequestDTO.setBusinessUnit(user.getBusinessUnit());
-
+                
                 try {
+
+                    try {
+                        boolean timeout = session.getMaxInactiveInterval() > 0 &&
+                                (System.currentTimeMillis() - session.getLastAccessedTime()) >= ((long)session.getMaxInactiveInterval() * 1000L);
+                        if (timeout) {
+                            notificationService.sendNotificationForSessionOut(user.getUsername(), user.getBusinessUnit());
+                        }
+                    } catch (Exception e) {
+//                      When the session is timed out, if we try to access any property of session instance,
+//                      then we are getting exception
+//                      For this we also sending email in catch block.
+                        notificationService.sendNotificationForSessionOut(user.getUsername(), user.getBusinessUnit());
+                    }
+                    
                     recordLockingService.unLockRecord(0, null, user.getUsername(), user.getBusinessUnit());
                     userService.logout(userLoginRequestDTO, user.getRemoteHost(), context.getRealPath(""), user.getModuleId(), user.isIsRestrictSupplier());
-                    notificationService.sendNotificationForSessionOut(user.getUsername(), user.getBusinessUnit());
                 } catch (Exception e) {
                     System.out.println(userLoginRequestDTO.toString());
                     logger.error(e.getMessage(), e);
