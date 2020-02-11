@@ -1,4 +1,4 @@
-// LINT_TAG 4AA256D53AC9F2CF0B34313D0FB021C4BEBC9139665B53E43FD8D88EC2CEA574
+// LINT_TAG 49FCA84E86F711A70AB239DE289494622DDBBD2EEAF26F909C93C0A86087F7ED
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -123,7 +123,7 @@ public class ReportService {
         exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outputStream));
         SimpleXlsReportConfiguration configuration = new SimpleXlsReportConfiguration();
         configuration.setOnePagePerSheet(true);
-        configuration.setDetectCellType(true);
+        configuration.setDetectCellType(false);
         configuration.setCollapseRowSpan(false);
         exporter.setConfiguration(configuration);
         exporter.exportReport();
