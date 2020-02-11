@@ -1,5 +1,5 @@
-// LINT_TAG 549942BD33A7DD34728F73FDC157B74259B555CAD7CD0305F0AEC23069783032
-// LINT_TAG 13CF2F06C0329AF40E36898CF65569369C83737A5B56E21096FC97905CE55D16
+// LINT_TAG 79217FC679D4408AB065824C5B8DF323E5FD19FFA89C73CCC72762C3E5C3E83B
+// LINT_TAG C8A6235C734A5AD3041C7913CAF8DBAC39F60EF6DB3ACAD4408D9B31167787F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1368,7 +1368,7 @@ public class DMDocumentService {
                 dmApprDAO.saveOrUpdate(dmAppr);
                 
                 DmDocument dmDocument = new DmDocument();
-                dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn(), 0, null, null, null);
+                dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn());
                 //check and update child documents
                 if(dmDocument.getParentDocument().equals("T")){
                     List<DmChildDocsResponseDTO> childDocs = dmDocumentDAO.getDmChildDocsList(dmDocument.getDmsn(), dmDocument.getBusinessUnit());
@@ -1469,7 +1469,7 @@ public class DMDocumentService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
          
         DmDocument dmDocument = new DmDocument();
-        dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn(), 0, null, null, null);
+        dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn());
         DmType dmType = dmDocumentDAO.getDmType(dmDocument.getDmTypeCode(), businessUnits);
             
         String generalValidate = genValidation(req, dmDocument);
@@ -2007,7 +2007,7 @@ public class DMDocumentService {
     public ReassignDmResponseDTO reassignDmDocument(ReassignDmRequestDTO req) throws Exception, Throwable{
         ReassignDmResponseDTO response = new ReassignDmResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        DmDocument dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn(), 0, null, null, null);
+        DmDocument dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn());
         if(!isNullorEmpty(req.getNewDmWhoResp())) {
             dmDocument.setWhoResp(req.getNewDmWhoResp());
         } 
@@ -2314,7 +2314,7 @@ public class DMDocumentService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
          
         DmDocument dmDocument = new DmDocument();
-        dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn(), 0, null, null, null);
+        dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn());
         
         String validate = validateReverse(dmDocument, req);
         if(!isNullorEmpty(validate)){
@@ -2397,7 +2397,7 @@ public class DMDocumentService {
                     return valid;
                 }
             } else {
-                DmChildDocs parentDoc = dmDocumentDAO.getDmChildDocument(0, dmDocument.getDmsn(), businessUnits);
+                DmChildDocs parentDoc = dmDocumentDAO.getDmParentDocument(dmDocument.getDmsn(), businessUnits);
                 if(parentDoc != null){
                     valid = "DM_REVERSE_PARENT_DOCUMENTS";
                     return valid;
