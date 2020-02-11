@@ -1,4 +1,4 @@
-// LINT_TAG D7DEFE8CD3B2AA3F974FCD685B65B549203DD98DF727BCE19EB8261308924671
+// LINT_TAG F5D4C52E824E4D18CD8B510E4FBCCBE882AD219357645E0EA304967B18ED6F1D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1297,7 +1297,7 @@ public class CaTypeDAO extends BaseDAO {
     public Boolean deleteCaTypeTaskPlanTempRelRecord(String caType, String templateName, String businessUnit) {
         StringBuilder sb = new StringBuilder(2048);
         sb.append("DELETE \n");
-        sb.append(" FROM CA_TYPE_TASK_PLAN_TEMPLATE CA_TYPE_TASK_PLAN_TEMPLATE \n");
+        sb.append(" FROM CA_TYPE_TASK_PLAN_TEMPLATE \n");
         sb.append(" WHERE CA_TYPE_TASK_PLAN_TEMPLATE.CA_TYPE = (:caType) \n");
         sb.append(" AND CA_TYPE_TASK_PLAN_TEMPLATE.TEMPLATE_NAME = (:templateName) \n");
         sb.append(" AND CA_TYPE_TASK_PLAN_TEMPLATE.BUSINESS_UNIT = (:businessUnit) \n");
