@@ -1,9 +1,9 @@
-// LINT_TAG 935B76A282582C521C1EABE35344586858C257411480C3661028BF73BAD7823E
+// LINT_TAG AE304796C998DC6D29C0D8E7E723023C768E12A1C644B4E5F699A908D59758D3
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller';
 import GridController from './../../../grid/grid.controller';
-import { getGridInstance, gridDoubleClick } from './../../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick, initGridStateStoring, getToolBarConfig } from './../../../grid/grid.controller';
 
 class CustomerMasterListController extends CustomerMasterController {
     constructor(customerMasterListService, dataService, $state, customermasterdomain, $stateParams, $q, $scope, $location, $compile, $timeout, customermasterservice, messageDialogBoxService) {
@@ -19,6 +19,7 @@ class CustomerMasterListController extends CustomerMasterController {
         this.userData = this.dataService.getUser().getUserData();
 
         this.gridListContainer = 'gridListContainer';
+        this.customerMasterListGenericName = this.enums.CUSTOMER_MASTER_LIST_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
 
         let self = this;
@@ -102,6 +103,12 @@ class CustomerMasterListController extends CustomerMasterController {
                 this.domain.currentRecordIndex = this.domain.customerListGridData.indexOf(e.data);
             }
         };
+
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.customerMasterListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.gridListContainer, self.customerMasterListGenericName, self.gridConfigList, self.vari[0], false);
+        };
+
         return gridConfig;
     }
 
