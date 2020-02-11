@@ -1,4 +1,4 @@
-// LINT_TAG DD2A2D5827F2EEBC7A07F5A5CD94BFDD374D76B6F95A5F0B352F88AF42DB3705
+// LINT_TAG 56D4462DF574C879B6A52D4E1E935A865803BAB7E7F88E227E0195CA391072F2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5046,7 +5046,7 @@ public class InterfaceToTipQaDataService {
             }
 
             RiPoLineShipment riPoLineShipment = riPoLineShipmentDAO.getPoLineShipment(businessUnit, stgReceiver.getPoNumber(),
-                    stgReceiver.getLineNumber(), stgReceiver.getShipmentNum());
+                    stgReceiver.getLineNumber(), stgReceiver.getShipmentNum(), stgReceiver.getReleaseNum());
 
             if(!Objects.isNull(riPoLineShipment)) {
                 srReceiver.setScheduleDate(riPoLineShipment.getScheduleDate());
