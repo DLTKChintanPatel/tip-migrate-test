@@ -16,6 +16,7 @@ import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 import static java.util.Objects.isNull;
 import java.util.stream.Collectors;
 import org.apache.logging.log4j.LogManager;
