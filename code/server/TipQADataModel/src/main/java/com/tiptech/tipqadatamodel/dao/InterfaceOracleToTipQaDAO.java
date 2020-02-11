@@ -1,4 +1,4 @@
-// LINT_TAG 842320A6694BEF58FC59B4FF76D9F6E8E9616721DBE5282996807C53E21C5AD6
+// LINT_TAG 588993AC202367EE40C0A08FBA7C7CD3E070C745EA6E2C6F688C2AA7F22EFB55
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4450,9 +4450,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             projectSql.append("ON R.ORDER_LINE = P.PO_LINE ");
                             projectSql.append(" AND R.ORDER_NUMBER = P.PO_NUMBER ");
                             projectSql.append(" AND R.SHIPMENT_NUM = P.SHIPMENT_NUM ");
-                            projectSql.append(" AND R.RECEIVER_NUM LIKE :receiverNum ");
+                            projectSql.append(" AND R.RELEASE_NUM = P.RELEASE_NUM ");
+                            projectSql.append(" AND R.RECEIPT_NUM  = :receiptNum ");
                             SQLQuery projectQuery = session.createSQLQuery(projectSql.toString());
-                            projectQuery.setParameter("receiverNum", stgReceiver.getReceiptNum()+"-%");
+                            projectQuery.setParameter("receiptNum", stgReceiver.getReceiptNum());
                             List<String> projectQueryResult = projectQuery.list();
                             if(projectQueryResult.size() > 1 && !isSalesOrder) {
                                 wdsProject = "MULTIPLE";
