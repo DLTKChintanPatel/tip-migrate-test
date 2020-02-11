@@ -1,4 +1,4 @@
-// LINT_TAG BB77BF03407484270C40A97016687EC435823BC98D12CE705E15360B2DCD852A
+// LINT_TAG 82B9ABA6A8CE65956C46A89853970F033030AB453ADAB566268EB6A60A5131DD
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -107,6 +107,10 @@ class RouteCodeFindFormController {
         }
     }
 
+    objectIsEmpty(obj) {
+        return (!obj || Object.keys(obj).length <= 0);
+    }
+
     getRouteCodeListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.getRouteCodeListGridColumns(this.vari[0]);
@@ -133,7 +137,7 @@ class RouteCodeFindFormController {
             // }
 
             var keys = e.component.getSelectedRowKeys();
-            if (keys.length == 0 && this.routeCodeRowData == null) {
+            if (keys.length == 0 && this.objectIsEmpty(this.routeCodeRowData)) {
                 e.component.selectRowsByIndexes(0);
                 this.routeCodeRowData = e.component.getSelectedRowsData(0)[0];
                 this.loadRouteCodeStepOperations();
