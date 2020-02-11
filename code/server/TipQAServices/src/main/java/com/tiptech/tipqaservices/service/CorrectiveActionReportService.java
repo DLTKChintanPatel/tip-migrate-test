@@ -277,16 +277,16 @@ public class CorrectiveActionReportService {
         //get report header dto
         CaProcessReportFullDTO reportType = correctiveActionDAO.getCaProcessReport(session, request.getReportType(), businessUnitList);
         if("T".equals(reportType.getAddPageHeader())){
-            reportType.setPageHeaderText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(session, new MemoRequestDTO("CA", "A", reportType.getPageHeaderMtsn(), reportType.getBusinessUnit()), reportType.getBusinessUnit(), false).getMemoHtml()));
+            reportType.setPageHeaderText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(session, new MemoRequestDTO("CA", "A", isNull(reportType.getPageHeaderMtsn()) ? 0 :reportType.getPageHeaderMtsn() , reportType.getBusinessUnit()), reportType.getBusinessUnit(), false).getMemoHtml()));
         }
         if("T".equals(reportType.getShowIntroMtsn())){
-            reportType.setIntroText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(session, new MemoRequestDTO("CA", "A", reportType.getIntroMtsn(), reportType.getBusinessUnit()), reportType.getBusinessUnit(), false).getMemoHtml()));
+            reportType.setIntroText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(session, new MemoRequestDTO("CA", "A", isNull(reportType.getIntroMtsn()) ? 0 : reportType.getIntroMtsn(), reportType.getBusinessUnit()), reportType.getBusinessUnit(), false).getMemoHtml()));
         }
         if("T".equals(reportType.getAddPageFooter())){
-            reportType.setPageFooterText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(session, new MemoRequestDTO("CA", "A", reportType.getPageFooterMtsn(), reportType.getBusinessUnit()), reportType.getBusinessUnit(), false).getMemoHtml()));
+            reportType.setPageFooterText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(session, new MemoRequestDTO("CA", "A", isNull(reportType.getPageFooterMtsn()) ? 0 : reportType.getPageFooterMtsn(), reportType.getBusinessUnit()), reportType.getBusinessUnit(), false).getMemoHtml()));
         }
         if("T".equals(reportType.getShowCloseMtsn())){
-            reportType.setCloseText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(session, new MemoRequestDTO("CA", "A", reportType.getCloseMtsn(), reportType.getBusinessUnit()), reportType.getBusinessUnit(), false).getMemoHtml()));
+            reportType.setCloseText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(session, new MemoRequestDTO("CA", "A", isNull(reportType.getCloseMtsn()) ? 0 : reportType.getCloseMtsn(), reportType.getBusinessUnit()), reportType.getBusinessUnit(), false).getMemoHtml()));
         }
         
         String webAppContextPath = context.getRealPath("");
