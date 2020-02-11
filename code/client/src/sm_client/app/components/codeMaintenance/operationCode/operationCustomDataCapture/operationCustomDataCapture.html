@@ -48,12 +48,12 @@
         <label class="wrap-lablel" style="font-size: large;" ng-attr-title="{{vm.vari[0].OPERATION_LEVEL_DATA}}">{{vm.vari[0].OPERATION_LEVEL_DATA}}</label>
         <hr style="margin-top: 0px;"/>
         <div ui-sortable="vm.sortableOptionsCustomDataCaptureView" ng-model="vm.customDataCaptureView" ng-if="vm.customDataCaptureView.length > 0">
-            <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible && element.elementType != 'customDataCalculation','form-group {{element.width}}': element.width != null && element.isVisible, 'col-xs-12 col-sm-12 col-md-12' : element.elementType === 'customDataCalculation','unsortable': element.elementType == 'timeLapseEvent'}" ng-hide="!element.isVisible" ng-repeat="element in vm.customDataCaptureView">
+            <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible && element.elementType != 'customDataCalculation','form-group {{element.width}}': element.width != null && element.isVisible, 'col-xs-12 col-sm-12 col-md-12' : element.elementType === 'customDataCalculation','unsortable': (element.elementType == 'timeLapseEvent') || vm.screenIsViewOnly}" ng-hide="!element.isVisible" ng-repeat="element in vm.customDataCaptureView">
                 <div class="row">
                     <div class="col-sm-12">
-                        <input type="checkbox" ng-disabled="element.elementType == 'sectionHeader' && !element.isRequired" ng-model="element.isRequired" ng-change="vm.dataModified();"/>
+                        <input type="checkbox" ng-disabled="(element.elementType == 'sectionHeader' && !element.isRequired) || vm.screenIsViewOnly" ng-model="element.isRequired" ng-change="vm.dataModified();"/>
                         <label>{{vm.vari[0].REQUIRED}}</label>
-                        <span class="form-control-feedback glyphicon glyphicon-remove" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.deleteElement(element)"></span>
+                        <span class="form-control-feedback glyphicon glyphicon-remove" ng-hide="vm.screenIsViewOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.deleteElement(element)"></span>
                     </div>
                 </div>
                 <div>
