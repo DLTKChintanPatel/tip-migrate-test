@@ -1,4 +1,4 @@
-// LINT_TAG 89625B57EB2CE91D133787E98BBC10E36FD8EC4242BDD6B69DB478EBACEC57F8
+// LINT_TAG 5BB0F8AACDF15AFDD9AC1AB4CBA781A9E8D47D84EEE1404AA4D47892076E2F77
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1177,7 +1177,7 @@ public class AccessControlService {
         GMotd motd = request.getMotd();
         GMotd motdTitle = request.getMotd();
         motdTitle = accessControlDAO.getMotdTitle(motdTitle.getMotdTitle(), motdTitle.getBusinessUnit());
-        if (motdTitle != null  && isNull(motd.getMotdMtsn()) && !isDelete) {
+        if (motdTitle != null  && motd.getGMotdPk() == 0 && !isDelete) {
             response.setMessage("DUPLICATE_MESSAGE_OF_DAY_TITLE_EXIST");
         } else {
             if(motd.isCommentsUpdated()){
