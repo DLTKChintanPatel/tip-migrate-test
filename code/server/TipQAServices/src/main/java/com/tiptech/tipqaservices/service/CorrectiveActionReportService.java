@@ -94,6 +94,8 @@ import java.text.SimpleDateFormat;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
@@ -918,6 +920,26 @@ public class CorrectiveActionReportService {
     
     private void fillTaskPlanData(Session session, List<CaTaskPlanReportDTO> response, Correct caRecord, Map<String, byte[]> attachmentList, CaReportRequestDTO request) throws SQLException {  
         List<CaTaskPlan> getCaTaskPlans = caTaskPlanDAO.getCaTaskPlans(session, caRecord.getBusinessUnit(), caRecord.getCasn(), null);
+        Collections.sort(getCaTaskPlans, new Comparator() {
+            @Override
+            public int compare(Object arg0, Object arg1) {
+                CaTaskPlan caTaskPlan1 = (CaTaskPlan)arg0;
+                CaTaskPlan caTaskPlan2 = (CaTaskPlan)arg1;
+                
+                int result = caTaskPlan1.getBusinessUnit().compareTo(caTaskPlan2.getBusinessUnit());
+                if(result == 0) {
+                    result = Long.compare(caTaskPlan1.getCasn(), caTaskPlan2.getCasn());
+                }
+                if(result == 0) {
+                    result = caTaskPlan1.getCaLetter().compareTo(caTaskPlan2.getCaLetter());
+                }
+                if(result == 0) {
+                     result = caTaskPlan1.getTaskSequence().compareTo(caTaskPlan2.getTaskSequence());
+                }
+                return result;
+            }
+        });
+        
         for(CaTaskPlan caTaskPlan : getCaTaskPlans){
             CaTaskPlanReportDTO row = new CaTaskPlanReportDTO();
             BeanUtils.copyProperties(caTaskPlan, row);
