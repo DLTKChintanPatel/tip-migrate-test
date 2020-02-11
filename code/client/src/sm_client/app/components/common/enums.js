@@ -1,4 +1,4 @@
-// LINT_TAG 11973CF3F8516334B82AF4F96958344D8191C287C3BA8ACCF342BF113FA76A39
+// LINT_TAG B0F9AAA0DFCA1B2178615ABDEDA051844339253D168F80A402992A8884032D90
 'use strict';
 
 class Enums {
@@ -1228,6 +1228,12 @@ class Enums {
         // Manage indenture
         this.TC_MANAGE_INDENTURE_CONTAINER = 'tcManageIndentureContainer';
         this.TC_MANAGE_INDENTURE_GENERIC_NAME = 'tcManageIndentureGenericName';
+
+        // CA Type Relation Report Type
+        this.CA_TYPE_REL_REPORT_TYPE_LIST_GENERIC_NAME = "caTypeRelReportTypeListGenericName";
+
+        // CA Type Relation Report Type
+        this.CA_TYPE_REL_TASK_PLAN_TEMPLATE_GENERIC_NAME = "caTypeRelTaskPlanTemplateGenericName";
     }
 }
 
