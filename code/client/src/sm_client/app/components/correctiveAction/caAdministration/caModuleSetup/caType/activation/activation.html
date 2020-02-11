@@ -77,7 +77,7 @@
                     </div>
                     <div class="col-sm-4">
                         <input type="text" maxlength="8" class="form-control" ng-disabled="vm.domain.currentSelectedRecord.autoAssignAuthorWclValue || vm.domain.isScreenReadOnly" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.waitClsAssignmnt" name="none" autocomplete="off" ng-blur="vm.validateLoginId('waitClsAssignmnt')">
-                        <span ng-click="vm.openAssigneeFind('WaitclsAssignmnt')" ng-hide="vm.domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <span ng-click="vm.openAssigneeFind('waitClsAssignmnt')" ng-hide="vm.domain.isScreenReadOnly" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                     <div class="col-sm-4 has-feedback">
                         <input type="text" maxlength="8" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.waitClsAssignmntCc" name="none" autocomplete="off" ng-blur="vm.validateLoginId('waitClsAssignmntCc')">
