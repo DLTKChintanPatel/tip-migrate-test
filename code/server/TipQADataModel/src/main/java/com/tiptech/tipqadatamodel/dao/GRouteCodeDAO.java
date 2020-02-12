@@ -1,4 +1,4 @@
-// LINT_TAG B2F4CB7CFEB9615195C78DF77E2CCF4B966B4E4892FC6E415804B7BCE911031
+// LINT_TAG 3255BB9C920D4FC0397AAB133AA51A69FBFCF05562B32C8915141C1E2ACE4D56
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -753,7 +753,9 @@ public class GRouteCodeDAO extends BaseDAO{
         Criteria cr = session.createCriteria(GRouteOperationSteps.class);
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("routeCode", routeCode));
-        cr.add(Restrictions.eq("routeRev", routeRev));
+        if(routeRev != null) {
+            cr.add(Restrictions.eq("routeRev", routeRev));
+        }
         cr.add(Restrictions.eq("routeNumber", routeNumber));
         cr.add(Restrictions.eq("routingSequenceId", routingSequenceId)); 
         cr.add(Restrictions.eq("planNumber", planNumber));
