@@ -216,7 +216,7 @@ public class NonconformanceLineDao extends BaseDAO {
         return ncSerialClsList;
     }
     
-    public List<NcSerialDataDTO> getNCSerialClosuresByLot(long ncsn, String lotCode, String heatCode, String dateCode, String businessUnit) {
+    public List<NcSerialDataDTO> getNCSerialClosuresByModLink(long ncsn, String modLinkFrom, long modLinkSn, String businessUnit) {
 
         if (ncsn <= 0 || StringHelper.isNullorEmpty(businessUnit)) {
             throw new IllegalArgumentException(
@@ -245,36 +245,38 @@ public class NonconformanceLineDao extends BaseDAO {
         queryBuff.append(" AND (NC_SERIAL_CLS.BUSINESS_UNIT = NCLINE_D.BUSINESS_UNIT)");
         queryBuff.append(" AND (G_DISP_CODES.DIS_CODE = NCLINE_D.DISPOSITION)");
         queryBuff.append(" AND (G_DISP_CODES.BUSINESS_UNIT = NCLINE_D.BUSINESS_UNIT)");
-        if(!StringHelper.isNullorEmpty(lotCode)){
-            queryBuff.append(" AND (NC_SERIAL_MASTER.LOT_CODE = :LOT_CODE)");
-        } else {
-            queryBuff.append(" AND (NC_SERIAL_MASTER.LOT_CODE IS NULL or NC_SERIAL_MASTER.LOT_CODE = '' )");
-        }
-        if(!StringHelper.isNullorEmpty(dateCode)){
-            queryBuff.append(" AND (NC_SERIAL_MASTER.DATE_CODE = :DATE_CODE)");
-        } else {
-            queryBuff.append(" AND (NC_SERIAL_MASTER.DATE_CODE IS NULL or NC_SERIAL_MASTER.DATE_CODE = '' )");
-        }
-        if(!StringHelper.isNullorEmpty(heatCode)){
-            queryBuff.append(" AND (NC_SERIAL_MASTER.HEAT_CODE = :HEAT_CODE)");
-        } else {
-            queryBuff.append(" AND (NC_SERIAL_MASTER.HEAT_CODE IS NULL or NC_SERIAL_MASTER.HEAT_CODE = '' )");
-        }
-
+//        if(!StringHelper.isNullorEmpty(lotCode)){
+//            queryBuff.append(" AND (NC_SERIAL_MASTER.LOT_CODE = :LOT_CODE)");
+//        } else {
+//            queryBuff.append(" AND (NC_SERIAL_MASTER.LOT_CODE IS NULL or NC_SERIAL_MASTER.LOT_CODE = '' )");
+//        }
+//        if(!StringHelper.isNullorEmpty(dateCode)){
+//            queryBuff.append(" AND (NC_SERIAL_MASTER.DATE_CODE = :DATE_CODE)");
+//        } else {
+//            queryBuff.append(" AND (NC_SERIAL_MASTER.DATE_CODE IS NULL or NC_SERIAL_MASTER.DATE_CODE = '' )");
+//        }
+//        if(!StringHelper.isNullorEmpty(heatCode)){
+//            queryBuff.append(" AND (NC_SERIAL_MASTER.HEAT_CODE = :HEAT_CODE)");
+//        } else {
+//            queryBuff.append(" AND (NC_SERIAL_MASTER.HEAT_CODE IS NULL or NC_SERIAL_MASTER.HEAT_CODE = '' )");
+//        }
+        queryBuff.append(" AND (NC_SERIAL_MASTER.MOD_LINK_TRANSACT_SN = :modLinkSn)");
+        queryBuff.append(" AND (NC_SERIAL_MASTER.MOD_LINK_FROM = :modLinkFrom)");
         Session session = sessionFactory.getCurrentSession();
         SQLQuery sqlQuery = session.createSQLQuery(queryBuff.toString());
         sqlQuery.setParameter("NCSN", ncsn);
         sqlQuery.setParameter("BUSINESS_UNIT", businessUnit);
-        if(!StringHelper.isNullorEmpty(lotCode)){
-            sqlQuery.setParameter("LOT_CODE", lotCode);
-        }
-        if(!StringHelper.isNullorEmpty(dateCode)){
-            sqlQuery.setParameter("DATE_CODE", dateCode);
-        }
-        if(!StringHelper.isNullorEmpty(heatCode)){
-            sqlQuery.setParameter("HEAT_CODE", heatCode);
-        }
-
+//        if(!StringHelper.isNullorEmpty(lotCode)){
+//            sqlQuery.setParameter("LOT_CODE", lotCode);
+//        }
+//        if(!StringHelper.isNullorEmpty(dateCode)){
+//            sqlQuery.setParameter("DATE_CODE", dateCode);
+//        }
+//        if(!StringHelper.isNullorEmpty(heatCode)){
+//            sqlQuery.setParameter("HEAT_CODE", heatCode);
+//        }
+        sqlQuery.setParameter("modLinkSn", modLinkSn);
+        sqlQuery.setParameter("modLinkFrom", modLinkFrom);
         List<Object[]> queryResponseList = sqlQuery.list();
         NcSerialDataDTO ncSerialData;
         List<NcSerialDataDTO> ncSerialClsList = new ArrayList<>();
