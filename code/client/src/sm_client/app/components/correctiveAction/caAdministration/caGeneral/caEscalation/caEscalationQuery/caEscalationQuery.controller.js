@@ -1,8 +1,9 @@
-// LINT_TAG A2642A1992AFCF6BC72D69D6C1A1CF3EDC6BAF1C9D26E7D9072A1F3EC970801B
+// LINT_TAG 7FC9B6C008FC777B6C10078B30A68C7DE22E3B12D86C768B4EDEDCFCDAD52F2D
 'use strict';
 import $log from 'hlog';
 import caEscalationController from '../caEscalation.controller';
 import { openCorrectiveActionFindForm } from '../../../../../common/correctiveActionFindForm/correctiveActionFindForm.controller';
+const TYPE_DESCRIPTION_SEPARATOR = " - ";
 
 class caEscalationQueryController extends caEscalationController {
     constructor(caEscalationQueryService, dataService, $state, caescalationdomain, $stateParams, $q, $scope, $timeout) {
@@ -51,21 +52,19 @@ class caEscalationQueryController extends caEscalationController {
                 if (data.data.message) {
                     this.$state.go('error', { "data": data.data.message });
                 } else {
-                    this.caTypeList = data.data.caTypeList;
+                    this.caTypeList = data.data.caTypeList ? data.data.caTypeList : [];
+                    this.caTypeList.forEach(caType => {
+                        caType.fullDesc = caType.type + TYPE_DESCRIPTION_SEPARATOR + caType.typeDesc;
+                    });
                 }
             });
-    }
-
-    caTypeModified(type) {
-        this.selectedCaType = this.caTypeList.find(t => t.type === type);
-        this.queryData.typeDesc = this.selectedCaType.typeDesc;
     }
 
     queryCa() {
         if (this.queryData.selectedStatus) {
             this.domain.queriedData = this.queryData;
             let params = {
-                "caType":           this.queryData.caType ? this.queryData.caType : null,
+                "selectedCaType":   this.queryData.caType ? this.queryData.caType : null,
                 "canumber":         this.queryData.canumber ? this.queryData.canumber : null,
                 "nextEscDate":      this.queryData.nextEscDate ? this.dateToFrmtDate(this.queryData.nextEscDate) : null,
                 "businessUnit":     this.userData.businessUnit,
