@@ -1,6 +1,10 @@
 // LINT_TAG 2A58B83E4AD2B139B1BAF1E1BA5F00398C8E2E8DE26D3A76A1A099CC1B755954
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -21,6 +25,8 @@ public class RiTransactDTO {
     private String whoResp;
     private BigDecimal qtySn;
     private Long riNcsn;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date dateTransact;
     private long riTransactSn;
     private String businessUnit;
