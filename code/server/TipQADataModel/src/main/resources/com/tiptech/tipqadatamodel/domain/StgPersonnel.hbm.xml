@@ -11,7 +11,7 @@
             </generator>
         </id>
         <property name="tmAcRecord" type="string">
-            <column length="1" name="TM_AC_RECORD" not-null="true">
+            <column length="1" name="TM_AC_RECORD" not-null="true" default = "'T'">
                 <comment>Indicates if the record is a Personnel record, a Login ID record, or both.</comment>
             </column>
         </property>
