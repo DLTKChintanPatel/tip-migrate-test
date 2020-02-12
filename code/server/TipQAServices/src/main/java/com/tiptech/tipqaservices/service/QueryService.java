@@ -1,4 +1,4 @@
-// LINT_TAG 14F89AECD017096FB6BEC3AFBE48F10E229CBB8D852FCAB549B6F5616853850A
+// LINT_TAG 81131BBDC8342F803A3C320CE0444590628A92BA5D769CC7D36D8AA0C795320C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -644,7 +644,7 @@ public class QueryService {
         // add variables
         String key = null;
         if("T".equals(op.getValueAllowed()) && "listtext".equals(op.getValueType())
-                || "choicemulti".equals(op.getValueType())) {
+                || "choicemulti".equals(op.getValueType()) || "listtextfind".equals(op.getValueType())) {
             varCnt++;
             key = "QB" + Integer.toString(varCnt);
             if(variables == null) {
