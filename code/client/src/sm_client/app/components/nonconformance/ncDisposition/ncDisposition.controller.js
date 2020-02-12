@@ -2670,8 +2670,10 @@ class ncDispositionController extends NonconformanceController {
         this.investigationAttachSettings.isViewOnly = true;
         $('#dispDescription').attr('contenteditable', false);
         $('#ncInvestigation').attr('contenteditable', false);
-        this.customDataDivArray.map(e =>{
-            $("#" + e).attr('contenteditable', false);
+        setTimeout(()=>{
+            this.customDataDivArray.map(e =>{
+                $("#" + e).attr('contenteditable', false);
+            });
         });
         let combinedArrayOfAllSection = [ this.generalView, this.subAssyView, this.standardView, this.NCDrawerView, this.childView, this.popupView ];
         super.setScreenViewOnly( combinedArrayOfAllSection );
