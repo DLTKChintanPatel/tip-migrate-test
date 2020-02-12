@@ -1,4 +1,4 @@
-// LINT_TAG 2A13F03815E5850E27E9C2A134AB326E614508F7480A082C5C7B4BD0B007195E
+// LINT_TAG DEFA83430239CAE329195A2FA96C82342AF2A4E16E4E33272D15942BBA3304BB
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1790,7 +1790,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 (
                     !element.isCustomElement && element.elementType == 'number' &&
                     (
-                        ((element.minimum == null || element.minimum == undefined) && this.caRecord[element.bindValue] <= 0) ||
+                        ((element.minimum == null || element.minimum == undefined) && (this.caRecord[element.bindValue] <= 0 || this.isNullOrEmpty(this.caRecord[element.bindValue]))) ||
                         (typeof element.minimum === 'number' && this.caRecord[element.bindValue] < element.minimum)
                     )))) {
             this.lookUpUIElementById[element.id].drawRedBorder = true;
