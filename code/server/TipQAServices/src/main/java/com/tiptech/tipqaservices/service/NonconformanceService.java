@@ -6557,7 +6557,7 @@ public class NonconformanceService {
             List<RiTransact> riTransact = receivingDAO.getRiTransactList(riRecord.getReceiverNum(), riRecord.getBusinessUnit());
             for( RiTransact riTrans : riTransact) {
                 //get full closure traceable list
-                List<NcSerialDataDTO> ncLineClsList = nonconformanceLineDAO.getNCSerialClosuresByLot(nonconformRec.getNcsn(), riTrans.getLotCode(), riTrans.getHeatCode(), riTrans.getDateCode(), nonconformRec.getBusinessUnit());
+                List<NcSerialDataDTO> ncLineClsList = nonconformanceLineDAO.getNCSerialClosuresByModLink(nonconformRec.getNcsn(), "RI", riTrans.getRiTransactSn(), nonconformRec.getBusinessUnit());
                 if(ncLineClsList != null && ncLineClsList.size() > 0){
                     boolean firstTrans = true;
                     for(NcSerialDataDTO ncLine : ncLineClsList) {

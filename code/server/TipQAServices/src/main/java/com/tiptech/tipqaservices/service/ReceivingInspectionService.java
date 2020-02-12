@@ -2149,7 +2149,7 @@ public class ReceivingInspectionService {
                 if(rt.getRiTransactPk() != 0) {
                     transactMinInfo(rt, riRecord);
                 }
-
+                rt.setWhoResp(userInfo.getLoginId());
                 riTransactDAO.saveRiTransact(session, rt);
             }
         }
@@ -4099,12 +4099,14 @@ public class ReceivingInspectionService {
                 RiTransact rt = new RiTransact();
                 copyProperties(dto, rt);
                 rt.setRStatus("I");
+                rt.setWhoResp(userInfo.getLoginId());
                 riTransactDAO.saveRiTransact(session, rt);
             }
         }
         
         for(RiTransact rt : req.getTransactList()) {
             transactMinInfo(rt, riRecord);
+            rt.setWhoResp(userInfo.getLoginId());
             riTransactDAO.saveRiTransact(session, rt);
         }
         
@@ -4625,9 +4627,11 @@ public class ReceivingInspectionService {
                 RiTransact exist = riTransactDAO.getRiTransact(session, t.getRiTransactPk());
                 // has it changed? compare
                 if(!t.equals(exist)) {
+                    t.setWhoResp(userInfo.getLoginId());
                     riTransactDAO.saveRiTransact(session, t);
                 }
             } else {
+                t.setWhoResp(userInfo.getLoginId());
                 t.setReceiverNum(riRecord.getReceiverNum());
                 t.setBusinessUnit(riRecord.getBusinessUnit());
                 riTransactDAO.saveRiTransact(session, t);
@@ -4888,7 +4892,7 @@ public class ReceivingInspectionService {
         newTransact.setRevision(1L);
         newTransact.setQtySn(splitQty);
         newTransact.setDateTransact(dateUtils.getCurrentDBDate());
-
+        newTransact.setWhoResp(userInfo.getLoginId());
         riTransactDAO.saveRiTransact(session, newTransact);
 
         sourceTransact.setQtySn(newSourceValue);
@@ -5552,6 +5556,7 @@ public class ReceivingInspectionService {
             if(remainingRequired == 1) {
                 sourceTransact.setQtySn(BigDecimal.ONE);
                 sourceTransact.setInventoryItemNumber(inventoryList.get(currentInventoryIndex));
+                sourceTransact.setWhoResp(userInfo.getLoginId());
                 RiTransact savedRiTransact = riTransactDAO.saveRiTransact(sourceTransact);
                 saveObjectList = updateInventoryByRiTransact(savedRiTransact, saveObjectList, inventoryList.get(currentInventoryIndex), inspectedBy, buList);
                 currentInventoryIndex ++;

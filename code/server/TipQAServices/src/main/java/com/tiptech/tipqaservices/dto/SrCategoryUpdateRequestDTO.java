@@ -1,4 +1,4 @@
-// LINT_TAG DB6FA0F4CA5255E1CBD8A05C3797F51698D1FF52ACAAEB3159190B55A97A2A77
+// LINT_TAG E2F0EBD44481352E9CA2905CDA52BF778EAF3A1D3FD12D6CF394E3E5ECA2ACEA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -73,6 +73,7 @@ public class SrCategoryUpdateRequestDTO {
     private Long riWeightPieces;    //Receiving Quality
     private Long riDelivPieces;     //Receiving Delivery
     private Long riDelivLots;      //Receiving Delivery
+    private String qualUsesDateRec;
 
     //Nonconformance
     List<SrNcScale> ncScale;
@@ -900,6 +901,14 @@ public class SrCategoryUpdateRequestDTO {
 
     public void setDefaultInternalContact2(String defaultInternalContact2) {
         this.defaultInternalContact2 = defaultInternalContact2;
+    }
+
+    public String getQualUsesDateRec() {
+        return qualUsesDateRec;
+    }
+
+    public void setQualUsesDateRec(String qualUsesDateRec) {
+        this.qualUsesDateRec = qualUsesDateRec;
     }
 
     public boolean validate() throws Exception {
