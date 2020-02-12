@@ -1,4 +1,4 @@
-// LINT_TAG 56D4462DF574C879B6A52D4E1E935A865803BAB7E7F88E227E0195CA391072F2
+// LINT_TAG 3E084E8D37BE7E074B123DC9617889C0E61A1B37BD0F9A2A7958536C76B1B235
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5403,12 +5403,17 @@ public class InterfaceToTipQaDataService {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Personnel record: " + stgPersonnel.getPersonnelId(), logs);
 
-                TmPersonnel tmPersonnel = stgPersonnelDAO.getTmPersonnel(stgPersonnel.getLoginid(), stgPersonnel.getPersonnelId());
+                AcIds acIds = acIdsDAO.getAcIdsByPersonnelId(stgPersonnel.getPersonnelId(), agentInfo, logId, logs);
+                String loginId = stgPersonnel.getLoginid();
+                if(StringHelper.isNullorEmpty(loginId) && acIds != null) {
+                    loginId = acIds.getLoginid();
+                }
+                TmPersonnel tmPersonnel = stgPersonnelDAO.getTmPersonnel(loginId, stgPersonnel.getPersonnelId());
                 Boolean newRecord = !(tmPersonnel.getTmPersonnelPk() > 0L);
 
                 if ("A".equals(tmPersonnel.getRStatus())) {
                     
-                    String[] defaultAuditPropToSkip = {"commentsTextString"};
+                    String[] defaultAuditPropToSkip = {"commentsTextString", "loginid"};
                     applyOverwriteSettings(logId, agentInfo, stgPersonnel, tmPersonnel, newRecord,
                         new HashMap<>(), defaultAuditPropToSkip);
                     
@@ -5418,9 +5423,10 @@ public class InterfaceToTipQaDataService {
                     
                     // Overwrite settings will not affect this field
                     tmPersonnel.setFirstInitial(stgPersonnel.getMiddleInitial());
-                    
-                    AcIds acIds = acIdsDAO.getAcIdsByPersonnelId(stgPersonnel.getPersonnelId(), agentInfo, logId, logs);
-                    if (acIds != null) {
+
+                    if(!StringHelper.isNullorEmpty(stgPersonnel.getLoginid())){
+                        tmPersonnel.setLoginid(stgPersonnel.getLoginid());
+                    } else if (acIds != null) {
                         tmPersonnel.setLoginid(acIds.getLoginid());
                     }
 
@@ -5435,13 +5441,13 @@ public class InterfaceToTipQaDataService {
 
                     /*Update AcIds*/
                     if (acIds != null) {
-                        String[] properties = {"revision"};
+                        String[] properties = {"revision", "dateModified", "whoModified", "loginid", "RStatus"};
                         String[] defaultAcIdsProperties = Stream.concat(Arrays.stream(getNullPropertyNames(tmPersonnel)), Arrays.stream(properties)).toArray(String[]::new);
                         
-                        copyProperties(tmPersonnel, acIds, defaultAcIdsProperties);
-                        if (stgPersonnel.getrStatus().equals("I")) {
-                            acIds.setRStatus("I");
-                        }
+                        copyProperties(stgPersonnel, acIds, defaultAcIdsProperties);
+                        acIds.setFirstInitial(tmPersonnel.getFirstInitial());
+                        acIds.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                        acIds.setDateModified(dateUtils.getCurrentDBDate());
                         acIds.setRevision(acIds.getRevision() + 1);
                         acIdsDAO.saveOrUpdateAcIds(acIds, false, agentInfo, logId, logs);
                         // TO-DO: implement same logic for AC_IDS insert
