@@ -1,4 +1,4 @@
-// LINT_TAG DEFA83430239CAE329195A2FA96C82342AF2A4E16E4E33272D15942BBA3304BB
+// LINT_TAG C65C898FECBE155B29667F92B8744597FE2D925A5681A0861146854E096A6D51
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -3481,7 +3481,7 @@ class CaIdentificationController extends CorrectiveActionController {
 
     openLinkedDocumentFindForm (rowIndex) {
         let row = this.getFilteredCaLinkedDocumentData()[rowIndex];
-        if ((!this.caLinkedDocumentModified || row.caLinkedDocumentsPk == this.caLinkedDocumentModifiedRow.caLinkedDocumentsPk) &&
+        if ((!this.caLinkedDocumentModified || row.caLinkedDocumentsPk === this.caLinkedDocumentModifiedRow.caLinkedDocumentsPk) &&
            (row.modLinkFrom != this.caRecord.modLinkFrom || row.modLinkSn != this.caRecord.modLinkSn) &&
            (this.caRecord.caStatus == 'NEW' || this.caRecord.caStatus == 'NA') &&
            row.modLinkFrom) {
