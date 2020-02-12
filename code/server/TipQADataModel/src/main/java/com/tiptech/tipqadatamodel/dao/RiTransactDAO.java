@@ -46,6 +46,9 @@ public class RiTransactDAO extends BaseDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
+    
+    @Autowired
+    private UtilDAO utilDAO;
 
     @Transactional
     public RiTransact getRiTransactByReceiverAndSerialNum(String businessUnit, String receiverNum, String serialNumber) {
@@ -460,6 +463,7 @@ public class RiTransactDAO extends BaseDAO {
             rev++;
             riTransact.setRevision(rev);
         }
+        riTransact.setDateTransact(utilDAO.getDBCurrentDate());
         session.flush();
         session.clear();
         if(isNew) {
