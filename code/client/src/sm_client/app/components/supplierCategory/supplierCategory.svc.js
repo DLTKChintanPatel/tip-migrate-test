@@ -1,4 +1,4 @@
-// LINT_TAG B792F4AC5EF6AF35CCE876C7AE11BCC1FED03BD9ECB0FC979391B80D89A04034
+// LINT_TAG 2D14D6A74C60900B71F8B037BC93CB9C6297FB7DC0337F9F2618D60FDFAA48FB
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -784,6 +784,12 @@ class SupplierCategoryService {
                 "alignment": 'center',
                 "dataField": 'poPurchaseTypes',
                 "caption":   lang.ALLOW_RECEIVERS_WITH_PURCHASE_TYPE
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'qualUsesDateRec',
+                "caption":   lang.QUAL_USES_DATE_REC,
+                "visible":   false
             },
             {
                 "alignment": 'center',
