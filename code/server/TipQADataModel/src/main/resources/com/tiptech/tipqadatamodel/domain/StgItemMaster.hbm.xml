@@ -62,16 +62,16 @@
       <column name="BUSINESS_UNIT" length="3" not-null="true"/>
     </property>
     <property name="traceBySerialNumber" type="string">
-      <column name="TRACE_BY_SERIAL_NUMBER" length="1" not-null="true"/>
+      <column name="TRACE_BY_SERIAL_NUMBER" length="1" not-null="true" default="'F'"/>
     </property>
     <property name="traceByLotCode" type="string">
-      <column name="TRACE_BY_LOT_CODE" length="1" not-null="true"/>
+      <column name="TRACE_BY_LOT_CODE" length="1" not-null="true" default="'F'"/>
     </property>
     <property name="traceByDateCode" type="string">
-      <column name="TRACE_BY_DATE_CODE" length="1" not-null="true"/>
+      <column name="TRACE_BY_DATE_CODE" length="1" not-null="true" default="'F'"/>
     </property>
     <property name="traceByReceiverNumber" type="string">
-      <column name="TRACE_BY_RECEIVER_NUMBER" length="1" not-null="true"/>
+      <column name="TRACE_BY_RECEIVER_NUMBER" length="1" not-null="true" default="'F'"/>
     </property>
     <property name="unitOfMeasure" type="string">
       <column name="UNIT_OF_MEASURE" length="4"/>
@@ -80,28 +80,28 @@
       <column name="MODEL_NUMBER" length="50"/>
     </property>
     <property name="itemMake" type="string">
-      <column name="ITEM_MAKE" length="1" not-null="true"/>
+      <column name="ITEM_MAKE" length="1" not-null="true" default="'F'"/>
     </property>
     <property name="itemBuy" type="string">
-      <column name="ITEM_BUY" length="1" not-null="true"/>
+      <column name="ITEM_BUY" length="1" not-null="true" default="'F'"/>
     </property>
     <property name="inspRequired" type="string">
-      <column name="INSP_REQUIRED" length="1" not-null="true"/>
+      <column name="INSP_REQUIRED" length="1" not-null="true" default="'F'"/>
     </property>
     <property name="riPlanningRequired" type="string">
-      <column name="RI_PLANNING_REQUIRED" length="1" not-null="true"/>
+      <column name="RI_PLANNING_REQUIRED" length="1" not-null="true" default="'F'"/>
     </property>
     <property name="designAuthority" type="string">
       <column name="DESIGN_AUTHORITY" length="10"/>
     </property>
     <property name="traceByHeatCode" type="string">
-      <column name="TRACE_BY_HEAT_CODE" length="1" not-null="true"/>
+      <column name="TRACE_BY_HEAT_CODE" length="1" not-null="true" default="'F'"/>
     </property>
     <property name="traceByTraceCode" type="string">
-      <column name="TRACE_BY_TRACE_CODE" length="1" not-null="true"/>
+      <column name="TRACE_BY_TRACE_CODE" length="1" not-null="true" default="'F'"/>
     </property>
     <property name="autoGenSerialNumber" type="string">
-      <column name="AUTO_GEN_SERIAL_NUMBER" length="1" not-null="true"/>
+      <column name="AUTO_GEN_SERIAL_NUMBER" length="1" not-null="true" default="'O'"/>
     </property>
     <property name="startingSerialNumber" type="string">
       <column name="STARTING_SERIAL_NUMBER" length="40"/>
@@ -116,61 +116,61 @@
       <column name="PART_CRITICALITY_CODE" length="15"/>
     </property>
     <property name="itemCfeGfe" type="string">
-      <column name="ITEM_CFE_GFE" length="1" not-null="true"/>
+      <column name="ITEM_CFE_GFE" length="1" not-null="true" default="'F'"/>
     </property>
     <property name="proprietary" type="string">
-      <column name="PROPRIETARY" length="1" not-null="true"/>
+      <column name="PROPRIETARY" length="1" not-null="true" default="'F'"/>
     </property>
     <property name="countryCode" type="string">
       <column name="COUNTRY_CODE" length="3"/>
     </property>
     <property name="traceByUid" type="string">
-      <column name="TRACE_BY_UID" length="1" not-null="true"/>
+      <column name="TRACE_BY_UID" length="1" not-null="true" default="'F'"/>
     </property>
     <property name="drawingNumber" type="string">
       <column name="DRAWING_NUMBER" length="30"/>
     </property>
     <property name="traceByWorkOrder" type="string">
-      <column name="TRACE_BY_WORK_ORDER" length="1" not-null="true"/>
+      <column name="TRACE_BY_WORK_ORDER" length="1" not-null="true" default="'F'"/>
     </property>
     <property name="configurationRequired" type="string">
-      <column name="CONFIGURATION_REQUIRED" length="1" not-null="true"/>
+      <column name="CONFIGURATION_REQUIRED" length="1" not-null="true" default="'F'"/>
     </property>
     <property name="prvntWoCloseOpenIp" type="string">
-      <column name="PRVNT_WO_CLOSE_OPEN_IP" length="1" not-null="true"/>
+      <column name="PRVNT_WO_CLOSE_OPEN_IP" length="1" not-null="true" default="'F'"/>
     </property>
     <property name="prvntWoCloseOpenNc" type="string">
-      <column name="PRVNT_WO_CLOSE_OPEN_NC" length="1" not-null="true"/>
+      <column name="PRVNT_WO_CLOSE_OPEN_NC" length="1" not-null="true" default="'F'"/>
     </property>
     <property name="prvntWoCloseMissingConfig" type="string">
-      <column name="PRVNT_WO_CLOSE_MISSING_CONFIG" length="1" not-null="true"/>
+      <column name="PRVNT_WO_CLOSE_MISSING_CONFIG" length="1" not-null="true" default="'F'"/>
     </property>
     <property name="prvntWoCloseIncompConfig" type="string">
-      <column name="PRVNT_WO_CLOSE_INCOMP_CONFIG" length="1" not-null="true"/>
+      <column name="PRVNT_WO_CLOSE_INCOMP_CONFIG" length="1" not-null="true" default="'F'"/>
     </property>
     <property name="prvntWoCloseDeviceConfig" type="string">
-      <column name="PRVNT_WO_CLOSE_DEVICE_CONFIG" length="1" not-null="true"/>
+      <column name="PRVNT_WO_CLOSE_DEVICE_CONFIG" length="1" not-null="true" default="'F'"/>
     </property>
     <property name="prvntWoCloseRoutedQty" type="string">
-      <column name="PRVNT_WO_CLOSE_ROUTED_QTY" length="1" not-null="true"/>
+      <column name="PRVNT_WO_CLOSE_ROUTED_QTY" length="1" not-null="true" default="'F'"/>
     </property>
     <property name="endingSerialNumber" type="string">
       <column name="ENDING_SERIAL_NUMBER" length="40"/>
     </property>
     <property name="traceByShelfLife" type="string">
-      <column name="TRACE_BY_SHELF_LIFE" length="1" not-null="true"/>
+      <column name="TRACE_BY_SHELF_LIFE" length="1" not-null="true" default="'F'"/>
     </property>
     <property name="lifeCycleDuration" type="long">
       <column name="LIFE_CYCLE_DURATION" precision="10" scale="0"/>
     </property>
     <property name="timeControlledItem" type="string">
-      <column name="TIME_CONTROLLED_ITEM" length="1" not-null="true"/>
+      <column name="TIME_CONTROLLED_ITEM" length="1" not-null="true" default="'F'"/>
     </property>
     <property name="softwareRequired" type="string">
-      <column name="SOFTWARE_REQUIRED" length="1" not-null="true"/>
+      <column name="SOFTWARE_REQUIRED" length="1" not-null="true" default="'F'"/>
     </property>
     <property name="hazmatControlled" type="string">
-      <column name="HAZMAT_CONTROLLED" length="1" not-null="true"/>
+      <column name="HAZMAT_CONTROLLED" length="1" not-null="true" default="'F'"/>
     </property>
     <property name="msdsNumber" type="string">
       <column name="MSDS_NUMBER" length="10"/>
@@ -179,16 +179,16 @@
       <column name="NATIONAL_STOCK_NUMBER" length="15"/>
     </property>
     <property name="itemType" type="string">
-      <column name="ITEM_TYPE" length="1" not-null="true"/>
+      <column name="ITEM_TYPE" length="1" not-null="true" default="'E'"/>
     </property>
     <property name="softwareType" type="string">
-      <column name="SOFTWARE_TYPE" length="1" not-null="true"/>
+      <column name="SOFTWARE_TYPE" length="1" not-null="true" default="'N'"/>
     </property>
     <property name="lineReplaceableUnit" type="string">
-      <column name="LINE_REPLACEABLE_UNIT" length="1" not-null="true"/>
+      <column name="LINE_REPLACEABLE_UNIT" length="1" not-null="true" default="'F'"/>
     </property>
     <property name="mslLevel" type="string">
-      <column name="MSL_LEVEL" length="2" not-null="true"/>
+      <column name="MSL_LEVEL" length="2" not-null="true" default="'1'"/>
     </property>
     <property name="productSubgroup" type="string">
       <column name="PRODUCT_SUBGROUP" length="10"/>
@@ -200,10 +200,10 @@
       <column name="EXTERNALLY_MANAGED" length="1" not-null="true"/>
     </property>
     <property name="transType" type="string">
-      <column name="TRANS_TYPE" length="1" not-null="true"/>
+      <column name="TRANS_TYPE" length="1" not-null="true" default="'A"/>
     </property>
     <property name="rStatus" type="string">
-      <column name="R_STATUS" length="1" not-null="true"/>
+      <column name="R_STATUS" length="1" not-null="true" default="'A'"/>
     </property>
     <property name="errorCode" type="java.lang.Integer">
       <column name="ERROR_CODE" precision="1" scale="0"/>
@@ -218,7 +218,7 @@
       <column length="7" name="HOST_LAST_MODIFIED_DATE"/>
     </property>
     <property name="hostMrpType" type="string">
-      <column length="20" name="HOST_MRP_TYPE" not-null="true"/>
+      <column length="20" name="HOST_MRP_TYPE" not-null="true" default="'TIPQA'"/>
     </property>
     <property name="hostOrganization" type="string">
       <column length="10" name="HOST_ORGANIZATION"/>
