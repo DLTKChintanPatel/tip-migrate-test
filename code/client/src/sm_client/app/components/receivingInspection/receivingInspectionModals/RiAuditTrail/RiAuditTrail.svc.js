@@ -455,7 +455,7 @@ class RiAuditTrailService {
         {
             "alignment": 'center',
             "dataField": 'dateTransact',
-            "dataType":  'date',
+            "dataType":  'datetime',
             "caption":   lang.DATE_TRANSACTED
         },
         {
