@@ -1,4 +1,4 @@
-// LINT_TAG 28405C76BECD15FDE129A53375C04D9622B994F182DFF7F0789FE47E14BB2F98
+// LINT_TAG 1B75AA79B56CEFDD09FF93A8340DBDD83AD734439EEF1B9F6E26717617624A56
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -654,7 +654,8 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
     }
 
     maintenanceDetailCallback(newInterval) {
-        this.currentSelectedRecord.intervalsQtyToDate = newInterval;
+        this.getMasterPreventiveMaintenance();
+        // this.currentSelectedRecord.intervalsQtyToDate = newInterval;
     }
 
     addPreventiveMaintenance() {

@@ -1,4 +1,4 @@
-// LINT_TAG A7F8B91B5443E82EBCFDAE56D04CFCC210F9D125C7015D0AF05315B4AAF53B2A
+// LINT_TAG 9A706E215EE380E0F251CE6BC5F4E0790531301EB4C5C59919920784FA683367
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -1318,6 +1318,11 @@ class GtProcessPmResultsController extends GtResultController {
         if (selectedRows && selectedRows[0] && selectedRows[0].pmType == "Interval") {
             openMaintenanceDetails(this, selectedRows[0]);
         }
+    }
+
+    maintenanceDetailCallback(newInterval) {
+        this.loadPmSchedulingGridData();
+        // this.currentSelectedRecord.intervalsQtyToDate = newInterval;
     }
 
     remarkChanged() {
