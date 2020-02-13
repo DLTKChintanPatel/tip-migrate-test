@@ -1,4 +1,4 @@
-// LINT_TAG A98BF13E65940E05FB81C27617F54E62C9800F695F2B76F4651D98D2BBD7FFDB
+// LINT_TAG D149A39E9C4C44021D8AA7589CD8B08854092412D087405DE5C6EF4DF102492C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -490,7 +490,7 @@ public class StgWoPickListDAO {
         stgWoPickList.setHeatCode(stgWoPickList.validate("HEAT_CODE", stgWoPickList.getHeatCode(), 20, false, logId, agentInfo, agentLog, currentTime, logs));
         stgWoPickList.setLowerWorkOrder(stgWoPickList.validate("LOWER_WORK_ORDER", stgWoPickList.getLowerWorkOrder(), 50, false, logId, agentInfo, agentLog, currentTime, logs));
         stgWoPickList.setLlComponentBomConfigId(stgWoPickList.validate("LL_COMPONENT_BOM_CONFIG_ID", stgWoPickList.getLlComponentBomConfigId(), 20, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgWoPickList.setHostMrpType(stgWoPickList.validate("HOST_MRP_TYPE", stgWoPickList.getHostMrpType(), 20, false, logId, agentInfo, agentLog, currentTime, logs));
+        stgWoPickList.setHostMrpType(stgWoPickList.validate("HOST_MRP_TYPE", stgWoPickList.getHostMrpType(), 20, true, logId, agentInfo, agentLog, currentTime, logs));
         stgWoPickList.setHostOrganization(stgWoPickList.validate("HOST_ORGANIZATION", stgWoPickList.getHostOrganization(), 10, false, logId, agentInfo, agentLog, currentTime, logs));
         stgWoPickList.setPlanningGroup(stgWoPickList.validate("PLANNING_GROUP", stgWoPickList.getPlanningGroup(), 30, false, logId, agentInfo, agentLog, currentTime, logs));
     }

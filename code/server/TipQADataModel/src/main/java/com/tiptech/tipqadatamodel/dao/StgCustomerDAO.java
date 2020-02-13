@@ -1,4 +1,4 @@
-// LINT_TAG DABA1BF4D9799226A0C49527A289177CC25DC19AE54CB5E8D117E60ABD65151E
+// LINT_TAG 6A751E4206A0FC13EBA58770BB51CD7E1D58DC80AD25DA7B30543CEA969D6E3B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -292,7 +292,7 @@ public class StgCustomerDAO {
         stgCustomer.setHostCustomerId(stgCustomer.validate("HOST_CUSTOMER_ID", stgCustomer.getHostCustomerId(), 20, true, logId, agentInfo, agentLog, currentTime, logs));
         stgCustomer.setTransType(stgCustomer.validate("TRANS_TYPE", stgCustomer.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
         stgCustomer.setrStatus(stgCustomer.validate("R_STATUS", stgCustomer.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgCustomer.setHostMrpType(stgCustomer.validate("HOST_MRP_TYPE", stgCustomer.getHostMrpType(), 8, false, logId, agentInfo, agentLog, currentTime, logs));
+        stgCustomer.setHostMrpType(stgCustomer.validate("HOST_MRP_TYPE", stgCustomer.getHostMrpType(), 20, true, logId, agentInfo, agentLog, currentTime, logs));
         stgCustomer.setHostOrganization(stgCustomer.validate("HOST_ORGANIZATION", stgCustomer.getHostOrganization(), 7, false, logId, agentInfo, agentLog, currentTime, logs));
     }
     

@@ -1,4 +1,4 @@
-// LINT_TAG F66A7EA55F007B1642BF7DAA91EF51C7F95198EA652B4EA3E2F335A8A8288D6F
+// LINT_TAG 46920A6BF47E69C76108694C8CC0B611DF0D86711342CECCF7B1415CFF79E702
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -165,6 +165,7 @@ public class StgItemMasterDAO {
         itemMaster.setCotsItem(itemMaster.validate("COTS_ITEM", itemMaster.getCotsItem(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
         itemMaster.setExternallyManaged(itemMaster.validate("EXTERNALLY_MANAGED", itemMaster.getExternallyManaged(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
         itemMaster.setTransType(itemMaster.validate("TRANS_TYPE", itemMaster.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
+        itemMaster.setHostMrpType(itemMaster.validate("HOST_MRP_TYPE", itemMaster.getHostMrpType(), 20, true, logId, agentInfo, agentLog, currentTime, logs));
     }
     
     public GItemMaster getItemMaster(String businessUnit, String partNumber){

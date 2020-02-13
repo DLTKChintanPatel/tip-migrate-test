@@ -1,4 +1,4 @@
-// LINT_TAG 88C216C4047F85F27CD95D528CBCD134314DA5954134E8DEBE1394BBCF0CFA22
+// LINT_TAG ABFB3617073547D1FFC037FB7C46C29749BF198E19C6795FB3C5CDEDADCD895A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.StgSnTransactions;
@@ -110,6 +110,7 @@ public class StgSnTransactionsDAO {
         stgSnTransactions.setPlanningGroup(stgSnTransactions.validate("PLANNING_GROUP", stgSnTransactions.getPlanningGroup(), 30, false, logId, agentInfo, agentLog, currentTime, logs));
         stgSnTransactions.setrStatus(stgSnTransactions.validate("R_STATUS", stgSnTransactions.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
         stgSnTransactions.setTransType(stgSnTransactions.validate("TRANS_TYPE", stgSnTransactions.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
+        stgSnTransactions.setHostMrpType(stgSnTransactions.validate("HOST_MRP_TYPE", stgSnTransactions.getHostMrpType(), 20, true, logId, agentInfo, agentLog, currentTime, logs));
     }
 
 }

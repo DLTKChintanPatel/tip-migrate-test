@@ -1,4 +1,4 @@
-// LINT_TAG F87E72896175FE76487E5EA569D3F6595862C12BEEB456C4179BE5C73F28140C
+// LINT_TAG C707AB7B4D9B3EBA284CA609F3F05A52BF8F3274C9375C0AA1605082FFDE1992
 package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GClauseCode;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
@@ -312,7 +312,7 @@ public class StgPoLineDAO {
             poLine.setPriorityRating(poLine.validate("PRIORITY_RATING", poLine.getPriorityRating(), 30, false, logId, agentInfo, agentLog, currentTime, logs));
             poLine.setrStatus(poLine.validate("R_STATUS", poLine.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
             poLine.setTransType(poLine.validate("TRANS_TYPE", poLine.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-            poLine.setHostMrpType(poLine.validate("HOST_MRP_TYPE", poLine.getHostMrpType(), 12, false, logId, agentInfo, agentLog, currentTime, logs));
+            poLine.setHostMrpType(poLine.validate("HOST_MRP_TYPE", poLine.getHostMrpType(), 20, true, logId, agentInfo, agentLog, currentTime, logs));
             poLine.setHostOrganization(poLine.validate("HOST_ORGANIZATION", poLine.getHostOrganization(), 10, (!"TIPQA".equals(agentInfo.getMrpType())), logId, agentInfo, agentLog, currentTime, logs));
 
     }
@@ -326,7 +326,7 @@ public class StgPoLineDAO {
         clauseCode.setrStatus(clauseCode.validate("R_STATUS", clauseCode.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
         clauseCode.setTransType(clauseCode.validate("TRANS_TYPE", clauseCode.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
         clauseCode.setAttachmentFileName(clauseCode.validate("ATTACHMENT_FILE_NAME", clauseCode.getAttachmentFileName(), 100, false, logId, agentInfo, agentLog, currentTime, logs));
-        clauseCode.setHostMrpType(clauseCode.validate("HOST_MRP_TYPE", clauseCode.getHostMrpType(), 12, false, logId, agentInfo, agentLog, currentTime, logs));
+        clauseCode.setHostMrpType(clauseCode.validate("HOST_MRP_TYPE", clauseCode.getHostMrpType(), 20, true, logId, agentInfo, agentLog, currentTime, logs));
         clauseCode.setHostOrganization(clauseCode.validate("HOST_ORGANIZATION", clauseCode.getHostOrganization(), 10, false, logId, agentInfo, agentLog, currentTime, logs));
     }
 
@@ -339,7 +339,7 @@ public class StgPoLineDAO {
         poLineItemClause.setClauseDesc(poLineItemClause.validate("CLAUSE_DESC", poLineItemClause.getClauseDesc(), 100, false, logId, agentInfo, agentLog, currentTime, logs));
         poLineItemClause.setrStatus(poLineItemClause.validate("R_STATUS", poLineItemClause.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
         poLineItemClause.setTransType(poLineItemClause.validate("TRANS_TYPE", poLineItemClause.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        poLineItemClause.setHostMrpType(poLineItemClause.validate("HOST_MRP_TYPE", poLineItemClause.getHostMrpType(), 12, false, logId, agentInfo, agentLog, currentTime, logs));
+        poLineItemClause.setHostMrpType(poLineItemClause.validate("HOST_MRP_TYPE", poLineItemClause.getHostMrpType(), 20, true, logId, agentInfo, agentLog, currentTime, logs));
         poLineItemClause.setHostOrganization(poLineItemClause.validate("HOST_ORGANIZATION", poLineItemClause.getHostOrganization(), 10, false, logId, agentInfo, agentLog, currentTime, logs));
     }
 //

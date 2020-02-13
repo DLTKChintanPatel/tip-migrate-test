@@ -1,4 +1,4 @@
-// LINT_TAG E6C3618101EF7F23CA30CDD19A1C1D110F0DFC6C309CBDA397E73C61AAC97185
+// LINT_TAG D56CBB526D97D9E1E173C63D805C7CC7887D1ED140C84FE3C664E02A1018C49F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -123,5 +123,6 @@ public class StgOperationDAO {
         stgOperation.setOperationCode(stgOperation.validate("OPERATION_CODE", stgOperation.getOperationCode(), 4, true, logId, agentInfo, agentLog));
         stgOperation.setOperationDesc(stgOperation.validate("OPERATION_DESC", stgOperation.getOperationDesc(), 240, false, logId, agentInfo, agentLog));
         stgOperation.setDepartmentCode(stgOperation.validate("DEPARTMENT_CODE", stgOperation.getDepartmentCode(), 10, false, logId, agentInfo, agentLog));
+        stgOperation.setHostMrpType(stgOperation.validate("HOST_MRP_TYPE", stgOperation.getHostMrpType(), 20, true, logId, agentInfo, agentLog));
     }
 }
