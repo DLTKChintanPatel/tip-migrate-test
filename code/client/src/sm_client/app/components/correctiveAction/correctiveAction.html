@@ -31,7 +31,7 @@
             <a class="open-detail" data-toggle="collapse" data-target=".header-menu"><i class="glyphicon glyphicon-th-list"></i></a>
         </div>
         <div class="pull-right">
-            <button class="btn btn-primary" ng-attr-title="{{vm.domain.recordLockStatusMessage}}" ng-click="vm.unlockCa( vm.domain.getCaRecord().casn )" ng-hide="vm.domain.lockedSn == 0 && !vm.domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
+            <button class="btn btn-primary" ng-disabled="vm.isEditingRecord()" ng-attr-title="{{vm.domain.recordLockStatusMessage}}" ng-click="vm.unlockCa( vm.domain.getCaRecord().casn )" ng-hide="vm.domain.lockedSn == 0 && !vm.domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
             <button class="btn" ng-attr-title="{{vm.vari[0].RECORD_IS_NOT_LOCKED}}" ng-click="vm.lockCa(vm.domain.getCaRecord().casn)" ng-hide="vm.domain.lockedSn != 0 || vm.domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>
             <button class="btn" title="Beginning" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
             <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
@@ -290,14 +290,21 @@
                     <tipgrid
                         gridcontainer="vm.caSubscriptionGridContainer"
                         gridconfig="vm.caSubscriptionGridConfig"
+                        stategenericname= "vm.caSubscriptionGridGenericName",
                         results="vm.caSubscriptionGridData"
-                        gridcanedit="true">
+                        gridcanedit="true",
+                        selectedgridlayoutconfig= "vm.selectedGridLayoutConfig[vm.caSubscriptionGridContainer]"
+                        lang= "vm.vari[0]",
+                        securitygroups= "vm.securityGroups"
+                        savestate= "vm.saveGridConfigOkClick"
+                        deletestate= "vm.onGridConfigDeleteClick"
+                        pagescope= "vm">
                     </tipgrid>
                 </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-default" ng-click="vm.caSubscriptionClickOk()">{{vm.vari[0].OK}}</button>
-                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.caSubscriptionClickCancel()">{{vm.vari[0].CANCEL}}</button>
+                <button id="caSubscriptionCloseButton" type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.caSubscriptionClickCancel()">{{vm.vari[0].CANCEL}}</button>
             </div>
         </div>
     </div>

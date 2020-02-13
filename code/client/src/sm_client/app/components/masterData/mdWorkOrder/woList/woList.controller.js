@@ -1,4 +1,4 @@
-// LINT_TAG E9950FE82357B533E07C3C8FE61B1A82699E1172B44F0E45ADC22F054989D063
+// LINT_TAG A560053EE8A7F31330F05DC9AFB3E1DDDFFA3E37E67D29F6B3A8F9E85300FB42
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -16,7 +16,8 @@ class WOListController extends MasterDataController {
         this.domain = mdworkorderdomain;
         this.woListService = woListService;
         this.parentScope = $scope.$parent.$parent.vm;
-        this.woListGridContainer = 'woListGridContainer';
+        this.woListGridContainer = this.enums.WO_LIST_GRID_CONTAINER;
+        this.woListGridGenericName = this.enums.WO_LIST_GRID_GENERIC_NAME;
         this.woListgridCanEdit = this.gridCanEdit;
 
         var self = this;
@@ -158,6 +159,11 @@ class WOListController extends MasterDataController {
         };
         gridConfig.onInitNewRow = ( e ) => {
             $log.info( 'onInitNewRow', e );
+        };
+
+        gridConfig.stateStoring = initGridStateStoring(self, self.woListGridContainer, self.woListGridGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.woListGridContainer, self.woListGridGenericName, self.gridConfigList, self.vari[0]);
         };
         return gridConfig;
     }

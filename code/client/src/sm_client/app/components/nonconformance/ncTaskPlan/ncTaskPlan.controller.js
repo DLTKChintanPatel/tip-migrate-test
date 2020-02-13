@@ -26,7 +26,7 @@ class NcTaskPlanController extends NonconformanceController {
         this.ncDomainData = this.domain.getNcData();
         this.userData = this.dataService.getUser().getUserData();
         this.recordIsViewOnly = $stateParams.recordIsViewOnly != null ? $stateParams.recordIsViewOnly : true;//fromState Params
-        if (this.recordIsViewOnly == false && (this.ncDomainData.ncRecord.ncStatus == 'CLS' ||  this.ncDomainData.ncRecord.ncStatus == 'VD')) {
+        if (this.recordIsViewOnly == false && (this.ncDomainData.ncRecord.ncStatus == 'CLS' ||  this.ncDomainData.ncRecord.ncStatus == 'VD' || this.ncDomainData.ncRecord.ncStatus == 'WA' )) { // Badri sent email to fix in NC and CA on WA status
             this.recordIsViewOnly = true;
         }
         this.gridCanEdit = !this.recordIsViewOnly;

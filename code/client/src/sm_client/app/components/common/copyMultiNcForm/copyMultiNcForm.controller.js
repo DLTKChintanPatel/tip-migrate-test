@@ -1,4 +1,4 @@
-// LINT_TAG C065F516E2F3304BD9DEFF0DBBA266530422E4F5F9882BD08A36636B907F3A06
+// LINT_TAG 6E4C351AC41F4C4C446E83D98481F72229483E1189E5F21182090473B1BF6E3F
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -352,9 +352,6 @@ class CopyMultiNcFormController {
             if (this.changed) {
                 return false;
             }
-            if (this.newNcList.length === 1) {
-                return false;
-            }
             if (this.newNcList.length === 0 || this.domain.pwAdmin.allowMultipleNc == 'T') {
                 return true;
             }
@@ -363,9 +360,6 @@ class CopyMultiNcFormController {
     }
 
     canCreate() {
-        if (this.newNcList.length === 1) {
-            return false;
-        }
         if (this.domain && this.domain.pwAdmin && this.domain.pwAdmin.allowMultipleNc == 'T' && !this.changed) {
             return true;
         }

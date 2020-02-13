@@ -298,7 +298,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
         let params = {
             "businessUnit":            this.userData.businessUnit,
             "caTaskPlanTemplateLowPk": 0,
-            "taskSequence":            1,
+            "taskSequence":            this.findNextSequenceNumber(),
             "whoModified":             this.userData.loginId
             // preventPriorTaskEditSeq: "N",
             // taskPlanType: "B"
@@ -311,6 +311,19 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
         dataGrid.selectRowsByIndexes(this.selectedCaCodeIndex);
         this.caCodeNotes = "";
         this.caCodeAttachSettings.attachmentGrp = 0;
+    }
+
+    findNextSequenceNumber () {
+        let newSequence = 0;
+        if (this.templateCaCodeGridData && this.templateCaCodeGridData.length > 0) {
+            let sequences = this.templateCaCodeGridData.map(ele =>  parseInt(ele.taskSequence));
+            if ( sequences.length > 0 ) {
+                newSequence = Math.max.apply( null, sequences );
+            } else {
+                newSequence = 0;
+            }
+        }
+        return ++newSequence;
     }
 
     deleteCaCodeData() {
@@ -398,7 +411,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
             "templateName":            this.domain.selectedTemplateName.templateName,
             "templateLlsn":            this.selectedCaCode.templateLlsn ? this.selectedCaCode.templateLlsn : 0,
             "templateUlsn":            this.domain.selectedTemplateName.templateUlsn,
-            "taskSequence":            this.selectedCaCode.taskSequence ? this.selectedCaCode.taskSequence : 1,
+            "taskSequence":            this.selectedCaCode.taskSequence || this.findNextSequenceNumber(),
             "whoModified":             this.userData.loginId,
             "dateModified":            this.getCurrentDate(),
             "attachGrpTaskPlan":       this.selectedCaCode.attachGrpTaskPlan ? this.selectedCaCode.attachGrpTaskPlan : 0,
@@ -656,7 +669,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
         if (!this.multiSelectCaCodeFindForm) {
             this.LocationGridkey.correctCode = data.correctCode;
             this.LocationGridkey.correctLongDesc = data.correctLongDesc;
-            this.LocationGridkey.taskSequence = 1;
+            // this.LocationGridkey.taskSequence = 1;
             //            this.LocationGridkey.skillLevel = data.skillLevel;
             //            this.LocationGridkey.preventPriorTaskEditSeq = data.preventPriorTaskEditSeq;
             //            this.LocationGridkey.taskPlanType = data.taskPlanType;
@@ -709,6 +722,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
             "templateName":              null,
             "businessUnit":              this.userData.businessUnit
         };
+        let nextSeqNum = this.findNextSequenceNumber();
         for (var i = 0; i < data.length; i++) {
             // var exists = false;
             // for (var j = 0; j < this.templateCaCodeGridData.length; j++) {
@@ -731,7 +745,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
                 "templateUlsn":            this.domain.selectedTemplateName.templateUlsn,
                 "correctCode":             data[i].correctCode,
                 "correctLongDesc":         data[i].correctLongDesc,
-                "taskSequence":            data[i].taskSequence ? data[i].taskSequence : 1,
+                "taskSequence":            data[i].taskSequence || nextSeqNum,
                 // "preventPriorTaskEditSeq": "N",
                 // "taskPlanType": "B",
                 "whoModified":             this.userData.loginId,
@@ -760,6 +774,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
             //     }
 
             // }
+            nextSeqNum++;
         }
         params.templateUlsn = this.domain.selectedTemplateName.templateUlsn;
         params.businessUnit = this.domain.selectedTemplateName.businessUnit;

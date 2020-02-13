@@ -1,4 +1,4 @@
-// LINT_TAG 2A13F03815E5850E27E9C2A134AB326E614508F7480A082C5C7B4BD0B007195E
+// LINT_TAG F1C7C79C54102C7AA4C15DA316D23B8847875DBC1CD5531A9EAD2D7A782AA356
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1790,7 +1790,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 (
                     !element.isCustomElement && element.elementType == 'number' &&
                     (
-                        ((element.minimum == null || element.minimum == undefined) && this.caRecord[element.bindValue] <= 0) ||
+                        ((element.minimum == null || element.minimum == undefined) && (this.caRecord[element.bindValue] <= 0 || this.isNullOrEmpty(this.caRecord[element.bindValue]))) ||
                         (typeof element.minimum === 'number' && this.caRecord[element.bindValue] < element.minimum)
                     )))) {
             this.lookUpUIElementById[element.id].drawRedBorder = true;
@@ -2931,7 +2931,7 @@ class CaIdentificationController extends CorrectiveActionController {
                             } else {
                                 container.append(`${""} `);
                             }
-                            if (!options.data.modLinkNum) {
+                            if (!options.data.modLinkNum || self.caLinkedDocumentModified) {
                                 container.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openLinkedDocumentFindForm(${options.rowIndex})"></i>`)(this.identScope));
                             } else {
                                 container.append(this.$compile(`<i class="fa fa-external-link pull-right cell-external-link" ng-click="vm.navigateToLinkedDocument(${options.rowIndex})"></i>`)(this.identScope));
@@ -3226,7 +3226,7 @@ class CaIdentificationController extends CorrectiveActionController {
                             this.caLinkedDocumentModifiedRow = null;
                             this.caLinkedDocumentSavedRow = null;
                             let updateDataFromMaster = this.isMasterChanged();
-                            this.getCaLinkedDocument(params.casn, params.modLinkFrom, modLinkSn, params.businessUnit);
+                            this.getCaLinkedDocument(params.linkedDocument.casn, params.linkedDocument.modLinkFrom, modLinkSn, params.businessUnit);
                             if (updateDataFromMaster) {
                                 this.updateCaDataFromMaster();
                             }
@@ -3482,7 +3482,7 @@ class CaIdentificationController extends CorrectiveActionController {
 
     openLinkedDocumentFindForm (rowIndex) {
         let row = this.getFilteredCaLinkedDocumentData()[rowIndex];
-        if ((!this.caLinkedDocumentModified || row.caLinkedDocumentsPk == this.caLinkedDocumentModifiedRow.caLinkedDocumentsPk) &&
+        if ((!this.caLinkedDocumentModified || row.caLinkedDocumentsPk === this.caLinkedDocumentModifiedRow.caLinkedDocumentsPk) &&
            (row.modLinkFrom != this.caRecord.modLinkFrom || row.modLinkSn != this.caRecord.modLinkSn) &&
            (this.caRecord.caStatus == 'NEW' || this.caRecord.caStatus == 'NA') &&
            row.modLinkFrom) {
@@ -3553,7 +3553,7 @@ class CaIdentificationController extends CorrectiveActionController {
 
     auditFindFormGridClickOK(rows) {
         if (rows && rows.length > 0) {
-            this.updateModLinkNumForFindForm(rows[0].amsn);
+            this.updateModLinkNumForFindForm(rows[0].amsn.toString());
         }
     }
 

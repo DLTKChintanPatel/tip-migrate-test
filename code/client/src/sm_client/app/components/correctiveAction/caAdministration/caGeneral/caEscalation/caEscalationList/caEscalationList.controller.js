@@ -1,9 +1,14 @@
-// LINT_TAG 499971A12A67E538F02EA48F3F12268897C8AD1BD0A472881AA8910C3CFDA869
+// LINT_TAG BC0A4CA0B981DEEBA7FC7134C895DDF82C8410B89A1E2D5C9331590F69FCEDA1
 'use strict';
 import $log from 'hlog';
 import caEscalationController from '../caEscalation.controller';
 import GridController from '../../../../../grid/grid.controller';
-import { getGridInstance, gridDoubleClick } from '../../../../../grid/grid.controller';
+import {
+    getGridInstance,
+    getToolBarConfig,
+    initGridStateStoring,
+    gridDoubleClick
+} from '../../../../../grid/grid.controller';
 
 class caEscalationListController extends caEscalationController {
     constructor(caEscalationListService, dataService, $state, caescalationdomain, $stateParams, $q, $scope, $timeout) {
@@ -17,7 +22,8 @@ class caEscalationListController extends caEscalationController {
         this.domain.escalationDataEdited = false;
         this.domain.disabledNavigationBar = false;
         this.EscalationListGridData = [];
-        this.gridListContainer = 'gridListContainer';
+        this.gridListContainer = 'caEscalationListContainer';
+        this.caEscalationListGenericName = this.enums.CA_ESCALATION_LIST_GENERIC_NAME;
         this.gridListConfig = this.getListGridConfigs(this);
 
         var self = this;
@@ -108,6 +114,12 @@ class caEscalationListController extends caEscalationController {
                 self.domain.selectedEscalation = e.data;
             }
         };
+
+        gridConfig.stateStoring = initGridStateStoring(self, self.gridListContainer, self.caEscalationListGenericName);
+        gridConfig.onToolbarPreparing = (e) => {
+            getToolBarConfig(e, self, self.gridListContainer, self.caEscalationListGenericName, self.gridConfigList, self.vari[0], false);
+        };
+
         return gridConfig;
     }
 

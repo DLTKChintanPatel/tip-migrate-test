@@ -1,6 +1,14 @@
 <div id="woListGrid" class="white-bk margin-betn-divs">
     <div style="margin-top: 5px;">
-        <tipgrid gridcontainer="vm.woListGridContainer" gridconfig="vm.woListGridConfig" results="vm.woListGridData" gridcanedit="vm.woListgridCanEdit"
+        <tipgrid gridcontainer="vm.woListGridContainer" 
+            gridconfig="vm.woListGridConfig" 
+            results="vm.woListGridData"
+            gridcanedit="vm.woListgridCanEdit"
+            stategenericname="vm.woListGridGenericName"
+            selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.gridListContainer]"
+            securitygroups= "vm.securityGroups"
+            savestate="vm.saveGridConfigOkClick"
+            deletestate="vm.onGridConfigDeleteClick"
             lang="vm.vari[0]" pagescope="vm">
         </tipgrid>
     </div>
