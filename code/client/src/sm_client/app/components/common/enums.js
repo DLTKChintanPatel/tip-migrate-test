@@ -1,4 +1,4 @@
-// LINT_TAG B26FA4F84EE80B438FB8FE047C3349F5D628B0925505DF9771814826913B67B
+// LINT_TAG BFBB770D591A9732BF5416D63E8892EF5CB25B8A609E0E7EF21F3CCC414AD181
 'use strict';
 
 class Enums {
@@ -1265,6 +1265,9 @@ class Enums {
 
         //CA Type Relation Process Code Grid
         this.CA_TYPE_REL_PROC_CODE_GENERIC_NAME =  "caTypeRelProcessCodeGenericName";
+
+        //CA Escalation Grid
+        this.CA_ESCALATION_LIST_GENERIC_NAME =  "caEscalationListGenericName";
     }
 }
 
