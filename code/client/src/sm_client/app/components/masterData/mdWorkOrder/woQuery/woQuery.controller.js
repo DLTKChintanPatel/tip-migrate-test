@@ -50,7 +50,7 @@ class WOQueryController extends MasterDataController {
         });
 
         if (this.domain.queryData && this.domain.queryData != null) {
-            //blank for now
+            this.dataObject = this.domain.queryData;
         } else {
             this.loadPreQueryData();
         }
@@ -134,6 +134,7 @@ class WOQueryController extends MasterDataController {
     }
 
     queryApply() {
+        this.domain.queryData = this.dataObject;
         this.domain.active = this.dataObject.mdActive;
         this.domain.currentWoRecordIndex = 0;
         this.domain.selectedListRow = null;
