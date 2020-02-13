@@ -18,8 +18,16 @@ class dmReleasedDocumentService {
         return this.dataService.getDMFamilyViewerListAll(request).then(result => result.data);
     }
 
-    getIndentureGridColumns(lang) {
+    getIndentureGridColumns(lang, self) {
         let columns = [
+            {
+                "alignment":    'center',
+                "dataField":    'parentId',
+                "caption":      lang.DOWNLAOD,
+                "cellTemplate": (container) => {
+                    container.append(self.$compile(`<i class="glyphicon glyphicon-download-alt show-pointer"></i>`)(self.$scope));
+                }
+            },
             {
                 "dataField": "dmsn",
                 "dataType":  'number',

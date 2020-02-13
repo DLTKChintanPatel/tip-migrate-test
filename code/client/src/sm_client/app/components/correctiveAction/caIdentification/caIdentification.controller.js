@@ -2691,6 +2691,7 @@ class CaIdentificationController extends CorrectiveActionController {
     partInfoFromItemMaster(rec) {
         if (this.caRecord) {
             this.caRecord.caBuyer = rec.partBuyer;
+            this.caRecord.planner = rec.partPlanner;
             this.caRecord.caPn = rec.partNumber;
             this.caRecord.partDescription = rec.partDesc;
             this.caRecord.caPnRev = rec.partRevision;
