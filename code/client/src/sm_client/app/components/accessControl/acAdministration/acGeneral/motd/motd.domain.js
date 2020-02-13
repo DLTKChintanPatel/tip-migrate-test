@@ -10,6 +10,7 @@ class MotdDomain {
         this.active = true;
         this.includeChild = false;
         this.queryData = [];
+        this.queryData.toggledCheck = true;
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
