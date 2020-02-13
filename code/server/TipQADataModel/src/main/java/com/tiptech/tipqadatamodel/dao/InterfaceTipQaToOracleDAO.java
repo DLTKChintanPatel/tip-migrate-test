@@ -1,4 +1,4 @@
-// LINT_TAG E1A26DDBB0AF8D835E9FB8BF407A451AF03931F7AE17C49ED381C5F8D0DC8E7D
+// LINT_TAG CDBE4871C6FB71677BE60E4B2626610197F3B0DE91FD04B00F852A5ACB07BFA1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2535,7 +2535,15 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 Long orgId = getOrgIdFromMap(orgCodeToOrgIdMap, agentInfo, gHostTransItem.getWarehouse(), logId, logs);
                 List<GHostTrans> gHostTransCurrentItemList = getAllGHostTransForReceiver(gHostTransItem, buList);
                 gHostTransCurrentItem.addAll(gHostTransCurrentItemList);
-                if ((transactionOption == 0 || transactionOption == 1)
+                
+                if (transactionOption == 0 && gHostTransItem.getQtyMrb() != null && (gHostTransItem.getQtyMrb().longValue() > 0 || gHostTransItem.getQtyMrb().longValue() < 0)) {
+                    //No need to process GHostTransRecord with MRB qty (MRB on hold)
+                    //Expectation is to have each row with unique disposition. One row can not have multiple disposition such as ACCEPT/MRB
+                    gHostTransItem.setTranstat("C");
+                    gHostTransDAO.saveOrUpdateGHostTrans(gHostTransItem, false);
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                            "Skipping MRB disposition transactions", logs);
+                } else if ((transactionOption == 1 || (transactionOption == 0) )
                         && !anyQtyHasNegativeValue(agentInfo, gHostTransItem, logId, logs)
                         && "F".equals(gBusinessUnit.getOraMaterialLotTransaction())
                         && "F".equals(gBusinessUnit.getOraRiSerialTrans())) {
