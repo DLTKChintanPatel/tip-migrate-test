@@ -2,17 +2,18 @@
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
-import GridController from '../../../grid/grid.controller';
 import TreeListController from '../../../treeList/treeList.controller';
 import NodeViewController from '../../../nodeView/nodeView.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../grid/grid.controller';
+import { getTreeListInstance } from '../../../treeList/treeList.controller';
 
 class DmReleasedDocumentController extends dmProcessController {
     constructor(dmReleasedDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, restService, messageDialogBoxService, $http) {
         super('dmReleasedDocument', dmReleasedDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http);
-        this.scope = $scope;
+        this.$scope = $scope;
+        this.$compile = $compile;
         this.stateName = $state.current.name;
         this.state = $state;
+        this.$http = $http;
         this.location = $location;
         this.restService = restService;
         this.fromState = $stateParams.fromState;
@@ -32,6 +33,7 @@ class DmReleasedDocumentController extends dmProcessController {
         this.treeView = true;
         this.releasedRow = {};
         this.viewDocFamily();
+        this.downloadOnce =  true;
 
         var self = this;
         $scope.$on('LANGUAGE_READY', function () {
@@ -83,7 +85,7 @@ class DmReleasedDocumentController extends dmProcessController {
     getTreeListGridConfig() {
         let self = this;
         let gridConfig = new TreeListController().getGridDefaultConfig();
-        gridConfig['columns'] = this.dmReleasedDocumentService.getIndentureGridColumns(this.vari[0]);
+        gridConfig['columns'] = this.dmReleasedDocumentService.getIndentureGridColumns(this.vari[0], this);
         gridConfig['height'] = 550;
         gridConfig['bindingOptions'] = {
             "dataSource": 'vm.results',
@@ -101,6 +103,12 @@ class DmReleasedDocumentController extends dmProcessController {
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             self.releasedRow = e.data;
+        };
+        gridConfig['onCellClick'] = (e) =>{
+            $log.info('onCellClick', e);
+            if (e && e.column && e.column.dataField == "parentId") {
+                self.validationBeforeDownload(e);
+            }
         };
 
         return gridConfig;
@@ -124,6 +132,77 @@ class DmReleasedDocumentController extends dmProcessController {
                     nodeView.nodeViewConfig(this.dmNodeView, this.state);
                 }
             });
+    }
+
+    validationBeforeDownload(e) {
+        if (e && e.data && e.data.dmsn && e.data.docRev &&  e.data.businessUnit && this.downloadOnce) {
+            this.downloadOnce = false;
+            let dmDocumentDownloadRequestDTO = {
+                "dmsn":         e.data.dmsn,
+                "docRev":       e.data.docRev,
+                "fileName":     e.data.filename,
+                "businessUnit": e.data.businessUnit
+            };
+            this.downloadFile(dmDocumentDownloadRequestDTO);
+        }
+    }
+
+    downloadFile(data) {
+        let self = this;
+        this.API_BASE_URL = this.dataService.API_BASE_URL;
+        var url = this.API_BASE_URL + 'downloadDMDocument';
+        let downloadFileParams = {};
+        downloadFileParams.dmsn = data.dmsn;
+        downloadFileParams.docRev = data.docRev;
+        downloadFileParams.fileName = data.fileName;
+        downloadFileParams.businessUnit = data.businessUnit;
+        downloadFileParams.useDmDocument = true;
+        downloadFileParams._csrf = this.xsrf;
+        this.dataService.updateRequests(false); //Show load panel
+        return this.$http({
+            "method":  'POST',
+            "url":     url,
+            "data":    'dmsn=' + data.dmsn + '&docRev=' + data.docRev + '&fileName=' + data.fileName + '&businessUnit=' + data.businessUnit + '&useDmDocument=' + true + '&_csrf=' + data._csrf,
+            "headers": {
+                'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
+                'Accept':       'text/html, */*'
+            },
+            "responseType": 'arraybuffer'
+        }).then(function (resp, status) {
+            self.dataService.updateReponses(false); //Hide load panel
+            let respData = resp.data;
+            console.log('success');
+            let headers = new Headers();
+
+            var filename = headers['x-filename'];
+            var contentType = headers['content-type'];
+
+            var linkElement = document.createElement('a');
+            try {
+                var blob = new Blob([ respData ], { "type": contentType });
+                var downloadUrl = window.URL.createObjectURL(blob);
+
+                linkElement.setAttribute('href', downloadUrl);
+                linkElement.setAttribute("download", data.fileName);
+
+                var clickEvent = new MouseEvent("click", {
+                    "view":       window,
+                    "bubbles":    true,
+                    "cancelable": false
+                });
+                linkElement.dispatchEvent(clickEvent);
+            } catch (ex) {
+                console.log(ex);
+            }
+            self.downloadOnce = true;
+            return true;
+        },
+        function (response) {
+            self.downloadOnce = true;
+            self.dataService.updateReponses(false);
+            console.log('error');
+            return false;
+        });
     }
 
     cleanup(eventType, event) {
