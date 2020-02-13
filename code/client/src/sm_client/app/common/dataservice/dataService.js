@@ -1,4 +1,4 @@
-// LINT_TAG 41D175BF57D42E1EF1F6CD999AEE509A3192D11536DF96BF732368DDDE684100
+// LINT_TAG 9D00826D8A8FA501B9202EDAB1E37F4C99762A374F24839C71480587798F4EF3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4922,6 +4922,10 @@ class DataService {
     //Standart Text
     getStandardTextList(params) {
         return this.doPut('cm/getStandardTextList', params);
+    }
+
+    getStandardTextListForCa(params) {
+        return this.doPut('cm/getStandardTextListForCa', params);
     }
 
     updateSaveStandardText(params) {

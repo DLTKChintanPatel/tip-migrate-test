@@ -1,4 +1,4 @@
-// LINT_TAG C30E653C995DCBB2AA50B16DE4247B0DBE4B3099CEE51B142E6F37E7CE269B53
+// LINT_TAG A4E0F3B7990056CBEB937082B9234CDF75A894E52A5990D194AC2AE02E686DA
 'use strict';
 import $log from 'hlog';
 import MenuItemAccessController from '../menuItemAccess.controller';
@@ -128,8 +128,14 @@ class SecurityGroupListController extends MenuItemAccessController {
                             .done(function (items) {
                                 $log.info('My filtered datasource', items);
                                 self.domain.currentSecurityGroupGridResults = items;
+                                if (!items) {
+                                    return;
+                                }
                                 if (!self.domain.firstLoad) {
-                                    self.domain.currentRecordIndex = 0;
+                                    self.domain.currentRecordIndex = items.indexOf(self.domain.currentSelectedSecurityGroupRecord);
+                                    if (self.domain.currentRecordIndex == -1) {
+                                        self.domain.currentRecordIndex = 0;
+                                    }
                                     self.setRecord((self.domain.currentSecurityGroupGridResults[self.domain.currentRecordIndex]));
                                     self.changeSelectedRow();
                                 } else {

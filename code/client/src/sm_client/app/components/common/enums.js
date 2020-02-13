@@ -1,4 +1,4 @@
-// LINT_TAG B26FA4F84EE80B438FB8FE047C3349F5D628B0925505DF9771814826913B67B
+// LINT_TAG 817E63E1AD933FEB2D71012A39FC3D2C4191D14F3394CB2C9099E3C5DE04E113
 'use strict';
 
 class Enums {
@@ -1265,6 +1265,13 @@ class Enums {
 
         //CA Type Relation Process Code Grid
         this.CA_TYPE_REL_PROC_CODE_GENERIC_NAME =  "caTypeRelProcessCodeGenericName";
+
+        //CA Escalation Grid
+        this.CA_ESCALATION_LIST_GENERIC_NAME =  "caEscalationListGenericName";
+
+        // Work Order List Grid
+        this.WO_LIST_GRID_CONTAINER = 'woListGridContainer';
+        this.WO_LIST_GRID_GENERIC_NAME = 'woListGridGenericName';
     }
 }
 

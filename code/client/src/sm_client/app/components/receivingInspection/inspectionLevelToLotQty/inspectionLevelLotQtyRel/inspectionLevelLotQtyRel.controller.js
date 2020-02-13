@@ -1,4 +1,4 @@
-// LINT_TAG 703092C73F70B6B4E2B7E91D47131CC5E5359ECFA74E7701AE274AB98D618AEB
+// LINT_TAG 8226DAE015B232754F64FAC8909864D1852071F698FDAC09D48E892419129442
 'use strict';
 import $log from 'hlog';
 import InspectionLevelToLotQtyController from '../inspectionLevelToLotQty.controller';
@@ -160,8 +160,7 @@ class InspectionLevelLotQtyRelController extends InspectionLevelToLotQtyControll
         gridConfig.onEditingStart = e => {
             if (this.currentSelectedRecord.tipDefault === 'T') {
                 e.cancel = true;
-            }
-            if (this.currentSelectedRecord != e.data && this.domain.relationDataEdited) {
+            } else if (this.currentSelectedRecord != e.data && this.domain.relationDataEdited) {
                 e.cancel = true;
             } else {
                 this.currentSelectedRecord = e.data;
@@ -177,6 +176,7 @@ class InspectionLevelLotQtyRelController extends InspectionLevelToLotQtyControll
                     e.row.data.codeLetter = args.value;
                     self.domain.relationDataEdited = true;
                 };
+                e.editorOptions.maxLength = 1;
             }
             if (e.dataField == "lotSize") {
                 e.editorOptions.onValueChanged = function (args) {

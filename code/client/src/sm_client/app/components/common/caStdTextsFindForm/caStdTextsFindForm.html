@@ -1,6 +1,6 @@
 <!-- caStdTexts Code Find Form -->
 <div class="modal" id="caStdTextsQuery" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="modal-dialog" role="document" style="margin-top: 90px;">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 90px;">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title text-center">{{vm.vari[0].FIND_STANDARD_TEXT}}</h5>
@@ -9,8 +9,9 @@
 
                 <div id="findCaStdTextsQueryResult" class="white-bk">
                     <div class="row margin-btn-rows">
-                        <div class="col-sm-4 input-group add-on">
-                            <input type="text" class="form-control input-sm " ng-model="vm.currentStdTextCode" readonly name="none" autocomplete="off"/>
+                        <div class="col-md-8 form-inline">
+                            <label>{{vm.vari[0].STANDARD_TEXT_CODE}}</label>
+                            <input type="text" size ="39" class="form-control" ng-model="vm.currentStdTextCode" readonly name="none" autocomplete="off"/>
                         </div>
                         <div class="pull-right">
                             <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.caStdTextsGridClickCancel()" ng-attr-title="{{vm.vari[0].CANCEL }}">

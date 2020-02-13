@@ -30,7 +30,7 @@ class SpecificInstructionController extends ComponentController {
             this.$state.go('error', { "data": this.warningMessage });
         }
 
-        this.domain.accessType = this.userData.menuAccessMap.SFEfrmSnSpecInstruct828.accessType == 'E' ? false : true;
+        this.domain.accessType = this.userData.menuAccessMap.SFEfrmSnSpecInstruct828 && this.userData.menuAccessMap.SFEfrmSnSpecInstruct828.accessType == 'E' ? false : true;
 
         this.operationStepsGridContainer = "specInstSplitScreenOpStepGridContainer";
         this.operationStepsGridGenericName = "specInstSplitScreenOpStepGridGenericName";
