@@ -1,4 +1,4 @@
-// LINT_TAG 89E4B663EA1E06683F9FEF7F999C5A5D5DC2824FC9741F88778D4708234448BD
+// LINT_TAG D399F093EFD80114183CC8C48A0017A73BFA1C102ACC34756D8FD6C3D5B3093
 /**
  * Base controller class
  */
@@ -991,7 +991,7 @@ class ComponentController {
         //Update the map with changed configuration
         delete self.configListMap[gridContainer][newConfig.configPk];
         self.configListMap[gridContainer][newConfig.configPk] = newConfig;
-        self.selectedGridLayoutConfig[gridContainer] = newConfig;
+        self.selectedGridLayoutConfig[gridContainer] = angular.copy(newConfig);
 
         self.gridConfigList[gridContainer] = self.gridConfigList[gridContainer].filter(function(x) {
             if (x.value !== newConfig.configPk) {
