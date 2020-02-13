@@ -1,4 +1,4 @@
-// LINT_TAG 9EF1DBC3E41423E251D8B45241BED99504CE32F3B5DD987D1C15F471632BC19
+// LINT_TAG CB4DD6496FCCA8D2E0EFBDBB61207B164E3FA11AEFD68F70D4D4A4EF8BBEADF9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2791,7 +2791,10 @@ public class CorrectiveActionService extends BaseDAO {
     public CorrectListResponseDTO getCaListForEsca(CaListEscalationRequestDTO request) {
         CorrectListResponseDTO response = new CorrectListResponseDTO();
         List<String> caTypeList = new ArrayList<>();
-        if (isNull(request.getCaType())) {
+        if(request.getSelectedCaType() != null && !request.getSelectedCaType().isEmpty()) {
+            request.setCaType(null);
+            caTypeList = request.getSelectedCaType();
+        } else if (isNull(request.getCaType())) {
             CaTypesResponseDTO caType = new CaTypesResponseDTO();
             caType.setCaTypes(caTypeDAO.getCaTypeListForBU(request.getBusinessUnit()));
             for (int i = 0; i < caType.getCaTypes().size(); i++) {

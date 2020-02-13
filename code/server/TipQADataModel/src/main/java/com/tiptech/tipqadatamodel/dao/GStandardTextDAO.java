@@ -1,4 +1,4 @@
-// LINT_TAG 15151C4FC35BEEAC286D330E71F3DB1F94F628037966A23ED4952FBCC468BFCA
+// LINT_TAG 87C2D26166E5314140D975C16C8F5D3CDF9FA010FD8EBBBAE06F20AF56A66D24
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -149,6 +149,33 @@ public class GStandardTextDAO extends BaseDAO{
         if(!StringHelper.isNullorEmpty(standardText.getAppliesToCaFollowup())){
             predicates.add(builder.equal(root.get("appliesToCaFollowup"), standardText.getAppliesToCaFollowup()));
         }
+        
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+        List<GStandardText> response = session.createQuery(criteria).getResultList();
+
+        return response;
+    }
+    
+    public List<GStandardText> getStandardTextListForCa(GStandardText standardText, String RStatus, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+
+        CriteriaBuilder builder = session.getCriteriaBuilder();
+        CriteriaQuery<GStandardText> criteria = builder.createQuery(GStandardText.class);
+        Root<GStandardText> root = criteria.from(GStandardText.class);
+
+        List<Predicate> predicates = new ArrayList<>(3);
+        predicates.add(builder.in(root.get("businessUnit")).value(businessUnitList));
+
+        if(!StringHelper.isNullorEmpty(RStatus)){
+            predicates.add(builder.equal(root.get("RStatus"), RStatus));
+        }else{
+            predicates.add(builder.equal(root.get("RStatus"), "A"));
+        }
+        
+        predicates.add(builder.or(
+                    builder.equal(root.get("appliesToCaDiscrepancy"), "T"),
+                    builder.equal(root.get("appliesToCaCause"), "T"),
+                    builder.equal(root.get("appliesToCaFollowup"), "T")));
         
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<GStandardText> response = session.createQuery(criteria).getResultList();

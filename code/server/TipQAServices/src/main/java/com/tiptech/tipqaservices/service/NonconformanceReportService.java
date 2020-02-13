@@ -117,6 +117,8 @@ import com.tiptech.tipqaservices.dto.NcTypesForReportResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.Collections;
+import java.util.Comparator;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
@@ -1393,6 +1395,28 @@ public class NonconformanceReportService {
     
     private void fillTaskPlanData(ArrayList<NcTaskPlanReportDTO> response, Nonconform ncRecord) throws SQLException {  //NOPMD
         List<NcTaskPlan> ncTaskPlansFromDb = nonconformanceTaskDAO.getNcTaskPlansFromDb(ncRecord.getBusinessUnit(), ncRecord.getNcsn(), null, null);
+        Collections.sort(ncTaskPlansFromDb, new Comparator() {
+            @Override
+            public int compare(Object arg0, Object arg1) {
+                NcTaskPlan ncTaskPlan1 = (NcTaskPlan)arg0;
+                NcTaskPlan ncTaskPlan2 = (NcTaskPlan)arg1;
+                
+                int result = ncTaskPlan1.getBusinessUnit().compareTo(ncTaskPlan2.getBusinessUnit());
+                if(result == 0) {
+                    result = Long.compare(ncTaskPlan1.getNcsn(), ncTaskPlan2.getNcsn());
+                }
+                if(result == 0) {
+                    result = ncTaskPlan1.getNcLetter().compareTo(ncTaskPlan2.getNcLetter());
+                }
+                if(result == 0) {
+                     result = Long.compare(ncTaskPlan1.getLineNumber(), ncTaskPlan2.getLineNumber());
+                }
+                if(result == 0) {
+                     result = ncTaskPlan1.getTaskSequence().compareTo(ncTaskPlan2.getTaskSequence());
+                }
+                return result;
+            }
+        });
         for(NcTaskPlan ncTaskPlan : ncTaskPlansFromDb){
             NcTaskPlanReportDTO row = new NcTaskPlanReportDTO();
             BeanUtils.copyProperties(ncTaskPlan, row);

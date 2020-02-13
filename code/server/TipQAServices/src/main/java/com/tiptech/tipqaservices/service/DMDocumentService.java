@@ -1,5 +1,5 @@
-// LINT_TAG 549942BD33A7DD34728F73FDC157B74259B555CAD7CD0305F0AEC23069783032
-// LINT_TAG 13CF2F06C0329AF40E36898CF65569369C83737A5B56E21096FC97905CE55D16
+// LINT_TAG 50F79692D8F4F0D4FE95995A8FDB7C92B9015534BC788553EC5FB278FCA95B98
+// LINT_TAG 1E0AE36691366BE934CE1FAFB5B39AB647EC8735D244B64C3BFD430CF2AC9FAF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1368,7 +1368,7 @@ public class DMDocumentService {
                 dmApprDAO.saveOrUpdate(dmAppr);
                 
                 DmDocument dmDocument = new DmDocument();
-                dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn(), 0, null, null, null);
+                dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn());
                 //check and update child documents
                 if(dmDocument.getParentDocument().equals("T")){
                     List<DmChildDocsResponseDTO> childDocs = dmDocumentDAO.getDmChildDocsList(dmDocument.getDmsn(), dmDocument.getBusinessUnit());
@@ -1469,7 +1469,7 @@ public class DMDocumentService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
          
         DmDocument dmDocument = new DmDocument();
-        dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn(), 0, null, null, null);
+        dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn());
         DmType dmType = dmDocumentDAO.getDmType(dmDocument.getDmTypeCode(), businessUnits);
             
         String generalValidate = genValidation(req, dmDocument);
@@ -1820,15 +1820,31 @@ public class DMDocumentService {
         Comparator<DmAppr> comparator = new Comparator<DmAppr>() {
             @Override
             public int compare(DmAppr appr1, DmAppr appr2) {
-                int comparison = appr1.getPresp().compareTo(appr2.getPresp());
+                int comparison = nullComparison(appr1.getAsmntOrder(), appr2.getAsmntOrder());
                 if (comparison != 0) {
                     return comparison;
                 } else {
-                    return appr1.getAsmntOrder().compareTo(appr2.getAsmntOrder());
+                    return nullComparison(appr1.getPresp(), appr2.getPresp());
                 }
             }
         };
         Collections.sort(apprs, comparator);
+    }
+    
+    private int nullComparison(Comparable o1, Comparable o2) {
+        if (isNull(o1)) {
+            if (isNull(o2)) {
+                return 0;
+            } else {
+                return 1;
+            }
+        } else {
+            if (isNull(o2)) {
+                return -1;
+            } else {
+                return o1.compareTo(o2);
+            }
+        }
     }
      
     public List<DmAppr> getDmWaApprovalList(String typeCode, long dmsn, String docRev, String businessUnit, String deptNumber){
@@ -2007,7 +2023,7 @@ public class DMDocumentService {
     public ReassignDmResponseDTO reassignDmDocument(ReassignDmRequestDTO req) throws Exception, Throwable{
         ReassignDmResponseDTO response = new ReassignDmResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        DmDocument dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn(), 0, null, null, null);
+        DmDocument dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn());
         if(!isNullorEmpty(req.getNewDmWhoResp())) {
             dmDocument.setWhoResp(req.getNewDmWhoResp());
         } 
@@ -2314,7 +2330,7 @@ public class DMDocumentService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
          
         DmDocument dmDocument = new DmDocument();
-        dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn(), 0, null, null, null);
+        dmDocument = dmDocumentDAO.getDmDocument(req.getBusinessUnit(), req.getDmsn());
         
         String validate = validateReverse(dmDocument, req);
         if(!isNullorEmpty(validate)){
@@ -2397,7 +2413,7 @@ public class DMDocumentService {
                     return valid;
                 }
             } else {
-                DmChildDocs parentDoc = dmDocumentDAO.getDmChildDocument(0, dmDocument.getDmsn(), businessUnits);
+                DmChildDocs parentDoc = dmDocumentDAO.getDmParentDocument(dmDocument.getDmsn(), businessUnits);
                 if(parentDoc != null){
                     valid = "DM_REVERSE_PARENT_DOCUMENTS";
                     return valid;

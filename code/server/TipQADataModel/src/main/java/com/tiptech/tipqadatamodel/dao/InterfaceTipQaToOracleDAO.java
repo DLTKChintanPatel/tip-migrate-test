@@ -2073,10 +2073,11 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             addSqlValue(sql, interfaceTransactionId, false);
 
             SQLQuery sqlQuery = sessionOra.createSQLQuery(sql.toString());
-            List<Object[]> queryResult = sqlQuery.list();
+            List<Object> queryResult = sqlQuery.list();
 
             if (queryResult.size() > 0) {
-                response = ((BigDecimal) queryResult.get(0)[0]).longValue();
+                BigDecimal result = (BigDecimal) queryResult.get(0);
+                response = result.longValue();
             }
         } catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
@@ -2273,7 +2274,8 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             StringBuilder sql = new StringBuilder(1024);
             sql.append(" SELECT INTERFACE_TRANSACTION_ID FROM G_HOST_TRANS_DELIVER WHERE TRANSTAT = 'C' and G_HOST_TRANS_ID = ");
             addSqlValue(sql, transId, false);
-            SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
+            Session session2 = sessionFactory.getCurrentSession();
+            SQLQuery sqlQuery = session2.createSQLQuery(sql.toString());
             List<Object[]> queryResult = sqlQuery.list();
             if (queryResult.size() > 0) {
                 interfaceTransId = ((BigDecimal) queryResult.get(0)[0]).longValue();
@@ -2461,7 +2463,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                                 }
 
                                 insertIntoGHostTransDeliverForCorrections(agentInfo, record, interfaceTransId, orgId, logId, logs);
-
+                                
                                 Long priorCheckedTransactionId = getPriorTransactionId(agentInfo, nextGHostTrans.getTransId(), session, sessionOra,
                                         logId, logs);
                                 if (notNull(priorCheckedTransactionId)) {

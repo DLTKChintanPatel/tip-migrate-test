@@ -1,4 +1,4 @@
-// LINT_TAG CA413A647886DD8EA0043815FBBF214F90452316B24B63B7F7F1F0C4B55B4C30
+// LINT_TAG B1D963845C2BF08B4DD558C350927C320F7F7135488DB0E9BC1D2561EAAB887
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.StgLocationCodes;
@@ -119,7 +119,7 @@ public class StgLocationCodesDAO {
         locationCodes.setrStatus(locationCodes.validate("R_STATUS", locationCodes.getrStatus(), 1, true, logId, agentInfo, agentLog));
         locationCodes.setTransType(locationCodes.validate("TRANS_TYPE", locationCodes.getTransType(), 1, true, logId, agentInfo, agentLog));
         locationCodes.setAppliesToRi(locationCodes.validate("APPLIES_TO_RI", locationCodes.getAppliesToRi(), 1, true, logId, agentInfo, agentLog));
-        locationCodes.setHostMrpType(locationCodes.validate("HOST_MRP_TYPE", locationCodes.getHostMrpType(), 12, false, logId, agentInfo, agentLog));
+        locationCodes.setHostMrpType(locationCodes.validate("HOST_MRP_TYPE", locationCodes.getHostMrpType(), 20, true, logId, agentInfo, agentLog));
         locationCodes.setHostOrganization(locationCodes.validate("HOST_ORGANIZATION", locationCodes.getHostOrganization(), 10, false, logId, agentInfo, agentLog));
     }
 

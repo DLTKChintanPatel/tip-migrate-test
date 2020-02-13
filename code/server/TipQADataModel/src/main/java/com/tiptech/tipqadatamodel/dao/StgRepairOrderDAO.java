@@ -1,4 +1,4 @@
-// LINT_TAG D3C2D80477D9C8B133DBCCC8AD893CDAC5BF17C0D4835FDD6A41263E2F4741FB
+// LINT_TAG 3EB2E411784D72AC8FFB2409793A39BC6A3535CF803A514DD378476148502E88
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -91,7 +91,7 @@ public class StgRepairOrderDAO {
         repairOrder.setBusinessUnit(repairOrder.validate("BUSINESS_UNIT",repairOrder.getBusinessUnit(),3, true, logId, agentInfo, agentLog, currentTime, logs));
         repairOrder.setrStatus(repairOrder.validate("R_STATUS",repairOrder.getrStatus(),1, true, logId, agentInfo, agentLog, currentTime, logs));
         repairOrder.setTransType(repairOrder.validate("TRANS_TYPE",repairOrder.getTransType(),1, true, logId, agentInfo, agentLog, currentTime, logs));
-        repairOrder.setHostMrpType(repairOrder.validate("HOST_MRP_TYPE",repairOrder.getHostMrpType(),12, false, logId, agentInfo, agentLog, currentTime, logs));
+        repairOrder.setHostMrpType(repairOrder.validate("HOST_MRP_TYPE",repairOrder.getHostMrpType(),20, true, logId, agentInfo, agentLog, currentTime, logs));
         repairOrder.setHostOrganization(repairOrder.validate("HOST_ORGANIZATION",repairOrder.getHostOrganization(),10, false, logId, agentInfo, agentLog, currentTime, logs));
  
     }

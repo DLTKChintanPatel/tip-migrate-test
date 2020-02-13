@@ -1,4 +1,4 @@
-// LINT_TAG 8CFF0A79C065559E265D22AEA355DD6EFBA77FEE1EB44029D66B3D829EEF3520
+// LINT_TAG B971DB928B669552AEFAB228DF5E35D3A77462A5CEB0FCBD3552623A4C995696
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -127,7 +127,7 @@ public class NotificationService {
                 if(acIds != null && !StringHelper.isNullorEmpty(acIds.getEmail())) {
                     String emailSubject = "Session Timed out for user : " + userName;
                     String emailBody = "The session has been timed our for User: " + userName + ", BU: " + businessUnit + ", At: " + dateUtils.getCurrentDBDate();
-                    sendEmail(emailSubject, emailBody, acIds.getEmail());
+                    sendEmail(emailSubject, emailBody, acIds.getEmail(), businessUnit);
                 }
             }
         } catch (Exception ex) {
@@ -203,9 +203,9 @@ public class NotificationService {
         return response;
     }
     
-    public void sendEmail(String emailSubject, String emailBody, String toEmail) throws Exception {
+    public void sendEmail(String emailSubject, String emailBody, String toEmail, String businessUnit) throws Exception {
         try {
-            AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(userInfo.getBusinessUnit(), "CRONS", "EMAIL", "CRONS");
+            AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(businessUnit, "CRONS", "EMAIL", "CRONS");
             TEmailOptions emailOptions = new TEmailOptions();
             if(agentInfo != null && agentInfo.getAgentOptions() != null
                     && agentInfo.getAgentOptions().tEmailOptions != null) {

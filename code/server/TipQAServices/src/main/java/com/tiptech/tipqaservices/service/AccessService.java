@@ -291,9 +291,15 @@ public class AccessService {
 
     public SfePwAdminResponseDTO getShopFloorExecutionModuleData(ModuleSetupRequestDTO request){
         SfePwAdminResponseDTO response = new SfePwAdminResponseDTO();
-        response.setSfePwadmin(
-                securityDAO.getShopFloorExecutionModuleData(request.getSecurityGroup(),
-                request.getBusinessUnit()));
+        SfePwadmin sfePwadmin = securityDAO.getShopFloorExecutionModuleData(request.getSecurityGroup(),
+                request.getBusinessUnit());
+        if(isNull(sfePwadmin)){
+            sfePwadmin =  new SfePwadmin();
+            sfePwadmin.update(0, request.getSecurityGroup(), "F", "T", request.getBusinessUnit(), "T", "T", "F","F", "F", "F", "F", "F", "F", "F");
+            Object objectFromDb = (SfePwadmin) securityDAO.saveObjectInDb(sfePwadmin);
+            sfePwadmin = (SfePwadmin)objectFromDb;
+         }
+        response.setSfePwadmin(sfePwadmin);
         return response;
     }
     
