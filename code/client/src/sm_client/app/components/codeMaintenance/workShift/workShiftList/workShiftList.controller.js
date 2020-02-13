@@ -1,4 +1,4 @@
-// LINT_TAG 8406A4B2A6DC8C5EF8292822EBE2884A7A77429ED2F368F5C285C77328E9F0AE
+// LINT_TAG 79E6270AF8DFB79275A87606211B816D74715E4A121F8CD83CD15F7461F74FE
 'use strict';
 import $log from 'hlog';
 import WorkShiftController from '../workShift.controller';
@@ -122,7 +122,7 @@ class WorkShiftListController extends WorkShiftController {
                             self.domain.currentWorkShiftGridResults = items;
                             if (!self.domain.firstLoad) {
                                 self.domain.currentRecordIndex = 0;
-                                self.setRecord(self.domain.currentWorkShiftGridResults[self.domain.currentRecordIndex]);
+                                self.domain.currentSelectedRecord = self.domain.currentWorkShiftGridResults[self.domain.currentRecordIndex];
                                 self.changeSelectedRow();
                             } else {
                                 self.domain.firstLoad = false;
