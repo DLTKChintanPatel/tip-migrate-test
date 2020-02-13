@@ -1,4 +1,4 @@
-// LINT_TAG 17107BF85FFE48E382DD42F407C3DDD8A12B06862A577C6F75449B5F7A5740A
+// LINT_TAG F8E25DF09DA4D588F8928B805E28E21593E2E2C3E9CE82B9B06130B646E6405E
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -503,6 +503,10 @@ class ExportLicenseFormViewController extends ExportLicenseController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = 300;
+        gridConfig.columnChooser = {
+            "visible": false,
+            "enabled": false
+        };
         return gridConfig;
     }
 
