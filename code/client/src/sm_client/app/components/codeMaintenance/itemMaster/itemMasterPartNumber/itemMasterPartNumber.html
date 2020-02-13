@@ -92,7 +92,10 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 col-sm-12">
-                            <label>{{vm.vari[0].PART_STANDARD_COST }} </label> <span><input type="number" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" class="form-control"  ng-model="vm.itemMasterRecord.partStdCost"></span>
+                            <label>{{vm.vari[0].PART_STANDARD_COST }} </label>
+                             <span>
+                                <div dx-number-box="{min:-99999999999, max:99999999999, bindingOptions: { disabled: 'vm.isScreenReadOnly'}}" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.partStdCost" class="form-control margin-btn-rows"></div>
+                            </span>
                         </div>
                     </div>
                     <div class="row margin-btn-rows" style="margin-top: 30px">
@@ -221,38 +224,23 @@
                         <div class="row margin-btn-rows">
                             <div class="col-md-10">
                                 <label>{{vm.vari[0].LIFE_CYCLE_DURATION }} </label><br>
-                                <input type="number" max="999999999" min="0"
-                                       ng-disabled="vm.isScreenReadOnly"
-                                       ng-change="vm.dataChanged()"
-                                       class="form-control"
-                                       ng-model="vm.itemMasterRecord.lifeCycleDuration">
+                                <div dx-number-box="{min:-9999999999, max:9999999999, bindingOptions: { disabled: 'vm.isScreenReadOnly'}}" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.lifeCycleDuration" class="form-control margin-btn-rows"></div>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-6 col-sm-6">
                                 <label>{{vm.vari[0].SHELF_LIFE_DAYS}} </label><br>
-                                <input type="number" class="form-control" max="999999999" min="0"
-                                       ng-disabled="vm.isScreenReadOnly"
-                                       ng-change="vm.dataChanged()"
-                                       ng-model="vm.itemMasterRecord.shelfLife">
+                                <div dx-number-box="{min:-9999999999, max:9999999999, bindingOptions: { disabled: 'vm.isScreenReadOnly'}}" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.shelfLife" class="form-control margin-btn-rows"></div>
                             </div>
                             <div class="col-md-6 col-sm-6">
                                 <label>{{vm.vari[0].SHELF_LIFE_WARNING_DAYS}} </label><br>
-                                <input type="number" max="999999999" min="0"
-                                       class="form-control"
-                                       ng-disabled="vm.isScreenReadOnly"
-                                       ng-change="vm.dataChanged()"
-                                       ng-model="vm.itemMasterRecord.shelfLifeWarningDays">
+                                <div dx-number-box="{min:-9999999999, max:9999999999, bindingOptions: { disabled: 'vm.isScreenReadOnly'}}" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.shelfLifeWarningDays" class="form-control margin-btn-rows"></div>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-6 col-sm-6">
                                 <label>{{vm.vari[0].SHELF_LIFE_DAYS_WIP}} </label><br>
-                                <input type="number" max="999999999" min="0"
-                                       class="form-control"
-                                       ng-disabled="vm.isScreenReadOnly"
-                                       ng-change="vm.dataChanged()"
-                                       ng-model="vm.itemMasterRecord.shelfLifeDaysWip">
+                                <div dx-number-box="{min:-9999999999, max:9999999999, bindingOptions: { disabled: 'vm.isScreenReadOnly'}}" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.shelfLifeDaysWip" class="form-control margin-btn-rows"></div>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -293,11 +281,7 @@
                         <div class="row margin-btn-rows">
                             <div class="col-md-6 col-sm-6">
                                 <label>{{vm.vari[0].ROOM_LIFE_MINUTES}} </label><br>
-                                <input type="number" max="999999999" min="0"
-                                       class="form-control"
-                                       ng-disabled="vm.isScreenReadOnly"
-                                       ng-change="vm.dataChanged()"
-                                       ng-model="vm.itemMasterRecord.roomLifeMinutes">
+                                <div dx-number-box="{min:-9999999999, max:9999999999, bindingOptions: { disabled: 'vm.isScreenReadOnly'}}" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.roomLifeMinutes" class="form-control margin-btn-rows"></div>
                             </div>
                             <div class="col-md-6 col-sm-6">
                                 <label>{{vm.vari[0].ROOM_LIFE_WARNING_MINUTES}} </label><br>

@@ -88,7 +88,11 @@
                     <label><span><input type="checkbox" ng-change="vm.dataChanged(); vm.lowerLevelConfigChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.allowDupLlForAQty" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].ALLOW_UNIQUE_SERIALIZED_ASSEMBLY_TO_BE_USED_IN_A_SET_NUMBER_OF_LOWER_LEVEL_CONFIGURATIONS }}</span></label>
                 </div>
                 <div class="col-md-5 col-sm-5">
-                    <label>{{vm.vari[0].MAXIMUM_NUMBER_ALLOWED_PER_SERIAL_NUMBER }} <span><input type="number" class="form-control" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.itemMasterRecord.allowDupLlForAQty =='F' " ng-model="vm.itemMasterRecord.allowDupLlForQty"></span></label>
+                    <label>{{vm.vari[0].MAXIMUM_NUMBER_ALLOWED_PER_SERIAL_NUMBER }} 
+                        <span>
+                        <div dx-number-box="{min:-9999999999, max:9999999999, bindingOptions: { disabled: 'vm.isScreenReadOnly || vm.itemMasterRecord.allowDupLlForAQty ==\'F\''}}" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.allowDupLlForQty" class="form-control margin-btn-rows"></div>
+                    </span>
+                    </label>
                 </div>
             </div>
         </div>
