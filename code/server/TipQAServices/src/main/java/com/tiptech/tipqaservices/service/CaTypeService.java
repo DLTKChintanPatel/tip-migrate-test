@@ -1,4 +1,4 @@
-// LINT_TAG 152B606ADE41311DE5292172E8332361ACDC977D648313B6ED877D3885E480C5
+// LINT_TAG 914B9E203BBE3050D9CE55174FEF7D22C23C662CEF01D1CA43F6FD282B2EAE90
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -571,6 +571,11 @@ public class CaTypeService {
                 return response;
             }
         } else {
+            CaTypeStdLnRelDTO existingRecord = caTypeDAO.getCaTypeStdLnRel(request.getCaTypeStdLnRelRecord().getCaType(), request.getCaTypeStdLnRelRecord().getMessagenum(), businessUnits);
+            if( existingRecord != null && existingRecord.getCaTypeStdLnRelPk() != request.getCaTypeStdLnRelRecord().getCaTypeStdLnRelPk()) {
+                response.setMessage("DUPLICATE_CA_TYPE_TO_STD_LN_REL");
+                return response;
+            }
             if(!caTypeDAO.verifyCaTypeStdLnRelRecord(newCaTypeStdLnRelRecord)) {
                 response.setMessage("CA_TYPE_STD_LN_REL_NOT_FOUND");
                 return response;
