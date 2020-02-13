@@ -1,4 +1,4 @@
-// LINT_TAG 1324ED616A35811B666548799B52DE3C06CA9135CA5537200A4960EB1EE4DB0D
+// LINT_TAG 54006BBBD33760DF4A281DC537112384A92072ED3A05B21B0C76A61AA34557B6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4693,7 +4693,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 StgPoDistributions stgPoDistribution = new StgPoDistributions();
                 stgPoDistribution.setBusinessUnit(agentInfo.getBusinessUnit());
                 Date hostRecordDate  =  (Date) queryResult[7];
-                stgPoDistribution.setHostLastImportDate(hostRecordDate);
+                stgPoDistribution.setHostLastModifiedDate(hostRecordDate);
                 BigDecimal hostOrganization = (BigDecimal) queryResult[8];
                 stgPoDistribution.setHostOrganization(hostOrganization.toString());
                 BigDecimal poDistributionId = (BigDecimal) queryResult[25];
@@ -4709,6 +4709,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 stgPoDistribution.setrStatus("A");
                 stgPoDistribution.setTransType("A");
                 stgPoDistribution.setReceiverNum(receiver.getReceiverNum());
+                stgPoDistribution.setHostLastImportDate(dateUtils.getCurrentDBDate());
                 BigDecimal taskId = (BigDecimal) queryResult[20];
                 stgPoDistribution.setTaskId(isNull(taskId) ? null : taskId.longValue());
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "PO Distribution Record: " + poDistributionId , logs);
