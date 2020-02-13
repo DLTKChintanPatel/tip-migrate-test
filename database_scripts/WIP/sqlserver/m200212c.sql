@@ -1,21 +1,31 @@
--- first drop the default constraints from the table which is preventing the alter
-declare @Command  nvarchar(1000)
+/*
+   Quality Database Modification SQL Script
+   Copyright (C) TIP Technologies, Inc. 1989-2020
+    mods by: Enosis
+       date: 02/12/2020
+   versions: WEB
+      issue: 39428
+       desc: Modified STG_COMM_CODE table
+*/
 
-select @Command = 'ALTER TABLE STG_COMM_CODE DROP CONSTRAINT ' + d.name 
- from sys.tables t
-  join sys.default_constraints d on d.parent_object_id = t.object_id
-  join sys.columns c on c.object_id = t.object_id and c.column_id = d.parent_column_id
- where t.name = 'STG_COMM_CODE'
-  and c.name = 'HOST_LAST_IMPORT_DATE'
+-- drop the default constraints from the table which is preventing the alter
+DECLARE @Command  NVARCHAR(1000)
 
--- print @Command
+SELECT @Command = 'ALTER TABLE STG_COMM_CODE DROP CONSTRAINT ' + D.NAME 
+ FROM SYS.TABLES T
+  JOIN SYS.DEFAULT_CONSTRAINTS D ON D.PARENT_OBJECT_ID = T.OBJECT_ID
+  JOIN SYS.COLUMNS C ON C.OBJECT_ID = T.OBJECT_ID AND C.COLUMN_ID = D.PARENT_COLUMN_ID
+ WHERE T.NAME = 'STG_COMM_CODE'
+  AND C.NAME = 'HOST_LAST_IMPORT_DATE'
 
-execute (@Command)
+-- PRINT @Command
+
+EXECUTE (@Command)
 
 -- alter the table
-ALTER table STG_COMM_CODE alter column HOST_LAST_IMPORT_DATE datetime not null
+ALTER TABLE STG_COMM_CODE ALTER COLUMN HOST_LAST_IMPORT_DATE DATETIME NOT NULL
 
 -- add the default constraints
-Alter table STG_COMM_CODE add default getDate() for HOST_LAST_IMPORT_DATE
-Alter table STG_COMM_CODE add default 'A' for TRANS_TYPE
-Alter table STG_COMM_CODE add default 'A' for R_STATUS
+ALTER TABLE STG_COMM_CODE ADD DEFAULT GETDATE() FOR HOST_LAST_IMPORT_DATE
+ALTER TABLE STG_COMM_CODE ADD DEFAULT 'A' FOR TRANS_TYPE
+ALTER TABLE STG_COMM_CODE ADD DEFAULT 'A' FOR R_STATUS
