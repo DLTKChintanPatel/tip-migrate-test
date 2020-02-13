@@ -68,7 +68,7 @@
                         <label class="wrap-lablel">{{vm.vari[0].DATE_TO}}</label>
                     </div>
                     <div class="col-sm-5" style="padding-left: 0 !important;">
-                        <input type="date" class="form-control" ng-model="vm.domain.loginIdQuery.lastLoggedInDateTo" ng-change="vm.dateChanged('lastLoggedInDateTo')">
+                        <input type="date" class="form-control" ng-model="vm.domain.loginIdQuery.lastLoggedInDateTo" ng-blur="vm.dateChanged('lastLoggedInDateTo')">
                     </div>
                 </div>
             </div>
