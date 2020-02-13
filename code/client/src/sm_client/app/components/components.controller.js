@@ -79,7 +79,7 @@ class ComponentController {
          */
         $scope.checkBoxToggled = function (e) {
             $log.info(e);
-            if (e.value == undefined) {
+            if (e.value == undefined || !e.event) {
                 /**
                  * Return - in this case, else we get into a loop
                  *  and go out of stack.
