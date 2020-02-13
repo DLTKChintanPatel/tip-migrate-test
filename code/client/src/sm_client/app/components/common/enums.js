@@ -1,4 +1,4 @@
-// LINT_TAG BFBB770D591A9732BF5416D63E8892EF5CB25B8A609E0E7EF21F3CCC414AD181
+// LINT_TAG 817E63E1AD933FEB2D71012A39FC3D2C4191D14F3394CB2C9099E3C5DE04E113
 'use strict';
 
 class Enums {
@@ -1268,6 +1268,10 @@ class Enums {
 
         //CA Escalation Grid
         this.CA_ESCALATION_LIST_GENERIC_NAME =  "caEscalationListGenericName";
+
+        // Work Order List Grid
+        this.WO_LIST_GRID_CONTAINER = 'woListGridContainer';
+        this.WO_LIST_GRID_GENERIC_NAME = 'woListGridGenericName';
     }
 }
 
