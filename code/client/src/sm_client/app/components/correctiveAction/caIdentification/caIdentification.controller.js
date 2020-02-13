@@ -2485,10 +2485,25 @@ class CaIdentificationController extends CorrectiveActionController {
             this.caRecord.caPn = selectedRow[0].partNumber;
             this.caRecord.caSupplier = selectedRow[0].supplier;
             this.caRecord.siteCode = selectedRow[0].siteCode;
+            this.loadPartNumberDetails(this.caRecord.caPn);
             this.updateSiteCode();
             this.dataModified();
             this.focusId = "caPo";
             this.doFocus();
+        }
+    }
+
+    loadPartNumberDetails(partNumber) {
+        if (partNumber) {
+            let params = {
+                "partNumber":   partNumber,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getItemMaster(params).then(data => {
+                if (data.data.itemMaster) {
+                    this.partInfoFromItemMaster(data.data.itemMaster);
+                }
+            });
         }
     }
 
