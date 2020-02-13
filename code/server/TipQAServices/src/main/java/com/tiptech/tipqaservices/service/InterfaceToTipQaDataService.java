@@ -1,4 +1,4 @@
-// LINT_TAG 3BB5832F0A3B091C6B2C41EB16329C4988121A26417A678846BFE9A15F8BDD28
+// LINT_TAG 1781DF89E4864D5E7EAE5D619E659EE95E38EE3A0280A4A9873A10738EC98E2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -240,6 +240,7 @@ import java.util.ListIterator;
 import java.util.Map;
 import java.util.StringJoiner;
 import org.apache.commons.io.IOUtils;
+import org.apache.commons.lang3.StringUtils;
 
 
 /**
@@ -1921,18 +1922,15 @@ public class InterfaceToTipQaDataService {
                     workOrder.setWhoModifiedRouting(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
 
                     Boolean warehouseExists = stgWorkOrderDAO.checkIfExistsWarehouse(businessUnit);
-                    if (!warehouseExists) {
-                        GWarehouse warehouse = new GWarehouse();
-                        warehouse.setBusinessUnit(businessUnit);
-                        warehouse.setWarehouse(stgWorkOrder.getWarehouse());
-                        warehouse.setRStatus("A");
-                        warehouse.setReasonCdScrap(businessUnitObject.getReasonCdScrap());
-                        warehouse.setReasonCdReject(businessUnitObject.getReasonCdReject());
-                        warehouse.setReasonCdDestroy(businessUnitObject.getReasonCdDestroy());
-                        warehouse.setReqBaanAutomation("F");
-                        warehouse.setAutoCompleteReceiver("F");
-                        warehouse.setCostpointLeftpadRisn("F");
-                        warehouseDAO.saveOrUpdateWarehouseRecord(warehouse, true);
+                    if (!warehouseExists) {                                               
+                        String warehouse = stgWorkOrder.getWarehouse();
+                        if(!StringUtils.isBlank(warehouse)) {
+                           addWarehouse(stgWorkOrder.getBusinessUnit(), warehouse, null, businessUnitObject); 
+                        } else {
+                            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+                                "Warehouse does not exists for work order : " + workOrder.getWorkOrder(), logs);
+                        }
+                        
                     }
 
                     if(newRecord) {
@@ -4996,21 +4994,15 @@ public class InterfaceToTipQaDataService {
                     gCommCodeDAO.updateSaveCommodityCode(gCommCode, true);
                 }
             }
-
-            List<GWarehouse> warehouseList = warehouseDAO.getWarehouse(stgReceiver.getWarehouse(), businessUnits);
-            if (warehouseList.isEmpty()) {
-                GWarehouse gWarehouse = new GWarehouse();
-                gWarehouse.setWarehouse(stgReceiver.getWarehouse());
-                gWarehouse.setLocation(stgReceiver.getLocation());
-                gWarehouse.setReqBaanAutomation("F");
-                gWarehouse.setAutoCompleteReceiver("F");
-                gWarehouse.setCostpointLeftpadRisn("F");
-                gWarehouse.setRStatus("A");
-                gWarehouse.setReasonCdScrap(gBusinessUnit.getReasonCdScrap());
-                gWarehouse.setReasonCdReject(gBusinessUnit.getReasonCdReject());
-                gWarehouse.setReasonCdDestroy(gBusinessUnit.getReasonCdDestroy());
-                gWarehouse.setBusinessUnit(businessUnit);
-                warehouseDAO.saveOrUpdateWarehouseRecord(gWarehouse, true);
+            
+            if(!StringUtils.isBlank(stgReceiver.getWarehouse())) {
+                List<GWarehouse> warehouseList = warehouseDAO.getWarehouse(stgReceiver.getWarehouse(), businessUnits);
+                if(warehouseList.isEmpty()) {
+                    addWarehouse(stgReceiver.getBusinessUnit(), stgReceiver.getWarehouse(), stgReceiver.getLocation(), gBusinessUnit); 
+                }
+            } else {
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+                        "InterfaceToTipQaDAO.processTransactionTypeReceive Warning: Warehouse does not exists for receiver num :" + stgReceiver.getReceiverNum(), logs);
             }
 
             if ("F".equals(stgReceiver.getInspRequired())) {
@@ -5749,5 +5741,20 @@ public class InterfaceToTipQaDataService {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, errorMessage, logs);
             }
         }
+    }
+    
+    public void addWarehouse(String businessUnit, String warehouse, String location, GBusinessUnit businessUnitObject) throws Exception {
+        GWarehouse gWarehouse = new GWarehouse();
+        gWarehouse.setBusinessUnit(businessUnit);
+        gWarehouse.setLocation(location);
+        gWarehouse.setWarehouse(warehouse);
+        gWarehouse.setRStatus("A");
+        gWarehouse.setReasonCdScrap(businessUnitObject.getReasonCdScrap());
+        gWarehouse.setReasonCdReject(businessUnitObject.getReasonCdReject());
+        gWarehouse.setReasonCdDestroy(businessUnitObject.getReasonCdDestroy());
+        gWarehouse.setReqBaanAutomation("F");
+        gWarehouse.setAutoCompleteReceiver("F");
+        gWarehouse.setCostpointLeftpadRisn("F");
+        warehouseDAO.saveOrUpdateWarehouseRecord(gWarehouse, true); 
     }
 }
