@@ -1,4 +1,4 @@
-// LINT_TAG A5A8969DFAF1A2C231E41A4657891CF231E2DC2F404EA46372E7D9A38CDA89E5
+// LINT_TAG E2EC8177795C31C859343273E5F35663D2FF02335B0ED5520D4AEC0986C2D243
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -25,6 +25,7 @@ class PopupCodeSetupController extends CodeMaintenanceController {
         this.currentSelectedPopupName = {};
         this.currentSelectedPopupCode = {};
         this.listOfPopupCodes = [];
+        this.listOfPopupForms = [];
         this.popupCodeSetupGridData = [];
         this.gDllCodeTypesData = [];
         this.gDllCodesData = [];
@@ -174,6 +175,7 @@ class PopupCodeSetupController extends CodeMaintenanceController {
                     this.gDllCodesData = data.data.gDllCodes;
                     this.gDllFormsData = data.data.gDllForms;
                     this.popupCodeSetupDataEdited = false;
+                    this.populateListOfPopupForms();
                 }
             });
     }
@@ -191,6 +193,14 @@ class PopupCodeSetupController extends CodeMaintenanceController {
         this.selectedPopupCode = {};
         this.enableAdd = true;
         this.populatePopupCodeSetupGridData();
+    }
+
+    populateListOfPopupForms() {
+        this.listOfPopupForms = [];
+        let filteredPopupFormData = this.gDllFormsData.filter(popupForms => popupForms.dllFormSn == 78 || popupForms.dllFormSn == 81);
+        filteredPopupFormData.forEach(item => {
+            this.listOfPopupForms.push(item);
+        });
     }
 
     populateListOfPopupCodes() {
