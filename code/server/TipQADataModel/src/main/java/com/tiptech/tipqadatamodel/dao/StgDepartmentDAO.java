@@ -1,4 +1,4 @@
-// LINT_TAG 1FC50274CCCC272261023E80FBE7689761F6015503E6921F2BE63C0B38324507
+// LINT_TAG FC6A70D5EF58652CB1B9D16C67EB87C8F687BE4E74C125154CF2FFA02D976931
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDepartments;
@@ -110,5 +110,7 @@ public class StgDepartmentDAO {
         stgDepartment.setDeptName(stgDepartment.validate("DEPT_NAME", stgDepartment.getDeptName(), 20, false, logId, agentInfo, agentLog, currentTime, logs));
         stgDepartment.setHostMrpType(stgDepartment.validate("HOST_MRP_TYPE", stgDepartment.getHostMrpType(), 20, true, logId, agentInfo, agentLog, currentTime, logs));
         stgDepartment.setHostOrganization(stgDepartment.validate("HOST_ORGANIZATION", stgDepartment.getHostOrganization(), 10, false, logId, agentInfo, agentLog, currentTime, logs));
+        stgDepartment.setTransType(stgDepartment.validate("TRANS_TYPE", stgDepartment.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
+        stgDepartment.setrStatus(stgDepartment.validate("R_STATUS", stgDepartment.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
     }
 }

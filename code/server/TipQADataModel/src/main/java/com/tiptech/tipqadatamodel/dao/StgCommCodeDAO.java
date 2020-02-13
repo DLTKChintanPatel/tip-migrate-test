@@ -1,4 +1,4 @@
-// LINT_TAG FD98E94391EA06C65FE24A9EB4C902A2A7A23BFE50FD5918174860F947052DC
+// LINT_TAG 5BC0A3C6876439DAFF6F0C9CF06CF4C7C41B5836FEBE4B2AE527660C69F66A49
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -129,6 +129,8 @@ public class StgCommCodeDAO {
         commCode.setCommRefNum(commCode.validate("COMM_REF_NUM", commCode.getCommRefNum(), 81, true, logId, agentInfo, agentLog, currentTime, logs));
         commCode.setCommDesc(commCode.validate("COMM_DESC", commCode.getCommDesc(), 120, false, logId, agentInfo, agentLog, currentTime, logs));
         commCode.setrStatus(commCode.validate("R_STATUS", commCode.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
+        commCode.setTransType(commCode.validate("TRANS_TYPE", commCode.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
+        commCode.setHostMrpType(commCode.validate("HOST_MRP_TYPE", commCode.getHostMrpType(), 20, true, logId, agentInfo, agentLog, currentTime, logs));
     }
     
     public GCommCode getCommodityCode(String businessUnit, String commodityCode){

@@ -1,4 +1,4 @@
-// LINT_TAG AED752FEDD018B8DBAFC2C8C188C22421B0DC991DE44F9825BFD8D729D0A1636
+// LINT_TAG AC83BF5BEECF4D160226FCDF98A648BD0A427EEC1A6604787326BAA303691169
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -116,7 +116,7 @@ public class StgWorkOrderRouteHeaderDAO extends BaseDAO{
         stgWorkOrderRouteHeader.setrStatus(stgWorkOrderRouteHeader.validate("R_STATUS", stgWorkOrderRouteHeader.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
         stgWorkOrderRouteHeader.setTransType(stgWorkOrderRouteHeader.validate("TRANS_TYPE", stgWorkOrderRouteHeader.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
         stgWorkOrderRouteHeader.setMrpRouteRev(stgWorkOrderRouteHeader.validate("MRP_ROUTE_REV", stgWorkOrderRouteHeader.getMrpRouteRev(), 6, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgWorkOrderRouteHeader.setHostMrpType(stgWorkOrderRouteHeader.validate("HOST_MRP_TYPE", stgWorkOrderRouteHeader.getHostMrpType(), 20, false, logId, agentInfo, agentLog, currentTime, logs));
+        stgWorkOrderRouteHeader.setHostMrpType(stgWorkOrderRouteHeader.validate("HOST_MRP_TYPE", stgWorkOrderRouteHeader.getHostMrpType(), 20, true, logId, agentInfo, agentLog, currentTime, logs));
         stgWorkOrderRouteHeader.setHostOrganization(stgWorkOrderRouteHeader.validate("HOST_ORGANIZATION", stgWorkOrderRouteHeader.getHostOrganization(), 12, false, logId, agentInfo, agentLog, currentTime, logs));
         stgWorkOrderRouteHeader.setTemplateRouteCodeUsed(stgWorkOrderRouteHeader.validate("TEMPLATE_ROUTE_CODE_USED", stgWorkOrderRouteHeader.getTemplateRouteCodeUsed(), 3, false, logId, agentInfo, agentLog, currentTime, logs));
         stgWorkOrderRouteHeader.setWorkOrderStatus(stgWorkOrderRouteHeader.validate("WORK_ORDER_STATUS", stgWorkOrderRouteHeader.getWorkOrderStatus(), 3, true, logId, agentInfo, agentLog, currentTime, logs));

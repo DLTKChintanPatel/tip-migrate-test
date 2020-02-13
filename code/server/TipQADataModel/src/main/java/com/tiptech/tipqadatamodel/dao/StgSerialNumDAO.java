@@ -1,4 +1,4 @@
-// LINT_TAG EF91A9A72F0F73A34EF4EFFA0583A7EAF5D60A8FDD45D78AD81C709005046F0
+// LINT_TAG B89044D75F681E9831F249CFC2F6CBBDAE218076428F27B26A3DE2B311E407B1
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiSerial;
@@ -129,7 +129,7 @@ public class StgSerialNumDAO {
         serialNum.setrStatus(serialNum.validate("R_STATUS", serialNum.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
         serialNum.setDateCode(serialNum.validate("DATE_CODE", serialNum.getDateCode(), 20, false, logId, agentInfo, agentLog, currentTime, logs));
         serialNum.setLotCode(serialNum.validate("LOT_CODE", serialNum.getLotCode(), 50, false, logId, agentInfo, agentLog, currentTime, logs));
-        serialNum.setTransType(serialNum.validate("TRANS_TYPE", serialNum.getTransType(), 1, false, logId, agentInfo, agentLog, currentTime, logs));
+        serialNum.setTransType(serialNum.validate("TRANS_TYPE", serialNum.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
         serialNum.setHeatCode(serialNum.validate("HEAT_CODE", serialNum.getHeatCode(), 20, false, logId, agentInfo, agentLog, currentTime, logs));
         serialNum.setSystemLot(serialNum.validate("SYSTEM_LOT", serialNum.getSystemLot(), 30, false, logId, agentInfo, agentLog, currentTime, logs));
         serialNum.setManufacturer(serialNum.validate("MANUFACTURER", serialNum.getManufacturer(), 25, false, logId, agentInfo, agentLog, currentTime, logs));

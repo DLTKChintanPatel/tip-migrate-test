@@ -1,4 +1,4 @@
-// LINT_TAG D7D9C2FF46FF108596B3664F6FD99AE4FD28DB7B49F8B0E986D6722719D6294E
+// LINT_TAG EFAAC78BC071084CB4FAA52FBC94F29BACD03C127C68BD2C5C312AD246CCCD8C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GVendor;
@@ -232,7 +232,7 @@ public class StgVendorDAO {
         stgVendor.setrStatus(stgVendor.validate("R_STATUS", stgVendor.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
         stgVendor.setBusinessUnit(stgVendor.validate("BUSINESS_UNIT", stgVendor.getBusinessUnit(), 3, true, logId, agentInfo, agentLog, currentTime, logs));
         stgVendor.setTransType(stgVendor.validate("TRANS_TYPE", stgVendor.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgVendor.setHostMrpType(stgVendor.validate("HOST_MRP_TYPE", stgVendor.getHostMrpType(), 12, false, logId, agentInfo, agentLog, currentTime, logs));
+        stgVendor.setHostMrpType(stgVendor.validate("HOST_MRP_TYPE", stgVendor.getHostMrpType(), 20, true, logId, agentInfo, agentLog, currentTime, logs));
         stgVendor.setHostOrganization(stgVendor.validate("HOST_ORGANIZATION", stgVendor.getHostOrganization(), 10, false, logId, agentInfo, agentLog, currentTime, logs));
     }
 
