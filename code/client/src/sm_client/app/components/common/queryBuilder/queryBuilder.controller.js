@@ -2082,7 +2082,7 @@ class QueryBuilderController extends ComponentController {
     locationFindFormGridClickOK(rows) {
         angular.element( '#locationQuery' ).modal( 'hide' );
         let res = rows.map(item => {
-            return item.partNumber;
+            return item.locateCode;
         }).join();
         qbc.setFindValue(res);
     }
