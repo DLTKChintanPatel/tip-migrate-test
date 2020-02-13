@@ -289,7 +289,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
         let params = {
             "businessUnit":            this.userData.businessUnit,
             "ncTaskPlanTemplateLowPk": 0,
-            "taskSequence":            1,
+            "taskSequence":            this.findNextSequenceNumber(),
             "preventPriorTaskEditSeq": "N",
             "taskPlanType":            "B"
         };
@@ -301,6 +301,19 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
         dataGrid.selectRowsByIndexes(this.selectedTaskCodeIndex);
         this.taskCodeAttachSettings.attachmentGrp = 0;
         this.taskCodeNotes = "";
+    }
+
+    findNextSequenceNumber () {
+        let newSequence = 0;
+        if (this.templateTaskCodeGridData && this.templateTaskCodeGridData.length > 0) {
+            let sequences = this.templateTaskCodeGridData.map(ele =>  parseInt(ele.taskSequence));
+            if ( sequences.length > 0 ) {
+                newSequence = Math.max.apply( null, sequences );
+            } else {
+                newSequence = 0;
+            }
+        }
+        return ++newSequence;
     }
 
     deleteTaskCodeData() {
@@ -351,7 +364,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
             "ncTaskPlanTemplateLowPk": this.oldRecord.ncTaskPlanTemplateLowPk ? 0 : this.selectedTaskCode.ncTaskPlanTemplateLowPk,
             "taskCode":                this.selectedTaskCode.taskCode ? this.selectedTaskCode.taskCode.toUpperCase() : null,
             "businessUnit":            this.selectedTaskCode.businessUnit,
-            "taskSequence":            this.selectedTaskCode.taskSequence ? this.selectedTaskCode.taskSequence : null,
+            "taskSequence":            this.selectedTaskCode.taskSequence || this.findNextSequenceNumber(),
             "taskDesc":                this.selectedTaskCode.taskDesc ? this.selectedTaskCode.taskDesc : null,
             "assignTo":                this.selectedTaskCode.assignTo ? this.selectedTaskCode.assignTo : null,
             "preventPriorTaskEditSeq": this.selectedTaskCode.preventPriorTaskEditSeq,
@@ -640,7 +653,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
         } else {
             this.LocationGridkey.taskCode = data[0].taskCode;
             this.LocationGridkey.taskDesc = data[0].taskDesc;
-            this.LocationGridkey.taskSequence = 1;
+            // this.LocationGridkey.taskSequence = 1;
             this.LocationGridkey.skillLevel = data[0].skillLevel;
             this.LocationGridkey.preventPriorTaskEditSeq = data[0].preventPriorTaskEditSeq;
             this.LocationGridkey.taskPlanType = data[0].taskPlanType;
@@ -686,6 +699,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
             "taskPlanTemplateLowerData": [],
             "templateName":              null
         };
+        let nextSeqNum = this.findNextSequenceNumber();
         for (var i = 0; i < data.length; i++) {
             // var exists = false;
             // for (var j = 0; j < this.templateTaskCodeGridData.length; j++) {
@@ -707,7 +721,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
                 "templateUlsn":            this.domain.selectedTemplateName.templateUlsn,
                 "taskCode":                data[i].taskCode,
                 "taskDesc":                data[i].taskDesc,
-                "taskSequence":            data[i].taskSequence ? data[i].taskSequence : 1,
+                "taskSequence":            data[i].taskSequence || nextSeqNum,
                 "preventPriorTaskEditSeq": data[i].preventPriorTaskEditSeq,
                 "taskPlanType":            data[i].taskPlanType,
                 "whoModified":             this.userData.loginId,
@@ -735,6 +749,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
 
             // }
             params.templateUlsn = this.domain.selectedTemplateName.templateUlsn;
+            nextSeqNum++;
         }
         // if (!exists) {
         this.dataService.saveNcTaskPlanTaskCodeTemplate(params).then(result => {

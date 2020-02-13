@@ -1,4 +1,4 @@
-// LINT_TAG C65C898FECBE155B29667F92B8744597FE2D925A5681A0861146854E096A6D51
+// LINT_TAG F1C7C79C54102C7AA4C15DA316D23B8847875DBC1CD5531A9EAD2D7A782AA356
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -2930,7 +2930,7 @@ class CaIdentificationController extends CorrectiveActionController {
                             } else {
                                 container.append(`${""} `);
                             }
-                            if (!options.data.modLinkNum) {
+                            if (!options.data.modLinkNum || self.caLinkedDocumentModified) {
                                 container.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openLinkedDocumentFindForm(${options.rowIndex})"></i>`)(this.identScope));
                             } else {
                                 container.append(this.$compile(`<i class="fa fa-external-link pull-right cell-external-link" ng-click="vm.navigateToLinkedDocument(${options.rowIndex})"></i>`)(this.identScope));
@@ -3225,7 +3225,7 @@ class CaIdentificationController extends CorrectiveActionController {
                             this.caLinkedDocumentModifiedRow = null;
                             this.caLinkedDocumentSavedRow = null;
                             let updateDataFromMaster = this.isMasterChanged();
-                            this.getCaLinkedDocument(params.casn, params.modLinkFrom, modLinkSn, params.businessUnit);
+                            this.getCaLinkedDocument(params.linkedDocument.casn, params.linkedDocument.modLinkFrom, modLinkSn, params.businessUnit);
                             if (updateDataFromMaster) {
                                 this.updateCaDataFromMaster();
                             }
@@ -3552,7 +3552,7 @@ class CaIdentificationController extends CorrectiveActionController {
 
     auditFindFormGridClickOK(rows) {
         if (rows && rows.length > 0) {
-            this.updateModLinkNumForFindForm(rows[0].amsn);
+            this.updateModLinkNumForFindForm(rows[0].amsn.toString());
         }
     }
 

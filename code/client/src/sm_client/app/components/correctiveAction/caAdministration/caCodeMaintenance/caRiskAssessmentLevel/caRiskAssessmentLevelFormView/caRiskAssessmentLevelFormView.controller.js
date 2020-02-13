@@ -1,4 +1,4 @@
-// LINT_TAG 54390F07909B2D9498FB21AC1C977CCB425A51A14637DCFD813FC18123D001D9
+// LINT_TAG 7166281F01B42ECE1D253303A698707B620B35EE053C4D80E797EF4ABF507D7D
 'use strict';
 import $log from 'hlog';
 import CARiskAssessmentLevelController from '../caRiskAssessmentLevel.controller';
@@ -208,7 +208,7 @@ class CARiskAssessmentLevelFormViewController extends CARiskAssessmentLevelContr
     }
 
     isNotAnEmptyRecord(record) {
-        return ( !record.riskAssessmentLevel || !record.riskAssessmentDescription );
+        return ( !record.riskAssessmentLevel );
     }
 }
 
