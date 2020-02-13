@@ -1,5 +1,5 @@
-// LINT_TAG 79217FC679D4408AB065824C5B8DF323E5FD19FFA89C73CCC72762C3E5C3E83B
-// LINT_TAG C8A6235C734A5AD3041C7913CAF8DBAC39F60EF6DB3ACAD4408D9B31167787F
+// LINT_TAG 50F79692D8F4F0D4FE95995A8FDB7C92B9015534BC788553EC5FB278FCA95B98
+// LINT_TAG 1E0AE36691366BE934CE1FAFB5B39AB647EC8735D244B64C3BFD430CF2AC9FAF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1820,15 +1820,31 @@ public class DMDocumentService {
         Comparator<DmAppr> comparator = new Comparator<DmAppr>() {
             @Override
             public int compare(DmAppr appr1, DmAppr appr2) {
-                int comparison = appr1.getPresp().compareTo(appr2.getPresp());
+                int comparison = nullComparison(appr1.getAsmntOrder(), appr2.getAsmntOrder());
                 if (comparison != 0) {
                     return comparison;
                 } else {
-                    return appr1.getAsmntOrder().compareTo(appr2.getAsmntOrder());
+                    return nullComparison(appr1.getPresp(), appr2.getPresp());
                 }
             }
         };
         Collections.sort(apprs, comparator);
+    }
+    
+    private int nullComparison(Comparable o1, Comparable o2) {
+        if (isNull(o1)) {
+            if (isNull(o2)) {
+                return 0;
+            } else {
+                return 1;
+            }
+        } else {
+            if (isNull(o2)) {
+                return -1;
+            } else {
+                return o1.compareTo(o2);
+            }
+        }
     }
      
     public List<DmAppr> getDmWaApprovalList(String typeCode, long dmsn, String docRev, String businessUnit, String deptNumber){
