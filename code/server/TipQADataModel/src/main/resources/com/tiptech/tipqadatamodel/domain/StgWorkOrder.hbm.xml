@@ -32,10 +32,10 @@
             <column name="PART_REVISION" length="10"/>
         </property>
         <property name="transType" type="string">
-            <column name="TRANS_TYPE" length="1" not-null="true"/>
+            <column name="TRANS_TYPE" length="1" not-null="true" default="'A'"/>
         </property>
         <property name="rStatus" type="string">
-            <column name="R_STATUS" length="1" not-null="true"/>
+            <column name="R_STATUS" length="1" not-null="true" default="'A'"/>
         </property>
         <property name="partStdCost" type="big_decimal">
             <column name="PART_STD_COST" precision="15" scale="4"/>
@@ -59,7 +59,7 @@
             <column name="WORK_SUPERVISOR" length="8"/>
         </property>
         <property name="workOrderType" type="string">
-            <column name="WORK_ORDER_TYPE" length="10" not-null="true"/>
+            <column name="WORK_ORDER_TYPE" length="10" not-null="true" default="'P'"/>
         </property>
         <property name="acctClassCode" type="string">
             <column name="ACCT_CLASS_CODE" length="20"/>
@@ -102,7 +102,7 @@
             <column length="7" name="HOST_LAST_MODIFIED_DATE"/>
         </property>
         <property name="hostMrpType" type="string">
-            <column name="HOST_MRP_TYPE" length="20" not-null="true"/>
+            <column name="HOST_MRP_TYPE" length="20" not-null="true" default="'TIPQA'"/>
         </property>
         <property name="hostOrganization" type="string">
             <column name="HOST_ORGANIZATION" length="10"/>

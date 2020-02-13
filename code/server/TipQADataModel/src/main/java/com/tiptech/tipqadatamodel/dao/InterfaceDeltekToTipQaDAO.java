@@ -1,4 +1,4 @@
-// LINT_TAG D79947918E4639F2EEAE9D294C05268949ADEF8FE257777BB5B8C446A05918E
+// LINT_TAG B2AEB6A31943E15E53571627ACAE44C58B9E9C121FC65393A3D6E94F76ACEABA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1531,7 +1531,9 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgOperation.setrStatus("A");
                         stgOperation.setBusinessUnit(agentInfo.getBusinessUnit());
                         stgOperation.setHostMrpType(agentInfo.getMrpType());
-                        stgOperation.setOrganizationId(queryResult[1].toString());
+                        stgOperation.setHostLastImportDate(dateUtils.getDateTime());
+                        stgOperation.setHostLastModifiedDate(hostRecordDate);
+                        stgOperation.setHostOrganization(queryResult[1].toString());
                         stgOperation.setOperationCode(StringHelper.getStringValueFromQueryResult(queryResult[9]));
 
                         response = stgOperationDAO.saveOperation(stgOperation, true, logId, agentInfo, logs);
@@ -2733,7 +2735,9 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgOperation.setTransType("A");
                         stgOperation.setBusinessUnit(agentInfo.getBusinessUnit());
                         stgOperation.setHostMrpType(agentInfo.getMrpType());
-                        stgOperation.setOrganizationId(queryResult[1].toString());
+                        stgOperation.setHostLastImportDate(dateUtils.getDateTime());
+                        stgOperation.setHostLastModifiedDate(hostRecordDate);
+                        stgOperation.setHostOrganization(queryResult[1].toString());
                         stgOperation.setOperationCode((String) queryResult[2]);
                         stgOperation.setOperationDesc((queryResult[3] != null) ? queryResult[3].toString() : "");
 
@@ -2809,11 +2813,12 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgOperation.setrStatus("A");
                         stgOperation.setTransType("A");
                         stgOperation.setHostMrpType(agentInfo.getMrpType());
+                        stgOperation.setHostLastImportDate(dateUtils.getDateTime());
+                        stgOperation.setHostLastModifiedDate(hostRecordDate);
                         stgOperation.setBusinessUnit(agentInfo.getBusinessUnit());
-                        stgOperation.setOrganizationId((queryResult[1] != null) ? queryResult[1].toString() : "");
+                        stgOperation.setHostOrganization((queryResult[1] != null) ? queryResult[1].toString() : "");
                         stgOperation.setOperationCode((queryResult[2] != null) ? queryResult[2].toString() : "");
                         stgOperation.setOperationDesc((queryResult[3] != null) ? queryResult[3].toString() : "");
-                        stgOperation.setLastUpdateDate(new Date());
                         response = stgOperationDAO.saveOperation(stgOperation, true, logId, agentInfo, logs);
                         if (hostRecordDate.after(currentDate)) {
                             currentDate = hostRecordDate;

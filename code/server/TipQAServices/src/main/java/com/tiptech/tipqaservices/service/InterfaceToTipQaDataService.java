@@ -1,4 +1,4 @@
-// LINT_TAG 3E084E8D37BE7E074B123DC9617889C0E61A1B37BD0F9A2A7958536C76B1B235
+// LINT_TAG 3BB5832F0A3B091C6B2C41EB16329C4988121A26417A678846BFE9A15F8BDD28
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4417,10 +4417,12 @@ public class InterfaceToTipQaDataService {
 
 
                     copyProperties(stgOperation, gOperation, propertiesToSkip);
-
+                    
+                    gOperation.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                    gOperation.setDateModified(dateUtils.getDateTime());
                     gOperation.setHostMrpType(agentInfo.getMrpType());
                     gOperation.setHostLastImportDate(dateUtils.getDateTime());
-                    gOperation.setHostOrganization(stgOperation.getOrganizationId());
+                    gOperation.setHostOrganization(stgOperation.getHostOrganization());
                     gOperation.setCommonOperation("T");
                     gOperation.setOperationDesc(stgOperation.getOperationDesc());
 

@@ -1,4 +1,4 @@
-// LINT_TAG E19ADBEB6E98ADB6891BB0AA16BE96BCE4946499ACC4AC2A9D396F403BE4F274
+// LINT_TAG 54006BBBD33760DF4A281DC537112384A92072ED3A05B21B0C76A61AA34557B6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3881,17 +3881,16 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         StgOperation stgOperation = new StgOperation();
                         stgOperation.setTransType("A");
                         stgOperation.setrStatus("A");
-                        stgOperation.setBusinessUnit(agentInfo.getBusinessUnit());
+                        stgOperation.setHostLastImportDate(dateUtils.getDateTime());
                         stgOperation.setHostMrpType(agentInfo.getMrpType());
-                        stgOperation.setOrganizationId(queryResult[1].toString());
+                        stgOperation.setHostLastModifiedDate(hostRecordDate);
+                        stgOperation.setBusinessUnit(agentInfo.getBusinessUnit());
+                        stgOperation.setHostOrganization(queryResult[1].toString());
                         stgOperation.setOperationCode(queryResult[2].toString().toUpperCase());
                         stgOperation.setOperationDesc((queryResult[3] != null) ? queryResult[3].toString() : "");
                         stgOperation.setDepartmentCode((String) queryResult[4]);
                         stgOperation.setDepartmentId((queryResult[5] != null) ? ((BigDecimal) queryResult[5]).longValue() : 0L);  // default not given
                         stgOperation.setStandardOperationId((queryResult[6] != null) ? ((BigDecimal) queryResult[6]).longValue() : 0L);
-                        stgOperation.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-                        Date currentDateTime = dateUtils.getDateTime();
-                        stgOperation.setDateModified(currentDateTime);
                         
                         response = stgOperationDAO.saveOperation(stgOperation, true, logId, agentInfo, logs);
                         if (hostRecordDate.after(currentDate)) {
@@ -4694,7 +4693,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 StgPoDistributions stgPoDistribution = new StgPoDistributions();
                 stgPoDistribution.setBusinessUnit(agentInfo.getBusinessUnit());
                 Date hostRecordDate  =  (Date) queryResult[7];
-                stgPoDistribution.setHostLastImportDate(hostRecordDate);
+                stgPoDistribution.setHostLastModifiedDate(hostRecordDate);
                 BigDecimal hostOrganization = (BigDecimal) queryResult[8];
                 stgPoDistribution.setHostOrganization(hostOrganization.toString());
                 BigDecimal poDistributionId = (BigDecimal) queryResult[25];
@@ -4710,6 +4709,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 stgPoDistribution.setrStatus("A");
                 stgPoDistribution.setTransType("A");
                 stgPoDistribution.setReceiverNum(receiver.getReceiverNum());
+                stgPoDistribution.setHostLastImportDate(dateUtils.getCurrentDBDate());
                 BigDecimal taskId = (BigDecimal) queryResult[20];
                 stgPoDistribution.setTaskId(isNull(taskId) ? null : taskId.longValue());
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "PO Distribution Record: " + poDistributionId , logs);

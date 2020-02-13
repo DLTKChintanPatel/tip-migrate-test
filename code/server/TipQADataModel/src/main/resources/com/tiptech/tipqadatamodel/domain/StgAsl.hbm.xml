@@ -35,13 +35,13 @@
         <!--common-->
         <!--transactionType-->
         <property name="transType" type="string">
-            <column length="1" name="TRANS_TYPE" not-null="true">
+            <column length="1" name="TRANS_TYPE" not-null="true" default="'A'">
                 <comment>Transaction Type.A = AddD = DeleteU = Update</comment>
             </column>
         </property>
         <!--rStatus-->
         <property name="rStatus" type="string">
-            <column length="1" name="R_STATUS" not-null="true"/>
+            <column length="1" name="R_STATUS" not-null="true" default="'A'"/>
         </property>
         <!--businessUnit-->
         <property name="businessUnit" type="string">
@@ -59,15 +59,15 @@
 
         <!--hostImportedAt-->
         <property name="hostImportedAt" type="timestamp">
-            <column length="7" name="HOST_LAST_IMPORT_DATE"/>
+            <column length="7" name="HOST_LAST_IMPORT_DATE" not-null="true" />
         </property>
         <!--hostModifiedAt-->
         <property name="hostModifiedAt" type="timestamp">
-            <column length="7" name="HOST_LAST_MODIFIED_DATE"/>
+            <column length="7" name="HOST_LAST_MODIFIED_DATE" />
         </property>
         <!--hostMrpType-->
         <property name="hostMrpType" type="string">
-            <column length="20" name="HOST_MRP_TYPE" not-null="true"/>
+            <column length="20" name="HOST_MRP_TYPE" not-null="true" default="'TIPQA'"/>
         </property>
         <!--hostOrganization-->
         <property name="hostOrganization" type="string">
