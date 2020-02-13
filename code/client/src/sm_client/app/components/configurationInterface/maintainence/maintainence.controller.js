@@ -1,4 +1,4 @@
-// LINT_TAG F6428B8FF6E3C79D8A1199646395449CC7C2AFA7826359D2EA34DD415E6D0466
+// LINT_TAG 376902505772252D3D5E48EE2ED6A6A3E981FC9954759B9BCC1F910B0AA73343
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -256,6 +256,12 @@ class maintainenceController extends configurationInterface {
             "mode":          'cell',
             "allowUpdating": !this.screenIsViewOnly,
         };
+        if ( agent != this.agentGrids[0].grid ) {
+            gridConfig.columnChooser = {
+                "visible": false,
+                "enabled": false
+            };
+        }
         gridConfig.onRowUpdated = () => {
             this.domain.recordEdited = true;
         };
