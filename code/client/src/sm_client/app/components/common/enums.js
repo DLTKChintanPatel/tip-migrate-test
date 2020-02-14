@@ -1,4 +1,4 @@
-// LINT_TAG 817E63E1AD933FEB2D71012A39FC3D2C4191D14F3394CB2C9099E3C5DE04E113
+// LINT_TAG E55FD70AA46DC805D777CC1937EE291AF86B5FEE65BB051C3BA4C5FF23451AF5
 'use strict';
 
 class Enums {
@@ -1272,6 +1272,13 @@ class Enums {
         // Work Order List Grid
         this.WO_LIST_GRID_CONTAINER = 'woListGridContainer';
         this.WO_LIST_GRID_GENERIC_NAME = 'woListGridGenericName';
+
+        //Export License Audit Grids
+        this.AUDIT_EXPORT_LICENSE_GRID_GENERIC_NAME = "auditExportLicenseGridGenericName";
+        this.AUDIT_LOGIN_ID_REL_GRID_GENERIC_NAME = "auditLoginIdRelationGridGenericName";
+        this.AUDIT_COUNTRY_CODE_REL_GRID_GENERIC_NAME = "auditCountryCodeRelationGridGenericName";
+        this.AUDIT_UPPER_LEVEL_PART_GRID_GENERIC_NAME = "auditUpperLevelPartNumberGridGenericName";
+        this.AUDIT_LOWER_LEVEL_PART_GRID_GENERIC_NAME = "auditLowerLevelPartNumberGridGenericName";
     }
 }
 
