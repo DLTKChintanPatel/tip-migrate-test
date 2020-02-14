@@ -3020,7 +3020,7 @@ public class ReceivingInspectionService {
         }
     }
 
-    private Map<String, String[]> validateRiRecord(Session session, RiRecord rec, RiSetup riSetup, boolean isNew, List<String> warningsAccepted) throws Throwable {
+    private Map<String, String[]> validateRiRecord(Session session, RiRecord rec, RiSetup riSetup, boolean isNew, List<String> warningsAccepted, boolean isFromNC) throws Throwable {
 
         if(isNew) {
         }
@@ -3104,6 +3104,18 @@ public class ReceivingInspectionService {
             validationType = validationService.convertNMPtoValidationType(riSetup.getCheckPartRev());
 
             resultPair = validationService.validatePartRev(session, rec.getPartNumber(), rec.getPartRevision(), buList, validationType);
+            if(isFromNC && !isNullorEmpty(resultPair.getMessage())){
+                String message = resultPair.getMessage();
+                if(message.equals("NO_CURRENT_PART_REVISION_IS_AVAILABLE_CONTINUE")){
+                    resultPair.setMessage("NO_CURRENT_PART_REVISION_IS_AVAILABLE_CONTINUE_RI_COMPLETE");
+                } else if (message.equals("NO_CURRENT_PART_REVISION_IS_AVAILABLE")){
+                    resultPair.setMessage("NO_CURRENT_PART_REVISION_IS_AVAILABLE_RI_COMPLETE");
+                } else if (message.equals("PART_REVISION_DOES_NOT_MATCH_CURRENT_REVISION_CONTINUE")){
+                    resultPair.setMessage("PART_REVISION_DOES_NOT_MATCH_CURRENT_REVISION_CONTINUE_RI_COMPLETE");
+                } else if (message.equals("PART_REVISION_DOES_NOT_MATCH_CURRENT_REVISION")){
+                    resultPair.setMessage("PART_REVISION_DOES_NOT_MATCH_CURRENT_REVISION_RI_COMPLETE");
+                } 
+            }
             addThisFailure(fails, resultPair, validationType, "partRevision", warningsAccepted);
         }
 
@@ -3177,7 +3189,7 @@ public class ReceivingInspectionService {
         }
 
         String message = "";
-        Map<String, String[]> fails = validateRiRecord(session, riRecord, riSetup, isNew, dto.getUserAcceptedWarnings());
+        Map<String, String[]> fails = validateRiRecord(session, riRecord, riSetup, isNew, dto.getUserAcceptedWarnings(), false);
         if(fails.size() > 0) {
             String tempMessage = new ObjectMapper().writeValueAsString(fails);
             message = tempMessage.trim();
@@ -4494,17 +4506,18 @@ public class ReceivingInspectionService {
 
     private Map<String, String[]> validateRiResult(Session session, RiSetup riSetup, RiRecord riRecord, List<String> buList, RiResultSaveRequestDTO req) throws Throwable {
         ResultAndMessage resultPair;
-
+        
+        boolean isFromNC = !isNull(req.getIsFromNC()) && req.getIsFromNC();
         List<String> acceptedWarnings = req.getUserAcceptedWarnings();
-
-        Map<String, String[]> fails = validateRiRecord(session, riRecord, riSetup, false, acceptedWarnings);
+        boolean userAcceptedAllWarning = !isNull(req.getUserAcceptedAllWarnings()) && req.getUserAcceptedAllWarnings();
+        Map<String, String[]> fails = userAcceptedAllWarning ? new HashMap(): validateRiRecord(session, riRecord, riSetup, false, acceptedWarnings, isFromNC);
 
         List<GOperationStatus> opStatList = null;
         Map<String, GOperationStatus> opStatMap = null;
         List<RiResult> resList = null;
 
         // inspect attachment?
-        if("T".equals(riSetup.getReqInspectorAttach())) {
+        if("T".equals(riSetup.getReqInspectorAttach()) && !userAcceptedAllWarning) {
             resultPair = new ResultAndMessage();
             long attachGroup = riRecord.getAttachmentGrp();
             if(attachGroup == 0) {
@@ -4519,7 +4532,7 @@ public class ReceivingInspectionService {
         }
 
         // inspector remarks?
-        if("P".equals(riSetup.getReqInspectorRemarks()) || "M".equals(riSetup.getReqInspectorRemarks())) {
+        if(("P".equals(riSetup.getReqInspectorRemarks()) || "M".equals(riSetup.getReqInspectorRemarks())) && !userAcceptedAllWarning) {
             resultPair = new ResultAndMessage();
             long mtsn = riRecord.getLotResultMtsn();
             String memoText = req.getInspectorMemoText();
@@ -4543,14 +4556,14 @@ public class ReceivingInspectionService {
         }
 
         // open NC hold?
-        if("T".equals(riSetup.getHoldOpenInMrb()) && !isNull(riRecord.getQtyMrb()) &&  BigDecimal.ZERO.compareTo(riRecord.getQtyMrb()) < 0) {
+        if(("T".equals(riSetup.getHoldOpenInMrb()) && !isNull(riRecord.getQtyMrb()) &&  BigDecimal.ZERO.compareTo(riRecord.getQtyMrb()) < 0) && !userAcceptedAllWarning) {
             resultPair = new ResultAndMessage();
             resultPair.setIsSuccessful(false);
             resultPair.setMessage("CANNOT_COMPLETE_INSP_WITH_OPEN_NC_QTY");
             addThisFailure(fails, resultPair, ValidationType.Validation, "qtyMrb", acceptedWarnings);
         }
         // complete without NC
-        if("T".equals(riSetup.getPreventCompleteWoNc())) {
+        if("T".equals(riSetup.getPreventCompleteWoNc()) && !userAcceptedAllWarning) {
             if(resList == null) {
                 resList = riResultDAO.getRiResultList(session, req.getBusinessUnit(), req.getRisn());
             }
@@ -4565,7 +4578,7 @@ public class ReceivingInspectionService {
             }
         }
         // results complete?
-        if("T".equals(riSetup.getStatusRequired())) {
+        if("T".equals(riSetup.getStatusRequired()) && !userAcceptedAllWarning) {
             if(opStatList == null) {
                 opStatList = gOperationStatusDAO.getOperationStatusList(session, buList, "RI");
                 opStatMap = getOpStatusMap(opStatList);
@@ -4600,7 +4613,7 @@ public class ReceivingInspectionService {
         }
 
         // viewed purchasing details?
-        if(!"D".equals(riSetup.getActivatePurchDetail()) && !"T".equals(riRecord.getPurchDetailViewed())) {
+        if((!"D".equals(riSetup.getActivatePurchDetail()) && !"T".equals(riRecord.getPurchDetailViewed())) && !userAcceptedAllWarning) {
             resultPair = new ResultAndMessage();
             resultPair.setIsSuccessful(false);
             if("R".equals(riSetup.getActivatePurchDetail())) {
