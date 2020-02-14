@@ -42,7 +42,7 @@
       <column length="7" name="HOST_LAST_IMPORT_DATE" not-null="true"/>
     </property>
     <property name="hostMrpType" type="string">
-      <column length="20" name="HOST_MRP_TYPE" not-null="true"/>
+      <column length="20" name="HOST_MRP_TYPE" not-null="true" default="'TIPQA'"/>
     </property>
     <property name="hostOrganization" type="string">
       <column length="10" name="HOST_ORGANIZATION"/>

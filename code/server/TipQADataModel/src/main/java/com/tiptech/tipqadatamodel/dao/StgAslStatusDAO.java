@@ -1,4 +1,4 @@
-// LINT_TAG BB472E33C5CFE1D486C123D93D937C8B24F155006B38700A59486B53DA5F1896
+// LINT_TAG 70672A4BA0D420FECC7BA01C66FE5A9A77E88D6E97C50F001C3FE3A0E5AB5A8B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SrValidStatus;
@@ -113,9 +113,8 @@ public class StgAslStatusDAO {
         stgAslStatus.setStatusCode(stgAslStatus.validate("STATUS_CODE", stgAslStatus.getStatusCode(), 1, false, logId, agentInfo, agentLog, currentTime, logs));
         stgAslStatus.setSupplierStatus(stgAslStatus.validate("STATUS", stgAslStatus.getSupplierStatus(), 20, false, logId, agentInfo, agentLog, currentTime, logs));
         stgAslStatus.setStatusDescription(stgAslStatus.validate("STATUS_DESC", stgAslStatus.getStatusDescription(), 30, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgAslStatus.setTransactionType(stgAslStatus.validate("TRANSACTION_TYPE", stgAslStatus.getTransactionType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
+        stgAslStatus.setTransactionType(stgAslStatus.validate("TRANS_TYPE", stgAslStatus.getTransactionType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
         stgAslStatus.setrStatus(stgAslStatus.validate("R_STATUS", stgAslStatus.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
-        stgAslStatus.setTransType(stgAslStatus.validate("TRANS_TYPE", stgAslStatus.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
         stgAslStatus.setBusinessUnit(stgAslStatus.validate("BUSINESS_UNIT", stgAslStatus.getBusinessUnit(), 3, true, logId, agentInfo, agentLog, currentTime, logs));
         stgAslStatus.setHostMrpType(stgAslStatus.validate("HOST_MRP_TYPE", stgAslStatus.getHostMrpType(), 20, true, logId, agentInfo, agentLog, currentTime, logs));
         stgAslStatus.setHostOrganization(stgAslStatus.validate("HOST_ORGANIZATION", stgAslStatus.getHostOrganization(), 7, false, logId, agentInfo, agentLog, currentTime, logs));
