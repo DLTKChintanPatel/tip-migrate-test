@@ -1,4 +1,4 @@
-// LINT_TAG 562C3CC95578CCF3AAC70E0C84EDFED2AD3256C84EA8D54EFC2827BB4D1F721A
+// LINT_TAG 7EC9603AFD89E1CFFD1BBA369153CC7651DB1096E16878E98F4FD32AABB73DCE
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3779,6 +3779,10 @@ public class NonconformanceService {
         List<GCauseCodes> ncCauseCodes = gCauseCodesDAO.getCauseCodesForNc(businessUnitList, ncTypeHistObj.getTypeCode(), ncTypeHistObj.getUseCcToTypeRel());
         
         NonconformanceStatus originalStatus = NonconformanceStatus.valueOf(nonconformObj.getNcStatus().toUpperCase());
+        if (NonconformanceStatus.CLS.equals(originalStatus)) { 
+            this.performClosingRitualsForLinkedRecords(req, nonconformObj, response, businessUnitList);
+            return response; // always return if status is closed
+        }
         if("WPD".equals(originalStatus.toString()) && !this.isPopup75valid(nonconformObj, response, ncTypeHistObj)){
             return response;
         }
@@ -3845,17 +3849,11 @@ public class NonconformanceService {
             if (NonconformanceStatus.WD.equals(originalStatus)) { // rjw 4/30/18: WR-II-35481-0169.16
                 doMrbUploadRepair(nonconformRes);
             }
-
+            
             if (NonconformanceStatus.CLS.equals(finalStatus)) { // rjw 4/30/18: WR-II-35481-0169.16
                 doMrbUploadClose(nonconformRes);
-                //Close ip if ModLink is ip
-                if(("IP").equals(nonconformRes.getModLinkFrom())){
-                    String canCompleteIP = doIpModLinkClose(nonconformRes);
-                    response.setMessage(canCompleteIP);
-                } else if(("RI").equals(nonconformRes.getModLinkFrom())) {
-                    String canCompleteRI = doRiModLinkClose(nonconformRes, businessUnitList);
-                    response.setMessage(canCompleteRI);
-                }
+                req.setUserAcceptedAllWarnings(false); // Should always be false so validations always happen for the first time. Then it will always perform validation on line 3782 and will never reach here
+                this.performClosingRitualsForLinkedRecords(req, nonconformRes, response, businessUnitList);
             }
             
             if (NonconformanceStatus.WA.equals(originalStatus) && !NonconformanceStatus.WA.equals(finalStatus) && "T".equals(ncTypeHistObj.getSendTaskEmailApproved())) {
@@ -3865,6 +3863,17 @@ public class NonconformanceService {
             response.setNcRecord(nonconformRes);
         }
         return response;
+    }
+    
+    private void performClosingRitualsForLinkedRecords(NcProcessToNextStatusRequestDTO req, Nonconform ncRec, NcProcessToNextStatusResponseDTO response, List<String> businessUnitList) throws Exception{
+        //Close ip if ModLink is ip
+        if(("IP").equals(ncRec.getModLinkFrom())){
+            String canCompleteIP = doIpModLinkClose(ncRec);
+            response.setMessage(canCompleteIP);
+        } else if(("RI").equals(ncRec.getModLinkFrom())) {
+            String canCompleteRI = doRiModLinkClose(ncRec, businessUnitList, req.getUserAcceptedAllWarnings());
+            response.setMessage(canCompleteRI);
+        }
     }
     
     private void resetRiMasterRelSkipLot(List<GCauseCodes> ncCauseCodes, Nonconform ncRec, String oldStatus) throws Exception{
@@ -6456,7 +6465,7 @@ public class NonconformanceService {
         return response;
     }
     
-    private String doRiModLinkClose(Nonconform nonconformRec, List<String> businessUnitList) throws Exception {
+    private String doRiModLinkClose(Nonconform nonconformRec, List<String> businessUnitList, boolean userAcceptedAllWarnings) throws Exception {
         
         String response = new String();
         RiRecord riRecord = receivingDAO.getRiRecord(nonconformRec.getBusinessUnit(), nonconformRec.getModLinkSn(), null);
@@ -6521,6 +6530,8 @@ public class NonconformanceService {
         riRequest.setUserAcceptedWarnings(new ArrayList<>());
         riRequest.setTransactList(riTransact);
         riRequest.setUpdatedQtyFromNc(true);
+        riRequest.setUserAcceptedAllWarnings(userAcceptedAllWarnings);
+        riRequest.setIsFromNC(true);
         RiResultSaveResponseDTO saveRiResult = new RiResultSaveResponseDTO();
         try {
             saveRiResult = receivingInspectionService.saveRiResult(riRequest);
@@ -6529,7 +6540,7 @@ public class NonconformanceService {
             throw new Exception(ex);
         }
         if(!isNullorEmpty(saveRiResult.getMessage())){
-            response = "RI_MOD_LINK_CAN_NOT_BE_COMPLETED";
+            response = saveRiResult.getMessage();
         }
         return response;
     }

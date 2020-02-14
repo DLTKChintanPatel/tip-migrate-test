@@ -1,4 +1,4 @@
-// LINT_TAG E08EF59B70A70BE7D9251A27631C32FADC0B4D89C3E24B324903CAEF654534AA
+// LINT_TAG 9AA03223D42C04325C36E5B2DB0325B0AE2614A60FA95A50351CA87967818D50
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -107,7 +107,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             java.sql.Timestamp now = new java.sql.Timestamp(dateUtils.getCurrentDBDate().getTime());
             StringBuilder sql = new StringBuilder();
             sql.append("BEGIN ");
-            sql.append(" INSERT INTO INV.MTL_TRANSACTIONS_INTERFACE");
+            sql.append(" INSERT INTO APPS.MTL_TRANSACTIONS_INTERFACE");
             sql.append(" (");
             sql.append(" TRANSACTION_INTERFACE_ID,SOURCE_CODE,SOURCE_HEADER_ID,SOURCE_LINE_ID,PROCESS_FLAG,");
             sql.append(" TRANSACTION_MODE,LAST_UPDATED_BY,LAST_UPDATE_DATE,CREATION_DATE,");
@@ -117,7 +117,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             sql.append(" REVISION");
             sql.append(" )");
             sql.append(" VALUES (");
-            sql.append(" INV.MTL_MATERIAL_TRANSACTIONS_S.NEXTVAL,:sourceCode,:sourceHeaderId,:sourceLineId,:processFlag,");
+            sql.append(" APPS.MTL_MATERIAL_TRANSACTIONS_S.NEXTVAL,:sourceCode,:sourceHeaderId,:sourceLineId,:processFlag,");
             sql.append(" :transactionMode,:lastUpdatedBy,:lastUpdateDate,:creationDate,");
             sql.append(" :createdBy,:transactionDate,");
             sql.append(" :organizationId,:transactionQuantity,:transactionUom,");
@@ -187,7 +187,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         try {
             Date now = dateUtils.getDateTime();
             StringBuilder sql = new StringBuilder();
-            sql.append(" INSERT INTO INV.MTL_TRANSACTION_LOTS_INTERFACE");
+            sql.append(" INSERT INTO APPS.MTL_TRANSACTION_LOTS_INTERFACE");
             sql.append(" (");
             sql.append(" TRANSACTION_INTERFACE_ID,SOURCE_CODE,SOURCE_LINE_ID,PROCESS_FLAG,");
             sql.append(" LAST_UPDATED_BY,LAST_UPDATE_DATE,CREATION_DATE,");
@@ -226,7 +226,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         try {
             Date now = dateUtils.getDateTime();
             StringBuilder sql = new StringBuilder();
-            sql.append(" INSERT INTO INV.MTL_SERIAL_NUMBERS_INTERFACE");
+            sql.append(" INSERT INTO APPS.MTL_SERIAL_NUMBERS_INTERFACE");
             sql.append(" (");
             sql.append(" TRANSACTION_INTERFACE_ID,SOURCE_CODE,SOURCE_LINE_ID,LAST_UPDATED_BY,");
             sql.append(" LAST_UPDATE_DATE,CREATION_DATE,CREATED_BY,");
@@ -575,7 +575,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
                             StringBuilder supplyListSql = new StringBuilder();
 
-                            supplyListSql.append("SELECT ASL_ID FROM PO.PO_APPROVED_SUPPLIER_LIST ");
+                            supplyListSql.append("SELECT ASL_ID FROM APPS.PO_APPROVED_SUPPLIER_LIST ");
                             supplyListSql.append("WHERE USING_ORGANIZATION_ID = :usingOrgId ");
                             supplyListSql.append("AND OWNING_ORGANIZATION_ID IN ");
                             supplyListSql.append("(SELECT ORGANIZATION_ID FROM TIPQA_ORG_DEFINITIONS_V where OPERATING_UNIT = ");//shakil: should use IN
@@ -597,7 +597,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
                             if (aslId == null || "0".equals(aslId.toString())) { ///INSERTING .....
                                 StringBuffer insertIntoSql = new StringBuffer();
-                                insertIntoSql.append("INSERT INTO PO.PO_APPROVED_SUPPLIER_LIST ");
+                                insertIntoSql.append("INSERT INTO APPS.PO_APPROVED_SUPPLIER_LIST ");
                                 insertIntoSql.append("(ASL_ID,OWNING_ORGANIZATION_ID,USING_ORGANIZATION_ID,VENDOR_BUSINESS_TYPE,CREATION_DATE, ");
                                 insertIntoSql.append("CREATED_BY,CATEGORY_ID,VENDOR_ID,VENDOR_SITE_ID,ASL_STATUS_ID,LAST_UPDATE_DATE,LAST_UPDATED_BY, ");
                                 insertIntoSql.append("COMMENTS,DISABLE_FLAG ");
@@ -609,7 +609,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                                 insertIntoSql.append(" )");
                                 SQLQuery insertIntoQuery = session.createSQLQuery(insertIntoSql.toString());
                                 StringBuffer gettingIdSql = new StringBuffer();
-                                gettingIdSql.append("select PO.PO_APPROVED_SUPPLIER_LIST_S.nextval from dual ");
+                                gettingIdSql.append("select APPS.PO_APPROVED_SUPPLIER_LIST_S.nextval from dual ");
                                 SQLQuery gettingIdQuery = session.createSQLQuery(gettingIdSql.toString());
                                 newAslId = gettingIdQuery.uniqueResult();
                                 insertIntoQuery.setParameter("aslId", Long.parseLong(newAslId.toString()));
@@ -633,7 +633,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                                 
                             } else {
                                 StringBuffer updateSql = new StringBuffer();
-                                updateSql.append("UPDATE PO.PO_APPROVED_SUPPLIER_LIST ");
+                                updateSql.append("UPDATE APPS.PO_APPROVED_SUPPLIER_LIST ");
                                 updateSql.append("SET  OWNING_ORGANIZATION_ID =:owningOrganizationId,USING_ORGANIZATION_ID = :usingOrganizationId, ");
                                 updateSql.append("VENDOR_BUSINESS_TYPE = :vendorBusinessType, CREATION_DATE =:creationDate, ");
                                 updateSql.append("CREATED_BY = :createdBy ,CATEGORY_ID = :categoryId,VENDOR_ID = :vendorId,VENDOR_SITE_ID = :vendorSiteId, ");
@@ -664,7 +664,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
                             if (aslId == null || "0".equals(aslId.toString())) {
                                 StringBuilder attrSql = new StringBuilder();
-                                attrSql.append(" INSERT INTO PO.PO_ASL_ATTRIBUTES ");
+                                attrSql.append(" INSERT INTO APPS.PO_ASL_ATTRIBUTES ");
                                 attrSql.append(" (");
                                 attrSql.append(" ASL_ID, USING_ORGANIZATION_ID, DOCUMENT_SOURCING_METHOD ");
                                 attrSql.append(" ,LAST_UPDATE_DATE,LAST_UPDATED_BY,CREATION_DATE ");
@@ -826,7 +826,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
                             StringBuilder supplyListSql = new StringBuilder();
 
-                            supplyListSql.append("SELECT ASL_ID FROM PO.PO_APPROVED_SUPPLIER_LIST ");
+                            supplyListSql.append("SELECT ASL_ID FROM APPS.PO_APPROVED_SUPPLIER_LIST ");
                             supplyListSql.append("WHERE USING_ORGANIZATION_ID = :usingOrgId ");
                             supplyListSql.append("AND OWNING_ORGANIZATION_ID IN ");
                             supplyListSql.append("(SELECT ORGANIZATION_ID FROM TIPQA_ORG_DEFINITIONS_V where OPERATING_UNIT = ");
@@ -848,7 +848,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
                             if (aslId == null || "0".equals(aslId.toString())) { 
                                 StringBuffer insertIntoSql = new StringBuffer();
-                                insertIntoSql.append("INSERT INTO PO.PO_APPROVED_SUPPLIER_LIST ");
+                                insertIntoSql.append("INSERT INTO APPS.PO_APPROVED_SUPPLIER_LIST ");
                                 insertIntoSql.append("(ASL_ID,OWNING_ORGANIZATION_ID,USING_ORGANIZATION_ID,VENDOR_BUSINESS_TYPE,CREATION_DATE, ");
                                 insertIntoSql.append("CREATED_BY,ITEM_ID,VENDOR_ID,VENDOR_SITE_ID,ASL_STATUS_ID,LAST_UPDATE_DATE,LAST_UPDATED_BY, ");
                                 insertIntoSql.append("COMMENTS,DISABLE_FLAG ");
@@ -860,7 +860,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                                 insertIntoSql.append(" ) ");
                                 SQLQuery insertIntoQuery = session.createSQLQuery(insertIntoSql.toString());
                                 StringBuffer gettingIdSql = new StringBuffer();
-                                gettingIdSql.append("select PO.PO_APPROVED_SUPPLIER_LIST_S.nextval from dual ");
+                                gettingIdSql.append("select APPS.PO_APPROVED_SUPPLIER_LIST_S.nextval from dual ");
                                 SQLQuery gettingIdQuery = session.createSQLQuery(gettingIdSql.toString());
                                 newAslId = gettingIdQuery.uniqueResult();
                                 insertIntoQuery.setParameter("aslId", Long.parseLong(newAslId.toString()));
@@ -881,7 +881,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                                 insertIntoQuery.executeUpdate();
                             } else {
                                 StringBuffer updateSql = new StringBuffer();
-                                updateSql.append("UPDATE PO.PO_APPROVED_SUPPLIER_LIST ");
+                                updateSql.append("UPDATE APPS.PO_APPROVED_SUPPLIER_LIST ");
                                 updateSql.append("SET OWNING_ORGANIZATION_ID =:owningOrganizationId,USING_ORGANIZATION_ID = :usingOrganizationId, ");
                                 updateSql.append("VENDOR_BUSINESS_TYPE = :vendorBusinessType, CREATION_DATE =:creationDate, ");
                                 updateSql.append("CREATED_BY = :createdBy ,ITEM_ID = :itemId,VENDOR_ID = :vendorId,VENDOR_SITE_ID = :vendorSiteId, ");
@@ -912,7 +912,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
                             if (aslId == null || aslId.toString().equals("0")) {
                                 StringBuilder attrSql = new StringBuilder();
-                                attrSql.append(" INSERT INTO PO.PO_ASL_ATTRIBUTES ");
+                                attrSql.append(" INSERT INTO APPS.PO_ASL_ATTRIBUTES ");
                                 attrSql.append(" (");
                                 attrSql.append(" ASL_ID, USING_ORGANIZATION_ID, DOCUMENT_SOURCING_METHOD ");
                                 attrSql.append(" ,LAST_UPDATE_DATE,LAST_UPDATED_BY,CREATION_DATE ");
@@ -1130,7 +1130,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         Long nextSequence = null;
         try {
             StringBuilder sql = new StringBuilder(1024);
-            sql.append(" SELECT PO.RCV_TRANSACTIONS_INTERFACE_S.NEXTVAL AS NEXT_SEQUENCE FROM DUAL ");
+            sql.append(" SELECT APPS.RCV_TRANSACTIONS_INTERFACE_S.NEXTVAL AS NEXT_SEQUENCE FROM DUAL ");
             SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
             nextSequence = ((BigDecimal) sqlQuery.uniqueResult()).longValue();
         } catch (Exception e) {
@@ -1146,7 +1146,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         Long nextSequence = null;
         try {
             StringBuilder sql = new StringBuilder(1024);
-            sql.append(" SELECT PO.RCV_INTERFACE_GROUPS_S.NEXTVAL AS NEXT_SEQUENCE FROM DUAL ");
+            sql.append(" SELECT APPS.RCV_INTERFACE_GROUPS_S.NEXTVAL AS NEXT_SEQUENCE FROM DUAL ");
             SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
             nextSequence = ((BigDecimal) sqlQuery.uniqueResult()).longValue();
         } catch (Exception e) {
@@ -1243,7 +1243,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             }
 
             StringBuilder sqlOra = new StringBuilder(1024);
-            sqlOra.append(" SELECT PO_HEADER_ID, PO_LINE_ID, LINE_LOCATION_ID  FROM TIPWEB.TIPQA_PO_LINE_ITEM_V ");
+            sqlOra.append(" SELECT PO_HEADER_ID, PO_LINE_ID, LINE_LOCATION_ID  FROM TIPQA_PO_LINE_ITEM_V "); //TODO !Bad Practice - Linter to check
             sqlOra.append(" WHERE SHIP_TO_ORGANIZATION_ID = :orgId ");
             if(poNumber != null){
                 addSqlAnd(sqlOra, "PO_NUMBER", poNumber);
@@ -1441,7 +1441,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             session = sessionFactoryORA.openSession();
             StringBuilder sql = new StringBuilder(1024);
             sql.append("SELECT INVENTORY_LOCATION_ID ");
-            sql.append("FROM INV.MTL_ITEM_LOCATIONS ");
+            sql.append("FROM APPS.MTL_ITEM_LOCATIONS ");
             sql.append("WHERE ORGANIZATION_ID = " + orgId + " ");
             addSqlAnd(sql, "SUBINVENTORY_CODE", location);
             String [] locationBins = locationBin.split(";");
@@ -1510,7 +1510,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     riPoDistributions, orgId, status, sessionFactoryORA, logId, logs);
             Long nextSequence = getNextSequenceFromPoRcvInterface(agentInfo, session, logId, logs);
             StringBuilder sql = new StringBuilder(3000);
-            sql.append(" INSERT INTO PO.RCV_TRANSACTIONS_INTERFACE ( ");
+            sql.append(" INSERT INTO APPS.RCV_TRANSACTIONS_INTERFACE ( ");
             sql.append(" INTERFACE_TRANSACTION_ID, PARENT_INTERFACE_TXN_ID, PARENT_TRANSACTION_ID, TRANSACTION_TYPE, INSPECTION_STATUS_CODE,");
             sql.append(" LAST_UPDATE_DATE, LAST_UPDATED_BY, CREATION_DATE, CREATED_BY, LAST_UPDATE_LOGIN, TRANSACTION_DATE, ");
             sql.append(" PROCESSING_STATUS_CODE, PROCESSING_MODE_CODE, TRANSACTION_STATUS_CODE, INTERFACE_SOURCE_CODE, ");
@@ -1597,7 +1597,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
                     sql.delete(0, sql.length());
 
-                    sql.append("  INSERT INTO PO.RCV_TRANSACTIONS_INTERFACE ( ");
+                    sql.append("  INSERT INTO APPS.RCV_TRANSACTIONS_INTERFACE ( ");
                     sql.append(" INTERFACE_TRANSACTION_ID, PARENT_TRANSACTION_ID, TRANSACTION_TYPE,INSPECTION_STATUS_CODE, ");
                     sql.append(" LAST_UPDATE_DATE,LAST_UPDATED_BY,CREATION_DATE,CREATED_BY, ");
                     sql.append(" LAST_UPDATE_LOGIN,TRANSACTION_DATE,PROCESSING_STATUS_CODE,PROCESSING_MODE_CODE, ");
@@ -1750,13 +1750,13 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             StringBuilder sql = new StringBuilder(1024);
             sql.append(" SELECT ");
             sql.append(" " + fieldName + " ");
-            sql.append(" FROM TIPWEB.TIPQA_ITEM_MASTER_V ");
+            sql.append(" FROM TIPQA_ITEM_MASTER_V ");
             sql.append(" WHERE ORGANIZATION_ID = ");
             addSqlValue(sql,orgId, false);
             addSqlAnd(sql, "PART_NUMBER", gHostTrans.getPartNumber());
             sql.append(" AND LAST_UPDATE_DATE = ");
             sql.append(" (SELECT MAX (LAST_UPDATE_DATE) ");
-            sql.append(" FROM TIPWEB.TIPQA_ITEM_MASTER_V ");
+            sql.append(" FROM TIPQA_ITEM_MASTER_V ");
             sql.append(" WHERE ORGANIZATION_ID = ");
             addSqlValue(sql, orgId, false);
             addSqlAnd(sql, "PART_NUMBER", gHostTrans.getPartNumber());
@@ -1827,7 +1827,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
             nextSequence =  getNextSequenceFromPoRcvInterface(agentInfo, session, logId, logs);
             StringBuilder sql = new StringBuilder(1024);
-            sql.append(" INSERT INTO INV.MTL_SERIAL_NUMBERS_INTERFACE ( ");
+            sql.append(" INSERT INTO APPS.MTL_SERIAL_NUMBERS_INTERFACE ( ");
             sql.append(" TRANSACTION_INTERFACE_ID, LAST_UPDATE_DATE, LAST_UPDATED_BY, CREATION_DATE, ");
             sql.append(" CREATED_BY, LAST_UPDATE_LOGIN, PRODUCT_CODE, PRODUCT_TRANSACTION_ID, ");
             sql.append(" FM_SERIAL_NUMBER, TO_SERIAL_NUMBER )");
@@ -1883,7 +1883,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             tx = session.beginTransaction();
 
             StringBuilder sql = new StringBuilder(1024);
-            sql.append(" INSERT INTO INV.MTL_TRANSACTION_LOTS_INTERFACE ( ");
+            sql.append(" INSERT INTO APPS.MTL_TRANSACTION_LOTS_INTERFACE ( ");
             sql.append(" TRANSACTION_INTERFACE_ID, SERIAL_TRANSACTION_TEMP_ID, LAST_UPDATE_DATE, LAST_UPDATED_BY, ");
             sql.append(" CREATION_DATE, CREATED_BY, LAST_UPDATE_LOGIN, TRANSACTION_QUANTITY, PRIMARY_QUANTITY, ");
             sql.append(" PRODUCT_CODE, PRODUCT_TRANSACTION_ID, PROCESS_FLAG, SUPPLIER_LOT_NUMBER ");
@@ -2106,7 +2106,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             }
 
             sql.append(" SELECT TRANSACTION_ID ");
-            sql.append(" FROM PO.RCV_TRANSACTIONS ");
+            sql.append(" FROM APPS.RCV_TRANSACTIONS ");
             sql.append(" WHERE INTERFACE_TRANSACTION_ID = ");
             addSqlValue(sql, interfaceTransactionId, false);
 
@@ -2162,7 +2162,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             Long lineId = (notNull(tipQaReceiverValues.get(1))) ? (tipQaReceiverValues.get(1).longValue()) : null;
             Long locationId = (notNull(tipQaReceiverValues.get(2))) ? (tipQaReceiverValues.get(2).longValue()) : null;
 
-            sql.append(" INSERT INTO PO.RCV_TRANSACTIONS_INTERFACE ( ");
+            sql.append(" INSERT INTO APPS.RCV_TRANSACTIONS_INTERFACE ( ");
             sql.append(" INTERFACE_TRANSACTION_ID, PARENT_TRANSACTION_ID, TRANSACTION_TYPE, INSPECTION_STATUS_CODE, ");
             sql.append(" LAST_UPDATE_DATE, LAST_UPDATED_BY, CREATION_DATE, CREATED_BY, LAST_UPDATE_LOGIN, TRANSACTION_DATE, ");
             sql.append(" PROCESSING_STATUS_CODE, PROCESSING_MODE_CODE, TRANSACTION_STATUS_CODE, INTERFACE_SOURCE_CODE, ");
@@ -2325,7 +2325,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 interfaceTransId = ((BigDecimal) queryResult.get(0)[0]).longValue();
             }
             sql.delete(0, sql.length());
-            sql.append(" SELECT TRANSACTION_ID FROM PO.RCV_TRANSACTIONS WHERE INTERFACE_TRANSACTION_ID = ");
+            sql.append(" SELECT TRANSACTION_ID FROM APPS.RCV_TRANSACTIONS WHERE INTERFACE_TRANSACTION_ID = ");
             addSqlValue(sql, interfaceTransId, false);
 
             SQLQuery sqlQueryOra = sessionOra.createSQLQuery(sql.toString());
@@ -2362,7 +2362,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             Long locationId = ((notNull(tipQaReceiverValues.get(2))) ? (tipQaReceiverValues.get(2).longValue()) : null);
 
             StringBuilder sql = new StringBuilder(1024);
-            sql.append(" INSERT INTO PO.RCV_TRANSACTIONS_INTERFACE ( ");
+            sql.append(" INSERT INTO APPS.RCV_TRANSACTIONS_INTERFACE ( ");
             sql.append(" INTERFACE_TRANSACTION_ID, PARENT_TRANSACTION_ID, TRANSACTION_TYPE, INSPECTION_STATUS_CODE, LAST_UPDATE_DATE, ");
             sql.append(" LAST_UPDATED_BY, CREATION_DATE, CREATED_BY, LAST_UPDATE_LOGIN, TRANSACTION_DATE, PROCESSING_STATUS_CODE, ");
             sql.append(" PROCESSING_MODE_CODE, TRANSACTION_STATUS_CODE, INTERFACE_SOURCE_CODE, AUTO_TRANSACT_CODE, RECEIPT_SOURCE_CODE, TO_ORGANIZATION_ID, SOURCE_DOCUMENT_CODE, ");
@@ -2637,22 +2637,6 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         return response;
     }
 
-    public Long getNextSequenceFromWipInterface(AgentInfoDTO agentInfo, Session sessionOra, long logId, List<AgentLogDTO> logs) throws Exception {
-        Long response = null;
-        try {
-            StringBuilder sql = new StringBuilder(1024);
-            sql.append(" SELECT WIP.WIP_INTERFACE_S.NEXTVAL AS NEXT_SEQUENCE FROM DUAL ");
-            SQLQuery sqlQuery = sessionOra.createSQLQuery(sql.toString());
-            response = ((BigDecimal) sqlQuery.uniqueResult()).longValue();
-        } catch (Exception e) {
-            logger.error("InterfaceTipQaToOracleDAO.getNextSequenceFromWipInterface Exception[2638] ", e);
-            String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Exception in operationOut: " + e.getMessage(), logs, stackTrace);
-        }
-        return response;
-    }
-
     public Long insertIntoWipMoveTransInterface(
             AgentInfoDTO agentInfo, Session sessionOra, GHostTrans record,long logId, 
             List<AgentLogDTO> logs, boolean isLastOperation) throws Exception {
@@ -2660,8 +2644,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         Transaction tx = null;
         try {
             tx = sessionOra.beginTransaction();
-            Long nextSequence = getNextSequenceFromWipInterface(agentInfo, sessionOra, logId, logs);
-
+            
             boolean notNullFlag = false;
             Long transQty = 0L;
             if (notNull(record.getQtyAccepted())) {transQty += record.getQtyAccepted().longValue(); notNullFlag = true;}
@@ -2675,7 +2658,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             }
 
             StringBuilder sql = new StringBuilder(1024);
-            sql.append(" INSERT INTO WIP.WIP_MOVE_TXN_INTERFACE ( ");
+            sql.append(" INSERT INTO APPS.WIP_MOVE_TXN_INTERFACE ( ");
             sql.append(" CREATED_BY_NAME, LAST_UPDATE_DATE, LAST_UPDATED_BY_NAME, CREATION_DATE, PROCESS_PHASE, ");
             sql.append(" PROCESS_STATUS, ORGANIZATION_CODE, WIP_ENTITY_NAME, TRANSACTION_DATE, TRANSACTION_QUANTITY, ");
             sql.append(" TRANSACTION_UOM, TRANSACTION_TYPE, FM_OPERATION_SEQ_NUM, FM_INTRAOPERATION_STEP_TYPE ) ");
@@ -2703,7 +2686,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             SQLQuery sqlQuery = sessionOra.createSQLQuery(sql.toString());
             sqlQuery.executeUpdate();
             tx.commit();
-            response = nextSequence;
+            response = 0L; //Success
         } catch (Exception e) {
             logger.error("InterfaceTipQaToOracleDAO.insertIntoWipMoveTransInterface Exception[2694] ", e);
             if(tx != null) {
@@ -2719,8 +2702,8 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         Session session = sessionFactory.getCurrentSession();
         Map<String, Integer> highestStepOrder = new HashMap<String, Integer>();
         StringBuilder sql = new StringBuilder();
-        sql.append("SELECT WORK_ORDER ,MAX(STEP_ORDER) FROM G_WORK_ORDER_OPERATION_STEPS "
-                + "WHERE  BUSINESS_UNIT = :BUSINESS_UNIT GROUP BY WORK_ORDER");
+        sql.append(" SELECT WORK_ORDER ,MAX(STEP_ORDER) FROM G_WORK_ORDER_OPERATION_STEPS "
+                + " WHERE  BUSINESS_UNIT = :BUSINESS_UNIT GROUP BY WORK_ORDER ");
         SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
         sqlQuery.setParameter("BUSINESS_UNIT",BUSINESS_UNIT);
         List<Object[]> listOfStepOrder = sqlQuery.list();
