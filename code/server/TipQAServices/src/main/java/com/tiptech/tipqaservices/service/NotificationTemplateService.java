@@ -1197,7 +1197,7 @@ public class NotificationTemplateService {
         if(!StringHelper.isNullorEmpty(toId)) {
             response = writeEmailRecordForCa(caRecord, templateDescription, comments, escalation, toId, "");
         } else {
-            emailResponse.setSupervisorNotFound(true); // 39589: if there is no AC_IDS_BUM.SUPERVISOR then the email and date next escalation will stop
+            emailResponse.setSupervisorNotFound(true); // 39589: if there is no AC_IDS_BUM.SUPERVISOR then the email and date next escalation will stop
             emailResponse.setSentSuccess(true); // mocking
         }
         acIds = businessUnitDAO.getAcIds(toId);
