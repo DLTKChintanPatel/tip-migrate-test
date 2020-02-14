@@ -2665,18 +2665,23 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             boolean notNullFlag = false;
             Long transQty = 0L;
             if (notNull(record.getQtyAccepted())) {transQty += record.getQtyAccepted().longValue(); notNullFlag = true;}
-            if (notNull(record.getQtyRejected())) {transQty += record.getQtyRejected().longValue(); notNullFlag = true;}
-            if (notNull(record.getQtyScrap())) {transQty += record.getQtyScrap().longValue(); notNullFlag = true;}
-            if (!notNullFlag) {transQty = null;}
+            /**
+             *  not to include [+ Scrap + Rejected]      -- Scrap/Rejected should not be used in transactions moving completions to inventory   
+             */
+            //if (notNull(record.getQtyRejected())) {transQty += record.getQtyRejected().longValue(); notNullFlag = true;}
+            //if (notNull(record.getQtyScrap())) {transQty += record.getQtyScrap().longValue(); notNullFlag = true;}
+            if (!notNullFlag) {
+                transQty = null;
+            }
 
             StringBuilder sql = new StringBuilder(1024);
             sql.append(" INSERT INTO WIP.WIP_MOVE_TXN_INTERFACE ( ");
-            sql.append(" TRANSACTION_ID, CREATED_BY_NAME, LAST_UPDATE_DATE, LAST_UPDATED_BY_NAME, CREATION_DATE, PROCESS_PHASE, ");
+            sql.append(" CREATED_BY_NAME, LAST_UPDATE_DATE, LAST_UPDATED_BY_NAME, CREATION_DATE, PROCESS_PHASE, ");
             sql.append(" PROCESS_STATUS, ORGANIZATION_CODE, WIP_ENTITY_NAME, TRANSACTION_DATE, TRANSACTION_QUANTITY, ");
             sql.append(" TRANSACTION_UOM, TRANSACTION_TYPE, FM_OPERATION_SEQ_NUM, FM_INTRAOPERATION_STEP_TYPE ) ");
             sql.append(" VALUES ( ");
-            addSqlValue(sql, nextSequence, true);
-            sql.append(" 'TIPQA', SYSDATE, -1, ");
+            //addSqlValue(sql, nextSequence, true);
+            sql.append(" 'TIPQA', SYSDATE, 'TIPQA', ");
             addSqlValue(sql, record.getDateCompleted(), true);
             sql.append(" 1, 1, ");
             addSqlValue(sql, record.getWarehouse(), true);
@@ -2685,10 +2690,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             addSqlValue(sql, transQty, true);
             addSqlValue(sql, notNull(record.getInventoryUom()) ? record.getInventoryUom() : "Ea", true);
             
-            if(isLastOperation){
+            if (isLastOperation) {
                 sql.append(" 2, ");
-            }
-            else{
+            } else {
                 sql.append(" 1, ");
             }
             
