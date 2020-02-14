@@ -494,7 +494,7 @@ class CaTypeController extends ComponentController {
             this.domain.caTypeGridData = this.domain.savedCaTypeGridData;
             this.domain.caTypeGridResults = this.domain.savedCaTypeGridResults;
             this.domain.caTypeFilterValue = this.domain.savedCaTypeFilterValue;
-            this.domain.isScreenReadOnly = this.savedIsScreenReadOnly;
+            this.domain.isScreenReadOnly = this.domain.savedIsScreenReadOnly;
             this.Scope.$broadcast('CA_SHOW_HISTORY_CHANGED');
         }
     }

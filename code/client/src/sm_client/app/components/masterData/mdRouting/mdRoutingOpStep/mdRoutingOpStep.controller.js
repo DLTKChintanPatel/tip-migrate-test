@@ -48,7 +48,9 @@ class mdRoutingOpStepController extends mdRoutingController {
         var self = this;
 
         if (self.domain.routingData) {
-            self.domain.isRouteReadOnly = self.domain.routingData.routeCode.planNumber > 0;
+            self.domain.isRouteReadOnly = self.domain.routingData.routeCode &&
+                                            self.domain.routingData.routeCode.planNumber &&
+                                            self.domain.routingData.routeCode.planNumber > 0;
         } else {
             self.domain.isRouteReadOnly = true;
         }
@@ -59,7 +61,9 @@ class mdRoutingOpStepController extends mdRoutingController {
         });
 
         $scope.$on('ROUTING_CHANGED', function(event, arg) {
-            self.domain.isRouteReadOnly = self.domain.routingData.routeCode.planNumber > 0;
+            self.domain.isRouteReadOnly = self.domain.routingData.routeCode &&
+                                            self.domain.routingData.routeCode.planNumber &&
+                                            self.domain.routingData.routeCode.planNumber > 0;
             self.opStepListGridData = self.domain.routingData.operationSteps;
             self.fillOpCodeDesc();
             if (self.opStepListGridData.length > 0) {

@@ -31,12 +31,17 @@ class mdRoutingRouteController extends mdRoutingController {
 
         var self = this;
         if (self.domain.routingData) {
-            self.domain.isRouteReadOnly = self.domain.routingData.routeCode.planNumber > 0;
+            self.domain.isRouteReadOnly =  self.domain.routingData.routeCode &&
+                                            self.domain.routingData.routeCode.planNumber &&
+                                            self.domain.routingData.routeCode.planNumber > 0;
         } else {
             self.domain.isRouteReadOnly = true;
         }
         $scope.$on( 'ROUTING_CHANGED', function ( event, arg ) {
-            self.domain.isRouteReadOnly = self.domain.routingData.routeCode.planNumber > 0;
+            self.domain.isRouteReadOnly = self.domain.routingData.routeCode &&
+                                            self.domain.routingData.routeCode.planNumber &&
+                                            self.domain.routingData.routeCode.planNumber > 0;
+
             self.routeCode = self.domain.routingData.routeCode;
             self.routeCode.dateModifiedValue = self.dateToFrmtDateDetailedWithoutAmPm(self.routeCode.dateModified);
         } );
