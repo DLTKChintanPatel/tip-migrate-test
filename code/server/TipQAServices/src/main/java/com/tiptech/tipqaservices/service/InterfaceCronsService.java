@@ -1,4 +1,4 @@
-// LINT_TAG 61AA01B3C424A1CF7AA44D5DD47E174C18294B1C81246BFDF5C3378DA52CE22E
+// LINT_TAG 87C65FD2DCA8A6DF58DE4BBEB248AF4B74086676A63B436103F0CC32D088C992
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AuditDAO;
+import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.ChTypeDAO;
@@ -19,6 +20,7 @@ import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceGeneralDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
 import com.tiptech.tipqadatamodel.dao.ProcessAgentEscalationChDTO;
+import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.ChIdentification;
 import com.tiptech.tipqadatamodel.domain.ChType;
@@ -113,6 +115,9 @@ public class InterfaceCronsService extends InterfaceERPService {
     
     @Autowired
     private AuditDAO auditDAO;
+    
+    @Autowired
+    private BusinessUnitDAO businessUnitDAO;
     
     @Override
     Boolean processAgentRiROutings(AgentInfoDTO agentInfo, long logId) throws Exception {
@@ -587,11 +592,16 @@ public class InterfaceCronsService extends InterfaceERPService {
                                     try {
                                         emailResponse = notificationTemplateService.writeEmailRecordForCa(correctRecord, templateDescription, null, true, true);
                                         if(emailResponse != null && emailResponse.isSentSuccess()){
-                                            if(emailResponse.isSupervisorNotFound()) {
+                                            if(emailResponse.isSupervisorNotFound() || emailResponse.getLastSuccessfulSentId() == null) {
                                                 clearEscFieldsForCA(correctRecord); // 39589: if there is no AC_IDS_BUM.SUPERVISOR then the email and date next escalation will stop
                                             } else {
-                                                correctRecord.setNextEscDate(dateEscalationDue);
-                                                correctRecord.setLastEscLoginid(emailResponse.getLastSuccessfulSentId().getLoginid());
+                                                AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(emailResponse.getLastSuccessfulSentId().getLoginid(), correctRecord.getBusinessUnit());
+                                                if(StringHelper.isNullorEmpty(acIdsBum.getSupervisor())){
+                                                    clearEscFieldsForCA(correctRecord);
+                                                } else {
+                                                    correctRecord.setNextEscDate(dateEscalationDue);
+                                                    correctRecord.setLastEscLoginid(emailResponse.getLastSuccessfulSentId().getLoginid());
+                                                }
                                             }
                                             correctRecord.setRevision(correctRecord.getRevision() + 1);
                                             correctRecord.setDateModified(new Date());
@@ -607,8 +617,14 @@ public class InterfaceCronsService extends InterfaceERPService {
                                         emailResponse = notificationTemplateService.writeEmailRecordForCa(correctRecord, templateDescription, null, false, false); 
                                         if(emailResponse != null && emailResponse.isSentSuccess()){
                                             if(emailResponse.getLastSuccessfulSentId() != null) {
-                                                correctRecord.setNextEscDate(dateEscalationDue);
-                                                correctRecord.setLastEscLoginid(emailResponse.getLastSuccessfulSentId().getLoginid());
+                                                AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(emailResponse.getLastSuccessfulSentId().getLoginid(), correctRecord.getBusinessUnit()); 
+                                                if(StringHelper.isNullorEmpty(acIdsBum.getSupervisor())){
+                                                    clearEscFieldsForCA(correctRecord);
+                                                } else {
+                                                    correctRecord.setNextEscDate(dateEscalationDue);
+                                                    correctRecord.setLastEscLoginid(emailResponse.getLastSuccessfulSentId().getLoginid());
+                                                }
+                                                
                                             } else {
                                                 clearEscFieldsForCA(correctRecord);
                                             }
