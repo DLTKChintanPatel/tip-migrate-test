@@ -1,4 +1,4 @@
-// LINT_TAG 371C7959B4C9388760D234CC05C45DE51C705975A7F478143A35794828221166
+// LINT_TAG DA24A68D56A408B2C6ED08B73838F4B40C5FB2A977B95A973CA8141FCA91363
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1075,7 +1075,8 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 "risn":              this.domain.currentSelectedRI.risn,
                 "businessUnit":      this.userData.businessUnit,
                 "instAttachmentGrp": this.insertCriteriaObj.attachmentGrp,
-                "addAfter":          this.domain.currentSelectedRICriteria ? this.domain.currentSelectedRICriteria.riResultPk : 0
+                "addAfter":          this.domain.currentSelectedRICriteria ? this.domain.currentSelectedRICriteria.riResultPk : 0,
+                "inspOrigin":        this.domain.currentSelectedRI.inspOrigin
             };
             this.receivingInspectionCriteriaService.riAddBlankCriteria(blankCriteria).then(data => {
                 if (data.message) {
