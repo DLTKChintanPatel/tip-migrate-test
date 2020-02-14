@@ -1,4 +1,4 @@
-// LINT_TAG BBD05E34E533F67EC099FABF8B1F283E891963E57130FF20311E206CB60A3E5A
+// LINT_TAG 1650BC418495004AE8A0EA142B2A6DD4AEB0B630C1271B56E225B70630453FC7
 
 'use strict';
 import $log from 'hlog';
@@ -593,7 +593,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "elementType":             "attachmentbarWithTextarea",
                 "displayLabelID":          "RISK_ASSESSMENT_COMMENTS",
                 "isVisible":               true,
-                "isReadOnly":              false,
+                "isReadOnly":              this.caData.caPwadmin.allowEditRiskAssessment !== 'T',
                 "dataSourceName":          "caLineItem",
                 "bindValue":               "riskAssessmentText",
                 "attachmentSettingsName":  "riskAssessmentAttachSettings",
@@ -628,7 +628,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "elementType":             "codeWithDescription",
                 "displayLabelID":          "RISK_ASSESSMENT_LEVEL",
                 "isVisible":               true,
-                "isReadOnly":              false,
+                "isReadOnly":              this.caData.caPwadmin.allowEditRiskAssessment !== 'T',
                 "dataSourceName":          "caLineItem",
                 "dropdownselection":       "riskAssessmentList",
                 "codePropertyName":        "id",
@@ -660,7 +660,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "elementType":             "checkbox",
                 "displayLabelID":          "RISK_ASSESSMENT_COMPLETED",
                 "isVisible":               true,
-                "isReadOnly":              false,
+                "isReadOnly":              this.caData.caPwadmin.allowEditRiskAssessment !== 'T',
                 "dataSourceName":          "caLineItem",
                 "bindValue":               "riskCompleted",
                 "ngChangeEventName":       "setResetRiskAssessment",
@@ -887,7 +887,10 @@ class caDiscrepancyController extends CorrectiveActionController {
                         "casn":         this.caRecord.casn,
                         "businessUnit": this.userData.businessUnit,
                         "loginId":      this.userData.loginId,
-                        "correct":      angular.copy(this.caRecord),
+                        "correct":      {
+                            ...angular.copy(this.caRecord),
+                            "nextEscDate": this.dateToFrmtDate(this.caRecord.nextEscDate)
+                        },
                     };
 
                     params.riskInitiated = this.caLineItem.riskInitiated ? true : false;
