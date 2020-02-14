@@ -2637,22 +2637,6 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         return response;
     }
 
-    public Long getNextSequenceFromWipInterface(AgentInfoDTO agentInfo, Session sessionOra, long logId, List<AgentLogDTO> logs) throws Exception {
-        Long response = null;
-        try {
-            StringBuilder sql = new StringBuilder(1024);
-            sql.append(" SELECT WIP.WIP_INTERFACE_S.NEXTVAL AS NEXT_SEQUENCE FROM DUAL ");
-            SQLQuery sqlQuery = sessionOra.createSQLQuery(sql.toString());
-            response = ((BigDecimal) sqlQuery.uniqueResult()).longValue();
-        } catch (Exception e) {
-            logger.error("InterfaceTipQaToOracleDAO.getNextSequenceFromWipInterface Exception[2638] ", e);
-            String stackTrace =  AgentUtil.getStackTraceMessage(e);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Exception in operationOut: " + e.getMessage(), logs, stackTrace);
-        }
-        return response;
-    }
-
     public Long insertIntoWipMoveTransInterface(
             AgentInfoDTO agentInfo, Session sessionOra, GHostTrans record,long logId, 
             List<AgentLogDTO> logs, boolean isLastOperation) throws Exception {
@@ -2660,8 +2644,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         Transaction tx = null;
         try {
             tx = sessionOra.beginTransaction();
-            Long nextSequence = getNextSequenceFromWipInterface(agentInfo, sessionOra, logId, logs);
-
+            
             boolean notNullFlag = false;
             Long transQty = 0L;
             if (notNull(record.getQtyAccepted())) {transQty += record.getQtyAccepted().longValue(); notNullFlag = true;}
@@ -2703,7 +2686,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             SQLQuery sqlQuery = sessionOra.createSQLQuery(sql.toString());
             sqlQuery.executeUpdate();
             tx.commit();
-            response = nextSequence;
+            response = 0L; //Success
         } catch (Exception e) {
             logger.error("InterfaceTipQaToOracleDAO.insertIntoWipMoveTransInterface Exception[2694] ", e);
             if(tx != null) {
