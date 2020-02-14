@@ -39,6 +39,7 @@ Begin
 
 	execute (@Command)
 
+	UPDATE STG_LOCATION_CODES SET HOST_LAST_IMPORT_DATE = GETDATE();
 	-- alter the table
 	ALTER table STG_LOCATION_CODES alter column HOST_LAST_IMPORT_DATE datetime not null;
 
