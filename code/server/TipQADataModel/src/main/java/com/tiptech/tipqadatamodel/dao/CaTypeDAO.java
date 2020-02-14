@@ -1,4 +1,4 @@
-// LINT_TAG 5C8BE79AFB5DFD7675197423E5B73E0BBF8C3A1A739B88CCD5E95214D5CC632F
+// LINT_TAG 82FF37EC4E732EB9770519345EDC29F133F1DF3DD6F77D1A5558ED80877BF153
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1098,15 +1098,15 @@ public class CaTypeDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT CA_TYPE_STD_LN_REL.CA_TYPE, ");
         sql.append(" CA_TYPE_STD_LN_REL.MESSAGENUM, ");
-        sql.append(" CA_STD_LINES.STAND_MESS_MTSN, ");
+        sql.append(" G_STANDARD_TEXT.STANDARD_TEXT_MTSN, ");
         sql.append(" CA_TYPE_STD_LN_REL.BUSINESS_UNIT, ");
         sql.append(" CA_TYPE_STD_LN_REL.ORIG_BUSINESS_UNIT, ");
-        sql.append(" CA_STD_LINES.ATTACHMENT_GRP, ");
-        sql.append(" CA_STD_LINES.ATTACHMENT_GRP_TEMPLATE, ");
+        sql.append(" G_STANDARD_TEXT.ATTACHMENT_GRP, ");
+        sql.append(" G_STANDARD_TEXT.ATTACHMENT_GRP GRP_TEMPLATE_MOCK, ");
         sql.append(" CA_TYPE_STD_LN_REL.CA_TYPE_STD_LN_REL_PK ");
-        sql.append(" FROM CA_TYPE_STD_LN_REL CA_TYPE_STD_LN_REL LEFT JOIN CA_STD_LINES CA_STD_LINES ON CA_TYPE_STD_LN_REL.MESSAGENUM = CA_STD_LINES.MESSAGENUM ");
+        sql.append(" FROM CA_TYPE_STD_LN_REL CA_TYPE_STD_LN_REL LEFT JOIN G_STANDARD_TEXT G_STANDARD_TEXT ON CA_TYPE_STD_LN_REL.MESSAGENUM = G_STANDARD_TEXT.SHORT_DESC ");
+        sql.append(" AND G_STANDARD_TEXT.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" WHERE CA_TYPE_STD_LN_REL.BUSINESS_UNIT IN (:businessUnits) ");
-        sql.append(" AND CA_STD_LINES.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND CA_TYPE_STD_LN_REL.CA_TYPE = (:caType) ");
 
         Session session = sessionFactory.getCurrentSession();
@@ -1122,11 +1122,11 @@ public class CaTypeDAO extends BaseDAO {
                 CaTypeStdLnRelDTO dto = new CaTypeStdLnRelDTO();
                 dto.setCaType((String)entry[0]);
                 dto.setMessagenum((String)entry[1]);
-                dto.setStandMessMtsn(Long.parseLong(((Number)entry[2]).toString()));
+                dto.setStandMessMtsn(entry[2] == null ? 0 : Long.parseLong(((Number)entry[2]).toString()));
                 dto.setBusinessUnit((String)entry[3]);
                 dto.setOrigBusinessUnit((String)entry[4]);
-                dto.setAttachmentGrp(Long.parseLong(((Number)entry[5]).toString()));
-                dto.setAttachmentGrpTemplate(Long.parseLong(((Number)entry[6]).toString()));
+                dto.setAttachmentGrp(entry[5] == null ? 0 : Long.parseLong(((Number)entry[5]).toString()));
+                dto.setAttachmentGrpTemplate(entry[6] == null ? 0 : Long.parseLong(((Number)entry[6]).toString()));
                 dto.setCaTypeStdLnRelPk(Long.parseLong(((Number)entry[7]).toString()));
                 response.add(dto);
             }
@@ -1138,15 +1138,15 @@ public class CaTypeDAO extends BaseDAO {
         StringBuilder sql = new StringBuilder(512);
         sql.append("SELECT CA_TYPE_STD_LN_REL.CA_TYPE, ");
         sql.append(" CA_TYPE_STD_LN_REL.MESSAGENUM, ");
-        sql.append(" CA_STD_LINES.STAND_MESS_MTSN, ");
+        sql.append(" G_STANDARD_TEXT.STANDARD_TEXT_MTSN, ");
         sql.append(" CA_TYPE_STD_LN_REL.BUSINESS_UNIT, ");
         sql.append(" CA_TYPE_STD_LN_REL.ORIG_BUSINESS_UNIT, ");
-        sql.append(" CA_STD_LINES.ATTACHMENT_GRP, ");
-        sql.append(" CA_STD_LINES.ATTACHMENT_GRP_TEMPLATE, ");
+        sql.append(" G_STANDARD_TEXT.ATTACHMENT_GRP, ");
+        sql.append(" G_STANDARD_TEXT.ATTACHMENT_GRP GRP_TEMPLATE_MOCK, ");
         sql.append(" CA_TYPE_STD_LN_REL.CA_TYPE_STD_LN_REL_PK ");
-        sql.append(" FROM CA_TYPE_STD_LN_REL CA_TYPE_STD_LN_REL LEFT JOIN CA_STD_LINES CA_STD_LINES ON CA_TYPE_STD_LN_REL.MESSAGENUM = CA_STD_LINES.MESSAGENUM ");
+        sql.append(" FROM CA_TYPE_STD_LN_REL CA_TYPE_STD_LN_REL LEFT JOIN G_STANDARD_TEXT G_STANDARD_TEXT ON CA_TYPE_STD_LN_REL.MESSAGENUM = G_STANDARD_TEXT.SHORT_DESC ");
+        sql.append(" AND G_STANDARD_TEXT.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" WHERE CA_TYPE_STD_LN_REL.BUSINESS_UNIT IN (:businessUnits) ");
-        sql.append(" AND CA_STD_LINES.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND CA_TYPE_STD_LN_REL.CA_TYPE = (:caType) ");
         sql.append(" AND CA_TYPE_STD_LN_REL.MESSAGENUM = (:messagenum) ");
 
@@ -1162,11 +1162,11 @@ public class CaTypeDAO extends BaseDAO {
             CaTypeStdLnRelDTO dto = new CaTypeStdLnRelDTO();
             dto.setCaType((String) queryResponse[0]);
             dto.setMessagenum((String) queryResponse[1]);
-            dto.setStandMessMtsn(Long.parseLong(((Number) queryResponse[2]).toString()));
+            dto.setStandMessMtsn(queryResponse[2] == null ? 0 : Long.parseLong(((Number) queryResponse[2]).toString()));
             dto.setBusinessUnit((String) queryResponse[3]);
             dto.setOrigBusinessUnit((String) queryResponse[4]);
-            dto.setAttachmentGrp(Long.parseLong(((Number) queryResponse[5]).toString()));
-            dto.setAttachmentGrpTemplate(Long.parseLong(((Number) queryResponse[6]).toString()));
+            dto.setAttachmentGrp(queryResponse[5] == null ? 0 : Long.parseLong(((Number) queryResponse[5]).toString()));
+            dto.setAttachmentGrpTemplate(queryResponse[6] == null ? 0 : Long.parseLong(((Number) queryResponse[6]).toString()));
             dto.setCaTypeStdLnRelPk(Long.parseLong(((Number) queryResponse[7]).toString()));
             return dto;
         }
@@ -1194,7 +1194,7 @@ public class CaTypeDAO extends BaseDAO {
     public Boolean deleteCaTypeStdLnRelRecord(String caType, String messagenum, String businessUnit) {
         StringBuilder sb = new StringBuilder(2048);
         sb.append("DELETE \n");
-        sb.append(" FROM CA_TYPE_STD_LN_REL CA_TYPE_STD_LN_REL \n");
+        sb.append(" FROM CA_TYPE_STD_LN_REL \n");
         sb.append(" WHERE CA_TYPE_STD_LN_REL.CA_TYPE = (:caType) \n");
         sb.append(" AND CA_TYPE_STD_LN_REL.MESSAGENUM = (:messagenum) \n");
         sb.append(" AND CA_TYPE_STD_LN_REL.BUSINESS_UNIT = (:businessUnit) \n");

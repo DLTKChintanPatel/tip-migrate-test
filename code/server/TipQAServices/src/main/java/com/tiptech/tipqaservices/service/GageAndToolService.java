@@ -1,4 +1,4 @@
-// LINT_TAG 34675E5361A2C8980BFA2C857D2DAB06DF1D209EC05950BF064FE49D8DC3EE22
+// LINT_TAG C380C4344391870B023F681604E38CE0AC59F2C16CA60F1BE98CF3C9DB9FC439
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -894,7 +894,10 @@ public class GageAndToolService {
             gtIntervalResultCpy.setRevision(gtIntervalResult.getRevision() + 1);
             
             gtIntervalResult.setRStatus("I");
+            session.saveOrUpdate(gtIntervalResult);
         }
+        
+        
         gtIntervalResultCpy.setIntervalsQtyToDate(request.getCurrentInterval());
         gtIntervalResultCpy.setRStatus("A");
         gtIntervalResultCpy.setWhoModified(userInfo.getLoginId());
@@ -906,11 +909,29 @@ public class GageAndToolService {
         List<GtPreventMaintenance> tlist = gtPreventMaintenanceDAO.getGtPreventMaintenance(session, request.getGtIntervalResult().getBusinessUnit(), request.getGtIntervalResult().getToolNum(), request.getGtIntervalResult().getIntervalType());
         if(!tlist.isEmpty()) {
             GtPreventMaintenance pm = tlist.get(0);
+            if(isNull(gtIntervalResultCpy.getIntervalFrequency())) {
+                gtIntervalResultCpy.setIntervalFrequency(pm.getPmIntervalFrequency());
+            }
             pm.setIntervalsQtyToDate(request.getCurrentInterval());
-            pm.setPmIntervalsDue(BigDecimal.ZERO);
-            pm.setPmLastIntervalCompleted(BigDecimal.ZERO);
             pm.setDateModified(currentDbDate);
             pm.setWhoModified(userInfo.getLoginId());
+            if(!isNull(pm.getPmIntervalsDue()) && !isNull(request.getCurrentInterval())) {
+                if(pm.getPmIntervalsDue().compareTo(request.getCurrentInterval()) <= 0) {
+                    pm.setPmDueDate(currentDbDate);
+                    if (!isNull(gtIntervalResultCpy.getIntervalFrequency())) {
+                        BigDecimal current = pm.getPmIntervalsDue();
+                        while (current.add(gtIntervalResultCpy.getIntervalFrequency()).compareTo(request.getCurrentInterval()) < 0) {
+                            current = current.add(gtIntervalResultCpy.getIntervalFrequency());
+                        }
+                        pm.setPmLastIntervalCompleted(current);
+                        pm.setPmIntervalsDue(current.add(gtIntervalResultCpy.getIntervalFrequency()));
+                    }
+                }
+            } else if (isNull(pm.getPmIntervalsDue())) {
+                pm.setPmIntervalsDue(BigDecimal.ZERO);
+                pm.setPmLastIntervalCompleted(BigDecimal.ZERO);
+            }
+            session.saveOrUpdate(pm);
         }
             
         session.save(gtIntervalResultCpy);

@@ -1,4 +1,4 @@
-// LINT_TAG A5272C2589CC345D0D6FEFB29987A8A831E41BA05958FA84825514BED1739DB8
+// LINT_TAG 562C3CC95578CCF3AAC70E0C84EDFED2AD3256C84EA8D54EFC2827BB4D1F721A
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -6557,7 +6557,7 @@ public class NonconformanceService {
             List<RiTransact> riTransact = receivingDAO.getRiTransactList(riRecord.getReceiverNum(), riRecord.getBusinessUnit());
             for( RiTransact riTrans : riTransact) {
                 //get full closure traceable list
-                List<NcSerialDataDTO> ncLineClsList = nonconformanceLineDAO.getNCSerialClosuresByLot(nonconformRec.getNcsn(), riTrans.getLotCode(), riTrans.getHeatCode(), riTrans.getDateCode(), nonconformRec.getBusinessUnit());
+                List<NcSerialDataDTO> ncLineClsList = nonconformanceLineDAO.getNCSerialClosuresByModLink(nonconformRec.getNcsn(), "RI", riTrans.getRiTransactSn(), nonconformRec.getBusinessUnit());
                 if(ncLineClsList != null && ncLineClsList.size() > 0){
                     boolean firstTrans = true;
                     for(NcSerialDataDTO ncLine : ncLineClsList) {

@@ -17,7 +17,7 @@
       </column>
     </property>
     <property name="messagenum" type="string">
-      <column length="25" name="MESSAGENUM" not-null="true">
+      <column length="40" name="MESSAGENUM" not-null="true">
         <comment>Standard Text Code: An alpha numeric user-defined code for establishment of numerous Standard CA Text codes.</comment>
       </column>
     </property>

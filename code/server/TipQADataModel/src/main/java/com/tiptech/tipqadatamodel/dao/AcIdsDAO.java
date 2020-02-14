@@ -1,4 +1,4 @@
-// LINT_TAG 913DF020B739D292A6A490E8818BCCF13CD539F5549A61460FEB28C0EA56C64B
+// LINT_TAG 14ED36AEE27F0E80EB6C34B4C5160C30EBA8BB2989A27BDB6B657F78A0C5846C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIds;
@@ -42,7 +42,7 @@ public class AcIdsDAO {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "getAcIdsByPersonnelId record: Exception " + e.getMessage(), logs, stackTrace);
             logger.error(e);
-            throw e;
+            acIds = null;
         } 
         return acIds;
     }

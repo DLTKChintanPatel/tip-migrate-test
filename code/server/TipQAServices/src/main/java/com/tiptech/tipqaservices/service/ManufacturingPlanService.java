@@ -1,4 +1,4 @@
-// LINT_TAG 33A246D6F735A8D84CE39609B7A5A89C910891FE75063B683115C1760A22C57A
+// LINT_TAG 9E3CA72BFBF53AA6CC17BBF3B3ED7AB42DA9D68929AA78B2F1CAF4248152DE70
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1271,7 +1271,7 @@ public class ManufacturingPlanService {
                   
                 List<GRouteOperationSteps> stepsToInactive = gRouteCodeDAO.getRouteOperationDetail(
                         routeCodeToInactive.getRouteCode(),
-                        routeCodeToInactive.getRouteRev(),
+                        null, // giving routeRev will just remove the steps related to current route revision, but route revision might get changed several times for a single plan revision
                         routeCodeToInactive.getRoutingSequenceId(),
                         businessUnitList,
                         routeCodeToInactive.getRouteNumber(),

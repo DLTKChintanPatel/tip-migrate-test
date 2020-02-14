@@ -1,4 +1,4 @@
-// LINT_TAG E1A26DDBB0AF8D835E9FB8BF407A451AF03931F7AE17C49ED381C5F8D0DC8E7D
+// LINT_TAG 62336D7C528F80DC91CDAA47A980F7BD5C44C444AA384E2A2160FCD6A3896C6B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2073,10 +2073,11 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             addSqlValue(sql, interfaceTransactionId, false);
 
             SQLQuery sqlQuery = sessionOra.createSQLQuery(sql.toString());
-            List<Object[]> queryResult = sqlQuery.list();
+            List<Object> queryResult = sqlQuery.list();
 
             if (queryResult.size() > 0) {
-                response = ((BigDecimal) queryResult.get(0)[0]).longValue();
+                BigDecimal result = (BigDecimal) queryResult.get(0);
+                response = result.longValue();
             }
         } catch (Exception e) {
             String stackTrace =  AgentUtil.getStackTraceMessage(e);
@@ -2273,7 +2274,8 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             StringBuilder sql = new StringBuilder(1024);
             sql.append(" SELECT INTERFACE_TRANSACTION_ID FROM G_HOST_TRANS_DELIVER WHERE TRANSTAT = 'C' and G_HOST_TRANS_ID = ");
             addSqlValue(sql, transId, false);
-            SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
+            Session session2 = sessionFactory.getCurrentSession();
+            SQLQuery sqlQuery = session2.createSQLQuery(sql.toString());
             List<Object[]> queryResult = sqlQuery.list();
             if (queryResult.size() > 0) {
                 interfaceTransId = ((BigDecimal) queryResult.get(0)[0]).longValue();
@@ -2461,7 +2463,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                                 }
 
                                 insertIntoGHostTransDeliverForCorrections(agentInfo, record, interfaceTransId, orgId, logId, logs);
-
+                                
                                 Long priorCheckedTransactionId = getPriorTransactionId(agentInfo, nextGHostTrans.getTransId(), session, sessionOra,
                                         logId, logs);
                                 if (notNull(priorCheckedTransactionId)) {
@@ -2533,7 +2535,15 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 Long orgId = getOrgIdFromMap(orgCodeToOrgIdMap, agentInfo, gHostTransItem.getWarehouse(), logId, logs);
                 List<GHostTrans> gHostTransCurrentItemList = getAllGHostTransForReceiver(gHostTransItem, buList);
                 gHostTransCurrentItem.addAll(gHostTransCurrentItemList);
-                if ((transactionOption == 0 || transactionOption == 1)
+                
+                if (transactionOption == 0 && gHostTransItem.getQtyMrb() != null && (gHostTransItem.getQtyMrb().longValue() > 0 || gHostTransItem.getQtyMrb().longValue() < 0)) {
+                    //No need to process GHostTransRecord with MRB qty (MRB on hold)
+                    //Expectation is to have each row with unique disposition. One row can not have multiple disposition such as ACCEPT/MRB
+                    gHostTransItem.setTranstat("C");
+                    gHostTransDAO.saveOrUpdateGHostTrans(gHostTransItem, false);
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                            "Skipping MRB disposition transactions", logs);
+                } else if ((transactionOption == 1 || (transactionOption == 0) )
                         && !anyQtyHasNegativeValue(agentInfo, gHostTransItem, logId, logs)
                         && "F".equals(gBusinessUnit.getOraMaterialLotTransaction())
                         && "F".equals(gBusinessUnit.getOraRiSerialTrans())) {

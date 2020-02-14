@@ -1,5 +1,6 @@
-// LINT_TAG D272DA5656163DF75781C3079FF922175B208F5300BC7D71053A5C0906E33E77
+// LINT_TAG 299FE17F8FFD00587ABEBA9CD8AC30DC07125A363DE97B9302C5E16A0F2DD33E
 package com.tiptech.tipqadatamodel.dao;
+import com.tiptech.tipqadatamodel.dao.BaseDAO.QueryCondition;
 import com.tiptech.tipqadatamodel.domain.StgPersonnel;
 import com.tiptech.tipqadatamodel.domain.TmPersonnel;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
@@ -7,6 +8,8 @@ import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.util.ArrayList;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -24,7 +27,7 @@ import java.util.Objects;
 @Repository(value = "StgPersonnelDAO")
 
 @Transactional
-public class StgPersonnelDAO {
+public class StgPersonnelDAO extends BaseDAO{
     final static Logger logger = LogManager.getLogger(StgPersonnelDAO.class);
 
     @Autowired
@@ -113,21 +116,19 @@ public class StgPersonnelDAO {
         return  stgPersonnelList;
     }
 
-    @Transactional
-    public TmPersonnel getTmPersonnel(String loginid, String personnelId) throws Exception {
-
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(TmPersonnel.class);
-
-        cr.add(Restrictions.eq("loginid", loginid));
-        cr.add(Restrictions.eq("personnelId", personnelId));
-
-        TmPersonnel tmPersonnel = (TmPersonnel) cr.uniqueResult();
-        if (Objects.isNull(tmPersonnel)) {
+    public TmPersonnel getTmPersonnel(String loginid, String personnelId) throws Exception{
+        List<QueryCondition> conditions = new ArrayList();
+        if(!StringHelper.isNullorEmpty(loginid)) {
+            conditions.add(new QueryCondition(ConditionType.EQ, "loginid", loginid));
+        } else {
+            conditions.add(new QueryCondition(ConditionType.NULL, "loginid", null));
+        }
+        conditions.add(new QueryCondition(ConditionType.EQ, "personnelId", personnelId));
+        TmPersonnel tmPersonnel = (TmPersonnel) querySingle(TmPersonnel.class, conditions);
+        if(Objects.isNull(tmPersonnel)) {
             tmPersonnel = new TmPersonnel();
             tmPersonnel.setRStatus("A");
         }
         return tmPersonnel;
-
     }
 }
