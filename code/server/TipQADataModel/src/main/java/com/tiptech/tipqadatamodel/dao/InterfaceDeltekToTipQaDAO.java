@@ -1,4 +1,4 @@
-// LINT_TAG B2AEB6A31943E15E53571627ACAE44C58B9E9C121FC65393A3D6E94F76ACEABA
+// LINT_TAG D73E82A45B674351CEFF8623F847FC3717A3B9D8BF420892F7279D69D3D3E255
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3225,6 +3225,11 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     stgWorkCenter.setHostOrganization(StringHelper.getStringValueFromQueryResult(queryResult[1]));
                     stgWorkCenter.setHostLastModifiedDate(hostRecordDate);
+                    stgWorkCenter.setHostLastImportDate(dateUtils.getCurrentDBDate());
+                    stgWorkCenter.setBusinessUnit(agentInfo.getBusinessUnit());
+                    stgWorkCenter.setrStatus("A");
+                    stgWorkCenter.setTransType("A");
+                    stgWorkCenter.setHostMrpType(agentInfo.getMrpType());
 
                     stgWorkCenter.setWorkCenter(StringHelper.getStringValueFromQueryResult(queryResult[4]));
                     stgWorkCenter.setWcDesc(StringHelper.getStringValueFromQueryResult(queryResult[5]));

@@ -9681,4 +9681,4 @@ DUPLICATE_CA_TYPE_TO_CA_REL = A duplicate CA Type to Corrective Action Relations
 DUPLICATE_CA_TYPE_TO_DEFECT_LOC_REL = A duplicate CA Type to Defect Location Relationship already exists. Please select a different relationship.
 MOTD_UNCHECK_ALL = Uncheck All
 QUAL_USES_DATE_REC = Base quality ratings on Received Date   (Default is Completed Date)
-CA_DESC_REQUIRED=Descrepancy Description required and found empty for letter
+CA_DESC_REQUIRED=Discrepancy Description required and found empty for letter

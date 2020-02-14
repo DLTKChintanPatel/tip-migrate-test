@@ -1,4 +1,4 @@
-// LINT_TAG F467AFF32060C3FBE82CEE8D5F044EC60FF4340185BF0280E115A5010636BBD
+// LINT_TAG 22DA4136D941AD6D7CC7D7F854B2E199012ED7D4A487F29CB31F7AEAF17AD30D
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5622,10 +5622,6 @@ public class ReceivingInspectionService {
     
     private void saveGHostTrans ( RiRecord riRecord, List<RiTransact> transactList, RiRecord oldRecord ) throws IllegalAccessException, InvocationTargetException, Exception {
         GBusinessUnit bu = businessUnitDao.getGBusinessUnit(riRecord.getBusinessUnit());
-        List<String> buList = new ArrayList<String>();
-        buList.add(riRecord.getBusinessUnit());
-        long gHostTransPk = 0;
-        
         List<InterfaceProfileToBuDTO> webInterfaceProfiles = interfaceDAO.getInterfaceProfilesForList(MRP_TYPE.getAllMRPTypes());
         
         if((webInterfaceProfiles.isEmpty() && isNullorEmpty(bu.getInterfaceType())) || "F".equals(riRecord.getFromHost()) || !"T".equals(riRecord.getInspRequired()) ||
@@ -5640,6 +5636,51 @@ public class ReceivingInspectionService {
             ((oldRecord.getQtyDestroyed() == null) ? (riRecord.getQtyDestroyed() == null || riRecord.getQtyDestroyed().compareTo(BigDecimal.ZERO) == 0) : (oldRecord.getQtyDestroyed().compareTo(riRecord.getQtyDestroyed()) == 0) )) {
             return;
         }
+        
+        BigDecimal riRecordQtyAccepted = !isNull(riRecord.getQtyAccepted()) ? riRecord.getQtyAccepted() : BigDecimal.ZERO;
+        BigDecimal riRecordQtyRejected = !isNull(riRecord.getQtyRejected()) ? riRecord.getQtyRejected() : BigDecimal.ZERO;
+        BigDecimal riRecordQtyMrb = !isNull(riRecord.getQtyMrb()) ? riRecord.getQtyMrb() : BigDecimal.ZERO;
+        BigDecimal riRecordQtyScrap = !isNull(riRecord.getQtyScrap()) ? riRecord.getQtyScrap() : BigDecimal.ZERO;
+        BigDecimal riRecordQtyDestroyed = !isNull(riRecord.getQtyDestroyed()) ? riRecord.getQtyDestroyed() : BigDecimal.ZERO;
+        
+        if(!isNull(oldRecord.getQtyAccepted())) {
+            riRecordQtyAccepted = riRecordQtyAccepted.subtract(oldRecord.getQtyAccepted());
+        }
+        if(!isNull(oldRecord.getQtyRejected())) {
+            riRecordQtyRejected = riRecordQtyRejected.subtract(oldRecord.getQtyRejected());
+        } 
+        if(!isNull(oldRecord.getQtyMrb())) {
+            riRecordQtyMrb = riRecordQtyMrb.subtract(oldRecord.getQtyMrb());
+        } 
+        if(!isNull(oldRecord.getQtyScrap())) {
+            riRecordQtyScrap = riRecordQtyScrap.subtract(oldRecord.getQtyScrap());
+        } 
+        if(!isNull(oldRecord.getQtyDestroyed())) {
+            riRecordQtyDestroyed = riRecordQtyDestroyed.subtract(oldRecord.getQtyDestroyed());
+        }
+        
+        //Insert each disposition into seperate row of G_HOST_TRANS
+        if(riRecordQtyAccepted.compareTo(BigDecimal.ZERO) != 0) {
+            saveGHostTables(riRecordQtyAccepted, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu);
+        }
+        if(riRecordQtyRejected.compareTo(BigDecimal.ZERO) != 0) {
+            saveGHostTables(BigDecimal.ZERO, riRecordQtyRejected, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu);
+        }
+        if(riRecordQtyMrb.compareTo(BigDecimal.ZERO) != 0) {
+            saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, riRecordQtyMrb, BigDecimal.ZERO, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu);            
+        }
+        if(riRecordQtyScrap.compareTo(BigDecimal.ZERO) != 0) {
+            saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecordQtyScrap, BigDecimal.ZERO, riRecord, transactList, oldRecord, webInterfaceProfiles, bu);            
+        }
+        if(riRecordQtyDestroyed.compareTo(BigDecimal.ZERO) != 0) {
+            saveGHostTables(BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, BigDecimal.ZERO, riRecordQtyDestroyed, riRecord, transactList, oldRecord, webInterfaceProfiles, bu);            
+        }
+    }
+    
+    public void saveGHostTables (BigDecimal riRecordQtyAccepted, BigDecimal riRecordQtyRejected, BigDecimal riRecordQtyMrb, BigDecimal riRecordQtyScrap, BigDecimal riRecordQtyDestroyed, RiRecord riRecord, List<RiTransact> transactList, RiRecord oldRecord, List<InterfaceProfileToBuDTO> webInterfaceProfiles, GBusinessUnit bu) throws IllegalAccessException, InvocationTargetException, Exception {
+        List<String> buList = new ArrayList<String>();
+        long gHostTransPk = 0;
+        buList.add(riRecord.getBusinessUnit());
         GHostTrans gHostTrans = null;
         gHostTrans = new GHostTrans();
         String[] propertiesToIgnore = new String[] { "hostPoKey", "lineNumber", "useInvtAbbrv", "origLotQty" };
@@ -5655,36 +5696,11 @@ public class ReceivingInspectionService {
         gHostTrans.setOpControlManufacturing( "F" );
         gHostTrans.setOpControlOsp( "F" );
 //        gHostTrans.setOrigLotQty(riRecord.getLotQty());
-        BigDecimal riRecordQtyAccepted = !isNull(riRecord.getQtyAccepted()) ? riRecord.getQtyAccepted() : BigDecimal.ZERO;
-        BigDecimal riRecordQtyRejected = !isNull(riRecord.getQtyRejected()) ? riRecord.getQtyRejected() : BigDecimal.ZERO;
-        BigDecimal riRecordQtyMrb = !isNull(riRecord.getQtyMrb()) ? riRecord.getQtyMrb() : BigDecimal.ZERO;
-        BigDecimal riRecordQtyScrap = !isNull(riRecord.getQtyScrap()) ? riRecord.getQtyScrap() : BigDecimal.ZERO;
-        BigDecimal riRecordQtyDestroyed = !isNull(riRecord.getQtyDestroyed()) ? riRecord.getQtyDestroyed() : BigDecimal.ZERO;
-        if(!isNull(oldRecord.getQtyAccepted())) {
-            gHostTrans.setQtyAccepted(riRecordQtyAccepted.subtract(oldRecord.getQtyAccepted()));
-        } else {
-            gHostTrans.setQtyAccepted(riRecordQtyAccepted);
-        }
-        if(!isNull(oldRecord.getQtyRejected())) {
-            gHostTrans.setQtyRejected(riRecordQtyRejected.subtract(oldRecord.getQtyRejected()));
-        } else {
-            gHostTrans.setQtyRejected(riRecordQtyRejected);
-        }
-        if(!isNull(oldRecord.getQtyMrb())) {
-            gHostTrans.setQtyMrb(riRecordQtyMrb.subtract(oldRecord.getQtyMrb()));
-        } else {
-            gHostTrans.setQtyMrb(riRecordQtyMrb);
-        }
-        if(!isNull(oldRecord.getQtyScrap())) {
-            gHostTrans.setQtyScrap(riRecordQtyScrap.subtract(oldRecord.getQtyScrap()));
-        } else {
-            gHostTrans.setQtyScrap(riRecordQtyScrap);
-        }
-        if(!isNull(oldRecord.getQtyDestroyed())) {
-            gHostTrans.setQtyDestroyed(riRecordQtyDestroyed.subtract(oldRecord.getQtyDestroyed()));
-        } else {
-            gHostTrans.setQtyDestroyed(riRecordQtyDestroyed);
-        }
+        gHostTrans.setQtyAccepted(riRecordQtyAccepted);
+        gHostTrans.setQtyRejected(riRecordQtyRejected);
+        gHostTrans.setQtyMrb(riRecordQtyMrb);
+        gHostTrans.setQtyScrap(riRecordQtyScrap);
+        gHostTrans.setQtyDestroyed(riRecordQtyDestroyed);
         gHostTrans.setPersonnelId(userDAO.getPersonnelId(riRecord.getInspBy()));
         gHostTrans.setInspId( riRecord.getRisn() );
         gHostTrans.setDateModified( dateUtils.getCurrentSQLDate() );
