@@ -2393,6 +2393,15 @@ class CaIdentificationController extends CorrectiveActionController {
                     //Need to show warning when user wants to navigate to different screen without creating a CA
                     if (!this.isFromCaUIConfig && ((this.caRecord && !this.caRecord.casn) ||  this.domain.getIsCaUpdating()) && !this.continueWithoutSaving) {
                         this.goingToStateWithoutSaving = super.getGoingToState();
+                        if (this.goingToStateWithoutSaving == "app.correctiveaction.cadiscrepancy" && this.caRecord.caStatus && (this.caRecord.caStatus == "NA" || this.caRecord.caStatus == "NEW")) {
+                            if (this.validateRequiredFields()) {
+                                this.saveData();
+                                break;
+                            }
+                            //keeps from having duplicate warning messages.
+                            event.preventDefault();
+                            break;
+                        }
                         event.preventDefault();
                         doLogout = false;
                         this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
@@ -3065,7 +3074,7 @@ class CaIdentificationController extends CorrectiveActionController {
             !this.caLinkedDocumentModified &&
             this.domain.getCaPwadmin() && this.domain.getCaPwadmin().allowEditCaAssocDocs === "T" &&
             this.caRecord &&
-            (this.caRecord.caStatus == 'NEW' || this.caRecord.caStatus == 'NA') &&
+            (this.caRecord.caStatus == 'NEW' || this.caRecord.caStatus == 'NA' || (this.canEditWithoutReverse && this.caType.editAssocDocsWoReverse === "T")) &&
             !this.isStatusViewOnly) {
             let row = this.getCurrentCaLinkedDocument();
             if (row) {
@@ -3083,7 +3092,7 @@ class CaIdentificationController extends CorrectiveActionController {
             return false;
         } else {
             return (
-                this.caRecord && (this.caRecord.caStatus == 'NEW' || this.caRecord.caStatus == 'NA') &&
+                this.caRecord && (this.caRecord.caStatus == 'NEW' || this.caRecord.caStatus == 'NA' || (this.canEditWithoutReverse && this.caType.editAssocDocsWoReverse === "T")) &&
                 this.domain.getCaPwadmin() && this.domain.getCaPwadmin().allowEditCaAssocDocs === "T" &&
                 this.caLinkedDocumentModified &&
                 !this.isStatusViewOnly &&
@@ -3499,7 +3508,8 @@ class CaIdentificationController extends CorrectiveActionController {
         let row = this.getFilteredCaLinkedDocumentData()[rowIndex];
         if ((!this.caLinkedDocumentModified || row.caLinkedDocumentsPk === this.caLinkedDocumentModifiedRow.caLinkedDocumentsPk) &&
            (row.modLinkFrom != this.caRecord.modLinkFrom || row.modLinkSn != this.caRecord.modLinkSn) &&
-           (this.caRecord.caStatus == 'NEW' || this.caRecord.caStatus == 'NA') &&
+           (this.caPwadmin && this.caPwadmin.allowEditCaAssocDocs === 'T' &&
+            (this.caRecord.caStatus == 'NEW' || (this.canEditWithoutReverse && this.caType.editAssocDocsWoReverse))) &&
            row.modLinkFrom) {
             this.findFormRowIndex = rowIndex;
             if (row.modLinkFrom == 'CA') {

@@ -4574,6 +4574,15 @@ class NcIdentificationController extends NonconformanceController {
                         //Need to show warning when user wants to navigate to different screen without creating a NC
                         if (!this.isFromNcUIConfig && (this.domain.isNcUpdating || (this.domain.isNcCreating && (this.ncRecord.ncsn == null || this.ncRecord.ncsn == undefined))) && !this.continueWithoutSaving) {
                             this.goingToStateWithoutSaving = super.getGoingToState();
+                            if (this.goingToStateWithoutSaving == "app.nonconformance.ncdiscrepancy" && this.ncRecord.ncStatus && this.ncRecord.ncStatus == "NEW") {
+                                let self = this;
+                                this.validateRequiredFields().then(success => {
+                                    self.saveData();
+                                });
+                                //keeps from having duplicate warning messages.
+                                event.preventDefault();
+                                break;
+                            }
                             event.preventDefault();
                             doLogout = false;
                             this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;

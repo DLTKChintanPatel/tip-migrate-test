@@ -1,4 +1,4 @@
-// LINT_TAG C36606EE59701C0569041A47960DD82DB136BCF7CB7A8C24883664F53FCEAA27
+// LINT_TAG FDD1448EE5F956A953A20E1C5F8694B95A7B09CEA9C4945789997D61EE32AEC7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -307,7 +307,11 @@ class ShopFloorExecutionController extends ComponentController {
                 let message = this.vari[0].WO_STEPS_CHANGED_NOTIFICATION_MESSAGE;
 
                 if (data.forWOInst) {
-                    message = this.vari[0].WO_INSTRUCTION_CHANGED_NOTIFICATION_MESSAGE;
+                    if (data.forApprStatus) {
+                        message = this.vari[0].WO_INSTRUCTION_CHANGED_NOTIFICATION_MESSAGE;
+                    } else {
+                        message = this.vari[0].WO_INSTRUCTION_BEING_CHANGED_NOTIFICATION_MESSAGE;
+                    }
                     message = message.replace('%step%', data.operationStep);
                 } else if (data.forApprStatus) {
                     message = this.vari[0].WO_CHANGED_NOTIFICATION_MESSAGE;
