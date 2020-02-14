@@ -163,25 +163,25 @@
                 <ul class="nav nav-tabs" role="tablist">
                     <li id="exportLicenseTab" role="presentation" class="tablinks active" onclick="openTab(event, 'auditExportLicense')">
                         <a id="mtffresult" ng-attr-title="{{vm.vari[0].EXPORT_LICENSE}}" class="inner_tab wrap-lablel "
-                            aria-controls="">
+                            aria-controls="" ng-click = "vm.auditSubTabChanged('exportLicense')">
                             {{vm.vari[0].EXPORT_LICENSE}}
                         </a>
                     </li>
                     <li id="partNumberRelTab" role="presentation" class="tablinks" onclick="openTab(event, 'auditTrailPartNumRel')">
                         <a id="mtffopnote" ng-attr-title="{{vm.vari[0].PART_NUMBER_RELATION}}" class="inner_tab wrap-lablel "
-                            aria-controls="">
+                            aria-controls="" ng-click = "vm.auditSubTabChanged('partNumRel')">
                             {{vm.vari[0].PART_NUMBER_RELATION}}
                         </a>
                     </li>
                     <li id="loginIdRelTab" role="presentation" class="tablinks" onclick="openTab(event, 'auditTrailLoginIdRel')">
-                        <a id="mtffrtraceability" ng-attr-title="{{vm.vari[0].LOGIN_ID_RELATION}}" ng-click="vm.refreshTcGrid()"
+                        <a id="mtffrtraceability" ng-attr-title="{{vm.vari[0].LOGIN_ID_RELATION}}" ng-click="vm.refreshTcGrid(); vm.auditSubTabChanged('loginIdRel')"
                             class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.vari[0].LOGIN_ID_RELATION}}
                         </a>
                     </li>
                     <li id="countryCodeRelTab" role="presentation" class="tablinks" onclick="openTab(event, 'auditTrailCountryCodeRel')">
                         <a id="mtffquery" ng-attr-title="{{vm.vari[0].COUNTRY_CODE_REL}}" class="inner_tab wrap-lablel "
-                            aria-controls="">
+                            aria-controls="" ng-click = "vm.auditSubTabChanged('countryCodeRel')">
                             {{vm.vari[0].COUNTRY_CODE_REL}}
                         </a>
                     </li>
@@ -189,8 +189,12 @@
                 <div id="auditExportLicense" class="tabcontent" style="display: block;">
                     <div class="row margin-btn-rows">
                         <div class="col-sm-12" style="height: 300px">
-                            <tipgrid gridcontainer="vm.auditExportLicenseGridContainer" gridconfig="vm.auditExportLicenseGridConfig"
-                                results="vm.auditExportLicenseGridData" pagescope="vm">
+                            <tipgrid 
+                                gridcontainer="vm.auditExportLicenseGridContainer" 
+                                gridconfig="vm.auditExportLicenseGridConfig"
+                                stategenericname="vm.auditExportLicenseGridGenericeName" 
+                                results="vm.auditExportLicenseGridData" 
+                                pagescope="vm">
                             </tipgrid>
                         </div>
                     </div>
@@ -209,15 +213,23 @@
                 <div id="auditTrailPartNumRel" class="tabcontent" style="display: none;">
                     <div class="row margin-btn-rows">
                         <div class="col-sm-12" style="height: 300px">
-                            <tipgrid gridcontainer="vm.auditUpperPartNumRelListGridContainer" gridconfig="vm.auditUpperPartNumRelListGridConfig"
-                                results="vm.auditUpperPartNumRelList" pagescope="vm">
+                            <tipgrid 
+                                gridcontainer="vm.auditUpperPartNumRelListGridContainer" 
+                                gridconfig="vm.auditUpperPartNumRelListGridConfig"
+                                stategenericname ="vm.auditUpperLevelPartNumberGridGridGenericeName"
+                                results="vm.auditUpperPartNumRelList" 
+                                pagescope="vm">
                             </tipgrid>
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-12" style="height: 300px">
-                            <tipgrid gridcontainer="vm.auditLowerPartNumRelListGridContainer" gridconfig="vm.auditLowerPartNumRelListGridConfig"
-                                results="vm.auditLowerPartNumRelList" pagescope="vm">
+                            <tipgrid 
+                                gridcontainer="vm.auditLowerPartNumRelListGridContainer" 
+                                gridconfig="vm.auditLowerPartNumRelListGridConfig"
+                                stategenericname = "vm.auditLowerLevelPartNumberGridGenericName"
+                                results="vm.auditLowerPartNumRelList" 
+                                pagescope="vm">
                             </tipgrid>
                         </div>
                     </div>
@@ -225,8 +237,12 @@
                 <div id="auditTrailLoginIdRel" class="tabcontent" style="display: none;">
                     <div class="row margin-btn-rows">
                         <div class="col-sm-12" style="height: 300px">
-                            <tipgrid gridcontainer="vm.auditLoginIdRelationListGridContainer" gridconfig="vm.auditLoginIdRelationListGridConfig"
-                                results="vm.auditLoginIdRelationListGridData">
+                            <tipgrid 
+                                gridcontainer="vm.auditLoginIdRelationListGridContainer" 
+                                gridconfig="vm.auditLoginIdRelationListGridConfig"
+                                stategenericname ="vm.auditLoginIdRelationGridGridGenericeName"
+                                results="vm.auditLoginIdRelationListGridData"
+                                pagescope = "vm">
                             </tipgrid>
                         </div>
                     </div>
@@ -235,8 +251,12 @@
                 <div id="auditTrailCountryCodeRel" class="tabcontent" style="display: none;">
                     <div class="row margin-btn-rows">
                         <div class="col-sm-12" style="height: 300px">
-                            <tipgrid gridcontainer="vm.auditCountryCodeRelationListGridContainer" gridconfig="vm.auditCountryCodeRelationListGridConfig"
-                                results="vm.auditCountryCodeRelationList" pagescope="vm">
+                            <tipgrid 
+                                gridcontainer="vm.auditCountryCodeRelationListGridContainer" 
+                                gridconfig="vm.auditCountryCodeRelationListGridConfig"
+                                stategenericname="vm.auditCountryCodeRelationGridGenericeName"
+                                results="vm.auditCountryCodeRelationList" 
+                                pagescope="vm">
                             </tipgrid>
                         </div>
                     </div>

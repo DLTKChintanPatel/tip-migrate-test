@@ -43,7 +43,8 @@
     <fieldset class="scheduler-border">
         <legend class="scheduler-border">{{ vm.vari[0].MOTD_APPLIES_TO}}</legend>
         <div class="row margin-btn-rows">
-            <button class="btn" title="{{vm.vari[0].MOTD_CHECK_ALL}}" ng-click="vm.checkAll()">{{vm.vari[0].MOTD_CHECK_ALL}}</button>     
+            <button class="btn" title="{{vm.vari[0].MOTD_CHECK_ALL}}" ng-hide="!vm.domain.queryData.toggledCheck" ng-click="vm.checkAll()">{{vm.vari[0].MOTD_CHECK_ALL}}</button>     
+            <button class="btn" title="{{vm.vari[0].MOTD_UNCHECK_ALL}}" ng-hide="vm.domain.queryData.toggledCheck" ng-click="vm.uncheckAll()">{{vm.vari[0].MOTD_UNCHECK_ALL}}</button> 
         </div>
         <div class="row margin-btn-rows">
             <div class="col-sm-2">

@@ -10,7 +10,7 @@
         </div>
         <div class="col-sm-5 col-md-3 col-lg-3">
             <select class="form-control" ng-disabled="vm.popupCodeSetupDataEdited == true" ng-model="vm.currentSelectedPopupName" ng-change="vm.updatePopupName()"
-                ng-options="item.formDesc for item in vm.gDllFormsData"></select>
+                ng-options="item.formDesc for item in vm.listOfPopupForms"></select>
         </div>
         <div class="col-md-6">
             <label>
