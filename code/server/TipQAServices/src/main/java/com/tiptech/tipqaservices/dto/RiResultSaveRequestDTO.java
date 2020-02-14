@@ -35,6 +35,10 @@ public class RiResultSaveRequestDTO extends RequestDTO {
     private List<String> userAcceptedWarnings;
     
     private boolean updatedQtyFromNc;
+    
+    // For NC to RI Closing only
+    private Boolean userAcceptedAllWarnings;
+    private Boolean isFromNC;
 
     public RiResultSaveRequestDTO() {
     }
@@ -142,6 +146,24 @@ public class RiResultSaveRequestDTO extends RequestDTO {
     public void setUserAcceptedWarnings(List<String> userAcceptedWarnings) {
         this.userAcceptedWarnings = userAcceptedWarnings;
     }
+
+    public Boolean getUserAcceptedAllWarnings() {
+        return userAcceptedAllWarnings;
+    }
+
+    public void setUserAcceptedAllWarnings(Boolean userAcceptedAllWarnings) {
+        this.userAcceptedAllWarnings = userAcceptedAllWarnings;
+    }
+
+    public Boolean getIsFromNC() {
+        return isFromNC;
+    }
+
+    public void setIsFromNC(Boolean isFromNC) {
+        this.isFromNC = isFromNC;
+    }
+    
+    
 
     @Override
     protected StringBuffer validateMsg() {
