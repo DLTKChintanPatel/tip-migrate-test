@@ -1,4 +1,4 @@
-// LINT_TAG 8E0E77066811F59740989EFBF2AC8B3CC0D53F1366AD853E4ED15214BBE215CF
+// LINT_TAG 61AA01B3C424A1CF7AA44D5DD47E174C18294B1C81246BFDF5C3378DA52CE22E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -606,8 +606,12 @@ public class InterfaceCronsService extends InterfaceERPService {
                                     try {
                                         emailResponse = notificationTemplateService.writeEmailRecordForCa(correctRecord, templateDescription, null, false, false); 
                                         if(emailResponse != null && emailResponse.isSentSuccess()){
-                                            correctRecord.setNextEscDate(dateEscalationDue);
-                                            correctRecord.setLastEscLoginid(emailResponse.getLastSuccessfulSentId().getLoginid());
+                                            if(emailResponse.getLastSuccessfulSentId() != null) {
+                                                correctRecord.setNextEscDate(dateEscalationDue);
+                                                correctRecord.setLastEscLoginid(emailResponse.getLastSuccessfulSentId().getLoginid());
+                                            } else {
+                                                clearEscFieldsForCA(correctRecord);
+                                            }
                                             correctRecord.setRevision(correctRecord.getRevision() + 1);
                                             correctRecord.setDateModified(new Date());
                                             correctRecord.setWhoModified("system");
