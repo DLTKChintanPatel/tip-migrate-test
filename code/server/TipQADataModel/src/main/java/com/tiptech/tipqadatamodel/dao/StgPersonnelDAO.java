@@ -1,4 +1,4 @@
-// LINT_TAG D272DA5656163DF75781C3079FF922175B208F5300BC7D71053A5C0906E33E77
+// LINT_TAG 299FE17F8FFD00587ABEBA9CD8AC30DC07125A363DE97B9302C5E16A0F2DD33E
 package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.dao.BaseDAO.QueryCondition;
 import com.tiptech.tipqadatamodel.domain.StgPersonnel;
