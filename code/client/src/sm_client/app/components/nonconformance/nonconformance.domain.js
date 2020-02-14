@@ -28,6 +28,20 @@ class NonconformanceDomain {
         this.currentSelectedLetter = "";
         this.currentSelectedLine = "";
         this.ncTypeObject = null;
+        this.displayLabelID = {
+            "supplier":     'SUPPLIER',
+            "siteCode":     'SITE_CODE',
+            "manufacturer": 'MANUFACTURER',
+            "location":     'LOCATION_CODE',
+            "factoryCode":  'FACTORY_CODE',
+            "programCode":  'PROGRAM_CODE',
+            "wdsProject":   'PROJECT',
+            "contract":     'CONTRACT',
+            "poNumber":     'PO_NUMBER',
+            "partFamily":   'PART_FAMILY',
+            "partRevision": 'PART_REVISION',
+            "lotResult":    'INSPECTORS_REMARKS'
+        };
     }
 
     dumpToLog () {
@@ -55,6 +69,7 @@ class NonconformanceDomain {
         this.currentSelectedLetter = "";
         this.currentSelectedLine = "";
         this.ncTypeObject = null;
+        this.failedLinkedRecMessage = "";
         this.clearMemoText();
     }
 
