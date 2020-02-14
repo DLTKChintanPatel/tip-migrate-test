@@ -1,4 +1,4 @@
-// LINT_TAG 22DA4136D941AD6D7CC7D7F854B2E199012ED7D4A487F29CB31F7AEAF17AD30D
+// LINT_TAG 9B89D253081FE4BCB1D7AB113B3AB642D9217C6EDB4F63F9BC46CFA85537300B
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1622,6 +1622,7 @@ public class ReceivingInspectionService {
     private String validateByPartTrace(List<RiTransact> tList, GItemMaster part) {
         StringBuilder fkey = new StringBuilder(256);
         boolean found = true;
+        tList = !isNull(tList) ? tList : new ArrayList<>();
         if(part != null) {
             if("T".equals(part.getTraceBySerialNumber())) {
                 found = true;
@@ -2055,28 +2056,74 @@ public class ReceivingInspectionService {
         Date now = dateUtils.getCurrentDBDate();
 
         boolean doSave = false;
-        if(req.isInitialize()) {
-            doSave = true;
-            //validate the values passed in
-            String message = validateInitialization(session, riSetup, riRecord, req, itemMaster);
-            if(StringUtils.isNotEmpty(message)) {
-                response.setMessage(message);
-                return response;
+        if(req.isInitialize() || req.isPreview()) {
+            doSave = req.isInitialize();
+            
+            if(req.isPreview()) {
+                RiRecord newRiRecord = new RiRecord();
+                copyProperties(riRecord, newRiRecord);
+                riRecord = newRiRecord;
+                
+                if (StringUtils.isNotEmpty(req.getReceiverNum()) && !StringUtils.equals(riRecord.getReceiverNum(), req.getReceiverNum())) {
+                    riRecord.setReceiverNum(req.getReceiverNum());
+                }
+                if (StringUtils.isNotEmpty(req.getPartNumber()) && !StringUtils.equals(riRecord.getPartNumber(), req.getPartNumber())) {
+                    riRecord.setPartNumber(req.getPartNumber());
+                }
+                if (StringUtils.isNotEmpty(req.getCommRefNum()) && !StringUtils.equals(riRecord.getCommRefNum(), req.getCommRefNum())) {
+                    riRecord.setCommRefNum(req.getPartNumber());
+                }
+                if (StringUtils.isNotEmpty(req.getPartGroup()) && !StringUtils.equals(riRecord.getPartGroup(), req.getPartGroup())) {
+                    riRecord.setPartGroup(req.getPartGroup());
+                }
+                if (StringUtils.isNotEmpty(req.getPoNumber()) && !StringUtils.equals(riRecord.getPoNumber(), req.getPoNumber())) {
+                    riRecord.setPoNumber(req.getPoNumber());
+                }
+                if (StringUtils.isNotEmpty(req.getLineNumber()) && !StringUtils.equals(!isNull(riRecord.getLineNumber()) ? riRecord.getLineNumber().toString() : "", req.getLineNumber())) {
+                    try {
+                        riRecord.setLineNumber(Long.valueOf(req.getLineNumber()));
+                    } catch (Exception e) {
+                    }
+                }
+                if (StringUtils.isNotEmpty(req.getPartFamily()) && !StringUtils.equals(riRecord.getPartFamily(), req.getPartFamily())) {
+                    riRecord.setPartFamily(req.getPartFamily());
+                }
+                if (StringUtils.isNotEmpty(req.getLotQty()) && !StringUtils.equals(!isNull(riRecord.getLotQty()) ? riRecord.getLotQty().toString() : "", req.getLotQty())) {
+                    try {
+                        riRecord.setLotQty(new BigDecimal(req.getLotQty()));
+                    } catch (Exception e) {
+                    }
+                }
+                if (StringUtils.isNotEmpty(req.getCustomerNumber()) && !StringUtils.equals(riRecord.getCustomerNumber(), req.getCustomerNumber())) {
+                    riRecord.setCustomerNumber(req.getCustomerNumber());
+                }
+                if (StringUtils.isNotEmpty(req.getWarehouse()) && !StringUtils.equals(riRecord.getWarehouse(), req.getWarehouse())) {
+                    riRecord.setWarehouse(req.getWarehouse());
+                }
             }
+            
+            if(req.isInitialize()) {
+                //validate the values passed in
+                String message = validateInitialization(session, riSetup, riRecord, req, itemMaster);
+                if (StringUtils.isNotEmpty(message)) {
+                    response.setMessage(message);
+                    return response;
+                }
 
-            //validate the serial numbers passed in
-            if(!"T".equals(req.getReinspect()) && !"N".equals(riSetup.getCheckDupPnSn())) {
-                List<String> serialNumbers = getSerialList(req.getSerialList());
-                if(serialNumbers != null && !serialNumbers.isEmpty()) {
-                    List<RiTransact> curList = receivingDAO.getRiTransactForList(session, riRecord.getPartNumber(), buList, riRecord.getReceiverNum(), serialNumbers);
+                //validate the serial numbers passed in
+                if (!"T".equals(req.getReinspect()) && !"N".equals(riSetup.getCheckDupPnSn())) {
+                    List<String> serialNumbers = getSerialList(req.getSerialList());
+                    if (serialNumbers != null && !serialNumbers.isEmpty()) {
+                        List<RiTransact> curList = receivingDAO.getRiTransactForList(session, riRecord.getPartNumber(), buList, riRecord.getReceiverNum(), serialNumbers);
 
-                    if(!curList.isEmpty()) {
-                        if("M".equals(riSetup.getCheckDupPnSn())) {
-                            response.setMessage("DUP_SN_FOR_INSPECT_WARN");
-                        } else {
-                            response.setMessage("DUP_SN_FOR_INSPECT");
+                        if (!curList.isEmpty()) {
+                            if ("M".equals(riSetup.getCheckDupPnSn())) {
+                                response.setMessage("DUP_SN_FOR_INSPECT_WARN");
+                            } else {
+                                response.setMessage("DUP_SN_FOR_INSPECT");
+                            }
+                            return response;
                         }
-                        return response;
                     }
                 }
             }
@@ -2134,23 +2181,27 @@ public class ReceivingInspectionService {
             if("T".equals(riRecord.getFromHost())) {
                 riRecord.setHostInspId(riRecord.getHostInspId() == null ? 1L : riRecord.getHostInspId() + 1);
             }
-            receivingDAO.saveRiRecord(session, riRecord);
+            if (doSave) {
+                receivingDAO.saveRiRecord(session, riRecord);
 
-            List<RiSubTierAssociation> riSubTierAssociations = req.getRiSubTierAssociations();
-            if(riSubTierAssociations != null && riSubTierAssociations.size() > 0) {
-                SaveRiSubTierAssociationRequestDTO saveRiSubTierAssociation = new SaveRiSubTierAssociationRequestDTO();
-                saveRiSubTierAssociation.setRiSubTierAssociations(req.getRiSubTierAssociations());
-                saveRiSubTierAssociation.setRiRecordPk(riRecord.getRiRecordPk());
-                saveRiSubTierAssociation.setRiRecordRevision(riRecord.getRevision());
-                SaveRiSubTierAssociation(saveRiSubTierAssociation);
-            }
-            
-            for(RiTransact rt : req.getSerialList()) {
-                if(rt.getRiTransactPk() != 0) {
-                    transactMinInfo(rt, riRecord);
+                List<RiSubTierAssociation> riSubTierAssociations = req.getRiSubTierAssociations();
+                if (riSubTierAssociations != null && riSubTierAssociations.size() > 0) {
+                    SaveRiSubTierAssociationRequestDTO saveRiSubTierAssociation = new SaveRiSubTierAssociationRequestDTO();
+                    saveRiSubTierAssociation.setRiSubTierAssociations(req.getRiSubTierAssociations());
+                    saveRiSubTierAssociation.setRiRecordPk(riRecord.getRiRecordPk());
+                    saveRiSubTierAssociation.setRiRecordRevision(riRecord.getRevision());
+                    SaveRiSubTierAssociation(saveRiSubTierAssociation);
                 }
-                rt.setWhoResp(userInfo.getLoginId());
-                riTransactDAO.saveRiTransact(session, rt);
+
+
+                for (RiTransact rt : req.getSerialList()) {
+                    if (rt.getRiTransactPk() != 0) {
+                        transactMinInfo(rt, riRecord);
+                    }
+
+                    rt.setWhoResp(userInfo.getLoginId());
+                    riTransactDAO.saveRiTransact(session, rt);
+                }
             }
         }
 
@@ -2291,6 +2342,7 @@ public class ReceivingInspectionService {
                         critRec.setAttachmentGrp(dto.getAttachmentGrp());
                         critRec.setAttachmentGrpViewable(dto.getAttachmentGrpViewable());
                         critRec.setToleranceType(dto.getToleranceType());
+                        critRec.setFirstarticle(dto.getFirstarticle());
                         
                         recList.add(critRec);
                     }   
