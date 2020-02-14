@@ -1,4 +1,4 @@
-// LINT_TAG 1E30A2273421703BCBBCA46B0B06E7BFAE47F68A70AA035F90114FEDEEE8BFB4
+// LINT_TAG 1650BC418495004AE8A0EA142B2A6DD4AEB0B630C1271B56E225B70630453FC7
 
 'use strict';
 import $log from 'hlog';
@@ -887,7 +887,10 @@ class caDiscrepancyController extends CorrectiveActionController {
                         "casn":         this.caRecord.casn,
                         "businessUnit": this.userData.businessUnit,
                         "loginId":      this.userData.loginId,
-                        "correct":      angular.copy(this.caRecord),
+                        "correct":      {
+                            ...angular.copy(this.caRecord),
+                            "nextEscDate": this.dateToFrmtDate(this.caRecord.nextEscDate)
+                        },
                     };
 
                     params.riskInitiated = this.caLineItem.riskInitiated ? true : false;
