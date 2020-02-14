@@ -876,7 +876,7 @@ public class CorrectiveActionDAO extends BaseDAO {
                 ca.setCostOfQuality(!isNull(item[79]) ? new BigDecimal(((Number)item[79]).toString()) : null);
                 ca.setDetailTaskPlanReq((String) item[80]);
                 ca.setPreventiveAction((String) item[81]);
-                ca.setCorrectiveAction((String) item[82]);
+                ca.setCorrectiveAction((String) (item[82] + ""));
                 ca.setWcaFirstPassYield((String) item[83]);
                 ca.setWcaFirstPassApprovalDate((Date) item[84]);
                 ca.setRcaDefined((String) item[85]);
