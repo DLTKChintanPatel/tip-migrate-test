@@ -1,4 +1,4 @@
-// LINT_TAG 87384A6841EFB9FFEE1B6575A55CBB572A387D0C1FB3B03156E0C78D25394297
+// LINT_TAG 299FE17F8FFD00587ABEBA9CD8AC30DC07125A363DE97B9302C5E16A0F2DD33E
 package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.dao.BaseDAO.QueryCondition;
 import com.tiptech.tipqadatamodel.domain.StgPersonnel;
@@ -101,7 +101,7 @@ public class StgPersonnelDAO extends BaseDAO{
         stgPersonnel.setReceiveRiEmail(stgPersonnel.validate("RECEIVE_RI_EMAIL", stgPersonnel.getReceiveRiEmail(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
         stgPersonnel.setReceiveGtEmail(stgPersonnel.validate("RECEIVE_GT_EMAIL", stgPersonnel.getReceiveGtEmail(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
         stgPersonnel.setErrorMsg(stgPersonnel.validate("ERROR_MSG", stgPersonnel.getErrorMsg(), 23, false, logId, agentInfo, agentLog, currentTime, logs));
-        stgPersonnel.setHostMrpType(stgPersonnel.validate("HOST_MRP_TYPE", stgPersonnel.getHostMrpType(), 10, false, logId, agentInfo, agentLog, currentTime, logs));
+        stgPersonnel.setHostMrpType(stgPersonnel.validate("HOST_MRP_TYPE", stgPersonnel.getHostMrpType(), 20, true, logId, agentInfo, agentLog, currentTime, logs));
     }
 
     public List<StgPersonnel> getStgPersonnelList(String businessUnit) {

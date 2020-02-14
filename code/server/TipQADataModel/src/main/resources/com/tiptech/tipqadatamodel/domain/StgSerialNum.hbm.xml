@@ -20,7 +20,7 @@
           <column name="SERIAL_NUMBER" length="40"/>
         </property>
         <property name="rStatus" type="string">
-          <column name="R_STATUS" length="1" not-null="true"/>
+          <column name="R_STATUS" length="1" not-null="true" default="'A'"/>
         </property>
         <property name="dateCode" type="string">
           <column name="DATE_CODE" length="20"/>
@@ -32,7 +32,7 @@
           <column name="LOT_CODE" length="50"/>
         </property>
         <property name="transType" type="string">
-          <column name="TRANS_TYPE" length="1"/>
+          <column name="TRANS_TYPE" length="1" not-null="true" default="'A'"/>
         </property>
         <property name="heatCode" type="string">
           <column name="HEAT_CODE" length="20"/>
@@ -56,7 +56,7 @@
           <column name="HOST_LAST_IMPORT_DATE" length="8" not-null="true"/>
         </property>
         <property name="hostMrpType" type="string">
-          <column name="HOST_MRP_TYPE" length="20" not-null="true"/>
+          <column name="HOST_MRP_TYPE" length="20" not-null="true" default="'TIPQA'" />
         </property>
         <property name="hostOrganization" type="string">
           <column name="HOST_ORGANIZATION" length="10"/>

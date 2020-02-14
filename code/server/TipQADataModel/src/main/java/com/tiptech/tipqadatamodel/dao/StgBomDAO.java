@@ -1,4 +1,4 @@
-// LINT_TAG 85281C34A0D060CECD796EA86FF5C7956638426D4F58377B66FE3045FC52DAFC
+// LINT_TAG 15325CAAF22EA3E826FD60D7054D517B98974ACABEB93A0B3B4B28711073BD32
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -116,7 +116,7 @@ public class StgBomDAO {
         bomUpper.setTransType(bomUpper.validate("TRANS_TYPE", bomUpper.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
         bomUpper.setWorkOrder(bomUpper.validate("WORK_ORDER", bomUpper.getWorkOrder(), 50, false, logId, agentInfo, agentLog, currentTime, logs));
         bomUpper.setAlternate(bomUpper.validate("ALTERNATE", bomUpper.getAlternate(), 10, false, logId, agentInfo, agentLog, currentTime, logs));
-        bomUpper.setHostMrpType(bomUpper.validate("HOST_MRP_TYPE", bomUpper.getHostMrpType(), 20, false, logId, agentInfo, agentLog, currentTime, logs));
+        bomUpper.setHostMrpType(bomUpper.validate("HOST_MRP_TYPE", bomUpper.getHostMrpType(), 20, true, logId, agentInfo, agentLog, currentTime, logs));
         bomUpper.setHostOrganization(bomUpper.validate("HOST_ORGANIZATION", bomUpper.getHostOrganization(), 10, false, logId, agentInfo, agentLog, currentTime, logs));
 
     }

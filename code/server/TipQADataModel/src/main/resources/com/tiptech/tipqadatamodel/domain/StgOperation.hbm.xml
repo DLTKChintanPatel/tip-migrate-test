@@ -14,14 +14,10 @@
             <column name="BUSINESS_UNIT" length="3" not-null="true"/>
         </property>
         <property name="rStatus" type="string">
-            <column name="R_STATUS" length="1" not-null="true"/>
+            <column name="R_STATUS" length="1" not-null="true" default="'A'"/>
         </property>
         <property name="transType" type="string">
-            <column name="TRANS_TYPE" length="1" not-null="true"/>
-        </property>
-        
-        <property name="organizationId" type="string">
-            <column name="ORGANIZATION_ID" length="10"/>
+            <column name="TRANS_TYPE" length="1" not-null="true" default="'A'"/>
         </property>
         <property name="operationCode" type="string">
             <column name="OPERATION_CODE" length="4" not-null="true"/>
@@ -38,29 +34,23 @@
         <property name="standardOperationId" type="long">
             <column name="STANDARD_OPERATION_ID" precision="10" scale="0"/>
         </property>
-        
-        <property name="lastUpdateDate" type="timestamp">
-            <column name="LAST_UPDATE_DATE" length="8"/>
-        </property>
-        
         <property name="errorCode" type="java.lang.Integer">
             <column name="ERROR_CODE" precision="1" scale="0"/>
         </property>
         <property name="errorMsgClob" type="clob">
             <column name="ERROR_MSG"/>
         </property>
-        <property name="whoModified" type="string">
-            <column length="8" name="WHO_MODIFIED">
-              <comment>Revised By: The Login ID of the person who made the revision.</comment>
-            </column>
-        </property>
-        <property name="dateModified" type="timestamp">
-          <column length="7" name="DATE_MODIFIED">
-            <comment>Date Revised: The date the revision was posted to the system.</comment>
-          </column>
-        </property>
         <property name="hostMrpType" type="string">
             <column name="HOST_MRP_TYPE" length="20" not-null="true" default="'TIPQA'"/>
+        </property>
+        <property name="hostLastModifiedDate" type="timestamp">
+            <column length="7" name="HOST_LAST_MODIFIED_DATE"/>
+         </property>
+        <property name="hostLastImportDate" type="timestamp">
+            <column length="7" name="HOST_LAST_IMPORT_DATE"/>
+        </property>
+        <property name="hostOrganization" type="string">
+            <column length="10" name="HOST_ORGANIZATION"/>
         </property>
     </class>
 

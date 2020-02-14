@@ -19,7 +19,7 @@
         </property>
         <!--status-->
         <property name="supplierStatus" type="string">
-            <column length="20" name="STATUS" not-null="true"/>
+            <column length="20" name="STATUS" not-null="true" default="'A'"/>
         </property>
         <!--statusDescription-->
         <property name="statusDescription" type="string">
@@ -29,7 +29,7 @@
         <!--common-->
         <!--transactionType-->
         <property name="transactionType" type="string">
-            <column length="1" name="TRANS_TYPE" not-null="true">
+            <column length="1" name="TRANS_TYPE" not-null="true" default="'A'">
                 <comment>Transaction Type.A = Add,D = Delete,U = Update</comment>
             </column>
         </property>
@@ -39,7 +39,7 @@
         </property>
         <!--businessUnit-->
         <property name="businessUnit" type="string">
-            <column length="3" name="BUSINESS_UNIT"/>
+            <column length="3" name="BUSINESS_UNIT" not-null="true"/>
         </property>
 
         <!--errorCode-->
@@ -53,7 +53,7 @@
 
         <!--hostImportedAt-->
         <property name="hostImportedAt" type="timestamp">
-            <column length="7" name="HOST_LAST_IMPORT_DATE"/>
+            <column length="7" name="HOST_LAST_IMPORT_DATE" not-null="true" />
         </property>
         <!--hostModifiedAt-->
         <property name="hostModifiedAt" type="timestamp">
@@ -61,7 +61,7 @@
         </property>
         <!--hostMrpType-->
         <property name="hostMrpType" type="string">
-            <column length="20" name="HOST_MRP_TYPE" not-null="true"/>
+            <column length="20" name="HOST_MRP_TYPE" not-null="true" default="'TIPQA'" />
         </property>
         <!--hostOrganization-->
         <property name="hostOrganization" type="string">

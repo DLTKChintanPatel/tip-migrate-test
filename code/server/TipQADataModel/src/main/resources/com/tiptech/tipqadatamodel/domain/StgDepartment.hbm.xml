@@ -22,10 +22,10 @@
             <column name="DEPT_NAME" length="20"/>
         </property>
         <property name="rStatus" type="string">
-            <column name="R_STATUS" length="1" not-null="true"/>
+            <column name="R_STATUS" length="1" not-null="true" default="'A'"/>
         </property>
         <property name="transType" type="string">
-            <column name="TRANS_TYPE" length="1" not-null="true"/>
+            <column name="TRANS_TYPE" length="1" not-null="true" default="'A'"/>
         </property>
         <property name="errorCode" type="java.lang.Integer">
             <column name="ERROR_CODE" precision="1" scale="0"/>
@@ -40,7 +40,7 @@
             <column name="HOST_LAST_IMPORT_DATE" length="8" not-null="true"/>
         </property>
         <property name="hostMrpType" type="string">
-            <column length="20" name="HOST_MRP_TYPE" not-null="true"/>
+            <column length="20" name="HOST_MRP_TYPE" not-null="true" default="'TIPQA'"/>
         </property>
         <property name="hostOrganization" type="string">
             <column length="10" name="HOST_ORGANIZATION"/>

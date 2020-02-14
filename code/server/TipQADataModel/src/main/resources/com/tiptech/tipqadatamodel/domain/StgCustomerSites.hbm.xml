@@ -65,13 +65,13 @@
             <column name="INSTITUTION" length="40"/>
         </property>
         <property name="transType" type="string">
-            <column name="TRANS_TYPE" length="1" not-null="true"/>
+            <column name="TRANS_TYPE" length="1" not-null="true" default="'A'"/>
         </property>
         <property name="rStatus" type="string">
-            <column name="R_STATUS" length="1" not-null="true"/>
+            <column name="R_STATUS" length="1" not-null="true" default="'A'"/>
         </property>
         <property name="useForComplaintReport" type="string">
-            <column name="USE_FOR_COMPLAINT_REPORT" length="1" not-null="true"/>
+            <column name="USE_FOR_COMPLAINT_REPORT" length="1" not-null="true" default="'F'"/>
         </property>
         <property name="address5" type="string">
             <column name="ADDRESS5" length="240"/>

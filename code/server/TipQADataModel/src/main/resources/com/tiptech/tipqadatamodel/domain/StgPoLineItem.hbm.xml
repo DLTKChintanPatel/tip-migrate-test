@@ -53,7 +53,7 @@
             <column name="SUPPLIER_PART_NUMBER" length="50"/>
         </property>
         <property name="poLineStatus" type="string">
-            <column name="PO_LINE_STATUS" length="1" not-null="true"/>
+            <column name="PO_LINE_STATUS" length="1" not-null="true" default="'O'"/>
         </property>
         <property name="inspRequired" type="string">
             <column name="INSP_REQUIRED" length="1"/>
@@ -77,10 +77,10 @@
             <column name="PRIORITY_RATING" length="30"/>
         </property>
         <property name="rStatus" type="string">
-            <column name="R_STATUS" length="1" not-null="true"/>
+            <column name="R_STATUS" length="1" not-null="true" default="'A'"/>
         </property>
         <property name="transType" type="string">
-            <column name="TRANS_TYPE" length="1" not-null="true"/>
+            <column name="TRANS_TYPE" length="1" not-null="true" default="'A'"/>
         </property>
         <property name="errorCode" type="java.lang.Integer">
             <column name="ERROR_CODE" precision="1" scale="0"/>
@@ -89,7 +89,7 @@
             <column name="ERROR_MSG"/>
         </property>
         <property name="hostMrpType" type="string">
-            <column name="HOST_MRP_TYPE" length="12"/>
+            <column name="HOST_MRP_TYPE" length="20" not-null="true" default="'TIPQA'"/>
         </property>
         <property name="hostOrganization" type="string">
             <column name="HOST_ORGANIZATION" length="10"/>

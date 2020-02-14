@@ -1,4 +1,4 @@
-// LINT_TAG 56C5077BA86A85C746504BD4B0E030FA255902DF26D61B70E5CEEF9A806BAEF1
+// LINT_TAG 1C2E038635D461453DDF62B17CAFF121AFF5EA9B9840F7FD0B78F844D97FF02F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -403,11 +403,21 @@ public class DMDocumentDAO extends BaseDAO {
         if ( "T".equals( req.getIsFillInTemplate() ) ) {
             sql.append( " AND (D.IS_FILL_IN_TEMPLATE = :isFillInTemplate) \n" );
         }
-        if ( !StringHelper.isNullorEmpty( req.getDmsn() ) ) {
-            if (req.getDmsn().contains("%") || req.getDmsn().contains("_")) {
-                sql.append( " AND (CAST(D.DMSN as CHAR) LIKE :dmsn) \n" );
-            } else {
-                sql.append( " AND (CAST(D.DMSN as CHAR) = :dmsn) \n" );
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            if (!StringHelper.isNullorEmpty(req.getDmsn())) {
+                if (req.getDmsn().contains("%") || req.getDmsn().contains("_")) {
+                    sql.append(" AND (TO_CHAR(D.DMSN) LIKE :dmsn) \n");
+                } else {
+                    sql.append(" AND (TO_CHAR(D.DMSN) = :dmsn) \n");
+                }
+            }
+        } else {
+            if (!StringHelper.isNullorEmpty(req.getDmsn())) {
+                if (req.getDmsn().contains("%") || req.getDmsn().contains("_")) {
+                    sql.append(" AND (CAST(D.DMSN as CHAR) LIKE :dmsn) \n");
+                } else {
+                    sql.append(" AND (CAST(D.DMSN as CHAR) = :dmsn) \n");
+                }
             }
         }
         if ( !StringHelper.isNullorEmpty( req.getDocTitle() ) ) {

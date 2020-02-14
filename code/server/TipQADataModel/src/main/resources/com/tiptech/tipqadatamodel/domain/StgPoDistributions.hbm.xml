@@ -38,16 +38,20 @@
           <column name="QUANTITY_ORDERED" precision="14" scale="4" not-null="true"/>
         </property>
         <property name="hostLastImportDate" type="timestamp">
-          <column name="HOST_LAST_IMPORT_DATE" length="8"/>
+          <column name="HOST_LAST_IMPORT_DATE" length="8" not-null="true" />
         </property>
         <property name="hostOrganization" type="string">
           <column name="HOST_ORGANIZATION" length="10"/>
         </property>
         <property name="rStatus" type="string">
-          <column name="R_STATUS" length="1" not-null="true"/>
+          <column name="R_STATUS" length="1" not-null="true" default="'A'" />
         </property>
         <property name="transType" type="string">
-          <column name="TRANS_TYPE" length="1" not-null="true"/>
+          <column name="TRANS_TYPE" length="1" not-null="true" default="'A'" />
+        </property>
+
+        <property name="hostLastModifiedDate" type="timestamp">
+            <column name="HOST_LAST_MODIFIED_DATE" length="8"/>
         </property>
 
     </class>

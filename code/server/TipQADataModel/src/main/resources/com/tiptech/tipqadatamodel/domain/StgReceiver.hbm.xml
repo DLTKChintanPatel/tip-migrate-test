@@ -65,7 +65,7 @@
             <column name="LOCATION" length="20"/>
         </property>
         <property name="rStatus" type="string">
-            <column name="R_STATUS" length="1" not-null="true"/>
+            <column name="R_STATUS" length="1" not-null="true" default="'A'" />
         </property>
         <property name="warehouse" type="string">
             <column name="WAREHOUSE" length="8"/>
@@ -101,10 +101,10 @@
             <column name="CUSTOMER_NUMBER" length="30"/>
         </property>
         <property name="attachmentGrp" type="long">
-            <column name="ATTACHMENT_GRP" precision="10" scale="0" not-null="true"/>
+            <column name="ATTACHMENT_GRP" precision="10" scale="0" not-null="true" default="0" />
         </property>
         <property name="attachmentOnlyUpdate" type="string">
-            <column name="ATTACHMENT_ONLY_UPDATE" length="1" not-null="true"/>
+            <column name="ATTACHMENT_ONLY_UPDATE" length="1" not-null="true" default="'F'" />
         </property>
         <property name="releaseNum" type="java.lang.Long">
             <column name="RELEASE_NUM" precision="10" scale="0"/>
@@ -125,7 +125,7 @@
             <column name="LOT_NUMBER" length="50"/>
         </property>
         <property name="transType" type="string">
-            <column name="TRANS_TYPE" length="1" not-null="true"/>
+            <column name="TRANS_TYPE" length="1" not-null="true" default="'A'" />
         </property>
         <property name="hostLastImportDate" type="timestamp">
             <column name="HOST_LAST_IMPORT_DATE" length="8" not-null="true"/>
@@ -134,7 +134,7 @@
             <column name="HOST_LAST_MODIFIED_DATE" length="8"/>
         </property>
         <property name="hostMrpType" type="string">
-            <column name="HOST_MRP_TYPE" length="20" not-null="true"/>
+            <column name="HOST_MRP_TYPE" length="20" not-null="true" default="'TIPQA'" />
         </property>
         <property name="hostOrganization" type="string">
             <column name="HOST_ORGANIZATION" length="10"/>

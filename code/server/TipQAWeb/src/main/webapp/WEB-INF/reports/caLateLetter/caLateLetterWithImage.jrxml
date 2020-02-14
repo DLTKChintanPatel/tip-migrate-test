@@ -60,6 +60,7 @@
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement x="0" y="250" width="555" height="53" uuid="9378a375-d060-4317-8c94-cadef9ac7e96"/>
+				<textElement markup="html"/>
 				<textFieldExpression><![CDATA[$P{intro}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
@@ -145,6 +146,7 @@
 		<band height="105">
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement x="0" y="0" width="555" height="35" uuid="75de04bf-e693-4ec3-a636-aa7da15d93c1"/>
+				<textElement markup="html"/>
 				<textFieldExpression><![CDATA[$P{close}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
