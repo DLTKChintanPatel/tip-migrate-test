@@ -437,6 +437,8 @@ class CustomerMasterPartNumberController extends CustomerMasterController {
                     });
                 }
             } // end of not part family checks
+        } else {
+            this.doSave();
         }
     }
 
