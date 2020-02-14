@@ -1,4 +1,4 @@
-// LINT_TAG A4E0F3B7990056CBEB937082B9234CDF75A894E52A5990D194AC2AE02E686DA
+// LINT_TAG 8896FC1B15711BEF148086CB9DE459C4A567AF2BF7A9FCA01BDAD4530C4C6BAD
 'use strict';
 import $log from 'hlog';
 import MenuItemAccessController from '../menuItemAccess.controller';
@@ -68,7 +68,8 @@ class SecurityGroupListController extends MenuItemAccessController {
                     this.securityGroupGridData = this.domain.securityGroupGridData;
                     this.mapSource = new DevExpress.data.DataSource({
                         "store":    this.domain.securityGroupGridData.slice(),
-                        "paginate": false
+                        "paginate": false,
+                        "pageSize": 8
                     });
                 } else {
                     this.domain.securityGroupGridData = [];
@@ -89,11 +90,15 @@ class SecurityGroupListController extends MenuItemAccessController {
             "enabled": true
         };
         gridConfig.scrolling = {
-            "mode": 'infinite'
+            "mode": 'virtual'
         };
         gridConfig.height = 500;
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results',
+        };
+        gridConfig.paging = {
+            "enabled":  false,
+            "pageSize": 8
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -170,6 +175,17 @@ class SecurityGroupListController extends MenuItemAccessController {
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.securityGroupListGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedSecurityGroupRecord, false);
+        this.scrollToSelectedListRow(dataGrid, this.domain.currentRecordIndex);
+    }
+
+    scrollToSelectedListRow(dataGrid, rowIndex) {
+        if (rowIndex >= 0) {
+            let pgSize = dataGrid.pageSize();
+            let pageIndex = Math.floor(rowIndex / pgSize);
+            if (pageIndex !== dataGrid.pageIndex()) {
+                dataGrid.pageIndex(pageIndex);
+            }
+        }
     }
 
     openCopyWizard() {
