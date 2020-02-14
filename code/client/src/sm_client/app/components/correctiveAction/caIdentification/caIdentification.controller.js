@@ -3065,7 +3065,7 @@ class CaIdentificationController extends CorrectiveActionController {
             !this.caLinkedDocumentModified &&
             this.domain.getCaPwadmin() && this.domain.getCaPwadmin().allowEditCaAssocDocs === "T" &&
             this.caRecord &&
-            (this.caRecord.caStatus == 'NEW' || this.caRecord.caStatus == 'NA') &&
+            (this.caRecord.caStatus == 'NEW' || this.caRecord.caStatus == 'NA' || (this.canEditWithoutReverse && this.caType.editAssocDocsWoReverse === "T")) &&
             !this.isStatusViewOnly) {
             let row = this.getCurrentCaLinkedDocument();
             if (row) {
@@ -3083,7 +3083,7 @@ class CaIdentificationController extends CorrectiveActionController {
             return false;
         } else {
             return (
-                this.caRecord && (this.caRecord.caStatus == 'NEW' || this.caRecord.caStatus == 'NA') &&
+                this.caRecord && (this.caRecord.caStatus == 'NEW' || this.caRecord.caStatus == 'NA' || (this.canEditWithoutReverse && this.caType.editAssocDocsWoReverse === "T")) &&
                 this.domain.getCaPwadmin() && this.domain.getCaPwadmin().allowEditCaAssocDocs === "T" &&
                 this.caLinkedDocumentModified &&
                 !this.isStatusViewOnly &&
@@ -3499,7 +3499,8 @@ class CaIdentificationController extends CorrectiveActionController {
         let row = this.getFilteredCaLinkedDocumentData()[rowIndex];
         if ((!this.caLinkedDocumentModified || row.caLinkedDocumentsPk === this.caLinkedDocumentModifiedRow.caLinkedDocumentsPk) &&
            (row.modLinkFrom != this.caRecord.modLinkFrom || row.modLinkSn != this.caRecord.modLinkSn) &&
-           (this.caRecord.caStatus == 'NEW' || this.caRecord.caStatus == 'NA') &&
+           (this.caPwadmin && this.caPwadmin.allowEditCaAssocDocs === 'T' &&
+            (this.caRecord.caStatus == 'NEW' || (this.canEditWithoutReverse && this.caType.editAssocDocsWoReverse))) &&
            row.modLinkFrom) {
             this.findFormRowIndex = rowIndex;
             if (row.modLinkFrom == 'CA') {

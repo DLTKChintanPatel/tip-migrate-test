@@ -1,4 +1,4 @@
-// LINT_TAG BC0A4CA0B981DEEBA7FC7134C895DDF82C8410B89A1E2D5C9331590F69FCEDA1
+// LINT_TAG 5E0D234F1EF175411F7B0F240A2E94FDD2878E312B0A28D821FC3065871B7006
 'use strict';
 import $log from 'hlog';
 import caEscalationController from '../caEscalation.controller';
@@ -128,7 +128,7 @@ class caEscalationListController extends caEscalationController {
             {
                 "alignment": 'center',
                 "dataField": 'canumber',
-                "caption":   lang.NCNUMBER,
+                "caption":   lang.CA_NUMBER,
             },
             {
                 "alignment": 'center',
