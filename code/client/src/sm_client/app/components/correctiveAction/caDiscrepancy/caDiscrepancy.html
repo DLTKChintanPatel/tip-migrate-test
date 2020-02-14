@@ -58,7 +58,7 @@
             </div>
             <div style="clear: both;"></div>
         </div>
-        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsRiskAssessmentView" ng-model="vm.riskAssessmentView" ng-if="vm.caData.caPwadmin.allowEditRiskAssessment =='T' && (vm.isFromCaUIConfig || ( vm.riskAssessmentView && vm.riskAssessmentView.length > 0))">
+        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsRiskAssessmentView" ng-model="vm.riskAssessmentView" ng-if="(vm.isFromCaUIConfig || ( vm.riskAssessmentView && vm.riskAssessmentView.length > 0))">
             <b>{{vm.vari[0].RISK_ASSESSMENT}}</b><br/><br/>
             <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.riskAssessmentView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>

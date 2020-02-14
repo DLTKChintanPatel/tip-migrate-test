@@ -1,4 +1,4 @@
-// LINT_TAG BBD05E34E533F67EC099FABF8B1F283E891963E57130FF20311E206CB60A3E5A
+// LINT_TAG 1E30A2273421703BCBBCA46B0B06E7BFAE47F68A70AA035F90114FEDEEE8BFB4
 
 'use strict';
 import $log from 'hlog';
@@ -593,7 +593,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "elementType":             "attachmentbarWithTextarea",
                 "displayLabelID":          "RISK_ASSESSMENT_COMMENTS",
                 "isVisible":               true,
-                "isReadOnly":              false,
+                "isReadOnly":              this.caData.caPwadmin.allowEditRiskAssessment !== 'T',
                 "dataSourceName":          "caLineItem",
                 "bindValue":               "riskAssessmentText",
                 "attachmentSettingsName":  "riskAssessmentAttachSettings",
@@ -628,7 +628,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "elementType":             "codeWithDescription",
                 "displayLabelID":          "RISK_ASSESSMENT_LEVEL",
                 "isVisible":               true,
-                "isReadOnly":              false,
+                "isReadOnly":              this.caData.caPwadmin.allowEditRiskAssessment !== 'T',
                 "dataSourceName":          "caLineItem",
                 "dropdownselection":       "riskAssessmentList",
                 "codePropertyName":        "id",
@@ -660,7 +660,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "elementType":             "checkbox",
                 "displayLabelID":          "RISK_ASSESSMENT_COMPLETED",
                 "isVisible":               true,
-                "isReadOnly":              false,
+                "isReadOnly":              this.caData.caPwadmin.allowEditRiskAssessment !== 'T',
                 "dataSourceName":          "caLineItem",
                 "bindValue":               "riskCompleted",
                 "ngChangeEventName":       "setResetRiskAssessment",
