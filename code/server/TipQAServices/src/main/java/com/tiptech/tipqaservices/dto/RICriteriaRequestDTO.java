@@ -1,4 +1,4 @@
-// LINT_TAG D4B8DF02E04F8A9978FC2B2F9F583062139E7691AF144770AA2D92DC81844BB0
+// LINT_TAG CEBACD2687293E5BB373B312144F446FA4B8065B0A8837309E48C3594F1D37B6
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.RiSubTierAssociation;
@@ -39,6 +39,7 @@ public class RICriteriaRequestDTO extends RequestDTO {
     private String lotQty;
     private String customerNumber;
     private String warehouse;
+    private String inspOrigin;
 
     private List<String> userAcceptedWarnings;
     List<RiSubTierAssociation> riSubTierAssociations;
@@ -254,6 +255,14 @@ public class RICriteriaRequestDTO extends RequestDTO {
         this.riSubTierAssociations = riSubTierAssociations;
     }
 
+    public String getInspOrigin() {
+        return inspOrigin;
+    }
+
+    public void setInspOrigin(String inspOrigin) {
+        this.inspOrigin = inspOrigin;
+    }
+
     @Override
     protected StringBuffer validateMsg() {
         StringBuffer message = null;
@@ -270,7 +279,7 @@ public class RICriteriaRequestDTO extends RequestDTO {
 
     @Override
     public String toString() {
-        return "RICriteriaRequestDTO{" + "businessUnit=" + businessUnit + ", risn=" + risn + ", initialize=" + initialize + ", preview=" + preview + ", partRevision=" + partRevision + ", manufacturer=" + manufacturer + ", factoryCode=" + factoryCode + ", location=" + location + ", supplier=" + supplier + ", siteCode=" + siteCode + ", iitype=" + iitype + ", reinspect=" + reinspect + ", serialList=" + serialList + ", receiverNum=" + receiverNum + ", partNumber=" + partNumber + ", partGroup=" + partGroup + ", poNumber=" + poNumber + ", lineNumber=" + lineNumber + ", commRefNum=" + commRefNum + ", partFamily=" + partFamily + ", lotQty=" + lotQty + ", customerNumber=" + customerNumber + ", warehouse=" + warehouse + ", userAcceptedWarnings=" + userAcceptedWarnings + '}';
+        return "RICriteriaRequestDTO{" + "businessUnit=" + businessUnit + ", risn=" + risn + ", initialize=" + initialize + ", preview=" + preview + ", partRevision=" + partRevision + ", manufacturer=" + manufacturer + ", factoryCode=" + factoryCode + ", location=" + location + ", supplier=" + supplier + ", siteCode=" + siteCode + ", iitype=" + iitype + ", reinspect=" + reinspect + ", faiIncomplete=" + faiIncomplete + ", serialList=" + serialList + ", receiverNum=" + receiverNum + ", partNumber=" + partNumber + ", partGroup=" + partGroup + ", poNumber=" + poNumber + ", lineNumber=" + lineNumber + ", commRefNum=" + commRefNum + ", partFamily=" + partFamily + ", lotQty=" + lotQty + ", customerNumber=" + customerNumber + ", warehouse=" + warehouse + ", inspOrigin=" + inspOrigin + ", userAcceptedWarnings=" + userAcceptedWarnings + ", riSubTierAssociations=" + riSubTierAssociations + '}';
     }
 
 }
