@@ -2393,6 +2393,15 @@ class CaIdentificationController extends CorrectiveActionController {
                     //Need to show warning when user wants to navigate to different screen without creating a CA
                     if (!this.isFromCaUIConfig && ((this.caRecord && !this.caRecord.casn) ||  this.domain.getIsCaUpdating()) && !this.continueWithoutSaving) {
                         this.goingToStateWithoutSaving = super.getGoingToState();
+                        if (this.goingToStateWithoutSaving == "app.correctiveaction.cadiscrepancy" && this.caRecord.caStatus && (this.caRecord.caStatus == "NA" || this.caRecord.caStatus == "NEW")) {
+                            if (this.validateRequiredFields()) {
+                                this.saveData();
+                                break;
+                            }
+                            //keeps from having duplicate warning messages.
+                            event.preventDefault();
+                            break;
+                        }
                         event.preventDefault();
                         doLogout = false;
                         this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
