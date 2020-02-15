@@ -1,4 +1,4 @@
-// LINT_TAG DBF77CC294B0749537F1882F20641AF636D9D02D8F02AFCED1EB01BB7238DB6
+// LINT_TAG 5F8319A7D034D428B2C6165EAAF6408A97C9063B55A33440A3516F4C41DA64D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -136,7 +136,8 @@ class RIResultController extends ReceivingInspectionController {
         if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn) {
             let params = {
                 "risn":         this.domain.currentSelectedRI.risn,
-                "businessUnit": this.userData.businessUnit
+                "businessUnit": this.userData.businessUnit,
+                "inspOrigin":   this.domain.currentSelectedRI.inspOrigin 
             };
             this.dataService.getRiCritRequiredToolsValidationData(params).then(result => {
                 let data = result.data;
