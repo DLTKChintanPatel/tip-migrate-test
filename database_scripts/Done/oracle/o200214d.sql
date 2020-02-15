@@ -25,10 +25,7 @@ BEGIN
 	  -- ----------------------------------------------------------------------
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
-		execute immediate 
-		'ALTER TABLE STG_LOCATION_CODES MODIFY TRANS_TYPE VARCHAR2(1 CHAR) DEFAULT ''A''';
-		execute immediate 
-		'ALTER TABLE STG_LOCATION_CODES MODIFY HOST_MRP_TYPE VARCHAR2(20 CHAR) DEFAULT ''TIPQA'' NOT NULL';
+	  --  o200214a.sql file has equivalent sqls for STG_LOCATION_CODES
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
 	  -- ----------------------------------------------------------------------

@@ -26,9 +26,9 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 		execute immediate 
-		'ALTER TABLE STG_VENDOR MODIFY HOST_MRP_TYPE VARCHAR2(20 CHAR) NOT NULL';
+		'ALTER TABLE STG_VENDOR MODIFY HOST_MRP_TYPE VARCHAR2(20 CHAR)';
 		execute immediate 
-		'ALTER TABLE STG_PROJECT MODIFY HOST_MRP_TYPE VARCHAR2(20 CHAR) NOT NULL';
+		'ALTER TABLE STG_PROJECT MODIFY HOST_MRP_TYPE VARCHAR2(20 CHAR)';
 
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
