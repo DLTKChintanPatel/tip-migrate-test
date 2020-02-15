@@ -1,4 +1,4 @@
-// LINT_TAG 59F1D0BB4F7137E9D08CA935AC1E834A6D79659769DBE9E74704B9A8AE1E74F3
+// LINT_TAG 8ADEBED94A05A96BB5857C19988C36DA8095DF43903E7D3FF1C5052B472F7B84
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -68,6 +68,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                     this.currentSelectedRecord = null;
                     this.preventiveMaintenanceListGridData = this.domain.gtMasterPreventMaintenanceData;
                     this.preventiveMaintenanceDataEdited = false;
+                    getGridInstance(this.preventiveMaintenanceGridContainer).refresh();
                 }
             });
     }
@@ -93,21 +94,14 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
             if (self.preventiveMaintenanceListGridData && self.preventiveMaintenanceListGridData.length > 0) {
                 if (keys.length == 0) {
                     e.component.selectRowsByIndexes(0);
-                    self.currentSelectedRecord = dataGrid.getKeyByRowIndex(0);
-                    self.currentSelectedRecord = (self.preventiveMaintenanceListGridData && self.preventiveMaintenanceListGridData.length > 0) ? self.preventiveMaintenanceListGridData[0] : {};
+                    self.currentRecordIndex = 0;
+                    self.currentSelectedRecord = e.component.getKeyByRowIndex(0);
                 } else {
                     dataGrid.selectRows(self.currentSelectedRecord, false);
                     e.component.selectRowsByIndexes(self.preventiveMaintenanceListGridData.indexOf(self.currentSelectedRecord));
-                    self.currentRecordIndex = self.preventiveMaintenanceListGridData.indexOf(self.currentSelectedRecord);
-                    self.currentSelectedRecord = self.preventiveMaintenanceListGridData[self.preventiveMaintenanceListGridData.indexOf(self.currentSelectedRecord)];
+                    self.currentRecordIndex = e.component.getRowIndexByKey(self.currentSelectedRecord);
                 }
             }
-        };
-
-        gridConfig.onSelectionChanged = (e) => {
-            $log.info('onSelectionChanged', e);
-            self.currentRecordIndex = self.preventiveMaintenanceListGridData.indexOf(e.selectedRowsData[0]);
-            self.currentSelectedRecord = self.preventiveMaintenanceListGridData[self.preventiveMaintenanceListGridData.indexOf(e.selectedRowsData[0])];
         };
 
         gridConfig.onEditingStart = (e) => {
@@ -125,15 +119,15 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
 
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            self.currentRecordIndex = self.preventiveMaintenanceListGridData.indexOf(e.selectedRowsData[0]);
-            self.currentSelectedRecord = self.preventiveMaintenanceListGridData[self.preventiveMaintenanceListGridData.indexOf(e.selectedRowsData[0])];
+            self.currentRecordIndex = e.component.getRowIndexByKey(e.selectedRowsData[0]);
+            self.currentSelectedRecord = e.selectedRowKeys[0];
         };
 
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             if (self.preventiveMaintenanceDataEdited == false) {
                 self.currentSelectedRecord = e.data;
-                this.currentRecordIndex = this.preventiveMaintenanceListGridData.indexOf(e.data);
+                this.currentRecordIndex = e.component.getRowIndexByKey(e.key);
             }
             let dataGrid = getGridInstance(self.preventiveMaintenanceGridContainer);
             dataGrid.selectRows(self.currentSelectedRecord, false);
@@ -677,26 +671,33 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
         }
 
         this.preventiveMaintenanceListGridData.push(params);
+        this.currentRecordIndex = -1;
         this.currentSelectedRecord = params;
+        this.updateGridRow();
+        this.timeout(() => {
+            this.currentRecordIndex = getGridInstance(this.preventiveMaintenanceGridContainer).getRowIndexByKey(params);
+        }, 0);
     }
 
     rowCancelChanges() {
-        this.currentRecordIndex = this.preventiveMaintenanceListGridData.indexOf(this.currentSelectedRecord);
+        let dataGrid = getGridInstance(this.preventiveMaintenanceGridContainer);
+        this.currentRecordIndex = dataGrid.getRowIndexByKey(this.currentSelectedRecord);
         if (this.preventiveMaintenanceNewRecord == true) {
-            this.preventiveMaintenanceListGridData.splice(this.currentRecordIndex, 1);
+            dataGrid.deleteRow(this.currentRowIndex);
             if (this.preventiveMaintenanceListGridData.length > 0) {
                 if (this.currentRecordIndex == 0) {
-                    this.currentSelectedRecord = this.preventiveMaintenanceListGridData[this.currentRecordIndex];
+                    this.currentSelectedRecord = dataGrid.getKeyByRowIndex(0);
                 } else {
                     this.currentRecordIndex--;
-                    this.currentSelectedRecord = this.preventiveMaintenanceListGridData[this.currentRecordIndex];
+                    this.selectRowsByIndexes([ this.currentRecordIndex ]);
                 }
-                let dataGrid = getGridInstance(this.preventiveMaintenanceGridContainer);
+                this.currentSelectedRecord = dataGrid.getKeyByRewIndex(this.currentRecordIndex);
                 dataGrid.selectRows(this.currentSelectedRecord, false);
             }
         } else {
+            let index = this.preventiveMaintenanceListGridData.indexOf(this.currentSelectedRecord);
             this.currentSelectedRecord = this.currentSelectedRecordCopy;
-            this.preventiveMaintenanceListGridData[this.currentRecordIndex] = this.currentSelectedRecordCopy;
+            this.preventiveMaintenanceListGridData[index] = this.currentSelectedRecordCopy;
         }
         this.preventiveMaintenanceDataEdited = false;
         this.preventiveMaintenanceNewRecord = false;
@@ -716,7 +717,8 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
             "toolNum":      this.domain.currentSelectedRecord.toolNum,
             "businessUnit": this.currentSelectedRecord.businessUnit,
             "pmType":       this.currentSelectedRecord.pmType,
-            "isDeleted":    true
+            "gtPmSn":       this.currentSelectedRecord.gtPmSn,
+            "isDeleted":    true,
         };
         this.dataService.updateGtEscalationVoidDocument(params).then(result => {
             if (result.data.message) {
