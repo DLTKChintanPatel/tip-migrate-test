@@ -1,4 +1,4 @@
-// LINT_TAG F73C756C30AA08AAFA0455B17CA24A5C2A5E80C9F86CF219D56F08054C10288C
+// LINT_TAG B273E67E0116A7A7B0C9A0853F7E2EC1723148645E929BC8A6D426A2880C863D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -843,12 +843,24 @@ public class ReceivingDAO extends BaseDAO {
     }
     
     @Transactional
-    public List<RICriteriaRecordDTO> getRiCriteriaRecords(List<String> buList, Long risn, boolean useHistory) {
+    public List<RICriteriaRecordDTO> getRiCriteriaRecords(List<String> buList, Long risn, boolean useHistory, String inspOrigin) {
         Session session = sessionFactory.getCurrentSession();
-        return getRiCriteriaRecords(session, buList, risn, useHistory);
+        return getRiCriteriaRecords(session, buList, risn, useHistory, inspOrigin);
     }
     
-    public List<RICriteriaRecordDTO> getRiCriteriaRecords(Session session, List<String> buList, Long risn, boolean useHistory) {
+    public List<RICriteriaRecordDTO> getRiCriteriaRecords(Session session, List<String> buList, Long risn, boolean useHistory, String inspOrigin) {
+        String resultTable;
+        String snField;
+        String pkField;
+        if ("S".equals(inspOrigin)) {
+            resultTable = "RI_SRC_RESULT";
+            snField = "SRCSN";
+            pkField = "RI_SRC_RESULT_PK";
+        } else {
+            resultTable = "RI_RESULT";
+            snField = "RISN";
+            pkField = "RI_RESULT_PK";
+        }
         StringBuilder sql = new StringBuilder(2560);
         List<RICriteriaRecordDTO> response = new ArrayList<>();
         String riCommCritTable = "RI_COMM_CRIT";
@@ -856,37 +868,37 @@ public class ReceivingDAO extends BaseDAO {
             riCommCritTable = "RI_COMM_CRIT_HIST";
 //        }
         
-        sql.append("SELECT DISTINCT RI_RESULT.RI_RESULT_PK,  \n");          // 0
-        sql.append("  RI_RESULT.AQL,  \n");
-        sql.append("  RI_RESULT.BUSINESS_UNIT,  \n");
-        sql.append("  RI_RESULT.CHILD_NCSN, \n");
-        sql.append("  RI_RESULT.CRIT_CODE,  \n");
-        sql.append("  RI_RESULT.CRIT_CODE_ORDER, \n");             // 5
-        sql.append("  RI_RESULT.CRIT_GROUP_ORDER,  \n");
-        sql.append("  RI_RESULT.CRIT_REV,  \n");
-        sql.append("  RI_RESULT.CRIT_TYPE,  \n");
-        sql.append("  RI_RESULT.CURRENT_LEVEL,  \n");
-        sql.append("  RI_RESULT.DEFECT_CODE,  \n");                // 10
-        sql.append("  RI_RESULT.DEFECT_LOCATION,  \n");
-        sql.append("  RI_RESULT.FAIL_QTY,  \n");
-        sql.append("  RI_RESULT.FAI_COMPLETE,  \n");
-        sql.append("  RI_RESULT.INSPECTION_LEVEL,  \n");
-        sql.append("  RI_RESULT.LOGIN_ID,  \n");                   // 15
-        sql.append("  RI_RESULT.ORIGINATING_BUSINESS_UNIT,  \n");
-        sql.append("  RI_RESULT.PASS_QTY,  \n");
-        sql.append("  RI_RESULT.PLAN_CODE,  \n");
-        sql.append("  RI_RESULT.REJECT_QTY,  \n");
-        sql.append("  RI_RESULT.SAMPLE_SIZE,  \n");                // 20
-        sql.append("  RI_RESULT.SKILL_LEVEL,  \n");
+        sql.append(String.format("SELECT DISTINCT RES.%s, \n", pkField));          // 0
+        sql.append("  RES.AQL,  \n");
+        sql.append("  RES.BUSINESS_UNIT,  \n");
+        sql.append("  RES.CHILD_NCSN, \n");
+        sql.append("  RES.CRIT_CODE,  \n");
+        sql.append("  RES.CRIT_CODE_ORDER, \n");             // 5
+        sql.append("  RES.CRIT_GROUP_ORDER,  \n");
+        sql.append("  RES.CRIT_REV,  \n");
+        sql.append("  RES.CRIT_TYPE,  \n");
+        sql.append("  RES.CURRENT_LEVEL,  \n");
+        sql.append("  RES.DEFECT_CODE,  \n");                // 10
+        sql.append("  RES.DEFECT_LOCATION,  \n");
+        sql.append("  RES.FAIL_QTY,  \n");
+        sql.append("  RES.FAI_COMPLETE,  \n");
+        sql.append("  RES.INSPECTION_LEVEL,  \n");
+        sql.append("  RES.LOGIN_ID,  \n");                   // 15
+        sql.append("  RES.ORIGINATING_BUSINESS_UNIT,  \n");
+        sql.append("  RES.PASS_QTY,  \n");
+        sql.append("  RES.PLAN_CODE,  \n");
+        sql.append("  RES.REJECT_QTY,  \n");
+        sql.append("  RES.SAMPLE_SIZE,  \n");                // 20
+        sql.append("  RES.SKILL_LEVEL,  \n");
         sql.append("  RI_CRITERIA.ATTACHMENT_GRP,  \n");
         sql.append("  RI_CRITERIA.ATTACHMENT_GRP_TEMPLATE,  \n");
         sql.append("  RI_CRITERIA.ATTACHMENT_GRP_VIEWABLE,  \n");
         sql.append("  RI_CRITERIA.COMPONENT_PART_NUMBER,  \n");    // 25
         sql.append("  G_ITEM_MASTER.PART_DESC AS COMPONENT_PART_DESC,  \n");
-        sql.append("  RI_RESULT.OPERATION_STATUS,  \n");
+        sql.append("  RES.OPERATION_STATUS,  \n");
         sql.append("  RI_CRITERIA.INST_MTSN,  \n");
         sql.append("  RI_CRITERIA.MEASUREMENT_REQ,  \n");
-        sql.append("  RI_RESULT.REVISION_DATE,  \n");                // 30
+        sql.append("  RES.REVISION_DATE,  \n");                // 30
         sql.append("  " + riCommCritTable + ".ATTACHMENT_GRP AS ATTACHMENT_GRP2,  \n");
         sql.append("  " + riCommCritTable + ".ATTACHMENT_GRP_TEMPLATE AS ATTACHMENT_GRP_TEMPLATE2,  \n");
         sql.append("  " + riCommCritTable + ".ATTACHMENT_GRP_VIEWABLE AS ATTACHMENT_GRP_VIEWABLE2,  \n");
@@ -912,23 +924,23 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  RI_NUM_RESULT.ACTION_CODE, \n");
         sql.append("  RI_NUM_RESULT.FINDING_CODE, \n");
         sql.append("  RI_NUM_RESULT.RI_NUM_RESULT_PK, \n");        // 55
-        sql.append("  RI_RESULT.RESULT_MTSN, \n");
-        sql.append("  RI_RESULT.CRIT_SN,  \n");
+        sql.append("  RES.RESULT_MTSN, \n");
+        sql.append("  RES.CRIT_SN,  \n");
         sql.append("  NONCONFORM.NC_STATUS, \n");
         sql.append("  RI_CRITERIA.CRIT_DESC, \n");
         sql.append("  " + riCommCritTable + ".CRIT_DESC AS CRIT_DESC2, \n");  // 60
         sql.append("  RI_NUM_RESULT.CRIT_TYPE AS NUM_CRIT_TYPE, \n");
-        sql.append("  RI_RESULT.BLANK_INST_MTSN, \n");
-        sql.append("  RI_RESULT.BLANK_CRIT_DESC,  \n");
+        sql.append("  RES.BLANK_INST_MTSN, \n");
+        sql.append("  RES.BLANK_CRIT_DESC,  \n");
         sql.append("  RI_CRITERIA.PRELOAD_QTY_TYPE, \n");
         sql.append("  " + riCommCritTable + ".PRELOAD_QTY_TYPE AS PRELOAD_QTY_TYPE2, \n");  // 65
         sql.append("  RI_CRITERIA.NUMBER_ROWS_PER_PIECE, \n");
         sql.append("  " + riCommCritTable + ".NUMBER_ROWS_PER_PIECE AS NUMBER_ROWS_PER_PIECE2, \n");
-        sql.append("  RI_RESULT.INST_ATTACHMENT_GRP, \n");
-        sql.append("  RI_RESULT.FAI_RESULT_TRACE, \n");
+        sql.append("  RES.INST_ATTACHMENT_GRP, \n");
+        sql.append("  RES.FAI_RESULT_TRACE, \n");
         sql.append("  RI_CRITERIA.TOLERANCE_TYPE, \n");   // 70
         sql.append("  " + riCommCritTable + ".TOLERANCE_TYPE AS TOLERANCE_TYPE2, \n");
-        sql.append("  RI_RESULT.RESULT_ATTACHMENT_GRP, \n");
+        sql.append("  RES.RESULT_ATTACHMENT_GRP, \n");
         sql.append("  RI_CRITERIA.SPC_CRIT_SN, \n");
         sql.append("  " + riCommCritTable + ".SPC_CRIT_SN AS SPC_CRIT_SN2, ");
         sql.append("  RI_NUM_RESULT.NUM_RESULT_SN, \n");   // 75
@@ -945,14 +957,14 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  RI_CRITERIA.FIRSTARTICLE AS FIRSTARTICLE, \n"); // 86
         sql.append("  " + riCommCritTable + ".FIRSTARTICLE AS FIRSTARTICLE2 \n");
 
-        sql.append("FROM RI_RESULT \n");
-        sql.append("LEFT JOIN RI_NUM_RESULT ON RI_NUM_RESULT.RISN = RI_RESULT.RISN AND RI_NUM_RESULT.BUSINESS_UNIT = RI_RESULT.BUSINESS_UNIT AND RI_NUM_RESULT.CRIT_CODE = RI_RESULT.CRIT_CODE AND RI_NUM_RESULT.R_STATUS = 'A' AND (RI_NUM_RESULT.CRIT_SN = RI_RESULT.CRIT_SN) \n");
-        sql.append("LEFT JOIN RI_CRITERIA ON RI_CRITERIA.CRIT_SN = RI_RESULT.CRIT_SN AND RI_CRITERIA.CRIT_REV = RI_RESULT.CRIT_REV AND RI_CRITERIA.BUSINESS_UNIT = RI_RESULT.ORIGINATING_BUSINESS_UNIT \n");
+        sql.append(String.format("FROM %s RES \n", resultTable));
+        sql.append(String.format("LEFT JOIN RI_NUM_RESULT ON RI_NUM_RESULT.RISN = RES.%s AND RI_NUM_RESULT.BUSINESS_UNIT = RES.BUSINESS_UNIT AND RI_NUM_RESULT.CRIT_CODE = RES.CRIT_CODE AND RI_NUM_RESULT.R_STATUS = 'A' AND (RI_NUM_RESULT.CRIT_SN = RES.CRIT_SN) \n", snField));
+        sql.append("LEFT JOIN RI_CRITERIA ON RI_CRITERIA.CRIT_SN = RES.CRIT_SN AND RI_CRITERIA.CRIT_REV = RES.CRIT_REV AND RI_CRITERIA.BUSINESS_UNIT = RES.ORIGINATING_BUSINESS_UNIT \n");
         sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = RI_CRITERIA.COMPONENT_PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n");
-        sql.append("LEFT JOIN " + riCommCritTable + " ON " + riCommCritTable + ".CRIT_CODE = RI_RESULT.CRIT_CODE AND " + riCommCritTable + ".CRIT_REV = RI_RESULT.CRIT_REV AND " + riCommCritTable + ".BUSINESS_UNIT = RI_RESULT.ORIGINATING_BUSINESS_UNIT \n");
-        sql.append("LEFT JOIN NONCONFORM ON NONCONFORM.NCSN = RI_RESULT.CHILD_NCSN AND NONCONFORM.BUSINESS_UNIT = RI_RESULT.BUSINESS_UNIT \n");
-        sql.append("WHERE RI_RESULT.BUSINESS_UNIT = :busUnit \n");
-        sql.append("AND RI_RESULT.RISN = :risn \n");
+        sql.append("LEFT JOIN " + riCommCritTable + " ON " + riCommCritTable + ".CRIT_CODE = RES.CRIT_CODE AND " + riCommCritTable + ".CRIT_REV = RES.CRIT_REV AND " + riCommCritTable + ".BUSINESS_UNIT = RES.ORIGINATING_BUSINESS_UNIT \n");
+        sql.append("LEFT JOIN NONCONFORM ON NONCONFORM.NCSN = RES.CHILD_NCSN AND NONCONFORM.BUSINESS_UNIT = RES.BUSINESS_UNIT \n");
+        sql.append("WHERE RES.BUSINESS_UNIT = :busUnit \n");
+        sql.append(String.format("AND RES.%s = :risn \n", snField));
         sql.append("ORDER BY CRIT_CODE_ORDER ASC ");
 
         logger.debug("getRiCriteriaRecores: " + sql.toString());

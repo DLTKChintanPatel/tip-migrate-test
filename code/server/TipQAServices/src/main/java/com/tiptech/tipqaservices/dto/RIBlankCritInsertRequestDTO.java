@@ -1,4 +1,4 @@
-// LINT_TAG 4F6991DD85154EDC50E8E4E4F55E5005EA05B55CE61817366E566BE6FCFD348E
+// LINT_TAG AAEACF8DD5FC7E6FBAA073CBC4A6440AD9452B8B563627FD608578EDB3B31D62
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.RequestDTO;
@@ -16,6 +16,7 @@ public class RIBlankCritInsertRequestDTO extends RequestDTO {
     private String blankCritDesc;
     private String blankInstText;
     private long instAttachmentGrp;
+    private String inspOrigin;
 
     public RIBlankCritInsertRequestDTO() {
     }
@@ -68,6 +69,14 @@ public class RIBlankCritInsertRequestDTO extends RequestDTO {
         this.instAttachmentGrp = instAttachmentGrp;
     }
 
+    public String getInspOrigin() {
+        return inspOrigin;
+    }
+
+    public void setInspOrigin(String inspOrigin) {
+        this.inspOrigin = inspOrigin;
+    }
+
     @Override
     protected StringBuffer validateMsg() {
         StringBuffer message = null;
@@ -84,7 +93,7 @@ public class RIBlankCritInsertRequestDTO extends RequestDTO {
 
     @Override
     public String toString() {
-        return "RIBlankCritInsertRequestDTO{" + "businessUnit=" + businessUnit + ", risn=" + risn + ", addAfter=" + addAfter + ", blankCritDesc=" + blankCritDesc + ", blankInstText=" + blankInstText + ", instAttachmentGrp=" + instAttachmentGrp + '}';
+        return "RIBlankCritInsertRequestDTO{" + "businessUnit=" + businessUnit + ", risn=" + risn + ", addAfter=" + addAfter + ", blankCritDesc=" + blankCritDesc + ", blankInstText=" + blankInstText + ", instAttachmentGrp=" + instAttachmentGrp + ", inspOrigin=" + inspOrigin + '}';
     }
     
 }
