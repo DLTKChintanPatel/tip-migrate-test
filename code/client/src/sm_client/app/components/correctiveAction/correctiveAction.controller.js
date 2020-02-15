@@ -879,7 +879,7 @@ class CorrectiveActionController extends ComponentController {
             if ( keys.length == 0 ) {
                 if (this.caTypeListGridData.length > 0) {
                     e.component.selectRowsByIndexes( 0 );
-                    this.caTypeSelect = this.caTypeListGridData[0];
+                    // this.caTypeSelect = this.caTypeListGridData[0];
                 }
             // this.caType = e.component.getSelectedRowsData(0)[0];
             // if(this.caType){
