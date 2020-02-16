@@ -1096,7 +1096,7 @@ class RIResultController extends ReceivingInspectionController {
             }
 
             if (this.failedCriteriaListGridData.length === 0) {
-                this.messageDialogBoxService.show(this.vari[0].NO_FAILED_RESULTS_WITHOUT_CHILD_NCS_ARE_AVAILABLE_TO_GENERATE_NC_FROM, this.enums.MESSAGE_DIALOG_BOX.OK);
+                this.messageDialogBoxService.show(this.vari[0].UNABLE_TO_GENERATE_A_NONCONFORMANCE_WITHOUT_A_FAILED_CRITERIA, this.enums.MESSAGE_DIALOG_BOX.OK);
                 return;
             }
             for (let criterion of this.failedCriteriaListGridData) {

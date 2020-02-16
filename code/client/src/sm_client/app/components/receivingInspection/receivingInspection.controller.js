@@ -1,4 +1,4 @@
-// LINT_TAG 3B9E50CB028ACE62D064619BF700813D04B5510F25A53B6AB5139D235F08D13
+// LINT_TAG F932A41D7F9652A1BDAF8485D2B9BFFA0B870C85CE9F9C6F509B533C87A9B063
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -660,7 +660,10 @@ class ReceivingInspectionController extends ComponentController {
             }
             if (!this.objectIsEmpty(hostNumberByQty)) {
                 transactList.forEach(element => {
-                    element.hostOrderNumber = this.getNextAvailableHostOrderNumber(hostNumberByQty, element.qtySn);
+                    let hostOrderNumber = this.getNextAvailableHostOrderNumber(hostNumberByQty, element.qtySn);
+                    if (!element.hostOrderNumber) {
+                        element.hostOrderNumber = hostOrderNumber;
+                    }
                 });
             }
         }
