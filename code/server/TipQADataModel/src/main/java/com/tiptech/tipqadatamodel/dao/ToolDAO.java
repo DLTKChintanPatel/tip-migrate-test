@@ -1,4 +1,4 @@
-// LINT_TAG E41060659C3A42D2FDEE1BD4652F056896232F211474AA4C6B8BC0FA7E961C4
+// LINT_TAG C7245A84DBBD3C235DEA2A17D56CB62B9D473E94CD29D56CF1EF90353874E1B3
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtIntervalResult;
@@ -97,17 +97,17 @@ public class ToolDAO extends BaseDAO {
 	return gtMaster;         
     }
                 
-    public GtPreventMaintenance getGtPM(String toolNum, String businessUnit) {
-        String PMTYPE = "Uses";
-        
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(GtPreventMaintenance.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("toolNum", toolNum));
-        cr.add(Restrictions.eq("pmType", PMTYPE));
-        GtPreventMaintenance gtPreventMaintenance = (GtPreventMaintenance) cr.uniqueResult();
-        return gtPreventMaintenance;     
-    }
+//    public GtPreventMaintenance getGtPM(String toolNum, String businessUnit) {
+//        String PMTYPE = "Uses";
+//        
+//        Session session = sessionFactory.getCurrentSession();
+//        Criteria cr = session.createCriteria(GtPreventMaintenance.class);
+//        cr.add(Restrictions.eq("businessUnit", businessUnit));
+//        cr.add(Restrictions.eq("toolNum", toolNum));
+//        cr.add(Restrictions.eq("pmType", PMTYPE));
+//        GtPreventMaintenance gtPreventMaintenance = (GtPreventMaintenance) cr.uniqueResult();
+//        return gtPreventMaintenance;     
+//    }
 
     public void saveToolUsage(SnTransHistTools snTransHistTools) throws Exception {
         Transaction tx = null;
