@@ -480,6 +480,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "displayLabelID":          "ERA_IMPLEMENTED",
                 "isVisible":               true,
                 "isReadOnly":              false,
+                "isRequired":              true,
                 "dataSourceName":          "caLineItem",
                 "bindValue":               "eraImplemented",
                 "ngChangeEventName":       "setResetEra",
@@ -576,6 +577,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "displayLabelID":          "CONTAINMENT_IMPLEMENTED",
                 "isVisible":               true,
                 "isReadOnly":              false,
+                "isRequired":              true,
                 "dataSourceName":          "caLineItem",
                 "bindValue":               "containImplemented",
                 "ngChangeEventName":       "setResetContainment",
@@ -659,6 +661,7 @@ class caDiscrepancyController extends CorrectiveActionController {
                 "id":                      "riskCompleted",
                 "elementType":             "checkbox",
                 "displayLabelID":          "RISK_ASSESSMENT_COMPLETED",
+                "isRequired":              true,
                 "isVisible":               true,
                 "isReadOnly":              this.caData.caPwadmin.allowEditRiskAssessment !== 'T',
                 "dataSourceName":          "caLineItem",
@@ -808,7 +811,7 @@ class caDiscrepancyController extends CorrectiveActionController {
             }
             if ( caType.useRiskAssessment === 'T' ) {
                 this.setElementState( "riskAssessmentLevel", this.caPwadmin.allowEditRiskAssessment == "F" ? "T" : "F", "O", "T" );
-                this.setElementState( "riskCompleted", this.caPwadmin.allowEditRiskAssessment == "F" ? "T" : "F", "O", "F" );
+                this.setElementState( "riskCompleted", this.caPwadmin.allowEditRiskAssessment == "F" ? "T" : "F", "O", "T" );
             }
             setTimeout(() =>{
                 $('#descriptionText').attr('contenteditable', !this.lookUpUIElementById["descriptionText"].isReadOnly);

@@ -110,7 +110,7 @@ class TraceableResultController extends RIResultController {
     }
 
     canSplit() {
-        if (this.domain.currentRITraceableResultRecord && this.domain.currentRITraceableResultRecord.action == 'O' && this.domain.currentRITraceableResultRecord.qtySn > 1) {
+        if (this.domain.currentRITraceableResultRecord && this.domain.currentRITraceableResultRecord.action == 'O' && this.domain.currentRITraceableResultRecord.qtySn > 1 && !this.domain.recordIsEdited) {
             return true;
         } else {
             return false;
