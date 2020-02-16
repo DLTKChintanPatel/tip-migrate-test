@@ -1,4 +1,4 @@
-// LINT_TAG C77AB1593F8B27E8F6FDA558F1994971D61976BBF24386A608C7A262FE9BB3C6
+// LINT_TAG BCF92BA5B688C420848F1DBDF3C53B14C7880856369738BB6A9C235ABD324ED9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,6 +18,7 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -43,16 +44,33 @@ public class SupplierPerformanceCaDAO {
     private SessionFactory sessionFactory;
     
     @Autowired
+    SrSetupDAO srSetupDao;
+    
+    @Autowired
     DateUtils dateUtils;
      
-    private StringBuilder getSetupSql(EnumTypes.CA_PENALTY_TYPES penaltyType) {
+    private StringBuilder getSetupSql(EnumTypes.CA_PENALTY_TYPES penaltyType, String statusRate) {
         StringBuilder response = new StringBuilder(2048);
         response.append(" AND (C.CA_TYPE = T.TYPE) AND (C.BUSINESS_UNIT = T.BUSINESS_UNIT) AND (T.APPLIES_TO_SR = 'T') ");
         response.append(" AND (C.CA_STATUS IN ('WA', 'WFL', 'WCL', 'CLS')) ");  //Waiting Approval and up...
         switch(penaltyType) {
-            case CA_CREATED:           
-                response.append(" AND C.PROCESS_DATE_CCA >= :startDateOfMonth ");
-                response.append(" AND C.PROCESS_DATE_CCA <= :endDateOfMonth ");
+            case CA_CREATED:
+                if ("WCA".equals(statusRate)) {
+                    response.append(" AND C.PROCESS_DATE_DIS >= :startDateOfMonth ");
+                    response.append(" AND C.PROCESS_DATE_DIS <= :endDateOfMonth ");
+                } else if ("WA".equals(statusRate)) {
+                    response.append(" AND C.PROCESS_DATE_CCA >= :startDateOfMonth ");
+                    response.append(" AND C.PROCESS_DATE_CCA <= :endDateOfMonth ");
+                } else if("WFL".equals(statusRate)) {
+                    response.append(" AND C.PROCESS_DATE_APPR >= :startDateOfMonth ");
+                    response.append(" AND C.PROCESS_DATE_APPR <= :endDateOfMonth ");
+                } else if("WCL".equals(statusRate)) {
+                    response.append(" AND C.PROCESS_DATE_FLW >= :startDateOfMonth ");
+                    response.append(" AND C.PROCESS_DATE_FLW <= :endDateOfMonth ");
+                } else if("CLS".equals(statusRate)) {
+                    response.append(" AND C.PROCESS_DATE_CLS >= :startDateOfMonth ");
+                    response.append(" AND C.PROCESS_DATE_CLS <= :endDateOfMonth ");
+                }
                 break;
             case LATE_RESPONSE:
                 String targetDate = "(CASE" +
@@ -91,7 +109,8 @@ public class SupplierPerformanceCaDAO {
     
     public List<SpSupplierSearch> getCaSuppliersForRating(SupplierPerformanceRequestDTO request, 
             EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE calcType, 
-            Date startDateOfMonth, Date endDateOfMonth, List<String> businessUnitMBUList, EnumTypes.CA_PENALTY_TYPES penaltyType ) {
+            Date startDateOfMonth, Date endDateOfMonth, List<String> businessUnitMBUList, EnumTypes.CA_PENALTY_TYPES penaltyType,
+            SrSetup srSetup) {
         
         StringBuilder sql = new StringBuilder(2048);
         StringBuilder sqlCommon = new StringBuilder(2048);
@@ -152,7 +171,7 @@ public class SupplierPerformanceCaDAO {
                 break;
         }
 
-        sqlCommon.append(getSetupSql(penaltyType));
+        sqlCommon.append(getSetupSql(penaltyType, !isNull(srSetup) ? srSetup.getCaStatusRate() : ""));
         sqlCommon.append(" AND V.PARENT_V_NUMBER is not NULL "); 
         sql.append(sqlCommon); 
         
@@ -255,7 +274,7 @@ public class SupplierPerformanceCaDAO {
         sql.append("        WHERE (V_NUMBER = :SUPPLIER OR PARENT_V_NUMBER = :SUPPLIER) ");
         sql.append("          AND (G_VENDOR.BUSINESS_UNIT IN (:BU_MBU_LIST)))) ");
         
-        sql.append(getSetupSql(penaltyType));
+        sql.append(getSetupSql(penaltyType, srSetup.getCaStatusRate()));
         
         //To support Multiple Master BU, we MUST limit results to either the current
         //  LBU when ran from there, or if in the MBU we must find records in itself 
