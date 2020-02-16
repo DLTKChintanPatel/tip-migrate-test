@@ -1,4 +1,4 @@
-// LINT_TAG BCF92BA5B688C420848F1DBDF3C53B14C7880856369738BB6A9C235ABD324ED9
+// LINT_TAG 8D0FED20FE278A4909F9C1EAE7BD7FF3AFA52564B80019133D7751674C7BA4CF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -52,7 +52,18 @@ public class SupplierPerformanceCaDAO {
     private StringBuilder getSetupSql(EnumTypes.CA_PENALTY_TYPES penaltyType, String statusRate) {
         StringBuilder response = new StringBuilder(2048);
         response.append(" AND (C.CA_TYPE = T.TYPE) AND (C.BUSINESS_UNIT = T.BUSINESS_UNIT) AND (T.APPLIES_TO_SR = 'T') ");
-        response.append(" AND (C.CA_STATUS IN ('WA', 'WFL', 'WCL', 'CLS')) ");  //Waiting Approval and up...
+        
+        if ("WCA".equals(statusRate)) {
+            response.append(" AND (C.CA_STATUS IN ('WCA', 'WA', 'WFL', 'WCL', 'CLS')) ");  //Waiting Corrective Action and up...
+        } else if ("WA".equals(statusRate)) {
+            response.append(" AND (C.CA_STATUS IN ('WA', 'WFL', 'WCL', 'CLS')) ");  //Waiting Approval and up...
+        } else if("WFL".equals(statusRate)) {
+            response.append(" AND (C.CA_STATUS IN ('WFL', 'WCL', 'CLS')) ");  //Waiting Follow Up and up...
+        } else if("WCL".equals(statusRate)) {
+            response.append(" AND (C.CA_STATUS IN ('WCL', 'CLS')) ");  //Waiting Closure and up...
+        } else if("CLS".equals(statusRate)) {
+            response.append(" AND (C.CA_STATUS IN ('CLS')) ");  //Closure
+        }
         switch(penaltyType) {
             case CA_CREATED:
                 if ("WCA".equals(statusRate)) {
