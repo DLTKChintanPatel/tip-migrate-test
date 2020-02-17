@@ -1,5 +1,5 @@
 
-// LINT_TAG 5593964A2F35439FED1FF98B846371C08CABDE33C0623BABE06CE23A21FE6FC1
+// LINT_TAG 245774CB96F4BB799B377F48A79A36D72F032CBDE96FB06B0160D427436A2C4F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -376,22 +376,26 @@ public class NotificationTemplateService {
         EmailResponseDTO emailResponse = new EmailResponseDTO();
         emailResponse.setSentSuccess(false);
         AcIds acIds = null;
+        String toId = "";
         if (sendToSupervisor) {
-            AcIdsBum acIdsBums = businessUnitDAO.getAcIdsBum(ncRecord.getNcWhoResp(), ncRecord.getBusinessUnit());
-            if(acIdsBums != null){
-                acIds = businessUnitDAO.getAcIds(acIdsBums.getSupervisor());
-            } else {
-                acIds = businessUnitDAO.getAcIds(ncRecord.getNcWhoResp());
+            AcIdsBum acIdsBums = businessUnitDAO.getAcIdsBum(ncRecord.getLastEscLoginid(), ncRecord.getBusinessUnit());
+            if (acIdsBums != null) {
+                toId = acIdsBums.getSupervisor();
             }
         } else {
-            acIds = businessUnitDAO.getAcIds(ncRecord.getNcWhoResp());
+            toId = ncRecord.getNcWhoResp();
         }
-        String toId = acIds == null ? null : acIds.getLoginid();
-        response = writeEmailRecordForNc(ncRecord, templateDescription, comments, escalation, toId, "");
-        
-        emailResponse.setLastSuccessfulSentId(acIds);
-        emailResponse.setSentSuccess(response);
-        
+        if (!StringHelper.isNullorEmpty(toId)) {
+            response = writeEmailRecordForNc(ncRecord, templateDescription, comments, escalation, toId, "");
+        } else {
+            emailResponse.setSupervisorNotFound(true);
+            emailResponse.setSentSuccess(true);
+        }
+        acIds = businessUnitDAO.getAcIds(toId);
+        if (response) {
+            emailResponse.setLastSuccessfulSentId(acIds);
+            emailResponse.setSentSuccess(response);
+        }
         return emailResponse;
     }
     
@@ -553,10 +557,13 @@ public class NotificationTemplateService {
                     emailByLogin.put(toId,acIds.getEmail());
                     String fullName = StringHelper.getConcatenatedString(acIds.getFirstname(), acIds.getLastname());
                     nameByLogin.put(toId, fullName);
+                    if (escalation) {
+                        updateCCForEscalation(session, ccLogins, ncRecord.getNcWhoResp(), toId, ncRecord.getBusinessUnit(), emailByLogin, nameByLogin);
+                    }
                 }
             }
             
-            if (!toId.equals(ncRecord.getNcWhoResp())) {
+            if (!toId.equals(ncRecord.getNcWhoResp()) && !escalation) {
                 toId = toId = ncRecord.getNcWhoResp();
                 if (TipUtils.isApprovalGroup(toId)) {
                     approvalGroupLogins(session, toId, ncRecord.getBusinessUnit(), primaryLogins, ccLogins, emailByLogin, nameByLogin, 0, false);
@@ -571,7 +578,9 @@ public class NotificationTemplateService {
                 }
             }
             
-            getNcSubscriptions(ncRecord.getNcsn(), ncRecord.getBusinessUnit(), ccLogins, emailByLogin, nameByLogin);
+            if (!escalation) {
+                getNcSubscriptions(ncRecord.getNcsn(), ncRecord.getBusinessUnit(), ccLogins, emailByLogin, nameByLogin);
+            }
             
             if (StringUtils.isNotEmpty(ccLoginId)) {
                 if (TipUtils.isApprovalGroup(ccLoginId)) {
