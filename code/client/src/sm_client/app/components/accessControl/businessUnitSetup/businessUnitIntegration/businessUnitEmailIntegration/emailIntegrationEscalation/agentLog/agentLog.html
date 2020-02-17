@@ -1,0 +1,36 @@
+<div class=" white-bk" style="padding:20px">
+  <div class="row margin-btn-rows">
+    <div class="col-md-9" style="text-align:right; padding-top:8px">
+        <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_STATUS}}">{{vm.vari[0].AGENT_STATUS}}</label>
+    </div>
+    <div class="col-md-2">
+        <input class="form-control" ng-disabled="true" ng-model="vm.domain.agentData.agentStatus"/>    
+    </div>
+    <div class="col-md-1">
+        <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.refreshLogs()"><i class="fa fa-refresh"></i></button>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-xs-12">
+      <tipgrid
+          gridcontainer="vm.gridAgentLogContainer"
+          gridconfig="vm.gridAgentLogConfig"
+          lang="vm.vari[0]">
+      </tipgrid>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-12 text-left">
+      <button class="btn btn-default"
+              ng-click="vm.changeStatus()"
+              ng-attr-title="{{vm.domain.agentData.agentStatus == 'Stopped' ? vm.vari[0].ENABLE : vm.vari[0].DISABLE}}"
+              ng-disabled="vm.screenIsViewOnly || vm.domain.agentData.agentStatus == 'RunOnce'"
+      >{{vm.domain.agentData.agentStatus == 'Stopped' || vm.domain.agentData.agentStatus == 'RunOnce' ? vm.vari[0].ENABLE : vm.vari[0].DISABLE}}</button>
+      <button class="btn btn-default"
+              ng-disabled="vm.screenIsViewOnly || vm.domain.agentData.agentStatus != 'Stopped'"
+              ng-attr-title="{{vm.vari[0].RUN_ONCE}}"
+              ng-click="vm.triggerRunOnce()"
+      >{{vm.vari[0].RUN_ONCE}}</button>
+    </div>
+  </div>
+</div>
