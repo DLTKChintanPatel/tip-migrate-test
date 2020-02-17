@@ -1,5 +1,5 @@
 
-// LINT_TAG 80E7F00918418F96DEFD24EFB33B1BA346D0173C30B215AFED0188F8666CEA36
+// LINT_TAG 5593964A2F35439FED1FF98B846371C08CABDE33C0623BABE06CE23A21FE6FC1
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -795,6 +795,10 @@ public class NotificationTemplateService {
                     emailByLogin.put(toId,acIds.getEmail());
                     String fullName = StringHelper.getConcatenatedString(acIds.getFirstname(), acIds.getLastname());
                     nameByLogin.put(toId, fullName);
+                    
+                    if(escalation) {
+                        updateCCForEscalation(session, ccLogins, caRecord.getCaWhoResp(), toId, caRecord.getBusinessUnit(), emailByLogin, nameByLogin);
+                    }
                 }
             }
             
@@ -879,6 +883,34 @@ public class NotificationTemplateService {
         }
         session.flush();
         return result;
+    }
+    
+    // 39586: the email should address the email message with the assignee in the to block and the lower levels in the escalation chain
+    public void updateCCForEscalation(org.hibernate.Session session, Set<String> ccLogins, String currentLogin, String uptoLogin, String businessUnit, Map<String, String> emailByLogin, Map<String, String> nameByLogin) {
+        if(currentLogin == null ? uptoLogin == null : currentLogin.equals(uptoLogin)) {
+            return;
+        }
+        ccLogins.add(currentLogin);
+        AcIds acIds;
+        if(session != null) {
+            acIds = businessUnitDAO.getAcIds(session, currentLogin);
+        } else {
+            acIds = businessUnitDAO.getAcIds(currentLogin);
+        }
+        if (acIds != null && StringUtils.isNotEmpty(acIds.getEmail())) {
+            emailByLogin.put(currentLogin,acIds.getEmail());
+            String fullName = StringHelper.getConcatenatedString(acIds.getFirstname(), acIds.getLastname());
+            nameByLogin.put(currentLogin, fullName);
+        }
+        AcIdsBum acIdsBum;
+        if(session != null) {
+            acIdsBum = businessUnitDAO.getAcIdsBum(session, currentLogin, businessUnit);
+        } else {
+            acIdsBum = businessUnitDAO.getAcIdsBum(currentLogin, businessUnit);
+        }
+        if(!StringHelper.isNullorEmpty(acIdsBum.getSupervisor())) {
+            updateCCForEscalation(session, ccLogins, acIdsBum.getSupervisor(), uptoLogin, businessUnit, emailByLogin, nameByLogin);
+        }
     }
 
     public void populateTemplateFieldsForCA(GNotificationTemplate template, Correct caRecord, String comments, TEmailOptions emailOptions, String formattedWhoResp) {
