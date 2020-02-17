@@ -1,4 +1,4 @@
-// LINT_TAG 1A6F1E6304BED0A6675500ECC59686FF95AC90490F8B9D740E9BC81381C17D19
+// LINT_TAG 7281B29516614E4931A6A76C8095E8281E8129DE66DBA5590D1620581024CF7F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -46,6 +46,7 @@ import com.tiptech.tipqadatamodel.dto.ProcessAgentEscalationDmDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessAgentEscalationNcDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierPerformanceRequestDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
+import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -149,19 +150,19 @@ public class InterfaceCronsService extends InterfaceERPService {
         String agentName = "Escalation";
 
         try {
-            interfaceCronsDAO.addInitializationLog(agentName, logId, agentInfo);
+//            interfaceCronsDAO.addInitializationLog(agentName, logId, agentInfo);
             logger.debug("processAgentEscalationForNc");
-            processAgentEscalationForNc(agentInfo);
+            processAgentEscalationForNc(agentInfo, logId, logs);
             logger.debug("processAgentEscalationForNcTaskPlanning");
-            processAgentEscalationForNcTaskPlanning(agentInfo);
+            processAgentEscalationForNcTaskPlanning(agentInfo, logId, logs);
             logger.debug("processAgentEscalationForCh");
-            processAgentEscalationForCh(agentInfo);
+            processAgentEscalationForCh(agentInfo, logId, logs);
             logger.debug("processAgentEscalationForCa");
-            processAgentEscalationForCa(agentInfo);
+            processAgentEscalationForCa(agentInfo, logId, logs);
             logger.debug("processAgentEscalationForDm");
-            processAgentEscalationForDm(agentInfo);
+            processAgentEscalationForDm(agentInfo, logId, logs);
             logger.debug("processAgentEscalationForAm");
-            processAgentEscalationForAm(agentInfo);
+            processAgentEscalationForAm(agentInfo, logId, logs);
             logger.debug("processAgentEscalationForGt");
 //            processAgentEscalationForGt(agentInfo);
             logger.debug("processAgentEscalation Complete");
@@ -172,7 +173,7 @@ public class InterfaceCronsService extends InterfaceERPService {
             response = false;
         } finally {
             agentLog.pushAgentLog(logs, true);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Item Master");
+//            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Escalation");
         }
         logger.debug("processAgentEscalation return");
         return response;
@@ -298,7 +299,7 @@ public class InterfaceCronsService extends InterfaceERPService {
         return response;
     }
     
-    private void processAgentEscalationForNc (AgentInfoDTO agentInfo) throws Exception{
+    private void processAgentEscalationForNc (AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception{
         List<String> ncStatusList = new ArrayList<>();
         ncStatusList.add("NEW");
         ncStatusList.add("SPR");
@@ -307,7 +308,10 @@ public class InterfaceCronsService extends InterfaceERPService {
         ncStatusList.add("WD");
         ncStatusList.add("WA");
         ncStatusList.add("WCL");
-        
+        agentLog.addAgentLogDetails(agentInfo, logId,
+            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+            "Started Agent EscalationForNc.",
+            logs);
         for(String ncStatus : ncStatusList){            
             List<ProcessAgentEscalationNcDTO> nonconformList = nonconformanceGeneralDAO.getNonconformanceList(ncStatus, agentInfo.getBusinessUnit());
             Date currentDate = dateUtils.getCurrentDBDate();
@@ -328,6 +332,10 @@ public class InterfaceCronsService extends InterfaceERPService {
                             if (ncEscalationRecord.getNextEscDate() != null && ncEscalationRecord.getNextEscDate().compareTo(dateEscalationDue) == -1) {
                                 String templateDescription = ncTypeHist.getNotiTempltEscalation();
                                 try {
+                                    agentLog.addAgentLogDetails(agentInfo, logId,
+                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                            "Started to send email for NonconformRecord  : " + record.getNcsn() +".",
+                                            logs);
                                     emailResponse = notificationTemplateService.writeEmailRecordForNc(nonconformRecord, templateDescription, null, true, true);
                                     if(emailResponse != null && emailResponse.isSentSuccess()){
                                         nonconformRecord.setNextEscDate(dateEscalationDue);
@@ -338,14 +346,33 @@ public class InterfaceCronsService extends InterfaceERPService {
                                         nonconformRecord.setDateModified(new Date());
                                         nonconformRecord.setWhoModified("system");
                                         nonconformanceDAO.updateNonconformance(nonconformRecord);
+                                        agentLog.addAgentLogDetails(agentInfo, logId,
+                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                            "Email sent successfully.",
+                                            logs);
+                                    } else if(emailResponse != null && !emailResponse.isSentSuccess()) {
+                                        agentLog.addAgentLogDetails(agentInfo, logId,
+                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                            "Email was not sent.",
+                                            logs);
                                     }
                                 } catch (Exception ex) {
+                                    String stackTrace =  AgentUtil.getStackTraceMessage(ex);
+                                    agentLog.addAgentLogDetails(agentInfo, logId,
+                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                            "InterfaceCronsService.processAgentEscalationForNc Exception evaluating Email Writing: "
+                                            + ex.getMessage(),
+                                            logs, stackTrace);
                                     java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
                                 }
                             }
                         } else{
                             String templateDescription = ncTypeHist.getNotiTempltWarnUser();
                             try {
+                                agentLog.addAgentLogDetails(agentInfo, logId,
+                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                            "Started to send email for NonconformRecord  : " + record.getNcsn() +".",
+                                            logs);
                                 emailResponse = notificationTemplateService.writeEmailRecordForNc(nonconformRecord, templateDescription, null, false, false); 
                                 if(emailResponse != null && emailResponse.isSentSuccess()){
                                     nonconformRecord.setNextEscDate(dateEscalationDue);
@@ -353,8 +380,23 @@ public class InterfaceCronsService extends InterfaceERPService {
                                     nonconformRecord.setDateModified(new Date());
                                     nonconformRecord.setWhoModified("system");
                                     nonconformanceDAO.updateNonconformance(nonconformRecord);
-                                }
+                                    agentLog.addAgentLogDetails(agentInfo, logId,
+                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                            "Email sent Successfully.",
+                                            logs);
+                                } else if(emailResponse != null && !emailResponse.isSentSuccess()) {
+                                        agentLog.addAgentLogDetails(agentInfo, logId,
+                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                            "Email was not sent.",
+                                            logs);
+                                    }
                             } catch (Exception ex) {
+                                String stackTrace =  AgentUtil.getStackTraceMessage(ex);
+                                agentLog.addAgentLogDetails(agentInfo, logId,
+                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                            "InterfaceCronsService.processAgentEscalationForNc Exception evaluating Email Writing: "
+                                            + ex.getMessage(),
+                                            logs, stackTrace);
                                 java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
                             }
                         }
@@ -362,13 +404,20 @@ public class InterfaceCronsService extends InterfaceERPService {
                 }
             }
         }
+        agentLog.addAgentLogDetails(agentInfo, logId,
+            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+            "Completed Agent EscalationForNc.",
+            logs);
     }
     
-     private void processAgentEscalationForAm (AgentInfoDTO agentInfo) throws Exception{
+     private void processAgentEscalationForAm (AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception{
         List<String> amStatusList = new ArrayList<>();
         amStatusList.add("W");
         amStatusList.add("S");
-        
+        agentLog.addAgentLogDetails(agentInfo, logId,
+            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+            "Started Agent EscalationForAm.",
+            logs);
         for(String amStatus : amStatusList){            
             List<AmRecord> amRecordList = auditDAO.getAmRecordList(amStatus, agentInfo.getBusinessUnit());
             Date currentDate = dateUtils.getCurrentDBDate();
@@ -399,11 +448,31 @@ public class InterfaceCronsService extends InterfaceERPService {
                               String templateDescription = amTypeExt.getNotiTempltAssigned();
                               
                               try {
-                               
+                               agentLog.addAgentLogDetails(agentInfo, logId,
+                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                            "Started to send email for AmRecord : " + record.getAmsn() +".",
+                                            logs);
                                 emailResponseAssigned = notificationTemplateService.writeEmailRecordForAm(record, templateDescription, null, false, false);
+                                if(emailResponseAssigned != null && emailResponseAssigned.isSentSuccess()){
+                                    agentLog.addAgentLogDetails(agentInfo, logId,
+                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                            "Email was sent  successfully.",
+                                            logs);
+                                } else if(emailResponseAssigned != null && !emailResponseAssigned.isSentSuccess()) {
+                                        agentLog.addAgentLogDetails(agentInfo, logId,
+                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                            "Email was not sent.",
+                                            logs);
+                                }
                                 
                               } catch (Exception ex){
-                                    java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
+                                String stackTrace =  AgentUtil.getStackTraceMessage(ex);
+                                agentLog.addAgentLogDetails(agentInfo, logId,
+                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                            "InterfaceCronsService.processAgentEscalationForAm Exception evaluating Email Writing: "
+                                            + ex.getMessage(),
+                                            logs, stackTrace);
+                                 java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
                               }
                           }
                           
@@ -414,10 +483,30 @@ public class InterfaceCronsService extends InterfaceERPService {
                               String templateDescription = amTypeExt.getNotiTempltAudited();
                               
                               try {
-                               
+                               agentLog.addAgentLogDetails(agentInfo, logId,
+                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                            "Started to send email for AmRecord  " + record.getAmsn() +".",
+                                            logs);
                                 emailResponseAudited = notificationTemplateService.writeEmailRecordForAm(record, templateDescription, null, false, false);
                                 
+                                if(emailResponseAssigned != null && emailResponseAssigned.isSentSuccess()){
+                                    agentLog.addAgentLogDetails(agentInfo, logId,
+                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                            "Email was sent successfully.",
+                                            logs);
+                                } else if(emailResponseAssigned != null && !emailResponseAssigned.isSentSuccess()) {
+                                        agentLog.addAgentLogDetails(agentInfo, logId,
+                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                            "Email was not sent.",
+                                            logs);
+                                }
                               } catch (Exception ex){
+                                  String stackTrace =  AgentUtil.getStackTraceMessage(ex);
+                                  agentLog.addAgentLogDetails(agentInfo, logId,
+                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                            "InterfaceCronsService.processAgentEscalationForAm Exception evaluating Email Writing: "
+                                            + ex.getMessage(),
+                                            logs, stackTrace);
                                     java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
                               }
                           }
@@ -435,6 +524,12 @@ public class InterfaceCronsService extends InterfaceERPService {
                                   auditDAO.updateAmRecord(record, false);
                               }
                           } catch (Exception ex) {
+                              String stackTrace =  AgentUtil.getStackTraceMessage(ex);
+                                agentLog.addAgentLogDetails(agentInfo, logId,
+                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                            "InterfaceCronsService.processAgentEscalationForAm Exception evaluating update AM Record: "
+                                            + ex.getMessage(),
+                                            logs, stackTrace);
                               java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
                           }         
                           
@@ -461,6 +556,10 @@ public class InterfaceCronsService extends InterfaceERPService {
                                   if (recordEsc.getNextEscDate() != null && recordEsc.getNextEscDate().compareTo(compareDateEscalation) == -1) {
                                     String templateDescription = amTypeExtEsc.getNotiTempltEscalation();
                                     try {
+                                        agentLog.addAgentLogDetails(agentInfo, logId,
+                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                            "Started to send email for AmRecord : " + recordEsc.getAmsn() +".",
+                                            logs);
                                         emailResponseEscalation = notificationTemplateService.writeEmailRecordForAm(recordEsc, templateDescription, null, true, true);
                                         if(emailResponseEscalation != null && emailResponseEscalation.isSentSuccess()){
                                             record.setNextEscDate(compareDateEscalation);
@@ -469,8 +568,23 @@ public class InterfaceCronsService extends InterfaceERPService {
                                             }                                  
                                             record.setRevision(record.getRevision() + 1);
                                             auditDAO.updateAmRecord(record, false);
+                                            agentLog.addAgentLogDetails(agentInfo, logId,
+                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                            "Email was sent successfully.",
+                                            logs);
+                                        } else if(emailResponseEscalation != null && !emailResponseEscalation.isSentSuccess()) {
+                                            agentLog.addAgentLogDetails(agentInfo, logId,
+                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                            "Email was not sent",
+                                            logs);
                                         }
                                     } catch (Exception ex) {
+                                        String stackTrace =  AgentUtil.getStackTraceMessage(ex);
+                                        agentLog.addAgentLogDetails(agentInfo, logId,
+                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                            "InterfaceCronsService.processAgentEscalationForAm Exception evaluating Email Writing: "
+                                            + ex.getMessage(),
+                                            logs, stackTrace);
                                         java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
                                     }
                                  }
@@ -483,13 +597,32 @@ public class InterfaceCronsService extends InterfaceERPService {
                                     String templateDescription = amTypeExt.getNotiTempltWarnUser();
                                     
                                     try {
+                                        agentLog.addAgentLogDetails(agentInfo, logId,
+                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                            "Started to send email for AmRecord : " + record.getAmsn() +".",
+                                            logs);
                                         emailResponseWarnUser = notificationTemplateService.writeEmailRecordForAm(record, templateDescription, null, false, false); 
                                         if(emailResponseWarnUser != null && emailResponseWarnUser.isSentSuccess()){
                                             record.setNextEscDate(addDateEscalation);
                                             record.setRevision(record.getRevision() + 1);
                                             auditDAO.updateAmRecord(record, false);
+                                            agentLog.addAgentLogDetails(agentInfo, logId,
+                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                            "Email was sent successfully.",
+                                            logs);
+                                        } else if(emailResponseWarnUser != null && !emailResponseWarnUser.isSentSuccess()) {
+                                            agentLog.addAgentLogDetails(agentInfo, logId,
+                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                            "Email was not sent.",
+                                            logs);
                                         }
                                     } catch (Exception ex) {
+                                        String stackTrace =  AgentUtil.getStackTraceMessage(ex);
+                                        agentLog.addAgentLogDetails(agentInfo, logId,
+                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                            "InterfaceCronsService.processAgentEscalationForAm Exception evaluating update AmRecord: "
+                                            + ex.getMessage(),
+                                            logs, stackTrace);
                                         java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
                                     }
                               }
@@ -498,12 +631,19 @@ public class InterfaceCronsService extends InterfaceERPService {
                 }
             }
         }
+        agentLog.addAgentLogDetails(agentInfo, logId,
+            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+            "Completed Agent EscalationForAm.",
+            logs);
     }
     
-    private void processAgentEscalationForNcTaskPlanning (AgentInfoDTO agentInfo) throws Exception{
+    private void processAgentEscalationForNcTaskPlanning (AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception{
         List<NcTaskPlan> ncTaskPlanList = nonconformanceGeneralDAO.getNcTaskPlanList(agentInfo.getBusinessUnit());
         Date currentDate = dateUtils.getCurrentDBDate();
-
+        agentLog.addAgentLogDetails(agentInfo, logId,
+            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+            "Started Agent EscalationForNcTaskPlanning.",
+            logs);
         if(ncTaskPlanList != null && ncTaskPlanList.size() > 0){
               for(NcTaskPlan record : ncTaskPlanList){
                 Nonconform nonconformRecord = nonconformanceDAO.getNonconformance(record.getNcsn(), record.getBusinessUnit());
@@ -525,6 +665,10 @@ public class InterfaceCronsService extends InterfaceERPService {
                         || (ncTaskCode.getTaskPlanType().equals("I") && record.getInspectComplete().equals("F")))
                     {
                         String templateDescription = ncTypeHist.getNotiTempltWarnUser();
+                        agentLog.addAgentLogDetails(agentInfo, logId,
+                                EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                "Started to send email for NonconformRecord : " + nonconformRecord.getNcsn() +".",
+                                logs);
                         emailResponse = notificationTemplateService.writeEmailRecordForNcTaskPlanning(nonconformRecord, templateDescription, null, true, false, record.getAssignTo());
                         if(emailResponse != null && emailResponse.isSentSuccess()){
                             Date newNextEscalationDate = dateUtils.addDay(currentDate, ncTypeHist.getTaskEscOverdue() != null ? ncTypeHist.getTaskEscOverdue() : 0);
@@ -536,6 +680,15 @@ public class InterfaceCronsService extends InterfaceERPService {
                             record.setDateModified(new Date());
                             record.setWhoModified("system");
                             nonconformanceTaskDAO.saveNcTaskPlan(record);
+                            agentLog.addAgentLogDetails(agentInfo, logId,
+                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                            "Email was sent successfully.",
+                                            logs);
+                        } else if(emailResponse != null && !emailResponse.isSentSuccess()) {
+                            agentLog.addAgentLogDetails(agentInfo, logId,
+                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                            "Email was not sent.",
+                                            logs);
                         }
                     }
                 } else if(((record.getDateActionDue() != null && record.getDateActionDue().compareTo(compareDateEscalation) == -1) && record.getNextEscDate() != null)
@@ -544,6 +697,10 @@ public class InterfaceCronsService extends InterfaceERPService {
                     || (ncTaskCode.getTaskPlanType().equals("I") && record.getInspectComplete().equals("F"))))
                 {
                     String templateDescription = ncTypeHist.getNotiTempltEscalation();
+                    agentLog.addAgentLogDetails(agentInfo, logId,
+                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                            "Started to send email for NonconformRecord : " + nonconformRecord.getNcsn() +".",
+                            logs);
                     emailResponse = notificationTemplateService.writeEmailRecordForNcTaskPlanning(nonconformRecord, templateDescription, null, false, true, record.getAssignTo());
                     if(emailResponse != null && emailResponse.isSentSuccess()){
                         Date newNextEscalationDate = dateUtils.addDay(currentDate, ncTypeHist.getTaskEscOverdue() != null ? ncTypeHist.getTaskEscOverdue() : 0);
@@ -555,13 +712,26 @@ public class InterfaceCronsService extends InterfaceERPService {
                         record.setDateModified(new Date());
                         record.setWhoModified("system");
                         nonconformanceTaskDAO.saveNcTaskPlan(record);
+                        agentLog.addAgentLogDetails(agentInfo, logId,
+                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                            "Email was sent successfully.",
+                                            logs);
+                    } else if(emailResponse != null && !emailResponse.isSentSuccess()) {
+                        agentLog.addAgentLogDetails(agentInfo, logId,
+                                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                        "Email was not sent.",
+                                        logs);
                     }
                 }
             }
         }
+        agentLog.addAgentLogDetails(agentInfo, logId,
+            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+            "Completed Agent EscalationForNcTaskPlanning.",
+            logs);
     }
     
-    private void processAgentEscalationForCa (AgentInfoDTO agentInfo) throws Exception{
+    private void processAgentEscalationForCa (AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception{
         List<String> caStatusList = new ArrayList<>();
         caStatusList.add("NEW");
         caStatusList.add("WCA");
@@ -570,7 +740,10 @@ public class InterfaceCronsService extends InterfaceERPService {
         caStatusList.add("WCL");
         List<String> buList = new ArrayList<>();
         buList.add(agentInfo.getBusinessUnit());
-        
+        agentLog.addAgentLogDetails(agentInfo, logId,
+            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+            "Started Agent EscalationForCa.",
+            logs);
         for(String caStatus : caStatusList){
             List<ProcessAgentEscalationCaDTO> correctiveList = correctiveActionDAO.getCorrectList(caStatus, agentInfo.getBusinessUnit());
             Date currentDate = dateUtils.getCurrentDBDate();
@@ -591,6 +764,10 @@ public class InterfaceCronsService extends InterfaceERPService {
                         if (!StringHelper.isNullorEmpty(correctRecord.getLastEscLoginid())) { // 39589: If the LAST_ESC_LOGINID is populated with a login ID, then the "ESCALATE" email template shall be used
                             String templateDescription = caTypeHist.getNotiTempltEscalation();
                             try {
+                                        agentLog.addAgentLogDetails(agentInfo, logId,
+                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                            "Started to send email for CaRecord : " + record.getCasn() +".",
+                                            logs);
                                 emailResponse = notificationTemplateService.writeEmailRecordForCa(correctRecord, templateDescription, null, true, true);
                                 if (emailResponse != null && emailResponse.isSentSuccess()) {
                                     if (emailResponse.isSupervisorNotFound() || emailResponse.getLastSuccessfulSentId() == null) {
@@ -608,13 +785,32 @@ public class InterfaceCronsService extends InterfaceERPService {
                                     correctRecord.setDateModified(new Date());
                                     correctRecord.setWhoModified("system");
                                     correctiveActionDAO.updateCaRecord(correctRecord);
+                                            agentLog.addAgentLogDetails(agentInfo, logId,
+                                                EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                                "Email was sent successfully.",
+                                                logs);
+                                        } else if(emailResponse != null && !emailResponse.isSentSuccess()) {
+                                            agentLog.addAgentLogDetails(agentInfo, logId,
+                                                EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                                "Email was not sent",
+                                                logs);
                                 }
                             } catch (Exception ex) {
+                                        String stackTrace =  AgentUtil.getStackTraceMessage(ex);
+                                        agentLog.addAgentLogDetails(agentInfo, logId,
+                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                            "InterfaceCronsService.processAgentEscalationForCa Exception evaluating Email Writing: "
+                                            + ex.getMessage(),
+                                            logs, stackTrace);
                                 java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
                             }
                         } else { // 39589: If the LAST_ESC_LOGINID is <NULL> (blank) then the "WARN" email template shall be used
                             String templateDescription = caTypeHist.getNotiTempltWarnUser();
                             try {
+                                        agentLog.addAgentLogDetails(agentInfo, logId,
+                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                            "Started to send email for CaRecord :" + record.getCasn() +".",
+                                            logs);
                                 emailResponse = notificationTemplateService.writeEmailRecordForCa(correctRecord, templateDescription, null, true, false);
                                 if (emailResponse != null && emailResponse.isSentSuccess()) {
                                     if (emailResponse.getLastSuccessfulSentId() != null) {
@@ -633,8 +829,23 @@ public class InterfaceCronsService extends InterfaceERPService {
                                     correctRecord.setDateModified(new Date());
                                     correctRecord.setWhoModified("system");
                                     correctiveActionDAO.updateCaRecord(correctRecord);
+                                        agentLog.addAgentLogDetails(agentInfo, logId,
+                                                EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                                "Email was sent successfully.",
+                                                logs);
+                                    } else if(emailResponse != null && !emailResponse.isSentSuccess()) {
+                                        agentLog.addAgentLogDetails(agentInfo, logId,
+                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                            "Email was not sent.",
+                                            logs);
                                 }
                             } catch (Exception ex) {
+                                        String stackTrace =  AgentUtil.getStackTraceMessage(ex);
+                                        agentLog.addAgentLogDetails(agentInfo, logId,
+                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                            "InterfaceCronsService.processAgentEscalationForCa Exception evaluating Email Writing: "
+                                            + ex.getMessage(),
+                                            logs, stackTrace);
                                 java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
                             }
                         }
@@ -642,6 +853,10 @@ public class InterfaceCronsService extends InterfaceERPService {
                 }
             }
         }
+        agentLog.addAgentLogDetails(agentInfo, logId,
+            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+            "Completed Agent EscalationForCa.",
+            logs);
     }
     
     private void clearEscFieldsForCA(Correct correctRecord) {
@@ -649,7 +864,7 @@ public class InterfaceCronsService extends InterfaceERPService {
         correctRecord.setLastEscLoginid(null);
     }
     
-    private void processAgentEscalationForCh (AgentInfoDTO agentInfo) throws Exception{
+    private void processAgentEscalationForCh (AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception{
         List<String> chStatusList = new ArrayList();
         chStatusList.add("NEW");
         chStatusList.add("WCA");
@@ -657,6 +872,10 @@ public class InterfaceCronsService extends InterfaceERPService {
         chStatusList.add("WA");
         chStatusList.add("WCL");
         chStatusList.add("WE");
+        agentLog.addAgentLogDetails(agentInfo, logId,
+            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+            "Started Agent EscalationForCh.",
+            logs);
         for(String chStatus : chStatusList){
             List<ProcessAgentEscalationChDTO> chIdentList = complaintHandlingDAO.getChIdentificationRecordsOfMaximumActionDate(chStatus, agentInfo.getBusinessUnit());
             Date currentDate = dateUtils.getCurrentDBDate();
@@ -682,27 +901,65 @@ public class InterfaceCronsService extends InterfaceERPService {
                             if (chEscalationRecord.getNextEscDate() != null && chEscalationRecord.getNextEscDate().compareTo(dateEscalationDue) == -1) {
                                 String templateDescription = chType.getChTypeExt().getNotiTempltEscalation();
                                 try {
+                                    agentLog.addAgentLogDetails(agentInfo, logId,
+                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                            "Started to send email for ChRecord : " + chIdentRecord.getChsn() +".",
+                                            logs);
                                     emailResponse = notificationTemplateService.writeEmailRecordForCh(chIdentRecord, templateDescription, null, true, true);
                                     if(emailResponse != null && emailResponse.isSentSuccess()){
                                         chIdentRecord.setNextEscDate(dateEscalationDue);
                                         chIdentRecord.setLastEscLoginid(emailResponse.getLastSuccessfulSentId().getLoginid());
                                         chIdentRecord.setRevision(chIdentRecord.getRevision() + 1);
                                         complaintHandlingDAO.updateChRecord(chIdentRecord);
+                                        agentLog.addAgentLogDetails(agentInfo, logId,
+                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                            "Email was sent successfully.",
+                                            logs);
+                                    } else if(emailResponse != null && !emailResponse.isSentSuccess()) {
+                                        agentLog.addAgentLogDetails(agentInfo, logId,
+                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                            "Email was not sent.",
+                                            logs);
                                     }
                                 } catch (Exception ex) {
+                                    String stackTrace =  AgentUtil.getStackTraceMessage(ex);
+                                        agentLog.addAgentLogDetails(agentInfo, logId,
+                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                            "InterfaceCronsService.processAgentEscalationForCh Exception evaluating Email Writing: "
+                                            + ex.getMessage(),
+                                            logs, stackTrace);
                                     java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
                                 }
                             }
                         } else{
                             String templateDescription = chType.getChTypeExt().getNotiTempltWarnUser();
                             try {
+                                agentLog.addAgentLogDetails(agentInfo, logId,
+                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                            "Started to send email for ChRecord : " + record.getChsn() +".",
+                                            logs);
                                 emailResponse = notificationTemplateService.writeEmailRecordForCh(chIdentRecord, templateDescription, null, false, false); 
                                 if(emailResponse != null && emailResponse.isSentSuccess()){
                                     chIdentRecord.setNextEscDate(dateEscalationDue);
                                     chIdentRecord.setRevision(chIdentRecord.getRevision() + 1);
                                     complaintHandlingDAO.updateChRecord(chIdentRecord);
+                                    agentLog.addAgentLogDetails(agentInfo, logId,
+                                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                        "Email was sent successfully.",
+                                        logs);
+                                } else if(emailResponse != null && !emailResponse.isSentSuccess()) {
+                                    agentLog.addAgentLogDetails(agentInfo, logId,
+                                        EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                        "Email was not sent.",
+                                        logs);
                                 }
                             } catch (Exception ex) {
+                                String stackTrace =  AgentUtil.getStackTraceMessage(ex);
+                                        agentLog.addAgentLogDetails(agentInfo, logId,
+                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                            "InterfaceCronsService.processAgentEscalationForCh Exception evaluating Email Writing: "
+                                            + ex.getMessage(),
+                                            logs, stackTrace);
                                 java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
                             }
                         }
@@ -710,9 +967,13 @@ public class InterfaceCronsService extends InterfaceERPService {
                 }
             }
         }
+        agentLog.addAgentLogDetails(agentInfo, logId,
+            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+            "Completed Agent EscalationForCh.",
+            logs);
     }
     
-    public void processAgentEscalationForDm(AgentInfoDTO agentInfo) throws Exception{
+    public void processAgentEscalationForDm(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception{
         List<String> dmStatusList = new ArrayList<>();
         dmStatusList.add("WE");
         dmStatusList.add("WA");
@@ -720,7 +981,10 @@ public class InterfaceCronsService extends InterfaceERPService {
         dmStatusList.add("REL");
         List<String> buList = new ArrayList<>();
         buList.add(agentInfo.getBusinessUnit());
-        
+        agentLog.addAgentLogDetails(agentInfo, logId,
+            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+            "Started Agent EscalationForDm.",
+            logs);
         for(String dmStatus : dmStatusList){
             List<ProcessAgentEscalationDmDTO> dmDocumentList = dmDocumentDAO.getDmDocList(dmStatus, agentInfo.getBusinessUnit());
             Date currentDate = dateUtils.getCurrentDBDate();
@@ -744,27 +1008,65 @@ public class InterfaceCronsService extends InterfaceERPService {
                             if (dmEscalationRecord.getNextEscDate() != null && dmEscalationRecord.getNextEscDate().compareTo(dateEscalationDue) == -1) {
                                 String templateDescription = dmTypeHist.getDmTypeExtHist().getNotiTempltEscalation();
                                 try {
+                                    agentLog.addAgentLogDetails(agentInfo, logId,
+                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                            "Started to send email for DmRecord : " + record.getDmsn() +".",
+                                            logs);
                                     emailResponse = notificationTemplateService.writeEmailRecordForDm(dmDocumentRecord, templateDescription, null, true, true);
                                     if(emailResponse != null && emailResponse.isSentSuccess()){
                                         dmDocumentRecord.setNextEscDate(dateEscalationDue);
                                         dmDocumentRecord.setLastEscLoginid(emailResponse.getLastSuccessfulSentId().getLoginid());
                                         dmDocumentRecord.setRevision(dmDocumentRecord.getRevision() + 1);
                                         dmDocumentDAO.saveOrUpdateDmDocumentRecord(dmDocumentRecord);
+                                        agentLog.addAgentLogDetails(agentInfo, logId,
+                                                EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                                "Email was sent successfully.",
+                                                logs);
+                                    } else if(emailResponse != null && !emailResponse.isSentSuccess()) {
+                                        agentLog.addAgentLogDetails(agentInfo, logId,
+                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                            "Email was not sent.",
+                                            logs);
                                     }
                                 } catch (Exception ex) {
+                                    String stackTrace =  AgentUtil.getStackTraceMessage(ex);
+                                    agentLog.addAgentLogDetails(agentInfo, logId,
+                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                            "InterfaceCronsService.processAgentEscalationForDm Exception evaluating Email Writing: "
+                                            + ex.getMessage(),
+                                            logs, stackTrace);
                                     java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
                                 }
                             }
                         } else{
                             String templateDescription = dmTypeHist.getDmTypeExtHist().getNotiTempltWarnUser();
                             try {
+                                agentLog.addAgentLogDetails(agentInfo, logId,
+                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                            "Started to send email for NonconformRecord : " + record.getDmsn() +".",
+                                            logs);
                                 emailResponse = notificationTemplateService.writeEmailRecordForDm(dmDocumentRecord, templateDescription, null, false, false);
                                 if(emailResponse != null && emailResponse.isSentSuccess()){
                                     dmDocumentRecord.setNextEscDate(dateEscalationDue);
                                     dmDocumentRecord.setRevision(dmDocumentRecord.getRevision() + 1);
                                     dmDocumentDAO.saveOrUpdateDmDocumentRecord(dmDocumentRecord);
-                                }
+                                    agentLog.addAgentLogDetails(agentInfo, logId,
+                                                EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                                "Email was sent successfully.",
+                                                logs);
+                                    } else if(emailResponse != null && !emailResponse.isSentSuccess()) {
+                                        agentLog.addAgentLogDetails(agentInfo, logId,
+                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                            "Email was not sent.",
+                                            logs);
+                                    }
                             } catch (Exception ex) {
+                                String stackTrace =  AgentUtil.getStackTraceMessage(ex);
+                                agentLog.addAgentLogDetails(agentInfo, logId,
+                                            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                            "InterfaceCronsService.processAgentEscalationForDm Exception evaluating Email Writing: "
+                                            + ex.getMessage(),
+                                            logs, stackTrace);
                                 java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
                             }
                         }
@@ -772,6 +1074,10 @@ public class InterfaceCronsService extends InterfaceERPService {
                 }
             }
         }
+        agentLog.addAgentLogDetails(agentInfo, logId,
+            EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+            "Completed Agent EscalationForDm.",
+            logs);
     }
 
     private int getEscOverdueByChStatus(ChType chType, String chStatus){
