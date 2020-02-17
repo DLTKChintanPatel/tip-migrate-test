@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="GtProcessListReport" pageWidth="1085" pageHeight="842" columnWidth="1045" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="1a0aa80b-dc07-4dca-bdbc-aa78eeb0d12b">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="GtProcessListReport" pageWidth="792" pageHeight="612" orientation="Landscape" columnWidth="752" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="1a0aa80b-dc07-4dca-bdbc-aa78eeb0d12b">
 	<property name="ireport.zoom" value="1.0"/>
-	<property name="ireport.x" value="63"/>
+	<property name="ireport.x" value="0"/>
 	<property name="ireport.y" value="0"/>
 	<style name="Table_TH" mode="Opaque" backcolor="#F0F8FF">
 		<box>
@@ -52,14 +52,14 @@
 	<pageHeader>
 		<band height="50">
 			<staticText>
-				<reportElement mode="Opaque" x="268" y="0" width="508" height="24" backcolor="#A1A1A1" uuid="dae7b914-7d8c-429f-8f9f-bfcb95e8e4e5"/>
+				<reportElement mode="Opaque" x="130" y="0" width="508" height="24" backcolor="#A1A1A1" uuid="dae7b914-7d8c-429f-8f9f-bfcb95e8e4e5"/>
 				<textElement textAlignment="Center" verticalAlignment="Top">
 					<font size="19" isBold="false"/>
 				</textElement>
 				<text><![CDATA[GT Process Listing]]></text>
 			</staticText>
 			<line>
-				<reportElement x="0" y="32" width="1045" height="1" uuid="4c30d21e-cacd-4056-9bc0-d6f7700ceb99"/>
+				<reportElement x="0" y="32" width="752" height="1" uuid="4c30d21e-cacd-4056-9bc0-d6f7700ceb99"/>
 				<graphicElement>
 					<pen lineWidth="2.0"/>
 				</graphicElement>
@@ -69,18 +69,18 @@
 	<detail>
 		<band height="256" splitType="Stretch">
 			<componentElement>
-				<reportElement x="5" y="0" width="1045" height="256" uuid="7786bb05-503a-4b6a-991a-a7bcf3abad07">
+				<reportElement x="5" y="0" width="747" height="256" uuid="7786bb05-503a-4b6a-991a-a7bcf3abad07">
 					<property name="com.jaspersoft.studio.layout" value="com.jaspersoft.studio.editor.layout.VerticalRowLayout"/>
 				</reportElement>
 				<jr:table xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd">
 					<datasetRun subDataset="ItemDataset" uuid="d3e1e03a-2c83-4436-9e50-79518bc3d337">
 						<dataSourceExpression><![CDATA[$P{ItemDataSource}]]></dataSourceExpression>
 					</datasetRun>
-					<jr:column width="136" uuid="dca8961f-ce2d-47ac-879c-b15847d170a9">
+					<jr:column width="115" uuid="dca8961f-ce2d-47ac-879c-b15847d170a9">
 						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column1"/>
 						<jr:columnHeader height="52" rowSpan="1">
 							<staticText>
-								<reportElement x="0" y="2" width="136" height="50" uuid="778eaec2-5d5a-4dd1-aabc-5ba10f3f3968"/>
+								<reportElement x="0" y="1" width="115" height="49" uuid="778eaec2-5d5a-4dd1-aabc-5ba10f3f3968"/>
 								<textElement textAlignment="Center" verticalAlignment="Middle">
 									<font size="14" isBold="true" isUnderline="false"/>
 									<paragraph tabStopWidth="40"/>
@@ -88,7 +88,7 @@
 								<text><![CDATA[Asset Number]]></text>
 							</staticText>
 							<line>
-								<reportElement x="9" y="45" width="119" height="1" uuid="e270b812-8a86-4097-8f47-5dcc3f1403e5"/>
+								<reportElement x="9" y="44" width="98" height="1" uuid="e270b812-8a86-4097-8f47-5dcc3f1403e5"/>
 								<graphicElement>
 									<pen lineWidth="1.5"/>
 								</graphicElement>
@@ -96,7 +96,7 @@
 						</jr:columnHeader>
 						<jr:detailCell height="32" rowSpan="1">
 							<textField isBlankWhenNull="true">
-								<reportElement x="0" y="1" width="136" height="28" uuid="f1de366a-b36f-4200-9b1e-7a0009be5373"/>
+								<reportElement x="0" y="0" width="115" height="27" uuid="f1de366a-b36f-4200-9b1e-7a0009be5373"/>
 								<textElement textAlignment="Center" verticalAlignment="Middle">
 									<font size="12"/>
 								</textElement>
@@ -104,11 +104,11 @@
 							</textField>
 						</jr:detailCell>
 					</jr:column>
-					<jr:column width="147" uuid="980fffb5-1088-47a6-b00f-b5d08b7093c9">
+					<jr:column width="117" uuid="980fffb5-1088-47a6-b00f-b5d08b7093c9">
 						<property name="com.jaspersoft.studio.components.table.model.column.name" value="Column2"/>
 						<jr:columnHeader height="52" rowSpan="1">
 							<staticText>
-								<reportElement x="0" y="0" width="147" height="52" uuid="e275a20f-8f44-4a11-93d4-0083472c2cd4"/>
+								<reportElement x="0" y="0" width="116" height="52" uuid="e275a20f-8f44-4a11-93d4-0083472c2cd4"/>
 								<textElement textAlignment="Center" verticalAlignment="Middle">
 									<font size="14" isBold="true" isUnderline="false"/>
 									<paragraph lineSpacing="Single"/>
@@ -116,7 +116,7 @@
 								<text><![CDATA[Supplier]]></text>
 							</staticText>
 							<line>
-								<reportElement x="5" y="45" width="135" height="1" uuid="3a00c18d-87d1-4696-999a-3e73e94ba26c"/>
+								<reportElement x="5" y="45" width="104" height="1" uuid="3a00c18d-87d1-4696-999a-3e73e94ba26c"/>
 								<graphicElement>
 									<pen lineWidth="1.5"/>
 								</graphicElement>
@@ -124,7 +124,7 @@
 						</jr:columnHeader>
 						<jr:detailCell height="32" rowSpan="1">
 							<textField isBlankWhenNull="true">
-								<reportElement x="0" y="0" width="147" height="30" uuid="341e7faf-9680-4941-a9a4-ac78b8f4aae0"/>
+								<reportElement x="0" y="0" width="116" height="30" uuid="341e7faf-9680-4941-a9a4-ac78b8f4aae0"/>
 								<textElement textAlignment="Center" verticalAlignment="Middle">
 									<font size="12"/>
 								</textElement>
@@ -132,10 +132,10 @@
 							</textField>
 						</jr:detailCell>
 					</jr:column>
-					<jr:column width="129" uuid="7d436e8a-656a-4417-b645-40a7c9309289">
+					<jr:column width="95" uuid="7d436e8a-656a-4417-b645-40a7c9309289">
 						<jr:columnHeader height="52" rowSpan="1">
 							<staticText>
-								<reportElement x="0" y="2" width="129" height="50" uuid="dd669be5-e177-4a71-a570-b499da6993d4"/>
+								<reportElement x="0" y="2" width="95" height="50" uuid="dd669be5-e177-4a71-a570-b499da6993d4"/>
 								<textElement textAlignment="Center" verticalAlignment="Middle">
 									<font size="14" isBold="true" isUnderline="false"/>
 									<paragraph tabStopWidth="40"/>
@@ -143,7 +143,7 @@
 								<text><![CDATA[Date Due]]></text>
 							</staticText>
 							<line>
-								<reportElement x="5" y="45" width="117" height="1" uuid="2631bfa2-19d1-47ed-a7ff-0152ca0dd37a"/>
+								<reportElement x="5" y="45" width="83" height="1" uuid="2631bfa2-19d1-47ed-a7ff-0152ca0dd37a"/>
 								<graphicElement>
 									<pen lineWidth="1.5"/>
 								</graphicElement>
@@ -151,7 +151,7 @@
 						</jr:columnHeader>
 						<jr:detailCell height="32" rowSpan="1">
 							<textField isBlankWhenNull="true">
-								<reportElement x="0" y="0" width="129" height="30" uuid="e390ebe0-e909-4324-abc2-607091b87759"/>
+								<reportElement x="0" y="0" width="95" height="30" uuid="e390ebe0-e909-4324-abc2-607091b87759"/>
 								<textElement textAlignment="Center" verticalAlignment="Middle">
 									<font size="12"/>
 								</textElement>
@@ -159,17 +159,17 @@
 							</textField>
 						</jr:detailCell>
 					</jr:column>
-					<jr:column width="190" uuid="06a7aabc-be82-4ac4-833e-cd48487e8bf9">
+					<jr:column width="141" uuid="06a7aabc-be82-4ac4-833e-cd48487e8bf9">
 						<jr:columnHeader height="52" rowSpan="1">
 							<staticText>
-								<reportElement x="0" y="0" width="190" height="52" uuid="746474df-71c5-4efc-93ce-ed91496a1418"/>
+								<reportElement x="1" y="2" width="134" height="43" uuid="746474df-71c5-4efc-93ce-ed91496a1418"/>
 								<textElement textAlignment="Center" verticalAlignment="Middle">
 									<font size="14" isBold="true" isUnderline="false"/>
 								</textElement>
 								<text><![CDATA[Date Next Calibration Due]]></text>
 							</staticText>
 							<line>
-								<reportElement x="5" y="45" width="180" height="1" uuid="08e566bd-5ed7-491d-9add-27778ca28a1c"/>
+								<reportElement x="5" y="47" width="130" height="1" uuid="08e566bd-5ed7-491d-9add-27778ca28a1c"/>
 								<graphicElement>
 									<pen lineWidth="1.5"/>
 								</graphicElement>
@@ -177,7 +177,7 @@
 						</jr:columnHeader>
 						<jr:detailCell height="32" rowSpan="1">
 							<textField isBlankWhenNull="true">
-								<reportElement x="0" y="0" width="190" height="30" uuid="b292de71-b98d-403a-bc55-bf5dd499124a"/>
+								<reportElement x="0" y="0" width="140" height="30" uuid="b292de71-b98d-403a-bc55-bf5dd499124a"/>
 								<textElement textAlignment="Center" verticalAlignment="Middle">
 									<font size="12"/>
 								</textElement>
@@ -185,17 +185,17 @@
 							</textField>
 						</jr:detailCell>
 					</jr:column>
-					<jr:column width="139" uuid="b83910a3-36f4-44f3-9157-5bae46fd8a1e">
+					<jr:column width="103" uuid="b83910a3-36f4-44f3-9157-5bae46fd8a1e">
 						<jr:columnHeader height="52" rowSpan="1">
 							<staticText>
-								<reportElement x="0" y="0" width="139" height="52" uuid="2c18d404-5c93-4e81-be63-b7bcfc75b7d1"/>
+								<reportElement x="0" y="0" width="103" height="52" uuid="2c18d404-5c93-4e81-be63-b7bcfc75b7d1"/>
 								<textElement textAlignment="Center" verticalAlignment="Middle">
 									<font size="14" isBold="true" isUnderline="false"/>
 								</textElement>
 								<text><![CDATA[Date Started]]></text>
 							</staticText>
 							<line>
-								<reportElement x="6" y="45" width="129" height="1" uuid="70109ad1-b80d-43f4-a34d-d99bb0632f7f"/>
+								<reportElement x="6" y="45" width="93" height="1" uuid="70109ad1-b80d-43f4-a34d-d99bb0632f7f"/>
 								<graphicElement>
 									<pen lineWidth="1.5"/>
 								</graphicElement>
@@ -203,7 +203,7 @@
 						</jr:columnHeader>
 						<jr:detailCell height="32" rowSpan="1">
 							<textField isBlankWhenNull="true">
-								<reportElement x="0" y="0" width="139" height="30" uuid="2e893ad6-fd04-439b-b150-1e156c28b412"/>
+								<reportElement x="0" y="0" width="103" height="30" uuid="2e893ad6-fd04-439b-b150-1e156c28b412"/>
 								<textElement textAlignment="Center" verticalAlignment="Middle">
 									<font size="12"/>
 								</textElement>
@@ -211,17 +211,17 @@
 							</textField>
 						</jr:detailCell>
 					</jr:column>
-					<jr:column width="194" uuid="4cba3689-42f7-4b00-a09a-751d8236af34">
+					<jr:column width="136" uuid="4cba3689-42f7-4b00-a09a-751d8236af34">
 						<jr:columnHeader height="52" rowSpan="1">
 							<staticText>
-								<reportElement x="0" y="0" width="194" height="52" uuid="85a2d034-9ce3-46ba-a7b2-ea7452d5b609"/>
+								<reportElement x="0" y="0" width="135" height="52" uuid="85a2d034-9ce3-46ba-a7b2-ea7452d5b609"/>
 								<textElement textAlignment="Center" verticalAlignment="Middle">
 									<font size="14" isBold="true" isUnderline="false"/>
 								</textElement>
 								<text><![CDATA[Certification Number]]></text>
 							</staticText>
 							<line>
-								<reportElement x="5" y="45" width="183" height="1" uuid="cd7cebc7-c8a5-481b-a3de-417b33dd9de2"/>
+								<reportElement x="5" y="45" width="124" height="1" uuid="cd7cebc7-c8a5-481b-a3de-417b33dd9de2"/>
 								<graphicElement>
 									<pen lineWidth="1.5"/>
 								</graphicElement>
@@ -229,7 +229,7 @@
 						</jr:columnHeader>
 						<jr:detailCell height="32" rowSpan="1">
 							<textField isBlankWhenNull="true">
-								<reportElement x="0" y="0" width="194" height="30" uuid="d2ab09d4-1498-4d60-8e78-670efb50d7eb"/>
+								<reportElement x="0" y="0" width="135" height="30" uuid="d2ab09d4-1498-4d60-8e78-670efb50d7eb"/>
 								<textElement textAlignment="Center" verticalAlignment="Middle">
 									<font size="12"/>
 								</textElement>
@@ -242,7 +242,7 @@
 		</band>
 		<band height="50">
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement x="146" y="12" width="776" height="38" uuid="658351a9-57d3-47b7-8aa1-72505a6e7eb6">
+				<reportElement x="1" y="12" width="751" height="38" uuid="658351a9-57d3-47b7-8aa1-72505a6e7eb6">
 					<printWhenExpression><![CDATA[$P{sqlQuery} != null]]></printWhenExpression>
 				</reportElement>
 				<box topPadding="5" leftPadding="5" bottomPadding="5" rightPadding="5">
@@ -259,12 +259,12 @@
 	<pageFooter>
 		<band height="58">
 			<textField>
-				<reportElement x="938" y="33" width="57" height="17" uuid="2f366461-4ef3-470c-a0c7-681585624ed3"/>
+				<reportElement x="638" y="33" width="57" height="17" uuid="2f366461-4ef3-470c-a0c7-681585624ed3"/>
 				<textElement textAlignment="Right"/>
 				<textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
 			<textField evaluationTime="Report">
-				<reportElement x="995" y="33" width="48" height="17" uuid="49bac4c0-639b-43cc-bf67-217fe0925a55"/>
+				<reportElement x="695" y="33" width="48" height="17" uuid="49bac4c0-639b-43cc-bf67-217fe0925a55"/>
 				<textElement textAlignment="Left"/>
 				<textFieldExpression><![CDATA[" of " + $V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
@@ -273,7 +273,7 @@
 				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
 			</textField>
 			<line>
-				<reportElement x="1" y="18" width="1045" height="1" uuid="29689126-b44d-4d07-ac49-94b6368e9594"/>
+				<reportElement x="1" y="19" width="751" height="1" uuid="29689126-b44d-4d07-ac49-94b6368e9594"/>
 				<graphicElement>
 					<pen lineWidth="2.0"/>
 				</graphicElement>
