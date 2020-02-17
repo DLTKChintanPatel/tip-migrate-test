@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncDailyActivityLog" pageWidth="842" pageHeight="595" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="802" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncDailyActivityLog" pageWidth="752" pageHeight="595" orientation="Landscape" whenNoDataType="AllSectionsNoDetail" columnWidth="752" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.0"/>
 	<property name="ireport.x" value="0"/>
@@ -51,7 +51,7 @@
 	<detail>
 		<band height="15">
 			<subreport>
-				<reportElement x="0" y="0" width="802" height="15" uuid="7c4dc00e-53b1-429c-b0fe-4f761741d3f4"/>
+				<reportElement x="0" y="0" width="752" height="15" uuid="7c4dc00e-53b1-429c-b0fe-4f761741d3f4"/>
 				<subreportParameter name="reportHeader"/>
 				<subreportParameter name="sqlString"/>
 				<subreportParameter name="gtPmHistorySource"/>
@@ -70,7 +70,7 @@
 				<textFieldExpression><![CDATA[$F{totalRecords}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="1" y="14" width="86" height="20" uuid="5ac66b4c-9604-44f6-8c94-df641320e124"/>
+				<reportElement x="2" y="14" width="86" height="20" uuid="5ac66b4c-9604-44f6-8c94-df641320e124"/>
 				<textElement>
 					<font isBold="true"/>
 				</textElement>

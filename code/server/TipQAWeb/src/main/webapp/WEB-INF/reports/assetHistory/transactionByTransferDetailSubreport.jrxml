@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="transactionByTransferDetailSubreport" pageWidth="700" pageHeight="802" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="b587b261-106c-4678-b05a-b9d5394c6b7c">
-	<property name="ireport.zoom" value="1.0"/>
-	<property name="ireport.x" value="0"/>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="transactionByTransferDetailSubreport" pageWidth="570" pageHeight="752" columnWidth="570" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="b587b261-106c-4678-b05a-b9d5394c6b7c">
+	<property name="ireport.zoom" value="1.6105100000000008"/>
+	<property name="ireport.x" value="78"/>
 	<property name="ireport.y" value="0"/>
 	<field name="outDate" class="java.util.Date"/>
 	<field name="outLocation" class="java.lang.String"/>
@@ -18,7 +18,7 @@
 	<detail>
 		<band height="33" splitType="Stretch">
 			<textField pattern="MM/dd/yyyy" isBlankWhenNull="true">
-				<reportElement x="0" y="5" width="63" height="26" uuid="bd4b62a5-2a47-45d4-ae7e-89720c5f8bce"/>
+				<reportElement x="0" y="5" width="36" height="26" uuid="bd4b62a5-2a47-45d4-ae7e-89720c5f8bce"/>
 				<box>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -31,7 +31,7 @@
 				<textFieldExpression><![CDATA[$F{outDate}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement x="63" y="5" width="55" height="26" uuid="286956b9-4538-4506-b2b0-d754a2848815"/>
+				<reportElement x="36" y="5" width="48" height="26" uuid="286956b9-4538-4506-b2b0-d754a2848815"/>
 				<box>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -44,7 +44,7 @@
 				<textFieldExpression><![CDATA[$F{outLocation}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement x="118" y="5" width="58" height="23" uuid="07f45885-382b-4203-a2c0-9b24f7779514"/>
+				<reportElement x="84" y="5" width="39" height="23" uuid="07f45885-382b-4203-a2c0-9b24f7779514"/>
 				<box>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -57,7 +57,7 @@
 				<textFieldExpression><![CDATA[$F{outStockRoom}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement x="176" y="5" width="58" height="23" uuid="c86b4649-2b8c-40e5-90f0-c5eef182eaaa"/>
+				<reportElement x="123" y="5" width="58" height="23" uuid="c86b4649-2b8c-40e5-90f0-c5eef182eaaa"/>
 				<box>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -70,7 +70,7 @@
 				<textFieldExpression><![CDATA[$F{outEmployee}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement x="234" y="5" width="46" height="23" uuid="6f473686-b322-465c-9bab-d050a4ca3f59"/>
+				<reportElement x="181" y="5" width="55" height="23" uuid="6f473686-b322-465c-9bab-d050a4ca3f59"/>
 				<box>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -83,7 +83,7 @@
 				<textFieldExpression><![CDATA[$F{outQty}]]></textFieldExpression>
 			</textField>
 			<textField pattern="MM/dd/yyyy" isBlankWhenNull="true">
-				<reportElement x="331" y="5" width="58" height="23" uuid="9f9ffbef-d090-427a-9f1c-c04de3f2ccaf"/>
+				<reportElement x="288" y="5" width="38" height="23" uuid="9f9ffbef-d090-427a-9f1c-c04de3f2ccaf"/>
 				<box>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -96,7 +96,7 @@
 				<textFieldExpression><![CDATA[$F{inDate}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement x="389" y="5" width="66" height="23" uuid="4bc85d83-0d1f-4974-a20b-93dd74d30f01"/>
+				<reportElement x="326" y="5" width="52" height="23" uuid="4bc85d83-0d1f-4974-a20b-93dd74d30f01"/>
 				<box>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -109,7 +109,7 @@
 				<textFieldExpression><![CDATA[$F{inLocation}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement x="455" y="5" width="55" height="23" uuid="83c93830-4dfa-42f1-9f1b-d660622af448"/>
+				<reportElement x="378" y="5" width="40" height="23" uuid="83c93830-4dfa-42f1-9f1b-d660622af448"/>
 				<box>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -122,7 +122,7 @@
 				<textFieldExpression><![CDATA[$F{inStockRoom}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement x="510" y="5" width="51" height="23" uuid="e226043e-ce3d-4175-b6c5-d64743e42a3f"/>
+				<reportElement x="418" y="5" width="58" height="23" uuid="e226043e-ce3d-4175-b6c5-d64743e42a3f"/>
 				<box>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -135,7 +135,7 @@
 				<textFieldExpression><![CDATA[$F{inEmployee}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement x="561" y="5" width="49" height="20" uuid="00baf4a1-344c-4f11-97dd-9590dad6b65b"/>
+				<reportElement x="476" y="5" width="56" height="20" uuid="00baf4a1-344c-4f11-97dd-9590dad6b65b"/>
 				<box>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -148,7 +148,7 @@
 				<textFieldExpression><![CDATA[$F{inQty}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement x="620" y="5" width="60" height="20" uuid="a70888e6-31e8-4c43-9cb9-ba5cca825a25"/>
+				<reportElement x="532" y="5" width="38" height="20" uuid="a70888e6-31e8-4c43-9cb9-ba5cca825a25"/>
 				<box>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -161,7 +161,7 @@
 				<textFieldExpression><![CDATA[$F{inToolType}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement x="280" y="5" width="51" height="23" uuid="da4522c1-67b5-4c32-a032-ed0455a452f4"/>
+				<reportElement x="236" y="5" width="52" height="23" uuid="da4522c1-67b5-4c32-a032-ed0455a452f4"/>
 				<box>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
 					<leftPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>

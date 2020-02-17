@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="assetHistory" pageWidth="760" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="a90083f0-e749-4a21-90ad-60088e26d50f">
-	<property name="ireport.zoom" value="1.0"/>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="assetHistory" pageWidth="612" pageHeight="792" columnWidth="572" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="a90083f0-e749-4a21-90ad-60088e26d50f">
+	<property name="ireport.zoom" value="1.1000000000000008"/>
 	<property name="ireport.x" value="0"/>
 	<property name="ireport.y" value="0"/>
 	<parameter name="reportHeader" class="java.lang.String"/>
@@ -20,14 +20,14 @@
 	<columnHeader>
 		<band height="53" splitType="Stretch">
 			<textField>
-				<reportElement positionType="Float" mode="Opaque" x="0" y="1" width="720" height="20" backcolor="#A1A1A1" uuid="f424cc77-2f84-4874-af3e-22818b7d88ce"/>
+				<reportElement positionType="Float" mode="Opaque" x="0" y="1" width="572" height="20" backcolor="#A1A1A1" uuid="f424cc77-2f84-4874-af3e-22818b7d88ce"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="14" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{reportHeader}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true">
-				<reportElement x="0" y="22" width="270" height="19" uuid="d347e231-1cdf-4ccf-b114-596dbc611bdc">
+				<reportElement x="0" y="22" width="202" height="19" uuid="d347e231-1cdf-4ccf-b114-596dbc611bdc">
 					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1)]]></printWhenExpression>
 				</reportElement>
 				<box leftPadding="5">
@@ -39,7 +39,7 @@
 				<textFieldExpression><![CDATA["Date Range:  " + $P{dateRange}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="256" y="22" width="243" height="19" uuid="7da8d5dc-58d5-4f3c-8fb7-a475d3125cc8">
+				<reportElement x="178" y="22" width="231" height="19" uuid="7da8d5dc-58d5-4f3c-8fb7-a475d3125cc8">
 					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1)]]></printWhenExpression>
 				</reportElement>
 				<box rightPadding="5">
@@ -50,7 +50,7 @@
 				<textFieldExpression><![CDATA["Transaction:  " + $P{groupBy}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="485" y="22" width="235" height="19" uuid="7da8d5dc-58d5-4f3c-8fb7-a475d3125cc8">
+				<reportElement x="397" y="22" width="175" height="19" uuid="7da8d5dc-58d5-4f3c-8fb7-a475d3125cc8">
 					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1)]]></printWhenExpression>
 				</reportElement>
 				<box rightPadding="5">
@@ -62,7 +62,7 @@
 				<textFieldExpression><![CDATA["Report Option:  " + "Gage and Asset"]]></textFieldExpression>
 			</textField>
 			<line direction="BottomUp">
-				<reportElement x="0" y="45" width="720" height="1" backcolor="#000000" uuid="7241dbc2-19b8-439e-b932-f82b6e060e95"/>
+				<reportElement x="0" y="45" width="572" height="1" backcolor="#000000" uuid="7241dbc2-19b8-439e-b932-f82b6e060e95"/>
 				<graphicElement>
 					<pen lineWidth="1.5" lineStyle="Double"/>
 				</graphicElement>
@@ -72,7 +72,7 @@
 	<detail>
 		<band height="33" splitType="Stretch">
 			<subreport runToBottom="false">
-				<reportElement x="10" y="0" width="697" height="29" uuid="cb90e101-f1bd-4aea-91e0-fb912431c68f">
+				<reportElement x="0" y="0" width="572" height="29" uuid="cb90e101-f1bd-4aea-91e0-fb912431c68f">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
@@ -85,7 +85,7 @@
 		</band>
 		<band height="46">
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement isPrintRepeatedValues="false" x="95" y="10" width="545" height="19" uuid="486a6a7e-f99c-4b00-a7f6-46e5d49f4eb5">
+				<reportElement isPrintRepeatedValues="false" x="50" y="11" width="507" height="19" uuid="486a6a7e-f99c-4b00-a7f6-46e5d49f4eb5">
 					<printWhenExpression><![CDATA[new Boolean($P{query} != null)]]></printWhenExpression>
 				</reportElement>
 				<box>
@@ -98,7 +98,7 @@
 				<textFieldExpression><![CDATA[$P{query}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement x="49" y="10" width="46" height="19" uuid="9d6d16f4-35f8-441a-b671-5fd056c70b41">
+				<reportElement x="4" y="11" width="46" height="19" uuid="9d6d16f4-35f8-441a-b671-5fd056c70b41">
 					<printWhenExpression><![CDATA[new Boolean($P{query} != null)]]></printWhenExpression>
 				</reportElement>
 				<text><![CDATA[Query:]]></text>
@@ -108,17 +108,17 @@
 	<pageFooter>
 		<band height="32">
 			<textField>
-				<reportElement x="595" y="14" width="62" height="17" uuid="2f366461-4ef3-470c-a0c7-681585624ed3"/>
+				<reportElement x="449" y="15" width="62" height="17" uuid="2f366461-4ef3-470c-a0c7-681585624ed3"/>
 				<textElement textAlignment="Right"/>
 				<textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
 			<textField evaluationTime="Report">
-				<reportElement x="657" y="13" width="48" height="17" uuid="49bac4c0-639b-43cc-bf67-217fe0925a55"/>
+				<reportElement x="524" y="15" width="48" height="17" uuid="49bac4c0-639b-43cc-bf67-217fe0925a55"/>
 				<textElement textAlignment="Left"/>
 				<textFieldExpression><![CDATA[" of " + $V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
 			<textField pattern="MMMMM dd, yyyy HH:mm">
-				<reportElement x="14" y="13" width="130" height="18" uuid="08f30fa9-efb3-4215-bfc9-e7a82c503f5c"/>
+				<reportElement x="4" y="14" width="130" height="18" uuid="08f30fa9-efb3-4215-bfc9-e7a82c503f5c"/>
 				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
 			</textField>
 		</band>
