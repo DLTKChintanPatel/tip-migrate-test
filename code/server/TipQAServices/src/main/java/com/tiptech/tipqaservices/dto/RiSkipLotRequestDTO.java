@@ -22,6 +22,7 @@ public class RiSkipLotRequestDTO extends RequestDTO {
     private Long attachmentGrp;
     private boolean labelPrint;
     private List<RiTransact> transactList;
+    private Boolean userAcceptedAllWarnings;
     
     public RiSkipLotRequestDTO() {}
 
@@ -72,6 +73,16 @@ public class RiSkipLotRequestDTO extends RequestDTO {
     public void setTransactList(List<RiTransact> transactList) {
         this.transactList = transactList;
     }
+
+    public Boolean getUserAcceptedAllWarnings() {
+        return userAcceptedAllWarnings;
+    }
+
+    public void setUserAcceptedAllWarnings(Boolean userAcceptedAllWarnings) {
+        this.userAcceptedAllWarnings = userAcceptedAllWarnings;
+    }
+    
+    
     
     @Override
     protected StringBuffer validateMsg() {
