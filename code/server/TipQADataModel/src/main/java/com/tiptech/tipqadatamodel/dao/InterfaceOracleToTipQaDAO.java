@@ -1,4 +1,4 @@
-// LINT_TAG 86D20B1DB0B39EDFD29296F1F683C00045636B6E695AAB53C2A56F264E9C25D6
+// LINT_TAG 89B061728FDEC9570FDEE16556DF2FB5DD13A0FF9A953E4CDD630173AD576500
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -863,7 +863,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgWorkOrder.setProjectId((queryResult[9] != null) ? ((BigDecimal) queryResult[9]).longValue() : null);
                         stgWorkOrder.setTaskId((queryResult[10] != null) ? ((BigDecimal) queryResult[10]).longValue() : null);
                         stgWorkOrder.setPartNumber(queryResult[11] != null ? String.valueOf(queryResult[11]) : "");
-                        stgWorkOrder.setPlanner(queryResult[12] != null ? String.valueOf(queryResult[12]).toUpperCase() : "");
+                        stgWorkOrder.setPlanner(queryResult[12] != null ? String.valueOf(queryResult[12]) : "");
                         stgWorkOrder.setPartRevision(queryResult[13] != null ? String.valueOf(queryResult[13]) : "");
                         stgWorkOrder.setWorkOrderType(queryResult[14] != null ? String.valueOf(queryResult[14]) : "P");
                         stgWorkOrder.setWorkOrderStatus(queryResult[15] != null ? String.valueOf(queryResult[15]) : "REL");

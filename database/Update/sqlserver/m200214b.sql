@@ -1,0 +1,55 @@
+/*
+   Quality Database Modification SQL Script
+   Copyright (C) TIP Technologies, Inc. 1989-2020
+    mods by: Enosis
+       date: 02/12/2020
+   versions: 10.0.0.10
+      issue: 39428
+       desc: Modified STG_COMM_CODE table
+*/
+
+DECLARE @filename varchar(10)
+DECLARE @res int
+select @filename = 'm200214b'
+
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '10.0.0.10';
+if @res = 1
+Begin
+  PRINT 'skipped ' + @filename 
+  RETURN
+End
+Else
+Begin
+	PRINT 'execute ' + @filename
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+
+	-- drop the default constraints from the table which is preventing the alter
+	DECLARE @Command  NVARCHAR(1000)
+
+	SELECT @Command = 'ALTER TABLE STG_COMM_CODE DROP CONSTRAINT ' + D.NAME 
+	 FROM SYS.TABLES T
+	  JOIN SYS.DEFAULT_CONSTRAINTS D ON D.PARENT_OBJECT_ID = T.OBJECT_ID
+	  JOIN SYS.COLUMNS C ON C.OBJECT_ID = T.OBJECT_ID AND C.COLUMN_ID = D.PARENT_COLUMN_ID
+	 WHERE T.NAME = 'STG_COMM_CODE'
+	  AND C.NAME = 'HOST_LAST_IMPORT_DATE';
+
+	-- PRINT @Command
+
+	EXECUTE (@Command)
+	
+	UPDATE STG_COMM_CODE SET HOST_LAST_IMPORT_DATE = GETDATE();
+	-- alter the table
+	ALTER TABLE STG_COMM_CODE ALTER COLUMN HOST_LAST_IMPORT_DATE DATETIME NOT NULL;
+
+	-- add the default constraints
+	ALTER TABLE STG_COMM_CODE ADD DEFAULT GETDATE() FOR HOST_LAST_IMPORT_DATE;
+	ALTER TABLE STG_COMM_CODE ADD DEFAULT 'A' FOR TRANS_TYPE;
+  
+	-- ----------------------------------------------------------------------
+	-- This EXECUTE MUST be here to prevent this batch from running again
+	-- ----------------------------------------------------------------------
+  execute update_end_step @p_update_filename = @filename;
+end
+go

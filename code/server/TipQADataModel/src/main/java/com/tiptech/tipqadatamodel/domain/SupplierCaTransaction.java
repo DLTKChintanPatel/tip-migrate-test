@@ -250,6 +250,11 @@ public class SupplierCaTransaction {
             if (!isNull(baseDate)) {//NOPMD
                 result = DateUtils.truncate(processDateCca).after(DateUtils.truncate(baseDate));
             }
+        } else if(isNull(processDateCca)) {    //Supplierr has not reponded yet and CA is still sitting at status WCA
+            if (!isNull(baseDate)) {
+                Date currDate = new Date();
+                result = DateUtils.truncate(currDate).after(DateUtils.truncate(baseDate));
+            }
         }
         
         return result;
